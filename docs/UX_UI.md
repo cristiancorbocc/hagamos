@@ -92,6 +92,12 @@ mismo cambio.
 - 10/12/2026 (dueño, /buscar): el número de cada sección es lo que se puede ver: 12 tarjetas y "Ver los N" para el
   resto. Filtros de resultados en chips con cantidad (barrio y tipo; "Todos" cuenta con el otro filtro aplicado),
   guardados en la dirección con lista cerrada para que "volver" los conserve.
+- 11/12/2026 (auditoría PRO-04, cerrado): el menú en inglés tiene seis pestañas, **Home · What’s on · Places · Walks ·
+  Day trips · Guides**, y entra a 320 px. `/en/day-trips`: las escapadas en lista compacta por tiempo en auto (menos de
+  1 h, 1 a 2 h, 2 a 4 h), con chips para saltar y sin fotos, como `/en/whats-on`; el nombre queda en castellano
+  (`lang="es"`) y lleva a su página en castellano, avisado arriba. En las guías en inglés cada link va a su par en
+  inglés (`enLink`, `src/i18n/enLinks.ts`: un solo lugar) y, si no hay, la tarjeta dice "page in Spanish" y el link
+  lleva `hrefLang="es"`; los temas no se muestran (abren listas en castellano). "Volver arriba" dice "Back to top".
 - 10/12/2026 (auditoría PRO-04): en inglés, el marco solo lleva a lo que existe en inglés. Menú **Home · What’s on ·
   Places · Walks · Guides** (`EN_NAV` en `Layout.tsx`); logo y migas vuelven a `/en`; sin lupa ni Guardadas (están en
   castellano). Pie en dos bloques, "In English" e "In Spanish". Un link de una página en inglés a una en castellano lo

@@ -53,8 +53,9 @@ Horas de Buenos Aires (UTC−3).
     salida, Buscar, Lugares, Escapadas, agenda, test `?r=`, mapa) abren con lo que piden sin rehacer la página y con el
     chip a la vista (`useEstadoDeLaDireccion`, `qa-flujos`; PRO-06 cerrado). Ideas va aparte: JS inicial 145,8 de 150 kB.
     La página vista espera el título de su página (`conTituloDe` en `ConsentBar.tsx`).
-  - Inglés (PRO-04): menú Home · What’s on · Places · Walks · Guides; 404 en inglés en `/en/*`; `/de-visita` lleva a
-    `/en`; nuevas `/en/whats-on` (la semana, sin precios ni horarios) y `/en/guides`. En producción: celular, claro y oscuro.
+  - Inglés (PRO-04, cerrado 11/12): menú Home · What’s on · Places · Walks · Day trips · Guides; 404 en inglés; nuevas
+    `/en/whats-on`, `/en/guides` y `/en/day-trips` (salen solas de la agenda y de `escapadas.ts`); las guías en inglés
+    van a su par en inglés o avisan "page in Spanish" (`src/i18n/enLinks.ts`). En producción: celular, claro y oscuro.
   - Seguridad: `persist-credentials: false` y el token de Actions solo en los pasos que suben a main (`GIT_PUSH_TOKEN`,
     `git-token.mjs`); `edge-tts` con hashes; Remotion 4.0.549; sin claves de X; commits con `noreply`; `gate.mjs` frena
     si algo vuelve atrás. Cada llave renovada de redes deja un aviso en la corrida.
@@ -85,9 +86,8 @@ Horas de Buenos Aires (UTC−3).
 - Meta (dueño, 09/12): 10.000 en diciembre; desde enero, visitas reales del mes anterior + 20 % (`goal.mjs`). Con ~31
   personas por día diciembre proyecta ~940: hace falta ~425 por día.
 - Gastronomía (10/12/2026): 153 lugares de comer y beber (+Puerto Cristal y Happening, Icónicos); siguen 12 recomendados Michelin (falta dirección), 6 Icónicos (falta segunda fuente) y los barrios sin nada.
-- Inglés para turistas: faltan ~237 lugares, 7 guías, `/en/day-trips` (Escapadas) y barrios. Las 10 guías en inglés
-  tienen 86 links a fichas en castellano de lugares que ya tienen ficha en inglés (`/en/places/<id>`).
-- JS inicial en 146,4 de 150 kB (Ideas va aparte desde el 10/12) y CSS en 11,0 de 11.
+- Inglés para turistas: faltan ~237 lugares, 7 guías y los barrios (mientras, esos links avisan "page in Spanish").
+- JS inicial en 146,7 de 150 kB (Ideas, `/en/whats-on` y `/en/day-trips` van aparte) y CSS en 11,0 de 11.
 - Agenda: buscar la hora de los 8 recitales que salen de la agenda anual (Passline no deja leer sus fichas) y si BOM
   toca el 18 y el 19/12. Las 9 ferias van hasta el 31/12: extenderlas. Sin fecha: Premios Jorge Newbery y pesebres.
 - Escapadas (33): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio.
