@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## SEO: títulos para fichas con apariciones y cero clics, y 301 de eventos terminados (11/12/2026, dueño)
+
+- El dueño pidió preparar el cambio (rama `seo/titulos-sin-clics`, PR #10) y el mismo 11/12 aprobó publicarlo.
+- Datos: Search Console del 11/11 al 09/12 (`content/analytics/latest.json`, `nearTop`). Cinco fichas aparecían en
+  Google sin un solo clic: Lacadé (búsqueda "bodegón de Racing"), Al Fondo Bar, Bodegón del Club 17 de Agosto, Club
+  Chacabuco y Café Berlín.
+- **Títulos y descripciones:** cada ficha lleva un título que repite lo que la gente busca (lugar, barrio, qué la
+  distingue) y una descripción propia de unos 150 caracteres en `PLACE_SEO_DESCRIPTIONS` (`src/seo/quickWins.ts`).
+  Sin descripción propia, sigue la automática recortada a 160. Solo se dice lo que confirma la ficha.
+- **Eventos terminados:** Cine bajo las estrellas (Parque de la Memoria), Don Olimpio (Parque Centenario) y Corrientes
+  24 hs seguían apareciendo con la página dando 404. Ahora van con 301 a lo más cercano que sigue vivo: la ficha del
+  parque, y para Corrientes 24 hs (sin ficha de lugar) la agenda del centro. Lista cerrada `AGENDA_TERMINADAS` en
+  `functions/_middleware.ts`. Solo actúa cuando la página da 404, el destino se valida contra un patrón interno y
+  sale siempre al mismo sitio. Tiene tests con casos de ataque en `src/seo/redirect.test.ts`.
+- Ya se habían cambiado antes Hormiga Negra (08/12) y Café Plaza Caballito (09/12): no se tocan. Se vuelve a mirar si
+  suman clics hacia el 23/12. "Comic con" no tiene página que aparezca en los datos, así que no hay qué mejorar.
 
 ## Scorecard de producto de 12 aspectos (11/12/2026, dueño)
 
@@ -1823,7 +1839,6 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
   editorial, así que pasó al miércoles 9/12 18:30 como mapa táctico con capa gráfica (mismos bares, mismos datos).
 - Reemplazo de esa noche: pieza fuera de grilla `2026-12-06-9` (finde XL; hoy Las Cuartetas, lunes Parque Chas y Barrio
   Rawson, paseos públicos que no dependen de que algo abra en el no laborable). Sale con el turno de las 22:00.
-
 
 ## Mejora diaria (07/12/2026)
 - **Revisión rotativa (lote 1, 10 lugares, `verified` = 07/12):** Feria de San Telmo, Floralis, Esquina Homero Manzi, Jardín Botánico, La Plata, Mercado del Progreso, Mercado de San Telmo, Casa Gardel, Museo de Ciencias Naturales y Museo Larreta, todos con `source` oficial (turismo.buenosaires.gob.ar o la nota citada). Cambios: Mercado del Progreso "inaugurado en 1889"; Floralis aclara que el mecanismo estuvo apagado 2010 a 2015; Homero Manzi con aviso de confirmar apertura (nota de mayo 2026 sobre riesgo de cierre, sin confirmación); Ciencias Naturales sin la afirmación de la "sala de dinosaurios" (no verificada). Quedan 22 ítems sin revisar; mañana sigue el lote.

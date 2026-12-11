@@ -48,7 +48,7 @@ import { EN_PLACES, EN_PLACE_IDS, EN_PLACES_PATH, enPlacePath } from '../places/
 import { WALKS, WALKS_PATH, walkOfRecorrido, walkPath } from '../places/walksEn';
 import { WALKS_DESCRIPTION, WALKS_TITLE } from '../pages/EnWalksPage';
 import { FAQ } from './faq';
-import { PLACE_SEO_TITLES } from './quickWins';
+import { PLACE_SEO_DESCRIPTIONS, PLACE_SEO_TITLES } from './quickWins';
 import { INTENCIONES, MIN_PLANES, PLANES_PATH, planCount, planFaq, planPath, planSets } from '../planes/planes';
 import { postCover } from '../photos/covers';
 import { fechaHoy, hoyEn, hoyFaq, hoyOgPath } from '../hoy/hoy';
@@ -188,7 +188,7 @@ function placeDetailPages(): PageMeta[] {
       path: placePath(p.id),
       file: `lugares/${p.id}.html`,
       title: seoTitle([...(PLACE_SEO_TITLES[p.id] ?? []), `${p.name}: qué es, qué hacer y cómo llegar`, `${p.name}: qué hacer y cómo llegar`, `${p.name}: cómo llegar`, `${p.name} en ${p.barrio}`, p.name], SITE_NAME),
-      description: clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
+      description: PLACE_SEO_DESCRIPTIONS[p.id] ?? clip(`${p.why} ${p.free ? 'Gratis.' : ''} En ${p.barrio}, Buenos Aires: consejos, qué hay cerca y cómo llegar.`.replace(/\s+/g, ' ')),
       type: 'website' as const,
       ...(EN_PLACES[p.id] ? { alternates: langAlternates(placePath(p.id), enPlacePath(p.id)) } : {}),
       jsonLd: [
