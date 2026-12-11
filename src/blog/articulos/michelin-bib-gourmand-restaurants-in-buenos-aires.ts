@@ -30,7 +30,7 @@ const post: Post = {
     { type: 'h2', text: 'What is a Bib Gourmand, and how is it different from a star?' },
     {
       type: 'p',
-      text: 'A star rewards high-level cooking; a Bib Gourmand recognizes places where you eat very well without a luxury tasting menu. That is why the list mixes author-style bodegones, bistros and tapas bars. The selection changes with every edition, so check the official Michelin Guide before you book. Michelin’s own announcement says these restaurants are recognized for their excellent value for money.',
+      text: 'A star rewards high-level cooking; a Bib Gourmand recognizes places where you eat very well without a luxury tasting menu. That is why the list mixes author-style bodegón cooking, bistros and tapas bars. The selection changes with every edition, so check the official Michelin Guide before you book. Michelin’s own announcement says these restaurants are recognized for their excellent value for money.',
     },
     {
       type: 'table',
