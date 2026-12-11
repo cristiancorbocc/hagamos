@@ -1,10 +1,10 @@
 {
   "guion": "3b8ae7097231dde5",
   "version": "v2-crf18",
-  "zonas": "2026-12-08-mapa-real",
+  "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4121953,
+  "bitrate": 4107570,
   "seconds": 17,
   "music": "afro-groove-reels-100",
   "voz": null,
@@ -12,7 +12,7 @@
   "vozLocutor": null,
   "sfx": false,
   "portada": 0,
-  "at": "2026-12-11T14:03:43.965Z",
+  "at": "2026-12-11T17:42:20.427Z",
   "ok": true,
   "problems": []
 }
