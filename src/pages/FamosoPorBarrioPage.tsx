@@ -212,6 +212,33 @@ function BotonFalta({ onFalta, nombre }: { onFalta: () => void; nombre: string }
 
 // ───────────────────────── Armar la partida ─────────────────────────
 
+/** Saberes que conviene mezclar en cada equipo (dueño, 10/12/2026). */
+const SABERES = [
+  { id: 'deportes', nombre: 'Deportes', forma: '●' },
+  { id: 'chimentos', nombre: 'Chimentos', forma: '♥' },
+  { id: 'artes', nombre: 'Artes', forma: '★' },
+  { id: 'historia', nombre: 'Historia', forma: '■' },
+] as const;
+
+/** Consejo para armar equipos (dueño, 10/12/2026: "equipos con conocimientos diversos"). */
+function ConsejoEquipos() {
+  return (
+    <aside className="juego-consejo" aria-labelledby="juego-consejo-titulo">
+      <p id="juego-consejo-titulo" className="juego-consejo-titulo">
+        Consejo: armen equipos mezclados
+      </p>
+      <p>Los famosos salen de todos lados. Ganan los equipos donde hay alguien que sabe de cada cosa:</p>
+      <ul className="juego-saberes">
+        {SABERES.map((x) => (
+          <li key={x.id} className={`juego-saber juego-saber--${x.id}`}>
+            <span aria-hidden="true">{x.forma}</span> {x.nombre}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
 function semillaNueva(): number {
   const a = new Uint32Array(1);
   globalThis.crypto?.getRandomValues?.(a);
@@ -278,11 +305,24 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
 
   return (
     <div className="juego">
-      <p className="eyebrow">Juegos · para jugar en grupo</p>
-      <PageHeading title="Famoso por barrio" />
-      <p className="lead lead--small">
-        {FAMOSOS.length} famosos nacidos en la Ciudad de Buenos Aires. ¿De qué barrio son? ¿Cuándo nacieron? ¿Quién es por las pistas? De 2 a 4 equipos, en una sola pantalla que ve toda la mesa.
-      </p>
+      <header className="juego-tapa">
+        <p className="eyebrow">Juegos · para jugar en grupo</p>
+        <PageHeading title="Famoso por barrio" />
+        <p className="lead lead--small">
+          {FAMOSOS.length} famosos nacidos en la Ciudad de Buenos Aires. ¿De qué barrio son? ¿Cuándo nacieron? ¿Quién es por las pistas? De 2 a 4 equipos, en una sola pantalla que ve toda la mesa.
+        </p>
+        <ul className="juego-tapa-datos" aria-label="El juego en números">
+          <li>
+            <strong>2 a 4</strong> equipos
+          </li>
+          <li>
+            <strong>6</strong> rondas
+          </li>
+          <li>
+            <strong>{FAMOSOS.length}</strong> famosos
+          </li>
+        </ul>
+      </header>
 
       {guardada ? null : <VideoIntro />}
 
@@ -313,6 +353,7 @@ function Armado({ inicial, guardada, onEmpezar, onRetomar, onDescartar }: { inic
       >
         <fieldset disabled={!listo}>
           <legend className="section-title">1. Equipos (de 2 a 4)</legend>
+          <ConsejoEquipos />
           {equipos.map((e, i) => (
             <div className={`juego-equipo juego-c-${e.color}`} key={i}>
               <label className="juego-campo">
@@ -412,6 +453,7 @@ function AntesDeEmpezar({ p, onListo }: { p: Partida; onListo: () => void }) {
         {p.config.equipos.length} equipos · {p.config.preguntas} preguntas por equipo en cada ronda · {p.config.tiempo} segundos para responder · unos{' '}
         {duracionEstimada(p.config.equipos.length, p.config.preguntas, p.config.tiempo)} minutos.
       </p>
+      <ConsejoEquipos />
       <div className="juego-regla-fuerte">
         <strong>La pausa es solo entre rondas.</strong> Durante una ronda el reloj no se detiene. Entre ronda y ronda pueden parar todo lo que quieran y corregir los puntos.
       </div>
@@ -434,8 +476,10 @@ function AntesDeEmpezar({ p, onListo }: { p: Partida; onListo: () => void }) {
 function IntroRonda({ ronda, onEmpezar }: { ronda: number; onEmpezar: () => void }) {
   const r = RONDAS[ronda - 1]!;
   return (
-    <div className="juego-pantalla">
-      <p className="eyebrow">Ronda {ronda} de 6</p>
+    <div className="juego-pantalla juego-intro">
+      <p className="juego-ronda-num">
+        <span className="juego-ronda-etiqueta">Ronda</span> <strong>{ronda}</strong> <span className="juego-ronda-de">de 6</span>
+      </p>
       <h2 className="juego-titulo">{r.titulo}</h2>
       <p>{r.como}</p>
       <p className="juego-valor">{r.puntos}</p>
@@ -747,6 +791,9 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
   const par = q.pares[k]!;
   const [a, b] = [famoso(par[0]), famoso(par[1])];
   const antes = anio(a) < anio(b) ? a : b;
+  // El que nació primero en el par anterior se queda (dueño, 10/12/2026): se marca para que la mesa lo vea.
+  const previo = k > 0 ? q.pares[k - 1]!.map(famoso) : null;
+  const sigue = previo ? (anio(previo[0]!) < anio(previo[1]!) ? previo[0]! : previo[1]!).id : null;
   const resta = useReloj(p.config.tiempo, `${i}-${k}-${vuelta}`, estado === 'eligiendo', () => setEstado('mal'));
   const elegir = (f: Famoso) => {
     if (f.id !== antes.id) return setEstado('mal');
@@ -773,7 +820,8 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
           <Reloj resta={resta} total={p.config.tiempo} />
           <div className="juego-par">
             {[a, b].map((f) => (
-              <button key={f.id} type="button" className="btn btn--secondary juego-opcion" onClick={() => elegir(f)}>
+              <button key={f.id} type="button" className={`btn btn--secondary juego-opcion${f.id === sigue ? ' juego-opcion--sigue' : ''}`} onClick={() => elegir(f)}>
+                {f.id === sigue && <span className="juego-sigue">Sigue en juego</span>}
                 <Placa f={f} chica />
               </button>
             ))}
@@ -792,7 +840,7 @@ function RondaCadena({ p, i, onFin }: { p: Partida; i: number; onFin: (r: Resolu
       {estado === 'bien' && (
         <div className="juego-resultado" role="status">
           <p className="juego-resultado-titulo">
-            ¡Bien! {a.nombre} nació en {anio(a)} y {b.nombre} en {anio(b)}.
+            ¡Bien! {a.nombre} nació en {anio(a)} y {b.nombre} en {anio(b)}. {antes.nombre} se queda para el próximo.
           </p>
           <p>¿Siguen arriesgando o se plantan con {puntosCadena(aciertos)} puntos? Si fallan el próximo, pierden la cadena.</p>
           <div className="juego-acciones">
@@ -1037,7 +1085,7 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
         ))}
       </ul>
       <ol className="juego-pistas">
-        {/* Siempre oficio e iniciales: con todos los puntos en juego, la final tiene que poder acertarse. */}
+        {/* Barrio y año + los dos hitos más claros: con todos los puntos en juego, la final tiene que poder acertarse. */}
         {pistasFinal(f, p.plan.r6[0]?.variante).map((t) => (
           <li key={t}>{t}</li>
         ))}

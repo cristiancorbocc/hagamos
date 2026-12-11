@@ -77,11 +77,11 @@ describe('Juegos', () => {
     pagina();
     expect(screen.getByLabelText('Nombre del equipo 1')).toHaveProperty('value', 'Los del Sur');
     // Arranca corta (dueño, 09/12: se puede bajar el tiempo, mínimo 20 minutos) y sin empujar a alargarla.
-    expect(screen.getByText(/Dura unos/).textContent).toContain('31 minutos');
+    expect(screen.getByText(/Dura unos/).textContent).toContain('35 minutos');
     expect(screen.queryByText(/menos de 40 minutos/)).toBeNull();
     expect(screen.queryByRole('button', { name: /Subir a/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: '3' }));
-    expect(screen.getByText(/Dura unos/).textContent).toContain('42 minutos');
+    expect(screen.getByText(/Dura unos/).textContent).toContain('48 minutos');
     fireEvent.click(screen.getByRole('button', { name: 'Sumar un equipo' }));
     expect(screen.getByLabelText('Nombre del equipo 3')).toBeTruthy();
     // El color de otro equipo no se puede elegir.

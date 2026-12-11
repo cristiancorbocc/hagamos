@@ -239,16 +239,19 @@ En el marcador de **cada** pausa entre rondas hay un botón **Editar puntos**:
 | Comodín "50 y 50" (1 por partida): quedan 2 opciones | acierto **+10** igual |
 
 **Ronda 2 · ¿En qué año nació?** Cada equipo anota un año en un papel; el anfitrión los carga con un teclado numérico.
+Tiene el **doble de preguntas** que las otras rondas (dueño, 10/12/2026).
 | Distancia al año real | Puntos |
 |---|---|
 | Exacto | **+10** |
 | 1 o 2 años | **+6** |
 | 3 a 5 años | **+3** |
 | Más de 5 | 0 |
-| El más cercano de todos (si nadie lo clavó) | **+2** extra |
+| El más cercano de todos (si nadie lo clavó; **solo con 3 o más equipos**: mano a mano siempre hay uno, dueño 10/12/2026) | **+2** extra |
 | **Bonus del mes** (después de revelar el año, cada equipo dice un mes; el anfitrión toca a los que acertaron) | **+5** |
 
-**Ronda 3 · ¿Quién nació primero?** El equipo de turno ve dos famosos y elige cuál nació antes.
+**Ronda 3 · ¿Quién nació primero?** El equipo de turno ve dos famosos y elige cuál nació antes. **El que nació primero
+se queda** (marcado "Sigue en juego") y desafía a uno nuevo, que a veces es más grande y a veces más chico, con 3 a 25
+años de diferencia si se puede (dueño, 10/12/2026: "mantener el famoso que acertó, no involucrar a dos nuevos").
 | Qué pasa | Puntos |
 |---|---|
 | Cada acierto suma a la cadena del turno | **+2** a la cadena (tope 8 aciertos = 16) |
@@ -257,9 +260,10 @@ En el marcador de **cada** pausa entre rondas hay un botón **Editar puntos**:
 | Llega al tope de 8 | **+4** extra |
 
 **Ronda 4 · ¿Quién soy?** (en papel, todos a la vez; dueño, 08/12/2026) Aparecen hasta 5 pistas de a una, de la más
-difícil a la más fácil, cada una con su reloj. Se sortean en cada partida: dos difíciles (década, mes, mitad del año o
-"lo mío es la música / la actuación / el deporte"; o el barrio si tiene fuente), siempre el oficio en el medio, y dos
-fáciles (año, primera letra del nombre o iniciales). Todas salen de datos verificados. El equipo que se anima escribe el nombre, anota el número
+difícil a la más fácil, cada una con su reloj. **Pista 1: barrio y año de nacimiento.** Pistas 2 a 5: **hitos** de su
+vida y su obra (obras, canciones, títulos, eventos), de lo menos obvio a lo más obvio: 2 de la mitad difícil y 2 de la
+fácil de sus 4 a 6 hitos (`src/juegos/hitos.ts`, Wikipedia, 10/12/2026), sorteados en cada partida. Sin mes, iniciales,
+década ni "lo mío es…", y sin pistas redundantes (dueño, 10/12/2026: "muy vago, muy superficial"). El equipo que se anima escribe el nombre, anota el número
 de pista y da vuelta el papel: ya no lo cambia. El anfitrión toca ese equipo (queda "✓ pista 2"). Cuando se acaba el
 reloj, lápices abajo y sale la pista siguiente para los que no escribieron. Después de la pista 5, o cuando escribieron
 todos, aparece el famoso, se dan vuelta los papeles y el anfitrión marca quién lo escribió. Vale el apellido o el
@@ -287,8 +291,8 @@ Sin comodín "Segunda oportunidad": con papel no hace falta (se sacó el 08/12/2
   08/12/2026). La apuesta se anota en papel boca abajo; cuando están todos, la pantalla cuenta **3, 2, 1** y todos dan
   vuelta el papel **a la vez**, así nadie apuesta mirando al otro. El anfitrión las carga (el sitio no deja pasar una
   apuesta mayor que los puntos del equipo) y recién ahí sale la pregunta.
-- Pregunta final: un "¿Quién soy?" con 3 pistas juntas, todos responden en papel. Siempre oficio e iniciales (con todo
-  en juego tiene que poder acertarse) y una tercera sorteada: década, mes y década, o barrio.
+- Pregunta final: un "¿Quién soy?" con 3 pistas juntas, todos responden en papel. Barrio y año + dos hitos de la
+  mitad fácil, el último siempre el más obvio (con todo en juego tiene que poder acertarse).
 - Acierta: **+ apuesta**. Falla: **− apuesta** (sin bajar de 0).
 
 **Desempate:** "¿En qué año nació…?": el más cercano gana.

@@ -14,14 +14,18 @@ import {
   duracionEstimada,
   famoso,
   ganadorDesempate,
-  iniciales,
   leerPartida,
   masCercanos,
   nuevaPartida,
   pistas,
   pistasFinal,
-  tiposPistas,
-  tiposPistasFinal,
+  CON_HITOS,
+  armarCadena,
+  hitosDe,
+  indicesHitos,
+  pistaOrigen,
+  preguntasAnio,
+  rng,
   leerVistos,
   sumarVistos,
   preguntaBarrio,
@@ -74,12 +78,10 @@ describe('datos de los famosos', () => {
     expect(preguntaBarrio(famoso('charly-garcia'))).toBe('¿En qué barrio se crió Charly García?');
     expect(preguntaBarrio(famoso('trueno'))).toBe('¿En qué barrio nació Trueno?');
   });
-  it('pistas e iniciales', () => {
-    expect(iniciales('Luis Alberto Spinetta')).toBe('L. A. S.');
-    const p = pistas(famoso('gustavo-cerati'));
-    expect(p).toHaveLength(5);
-    expect(p[0]).toContain('1950');
-    expect(p[3]).toContain('1959');
+  it('la primera pista es el barrio y el año', () => {
+    expect(pistaOrigen(famoso('marta-minujin'))).toBe('Nací en San Telmo en 1943.');
+    expect(pistaOrigen(famoso('charly-garcia'))).toBe('Nací en 1951 y me crié en Caballito.');
+    expect(pistaOrigen(famoso('gustavo-cerati'))).toBe('Nací en 1959, en la Ciudad de Buenos Aires.');
   });
 });
 
@@ -91,7 +93,8 @@ describe('sorteo de la partida', () => {
           const plan = armarPlan(config(T, P, semilla));
           expect(plan.r1).toHaveLength(T * P);
           expect(plan.r5).toHaveLength(T * P);
-          expect(plan.r2).toHaveLength(P);
+          expect(plan.r2).toHaveLength(2 * P);
+          expect(preguntasAnio(P)).toBe(2 * P);
           expect(plan.r4).toHaveLength(2 * P);
           expect(plan.r3).toHaveLength(T * cadenasPorEquipo(P));
           for (let e = 0; e < T; e++) {
@@ -139,7 +142,24 @@ describe('puntos', () => {
   it('+2 al más cercano solo si nadie lo clavó; empate = los dos', () => {
     expect(masCercanos([1950, 1959], 1959)).toEqual([]);
     expect(masCercanos([1950, 1968, null], 1959)).toEqual([0, 1]);
-    expect(masCercanos([1950, 1957], 1959)).toEqual([1]);
+    expect(masCercanos([1950, 1957, null], 1959)).toEqual([1]);
+  });
+  it('mano a mano (2 equipos) el +2 del más cercano no cuenta', () => {
+    expect(masCercanos([1950, 1957], 1959)).toEqual([]);
+    expect(masCercanos([1950, null], 1959)).toEqual([]);
+  });
+  it('cadena: el que nació primero se queda y desafía al siguiente', () => {
+    for (let s = 1; s <= 200; s++) {
+      const pares = armarCadena(rng(s));
+      expect(pares).toHaveLength(PARES_POR_CADENA);
+      const ids = new Set(pares.flat());
+      expect(ids.size).toBe(PARES_POR_CADENA + 1);
+      for (let k = 0; k + 1 < pares.length; k++) {
+        const [a, b] = pares[k]!.map(famoso);
+        const antes = anio(a!) < anio(b!) ? a! : b!;
+        expect(pares[k + 1]).toContain(antes.id);
+      }
+    }
   });
   it('cadena, pistas y apuestas', () => {
     expect(puntosCadena(3)).toBe(6);
@@ -159,9 +179,9 @@ describe('puntos', () => {
     expect(ganadorDesempate([{ equipo: 0, anio: 1950 }, { equipo: 2, anio: 1962 }], 1956)).toBeNull();
   });
   it('duración estimada (tabla de las reglas)', () => {
-    expect(duracionEstimada(2, 2, 60)).toBe(31);
-    expect(duracionEstimada(2, 3, 60)).toBe(42);
-    expect(duracionEstimada(4, 4, 60)).toBe(81);
+    expect(duracionEstimada(2, 2, 60)).toBe(35);
+    expect(duracionEstimada(2, 3, 60)).toBe(48);
+    expect(duracionEstimada(4, 4, 60)).toBe(89);
     expect(duracionEstimada(2, 3, 30)).toBeLessThan(duracionEstimada(2, 3, 90));
   });
 });
@@ -205,25 +225,26 @@ describe('historial y partida', () => {
     expect(leerPartida(null)).toBeNull();
   });
 
-  it('las pistas cambian de partida en partida y siguen el orden de dificultad', () => {
-    const f = famoso('charly-garcia');
-    const juegos = new Set<string>();
-    for (let v = 1; v <= 60; v++) {
-      const t = tiposPistas(f, v);
-      juegos.add(t.join());
-      expect(new Set(t).size).toBe(5);
-      expect(t[2]).toBe('oficio');
-      expect(t.includes('mes') && t.includes('semestre')).toBe(false);
-      expect(pistas(f, v)).toHaveLength(5);
-      expect(tiposPistasFinal(f, v).slice(1)).toEqual(['oficio', 'iniciales']);
+  it('las pistas: barrio y año primero, después hitos en orden, sin mes ni iniciales', () => {
+    expect(CON_HITOS.length).toBeGreaterThanOrEqual(100);
+    for (const f of CON_HITOS) {
+      const juegos = new Set<string>();
+      for (let v = 1; v <= 40; v++) {
+        const idx = indicesHitos(f, v);
+        juegos.add(idx.join());
+        expect(idx).toHaveLength(4);
+        expect([...idx].sort((a, b) => a - b)).toEqual(idx);
+        expect(new Set(idx).size).toBe(4);
+        const ps = pistas(f, v);
+        expect(ps).toHaveLength(5);
+        expect(ps[0]).toBe(pistaOrigen(f));
+        for (const t of ps) expect(t, f.id).not.toMatch(/iniciales|Mi nombre empieza|Lo mío es/);
+        const fin = pistasFinal(f, v);
+        expect(fin).toHaveLength(3);
+        expect(fin[2]).toBe(hitosDe(f).at(-1));
+      }
+      if (hitosDe(f).length >= 6) expect(juegos.size, f.id).toBeGreaterThan(4);
     }
-    expect(juegos.size).toBeGreaterThan(8);
-    // "Lo mío es…" solo para música, actuación y deporte.
-    for (let v = 1; v <= 30; v++) expect(tiposPistas(famoso('manuel-belgrano'), v)).not.toContain('mundo');
-    // Sin barrio confirmado, nunca la pista de barrio.
-    for (let v = 1; v <= 30; v++) expect(tiposPistas(famoso('gustavo-cerati'), v)).not.toContain('barrio');
-    // Partidas guardadas antes del cambio (sin variante): las pistas fijas de siempre.
-    expect(pistasFinal(f)).toEqual([pistas(f)[0], pistas(f)[2], pistas(f)[4]]);
   });
 
   it('partida tras partida salen famosos nuevos hasta agotar la lista', () => {

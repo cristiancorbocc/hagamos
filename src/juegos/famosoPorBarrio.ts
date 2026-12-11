@@ -8,6 +8,7 @@
  * - La pausa existe solo entre rondas; ahí se pueden editar puntos (queda anotado).
  */
 import { FAMOSOS, type Famoso, type Vinculo } from './famosos';
+import { HITOS } from './hitos';
 
 export const JUEGOS_PATH = '/juegos';
 export const FAMOSO_PATH = '/juegos/famoso-por-barrio';
@@ -59,9 +60,9 @@ export const NOMBRES_SUGERIDOS = ['Los del Sur', 'Las de Boedo', 'Los Primos', '
 
 export const RONDAS = [
   { n: 1, titulo: '¿De qué barrio es?', como: 'Le toca a un equipo por vez: elige uno de 4 barrios. Si falla, rebota al siguiente.', puntos: 'Acierto +10 · rebote +5' },
-  { n: 2, titulo: '¿En qué año nació?', como: 'Todos los equipos anotan en un papel el año y el mes. Después aparece la fecha real.', puntos: 'Exacto +10 · a 1-2 años +6 · a 3-5 +3 · el más cercano +2 · mes +5' },
-  { n: 3, titulo: '¿Quién nació primero?', como: 'Le toca a un equipo por vez: dos famosos, ¿cuál nació antes? Cada acierto suma a la cadena. Pueden plantarse; si fallan, pierden la cadena.', puntos: '+2 por acierto · 8 seguidos +4 extra' },
-  { n: 4, titulo: '¿Quién soy?', como: 'Juegan todos a la vez, en papel. Aparecen pistas de a una: el equipo que se anima escribe el nombre, anota el número de pista y da vuelta el papel. Nadie dice nada en voz alta. Al final aparece el famoso y se dan vuelta los papeles.', puntos: 'Escrito en la pista 1 +10 · 2 +8 · 3 +6 · 4 +4 · 5 +2' },
+  { n: 2, titulo: '¿En qué año nació?', como: 'Todos los equipos anotan en un papel el año y el mes. Después aparece la fecha real.', puntos: 'Exacto +10 · a 1-2 años +6 · a 3-5 +3 · mes +5 · el más cercano +2 (con 3 o más equipos)' },
+  { n: 3, titulo: '¿Quién nació primero?', como: 'Le toca a un equipo por vez: dos famosos, ¿cuál nació antes? El que nació primero se queda y desafía al siguiente. Cada acierto suma a la cadena. Pueden plantarse; si fallan, pierden la cadena.', puntos: '+2 por acierto · 8 seguidos +4 extra' },
+  { n: 4, titulo: '¿Quién soy?', como: 'Juegan todos a la vez, en papel. Primero aparece el barrio y el año; después, hitos de su vida y su obra, de lo menos obvio a lo más obvio. El equipo que se anima escribe el nombre, anota el número de pista y da vuelta el papel. Nadie dice nada en voz alta. Al final aparece el famoso y se dan vuelta los papeles.', puntos: 'Escrito en la pista 1 +10 · 2 +8 · 3 +6 · 4 +4 · 5 +2' },
   { n: 5, titulo: 'Del mismo barrio', como: 'Le toca a un equipo por vez: cuatro famosos, tres son del mismo barrio. ¿Cuál es el intruso?', puntos: 'Intruso +10 · y el barrio de los otros +3 · rebote +5' },
   { n: 6, titulo: 'Final con apuestas', como: 'Cada equipo anota en un papel cuánto apuesta, hasta los puntos que tiene. A la cuenta de 3, todos dan vuelta el papel a la vez. Después, una última pregunta con 3 pistas juntas: si aciertan suman la apuesta, si fallan la restan.', puntos: '± lo apostado' },
 ] as const;
@@ -142,68 +143,53 @@ export const barrioTexto = (f: Famoso) => (f.zona ? `${f.barrio} (${f.zona})` : 
 export const fuenteTexto = (f: Famoso, barrio = false) =>
   barrio && f.fuentesBarrio === 1 ? 'Fuente: Wikipedia o Wikidata (revisado el 08/12/2026)' : 'Fuentes: Wikipedia en dos idiomas y Wikidata (revisado el 08/12/2026)';
 
-/** Iniciales: "Gustavo Cerati" → "G. C." */
-export function iniciales(nombre: string): string {
-  return nombre
-    .replace(/\(.*\)/g, '')
-    .split(/\s+/)
-    .filter((w) => /^[A-ZÁÉÍÓÚÑ]/.test(w))
-    .map((w) => `${w[0]}.`)
-    .join(' ');
-}
-
-const MUNDO: Partial<Record<Famoso['categoria'], string>> = { musica: 'la música', actuacion: 'la actuación', deporte: 'el deporte' };
-const decadaDe = (f: Famoso) => Math.floor(anio(f) / 10) * 10;
-/** Todas las pistas posibles de un famoso. Todas salen de datos verificados (fecha, barrio, oficio, nombre). */
-function pistaTexto(f: Famoso, tipo: string): string {
-  switch (tipo) {
-    case 'decada':
-      return `Nací en la década de ${decadaDe(f)}.`;
-    case 'mes':
-      return `Nací en ${MESES[mes(f) - 1]}.`;
-    case 'semestre':
-      return mes(f) <= 6 ? 'Nací en la primera mitad del año, entre enero y junio.' : 'Nací en la segunda mitad del año, entre julio y diciembre.';
-    case 'mundo':
-      return `Lo mío es ${MUNDO[f.categoria]}.`;
-    case 'barrio':
-      return `${YO[f.vinculo ?? 'nacio']} en ${barrioTexto(f)}.`;
-    case 'oficio':
-      return `Mi oficio: ${f.disciplina}.`;
-    case 'anio':
-      return `Nací en ${anio(f)}.`;
-    case 'letra':
-      return `Mi nombre empieza con ${f.nombre[0]!.toUpperCase()}.`;
-    case 'mes-decada':
-      return `Nací en ${MESES[mes(f) - 1]}, en la década de ${decadaDe(f)}.`;
-    default:
-      return `Mis iniciales: ${iniciales(f.nombre)}`;
-  }
-}
 const tieneBarrio = (f: Famoso) => Boolean(f.barrio && CON_BARRIO.includes(f));
 
-/** Qué pistas tocan en "¿Quién soy?" (5, de la más difícil a la más fácil). Cambian con la variante. */
-export function tiposPistas(f: Famoso, variante?: number): string[] {
-  if (variante === undefined) return ['decada', tieneBarrio(f) ? 'barrio' : 'mes', 'oficio', 'anio', 'iniciales'];
-  const r = rng(variante);
-  const dificiles = mezclar(['decada', 'mes', 'semestre', ...(MUNDO[f.categoria] ? ['mundo'] : [])], r);
-  const primera = dificiles[0]!;
-  // Mes y semestre juntos no suman nada: la segunda difícil es otra.
-  const otra = dificiles.find((t) => t !== primera && !(['mes', 'semestre'].includes(t) && ['mes', 'semestre'].includes(primera)))!;
-  const segunda = tieneBarrio(f) && r() < 0.6 ? 'barrio' : otra;
-  const faciles = [['anio', 'letra'], ['anio', 'iniciales'], ['letra', 'iniciales']][Math.floor(r() * 3)]!;
-  return [primera, segunda, 'oficio', ...faciles];
-}
-/** Las 5 pistas de "¿Quién soy?", de la más difícil a la más fácil. */
-export const pistas = (f: Famoso, variante?: number) => tiposPistas(f, variante).map((t) => pistaTexto(f, t));
+/**
+ * Pistas de "¿Quién soy?" (dueño, 10/12/2026): la primera es el barrio y el año; después, hitos reales de su vida y su
+ * obra, de lo menos obvio a lo más obvio. Fuera el mes, las iniciales, la década y el "lo mío es…" (vagas o redundantes).
+ */
+export const hitosDe = (f: Famoso): readonly string[] => HITOS[f.id]?.hitos ?? [];
+/** Famosos con hitos suficientes para "¿Quién soy?" y la final. */
+export const CON_HITOS = FAMOSOS.filter((f) => hitosDe(f).length >= 4);
 
-/** Las 3 pistas de la pregunta final: con todos los puntos en juego tiene que poder acertarse (siempre oficio e iniciales). */
-export function tiposPistasFinal(f: Famoso, variante?: number): string[] {
-  if (variante === undefined) return ['decada', 'oficio', 'iniciales'];
-  const r = rng(variante);
-  const primeras = ['decada', 'mes-decada', ...(tieneBarrio(f) ? ['barrio'] : [])];
-  return [primeras[Math.floor(r() * primeras.length)]!, 'oficio', 'iniciales'];
+/** Pista 1: barrio y año ("Nací en San Telmo en 1943." · "Nací en 1951 y me crié en Caballito."). */
+export function pistaOrigen(f: Famoso): string {
+  const y = anio(f);
+  if (!tieneBarrio(f)) return `Nací en ${y}, en la Ciudad de Buenos Aires.`;
+  if ((f.vinculo ?? 'nacio') === 'nacio') return `Nací en ${barrioTexto(f)} en ${y}.`;
+  return `Nací en ${y} y ${YO[f.vinculo!].toLowerCase()} en ${barrioTexto(f)}.`;
 }
-export const pistasFinal = (f: Famoso, variante?: number) => tiposPistasFinal(f, variante).map((t) => pistaTexto(f, t));
+
+/** Elige k índices de la lista, en orden (con variante cambian de partida en partida). */
+function elegirEnOrden(idx: number[], k: number, r: (() => number) | null, final: boolean): number[] {
+  if (idx.length <= k) return idx;
+  if (!r) return final ? idx.slice(-k) : idx.slice(0, k);
+  return mezclar(idx, r)
+    .slice(0, k)
+    .sort((a, b) => a - b);
+}
+
+/** Índices de los 4 hitos de una partida: 2 de la mitad difícil y 2 de la mitad fácil, siempre en orden. */
+export function indicesHitos(f: Famoso, variante?: number): number[] {
+  const n = hitosDe(f).length;
+  const todos = [...Array(n).keys()];
+  const corte = Math.ceil(n / 2);
+  const r = variante === undefined ? null : rng(variante);
+  return [...elegirEnOrden(todos.slice(0, corte), 2, r, false), ...elegirEnOrden(todos.slice(corte), 2, r, true)];
+}
+
+/** Las 5 pistas de "¿Quién soy?", de la más difícil a la más fácil. */
+export const pistas = (f: Famoso, variante?: number) => [pistaOrigen(f), ...indicesHitos(f, variante).map((i) => hitosDe(f)[i]!)];
+
+/** Las 3 pistas juntas de la final: con todos los puntos en juego tiene que poder acertarse (barrio y año + 2 hitos fáciles). */
+export function pistasFinal(f: Famoso, variante?: number): string[] {
+  const h = hitosDe(f);
+  const n = h.length;
+  const facil = n - 1;
+  const medio = variante === undefined ? n - 2 : Math.ceil(n / 2) + Math.floor(rng(variante)() * (n - 1 - Math.ceil(n / 2)));
+  return [pistaOrigen(f), h[medio]!, h[facil]!];
+}
 
 // ───────────────────────── Memoria entre partidas ─────────────────────────
 
@@ -267,6 +253,33 @@ export function mezclar<T>(arr: readonly T[], r: () => number): T[] {
 /** Cuántas cadenas tiene cada equipo en la ronda 3. */
 export const cadenasPorEquipo = (p: CantidadPreguntas) => (p === 4 ? 2 : 1);
 export const PARES_POR_CADENA = 8;
+/** Ronda 2: el doble de preguntas que el resto (dueño, 10/12/2026). */
+export const preguntasAnio = (p: CantidadPreguntas) => 2 * p;
+
+/**
+ * Ronda 3 (dueño, 10/12/2026): "si acertás, se mantiene el famoso que acertó, no dos nuevos". El que nació primero se
+ * queda y el próximo rival sale a veces más grande y a veces más chico (así no se gana eligiendo siempre al mismo),
+ * con una diferencia de 3 a 25 años si se puede: ni regalado ni imposible. Nunca el mismo año ni un famoso repetido.
+ */
+export function armarCadena(r: () => number, n = PARES_POR_CADENA): [string, string][] {
+  let actual = FAMOSOS[Math.floor(r() * FAMOSOS.length)]!;
+  const usadosC = new Set([actual.id]);
+  const pares: [string, string][] = [];
+  while (pares.length < n) {
+    const ya = actual;
+    const libres = FAMOSOS.filter((f) => !usadosC.has(f.id) && anio(f) !== anio(ya));
+    const quiereMayor = r() < 0.5;
+    const lado = libres.filter((f) => (quiereMayor ? anio(f) < anio(ya) : anio(f) > anio(ya)));
+    const base = lado.length ? lado : libres;
+    const justos = base.filter((f) => Math.abs(anio(f) - anio(ya)) >= 3 && Math.abs(anio(f) - anio(ya)) <= 25);
+    const lista = justos.length ? justos : base;
+    const nuevo = lista[Math.floor(r() * lista.length)]!;
+    usadosC.add(nuevo.id);
+    pares.push(r() < 0.5 ? [ya.id, nuevo.id] : [nuevo.id, ya.id]);
+    if (anio(nuevo) < anio(ya)) actual = nuevo;
+  }
+  return pares;
+}
 
 /** Sorteo completo. Ningún famoso se repite como protagonista (rondas 1, 2, 4, 6 y desempate). */
 export function armarPlan(config: Pick<Config, 'equipos' | 'preguntas' | 'semilla'>, vistos: readonly string[] = []): Plan {
@@ -286,29 +299,18 @@ export function armarPlan(config: Pick<Config, 'equipos' | 'preguntas' | 'semill
     const otros = mezclar(BARRIOS.filter((b) => b !== f.barrio), r).slice(0, 3);
     return { tipo: 'barrio', famoso: f.id, correcta: f.barrio!, opciones: mezclar([f.barrio!, ...otros], r), equipo: i % T };
   });
-  const r2 = tomar(FAMOSOS, P).map<PreguntaAnio>((f) => ({ tipo: 'anio', famoso: f.id }));
+  // "¿Quién soy?" y la final, solo con famosos que tienen hitos; se sortean antes para que no se los lleve la ronda 2.
   const variante = () => Math.floor(r() * 2 ** 31);
-  const r4 = tomar(FAMOSOS, 2 * P).map<PreguntaQuien>((f) => ({ tipo: 'quien', famoso: f.id, variante: variante() }));
-  const r6 = tomar(FAMOSOS, 1).map<PreguntaFinal>((f) => ({ tipo: 'final', famoso: f.id, variante: variante() }));
+  const r4 = tomar(CON_HITOS, 2 * P).map<PreguntaQuien>((f) => ({ tipo: 'quien', famoso: f.id, variante: variante() }));
+  const r6 = tomar(CON_HITOS, 1).map<PreguntaFinal>((f) => ({ tipo: 'final', famoso: f.id, variante: variante() }));
+  // Ronda 2: el doble de preguntas que las otras rondas de mesa (dueño, 10/12/2026).
+  const r2 = tomar(FAMOSOS, preguntasAnio(P)).map<PreguntaAnio>((f) => ({ tipo: 'anio', famoso: f.id }));
   const desempate = tomar(FAMOSOS, 3).map((f) => f.id);
 
-  // Ronda 3: pares con años distintos (nunca el mismo año: evita discusiones por meses o días).
+  // Ronda 3: cadenas donde el que nació primero se queda y desafía al siguiente.
   const r3: Cadena[] = [];
   const nCadenas = cadenasPorEquipo(P);
-  for (let c = 0; c < nCadenas; c++) {
-    for (let e = 0; e < T; e++) {
-      const pares: [string, string][] = [];
-      const pool = mezclar(FAMOSOS, r);
-      let k = 0;
-      while (pares.length < PARES_POR_CADENA && k + 1 < pool.length) {
-        const a = pool[k]!;
-        const b = pool[k + 1]!;
-        k += 2;
-        if (anio(a) !== anio(b)) pares.push([a.id, b.id]);
-      }
-      r3.push({ tipo: 'cadena', equipo: e, pares });
-    }
-  }
+  for (let c = 0; c < nCadenas; c++) for (let e = 0; e < T; e++) r3.push({ tipo: 'cadena', equipo: e, pares: armarCadena(r) });
 
   // Ronda 5: tres del mismo barrio y un intruso de otro barrio. Se reparten los barrios para no repetir el mismo trío.
   const r5: PreguntaIntruso[] = [];
@@ -378,14 +380,14 @@ export function reemplazarPregunta(plan: Plan, ronda: number, i: number, semilla
     const f = libre(FAMOSOS);
     if (f) copia.r2[i] = { tipo: 'anio', famoso: f.id };
   } else if (ronda === 4) {
-    const f = libre(FAMOSOS);
+    const f = libre(CON_HITOS);
     if (f) copia.r4[i] = { tipo: 'quien', famoso: f.id, variante: Math.floor(r() * 2 ** 31) };
   } else if (ronda === 6) {
-    const f = libre(FAMOSOS);
+    const f = libre(CON_HITOS);
     if (f) copia.r6[i] = { tipo: 'final', famoso: f.id, variante: Math.floor(r() * 2 ** 31) };
   } else if (ronda === 3) {
     const q = copia.r3[i]!;
-    copia.r3[i] = { ...q, pares: mezclar(q.pares, r) };
+    copia.r3[i] = { ...q, pares: armarCadena(r) };
   } else if (ronda === 5) {
     const q = copia.r5[i]!;
     const intruso = mezclar(CON_BARRIO.filter((f) => f.barrio !== q.barrio && f.id !== q.intruso), r)[0]!;
@@ -406,10 +408,11 @@ export function puntosAnio(respuesta: number, real: number): number {
   return 0;
 }
 
-/** Ronda 2: equipos que se llevan el +2 del más cercano (solo si nadie lo clavó; si empatan, todos). */
+/** Ronda 2: equipos que se llevan el +2 del más cercano (con 3 o más equipos, solo si nadie lo clavó; si empatan, todos). */
 export function masCercanos(respuestas: (number | null)[], real: number): number[] {
   const validas = respuestas.map((r, i) => ({ i, d: r === null ? Infinity : Math.abs(r - real) })).filter((x) => Number.isFinite(x.d));
-  if (validas.length === 0 || validas.some((x) => x.d === 0)) return [];
+  // Mano a mano siempre hay un más cercano: con 2 equipos ese +2 no cuenta (dueño, 10/12/2026).
+  if (respuestas.length < 3 || validas.length === 0 || validas.some((x) => x.d === 0)) return [];
   const min = Math.min(...validas.map((x) => x.d));
   return validas.filter((x) => x.d === min).map((x) => x.i);
 }
@@ -452,12 +455,13 @@ export function ganadorDesempate(respuestas: { equipo: number; anio: number | nu
  * cuida famosoPorBarrio.exhaustivo.test.ts. Se acorta con menos preguntas por ronda, nunca sacando rondas.
  */
 export const MINUTOS_MINIMOS = 20;
-/** Preguntas por equipo en cada ronda con que arranca el armado (2 equipos a 60 s ≈ 31 minutos). */
+/** Preguntas por equipo en cada ronda con que arranca el armado (2 equipos a 60 s ≈ 35 minutos). */
 export const PREGUNTAS_POR_DEFECTO: CantidadPreguntas = 2;
 
 /** Minutos estimados (incluye explicaciones, resultados y marcadores; sin las pausas que se tome la mesa). */
 export function duracionEstimada(equipos: number, preguntas: CantidadPreguntas, tiempo: Tiempo): number {
-  const base = 3.17 * equipos * preguntas + 5.2 * preguntas + 0.8 * equipos + 6;
+  // Ronda 2 doble desde el 10/12/2026: cada pregunta extra suma unos 2 minutos (papel, carga y revelación).
+  const base = 3.17 * equipos * preguntas + 7.2 * preguntas + 0.8 * equipos + 6;
   const factor = tiempo === 30 ? 0.85 : tiempo === 90 ? 1.15 : 1;
   return Math.round(base * factor);
 }

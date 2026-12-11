@@ -20,7 +20,7 @@ import {
   protagonistas,
   reemplazarPregunta,
   sumarVistos,
-  tiposPistas,
+  CON_HITOS,
   type CantidadPreguntas,
   type Plan,
   type Tiempo,
@@ -32,7 +32,8 @@ const equipos = (n: number) => (['naranja', 'azul', 'verde', 'violeta'] as const
 
 function validar(plan: Plan, T: number, P: CantidadPreguntas) {
   expect(plan.r1).toHaveLength(T * P);
-  expect(plan.r2).toHaveLength(P);
+  expect(plan.r2).toHaveLength(2 * P);
+  for (const q of [...plan.r4, ...plan.r6]) expect(CON_HITOS.map((f) => f.id)).toContain(q.famoso);
   expect(plan.r3).toHaveLength(T * cadenasPorEquipo(P));
   expect(plan.r4).toHaveLength(2 * P);
   expect(plan.r5).toHaveLength(T * P);
@@ -58,6 +59,11 @@ function validar(plan: Plan, T: number, P: CantidadPreguntas) {
     for (const [a, b] of c.pares) {
       expect(a).not.toBe(b);
       expect(anio(famoso(a))).not.toBe(anio(famoso(b)));
+    }
+    // El que nació primero se queda para el par siguiente.
+    for (let k = 0; k + 1 < c.pares.length; k++) {
+      const [a, b] = c.pares[k]!.map(famoso);
+      expect(c.pares[k + 1]).toContain((anio(a!) < anio(b!) ? a! : b!).id);
     }
   }
   for (const q of plan.r5) {
@@ -113,7 +119,7 @@ describe('partida tras partida (memoria de vistos)', () => {
 
 describe('pistas de todos los famosos', () => {
   it('cada famoso, con cualquier sorteo, tiene pistas completas y sin datos vacíos', () => {
-    for (const f of FAMOSOS)
+    for (const f of CON_HITOS)
       for (let v = 0; v < (TODAS ? 200 : 40); v++) {
         const ps = [...pistas(f, v), ...pistasFinal(f, v), ...pistas(f)];
         for (const t of ps) {
@@ -124,7 +130,7 @@ describe('pistas de todos los famosos', () => {
         // Ninguna pista dice el nombre.
         const apellido = f.nombre.split(' ').at(-1)!;
         for (const t of ps) if (apellido.length > 3) expect(t.includes(apellido), `${f.id}: ${t}`).toBe(false);
-        if (!CON_BARRIO.includes(f)) expect(tiposPistas(f, v)).not.toContain('barrio');
+        if (!CON_BARRIO.includes(f)) expect(pistas(f, v)[0]).toContain('Ciudad de Buenos Aires');
       }
   }, 600_000);
 });
