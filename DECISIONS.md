@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+
+## Clubes con pileta como plan (11/12/2026, dueño)
+
+- Idea del dueño: "un día en Ferro o en Comunicaciones", clubes con pileta, parrilla y verde abiertos a no socios.
+- Entra solo el club cuya web o redes oficiales confirman el acceso de no socios en la temporada; sin precios en
+  tarjetas. Ficha por club + sección en la guía de piletas (propuesta #25). "Seguí avanzando" aprobó #11, #14, #20, #21.
+
 ## Redes más profesionales: una pieza nativa por red (11/12/2026, pedido del dueño, propuestas abiertas)
 
 - **Diagnóstico:** las skills ya están instaladas (Social Media Skills: guías de crecimiento por red, carruseles,
