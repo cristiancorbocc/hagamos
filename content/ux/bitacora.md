@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (11/12/2026) · Armá tu salida, Ideas y test (viernes)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:flujos` (14 recorridos) y `npm run check` en verde. `qa:visual`: solo avisos 429 del pedido de clima externo (open-meteo) desde la nube, la portada y /lugares caen al estado sin clima. `visual.json` y `flujos.json` de producción sin problemas.
+- Mirado en celular oscuro: /arma-tu-salida (chips con selección clara, 3 salidas con Primero/Después, "Mandar por WhatsApp", FAQ) y /que-plan-va-con-vos (progreso 1 de 4, opciones grandes, lista de los 8 planes). Sin textos cortados ni encimados; la barra inferior sobre el contenido es artefacto de captura de página entera. No se revisó Guardadas ni la compu al detalle. Sin arreglos hoy: nada visible lo justificaba.
+
 ## Guardián UX (10/12/2026) · escapadas y mapa (jueves)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
