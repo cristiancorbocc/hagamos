@@ -15,5 +15,15 @@
     "url": "https://www.facebook.com/reel/1817482176202491",
     "format": "reel",
     "at": "2026-12-11T15:29:52.767Z"
+  },
+  "youtube": {
+    "id": "D4ZCe7mTP_k",
+    "url": "https://www.youtube.com/shorts/D4ZCe7mTP_k",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-11T15:29:56.871Z",
+    "titulo": "Los Galgos o Bar de Cao: 2 bares notables #Shorts",
+    "huella": "chehagamos-2026-12-11"
   }
 }
