@@ -778,6 +778,26 @@
     "Costanera Sur Ecological Reserve 001.jpg"
    ]
   },
+  "blog-things-to-do-in-buenos-aires-in-january": {
+   "queries": [
+    "Rosedal de Palermo Buenos Aires",
+    "Bosques de Palermo lago"
+   ],
+   "count": 1,
+   "exclude": [
+    "Buenos Aires - Concierto en el rosedal de Palermo en 1914.jpeg"
+   ],
+   "elegidas": [
+    "El Rosedal, Palermo 07.jpg"
+   ]
+  },
+  "blog-playas-y-rios-cerca-de-buenos-aires": {
+   "queries": [
+    "Delta del Paraná Tigre río",
+    "Punta Lara Río de la Plata"
+   ],
+   "count": 1
+  },
   "blog-que-hacer-gratis-en-buenos-aires": {
    "queries": [
     "Buenos Aires plaza people",

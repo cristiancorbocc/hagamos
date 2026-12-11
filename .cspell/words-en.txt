@@ -35,3 +35,4 @@ pulpería
 tanda
 tandas
 milanesas
+histórico

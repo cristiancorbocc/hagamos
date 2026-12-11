@@ -42,6 +42,9 @@ Horas de Buenos Aires (UTC−3).
 - **Redes → sitio (P4):** el cierre de cada red dice qué hay del otro lado y el link va a la página exacta (`motivo-link.mjs`).
 - **Mapa:** filtros de rubro, barrio y búsqueda; barrios flacos `noindex`; clubes con pileta (#25), Bib Gourmand en inglés (#20), Colón en inglés (#11).
 - **Video de presentación** listo (50 s, 9x16 y 16x9); tablero de 5 números en `context/tablero.md`.
+- **Plan de tráfico (dueño 11/12, DECISIONS.md):** guías `/blog/things-to-do-in-buenos-aires-in-january` y
+  `/blog/playas-y-rios-cerca-de-buenos-aires`; cierre de redes con motivo para entrar; lista de menciones en
+  `context/propuesta-menciones.md` (👤 OK para escribirles; nada se contactó).
 
 ## Pendiente (responsable: Claude salvo 👤)
 

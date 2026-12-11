@@ -2526,5 +2526,19 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vista_del_restaurante_%C2%ABBelisario_Rold%C3%A1n%C2%BB,_ubicado_en_el_barrio_de_Palermo,_Buenos_Aires..jpg"
+ },
+ "blog-things-to-do-in-buenos-aires-in-january-01": {
+  "file": "El Rosedal, Palermo 07.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Rosedal,_Palermo_07.jpg"
+ },
+ "blog-playas-y-rios-cerca-de-buenos-aires-01": {
+  "file": "Delta Del Río Paraná Tigre (135212687).jpeg",
+  "author": "Lener Olivera",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Delta_Del_R%C3%ADo_Paran%C3%A1_Tigre_(135212687).jpeg"
  }
 };
