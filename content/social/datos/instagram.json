@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-11T18:28:38.733Z",
+  "fetchedAt": "2026-12-11T18:43:40.937Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 15,
+    "followers_count": 16,
     "follows_count": 2,
-    "media_count": 60
+    "media_count": 61
   },
   "media": [
+    {
+      "id": "18125286038052948",
+      "caption": "Un viernes en San Telmo, de la tarde a la noche: cuatro paradas en orden.\n\nMuseo Histórico Nacional: historia argentina en la casona de la familia Lezama\nPulper",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "CAROUSEL_ALBUM",
+      "permalink": "https://www.instagram.com/p/Dg0X74OFMB6/",
+      "timestamp": "2026-12-11T18:29:11+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18103879142410203",
       "caption": "Dos bares notables de Buenos Aires: uno a una cuadra de Corrientes, otro en un barrio de cafés tradicionales.\n\nA) Los Galgos (San Nicolás): abrió en 1930 en Cal",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-11T15:29:29+0000",
       "insights": {
         "reach": 18,
-        "views": 28,
+        "views": 30,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/DgxzKhszGaL/",
       "timestamp": "2026-12-10T18:29:41+0000",
       "insights": {
-        "reach": 119,
+        "reach": 121,
         "views": 155,
         "saved": 1,
         "shares": 0,
@@ -321,22 +337,6 @@
       "timestamp": "2026-12-08T21:29:58+0000",
       "insights": {
         "reach": 5,
-        "views": 17,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18154171834602806",
-      "caption": "Tres leyendas porteñas: ¿mito o verdad?\n\nParque Chas: un barrio de calles en círculo, con nombres de ciudades europeas. Alejandro Dolina lo volvió leyenda.\nBarr",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dgs3c1_leTV/",
-      "timestamp": "2026-12-08T20:30:29+0000",
-      "insights": {
-        "reach": 4,
         "views": 17,
         "saved": 0,
         "shares": 0,
