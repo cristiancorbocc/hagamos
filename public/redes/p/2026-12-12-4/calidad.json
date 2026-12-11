@@ -2,11 +2,7 @@
   "fotos": [],
   "maxUpscale": 1.15,
   "guion": "ef937f3b14fbbe5a",
-  "at": "2026-12-11T11:04:44.892Z",
+  "at": "2026-12-11T11:17:59.269Z",
   "zonas": "2026-12-08-mapa-real",
-  "zonaSegura": [],
-  "sinMapa": [
-    "vr-parque",
-    "konex"
-  ]
+  "zonaSegura": []
 }
