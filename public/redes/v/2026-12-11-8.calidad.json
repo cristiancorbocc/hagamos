@@ -1,10 +1,10 @@
 {
-  "guion": "7f0a45efbe10fbf6",
+  "guion": "42a484c6604dbfc5",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 310382,
+  "bitrate": 292785,
   "seconds": 22.7,
   "music": "afro-groove-reels-100",
   "voz": "es-AR-ElenaNeural",
@@ -14,7 +14,7 @@
   "vozPerfil": "entusiasta",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-11T18:33:39.924Z",
+  "at": "2026-12-11T22:44:32.283Z",
   "ok": true,
   "problems": []
 }
