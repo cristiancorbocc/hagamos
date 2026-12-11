@@ -1,4 +1,8 @@
-# Video de presentación de Che, hagamos — guion (borrador para el OK del dueño, 11/12/2026)
+# Video de presentación de Che, hagamos — guion (OK del dueño 11/12/2026, con la frase de Claude)
+
+**Hecho el 11/12/2026:** `node scripts/social/presentacion.mjs todo` (voz, capturas del sitio real y los dos cortes) →
+`public/redes/v/presentacion-9x16.mp4` y `presentacion-16x9.mp4`, 50 s (la voz salió más corta que los 70 s del
+borrador: mejor para la retención). Escenas y tiempos: `scripts/social/presentacion.mjs` (`ESCENAS`).
 
 Skill: `hagamos-redes-alcance` §5. Duración objetivo: 70 s. Dos cortes del mismo material:
 **16:9** (tráiler del canal de YouTube) y **9:16** (fijado arriba en Instagram, TikTok, Facebook y Threads).

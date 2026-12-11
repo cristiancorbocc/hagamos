@@ -7,6 +7,7 @@ import { FPS, H, W, duracion, type Guion } from './marca';
 import { Video } from './Video';
 import { GRILLA } from './grilla';
 import { Portada, type PortadaProps } from './Portada';
+import { Presentacion, type PresentacionProps } from './Presentacion';
 
 // Archivo (OFL), la fuente de la marca; la copia scripts/preparar.mjs a public/fuentes.
 for (const weight of ['700', '800']) {
@@ -41,5 +42,19 @@ export const RemotionRoot: React.FC = () => (
       height={GRILLA.h}
       defaultProps={{ variante: 'tipo-papel', etiqueta: 'Villa Crespo · sábado', gancho: 'Villa Crespo en 5 paradas', serie: 'Finde en CABA' } satisfies PortadaProps}
     />
+    {/* Video de presentación (dueño, 11/12/2026): scripts/social/presentacion.mjs le pasa escenas, frases y audio. */}
+    {(['9x16', '16x9'] as const).map((formato) => (
+      <Composition
+        key={formato}
+        id={`Presentacion${formato}`}
+        component={Presentacion}
+        durationInFrames={FPS * 70}
+        calculateMetadata={({ props }) => ({ durationInFrames: Math.round((props as PresentacionProps).total * FPS) })}
+        fps={FPS}
+        width={formato === '9x16' ? 1080 : 1920}
+        height={formato === '9x16' ? 1920 : 1080}
+        defaultProps={{ formato, escenas: [], frases: [], voz: '', musica: '', total: 70 } as PresentacionProps}
+      />
+    ))}
   </>
 );

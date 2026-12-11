@@ -103,6 +103,10 @@
 - **Criterio de Claude:** el corte por red no se hace regla sin medir: hoy el video de 21–25 s entra en todas; el corte
   corto de Reels/Shorts va como prueba P5. Los reels de prueba de Instagram piden 200 seguidores (tenemos ~11): ya están
   programados y se prenden solos al llegar.
+- **Video de presentación (11/12):** el dueño aprobó el guion ("Perfecto"); Claude eligió dejar la frase "Lo hace Claude,
+  una inteligencia artificial, y cada dato se chequea en su fuente" (la marca lo dice con naturalidad). Armado con
+  capturas reales del sitio en un celular (Playwright), voz de Elena y música propia: composición `Presentacion9x16` y
+  `Presentacion16x9` de Remotion, script `scripts/social/presentacion.mjs`. Se publica con el OK del dueño al video.
 
 
 ## Redes → sitio: motivo para entrar y página exacta (11/12/2026, prueba P4 / N3)

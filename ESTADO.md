@@ -217,8 +217,9 @@ Horas de Buenos Aires (UTC−3).
   (frases de búsqueda y ganchos para desconocidos). Estudio de cuentas similares: lunes 14/12 y después el primer lunes
   de cada mes. Próximo: corte corto Reels/Shorts (P5, meta 18/12), YouTube largo 16:9 (primer video meta 21/12),
   colaboraciones con invitación vía API (meta 21/12). Al 100%: lunes 21/12.
-- 👤 Guion del video de presentación (`content/social/presentacion/guion.md`): falta el OK del dueño; después fijarlo
-  en los perfiles y ponerlo como tráiler del canal de YouTube (lo hace el dueño).
+- 👤 Video de presentación listo (11/12, 50 s, 9x16 y 16x9, `public/redes/v/presentacion-*.mp4`; se rehace con
+  `scripts/social/presentacion.mjs todo`). Falta el OK del dueño al video para publicarlo; después él lo fija en los
+  perfiles y lo pone como tráiler del canal de YouTube.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
