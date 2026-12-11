@@ -36,8 +36,8 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (lo último arriba)
 
 - **11/12 — Canónicas duplicadas (Search Console, aviso del 09/12):** el mismo plan con títulos parecidos de dos fuentes
-  ya no tiene dos fichas (`mismoPlan`, 8 casos en la agenda de hoy; la otra hace 301). Rama `seo/canonicas-duplicadas`,
-  sin publicar: espera el sí del dueño. Después: "Validar corrección" en Search Console.
+  ya no tiene dos fichas (`mismoPlan`, 8 casos en la agenda de hoy; la otra hace 301). Publicado el 11/12
+  con el sí del dueño (PR #11). 👤 Falta: "Validar corrección" en Search Console.
 - **11/12 — Famoso por barrio, pantalla de armado más corta** (dueño: "la pantalla al inicio queda muy larga"): video chico al lado del título con botón de play a pantalla completa, consejo en una línea, color del equipo en una fila, sin notas de más; en el celular "Seguir" pasa de 2092 a ~1380 px.
 - **11/12 — Propuestas #8, #22, #23 y #24 publicadas** (aprobadas por el dueño): guía de piletas verificada con tabla,
   FAQ y enlaces; cuenta regresiva en la portada hasta el 1/1 (solo en el navegador, sin HTML prerenderizado);

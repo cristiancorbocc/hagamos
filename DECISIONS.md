@@ -15,7 +15,7 @@
   más completa) y la otra hace 301 a la que se ve. No se unen: otro lugar, títulos con palabras propias de cada uno
   (los stand up del Paseo La Plaza), una muestra de meses y la feria de un día con su nombre, ni un título de menos de
   5 letras suelto. Tests en `src/events/importer.test.ts`.
-- **Pendiente del dueño:** después de publicar, en Search Console → Indexación de páginas → el motivo "Duplicada:
+- **Publicado el 11/12** con el sí del dueño (PR #11). **Pendiente del dueño:** en Search Console → Indexación de páginas → el motivo "Duplicada:
   Google ha elegido…" → "Validar corrección".
 
 ## SEO: títulos para fichas con apariciones y cero clics, y 301 de eventos terminados (11/12/2026, dueño)
