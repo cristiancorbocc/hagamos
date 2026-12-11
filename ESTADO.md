@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **11/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **11/12/2026** (noche).
 
 ## Corre solo (100% automático)
 
@@ -42,7 +42,8 @@ Horas de Buenos Aires (UTC−3).
 - **Videos ordenados como un todo:** maqueta única por escena y chequeo de choques (`remotion/scripts/choques.mjs`); falta mirar a ojo el primer video armado en Actions.
 - **Redes → sitio (P4):** el cierre de cada red dice qué hay del otro lado y el link va a la página exacta (`motivo-link.mjs`).
 - **Mapa:** filtros de rubro, barrio y búsqueda; barrios flacos `noindex`; clubes con pileta (#25), Bib Gourmand en inglés (#20), Colón en inglés (#11).
-- **Video de presentación** listo (50 s, 9x16 y 16x9); tablero de 5 números en `context/tablero.md`.
+- **Video de presentación con Albus** (46,8 s, 9x16 y 16x9; aprobado y publicado el 11/12): Albus es la mascota, dibujada con las fotos del gato del dueño. Todo para rehacerlo en `content/social/presentacion/albus/` (pasos abajo). Tablero de 5 números en `context/tablero.md`.
+- **Firecrawl:** no hace falta pagar (699 créditos, se renuevan el 6/1); el 429 del 11/12 fue por pedir demasiado rápido.
 - **Plan de tráfico (dueño 11/12, DECISIONS.md):** guías `/blog/things-to-do-in-buenos-aires-in-january` y
   `/blog/playas-y-rios-cerca-de-buenos-aires`; cierre de redes con motivo para entrar; lista de menciones en
   `context/propuesta-menciones.md` (descartado por el dueño el 11/12: no se contacta a medios).
@@ -51,7 +52,9 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente (responsable: Claude salvo 👤)
 
 - **Video de presentación con Albus** (aprobado 11/12): salió el 11/12 en Instagram, Facebook y TikTok (bandeja); Threads no (rechazó la tarjeta del link; arreglo con 👤 OK). YouTube 16:9 como video normal desde la pieza 2026-12-11-9; versión en zona segura a TikTok 11/12 20:30 (2026-12-11-5) y reel de Instagram 12/12 19:00 (2026-12-12-5). 👤 Publicar el TikTok nuevo desde la notificación (y descartar el primero), fijar el reel en el perfil y el tráiler de YouTube. Videos hechos afuera del robot: solo con `piezaDelDueno` (DECISIONS 11/12).
-- 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas). 👤 "Validar corrección" de canónicas en Search Console. 👤 Mails de GitHub a chehagamos@: lo cambia el dueño.
+- 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (las destacadas de Instagram con Albus, que arma él desde la app). 👤 Mails de GitHub a chehagamos@: lo cambia el dueño. 👤 Borrar voz.mp3 y happy-alley.mp3 del Drive del proyecto. Search Console: validación de canónicas pedida por el dueño el 11/12 (Google tarda unos días).
+- **Firecrawl:** separar 402 (sin créditos) de 429 (límite de pedidos) en `scripts/firecrawl-scrape.mjs`, leer de a una página con pausa y reintentar el 429. Dejar apagado Smart Upgrade.
+- **Texto viejo:** el resultado de "Elegí por mí" dice "Sumar las dos a mi salida" (`src/components/ElegiPorMi.tsx`); el botón ya se llama "Guardar".
 - 👤 **Monetización (sí a las 3, 11/12):** alta en el programa de afiliados de Civitatis y pasar solo el código; buscar el nombre en el INPI y mandar captura antes de presentar (clases 41 y 35).
 - 👤 Vencimientos: `GH_SECRETS_TOKEN` (renovar-tokens-redes) 06/12/2027 y token del Worker `reloj-redes` 03/12/2027. Avisar al dueño el 03/11/2027 (RED-20).
 - **Ciclo semanal que se cierra solo (11/12/2026)**: las pruebas son datos en `context/ciclo-semanal.json`; cada lunes `semanal.mjs` cierra las vencidas (se queda / se repite / se descarta / sin dato), lo escribe en el .md y en `learnings-log.md`, anota la regla como pendiente de aplicar y propone pruebas para los números bajo meta sin prueba (`--hoy AAAA-MM-DD --simular` para probar).
@@ -63,6 +66,27 @@ Horas de Buenos Aires (UTC−3).
 - **Contenido:** gastronomía 164 lugares (faltan barrio y coordenadas de Piegari y Gardiner, dirección de 12 Michelin; sin nada en Agronomía, Villa Real, Villa Riachuelo y Villa Soldati); inglés: faltan ~237 lugares, 7 guías y barrios; escapadas 33 en auto, candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio, repaso de 4 fichas de avión; Vélez Sarsfield y Villa Lugano sin lugares; 47 lugares sin `source` (no afirmarles atributos en redes) y 31 sin `extra`.
 - **Redes:** feriados 25/12 y 1/1 con 2 reservas al aire libre: sumar más (`abreFeriado`) antes del 20/12; feriados 2027 sin decreto de días turísticos y 4 trasladables sin confirmar. Pinterest: acceso estándar pedido el 09/12; al aprobarse, `PINTEREST_SANDBOX=false` y rotar el secreto. La portada repite Caminito en fotos ilustrativas. Voz: "porteño, nada robótico": la que no lo logre sale de la rotación.
 - **Técnica:** JS inicial 134,5 de 150 kB y CSS 11,0 de 11; Lighthouse /hoy/palermo 84–85 (TBT 436–517 ms), portada 96; falta `visual.json` del robot de las 6:00; los cambios en `content/**` no pasan el control completo en GitHub (los curadores corren `npm run check`); GA4 limpio desde el 08/12 (`?equipo=1`). Skills: Playwright CLI y `DESIGN.md` instalados.
+## Video de presentación con Albus: cómo se rearma
+
+Material en `content/social/presentacion/albus/` (qué es cada archivo: su `README.md`). Desde la raíz del repo:
+
+1. `npm ci` (trae `@resvg/resvg-js`) y la fuente Inter instalada en el sistema (resvg usa las del sistema).
+2. `mkdir -p .cache/presentacion-albus/capturas .cache/presentacion-albus/ref && cd .cache/presentacion-albus` (`.cache/` no se sube).
+3. Capturas del sitio en vivo en un celular, modo claro, 805x1493 px, en `capturas/`: `s2-inicio` (portada), `s3a-agenda`
+   (/agenda), `s3b-agenda-gratis` (/agenda con Gratis), `s4-elegi-por-mi` (portada tras tocar "Elegí por mí"), `s5a-guardado`
+   (una ficha con "Guardar" tocado), `s5c-tus-guardadas` (panel "Tus guardadas"), `s6b-tortoni` (/lugares/cafe-tortoni),
+   `s6-ficha-botanico` (ficha del Jardín Botánico), `s7-escapadas` (/escapadas) y `s8-juegos` (/juegos/desafio), todas `.png`.
+   Las originales se perdieron. `scripts/social/presentacion.mjs capturas` saca casi las mismas páginas con Playwright, pero como
+   `escena-NN.png` y en otro tamaño: renombrarlas y ajustar `IW`/`IH` en `video.mjs`.
+4. Audio igual al aprobado: `ffmpeg -i ../../public/redes/v/presentacion-9x16.mp4 -vn -c:a copy audio.m4a` y usar
+   `NUEVO=../../content/social/presentacion/albus/voz AUDIO=audio.m4a`. Para voz nueva: `node content/social/presentacion/albus/fuente/grabar-voz.mjs`
+   desde la raíz (edge-tts, `scripts/social/requirements-voz.txt`), bajar "Happy Alley" de incompetech (como `musica.mjs`)
+   a `.cache/presentacion-albus/voz/happy-alley.mp3`, `node content/social/presentacion/albus/fuente/datos-nuevos.mjs .cache/presentacion-albus/voz` y usar `NUEVO=voz` sin `AUDIO`.
+5. Revisar cuadros sueltos: `NUEVO=… node ../../content/social/presentacion/albus/fuente/video.mjs 9x16 foto 3 12 20 28 40 45` (salen en `ref/`).
+   Los toques y zooms de cada escena (`ESC` en `video.mjs`) están medidos sobre las capturas originales: ajustarlos si no caen en el botón.
+6. Armar: `NUEVO=… AUDIO=… bash ../../content/social/presentacion/albus/fuente/render.sh 9x16 1080 1920` y `16x9 1920 1080`
+   (salen en `seg/final-*.mp4`). Reemplazar `public/redes/v/presentacion-*.mp4` o publicarlo solo con el OK del dueño (pieza con `piezaDelDueno`).
+
 ## Próximos pasos
 
 0. 11/12: primer `LEARNINGS.md` con personas por pieza (GA4 con país) y primera puntualidad semanal en el parte.

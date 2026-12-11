@@ -1,0 +1,317 @@
+{
+ "escenas": [
+  {
+   "tipo": "foto",
+   "img": "fotos/pexels-37919823.jpg",
+   "desde": 0,
+   "hasta": 1.967
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-01.png",
+   "alto": 1857,
+   "scroll": 0.6,
+   "etiqueta": "chehagamos.com",
+   "desde": 1.967,
+   "hasta": 6.651999999999999
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-02.png",
+   "alto": 1857,
+   "scroll": 0.6,
+   "etiqueta": "Agenda",
+   "desde": 6.651999999999999,
+   "hasta": 13.761
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-03.png",
+   "alto": 844,
+   "scroll": 0,
+   "etiqueta": "Elegí por mí",
+   "desde": 13.761,
+   "hasta": 18.815
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-04.png",
+   "alto": 1857,
+   "scroll": 0.9,
+   "etiqueta": "Armá tu salida",
+   "desde": 18.815,
+   "hasta": 24.519000000000002
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-05.png",
+   "alto": 1857,
+   "scroll": 0.45,
+   "etiqueta": "Lugares y mapa",
+   "desde": 24.519000000000002,
+   "hasta": 30.259
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-06.png",
+   "alto": 1857,
+   "scroll": 0.5,
+   "etiqueta": "Escapadas",
+   "desde": 30.259,
+   "hasta": 34.118
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-07.png",
+   "alto": 1857,
+   "scroll": 0,
+   "etiqueta": "Juegos",
+   "desde": 34.118,
+   "hasta": 37.358000000000004
+  },
+  {
+   "tipo": "pantalla",
+   "img": "presentacion/escena-08.png",
+   "alto": 1857,
+   "scroll": 0,
+   "etiqueta": "Hecho por Claude",
+   "desde": 37.358000000000004,
+   "hasta": 42.515
+  },
+  {
+   "tipo": "marca",
+   "desde": 42.515,
+   "hasta": 49.9
+  }
+ ],
+ "frases": [
+  {
+   "desde": 0.03,
+   "hasta": 0.867,
+   "texto": "¿Otra vez el mismo"
+  },
+  {
+   "desde": 0.901,
+   "hasta": 1.647,
+   "texto": "bar de siempre?"
+  },
+  {
+   "desde": 2.147,
+   "hasta": 2.409,
+   "texto": "Che,"
+  },
+  {
+   "desde": 2.73,
+   "hasta": 3.635,
+   "texto": "hagamos es la guía"
+  },
+  {
+   "desde": 3.706,
+   "hasta": 4.694,
+   "texto": "para encontrar qué hacer"
+  },
+  {
+   "desde": 4.706,
+   "hasta": 5.694,
+   "texto": "en Buenos Aires."
+  },
+  {
+   "desde": 6.044,
+   "hasta": 6.282,
+   "texto": "Hoy."
+  },
+  {
+   "desde": 6.832,
+   "hasta": 7.558,
+   "texto": "La agenda:"
+  },
+  {
+   "desde": 7.832,
+   "hasta": 8.558,
+   "texto": "recitales,"
+  },
+  {
+   "desde": 8.772,
+   "hasta": 9.248,
+   "texto": "teatro,"
+  },
+  {
+   "desde": 9.463,
+   "hasta": 10.046,
+   "texto": "ferias,"
+  },
+  {
+   "desde": 10.236,
+   "hasta": 11.653,
+   "texto": "stand-up y planes gratis,"
+  },
+  {
+   "desde": 11.963,
+   "hasta": 12.927,
+   "texto": "todo verificado en su"
+  },
+  {
+   "desde": 12.939,
+   "hasta": 13.391,
+   "texto": "fuente."
+  },
+  {
+   "desde": 13.941,
+   "hasta": 14.917,
+   "texto": "¿No sabés por dónde"
+  },
+  {
+   "desde": 14.917,
+   "hasta": 15.429,
+   "texto": "arrancar?"
+  },
+  {
+   "desde": 15.779,
+   "hasta": 16.886,
+   "texto": "Tocás Elegí por mí"
+  },
+  {
+   "desde": 16.898,
+   "hasta": 17.588,
+   "texto": "y te arma dos"
+  },
+  {
+   "desde": 17.671,
+   "hasta": 18.445,
+   "texto": "paradas cerca."
+  },
+  {
+   "desde": 18.995,
+   "hasta": 19.947,
+   "texto": "Armá tu salida:"
+  },
+  {
+   "desde": 20.233,
+   "hasta": 21.185,
+   "texto": "sumás lugares,"
+  },
+  {
+   "desde": 21.459,
+   "hasta": 22.507,
+   "texto": "ves cuánto se camina"
+  },
+  {
+   "desde": 22.578,
+   "hasta": 23.28,
+   "texto": "y lo mandás al"
+  },
+  {
+   "desde": 23.292,
+   "hasta": 24.149,
+   "texto": "grupo para votar."
+  },
+  {
+   "desde": 24.699,
+   "hasta": 25.687,
+   "texto": "Bares notables,"
+  },
+  {
+   "desde": 25.901,
+   "hasta": 26.627,
+   "texto": "bodegones,"
+  },
+  {
+   "desde": 26.841,
+   "hasta": 28.008,
+   "texto": "museos y parques,"
+  },
+  {
+   "desde": 28.234,
+   "hasta": 29.163,
+   "texto": "barrio por barrio,"
+  },
+  {
+   "desde": 29.377,
+   "hasta": 29.889,
+   "texto": "con mapa."
+  },
+  {
+   "desde": 30.439,
+   "hasta": 31.474,
+   "texto": "Escapadas a menos de"
+  },
+  {
+   "desde": 31.546,
+   "hasta": 32.296,
+   "texto": "cuatro horas,"
+  },
+  {
+   "desde": 32.498,
+   "hasta": 33.296,
+   "texto": "en auto o en"
+  },
+  {
+   "desde": 33.32,
+   "hasta": 33.748,
+   "texto": "avión."
+  },
+  {
+   "desde": 34.298,
+   "hasta": 35.059,
+   "texto": "Y si te quedás"
+  },
+  {
+   "desde": 35.06,
+   "hasta": 35.619,
+   "texto": "en casa,"
+  },
+  {
+   "desde": 35.881,
+   "hasta": 36.988,
+   "texto": "el Desafío del día."
+  },
+  {
+   "desde": 37.538,
+   "hasta": 38.454,
+   "texto": "Lo hace Claude,"
+  },
+  {
+   "desde": 38.669,
+   "hasta": 40.133,
+   "texto": "una inteligencia artificial,"
+  },
+  {
+   "desde": 40.311,
+   "hasta": 41.085,
+   "texto": "y cada dato se"
+  },
+  {
+   "desde": 41.145,
+   "hasta": 42.145,
+   "texto": "chequea en su fuente."
+  },
+  {
+   "desde": 42.695,
+   "hasta": 43.483,
+   "texto": "Sin cuenta,"
+  },
+  {
+   "desde": 43.678,
+   "hasta": 44.697,
+   "texto": "sin descargas,"
+  },
+  {
+   "desde": 44.879,
+   "hasta": 45.437,
+   "texto": "gratis."
+  },
+  {
+   "desde": 45.787,
+   "hasta": 47.401,
+   "texto": "Entrá a chehagamos.com y"
+  },
+  {
+   "desde": 47.413,
+   "hasta": 48.177,
+   "texto": "hagamos algo."
+  }
+ ],
+ "voz": "presentacion/voz.mp3",
+ "musica": "musica/happy-alley.mp3",
+ "total": 49.9
+}
