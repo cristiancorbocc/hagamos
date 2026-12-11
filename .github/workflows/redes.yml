@@ -315,3 +315,21 @@ jobs:
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/social/guardar.mjs -m "Redes: turno $(date -u +%FT%H:%MZ) [skip ci]" content/social
+      # Poda de medios publicados hace más de 3 días (dueño, 11/12/2026, ING-03): public/redes crecía unos 80 MB por día.
+      # Una vez por día (la corrida de las 22:00, la última de los turnos: poda.mjs sale solo si ya podó hoy o si todavía
+      # no son las 22:00 en Buenos Aires), DESPUÉS de publicar y de guardar el registro: nunca atrasa un turno. Un error
+      # acá nunca frena nada: queda como aviso. Sin [skip ci] a propósito: el sitio tiene que bajar lo podado (404).
+      - name: Podar medios publicados hace más de 3 días
+        if: ${{ !cancelled() && github.event_name != 'push' }}
+        continue-on-error: true
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: |
+          (
+            node scripts/social/podar-medios.mjs --una-vez-por-dia
+            if [ -z "$(git status --porcelain -- public/redes content/social/podado.json)" ]; then exit 0; fi
+            git config user.name "hagamos-redes-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            node scripts/social/guardar.mjs -m "Redes: poda de medios publicados hace más de 3 días" public/redes content/social/podado.json
+          ) || echo "::warning::La poda de medios falló; no afecta la publicación y se reintenta en la próxima corrida de las 22:00."

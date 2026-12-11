@@ -16,6 +16,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { contextoTemporal, serieDelTurno } from './contexto-temporal.mjs';
+import { estaPodada } from './podar-medios.mjs';
 
 /** Desde esta fecha la guardia completa "portada" e "hilo" en cada pieza (la cola ya armada no se toca). */
 export const FEED_DESDE = '2026-12-07'; // dueño 07/12: "movelo a hoy" (era el 08/12)
@@ -405,7 +406,7 @@ export function portadasPendientes(dia, { root = 'public', dir = COLA, publicado
     .sort();
   const out = [];
   for (const stem of stems) {
-    if (existsSync(`${publicados}/${stem}.json`)) continue;
+    if (existsSync(`${publicados}/${stem}.json`) || estaPodada(stem)) continue;
     const post = JSON.parse(readFileSync(`${dir}/${stem}.json`, 'utf8'));
     if (post.borrado || (post.date ?? '') < FEED_DESDE) continue;
     // El hilo no cuenta: publish.mjs lo recalcula al publicar. Solo portada y estilo de placas cambian lo que se ve.

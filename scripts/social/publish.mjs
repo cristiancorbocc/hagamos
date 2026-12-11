@@ -28,6 +28,7 @@ import { youtubeText } from './captions.mjs';
 import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
+import { estaPodada } from './podar-medios.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
@@ -886,6 +887,8 @@ export async function main() {
       failures.push(`${stem}: registro ilegible (${String(e.message).slice(0, 120)}); no se publica para no repetir`);
       continue;
     }
+    // Medios podados (salió hace más de 3 días, podar-medios.mjs): nunca se vuelve a publicar ni se pide el binario.
+    if (estaPodada(stem)) continue;
     const queued = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
     const problems = controlDelTurno(queued, published, now);
     if (problems.length) {
