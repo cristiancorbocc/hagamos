@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-11T22:43:28.475Z",
+  "fetchedAt": "2026-12-11T23:31:14.257Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108840595566504",
+      "createdAt": "2026-12-11T23:30:54+0000",
+      "url": "https://www.facebook.com/reel/2218247199103436/",
+      "text": "Tres heladerías con historia para cerrar un viernes:\nLa Veneziana (Caballito), Cadore (San Nicolás) y Saverio (San Cristóbal), que se considera la más antigua d",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108829783566504",
       "createdAt": "2026-12-11T22:42:56+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-09T11:00:35+0000",
       "url": "https://www.facebook.com/reel/4673935026177464/",
       "text": "¿Mirar o tocar? Dos museos de Recoleta:\nBellas Artes, con la colección de arte más importante del país, o Prohibido No Tocar, de ciencia interactiva. Confirmá d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107069323566504",
-      "createdAt": "2026-12-09T00:53:07+0000",
-      "url": "https://www.facebook.com/reel/1846191179924116/",
-      "text": "Si pasa los 30 °C, buscá río y sombra:\nla Reserva Ecológica Costanera Sur, el Parque de la Memoria y el Paseo de la Costa de Vicente López. Llevá agua y gorra. ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

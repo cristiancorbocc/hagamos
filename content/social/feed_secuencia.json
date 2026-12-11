@@ -546,7 +546,7 @@
    "barrio": "Monserrat",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-11T22:41:34.476Z"
+   "at": "2026-12-11T23:28:58.269Z"
   },
   {
    "stem": "2026-12-11",
@@ -560,7 +560,7 @@
    "barrio": "San Nicolás",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-11T22:41:34.459Z"
+   "at": "2026-12-11T23:28:58.251Z"
   },
   {
    "stem": "2026-12-11-6",
@@ -574,7 +574,7 @@
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-11T22:41:34.657Z"
+   "at": "2026-12-11T23:29:43.230Z"
   },
   {
    "stem": "2026-12-11-7",
@@ -588,7 +588,7 @@
    "barrio": "Puerto Madero",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-11T22:41:34.669Z"
+   "at": "2026-12-11T23:29:43.245Z"
   },
   {
    "stem": "2026-12-11-9",
@@ -602,7 +602,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-11T22:43:27.420Z"
+   "at": "2026-12-11T23:31:12.839Z"
   },
   {
    "stem": "2026-12-11-5",
@@ -615,8 +615,8 @@
    "encuadre": "dividido",
    "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-11T23:28:40.753Z"
+   "estado": "publicada",
+   "at": "2026-12-11T23:29:43.225Z"
   },
   {
    "stem": "2026-12-11-8",
@@ -629,8 +629,8 @@
    "encuadre": "dividido",
    "barrio": "San Cristóbal",
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-11T22:41:12.675Z"
+   "estado": "publicada",
+   "at": "2026-12-11T23:31:09.160Z"
   },
   {
    "stem": "2026-12-11-4",
