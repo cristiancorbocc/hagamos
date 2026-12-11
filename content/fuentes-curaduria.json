@@ -607,9 +607,10 @@
       "barrio": "Varios",
       "tipo": "oficial",
       "estado": "ok",
-      "nota": "Lista grandes eventos del año; las fichas cargan por JavaScript.",
+      "nota": "Lista grandes eventos del año. El HTML del mes (?mes=diciembre) trae título, fecha y sala de cada uno (se lee con curl). Desde el 11/12/2026 es la fuente de fecha y sala de los que no tienen boletería abierta; la hora se busca aparte.",
       "vertical": "agenda-publica",
-      "acceso": "libre"
+      "acceso": "libre",
+      "revisado": "2026-12-10"
     },
     {
       "id": "linda-semanal",
@@ -1128,6 +1129,62 @@
       "alta": "2026-12-09",
       "origen": "descubrimiento",
       "nota": "Grilla de stand-up con horas por día (21:30, 22:30, 23:45). Sirve para completar los shows que Plateanet lista sin hora."
+    },
+    {
+      "id": "turismo-ferias-artesanos",
+      "nombre": "Turismo BA: fichas de ferias de artesanos",
+      "vertical": "agenda-publica",
+      "categoria": "agenda-publica",
+      "url": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-francia",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "acceso": "libre",
+      "estado": "ok",
+      "alta": "2026-12-10",
+      "origen": "descubrimiento",
+      "nota": "Cada ficha trae días y horario en el bloque ¿Cuándo? (curl). También: ferias-en-el-parque-centenario, feria-artesanal-plaza-manuel-belgrano, feria-plaza-houssay, feria-de-libros-del-parque-rivadavia, feria-parque-lezama y feria-de-plaza-julio-cort%C3%A1zar. La de San Telmo no da días ni horario. La dirección carga por JavaScript."
+    },
+    {
+      "id": "estadio-obras",
+      "nombre": "Estadio Obras Sanitarias",
+      "vertical": "salas",
+      "categoria": "salas",
+      "url": "https://estadioobras.com.ar/",
+      "barrio": "Núñez",
+      "tipo": "oficial",
+      "acceso": "libre",
+      "estado": "ok",
+      "alta": "2026-12-10",
+      "origen": "descubrimiento",
+      "nota": "Una entrada por show con fechas (WordPress, abre con curl). La hora no siempre figura; la boletería enlazada (coolco) puede contradecirse."
+    },
+    {
+      "id": "la-rural-ticket",
+      "nombre": "La Rural Ticket",
+      "vertical": "ticketeras",
+      "categoria": "ticketeras",
+      "url": "https://www.laruralticket.com.ar/",
+      "barrio": "Palermo",
+      "tipo": "boleteria",
+      "acceso": "libre",
+      "estado": "ok",
+      "alta": "2026-12-10",
+      "origen": "descubrimiento",
+      "nota": "Fichas de las muestras y ferias de La Rural con horarios, días especiales y cierres (curl)."
+    },
+    {
+      "id": "san-silvestre-ba",
+      "nombre": "San Silvestre Buenos Aires (Sportsfacilities)",
+      "vertical": "agenda-publica",
+      "categoria": "agenda-publica",
+      "url": "https://sansilvestrebuenosaires.com/2026/",
+      "barrio": "San Nicolás",
+      "tipo": "oficial",
+      "acceso": "libre",
+      "estado": "ok",
+      "alta": "2026-12-10",
+      "origen": "descubrimiento",
+      "nota": "Carrera del 31/12: fecha, hora de largada y lugar en la página del año."
     }
   ]
 }

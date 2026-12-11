@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **10/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **11/12/2026**.
 
 ## Corre solo (100% automático)
 
@@ -35,6 +35,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba)
 
+- **11/12 — Agenda: grandes eventos de diciembre y ferias** (CON-05): los 10 que faltaban de la agenda anual de la
+  Ciudad (Divididos, El Mató, Bandalos Chinos, Kevin Johansen + Liniers, San Silvestre…), Blow Up hasta el 3/1 y 9 ferias
+  de Turismo BA (Feria de 3 a 12). Sin boletería abierta, la agenda anual da fecha y sala, y la hora queda «a confirmar».
+
 - **10/12 — Buscador completo y con filtros** (dueño: “restaurante” contaba 39 lugares y mostraba 12): cada sección
   muestra 12 y un botón “Ver los N” abre el resto; chips de **barrio** y **tipo** con su cantidad. Todo queda en la
   dirección (`?barrio=`, `?tipo=`, `?ver=`, lista cerrada) y “volver” lo conserva (`src/pages/SearchPage.tsx`).
@@ -61,7 +65,6 @@ Horas de Buenos Aires (UTC−3).
 - **10/12 — Mejora diaria:** guía `bib-gourmand-buenos-aires` (#17), filtro "Bajo techo" + aviso de lluvia en Lugares
   (#16) y +6 lugares del Oeste (315 de 750); los 8 planes del lote no se marcaron (tope de JS). Pendiente: #18, QA de
   #16 en celular y oscuro; #19, #20 y #21 esperan "Aprobado".
-- **10/12 — Agenda:** la 1.ª corrida con `test:agenda` publicó (7 copias ocultas); Viva Frida volvió al título oficial.
 - **10/12 — Subida a Cloudflare desde GitHub** (dueño: «Avancemos con tu recomendación»; `DECISIONS.md`; ver la tabla).
 - **10/12 — Turnos fantasma, Pinterest y Google:** `reemplazo.mjs` usa la cadencia del día (`slotsFor`). Pinterest: la
   carpeta del dueño tenía el script viejo; reconectó desde una copia al día, primer pin 15:31 (prueba) y la llave renovada
@@ -85,6 +88,8 @@ Horas de Buenos Aires (UTC−3).
 - Inglés para turistas: faltan ~237 lugares, 7 guías, `/en/day-trips` (Escapadas) y barrios. Las 10 guías en inglés
   tienen 86 links a fichas en castellano de lugares que ya tienen ficha en inglés (`/en/places/<id>`).
 - JS inicial en 146,4 de 150 kB (Ideas va aparte desde el 10/12) y CSS en 11,0 de 11.
+- Agenda: buscar la hora de los 8 recitales que salen de la agenda anual (Passline no deja leer sus fichas) y si BOM
+  toca el 18 y el 19/12. Las 9 ferias van hasta el 31/12: extenderlas. Sin fecha: Premios Jorge Newbery y pesebres.
 - Escapadas (33): candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio.
 - Feriados de redes: 25/12 y 1/1 tienen 2 reservas al aire libre; sumar más (con `abreFeriado`) antes del 20/12.
   Feriados 2027: falta el decreto de días no laborables turísticos y confirmar los 4 trasladables (`confirmado: false`).
@@ -112,8 +117,8 @@ Horas de Buenos Aires (UTC−3).
 1. 11/12: en GA4, que las visitas de los posts lleguen como `facebook / social / pagina`, `threads / social / perfil` y
    `youtube / social / shorts`, y que bajen `facebook.com / referral` y `youtube.com / referral`.
 2. 17/12: cerrar RED-01 y RED-02 con 7 días de 6 turnos (`node scripts/social/puntualidad.mjs`).
-3. Rutina de las 01:00: los dos modos (bitácora con "Ticketeras" y búsquedas) y ferias, gastronomía y stand-up desde la
-   agenda mensual de la Ciudad y LINDA.
+3. Rutina de las 01:00: los dos modos (bitácora con "Ticketeras" y búsquedas), la hora de los recitales de la agenda
+   anual y un plan por barrio en los barrios sin planes (CON-05).
 4. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): sumar más. Medir Google por fecha el 26/12, 02/01 y 07/01.
    Faltan los findes de enero.
 5. GA: `blog_cta` (arriba contra final) y el test (cuántos llegan al resultado) con la medición limpia; comparar las
