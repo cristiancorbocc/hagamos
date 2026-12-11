@@ -6,7 +6,7 @@
 
 /** Guías publicadas en inglés (un test controla que coincida con src/blog/articulos). */
 export const EN_GUIDE_SLUGS: readonly string[] = [
-  '3-days-in-buenos-aires', 'christmas-and-new-years-in-buenos-aires', 'buenos-aires-nightlife-guide', 'free-things-to-do-in-buenos-aires', 'river-plate-stadium-tour-and-museum',
+  '3-days-in-buenos-aires', 'christmas-and-new-years-in-buenos-aires', 'michelin-bib-gourmand-restaurants-in-buenos-aires', 'buenos-aires-nightlife-guide', 'free-things-to-do-in-buenos-aires', 'river-plate-stadium-tour-and-museum',
   'tango-in-buenos-aires', 'things-to-do-in-buenos-aires-in-december', 'things-to-do-in-palermo', 'things-to-do-in-recoleta',
   'things-to-do-in-san-telmo', 'what-to-do-in-buenos-aires-when-it-rains',
 ];

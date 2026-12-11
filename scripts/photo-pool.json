@@ -1555,6 +1555,17 @@
     "Avenida 9 de Julio Buenos Aires"
    ],
    "count": 1
+  },
+  "blog-michelin-bib-gourmand-restaurants-in-buenos-aires": {
+   "queries": [
+    "Palermo Buenos Aires restaurante",
+    "Buenos Aires café bodegón",
+    "San Telmo restaurante Buenos Aires"
+   ],
+   "count": 1,
+   "exclude": [
+    "Restaurante La Pulpería Parrilla, Avenida San Gabriel y Estrada, Tandil.jpg"
+   ]
   }
  }
 }

@@ -26,5 +26,6 @@ export const PAGINAS_QUE_RESPONDEN: ReadonlyArray<readonly [string, string]> = [
   ['/en/day-trips', 'Day trips from Buenos Aires, closest first, with drive time.'],
   ['/blog/free-things-to-do-in-buenos-aires', 'Free things to do in Buenos Aires.'],
   ['/blog/christmas-and-new-years-in-buenos-aires', 'Christmas and New Year in Buenos Aires.'],
+  ['/blog/michelin-bib-gourmand-restaurants-in-buenos-aires', 'Michelin Bib Gourmand restaurants in Buenos Aires, by neighborhood.'],
   ['/blog/buenos-aires-nightlife-guide', 'What to do in Buenos Aires at night.'],
 ];

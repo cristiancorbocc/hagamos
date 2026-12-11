@@ -72,7 +72,7 @@ Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes
 - **Impacto esperado:** exploración; se mide en Search Console a los 14 días.
 - **Esfuerzo:** chico. **Riesgo:** datos que cambian cada edición; fecha de verificación visible.
 - **Plan técnico:** 1. Traducir y adaptar. 2. Notas en inglés por ficha. 3. `alternate`. 4. Check.
-- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
+- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras") → Hecho 11/12/2026 (guía en inglés con `alternate`)
 
 ### #21 · Cada video de redes cierra con un destino propio y medible
 - **Frente:** marketing y viralidad
@@ -82,7 +82,8 @@ Foto del día: 252 sesiones en diciembre (33 por día; 135 de Google, 6 de redes
 - **Impacto esperado:** 6 sesiones de redes por día hoy; se mide en `latest.json` con la pieza por sesión.
 - **Esfuerzo:** mediano. **Riesgo:** enlaces rotos; el validador de la cola los chequea.
 - **Plan técnico:** 1. Campo `destino` por pieza. 2. UTM con la pieza. 3. Validación. 4. Prueba en seco.
-- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras")
+- **Estado:** Aprobado (11/12/2026, dueño: "seguí avanzando con mejoras") → Hecho y publicado 11/12/2026
+  - **Hecho (11/12/2026):** `scripts/social/destino.mjs` (destino por pieza, campo `destino`), `rutas-sitio.mjs` y el control en `validate.mjs` y `reemplazo.mjs`; ver `docs/REDES_PLAYBOOK.md` §29. Primer link roto que frenó: `/lugares/tipo/parques` en la pieza del 13/12 (no tiene página).
 
 ## 2026-12-09 (miércoles, lluvia 100 %; el jueves 94 %)
 

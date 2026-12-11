@@ -2054,6 +2054,7 @@ Pedido del dueño: más profundidad en la investigación de planes y escapadas a
 - **Fotos:** +1 (portada de la guía en inglés, Plaza de Mayo, mirada).
 - **Prioridades del analista:** #5 hecha: guía `christmas-and-new-years-in-buenos-aires` (en inglés, con `alternate`). Pendiente: findes de enero.
 - **Propuesta aprobada construida:** #18 botón "Mandar al grupo" en `/agenda/este-finde` (`mensajeFinde.ts`, UTM `finde`). Falta revisarlo en celular (390×844) y modo oscuro con `npm run qa:visual` (no corre en la nube).
+- **Propuesta aprobada construida (#20, 11/12/2026):** guía en inglés `michelin-bib-gourmand-restaurants-in-buenos-aires` con `alternate` recíproco con `bib-gourmand-buenos-aires` (igual que Navidad), nota por restaurante, fecha de verificación visible y fuentes. Verificado hoy contra el comunicado oficial de Michelin (13/07/2026): 11 Bib Gourmand, todos en la Ciudad, Chuchú y Garabato nuevos. `guide.michelin.com` bloquea la lectura automática: el detalle de cada ficha sale de las fuentes ya citadas en `src/places/details.ts`. Foto propia (Commons, vista).
 - **Ortografía:** sumadas a `.cspell/palabras.txt` palabras válidas (vermubar, tablita, ñoquis, etc.).
 - **Propuestas nuevas:** #22 Cuenta regresiva en la portada · #23 Páginas de los findes de enero · #24 "Nos vemos el 31" por WhatsApp. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 

@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Los Bib Gourmand de la Guía Michelin 2026 en Buenos Aires, por barrio: Chuchú, Ácido, Ajo Negro, Anafe, Bis Bistró, Garabato y más. Sin precios.',
   published: '2026-12-10',
+  alternate: 'michelin-bib-gourmand-restaurants-in-buenos-aires',
   status: 'published',
   query: 'restaurantes bib gourmand buenos aires',
   cover: 'chuchu',
