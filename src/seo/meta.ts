@@ -39,6 +39,7 @@ import { SALIDA_DESCRIPTION, SALIDA_FAQ, SALIDA_PATH, SALIDA_TITLE } from '../ev
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, placePhotoSrc } from '../places/places';
 import { PLACE_COORDS } from '../places/coords';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
+import { BARRIOS_TODOS, barrioIndexable, barrioIntroDe } from '../places/barrios';
 import { barrioFaq, placeFaq } from '../pages/PlaceDetailPages';
 import { TYPE_PAGES, placesOfType, typeFaq, typePath } from '../places/typePages';
 import { BLOG_PATH, BLOG_TAGS, BLOG_TAG_IDS, EN_GUIDES_PATH, EN_GUIDES_TITLE, POSTS, postLang, postPath, postText, tagPath, visiblePosts, type Post } from '../blog/posts';
@@ -211,14 +212,14 @@ function placeDetailPages(): PageMeta[] {
       listed: true,
     };
   });
-  const barrios = Object.keys(BARRIO_INTROS).map<PageMeta>((b) => {
+  const barrios = BARRIOS_TODOS.map<PageMeta>((b) => {
     const list = PLACES.filter((p) => p.barrio === b);
     const path = barrioPath(barrioSlug(b));
     return {
       path,
       file: `barrios/${barrioSlug(b)}.html`,
       title: seoTitle(`Qué hacer en ${b}, Buenos Aires: lugares, agenda y guías`, SITE_NAME),
-      description: clip(BARRIO_INTROS[b]!),
+      description: clip(barrioIntroDe(b)),
       type: 'website' as const,
       jsonLd: [
         {
@@ -227,15 +228,15 @@ function placeDetailPages(): PageMeta[] {
           name: `Qué hacer en ${b}`,
           url: absoluteUrl(path),
           inLanguage: 'es-AR',
-          mainEntity: {
-            '@type': 'ItemList',
-            itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(placePath(p.id)), name: p.name })),
-          },
+          ...(list.length > 0
+            ? { mainEntity: { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(placePath(p.id)), name: p.name })) } }
+            : {}),
         },
         faqLd(barrioFaq(b).map((i) => ({ question: i.q, answer: i.a }))),
         crumbsLd([['Lugares', PLACES_PATH], [b, path]]),
       ],
-      listed: true,
+      // Solo se indexa con contenido real (intro escrita y 2 lugares o más); si no, "noindex, follow" hasta que lo tenga.
+      ...(barrioIndexable(b) ? { listed: true } : { listed: false, noindex: true, follow: true }),
     };
   });
   const types = TYPE_PAGES.map<PageMeta>((t) => {

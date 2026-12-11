@@ -480,6 +480,7 @@ export const PLACES: readonly Place[] = [
   { id: 'anasagasti', name: 'Anasagasti', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Coctelería', why: 'Bar de coctelería en una casona de tres pisos sobre el pasaje Anasagasti, sin cartel: hay que tocar el timbre. Abrió en 2016.', mapQuery: 'Anasagasti, Anasagasti 2067, Palermo, Buenos Aires', photo: false, verified: '2026-12-11' },
   { id: 'sifon-soderia', name: 'Sifón Sodería', barrio: 'Chacarita', zone: 'Palermo y Chacarita', kind: 'Café y bar', why: 'Bar-restaurante de Chacarita en una casona antigua con barra circular, que rinde homenaje a la soda y al vermut con soda.', mapQuery: 'Sifón Sodería, Av. Jorge Newbery 3881, Chacarita, Buenos Aires', photo: false, verified: '2026-12-11' },
   { id: 'la-capitana', name: 'La Capitana', barrio: 'Almagro', zone: 'Oeste', kind: 'Bodegón', why: 'Bodegón y vermutería de Almagro con ambientación de los años 40 y 50, carnes al horno de barro, vermut y cócteles de la casa.', mapQuery: 'La Capitana, Guardia Vieja 4446, Almagro, Buenos Aires', photo: false, verified: '2026-12-11' },
+  { id: 'reserva-lago-lugano', name: 'Reserva Ecológica Lago Lugano', barrio: 'Villa Soldati', zone: 'Oeste', kind: 'Parque', why: 'Reserva de 36 hectáreas sobre un antiguo vertedero recuperado, con senderos, miradores y más de 150 especies de aves, cerca del Parque de la Ciudad.', free: true, kids: true, photo: false, mapQuery: 'Reserva Ecológica Lago Lugano, Av. Escalada 4951, Buenos Aires', verified: '2026-12-11' },
 ];
 
 

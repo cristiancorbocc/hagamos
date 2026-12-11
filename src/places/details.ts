@@ -1620,6 +1620,11 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Reservá si vas de noche y fin de semana: suele llenarse. Confirmá días y horarios en la fuente.',
     source: 'https://www.c5n.com/lifestyle/vermut-al-aire-libre-y-platos-historia-el-corazon-almagro-n227165',
   },
+  'reserva-lago-lugano': {
+    about: 'Es una reserva ecológica protegida de 36 hectáreas, en el límite entre Villa Soldati y el Riachuelo, sobre el terreno de un antiguo vertedero clandestino que se recuperó. Tiene senderos y miradores, más de 150 especies de aves, algunas migratorias, y funciona también como centro de educación ambiental.',
+    tip: 'Es un paseo de naturaleza al aire libre: llevá agua, calzado cómodo y repelente. Confirmá días y horarios de apertura en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/reserva-ecologica-lago-lugano',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -1680,6 +1685,14 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Parque Avellaneda es un barrio del oeste con parque grande, casonas y bodegones de más de cien años. Yiyo El Zeneize, un almacén de 1921, y Olivera, con su bar oculto en el subsuelo, son dos buenas razones para venir a comer.',
   'Villa Santa Rita':
     'Villa Santa Rita es un barrio de casas bajas y bares de esquina: El Tokio, con su toldo histórico, el Bar Don Juan, abierto desde 1920 y con vermut propio, y la parrilla A Raja Cincha.',
+  Versalles:
+    'Versalles es un barrio de casas bajas y calles arboladas del oeste porteño, conocido por Esperando la carroza: la casa de Mamá Cora y el Paseo Versalles, más Sandro, una heladería de más de cincuenta años.',
+  'Villa del Parque':
+    'Villa del Parque es un barrio del oeste porteño con salidas de barrio: Lacadé, el bodegón de la sede de Racing, y La Caña, una vermutería con tapas españolas, para una salida de barrio sin cruzar la ciudad.',
+  'Villa Luro':
+    'Villa Luro corre a lo largo de la avenida Rivadavia, con cocina porteña de toda la vida: El Bodegón de Villa Luro, con guisos y milanesas, y Puchero, una cantina familiar con puchero, paella y milanesas.',
+  'Villa Ortúzar':
+    'Villa Ortúzar es un barrio de bodegones y pizzerías de esquina, a pasos de Chacarita y Parque Chas: La Mezzetta, con su fugazzeta de pie en la barra desde 1939, y Cervecería López, de 1943, famosa por su bife de chorizo.',
   'Nueva Pompeya':
     'Nueva Pompeya es el barrio del tango: el santuario, las esquinas que nombran las letras y bares de barrio como El Buzón.',
 };

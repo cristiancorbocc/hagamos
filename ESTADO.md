@@ -37,6 +37,7 @@ Horas de Buenos Aires (UTC−3).
 
 - **11/12 — CI de `main` en rojo en `qa:flujos` desde las 11:16:** dos pruebas seguían con los botones de antes de PRO-03 ("+ Sumar a mi salida" y "Seguir con tu salida"). Arreglado en las pruebas, sin tocar el sitio (PR #13, sumado con el sí del dueño).
 - **11/12 — Tablero de 5 números** (`context/tablero.md`, lo escribe `semanal.mjs` los lunes; cada prueba del ciclo se ata a uno): hoy 239 (meta 2.258), Google 141 (903), redes 10 (565), IAs 0 (113), acciones 3,2 por 100 (5). Metas: propuesta en `scripts/lib/tablero.mjs`.
+- **11/12 — Barrios sin planes con fecha:** todo barrio con lugares tiene página `/barrios/<barrio>` (lugares primero, planes de los barrios vecinos con distancia, barrios de al lado); `noindex, follow` si tiene menos de 2 lugares o intro escrita (hoy: 25 barrios flacos, la mayoría con 1). +1 lugar (Reserva Lago Lugano). Vélez Sarsfield y Villa Lugano sin lugares propios: sumarlos con fuente abierta.
 - **11/12 — GA4 desde el 08/12 y fiestas:** Google trae la mayoría (/agenda/feriado-8-de-diciembre); redes casi nada
   (27 de 29 "visitas" de Facebook eran el lector de Meta: 412×915, inglés, centros de datos; ya no cuentan) y el equipo
   (`?equipo=1`) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.

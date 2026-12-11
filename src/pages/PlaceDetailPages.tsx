@@ -15,6 +15,7 @@ import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { selloDeTarjeta, selloInfo, sellosDe } from '../places/gastronomia';
+import { barriosVecinos, barrioCentro, barrioIntroDe, barrioPaginaDeSlug, km, kmTexto } from '../places/barrios';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
 import { EN_PLACE_SLUGS } from '../places/enIds';
 import { placeImage } from '../places/paths';
@@ -50,7 +51,7 @@ const zoneSlug = (z: string) => z.toLowerCase().normalize('NFD').replace(/[̀-ͯ
 
 /** Barrios con página propia (dos o más lugares en la guía y una introducción escrita). */
 export const BARRIOS_WITH_PAGE = Object.keys(BARRIO_INTROS);
-export const barrioFromSlug = (slug: string) => BARRIOS_WITH_PAGE.find((b) => barrioSlug(b) === slug) ?? null;
+export const barrioFromSlug = barrioPaginaDeSlug;
 
 /** Lo que hay en la agenda en un barrio en los próximos 30 días (lo más cercano primero). */
 function agendaIn(barrio: string, limit = 5) {
@@ -67,7 +68,7 @@ function guidesAbout(test: (p: Post) => boolean, limit = 3) {
 
 function AgendaList({ barrio }: { barrio: string }) {
   const { today, list } = agendaIn(barrio);
-  if (list.length === 0) return null;
+  if (list.length === 0) return <AgendaCerca barrio={barrio} today={today} />;
   return (
     <section className="detail-section" aria-labelledby="agenda-cerca">
       <h2 id="agenda-cerca">Qué hay en {barrio} los próximos días</h2>
@@ -89,6 +90,73 @@ function AgendaList({ barrio }: { barrio: string }) {
         </Link>
       </p>
     </section>
+  );
+}
+
+/** Barrio sin planes con fecha en 30 días: los más cercanos de los barrios vecinos, con el barrio y la distancia. */
+function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
+  const c = barrioCentro(barrio);
+  const end = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10) + 30)).toISOString().slice(0, 10);
+  const cerca = c
+    ? filterEvents(AGENDA_EVENTS, 'all', today)
+        .filter((e) => e.start <= end && barrioOf(e) && barrioOf(e) !== barrio)
+        .flatMap((e) => {
+          const cb = e.lat !== null && e.lng !== null ? ([e.lat, e.lng] as const) : barrioCentro(barrioOf(e));
+          return cb ? [{ e, d: km(c, cb) }] : [];
+        })
+        .filter((x) => x.d <= 8)
+        .sort((a, b) => a.d - b.d || a.e.start.localeCompare(b.e.start))
+        .slice(0, 6)
+    : [];
+  return (
+    <section className="detail-section" aria-labelledby="agenda-cerca">
+      <h2 id="agenda-cerca">Planes cerca de {barrio}</h2>
+      {cerca.length > 0 ? (
+        <>
+          <p>Por ahora no hay planes con fecha en {barrio}. Estos son los más cercanos, en los barrios de al lado:</p>
+          <ul className="link-list">
+            {cerca.map(({ e, d }) => (
+              <li key={e.id}>
+                <Link to={agendaPath(e.id)}>{displayTitle(e.title)}</Link>
+                <span className="link-list-meta">
+                  {' '}
+                  · {formatDates(e, today)} · {barrioOf(e)}, {kmTexto(d)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p>Por ahora no hay planes con fecha en {barrio} ni en los barrios de al lado. Mirá la agenda de toda la ciudad.</p>
+      )}
+      <p>
+        <Link to="/agenda" className="section-link">
+          Ver toda la agenda de Buenos Aires
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+/** Barrios de al lado (con distancia): siempre una salida desde la página de un barrio. */
+function BarriosVecinos({ barrio }: { barrio: string }) {
+  const v = barriosVecinos(barrio, 6);
+  if (v.length === 0) return null;
+  return (
+    <nav className="barrio-links" aria-labelledby="barrios-vecinos">
+      <h2 id="barrios-vecinos" className="section-title">
+        Barrios de al lado
+      </h2>
+      <ul className="chip-row">
+        {v.map((x) => (
+          <li key={x.barrio}>
+            <Link to={barrioPath(barrioSlug(x.barrio))} className="btn btn--chip">
+              {x.barrio} · {kmTexto(x.km)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
@@ -355,7 +423,7 @@ export function barrioFaq(barrio: string): Array<{ q: string; a: string }> {
   const free = places.filter((p) => p.free);
   const kids = places.filter((p) => p.kids);
   return [
-    { q: `¿Qué hacer en ${barrio}?`, a: `${BARRIO_INTROS[barrio]} En nuestra guía: ${places.map((p) => p.name).join(', ')}.` },
+    { q: `¿Qué hacer en ${barrio}?`, a: `${barrioIntroDe(barrio)} En nuestra guía: ${places.map((p) => p.name).join(', ')}.` },
     ...(free.length > 0 ? [{ q: `¿Qué hay gratis en ${barrio}?`, a: `${free.map((p) => p.name).join(', ')}: espacios públicos sin entrada. Además, la agenda marca las actividades gratis de cada semana.` }] : []),
     ...(kids.length > 0 ? [{ q: `¿Qué hacer con chicos en ${barrio}?`, a: `${kids.map((p) => p.name).join(', ')}.` }] : []),
   ];
@@ -426,9 +494,14 @@ function BarrioPage({ barrio }: { barrio: string }) {
     <article className="place-detail">
       <Breadcrumbs trail={[['Lugares', PLACES_PATH], [barrio, barrioPath(barrioSlug(barrio))]]} />
       <PageHeading title={`Qué hacer en ${barrio}`} />
-      <p className="lead">{BARRIO_INTROS[barrio]}</p>
+      <p className="lead">{barrioIntroDe(barrio)}</p>
       <section className="detail-section" aria-labelledby="lugares-barrio">
         <h2 id="lugares-barrio">Lugares para ir en {barrio}</h2>
+        {places.length === 0 && (
+          <p>
+            Todavía no sumamos lugares de {barrio} a la guía: los vamos agregando con fuente abierta. Mientras tanto, mirá los planes y los barrios de al lado, o <Link to={PLACES_PATH}>todos los lugares</Link>.
+          </p>
+        )}
         <ul className="card-list">
           {places.slice(0, BARRIO_CARDS).map((p, i) => (
             <li key={p.id}>
@@ -442,6 +515,7 @@ function BarrioPage({ barrio }: { barrio: string }) {
       </section>
       <AgendaList barrio={barrio} />
       <PlanLinks barrio={barrio} />
+      <BarriosVecinos barrio={barrio} />
       <GuidesList posts={guides} />
       <Faq items={barrioFaq(barrio)} />
     </article>

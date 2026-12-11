@@ -10,7 +10,7 @@ import { RECORRIDOS } from '../places/recorridos';
 import { WALKS } from '../places/walksEn';
 import { ESCAPADAS } from '../escapadas/escapadas';
 import { barrioSlug } from '../events/zones';
-import { BARRIO_INTROS } from '../places/details';
+import { BARRIOS_TODOS, barrioIndexable } from '../places/barrios';
 import { PLACES } from '../places/places';
 import { TYPE_PAGES } from '../places/typePages';
 import { EN_PLACE_IDS } from '../places/en';
@@ -19,7 +19,7 @@ import { PLANES_PATH, planPath, planSets } from '../planes/planes';
 
 const PLACE_PAGES = [
   ...PLACES.map((p) => [`/lugares/${p.id}`, `lugares/${p.id}.html`]),
-  ...Object.keys(BARRIO_INTROS).map((b) => [`/barrios/${barrioSlug(b)}`, `barrios/${barrioSlug(b)}.html`]),
+  ...BARRIOS_TODOS.map((b) => [`/barrios/${barrioSlug(b)}`, `barrios/${barrioSlug(b)}.html`]),
   ...TYPE_PAGES.map((t) => [`/lugares/tipo/${t.slug}`, `lugares/tipo/${t.slug}.html`]),
   ['/en/places', 'en/places.html'],
   ...EN_PLACE_IDS.map((id) => [`/en/places/${id}`, `en/places/${id}.html`]),
@@ -188,7 +188,8 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3 + 3); // 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026); +3: /en/guides, /en/whats-on y /en/day-trips (PRO-04, 10/12/2026)
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3 + 3 - BARRIOS_TODOS.filter((b) => !barrioIndexable(b)).length); // las páginas de barrio con menos de 2 lugares van noindex y fuera del sitemap (11/12/2026)
+    // (siguen: // 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026); +3: /en/guides, /en/whats-on y /en/day-trips (PRO-04, 10/12/2026)
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

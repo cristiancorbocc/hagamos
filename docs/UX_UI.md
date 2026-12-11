@@ -89,6 +89,7 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 11/12/2026: páginas de barrio sin planes con fecha nunca quedan sin salida: lugares fijos primero, "Planes cerca de <barrio>" con el barrio y la distancia (≤8 km, en línea recta entre centros) y "Barrios de al lado"; se indexan solo con intro escrita y 2 lugares o más (`src/places/barrios.ts`).
 - 11/12/2026 (auditoría PRO-03): **una herramienta para decidir y una lista de guardados.** Decidir = Armá tu salida
   (`/arma-tu-salida`, la más completa y la que usa la portada); Ideas (`/ideas`, 55 vistas, la más vista) y el test
   quedan como atajos que ofrecen "Armá tu salida" con el público ya elegido (`?con=`), y un resultado vacío siempre

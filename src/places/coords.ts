@@ -328,4 +328,5 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'anasagasti': [-34.58887, -58.41144],
   'sifon-soderia': [-34.58665, -58.45024],
   'la-capitana': [-34.60009, -58.42743],
+  'reserva-lago-lugano': [-34.67985, -58.44043],
 };
