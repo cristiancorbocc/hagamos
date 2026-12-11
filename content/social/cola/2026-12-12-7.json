@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "18:30",
+  "pillar": "Plan para hoy",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/tipo/pizzerias",
+  "barrio": "San Nicolás",
+  "formatoEditorial": "ranking",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#el-cuartito",
+    "src/places/details.ts#el-cuartito",
+    "src/places/places.ts#las-cuartetas",
+    "src/places/details.ts#las-cuartetas",
+    "src/places/places.ts#guerrin",
+    "src/places/details.ts#guerrin"
+  ],
+  "contexto": {
+    "dia_semana": "sábado",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "sabado",
+    "angulo": "Sábado: planes de día y la salida de la noche.",
+    "serie": "finde-en-caba",
+    "franja": "tarde"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un ranking 3, 2, 1 de pizzerías porteñas se manda al grupo más que una lista sin orden.",
+    "cambio": "Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre \"mandáselo\", a las 18:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 pizzerías clásicas para el sábado",
+      "subtitle": "De la tercera a la primera"
+    },
+    {
+      "kind": "item",
+      "title": "El Cuartito",
+      "lines": [
+        "Tercera: sigue en el mismo local de Talcahuano.",
+        "Mesas compartidas y barra para comer de parado."
+      ],
+      "grafico": true,
+      "lugar": "el-cuartito",
+      "barrio": "Retiro"
+    },
+    {
+      "kind": "item",
+      "title": "Las Cuartetas",
+      "lines": [
+        "Segunda: pizzería histórica de Corrientes.",
+        "Queda a pasos del Obelisco."
+      ],
+      "grafico": true,
+      "lugar": "las-cuartetas",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "item",
+      "title": "Güerrín",
+      "lines": [
+        "Primera: la pizzería más famosa de Corrientes.",
+        "Abierta desde 1932."
+      ],
+      "grafico": true,
+      "lugar": "guerrin",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al grupo",
+      "subtitle": "Más pizzerías en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres pizzerías clásicas para un sábado, de la tercera a la primera.\n\n3. El Cuartito (Retiro): sigue en el mismo local de Talcahuano, con mesas compartidas y barra\n2. Las Cuartetas (San Nicolás): pizzería histórica de Corrientes, a pasos del Obelisco\n1. Güerrín (San Nicolás): la pizzería más famosa de Corrientes, abierta desde 1932\n\nEs un orden editorial. Confirmá días y horarios en la fuente. Mandáselo al grupo.\n\nMás pizzerías en chehagamos.com (link en la bio).\n\n#buenosaires #pizza #quehacerenbuenosaires",
+    "alt": [
+      "Portada: 3 pizzerías clásicas para el sábado.",
+      "El Cuartito, tercera del ranking.",
+      "Las Cuartetas, segunda del ranking.",
+      "Güerrín, primera del ranking.",
+      "Cierre: mandáselo al grupo. Más pizzerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 pizzerías clásicas, de la tercera a la primera",
+    "caption": "El Cuartito, Las Cuartetas y Güerrín: ¿cuál va primera para vos? Más en chehagamos.com #buenosaires #pizza #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 pizzerías clásicas de Buenos Aires, un sábado #Shorts",
+    "description": "Ranking de tres pizzerías: El Cuartito, Las Cuartetas y Güerrín. Más: https://www.chehagamos.com/lugares/tipo/pizzerias\n\n#buenosaires #pizza"
+  },
+  "facebook": {
+    "text": "Tres pizzerías clásicas para un sábado: El Cuartito (Retiro), Las Cuartetas y Güerrín (San Nicolás). Es un orden editorial. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/tipo/pizzerias"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "mandaselo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Pizza de sábado! Tres clásicos, pero una sola primera.",
+      "Tercera: *El Cuartito*, con mesas compartidas y barra para comer de parado.",
+      "Segunda: *Las Cuartetas*, a pasos del Obelisco.",
+      "Y primera, *Güerrín*, abierta desde 1932."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-12-6",
+      "publishAt": "15:30",
+      "barrio": "San Telmo"
+    }
+  }
+}
