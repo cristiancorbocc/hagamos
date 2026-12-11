@@ -35,6 +35,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (lo último arriba; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **11/12 — Video, mascota y Firecrawl (dueño):** guion del video de presentación aprobado; el dueño prefiere un personaje primero (Dale, Rufo o Bondi, a elegir). Firecrawl: plan gratis con 699 de 1.000 créditos hasta el 06/01, Smart Upgrade apagado; el corte de hoy fue el límite de pedidos (429). Detalle en `DECISIONS.md`.
 - **11/12 — #21 hecha por otra vía:** la prueba P4 de otra sesión (`motivo-link.mjs`) ya lleva cada pieza a su página; la
   versión del equipo de propuestas (`destino.mjs`) se descartó para no tener dos lógicas en el robot de redes.
 - **11/12 — Videos ordenados como un todo** (dueño: "los subtítulos se pisan con el texto y con los mapas"): una sola maqueta
@@ -212,8 +213,12 @@ Horas de Buenos Aires (UTC−3).
   (frases de búsqueda y ganchos para desconocidos). Estudio de cuentas similares: lunes 14/12 y después el primer lunes
   de cada mes. Próximo: corte corto Reels/Shorts (P5, meta 18/12), YouTube largo 16:9 (primer video meta 21/12),
   colaboraciones con invitación vía API (meta 21/12). Al 100%: lunes 21/12.
-- 👤 Guion del video de presentación (`content/social/presentacion/guion.md`): falta el OK del dueño; después fijarlo
-  en los perfiles y ponerlo como tráiler del canal de YouTube (lo hace el dueño).
+- Guion del video de presentación (`content/social/presentacion/guion.md`): aprobado por el dueño el 11/12. Antes de
+  producirlo: la escena 5 con el botón actual en lugar de "+ Sumar a mi salida". 👤 Falta decidir la frase de cierre
+  sobre la IA. El dueño quiere primero la mascota (👤 elegir entre Dale, Rufo y Bondi) y después el video, con edición
+  profesional. Al final, fijarlo en los perfiles y ponerlo como tráiler del canal de YouTube (lo hace el dueño).
+- Firecrawl (11/12): `scripts/firecrawl-scrape.mjs` trata igual el 402 (sin créditos) y el 429 (límite de pedidos).
+  Falta separar los mensajes y pedir de a uno, con pausa y reintento ante el 429. Smart Upgrade sigue apagado.
 - 👤 Lo que espera al dueño, con sus pasos: `content/orquestador/pendientes-dueno.md` (la prueba con dos mesas).
 - Vencimientos (dueño, 11/12): `GH_SECRETS_TOKEN` (renovar-tokens-redes) el 06/12/2027 y el token del Worker
   `reloj-redes` el 03/12/2027. Avisarle al dueño el 03/11/2027 para renovar los dos (RED-20).
