@@ -16,5 +16,15 @@
     "url": "https://www.facebook.com/reel/1663746595232060",
     "format": "reel",
     "at": "2026-12-11T18:29:32.157Z"
+  },
+  "youtube": {
+    "id": "-AVAMVnfaKU",
+    "url": "https://www.youtube.com/shorts/-AVAMVnfaKU",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-11T18:29:35.749Z",
+    "titulo": "4 paradas en San Telmo para un viernes #Shorts",
+    "huella": "chehagamos-2026-12-11-6"
   }
 }
