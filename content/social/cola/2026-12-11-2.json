@@ -44,5 +44,17 @@
   "portada": {
     "familia": "B",
     "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-11-8",
+      "publishAt": "20:30",
+      "barrio": "San Cristóbal"
+    }
   }
 }
