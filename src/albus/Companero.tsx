@@ -124,6 +124,12 @@ function Asomada({ ap }: { ap: Aparicion }) {
           >
             <AlbusDibujo {...pose} />
           </button>
+          {/* Las patitas apoyadas en el borde y la punta de la cola asomando del otro lado. */}
+          <span className="ap-patas">
+            <i />
+            <i />
+          </span>
+          {ap.accion !== 'chusmea' && ap.accion !== 'camina' && <span className="ap-cola" />}
         </span>
         {ap.accion === 'come' && <span className="ap-plato" />}
       </div>

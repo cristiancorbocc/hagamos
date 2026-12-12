@@ -21,9 +21,11 @@ function Ojo({ cx, tipo }: { cx: number; tipo: 'abierto' | 'feliz' | 'cerrado' }
   return (
     <g className="ab-ojo">
       <ellipse cx={cx} cy={cy} rx="24" ry="27" fill="#A8C77A" stroke={T} strokeWidth="5.6" />
-      <ellipse cx={cx + 2} cy={cy + 2} rx="14.4" ry="19.4" fill={T} />
+      <g className="ab-pupila">
+        <ellipse cx={cx + 2} cy={cy + 2} rx="14.4" ry="19.4" fill={T} />
       <circle cx={cx - 3} cy={cy - 7} r="5.8" fill="#fff" />
       <circle cx={cx + 8} cy={cy + 5} r="2.4" fill="#fff" opacity="0.8" />
+      </g>
     </g>
   );
 }
@@ -96,10 +98,14 @@ export function AlbusDibujo({
         Albus
       </text>
       <g className="ab-cabeza">
+        <g className="ab-oreja ab-oreja--i">
         <path d="M98 156Q86 100 104 46q46 32 70 62z" fill={P} stroke={T} strokeWidth="7" strokeLinejoin="round" />
         <path d="M112 76q28 20 42 36q-30 10-36 34q-12-36-6-70z" fill="#F0B9AE" />
+        </g>
+        <g className="ab-oreja ab-oreja--d">
         <path d="M302 156q12-56-6-110q-46 32-70 62z" fill={P} stroke={T} strokeWidth="7" strokeLinejoin="round" />
         <path d="M288 76q-28 20-42 36q30 10 36 34q12-36 6-70z" fill="#F0B9AE" />
+        </g>
         <path d="M96 200Q92 140 118 112q42-12 82-10q40-2 82 10q26 28 22 88q-4 62-104 66Q100 262 96 200z" fill={P} stroke={T} strokeWidth="7" strokeLinejoin="round" />
         <path d="M200 110v32M184 112q2 16 6 28M216 112q-2 16-6 28M168 118q4 12 8 20M232 118q-4 12-8 20M100 178q16 4 32-2M100 200h28M104 222l24-6M300 178q-16 4-32-2M300 200h-28M296 222l-24-6" stroke={R} strokeWidth="7" strokeLinecap="round" fill="none" />
         <path d="M160 226q0-22 40-20q40-2 40 20q0 32-40 34q-40-2-40-34z" fill="#FBF5EC" />

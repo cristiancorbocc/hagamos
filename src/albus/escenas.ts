@@ -14,12 +14,12 @@ export const PROB_CARTEL = 0.6;
 
 /** Lugar que ocupa cada acción por encima del borde (px): el gato mide 64 de ancho y asoma hasta 44 de alto. */
 export const TAMANO: Record<Accion, { ancho: number; alto: number; dura: number }> = {
-  asoma: { ancho: 64, alto: 44, dura: 8000 },
+  asoma: { ancho: 84, alto: 44, dura: 8000 },
   chusmea: { ancho: 150, alto: 44, dura: 8500 },
-  mariposa: { ancho: 120, alto: 44, dura: 9000 },
-  come: { ancho: 100, alto: 44, dura: 8000 },
+  mariposa: { ancho: 124, alto: 44, dura: 9000 },
+  come: { ancho: 120, alto: 44, dura: 8000 },
   camina: { ancho: 150, alto: 44, dura: 9000 },
-  cartel: { ancho: 168, alto: 48, dura: 10000 },
+  cartel: { ancho: 188, alto: 48, dura: 10000 },
 };
 
 /** Segundos de calma entre una aparición y la siguiente (que acompañe, no que moleste). */
