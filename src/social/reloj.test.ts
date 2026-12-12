@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS sin tipos
-import { CRONS, TURNOS_UTC, dispatch } from '../../infra/reloj-redes/worker.mjs';
+import { CRONS, CRON_DIARIOS, TURNOS_UTC, dispatch, robotDiario } from '../../infra/reloj-redes/worker.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { SLOT_STEM } from '../../scripts/social/validate.mjs';
 
@@ -10,7 +10,7 @@ const minutes = (hhmm: string) => {
   return (h ?? 0) * 60 + (m ?? 0);
 };
 const runs = new Set<number>();
-for (const c of CRONS as string[]) {
+for (const c of (CRONS as string[]).filter((x) => x !== CRON_DIARIOS)) {
   const [min, hours] = c.split(' ');
   for (const h of (hours ?? '').split(',')) for (const m of (min ?? '').split(',')) runs.add(Number(h) * 60 + Number(m));
 }
@@ -39,5 +39,24 @@ describe('reloj del robot de redes (Cloudflare Worker)', () => {
     expect(call!.url).toBe('https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/redes.yml/dispatches');
     expect(JSON.parse(String(call!.init.body))).toEqual({ ref: 'main' });
     await expect(dispatch({ GITHUB_TOKEN: 'x' }, async () => new Response(null, { status: 401 }))).rejects.toThrow(/401/);
+  });
+  it('robots diarios: pide la agenda, Analytics o el guardián solo si GitHub no los largó desde su horario', async () => {
+    const pedidos: string[] = [];
+    const fake = (corrio: boolean) => async (url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') return (pedidos.push(url), new Response(null, { status: 204 }));
+      return Response.json({ total_count: corrio ? 1 : 0 });
+    };
+    const env = { GITHUB_TOKEN: 'x' };
+    await expect(robotDiario(env, Date.parse('2026-12-12T06:45:00Z'), fake(false))).resolves.toBe('pedido agenda-diaria.yml');
+    await expect(robotDiario(env, Date.parse('2026-12-12T07:45:00Z'), fake(true))).resolves.toBe('ya corrió analytics-diario.yml');
+    await expect(robotDiario(env, Date.parse('2026-12-12T09:45:00Z'), fake(false))).resolves.toBe('pedido guardian.yml');
+    await expect(robotDiario(env, Date.parse('2026-12-12T13:45:00Z'), fake(false))).resolves.toBe('nada');
+    expect(pedidos).toEqual([
+      'https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/agenda-diaria.yml/dispatches',
+      'https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/guardian.yml/dispatches',
+    ]);
+  });
+  it('la cron de los robots diarios coincide con sus horas', () => {
+    expect(CRON_DIARIOS).toBe('45 6,7,9 * * *');
   });
 });

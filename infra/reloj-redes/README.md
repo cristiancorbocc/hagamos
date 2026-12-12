@@ -18,8 +18,11 @@ turno y otra vez 12 minutos después. Las corridas programadas de GitHub quedan 
    - Nombre: `reloj-redes` → Deploy → **Edit code**: borrá todo, pegá el contenido de `worker.mjs` → Deploy.
    - Settings → Variables and Secrets → Add → tipo **Secret**, nombre `GITHUB_TOKEN`, valor: el token del paso 1.
    - Settings → Trigger Events → Add → **Cron Triggers**, una por línea (en UTC):
-     `57 10,0 * * *` · `12 11,1 * * *` · `27 13,15,18,20,21,23 * * *` · `42 13,15,18,20,21,23 * * *`
+     `57 10,0 * * *` · `12 11,1 * * *` · `27 13,15,18,20,21,23 * * *` · `42 13,15,18,20,21,23 * * *` · `45 6,7,9 * * *`
 3. Listo. Para probarlo: en el Worker, pestaña de Cron Triggers, el historial muestra cada corrida; en GitHub → Actions
    → Redes aparecen corridas "workflow_dispatch" 3 minutos antes de cada turno.
+
+**Robots diarios (12/12/2026):** la quinta cron (`45 6,7,9 * * *`) mira a las 03:45, 04:45 y 06:45 de Buenos Aires si
+GitHub ya largó la agenda, Analytics y el guardián; si no, los pide. Ese día GitHub salteó los tres.
 
 Si el token vence o se borra, el robot vuelve a depender solo de GitHub (sale tarde, pero sale).
