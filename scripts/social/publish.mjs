@@ -1372,6 +1372,11 @@ export async function main() {
         }
       }
     }
+    // RED-12 (12/12/2026): Threads llegó más tarde de su ventana de 1 h. No se publica acá (sería fuera de turno), pero queda
+    // rastro "recuperable": el reintento (reintento.mjs) lo toma con la regla de 4 h y sin repetir.
+    if (goesToThreads(post) && !soloRed && !DRY && isDue(post, published.threads, now) && !threadsATiempo(post, now) && thReady()) {
+      anotar('threads', { omitido: `tarde: llegó más de ${THREADS_TARDE_MIN} min después de su hora (${post.publishAt}); lo retoma el reintento`, recuperable: true, at: new Date().toISOString() });
+    }
     // X (07/12/2026): mismo texto primero que Threads, sin link por defecto (cuesta 13 veces más) y con tope de gasto
     // del mes. Sin las cuatro claves se saltea; en la prueba muestra el payload igual.
     if (!soloRed && X.goesToX(post) && isDue(post, published.x, now) && threadsATiempo(post, now) && (DRY || X.xReady())) {

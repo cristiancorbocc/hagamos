@@ -408,6 +408,9 @@ export function makeVideo(date, root = 'public', music = undefined) {
   };
   // Chequeo de choques (dueño, 11/12/2026): si quedó algo que se pisa y ningún recorte lo arregla, se avisa y sale igual.
   if (remotion?.choques && !remotion.choques.ok) console.warn(`::warning::${date}: el video salió con choques sin arreglar o chequeo incompleto: ${(remotion.choques.sinArreglo ?? []).slice(0, 3).join('; ')}`);
+  // RED-14: la pieza pedía voz y no se pudo generar (edge-tts caído): se avisa; calidad.mjs no deja salir este video mudo y
+  // needsVideo lo rearma en la próxima pasada (Adelantar o el turno de respaldo).
+  if (nuevo && post?.voz && !vo) console.warn(`::warning::${date}: la pieza pide voz y no se pudo generar; el video queda sin publicar hasta rearmarlo con voz`);
   // La voz tiene que entrar entera en el video (unos 13 caracteres por segundo a +10 %): si no, el final se corta.
   if (vo && !remotion?.voz && vo.seconds + 0.3 > stamp.seconds) {
     stamp.vozCortada = true;
