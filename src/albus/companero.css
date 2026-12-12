@@ -75,6 +75,15 @@
   to { transform: translateY(-6px); }
 }
 
+/* Escala por pantalla (Companero.tsx pone --k): crece desde el borde donde se apoya. */
+.ap {
+  transform: scale(var(--k, 1));
+  transform-origin: 0 100%;
+}
+.ap--cuelga {
+  transform-origin: 0 0;
+}
+
 /* ── La ventana: recorta al gato en el borde de la tarjeta ── */
 .ap-ventana {
   position: absolute;

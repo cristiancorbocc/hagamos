@@ -73,7 +73,7 @@ export const OBJETIVOS =
 /** Más lugares (dueño, 12/12/2026: que aparezca también en páginas con pocas tarjetas, como Ideas): solo si tienen un
  * borde que se vea (fondo distinto, línea o foto), para que el gato quede cortado en algo real. */
 export const OBJETIVOS_EXTRA =
-  'main section, main details, main fieldset, main aside, main blockquote, main table, main .btn--large, main img';
+  'main details, main fieldset, main aside, main blockquote, main table, main .btn--large, main img';
 
 /** Lo que Albus nunca puede tapar: botones, links, campos, fotos, créditos y la cabecera (los textos se miden aparte, línea por línea). */
 export const INTOCABLES =

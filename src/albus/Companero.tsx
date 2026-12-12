@@ -79,12 +79,33 @@ function obstaculos(): Obstaculo[] {
 }
 
 /** Un lugar libre sobre el borde de arriba de `objetivo` para esta acción, en coordenadas de la página (o null). */
+/** En la compu Albus es más grande: 64 px se pierden en una pantalla ancha. */
+function escala(): number {
+  const w = window.innerWidth;
+  return w >= 1024 ? 1.5 : w >= 768 ? 1.25 : 1;
+}
+
+/** Filas de botones: el borde que se ve es el de los botones de la primera fila, no el de la caja que los junta. */
+const FILAS = '.who-options, .choice-options, .hero-stats';
+
+function bordeVisible(objetivo: Element, abajo: boolean): Rect | null {
+  const r = objetivo.getBoundingClientRect();
+  if (!objetivo.matches(FILAS)) return r;
+  if (abajo) return null;
+  const fila = [...objetivo.querySelectorAll(':scope > *')].map((h) => h.getBoundingClientRect()).filter((h) => h.width > 0 && Math.abs(h.top - r.top) < 6);
+  if (!fila.length) return null;
+  return { left: Math.min(...fila.map((h) => h.left)), right: Math.max(...fila.map((h) => h.right)), top: r.top, bottom: r.bottom };
+}
+
 function lugarAsomado(objetivo: Element, accion: Accion, todos: Obstaculo[]): { x: number; y: number } | null {
-  const { ancho, alto } = TAMANO[accion];
+  const k = escala();
+  const ancho = TAMANO[accion].ancho * k;
+  const alto = TAMANO[accion].alto * k;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const r = objetivo.getBoundingClientRect();
   const abajo = accion === 'cuelga';
+  const r = bordeVisible(objetivo, abajo);
+  if (!r) return null;
   if (r.left < 0 || r.right > vw || (abajo ? r.bottom > vh * 0.8 : r.top > vh * 0.82)) return null;
   const cab = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
   // Sin contar el objetivo, lo que tiene adentro ni lo que lo envuelve.
@@ -93,7 +114,7 @@ function lugarAsomado(objetivo: Element, accion: Accion, todos: Obstaculo[]): { 
     const c: Rect = abajo
       ? { left: x, top: r.bottom, right: x + ancho, bottom: r.bottom + alto }
       : { left: x, top: r.top - alto, right: x + ancho, bottom: r.top };
-    if (lugarLibre(c, occ, vw, vh, Math.max(0, cab) + 8)) return { x: x + window.scrollX, y: c.top + window.scrollY };
+    if (lugarLibre(c, occ, vw, vh, Math.max(0, cab) + 8)) return { x: x + window.scrollX, y: (abajo ? r.bottom : r.top - TAMANO[accion].alto) + window.scrollY };
   }
   return null;
 }
@@ -121,7 +142,8 @@ const POSE = {
 function Asomada({ ap }: { ap: Aparicion }) {
   const [mimos, setMimos] = useState(0);
   const { ancho, alto } = TAMANO[ap.accion];
-  const caja: CSSProperties = { left: ap.x, top: ap.y, width: ancho, height: alto };
+  // Más grande en pantallas grandes: se agranda desde el borde (abajo a la izquierda, o arriba si cuelga).
+  const caja = { left: ap.x, top: ap.y, width: ancho, height: alto, '--k': escala() } as CSSProperties;
   const pose = mimos ? { ojos: 'feliz', boca: 'abierta' } as const : POSE[ap.accion];
   const titulo = typeof document === 'undefined' ? '' : (document.title.split(' | ')[0] ?? '');
   return (

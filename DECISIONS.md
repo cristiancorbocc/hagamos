@@ -25,6 +25,8 @@
   cuelga cabeza abajo del borde de abajo de una tarjeta, hamacándose (`cuelga`). Esquiva lo que de verdad hay:
   cada línea de texto, botones, links, fotos y la cabecera, y no repite escena si tiene otra a mano. Medido en el
   celular: 2 o 3 apariciones por página en Ideas, Escapadas, Lugares, Agenda, Blog e Inicio.
+- En la compu (dueño: "en desktop no lo veo"): aparecía, pero a 64 px se perdía; ahora mide 1,25 veces más en tablet y 1,5
+  en la compu, y en las filas de botones usa el borde real de los botones (no la caja invisible que los junta).
 - Dueño, al ver el compañero que paseaba: "está molestando más que acompañando […] la portada anterior estaba buena".
   Vio las propuestas en capturas y eligió a Albus "apareciendo detrás" de las tarjetas: "es la solución que estaba
   buscando", "no quiero que genere más espacio", "no siempre en la misma posición", "al menos 2 veces en cada página",
