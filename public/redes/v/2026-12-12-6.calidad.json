@@ -1,10 +1,10 @@
 {
-  "guion": "782c3329e4d8b11d",
+  "guion": "00ec1088b67eb993",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 322466,
+  "bitrate": 274288,
   "seconds": 22.1,
   "music": "groove-house-tiktok-122",
   "voz": "es-AR-ElenaNeural",
@@ -14,7 +14,7 @@
   "vozPerfil": "aprobada",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-11T18:35:12.384Z",
+  "at": "2026-12-12T04:24:53.318Z",
   "ok": true,
   "problems": []
 }

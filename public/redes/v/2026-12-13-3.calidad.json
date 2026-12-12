@@ -1,0 +1,20 @@
+{
+  "guion": "d180db343190e032",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 293588,
+  "seconds": 21,
+  "music": "groove-house-tiktok-122",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "te-tiramos",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-12T04:25:39.353Z",
+  "ok": true,
+  "problems": []
+}
