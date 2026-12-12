@@ -28,6 +28,7 @@ también es lo que mejor entiende una IA. Somos un sitio web, no una app: nunca 
   Debajo de cada uno, la primera frase ya responde.
 - Al menos una tabla comparativa cuando ayuda a decidir (barrios, planes, lugares: para quién, qué hay, si es gratis,
   con chicos sí/no). Las tablas y las listas son lo que más citan las IA.
+- **Regla de test desde el 12/12/2026 (GEO-06, `quality.test.ts`):** toda guía, en español e inglés, tiene al menos 2 H2 escritos como pregunta (¿…? / …?) cuyo primer párrafo mide 40 a 60 palabras, y una tabla ("De un vistazo" automático o propia).
 - Preguntas frecuentes reales (3 a 5): las que la gente busca. Cuando haya datos de Search Console, usar esas búsquedas.
 
 **Mejor que cualquier otra guía**

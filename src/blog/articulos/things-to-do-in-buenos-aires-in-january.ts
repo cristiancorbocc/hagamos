@@ -30,7 +30,7 @@ const post: Post = {
       type: 'p',
       text: 'January is peak summer in Buenos Aires: hot, humid, with long evenings and a city that feels emptier because many locals leave on vacation. Most tourist spots stay open. The trick is to plan around the heat: parks and rivers early, museums and pools at midday, terraces and walks after sunset.',
     },
-    { type: 'h2', text: 'What to expect in January 2027' },
+    { type: 'h2', text: 'What is the weather like in Buenos Aires in January 2027?' },
     {
       type: 'p',
       text: 'Expect real summer heat, with humid afternoons and the odd storm. We do not quote a temperature here because it changes a lot from week to week: check the forecast of the national weather service (Servicio Meteorológico Nacional) a few days before each outing and plan the outdoor part for the morning.',
@@ -50,7 +50,7 @@ const post: Post = {
         ['All month', 'Summer vacations', 'Fewer locals in town: the city is easier to move around, but some small places close.'],
       ],
     },
-    { type: 'h2', text: 'Beat the heat: green spaces and riverside walks' },
+    { type: 'h2', text: 'How do you beat the heat outdoors in January?' },
     {
       type: 'p',
       text: 'Start the day outdoors, before the sun is high. The Costanera Sur Ecological Reserve is a wide wetland right next to the skyscrapers, the Palermo Woods and the Rosedal have lakes and plenty of shade, and the Botanical Garden is a calm, leafy refuge in the middle of the city. Bring water, a hat and sunscreen.',
@@ -69,13 +69,17 @@ const post: Post = {
       type: 'p',
       text: 'One warning about the river: swimming in the Río de la Plata along the city’s shore has been banned since 1975, because of currents, an uneven riverbed and pollution. Walk or bike along the water, but do not go in. To swim, use a pool.',
     },
-    { type: 'h2', text: 'Pools and water: where to actually swim' },
+    { type: 'h2', text: 'Where can you swim in Buenos Aires in January?' },
     {
       type: 'p',
-      text: 'Parque Norte, on Avenida Cantilo across from the University City, opened its summer pool season on 28 November 2026 and keeps it until 28 February 2027, so it is open all through January. Non-members can buy a day pass; check the price and conditions on its official site before you go. We keep a separate guide to day-pool options in Spanish.',
+      text: 'Parque Norte, on Avenida Cantilo across from the University City, opened its summer pool season on 28 November 2026 and keeps it until 28 February 2027, so it is open all through January. Non-members can buy a day pass; check the price and conditions on its official site before you go.',
+    },
+    {
+      type: 'p',
+      text: 'We keep a separate guide to day-pool options in Spanish.',
     },
     { type: 'cta', to: '/blog/piletas-en-buenos-aires-para-pasar-el-dia', label: 'Pools in Buenos Aires (guide in Spanish)' },
-    { type: 'h2', text: 'Indoors at midday: museums and shows' },
+    { type: 'h2', text: 'Where should you go indoors at midday in January?' },
     {
       type: 'p',
       text: 'When the heat peaks, go inside. The MALBA and the Bellas Artes are good for two or three quiet hours, and the Teatro Colón offers guided visits; confirm hours and availability on their official sites, because January schedules change. The Planetarium is a cool, dark option, with free telescope nights when the sky is clear.',

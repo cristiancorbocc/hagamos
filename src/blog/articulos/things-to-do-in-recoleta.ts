@@ -22,7 +22,11 @@ const post: Post = {
     { type: 'h2', text: 'What are the must-sees in Recoleta?' },
     {
       type: 'p',
-      text: 'The Recoleta Cemetery comes first, and it is the most visited stop: streets of marble mausoleums, sculptures and family vaults of the people who made Argentine history, including the tomb of Eva Perón. Next to it stands the Basílica del Pilar, a white colonial church, and beside that the Centro Cultural Recoleta, an old convent turned into exhibition rooms, patios and terraces. Across the avenue, the National Museum of Fine Arts holds the most important art collection in the country, from Goya, Rembrandt, Monet and Van Gogh to the great Argentine painters.',
+      text: 'The Recoleta Cemetery comes first, and it is the most visited stop: streets of marble mausoleums, sculptures and family vaults of the people who made Argentine history, including the tomb of Eva Perón. Next to it stand the Basílica del Pilar, a white colonial church, and the Centro Cultural Recoleta, an old convent turned into exhibition rooms.',
+    },
+    {
+      type: 'p',
+      text: 'Across the avenue, the National Museum of Fine Arts holds the most important art collection in the country, from Goya, Rembrandt, Monet and Van Gogh to the great Argentine painters.',
     },
     {
       type: 'places',
@@ -46,15 +50,23 @@ const post: Post = {
         ['Floralis Genérica', 'Giant steel flower sculpture', 'Twenty minutes', 'Photos, sunset'],
       ],
     },
-    { type: 'h2', text: 'How to visit the Recoleta Cemetery' },
+    { type: 'h2', text: 'How do you visit the Recoleta Cemetery?' },
     {
       type: 'p',
-      text: 'Go early, when there are fewer people and less sun, and give it at least an hour. Get or download a map at the entrance: without it, the best-known tombs are hard to find among the narrow streets of vaults. The tomb of Eva Perón is the most visited, but the sculptures, stained glass and mausoleums of presidents and historical figures are worth the slow walk. There are official guided tours; check them on the official website before you go.',
+      text: 'Go early, when there are fewer people and less sun, and give it at least an hour. Get or download a map at the entrance: without it, the best-known tombs are hard to find among the narrow streets of vaults.',
+    },
+    {
+      type: 'p',
+      text: 'The tomb of Eva Perón is the most visited, but the sculptures, stained glass and mausoleums of presidents and historical figures are worth the slow walk. There are official guided tours; check them on the official website before you go.',
     },
     { type: 'h2', text: 'When is the Plaza Francia fair?' },
     {
       type: 'p',
-      text: 'The craft fair everyone calls Plaza Francia, although it sits in Plaza Intendente Alvear, opens on Saturdays, Sundays and holidays in front of the Centro Cultural Recoleta. It started in 1970 with hippie craftspeople and today has leather, silver, wood, textiles and mate gourds, with musicians and people lying on the grass. The slopes of the square, under huge trees, are the place to sit and watch. Hours change, so confirm them on the city tourism website.',
+      text: 'The craft fair everyone calls Plaza Francia, although it sits in Plaza Intendente Alvear, opens on Saturdays, Sundays and holidays in front of the Centro Cultural Recoleta. It started in 1970 with hippie craftspeople and today has leather, silver, wood, textiles and mate gourds, with musicians and people lying on the grass.',
+    },
+    {
+      type: 'p',
+      text: 'The slopes of the square, under huge trees, are the place to sit and watch. Hours change, so confirm them on the city tourism website.',
     },
     { type: 'h2', text: 'How to plan a walk through Recoleta' },
     {
@@ -71,10 +83,14 @@ const post: Post = {
       type: 'p',
       text: 'The walk is short in distance but long in things to see: half a day is enough, and with a full day you can add El Ateneo Grand Splendid, a theater turned bookshop, or keep walking through the parks to Palermo.',
     },
-    { type: 'h2', text: 'Cafés, books and music in Recoleta' },
+    { type: 'h2', text: 'Where can you have coffee, browse books or hear music in Recoleta?' },
     {
       type: 'p',
-      text: 'La Biela is the traditional café of Recoleta, across from the Basílica del Pilar and a few steps from the cemetery; writers like Borges and Bioy Casares met there, and its walls keep photos of that history. Josephina’s Café joined the city’s list of historic bars in August 2026. El Ateneo Grand Splendid is an old theater turned bookshop that keeps its boxes, curtain and painted dome, and is among the most beautiful bookshops in the world. At night, Prez Jazz & Music Club leans toward hard bop and classic jazz.',
+      text: 'La Biela is the traditional café of Recoleta, across from the Basílica del Pilar and a few steps from the cemetery; writers like Borges and Bioy Casares met there, and its walls keep photos of that history. Josephina’s Café joined the city’s list of historic bars in August 2026.',
+    },
+    {
+      type: 'p',
+      text: 'El Ateneo Grand Splendid is an old theater turned bookshop that keeps its boxes, curtain and painted dome, and is among the most beautiful bookshops in the world. At night, Prez Jazz & Music Club leans toward hard bop and classic jazz.',
     },
     {
       type: 'places',

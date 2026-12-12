@@ -26,7 +26,7 @@ const post: Post = {
       type: 'p',
       text: 'Many of the best things to do in Buenos Aires are free: the Palermo parks and rose garden, Plaza de Mayo, Caminito in La Boca, the San Telmo Sunday fair, the riverside nature reserve and Puerto Madero at sunset. Add free telescope nights, a historic tram and free tango, and you can fill several days without paying a single entry.',
     },
-    { type: 'h2', text: 'Free in the historic center' },
+    { type: 'h2', text: 'What is free to do in the historic center?' },
     {
       type: 'p',
       text: 'Start where the country started. Plaza de Mayo gathers the Casa Rosada, the Cabildo and the Metropolitan Cathedral around one square, and from there Avenida de Mayo runs west with its Belle Époque facades and old cafés. You can walk it end to end in half an hour and see the city’s political history on the way.',
@@ -45,10 +45,14 @@ const post: Post = {
         'reserva-costanera-sur': 'Trails between lagoons and grassland by the river, a few blocks from the skyscrapers. Free.',
       },
     },
-    { type: 'h2', text: 'Free in Palermo, Recoleta and the parks' },
+    { type: 'h2', text: 'What is free in Palermo, Recoleta and the parks?' },
     {
       type: 'p',
-      text: 'The Bosques de Palermo are the city’s big green lung: lakes, the Rosedal with thousands of roses, and enough lawn for a long picnic. Next door, the Carlos Thays Botanical Garden has shaded paths and greenhouses, also free. In the evening, Plaza Serrano and the cobbled streets of Palermo Soho fill with people, murals and design shops you can browse without buying.',
+      text: 'The Bosques de Palermo are the city’s big green lung: lakes, the Rosedal with thousands of roses, and enough lawn for a long picnic. Next door, the Carlos Thays Botanical Garden has shaded paths and greenhouses, also free. In the evening, Plaza Serrano and the streets of Palermo Soho fill with people and murals.',
+    },
+    {
+      type: 'p',
+      text: 'The design shops there can be browsed without buying anything.',
     },
     {
       type: 'p',
@@ -66,10 +70,14 @@ const post: Post = {
         'parque-memoria': 'A memorial park by the river, dedicated to the victims of state terrorism. Free.',
       },
     },
-    { type: 'h2', text: 'Free in San Telmo, La Boca and the south' },
+    { type: 'h2', text: 'What is free in San Telmo, La Boca and the south?' },
     {
       type: 'p',
-      text: 'On Sundays, the San Telmo fair stretches along Defensa street with antiques, crafts and street musicians; arrive before noon, because it fills up by mid-afternoon. Walk south to Parque Lezama, a historic park on a slope, and then on to La Boca, where Caminito’s colorful tin houses and street tango are free to see. Stay around Caminito and the Vuelta de Rocha, and go during the day.',
+      text: 'On Sundays, the San Telmo fair stretches along Defensa street with antiques, crafts and street musicians; arrive before noon, because it fills up by mid-afternoon. Walk south to Parque Lezama, a historic park on a slope, and then on to La Boca, where Caminito’s colorful tin houses and street tango are free to see.',
+    },
+    {
+      type: 'p',
+      text: 'Stay around Caminito and the Vuelta de Rocha, and go during the day.',
     },
     {
       type: 'p',

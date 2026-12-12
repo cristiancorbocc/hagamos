@@ -19,10 +19,14 @@ const post: Post = {
       type: 'p',
       text: 'When it rains in Buenos Aires, go indoors and go big: the Museo Nacional de Bellas Artes and the MALBA, a guided tour of the Teatro Colón or the Palacio Barolo, a covered market for lunch and a historic café for the afternoon. Summer storms are usually short, so keep a park in reserve for when the sun comes back.',
     },
-    { type: 'h2', text: 'Museums worth a rainy afternoon' },
+    { type: 'h2', text: 'Which museums are worth a rainy afternoon?' },
     {
       type: 'p',
-      text: 'Recoleta and Palermo hold the heavyweight museums, close enough to combine. The Museo Nacional de Bellas Artes has the country’s main art collection, from European masters to Argentine painting. The MALBA shows modern Latin American art, with names like Frida Kahlo and Xul Solar, and has its own cinema. In La Boca, Fundación Proa shows contemporary art facing the Riachuelo, and the Museo Benito Quinquela Martín is the house of the painter of the port.',
+      text: 'Recoleta and Palermo hold the heavyweight museums, close enough to combine. The Museo Nacional de Bellas Artes has the country’s main art collection, from European masters to Argentine painting. The MALBA shows modern Latin American art, with names like Frida Kahlo and Xul Solar, and has its own cinema.',
+    },
+    {
+      type: 'p',
+      text: 'In La Boca, Fundación Proa shows contemporary art facing the Riachuelo, and the Museo Benito Quinquela Martín is the house of the painter of the port.',
     },
     {
       type: 'places',
@@ -34,10 +38,14 @@ const post: Post = {
         quinquela: 'The home and studio of La Boca’s port painter, full of color and sculptures.',
       },
     },
-    { type: 'h2', text: 'Guided tours: see the city from the inside' },
+    { type: 'h2', text: 'Which guided tours are worth it on a rainy day?' },
     {
       type: 'p',
-      text: 'Rain is the perfect excuse for the tours you would skip on a sunny day. The Teatro Colón, one of the world’s great opera houses, runs guided visits through its halls and auditorium. The Palacio Barolo, a building inspired by Dante’s Divine Comedy, has tours that end at the top with a view over Avenida de Mayo. The Manzana de las Luces, a block of colonial buildings, offers tours that include historic tunnels.',
+      text: 'Rain is the perfect excuse for the tours you would skip on a sunny day. The Teatro Colón, one of the world’s great opera houses, runs guided visits through its halls and auditorium. The Palacio Barolo, a building inspired by Dante’s Divine Comedy, has tours that end at the top with a view over Avenida de Mayo.',
+    },
+    {
+      type: 'p',
+      text: 'The Manzana de las Luces, a block of colonial buildings, offers tours that include historic tunnels.',
     },
     {
       type: 'places',
@@ -49,10 +57,14 @@ const post: Post = {
         'centro-cultural-recoleta': 'Exhibitions, music and activities in a former convent next to the cemetery.',
       },
     },
-    { type: 'h2', text: 'With kids on a rainy day' },
+    { type: 'h2', text: 'What can you do with kids on a rainy day?' },
     {
       type: 'p',
-      text: 'The Planetarium in Palermo, the building shaped like a spaceship, has dome shows for all ages. In Caballito, the Museo Argentino de Ciencias Naturales is the classic for dinosaurs, minerals and animals. The Usina del Arte, a former power plant in La Boca, often programs concerts and activities for kids. For burning energy, there are trampoline parks and laser tag arenas across the city.',
+      text: 'The Planetarium in Palermo, the building shaped like a spaceship, has dome shows for all ages. In Caballito, the Museo Argentino de Ciencias Naturales is the classic for dinosaurs, minerals and animals. The Usina del Arte, a former power plant in La Boca, often programs concerts and activities for kids.',
+    },
+    {
+      type: 'p',
+      text: 'For burning energy, there are trampoline parks and laser tag arenas across the city.',
     },
     {
       type: 'places',
@@ -65,10 +77,14 @@ const post: Post = {
         'altitude-trampoline': 'A trampoline park with a climbing wall, a foam pit and a parkour zone, in Belgrano.',
       },
     },
-    { type: 'h2', text: 'Covered markets and historic cafés' },
+    { type: 'h2', text: 'Where can you wait out the rain at a market or café?' },
     {
       type: 'p',
-      text: 'Wait out the storm the porteño way, at a table. The Mercado de San Telmo is a 19th-century iron market with food stalls and antiques, and the Mercado del Progreso in Caballito is a neighborhood market with more than a hundred years of history. For the afternoon, the city’s historic cafés are made for rainy days: Café Tortoni on Avenida de Mayo, La Biela in Recoleta, where Borges used to sit, and Las Violetas in Almagro, famous for its afternoon tea and stained glass.',
+      text: 'Wait out the storm the porteño way, at a table. The Mercado de San Telmo is a 19th-century iron market with food stalls and antiques, and the Mercado del Progreso in Caballito is a neighborhood market with more than a hundred years of history.',
+    },
+    {
+      type: 'p',
+      text: 'For the afternoon, the city’s historic cafés are made for rainy days: Café Tortoni on Avenida de Mayo, La Biela in Recoleta, where Borges used to sit, and Las Violetas in Almagro, famous for its afternoon tea and stained glass.',
     },
     {
       type: 'places',

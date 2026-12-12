@@ -52,19 +52,27 @@ const post: Post = {
       type: 'p',
       text: 'Los horarios son los que publicó cada organizador para la primera semana de diciembre de 2026 y pueden cambiar en feriados. La agenda del sitio se actualiza todos los días con lo que pasa en la semana.',
     },
-    { type: 'h2', text: 'Teatro y espectáculos: la avenida Corrientes' },
+    { type: 'h2', text: '¿Qué espectáculos hay en la avenida Corrientes?' },
     {
       type: 'p',
-      text: 'La calle Corrientes, entre el Obelisco y el Abasto, concentra la mayor cantidad de salas de la ciudad. Casi todas tienen función de miércoles a domingo a partir de las 20 h y doble función los sábados. En diciembre de 2026 siguen en cartel comedias como La función que sale mal en el Multiteatro Comafi, el clásico policial La ratonera en el Teatro Liceo y Cuando Frank conoció a Carlitos en el Multitabarís.',
+      text: 'La calle Corrientes, entre el Obelisco y el Abasto, concentra la mayor cantidad de salas de la ciudad. Casi todas tienen función de miércoles a domingo a partir de las 20 h y doble función los sábados. En diciembre de 2026 sigue en cartel la comedia La función que sale mal en el Multiteatro Comafi.',
+    },
+    {
+      type: 'p',
+      text: 'Siguen también el clásico policial La ratonera en el Teatro Liceo y Cuando Frank conoció a Carlitos en el Multitabarís.',
     },
     {
       type: 'p',
       text: 'Para algo distinto, Teatro Ciego propone obras y cenas en oscuridad total, y Fuerza Bruta Aven es un espectáculo aéreo donde el público está de pie en medio de la acción. En el Teatro Colón, la ópera Die Walküre tiene funciones hasta el sábado 5 a las 20 h y cierra el domingo 6 a las 17 h.',
     },
-    { type: 'h2', text: 'Tango y música en vivo' },
+    { type: 'h2', text: '¿Dónde bailar tango y escuchar música en vivo de noche?' },
     {
       type: 'p',
-      text: 'Las milongas son el plan nocturno más porteño: se baila hasta tarde y varias dan clase para principiantes antes de empezar, así que no hace falta saber. Salón Canning y La Viruta, en Palermo, son de las más conocidas; La Catedral Club, en un galpón de Almagro, tiene un aire más bohemio. Los lunes, La Bomba de Tiempo llena el Konex con su show de percusión improvisada.',
+      text: 'Las milongas son el plan nocturno más porteño: se baila hasta tarde y varias dan clase para principiantes antes de empezar, así que no hace falta saber. Salón Canning y La Viruta, en Palermo, son de las más conocidas; La Catedral Club, en un galpón de Almagro, tiene un aire más bohemio.',
+    },
+    {
+      type: 'p',
+      text: 'Los lunes, La Bomba de Tiempo llena el Konex con su show de percusión improvisada.',
     },
     { type: 'places', ids: ['salon-canning', 'la-viruta', 'la-catedral-club', 'konex'] },
     {
@@ -72,10 +80,14 @@ const post: Post = {
       text: 'Si preferís escuchar sentado, Palermo tiene dos clubes de jazz con funciones casi todas las noches: Thelonious Club y Borges 1975, una librería y bar en una casona de Palermo Soho. Para recitales y fiestas, Niceto Club es un clásico de la noche de la ciudad.',
     },
     { type: 'places', ids: ['thelonious', 'borges-1975', 'niceto-club'] },
-    { type: 'h2', text: 'Bares notables y coctelerías' },
+    { type: 'h2', text: '¿Qué bares notables y coctelerías conviene probar de noche?' },
     {
       type: 'p',
-      text: 'Para una noche tranquila con historia, los bares notables son únicos de Buenos Aires: 36 Billares, sobre la Avenida de Mayo, tiene mesas de billar y tango; el Bar El Federal, en San Telmo, funciona en un edificio del siglo XIX con comida de bodegón. Para un trago de autor, Florería Atlántico, escondida debajo de una florería en Retiro, figura entre los mejores bares de América Latina.',
+      text: 'Para una noche tranquila con historia, los bares notables son únicos de Buenos Aires: 36 Billares, sobre la Avenida de Mayo, tiene mesas de billar y tango; el Bar El Federal, en San Telmo, funciona en un edificio del siglo XIX con comida de bodegón.',
+    },
+    {
+      type: 'p',
+      text: 'Para un trago de autor, Florería Atlántico, escondida debajo de una florería en Retiro, figura entre los mejores bares de América Latina.',
     },
     { type: 'places', ids: ['36-billares', 'bar-el-federal', 'floreria-atlantico', 'palermo-soho'] },
     { type: 'h2', text: 'Planes de noche gratis' },

@@ -47,7 +47,7 @@ const post: Post = {
         ['Fri 1 January 2027', 'New Year’s Day (national holiday)', 'Another quiet day; plan outdoor time.'],
       ],
     },
-    { type: 'h2', text: 'Recap: the long weekend of 5 to 8 December' },
+    { type: 'h2', text: 'What was the best free plan of the 5 to 8 December long weekend?' },
     {
       type: 'p',
       text: 'The best free plan of that weekend was the Italian Food Festival at the Palermo Racecourse (Hipódromo de Palermo), on Saturday 5 and Sunday 6 from 12 to 23 h. Entry was free and you paid for what you ate: pizza, pasta, risotto, focaccia and aperitivos in the open air.',
@@ -70,10 +70,14 @@ const post: Post = {
         'teatro-colon': 'One of the world’s great opera houses; the season closes in early December.',
       },
     },
-    { type: 'h2', text: 'Summer days: pools, parks and the river' },
+    { type: 'h2', text: 'Where can you cool off in December: pools, parks or the river?' },
     {
       type: 'p',
-      text: 'Parque Norte, across from the University City on Avenida Cantilo, opened its pool season on 28 November 2026 and stays open until 28 February 2027. Non-members can buy a day pass with pool access; check prices on the official site before going. The city’s own public pools had not announced their 2026-2027 season as of 2 December.',
+      text: 'Parque Norte, across from the University City on Avenida Cantilo, opened its pool season on 28 November 2026 and stays open until 28 February 2027. Non-members can buy a day pass with pool access; check prices on the official site before going.',
+    },
+    {
+      type: 'p',
+      text: 'The city’s own public pools had not announced their 2026-2027 season as of 2 December.',
     },
     {
       type: 'p',
@@ -89,7 +93,7 @@ const post: Post = {
         tigre: 'Islands and canals of the Paraná Delta by boat, under an hour from the city.',
       },
     },
-    { type: 'h2', text: 'Nights out: tango, views and theater' },
+    { type: 'h2', text: 'Where can you go out at night in December?' },
     {
       type: 'p',
       text: 'Summer nights are made for going out late. Milongas such as Salón Canning and La Viruta in Palermo dance until the early hours, and some offer beginner classes before the dance starts. For views over the city, the Obelisco viewpoint opens until 23:45 from Thursday to Saturday and until 21 h from Sunday to Wednesday, with a ticket.',
@@ -104,10 +108,14 @@ const post: Post = {
         'floreria-atlantico': 'A cocktail bar hidden under a flower shop, ranked among Latin America’s best bars.',
       },
     },
-    { type: 'h2', text: 'Culture on rainy or very hot afternoons' },
+    { type: 'h2', text: 'What can you do on rainy or very hot afternoons?' },
     {
       type: 'p',
-      text: 'When the heat peaks, indoor culture is the move. Palacio Libertad, the former central post office by the river, shows Mercedes Sosa as a photographer until May 2027, from Wednesday to Sunday, 14 to 20 h, among several other exhibitions. The site’s full agenda, updated three times a week, lists theater, music, cinema and exhibitions day by day, in Spanish but easy to follow.',
+      text: 'When the heat peaks, indoor culture is the move. Palacio Libertad, the former central post office by the river, shows Mercedes Sosa as a photographer until May 2027, from Wednesday to Sunday, 14 to 20 h, among several other exhibitions.',
+    },
+    {
+      type: 'p',
+      text: 'The site’s full agenda, updated three times a week, lists theater, music, cinema and exhibitions day by day, in Spanish but easy to follow.',
     },
     { type: 'cta', to: '/en', label: 'More of Buenos Aires in English' },
     { type: 'cta', to: '/en/whats-on', label: 'What’s on this week, in English' },

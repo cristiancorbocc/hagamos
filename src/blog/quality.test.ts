@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PLACES } from '../places/places';
+import { withGlance } from './glance';
 import { POSTS, postText, type Post } from './posts';
 
 // Controles de calidad para escribir muchos artículos sin bajar el nivel (la rutina diaria los tiene que pasar).
@@ -105,6 +106,24 @@ describe('blog: estándar best-in-class', () => {
       expect(p.description.length, `${msg}: descripción`).toBeGreaterThanOrEqual(120);
       // Nada de muletillas genéricas de IA.
       expect(postText(p), msg).not.toMatch(/en conclusión|sin duda alguna|ciudad vibrante|no te lo podés perder|sumergite/i);
+    }
+  });
+});
+
+// GEO-06 (12/12/2026): las IAs toman respuestas de H2 escritos como pregunta con un primer párrafo directo de 40 a 60
+// palabras. Vale para todas las guías, en español y en inglés (docs/PLAN_BLOG.md).
+describe('blog: respuestas que las IAs pueden citar', () => {
+  const count = (s: string) => (s.match(/[\p{L}\p{N}]+/gu) ?? []).length;
+  it('cada guía tiene al menos dos H2 en pregunta con respuesta directa de 40 a 60 palabras y una tabla', () => {
+    for (const p of POSTS) {
+      const isQuestion = (t: string) => (p.lang === 'en' ? /\?$/.test(t.trim()) : /^¿.+\?$/.test(t.trim()));
+      const direct = p.blocks.filter((b, i) => {
+        const next = p.blocks[i + 1];
+        return b.type === 'h2' && isQuestion(b.text) && next?.type === 'p' && count(next.text) >= 40 && count(next.text) <= 60;
+      });
+      expect(direct.length, `${p.slug}: H2 en pregunta con primer párrafo de 40 a 60 palabras`).toBeGreaterThanOrEqual(2);
+      // "De un vistazo" sale solo de los lugares de la guía (glance.ts) salvo que la guía traiga su propia tabla.
+      expect(withGlance(p).blocks.some((b) => b.type === 'table'), `${p.slug}: falta el cuadro De un vistazo o una tabla`).toBe(true);
     }
   });
 });
