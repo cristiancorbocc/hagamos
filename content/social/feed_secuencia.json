@@ -757,6 +757,34 @@
    "serie": "finde-en-caba",
    "estado": "planificada",
    "at": "2026-12-11T18:31:12.953Z"
+  },
+  {
+   "stem": "2026-12-13-3",
+   "date": "2026-12-13",
+   "publishAt": "08:00",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Belgrano",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T04:23:42.326Z"
+  },
+  {
+   "stem": "2026-12-13",
+   "date": "2026-12-13",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Monserrat",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T04:23:38.295Z"
   }
  ]
 }
