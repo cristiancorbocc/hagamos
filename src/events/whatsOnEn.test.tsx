@@ -11,7 +11,7 @@ import { llmsTxt, seoPages, sitemapXml } from '../seo/meta';
 import { memoryStore } from '../test/fixtures';
 import { otherLanguagePath } from '../i18n/langSwitch';
 import { AGENDA_EVENTS, agendaPath, displayTitle, occursBetween, vigente } from './agenda';
-import { CATEGORIES, addDays, todayInBuenosAires, type AgendaEvent } from './importer';
+import { CATEGORIES, addDays, type AgendaEvent } from './importer';
 import { CATEGORY_EN, EN_WHATS_ON_PATH, barrioEn, datesEn, dayEn, whatsOnDescription, whatsOnWeek } from './whatsOnEn';
 
 const TODAY = '2026-12-10'; // jueves
@@ -139,7 +139,8 @@ describe('/en/whats-on: la página', () => {
 
 describe('/en/whats-on: con la agenda real', () => {
   it('todo lo que lista es de esta semana y tiene ficha', () => {
-    const today = todayInBuenosAires();
+    // Fecha fija: con la real, el test dependía del día en que corría (CUR-08).
+    const today = '2026-12-12';
     const week = whatsOnWeek(AGENDA_EVENTS, today);
     for (const e of week.sections.flatMap((s) => s.events)) {
       expect(occursBetween(e, today, addDays(today, 6)), e.id).toBe(true);

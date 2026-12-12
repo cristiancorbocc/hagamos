@@ -16,6 +16,7 @@
 // aviso para que el curador lo complete. Lo descartado no queda en borrador. Autocontenido con extensiones .ts: lo ejecuta Node directo.
 
 import { addDays, destinosDeAlias, fromIso, ID_AGENDA, titleKey, type AgendaEvent, type AliasAgenda, type CopiaOculta } from './importer.ts';
+import { sinHora } from './horario.ts';
 import { zoneOfBarrio } from './zones.ts';
 
 /** Desde esta fecha de verificación (`fetchedAt`) rige el gate completo. Lo anterior se re-verifica en ≤14 días. */
@@ -53,8 +54,6 @@ export interface ContextoGate {
 export const aplicaGate = (e: Pick<AgendaEvent, 'fetchedAt'>) => e.fetchedAt >= GATE_DESDE;
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-/** "20 h", "20:30 h", "a las 21", "desde las 15.30", "de 20 a 2", "11 a 19.30", "21.30 h", "20hs". */
-const TIENE_HORA = /\b\d{1,2}([:.]\d{2})?\s*(h|hs|horas)\b|\blas \d{1,2}([:.]\d{2})?\b|\b\d{1,2}([:.]\d{2})? a \d{1,2}([:.]\d{2})?\b/i;
 /** Calle y altura ("Corrientes 1530"), esquina ("Av. de Mayo y Perú") o sin número oficial ("Av. Sarmiento s/n"). */
 const DIRECCION_REAL = /[a-záéíóúñ.]{2,}\s+\d{1,5}\b|\S\s+y\s+\S|[a-záéíóúñ.]{2,}\s+s\/n\b/i;
 
@@ -81,7 +80,7 @@ export function revisarPlan(e: AgendaEvent, otrosCurados: readonly AgendaEvent[]
   if (ctx.vigencia !== false && ISO.test(e.end) && e.end < ctx.today) f.push({ criterio: 'fecha', motivo: 'ya terminó' });
   // Sin hora de inicio se publica igual con el día (dueño, 09/12/2026: "no puede quedar afuera el plan"): el curador
   // la busca en redes y foros del organizador o la sala y, si no aparece, la ficha dice "hora a confirmar en la fuente".
-  if (!TIENE_HORA.test(e.schedule))
+  if (sinHora(e))
     f.push({ criterio: 'fecha', motivo: `sin hora de inicio: buscarla en redes o foros ("${e.schedule}")`, aviso: true });
   if (e.recurring && !(e.weekdays && e.weekdays.length > 0)) f.push({ criterio: 'fecha', motivo: 'cartelera sin días de la semana', aviso: true });
   if (e.days?.some((d) => d < e.start || d > e.end)) f.push({ criterio: 'fecha', motivo: 'days fuera de start/end' });
@@ -259,26 +258,179 @@ export function textoFichas(fecha: string, fichas: Readonly<Record<string, Ficha
   return `{\n  "fecha": ${JSON.stringify(fecha)},\n  "fichas": {${lineas.length > 0 ? `\n${lineas.join(',\n')}\n  ` : ''}}\n}\n`;
 }
 
-export type EstadoUrl = 'activa' | 'caida' | 'bloqueada';
+/**
+ * Estado de una fuente tras mirarla en red:
+ *  - activa: 2xx/3xx con contenido real.
+ *  - caida: 404/410, la página ya no existe (definitivo).
+ *  - dudosa: no resuelve el dominio (DNS). Puede ser una falla puntual de red: recién cuenta si se repite.
+ *  - estacionada: el dominio responde pero es una página de dominio a la venta o estacionado. Igual que "dudosa".
+ *  - bloqueada: 401/403/429/5xx o timeout: el sitio puede estar bien, solo no deja entrar al robot.
+ */
+export type EstadoUrl = 'activa' | 'caida' | 'dudosa' | 'estacionada' | 'bloqueada';
 
-/** Cómo leer la respuesta de una fuente: 2xx/3xx activa; 404/410 o sin dominio caída; el resto, bloqueada. */
-export function estadoDeRespuesta(status: number | 'sin-dominio' | 'error'): EstadoUrl {
-  if (status === 'sin-dominio') return 'caida';
+/** Corridas distintas (días) en que una fuente "dudosa" o "estacionada" tiene que fallar antes de sacar el plan (CUR-09). */
+export const CORRIDAS_PARA_CAIDA = 2;
+
+/** Cómo leer la respuesta de una fuente. Una falla de DNS ya no es "caída" sola: 'dudosa' (hace falta repetirla). */
+export function estadoDeRespuesta(status: number | 'sin-dominio' | 'error' | 'estacionada'): EstadoUrl {
+  if (status === 'sin-dominio') return 'dudosa';
+  if (status === 'estacionada') return 'estacionada';
   if (status === 'error') return 'bloqueada';
   if (status >= 200 && status < 400) return 'activa';
   if (status === 404 || status === 410) return 'caida';
   return 'bloqueada';
 }
 
+const sinTildes = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/** Frases típicas de una página de dominio estacionado o a la venta (inglés y castellano). */
+const FRASES_ESTACIONADO = [
+  'this domain is for sale',
+  'this domain may be for sale',
+  'domain is for sale',
+  'domain for sale',
+  'domain parking',
+  'parked domain',
+  'parked free',
+  'this domain is parked',
+  'buy this domain',
+  'make an offer on this domain',
+  'the domain name is for sale',
+  'this domain has expired',
+  'compra este dominio',
+  'comprar este dominio',
+  'este dominio esta a la venta',
+  'dominio a la venta',
+  'dominio en venta',
+  'dominio estacionado',
+  'este dominio esta en venta',
+  'sedoparking',
+];
+
+/** Dominios de mercados de dominios y estacionamiento: si una fuente termina redirigiendo ahí, ya no es la fuente. */
+const HOSTS_ESTACIONAMIENTO = [
+  'sedo.com',
+  'sedoparking.com',
+  'dan.com',
+  'afternic.com',
+  'hugedomains.com',
+  'parkingcrew.net',
+  'bodis.com',
+  'above.com',
+  'undeveloped.com',
+  'uniregistry.com',
+  'domainmarket.com',
+  'parklogic.com',
+  'godaddy.com',
+  'dominios.com',
+];
+
+const hostDe = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+  } catch {
+    return '';
+  }
+};
+
 /**
- * Validación 1 con el resultado de red. Fuente caída (404/410 o dominio caído) = el plan ya no se puede confirmar:
- * grave. Fuente que bloquea robots = el plan sigue disponible: aviso si la verificación pasó la tolerancia.
+ * ¿La página que respondió es de un dominio estacionado o a la venta? Mira el texto (primeros 30 KB), y si la fuente
+ * terminó en otro dominio, si ese es un mercado de dominios. Prudente: una página real de un plan casi nunca dice estas frases.
  */
-export function fallaDeFuente(estado: EstadoUrl, fetchedAt: string, today: string): Falla | null {
+export function esDominioEstacionado(cuerpo: string, urlFinal: string, urlOriginal: string): boolean {
+  const host = hostDe(urlFinal);
+  if (host && host !== hostDe(urlOriginal) && HOSTS_ESTACIONAMIENTO.some((h) => host === h || host.endsWith(`.${h}`))) return true;
+  const texto = sinTildes(cuerpo.slice(0, 30_000));
+  return FRASES_ESTACIONADO.some((frase) => texto.includes(frase));
+}
+
+/** Registro de fuentes con falla no definitiva (content/curaduria/fuentes-dudosas.json): url → días en que falló. */
+export type RegistroFuentes = Record<string, { estado: EstadoUrl; dias: string[] }>;
+
+/**
+ * Suma la corrida de hoy al registro. Una fuente que vuelve a estar activa se borra del registro (la falla era
+ * puntual); una dudosa/estacionada suma el día (una sola vez por día, así correr dos veces el mismo día no cuenta doble).
+ * Devuelve el registro nuevo y, por URL, cuántas corridas distintas lleva fallando (incluida la de hoy).
+ */
+export function registrarFuentes(
+  previo: Readonly<RegistroFuentes>,
+  estados: ReadonlyMap<string, EstadoUrl>,
+  today: string,
+): { registro: RegistroFuentes; corridas: Map<string, number> } {
+  const registro: RegistroFuentes = {};
+  const corridas = new Map<string, number>();
+  for (const [url, ant] of Object.entries(previo)) if (!estados.has(url)) registro[url] = ant; // no se miró hoy: se conserva
+  for (const [url, estado] of estados) {
+    if (estado !== 'dudosa' && estado !== 'estacionada') continue;
+    const dias = [...new Set([...(previo[url]?.dias ?? []), today])].sort().slice(-10);
+    registro[url] = { estado, dias };
+    corridas.set(url, dias.length);
+  }
+  return { registro, corridas };
+}
+
+/** Lee el registro tolerando archivos rotos: lo que no tiene forma de registro se ignora (nunca tira la corrida). */
+export function registroDeArchivo(json: unknown): RegistroFuentes {
+  const out: RegistroFuentes = {};
+  if (!json || typeof json !== 'object' || Array.isArray(json)) return out;
+  for (const [url, v] of Object.entries(json as Record<string, unknown>)) {
+    const dias = (v as { dias?: unknown })?.dias;
+    const estado = (v as { estado?: unknown })?.estado;
+    if (!Array.isArray(dias) || (estado !== 'dudosa' && estado !== 'estacionada')) continue;
+    out[url] = { estado, dias: dias.filter((d): d is string => typeof d === 'string' && ISO.test(d)) };
+  }
+  return out;
+}
+
+/**
+ * Validación 1 con el resultado de red. 404/410 = el plan ya no se puede confirmar: grave. Dominio sin resolver o
+ * estacionado = grave solo si falló en `corridas` (≥ CORRIDAS_PARA_CAIDA) corridas distintas; antes, aviso (una falla de
+ * DNS o un timeout puntual no borra nada). Fuente que bloquea robots = el plan sigue disponible: aviso si la
+ * verificación pasó la tolerancia.
+ */
+export function fallaDeFuente(estado: EstadoUrl, fetchedAt: string, today: string, corridas = 1): Falla | null {
   if (estado === 'activa') return null;
-  if (estado === 'caida') return { criterio: 'fuente', motivo: 'la fuente ya no existe (404/410 o dominio caído)' };
+  if (estado === 'caida') return { criterio: 'fuente', motivo: 'la fuente ya no existe (404/410)' };
+  if (estado === 'dudosa' || estado === 'estacionada') {
+    const que = estado === 'dudosa' ? 'el dominio no responde' : 'el dominio está estacionado o a la venta';
+    return corridas >= CORRIDAS_PARA_CAIDA
+      ? { criterio: 'fuente', motivo: `la fuente ya no existe (${que} en ${corridas} corridas distintas)` }
+      : { criterio: 'fuente', motivo: `${que}: se reintenta en la próxima corrida antes de sacar el plan`, aviso: true };
+  }
   const dias = Math.round((fromIso(today).getTime() - fromIso(fetchedAt).getTime()) / 86400000);
   return dias <= TOLERANCIA_BLOQUEO_DIAS
     ? null
     : { criterio: 'fuente', motivo: `la fuente no responde al robot y la verificación tiene ${dias} días: re-verificar a mano`, aviso: true };
+}
+
+/** Un plan sacado por fuente caída: se guarda entero (no se borra el dato) para volver si la fuente revive. */
+export interface PlanFueraDeLinea {
+  event: AgendaEvent;
+  motivo: string;
+  desde: string;
+}
+
+/** Lee el archivo de planes fuera de línea ignorando lo que no tiene forma de plan. */
+export function fueraDeLineaDeArchivo(json: unknown): PlanFueraDeLinea[] {
+  if (!Array.isArray(json)) return [];
+  return json.filter(
+    (x): x is PlanFueraDeLinea =>
+      !!x && typeof x === 'object' && typeof (x as PlanFueraDeLinea).event?.id === 'string' && typeof (x as PlanFueraDeLinea).event?.sourceUrl === 'string' && typeof (x as PlanFueraDeLinea).desde === 'string',
+  );
+}
+
+/** Los que vuelven: la fuente está activa otra vez y el plan todavía no terminó. El resto sigue fuera de línea (sin perderse). */
+export function volverDeFueraDeLinea(
+  fuera: readonly PlanFueraDeLinea[],
+  estados: ReadonlyMap<string, EstadoUrl>,
+  today: string,
+): { vuelven: AgendaEvent[]; siguenFuera: PlanFueraDeLinea[] } {
+  const vuelven: AgendaEvent[] = [];
+  const siguenFuera: PlanFueraDeLinea[] = [];
+  for (const p of fuera) {
+    if (p.event.end < today) continue; // terminó mientras estaba fuera: ya no hay nada que mostrar
+    if (estados.get(p.event.sourceUrl) === 'activa') vuelven.push(p.event);
+    else siguenFuera.push(p);
+  }
+  return { vuelven, siguenFuera };
 }

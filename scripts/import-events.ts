@@ -58,8 +58,15 @@ import {
   fichasDe,
   fichasDeArchivo,
   GATE_DESDE,
+  esDominioEstacionado,
   estadoDeRespuesta,
   fallaDeFuente,
+  fueraDeLineaDeArchivo,
+  registrarFuentes,
+  registroDeArchivo,
+  volverDeFueraDeLinea,
+  type PlanFueraDeLinea,
+  type RegistroFuentes,
   filtrarCurados,
   textoAlias,
   textoFichas,
@@ -76,6 +83,8 @@ const reportFile = join(root, 'importer-report.json');
 const curatedFile = join(root, 'content', 'curated-events.json');
 const escapadasFile = join(root, 'src', 'escapadas', 'escapadas.ts');
 const placesFile = join(root, 'src', 'places', 'places.ts');
+const fuentesDudosasFile = join(root, 'content', 'curaduria', 'fuentes-dudosas.json');
+const fueraDeLineaFile = join(root, 'content', 'curaduria', 'fuera-de-linea.json');
 const descartesFile = join(root, 'content', 'curaduria', 'descartes.md');
 const bitacoraFile = join(root, 'content', 'agenda', 'bitacora.md');
 // En content/curaduria/, que el workflow de la agenda ya publica (agenda-diaria.yml).
@@ -273,18 +282,33 @@ async function readSource(source: SourceEntry, now: Date, leidas: FichasLeidas):
 
 const GATE_CONCURRENCIA = 6;
 
-/** Estado real de una URL: HEAD y, si el sitio no lo acepta, GET. */
+/**
+ * Estado real de una URL. GET (con el cuerpo) para poder detectar dominios estacionados o a la venta (CUR-09).
+ * Un dominio que no resuelve se reintenta una vez en la misma corrida: una falla de DNS puntual no cuenta.
+ */
 async function estadoUrl(url: string): Promise<ReturnType<typeof estadoDeRespuesta>> {
-  const pedir = (method: 'HEAD' | 'GET') =>
-    fetch(url, { method, redirect: 'follow', headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
-  try {
-    let r = await pedir('HEAD');
-    if ([403, 405, 501].includes(r.status)) r = await pedir('GET');
-    return estadoDeRespuesta(r.status);
-  } catch (error) {
-    const code = (error as { cause?: { code?: string } }).cause?.code;
-    return estadoDeRespuesta(code === 'ENOTFOUND' || code === 'EAI_NONAME' ? 'sin-dominio' : 'error');
+  const pedir = () => fetch(url, { method: 'GET', redirect: 'follow', headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
+  for (let intento = 0; intento < 2; intento++) {
+    try {
+      const r = await pedir();
+      if (r.status >= 200 && r.status < 400) {
+        const cuerpo = (await r.text().catch(() => '')).slice(0, 30_000);
+        return estadoDeRespuesta(esDominioEstacionado(cuerpo, r.url || url, url) ? 'estacionada' : r.status);
+      }
+      return estadoDeRespuesta(r.status);
+    } catch (error) {
+      const code = (error as { cause?: { code?: string } }).cause?.code;
+      if (code === 'ENOTFOUND' || code === 'EAI_NONAME') {
+        if (intento === 0) {
+          await sleep(3000);
+          continue;
+        }
+        return estadoDeRespuesta('sin-dominio');
+      }
+      return estadoDeRespuesta('error');
+    }
   }
+  return estadoDeRespuesta('error');
 }
 
 /** Chequea muchas URLs (sin repetir) con pocas conexiones a la vez. */
@@ -343,7 +367,7 @@ async function gateEscapadas(today: string, revisarTodo: boolean): Promise<GateE
     const fallas: string[] = [];
     const estados = e.fuentes.map((u) => fuentes.get(u) ?? 'bloqueada');
     if (!estados.includes('activa')) {
-      const f = fallaDeFuente(estados.includes('bloqueada') ? 'bloqueada' : 'caida', e.verified, today);
+      const f = fallaDeFuente(estados.includes('caida') ? 'caida' : 'bloqueada', e.verified, today);
       if (f) fallas.push(f.motivo);
     }
     try {
@@ -365,27 +389,58 @@ async function gateEscapadas(today: string, revisarTodo: boolean): Promise<GateE
   return res;
 }
 
-async function gateCuraduria(today: string, publicados: AgendaEvent[], revisarTodo: boolean): Promise<ResultadoGate> {
-  const curados: AgendaEvent[] = existsSync(curatedFile) ? JSON.parse(readFileSync(curatedFile, 'utf8')) : [];
+interface ResultadoCuraduria extends ResultadoGate {
+  /** Planes sacados por fuente caída, guardados enteros para volver si la fuente revive (no se borra el dato). */
+  fueraDeLinea: PlanFueraDeLinea[];
+  /** Volvieron esta corrida: la fuente estaba activa otra vez. */
+  volvieron: AgendaEvent[];
+  /** Registro de fuentes con falla no definitiva, a guardar. */
+  registro: RegistroFuentes;
+  registroLeido: RegistroFuentes;
+  /** Fuentes con falla no definitiva hoy: todavía no sacan nada. */
+  enObservacion: Array<{ id: string; motivo: string }>;
+}
+
+async function gateCuraduria(today: string, publicados: AgendaEvent[], revisarTodo: boolean): Promise<ResultadoCuraduria> {
+  const curadosArchivo: AgendaEvent[] = existsSync(curatedFile) ? JSON.parse(readFileSync(curatedFile, 'utf8')) : [];
+  const registroLeido = registroDeArchivo(leerJson(fuentesDudosasFile));
+  const fuera = fueraDeLineaDeArchivo(leerJson(fueraDeLineaFile));
   const ctx = { today, publicados, lugares: nombresDeLugares() };
-  // --revisar-todo (solo para probar): aplica el gate completo también a lo verificado antes de GATE_DESDE.
-  const res = filtrarCurados(curados, ctx, revisarTodo);
-  if (SIN_RED) return res;
+  if (SIN_RED) {
+    return { ...filtrarCurados(curadosArchivo, ctx, revisarTodo), fueraDeLinea: fuera, volvieron: [], registro: registroLeido, registroLeido, enObservacion: [] };
+  }
+
+  // Una sola pasada de red: las fuentes de la agenda en alcance y las de los planes que están fuera de línea (para que vuelvan si reviven).
+  const enAlcanceUrls = curadosArchivo.filter((e) => revisarTodo || aplicaGate(e)).map((e) => e.sourceUrl);
+  const estados = await estadosUrls([...enAlcanceUrls, ...fuera.map((p) => p.event.sourceUrl)]);
+  const { registro, corridas } = registrarFuentes(registroLeido, estados, today);
+  const { vuelven, siguenFuera } = volverDeFueraDeLinea(fuera, estados, today);
+  const idsActuales = new Set(curadosArchivo.map((e) => e.id));
+  const volvieron = vuelven.filter((e) => !idsActuales.has(e.id));
+  const res = filtrarCurados([...curadosArchivo, ...volvieron], ctx, revisarTodo);
 
   // Validación 1: la fuente de cada plan sigue en pie.
-  const enAlcance = res.aprobados.filter((e) => revisarTodo || aplicaGate(e));
-  const estados = await estadosUrls(enAlcance.map((e) => e.sourceUrl));
   const caidos = new Map<string, Falla>();
   const avisos = [...res.avisos];
-  for (const e of enAlcance) {
-    const f = fallaDeFuente(estados.get(e.sourceUrl) ?? 'bloqueada', e.fetchedAt, today);
+  const enObservacion: ResultadoCuraduria['enObservacion'] = [];
+  for (const e of res.aprobados.filter((x) => revisarTodo || aplicaGate(x) || volvieron.includes(x))) {
+    const f = fallaDeFuente(estados.get(e.sourceUrl) ?? 'bloqueada', e.fetchedAt, today, corridas.get(e.sourceUrl) ?? 1);
     if (f && esGrave(f)) caidos.set(e.id, f);
-    else if (f) avisos.push({ event: e, fallas: [f] });
+    else if (f) {
+      avisos.push({ event: e, fallas: [f] });
+      if (corridas.has(e.sourceUrl)) enObservacion.push({ id: e.id, motivo: f.motivo });
+    }
   }
+  const sacados = res.aprobados.filter((e) => caidos.has(e.id));
   return {
     aprobados: res.aprobados.filter((e) => !caidos.has(e.id)),
-    descartados: [...res.descartados, ...res.aprobados.filter((e) => caidos.has(e.id)).map((e) => ({ event: e, fallas: [caidos.get(e.id)!] }))],
+    descartados: [...res.descartados, ...sacados.map((e) => ({ event: e, fallas: [caidos.get(e.id)!] }))],
     avisos: avisos.filter((a) => !caidos.has(a.event.id)),
+    fueraDeLinea: [...siguenFuera, ...sacados.map((e) => ({ event: e, motivo: caidos.get(e.id)!.motivo, desde: today }))],
+    volvieron,
+    registro,
+    registroLeido,
+    enObservacion,
   };
 }
 
@@ -483,7 +538,15 @@ async function main(): Promise<void> {
       if (leidasArchivo !== null && !SIN_RED) writeFileSync(leidasFile, `${JSON.stringify(podarLeidas(leidas, today), null, 2)}\n`);
       writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
     }
-    if (cur.descartados.length > 0) writeFileSync(curatedFile, `${JSON.stringify(cur.aprobados, null, 2)}\n`);
+    if (cur.descartados.length > 0 || cur.volvieron.length > 0) writeFileSync(curatedFile, `${JSON.stringify(cur.aprobados, null, 2)}\n`);
+    // Lo sacado por fuente caída no se borra: queda entero acá y vuelve solo si la fuente revive (CUR-09). Con el
+    // archivo roto no se pisa (leerJson ya avisó): así no se pierde ningún plan.
+    if (!SIN_RED && leerJson(fueraDeLineaFile) !== null && JSON.stringify(cur.fueraDeLinea) !== JSON.stringify(fueraDeLineaDeArchivo(leerJson(fueraDeLineaFile)))) {
+      writeFileSync(fueraDeLineaFile, `${JSON.stringify(cur.fueraDeLinea, null, 2)}\n`);
+    }
+    if (!SIN_RED && leerJson(fuentesDudosasFile) !== null && JSON.stringify(cur.registro) !== JSON.stringify(cur.registroLeido)) {
+      writeFileSync(fuentesDudosasFile, `${JSON.stringify(cur.registro, null, 2)}\n`);
+    }
     if (esc.descartadas.length > 0) {
       let fuente = readFileSync(escapadasFile, 'utf8');
       for (const d of esc.descartadas) fuente = quitarEscapada(fuente, d.escapada.slug) ?? fuente;
@@ -515,7 +578,8 @@ async function main(): Promise<void> {
   lines.push(
     `### Quality Gate${revisarTodo ? ' (todo, como si fuera nuevo)' : ''}`,
     '',
-    `- Agenda curada: ${cur.aprobados.length} publicadas, ${cur.descartados.length} descartadas.`,
+    `- Agenda curada: ${cur.aprobados.length} publicadas, ${cur.descartados.length} descartadas (${cur.fueraDeLinea.length} planes fuera de línea por fuente caída, guardados enteros; ${cur.volvieron.length} volvieron hoy).`,
+    ...cur.enObservacion.map((o) => `  - en observación (todavía se ve): \`${o.id}\`: ${o.motivo}`),
     `- Escapadas: ${esc.revisadas} revisadas con Nominatim + OSRM, ${esc.descartadas.length} descartadas${esc.sinValidar.length ? `, ${esc.sinValidar.length} sin validar hoy (servicio de mapas caído)` : ''}.`,
     ...cur.descartados.map((d) => `  - \`${d.event.id}\`: ${d.fallas.map((f) => `[${f.criterio}] ${f.motivo}`).join('; ')}`),
     ...esc.descartadas.map((d) => `  - escapada \`${d.escapada.slug}\`: ${d.fallas.join('; ')}`),
