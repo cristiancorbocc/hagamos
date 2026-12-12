@@ -75,7 +75,18 @@ const relojes = ROBOTS_RELOJ.map((r) => {
 
 // 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h
 const turnosHoy = slotsFor(hoy).map((h) => ({ fecha: hoy, hora: h, stem: `${hoy}${SLOT_STEM[h] ?? ''}` }));
-const turnos = evaluarTurnos(turnosHoy, (stem) => leerJson(`content/social/publicado/${stem}.json`), hora);
+const leerPublicado = (stem) => leerJson(`content/social/publicado/${stem}.json`);
+const turnos = evaluarTurnos(turnosHoy, leerPublicado, hora);
+// Cierre del día anterior (auditoría RED-21): hasta las 08:00 también se evalúan los turnos de ayer, que después de
+// medianoche quedaban sin revisar.
+if (hora < '08:00') {
+  const ayer = sumarDias(hoy, -1);
+  const turnosAyer = slotsFor(ayer).map((h) => ({ fecha: ayer, hora: h, stem: `${ayer}${SLOT_STEM[h] ?? ''}` }));
+  const cierre = evaluarTurnos(turnosAyer, leerPublicado, '23:59');
+  turnos.vencidos += cierre.vencidos;
+  turnos.problemas.push(...cierre.problemas.map((x) => ({ ...x, falta: `${x.falta} (ayer ${x.fecha.slice(8, 10)}/${x.fecha.slice(5, 7)})` })));
+  if (cierre.estado === ROJO || (cierre.estado === AMARILLO && turnos.estado === VERDE)) turnos.estado = cierre.estado;
+}
 // La semana completa anterior (sin hoy), desde que rige la grilla de 6 turnos: en hora por red y la misma pieza dos
 // veces a la vista (auditoría RED-01 y RED-02, 10/12/2026). El detalle, con node scripts/social/puntualidad.mjs.
 let puntualidad = null;
@@ -195,7 +206,7 @@ try {
   experimentos = `no se pudo evaluar el registro (${e.message.slice(0, 100)})`;
 }
 
-const { general, md } = armarParte({ experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
+const { general, md } = armarParte({ minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(

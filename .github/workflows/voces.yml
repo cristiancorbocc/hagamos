@@ -8,7 +8,16 @@ name: Voces
 on:
   push:
     branches: [main]
-    paths: ['content/social/cola/**']
+    # Solo lo que cambia una voz (auditoría AUT-09/11): los textos de la cola (.json; las placas no tienen voz), el código de
+    # la voz, sus referencias y el registro que rota locutores y cierres. Antes corría con cualquier archivo de la cola.
+    paths:
+      - 'content/social/cola/*.json'
+      - 'content/social/voz_registro.json'
+      - 'scripts/social/voz*.mjs'
+      - 'scripts/social/voz*.py'
+      - 'scripts/social/voz-ref/**'
+      - 'scripts/social/requirements-voz.txt'
+      - '.github/workflows/voces.yml'
   schedule:
     # 06:17, 10:17 y 18:17 de Buenos Aires (respaldo si la cola llegó con [skip ci]).
     - cron: '17 9,13,21 * * *'
@@ -19,12 +28,17 @@ permissions:
 
 concurrency:
   group: voces
+  # No se cancela la corrida vieja: Chatterbox tarda ~12 min por pieza y una cancelación pierde el segmento en curso, y la
+  # corrida nueva puede arrancar antes de que la vieja guarde su caché. GitHub ya deja una sola en espera y descarta las
+  # intermedias, y cada corrida solo genera lo que falta (el 'pedido'), así que no se pierde ninguna voz.
   cancel-in-progress: false
 
 jobs:
   voces:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    # Estimado 12/12/2026 (AUT-11): Chatterbox ~25x el audio en CPU, voz de ~30 s ≈ 12 min por pieza; el 30 % de ~12 piezas
+    # (hoy y mañana) ≈ 4 piezas ≈ 50 min + 10 min de instalar y bajar el modelo (3 GB, en caché) ≈ 60 min. Con margen x2.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { MUSICA_KEY, PISTAS, siguientePista, useMusica, usarFabrica, type Reproductor } from './musica';
