@@ -36,6 +36,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Voz y número de placa, siempre el mismo puesto (dueño 12/12: "Necesito no vuelva a ocurrir"):** los rankings de bares (10/12),
+  heladerías (11/12) y pizzerías (12/12) salieron con la voz contando 3, 2, 1 y las placas 01, 02, 03. Arreglo en `render.mjs` +
+  control `scripts/social/puestos.mjs` (frena en `validate.mjs`, sellos de placas y video). Parques del 13/12 08:00 redibujado (PR pendiente del sí). Lo publicado no se tocó.
 - **Agenda del 12 al 20/12 (pedido del dueño, 12/12):** 5 obras de teatro independiente con ficha de Teatrina
   (fuente nueva). 8 ferias navideñas que solo figuran en EZ Ferias (Feria Kawaii, Random Navidad, Makers, Mercado
   Creativo, Ojos Negros, Navidead, Yukai Fest, Feria del Bodegón) siguen afuera hasta que las confirme la organización.

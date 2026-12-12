@@ -19,6 +19,7 @@ import { GOLPE_DESDE, vozRespiradaProblems } from './voz.mjs';
 import { vozElegidaProblems } from './voz-evolutiva.mjs';
 import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
+import { puestosProblems } from './puestos.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
 import { xLinkMode, xProblems, xText } from './x.mjs';
@@ -388,6 +389,8 @@ export function editorialProblems(p, ctx = {}) {
     ...vozElegidaProblems(p.voz),
     ...factualProblems(p),
     ...vozVsPlacaProblems(p),
+    // Dueño, 12/12/2026: la voz y el número de cada placa dicen el mismo puesto (pizzerías: voz 3→1, placas 01→03).
+    ...puestosProblems(p),
     // Dueño, 06/12/2026: en el video ninguna parada sin foto (nada de tarjeta vacía con el número): cambiá el lugar
     // por otro con foto real (node scripts/social/anti-turista.mjs --lugares <fecha>).
     ...(p.remotion?.paradas ?? []).filter((/** @type {any} */ x) => !x.fotos?.length).map((/** @type {any} */ x) => `parada "${x.nombre}" sin foto: en el video cada parada lleva foto real; cambiá el lugar por otro con foto (anti-turista.mjs --lugares)`),

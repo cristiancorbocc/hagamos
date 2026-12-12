@@ -10,6 +10,7 @@ import sharp from 'sharp';
 import { archivoTtf, fuenteArchivo } from './fonts.mjs';
 import { ZONAS_VERSION, fueraDeZona, zonaDeAlto } from './zonas-seguras.mjs';
 import { coordsLugar, mapaRealSvg } from './mapa-real.mjs';
+import { numerosVisibles, puestoDe } from './puestos.mjs';
 
 export const W = 1080;
 export const H = 1350;
@@ -180,11 +181,15 @@ async function item(slide, n, total, step = Infinity) {
   // La foto en alta (no la chica del sitio), medida: si no alcanza para el recuadro, va enmarcada o frena.
   const photo = (h) => photoCover(slide.photo, W, h, { quality: QUALITY, frameTop: L.safeTop });
   const lines = (slide.lines ?? []).slice(0, step);
+  // Un ranking muestra el puesto (el que dice la voz: 03, 02, 01 y "#3"), no el lugar de la placa en la fila (dueño,
+  // 12/12/2026: la voz de las pizzerías contaba de tercera a primera y las placas iban de 1 a 3). Ver puestos.mjs.
+  const puesto = puestoDe(slide);
+  const etiqueta = puesto != null ? `#${puesto}` : `${n}/${total}`;
   if (photoFile && T.fullPhoto) {
     // Foto a sangre con degradado; el bloque de texto se ancla abajo y no se mueve entre pasos.
     layers.push({ input: await photo(L.h), left: 0, top: 0 });
     layers.push({ input: shade(L.h), left: 0, top: 0 });
-    const badge = await text(`${n}/${total}`, { size: 34, color: T.accent, maxH: 60 });
+    const badge = await text(etiqueta, { size: 34, color: T.accent, maxH: 60 });
     const title = await text(slide.title, { size: L.titleSize - 8, color: PAPER, maxH: 330, width: L.width });
     const full = slide.lines?.length ? await bodyText(slide.lines, PAPER, 320) : null;
     let y = L.bottom - (full ? full.height + 28 : 0) - title.height - badge.height - 20;
@@ -203,7 +208,7 @@ async function item(slide, n, total, step = Infinity) {
     if (slide.credit) layers.push(...(await creditBand(slide.credit, L.photoH)));
     y = L.photoH + 56;
   }
-  const badge = await text(`${n}/${total}`, { size: L.vertical ? 40 : 34, color: T.accent, maxH: 60 });
+  const badge = await text(etiqueta, { size: L.vertical ? 40 : 34, color: T.accent, maxH: 60 });
   const title = await text(slide.title, { size: photoFile ? (L.vertical ? 84 : 76) : L.titleSize, color: T.ink, maxH: photoFile ? 260 : 420, width: L.width });
   if (!photoFile) {
     const full = slide.lines?.length ? await bodyText(slide.lines, T.ink, 400) : null;
@@ -218,7 +223,7 @@ async function item(slide, n, total, step = Infinity) {
   if (lines.length && room > 60) layers.push({ input: (await bodyText(lines, T.ink, room)).input, left: PAD, top: y });
   // Capa gráfica (06/12/2026): placa sin foto libre en 45 días → número grande de revista, filete y mini-mapa
   // esquemático del lugar (coordenadas de src/places/coords.ts), en vez de una placa de solo texto.
-  if (!photoFile && slide.grafico) layers.push(...(await capaGrafica(slide, n)));
+  if (!photoFile && slide.grafico) layers.push(...(await capaGrafica(slide, puesto ?? n)));
   layers.push(...mark({ input: wordmarkSvg(300, markColors(T.item)), left: W - PAD - 300, top: logoTop() }));
   return lienzo(L.h, T.item, layers, `placa ${n}`);
 }
@@ -231,12 +236,13 @@ let SIN_MAPA = [];
 
 async function capaGrafica(slide, n) {
   const out = [];
-  // "numero" en la placa: el número grande que se ve (un ranking va de la tercera a la primera: 03, 02, 01).
+  // n = el número grande que se ve: el puesto de la placa (puestoDe: "numero", "3." o "Tercera" del texto) o su lugar en
+  // la fila. Un ranking va de la tercera a la primera: 03, 02, 01, igual que la voz.
   // Zonas seguras (08/12/2026): en 9:16 el número y el mapa apoyan en el borde de abajo de la zona (y=1360), no en la
   // franja que tapan el usuario y el texto de cada red; en 4:5 quedan encima del logo.
   const base = L.vertical ? L.bottom : logoTop() - 30;
   const ancho = L.vertical ? L.width : W - PAD * 2;
-  const num = await text(String(slide.numero ?? n).padStart(2, '0'), { size: L.vertical ? 340 : 320, weight: 800, color: T.accent, maxH: 420 });
+  const num = await text(String(n).padStart(2, '0'), { size: L.vertical ? 340 : 320, weight: 800, color: T.accent, maxH: 420 });
   out.push({ input: num.input, left: PAD, top: base - num.height });
   out.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="6"><rect width="100%" height="6" fill="${T.ink}"/></svg>`), left: PAD, top: base - 20 - num.height });
   const lado = L.vertical ? 360 : 300;
@@ -294,7 +300,7 @@ export async function renderSlides(date, slides, outRoot = 'public/redes/p', { s
     }
     // Sello de calidad: cada foto con su tamaño real y cuánto se estiró. Sin sello, publish.mjs no publica.
     // "at" (auditoría RED-31, 09/12/2026): cuándo se dibujaron; video.mjs rearma sin apuro el video armado antes.
-    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo), at: new Date().toISOString(), zonas: ZONAS_VERSION, zonaSegura: [...new Set(FUERA)], ...(SIN_MAPA.length ? { sinMapa: [...new Set(SIN_MAPA)] } : {}) }, null, 2)}\n`);
+    writeFileSync(`${dir}/calidad.json`, `${JSON.stringify({ fotos: dedupe(QUALITY), maxUpscale: MAX_UPSCALE, guion: guionPlacas(slides, estilo), numeros: numerosVisibles(slides), at: new Date().toISOString(), zonas: ZONAS_VERSION, zonaSegura: [...new Set(FUERA)], ...(SIN_MAPA.length ? { sinMapa: [...new Set(SIN_MAPA)] } : {}) }, null, 2)}\n`);
     for (const p of new Set(FUERA)) console.warn(`::warning::${date}${sub ? `/${sub}` : ''}: fuera de la zona segura: ${p}`);
   } finally {
     MARK = true;
