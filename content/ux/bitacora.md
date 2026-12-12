@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (12/12/2026) · fichas de actividad y de plan, búsqueda (sábado)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:flujos` (14 recorridos) y `npm run check` en verde. `qa:visual`: solo 5 avisos 429 del pedido de clima externo (open-meteo) desde la nube. `visual.json` y `flujos.json` de producción sin problemas.
+- Mirado en celular oscuro: /agenda/ano-nuevo (acciones, carruseles por categoría, preguntas frecuentes) y ficha de Teatro Colón (datos clave, acciones en orden, relacionadas con foto). Sin textos cortados ni encimados. No se revisó la búsqueda del sitio con interacción ni la compu al detalle. Sin arreglos hoy: nada visible lo justificaba.
+
 ## Guardián UX (11/12/2026) · Armá tu salida, Ideas y test (viernes)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
