@@ -3,6 +3,22 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (12/12/2026 11:30) · corrida completa (sábado: el finde)
+
+**Estado: 🔴 → 🟡** (quedan en rojo la puntualidad de hoy de los robots, ya relanzados, y la lectura de Palacio Libertad y Complejo Teatral por el robot, que cubre el curador).
+
+- **Verificado de ayer:** redes 🟢 (turno vencido en las 5 redes; puntualidad 88 %, 59 de 67; 0 piezas repetidas); cola de 24 h valida; sitio responde (334 ms la más lenta). Alarmas abiertas: ninguna.
+- **🔴 GitHub salteó hoy la agenda (03:30), Analytics (04:30) y el guardián (06:00)** (y la alarma corrió una sola vez en el día, por eso no avisó: solo mira corridas en rojo, no las que faltan). Relanzados a mano a las 11:37: agenda ✅ y Analytics ✅ en verde; guardián en curso. **Arreglo del control:** `infra/reloj-redes/worker.mjs` suma una quinta cron (`45 6,7,9 * * *` UTC) que pide cada robot diario solo si no arrancó desde su horario; con test (`src/social/reloj.test.ts` 6/6). Falta que el dueño pegue el Worker nuevo (👤).
+- **Cobertura de la agenda 🔴** → despachado `curador-agenda`: barrió boleterías (Livepass, Ticketek, AllAccess, EntradaUno, Fever, Tuentrada, Alpogo; Plateanet sin fechas legibles) y leyó Palacio Libertad (Firecrawl volvió a andar), Complejo Teatral y Turismo BA. **+27 planes** (Música 26, Infantil 1; 5 conciertos gratis de Navidad de Turismo BA). Vetados: Feria del Libro Raro (fechas contradictorias), 3 solo en medios, 1 sin sala, 3 fuera de la Ciudad, 3 de Fever sin días. Parte después: **411 vigentes, boleterías 🟢**. Gate `--dry-run`: 301 curados, 0 descartes; `vitest src/events` 286/286. Revisadas 5 fuentes nuevas al azar: fichas oficiales de Livepass. El check frenó un horario "undefined de diciembre" (Navidad Barroca, Usina) → corregido a "Domingo 20 de diciembre"; "music" (título oficial) al diccionario.
+- **Control del sábado (el finde):** `/agenda/este-finde` y `/hoy` con la fecha de hoy en el título, 45 planes, 18 barrios, todas con foto y ninguna repetida, sin "after office" ni "app". Cola del 12 y 13/12 valida (solo un aviso: 0 hashtags en Instagram en una pieza).
+- **Amarillo anotado:** reservas de feriado para Navidad y Año Nuevo (1 de 2 cada una) → mirar el 18/12 con `social-media-manager`.
+
+**Mejora del día:** "hormiga negra almagro" y variantes (133 impr., pos. 10 a 11,7, 0 clics; el título nuevo del 08/12 no alcanzó): enlaces internos y ficha más completa. Tarea 12 de `content/seo/prioridades.md` en Alta; meta en `mejoras.md` (revisión 19/12).
+
+**A verificar (23:30 y mañana):** guardián relanzado en verde; mañana 03:45 si el Worker ya pidió la agenda (si el dueño lo instaló); redes del finde.
+
+👤 Nuevo: pegar el Worker nuevo del reloj y sumarle la cron (en `pendientes-dueno.md`, con paso a paso).
+
 ## Orquestador (11/12/2026 11:30) · corrida completa (viernes: contenido)
 
 **Estado: 🔴 → 🟡** (queda en rojo solo la lectura del robot de Palacio Libertad y Complejo Teatral, que por decisión del 09/12 no se saltea: la cubre el curador).
