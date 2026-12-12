@@ -439,3 +439,12 @@ anota en `content/social/podado.json`; los JSON y `.vtt` (calidad, portada, mani
 reservas ni piezas sin registro de publicado. Corre una vez por día en la corrida de las 22:00 de `redes.yml`, después
 de publicar y sin frenar nada; `--dry-run` muestra qué borraría. Los lectores (`calidad.mjs`, `video.mjs`,
 `feed-armonia.mjs`, `publish.mjs`) dan por buena la pieza podada.
+
+## 29. Lo que falla, sale después: YouTube y Threads también (12/12/2026, dueño)
+
+El reintento de `scripts/social/reintento.mjs` (una pieza pendiente de las últimas 48 h por turno, o una reserva si ya no
+vale) cubre Instagram, Facebook, TikTok, **YouTube y Threads**. YouTube: solo con video, con su cuota (`YT_DAILY`) y el
+chequeo del canal por huella (nunca duplica); lo que venció sin subir ("se quedó sin YouTube", `recuperable: true`) no
+cierra la red. Threads: su ventana normal es 1 h; después el reintento pasa por la regla de 4 h y "sin repetir"
+(`prepararThreads`), y si la descarta queda "omitido" (cerrado). Una red sin credenciales no se ofrece. Una pieza que ya tiene
+id en esa red nunca se vuelve a publicar.

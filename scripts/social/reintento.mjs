@@ -3,7 +3,12 @@
 // (isDue): una pieza de la noche que fallaba a las 22:00, o una red caída más de 6 h, quedaba sin salir para siempre.
 //
 // Ahora, en cada turno, además de su pieza, sale UNA pieza pendiente en la red donde faltó: la más vieja de las últimas
-// 48 h (Instagram, Facebook y TikTok; TikTok cuenta como enviado si llegó a la bandeja, que es lo que anota publish.mjs).
+// 48 h (Instagram, Facebook, TikTok, YouTube y Threads; TikTok cuenta como enviado si llegó a la bandeja, que es lo que anota publish.mjs).
+//   YouTube (12/12/2026): además de lo que nunca tuvo registro, se reintenta lo que venció sin subir (publish.mjs lo anota
+//   "omitido" con recuperable: true: eso NO lo cierra). Va con su propia cuota (YT_DAILY, el tope del canal) y solo si la pieza tiene
+//   video; antes de subir mira el canal por la huella, así que nunca duplica. Threads: texto primero, con la regla de 4 h y
+//   sin repetir (prepararThreads); su ventana normal es de 1 h, así que el reintento arranca después. Si Threads descarta la
+//   pieza (4 h, repetida, agenda) queda "omitido": cerrado, no se reintenta. Una red que no tiene credenciales no se ofrece.
 //   - Pendiente = la pieza va a esa red, no tiene registro (ni publicada ni omitida a propósito) y ya salió de la
 //     ventana normal de isDue (esa la sigue cubriendo publish.mjs sin cambios).
 //   - Si la pieza original todavía vale (misma validación que un turno, con el calendario de AHORA y la regla de 4 h),
@@ -21,7 +26,8 @@
 // Este archivo no importa reemplazo.mjs: lo importa publish.mjs y no debe sumarle errores al tope de tipos. La reserva vive en reintento-reserva.mjs.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { baEpoch } from './threads.mjs';
+import { baEpoch, goesToThreads } from './threads.mjs';
+import { youtubeText } from './captions.mjs';
 import { contextoTemporal } from './contexto-temporal.mjs';
 import { QUEUE_FILE, slotsFor, validatePost } from './validate.mjs';
 import { salio } from './registro.mjs';
@@ -32,8 +38,22 @@ export const VENTANA_HORAS = 48;
 export const MAX_INTENTOS = 3;
 export const REINTENTO = 'content/social/reintento.json';
 export const PODADO = 'content/social/podado.json';
-/** Redes con reintento. YouTube pone al día lo atrasado por su cuenta (YT_POR_CORRIDA); Threads y X no recuperan turnos. */
-export const REDES_REINTENTO = ['instagram', 'facebook', 'tiktok'];
+/** Redes con reintento (12/12/2026: YouTube y Threads sumados). X está apagada. */
+export const REDES_REINTENTO = ['instagram', 'facebook', 'tiktok', 'youtube', 'threads'];
+/** Las que no necesitan credenciales propias del turno: siempre se ofrecen. YouTube y Threads solo si publish.mjs las tiene listas. */
+export const REDES_BASE = ['instagram', 'facebook', 'tiktok'];
+/** Ventana normal de Threads en publish.mjs (THREADS_TARDE_MIN: un test los compara). Las demás redes: 6 h (isDue). */
+export const THREADS_VENTANA_MIN = 60;
+/** Redes que se ofrecen para reintentar según lo que hay configurado: las de base siempre; YouTube con sus tres claves (o el
+ * aviso YT_LISTO del paso del workflow, que no lleva los secretos) y sin la auditoría pendiente; Threads con su token (o THREADS_LISTO).
+ * @param {Record<string, string | undefined>} [env]
+ * @param {{ ytBloqueado?: boolean }} [o]
+ */
+export function redesListas(env = process.env, { ytBloqueado = false } = {}) {
+  const yt = Boolean((env.YT_CLIENT_ID && env.YT_CLIENT_SECRET && env.YT_REFRESH_TOKEN) || env.YT_LISTO === 'true');
+  const th = Boolean(env.THREADS_ACCESS_TOKEN || env.THREADS_LISTO === 'true');
+  return [...REDES_BASE, ...(yt && !ytBloqueado ? ['youtube'] : []), ...(th ? ['threads'] : [])];
+}
 /** Archivos de la cola que la cadencia de 6 turnos no usa (-2 = 17:30, -5 = 10:30 y -9 = pieza del dueño): lugar de las reservas. */
 export const STEMS_LIBRES = ['-2', '-5', '-9'];
 // Misma tolerancia que isDue de publish.mjs (un test los compara).
@@ -71,22 +91,26 @@ export function pideRed(post, red) {
   if (red === 'instagram') return Boolean(post.instagram) && !post.instagram.manual;
   if (red === 'facebook') return Boolean(post.instagram) && !post.facebook?.skip;
   if (red === 'tiktok') return Boolean(post.tiktok) && !post.tiktok.skip && !post.tiktok.manual;
+  if (red === 'youtube') return Boolean(youtubeText(post)) && !post.youtube?.skip;
+  if (red === 'threads') return Boolean(goesToThreads(post));
   return false;
 }
 
 /** ¿Ese registro cierra la red? Salió (id, publish_id, historias), la url de Facebook, o se omitió a propósito.
+ * Un omitido "recuperable" (YouTube que venció sin subir, también los anotados antes de esa marca) no cierra: la pieza sigue pendiente.
  * @param {any} v
  */
-export const cerrada = (v) => Boolean(v && typeof v === 'object' && (salio(v) || v.omitido || v.url));
+export const cerrada = (v) => Boolean(v && typeof v === 'object' && (salio(v) || v.url || (v.omitido && !v.recuperable && !/^se quedó sin YouTube/.test(String(v.omitido)))));
 
-/** ¿Está dentro de la ventana normal de publish.mjs (isDue)? Ahí no se reintenta: lo hace el turno de siempre.
+/** ¿Está dentro de la ventana normal de publish.mjs (isDue; en Threads, su hora de margen)? Ahí no se reintenta: lo hace el turno de siempre.
  * @param {any} post
  * @param {{ date: string, time: string }} now
+ * @param {string} [red]
  */
-export function enVentanaNormal(post, now) {
+export function enVentanaNormal(post, now, red = '') {
   if (post.date !== now.date) return false;
   const diff = minutos(now.time) - minutos(post.publishAt);
-  return diff >= -EARLY_MIN && diff <= VENTANA_NORMAL_MIN;
+  return diff >= -EARLY_MIN && diff <= (red === 'threads' ? THREADS_VENTANA_MIN : VENTANA_NORMAL_MIN);
 }
 
 /** El turno en curso: el último de la cadencia del día que ya empezó (con la tolerancia de EARLY_MIN). null = todavía no empezó ninguno.
@@ -104,20 +128,21 @@ export function turnoActual(date, time) {
  * @param {any} pub
  * @param {{ date: string, time: string }} now
  * @param {number} ahoraMs
+ * @param {number} [ventanaH]
+ * @param {string[]} [redes] redes ofrecidas (YouTube y Threads solo con credenciales)
  */
-export function redesPendientes(post, pub, now, ahoraMs, ventanaH = VENTANA_HORAS) {
+export function redesPendientes(post, pub, now, ahoraMs, ventanaH = VENTANA_HORAS, redes = REDES_BASE) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') || !/^\d{2}:\d{2}$/.test(post?.publishAt ?? '')) return [];
   const t = baEpoch(post.date, post.publishAt);
   if (t > ahoraMs || ahoraMs - t > ventanaH * 3600e3) return [];
-  if (enVentanaNormal(post, now)) return [];
-  return REDES_REINTENTO.filter((red) => pideRed(post, red) && !cerrada(pub?.[red]));
+  return REDES_REINTENTO.filter((red) => redes.includes(red) && !enVentanaNormal(post, now, red) && pideRed(post, red) && !cerrada(pub?.[red]));
 }
 
 /**
  * Todo lo pendiente de las últimas 48 h, en orden: primero lo que no agotó sus intentos y, dentro de eso, lo más viejo.
- * @param {{ now: { date: string, time: string }, ahoraMs?: number, dirs?: Record<string, string>, ventanaH?: number }} o
+ * @param {{ now: { date: string, time: string }, ahoraMs?: number, dirs?: Record<string, string>, ventanaH?: number, redes?: string[] }} o
  */
-export function pendientes({ now, ahoraMs = Date.now(), dirs = {}, ventanaH = VENTANA_HORAS }) {
+export function pendientes({ now, ahoraMs = Date.now(), dirs = {}, ventanaH = VENTANA_HORAS, redes = REDES_BASE }) {
   const d = { cola: COLA, publicado: PUBLICADO, estado: REINTENTO, podado: PODADO, ...dirs };
   const intentos = leer(d.estado, {}).intentos ?? {};
   const podado = leer(d.podado, {});
@@ -130,7 +155,7 @@ export function pendientes({ now, ahoraMs = Date.now(), dirs = {}, ventanaH = VE
     const post = leer(`${d.cola}/${f}`, null);
     if (!post) continue;
     const pub = leer(`${d.publicado}/${stem}.json`, {});
-    for (const red of redesPendientes(post, pub, now, ahoraMs, ventanaH)) out.push({ stem, red, post, intentos: intentos[`${stem}|${red}`] ?? 0, epoch: baEpoch(post.date, post.publishAt) });
+    for (const red of redesPendientes(post, pub, now, ahoraMs, ventanaH, redes)) out.push({ stem, red, post, intentos: intentos[`${stem}|${red}`] ?? 0, epoch: baEpoch(post.date, post.publishAt) });
   }
   const orden = (/** @type {any} */ x) => (x.intentos >= MAX_INTENTOS ? 1 : 0);
   return out.sort((a, b) => orden(a) - orden(b) || a.epoch - b.epoch || REDES_REINTENTO.indexOf(a.red) - REDES_REINTENTO.indexOf(b.red));
@@ -152,14 +177,14 @@ const SOLO_DE_ARMADO = /^(variedad|hilo):|mismo formato editorial/;
 
 /**
  * Qué hacer en este turno: nada, publicar la original en su red, o reemplazarla por una reserva.
- * @param {{ now: { date: string, time: string }, ahoraMs?: number, dirs?: Record<string, string>, agenda?: any[], validar?: Function }} o
+ * @param {{ now: { date: string, time: string }, ahoraMs?: number, dirs?: Record<string, string>, agenda?: any[], validar?: Function, redes?: string[] }} o
  */
-export function planDelReintento({ now, ahoraMs = Date.now(), dirs = {}, agenda, validar = validatePost }) {
+export function planDelReintento({ now, ahoraMs = Date.now(), dirs = {}, agenda, validar = validatePost, redes = REDES_BASE }) {
   const d = { estado: REINTENTO, ...dirs };
   const turno = turnoActual(now.date, now.time);
   if (!turno) return { accion: 'nada', motivo: 'todavía no empezó ningún turno' };
   if (leer(d.estado, {}).turno === turno) return { accion: 'nada', turno, motivo: 'este turno ya tuvo su reintento' };
-  const cand = pendientes({ now, ahoraMs, dirs })[0];
+  const cand = pendientes({ now, ahoraMs, dirs, redes })[0];
   if (!cand) return { accion: 'nada', turno, motivo: 'nada pendiente' };
   const problemas = problemasDeReintento(cand.post, cand.stem, { now, turno, agenda, validar });
   return { accion: problemas.length ? 'reserva' : 'original', turno, stem: cand.stem, red: cand.red, post: cand.post, problemas, intentos: cand.intentos };

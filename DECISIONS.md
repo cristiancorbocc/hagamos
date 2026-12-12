@@ -52,7 +52,7 @@
 - Dueño: «si un vídeo se queda sin subir, asegurarse que salga después. No es negociable la cantidad de vídeos por
   día, más algunos exclusivos a pedido de mi persona». Y sobre sacar los medios de git: «Hacelo hoy».
 - Reintento: en cada turno sale además la pieza pendiente más vieja de las últimas 48 h en la red que faltó
-  (`scripts/social/reintento.mjs`); si ya no vale por calendario, una reserva en su lugar. Falta cubrir YouTube y Threads.
+  (`scripts/social/reintento.mjs`); si ya no vale por calendario, una reserva en su lugar. 12/12: también YouTube y Threads (docs/REDES_PLAYBOOK.md §29).
 - Medios: fase A (escritura doble en el Release `medios-vivos`, `scripts/social/medios-vivos.mjs`). La fase B
   (`MEDIOS_SOLO_RELEASE = true` + `.gitignore`) se prende cuando un día de turnos reales salga bien.
 
