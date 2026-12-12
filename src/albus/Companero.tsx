@@ -34,7 +34,9 @@ function sirve(el: Element): boolean {
     const pos = getComputedStyle(p).position;
     if (pos === 'fixed' || pos === 'sticky') return false;
   }
-  if (el.matches(OBJETIVOS) || el.tagName === 'IMG') return true;
+  // Siempre sobre un borde que se vea (dueño, 12/12: "está en el aire en algunos casos"): fotos y filas de botones
+  // pasan; el resto, solo con línea o fondo propio.
+  if (el.tagName === 'IMG' || el.matches(`${FILAS}, .hero-art, figure`)) return true;
   const cs = getComputedStyle(el);
   if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none') return true;
   const vacio = (c: string) => c === 'transparent' || c === 'rgba(0, 0, 0, 0)';
