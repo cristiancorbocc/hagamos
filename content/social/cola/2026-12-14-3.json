@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "barrio": "San Telmo",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#cafe-rivas",
+    "src/places/details.ts#cafe-rivas",
+    "src/places/places.ts#pirilo",
+    "src/places/details.ts#pirilo",
+    "src/places/places.ts#doppelganger",
+    "src/places/details.ts#doppelganger",
+    "src/places/places.ts#bar-sur",
+    "src/places/details.ts#bar-sur"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de barrio con tres paradas y qué evitar se guarda más que una lista, y el gancho que afirma el momento (un lunes) retiene más.",
+    "cambio": "Mapa de San Telmo un lunes (Café Rivas, Pirilo y Doppelgänger) con gancho de pérdida, a las 08:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un lunes en San Telmo: no termines en la cuadra equivocada",
+      "subtitle": "4 paradas de barrio"
+    },
+    {
+      "kind": "item",
+      "title": "10:00 · Café Rivas",
+      "lines": [
+        "Bar Notable de la Ciudad desde 2026.",
+        "Un café donde van los vecinos."
+      ],
+      "grafico": true,
+      "lugar": "cafe-rivas",
+      "barrio": "San Telmo",
+      "evitar": "Ir esperando la feria"
+    },
+    {
+      "kind": "item",
+      "title": "13:00 · Pirilo",
+      "lines": [
+        "Pizza al paso sobre la calle Defensa.",
+        "Muzzarella al molde con fainá."
+      ],
+      "grafico": true,
+      "lugar": "pirilo",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "19:00 · Doppelgänger",
+      "lines": [
+        "Solo cócteles: no hay vino ni cerveza.",
+        "Pedí el Old Fashioned."
+      ],
+      "grafico": true,
+      "lugar": "doppelganger",
+      "barrio": "San Telmo"
+    },
+    {
+      "kind": "item",
+      "title": "Bar Sur",
+      "lines": [
+        "Bar notable abierto desde 1967.",
+        "Show de tango en una sala chica."
+      ],
+      "grafico": true,
+      "lugar": "bar-sur",
+      "barrio": "San Telmo",
+      "evitar": "Llegar sin confirmar el show"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próximo lunes",
+      "subtitle": "Más San Telmo en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Un lunes en San Telmo: no termines en la cuadra equivocada. La feria es los domingos, pero el barrio tiene plan igual.\n\n10:00 Café Rivas: uno de los 12 locales que la Ciudad sumó en agosto de 2026 a Bares Notables (Estados Unidos 302)\n13:00 Pirilo: pizza al paso sobre la calle Defensa, con muzzarella al molde y fainá\n19:00 Doppelgänger: una esquina dedicada solo a los cócteles, famosa por el Old Fashioned\n21:00 Bar Sur: bar notable abierto desde 1967, con show de tango en una sala chica\n\nLas horas son una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para tu próximo lunes.\n\nMás bares notables en chehagamos.com (link en la bio).\n\n#buenosaires #santelmo #quehacerenbuenosaires",
+    "alt": [
+      "Portada: San Telmo un lunes, 3 paradas en orden.",
+      "Café Rivas, primera parada, a las 10:00.",
+      "Pirilo, segunda parada, a las 13:00.",
+      "Doppelgänger, tercera parada, a las 19:00.",
+      "Bar Sur, cuarta parada.",
+      "Cierre: guardalo para tu próximo lunes. Más San Telmo en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Lunes sin feria: San Telmo igual tiene plan",
+    "caption": "Café, pizza y un trago en San Telmo, en este orden. Guardalo para tu lunes. Más en chehagamos.com #buenosaires #santelmo #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "Lunes sin feria: 3 paradas en San Telmo #Shorts",
+    "description": "Un lunes en San Telmo, en orden: Café Rivas, Pirilo y Doppelgänger. Las horas son una sugerencia de ruta. Más: https://www.chehagamos.com/lugares/tipo/bares-notables\n\n#buenosaires #santelmo"
+  },
+  "facebook": {
+    "text": "Lunes sin feria en San Telmo: la feria es los domingos, pero hay plan igual. Tres paradas, en orden.\n\n10:00 Café Rivas\n13:00 Pirilo\n19:00 Doppelgänger\n\nLas horas son una sugerencia de ruta; confirmá en la fuente cuándo abre cada uno. Más: https://www.chehagamos.com/lugares/tipo/bares-notables"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "charla",
+    "bloques": [
+      "¡San Telmo, sin perderte! Cuatro paradas de lunes.",
+      "Primero, café en *Café Rivas*, un bar notable.",
+      "Al mediodía, pizza al paso en *Pirilo*.",
+      "A la tarde, un trago en *Doppelgänger*.",
+      "Y de cierre, el show de tango del *Bar Sur*."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  }
+}

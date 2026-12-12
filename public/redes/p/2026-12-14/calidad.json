@@ -1,0 +1,18 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/parque-sarmiento.webp",
+      "source": "3840×2461",
+      "upscale": 0.55,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "43772d935d768132",
+  "at": "2026-12-12T17:16:18.912Z",
+  "zonas": "2026-12-11-maqueta",
+  "zonaSegura": [],
+  "sinMapa": [
+    "parque-sarmiento"
+  ]
+}

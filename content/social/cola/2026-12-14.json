@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "12:30",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/parque-sarmiento",
+  "barrio": "Saavedra",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#parque-sarmiento",
+    "src/places/details.ts#parque-sarmiento"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Un cómo hacer con tres pasos y un error típico se manda más que una lista de datos.",
+    "cambio": "Cómo usar el Parque Sarmiento en tres pasos, con el error de la pileta sin inscripción, a las 12:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Cómo usar el Parque Sarmiento sin perderte lo mejor",
+      "subtitle": "3 pasos, en Saavedra",
+      "photo": "/lugares/parque-sarmiento.webp",
+      "credit": "Foto: Fernando Martello / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "1. Pista y bicisenda",
+      "lines": [
+        "Pista de atletismo y circuito aeróbico.",
+        "Para correr o pedalear lejos del tránsito."
+      ],
+      "grafico": true,
+      "lugar": "parque-sarmiento",
+      "barrio": "Saavedra"
+    },
+    {
+      "kind": "item",
+      "title": "2. Las canchas",
+      "lines": [
+        "Tenis, vóley de playa, fútbol y patín.",
+        "También hay una pista de BMX."
+      ],
+      "grafico": true,
+      "lugar": "parque-sarmiento",
+      "barrio": "Saavedra"
+    },
+    {
+      "kind": "item",
+      "title": "3. Pileta y escuelas",
+      "lines": [
+        "La pileta abre en verano.",
+        "La Ciudad dicta clases y escuelas deportivas."
+      ],
+      "grafico": true,
+      "lugar": "parque-sarmiento",
+      "barrio": "Saavedra",
+      "evitar": "Ir a la pileta sin inscripción"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien corre",
+      "subtitle": "Más parques en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Cómo usar el Parque Sarmiento, en Saavedra, en tres pasos.\n\n1. Pista de atletismo, bicisenda y circuito aeróbico, para correr o pedalear lejos del tránsito\n2. Canchas de tenis, vóley de playa, fútbol, patín y BMX\n3. Pileta en verano y escuelas deportivas de la Ciudad: tienen inscripción, confirmalo en la fuente\n\nMandáselo a quien corre.\n\nMás parques en chehagamos.com (link en la bio).\n\n#buenosaires #saavedra #parques #quehacerenbuenosaires",
+    "alt": [
+      "Parque Sarmiento, con el título: un parque con pista, pileta y BMX.",
+      "Pista de atletismo, bicisenda y circuito aeróbico.",
+      "Canchas de tenis, vóley de playa, fútbol, patín y BMX.",
+      "Pileta en verano, clases y escuelas deportivas.",
+      "Cierre: mandáselo a quien corre. Más parques en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Cómo usar el Parque Sarmiento en 3 pasos",
+    "caption": "Pista de atletismo, bicisenda, canchas y pileta en verano, en Saavedra. Más en chehagamos.com #buenosaires #saavedra #parques"
+  },
+  "youtube": {
+    "title": "3 pasos para usar el Parque Sarmiento, Saavedra #Shorts",
+    "description": "Tres datos del Parque Sarmiento, en Saavedra: pista y bicisenda, canchas de todo tipo y pileta en verano. Más: https://www.chehagamos.com/lugares/parque-sarmiento\n\n#buenosaires #saavedra"
+  },
+  "facebook": {
+    "text": "Parque Sarmiento (Saavedra): pista de atletismo, bicisenda, canchas de tenis, vóley de playa y fútbol, BMX y pileta en verano. La Ciudad dicta clases y escuelas deportivas; la pileta y las escuelas tienen inscripción, confirmalo en la fuente. Más: https://www.chehagamos.com/lugares/parque-sarmiento"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Parque Sarmiento, sin errores! Tres pasos.",
+      "Paso uno: pista y bicisenda, lejos del tránsito.",
+      "Paso dos: canchas de tenis, vóley, fútbol y BMX.",
+      "Paso tres: la pileta en verano, pero con inscripción."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-14-3",
+      "publishAt": "08:00",
+      "barrio": "San Telmo"
+    }
+  }
+}

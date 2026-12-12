@@ -841,6 +841,34 @@
    "serie": "finde-en-caba",
    "estado": "planificada",
    "at": "2026-12-12T11:02:20.136Z"
+  },
+  {
+   "stem": "2026-12-14-3",
+   "date": "2026-12-14",
+   "publishAt": "08:00",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "San Telmo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-12T17:15:15.649Z"
+  },
+  {
+   "stem": "2026-12-14",
+   "date": "2026-12-14",
+   "publishAt": "12:30",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "Saavedra",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-12T17:16:19.489Z"
   }
  ]
 }

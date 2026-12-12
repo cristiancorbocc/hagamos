@@ -1,6 +1,6 @@
 {
   "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel). familia_visual: A (foto limpia), B (placa tipográfica) o C (contraste): la familia de portada que le sale natural (armonía de feed, feed-armonia.mjs). Variedad (dueño, 08/12/2026): 12 formatos, tope de 2 por formato por día y 10 o más formatos distintos por semana.",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-12",
   "formatos": [
     {
       "id": "duelo",
@@ -24,9 +24,9 @@
         ]
       },
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 0,
-      "score_promedio": 3,
-      "score_origen": "proxy inicial: render versus (índice 3, el más alto de LEARNINGS al 06/12)",
+      "pruebas_realizadas": 1,
+      "score_promedio": 2,
+      "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-06",
       "origen": "6 formatos editoriales del 06/12",
       "historial": [
@@ -36,7 +36,7 @@
           "motivo": "mejor índice de los formatos viejos equivalentes (versus)"
         }
       ],
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "mapa-barrio",
@@ -60,9 +60,9 @@
         "carrusel": true
       },
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 0,
-      "score_promedio": 2,
-      "score_origen": "proxy inicial: render placas (índice 2, la pieza de mayor impacto de la cuenta es un carrusel de placas)",
+      "pruebas_realizadas": 3,
+      "score_promedio": 1,
+      "score_origen": "medido: 3 publicaciones con 48 h o más",
       "creado": "2026-12-06",
       "origen": "6 formatos editoriales del 06/12",
       "historial": [
@@ -72,7 +72,7 @@
           "motivo": "placas/carrusel: segundo mejor índice y la pieza top de la cuenta"
         }
       ],
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "micro-itinerario",
@@ -95,9 +95,9 @@
         ]
       },
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
-      "score_origen": "sin dato: formato nuevo; entra como ALWAYS_ON porque es el pedido explícito del dueño (06/12) y no tiene equivalente viejo con índice 0",
+      "pruebas_realizadas": 2,
+      "score_promedio": 1,
+      "score_origen": "medido: 2 publicaciones con 48 h o más",
       "creado": "2026-12-06",
       "origen": "6 formatos editoriales del 06/12",
       "historial": [
@@ -107,7 +107,7 @@
           "motivo": "sin datos en contra; los equivalentes de lista suelta (paseo) dieron índice 0"
         }
       ],
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "anti-plan",
@@ -198,9 +198,9 @@
         "barrio": false
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
-      "score_origen": "a medir: la pieza vieja de calor dio índice 0",
+      "pruebas_realizadas": 1,
+      "score_promedio": 0,
+      "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-06",
       "origen": "6 formatos editoriales del 06/12",
       "historial": [
@@ -348,9 +348,9 @@
         ]
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
-      "score_origen": "a medir",
+      "pruebas_realizadas": 1,
+      "score_promedio": 0,
+      "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-08",
       "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
       "historial": [
@@ -380,9 +380,9 @@
         "barrio": false
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 0,
-      "score_promedio": null,
-      "score_origen": "a medir",
+      "pruebas_realizadas": 1,
+      "score_promedio": 2,
+      "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-08",
       "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
       "historial": [
@@ -392,7 +392,7 @@
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
       ],
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "mito-verdad",
