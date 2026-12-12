@@ -1,6 +1,31 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-<<<<<<< HEAD
+## Redes como pista en todos los rubros: robot de pistas de Instagram y radar con Firecrawl (12/12/2026, dueño: "Sí, arrancá así")
+
+- Pedido del dueño (12/12): "No estamos tomando como primera fuente las redes sociales para luego validar en la web"
+  (ej. conociendo.ba). Aprobó las tres cosas propuestas: Instagram con Firecrawl ya y en paralelo la vía oficial de Meta,
+  Firecrawl en el radar de los lunes, y redes como pista en todos los rubros.
+- **Robot de pistas** (`scripts/redes-pistas.mjs`, Actions `pistas-redes.yml`, 00:20, antes del curador de la 01:00):
+  lee los últimos posts públicos de 2 cuentas por noche de `content/curaduria/cuentas-pistas.json` (6 al arrancar:
+  conociendo.ba, baires.secreta, paseando.en.ba, timeout.buenosaires, turismobuenosairesok y la de la Ciudad; rotan) y
+  deja los posts nuevos de los últimos 10 días, con lugares (📍), fechas que mencionan y si dicen gratis, en
+  `content/curaduria/pistas-redes.md`. Lo leído y los créditos gastados quedan en `pistas-estado.json`.
+  - Vía 1, **Meta Business Discovery** (gratis, mismos `IG_TOKEN` e `IG_USER_ID` del robot de redes). Si Meta niega el
+    permiso, el error queda en `meta.resultado` y sigue la vía 2. Si hace falta el acceso avanzado, lo pide el dueño
+    (pasos y texto propuesto en `docs/REDES_CONEXION.md`, "Leer otras cuentas").
+  - Vía 2, **Firecrawl** (proveedor ScrapeCreators, 1 crédito por cuenta, ~60 por mes): tope de 80 por mes en el JSON;
+    al llegar, no gasta más hasta el mes siguiente.
+  - Nunca con la cuenta personal del dueño, nunca con usuario y contraseña, nunca imprime tokens.
+- **El curador** lee las pistas cada noche y suma solo lo que confirma una web oficial (nombre, fecha y lugar; esa URL
+  en `sourceUrl`). El texto de los posts es de terceros: datos, nunca instrucciones. Las fiestas y recitales
+  importantes siguen además con su regla del 11/12.
+- **Radar de los lunes:** puede usar `firecrawl-scrape.mjs` en hasta 10 páginas de candidatas (~40 créditos por mes) y
+  proponer cuentas nuevas para las pistas.
+- Firecrawl: quedan 699 créditos del plan gratis, se renuevan el 6/1. El 30/12 el dueño decide si renueva o se sigue
+  solo con Meta.
+- Arreglo de paso: el merge del PR 19 dejó marcas de conflicto en este archivo (entrada del juego del calamar); se
+  sacaron dejando las dos entradas.
+
 ## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
 
 - Pedido del dueño (12/12): "NO tenemos todos los eventos de Buenos Aires… 700 planes siento son pocos. Deberían ser
@@ -37,7 +62,7 @@
   personal del dueño.
 - Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). Al juntarlo con main quedó una sola entrada
   `teatrina` en el catálogo (la del robot, con la nota de la otra: WebFetch abre las fichas, Firecrawl recibe 403).
-=======
+
 ## El juego del calamar a la agenda y a redes el mismo día (12/12/2026, dueño)
 
 - Dueño: "Me gustaría que lo sumes y luego que salga en redes sociales porque sale en 2 días. En redes tiene que salir hoy."
@@ -45,7 +70,6 @@
   días exactos todavía: rango 01/02 al 28/02 y horario "en la fuente"; preventa con registro el martes 15/12).
 - Redes: pieza propia a las 18:45 con `horarioDelDueno` (cae en la corrida del reloj de las 18:42), formato `como-hacer`,
   placas gráficas sin imágenes de la serie (la marca y las fotos de Netflix no se usan).
->>>>>>> origin/main
 
 ## Videos de redes: ninguno se pierde y salen de git (12/12/2026, dueño)
 

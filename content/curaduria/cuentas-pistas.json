@@ -1,0 +1,14 @@
+{
+  "nota": "Cuentas públicas de Instagram que el robot scripts/redes-pistas.mjs lee como PISTAS de planes (dueño, 12/12/2026). Nunca son fuente: cada plan se confirma en una web oficial. Se pueden sumar cuentas de cualquier rubro (recitales, teatro, ferias, gastronomía, chicos, aire libre); el radar de los lunes propone nuevas acá.",
+  "porNoche": 2,
+  "dias": 10,
+  "topeMensualFirecrawl": 80,
+  "cuentas": [
+    { "handle": "conociendo.ba", "red": "instagram", "que": "planes y paseos en Buenos Aires", "alta": "2026-12-12", "origen": "dueño" },
+    { "handle": "baires.secreta", "red": "instagram", "que": "planes, gastronomía y eventos", "alta": "2026-12-12", "origen": "búsqueda" },
+    { "handle": "paseando.en.ba", "red": "instagram", "que": "paseos y planes gratis", "alta": "2026-12-12", "origen": "búsqueda" },
+    { "handle": "timeout.buenosaires", "red": "instagram", "que": "agenda cultural y gastronomía", "alta": "2026-12-12", "origen": "búsqueda" },
+    { "handle": "turismobuenosairesok", "red": "instagram", "que": "turismo y eventos de la Ciudad", "alta": "2026-12-12", "origen": "búsqueda" },
+    { "handle": "buenosaires", "red": "instagram", "que": "cuenta oficial de la Ciudad", "alta": "2026-12-12", "origen": "búsqueda" }
+  ]
+}
