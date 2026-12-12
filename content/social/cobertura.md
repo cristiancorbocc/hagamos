@@ -1,4 +1,4 @@
-# Cobertura de la cola (2026-12-12 17:35 de Buenos Aires)
+# Cobertura de la cola (2026-12-12 17:44 de Buenos Aires)
 
 > Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 24 h tiene su pieza lista y validada.
 
