@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-12T21:43:50.523Z",
+  "fetchedAt": "2026-12-12T23:29:00.479Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
     "follows_count": 2,
-    "media_count": 69
+    "media_count": 70
   },
   "media": [
+    {
+      "id": "18140413609677710",
+      "caption": "¿Jugar El juego del calamar de verdad? Llega a Buenos Aires como experiencia en vivo.\n\nLa experiencia inmersiva basada en la serie llega a BA Ferial (ex Costa S",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
+      "timestamp": "2026-12-12T21:44:16+0000",
+      "insights": {
+        "reach": 17,
+        "views": 30,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18019935050995161",
       "caption": "Tres pizzerías clásicas para un sábado, de la tercera a la primera.\n\n3. El Cuartito (Retiro): sigue en el mismo local de Talcahuano, con mesas compartidas y bar",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 43,
+        "views": 51,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -27,16 +43,16 @@
       "id": "18149445331593410",
       "caption": "Cómo hacer una tarde en San Telmo sin cansarte, en tres pasos.\n\n1. Mercado de San Telmo: estructura de hierro del siglo XIX con puestos de comida y antigüedades",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 20,
-        "views": 27,
+        "reach": 54,
+        "views": 63,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
       "insights": {
-        "reach": 48,
-        "views": 58,
+        "reach": 49,
+        "views": 60,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -64,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
-        "reach": 103,
-        "views": 122,
+        "reach": 114,
+        "views": 135,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -80,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/Dg1EePROH3b/",
       "timestamp": "2026-12-12T00:58:38+0000",
       "insights": {
-        "reach": 103,
+        "reach": 104,
         "views": 120,
         "saved": 1,
         "shares": 0,
@@ -112,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
       "timestamp": "2026-12-11T22:42:12+0000",
       "insights": {
-        "reach": 40,
-        "views": 47,
+        "reach": 41,
+        "views": 48,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -160,8 +176,8 @@
       "permalink": "https://www.instagram.com/reel/Dg0DUMyvPvi/",
       "timestamp": "2026-12-11T15:29:29+0000",
       "insights": {
-        "reach": 50,
-        "views": 63,
+        "reach": 51,
+        "views": 64,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -192,8 +208,8 @@
       "permalink": "https://www.instagram.com/p/Dgyfbd0Fvzf/",
       "timestamp": "2026-12-11T00:56:11+0000",
       "insights": {
-        "reach": 5,
-        "views": 14,
+        "reach": 6,
+        "views": 16,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -318,22 +334,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "18644804473029640",
-      "caption": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro): vinos argentinos, aperitivos y highballs en el Edificio Bonet.\nUptown & The",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dgvi_63HFjn/",
-      "timestamp": "2026-12-09T21:29:30+0000",
-      "insights": {
-        "reach": 9,
-        "views": 18,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
     }
   ]
 }
