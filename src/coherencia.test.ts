@@ -99,6 +99,29 @@ describe('coherencia de las instrucciones con las decisiones vigentes', () => {
     expect(leer('.claude/skills/social-music-composer/SKILL.md')).toMatch(/MusicGen/)
   })
 
+  it('redes: documentos y agentes de redes sin cadencias, redes ni reglas derogadas como vigentes', () => {
+    const redes = [
+      ...mds('docs').filter((f) => /REDES_|IDENTIDAD_PERFILES_REDES|PINTEREST_ESTRATEGIA/.test(f)),
+      '.claude/commands/social-8x4.md',
+      '.claude/agents/social-media-manager.md',
+      ...mds('.claude/agents').filter((f) => f.includes('/redes-')),
+      '.claude/skills/hagamos-redes-alcance/SKILL.md',
+      '.claude/skills/hagamos-redes-calidad/SKILL.md',
+      '.claude/skills/chehagamos-creative-director/SKILL.md',
+    ]
+    const historia = /derogad|hist[oó]ric|antes|hasta el|ya no|reemplaz|se sac|sin |\bnunca\b|no se /i
+    // Turnos 10:30 y 17:30 (derogados el 10/12/2026) nombrados como vigentes
+    expect(hallazgos(redes, /\b(jueves|viernes|lunes|martes|mi[eé]rcoles|s[aá]bado|domingo)s? (a las )?(10:30|17:30)|\*\*jueves (10:30|17:30)/i, historia)).toEqual([])
+    // Historias de Instagram: una sola por pieza (09/12/2026)
+    expect(hallazgos(redes, /van 2 a 4 por d[ií]a|2 a 4 historias|sube de 2 a 4 historias/i, historia)).toEqual([])
+    // Cinco redes: nadie empaqueta "en las cuatro" ni "las 4 redes" (incluye agentes y docs de redes)
+    expect(hallazgos(redes, /en las cuatro\b|las 4 redes\b|\bcuatro redes\b/i, historia)).toEqual([])
+    // Música: nunca "sin música" como estado vigente del video (MusicGen en todos, 08/12/2026)
+    expect(hallazgos(redes, /el video sale sin m[uú]sica|por API va sin m[uú]sica/i)).toEqual([])
+    // YouTube: todas las piezas, sin tope de 5 por día
+    expect(hallazgos(redes, /youtube.{0,40}(tope de 5|5 por d[ií]a|hasta 5)/i)).toEqual([])
+  })
+
   it('agentes compartiendo repo no usan comandos de git que borran trabajo ajeno', () => {
     expect(hallazgos(mds('.claude/agents'), /git clean|git checkout -- \.|git reset --hard/i, /nunca|no /i)).toEqual([])
   })
