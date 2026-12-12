@@ -1,414 +1,427 @@
 {
- "proceso": "docs/PLAN_GASTRONOMIA.md. Nada leído de Google Maps: fuentes abiertas, sellos con lista pública y coordenadas de OpenStreetMap. Lo publicado sale de esta lista.",
- "candidatos": [
-  {
-   "id": "casa-palanti",
-   "nombre": "Casa Palanti",
-   "rubro": "restaurantes",
-   "barrio": "Palermo",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "casa-veltri",
-   "nombre": "Casa Veltri",
-   "rubro": "restaurantes",
-   "barrio": "Recoleta",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Barrio corregido: no sería Villa Devoto sino Recoleta (confirmar con OpenStreetMap o sitio oficial). Falta una fuente independiente abierta hoy y foto.",
-   "direccion": "Juncal 1642 (según una nota de búsqueda; confirmar con fuente abierta)"
-  },
-  {
-   "id": "jose-el-carnicero",
-   "nombre": "José El Carnicero",
-   "rubro": "restaurantes",
-   "barrio": "Villa Crespo",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "ness",
-   "nombre": "Ness",
-   "rubro": "restaurantes",
-   "barrio": "Villa Crespo",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "nika-club-omakase",
-   "nombre": "Nika Club Omakase",
-   "rubro": "restaurantes",
-   "barrio": "Palermo",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "presencia",
-   "nombre": "Presencia",
-   "rubro": "restaurantes",
-   "barrio": "Villa Crespo",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "casa-cavia",
-   "nombre": "Casa Cavia",
-   "rubro": "restaurantes",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "mishiguene",
-   "nombre": "Mishiguene",
-   "rubro": "restaurantes",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "narda-comedor",
-   "nombre": "Narda Comedor",
-   "rubro": "restaurantes",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "nino-gordo",
-   "nombre": "Niño Gordo",
-   "rubro": "restaurantes",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "osaka-buenos-aires",
-   "nombre": "Osaka Buenos Aires",
-   "rubro": "restaurantes",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "uni-omakase",
-   "nombre": "Uni Omakase",
-   "rubro": "restaurantes",
-   "sello": "michelin",
-   "fuentes": [
-    "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-   ],
-   "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "piegari-ristorante",
-   "nombre": "Piegari Ristorante",
-   "rubro": "restaurantes",
-   "direccion": "Posadas 1042",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "11/12: Turismo BA (1994, Posadas 1042) y Canal26 (04/09/2026, Recoleta) coinciden y ya hay dos fuentes abiertas. Falta resolver el barrio: Nominatim ubica Posadas 1089 en Retiro y Canal26 dice Recoleta; elegir con el límite de OSM y cargar."
-  },
-  {
-   "id": "marcelo-restaurante",
-   "nombre": "Marcelo Restaurante",
-   "rubro": "restaurantes",
-   "barrio": "Puerto Madero",
-   "direccion": "Av. Alicia Moreau de Justo 1140",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
-  },
-  {
-   "id": "sorrento",
-   "nombre": "Sorrento",
-   "rubro": "restaurantes",
-   "barrio": "Puerto Madero",
-   "direccion": "Av. Alicia Moreau de Justo 420",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/sorrento-0",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia."
-  },
-  {
-   "id": "estilo-campo",
-   "nombre": "Estilo Campo",
-   "rubro": "parrillas",
-   "barrio": "Puerto Madero",
-   "direccion": "Av. Alicia Moreau de Justo 1840",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/estilo-campo",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
-  },
-  {
-   "id": "kalis-pizza",
-   "nombre": "Kalis Pizza",
-   "rubro": "pizzerias",
-   "sello": "ranking",
-   "fuentes": [
-    "https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/"
-   ],
-   "falta": "Confirmar en la lista 2026 la mención y su sección; dirección y barrio en su sitio o redes oficiales; una fuente independiente."
-  },
-  {
-   "id": "nuvola",
-   "nombre": "Nuvola",
-   "rubro": "pizzerias",
-   "sello": "ranking",
-   "fuentes": [
-    "https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/"
-   ],
-   "falta": "Confirmar en la lista 2026 la mención y su sección; dirección y barrio en su sitio o redes oficiales; una fuente independiente."
-  },
-  {
-   "id": "el-parrillon-de-versalles",
-   "nombre": "El Parrillón de Versalles",
-   "rubro": "parrillas",
-   "barrio": "Versalles",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "acacia-negra",
-   "nombre": "Acacia Negra",
-   "rubro": "cafes",
-   "barrio": "Versalles",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "la-barra-del-parque",
-   "nombre": "La Barra del Parque",
-   "rubro": "bares",
-   "barrio": "Parque Avellaneda",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "de-flores-cafe",
-   "nombre": "De Flores Café",
-   "rubro": "cafes",
-   "barrio": "Parque Avellaneda",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "mr-ho-floresta",
-   "nombre": "Mr. Ho",
-   "rubro": "restaurantes",
-   "barrio": "Floresta",
-   "fuentes": [
-    "https://www.infogastronomica.com.ar/los-mejores-restaurantes-baratos-de-cada-barrio-porteno-segun-tripadvisor/"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "parrilla-los-martinez",
-   "nombre": "Parrilla Los Martínez",
-   "rubro": "parrillas",
-   "barrio": "Mataderos",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "el-trebol",
-   "nombre": "El Trébol",
-   "rubro": "pizzerias",
-   "barrio": "Villa Crespo",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "el-mazacote",
-   "nombre": "El Mazacote",
-   "rubro": "pizzerias",
-   "barrio": "Palermo",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mazacote"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Confirmar barrio en la fuente. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "la-poesia",
-   "nombre": "La Poesía",
-   "rubro": "cafes",
-   "barrio": "San Telmo",
-   "fuentes": [
-    "https://buenosaires.gob.ar/gcaba_historico/cafe-la-poesia"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "el-gato-negro",
-   "nombre": "El Gato Negro",
-   "rubro": "cafes",
-   "barrio": "San Nicolás",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/el-gato-negro-don-victoriano"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "london-city",
-   "nombre": "London City",
-   "rubro": "cafes",
-   "barrio": "Monserrat",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/london-city"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "petit-colon",
-   "nombre": "Petit Colón",
-   "rubro": "cafes",
-   "barrio": "San Nicolás",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/petit-col%C3%B3n"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "celta-bar",
-   "nombre": "Celta Bar",
-   "rubro": "bares",
-   "barrio": "San Nicolás",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/en/article/historic-cafes"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "varela-varelita",
-   "nombre": "Varela Varelita",
-   "rubro": "bares",
-   "barrio": "Palermo",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/varela-varelita"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "cantina-pierino",
-   "nombre": "Cantina Pierino",
-   "rubro": "restaurantes",
-   "barrio": "Almagro",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/pierino"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "el-sanjuanino",
-   "nombre": "El Sanjuanino",
-   "rubro": "restaurantes",
-   "barrio": "Recoleta",
-   "fuentes": [
-    "https://www.infogastronomica.com.ar/un-clasico-de-recoleta-el-bodegon-famoso-por-sus-empanadas-ubicado-entre-restaurantes-de-lujo-con-precios-accesibles/"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
-   "id": "4ta-pared",
-   "nombre": "4ta Pared",
-   "rubro": "restaurantes",
-   "barrio": "Villa Devoto",
-   "direccion": "Asunción 4167",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha"
-   ],
-   "falta": "Time Out lo ubica en Villa Devoto con mención Michelin 2024 (no vigente). Falta fuente de hoy y confirmar 2 años o más abierto."
-  },
-  {
-   "id": "la-miralla",
-   "nombre": "Parrilla La Miralla",
-   "rubro": "parrillas",
-   "barrio": "Villa Lugano",
-   "direccion": "Dellepiane Norte 5101",
-   "fuentes": [
-    "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
-   ],
-   "falta": "Time Out (08/03/2026) la ubica en Lugano. Falta una segunda fuente independiente que confirme que sigue abierta. Villa Lugano no tiene lugares en la guía."
-  },
-  {
-   "id": "di-berni",
-   "nombre": "Di Berni",
-   "rubro": "bodegones",
-   "barrio": "Parque Patricios",
-   "direccion": "Santa Cruz 20",
-   "fuentes": [
-    "https://www.iprofesional.com/turismo/433902-el-bodegon-con-las-comidas-mas-abundantes-de-buenos-aires-donde-queda",
-    "https://www.cronista.com/clase/gourmet/el-bodegon-de-parque-patricios-que-deja-curiosos-mensajes-y-ya-es-un-nuevo-favorito"
-   ],
-   "falta": "Falta la fecha de apertura (2 años o más) y confirmar con OSM el barrio y la dirección."
-  }
- ],
- "sellosPorConfirmar": [
-  {
-   "id": "el-tokio",
-   "sello": "notable",
-   "falta": "El nombre figura en el catálogo de Bares Notables: confirmar que la dirección del anexo sea la del sitio."
-  },
-  {
-   "id": "el-buzon",
-   "sello": "notable",
-   "falta": "El nombre figura en el catálogo de Bares Notables: confirmar que la dirección del anexo sea la del sitio."
-  },
-  {
-   "id": "floreria-atlantico",
-   "sello": "ranking",
-   "falta": "Confirmar en qué edición de The World's 50 Best Bars (o su lista de Latinoamérica) figura y en qué puesto."
-  }
- ]
+  "proceso": "docs/PLAN_GASTRONOMIA.md. Nada leído de Google Maps: fuentes abiertas, sellos con lista pública y coordenadas de OpenStreetMap. Lo publicado sale de esta lista.",
+  "candidatos": [
+    {
+      "id": "casa-palanti",
+      "nombre": "Casa Palanti",
+      "rubro": "restaurantes",
+      "barrio": "Palermo",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "casa-veltri",
+      "nombre": "Casa Veltri",
+      "rubro": "restaurantes",
+      "barrio": "Recoleta",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Barrio corregido: no sería Villa Devoto sino Recoleta (confirmar con OpenStreetMap o sitio oficial). Falta una fuente independiente abierta hoy y foto.",
+      "direccion": "Juncal 1642 (según una nota de búsqueda; confirmar con fuente abierta)"
+    },
+    {
+      "id": "jose-el-carnicero",
+      "nombre": "José El Carnicero",
+      "rubro": "restaurantes",
+      "barrio": "Villa Crespo",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "ness",
+      "nombre": "Ness",
+      "rubro": "restaurantes",
+      "barrio": "Villa Crespo",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "nika-club-omakase",
+      "nombre": "Nika Club Omakase",
+      "rubro": "restaurantes",
+      "barrio": "Palermo",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "presencia",
+      "nombre": "Presencia",
+      "rubro": "restaurantes",
+      "barrio": "Villa Crespo",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "casa-cavia",
+      "nombre": "Casa Cavia",
+      "rubro": "restaurantes",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "mishiguene",
+      "nombre": "Mishiguene",
+      "rubro": "restaurantes",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "narda-comedor",
+      "nombre": "Narda Comedor",
+      "rubro": "restaurantes",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "nino-gordo",
+      "nombre": "Niño Gordo",
+      "rubro": "restaurantes",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "osaka-buenos-aires",
+      "nombre": "Osaka Buenos Aires",
+      "rubro": "restaurantes",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "uni-omakase",
+      "nombre": "Uni Omakase",
+      "rubro": "restaurantes",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
+      ],
+      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+    },
+    {
+      "id": "piegari-ristorante",
+      "nombre": "Piegari Ristorante",
+      "rubro": "restaurantes",
+      "direccion": "Posadas 1042",
+      "sello": "iconico",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante",
+        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
+      ],
+      "falta": "12/12: Turismo BA (1994, Posadas 1042) y piegari.com.ar (abre hoy, misma dirección) coinciden. Falta el barrio: Nominatim ubica Posadas 1042 en Recoleta y 1089 en Retiro, y Canal26 dice Recoleta; confirmar con el límite de OSM y las coordenadas del número antes de cargar."
+    },
+    {
+      "id": "marcelo-restaurante",
+      "nombre": "Marcelo Restaurante",
+      "rubro": "restaurantes",
+      "barrio": "Puerto Madero",
+      "direccion": "Av. Alicia Moreau de Justo 1140",
+      "sello": "iconico",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante",
+        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
+      ],
+      "falta": "12/12: Turismo BA y marcelorestaurante.com.ar abren y coinciden en Av. Alicia Moreau de Justo 1140. Falta: coordenadas de OSM (Nominatim no ubica el número) y un medio con fecha que confirme que sigue abierto; foto de referencia."
+    },
+    {
+      "id": "sorrento",
+      "nombre": "Sorrento",
+      "rubro": "restaurantes",
+      "barrio": "Puerto Madero",
+      "direccion": "Av. Alicia Moreau de Justo 420",
+      "sello": "iconico",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/sorrento-0",
+        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
+      ],
+      "falta": "12/12: Turismo BA dice Av. Alicia Moreau de Justo 420 y el sitio oficial (sorrentorestaurante.com.ar) dice 410: no afirmar número hasta resolverlo. Falta coordenadas de OSM y un medio con fecha."
+    },
+    {
+      "id": "estilo-campo",
+      "nombre": "Estilo Campo",
+      "rubro": "parrillas",
+      "barrio": "Puerto Madero",
+      "direccion": "Av. Alicia Moreau de Justo 1840",
+      "sello": "iconico",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/estilo-campo",
+        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
+      ],
+      "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
+    },
+    {
+      "id": "kalis-pizza",
+      "nombre": "Kalis Pizza",
+      "rubro": "pizzerias",
+      "sello": "ranking",
+      "fuentes": [
+        "https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/"
+      ],
+      "falta": "Confirmar en la lista 2026 la mención y su sección; dirección y barrio en su sitio o redes oficiales; una fuente independiente."
+    },
+    {
+      "id": "nuvola",
+      "nombre": "Nuvola",
+      "rubro": "pizzerias",
+      "sello": "ranking",
+      "fuentes": [
+        "https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/"
+      ],
+      "falta": "Confirmar en la lista 2026 la mención y su sección; dirección y barrio en su sitio o redes oficiales; una fuente independiente."
+    },
+    {
+      "id": "el-parrillon-de-versalles",
+      "nombre": "El Parrillón de Versalles",
+      "rubro": "parrillas",
+      "barrio": "Versalles",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "acacia-negra",
+      "nombre": "Acacia Negra",
+      "rubro": "cafes",
+      "barrio": "Versalles",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/que-hacer-en-versalles-roncesvalles-acacia-negra-sandro-helados-glorieta-de-versalles"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "la-barra-del-parque",
+      "nombre": "La Barra del Parque",
+      "rubro": "bares",
+      "barrio": "Parque Avellaneda",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "de-flores-cafe",
+      "nombre": "De Flores Café",
+      "rubro": "cafes",
+      "barrio": "Parque Avellaneda",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/que-hacer-parque-avellaneda-viejo-mercado-yiyo-el-zeneize-olivera"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "mr-ho-floresta",
+      "nombre": "Mr. Ho",
+      "rubro": "restaurantes",
+      "barrio": "Floresta",
+      "fuentes": [
+        "https://www.infogastronomica.com.ar/los-mejores-restaurantes-baratos-de-cada-barrio-porteno-segun-tripadvisor/"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "parrilla-los-martinez",
+      "nombre": "Parrilla Los Martínez",
+      "rubro": "parrillas",
+      "barrio": "Mataderos",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "el-trebol",
+      "nombre": "El Trébol",
+      "rubro": "pizzerias",
+      "barrio": "Villa Crespo",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "el-mazacote",
+      "nombre": "El Mazacote",
+      "rubro": "pizzerias",
+      "barrio": "Palermo",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mazacote"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Confirmar barrio en la fuente. Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "la-poesia",
+      "nombre": "La Poesía",
+      "rubro": "cafes",
+      "barrio": "San Telmo",
+      "fuentes": [
+        "https://buenosaires.gob.ar/gcaba_historico/cafe-la-poesia"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "el-gato-negro",
+      "nombre": "El Gato Negro",
+      "rubro": "cafes",
+      "barrio": "San Nicolás",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/el-gato-negro-don-victoriano"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "london-city",
+      "nombre": "London City",
+      "rubro": "cafes",
+      "barrio": "Monserrat",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/london-city"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "petit-colon",
+      "nombre": "Petit Colón",
+      "rubro": "cafes",
+      "barrio": "San Nicolás",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/petit-col%C3%B3n"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "celta-bar",
+      "nombre": "Celta Bar",
+      "rubro": "bares",
+      "barrio": "San Nicolás",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/en/article/historic-cafes"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "varela-varelita",
+      "nombre": "Varela Varelita",
+      "rubro": "bares",
+      "barrio": "Palermo",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/varela-varelita"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "cantina-pierino",
+      "nombre": "Cantina Pierino",
+      "rubro": "restaurantes",
+      "barrio": "Almagro",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/pierino"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "el-sanjuanino",
+      "nombre": "El Sanjuanino",
+      "rubro": "restaurantes",
+      "barrio": "Recoleta",
+      "fuentes": [
+        "https://www.infogastronomica.com.ar/un-clasico-de-recoleta-el-bodegon-famoso-por-sus-empanadas-ubicado-entre-restaurantes-de-lujo-con-precios-accesibles/"
+      ],
+      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
+    },
+    {
+      "id": "4ta-pared",
+      "nombre": "4ta Pared",
+      "rubro": "restaurantes",
+      "barrio": "Villa Devoto",
+      "direccion": "Asunción 4167",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha"
+      ],
+      "falta": "Time Out lo ubica en Villa Devoto con mención Michelin 2024 (no vigente). Falta fuente de hoy y confirmar 2 años o más abierto."
+    },
+    {
+      "id": "la-miralla",
+      "nombre": "Parrilla La Miralla",
+      "rubro": "parrillas",
+      "barrio": "Villa Lugano",
+      "direccion": "Dellepiane Norte 5101",
+      "fuentes": [
+        "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
+      ],
+      "falta": "12/12: Time Out (08/03/2026) abierto hoy; el resto de las fuentes (Tripadvisor, directorios) no abrieron o no sirven. Falta una segunda fuente abierta y la antigüedad (2 años o más)."
+    },
+    {
+      "id": "di-berni",
+      "nombre": "Di Berni",
+      "rubro": "bodegones",
+      "barrio": "Parque Patricios",
+      "direccion": "Santa Cruz 20",
+      "fuentes": [
+        "https://www.iprofesional.com/turismo/433902-el-bodegon-con-las-comidas-mas-abundantes-de-buenos-aires-donde-queda",
+        "https://www.cronista.com/clase/gourmet/el-bodegon-de-parque-patricios-que-deja-curiosos-mensajes-y-ya-es-un-nuevo-favorito"
+      ],
+      "falta": "Falta la fecha de apertura (2 años o más) y confirmar con OSM el barrio y la dirección."
+    },
+    {
+      "id": "gardiner",
+      "nombre": "Gardiner",
+      "rubro": "restaurantes",
+      "barrio": "Núñez",
+      "direccion": "Av. Costanera Rafael Obligado 6311",
+      "sello": "iconico",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/gardiner",
+        "https://www.gardiner.com.ar"
+      ],
+      "falta": "12/12: Turismo BA y gardiner.com.ar abren y coinciden en la dirección (más de 30 años según el sitio). Falta: barrio y coordenadas de OSM (Nominatim no ubica el número y lo manda a Recoleta) y foto de referencia."
+    }
+  ],
+  "sellosPorConfirmar": [
+    {
+      "id": "el-tokio",
+      "sello": "notable",
+      "falta": "El nombre figura en el catálogo de Bares Notables: confirmar que la dirección del anexo sea la del sitio."
+    },
+    {
+      "id": "el-buzon",
+      "sello": "notable",
+      "falta": "El nombre figura en el catálogo de Bares Notables: confirmar que la dirección del anexo sea la del sitio."
+    },
+    {
+      "id": "floreria-atlantico",
+      "sello": "ranking",
+      "falta": "Confirmar en qué edición de The World's 50 Best Bars (o su lista de Latinoamérica) figura y en qué puesto."
+    }
+  ]
 }
