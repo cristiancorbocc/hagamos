@@ -47,6 +47,15 @@
   placas gráficas sin imágenes de la serie (la marca y las fotos de Netflix no se usan).
 >>>>>>> origin/main
 
+## Videos de redes: ninguno se pierde y salen de git (12/12/2026, dueño)
+
+- Dueño: «si un vídeo se queda sin subir, asegurarse que salga después. No es negociable la cantidad de vídeos por
+  día, más algunos exclusivos a pedido de mi persona». Y sobre sacar los medios de git: «Hacelo hoy».
+- Reintento: en cada turno sale además la pieza pendiente más vieja de las últimas 48 h en la red que faltó
+  (`scripts/social/reintento.mjs`); si ya no vale por calendario, una reserva en su lugar. Falta cubrir YouTube y Threads.
+- Medios: fase A (escritura doble en el Release `medios-vivos`, `scripts/social/medios-vivos.mjs`). La fase B
+  (`MEDIOS_SOLO_RELEASE = true` + `.gitignore`) se prende cuando un día de turnos reales salga bien.
+
 ## Robot de agenda con Firecrawl como plan B (12/12/2026, dueño: "Si, activalo")
 
 - Palacio Libertad y el Complejo Teatral responden 403 a las IPs de GitHub Actions desde el 09/12; desde la PC, 200.

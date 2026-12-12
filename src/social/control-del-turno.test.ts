@@ -97,7 +97,7 @@ describe('lo que ya salió no vuelve a pasar el control en cada turno (RED-17)',
 
   it('el bucle de publish.mjs pasa cada pieza por este control (no por validatePost directo)', () => {
     const src = readFileSync('scripts/social/publish.mjs', 'utf8');
-    expect(src).toMatch(/const problems = controlDelTurno\(queued, published, now\);/);
+    expect(src).toMatch(/const problems = controlDelTurno\(queued, published, now(, \{ stem \})?\);/);
     expect(src).not.toMatch(/problems = validatePost\(queued\)/);
   });
 });
