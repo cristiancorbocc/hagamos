@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-12",
+ "nota": "20 preguntas fijas para medir si las IAs nos citan (GEO-03). No se cambian entre mediciones, para comparar mes a mes; si hay que cambiar una, se anota la fecha y se mide como nueva. Se eligieron mirando Search Console (content/analytics/latest.json), content/seo/ias-busquedas.json y las páginas fuertes del sitio.",
+ "ias": [
+  "ChatGPT",
+  "Copilot",
+  "Perplexity",
+  "Gemini",
+  "Google AI Overviews"
+ ],
+ "preguntas": [
+  {
+   "n": 1,
+   "id": "hoy",
+   "idioma": "es",
+   "pregunta": "qué hacer hoy en Buenos Aires",
+   "url": "https://www.chehagamos.com/agenda/hoy",
+   "por_que": "Search Console: búsquedas de hoy/actividades del día"
+  },
+  {
+   "n": 2,
+   "id": "finde",
+   "idioma": "es",
+   "pregunta": "qué hacer este fin de semana en Buenos Aires",
+   "url": "https://www.chehagamos.com/agenda/este-finde",
+   "por_que": "pregunta base de agenda"
+  },
+  {
+   "n": 3,
+   "id": "gratis-finde",
+   "idioma": "es",
+   "pregunta": "planes gratis en Buenos Aires este finde",
+   "url": "https://www.chehagamos.com/agenda/gratis",
+   "por_que": "agenda gratis"
+  },
+  {
+   "n": 4,
+   "id": "gratis",
+   "idioma": "es",
+   "pregunta": "qué hacer gratis en Buenos Aires",
+   "url": "https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires",
+   "por_que": "guía gratis"
+  },
+  {
+   "n": 5,
+   "id": "chicos",
+   "idioma": "es",
+   "pregunta": "qué hacer con chicos en Buenos Aires",
+   "url": "https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires",
+   "por_que": "guía con chicos"
+  },
+  {
+   "n": 6,
+   "id": "noche",
+   "idioma": "es",
+   "pregunta": "qué hacer de noche en Buenos Aires",
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-de-noche",
+   "por_que": "guía de noche"
+  },
+  {
+   "n": 7,
+   "id": "31-dic",
+   "idioma": "es",
+   "pregunta": "qué hacer el 31 de diciembre en Buenos Aires",
+   "url": "https://www.chehagamos.com/agenda/fin-de-ano",
+   "por_que": "GSC: 7 impresiones, puesto 3,4 (la más fuerte)"
+  },
+  {
+   "n": 8,
+   "id": "navidad",
+   "idioma": "es",
+   "pregunta": "qué hacer en Navidad en Buenos Aires",
+   "url": "https://www.chehagamos.com/agenda/navidad",
+   "por_que": "GSC: actividades navidad, puesto 8"
+  },
+  {
+   "n": 9,
+   "id": "ano-nuevo",
+   "idioma": "es",
+   "pregunta": "dónde festejar Año Nuevo en Buenos Aires",
+   "url": "https://www.chehagamos.com/agenda/ano-nuevo",
+   "por_que": "temporada"
+  },
+  {
+   "n": 10,
+   "id": "finde-largo",
+   "idioma": "es",
+   "pregunta": "qué hacer el finde largo en Buenos Aires",
+   "url": "https://www.chehagamos.com/agenda/findes-largos",
+   "por_que": "guía de findes largos"
+  },
+  {
+   "n": 11,
+   "id": "palermo",
+   "idioma": "es",
+   "pregunta": "qué hacer en Palermo",
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-palermo",
+   "por_que": "GSC: actividades en palermo, para hacer en palermo"
+  },
+  {
+   "n": 12,
+   "id": "palermo-gratis",
+   "idioma": "es",
+   "pregunta": "qué hacer gratis en Palermo",
+   "url": "https://www.chehagamos.com/planes/palermo-gratis",
+   "por_que": "página de planes por barrio"
+  },
+  {
+   "n": 13,
+   "id": "san-telmo",
+   "idioma": "es",
+   "pregunta": "qué hacer en San Telmo",
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-san-telmo",
+   "por_que": "guía de barrio"
+  },
+  {
+   "n": 14,
+   "id": "recoleta-noche",
+   "idioma": "es",
+   "pregunta": "qué hacer de noche en Recoleta",
+   "url": "https://www.chehagamos.com/planes/recoleta-de-noche",
+   "por_que": "plan por barrio e intención"
+  },
+  {
+   "n": 15,
+   "id": "lluvia",
+   "idioma": "es",
+   "pregunta": "qué hacer en Buenos Aires si llueve",
+   "url": "https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia",
+   "por_que": "guía de lluvia"
+  },
+  {
+   "n": 16,
+   "id": "escapadas",
+   "idioma": "es",
+   "pregunta": "escapadas cerca de Buenos Aires para ir en el día",
+   "url": "https://www.chehagamos.com/escapadas",
+   "por_que": "Escapadas a menos de 4 h"
+  },
+  {
+   "n": 17,
+   "id": "bodegones",
+   "idioma": "es",
+   "pregunta": "mejores bodegones de Buenos Aires",
+   "url": "https://www.chehagamos.com/blog/bodegones-de-buenos-aires",
+   "por_que": "GSC: 1901 bodegón y otras de bodegones"
+  },
+  {
+   "n": 18,
+   "id": "pizzerias",
+   "idioma": "es",
+   "pregunta": "mejores pizzerías de Buenos Aires",
+   "url": "https://www.chehagamos.com/blog/bib-gourmand-buenos-aires",
+   "por_que": "guía de gastronomía con sellos abiertos"
+  },
+  {
+   "n": 19,
+   "id": "en-things",
+   "idioma": "en",
+   "pregunta": "what to do in Buenos Aires this weekend",
+   "url": "https://www.chehagamos.com/en/whats-on",
+   "por_que": "turistas"
+  },
+  {
+   "n": 20,
+   "id": "en-free",
+   "idioma": "en",
+   "pregunta": "free things to do in Buenos Aires",
+   "url": "https://www.chehagamos.com/blog/free-things-to-do-in-buenos-aires",
+   "por_que": "turistas"
+  }
+ ]
+}

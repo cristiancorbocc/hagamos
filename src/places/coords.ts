@@ -169,6 +169,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'corrales': [-34.664672, -58.502536],
   'el-globito': [-34.636928, -58.408087],
   'el-tabano': [-34.5626, -58.4769],
+  'obelisco-de-coghlan': [-34.5619, -58.47618],
+  'centro-ana-frank': [-34.56294, -58.47071],
   'la-cocina-de-batatas': [-34.625775, -58.48595],
   'guerrin': [-34.604105, -58.385995],
   'el-cuartito': [-34.597824, -58.385465],

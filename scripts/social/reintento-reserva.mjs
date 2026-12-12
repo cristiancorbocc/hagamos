@@ -6,7 +6,7 @@ import { dirname } from 'node:path';
 import { leerAgenda } from './threads.mjs';
 import { validatePost } from './validate.mjs';
 import { RESERVA, USADAS, elegirReserva, leerReservas } from './reemplazo.mjs';
-import { COLA, PUBLICADO, REINTENTO, STEMS_LIBRES, anotarReintento, pendientes, planDelReintento } from './reintento.mjs';
+import { COLA, PUBLICADO, REINTENTO, STEMS_LIBRES, anotarReintento, pendientes, planDelReintento, redesListas } from './reintento.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
 const leer = (f, def) => {
@@ -61,13 +61,14 @@ if (process.argv[1]?.endsWith('reintento-reserva.mjs')) {
   const [cmd = 'listar'] = process.argv.slice(2);
   const now = { date: fechaBA(), time: horaBA() };
   if (cmd === 'listar') {
-    const todos = pendientes({ now });
+    const redes = redesListas(process.env);
+    const todos = pendientes({ now, redes });
     console.log(todos.length ? todos.map((p) => `${p.stem} ${p.red} (intentos ${p.intentos})`).join('\n') : 'Nada pendiente de reintento.');
-    const plan = planDelReintento({ now, agenda: leerAgenda() });
+    const plan = planDelReintento({ now, agenda: leerAgenda(), redes });
     console.log(`Turno ${plan.turno ?? '-'}: ${plan.accion}${plan.stem ? ` ${plan.stem} ${plan.red}` : ''}${plan.problemas?.length ? ` (${plan.problemas.slice(0, 2).join(' · ')})` : ''}`);
   } else if (cmd === 'preparar') {
     try {
-      const plan = planDelReintento({ now, agenda: leerAgenda() });
+      const plan = planDelReintento({ now, agenda: leerAgenda(), redes: redesListas(process.env) });
       if (plan.accion === 'reserva') {
         const nuevo = prepararReserva(plan, { now, prueba: process.argv.includes('--prueba') });
         if (nuevo) console.log(nuevo);

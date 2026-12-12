@@ -11,7 +11,7 @@ import { descripcionTerminada } from '../events/siguen';
 import { EN_WHATS_ON_PATH, EN_WHATS_ON_TITLE, whatsOnDescription, whatsOnWeek } from '../events/whatsOnEn';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
-import { AGE_BANDS, agesLabel } from '../domain/labels';
+import { AGE_BANDS } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
 import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, ideasEnCasa } from '../ideas/enCasa';
 import { EQUIPOS_FAQ, EQUIPOS_PATH, IDEAS_EQUIPOS } from '../ideas/equipos';
@@ -101,6 +101,13 @@ export function seoTitle(main: string | string[], ...tail: string[]): string {
     if (natural.length >= 15 && titleLen(natural) <= MAX_TITLE) return natural;
     break;
   }
+  // Sin corte natural: quedarse con lo que va antes del último conector (", ", " y ", " con ", " en "…) que entre, sin "…" (12/12/2026).
+  let mejor = '';
+  for (const m of last.matchAll(/,\s|:\s|\s(?:y|e|con|en|de|del|para|por|que)\s/g)) {
+    const pre = last.slice(0, m.index).replace(/[\s,.:;·–-]+$/, '');
+    if (pre.length >= 20 && titleLen(pre) <= MAX_TITLE && pre.length > mejor.length) mejor = pre;
+  }
+  if (mejor) return mejor;
   const cut = last.slice(0, MAX_TITLE - 1);
   const space = cut.lastIndexOf(' ');
   return `${(space > 30 ? cut.slice(0, space) : cut).replace(/[\s,.:;·–-]+$/, '')}…`;
@@ -144,11 +151,13 @@ export function clip(text: string, max = 160): string {
   const window = t.slice(0, max);
   const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '), window.endsWith('.') ? max - 1 : -1);
   if (sentence >= 100) return window.slice(0, sentence + 1);
+  // Una frase completa más corta (desde 60) es mejor que una cláusula a medias o un "…" (12/12/2026).
+  if (sentence >= 60) return window.slice(0, sentence + 1);
   // Sin frase completa: cortar en la última cláusula natural (coma, punto y coma, dos puntos, raya o "(") sin "…" (12/12/2026).
   const sinTope = t.slice(0, max);
   const cortes = [...sinTope.matchAll(/, |; |: | – | \(/g)].map((m) => m.index ?? 0).reverse();
   for (const corte of cortes) {
-    if (corte < 70) break;
+    if (corte < 50) break;
     const cl = sinTope.slice(0, corte).replace(/[\s,.:;·(–-]+$/, '');
     const abre = (cl.match(/\(/g) ?? []).length > (cl.match(/\)/g) ?? []).length;
     const conector = /\s(y|o|e|u|de|del|la|el|los|las|en|con|a|al|para|por|que|sin|su|sus|un|una|entre|más)$/i.test(cl);
@@ -172,10 +181,14 @@ export function websiteLd(): JsonLd {
   };
 }
 
+/** Identificador estable de la organización (GEO-05): todas las páginas la nombran igual. */
+export const ORGANIZATION_ID = 'https://www.chehagamos.com/#organization';
+
 /** La organización detrás del sitio, con sus redes oficiales (sameAs): así buscadores e IAs unen la marca y sus cuentas. */
 export function organizationLd(): Organization {
   return {
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     url: absoluteUrl('/'),
     email: CONTACT_EMAIL,
@@ -213,9 +226,14 @@ function placeDetailPages(): PageMeta[] {
         {
           '@context': 'https://schema.org',
           '@type': 'TouristAttraction',
+          '@id': `${absoluteUrl(placePath(p.id))}#place`,
           name: p.name,
           description: d ? `${p.why} ${d.about}` : p.why,
           url: absoluteUrl(placePath(p.id)),
+          // Solo con coordenadas reales (places/coords.ts); sin ellas, sin geo.
+          ...(PLACE_COORDS[p.id] ? { geo: { '@type': 'GeoCoordinates', latitude: PLACE_COORDS[p.id]![0], longitude: PLACE_COORDS[p.id]![1] } } : {}),
+          // sameAs solo si el dato ya cargado es la página de Wikipedia del lugar (nunca inventado).
+          ...(d?.source && /^https:\/\/[a-z]{2,3}\.wikipedia\.org\/wiki\//.test(d.source) ? { sameAs: [d.source] } : {}),
           ...(p.photo === false || p.photoIllustrative ? {} : { image: absoluteUrl(placePhotoSrc(p.id)) }),
           isAccessibleForFree: p.free === true,
           address: { '@type': 'PostalAddress', addressLocality: p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
@@ -535,7 +553,7 @@ export function postLd(p: Post): JsonLd {
     wordCount: postText(p).split(/\s+/).filter(Boolean).length,
     ...(p.sources?.length ? { citation: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) } : {}),
     author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por ClaudiA, una inteligencia artificial.' },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') } },
+    publisher: organizationLd(),
   };
 }
 
@@ -1665,9 +1683,8 @@ export function robotsTxt(indexing = INDEXING_ENABLED): string {
 
 /** llms.txt: resumen legible para modelos de lenguaje (propuesta llmstxt.org). */
 export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEvent[] = []): string {
-  const line = (m: Mission) => `- [${m.title}](${absoluteUrl(ideaPath(m.id))}): ${m.hook}`;
   const family = familyPlans(missions);
-  const ideas = missions.filter((m) => !family.includes(m)).map(line).join('\n');
+  const ideasCount = missions.filter((m) => !family.includes(m)).length;
   const sources = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))].join('; ');
   const today = todayInBuenosAires();
   const weekend = filterEvents(events, 'weekend', today).slice(0, 25);
@@ -1683,6 +1700,8 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `# ${SITE_NAME}`,
     '',
     `> ${SITE_DESCRIPTION}`,
+    '',
+    `Actualizado: ${today}`,
     '',
     'Guía de entretenimiento de Buenos Aires para residentes y turistas: agenda diaria con fuentes oficiales, guías con datos verificados, lugares y planes armados. En español rioplatense (es-AR), con una guía para visitantes en inglés (sección "In English", abajo). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
     '',
@@ -1760,7 +1779,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       : []),
     ...(fechas.length > 0
       ? [
-          '## Fechas especiales en Buenos Aires',
+          '## Fechas que vienen',
           '',
           'Una página por fecha con los planes de ese día y la fuente oficial de cada uno. En Nochebuena, Navidad, el 31 de diciembre y Año Nuevo muchos museos, teatros y salas cierran o cambian el horario: ahí van solo los planes que su fuente confirma para ese día.',
           '',
@@ -1830,11 +1849,12 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     ...(categories ? ['## Agenda por categoría', '', categories, ''] : []),
     '## Planes',
     '',
-    ideas,
+    `Cada plan tiene su propia página en /idea/<id>; se llega desde estos índices:`,
     '',
-    ...(family.length > 0
-      ? ['## Planes en familia', '', family.map((m) => `${line(m)} (${agesLabel(m.ages ?? [])})`).join('\n'), '']
-      : []),
+    `- [Buscar un plan](${absoluteUrl('/ideas')}): ${ideasCount} planes con filtros de tiempo, presupuesto, energía y lugar.`,
+    ...(family.length > 0 ? [`- [Planes en familia](${absoluteUrl(FAMILY_PATH)}): ${family.length} planes con chicos, por edad.`] : []),
+    `- [Planes para hacer en casa](${absoluteUrl(EN_CASA_PATH)}): ideas por público.`,
+    '',
   ].join('\n');
 }
 

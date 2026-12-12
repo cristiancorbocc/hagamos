@@ -12,10 +12,10 @@ const post: Post = {
   tags: ['pareja'],
   blocks: [
     { type: 'p', text: 'En pareja, Buenos Aires rinde mucho: hay paseos junto al agua, museos para recorrer sin apuro, cafés con historia y una agenda cultural que cambia todas las semanas. La clave es elegir algo distinto a lo de siempre y dejar el celular un rato. Acá van ideas para todos los presupuestos, de día y de noche, afuera o en casa.' },
-    { type: 'h2', text: 'Paseos lindos para caminar de la mano' },
+    { type: 'h2', text: '¿Qué paseos lindos hay para caminar de la mano?' },
     { type: 'p', text: 'Caminar sin rumbo es el plan más subestimado. Puerto Madero al atardecer, el Rosedal de Palermo o las calles empedradas de San Telmo funcionan igual para una primera cita que para festejar años juntos. Son espacios abiertos, sin entrada, y dan tema de conversación a cada cuadra.' },
     { type: 'places', ids: ['puerto-madero', 'rosedal', 'jardin-japones', 'reserva-costanera-sur'] },
-    { type: 'h2', text: 'Cultura de a dos' },
+    { type: 'h2', text: '¿Qué plan cultural se puede hacer de a dos?' },
     { type: 'p', text: 'Un museo o un centro cultural sirve para descubrir qué le gusta al otro. Recorran por separado una sala y después cuéntense qué obra se llevarían a casa y por qué. El MALBA, el Bellas Artes o el Centro Cultural Recoleta tienen muestras que cambian, así que siempre hay algo nuevo.' },
     { type: 'places', ids: ['malba', 'bellas-artes', 'centro-cultural-recoleta', 'cafe-tortoni'] },
     { type: 'h2', text: 'Planes armados para hacer juntos' },

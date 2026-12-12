@@ -29,7 +29,11 @@ const post: Post = {
     { type: 'h2', text: 'What are the must-sees in San Telmo?' },
     {
       type: 'p',
-      text: 'Three places explain the neighborhood. The San Telmo fair, on Sundays, fills Defensa street and Plaza Dorrego with antiques, crafts, street musicians and tango dancers. The San Telmo market is a late 19th-century iron structure where old produce and antique stalls sit next to places to eat and drink. And Parque Lezama, on a slope at the edge of La Boca, has huge trees, sculptures and the National History Museum; by tradition, the city was first founded around there.',
+      text: 'Three places explain the neighborhood. The San Telmo fair, on Sundays, fills Defensa street and Plaza Dorrego with antiques, crafts, street musicians and tango dancers. The San Telmo market is a late 19th-century iron structure where old produce and antique stalls sit next to places to eat and drink.',
+    },
+    {
+      type: 'p',
+      text: 'And Parque Lezama, on a slope at the edge of La Boca, has huge trees, sculptures and the National History Museum; by tradition, the city was first founded around there.',
     },
     {
       type: 'places',
@@ -81,10 +85,14 @@ const post: Post = {
         'paseo-de-la-historieta': 'Outdoor sculptures of Argentine comic characters, starting with Mafalda. Free and great with kids.',
       },
     },
-    { type: 'h2', text: 'Where to eat and drink in San Telmo' },
+    { type: 'h2', text: 'Where can you eat and drink in San Telmo?' },
     {
       type: 'p',
-      text: 'San Telmo has some of the most atmospheric bars in the city. Bar El Federal is a historic bar on a 19th-century corner, with a carved wooden counter and hearty food. Bar Británico, across from Parque Lezama, has been open since 1928 and keeps its original oak paneling. For steak, La Brigada is the classic, where waiters cut the meat with a spoon at your table, and El Desnivel is a no-frills grill full of neighbors and visitors. Both get full: book or go early.',
+      text: 'San Telmo has some of the most atmospheric bars in the city. Bar El Federal is a historic bar on a 19th-century corner, with a carved wooden counter and hearty food. Bar Británico, across from Parque Lezama, has been open since 1928 and keeps its original oak paneling.',
+    },
+    {
+      type: 'p',
+      text: 'For steak, La Brigada is the classic, where waiters cut the meat with a spoon at your table, and El Desnivel is a no-frills grill full of neighbors and visitors. Both get full: book or go early.',
     },
     {
       type: 'places',
@@ -96,10 +104,14 @@ const post: Post = {
         'el-desnivel': 'A busy, no-frills grill near Plaza Dorrego, good for groups. Fills up on fair Sundays.',
       },
     },
-    { type: 'h2', text: 'Tango in San Telmo' },
+    { type: 'h2', text: 'Where can you see tango in San Telmo?' },
     {
       type: 'p',
-      text: 'Tango is everywhere in San Telmo, from the dancers at the Sunday fair to small venues with live music. Bar Sur opened in 1967 as a private club and is now a tango venue with a small room; the city tourism site lists shows with dinner and an introductory class. Torquato Tasso, on Defensa street near Parque Lezama, is a historic room for tango, folk music and jazz. Check the program and book before you go.',
+      text: 'Tango is everywhere in San Telmo, from the dancers at the Sunday fair to small venues with live music. Bar Sur opened in 1967 as a private club and is now a tango venue with a small room; the city tourism site lists shows with dinner and an introductory class.',
+    },
+    {
+      type: 'p',
+      text: 'Torquato Tasso, on Defensa street near Parque Lezama, is a historic room for tango, folk music and jazz. Check the program and book before you go.',
     },
     {
       type: 'places',
@@ -112,7 +124,11 @@ const post: Post = {
     { type: 'h2', text: 'What is near San Telmo?' },
     {
       type: 'p',
-      text: 'San Telmo borders two southern neighborhoods worth adding the same day. In La Boca, Caminito’s colorful tin houses, Fundación Proa and the Usina del Arte are a short walk south of Parque Lezama; visit during the day and stay around Caminito, the Vuelta de Rocha and Proa. In Barracas, Pasaje Lanín is a whole block whose facades are covered in colorful mosaics by the artist Marino Santa María. Puerto Madero and the Costanera Sur nature reserve are a few blocks east.',
+      text: 'San Telmo borders two southern neighborhoods worth adding the same day. In La Boca, Caminito’s colorful tin houses, Fundación Proa and the Usina del Arte are a short walk south of Parque Lezama; visit during the day and stay around Caminito, the Vuelta de Rocha and Proa.',
+    },
+    {
+      type: 'p',
+      text: 'In Barracas, Pasaje Lanín is a whole block whose facades are covered in colorful mosaics by the artist Marino Santa María. Puerto Madero and the Costanera Sur nature reserve are a few blocks east.',
     },
     {
       type: 'places',

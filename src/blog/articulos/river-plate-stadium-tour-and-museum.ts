@@ -31,7 +31,11 @@ const post: Post = {
     { type: 'h2', text: 'What is the Monumental and why visit?' },
     {
       type: 'p',
-      text: 'The Monumental has been the home of Club Atlético River Plate since 1938. The 1978 World Cup final, Argentina’s first title, was played here, and the national team plays many of its home matches here. After its latest renovation, the city’s tourism site describes it as the largest sports venue in South America and one of the most modern. Its sponsored name today is Mâs Monumental, but everyone calls it the Monumental, home of the club nicknamed Los Millonarios.',
+      text: 'The Monumental has been the home of Club Atlético River Plate since 1938. The 1978 World Cup final, Argentina’s first title, was played here, and the national team plays many of its home matches here. After its latest renovation, the city’s tourism site describes it as the largest sports venue in South America.',
+    },
+    {
+      type: 'p',
+      text: 'Its sponsored name today is Mâs Monumental, but everyone calls it the Monumental, home of the club nicknamed Los Millonarios.',
     },
     {
       type: 'p',
@@ -40,7 +44,11 @@ const post: Post = {
     { type: 'h2', text: 'What is inside the River Museum?' },
     {
       type: 'p',
-      text: 'The River Museum opened in 2009 and covers about 3,500 square meters inside the stadium. It is organized by themes that follow key dates in the club’s history: its beginnings in La Boca, the early professional years, the titles and the idols. There is a trophy room, a section of historic shirts, the River Infinito tunnel and a space devoted to the 2018 Copa Libertadores, the final won in Madrid.',
+      text: 'The River Museum opened in 2009 and covers about 3,500 square meters inside the stadium. It is organized by themes that follow key dates in the club’s history: its beginnings in La Boca, the early professional years, the titles and the idols.',
+    },
+    {
+      type: 'p',
+      text: 'There is a trophy room, a section of historic shirts, the River Infinito tunnel and a space devoted to the 2018 Copa Libertadores, the final won in Madrid.',
     },
     {
       type: 'list',
@@ -66,7 +74,11 @@ const post: Post = {
     { type: 'h2', text: 'How does the Monumental stadium tour work?' },
     {
       type: 'p',
-      text: 'Museum tickets include or let you add the guided stadium tour, depending on the option you choose. The tour goes through the stands and ends with the most photographed moment: walking onto the pitch through the tunnel, like a player. Tour options, days and times change with training sessions, matches and concerts, so check them on River’s official website before you go. On match days the stadium tour can be moved to another day.',
+      text: 'Museum tickets include or let you add the guided stadium tour, depending on the option you choose. The tour goes through the stands and ends with the most photographed moment: walking onto the pitch through the tunnel, like a player.',
+    },
+    {
+      type: 'p',
+      text: 'Tour options, days and times change with training sessions, matches and concerts, so check them on River’s official website before you go. On match days the stadium tour can be moved to another day.',
     },
     { type: 'h2', text: 'Where to eat at River Plate' },
     {
@@ -85,10 +97,14 @@ const post: Post = {
         'parque-de-los-ninos': 'A large riverside park with a promenade and bike path, a few blocks from the stadium.',
       },
     },
-    { type: 'h2', text: 'How to get to the Monumental' },
+    { type: 'h2', text: 'How do you get to the Monumental?' },
     {
       type: 'p',
-      text: 'The museum is at Avenida Presidente Figueroa Alcorta 7597. Technically the stadium is in Belgrano, on the border with Núñez, but everyone places it in Núñez. Several bus lines run along Figueroa Alcorta, Libertador and Lugones, and the Mitre and Belgrano Norte trains have stations nearby; the city’s journey planner gives you the best route from where you are. If you drive, the bodegón offers parking in the stadium lot on Figueroa Alcorta.',
+      text: 'The museum is at Avenida Presidente Figueroa Alcorta 7597. Technically the stadium is in Belgrano, on the border with Núñez, but everyone places it in Núñez. Several bus lines run along Figueroa Alcorta, Libertador and Lugones, and the Mitre and Belgrano Norte trains have stations nearby; the city’s journey planner gives you the best route from where you are.',
+    },
+    {
+      type: 'p',
+      text: 'If you drive, the bodegón offers parking in the stadium lot on Figueroa Alcorta.',
     },
     { type: 'cta', to: '/recorridos/river-plate-y-nunez', label: 'See the River Plate day route in Núñez (Spanish)' },
     { type: 'cta', to: '/en/places/estadio-monumental-river', label: 'River Plate stadium and museum page' },

@@ -14,6 +14,7 @@ import { ROBOTS_RELOJ, crones, evaluarReloj, ultimaProgramada } from './lib/hora
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
+import { evaluarRepo } from './experimentos.mjs';
 import { fechaBA, horaBA } from '../src/lib/fechaBA.ts';
 
 const SITE = 'https://www.chehagamos.com';
@@ -186,7 +187,15 @@ const pedidos = pedidosAlDueno(
   ),
 );
 
-const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
+// 6) Experimentos: cuántos hay para leer esta semana y cuántos no tienen dato (content/experimentos.json, LOOP-05)
+let experimentos = null;
+try {
+  experimentos = evaluarRepo({ hoy }).linea;
+} catch (e) {
+  experimentos = `no se pudo evaluar el registro (${e.message.slice(0, 100)})`;
+}
+
+const { general, md } = armarParte({ experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(

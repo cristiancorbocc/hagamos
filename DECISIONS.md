@@ -25,6 +25,8 @@
   solo con Meta.
 - Arreglo de paso: el merge del PR 19 dejó marcas de conflicto en este archivo (entrada del juego del calamar); se
   sacaron dejando las dos entradas.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). La primera lectura es esa misma noche a las
+  00:20; el resultado de Meta queda en `content/curaduria/pistas-estado.json`.
 
 ## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
 
@@ -76,7 +78,7 @@
 - Dueño: «si un vídeo se queda sin subir, asegurarse que salga después. No es negociable la cantidad de vídeos por
   día, más algunos exclusivos a pedido de mi persona». Y sobre sacar los medios de git: «Hacelo hoy».
 - Reintento: en cada turno sale además la pieza pendiente más vieja de las últimas 48 h en la red que faltó
-  (`scripts/social/reintento.mjs`); si ya no vale por calendario, una reserva en su lugar. Falta cubrir YouTube y Threads.
+  (`scripts/social/reintento.mjs`); si ya no vale por calendario, una reserva en su lugar. 12/12: también YouTube y Threads (docs/REDES_PLAYBOOK.md §29).
 - Medios: fase A (escritura doble en el Release `medios-vivos`, `scripts/social/medios-vivos.mjs`). La fase B
   (`MEDIOS_SOLO_RELEASE = true` + `.gitignore`) se prende cuando un día de turnos reales salga bien.
 
@@ -97,6 +99,9 @@
   cuelga cabeza abajo del borde de abajo de una tarjeta, hamacándose (`cuelga`). Esquiva lo que de verdad hay:
   cada línea de texto, botones, links, fotos y la cabecera, y no repite escena si tiene otra a mano. Medido en el
   celular: 2 o 3 apariciones por página en Ideas, Escapadas, Lugares, Agenda, Blog e Inicio.
+- 12/12 (dueño, "el resto ok"): en Famoso por barrio Albus se asoma desde la tarjeta de la pregunta y reacciona (mira,
+  se esconde si le erran, salta si aciertan, se cuelga con racha de 3). Al final hay botones para compartir el resultado
+  (WhatsApp + "Otras redes") y Albus se asoma sobre el de WhatsApp con el cartel "¡Compartilo!" (utm_campaign=albus).
 - 12/12 (dueño): el cartel "¡Compartila!" sale solo sobre tarjetas de planes (eventos, lugares, ideas, escapadas, salidas) y
   comparte ese plan; nunca sobre las de navegación. Albus sale más rápido (empieza a los 0,4 s, primer intento al 0,3–0,8 s,
   pausa de 2,5–5 s entre escenas) para no perderse si la persona baja rápido.

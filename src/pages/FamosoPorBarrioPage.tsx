@@ -1,14 +1,17 @@
 import './JuegosPage.css';
 import { useMusica } from '../juegos/musica';
-import { Albus } from '../components/Albus';
-import { Cartel, Confeti, PuntosVivos, Racha, SonidoEncendido, rachas } from '../juegos/festejo';
-import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { AvisarAlbus, Cartel, Confeti, PuntosVivos, Racha, SonidoEncendido, rachas } from '../juegos/festejo';
+import { AlbusJuego, type ReaccionAlbus } from '../juegos/AlbusJuego';
+import { ShareMenu } from '../components/ShareMenu';
+import { SITE_URL } from '../config/site';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { trackEvent } from '../analytics/analytics';
 import { FAMOSOS, type Famoso } from '../juegos/famosos';
 import {
   BARRIOS,
   COLORES,
+  FAMOSO_PATH,
   NOMBRES_SUGERIDOS,
   RONDAS,
   STORAGE_KEY,
@@ -187,7 +190,7 @@ function ListaPuntos({ p, jugadas }: { p: Partida; jugadas: Nueva[] }) {
   return (
     <>
       {ganador && equipoG ? (
-        <Cartel tipo="bien" texto={`¡Bien, ${equipoG.nombre}!`} puntos={`+${reales.filter((j) => j.equipo === ganador.equipo && j.puntos > 0).reduce((s, j) => s + j.puntos, 0)}`} color={equipoG.color} />
+        <Cartel tipo="bien" equipo={ganador.equipo} texto={`¡Bien, ${equipoG.nombre}!`} puntos={`+${reales.filter((j) => j.equipo === ganador.equipo && j.puntos > 0).reduce((s, j) => s + j.puntos, 0)}`} color={equipoG.color} />
       ) : (
         <Cartel tipo="mal" texto="¡Uy! Esta no sumó" color={p.config.equipos[reales[0]!.equipo]!.color} />
       )}
@@ -1377,6 +1380,16 @@ function Pausa({ p, ronda, onCambio, onSeguir }: { p: Partida; ronda: number; on
   );
 }
 
+/** Lo que manda el cartel de Albus al final: quién ganó y una invitación a jugar. */
+function textoResultado(p: Partida): string {
+  const t = puntajes(p);
+  const gan = primeros(p);
+  const g = gan[0]!;
+  return gan.length === 1
+    ? `¡Jugamos Famoso por barrio y ganó ${p.config.equipos[g]!.nombre} con ${t[g]} puntos! ¿Se animan a una partida?`
+    : '¡Jugamos Famoso por barrio y terminó en empate! ¿Se animan a una partida?';
+}
+
 function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva: () => void }) {
   const t = puntajes(p);
   const orden = p.config.equipos.map((_, k) => k).sort((a, b) => t[b]! - t[a]!);
@@ -1388,7 +1401,6 @@ function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva
       <span className={`juego-c-${p.config.equipos[orden[0]!]!.color}`} aria-hidden="true">
         <Confeti largo n={40} />
       </span>
-      <Albus pose="festeja" size={72} className="juego-albus juego-albus--lado" />
       <p className="eyebrow">Final</p>
       <h2 className="juego-titulo">{gan.length === 1 ? `¡Ganó ${p.config.equipos[gan[0]!]!.nombre}!` : '¡Empate en el primer puesto!'}</h2>
       <ol className="juego-tabla juego-podio">
@@ -1406,8 +1418,25 @@ function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva
           Duró {d.total} {d.total === 1 ? 'minuto' : 'minutos'}. Por ronda: {d.rondas.slice(0, -1).join(', ')} y {d.rondas.at(-1)}.
         </p>
       )}
+      {/* Compartir en redes (dueño, 12/12): Albus se asoma sobre este botón con el cartel "¡Compartilo!". */}
+      <div className="juego-compartir">
+        <a
+          className="btn btn--primary"
+          href={`https://wa.me/?text=${encodeURIComponent(`${textoResultado(p)}\n${SITE_URL}${FAMOSO_PATH}?utm_source=whatsapp&utm_medium=share&utm_campaign=albus`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ev="share"
+          data-ev-type="juego"
+          data-ev-id="famoso-por-barrio"
+          data-ev-label="whatsapp-resultado"
+        >
+          Mandar el resultado por WhatsApp
+          <span className="visually-hidden"> (se abre en otra pestaña)</span>
+        </a>{' '}
+        <ShareMenu path={FAMOSO_PATH} text={textoResultado(p)} type="juego" id="famoso-por-barrio" campaign="albus" label="Otras redes" />
+      </div>
       <div className="juego-acciones">
-        <button type="button" className="btn btn--primary" onClick={onOtra}>
+        <button type="button" className="btn btn--secondary" onClick={onOtra}>
           Jugar otra vez (mismos equipos)
         </button>
         <button type="button" className="btn btn--secondary" onClick={onNueva}>
@@ -1541,6 +1570,19 @@ export function FamosoPorBarrioPage() {
   const jugando = partida !== null && partida.fase.tipo !== 'fin';
   // Música de fondo: mientras se juega, no en la pausa entre rondas ni en el podio.
   const musica = useMusica(partida !== null && partida.fase.tipo !== 'fin' && partida.fase.tipo !== 'pausa');
+  // Albus reacciona a cada jugada (AlbusJuego): el cartel de acierto o de error le avisa; la racha sale del historial.
+  const fz = partida?.fase;
+  const faseClave = !partida || !fz ? '' : fz.tipo === 'pregunta' ? `p${fz.ronda}-${fz.i}-${partida.cortes}` : fz.tipo === 'desempate' ? `d${fz.intento}` : fz.tipo;
+  const [reaccion, setReaccion] = useState<{ tipo: ReaccionAlbus; n: number; clave: string } | null>(null);
+  const vivo = useRef({ partida, faseClave });
+  useEffect(() => {
+    vivo.current = { partida, faseClave };
+  });
+  const avisarAlbus = useCallback((tipo: 'bien' | 'mal' | 'tiempo', equipo?: number) => {
+    const { partida: pa, faseClave: clave } = vivo.current;
+    const racha = tipo === 'bien' && pa && equipo !== undefined ? (rachas(pa.historial, pa.config.equipos.length)[equipo] ?? 0) + 1 : 0;
+    setReaccion((r) => ({ tipo: tipo !== 'bien' ? 'mal' : racha >= 3 ? 'racha' : 'bien', n: (r?.n ?? 0) + 1, clave }));
+  }, []);
   useEffect(() => {
     if (!jugando || typeof navigator === 'undefined' || !navigator.wakeLock) return;
     let lock: WakeLockSentinel | null = null;
@@ -1686,8 +1728,13 @@ export function FamosoPorBarrioPage() {
         <Marcador p={partida} turnoVivo={turnoVivo} musica={musica} />
       </div>
       <SonidoEncendido.Provider value={musica.encendida}>
-        <TurnoVivo.Provider value={setTurnoVivo}>{pantalla}</TurnoVivo.Provider>
+        <AvisarAlbus.Provider value={avisarAlbus}>
+          <TurnoVivo.Provider value={setTurnoVivo}>{pantalla}</TurnoVivo.Provider>
+        </AvisarAlbus.Provider>
       </SonidoEncendido.Provider>
+      {(f.tipo === 'pregunta' || f.tipo === 'desempate' || f.tipo === 'fin') && (
+        <AlbusJuego key={faseClave} reaccion={reaccion?.clave === faseClave ? reaccion : null} final={f.tipo === 'fin'} />
+      )}
       {f.tipo !== 'fin' && (
         <Menu
           onTerminar={() => {

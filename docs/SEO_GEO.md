@@ -67,3 +67,12 @@ ni generado en masa sin valor. Detalle completo en `.claude/agents/analista-seo-
 - **Canibalización (11/12/2026):** una página por intención de búsqueda; los grupos y la decisión de cada uno viven en `content/seo/canibalizacion.md`. Una guía que repite a otra página se fusiona con 301 (`BLOG_REDIRECCIONES` en `functions/_middleware.ts`) o se diferencia en título, h1 e intro.
 
 - Fichas de agenda vencidas (11/12/2026, #14): se quedan abiertas 45 días (`content/curaduria/terminadas.json`, tope 40), con "Ya terminó" y "Lo que sigue de este tipo"; no van al sitemap. Detalle en `DECISIONS.md`.
+
+## 7. Panel de citas en IAs (GEO-03, 12/12/2026)
+
+- **Qué:** 20 preguntas fijas (`content/geo/preguntas.json`, cada una con la URL nuestra que debería citarse) hechas a ChatGPT, Copilot, Perplexity, Gemini y Google AI Overviews. Mide el % de preguntas donde nos nombran (`N`) o linkean (`L`). Es el experimento `G-1412-citas-ia` de `content/experimentos.json`.
+- **Cuándo:** la primera vez el **14/12/2026** y después el **día 1 de cada mes** (la lectura del experimento es el 01/01/2027). Las preguntas no se cambian entre mediciones, para comparar.
+- **Quién (la opción más barata en tokens):** el dueño, 15 minutos al mes desde el celular: abre cada IA, pega las 20 preguntas y anota `L`, `N`, `no` o vacío en `content/geo/citas-AAAA-MM-DD.md`. La rutina SEO/GEO solo hace lo mecánico (plantilla, suma y lectura), que cuesta casi cero. La alternativa, que la rutina mida con WebFetch, gasta muchos tokens y deja a Copilot y Perplexity "sin medir" (piden sesión), así que no se recomienda como método principal.
+- **Cómo:** (1) `node scripts/geo/citas.mjs --plantilla AAAA-MM-DD` crea la tabla; (2) se completa (a quién citan en lugar nuestro va en la última columna); (3) `node scripts/geo/citas.mjs --sumar` escribe `content/geo/citas.json` con el % por IA y por mes; (4) la rutina anota en `content/seo/prioridades.md` lo que copiar de las páginas que ganan y evalúa el experimento con `node scripts/experimentos.mjs --reporte`. Nunca se inventa una cita: sin respuesta, la celda queda vacía.
+- **Fuera por ahora:** un proxy automático de "la URL está indexada en Bing". No hay forma gratis y sin clave: Bing Webmaster necesita la cuenta del dueño y el buscador de Bing bloquea consultas automáticas; IndexNow solo avisa, no consulta. Si el dueño conecta Bing Webmaster, se suma.
+- Esto complementa la medición semanal de la sección 6 (25 búsquedas, indicio de sesiones desde IAs): la sección 6 mira tráfico, esta mira citas.

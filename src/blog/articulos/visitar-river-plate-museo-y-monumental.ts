@@ -23,7 +23,11 @@ const post: Post = {
     { type: 'h2', text: '¿Qué es el Monumental y por qué vale la visita?' },
     {
       type: 'p',
-      text: 'El Monumental es la cancha del Club Atlético River Plate desde 1938. Ahí se jugó la final del Mundial 78, la que Argentina ganó por primera vez, y ahí juega la Selección muchos de sus partidos. Después de las últimas reformas, el sitio de turismo de la Ciudad lo describe como el recinto deportivo más grande de Sudamérica y uno de los más modernos. Hoy lleva el nombre Mâs Monumental por un acuerdo de patrocinio, pero para todo el mundo sigue siendo el Monumental, la casa del Millonario.',
+      text: 'El Monumental es la cancha del Club Atlético River Plate desde 1938. Ahí se jugó la final del Mundial 78, la que Argentina ganó por primera vez, y ahí juega la Selección muchos de sus partidos. Después de las últimas reformas, el sitio de turismo de la Ciudad lo describe como el recinto deportivo más grande de Sudamérica.',
+    },
+    {
+      type: 'p',
+      text: 'Hoy lleva el nombre Mâs Monumental por un acuerdo de patrocinio, pero para todo el mundo sigue siendo el Monumental, la casa del Millonario.',
     },
     {
       type: 'p',
@@ -32,7 +36,11 @@ const post: Post = {
     { type: 'h2', text: '¿Qué hay en el Museo River?' },
     {
       type: 'p',
-      text: 'El Museo River abrió en 2009 y ocupa unos 3.500 metros cuadrados dentro del estadio. Está armado por áreas temáticas que siguen fechas emblemáticas del club: los orígenes en La Boca, los primeros pasos en el profesionalismo, los títulos y los ídolos. Tiene una sala de trofeos, un sector de camisetas históricas, el túnel River Infinito y un espacio dedicado a la Copa Libertadores 2018, la final ganada en Madrid.',
+      text: 'El Museo River abrió en 2009 y ocupa unos 3.500 metros cuadrados dentro del estadio. Está armado por áreas temáticas que siguen fechas emblemáticas del club: los orígenes en La Boca, los primeros pasos en el profesionalismo, los títulos y los ídolos.',
+    },
+    {
+      type: 'p',
+      text: 'Tiene una sala de trofeos, un sector de camisetas históricas, el túnel River Infinito y un espacio dedicado a la Copa Libertadores 2018, la final ganada en Madrid.',
     },
     {
       type: 'list',
@@ -58,12 +66,20 @@ const post: Post = {
     { type: 'h2', text: '¿Cómo es el tour por el Monumental?' },
     {
       type: 'p',
-      text: 'La entrada al museo incluye o permite sumar la visita guiada al estadio, según la opción que elijas. El recorrido pasa por las tribunas y termina con la experiencia que más se fotografía: salir al campo de juego por el túnel, como un jugador. Las opciones de visita, los días y los horarios cambian según los entrenamientos, los partidos y los recitales, así que confirmalos en el sitio oficial de River antes de ir. Los días de partido la visita al estadio puede pasarse a otro día.',
+      text: 'La entrada al museo incluye o permite sumar la visita guiada al estadio, según la opción que elijas. El recorrido pasa por las tribunas y termina con la experiencia que más se fotografía: salir al campo de juego por el túnel, como un jugador.',
+    },
+    {
+      type: 'p',
+      text: 'Las opciones de visita, los días y los horarios cambian según los entrenamientos, los partidos y los recitales, así que confirmalos en el sitio oficial de River antes de ir. Los días de partido la visita al estadio puede pasarse a otro día.',
     },
     { type: 'h2', text: '¿Dónde comer en River?' },
     {
       type: 'p',
-      text: 'Sin salir del estadio está el Bodegón 1901, que River abrió en febrero de 2026 debajo de la tribuna Belgrano. Tiene ventanales hacia el campo, una explanada al aire libre y lugar para más de 240 personas. La carta es de bodegón porteño: milanesas, carnes, pastas, empanadas, tortilla y postres, con vinos, cervezas y tragos. Se entra por la avenida Udaondo, frente al Parque de la Innovación, y conviene reservar por su Instagram. Los días de partido o recital no abre al público. El club tiene además otros dos espacios gastronómicos, Banda y Glorias.',
+      text: 'Sin salir del estadio está el Bodegón 1901, que River abrió en febrero de 2026 debajo de la tribuna Belgrano. Tiene ventanales hacia el campo, una explanada al aire libre y lugar para más de 240 personas. La carta es de bodegón porteño: milanesas, carnes, pastas, empanadas, tortilla y postres, con vinos, cervezas y tragos.',
+    },
+    {
+      type: 'p',
+      text: 'Se entra por la avenida Udaondo, frente al Parque de la Innovación, y conviene reservar por su Instagram. Los días de partido o recital no abre al público. El club tiene además otros dos espacios gastronómicos, Banda y Glorias.',
     },
     {
       type: 'p',

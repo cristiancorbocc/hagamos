@@ -22,13 +22,17 @@ const post: Post = {
     { type: 'h2', text: 'What is open on Christmas Eve, Christmas Day, Dec 31 and Jan 1?' },
     {
       type: 'p',
-      text: 'Each of those dates has its own page in our agenda, listing only the plans whose official source confirms them for that day: dinners with a tango show, restaurants and bars open on the holiday, concerts and walks. If a museum or venue is not listed, it is not confirmed as open, so check its official site. The agenda is in Spanish, but event names, venues and source links are easy to follow.',
+      text: 'Each of those dates has its own page in our agenda, listing only the plans whose official source confirms them for that day: dinners with a tango show, restaurants and bars open on the holiday, concerts and walks. If a museum or venue is not listed, it is not confirmed as open, so check its official site.',
+    },
+    {
+      type: 'p',
+      text: 'The agenda is in Spanish, but event names, venues and source links are easy to follow.',
     },
     { type: 'cta', to: '/agenda/nochebuena', label: 'Christmas Eve plans (Dec 24)' },
     { type: 'cta', to: '/agenda/navidad', label: 'Christmas Day plans (Dec 25)' },
     { type: 'cta', to: '/agenda/fin-de-ano', label: 'New Year’s Eve plans (Dec 31)' },
     { type: 'cta', to: '/agenda/ano-nuevo', label: 'New Year’s Day plans (Jan 1)' },
-    { type: 'h2', text: 'Where to walk outdoors over the holidays' },
+    { type: 'h2', text: 'Where can you walk outdoors over the holidays?' },
     {
       type: 'p',
       text: 'With long December days, a walk at sunset is a safe bet. Puerto Madero and the Reserva Ecológica Costanera Sur give you water and space, and the large parks are good for stretching out a long lunch. They are open spaces, so they do not depend on a ticket, but bring water and sun protection.',
@@ -58,10 +62,14 @@ const post: Post = {
       },
     },
     { type: 'cta', to: '/de-visita', label: 'Visitor guide (Spanish)' },
-    { type: 'h2', text: 'How to plan the days around the holidays' },
+    { type: 'h2', text: 'How do you plan the days around the holidays?' },
     {
       type: 'p',
-      text: 'Start with the date pages above and pick one anchor plan per day, such as a dinner or a concert that its source confirms. Then fill the rest of the day with something open-air and flexible. Anything that needs a reservation, like a dinner with a tango show, is worth booking as early as you can, since the holiday dates fill up first. Because it is summer, do the walking in the morning or near sunset and leave the hottest hours for a long lunch or a break indoors.',
+      text: 'Pick one anchor plan per day, such as a dinner or a concert that its source confirms, and fill the rest of the day with something open-air and flexible. Anything that needs a reservation, like a dinner with a tango show, is worth booking as early as you can, since the holiday dates fill up first.',
+    },
+    {
+      type: 'p',
+      text: 'Because it is summer, do the walking in the morning or near sunset and leave the hottest hours for a long lunch or a break indoors.',
     },
     {
       type: 'p',

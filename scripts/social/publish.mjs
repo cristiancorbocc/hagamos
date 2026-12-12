@@ -31,7 +31,7 @@ import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { estaPodada } from './podar-medios.mjs';
-import { anotarReintento, planDelReintento } from './reintento.mjs';
+import { REDES_BASE, anotarReintento, cerrada, planDelReintento } from './reintento.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
@@ -787,12 +787,13 @@ export function minutosDesde(post, now) {
  * @param {any} now
  * @param {Record<string, any>} opts
  */
-export function decidirYoutube(post, published, now, { hayVideo = true, atrasadasEnCorrida = 0, quedanHoy = YT_DAILY, esperandoAuditoria = false } = {}) {
-  if (!goesToYoutube(post) || !isDue(post, published?.youtube, now)) return null;
+export function decidirYoutube(post, published, now, { hayVideo = true, atrasadasEnCorrida = 0, quedanHoy = YT_DAILY, esperandoAuditoria = false, reintento = false } = {}) {
+  // Reintento (12/12/2026): la ventana de 6 h ya pasó; igual se respeta la cuota, el video y la auditoría. Siempre cuenta como atrasada.
+  if (!goesToYoutube(post) || (reintento ? cerrada(published?.youtube) : !isDue(post, published?.youtube, now))) return null;
   if (esperandoAuditoria) return { sube: false, motivo: 'espera la auditoría de YouTube (lo subido queda privado)' };
   if (quedanHoy <= 0) return { sube: false, motivo: `tope diario de ${YT_DAILY} subidas alcanzado` };
   if (!hayVideo) return { sube: false, falla: true, motivo: 'falta el video del día' };
-  const atrasada = minutosDesde(post, now) > EARLY_MIN;
+  const atrasada = reintento || minutosDesde(post, now) > EARLY_MIN;
   if (atrasada && atrasadasEnCorrida >= YT_POR_CORRIDA) return { sube: false, motivo: `atrasada: se pone al día en la corrida siguiente (de a ${YT_POR_CORRIDA})` };
   return { sube: true, atrasada };
 }
@@ -1116,7 +1117,8 @@ export async function main() {
   const trabajos = stems.map((/** @type {string} */ stem) => ({ stem, soloRed: null }));
   /** @type {any} */ let reint = null;
   try {
-    const plan = planDelReintento({ now, agenda: (thAgenda ??= leerAgenda()) });
+    const redes = [...REDES_BASE, ...(ytReady() && !state.ytLocked ? ['youtube'] : []), ...(thReady() ? ['threads'] : [])];
+    const plan = planDelReintento({ now, agenda: (thAgenda ??= leerAgenda()), redes });
     if (plan.accion === 'original') {
       reint = plan;
       trabajos.push({ stem: plan.stem, soloRed: plan.red });
@@ -1128,7 +1130,7 @@ export async function main() {
   for (const { stem, soloRed } of trabajos) {
     if (soloRed) inicioReintento = failures.length;
     // En el reintento solo cuenta la red que faltó: las demás ya salieron o se omitieron a propósito.
-    const dueRed = (/** @type {Post} */ p, /** @type {string} */ red, /** @type {any} */ pub) => (soloRed ? red === soloRed && !pub : isDue(p, pub, now));
+    const dueRed = (/** @type {Post} */ p, /** @type {string} */ red, /** @type {any} */ pub) => (soloRed ? red === soloRed && !cerrada(pub) : isDue(p, pub, now));
     const pubPath = `content/social/publicado/${stem}.json`;
     /** @type {any} */ let published;
     try {
@@ -1148,14 +1150,14 @@ export async function main() {
     }
     // Control de calidad: sin sello (fotos en alta, nada estirado, video medido) no sale a ninguna red.
     const goes = { instagram: Boolean(queued.instagram), tiktok: Boolean(queued.tiktok), facebook: goesToFacebook(queued), youtube: goesToYoutube(queued) };
-    let due = soloRed ? !published[soloRed] : Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+    let due = soloRed ? !cerrada(published[soloRed]) : Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
     // Registro por red (RED-01): antes de publicar se trae lo que main ya sabe de la pieza. Otra corrida pudo haberla
     // publicado y esta haber arrancado con un registro viejo (09/12/2026, 12:30: dos corridas encoladas).
     if (due && EN_MAIN) {
       const r = guardarEnMain(stem, published, { motivo: 'antes de publicar' });
       published = r.registro;
       if (!r.ok) report.push(`Aviso: ${stem} sin el registro de main (${r.error}): sigue con el de la corrida`);
-      due = soloRed ? !published[soloRed] : Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+      due = soloRed ? !cerrada(published[soloRed]) : Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
     }
     // Cada red queda anotada apenas responde: en el archivo y, si publicó, también en main (registro.mjs). Así un corte
     // a mitad de turno no hace repetir nada. Lo demás (omitidos, miniatura y lista de YouTube) lo sube el paso "Guardar
@@ -1183,7 +1185,7 @@ export async function main() {
         if (DRY) log(`[prueba] ${stem} no sale por la regla de 4 h: ${motivo}`);
         else {
           const omitido = { omitido: `4 h: ${motivo}`, at: new Date().toISOString() };
-          for (const n of soloRed ? [soloRed] : [...Object.keys(goes).filter((k) => goes[k]), 'threads', 'x']) if (!published[n]) published[n] = omitido;
+          for (const n of soloRed ? [soloRed] : [...Object.keys(goes).filter((k) => goes[k]), 'threads', 'x']) if (soloRed ? !cerrada(published[n]) : !published[n]) published[n] = omitido;
           writeJson(pubPath, published);
         }
         report.push(`${stem} no sale (regla de 4 h): ${motivo}`);
@@ -1302,10 +1304,10 @@ export async function main() {
     // No cuenta con YouTube apagado a propósito (sin credenciales o esperando la auditoría): eso ya va en el resumen.
     const perdidaYt = !soloRed && ytReady() && !state.ytLocked ? sinYoutube(post, published, now) : null;
     if (perdidaYt) {
-      anotar('youtube', { omitido: perdidaYt, at: new Date().toISOString() });
+      anotar('youtube', { omitido: perdidaYt, recuperable: true, at: new Date().toISOString() });
       failures.push(`YouTube (${stem}): ${perdidaYt}`);
     }
-    const dYt = soloRed ? null : decidirYoutube(post, published, now, { hayVideo: existsSync(ytArchivo(post, videoFile)), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
+    const dYt = soloRed && soloRed !== 'youtube' ? null : decidirYoutube(post, published, now, { reintento: soloRed === 'youtube', hayVideo: existsSync(ytArchivo(post, videoFile)), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
     if (dYt?.sube && ytCortado) report.push(`YouTube (${stem}): queda para la corrida siguiente (YouTube cortó las subidas en esta)`);
     else if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
     else if (dYt && !dYt.sube) (dYt.falla ? failures : report).push(`YouTube (${stem}): ${dYt.motivo}`);
@@ -1352,7 +1354,7 @@ export async function main() {
     }
     // Threads: texto porteño + link al plan, con la regla de 4 h y sin repetir (threads.mjs). En la prueba muestra el
     // payload aunque no haya credenciales; en serio, sin credenciales se saltea y las otras redes siguen igual.
-    if (!soloRed && goesToThreads(post) && isDue(post, published.threads, now) && threadsATiempo(post, now) && (DRY || thReady())) {
+    if (goesToThreads(post) && (soloRed === 'threads' ? !cerrada(published.threads) : !soloRed && isDue(post, published.threads, now) && threadsATiempo(post, now)) && (DRY || thReady())) {
       const nowMs = Date.now();
       const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thMode(), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
@@ -1448,7 +1450,7 @@ export async function main() {
       const motivo = sinYoutube(JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')), published, now);
       if (!motivo) continue;
       failures.push(`YouTube (${stem}): ${motivo}`);
-      if (!DRY) writeJson(pubPath, { ...published, youtube: { omitido: motivo, at: new Date().toISOString() } });
+      if (!DRY) writeJson(pubPath, { ...published, youtube: { omitido: motivo, recuperable: true, at: new Date().toISOString() } });
     } catch (e) {
       report.push(`Aviso: no se pudo revisar si ${stem} quedó sin YouTube (${String(e.message).slice(0, 120)})`);
     }

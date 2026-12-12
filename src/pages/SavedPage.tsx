@@ -10,6 +10,7 @@ import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
 import { SITE_URL } from '../config/site';
+import { whatsappHref } from '../domain/shareLinks';
 import { todayInBuenosAires } from '../events/importer';
 import { PLACES } from '../places/places';
 import { ESCAPADAS, escapadaPath } from '../escapadas/escapadas';
@@ -53,7 +54,7 @@ export function SavedPage() {
     ...finde.lugares.slice(0, 6).map((p) => `• ${p.name}, ${p.barrio}: ${SITE_URL}${placePath(p.id)}`),
     ...escapadas.slice(0, 4).map((x) => `• ${x.nombre}: ${SITE_URL}${escapadaPath(x.slug)}`),
   ];
-  const listaUrl = lineas.length ? `https://wa.me/?text=${encodeURIComponent(`Che, ¿hacemos algo de esto?\n${lineas.join('\n')}`)}` : null;
+  const listaUrl = lineas.length ? whatsappHref(`Che, ¿hacemos algo de esto?\n${lineas.join('\n')}`, 'lista') : null;
   const [active, setActive] = useState<ItemStatus>('saved');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 

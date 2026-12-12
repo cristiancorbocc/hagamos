@@ -595,7 +595,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               <button
                 type="button"
                 className="btn btn--chip"
-                data-ev="filter"
+                data-ev="filtro"
+                data-ev-type="agenda"
                 data-ev-id="seguir_donde_estabas"
                 onClick={() => {
                   setZone(ultimos.zone);

@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo .mjs sin tipos
-import { isDue } from '../../scripts/social/publish.mjs';
+import { THREADS_TARDE_MIN, decidirYoutube, isDue } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo .mjs sin tipos
-import { anotarReintento, cerrada, enVentanaNormal, pendientes, planDelReintento, redesPendientes, turnoActual } from '../../scripts/social/reintento.mjs';
+import { REDES_BASE, THREADS_VENTANA_MIN, anotarReintento, cerrada, enVentanaNormal, pendientes, planDelReintento, redesListas, redesPendientes, turnoActual } from '../../scripts/social/reintento.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { prepararReserva } from '../../scripts/social/reintento-reserva.mjs';
 
@@ -17,7 +17,10 @@ afterEach(() => {
 });
 
 const ms = (fecha: string, hora: string) => Date.parse(`${fecha}T${hora}:00-03:00`);
-const POST = { date: '2026-12-12', publishAt: '12:30', instagram: { format: 'reel' }, tiktok: { format: 'video' }, link: 'https://www.chehagamos.com/lugares/x' };
+const POST_COMPLETA = { date: '2026-12-12', publishAt: '12:30', instagram: { format: 'reel' }, tiktok: { format: 'video' }, link: 'https://www.chehagamos.com/lugares/x' };
+// Los tests de Instagram, Facebook y TikTok no ofrecen YouTube ni Threads (REDES_BASE); POST los apaga igual para no mezclar.
+const POST = { ...POST_COMPLETA, youtube: { skip: true }, threads: { skip: true } };
+const TODAS = [...REDES_BASE, 'youtube', 'threads'];
 const SALIO = { id: '1', at: '2026-12-12T15:31:00Z' };
 
 function repo(piezas: Record<string, { post?: unknown; pub?: unknown }>) {
@@ -169,5 +172,91 @@ describe('reintento: la pieza ya no vale → reserva en ese turno extra', () => 
     for (const s of ['-2', '-5', '-9']) writeFileSync(join(dirs.cola, `2026-12-12${s}.json`), '{}');
     expect(prepararReserva(plan, { now, dirs, validar: valida, contexto: () => ({}), log: () => {} })).toBeNull();
     expect(pendientes({ now, ahoraMs: ms('2026-12-12', '20:44'), dirs }).map((p: { stem: string }) => p.stem)).toEqual(['2026-12-12']);
+  });
+});
+
+describe('reintento de YouTube y Threads (12/12/2026)', () => {
+  const ya = { instagram: SALIO, facebook: SALIO, tiktok: { publish_id: 'v3_1' } };
+  const tarde = { date: '2026-12-12', time: '20:44' };
+  const piezas = (pub: unknown = ya, post: unknown = POST_COMPLETA) => ({ '2026-12-12': { post, pub } });
+
+  it('si YouTube falló (sin registro) y ya pasaron las 6 h, el turno siguiente lo reintenta; sin credenciales no se ofrece', () => {
+    const { dirs } = repo(piezas());
+    expect(pendientes({ ...ahora('2026-12-12', '20:44'), dirs, redes: TODAS }).map((p: { red: string }) => p.red)).toEqual(['youtube', 'threads']);
+    expect(pendientes({ ...ahora('2026-12-12', '20:44'), dirs })).toEqual([]);
+    expect(planDelReintento({ ...ahora('2026-12-12', '20:44'), dirs, validar: valida, redes: TODAS })).toMatchObject({ accion: 'original', red: 'youtube', stem: '2026-12-12' });
+    // Dentro de las 6 h lo sigue cubriendo el bucle normal de publish.mjs.
+    expect(redesPendientes(POST_COMPLETA, ya, { date: '2026-12-12', time: '15:00' }, ms('2026-12-12', '15:00'), 48, TODAS)).toEqual(['threads']);
+  });
+
+  it('lo que ya salió no se duplica: con id en YouTube y en Threads no queda nada pendiente', () => {
+    const { dirs } = repo(piezas({ ...ya, youtube: { id: 'yt1', url: 'u' }, threads: { id: 'th1' } }));
+    expect(pendientes({ ...ahora('2026-12-13', '08:00'), dirs, redes: TODAS })).toEqual([]);
+    expect(planDelReintento({ ...ahora('2026-12-13', '08:00'), dirs, validar: valida, redes: TODAS }).accion).toBe('nada');
+  });
+
+  it('el "se quedó sin YouTube" de publish.mjs no cierra la red; un omitido a propósito (regla de 4 h, Threads repetido) sí', () => {
+    const perdido = { omitido: 'se quedó sin YouTube: venció su ventana (6 h desde las 12:30, nunca de otro día) sin subir', recuperable: true };
+    expect(cerrada(perdido)).toBe(false);
+    expect(cerrada({ omitido: 'se quedó sin YouTube: venció su ventana' })).toBe(false); // anotado antes de la marca
+    expect(cerrada({ omitido: '4 h: el evento empieza en menos de 4 h' })).toBe(true);
+    const { dirs } = repo(piezas({ ...ya, youtube: perdido, threads: { omitido: '4 h: ...' } }));
+    expect(pendientes({ ...ahora('2026-12-13', '08:00'), dirs, redes: TODAS }).map((p: { red: string }) => p.red)).toEqual(['youtube']);
+    const cerradas = repo(piezas({ ...ya, youtube: { omitido: 'sin video del día' }, threads: { omitido: 'repetido' } }));
+    expect(pendientes({ ...ahora('2026-12-13', '08:00'), dirs: cerradas.dirs, redes: TODAS })).toEqual([]);
+  });
+
+  it('una pieza sin video no va a YouTube y una sin link no va a Threads', () => {
+    const solaFoto = { ...POST_COMPLETA, instagram: { format: 'carousel' }, tiktok: undefined, link: undefined };
+    expect(redesPendientes(solaFoto, { instagram: SALIO, facebook: SALIO }, tarde, ms('2026-12-12', '20:44'), 48, TODAS)).toEqual([]);
+  });
+
+  it('Threads tiene su ventana de 1 h (la misma de publish.mjs): pasada esa hora, el reintento lo toma', () => {
+    expect(THREADS_VENTANA_MIN).toBe(THREADS_TARDE_MIN);
+    expect(enVentanaNormal(POST_COMPLETA, { date: '2026-12-12', time: '13:30' }, 'threads')).toBe(true);
+    expect(enVentanaNormal(POST_COMPLETA, { date: '2026-12-12', time: '13:31' }, 'threads')).toBe(false);
+    expect(enVentanaNormal(POST_COMPLETA, { date: '2026-12-12', time: '13:31' }, 'youtube')).toBe(true);
+  });
+
+  it('vencida: la reserva sale solo en YouTube (o Threads), y la original queda cerrada en esa red', () => {
+    const { dirs } = repo(piezas());
+    writeFileSync(join(dirs.reserva, 'museos-lluvia.json'), JSON.stringify({ id: 'museos-lluvia', link: 'https://www.chehagamos.com/lugares', publishAt: '08:00', date: 'x', instagram: { format: 'reel' }, tiktok: { format: 'video' } }));
+    const now = tarde;
+    const plan = planDelReintento({ now, ahoraMs: ms('2026-12-12', '20:44'), dirs, validar: nadaValido, redes: TODAS });
+    expect(plan).toMatchObject({ accion: 'reserva', red: 'youtube', problemas: ['evento vencido'] });
+    expect(prepararReserva(plan, { now, dirs, validar: valida, contexto: () => ({}), log: () => {} })).toBe('2026-12-12-2');
+    const reg = JSON.parse(readFileSync(join(dirs.publicado, '2026-12-12-2.json'), 'utf8'));
+    expect(reg.youtube).toBeUndefined();
+    expect(reg.threads.omitido).toMatch(/solo en youtube/);
+    expect(JSON.parse(readFileSync(join(dirs.publicado, '2026-12-12.json'), 'utf8')).youtube.omitido).toMatch(/museos-lluvia/);
+    expect(pendientes({ now, ahoraMs: ms('2026-12-12', '20:44'), dirs, redes: TODAS }).map((p: { red: string }) => p.red)).toEqual(['threads']);
+  });
+
+  it('un turno = un solo reintento; una falla sigue en la fila hasta las 48 h', () => {
+    const { dirs } = repo(piezas());
+    const a = planDelReintento({ ...ahora('2026-12-12', '20:44'), dirs, validar: valida, redes: TODAS });
+    anotarReintento({ turno: a.turno, stem: a.stem, red: a.red, salio: false, modo: 'original', hoy: '2026-12-12' }, dirs.estado);
+    expect(planDelReintento({ ...ahora('2026-12-12', '20:55'), dirs, validar: valida, redes: TODAS }).accion).toBe('nada');
+    expect(pendientes({ ...ahora('2026-12-13', '12:40'), dirs, redes: TODAS })[0]).toMatchObject({ red: 'youtube', intentos: 1 });
+    expect(pendientes({ ...ahora('2026-12-14', '12:40'), dirs, redes: TODAS })).toEqual([]);
+  });
+
+  it('YouTube en reintento respeta cuota, video y auditoría; sin esas trabas sube como atrasada', () => {
+    const post = POST_COMPLETA;
+    const otroDia = { date: '2026-12-13', time: '08:00' };
+    const sin = (extra: object) => decidirYoutube(post, {}, otroDia, { reintento: true, ...extra });
+    expect(sin({})).toMatchObject({ sube: true, atrasada: true });
+    expect(sin({ quedanHoy: 0 })).toMatchObject({ sube: false });
+    expect(sin({ hayVideo: false })).toMatchObject({ sube: false, falla: true });
+    expect(sin({ esperandoAuditoria: true })).toMatchObject({ sube: false });
+    expect(decidirYoutube(post, { youtube: { id: 'yt' } }, otroDia, { reintento: true })).toBeNull();
+    expect(decidirYoutube(post, {}, otroDia)).toBeNull(); // sin reintento, de otro día no sube
+  });
+
+  it('redesListas: YouTube y Threads solo con credenciales (y YouTube no con la auditoría pendiente)', () => {
+    expect(redesListas({})).toEqual(REDES_BASE);
+    expect(redesListas({ YT_CLIENT_ID: 'a', YT_CLIENT_SECRET: 'b', YT_REFRESH_TOKEN: 'c', THREADS_ACCESS_TOKEN: 'd' })).toEqual(TODAS);
+    expect(redesListas({ YT_LISTO: 'true', THREADS_LISTO: 'false' })).toEqual([...REDES_BASE, 'youtube']);
+    expect(redesListas({ YT_LISTO: 'true' }, { ytBloqueado: true })).toEqual(REDES_BASE);
   });
 });

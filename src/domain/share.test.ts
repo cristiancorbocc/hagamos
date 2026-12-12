@@ -66,5 +66,6 @@ describe('whatsappUrl', () => {
     expect(url.startsWith('https://wa.me/?text=')).toBe(true);
     const text = decodeURIComponent(url.split('text=')[1]!);
     expect(text).toBe('Che, ¿hagamos esto? Un plan. Algo lindo.\nhttps://ejemplo.test/idea/carta-001');
+    expect(data.url).not.toMatch(/utm_/); // el link canónico de la idea no cambia
   });
 });

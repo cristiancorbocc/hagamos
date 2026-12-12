@@ -18,7 +18,11 @@ const post: Post = {
     { type: 'h2', text: '¿Qué ferias abren los domingos?' },
     {
       type: 'p',
-      text: 'El domingo es el día de las ferias porteñas. La Feria de San Telmo ocupa la calle Defensa desde la Plaza Dorrego hacia el centro: antigüedades, artesanías, músicos y bailarines de tango en la calle. Conviene llegar temprano, porque a media tarde se llena. La Feria de Mataderos es otra cosa: un pedazo de campo en la ciudad, con puestos de cuero y platería, empanadas, locro y peñas de folklore donde la gente baila chacarera en la calle. Abre los domingos y los feriados patrios la mayor parte del año; en verano suele cambiar a los sábados a la noche y se suspende si llueve, así que confirmá el calendario en el sitio de turismo de la Ciudad antes de ir.',
+      text: 'El domingo es el día de las ferias porteñas. La Feria de San Telmo ocupa la calle Defensa desde la Plaza Dorrego hacia el centro: antigüedades, artesanías, músicos y bailarines de tango en la calle. Conviene llegar temprano, porque a media tarde se llena.',
+    },
+    {
+      type: 'p',
+      text: 'La Feria de Mataderos es otra cosa: un pedazo de campo en la ciudad, con puestos de cuero y platería, empanadas, locro y peñas de folklore donde la gente baila chacarera en la calle. Abre los domingos y los feriados patrios la mayor parte del año; en verano suele cambiar a los sábados a la noche y se suspende si llueve, así que confirmá el calendario en el sitio de turismo de la Ciudad antes de ir.',
     },
     {
       type: 'p',
@@ -39,19 +43,31 @@ const post: Post = {
     { type: 'h2', text: '¿Dónde pasar la tarde del domingo al aire libre?' },
     {
       type: 'p',
-      text: 'Después de la feria, la tarde es de parque. Los Bosques de Palermo y el Rosedal son el plan clásico: lagos, pasto y mucha gente en bicicleta. La Reserva Ecológica Costanera Sur, junto a Puerto Madero, sirve para caminar entre lagunas y ver el río. Para algo más tranquilo y de barrio, las Barrancas de Belgrano, el Parque Centenario en Caballito o el Parque Lezama en San Telmo, que queda a pasos de la feria. Llevá mate, una manta y algo para comer: así es el domingo porteño.',
+      text: 'Después de la feria, la tarde es de parque. Los Bosques de Palermo y el Rosedal son el plan clásico: lagos, pasto y mucha gente en bicicleta. La Reserva Ecológica Costanera Sur, junto a Puerto Madero, sirve para caminar entre lagunas y ver el río.',
+    },
+    {
+      type: 'p',
+      text: 'Para algo más tranquilo y de barrio, las Barrancas de Belgrano, el Parque Centenario en Caballito o el Parque Lezama en San Telmo, que queda a pasos de la feria. Llevá mate, una manta y algo para comer: así es el domingo porteño.',
     },
     { type: 'placesWhere', free: true, kinds: ['Parque'], limit: 6 },
     { type: 'h2', text: '¿Qué museos y paseos culturales hay un domingo?' },
     {
       type: 'p',
-      text: 'La mayoría de los museos grandes abre los domingos, y es un buen plan para el mediodía si hace calor o se nubla. El Museo Nacional de Bellas Artes y el Centro Cultural Recoleta quedan uno al lado del otro; el MALBA está en Palermo; la Fundación Proa y la Usina del Arte, en La Boca. Muchos cierran algún día de semana, así que antes de ir mirá el horario en el sitio oficial de cada uno.',
+      text: 'La mayoría de los museos grandes abre los domingos, y es un buen plan para el mediodía si hace calor o se nubla. El Museo Nacional de Bellas Artes y el Centro Cultural Recoleta quedan uno al lado del otro; el MALBA está en Palermo; la Fundación Proa y la Usina del Arte, en La Boca.',
+    },
+    {
+      type: 'p',
+      text: 'Muchos cierran algún día de semana, así que antes de ir mirá el horario en el sitio oficial de cada uno.',
     },
     { type: 'placesWhere', kinds: ['Museo', 'Cultura'], limit: 6 },
     { type: 'h2', text: '¿Cómo cerrar el domingo?' },
     {
       type: 'p',
-      text: 'Para el final del día hay dos caminos. El tranquilo: una merienda en un bar notable, esos cafés históricos protegidos por la Ciudad, como Las Violetas en Almagro o el Café Tortoni en Avenida de Mayo. El que tiene más ritmo: una milonga, donde se baila tango hasta tarde y cualquiera puede mirar desde una mesa. Si no bailás, mirar también es un plan.',
+      text: 'Para el final del día hay dos caminos. El tranquilo: una merienda en un bar notable, esos cafés históricos protegidos por la Ciudad, como Las Violetas en Almagro o el Café Tortoni en Avenida de Mayo. El que tiene más ritmo: una milonga, donde se baila tango hasta tarde y cualquiera puede mirar desde una mesa.',
+    },
+    {
+      type: 'p',
+      text: 'Si no bailás, mirar también es un plan.',
     },
     { type: 'places', ids: ['las-violetas', 'cafe-tortoni', 'la-catedral-club', 'salon-canning'] },
     { type: 'h2', text: 'Un domingo armado, de la mañana a la noche' },

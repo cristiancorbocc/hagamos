@@ -95,6 +95,10 @@ jobs:
         id: reintento
         if: github.event_name != 'push'
         continue-on-error: true
+        env:
+          # Solo avisos de si YouTube y Threads están configurados (no llevan los secretos): sin eso no se ofrecen al reintento.
+          YT_LISTO: ${{ secrets.YT_REFRESH_TOKEN != '' }}
+          THREADS_LISTO: ${{ secrets.THREADS_ACCESS_TOKEN != '' }}
         run: |
           nuevo=$(node scripts/social/reintento-reserva.mjs preparar || true)
           if [ -z "$nuevo" ]; then exit 0; fi

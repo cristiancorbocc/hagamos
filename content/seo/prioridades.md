@@ -1,5 +1,7 @@
 # Prioridades de SEO, GEO y AEO
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
 ## 2026-12-12 (sábado): ronda diaria

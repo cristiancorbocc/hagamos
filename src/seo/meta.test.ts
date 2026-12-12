@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ESCAPADAS_AVION } from '../escapadas/avion';
 import { loose } from '../test/ld';
+import { PLACE_COORDS } from '../places/coords';
 import { INDEXING_ENABLED, SITE_URL } from '../config/site';
 import { ALL_MISSIONS } from '../content/catalog';
 import { renderPage } from '../entry-server';
@@ -42,6 +43,8 @@ import {
   clip,
   escapadaSeoTitles,
   llmsTxt,
+  organizationLd,
+  websiteLd,
   renderDocument,
   robotsTxt,
   seoPages,
@@ -199,7 +202,26 @@ describe('archivos para buscadores', () => {
   it('llms.txt enumera las ideas con enlace', () => {
     const txt = llmsTxt([mission]);
     expect(txt.startsWith('# Che, hagamos')).toBe(true);
-    expect(txt).toContain(`(${SITE_URL}/idea/idea-x): Un gancho.`);
+    // GEO-07: ya no lista cada idea; da 3 índices, fecha de actualización y fechas vigentes.
+    expect(txt).not.toContain(`${SITE_URL}/idea/idea-x`);
+    expect(txt.match(/\/idea\/[a-z0-9-]+\)/g) ?? []).toHaveLength(0);
+    expect(txt).toMatch(/\nActualizado: \d{4}-\d{2}-\d{2}\n/);
+    expect(txt).toContain(`(${SITE_URL}/ideas)`);
+    expect(txt).not.toContain('## Fechas especiales');
+  });
+
+  it('GEO-05: la organización y cada lugar llevan @id estable; geo solo con coordenadas; sameAs solo de Wikipedia', () => {
+    expect((organizationLd() as unknown as Record<string, unknown>)['@id']).toBe('https://www.chehagamos.com/#organization');
+    expect((websiteLd() as unknown as Record<string, unknown>).publisher).toMatchObject({ '@id': 'https://www.chehagamos.com/#organization' });
+    for (const page of seoPages([mission]).filter((x) => x.path.startsWith('/lugares/') && x.file.startsWith('lugares/'))) {
+      const place = (page.jsonLd as Array<Record<string, unknown>>).find((j) => j['@type'] === 'TouristAttraction');
+      if (!place) continue;
+      const id = page.path.split('/').pop()!;
+      expect(place['@id']).toBe(`${SITE_URL}${page.path}#place`);
+      expect(Boolean(place.geo)).toBe(Boolean(PLACE_COORDS[id]));
+      if (place.geo) expect(place.geo).toEqual({ '@type': 'GeoCoordinates', latitude: PLACE_COORDS[id]![0], longitude: PLACE_COORDS[id]![1] });
+      if (place.sameAs) for (const u of place.sameAs as string[]) expect(u).toMatch(/^https:\/\/[a-z]{2,3}\.wikipedia\.org\/wiki\//);
+    }
   });
 });
 
@@ -292,7 +314,7 @@ describe('títulos para Google', () => {
   it('suelta primero la marca, después "Agenda", y si no entra corta en una palabra', () => {
     expect(seoTitle('Recoleta', 'Agenda', 'Che, hagamos')).toBe('Recoleta · Agenda · Che, hagamos');
     const long = 'Festival de jazz en el Anfiteatro del Parque Centenario con bandas invitadas';
-    expect(seoTitle(long, 'Agenda', 'Che, hagamos')).toBe('Festival de jazz en el Anfiteatro del Parque Centenario con bandas…');
+    expect(seoTitle(long, 'Agenda', 'Che, hagamos')).toBe('Festival de jazz en el Anfiteatro del Parque Centenario');
     // el "&" se escapa como &amp; en el HTML y ocupa 5 caracteres
     expect(seoTitle('Prez Jazz & Music Club: qué es, qué hacer y cómo llegar', 'Che, hagamos').replace(/&/g, '&amp;').length).toBeLessThanOrEqual(70);
     expect(seoTitle(['Un título largo de verdad para probar la alternativa más corta, sí', 'Corto'], 'Che, hagamos')).toBe(
@@ -328,6 +350,18 @@ describe('textos que entran enteros (08/12/2026)', () => {
     expect(c.length).toBeGreaterThanOrEqual(70);
     const par = clip('Qué hacer hoy en Palermo, sábado 12 de diciembre: 4 salidas de dos paradas a menos de 20 minutos a pie (a la mañana, a la tarde, a la noche y sin gastar) y la agenda del día');
     expect(par).not.toMatch(/…$|\(/);
+  });
+
+  it('un título de evento largo se corta antes de un conector, sin "…" (12/12/2026)', () => {
+    const t = seoTitle('Banda Sinfónica de Buenos Aires con repertorio navideño en la Usina del Arte', 'Che, hagamos');
+    expect(t).toBe('Banda Sinfónica de Buenos Aires con repertorio navideño en la Usina');
+    expect(seoTitle('Cosenza, Fran Tettamanti, Lulù Matheou y Pato Mallet & Tres en Crobar', 'Che, hagamos')).not.toMatch(/…$/);
+  });
+
+  it('clip prefiere una frase completa corta (desde 60) a terminar en "…" (12/12/2026)', () => {
+    const d = 'A historic San Telmo bar in a 19th-century building, with a carved wooden counter. Combine it with the Sunday fair on Defensa street or with a walk through the old streets nearby';
+    const c = clip(d);
+    expect(c).toBe('A historic San Telmo bar in a 19th-century building, with a carved wooden counter.');
   });
 
   it('las escapadas tienen títulos que entran sin "…"', () => {

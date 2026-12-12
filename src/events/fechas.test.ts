@@ -149,7 +149,7 @@ describe('fechas que pasan y fechas que vienen', () => {
     vi.setSystemTime(new Date('2026-12-09T15:00:00Z'));
     const confirmadas = semana.map((e) => ({ ...e, abre: ['2026-12-24', '2026-12-25'] }));
     const txt = llmsTxt([], confirmadas);
-    expect(txt).toContain('## Fechas especiales en Buenos Aires');
+    expect(txt).toContain('## Fechas que vienen');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/navidad): 8 planes con función confirmada ese día (feriado nacional).');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/dia-de-reyes): 8 actividades ese día.');
     expect(txt).not.toContain('/agenda/fin-de-ano)'); // sin planes confirmados el 31: no se indexa ni se lista

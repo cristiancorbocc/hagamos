@@ -174,11 +174,10 @@ export type EventName =
   | 'generate_plans' // pidió planes en Ideas
   | 'no_results' // una búsqueda de planes o de agenda quedó vacía (señal de UX)
   | 'save_plan' // guardó un plan para después
-  | 'share' // compartió (WhatsApp o el botón Compartir)
+  | 'share' // compartió (WhatsApp, copiar, hoja del celular o red; label = canal; el link va con utm_source/utm_medium=share/utm_campaign: shareLinks.ts)
   | 'ticket_click' // fue a entradas o a la fuente de una actividad (clave)
   | 'add_to_calendar' // agendó una actividad (clave)
   | 'directions_click' // tocó Cómo llegar (clave)
-  | 'agenda_filter' // (hasta el 07/12/2026) usó un filtro de la agenda; desde entonces, 'filtro'
   | 'filtro' // cambió un filtro en agenda, lugares, mapa o escapadas (content_type = página; when, momento, where, tipo, free, abierto, results)
   | 'blog_cta' // desde un artículo, fue a otra parte del sitio
   | 'blog_read_50' // leyó la mitad de una guía (item_id = guía, label = temas)
@@ -200,7 +199,16 @@ export type EventName =
   | 'select_content' // abrió una ficha desde una tarjeta (paso 2 del embudo; type = event o place, label = de dónde)
   | 'albus' // Albus compañero (label = aparece, toque o festeja; item_id = escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar)
   | 'nav' // tocó un link del menú, de la cabecera o del pie (item_id = sección: inicio, ideas, agenda…; label = menu o pie). PRO-02: el menú se decide con datos
-  | 'map_pick'; // abrió una ficha desde un pop-up del mapa (item_id = lugar o actividad; type = place o event)
+  | 'map_pick' // abrió una ficha desde un pop-up del mapa (item_id = lugar o actividad; type = place o event)
+  | 'salida_toggle' // sumó o quitó una parada de Mi salida (content_type = lugar, evento o escapada; label = sumar, quitar o salida_armada)
+  | 'salida_open' // abrió el panel Mi salida (label = cantidad de paradas, volver, ver_guardadas o desde_guardadas)
+  | 'vote' // "Voto por esta" en /votar (content_type, item_id; clave)
+  | 'decisor' // "Elegí por mí" (label = barrio o cualquiera)
+  | 'decisor_sumar' // sumó las dos paradas que eligió "Elegí por mí" (label = hoy_<franja> si viene de /hoy)
+  | 'decisor_otra' // pidió otra opción en "Elegí por mí"
+  | 'load_more' // "Mostrar más lugares" (label = lugares)
+  | 'gallery_open' // abrió una foto de la galería de un lugar (item_id = lugar)
+  | 'calendar_subscribe'; // se suscribió al calendario de la agenda (label = google o webcal)
 
 export type EventParams = Record<string, string | number | boolean | undefined>;
 

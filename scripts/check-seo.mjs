@@ -14,6 +14,8 @@ const dist = join(root, 'dist');
 const SITE = 'https://www.chehagamos.com';
 const MAX_TITLE = 70;
 const MAX_DESC = 160;
+/** Excepciones explícitas a "sin …" (ruta + (título|descripción) → motivo). Vacía a propósito: hoy no hay ninguna. */
+const CORTADOS_ACEPTADOS = {};
 const MIN_DESC = 50;
 const MIN_WORDS = 150;
 
@@ -75,8 +77,9 @@ for (const p of indexable) {
   if (p.h1 !== 1) errors.push(`${p.route}: ${p.h1} h1 (tiene que haber uno)`);
   if (p.imgsNoAlt > 0) warnings.sinAlt.push(`${p.route} (${p.imgsNoAlt})`);
   // Cortado con "…": se lee a medias en Google; mejor un texto que entre entero.
-  if (/…$/.test(p.title ?? '')) warnings.cortados.push(`${p.route} (título)`);
-  if (/…$/.test(p.description ?? '')) warnings.cortados.push(`${p.route} (descripción)`);
+  // Desde el 12/12/2026 es un error (no un aviso): si algo no se puede evitar, sumarlo a CORTADOS_ACEPTADOS con el motivo.
+  if (/(…|\.\.\.)$/.test(p.title ?? '') && !CORTADOS_ACEPTADOS[`${p.route} (título)`]) errors.push(`${p.route}: título cortado con "…"`);
+  if (/(…|\.\.\.)$/.test(p.description ?? '') && !CORTADOS_ACEPTADOS[`${p.route} (descripción)`]) errors.push(`${p.route}: descripción cortada con "…"`);
 }
 
 // Títulos y descripciones únicos entre las páginas canónicas (los atajos comparten los de su página).

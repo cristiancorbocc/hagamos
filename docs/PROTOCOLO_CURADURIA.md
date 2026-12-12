@@ -24,6 +24,10 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
   sin clave: seguir sin esa fuente y anotarlo.
 - **Robot de agenda (dueño, 12/12/2026):** si una fuente abierta le responde 403, la lee por Firecrawl en HTML crudo
   (`fetchRawHtml`); solo ante 403 y con clave cargada.
+- **Fuente caída (12/12/2026, CUR-09):** una falla de DNS o un dominio estacionado saca el plan recién en la 2.ª
+  corrida de otro día (`content/curaduria/fuentes-dudosas.json`); un 404/410 lo saca enseguida. Lo sacado no se borra:
+  queda en `content/curaduria/fuera-de-linea.json` y vuelve solo si la fuente revive y el plan no terminó. La hora la
+  lee un único detector (`src/events/horario.ts`) para el gate y el sitio.
 - **Qué permite cada una (`acceso` en el JSON):** `libre` (se lee la cartelera), `fichas` (el robots.txt deja leer
   las fichas de cada evento pero no el listado: se llega a la ficha desde WebSearch) y `solo-busqueda` (el robots.txt
   bloquea hasta las fichas, como Passline: la ticketera solo sirve para enterarse; el plan se verifica en la página

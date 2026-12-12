@@ -13,7 +13,7 @@ const post: Post = {
   tags: ['barrios', 'visita'],
   blocks: [
     { type: 'p', text: 'San Telmo es el barrio con más historia de Buenos Aires: calles de adoquines, casonas antiguas, anticuarios y tango. Lo mejor es recorrerlo a pie, empezando por la Plaza Dorrego, siguiendo por el Mercado de San Telmo y terminando en el Parque Lezama. Los domingos la feria transforma la calle Defensa en un paseo enorme.' },
-    { type: 'h2', text: 'Lo imperdible del barrio' },
+    { type: 'h2', text: '¿Qué es lo imperdible de San Telmo?' },
     { type: 'p', text: 'Tres lugares alcanzan para entender San Telmo. La feria, con antigüedades, artesanías y músicos en la calle. El mercado, una estructura de hierro donde conviven puestos de toda la vida con lugares para comer. Y el Parque Lezama, en una barranca con árboles enormes, ideal para cerrar la tarde.' },
     { type: 'places', ids: ['feria-san-telmo', 'mercado-san-telmo', 'parque-lezama'] },
     { type: 'h2', text: 'Cómo armar el recorrido' },
@@ -26,7 +26,7 @@ const post: Post = {
         'Andá con calzado cómodo: los adoquines no perdonan.',
       ],
     },
-    { type: 'h2', text: 'Cerca de San Telmo: La Boca y Barracas' },
+    { type: 'h2', text: '¿Qué hay cerca de San Telmo, en La Boca y Barracas?' },
     { type: 'p', text: 'San Telmo queda pegado a otros dos barrios del sur que valen la visita. En La Boca están Caminito, la Fundación Proa y la Usina del Arte; en Barracas, el Pasaje Lanín, una cuadra entera cubierta de mosaicos de colores. Se pueden sumar en el mismo día si empezás temprano.' },
     { type: 'placesWhere', zone: 'Sur', limit: 6 },
     { type: 'cta', to: '/lugares?zona=sur', label: 'Ver todos los lugares de la Zona Sur' },

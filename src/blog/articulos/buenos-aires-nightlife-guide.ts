@@ -28,10 +28,14 @@ const post: Post = {
       type: 'p',
       text: 'Buenos Aires goes out late: dinner starts after 21 h, bars fill around midnight and milongas and clubs keep going until dawn. The best nights mix a tango dance in Palermo, live jazz, a historic bar or a world-class cocktail, and free plans like telescope nights at the Planetarium. Here is how to plan them, with checked days and times.',
     },
-    { type: 'h2', text: 'How a night out works in Buenos Aires' },
+    { type: 'h2', text: 'How does a night out work in Buenos Aires?' },
     {
       type: 'p',
-      text: 'Timing is the first thing visitors get wrong. Theater shows start around 20 h, restaurants are half empty before 21 h and only get busy after 22 h. Bars fill around midnight, and dance clubs and milongas are at their best between 1 and 4 in the morning. If you arrive early, you will often have the place to yourself.',
+      text: 'Timing is the first thing visitors get wrong. Theater shows start around 20 h, restaurants are half empty before 21 h and only get busy after 22 h. Bars fill around midnight, and dance clubs and milongas are at their best between 1 and 4 in the morning.',
+    },
+    {
+      type: 'p',
+      text: 'If you arrive early, you will often have the place to yourself.',
     },
     {
       type: 'list',
@@ -60,10 +64,14 @@ const post: Post = {
       type: 'p',
       text: 'Times are the ones each organizer published for early December 2026 and may change on holidays. Fuerza Bruta, a show where the audience stands in the middle of the action, and Teatro Ciego, where you eat in total darkness, need little or no Spanish to enjoy.',
     },
-    { type: 'h2', text: 'Tango and live music' },
+    { type: 'h2', text: 'Where can you find tango and live music?' },
     {
       type: 'p',
-      text: 'A milonga is where locals dance tango, and it is the most porteño night out there is. Salón Canning and La Viruta in Palermo are among the best known, and several milongas offer a beginner class before the dance, so you don’t need to know the steps. La Catedral Club, in an old warehouse in Almagro, has a more bohemian feel. On Monday nights, La Bomba de Tiempo fills the Konex with improvised drumming.',
+      text: 'A milonga is where locals dance tango, and it is the most porteño night out there is. Salón Canning and La Viruta in Palermo are among the best known, and several milongas offer a beginner class before the dance, so you don’t need to know the steps.',
+    },
+    {
+      type: 'p',
+      text: 'La Catedral Club, in an old warehouse in Almagro, has a more bohemian feel. On Monday nights, La Bomba de Tiempo fills the Konex with improvised drumming.',
     },
     {
       type: 'places',
@@ -88,10 +96,14 @@ const post: Post = {
         'niceto-club': 'A Palermo concert hall and party venue, a classic of Buenos Aires nights.',
       },
     },
-    { type: 'h2', text: 'Historic bars and cocktails' },
+    { type: 'h2', text: 'Which historic bars and cocktail bars should you try?' },
     {
       type: 'p',
-      text: 'The city protects its bares notables, historic cafés and bars with more than a century behind them. 36 Billares on Avenida de Mayo has pool tables and tango; Bar El Federal in San Telmo serves classic bodegón food in a 19th-century building. For a signature cocktail, Florería Atlántico hides under a flower shop in Retiro and is regularly ranked among the best bars in Latin America.',
+      text: 'The city protects its bares notables, historic cafés and bars with more than a century behind them. 36 Billares on Avenida de Mayo has pool tables and tango; Bar El Federal in San Telmo serves classic bodegón food in a 19th-century building.',
+    },
+    {
+      type: 'p',
+      text: 'For a signature cocktail, Florería Atlántico hides under a flower shop in Retiro and is regularly ranked among the best bars in Latin America.',
     },
     {
       type: 'places',

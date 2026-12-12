@@ -67,7 +67,8 @@ siguiendo la última del archivo: los números nunca se repiten). No construyas 
    `whatsapp-share-optimizer`, `hagamos-redes-calidad`…).
 3. `npm run check` en verde (incluye seguridad), revisión en celular 390×844 y modo oscuro, y SEO/GEO de lo que se indexa.
 4. Commit y push a `main` (se publica solo), CI en verde y verificación en producción.
-5. Estado: **Hecho (fecha, commit)**, con el número que se va a medir y cuándo. A los 7 días, una línea con el
+5. Todo experimento nuevo entra a `content/experimentos.json` con métrica, línea base, umbral y fecha de lectura; al cerrarlo, decisión escrita (`node scripts/experimentos.mjs --reporte` propone el estado).
+6. Estado: **Hecho (fecha, commit)**, con el número que se va a medir y cuándo. A los 7 días, una línea con el
    resultado real (sube, igual o baja) y la lección en `content/learnings-log.md`.
 
 La rutina de la nube también construye lo que el dueño dejó marcado como **Aprobado** en el historial y todavía no

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { PageHeading } from '../components/PageHeading';
 import { SITE_URL } from '../config/site';
+import { whatsappHref } from '../domain/shareLinks';
 import type { Audience } from '../domain/types';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
@@ -23,7 +24,7 @@ export function salidaWhatsapp(s: Salida, input: SalidaInput, today: string): st
   const first = s.first.kind === 'event' ? `${stepTitle(s.first)} (${formatDates(s.first.event, today)}${s.first.event.venue ? `, ${s.first.event.venue}` : ''})` : `${s.first.place.name} (${s.first.place.barrio})`;
   const then = s.then ? `\nDespués: ${s.then.name} (${s.then.barrio})` : '';
   const text = `Che, ¿hagamos esto? ${SALIDA_WHEN[input.when].toLowerCase()}:\nPrimero: ${first}${then}\n${SITE_URL}${SALIDA_PATH}${salidaQuery(input)}`;
-  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+  return whatsappHref(text, 'salida');
 }
 
 function Chips<T extends string>({ label, options, value, onChange, names }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void; names: (v: T) => string }) {

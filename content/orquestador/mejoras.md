@@ -1,5 +1,7 @@
 # Mejoras del orquestador
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 Una palanca por día, con meta medible y fecha de revisión (`.claude/agents/orquestador.md` §5). Lo último arriba.
 A los 7 días: ✅ funcionó (pasa a estándar y a `content/learnings-log.md`) o ❌ no (se deja y se prueba otra).
 
