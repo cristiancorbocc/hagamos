@@ -320,6 +320,16 @@ describe('textos que entran enteros (08/12/2026)', () => {
     expect(clip('corto')).toBe('corto');
   });
 
+  it('clip corta en una cláusula natural, sin "…" (12/12/2026)', () => {
+    const lista = 'Almagro es barrio de cafés y de tango: la Confitería Las Violetas, el bar El Banderín con sus banderines de fútbol, La Catedral Club para bailar, la sala de teatro y más lugares de la zona';
+    const c = clip(lista);
+    expect(c.length).toBeLessThanOrEqual(160);
+    expect(c).not.toMatch(/…$/);
+    expect(c.length).toBeGreaterThanOrEqual(70);
+    const par = clip('Qué hacer hoy en Palermo, sábado 12 de diciembre: 4 salidas de dos paradas a menos de 20 minutos a pie (a la mañana, a la tarde, a la noche y sin gastar) y la agenda del día');
+    expect(par).not.toMatch(/…$|\(/);
+  });
+
   it('las escapadas tienen títulos que entran sin "…"', () => {
     const t = seoTitle(escapadaSeoTitles('Parque Nacional Ciervo de los Pantanos', '55 minutos'), 'Che, hagamos');
     expect(t.length).toBeLessThanOrEqual(70);

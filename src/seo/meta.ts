@@ -144,6 +144,16 @@ export function clip(text: string, max = 160): string {
   const window = t.slice(0, max);
   const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '), window.endsWith('.') ? max - 1 : -1);
   if (sentence >= 100) return window.slice(0, sentence + 1);
+  // Sin frase completa: cortar en la última cláusula natural (coma, punto y coma, dos puntos, raya o "(") sin "…" (12/12/2026).
+  const sinTope = t.slice(0, max);
+  const cortes = [...sinTope.matchAll(/, |; |: | – | \(/g)].map((m) => m.index ?? 0).reverse();
+  for (const corte of cortes) {
+    if (corte < 70) break;
+    const cl = sinTope.slice(0, corte).replace(/[\s,.:;·(–-]+$/, '');
+    const abre = (cl.match(/\(/g) ?? []).length > (cl.match(/\)/g) ?? []).length;
+    const conector = /\s(y|o|e|u|de|del|la|el|los|las|en|con|a|al|para|por|que|sin|su|sus|un|una|entre|más)$/i.test(cl);
+    if (!abre && !conector) return /[.!?)]$/.test(cl) ? cl : `${cl}.`;
+  }
   const words = t.slice(0, max - 1).split(' ');
   if (!t.slice(max - 1).startsWith(' ')) words.pop();
   while (words.length > 1 && /^(y|o|e|u|de|del|la|el|los|las|en|con|a|al|para|por|que|sin|su|sus|un|una|entre|más)$/i.test(words[words.length - 1]!)) words.pop();
