@@ -1,0 +1,20 @@
+{
+  "guion": "461f42f6d56aecea",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 324326,
+  "seconds": 19.1,
+  "music": "cama-lofi-voz-82",
+  "voz": "es-AR-TomasNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "tomas",
+  "vozCierre": "mandaselo",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-12T11:03:20.572Z",
+  "ok": true,
+  "problems": []
+}

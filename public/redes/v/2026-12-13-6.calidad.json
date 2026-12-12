@@ -1,0 +1,20 @@
+{
+  "guion": "ec2659f1c50b1d56",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 325172,
+  "seconds": 20.3,
+  "music": "neosoul-urbano-reels-88",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "innovar",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-12T11:03:04.050Z",
+  "ok": true,
+  "problems": []
+}
