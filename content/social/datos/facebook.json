@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-12T20:43:37.796Z",
+  "fetchedAt": "2026-12-12T21:30:42.885Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109228117566504",
+      "createdAt": "2026-12-12T21:29:57+0000",
+      "url": "https://www.facebook.com/reel/2582164068974701/",
+      "text": "Tres pizzerías clásicas para un sábado: El Cuartito (Retiro), Las Cuartetas y Güerrín (San Nicolás). Es un orden editorial.\nConfirmá días y horarios en la fuent",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109169071566504",
       "createdAt": "2026-12-12T18:30:47+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-09T21:30:08+0000",
       "url": "https://www.facebook.com/reel/1476602170609295/",
       "text": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro), Uptown & The Bronx (Palermo), Victor Audio Bar (Palermo), La Fuerza (Chacar",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107824927566504",
-      "createdAt": "2026-12-09T20:30:39+0000",
-      "url": "https://www.facebook.com/reel/2276895056196547/",
-      "text": "Barrio Chino sin la marea del finde, en tres pasos:\nandá un día hábil, bajá a las Barrancas de Belgrano y cerrá en el jardín andaluz del Museo Larreta. Confirmá",
       "reactions": 0,
       "comments": 0,
       "shares": 0

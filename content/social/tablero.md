@@ -1,18 +1,19 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-12 20:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-12 21:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | 14 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 47 | 0 / 0 / 0 | 4.3 % | – | – | – |
-| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 103 | 2 / 0 / 0 | 4.9 % | 37 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-12 18:30 | 3 pizzerías clásicas para el sábado | Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre "mandáselo", a las 18:30 | – | – | – | – | – | – |
+| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | 17 | 0 / 0 / 0 | 0.0 % | 35 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 48 | 0 / 0 / 0 | 4.2 % | – | – | – |
+| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 103 | 2 / 0 / 0 | 4.9 % | 96 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-11 22:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | 103 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-11 20:30 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 33 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | 70 | 2 / 0 / 0 | 8.6 % | – | – | – |
+| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 39 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | 72 | 2 / 0 / 0 | 8.3 % | – | – | – |
 | 2026-12-11 15:30 | Un viernes en San Telmo: de la tarde a la noche | Mapa de San Telmo con portada de pérdida y cierre "mandáselo", a las 15:30 | 8 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-11 12:30 | ¿Café de teatro o de barrio? | Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30 | 50 | 0 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-11 08:00 | Un viernes en Monserrat: no te pierdas esto | Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00 | 61 | 1 / 0 / 0 | 1.6 % | 73 | 3 / 0 / 0 | 4.1 % |
