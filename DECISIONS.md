@@ -1,6 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-<<<<<<< HEAD
+## EZ Ferias alcanza como fuente de ferias (12/12/2026, dueño: "Sí, sumalas")
+
+- Hasta hoy una feria que solo figuraba en EZ Ferias (ferias.emprenzona.com.ar) quedaba afuera. Desde el 12/12 la
+  ficha de EZ Ferias alcanza como fuente para ferias de la Ciudad, porque la carga el propio organizador.
+- Cómo se carga: `sourceUrl` = la ficha (https://ferias.emprenzona.com.ar/feria/…), `sourceName` = "<organizador>
+  (ficha en EZ Ferias)", `sourceLicense` = "Ficha cargada por el organizador en EZ Ferias". Solo hechos (fecha,
+  horario, lugar, entrada libre) con descripción de texto propio. Si otra fuente oficial dice otra cosa, manda la oficial.
+- Primera tanda: 8 ferias navideñas del 12 al 20/12 (Feria Kawaii, Random Navidad, Makers, Mercado Creativo, Ojos
+  Negros, Navidead, Yukai Fest y Feria del Bodegón).
+
 ## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
 
 - Pedido del dueño (12/12): "NO tenemos todos los eventos de Buenos Aires… 700 planes siento son pocos. Deberían ser
@@ -37,7 +46,6 @@
   personal del dueño.
 - Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). Al juntarlo con main quedó una sola entrada
   `teatrina` en el catálogo (la del robot, con la nota de la otra: WebFetch abre las fichas, Firecrawl recibe 403).
-=======
 ## El juego del calamar a la agenda y a redes el mismo día (12/12/2026, dueño)
 
 - Dueño: "Me gustaría que lo sumes y luego que salga en redes sociales porque sale en 2 días. En redes tiene que salir hoy."
@@ -45,7 +53,6 @@
   días exactos todavía: rango 01/02 al 28/02 y horario "en la fuente"; preventa con registro el martes 15/12).
 - Redes: pieza propia a las 18:45 con `horarioDelDueno` (cae en la corrida del reloj de las 18:42), formato `como-hacer`,
   placas gráficas sin imágenes de la serie (la marca y las fotos de Netflix no se usan).
->>>>>>> origin/main
 
 ## Videos de redes: ninguno se pierde y salen de git (12/12/2026, dueño)
 

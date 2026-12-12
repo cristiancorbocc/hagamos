@@ -122,6 +122,9 @@ en una cartelera secundaria (medio, blog, agregador, Songkick, Bandsintown) o en
 - si el único lugar donde figura es la cuenta oficial del propio espacio en una red (sin web), vale esa publicación
   como fuente siempre que muestre esos datos y sea de la cuenta oficial (enlazada desde su web, verificada o la misma
   que figura en Turismo BA); se anota `sourceName` con la cuenta;
+- excepción (dueño, 12/12/2026): para **ferias de la Ciudad**, la ficha de EZ Ferias alcanza como fuente porque la
+  carga el organizador; si otra fuente oficial dice otra cosa, manda la oficial (ver DECISIONS.md, "EZ Ferias alcanza
+  como fuente de ferias");
 - con un dato que no cierra entre dos fuentes (fecha u hora distintas), manda la del organizador; si no hay
   organizador que lo diga, el plan no entra hoy y queda en la bitácora para la próxima corrida.
 

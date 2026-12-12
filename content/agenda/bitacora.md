@@ -32,8 +32,10 @@ Desde el 12/12/2026:
 - **Sumadas (5, fuente Teatrina, sin coordenadas: a completar):** Kito Replay en Sala Lúcida (17/12), Festival Morango
   N.º 27 en Cultural Morán (16/12), Un inquilino muy particular en Paseo La Plaza (18/12), Intrusando décadas, capítulo
   dos, en El Portón de Sánchez (13/12) y Vino al teatro, edición IX, en El Popular (18/12).
-- **Afuera hasta que las confirme la organización o el lugar (8 ferias que solo figuran en EZ Ferias):** Feria Kawaii,
-  Random Navidad, Makers, Mercado Creativo, Ojos Negros, Navidead, Yukai Fest y Feria del Bodegón.
+- **8 ferias de EZ Ferias:** quedaron afuera a la mañana y entraron a la tarde, cuando el dueño aceptó EZ Ferias como
+  fuente: Feria Kawaii (19 y 20/12), Random Navidad (20/12), Makers (13 y 20/12), Mercado Creativo (12, 13, 19 y
+  20/12), Ojos Negros (19 y 20/12), Navidead (20/12), Yukai Fest (13/12) y Feria del Bodegón (19/12). Sin
+  coordenadas: quedan para completar.
 - **Descartadas por no confirmarse:** El amor brujo en el Colón, Les Diabolettes y Hate Moss en Bellas Artes.
 - **Para revisar:** BOM (Lali y Miranda!) tiene funciones el 17, 18 y 19/12 en el Movistar Arena y la agenda trae solo
   el 17.

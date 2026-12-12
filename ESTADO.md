@@ -37,8 +37,8 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
 - **Agenda del 12 al 20/12 (pedido del dueño, 12/12):** 5 obras de teatro independiente con ficha de Teatrina
-  (fuente nueva). 8 ferias navideñas que solo figuran en EZ Ferias (Feria Kawaii, Random Navidad, Makers, Mercado
-  Creativo, Ojos Negros, Navidead, Yukai Fest, Feria del Bodegón) siguen afuera hasta que las confirme la organización.
+  (fuente nueva). 8 ferias navideñas de EZ Ferias (Feria Kawaii, Random Navidad, Makers, Mercado Creativo, Ojos Negros,
+  Navidead, Yukai Fest, Feria del Bodegón) ya entraron: el dueño aceptó EZ Ferias como fuente de ferias (sin coordenadas).
 - **El juego del calamar: The Experience (dueño 12/12):** sumado a mano a la agenda (`cur-juego-del-calamar-experience-ba-ferial`,
   BA Ferial, Palermo, febrero 2027, fuente oficial; preventa el 15/12) y pieza fuera de turno hoy 18:45 (rehecha 15:50 a pedido del dueño: "no deja en claro qué es"; ahora dice "experiencia en vivo, jugás vos")
   (`cola/2026-12-12-9.json`, `horarioDelDueno`, valida OK). 13/12: verificar en `publicado/` que salió en las 5 redes; cuando

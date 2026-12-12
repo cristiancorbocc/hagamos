@@ -1272,7 +1272,7 @@
       "barrio": "Varios",
       "tipo": "agregador",
       "estado": "ok",
-      "nota": "Listado de ferias por fecha y barrio con el Instagram de cada organización. Sirve para enterarse: la feria entra cuando la confirma la organización o el lugar (regla de la bitácora del 11/12).",
+      "nota": "Listado de ferias por fecha y barrio con el Instagram de cada organización. Cada ficha la carga el organizador: desde el 12/12/2026 alcanza como fuente para ferias de la Ciudad (decisión del dueño en DECISIONS.md); si otra fuente oficial dice otra cosa, manda la oficial.",
       "vertical": "agenda-publica",
       "acceso": "solo-busqueda",
       "alta": "2026-12-12",
