@@ -31,6 +31,7 @@ import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { estaPodada } from './podar-medios.mjs';
+import { anotarReintento, planDelReintento } from './reintento.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
@@ -1107,7 +1108,27 @@ export async function main() {
   let ytAjenos = null;
   let ytAtrasadas = 0;
   let ytCortado = false;
-  for (const stem of stems) {
+  // Lo que falla, sale después (reintento.mjs, dueño 12/12/2026): además de las piezas del turno, UNA pieza pendiente de las
+  // últimas 48 h sale en la red donde faltó (Instagram, Facebook o TikTok). Va al final: nunca atrasa a las del turno, y si
+  // algo falla acá es un aviso (la pieza sigue pendiente), no una corrida en rojo. La reserva (pieza que ya no vale) la arma
+  // el paso previo del workflow.
+  /** @type {{ stem: string, soloRed: string | null }[]} */
+  const trabajos = stems.map((/** @type {string} */ stem) => ({ stem, soloRed: null }));
+  /** @type {any} */ let reint = null;
+  try {
+    const plan = planDelReintento({ now, agenda: (thAgenda ??= leerAgenda()) });
+    if (plan.accion === 'original') {
+      reint = plan;
+      trabajos.push({ stem: plan.stem, soloRed: plan.red });
+    }
+  } catch (e) {
+    report.push(`Aviso: reintento sin revisar (${String(e.message).slice(0, 120)})`);
+  }
+  let inicioReintento = 0;
+  for (const { stem, soloRed } of trabajos) {
+    if (soloRed) inicioReintento = failures.length;
+    // En el reintento solo cuenta la red que faltó: las demás ya salieron o se omitieron a propósito.
+    const dueRed = (/** @type {Post} */ p, /** @type {string} */ red, /** @type {any} */ pub) => (soloRed ? red === soloRed && !pub : isDue(p, pub, now));
     const pubPath = `content/social/publicado/${stem}.json`;
     /** @type {any} */ let published;
     try {
@@ -1127,14 +1148,14 @@ export async function main() {
     }
     // Control de calidad: sin sello (fotos en alta, nada estirado, video medido) no sale a ninguna red.
     const goes = { instagram: Boolean(queued.instagram), tiktok: Boolean(queued.tiktok), facebook: goesToFacebook(queued), youtube: goesToYoutube(queued) };
-    let due = Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+    let due = soloRed ? !published[soloRed] : Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
     // Registro por red (RED-01): antes de publicar se trae lo que main ya sabe de la pieza. Otra corrida pudo haberla
     // publicado y esta haber arrancado con un registro viejo (09/12/2026, 12:30: dos corridas encoladas).
     if (due && EN_MAIN) {
       const r = guardarEnMain(stem, published, { motivo: 'antes de publicar' });
       published = r.registro;
       if (!r.ok) report.push(`Aviso: ${stem} sin el registro de main (${r.error}): sigue con el de la corrida`);
-      due = Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
+      due = soloRed ? !published[soloRed] : Object.keys(goes).some((n) => goes[n] && isDue(queued, published[n], now));
     }
     // Cada red queda anotada apenas responde: en el archivo y, si publicó, también en main (registro.mjs). Así un corte
     // a mitad de turno no hace repetir nada. Lo demás (omitidos, miniatura y lista de YouTube) lo sube el paso "Guardar
@@ -1162,7 +1183,7 @@ export async function main() {
         if (DRY) log(`[prueba] ${stem} no sale por la regla de 4 h: ${motivo}`);
         else {
           const omitido = { omitido: `4 h: ${motivo}`, at: new Date().toISOString() };
-          for (const n of [...Object.keys(goes).filter((k) => goes[k]), 'threads', 'x']) if (!published[n]) published[n] = omitido;
+          for (const n of soloRed ? [soloRed] : [...Object.keys(goes).filter((k) => goes[k]), 'threads', 'x']) if (!published[n]) published[n] = omitido;
           writeJson(pubPath, published);
         }
         report.push(`${stem} no sale (regla de 4 h): ${motivo}`);
@@ -1179,7 +1200,7 @@ export async function main() {
     const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
     const videoFile = `public/redes/v/${stem}.mp4`;
     const tamVideo = existsSync(videoFile) ? { [videoUrl]: statSync(videoFile).size } : {};
-    if (post.instagram && !post.instagram.manual && isDue(post, published.instagram, now) && igReady()) {
+    if (post.instagram && !post.instagram.manual && dueRed(post, 'instagram', published.instagram) && igReady()) {
       const reel = post.instagram.format === 'reel';
       if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);
       else {
@@ -1210,7 +1231,7 @@ export async function main() {
     }
     // TikTok: en bandeja llega lista y el dueño toca Publicar; en directo sale sola por la API para empresas. Si el
     // directo falla antes de publicar, la pieza va a la bandeja igual (nunca se queda sin salir).
-    if (post.tiktok && isDue(post, published.tiktok, now) && (DRY || tiktok.modo === 'directo' || ttReady())) {
+    if (post.tiktok && dueRed(post, 'tiktok', published.tiktok) && (DRY || tiktok.modo === 'directo' || ttReady())) {
       // Fotos: llegan con el texto cargado. Video: el mismo del reel (en bandeja llega sin texto: se entiende solo).
       const video = post.tiktok.format === 'video';
       let motivoDirecto = null;
@@ -1260,7 +1281,7 @@ export async function main() {
       } else if (motivoDirecto) failures.push(`TikTok (directo): ${motivoDirecto}`);
     }
     // Facebook: lo mismo que Instagram, en el mismo turno (reel o post con las placas).
-    if (goesToFacebook(post) && isDue(post, published.facebook, now) && fbReady()) {
+    if (goesToFacebook(post) && dueRed(post, 'facebook', published.facebook) && fbReady()) {
       const video = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
       if (DRY) log(`[prueba] publicaría en Facebook ${video ? 'un reel' : `${images.length} placas`}`);
       else {
@@ -1279,12 +1300,12 @@ export async function main() {
     // y, si ya está, no sube otro (RED-01). Lo atrasado se pone al día de a YT_POR_CORRIDA; lo que está en hora no espera.
     // Si se le venció la ventana sin subir (por el tope del canal u otro motivo), queda anotada una vez y sale en rojo.
     // No cuenta con YouTube apagado a propósito (sin credenciales o esperando la auditoría): eso ya va en el resumen.
-    const perdidaYt = ytReady() && !state.ytLocked ? sinYoutube(post, published, now) : null;
+    const perdidaYt = !soloRed && ytReady() && !state.ytLocked ? sinYoutube(post, published, now) : null;
     if (perdidaYt) {
       anotar('youtube', { omitido: perdidaYt, at: new Date().toISOString() });
       failures.push(`YouTube (${stem}): ${perdidaYt}`);
     }
-    const dYt = decidirYoutube(post, published, now, { hayVideo: existsSync(ytArchivo(post, videoFile)), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
+    const dYt = soloRed ? null : decidirYoutube(post, published, now, { hayVideo: existsSync(ytArchivo(post, videoFile)), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
     if (dYt?.sube && ytCortado) report.push(`YouTube (${stem}): queda para la corrida siguiente (YouTube cortó las subidas en esta)`);
     else if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
     else if (dYt && !dYt.sube) (dYt.falla ? failures : report).push(`YouTube (${stem}): ${dYt.motivo}`);
@@ -1331,7 +1352,7 @@ export async function main() {
     }
     // Threads: texto porteño + link al plan, con la regla de 4 h y sin repetir (threads.mjs). En la prueba muestra el
     // payload aunque no haya credenciales; en serio, sin credenciales se saltea y las otras redes siguen igual.
-    if (goesToThreads(post) && isDue(post, published.threads, now) && threadsATiempo(post, now) && (DRY || thReady())) {
+    if (!soloRed && goesToThreads(post) && isDue(post, published.threads, now) && threadsATiempo(post, now) && (DRY || thReady())) {
       const nowMs = Date.now();
       const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thMode(), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
@@ -1351,7 +1372,7 @@ export async function main() {
     }
     // X (07/12/2026): mismo texto primero que Threads, sin link por defecto (cuesta 13 veces más) y con tope de gasto
     // del mes. Sin las cuatro claves se saltea; en la prueba muestra el payload igual.
-    if (X.goesToX(post) && isDue(post, published.x, now) && threadsATiempo(post, now) && (DRY || X.xReady())) {
+    if (!soloRed && X.goesToX(post) && isDue(post, published.x, now) && threadsATiempo(post, now) && (DRY || X.xReady())) {
       const prep = X.prepararX(post, { stem, nowMs: Date.now(), hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: X.leerHistorial() });
       if (DRY) log(`[prueba] ${X.mostrarPrueba(prep, now)}`);
       else if (!prep.sale) {
@@ -1404,6 +1425,16 @@ export async function main() {
         report.push(`Historial visual sin actualizar: ${err.message}`);
       }
     }
+  }
+
+  // Reintento: lo que falló dentro del reintento es un aviso (amarillo) y la pieza sigue pendiente; queda anotado el turno.
+  if (reint) {
+    const nuevos = failures.splice(inicioReintento);
+    avisos.push(...nuevos.map((m) => `Reintento de ${reint.stem} en ${reint.red}: ${m}`));
+    const pub = readJson(`content/social/publicado/${reint.stem}.json`, {});
+    const ok = salio(pub[reint.red]);
+    report.push(`Reintento ${reint.stem} en ${reint.red}: ${DRY ? 'prueba' : ok ? 'salió' : 'sigue pendiente'}`);
+    if (!DRY) anotarReintento({ turno: reint.turno, stem: reint.stem, red: reint.red, salio: ok, modo: 'original', hoy: now.date });
   }
 
   // Piezas de AYER que se quedaron sin YouTube: las de la noche vencen después de la última corrida del día, así que se
