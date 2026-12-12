@@ -225,7 +225,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
 
   return (
     <div className="places">
-      <PageHeading title="Lugares para ir en Buenos Aires" />
+      <PageHeading title="Lugares para ir en Buenos Aires" albus="guino" />
       <p className="lead agenda-summary">{lugaresRespuesta().text}</p>
       <p className="lead lead--small">
         Museos, parques, parrillas, bodegones, pizzerías, bares, jazz, peñas, milongas y cosas para hacer que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.

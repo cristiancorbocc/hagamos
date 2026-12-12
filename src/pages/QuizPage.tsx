@@ -110,7 +110,7 @@ export function QuizPage() {
   return (
     <div className="places quiz">
       <IdeasTabs />
-      <PageHeading title="¿Qué plan de Buenos Aires va con vos?" />
+      <PageHeading title="¿Qué plan de Buenos Aires va con vos?" albus="guino" />
       <p className="lead lead--small">{QUESTIONS.length === 4 ? 'Cuatro' : QUESTIONS.length} preguntas y te decimos tu plan ideal en la ciudad, con lugares reales. Tus respuestas no se guardan.</p>
       {q && (
         <>

@@ -81,7 +81,7 @@ export function HomePage() {
       <section className="hero">
         <div className="hero-top">
           <div>
-            <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
+            <PageHeading title="Che, ¿qué hacemos hoy?" className="display" albus="senala" />
             <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
             <CuentaRegresiva />
             <ul className="hero-stats" aria-label="Planes en la guía">

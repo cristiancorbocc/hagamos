@@ -747,28 +747,10 @@ a:hover {
   color: var(--ink-muted);
 }
 
-.manual-share {
-  flex-basis: 100%;
-  display: grid;
-  gap: var(--s2);
-  margin-top: var(--s2);
-}
-
-.manual-share label {
-  font-weight: 600;
-  font-size: 0.875rem;
-}
-
-.manual-share textarea {
-  font: inherit;
-  font-size: 0.9375rem;
-  width: 100%;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-control);
-  padding: var(--s2) var(--s3);
-  background: var(--surface);
-  color: var(--ink);
-  resize: vertical;
+/* Albus en la portada de cada sección: flota a la derecha del título (el texto lo rodea, no se corre al cargar). */
+.albus-cab {
+  float: right;
+  margin: 0 0 var(--s2) var(--s3);
 }
 
 /* ---------- Home ---------- */

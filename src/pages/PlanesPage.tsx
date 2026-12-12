@@ -39,7 +39,7 @@ function PlanDetail({ set: s, all }: { set: PlanSet; all: PlanSet[] }) {
   return (
     <article className="place-detail">
       <Breadcrumbs trail={[['Planes por barrio', PLANES_PATH], [title, planPath(s.barrio, s.intencion)]]} />
-      <PageHeading title={title} />
+      <PageHeading title={title} albus="guino" />
       <p className="lead">{info.lead(s.barrio, s.places.length, s.events.length)}</p>
       {planCount(s) === 0 ? (
         <p>
@@ -143,7 +143,7 @@ function PlanesIndex({ all }: { all: PlanSet[] }) {
   return (
     <article className="place-detail">
       <Breadcrumbs trail={[['Planes por barrio', PLANES_PATH]]} />
-      <PageHeading title="Planes por barrio en Buenos Aires" />
+      <PageHeading title="Planes por barrio en Buenos Aires" albus="senala" />
       <p className="lead">
         Qué hacer gratis, si llueve, con chicos o de noche en {barrios.length} barrios de Buenos Aires, armado con los lugares de nuestra guía y la agenda vigente. Solo
         publicamos la combinación que tiene al menos cuatro planes.

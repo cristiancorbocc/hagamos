@@ -226,7 +226,7 @@ function ResultsView() {
     // Estado imposible en la práctica; salida clara igualmente.
     return (
       <div>
-        <PageHeading title="¿Qué hacemos hoy?" />
+        <PageHeading title="¿Qué hacemos hoy?" albus="festeja" />
         <button type="button" className="btn btn--primary" onClick={() => setPhase('selector')}>
           Empezar
         </button>
@@ -250,7 +250,7 @@ function ResultsView() {
     <div className="results">
       {/* Las pestañas de Ideas también en los resultados (dueño, 08/12/2026: "A tu medida no tiene la barra"). */}
       <IdeasTabs />
-      <PageHeading title={title} />
+      <PageHeading title={title} albus="festeja" />
 
       <div className="quick-audience chip-row" role="group" aria-label="Cambiar quiénes van">
         {AUDIENCES.map((a) => (

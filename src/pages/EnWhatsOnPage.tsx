@@ -20,7 +20,7 @@ export function EnWhatsOnPage({ events = AGENDA_EVENTS, now }: { events?: readon
   return (
     <article className="en-page en-whats-on" lang="en">
       <Breadcrumbs en trail={[['What’s on', EN_WHATS_ON_PATH]]} />
-      <PageHeading title={EN_WHATS_ON_TITLE} />
+      <PageHeading title={EN_WHATS_ON_TITLE} albus="feliz" />
       {week.total > 0 ? (
         <>
           <p className="lead">
