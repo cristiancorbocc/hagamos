@@ -1,12 +1,44 @@
 {
-  "fetchedAt": "2026-12-12T23:29:00.479Z",
+  "fetchedAt": "2026-12-12T23:43:37.886Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
     "follows_count": 2,
-    "media_count": 70
+    "media_count": 72
   },
   "media": [
+    {
+      "id": "18129353080907334",
+      "caption": "Un sábado de noche en Chacarita, según con quién vayas.\n\nEn pareja: La Fuerza, con vermut propio hecho con uvas de Mendoza\nCon hambre: Albamonte, bodegón ítalo-",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
+      "timestamp": "2026-12-12T23:32:10+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "17908523439361972",
+      "caption": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
+      "timestamp": "2026-12-12T23:30:30+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18140413609677710",
       "caption": "¿Jugar El juego del calamar de verdad? Llega a Buenos Aires como experiencia en vivo.\n\nLa experiencia inmersiva basada en la serie llega a BA Ferial (ex Costa S",
@@ -16,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 17,
-        "views": 30,
+        "reach": 23,
+        "views": 35,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
       "insights": {
-        "reach": 43,
-        "views": 51,
+        "reach": 46,
+        "views": 55,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 54,
+        "reach": 58,
         "views": 63,
         "saved": 0,
         "shares": 0,
@@ -294,46 +326,6 @@
         "shares": 0,
         "total_interactions": 1
       }
-    },
-    {
-      "id": "18223350238351370",
-      "caption": "Si llueve, tres bares notables para quedarte bajo techo.\n\nBar Británico: café de esquina abierto desde 1928, con el roble original, frente al Parque Lezama\nEl B",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgv7PEGBNEu/",
-      "timestamp": "2026-12-10T01:01:38+0000",
-      "insights": {
-        "reach": 110,
-        "views": 133,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2
-      }
-    },
-    {
-      "id": "18150103264589272",
-      "caption": "¿Cuál sos vos? Dos formas de bailar tango en Buenos Aires.\n\nEl Beso: un salón chico y tradicional sobre la calle Riobamba, con códigos clásicos\nClub Sunderland:",
-      "comments_count": 1,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgv7AFCgFEZ/",
-      "timestamp": "2026-12-10T00:59:40+0000",
-      "insights": {
-        "reach": 71,
-        "views": 91,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 3
-      },
-      "comments": [
-        {
-          "id": "17999104701118822",
-          "text": "Beso",
-          "timestamp": "2026-12-10T04:40:50+0000",
-          "answered": false
-        }
-      ]
     }
   ]
 }
