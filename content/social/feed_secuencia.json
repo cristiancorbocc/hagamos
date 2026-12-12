@@ -671,8 +671,8 @@
    "encuadre": "dividido",
    "barrio": "Palermo",
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-12T04:22:59.408Z"
+   "estado": "publicada",
+   "at": "2026-12-12T11:00:03.804Z"
   },
   {
    "stem": "2026-12-12",
@@ -826,7 +826,7 @@
    "barrio": "Boedo",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-12T09:27:56.871Z"
+   "at": "2026-12-12T11:02:22.485Z"
   },
   {
    "stem": "2026-12-13-4",
@@ -840,7 +840,7 @@
    "barrio": "Barracas",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-12T09:28:01.684Z"
+   "at": "2026-12-12T11:02:20.136Z"
   }
  ]
 }

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-12T06:50:59.434Z",
+  "fetchedAt": "2026-12-12T11:00:05.124Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109024621566504",
+      "createdAt": "2026-12-12T10:59:29+0000",
+      "url": "https://www.facebook.com/reel/1146577587967596/",
+      "text": "Un sábado en Palermo: Jardín Japonés, Rosedal, Planetario, Jardín Botánico y MALBA.\nLas funciones del Planetario suelen agotarse los fines de semana; confirmá d",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108863341566504",
       "createdAt": "2026-12-12T00:59:22+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-09T15:30:09+0000",
       "url": "https://www.facebook.com/reel/1933200814717533/",
       "text": "¿Museo Sívori o Museo de Arte Popular?\n\nA) Museo Sívori (Palermo): arte argentino cerca del Rosedal\nB) Museo de Arte Popular José Hernández (Palermo): platería ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107615935566504",
-      "createdAt": "2026-12-09T13:30:48+0000",
-      "url": "https://www.facebook.com/reel/1601110971822527/",
-      "text": "La Boca sin Caminito: tres paradas, en orden.\n\n15:00 Museo del Cine\n16:15 Museo Quinquela\n17:30 Fundación Proa\n\nLas horas son una sugerencia de ruta; confirmá e",
       "reactions": 0,
       "comments": 0,
       "shares": 0
