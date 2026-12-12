@@ -46,5 +46,17 @@
   "portada": {
     "familia": "B",
     "variante": "tipo-naranja"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 7,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-12-7",
+      "publishAt": "18:30",
+      "barrio": "San Nicolás"
+    }
   }
 }

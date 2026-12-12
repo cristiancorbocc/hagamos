@@ -2,7 +2,7 @@
   "date": "2026-12-12",
   "publishAt": "08:00",
   "pillar": "Plan para hoy",
-  "estilo": "papel",
+  "estilo": "noche",
   "link": "https://www.chehagamos.com/lugares/jardin-japones",
   "barrio": "Palermo",
   "formatoEditorial": "mapa-barrio",
@@ -40,8 +40,8 @@
     "franja": "mañana"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "experimento": {
     "hipotesis": "Un mapa de Palermo verde, de parque en parque, que afirma el sábado, se guarda más que una lista suelta.",
@@ -158,7 +158,7 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 1,
-    "total": 6,
+    "total": 7,
     "rol": "abre"
   }
 }

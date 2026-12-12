@@ -664,15 +664,15 @@
    "stem": "2026-12-12-3",
    "date": "2026-12-12",
    "publishAt": "08:00",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
    "barrio": "Palermo",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-11T18:31:09.514Z"
+   "at": "2026-12-12T04:22:59.408Z"
   },
   {
    "stem": "2026-12-12",
@@ -700,7 +700,7 @@
    "barrio": "San Telmo",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-11T18:31:16.138Z"
+   "at": "2026-12-12T04:23:04.565Z"
   },
   {
    "stem": "2026-12-12-7",
@@ -717,18 +717,32 @@
    "at": "2026-12-11T18:31:18.616Z"
   },
   {
-   "stem": "2026-12-12-8",
+   "stem": "2026-12-12-5",
    "date": "2026-12-12",
-   "publishAt": "20:30",
+   "publishAt": "19:00",
    "familia": "B",
    "variante": "tipo-naranja",
    "dominante": "naranja",
    "densidad": "alta",
    "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T04:23:07.456Z"
+  },
+  {
+   "stem": "2026-12-12-8",
+   "date": "2026-12-12",
+   "publishAt": "20:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
    "barrio": "Chacarita",
    "serie": "finde-en-caba",
    "estado": "planificada",
-   "at": "2026-12-11T18:31:21.119Z"
+   "at": "2026-12-12T04:23:08.798Z"
   },
   {
    "stem": "2026-12-12-4",

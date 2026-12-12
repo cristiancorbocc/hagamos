@@ -2,7 +2,7 @@
   "date": "2026-12-12",
   "publishAt": "15:30",
   "pillar": "Plan para hoy",
-  "estilo": "foto",
+  "estilo": "noche",
   "link": "https://www.chehagamos.com/lugares/mercado-san-telmo",
   "barrio": "San Telmo",
   "formatoEditorial": "como-hacer",
@@ -123,7 +123,7 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 3,
-    "total": 6,
+    "total": 7,
     "rol": "sigue",
     "ancla": {
       "stem": "2026-12-12",

@@ -2,7 +2,7 @@
   "date": "2026-12-12",
   "publishAt": "20:30",
   "pillar": "Plan para hoy",
-  "estilo": "naranja",
+  "estilo": "noche",
   "link": "https://www.chehagamos.com/lugares/la-fuerza",
   "barrio": "Chacarita",
   "formatoEditorial": "segun-con-quien",
@@ -32,8 +32,8 @@
     "franja": "noche"
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "experimento": {
     "hipotesis": "Una noche de Chacarita distinta según la compañía se manda más que un lugar suelto.",
@@ -121,13 +121,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 5,
-    "total": 6,
-    "rol": "sigue",
-    "ancla": {
-      "stem": "2026-12-12-7",
-      "publishAt": "18:30",
-      "barrio": "San Nicolás"
-    }
+    "posicion": 6,
+    "total": 7,
+    "rol": "sigue"
   }
 }
