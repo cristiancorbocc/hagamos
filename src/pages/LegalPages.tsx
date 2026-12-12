@@ -28,7 +28,7 @@ export const LEGAL_PAGES = {
   },
   'como-nos-financiamos': {
     title: 'Cómo se financia Che, hagamos',
-    description: 'Che, hagamos es gratis. Cómo pensamos financiarlo: sin publicidad de terceros, con links de afiliado y destacados siempre marcados, y una curaduría que no se vende.',
+    description: 'Che, hagamos es gratis. Cómo pensamos financiarlo: sin publicidad de terceros, con links de afiliado y destacados siempre marcados, y una selección de planes que no se vende.',
   },
   fotosbuenosaires: {
     title: 'Mandanos tus fotos de Buenos Aires',
@@ -52,9 +52,9 @@ function Financiacion() {
       </p>
       <h2>Lo que no vamos a hacer</h2>
       <ul>
-        <li>No vamos a poner publicidad de terceros (banners ni anuncios de otras marcas).</li>
+        <li>No vamos a poner publicidad de terceros (avisos de otras marcas).</li>
         <li>No te vamos a cobrar por usar el sitio.</li>
-        <li>No vamos a vender lugares en la curaduría: que un plan esté en la guía no depende de que alguien pague.</li>
+        <li>No vamos a vender lugares en la selección: que un plan esté en la guía no depende de que alguien pague.</li>
       </ul>
       <h2>Lo que podría haber, siempre marcado</h2>
       <ul>
@@ -67,7 +67,7 @@ function Financiacion() {
           “Destacado · patrocinado”. Un destacado no cambia el orden de las recomendaciones.
         </li>
       </ul>
-      <h2>Cómo cuidamos la curaduría</h2>
+      <h2>Cómo cuidamos la selección</h2>
       <p>
         Los planes se eligen y se verifican en la fuente oficial, con el mismo criterio para todos (mirá{' '}
         <Link to="/quienes-somos#verificacion">cómo se verifica cada plan</Link>). Si algún día algo es pago o de
