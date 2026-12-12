@@ -13,6 +13,7 @@
   rojo (regla de `scripts/lib/resumen-fuentes.mjs`). No se fuerza. Sus obras las sigue trayendo el curador.
 - Pendiente de decisión del dueño: ampliar el banco de fotos de escena (Commons, revisadas a mano) o aceptar que en
   listas muy largas una foto se repita lejos de la otra.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumá el PR 22"), antes de la corrida de las 03:30.
 
 ## Redes como pista en todos los rubros: robot de pistas de Instagram y radar con Firecrawl (12/12/2026, dueño: "Sí, arrancá así")
 
