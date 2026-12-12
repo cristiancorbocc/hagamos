@@ -19,6 +19,7 @@ export function ShareMenu({
   en = false,
   icon = false,
   className = "btn btn--secondary",
+  label,
 }: {
   /** Ruta del sitio, por ejemplo "/escapadas/tigre". */
   path: string;
@@ -31,6 +32,8 @@ export function ShareMenu({
   /** Ícono redondo (tarjetas compactas). */
   icon?: boolean;
   className?: string;
+  /** Texto del botón, si no es "Compartir". */
+  label?: string;
 }) {
   const [abierto, setAbierto] = useState(false);
   return (
@@ -60,7 +63,7 @@ export function ShareMenu({
         ) : en ? (
           "Share"
         ) : (
-          "Compartir"
+          label ?? "Compartir"
         )}
         <span className="visually-hidden">
           {icon ? (en ? "Share" : "Compartir") : ""}: “{text}”

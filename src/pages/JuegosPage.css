@@ -1753,3 +1753,16 @@ details.juego-anfitrion .juego-lista {
     animation: none !important;
   }
 }
+
+/* Compartir el resultado: deja el hueco justo para que Albus se asome arriba del botón (AlbusJuego). */
+.juego-compartir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: 56px;
+}
+@media (min-width: 1024px) {
+  .juego-compartir {
+    margin-top: 72px;
+  }
+}

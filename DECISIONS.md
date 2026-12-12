@@ -73,6 +73,9 @@
   cuelga cabeza abajo del borde de abajo de una tarjeta, hamacándose (`cuelga`). Esquiva lo que de verdad hay:
   cada línea de texto, botones, links, fotos y la cabecera, y no repite escena si tiene otra a mano. Medido en el
   celular: 2 o 3 apariciones por página en Ideas, Escapadas, Lugares, Agenda, Blog e Inicio.
+- 12/12 (dueño, "el resto ok"): en Famoso por barrio Albus se asoma desde la tarjeta de la pregunta y reacciona (mira,
+  se esconde si le erran, salta si aciertan, se cuelga con racha de 3). Al final hay botones para compartir el resultado
+  (WhatsApp + "Otras redes") y Albus se asoma sobre el de WhatsApp con el cartel "¡Compartilo!" (utm_campaign=albus).
 - 12/12 (dueño): el cartel "¡Compartila!" sale solo sobre tarjetas de planes (eventos, lugares, ideas, escapadas, salidas) y
   comparte ese plan; nunca sobre las de navegación. Albus sale más rápido (empieza a los 0,4 s, primer intento al 0,3–0,8 s,
   pausa de 2,5–5 s entre escenas) para no perderse si la persona baja rápido.

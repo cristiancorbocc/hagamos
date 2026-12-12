@@ -101,9 +101,16 @@ export function Confeti({ largo, n = 24 }: { largo?: boolean; n?: number }) {
   );
 }
 
+/** Avisa a Albus (AlbusJuego) cómo salió la jugada. Si está, el cartel no dibuja su propio Albus: reacciona el que se asoma. */
+export const AvisarAlbus = createContext<((tipo: 'bien' | 'mal' | 'tiempo', equipo?: number) => void) | null>(null);
+
 /** Cartel que entra rebotando. `bien`: tilde que salta; `mal`/`tiempo`: se sacude. */
-export function Cartel({ tipo, texto, puntos, color, pasa }: { tipo: 'bien' | 'mal' | 'tiempo'; texto: string; puntos?: string; color: string; pasa?: boolean }) {
+export function Cartel({ tipo, texto, puntos, color, pasa, equipo }: { tipo: 'bien' | 'mal' | 'tiempo'; texto: string; puntos?: string; color: string; pasa?: boolean; equipo?: number }) {
   const sonar = useContext(SonidoEncendido);
+  const avisar = useContext(AvisarAlbus);
+  useEffect(() => {
+    avisar?.(tipo, equipo);
+  }, [avisar, tipo, equipo]);
   useEffect(() => {
     if (!sonar) return;
     if (tipo === 'bien') ding();
@@ -111,7 +118,7 @@ export function Cartel({ tipo, texto, puntos, color, pasa }: { tipo: 'bien' | 'm
   }, [sonar, tipo]);
   return (
     <div className={`juego-cartel juego-cartel--${tipo} juego-c-${color}${pasa ? ' juego-cartel--pasa' : ''}`} aria-hidden="true" data-t={texto} data-p={puntos}>
-      <Albus pose={tipo === 'bien' ? 'festeja' : 'sorpresa'} size={56} className="juego-albus" />
+      {!avisar && <Albus pose={tipo === 'bien' ? 'festeja' : 'sorpresa'} size={56} className="juego-albus" />}
       {tipo === 'bien' && <span className="juego-tilde" />}
       {tipo === 'bien' && <Confeti />}
     </div>
