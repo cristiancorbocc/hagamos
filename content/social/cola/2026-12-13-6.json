@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-13",
+  "publishAt": "15:30",
+  "pillar": "Plan para hoy",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/centro-cultural-recoleta",
+  "barrio": "Recoleta",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#centro-cultural-recoleta",
+    "src/places/details.ts#centro-cultural-recoleta",
+    "src/places/places.ts#museo-xul-solar",
+    "src/places/details.ts#museo-xul-solar",
+    "src/places/places.ts#biblioteca-nacional",
+    "src/places/details.ts#biblioteca-nacional"
+  ],
+  "contexto": {
+    "dia_semana": "domingo",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "domingo",
+    "angulo": "Domingo con lunes hábil: planes tranquilos de tarde, temprano a la noche y cerca, o anticipar la agenda de la semana.",
+    "serie": "finde-en-caba",
+    "franja": "tarde"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Una receta de tres pasos para Recoleta sin la foto de siempre, con un error típico, se guarda más que una lista de lugares.",
+    "cambio": "Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Cómo hacer Recoleta sin la foto de siempre",
+      "subtitle": "3 pasos para tu domingo a la tarde"
+    },
+    {
+      "kind": "item",
+      "title": "1. Centro Cultural Recoleta",
+      "lines": [
+        "Ex convento con muestras, música y talleres.",
+        "Sus patios sirven para una pausa."
+      ],
+      "grafico": true,
+      "lugar": "centro-cultural-recoleta",
+      "barrio": "Recoleta"
+    },
+    {
+      "kind": "item",
+      "title": "2. Museo Xul Solar",
+      "lines": [
+        "La casa donde vivió el pintor Xul Solar.",
+        "Pinturas, objetos e inventos."
+      ],
+      "grafico": true,
+      "lugar": "museo-xul-solar",
+      "barrio": "Recoleta"
+    },
+    {
+      "kind": "item",
+      "title": "3. Biblioteca Nacional",
+      "lines": [
+        "Edificio de hormigón de Clorindo Testa.",
+        "Visitas guiadas gratuitas."
+      ],
+      "grafico": true,
+      "lugar": "biblioteca-nacional",
+      "barrio": "Recoleta",
+      "evitar": "Saltearte la visita guiada"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu domingo",
+      "subtitle": "Más en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Cómo hacer Recoleta sin la foto de siempre, en tres pasos.\n\n1. Centro Cultural Recoleta: un ex convento con muestras, música y talleres\n2. Museo Xul Solar: la casa donde vivió el pintor, con pinturas, objetos e inventos\n3. Biblioteca Nacional: un edificio de hormigón de Clorindo Testa, con visitas guiadas gratuitas\n\nEl error típico: saltearte la visita guiada. Confirmá días y horarios en la fuente. Guardalo para tu domingo.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #recoleta #quehacerenbuenosaires",
+    "alt": [
+      "Portada: cómo hacer Recoleta sin la foto de siempre, tres pasos.",
+      "Centro Cultural Recoleta, un ex convento con muestras.",
+      "Museo Xul Solar, la casa del pintor.",
+      "Biblioteca Nacional, edificio de hormigón de Clorindo Testa.",
+      "Cierre: guardalo para tu domingo. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Cómo hacer Recoleta sin la foto de siempre",
+    "caption": "Centro Cultural Recoleta, Museo Xul Solar y Biblioteca Nacional. Guardalo. Más en chehagamos.com #buenosaires #recoleta #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 pasos para un domingo en Recoleta, Buenos Aires #Shorts",
+    "description": "Tres pasos para Recoleta: el Centro Cultural, el Museo Xul Solar y la Biblioteca Nacional. Más: https://www.chehagamos.com/lugares/centro-cultural-recoleta\n\n#buenosaires #recoleta"
+  },
+  "facebook": {
+    "text": "Recoleta sin la foto de siempre: Centro Cultural Recoleta, Museo Xul Solar y Biblioteca Nacional. El error típico es saltearte la visita guiada. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/centro-cultural-recoleta"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Recoleta sin postal! Tres pasos para tu domingo.",
+      "Paso uno: el *Centro Cultural*, un ex convento con muestras.",
+      "Paso dos: la casa de *Xul Solar*, con pinturas e inventos.",
+      "Paso tres: la *Biblioteca Nacional*. Hacé la visita guiada."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-13",
+      "publishAt": "12:30",
+      "barrio": "Monserrat"
+    }
+  }
+}
