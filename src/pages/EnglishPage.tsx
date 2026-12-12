@@ -119,7 +119,7 @@ function EnPlacesIndex() {
   return (
     <article className="places en-page" lang="en">
       <Breadcrumbs en trail={[['In English', '/en'], ['Places', EN_PLACES_PATH]]} />
-      <PageHeading title={EN_PLACES_TITLE} albus="guino" />
+      <PageHeading title={EN_PLACES_TITLE} />
       <p className="lead">
         {places.length} places we would send a friend to, from the classic sights to where locals eat pizza, dance tango and
         hear jazz. Each one has a page in English with a local tip and directions. We never list opening hours or prices
@@ -264,7 +264,7 @@ export function EnglishPage() {
   useEnglish();
   return (
     <article className="blog-post en-page" lang="en">
-      <PageHeading title={EN_TITLE} albus="saluda" />
+      <PageHeading title={EN_TITLE} />
       <p className="lead">
         For a first visit to Buenos Aires, focus on five areas: the Centro, San Telmo and La Boca for history and tango,
         Recoleta for art and architecture, and Palermo for parks, design and nightlife. Three days are enough to see them

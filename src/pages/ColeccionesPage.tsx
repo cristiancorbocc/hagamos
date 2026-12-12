@@ -40,7 +40,7 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
     <div className="family coleccion">
       <Breadcrumbs trail={[['Ideas', '/ideas'], ['Planes caseros', EN_CASA_PATH], ...(publico ? [[publico.label, enCasaPath(publico)] as [string, string]] : [])]} />
       <IdeasTabs />
-      <PageHeading title={publico ? publico.title : 'Planes para hacer en casa'} albus="feliz" />
+      <PageHeading title={publico ? publico.title : 'Planes para hacer en casa'} />
       <p className="lead lead--small">
         {publico
           ? publico.lead
@@ -180,7 +180,7 @@ export function EquiposPage() {
     <div className="family coleccion">
       <Breadcrumbs trail={[['Ideas', '/ideas'], ['Planes empresariales', EQUIPOS_PATH]]} />
       <IdeasTabs />
-      <PageHeading title="Team building en Buenos Aires: ideas para hacer con el equipo" albus="festeja" />
+      <PageHeading title="Team building en Buenos Aires: ideas para hacer con el equipo" />
       <p className="lead lead--small">
         {IDEAS_EQUIPOS.length} ideas para hacer con compañeros de trabajo cualquier día del año: competir, moverse, conocerse en la
         oficina, crear, aprender, salir o festejar. Los lugares son de nuestra guía, verificados en su fuente.

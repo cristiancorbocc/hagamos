@@ -37,16 +37,9 @@ Horas de Buenos Aires (UTC−3).
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
 - **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** pie, 404, estados vacíos y juegos, animado y
-  decorativo (`src/components/Albus.tsx`, DECISIONS.md). Publicado con OK del dueño el 11/12 y visto en producción.
-  Portadas: fotos reales siguen y Albus chico al lado del título (OK del dueño). **Albus compañero** (`src/albus/`):
-  pasea, juega, se sube a tarjetas, festeja al guardar y duerme; "Que Albus descanse" en el pie. 👤 Mirar capturas y
-  dar OK para publicar. Medir el evento `albus` en GA4 desde el 12/12.
-- **CI de main en verde otra vez (PR #15, OK del dueño 11/12):** la portada ya no se rehace al hidratar ("Planes a menos de 2 km" se monta solo en el navegador) y "Todos los fines de semana largos" es un botón; qa:flujos 14 de 14.
-- **Ingeniería 7 a 8:** un solo "hoy" de Buenos Aires (`src/lib/fechaBA.ts`) en sitio y robots; `@ts-check` en `prerender.mjs`.
-- **Automatizaciones:** mapa de horarios en `docs/AGENTES.md`; los robots guardan en main con reintentos y el parte mide su atraso.
-- **Videos ordenados como un todo:** maqueta única por escena y chequeo de choques (`remotion/scripts/choques.mjs`); falta mirar a ojo el primer video armado en Actions.
-- **Redes → sitio (P4):** el cierre de cada red dice qué hay del otro lado y el link va a la página exacta (`motivo-link.mjs`).
-- **Mapa:** filtros de rubro, barrio y búsqueda; barrios flacos `noindex`; clubes con pileta (#25), Bib Gourmand en inglés (#20), Colón en inglés (#11).
+  decorativo (`src/components/Albus.tsx`). Publicado el 11/12. **Albus se asoma** (12/12, `src/albus/`): 2 o 3 veces
+  por página detrás de tarjetas y portadas (mira, chusmea, mariposa, come, camina, cartel "¡Compartila!"); portadas
+  como antes. 👤 Mirar capturas y dar OK para publicar. Medir el evento `albus` y `utm_campaign=albus` en GA4.
 - **Video de presentación con Albus** (46,8 s, 9x16 y 16x9; aprobado y publicado el 11/12): Albus es la mascota, dibujada con las fotos del gato del dueño. Todo para rehacerlo en `content/social/presentacion/albus/` (pasos abajo). Tablero de 5 números en `context/tablero.md`.
 - **Firecrawl:** no hace falta pagar (699 créditos, se renuevan el 6/1); el 429 del 11/12 fue por pedir demasiado rápido.
 - **Plan de tráfico (dueño 11/12, DECISIONS.md):** guías `/blog/things-to-do-in-buenos-aires-in-january` y

@@ -496,7 +496,7 @@ function BarrioPage({ barrio }: { barrio: string }) {
   return (
     <article className="place-detail">
       <Breadcrumbs trail={[['Lugares', PLACES_PATH], [barrio, barrioPath(barrioSlug(barrio))]]} />
-      <PageHeading title={`Qué hacer en ${barrio}`} albus="senala" />
+      <PageHeading title={`Qué hacer en ${barrio}`} />
       <p className="lead">{barrioIntroDe(barrio)}</p>
       <section className="detail-section" aria-labelledby="lugares-barrio">
         <h2 id="lugares-barrio">Lugares para ir en {barrio}</h2>
@@ -532,7 +532,7 @@ function TypePageView({ t }: { t: TypePage }) {
   return (
     <article className="place-detail">
       <Breadcrumbs trail={[['Lugares', PLACES_PATH], [t.short, typePath(t.slug)]]} />
-      <PageHeading title={t.title} albus="guino" />
+      <PageHeading title={t.title} />
       <p className="lead agenda-summary">{tipoRespuesta(t)}</p>
       <p>{t.intro}</p>
       <p className="card-actions">

@@ -86,7 +86,7 @@ export function HoyPage({ slug }: { slug: string }) {
           [`Hoy en ${barrio}`, hoyPath(barrio)],
         ]}
       />
-      <PageHeading title={`Qué hacer hoy en ${barrio}`} albus="senala" />
+      <PageHeading title={`Qué hacer hoy en ${barrio}`} />
       <p className="hoy-fecha">
         Hoy es {fechaHoy(today)}. Esta página se arma de nuevo todos los días con la guía y la agenda.
       </p>

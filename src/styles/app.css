@@ -747,12 +747,6 @@ a:hover {
   color: var(--ink-muted);
 }
 
-/* Albus en la portada de cada sección: flota a la derecha del título (el texto lo rodea, no se corre al cargar). */
-.albus-cab {
-  float: right;
-  margin: 0 0 var(--s2) var(--s3);
-}
-
 /* ---------- Home ---------- */
 
 .hero {

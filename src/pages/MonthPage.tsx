@@ -51,7 +51,7 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
 
   return (
     <div className="agenda">
-      <PageHeading title={`Qué hacer en ${name} en Buenos Aires`} albus="feliz" />
+      <PageHeading title={`Qué hacer en ${name} en Buenos Aires`} />
       <p className="lead lead--small">
         {summary?.text ?? `Todavía no hay actividades cargadas para ${name}. La agenda se actualiza todos los días: volvé pronto o mirá lo que hay esta semana.`}
       </p>

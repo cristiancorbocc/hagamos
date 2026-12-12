@@ -55,7 +55,7 @@ export function EnDayTripsPage({ trips = ESCAPADAS }: { trips?: readonly Escapad
   return (
     <article className="en-page en-day-trips" lang="en">
       <Breadcrumbs en trail={[['Day trips', EN_DAY_TRIPS_PATH]]} />
-      <PageHeading title={EN_DAY_TRIPS_TITLE} albus="saluda" />
+      <PageHeading title={EN_DAY_TRIPS_TITLE} />
       {closest ? (
         <>
           <p className="lead">

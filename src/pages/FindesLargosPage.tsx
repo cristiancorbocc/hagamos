@@ -19,7 +19,7 @@ export function FindesLargosPage({ events = AGENDA_EVENTS, now }: { events?: rea
       <p className="detail-back">
         <Link to="/agenda">← Toda la agenda</Link>
       </p>
-      <PageHeading title={FINDES_LARGOS_TITLE} albus="festeja" />
+      <PageHeading title={FINDES_LARGOS_TITLE} />
       {resumen ? <p className="lead agenda-summary">{resumen.text}</p> : <p className="lead">Todavía no hay fines de semana largos cargados en el calendario.</p>}
       <section aria-labelledby="proximos-findes">
         <h2 id="proximos-findes" className="section-title">

@@ -193,7 +193,7 @@ export function EscapadasAvion({ slug }: { slug?: string }) {
   const lista = avionPorVuelo();
   return (
     <div className="places">
-      <PageHeading title="Escapadas en avión desde Buenos Aires" albus="saluda" />
+      <PageHeading title="Escapadas en avión desde Buenos Aires" />
       <EscapadasTabs actual="avion" />
       <p className="lead lead--small">
         {lista.length} destinos de Argentina con vuelo directo para 2 a 4 días: montaña, cataratas, vino, glaciares y quebradas, con las cosas que no te podés perder en cada uno.

@@ -413,7 +413,7 @@ function BlogIndex({ tag }: { tag?: BlogTag }) {
   return (
     <div className="blog">
       {tag && <Breadcrumbs trail={[['Blog', BLOG_PATH], [BLOG_TAGS[tag].label, tagPath(tag)]]} />}
-      <PageHeading title={tag ? `Guías: ${BLOG_TAGS[tag].label.toLowerCase()}` : 'Blog: guías para salir en Buenos Aires'} albus="senala" />
+      <PageHeading title={tag ? `Guías: ${BLOG_TAGS[tag].label.toLowerCase()}` : 'Blog: guías para salir en Buenos Aires'} />
       <p className="lead lead--small">
         {tag ? BLOG_TAGS[tag].description : 'Guías cortas para decidir rápido. Elegí un tema o mirá todas.'}
       </p>

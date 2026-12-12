@@ -1,26 +1,56 @@
 import { describe, expect, it } from 'vitest';
-import { elegirEscena, intersecta, lugarLibre } from './escenas';
+import { ACCIONES, TAMANO, intersecta, linkCartel, lugarLibre, planDePagina, posicionesEnBorde } from './escenas';
 
-describe('Albus compañero: escenas', () => {
-  it('sin tarjetas a la vista nunca intenta subirse a una', () => {
-    for (let r = 0; r < 1; r += 0.01) expect(['paseo', 'pelota', 'huellas']).toContain(elegirEscena(r, false));
+/** Generador repetible para probar muchas páginas. */
+function semilla(s: number) {
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
+
+describe('Albus se asoma', () => {
+  it('aparece al menos 2 veces por página, sin repetir lo que hace, y el cartel nunca es lo primero', () => {
+    const r = semilla(7);
+    let carteles = 0;
+    for (let k = 0; k < 500; k++) {
+      const plan = planDePagina(r);
+      expect(plan.length).toBeGreaterThanOrEqual(2);
+      expect(plan.length).toBeLessThanOrEqual(3);
+      expect(new Set(plan).size).toBe(plan.length);
+      expect(plan[0]).not.toBe('cartel');
+      if (plan.includes('cartel')) carteles++;
+    }
+    expect(carteles).toBeGreaterThan(200);
+    expect(carteles).toBeLessThan(400);
   });
 
-  it('con tarjetas a la vista hay de todo: tarjeta, come, paseo, pelota y huellas', () => {
-    const vistas = new Set<string>();
-    for (let r = 0; r < 1; r += 0.01) vistas.add(elegirEscena(r, true));
-    expect([...vistas].sort()).toEqual(['come', 'huellas', 'paseo', 'pelota', 'tarjeta']);
+  it('cambia de lugar: no siempre en el mismo punto del borde', () => {
+    const r = semilla(3);
+    const primeros = new Set(Array.from({ length: 30 }, () => posicionesEnBorde(0, 400, TAMANO.asoma.ancho, r)[0]));
+    expect(primeros.size).toBeGreaterThan(1);
+    for (const a of ACCIONES) {
+      for (const x of posicionesEnBorde(0, 400, TAMANO[a].ancho, r)) {
+        expect(x).toBeGreaterThanOrEqual(20);
+        expect(x + TAMANO[a].ancho).toBeLessThanOrEqual(380);
+      }
+    }
+    expect(posicionesEnBorde(0, 120, TAMANO.cartel.ancho)).toEqual([]);
   });
 
-  it('nunca se pone encima de un botón (ni pegado: 4 px de aire)', () => {
-    const boton = { left: 100, top: 100, right: 140, bottom: 140 };
-    expect(intersecta({ left: 142, top: 100, right: 200, bottom: 160 }, boton)).toBe(true);
-    expect(lugarLibre({ left: 150, top: 100, right: 206, bottom: 160 }, [boton], 400, 800)).toBe(true);
-    expect(lugarLibre({ left: 120, top: 120, right: 176, bottom: 180 }, [boton], 400, 800)).toBe(false);
+  it('nunca tapa algo ocupado ni se mete debajo de la cabecera', () => {
+    const boton = { left: 100, top: 100, right: 200, bottom: 140 };
+    expect(intersecta({ left: 150, top: 120, right: 210, bottom: 160 }, boton)).toBe(true);
+    expect(lugarLibre({ left: 300, top: 300, right: 364, bottom: 344 }, [boton], 400, 800)).toBe(true);
+    expect(lugarLibre({ left: 150, top: 120, right: 214, bottom: 164 }, [boton], 400, 800)).toBe(false);
+    expect(lugarLibre({ left: 300, top: 40, right: 364, bottom: 84 }, [], 400, 800, 64)).toBe(false);
+    expect(lugarLibre({ left: 350, top: 300, right: 414, bottom: 344 }, [], 400, 800)).toBe(false);
   });
 
-  it('no se sale de la pantalla', () => {
-    expect(lugarLibre({ left: 360, top: 10, right: 416, bottom: 70 }, [], 400, 800)).toBe(false);
-    expect(lugarLibre({ left: 10, top: -5, right: 66, bottom: 55 }, [], 400, 800)).toBe(false);
+  it('el cartel comparte la página por WhatsApp con su propia UTM', () => {
+    const link = linkCartel('https://www.chehagamos.com', '/agenda?x=1', 'Agenda');
+    expect(link.startsWith('https://wa.me/?text=')).toBe(true);
+    const texto = decodeURIComponent(link.split('text=')[1] ?? '');
+    expect(texto).toBe('Che, mirá esto: Agenda\nhttps://www.chehagamos.com/agenda?utm_source=whatsapp&utm_medium=share&utm_campaign=albus');
   });
 });

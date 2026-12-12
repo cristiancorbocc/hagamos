@@ -298,7 +298,7 @@ export function EscapadasPage({ slug, avion = false }: { slug?: string; avion?: 
   const lista = escapadasPorDistancia().filter((e) => pasaFiltro(e, filtro));
   return (
     <div className="places">
-      <PageHeading title="Escapadas cerca de Buenos Aires" albus="saluda" />
+      <PageHeading title="Escapadas cerca de Buenos Aires" />
       <EscapadasTabs actual="auto" />
       <p className="lead lead--small">
         {ESCAPADAS.length} planes a menos de 4 horas en auto para el día, el finde o el finde largo: pueblos con asado y campo, lagunas, el Delta y lugares para hacer algo distinto.

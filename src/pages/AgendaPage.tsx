@@ -442,7 +442,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         </p>
       )}
       <div className="agenda-head">
-        <PageHeading title={title} albus="feliz" />
+        <PageHeading title={title} />
         {scoped.length > 0 && (
           <button
             type="button"
