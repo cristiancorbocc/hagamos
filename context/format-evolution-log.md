@@ -1,5 +1,7 @@
 # Evolución de formatos de redes
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 Bitácora compartida de `trend-pulse-scanner` (propone), `chehagamos-creative-director` (ejecuta) y
 `analytics-postmortem` (mide). Se evalúa cada **lunes** con los datos de la semana anterior (publicaciones con 48 h o más).
 

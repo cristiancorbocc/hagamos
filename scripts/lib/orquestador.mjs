@@ -275,7 +275,7 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, relojes = [] }) {
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, relojes = [], experimentos = null }) {
   const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
@@ -311,6 +311,7 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
         ]
       : ['- Sin medir.']),
     '',
+    ...(experimentos ? ['## Experimentos (registro único)', '', `- ${experimentos}`, ''] : []),
     '## Sitio en producción',
     '',
     `- ${produccion.estado} ${produccion.nota}`,

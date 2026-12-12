@@ -1,0 +1,38 @@
+# Experimentos (2026-12-12)
+
+> Lo escribe `node scripts/experimentos.mjs --reporte` desde `content/experimentos.json` (registro único). La propuesta es del evaluador:
+> la decisión escrita la deja quien cierra el experimento. Reglas: `.claude/agents/orquestador.md` y `daily-product-growth-engine`.
+
+**13 experimentos para leer esta semana, 10 sin datos (1 con la fecha ya vencida; detalle en content/experimentos.md).** Abiertos: 22 de 22.
+
+## Para leer esta semana (o vencidos)
+
+| Id | Área | Qué se prueba | Lectura | Propuesta | Dato o qué falta |
+|---|---|---|---|---|---|
+| R-0512-ab-parques-gratis | redes | Prueba A/B del flujo nuevo: pieza 05/12 08:00 "Sábado sin gastar" (3 parques gratis) | 07/12 | sin datos | sin cálculo automático: vistas de la pieza 2026-12-05-3 en content/social/datos/{tiktok,instagram,youtube}.json (se cruzan por tít |
+| P1 | seo | Respuesta directa arriba y preguntas frecuentes con el título de la búsqueda suben la posi | 14/12 | sin datos | el rango de Search Console (2026-11-12 a 2026-12-10) termina antes de que se aplicara (2026-12-11) |
+| R-F17-mate-o-cafe | redes | Lab F17: pregunta binaria "¿mate o café?" con 2 planes por respuesta | 14/12 | sin datos | sin cálculo automático: comentarios por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del f |
+| R-F18-plan-en-3-fotos | redes | Lab F18: tres fotos sin texto y el plan en la última | 14/12 | sin datos | sin cálculo automático: retención media % (TikTok Studio / Instagram), mínimo 3 publicaciones del formato en la semana |
+| R-F19-lo-que-nadie-te-dice | redes | Lab F19: consejos prácticos verificados (cómo llegar, qué llevar) | 14/12 | sin datos | sin cálculo automático: guardados por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del for |
+| R-F20-respuesta-a-comentario | redes | Lab F20: responder en video a una pregunta real de un comentario | 14/12 | sin datos | sin cálculo automático: compartidos por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del f |
+| M-0812-redes-por-pieza | medicion | Redes al sitio con la pieza en la URL (utm_content en todas las redes) | 15/12 | perdió (adelanto, aún no vence) | 0 % de 6 sesiones traen la pieza |
+| M-0909-fechas-exactas | seo | Fechas exactas en los títulos de las páginas de fechas | 16/12 | sin datos | /agenda/feriado-8-de-diciembre: ctr 5,6 (meta >= 4); /agenda/fin-de-ano: position 5,7 (meta <= 10) |
+| M-1010-ingles-navidad | seo | Versión en inglés de Navidad, 31/12 y Año Nuevo | 17/12 | sin datos | el rango de Search Console (2026-11-12 a 2026-12-10) termina antes del cambio (2026-12-11) |
+| M-1111-cero-clics | seo | Título y descripción para la búsqueda exacta en Lacadé, Al Fondo y el festival de streamer | 18/12 | sin datos | el rango de Search Console (2026-11-12 a 2026-12-10) termina antes del cambio (2026-12-11) |
+| P2 | producto | El botón "Mandar al grupo" genera compartidos por WhatsApp. | 18/12 | se repite (adelanto, aún no vence) | 4 |
+| P4 | redes | Un cierre con motivo concreto y link a la página exacta trae más gente desde las redes. | 18/12 | perdió (adelanto, aún no vence) | 10 |
+| M-1212-hormiga-negra | seo | Hormiga Negra (Almagro) a la primera página: enlaces internos y ficha más completa | 19/12 | sin datos | el dato de GA4 (2026-12-12) es anterior o igual al cambio (2026-12-12) |
+
+## Abiertos más adelante
+
+| Id | Área | Qué se prueba | Lectura | Propuesta | Dato o qué falta |
+|---|---|---|---|---|---|
+| S-0612-guia-pareja | seo | Otra variante de título en la guía de pareja | 20/12 | sin datos | Search Console no trae /blog/que-hacer-en-pareja-en-buenos-aires |
+| S-0612-penon-aguila | seo | Quick win del 08/12 en el Peñón del Águila | 22/12 | sin datos | Search Console no trae peñón del águila / penon del aguila |
+| S-0912-cafe-plaza-acuario | seo | Títulos de Café Plaza y Acuario Bar (pos. 6 a 10) | 23/12 | perdió (adelanto, aún no vence) | /lugares/cafe-plaza-caballito: position 9,2 (meta <= 8); /lugares/cafe-plaza-caballito: clicks 1 (meta >= 2) |
+| G-0412-bib-gourmand | seo | Guía "Restaurantes con Bib Gourmand en Buenos Aires" (11 fichas, mapa, FAQ) | 24/12 | sin datos | el rango de Search Console (2026-11-12 a 2026-12-10) termina antes del cambio (2026-12-10) |
+| G-1112-findes-de-enero | producto | Páginas de los findes de enero con planes confirmados por su fuente | 25/12 | sin datos | sin cálculo automático: GA4: sesiones de Google a las páginas de findes de enero (latest.json no trae el cruce por página y canal) |
+| G-1112-nos-vemos-el-31 | producto | "Nos vemos el 31": invitación por WhatsApp desde la página de fin de año | 25/12 | perdió (adelanto, aún no vence) | 4 share (28 días) |
+| P3 | redes | Los lenguajes de edición collage y giro 3D enganchan más que la clásica. | 26/12 | sin datos | retención media y vistas por edición en content/social/aprendizajes.md y personas por pieza en por-pieza.mjs (todavía no hay cálcu |
+| S-0912-paginas-fechas | seo | Páginas de fechas (Nochebuena, Navidad, 31/12, Año Nuevo, Reyes): sesiones de Google en su | 26/12 | sin datos | sin cálculo automático: GA4: sessionSource = google y landingPage = cada página, por fecha (el 26/12 las del 24 y 25; el 02/01 las |
+| P5 | redes | Un corte de 12 a 16 s en loop retiene más y llega a más no seguidores que el video de 21 a | – | sin datos | cuando video.mjs arme el corte corto; el cierre es 2 semanas después |

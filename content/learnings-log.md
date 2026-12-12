@@ -1,5 +1,7 @@
 # Log compartido de aprendizajes
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 Lo leen **todos los agentes** antes de trabajar y lo escriben al terminar, solo con lo que sirve **fuera de su área**
 (una línea por aprendizaje, con fecha, quién y el dato que lo respalda). El detalle de cada área sigue en su bitácora:
 

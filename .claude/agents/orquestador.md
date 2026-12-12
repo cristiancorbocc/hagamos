@@ -98,7 +98,7 @@ las IAs, más vistas en redes y más gente que pasa de las redes al sitio. Cada 
    7 días"). Si es una propuesta que cambia el producto, va como propuesta del motor de crecimiento
    (`context/product-roadmap-log.md`) y espera el "Aprobado" del dueño. Las #16, #17 y #18 (09/12/2026) el dueño te las
    delegó («Prioridad del orquestador»): ya están aprobadas y vos marcás el orden en `content/orquestador/mejoras.md`.
-3. Anotala en `content/orquestador/mejoras.md` (fecha, palanca, responsable, meta, fecha de revisión). A los 7 días la
+3. Anotala en `content/orquestador/mejoras.md` (fecha, palanca, responsable, meta, fecha de revisión) y, con la misma meta como umbral, en `content/experimentos.json` (hipótesis, métrica y fuente, línea base o null, umbral, lectura; el parte dice cuántos hay para leer y cuántos sin datos). Al cerrarlo, la decisión escrita. A los 7 días la
    medís: funcionó (se vuelve estándar y va a `content/learnings-log.md`) o no (se deja y se prueba otra).
 
 **Norte** (se mira en cada parte): todas las publicaciones del día a horario (6/6 desde el 10/12/2026) en las 5 redes · cola de 24 h al 100 % · cero links e

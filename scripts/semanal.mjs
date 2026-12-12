@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { armarTablero, tableroMarkdown } from './lib/tablero.mjs';
 import { anotarPendiente, aplicarEnMd, cerrarVencidas, cierresMarkdown, lineaLearnings, proponer } from './lib/ciclo.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
+import { evaluarRepo } from './experimentos.mjs';
 
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
 const readText = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : '');
@@ -122,7 +123,7 @@ export function cicloMarkdown(md, today) {
   };
 }
 
-export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null, ciclo = null, tablero = null, cierres = '' }) {
+export function weeklyMarkdown({ today, analytics, board, learnings, team = [], guardian = null, gastronomia = null, ciclo = null, tablero = null, cierres = '', experimentos = null }) {
   const t = teamMarkdown(team);
   if (ciclo?.vencidas.length) t.owner.push(...ciclo.vencidas.map((p) => `Ciclo de aprendizaje: la prueba ${p.id} venció el ${p.cierre} sin resultado (context/ciclo-semanal.md)`));
   if (gastronomia) t.owner.push(...gastronomia.owner);
@@ -157,6 +158,7 @@ export function weeklyMarkdown({ today, analytics, board, learnings, team = [], 
     '',
     ...(cierres ? ['## Ciclo de aprendizaje: cierres y propuestas (automático)', cierres, ''] : []),
     ...(ciclo ? ['## Ciclo de aprendizaje (pruebas de la semana)', ciclo.body, ''] : []),
+    ...(experimentos ? ['## Experimentos para leer', `- ${experimentos}`, ''] : []),
     ...(gastronomia ? ['## Comer y beber', gastronomia.body, ''] : []),
     '## El equipo de agentes',
     guardian ? `- Salud del sitio: ${guardian.pages} páginas revisadas el ${guardian.generatedAt.slice(0, 10)}; ${guardian.pageProblems.length} con problemas, ${guardian.brokenLinks.length} links rotos, ${guardian.brokenImages.length} imágenes rotas.` : '- Salud del sitio: sin reporte del guardián todavía.',
@@ -251,6 +253,7 @@ if (process.argv[1]?.endsWith('semanal.mjs')) {
     learnings: recentLearnings(readText('content/social/aprendizajes.md'), today),
     guardian: readJson('content/guardian/latest.json', null),
     ciclo: cicloMarkdown(cicloMd, today),
+    experimentos: evaluarRepo({ hoy: today }).linea,
     gastronomia: gastronomiaMarkdown({
       cobertura: readText('content/gastronomia/cobertura.md'),
       bitacora: readText('content/gastronomia/bitacora.md'),

@@ -1,5 +1,7 @@
 # Historial vivo del motor de crecimiento
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y rutina "mejora diaria" en la nube). Lo más
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
