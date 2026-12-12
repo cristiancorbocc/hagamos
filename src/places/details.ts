@@ -1505,6 +1505,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es un barrio residencial: caminalo en silencio y buscá la placa en la casa donde vivió Cortázar, sobre la calle que hoy lleva su nombre.',
     source: 'https://www.canal26.com/turismo/2026/05/25/el-barrio-secreto-de-buenos-aires-donde-vivio-julio-cortazar-casitas-inglesas-gatos-guardianes-y-un-encanto-unico/',
   },
+  'obelisco-de-coghlan': {
+    about: 'Es una torre de ladrillo de unos 35 metros en Washington 2944 que muchos toman por un obelisco. En realidad funciona como faro de ventilación de la segunda cloaca máxima de la Ciudad y se volvió el emblema curioso del barrio, entre casas de estilo inglés.',
+    tip: 'Combinalo con una vuelta por la estación Coghlan, de estilo inglés, y la plazoleta Roosevelt, a pocas cuadras.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/coghlan',
+  },
+  'centro-ana-frank': {
+    about: 'Funciona en Superí 2647, Coghlan, y es la sede argentina del museo de Ana Frank. Muestra una réplica del diario, una recreación del escondite de Ámsterdam y una línea de tiempo sobre el nazismo; en el jardín hay un retoño del castaño que ella nombraba en su diario.',
+    tip: 'La visita se hace con reserva previa: confirmá días, horarios y arancel en la fuente antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-ana-frank',
+  },
   'museo-del-automovil': {
     about: 'Es un museo de Villa Real, en Irigoyen 2265, inaugurado en el año 2000. Reúne autos de época y otros que pertenecieron a pilotos como Juan Manuel Fangio y Oscar Gálvez, con un espacio dedicado a Gálvez y escenas que recrean talleres mecánicos y estaciones de servicio de otras épocas.',
     tip: 'Abre sobre todo los fines de semana: confirmá días en la fuente antes de ir. Un plan ideal para ir con chicos fierreros.',
@@ -1990,6 +2000,8 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
 export const BARRIO_INTROS: Readonly<Record<string, string>> = {
+  Coghlan:
+    'Coghlan es un barrio chico de casas de estilo inglés alrededor de su estación del tren Mitre. Tiene una torre de ladrillo que parece un obelisco, el Centro Ana Frank y el bodegón de club El Tábano, todo a pasos de plazoletas y calles tranquilas.',
   Palermo:
     'Palermo es el barrio más grande de Buenos Aires y el más verde: los Bosques, el Rosedal, el Jardín Japonés y el Botánico conviven con museos como el MALBA y el Planetario, y con Palermo Soho, el centro del diseño y la noche porteña.',
   'La Boca':
