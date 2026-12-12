@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-12T13:43:32.249Z",
+  "fetchedAt": "2026-12-12T15:31:40.117Z",
   "account": {
-    "viewCount": "7961",
+    "viewCount": "8171",
     "subscriberCount": "8",
     "hiddenSubscriberCount": false,
-    "videoCount": "55"
+    "videoCount": "56"
   },
   "videos": [
+    {
+      "id": "RlDIYB8ByTo",
+      "title": "3 parques de Buenos Aires para un sábado, según con quién vas #Shorts",
+      "publishedAt": "2026-12-12T15:30:58Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "A4iWiNeCJAs",
       "title": "5 paradas para un sábado en Palermo, Buenos Aires #Shorts",
       "publishedAt": "2026-12-12T10:59:31Z",
       "privacy": "public",
-      "viewCount": "4",
+      "viewCount": "22",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "3 heladerías con historia en Buenos Aires #Shorts",
       "publishedAt": "2026-12-11T23:31:09Z",
       "privacy": "public",
-      "viewCount": "50",
+      "viewCount": "53",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -133,7 +144,7 @@
       "title": "5 paradas en Núñez más allá de la cancha #Shorts",
       "publishedAt": "2026-12-10T15:30:12Z",
       "privacy": "public",
-      "viewCount": "302",
+      "viewCount": "311",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -199,7 +210,7 @@
       "title": "5 paradas en Chacarita para una tarde libre #Shorts",
       "publishedAt": "2026-12-09T18:31:09Z",
       "privacy": "public",
-      "viewCount": "32",
+      "viewCount": "30",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-09T15:42:16Z",
       "privacy": "private",
       "viewCount": "1",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "XoImPdG7Ysk",
-      "title": "Sívori o Arte Popular: 2 museos de Palermo #Shorts",
-      "publishedAt": "2026-12-09T15:30:36Z",
-      "privacy": "public",
-      "viewCount": "63",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

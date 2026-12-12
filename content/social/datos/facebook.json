@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-12T13:43:31.683Z",
+  "fetchedAt": "2026-12-12T15:31:39.748Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109116565566504",
+      "createdAt": "2026-12-12T15:30:47+0000",
+      "url": "https://www.facebook.com/reel/995147713335181/",
+      "text": "Tres parques para un sábado según con quién vayas:\nParque Centenario (con chicos), Barrancas de Belgrano (con amigos) y Parque Saavedra (con calma). Confirmá dí",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109024621566504",
       "createdAt": "2026-12-12T10:59:29+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-09T18:30:53+0000",
       "url": "https://www.facebook.com/reel/2275321930004782/",
       "text": "Chacarita, cinco paradas para una tarde libre:\nel Cementerio de la Chacarita, Albamonte, El Imperio de la Pizza, Scannapieco y el Bar de Rodney. Confirmá días y",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107703781566504",
-      "createdAt": "2026-12-09T15:30:09+0000",
-      "url": "https://www.facebook.com/reel/1933200814717533/",
-      "text": "¿Museo Sívori o Museo de Arte Popular?\n\nA) Museo Sívori (Palermo): arte argentino cerca del Rosedal\nB) Museo de Arte Popular José Hernández (Palermo): platería ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
