@@ -18,6 +18,7 @@ import { abiertoAhora, ahoraEnBA, esFeriado } from '../places/horarios';
 import { PLACES, type Place, type PlaceKind, PLACE_GROUPS, filterFromQuery, inGroup, type PlaceGroup } from '../places/places';
 import { placeImage, placeMapUrl, placePath } from '../places/paths';
 import { SITE_URL } from '../config/site';
+import { whatsappHref } from '../domain/shareLinks';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import { Link, escribirDireccion, useDireccionLeida, useEstadoDeLaDireccion } from '../router';
@@ -578,7 +579,7 @@ export function MapPage({ now }: { now?: Date }) {
     if (!leida) return;
     escribirDireccion(window.location.pathname, query, window.location.hash);
   }, [query, leida]);
-  const shareHref = `https://wa.me/?text=${encodeURIComponent(`Mirá este mapa de planes: ${SITE_URL}/mapa${query}`)}`;
+  const shareHref = whatsappHref(`Mirá este mapa de planes: ${SITE_URL}/mapa${query}`, 'mapa');
   const visible = inView ? pins.filter((p) => inView.includes(p.key)) : pins;
   const listed = visible.slice(0, 12);
 

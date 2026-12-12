@@ -1,4 +1,5 @@
-import { agendaPath, displayTitle, eventWhatsappUrl, mapsUrl } from '../events/agenda';
+import { agendaPath, displayTitle, eventWhatsappText, mapsUrl } from '../events/agenda';
+import { whatsappHref } from '../domain/shareLinks';
 import { SITE_URL } from '../config/site';
 import { canAddToCalendar, downloadIcs, googleCalendarUrl, icsDataUrl, icsFileName } from '../events/calendar';
 import type { AgendaEvent } from '../events/importer';
@@ -25,7 +26,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
     </a>
   );
   const whatsapp = (
-    <a className="btn btn--primary" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
+    <a className="btn btn--primary" href={whatsappHref(eventWhatsappText(e), 'agenda')} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
       Mandar al grupo por WhatsApp
       <span className="visually-hidden">
         : mandar “{title}”{external}
@@ -36,7 +37,7 @@ export function EventActions({ event: e, compact = false }: { event: AgendaEvent
   if (compact)
     return (
       <div className="card-actions card-actions--row">
-        <a className="icon-btn" href={eventWhatsappUrl(e)} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
+        <a className="icon-btn" href={whatsappHref(eventWhatsappText(e), 'agenda')} target="_blank" rel="noopener noreferrer" data-ev="share" data-ev-type="event" data-ev-id={e.id} data-ev-label="whatsapp">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
           </svg>

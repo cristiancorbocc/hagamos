@@ -15,7 +15,7 @@ export function ShareMenu({
   text,
   type,
   id,
-  campaign = "plan",
+  campaign = "idea",
   en = false,
   icon = false,
   className = "btn btn--secondary",
