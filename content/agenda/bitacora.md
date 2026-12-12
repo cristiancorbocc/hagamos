@@ -23,7 +23,7 @@ Desde el 12/12/2026:
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 13/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 13/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 13/12/2026).
-- Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `tba-4nvsl8` (hasta el 13/12/2026).
+- Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
 <!-- /repetidos -->
 
 

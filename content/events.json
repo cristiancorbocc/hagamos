@@ -23,7 +23,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/argentinismos-de-cecilia-ivanchevich/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-edau2d",
@@ -49,7 +49,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/de-arte-no-entiendo-nada-de-alejandro-marmo/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-5caguk",
@@ -75,7 +75,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/pulsacion-de-iara-freiberg/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1qsexgo",
@@ -101,7 +101,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/un-edificio-entre-dos-mundos-la-historia-del-antiguo-palacio-de-correos/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-16fa8oj",
@@ -127,7 +127,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/hacer-un-paisaje-de-magdalena-molinari/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-7d3zh1",
@@ -153,7 +153,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/las-formas-que-repito-en-mi-corazon-de-dana-ferrari/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1utzplj",
@@ -182,6 +182,32 @@
     "fetchedAt": "2026-11-30"
   },
   {
+    "id": "pl-14afqi3",
+    "title": "Tita Merello. Una diva plebeya",
+    "description": "",
+    "category": "Exposición",
+    "venue": "Palacio Libertad · Salas 203 a 205",
+    "address": "Sarmiento 151",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-06-19",
+    "end": "2027-03-28",
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "schedule": "Miércoles a domingos, 14 a 20 h",
+    "sourceUrl": "https://palaciolibertad.gob.ar/events/tita-merello-una-diva-plebeya/",
+    "sourceName": "Palacio Libertad",
+    "sourceLicense": "información pública, Ley 27.275",
+    "fetchedAt": "2026-12-12"
+  },
+  {
     "id": "pl-odf7ic",
     "title": "No me quedan más lágrimas, de Mariela Yeregui",
     "description": "",
@@ -205,7 +231,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/no-me-quedan-mas-lagrimas-de-mariela-yeregui/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-f8v5f8",
@@ -228,7 +254,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/safari-nocturno/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-140aucx",
@@ -247,7 +273,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/visitas-guiadas-al-palacio-libertad/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1qim0y8",
@@ -297,7 +323,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/joyeros-argentinos/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-rxzqx5",
@@ -323,7 +349,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/laberinto-intervenciones-visuales-inspiradas-en-borges/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1uarvxx",
@@ -346,7 +372,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/safari-fotografico-primavera-camara-accion/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1p5nesk",
@@ -369,7 +395,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/amor-en-el-palacio-visita-tematica/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1vi6hg2",
@@ -395,7 +421,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/geometria-de-la-voz-josefina-oliver-1875-1956-julie-mendez-ezcurra-1949-1991/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1q6kxph",
@@ -421,7 +447,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/las-canciones-de-amor-que-valian-la-pena-siempre-fueron-canciones-tristes/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-zjlsqs",
@@ -447,7 +473,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/mercedes-sosa-fotografa/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1p2791d",
@@ -473,7 +499,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/re-parar/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-gctxn8",
@@ -499,7 +525,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/trae-tu-dedo-aqui-mira-mis-manos-extiende-tu-mano-y-colocala-a-mi-lado-de-nino-cais/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-mtwl3x",
@@ -525,7 +551,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/confluencia-muestra-federal-de-artes-visuales/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1wpogyk",
@@ -551,7 +577,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/florencio-molina-campos-costumbres-argentinas/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-ezekr7",
@@ -577,7 +603,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/no-hay-metal-frio-que-pueda-contener-un-latido/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "pl-1f9pz9d",
@@ -600,7 +626,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/programacion-para-la-ninez-2/37525/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "ct-g4o9wa",
@@ -619,7 +645,7 @@
     "sourceUrl": "https://complejoteatral.gob.ar/produccion/cinco-tardes-con-ernst-lubitsch/",
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08",
+    "fetchedAt": "2026-12-12",
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/0b20ba06-ca69-4c2e-a31f-810abcaf70ce"
   },
   {
@@ -639,147 +665,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/cine-programacion-mensual/43071/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "ct-1uu8tj",
-    "title": "EL SAN MARTÍN EN LOS ‘80: REFUGIO, RESISTENCIA Y LIBERTAD",
-    "description": "",
-    "category": "Exposición",
-    "venue": "Primer Piso Hall Alfredo Alcón / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-08",
-    "end": "2026-12-14",
-    "schedule": "Martes a viernes, 14 a 19 horas. Sábados y domingos, 13 a 19 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/el-san-martin-en-los-80-refugio-resistencia-y-libertad/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08",
-    "recurring": true,
-    "weekdays": [
-      0,
-      2,
-      3,
-      4,
-      5,
-      6
-    ]
-  },
-  {
-    "id": "ct-14xhjc8",
-    "title": "Esperando a Godot",
-    "description": "",
-    "category": "Teatro",
-    "venue": "Teatro Presidente Alvear",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-08",
-    "end": "2026-12-14",
-    "schedule": "Miércoles a sábados, 20 horas. Domingos, 19 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/esperando_a_godot/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08",
-    "recurring": true,
-    "weekdays": [
-      0,
-      3,
-      4,
-      5,
-      6
-    ],
-    "ticketUrl": "https://www.ticketek.com.ar/esperando-godot/teatro-presidente-alvear"
-  },
-  {
-    "id": "ct-12d2ma0",
-    "title": "INVASIONES I",
-    "description": "",
-    "category": "Música",
-    "venue": "Sala Martín Coronado / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-08",
-    "end": "2026-12-14",
-    "schedule": "Miércoles a sábados, 20.30 horas. Domingos, 19.30 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/invasiones-1/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08",
-    "recurring": true,
-    "weekdays": [
-      0,
-      3,
-      4,
-      5,
-      6
-    ],
-    "ticketUrl": "https://www.ticketek.com.ar/invasiones-i/teatro-san-martin"
-  },
-  {
-    "id": "ct-18655vd",
-    "title": "LA POESÍA DE LO COTIDIANO",
-    "description": "",
-    "category": "Exposición",
-    "venue": "FotoGalería Sara Facio / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-08",
-    "end": "2026-12-14",
-    "schedule": "Martes a viernes, 14 a 21 horas. Sábados y domingos, 13 a 20 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08",
-    "recurring": true,
-    "weekdays": [
-      0,
-      2,
-      3,
-      4,
-      5,
-      6
-    ]
-  },
-  {
-    "id": "ct-q9j208",
-    "title": "La verdadera historia de Ricardo III",
-    "description": "",
-    "category": "Teatro",
-    "venue": "Sala Martín Coronado / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-08",
-    "end": "2026-12-14",
-    "schedule": "Miércoles a sábados, 20 horas. Domingos, 19 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/agenda/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08",
-    "recurring": true,
-    "weekdays": [
-      0,
-      3,
-      4,
-      5,
-      6
-    ],
-    "ticketUrl": "https://www.ticketek.com.ar/la-verdadera-historia-de-ricardo-iii/teatro-san-martin"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "tba-60p67f",
@@ -1180,7 +1066,7 @@
     "sourceUrl": "https://complejoteatral.gob.ar/produccion/grandes-actrices-de-la-epoca-dorada-del-cine-japones/",
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-08",
+    "fetchedAt": "2026-12-12",
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/91d91e45-00cd-4baf-83f9-06c0643992ba"
   },
   {
@@ -1741,33 +1627,6 @@
     ]
   },
   {
-    "id": "tba-4nvsl8",
-    "title": "Tita Merello, una diva plebeya",
-    "description": "Cantante y actriz, Tita Merello se encuentra entre las grandes figuras de nuestra cultura. Esta es una exhibición en la que obras contemporáneas y materiales de época le rinden homenaje: películas, registros sonoros, documentos inéditos y obras creadas especialmente. Una mujer que se construyó a sí misma y se convirtió en un ícono nacional.",
-    "category": "Exposición",
-    "venue": "Palacio Libertad Domingo F. Sarmiento",
-    "address": "Sarmiento 151",
-    "barrio": "San Nicolás",
-    "lat": -34.6036119,
-    "lng": -58.3697291,
-    "free": true,
-    "start": "2026-12-09",
-    "end": "2026-12-13",
-    "schedule": "Miércoles a domingos, 14 a 20 h.",
-    "sourceUrl": "https://palaciolibertad.gob.ar/events/tita-merello-una-diva-plebeya/",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-12",
-    "recurring": true,
-    "weekdays": [
-      0,
-      3,
-      4,
-      5,
-      6
-    ]
-  },
-  {
     "id": "tba-1gqcfoi",
     "title": "Toc toc",
     "description": "Vení a reírte con la comedia que batió records en la historia teatral argentina. TOC TOC es la obra más obsesiva y divertida, del reconocido y talentoso autor francés Laurent Baffie. Seis personajes que padecen trastornos obsesivos compulsivos (TOC) se encontrarán en la sala de espera de un afamado psiquiatra. El resto es desopilante.",
@@ -2172,7 +2031,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/dia-de-la-bailarina-de-tango-homenaje-a-maria-nieves-y-practica-abierta/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "tba-1if3y00",
@@ -2237,7 +2096,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/camion-escenario-movil-espectaculos-en-vivo/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "tba-4k8813",
@@ -2283,7 +2142,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/cocina-abierta-edicion-fin-de-ano/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "tba-66pq0l",
@@ -2303,6 +2162,34 @@
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
     "fetchedAt": "2026-12-12"
+  },
+  {
+    "id": "ct-1uu8tj",
+    "title": "EL SAN MARTÍN EN LOS ‘80: REFUGIO, RESISTENCIA Y LIBERTAD",
+    "description": "",
+    "category": "Exposición",
+    "venue": "Primer Piso Hall Alfredo Alcón / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-12",
+    "end": "2026-12-18",
+    "schedule": "Martes a viernes, 14 a 19 horas. Sábados y domingos, 13 a 19 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/el-san-martin-en-los-80-refugio-resistencia-y-libertad/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-12",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
   },
   {
     "id": "tba-18rer2e",
@@ -2326,6 +2213,34 @@
       "2026-12-12",
       "2026-12-13"
     ]
+  },
+  {
+    "id": "ct-14xhjc8",
+    "title": "Esperando a Godot",
+    "description": "",
+    "category": "Teatro",
+    "venue": "Teatro Presidente Alvear",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-12",
+    "end": "2026-12-18",
+    "schedule": "Miércoles a sábados, 20 horas. Domingos, 19 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/esperando_a_godot/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-12",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ticketUrl": "https://www.ticketek.com.ar/esperando-godot/teatro-presidente-alvear"
   },
   {
     "id": "tba-v7syxg",
@@ -2465,6 +2380,34 @@
     "fetchedAt": "2026-12-12"
   },
   {
+    "id": "ct-12d2ma0",
+    "title": "INVASIONES I",
+    "description": "",
+    "category": "Música",
+    "venue": "Sala Martín Coronado / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-12",
+    "end": "2026-12-18",
+    "schedule": "Miércoles a sábados, 20.30 horas. Domingos, 19.30 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/invasiones-1/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-12",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ticketUrl": "https://www.ticketek.com.ar/invasiones-i/teatro-san-martin"
+  },
+  {
     "id": "tba-9e49fz",
     "title": "La casa ache",
     "description": "Una experiencia inmersiva que comienza mucho antes de entrar a la sala: música de terror y suspenso, barra de tragos temática, mensajes secretos, espacios para fotografías y una ambientación especialmente diseñada para vivir la previa como parte de la historia. Una obra pionera, con diez años consecutivos en cartel.",
@@ -2484,6 +2427,62 @@
     "fetchedAt": "2026-12-12"
   },
   {
+    "id": "ct-18655vd",
+    "title": "LA POESÍA DE LO COTIDIANO",
+    "description": "",
+    "category": "Exposición",
+    "venue": "FotoGalería Sara Facio / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-12",
+    "end": "2026-12-18",
+    "schedule": "Martes a viernes, 14 a 21 horas. Sábados y domingos, 13 a 20 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-12",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "ct-q9j208",
+    "title": "La verdadera historia de Ricardo III",
+    "description": "",
+    "category": "Teatro",
+    "venue": "Sala Martín Coronado / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-12",
+    "end": "2026-12-18",
+    "schedule": "Miércoles a sábados, 20 horas. Domingos, 19 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/agenda/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-12",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ticketUrl": "https://www.ticketek.com.ar/la-verdadera-historia-de-ricardo-iii/teatro-san-martin"
+  },
+  {
     "id": "pl-cdkg7s",
     "title": "Pista Abierta: Tango",
     "description": "",
@@ -2500,7 +2499,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/pista-abierta-tango-2/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "tba-1rl95vg",
@@ -2561,7 +2560,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/abre-tus-alas-en-la-explanada-direccion-flavio-mendoza/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "tba-rm3g1c",
