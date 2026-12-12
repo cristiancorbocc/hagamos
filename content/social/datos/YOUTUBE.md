@@ -2,15 +2,16 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **58 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **60 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Cómo arranca el título: más **número + categoría ("3 mercados…")** (92 vistas, n=7); menos **otro** (25, n=7).
+- Cómo arranca el título: más **número + categoría ("3 mercados…")** (83 vistas, n=8); menos **otro** (29, n=6).
+- Momento en el título: más **sin momento** (69 vistas, n=11); menos **con momento** (27, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 311 | 2 | placas | 15 a 25 s | 5 paradas en Núñez más allá de la cancha #Shorts |
+| 317 | 2 | placas | 15 a 25 s | 5 paradas en Núñez más allá de la cancha #Shorts |
 | 113 | 0 | remotion-lista | 15 a 25 s | 3 bares notables de Buenos Aires para un día de lluvia #Shorts |
 | 91 | 0 | paseo | 15 a 25 s | 3 lugares con historia en Buenos Aires #Shorts |
 | 71 | 0 | remotion-versus | 15 a 25 s | El Beso o Club Sunderland: 2 milongas de Buenos Aires #Shorts |
@@ -21,7 +22,7 @@
 |---|---|---|---|
 | remotion-lista | 1 (poco) | 113 | 0 |
 | paseo | 1 (poco) | 91 | 0 |
-| placas | 8 | 63 | 0.3 |
+| placas | 8 | 66 | 0.3 |
 | remotion-versus | 2 (poco) | 36 | 0 |
 | remotion-ruta | 1 (poco) | 32 | 0 |
 | remotion-foco | 1 (poco) | 4 | 0 |
@@ -29,23 +30,21 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 15 a 25 s | 13 | 63 | 0.2 |
-| sin dato | 1 (poco) | 1 | 0 |
+| 15 a 25 s | 14 | 60 | 0.1 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| número + categoría ("3 mercados…") | 7 | 92 | 0.3 |
-| otro | 7 | 25 | 0 |
+| número + categoría ("3 mercados…") | 8 | 83 | 0.3 |
+| otro | 6 | 29 | 0 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 12 | 63 | 0.2 |
-| con momento | 2 (poco) | 33 | 0 |
+| sin momento | 11 | 69 | 0.2 |
+| con momento | 3 | 27 | 0 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| con voz | 13 | 63 | 0.2 |
-| sin voz | 1 (poco) | 1 | 0 |
+| con voz | 14 | 60 | 0.1 |

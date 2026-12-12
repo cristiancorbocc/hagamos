@@ -94,5 +94,17 @@
     "url": "https://www.pinterest.com/pin/222787512813708519/",
     "sandbox": true,
     "at": "2026-12-12T15:32:19.463Z"
+  },
+  {
+    "clave": "/lugares/ecoparque#a",
+    "path": "/lugares/ecoparque",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "paseos",
+    "id": "222787512813714483",
+    "url": "https://www.pinterest.com/pin/222787512813714483/",
+    "sandbox": true,
+    "at": "2026-12-12T18:32:12.029Z"
   }
 ]
