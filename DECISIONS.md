@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## El juego del calamar a la agenda y a redes el mismo día (12/12/2026, dueño)
+
+- Dueño: "Me gustaría que lo sumes y luego que salga en redes sociales porque sale en 2 días. En redes tiene que salir hoy."
+  No estaba en la agenda. Se carga en `content/curated-events.json` con la web oficial como fuente (febrero 2027, sin
+  días exactos todavía: rango 01/02 al 28/02 y horario "en la fuente"; preventa con registro el martes 15/12).
+- Redes: pieza propia a las 18:45 con `horarioDelDueno` (cae en la corrida del reloj de las 18:42), formato `como-hacer`,
+  placas gráficas sin imágenes de la serie (la marca y las fotos de Netflix no se usan).
+
 ## Robot de agenda con Firecrawl como plan B (12/12/2026, dueño: "Si, activalo")
 
 - Palacio Libertad y el Complejo Teatral responden 403 a las IPs de GitHub Actions desde el 09/12; desde la PC, 200.

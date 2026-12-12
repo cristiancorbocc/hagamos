@@ -36,6 +36,10 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **El juego del calamar: The Experience (dueño 12/12):** sumado a mano a la agenda (`cur-juego-del-calamar-experience-ba-ferial`,
+  BA Ferial, Palermo, febrero 2027, fuente oficial; preventa el 15/12) y pieza fuera de turno hoy 18:45
+  (`cola/2026-12-12-9.json`, `horarioDelDueno`, valida OK). 13/12: verificar en `publicado/` que salió en las 5 redes; cuando
+  publiquen fechas exactas, cargar `days` y horario.
 - **Fotos con todo su color (dueño 12/12):** las ilustrativas ya no tienen el tinte sepia/gris y ninguna foto se
   desatura (`src/styles/app.css`); el pie "Foto ilustrativa" las distingue.
 - **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** 404, estados vacíos y juegos, animado y
