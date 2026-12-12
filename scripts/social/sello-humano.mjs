@@ -86,6 +86,13 @@ export const MARCAS_IA = [
   [/(?<!\p{L})(?:¿listo|¿lista|¿listos|¿preparad[oa]s?)(?!\p{L})/iu, '"¿listo para…?"'],
 ];
 
+/** Pedidos explícitos de interacción con respuesta armada (auditoría RED-38, 12/12/2026): Meta los trata como carnada y baja el
+ * alcance. Rigen para las piezas desde PEDIDOS_DESDE (las anteriores ya salieron). Una pregunta abierta real ("¿cuál falta?") o ninguna. */
+export const PEDIDOS_DESDE = '2026-12-12T00:00';
+export const PEDIDOS_DE_COMENTARIO = [
+  [/(?<!\p{L})(?:dej[aá] tu letra|coment[aá] (?:a|b|1|2|la letra|tu letra|tu respuesta|tu elecci[oó]n|con (?:a|b|1|2)|(?:a|1) o (?:b|2)|abajo|ac[aá])|escrib[ií] (?:a|b|1|2) (?:o|en|abajo)|(?:a|1) o (?:b|2) en (?:los )?comentarios|dec[ií]nos? (?:a|b|1|2|cu[aá]l) en (?:los )?comentarios|contest[aá] (?:en|con) (?:los )?comentarios)(?!\p{L})/iu, 'pedido explícito de comentario ("dejá tu letra", "comentá A o B"): Meta lo castiga como carnada de interacción; usá una pregunta abierta real o ninguna'],
+];
+
 /** El gancho que se oye (o se lee primero).
  * @param {any} p
  */
@@ -136,6 +143,7 @@ const clave = (p) => `${p.date} ${p.publishAt}`;
 export function selloHumanoProblems(post, stem, cola = colaOrdenada()) {
   if (!rigeDesde(post)) return [];
   const e = [];
+  if (`${post.date}T${post.publishAt ?? '23:59'}` >= PEDIDOS_DESDE) for (const t of textos(post)) for (const [re, que] of PEDIDOS_DE_COMENTARIO) if (re.test(t)) e.push(`sello humano: ${que} en "${t.slice(0, 50)}"`);
   for (const t of textos(post)) for (const [re, que] of MARCAS_IA) if (re.test(t)) e.push(`sello humano: ${que} en "${t.slice(0, 50)}": suena a texto generado; escribilo como lo diría una persona`);
 
   const otras = cola.filter((/** @type {any} */ x) => x.stem !== stem && !x.post.borrado);

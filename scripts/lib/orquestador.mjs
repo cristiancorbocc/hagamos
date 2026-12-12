@@ -121,10 +121,17 @@ export function evaluarTurnos(turnos, publicado, ahora) {
     if (faltan.length) problemas.push({ ...t, grave: faltan.length >= 3, falta: `falta en ${faltan.join(', ')}` });
     // En hora (dueño, 08/12/2026: "en tiempo y en forma, sin ningún retraso"): la primera red sale dentro de
     // TOLERANCIA_TARDE_MIN del turno; más de 30 minutos es grave.
-    const salidas = REDES.map((k) => Date.parse(p[k]?.at ?? '')).filter(Number.isFinite);
-    if (t.fecha && salidas.length) {
-      const tarde = Math.round((Math.min(...salidas) - Date.parse(`${t.fecha}T${t.hora}:00-03:00`)) / 60e3);
-      if (tarde > TOLERANCIA_TARDE_MIN) problemas.push({ ...t, grave: tarde > 30, falta: `salió ${tarde} min tarde` });
+    // Cada red con el mismo umbral (auditoría RED-21, 12/12/2026): antes se miraba solo la primera que salió (Math.min)
+    // y una red atrasada con otra puntual quedaba en verde.
+    if (t.fecha) {
+      const turnoMs = Date.parse(`${t.fecha}T${t.hora}:00-03:00`);
+      const conSalida = REDES.map((k) => ({ k, ms: Date.parse(p[k]?.at ?? '') })).filter((x) => Number.isFinite(x.ms) && !p[x.k]?.error);
+      const tardes = conSalida.map((x) => ({ k: x.k, min: Math.round((x.ms - turnoMs) / 60e3) })).filter((x) => x.min > TOLERANCIA_TARDE_MIN);
+      if (tardes.length) {
+        const peor = Math.max(...tardes.map((x) => x.min));
+        const quienes = tardes.length < conSalida.length ? ` (${tardes.map((x) => x.k).join(', ')})` : '';
+        problemas.push({ ...t, grave: peor > 30, falta: `salió ${peor} min tarde${quienes}` });
+      }
     }
   }
   const estado = problemas.some((x) => x.grave) ? ROJO : problemas.length ? AMARILLO : VERDE;
