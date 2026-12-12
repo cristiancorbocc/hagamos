@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-12T21:30:42.885Z",
+  "fetchedAt": "2026-12-12T21:45:42.008Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109232023566504",
+      "createdAt": "2026-12-12T21:44:51+0000",
+      "url": "https://www.facebook.com/reel/2368176657312686/",
+      "text": "¿Jugar El juego del calamar de verdad? Llega a Buenos Aires como experiencia en vivo.\nLa experiencia inmersiva llega a BA Ferial (ex Costa Salguero, Palermo) en",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109228117566504",
       "createdAt": "2026-12-12T21:29:57+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-09T23:29:32+0000",
       "url": "https://www.facebook.com/reel/1827598562703850/",
       "text": "Si llueve, tres bares notables para quedarte:\nBar Británico (San Telmo), El Banderín (Almagro) y Bar La Academia (San Nicolás). Confirmá días y horarios en la f",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107839897566504",
-      "createdAt": "2026-12-09T21:30:08+0000",
-      "url": "https://www.facebook.com/reel/1476602170609295/",
-      "text": "Cinco barras para salir del laburo, lejos del bar de siempre.\n\nAcuario Bar (Retiro), Uptown & The Bronx (Palermo), Victor Audio Bar (Palermo), La Fuerza (Chacar",
       "reactions": 0,
       "comments": 0,
       "shares": 0

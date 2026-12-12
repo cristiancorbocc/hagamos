@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-12T21:28:43.466Z",
+  "fetchedAt": "2026-12-12T21:43:50.523Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
     "follows_count": 2,
-    "media_count": 68
+    "media_count": 69
   },
   "media": [
+    {
+      "id": "18019935050995161",
+      "caption": "Tres pizzerías clásicas para un sábado, de la tercera a la primera.\n\n3. El Cuartito (Retiro): sigue en el mismo local de Talcahuano, con mesas compartidas y bar",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
+      "timestamp": "2026-12-12T21:29:21+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18149445331593410",
       "caption": "Cómo hacer una tarde en San Telmo sin cansarte, en tres pasos.\n\n1. Mercado de San Telmo: estructura de hierro del siglo XIX con puestos de comida y antigüedades",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 17,
-        "views": 23,
+        "reach": 20,
+        "views": 27,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -65,7 +81,7 @@
       "timestamp": "2026-12-12T00:58:38+0000",
       "insights": {
         "reach": 103,
-        "views": 119,
+        "views": 120,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -80,7 +96,7 @@
       "permalink": "https://www.instagram.com/p/Dg06ZGDjjhR/",
       "timestamp": "2026-12-11T23:30:17+0000",
       "insights": {
-        "reach": 4,
+        "reach": 5,
         "views": 13,
         "saved": 0,
         "shares": 0,
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
       "timestamp": "2026-12-11T22:42:12+0000",
       "insights": {
-        "reach": 39,
+        "reach": 40,
         "views": 47,
         "saved": 0,
         "shares": 0,
@@ -314,22 +330,6 @@
       "insights": {
         "reach": 9,
         "views": 18,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18456196903122423",
-      "caption": "Barrio Chino sin la marea del finde, en tres pasos.\n\n1. Andá un día hábil: sábado y domingo se llena y no se camina.\n2. Bajá a las Barrancas de Belgrano, a metr",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/DgvcLQwE6jN/",
-      "timestamp": "2026-12-09T20:30:04+0000",
-      "insights": {
-        "reach": 3,
-        "views": 6,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
