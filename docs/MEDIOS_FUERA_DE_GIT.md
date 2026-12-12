@@ -1,0 +1,55 @@
+# Medios de redes fuera de git (ING-03 / RED-08) — plan del 12/12/2026
+
+Costo cero: nada pago, ni cuentas nuevas, ni repo privado. Este documento es el plan; hoy no se toca publicación.
+
+## Medido hoy (12/12/2026)
+- `public/redes/` pesa ~358 MB en el árbol: `v/` (videos) ~253 MB en 198 archivos, `p/` (placas, portadas, historias) ~105 MB en 96 carpetas.
+- Un video medio pesa ~4,7 MB. En los últimos 7 días se agregaron ~1.460 archivos en `public/redes` (68 mp4 nuevos
+  solo en lo ya encolado) y se tocaron ~3.900 (altas, podas, cambios): unos 50-80 MB por día.
+- El paquete de git (`size-pack`) está en ~1,9 GiB: la historia ya guarda cada binario aunque se pode del árbol.
+- Ya existe `scripts/social/podar-medios.mjs` (paso diario en `redes.yml`): borra del árbol los binarios de piezas
+  publicadas en todas sus redes hace más de 3 días. Eso frena el árbol, pero NO la historia.
+
+## De qué dependen IG / FB hoy
+`publish.mjs` arma `https://www.chehagamos.com/redes/p/<pieza>/NN.jpg` y `/redes/v/<pieza>.mp4` (constante `SITE`, líneas
+~1177-1179 y 1376). Meta descarga desde esa URL: el binario tiene que estar servido por Cloudflare Pages ANTES de publicar.
+Por eso hoy se commitea y se sube (`subida-cloudflare.yml`). No usa `raw.githubusercontent`. YouTube y TikTok reciben
+subida directa; Threads usa la tarjeta del link.
+
+## Opciones a costo cero
+1. **GitHub Releases como almacén** (assets hasta 2 GiB c/u, sin tope de total, gratis en repo público). Los binarios
+   no entran a git. Pero la URL de un asset (`github.com/.../releases/download/...`) redirige a un CDN firmado: Meta
+   rechaza redirecciones a veces y la URL no es de nuestro dominio. Riesgo medio para IG/FB.
+2. **Artefactos de Actions**: duran 90 días máx., no tienen URL pública estable. Sirven para pasar el binario entre
+   pasos del mismo turno, no para que Meta lo baje.
+3. **Subida directa a cada red y borrar tras publicar**: solo YouTube y TikTok. IG/FB no lo permiten por URL propia
+   salvo carga resumible de Reels (más compleja). No cubre todo.
+4. **Wrangler directo (recomendada)**: el workflow arma el binario, lo deja en `dist/redes/...` y lo sube con
+   `wrangler pages deploy` SIN commitearlo. La URL sigue siendo `www.chehagamos.com/redes/...` (nada cambia para Meta).
+   Ya existe `subida-cloudflare.yml` con Wrangler; falta que no dependa de que el archivo esté en git.
+
+## Recomendación: opción 4 (con la poda actual como red de seguridad)
+Mantiene la URL pública y propia que IG/FB exigen, cuesta cero y es lo que menos cambia en `publish.mjs`.
+Detalle importante: un deploy de Pages reemplaza TODO el sitio, así que cada subida debe incluir los medios de los
+turnos vigentes (hoy, mañana y reservas). Por eso se necesita un "estado" de medios vivos fuera de git (ver paso 2).
+
+## Pasos en orden (cada uno se prueba con `--dry-run` y un solo turno de bajo riesgo)
+1. Medir la ventana: cuántos MB de medios deben estar vivos a la vez (hoy+mañana+reservas, ~40-60 MB estimados).
+2. Guardar esa ventana como un asset de un Release fijo (`medios-vivos`, ~60 MB, se reemplaza cada turno), no como
+   archivos de git. El workflow la baja antes de armar `dist/` y la vuelve a subir al terminar.
+3. `.gitignore` de `public/redes/{p,v}/**` binarios; los JSON y .vtt (datos de aprendizaje) siguen en git.
+4. `guardar.mjs` deja de hacer `git add` de binarios; `subida-cloudflare.yml` copia la ventana a `dist/redes/`.
+5. Verificar un día completo (6 turnos) con la poda de 3 días activa y `guardian` mirando 404 en `/redes/`.
+6. Recién ahí, plan aparte de limpiar la historia.
+
+## Riesgos
+- Perder la ventana (release borrado o job que falla a mitad): un turno sin medio. Mitigar con la reconstrucción
+  existente (render/video en el turno) y la regla "fallas de preparación no frenan la publicación".
+- Deploys concurrentes que pisan medios: serializar con el `group` actual de concurrency.
+- Meta cachea la URL: no cambiar nombres de archivo ya publicados.
+
+## Qué NO se hace todavía
+- Reescribir la historia (`git filter-repo`/BFG) para sacar ~1,5 GB de binarios: obliga a que todas las sesiones, robots
+  y el dueño re-clonen y rompe SHAs. Se hace después del paso 5, coordinado, con aviso al dueño y copia de respaldo.
+- Tocar workflows, `publish.mjs` o `guardar.mjs` hasta aprobar el plan.
+- Cuentas nuevas (R2, S3, YouTube privado como almacén): fuera por costo/cuentas.
