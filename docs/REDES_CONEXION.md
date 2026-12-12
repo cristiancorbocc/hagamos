@@ -304,6 +304,43 @@ Si el formulario pide capturas o un video del proceso, avisá a Claude y lo prep
 
 **Freno:** la variable `SOCIAL_PAUSED` frena también YouTube. Para subir como "no listado", creá la variable `YT_PRIVACY` = `unlisted`. Para cortar el acceso, entrá a myaccount.google.com → Seguridad → Apps de terceros y quitá "Che hagamos".
 
+## Leer otras cuentas de Instagram como pista (Business Discovery, 12/12/2026)
+
+El robot de pistas (`scripts/redes-pistas.mjs`, `pistas-redes.yml`) lee los posts públicos de guías y organizadores de
+planes (lista en `content/curaduria/cuentas-pistas.json`). Primero prueba la vía oficial de Meta, **Business Discovery**,
+que es gratis y usa el mismo `IG_TOKEN` e `IG_USER_ID` del robot de redes. Si Meta no lo deja, usa Firecrawl (tope de 80
+créditos por mes) hasta que Meta lo apruebe. Solo lee cuentas profesionales públicas; nunca usa la cuenta personal del
+dueño ni escribe nada.
+
+**Qué hace falta:** que el token tenga `instagram_basic` y `pages_read_engagement`. El token de los 11 permisos (paso 3
+de "Todo Meta en el portfolio *Che, Hagamos.*") ya los trae, así que puede que ande sin hacer nada.
+
+**Cómo saber si anda:** después de cada corrida, `content/curaduria/pistas-estado.json` → `meta.resultado`:
+- `ok`: anda por Meta y Firecrawl no gasta nada;
+- `Meta 10` o `Meta 200` (falta de permiso): Meta pide la **revisión de la App** (paso de abajo);
+- `Meta 190` (token vencido o inválido): regenerar el token como en "Todo Meta en el portfolio *Che, Hagamos.*".
+
+**Si Meta pide la revisión de la App (unos 30 minutos tuyos, más lo que tarde Meta: suele ser de 1 a 2 semanas).** Lo
+tenés que enviar vos, porque es una declaración de la empresa ante Meta.
+1. developers.facebook.com → **Mis apps** → **Che hagamos** → menú izquierdo **Revisión de la App → Permisos y
+   funciones** (en inglés, *App Review → Permissions and Features*; si no está, buscalo en **Casos de uso** → el de
+   Instagram → **Personalizar**, donde figuran los permisos con su botón de acceso avanzado).
+2. Buscá `instagram_basic` → **Solicitar acceso avanzado**. Repetilo con `pages_read_engagement`.
+3. Si te pide la **verificación del negocio**, hacela desde el portfolio *Che, Hagamos.* (Configuración → Centro de
+   seguridad → Verificación del negocio). Sin eso Meta no da el acceso avanzado.
+4. En cada permiso te pide **cómo lo usás**. Podés pegar este texto (es una propuesta: cambiá lo que no sea así):
+   > Che, hagamos (www.chehagamos.com) es una guía gratuita de planes en Buenos Aires. Usamos Business Discovery para
+   > leer una vez por día los posts públicos de unas pocas cuentas profesionales de guías culturales y organizadores
+   > de eventos de la Ciudad. Los usamos solo como aviso de que existe un evento: cada plan se confirma en la web oficial
+   > del organizador antes de publicarlo, con el link a esa web. No guardamos fotos ni copiamos textos, no mostramos
+   > contenido de Instagram en el sitio, no leemos cuentas personales ni datos de usuarios, y no publicamos nada en esas
+   > cuentas. instagram_basic nos permite leer la cuenta de Che, Hagamos. y usar Business Discovery;
+   > pages_read_engagement es el permiso de la página de Facebook vinculada que Meta pide para esa consulta.
+5. Meta pide un **video corto de pantalla** mostrando el uso. Pedímelo y te armo el guion paso a paso (qué abrir y qué
+   decir), porque cambia según lo que pida el formulario ese día.
+6. **Enviar.** Cuando Meta apruebe, no hay que tocar nada en GitHub: el robot lo ve en la próxima corrida y Firecrawl
+   deja de gastar.
+
 ## Qué no se puede automatizar (reglas de las redes)
 - **Publicar en TikTok sin tocar "Publicar":** la auditoría de Direct Post (developers.tiktok.com) no corresponde para cuentas propias. El camino es la Accounts API de TikTok API for Business: el robot ya está listo y falta el acceso, que pide una empresa con documento y mail del dominio: en pausa desde el 09/12 porque no hay empresa. Mientras tanto, bandeja: llega listo y el dueño toca Publicar a lo largo del día. Detalle en `docs/TIKTOK_AUDITORIA.md`.
 - **Comentarios de TikTok:** la API de developers.tiktok.com no deja responderlos. La Accounts API sí trae comentarios de los videos propios: si TikTok da el acceso, se puede sumar después (hoy no se pide ese permiso).
