@@ -113,3 +113,16 @@ Fuentes flojas para reforzar al re-verificar: Mar del Plata y Neuquén solo tien
 turismo no cargaron el 11/12); varias nuevas usan Wikipedia como fuente principal.
 Candidatas: Catamarca, La Rioja (Talampaya), Esquel (Los Alerces), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande
 (el 11/12 faltó vuelo directo o fuente que lo respalde).
+
+## 2026-12-12
+
+Sumada (en auto): San Vicente y su laguna (59 km, 56 min por OSRM; Nominatim -35.02485, -58.42411; banda `dia`). Ojo: Nominatim con "San Vicente, Buenos Aires" devuelve San Vicente de Santa Fe (231 km): hay que usar el partido (`--coords`). Fuente abierta hoy: Canal 26 (27/04/2026). Foto de Commons (Reserva Natural Lagunas de San Vicente, CC BY, vista a la laguna, sin personas).
+
+Re-verificadas y corregidas: Chascomús (Canal 26 y welcomeargentina no dicen Casa de Casco, Salamone ni "Lugar Histórico Nacional" ni "no nadar": ahora Capilla de los Negros 1862 con la UNESCO y Fuerte San Juan Bautista; sin micros/tren ni licencia de pesca) y San Pedro (La Nación 2024 y Ámbito: sin kayak ni "escaleras pintadas": ahora Escalera de las Flores, paseos en bote, playa de Vuelta de Obligado, museo y reserva; autopista Buenos Aires-Rosario, sin Panamericana ni micros). Ambas verified 12/12.
+
+Candidatas en auto: Brandsen, Punta Indio, Giles (ya cubierta), Gualeguay y Chivilcoy (nota 2026), Villa Elisa y Concordia, Pergamino, Carlos Keen (ampliar).
+
+### En avión
+Sumado: Esquel, Trevelin y Los Alerces (Chubut; 3 días; ~2 h 30 de vuelo directo desde Ezeiza según Kayak/Aerolíneas, hoy solo los viernes; coords Nominatim -42.91731, -71.32165). Fuentes abiertas hoy: Parques Nacionales (Los Alerces), welcomeargentina (Esquel), Ámbito (2024, Trevelin y Lago Verde; fecha vieja, solo apoyo) y Kayak. Foto: Lago Futalaufquen (Commons, CC BY-SA 4.0, 2048 px, sin personas; descartada una de 1200 px por pesar 234 KB).
+Re-verificada: Mar del Plata (Kayak: vuelo directo AEP-MDQ de 1 h 5 min, jueves a sábado ida). Sigue con Wikipedia como fuente principal: falta sitio oficial de turismo.
+Candidatas: Catamarca (AEP, domingos), La Rioja (Talampaya; AEP, domingos), San Rafael y Malargüe (sin vuelo en la tabla de Kayak), Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.

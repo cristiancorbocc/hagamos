@@ -41,4 +41,5 @@ export const ESCAPADA_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
   "san-nicolas": {"file":"Vista desde Campito.JPG","author":"Rukiva","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Vista_desde_Campito.JPG"},
   "laguna-de-gomez": {"file":"Junín - Laguna de Gomez 01.jpg","author":"Spender~commonswiki","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Jun%C3%ADn_-_Laguna_de_Gomez_01.jpg"},
   "berisso": {"file":"Calle Nueva York6.JPG","author":"Jbover","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Calle_Nueva_York6.JPG"},
+  "san-vicente": {"file":"Panorámica de la laguna en la Reserva Natural Lagunas de San Vicente.jpg","author":"STF!Bs.As. gestion","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0","page":"https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_la_laguna_en_la_Reserva_Natural_Lagunas_de_San_Vicente.jpg"},
 };

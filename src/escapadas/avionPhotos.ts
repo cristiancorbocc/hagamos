@@ -23,4 +23,5 @@ export const AVION_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
   "merlo": {"file":"Valle de merlo.JPG","author":"daniel scaramella","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Valle_de_merlo.JPG"},
   "villa-la-angostura": {"file":"Lago Nahuel Huapi desde el muelle de Villa La Angostura.jpg","author":"Dario Alpern","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Lago_Nahuel_Huapi_desde_el_muelle_de_Villa_La_Angostura.jpg"},
   "el-chalten": {"file":"Fitz Roy El Chalten sunrise-13.jpg","author":"Almonroth","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Fitz_Roy_El_Chalten_sunrise-13.jpg"},
+  "esquel": {"file":"Lago Futalaufquen.JPG","author":"Agus mechi","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Lago_Futalaufquen.JPG"},
 };
