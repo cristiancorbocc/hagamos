@@ -5,12 +5,12 @@
 - Muestra: 14 Shorts; promedio de la cuenta **62 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Cómo arranca el título: más **número + categoría ("3 mercados…")** (90 vistas, n=7); menos **otro** (34, n=7).
+- Cómo arranca el título: más **número + categoría ("3 mercados…")** (91 vistas, n=7); menos **otro** (34, n=7).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 301 | 2 | placas | 15 a 25 s | 5 paradas en Núñez más allá de la cancha #Shorts |
+| 302 | 2 | placas | 15 a 25 s | 5 paradas en Núñez más allá de la cancha #Shorts |
 | 113 | 0 | remotion-lista | 15 a 25 s | 3 bares notables de Buenos Aires para un día de lluvia #Shorts |
 | 91 | 0 | paseo | 15 a 25 s | 3 lugares con historia en Buenos Aires #Shorts |
 | 71 | 0 | remotion-versus | 15 a 25 s | El Beso o Club Sunderland: 2 milongas de Buenos Aires #Shorts |
@@ -35,7 +35,7 @@
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| número + categoría ("3 mercados…") | 7 | 90 | 0.3 |
+| número + categoría ("3 mercados…") | 7 | 91 | 0.3 |
 | otro | 7 | 34 | 0 |
 
 ## Momento en el título

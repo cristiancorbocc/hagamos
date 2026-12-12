@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T13:28:57.411Z",
+  "fetchedAt": "2026-12-12T13:43:29.190Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
@@ -17,7 +17,7 @@
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
         "reach": 57,
-        "views": 74,
+        "views": 78,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
@@ -64,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
       "timestamp": "2026-12-11T22:42:12+0000",
       "insights": {
-        "reach": 9,
+        "reach": 10,
         "views": 13,
         "saved": 0,
         "shares": 0,
@@ -81,7 +81,7 @@
       "timestamp": "2026-12-11T21:29:21+0000",
       "insights": {
         "reach": 36,
-        "views": 44,
+        "views": 45,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
