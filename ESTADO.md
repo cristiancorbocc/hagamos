@@ -38,7 +38,9 @@ Horas de Buenos Aires (UTC−3).
 
 - **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** pie, 404, estados vacíos y juegos, animado y
   decorativo (`src/components/Albus.tsx`, DECISIONS.md). Publicado con OK del dueño el 11/12 y visto en producción.
-  👤 Pregunta abierta: ¿portadas con Albus? Propuesta: fotos reales siguen de portada y Albus se suma chico encima.
+  Portadas: fotos reales siguen y Albus chico al lado del título (OK del dueño). **Albus compañero** (`src/albus/`):
+  pasea, juega, se sube a tarjetas, festeja al guardar y duerme; "Que Albus descanse" en el pie. 👤 Mirar capturas y
+  dar OK para publicar. Medir el evento `albus` en GA4 desde el 12/12.
 - **CI de main en verde otra vez (PR #15, OK del dueño 11/12):** la portada ya no se rehace al hidratar ("Planes a menos de 2 km" se monta solo en el navegador) y "Todos los fines de semana largos" es un botón; qa:flujos 14 de 14.
 - **Ingeniería 7 a 8:** un solo "hoy" de Buenos Aires (`src/lib/fechaBA.ts`) en sitio y robots; `@ts-check` en `prerender.mjs`.
 - **Automatizaciones:** mapa de horarios en `docs/AGENTES.md`; los robots guardan en main con reintentos y el parte mide su atraso.

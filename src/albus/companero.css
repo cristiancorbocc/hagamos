@@ -1,0 +1,301 @@
+/* Albus compañero (dueño, 11/12/2026). Se baja aparte con Companero.tsx. Lo que cruza la pantalla no recibe toques;
+   solo el gato quieto (tarjeta, siesta) se puede tocar. Todo se frena con prefers-reduced-motion (al final). */
+.acomp {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+}
+.acomp--fijo {
+  position: fixed;
+}
+.acomp .ab {
+  display: block;
+  width: 56px;
+  height: 60px;
+  overflow: visible;
+}
+.acomp-gato {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.acomp-gato:focus {
+  outline: none;
+}
+@media (prefers-color-scheme: dark) {
+  .acomp .ab {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.5));
+  }
+}
+
+/* ── Partes del dibujo ── */
+.ab-cola {
+  transform-box: view-box;
+  transform-origin: 110px 350px;
+  animation: ab-cola 1.8s ease-in-out infinite;
+}
+.ab-ojo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ab-parpadea 4.4s infinite;
+}
+.ab-cabeza {
+  transform-box: view-box;
+  transform-origin: 200px 258px;
+}
+.ab-pata {
+  transform-box: view-box;
+  transform-origin: 266px 300px;
+}
+.acomp--tarjeta .ab-cabeza {
+  animation: ab-mira 5s 0.8s ease-in-out infinite;
+}
+.acomp--come .ab-cabeza {
+  animation: ab-come 0.8s ease-in-out infinite alternate;
+}
+.acomp-gato--mimos .ab-pata,
+.acomp--festeja .ab-pata {
+  animation: ab-saluda 0.4s ease-in-out infinite alternate;
+}
+.acomp-gato--mimos .ab,
+.acomp--festeja .ab {
+  animation: acomp-salta 0.5s ease-in-out infinite alternate;
+}
+@keyframes ab-cola {
+  50% { transform: rotate(14deg); }
+}
+@keyframes ab-parpadea {
+  0%, 92%, 100% { transform: none; }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes ab-mira {
+  0%, 30%, 100% { transform: none; }
+  40%, 55% { transform: rotate(-8deg); }
+  65%, 80% { transform: rotate(7deg); }
+}
+@keyframes ab-come {
+  to { transform: translateY(16px) rotate(3deg); }
+}
+@keyframes ab-saluda {
+  to { transform: rotate(-20deg); }
+}
+@keyframes acomp-salta {
+  to { transform: translateY(-6px); }
+}
+
+/* ── Entrar y salir (tarjeta, come, festeja, huellas) ── */
+.acomp-entra {
+  animation: acomp-entra 600ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.acomp-sale {
+  animation: acomp-sale 500ms ease-in forwards;
+}
+@keyframes acomp-entra {
+  from { opacity: 0; transform: translateY(24px) scale(0.4); }
+}
+@keyframes acomp-sale {
+  to { opacity: 0; transform: translateY(16px) scale(0.6); }
+}
+
+/* ── Platito para comer ── */
+.acomp-plato {
+  position: absolute;
+  right: -10px;
+  bottom: 0;
+  width: 26px;
+  height: 11px;
+  border: 2px solid #121212;
+  border-radius: 3px 3px 13px 13px;
+  background: #ff4a1c;
+  box-shadow: inset 0 3px 0 #ffc21a;
+}
+
+/* ── Banda de abajo: pasea y juega ── */
+.acomp--banda {
+  left: 0;
+  right: 0;
+  bottom: calc(var(--s3) + env(safe-area-inset-bottom));
+  height: 64px;
+  overflow: hidden;
+}
+@media (max-width: 767px) {
+  .acomp--banda {
+    bottom: calc(64px + env(safe-area-inset-bottom) + var(--s2));
+  }
+}
+.acomp-camina {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  animation: acomp-cruza 11s linear both;
+}
+.acomp--izq .acomp-camina {
+  animation-direction: reverse;
+}
+.acomp-camina .ab {
+  animation: acomp-trote 0.34s ease-in-out infinite alternate;
+}
+@keyframes acomp-cruza {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(calc(100vw + 10px)); }
+}
+@keyframes acomp-trote {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-7px) rotate(3deg); }
+}
+.acomp-huella {
+  position: absolute;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  background: var(--ink-muted);
+  opacity: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='13.5' rx='4.6' ry='3.8'/%3E%3Cellipse cx='4.2' cy='8.2' rx='1.9' ry='2.4'/%3E%3Cellipse cx='8' cy='5' rx='1.9' ry='2.5'/%3E%3Cellipse cx='12' cy='5' rx='1.9' ry='2.5'/%3E%3Cellipse cx='15.8' cy='8.2' rx='1.9' ry='2.4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: rotate(90deg);
+  animation: acomp-huella 3.2s ease both;
+}
+.acomp--izq .acomp-huella {
+  transform: rotate(-90deg);
+}
+.acomp-huella--b {
+  bottom: 14px;
+}
+@keyframes acomp-huella {
+  0% { opacity: 0; }
+  10%, 55% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+/* Pelotita: llega rodando, Albus le da con la pata y sale corriendo atrás. */
+.acomp--juega .acomp-camina {
+  animation: acomp-persigue 11s ease-in-out both;
+}
+.acomp--juega .ab-pata {
+  animation: ab-saluda 0.3s ease-in-out infinite alternate;
+}
+.acomp-pelota {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 20px;
+  height: 20px;
+  animation: acomp-pelota 11s ease-in-out both;
+}
+.acomp--izq .acomp-pelota,
+.acomp--izq.acomp--juega .acomp-camina {
+  animation-direction: reverse;
+}
+.acomp-pelota i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #121212;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffc21a 0 30%, #ff4a1c 31%);
+  animation: acomp-rueda 0.6s linear infinite;
+}
+@keyframes acomp-persigue {
+  0%, 22% { transform: translateX(-70px); }
+  42%, 58% { transform: translateX(calc(46vw - 28px)); }
+  100% { transform: translateX(calc(100vw + 40px)); }
+}
+@keyframes acomp-pelota {
+  0% { transform: translateX(-30px); }
+  30%, 46% { transform: translateX(56vw); }
+  52% { transform: translateX(calc(56vw + 30px)) translateY(-14px); }
+  58% { transform: translateX(calc(56vw + 60px)); }
+  100% { transform: translateX(calc(100vw + 120px)); }
+}
+@keyframes acomp-rueda {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Huellitas de fondo: por detrás del contenido, como si hubiera pasado por ahí ── */
+.acomp--fondo {
+  z-index: 1;
+  width: 14px;
+}
+.acomp--fondo .acomp-huella {
+  bottom: auto;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  transform: rotate(180deg);
+  animation: acomp-huella-queda 26s ease both;
+}
+.acomp--fondo .acomp-huella--b {
+  left: 5px;
+}
+@keyframes acomp-huella-queda {
+  0% { opacity: 0; }
+  4%, 85% { opacity: 0.28; }
+  100% { opacity: 0; }
+}
+
+/* ── Siesta y festejo ── */
+.acomp--siesta .ab {
+  transform-origin: 50% 100%;
+  animation: acomp-respira 2.6s ease-in-out infinite;
+}
+.acomp--siesta .ab-cola {
+  animation-duration: 4s;
+}
+@keyframes acomp-respira {
+  50% { transform: scale(1.04, 0.96); }
+}
+.acomp-zzz,
+.acomp-corazones {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  pointer-events: none;
+}
+.acomp-zzz i,
+.acomp-corazones i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-style: normal;
+  font-weight: 800;
+  opacity: 0;
+  animation: acomp-flota 2.4s ease-out infinite;
+}
+.acomp-zzz i::before {
+  content: 'z';
+  color: var(--ink-muted);
+}
+.acomp-corazones i::before {
+  content: '♥';
+  color: #ff4a1c;
+}
+.acomp-zzz i:nth-child(2),
+.acomp-corazones i:nth-child(2) {
+  left: 12px;
+  animation-delay: 0.6s;
+}
+.acomp-zzz i:nth-child(3),
+.acomp-corazones i:nth-child(3) {
+  left: -12px;
+  animation-delay: 1.2s;
+}
+.acomp-corazones i {
+  animation-iteration-count: 1;
+}
+@keyframes acomp-flota {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-34px) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acomp *,
+  .acomp {
+    animation: none !important;
+  }
+}

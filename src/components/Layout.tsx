@@ -5,7 +5,7 @@ const ESCAPADAS_SUB = [
   ['/escapadas', 'En auto'],
   ['/escapadas/en-avion', 'En avión'],
 ] as const;
-import { Suspense, lazy, useEffect, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
 import { Link, useRouter } from '../router';
@@ -14,10 +14,11 @@ import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
 import { VolverArriba } from './VolverArriba';
 import { MiSalidaAcceso } from './MiSalidaAcceso';
-import { AlbusPie } from './Albus';
+import { AlbusInterruptor, AlbusPie } from './Albus';
 import { isEnglishPath, otherLanguagePath } from '../i18n/langSwitch';
 import { ssrComponents } from '../ssrComponents';
 
+const LazyCompanero = lazy(() => import('../albus/Companero'));
 const LazyEnFooter = lazy(() => import('./EnglishFooter').then((m) => ({ default: m.EnglishFooter })));
 
 // En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar). Seis pestañas como máximo
@@ -133,6 +134,14 @@ export function Layout({ children }: { children: ReactNode }) {
     // Cuenta la visita (una por sesión): "Planes cerca tuyo" se ofrece recién desde la segunda (dueño, 11/12/2026).
     void import('../cerca/visitas').then((m) => m.contarVisita());
   }, []);
+  // Albus compañero (dueño, 11/12/2026): se baja cuando la página ya cargó, solo en el navegador. No en las partidas
+  // de los juegos (tienen su propio Albus y reloj) ni en el mapa (pantalla llena de controles).
+  const [conAlbus, setConAlbus] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setConAlbus(true), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+  const albusAca = conAlbus && !path.startsWith('/juegos/') && !path.startsWith('/mapa');
 
   return (
     // El marco (menú y pie) va en el idioma de la página; lo que queda en español dentro de una página en inglés se
@@ -284,6 +293,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="container footer-inner">
           <AlbusPie />
+          <AlbusInterruptor en={en} />
           <nav className="footer-social" aria-label={en ? 'Follow us' : 'Nuestras redes'}>
             <span className="footer-social__label">
               {en ? 'Follow @chehagamos: a new plan every day (in Spanish)' : 'Seguinos en @chehagamos: un plan nuevo todos los días'}
@@ -331,6 +341,11 @@ export function Layout({ children }: { children: ReactNode }) {
           )}
         </div>
       </footer>
+      {albusAca && (
+        <Suspense fallback={null}>
+          <LazyCompanero key={path} />
+        </Suspense>
+      )}
       <VolverArriba en={en} />
       <ToastRegion />
       <ConsentBar />

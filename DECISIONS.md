@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Albus compañero: pasea, juega y acompaña por todo el sitio (11/12/2026, dueño)
+- Dueño, al ver la primera versión: "esperaba más una interacción […] que esté deambulando, moviéndose, que esté yendo
+  de acá para allá […] caminando, comiendo, jugando con una pelotita […] obviamente no es el foco" y "sin afectar el
+  rendimiento". Aprobó la propuesta de portadas: fotos reales siguen, Albus chico al lado del título con una pose
+  por sección (`PageHeading albus="…"`).
+- Albus compañero (`src/albus/`): el dibujo del video en SVG por partes (`AlbusDibujo.tsx`, sin IA) y una escena por
+  página a un momento al azar (80 % de las páginas): pasea por abajo dejando huellitas, juega con una pelotita, se sube
+  a la foto de una tarjeta (mira, parpadea, mueve la cola) o come de su platito, o deja huellitas por el margen.
+  Festeja arriba del aviso cuando se guarda algo y se duerme si la página queda quieta 30 s. Tocarlo: corazoncitos.
+- Reglas: nunca tapa botones, links, créditos de foto, fechas ni etiquetas (`lugarLibre` contra `INTOCABLES`, con
+  test); lo que cruza no recibe toques; no aparece en las partidas de juegos ni en el mapa; con menos movimiento solo
+  se queda quieto en una tarjeta; "Que Albus descanse" en el pie lo apaga (y el Albus del pie duerme).
+- Rendimiento: se baja aparte 1,5 s después de cargar (5,5 kB comprimidos entre JS y CSS), solo en el navegador; la
+  primera visita sube 0,8 kB de JS; animaciones solo con transform y opacity. GA4: evento `albus` (aparece, toque,
+  festeja) para medir si la gente juega con él.
+
 ## Albus, la mascota, animado en el sitio y los juegos (11/12/2026, dueño)
 - Pedido del dueño: "presencia de Albus en todo el sitio web como así también en los juegos con diferentes
   animaciones […] Son detalles, no es parte del foco del sitio web". Las poses son sus dibujos (mandados por WhatsApp,

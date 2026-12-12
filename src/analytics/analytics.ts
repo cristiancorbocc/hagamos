@@ -197,6 +197,7 @@ export type EventName =
   | 'cerca' // planes cerca tuyo (label = ofrecido, permitido, denegado, ahora_no, resultados; results = cuántos; nunca la ubicación)
   | 'explore' // tocó una tarjeta de “Explorá Buenos Aires” (item_id = mapa, recorridos, escapadas, test, mes, en-casa o equipos; label = dónde estaba)
   | 'select_content' // abrió una ficha desde una tarjeta (paso 2 del embudo; type = event o place, label = de dónde)
+  | 'albus' // Albus compañero (label = aparece, toque o festeja; item_id = escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar)
   | 'nav' // tocó un link del menú, de la cabecera o del pie (item_id = sección: inicio, ideas, agenda…; label = menu o pie). PRO-02: el menú se decide con datos
   | 'map_pick'; // abrió una ficha desde un pop-up del mapa (item_id = lugar o actividad; type = place o event)
 
