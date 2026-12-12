@@ -12,7 +12,7 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 317 | 2 | placas | 15 a 25 s | 5 paradas en Núñez más allá de la cancha #Shorts |
-| 113 | 0 | remotion-lista | 15 a 25 s | 3 bares notables de Buenos Aires para un día de lluvia #Shorts |
+| 114 | 0 | remotion-lista | 15 a 25 s | 3 bares notables de Buenos Aires para un día de lluvia #Shorts |
 | 91 | 0 | paseo | 15 a 25 s | 3 lugares con historia en Buenos Aires #Shorts |
 | 71 | 0 | remotion-versus | 15 a 25 s | El Beso o Club Sunderland: 2 milongas de Buenos Aires #Shorts |
 | 44 | 0 | placas | 15 a 25 s | 5 paradas con historia en Monserrat, Buenos Aires #Shorts |
@@ -20,7 +20,7 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| remotion-lista | 1 (poco) | 113 | 0 |
+| remotion-lista | 1 (poco) | 114 | 0 |
 | paseo | 1 (poco) | 91 | 0 |
 | placas | 8 | 66 | 0.3 |
 | remotion-versus | 2 (poco) | 36 | 0 |

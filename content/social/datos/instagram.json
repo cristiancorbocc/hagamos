@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T18:43:31.639Z",
+  "fetchedAt": "2026-12-12T20:31:39.958Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 14,
+        "views": 17,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
       "insights": {
-        "reach": 46,
+        "reach": 47,
         "views": 57,
         "saved": 0,
         "shares": 0,
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
-        "reach": 102,
-        "views": 119,
+        "reach": 103,
+        "views": 122,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/p/Dg06ZGDjjhR/",
       "timestamp": "2026-12-11T23:30:17+0000",
       "insights": {
-        "reach": 3,
-        "views": 10,
+        "reach": 4,
+        "views": 12,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
       "timestamp": "2026-12-11T22:42:12+0000",
       "insights": {
-        "reach": 30,
-        "views": 35,
+        "reach": 33,
+        "views": 39,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -107,16 +107,16 @@
       "id": "18003565154823254",
       "caption": "Dos museos para el finde: uno sobre los diques de Puerto Madero y otro en una casa-taller de Caballito.\n\nA) Colección Fortabat (Puerto Madero): arte argentino, ",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg0shvnitJM/",
       "timestamp": "2026-12-11T21:29:21+0000",
       "insights": {
-        "reach": 64,
-        "views": 78,
+        "reach": 70,
+        "views": 86,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 5
+        "total_interactions": 6
       }
     },
     {
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/p/Dg0X74OFMB6/",
       "timestamp": "2026-12-11T18:29:11+0000",
       "insights": {
-        "reach": 7,
-        "views": 13,
+        "reach": 8,
+        "views": 14,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
