@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-12T15:28:39.548Z",
+  "fetchedAt": "2026-12-12T15:43:32.758Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
     "follows_count": 2,
-    "media_count": 66
+    "media_count": 67
   },
   "media": [
+    {
+      "id": "18117477275130985",
+      "caption": "Tres parques para un sábado, según con quién vayas.\n\nCon chicos: Parque Centenario (Caballito), con lago con patos, anfiteatro y el Museo de Ciencias Naturales ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
+      "timestamp": "2026-12-12T15:30:06+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18152282416606032",
       "caption": "Un sábado en Palermo: cinco paradas entre parques y museos.\n\nJardín Japonés: estanque con carpas, puentes y cascadas\nRosedal: miles de rosales junto al lago; te",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
         "reach": 81,
-        "views": 96,
+        "views": 98,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4
@@ -65,7 +81,7 @@
       "timestamp": "2026-12-11T22:42:12+0000",
       "insights": {
         "reach": 12,
-        "views": 15,
+        "views": 16,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -318,30 +334,6 @@
         "shares": 0,
         "total_interactions": 0
       }
-    },
-    {
-      "id": "18230811289339472",
-      "caption": "Junto al Rosedal, un museo de arte argentino. Sobre Libertador, uno de platería criolla.\n\nA) Museo Sívori: arte argentino con colección propia y muestras que ca",
-      "comments_count": 1,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgu6_1kgG5_/",
-      "timestamp": "2026-12-09T15:40:37+0000",
-      "insights": {
-        "reach": 100,
-        "views": 116,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 3
-      },
-      "comments": [
-        {
-          "id": "18427651393159198",
-          "text": "b",
-          "timestamp": "2026-12-10T11:13:02+0000",
-          "answered": false
-        }
-      ]
     }
   ]
 }
