@@ -1,0 +1,4 @@
+{
+  "nota": "Cuentas parecidas para el estudio mensual (skill hagamos-redes-alcance, sección 8). Solo datos públicos, vistos sin iniciar sesión ni seguir cuentas. Cada cuenta: red, cuenta, url, seguidores, observado (AAAA-MM-DD) y de 2 a 5 piezas con url y vistas públicas. Nada inventado: si no se vio, no se carga. Después corré: node scripts/social/benchmark.mjs",
+  "cuentas": []
+}

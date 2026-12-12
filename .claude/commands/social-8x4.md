@@ -181,7 +181,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
 ## 3. Circuito de calidad (obligatorio, en este orden)
 0. Alcance primero → `hagamos-redes-alcance` (dueño, 11/12/2026): superficie de descubrimiento de cada red, frase de
    búsqueda real en la voz, el primer renglón y el título, gancho que se entiende sin conocernos. **Primer lunes de cada
-   mes:** además, el estudio de cuentas similares (§8 de esa skill) → `content/social/referentes/AAAA-MM.md` y 3 pruebas.
+   mes:** además, el estudio de cuentas similares (§8 de esa skill) → cargá lo público en `content/social/referentes/cuentas.json`, corré `node scripts/social/benchmark.mjs --si-toca` → `content/social/referentes/AAAA-MM.md` y 3 pruebas.
 1. Guion → `viral-retention-critic` (gancho en el segundo 1, portada con foto, cada placa se entiende sin sonido).
 2. Texto → `humanizer-editor` (voz porteña, sin muletillas de IA, nunca "app").
 3. Fotos → `zero-attribution-image-pipeline` (sin IA; reales del sitio o Commons en alta; nunca Unsplash).
