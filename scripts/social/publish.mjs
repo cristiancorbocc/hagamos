@@ -1141,7 +1141,7 @@ export async function main() {
     // Medios podados (salió hace más de 3 días, podar-medios.mjs): nunca se vuelve a publicar ni se pide el binario.
     if (estaPodada(stem)) continue;
     const queued = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
-    const problems = controlDelTurno(queued, published, now);
+    const problems = controlDelTurno(queued, published, now, { stem });
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);
       continue;
