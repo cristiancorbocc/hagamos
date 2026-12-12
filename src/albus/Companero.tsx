@@ -5,7 +5,7 @@
  *
  * Reglas: no ocupa lugar (va por encima, en el hueco libre de arriba del borde), nunca tapa un botón, un link, un texto
  * ni una foto (`lugarLibre` contra `INTOCABLES`), se va solo a los pocos segundos y deja de existir (cero trabajo
- * mientras no está). Con `prefers-reduced-motion` aparece quieto. "Que Albus descanse" (pie) lo apaga.
+ * mientras no está). Con `prefers-reduced-motion` aparece quieto.
  * Se baja aparte y solo en el navegador (Layout lo monta cuando la página ya cargó): no suma peso a la primera visita.
  */
 import './companero.css';
@@ -14,13 +14,12 @@ import { trackEvent } from '../analytics/analytics';
 import { SITE_URL } from '../config/site';
 import { AlbusDibujo } from './AlbusDibujo';
 import {
-  EVENTO_DESCANSA,
   INTOCABLES,
   OBJETIVOS,
+  OBJETIVOS_EXTRA,
   PAUSA_EXTRA,
   PAUSA_MIN,
   TAMANO,
-  descansa,
   linkCartel,
   lugarLibre,
   planDePagina,
@@ -29,41 +28,71 @@ import {
   type Rect,
 } from './escenas';
 
+/** Detrás de esto se puede asomar: que no se mueva con la pantalla y que su borde de arriba se vea. */
+function sirve(el: Element): boolean {
+  for (let p: Element | null = el; p && p !== document.body; p = p.parentElement) {
+    const pos = getComputedStyle(p).position;
+    if (pos === 'fixed' || pos === 'sticky') return false;
+  }
+  if (el.matches(OBJETIVOS) || el.tagName === 'IMG') return true;
+  const cs = getComputedStyle(el);
+  if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none') return true;
+  const vacio = (c: string) => c === 'transparent' || c === 'rgba(0, 0, 0, 0)';
+  if (vacio(cs.backgroundColor)) return false;
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const f = getComputedStyle(p).backgroundColor;
+    if (!vacio(f)) return f !== cs.backgroundColor;
+  }
+  return true;
+}
+
 type Aparicion = { accion: Accion; x: number; y: number; n: number };
 type Festejo = { x: number; y: number };
 
-/** Rectángulos que Albus no puede tapar (sin contar el objetivo, lo que tiene adentro ni lo que lo envuelve). */
-function ocupados(objetivo: Element): Rect[] {
+type Obstaculo = { el: Element; r: Rect };
+
+/**
+ * Lo que Albus no puede tapar en la pantalla: botones, links, fotos, la cabecera y cada línea de texto (lo que miden
+ * las letras, no la caja: al lado de un título corto o en el aire vacío de una tarjeta hay lugar). Se calcula una vez
+ * por intento.
+ */
+function obstaculos(): Obstaculo[] {
   const vh = window.innerHeight;
-  const out: Rect[] = [];
+  const out: Obstaculo[] = [];
   document.querySelectorAll(INTOCABLES).forEach((el) => {
-    if (el.closest('.acomp') || el.contains(objetivo) || objetivo.contains(el)) return;
+    if (el.closest('.acomp')) return;
     const r = el.getBoundingClientRect();
-    if (r.width === 0 || r.bottom < 0 || r.top > vh) return;
-    if (!TEXTO.has(el.tagName)) {
-      out.push(r);
-      return;
-    }
-    // Un título o un párrafo ocupa lo que mide su texto, no todo el ancho: al lado de "¿Con quién salís?" hay lugar.
-    const rango = document.createRange();
-    rango.selectNodeContents(el);
-    for (const q of rango.getClientRects()) if (q.width > 0) out.push(q);
+    if (r.width > 0 && r.bottom > 0 && r.top < vh) out.push({ el, r });
   });
+  const raiz = document.querySelector('main') ?? document.body;
+  const textos = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  const rango = document.createRange();
+  for (let n = textos.nextNode(); n; n = textos.nextNode()) {
+    const el = n.parentElement;
+    if (!el || !n.textContent?.trim()) continue;
+    const caja = el.getBoundingClientRect();
+    if (caja.bottom < 0 || caja.top > vh) continue;
+    rango.selectNodeContents(n);
+    for (const r of rango.getClientRects()) if (r.width > 0) out.push({ el, r });
+  }
   return out;
 }
-const TEXTO = new Set(['H1', 'H2', 'H3', 'H4', 'P', 'SMALL', 'FIGCAPTION', 'LABEL', 'LI']);
 
 /** Un lugar libre sobre el borde de arriba de `objetivo` para esta acción, en coordenadas de la página (o null). */
-function lugarAsomado(objetivo: Element, accion: Accion): { x: number; y: number } | null {
+function lugarAsomado(objetivo: Element, accion: Accion, todos: Obstaculo[]): { x: number; y: number } | null {
   const { ancho, alto } = TAMANO[accion];
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const r = objetivo.getBoundingClientRect();
-  if (r.left < 0 || r.right > vw || r.top > vh * 0.82) return null;
+  const abajo = accion === 'cuelga';
+  if (r.left < 0 || r.right > vw || (abajo ? r.bottom > vh * 0.8 : r.top > vh * 0.82)) return null;
   const cab = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
-  const occ = ocupados(objetivo);
+  // Sin contar el objetivo, lo que tiene adentro ni lo que lo envuelve.
+  const occ = todos.filter((o) => !o.el.contains(objetivo) && !objetivo.contains(o.el)).map((o) => o.r);
   for (const x of posicionesEnBorde(r.left, r.right, ancho)) {
-    const c: Rect = { left: x, top: r.top - alto, right: x + ancho, bottom: r.top };
+    const c: Rect = abajo
+      ? { left: x, top: r.bottom, right: x + ancho, bottom: r.bottom + alto }
+      : { left: x, top: r.top - alto, right: x + ancho, bottom: r.top };
     if (lugarLibre(c, occ, vw, vh, Math.max(0, cab) + 8)) return { x: x + window.scrollX, y: c.top + window.scrollY };
   }
   return null;
@@ -86,6 +115,7 @@ const POSE = {
   come: { ojos: 'feliz' },
   camina: { ojos: 'abierto' },
   cartel: { ojos: 'feliz', boca: 'abierta' },
+  cuelga: { ojos: 'abierto', boca: 'abierta' },
 } as const;
 
 function Asomada({ ap }: { ap: Aparicion }) {
@@ -147,28 +177,16 @@ function Asomada({ ap }: { ap: Aparicion }) {
 export default function Companero() {
   const [ap, setAp] = useState<Aparicion | null>(null);
   const [festejo, setFestejo] = useState<Festejo | null>(null);
-  const [apagado, setApagado] = useState(descansa);
-
-  // "Que Albus descanse" / "Despertar a Albus" desde el pie.
-  useEffect(() => {
-    const f = () => setApagado(descansa());
-    window.addEventListener(EVENTO_DESCANSA, f);
-    window.addEventListener('storage', f);
-    return () => {
-      window.removeEventListener(EVENTO_DESCANSA, f);
-      window.removeEventListener('storage', f);
-    };
-  }, []);
-
   // Las apariciones de esta página (Layout lo vuelve a montar en cada una): cuando algo se ve, se asoma ahí.
   useEffect(() => {
-    if (apagado || typeof IntersectionObserver === 'undefined') return;
+    if (typeof IntersectionObserver === 'undefined') return;
     const plan = planDePagina();
     const visibles = new Set<Element>();
     const usados = new Set<Element>();
     let i = 0;
     let ocupado = false;
     let fallos = 0;
+    const hechas = new Set<Accion>();
     let proximo = performance.now() + 1200 + Math.random() * 2500;
     let reloj = 0;
 
@@ -184,16 +202,22 @@ export default function Companero() {
       if (!pensada) return;
       // Si lo pensado no entra en lo que se ve (la mariposa y el cartel piden más lugar), después de un intento se
       // asoma igual con lo más chico: así aparece al menos 2 veces por página.
-      const chicas = (['come', 'chusmea', 'asoma'] as Accion[]).filter((a) => a !== pensada).sort(() => Math.random() - 0.5);
+      // Lo que todavía no hizo en esta página va primero: que no repita.
+      const chicas = (['cuelga', 'come', 'chusmea', 'asoma'] as Accion[])
+        .filter((a) => a !== pensada)
+        .sort(() => Math.random() - 0.5)
+        .sort((a, b) => Number(hechas.has(a)) - Number(hechas.has(b)));
       const opciones: Accion[] = fallos > 0 ? [pensada, ...chicas] : [pensada];
       const nuevos = [...visibles].filter((v) => !usados.has(v));
       const lista = (nuevos.length ? nuevos : [...visibles]).sort(() => Math.random() - 0.5);
+      let todos: Obstaculo[] | undefined;
       for (const accion of opciones) for (const v of lista) {
-        const lugar = lugarAsomado(v, accion);
+        const lugar = lugarAsomado(v, accion, (todos ??= obstaculos()));
         if (!lugar) continue;
         fallos = 0;
         usados.add(v);
         ocupado = true;
+        hechas.add(accion);
         setAp({ accion, ...lugar, n: i });
         trackEvent('albus', { label: 'aparece', item_id: accion });
         reloj = window.setTimeout(() => {
@@ -207,6 +231,7 @@ export default function Companero() {
       }
       // Nada libre a la vista: prueba de nuevo cuando la persona se mueva (lo avisa el observador) o en un rato.
       fallos += 1;
+      vigilar();
       reloj = window.setTimeout(intentar, 3000);
     };
 
@@ -220,17 +245,25 @@ export default function Companero() {
       },
       { rootMargin: '-10% 0px -15% 0px' },
     );
-    document.querySelectorAll(OBJETIVOS).forEach((o) => io.observe(o));
+    // Lo que aparece después (resultados, más tarjetas) se suma cuando no encuentra lugar.
+    const revisados = new WeakSet<Element>();
+    function vigilar() {
+      document.querySelectorAll(`${OBJETIVOS}, ${OBJETIVOS_EXTRA}`).forEach((o) => {
+        if (revisados.has(o)) return;
+        revisados.add(o);
+        if (sirve(o)) io.observe(o);
+      });
+    }
+    vigilar();
     intentar();
     return () => {
       io.disconnect();
       window.clearTimeout(reloj);
     };
-  }, [apagado]);
+  }, []);
 
   // Festeja cuando guardás algo: salta arriba del aviso de "Guardado" y se va.
   useEffect(() => {
-    if (apagado) return;
     let t = 0;
     const alTocar = (ev: MouseEvent) => {
       const b = (ev.target as Element | null)?.closest?.('button[aria-pressed]');
@@ -251,9 +284,8 @@ export default function Companero() {
       document.removeEventListener('click', alTocar, true);
       window.clearTimeout(t);
     };
-  }, [apagado]);
+  }, []);
 
-  if (apagado) return null;
   return (
     <>
       {ap && <Asomada key={ap.n} ap={ap} />}

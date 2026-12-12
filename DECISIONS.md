@@ -10,6 +10,13 @@
   igual que leyendo directo.
 
 ## Albus se asoma detrás de tarjetas y portadas (12/12/2026, dueño)
+- Ajuste del mismo día (dueño: "ajustalo ahora, usá otros elementos" y, sobre el Albus del pie con "Despertar a
+  Albus", "sacalo, no tiene sentido"): sale Albus del pie con sus huellitas y el botón para hacerlo descansar o
+  despertarlo (ya no hay forma de apagarlo; con menos movimiento queda quieto). Ahora también se asoma desde filas de
+  opciones, recuadros del blog, secciones con fondo, fotos y botones grandes que no se mueven con la pantalla, y se
+  cuelga cabeza abajo del borde de abajo de una tarjeta, hamacándose (`cuelga`). Esquiva lo que de verdad hay:
+  cada línea de texto, botones, links, fotos y la cabecera, y no repite escena si tiene otra a mano. Medido en el
+  celular: 2 o 3 apariciones por página en Ideas, Escapadas, Lugares, Agenda, Blog e Inicio.
 - Dueño, al ver el compañero que paseaba: "está molestando más que acompañando […] la portada anterior estaba buena".
   Vio las propuestas en capturas y eligió a Albus "apareciendo detrás" de las tarjetas: "es la solución que estaba
   buscando", "no quiero que genere más espacio", "no siempre en la misma posición", "al menos 2 veces en cada página",

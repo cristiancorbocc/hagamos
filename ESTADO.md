@@ -38,9 +38,10 @@ Horas de Buenos Aires (UTC−3).
 
 - **Fotos con todo su color (dueño 12/12):** las ilustrativas ya no tienen el tinte sepia/gris y ninguna foto se
   desatura (`src/styles/app.css`); el pie "Foto ilustrativa" las distingue.
-- **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** pie, 404, estados vacíos y juegos, animado y
+- **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** 404, estados vacíos y juegos, animado y
   decorativo (`src/components/Albus.tsx`). Publicado el 11/12. **Albus se asoma** (12/12, `src/albus/`): 2 o 3 veces
-  por página detrás de tarjetas y portadas (mira, chusmea, mariposa, come, camina, cartel "¡Compartila!"); portadas
+  por página detrás de tarjetas, portadas y recuadros (mira, chusmea, mariposa, come, camina, se cuelga, cartel
+  "¡Compartila!"); sin Albus en el pie ni botón para apagarlo (dueño, 12/12); portadas
   como antes. Publicado con OK del dueño el 12/12 ("me encantó"). Medir el evento `albus` y `utm_campaign=albus` en GA4.
 - **Video de presentación con Albus** (46,8 s, 9x16 y 16x9; aprobado y publicado el 11/12): Albus es la mascota, dibujada con las fotos del gato del dueño. Todo para rehacerlo en `content/social/presentacion/albus/` (pasos abajo). Tablero de 5 números en `context/tablero.md`.
 - **Firecrawl:** no hace falta pagar (699 créditos, se renuevan el 6/1); el 429 del 11/12 fue por pedir demasiado rápido.
