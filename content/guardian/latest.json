@@ -1,62 +1,17 @@
 {
- "generatedAt": "2026-12-11T10:36:41.150Z",
+ "generatedAt": "2026-12-12T14:42:27.086Z",
  "base": "https://www.chehagamos.com",
- "pages": 1033,
- "seconds": 249,
+ "pages": 1197,
+ "seconds": 301,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
   {
-   "url": "https://turismo.buenosaires.gob.ar/es/atractivo/mercado-del-progreso",
-   "what": "lugar mercado-progreso",
+   "url": "https://www.argentina.gob.ar/node/506802",
+   "what": "lugar museo-historico-nacional",
    "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/36-billares",
-   "what": "lugar 36-billares",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/madero-tango",
-   "what": "lugar madero-tango",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-tropezon",
-   "what": "lugar el-tropezon",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-soho",
-   "what": "lugar mercado-soho",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-de-san-nicolas",
-   "what": "lugar mercado-san-nicolas",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/asociacion-amigos-de-la-astronomia",
-   "what": "lugar observatorio-amigos-astronomia",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/caf%C3%A9-de-garc%C3%ADa",
-   "what": "lugar cafe-de-garcia",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/puerto-cristal",
-   "what": "lugar puerto-cristal",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://www.centroculturalrecoleta.org/agenda/ciclos/canciones-al-atardecer",
-   "what": "agenda cur-lamisovski-trio-recoleta-2026-12-11",
-   "status": "error: ERR_SSL_WRONG_VERSION_NUMBER"
   },
   {
    "url": "https://www.centroculturalrecoleta.org/agenda/ciclos/sabados-de-superaccion",
@@ -64,13 +19,18 @@
    "status": "error: ERR_SSL_WRONG_VERSION_NUMBER"
   },
   {
-   "url": "https://www.movistararena.com.ar/show/a2156fbf-be3e-4134-9547-1602faf1b9e9",
-   "what": "agenda cur-gabriel-rolon-palabra-plena-movistar-arena",
+   "url": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
+   "what": "agenda cur-bom-lali-miranda-movistar-arena",
    "status": "error: TypeError"
   },
   {
-   "url": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
-   "what": "agenda cur-bom-lali-miranda-movistar-arena",
+   "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
+   "what": "agenda cur-rush-movistar-arena-2027",
+   "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14",
+   "what": "agenda cur-chapeaux-movistar-arena-2027",
    "status": "error: TypeError"
   }
  ],
