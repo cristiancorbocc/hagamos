@@ -1,6 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
 <<<<<<< HEAD
+## Agenda en rojo por falta de fotos en Música y Teatrina bloqueando al robot (12/12/2026)
+
+- La corrida de la agenda de las 22:37 UTC del 12/12 falló en "Verificar": `src/photos/referencia.test.ts` ("la vista
+  más cargada de cada tipo tiene foto en todas las tarjetas, sin repetir"). Con los recitales que trajeron Livepass y
+  AllAccess, Música pasó las 190 fotos de referencia posibles (escena + otros + museos + aire libre) en una sola
+  pantalla. Simulado: margen de 32 antes; con 60 recitales nuevos faltan 28.
+- Arreglo inmediato: cuando una familia se agota en una pantalla, antes de la placa sigue también por gastronomía y
+  escapadas (`SPILL` en `src/photos/referencia.ts`). Capacidad de Música: 190 → 227. Sigue sin repetir y sin placas.
+  Alcanza para pocas noches: los robots de boleterías siguen sumando fichas.
+- Teatrina le respondió 403 al robot de GitHub (0 obras): queda `estado: "bloquea"` en el catálogo, así es aviso y no
+  rojo (regla de `scripts/lib/resumen-fuentes.mjs`). No se fuerza. Sus obras las sigue trayendo el curador.
+- Pendiente de decisión del dueño: ampliar el banco de fotos de escena (Commons, revisadas a mano) o aceptar que en
+  listas muy largas una foto se repita lejos de la otra.
+
 ## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
 
 - Pedido del dueño (12/12): "NO tenemos todos los eventos de Buenos Aires… 700 planes siento son pocos. Deberían ser

@@ -50,12 +50,17 @@ export const FAMILY_POOLS: Record<Familia, readonly string[]> = {
   otros: ['otros'],
 };
 
-/** Si una familia se queda sin fotos en una pantalla, sigue por la más parecida (nunca repite). */
+/**
+ * Si una familia se queda sin fotos en una pantalla, sigue por la más parecida (nunca repite). Las últimas de cada
+ * lista (gastronomía, escapadas, escena) son la reserva para las listas muy largas: desde el 12/12/2026 los robots de
+ * Livepass y AllAccess suman recitales y /agenda/categoria/musica pasó las 190 fotos de escena, museos, aire libre y
+ * otros. Mejor una foto ilustrativa de otra familia que la placa vacía o una repetida.
+ */
 const SPILL: Record<Familia, readonly Familia[]> = {
-  museos: ['otros', 'escena', 'aire-libre'],
-  escena: ['otros', 'museos', 'aire-libre'],
-  gastronomia: ['otros', 'aire-libre', 'escena'],
-  'aire-libre': ['escapadas', 'otros', 'museos'],
+  museos: ['otros', 'escena', 'aire-libre', 'gastronomia', 'escapadas'],
+  escena: ['otros', 'museos', 'aire-libre', 'gastronomia', 'escapadas'],
+  gastronomia: ['otros', 'aire-libre', 'escena', 'museos', 'escapadas'],
+  'aire-libre': ['escapadas', 'otros', 'museos', 'escena', 'gastronomia'],
   escapadas: ['aire-libre', 'otros'],
   casa: ['gastronomia', 'otros'],
   otros: ['aire-libre', 'museos', 'escena', 'gastronomia', 'escapadas'],
