@@ -4,6 +4,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-12 (sábado, lluvia 8 %; el domingo 49 % y el lunes 68 %)
+
+### #26 · "Si llueve mañana": aviso en la portada con atajo a lo que se hace bajo techo
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir · nota 6 → 7
+- **Qué es:** en la portada, cuando el pronóstico de mañana o pasado supera 50 % de lluvia, una franja corta ("Mañana llueve 49 %: planes bajo techo") que abre la agenda ya filtrada por "Bajo techo". Hoy ese aviso solo vive en Lugares.
+- **Por qué mueve la aguja:** foto del día: domingo 49 % y lunes 68 % de lluvia, y la portada es la entrada principal (88 de 271 sesiones); el filtro y el aviso ya existen (#16), falta llevarlos a donde entra la gente.
+- **Qué archivos toca:** `src/pages/Home.tsx` (franja), `src/lib/` del clima, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics de la portada a la agenda filtrada; se mide con el evento `filtro` (`bajo_techo_aviso`) a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** peso de JS inicial (145,8 de 150 kB): la franja debe cargarse aparte.
+- **Plan técnico:** 1. Reusar el pronóstico de #16. 2. Franja diferida en la portada. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #27 · Guía "Qué hacer en Buenos Aires en enero 2026-27" con la agenda confirmada por semana
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A7 Google · nota 4 → 5
+- **Qué es:** una guía que reúne por semana lo que su fuente confirma para enero (vacaciones, calor, ciudad vacía, escapadas), enlazada desde las páginas de fechas y la agenda.
+- **Por qué mueve la aguja:** `/agenda/fin-de-ano` ya trae clics (9 entradas) y el feriado del 8 trajo 78: las páginas de fecha son lo que más trae; enero sigue sin página propia.
+- **Qué archivos toca:** `src/blog/articulos/`, banco `blog-<slug>`, tests de calidad.
+- **Impacto esperado:** captar "qué hacer en enero en Buenos Aires"; se mide en Search Console a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** fechas que cambian; solo entra lo con fuente.
+- **Plan técnico:** 1. Reunir planes de enero de la curaduría. 2. Guía con H2 en pregunta y FAQ. 3. Enlaces cruzados. 4. Check.
+- **Estado:** Propuesta
+
+### #28 · Compartir un lugar: botón "Mandar por WhatsApp" en cada ficha con tarjeta propia
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión · nota 3 → 4
+- **Qué es:** cada ficha de lugar (317) ofrece "Mandar por WhatsApp" con texto corto y link con `utm_source=whatsapp`, como ya existe para el finde y la agenda.
+- **Por qué mueve la aguja:** hoy solo 10 de 271 sesiones vienen de redes; WhatsApp es el canal de salir "entre amigos" y las fichas son las páginas más numerosas.
+- **Qué archivos toca:** `src/pages/` de la ficha, evento `share`, `docs/ANALYTICS_EVENTOS.md`, test.
+- **Impacto esperado:** más sesiones directas con UTM de WhatsApp; se mide con el evento `share` a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** ninguno de datos personales; el texto no lleva precios ni horarios.
+- **Plan técnico:** 1. Reusar el armado de mensaje de `mensajeFinde.ts`. 2. Botón en la ficha. 3. Evento y test.
+- **Estado:** Propuesta
+
 ## 2026-12-11 (viernes, lluvia 24 %; el domingo 51 %)
 
 ### #25 · Clubes con pileta para no socios: "un día en Ferro, en Comunicaciones…"

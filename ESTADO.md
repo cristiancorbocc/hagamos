@@ -114,3 +114,5 @@ Material en `content/social/presentacion/albus/` (qué es cada archivo: su `READ
 7. Seguir sumando 10–15 lugares por día hasta la meta 10x (750).
 8. 31/12: decidir el menú con `nav` (GA4, `item_id` y `label`) y ver cuántos siguen de "¿Con quién salís?"
    (`explore`, `salida-*`) a una ficha o a Cómo llegar (PRO-01, PRO-02).
+
+- **12/12 — Mejora diaria:** +6 lugares (398), 2 guías (bodegones y planes distintos), 10 planes revisados; propuestas #26 a #28 esperan "Aprobado". Pendiente: fotos propias de los 7 lugares nuevos.

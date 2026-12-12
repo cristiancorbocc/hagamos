@@ -1,4 +1,4 @@
-# Foto del día · 2026-12-11
+# Foto del día · 2026-12-12
 
 La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).
 
@@ -16,19 +16,19 @@ La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo 
 - /agenda/pl-1f4v0h0: 81 impresiones, posición 8.8
 
 ## Agenda
-- 110 actividades en los próximos 3 días (17 gratis confirmadas).
+- 107 actividades en los próximos 3 días (17 gratis confirmadas).
 
 ## Clima (5 días)
-- 2026-12-11: máx 24 °C, lluvia 24 %
-- 2026-12-12: máx 28 °C, lluvia 12 %
-- 2026-12-13: máx 27 °C, lluvia 51 %
-- 2026-12-14: máx 26 °C, lluvia 46 %
-- 2026-12-15: máx 27 °C, lluvia 16 %
+- 2026-12-12: máx 30 °C, lluvia 8 %
+- 2026-12-13: máx 27 °C, lluvia 49 %
+- 2026-12-14: máx 27 °C, lluvia 68 %
+- 2026-12-15: máx 28 °C, lluvia 18 %
+- 2026-12-16: máx 26 °C, lluvia 6 %
 
 ## Redes
-- Instagram: 15 seguidores, 20 publicaciones, 44 vistas promedio.
-- TikTok: 20 videos, 108 vistas promedio.
-- YouTube: 20 videos, 41 vistas promedio. Facebook: 20 publicaciones.
+- Instagram: 19 seguidores, 20 publicaciones, 54 vistas promedio.
+- TikTok: 20 videos, 104 vistas promedio.
+- YouTube: 20 videos, 48 vistas promedio. Facebook: 20 publicaciones.
 
 ## Calidad y huecos
 - Fotos: 69 de 317 lugares y 310 de 346 actividades sin foto (muestran la placa de marca).

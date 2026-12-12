@@ -1951,6 +1951,36 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Podés pedir para retirar desde su Instagram. Confirmá días y horarios ahí antes de ir.',
     source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
   },
+  'nosso-floresta': {
+    about: 'NoSSo es un bodegón de Floresta, en Candelaria 290, de comida casera y porciones abundantes. Lo más pedido son los chinchulines al limón y la milanesa de entraña de unos 50 centímetros, pensada para compartir entre varios. Tiene otra sede, NoSSo Parrilla, en Mataderos.',
+    tip: 'Pedí los platos al centro y andá en grupo: la milanesa de entraña rinde para varios. Confirmá días, horarios y reservas en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/05/24/de-floresta-a-mataderos-el-bodegon-que-conquisto-buenos-aires-con-su-milanesa-gigante-y-chinchulines-al-limon/',
+  },
+  'mondongo-y-coliflor': {
+    about: 'Mondongo & Coliflor funciona desde fines de 2022 en Del Barco Centenera 1698, en Parque Chacabuco, en una esquina donde ya hubo otros bodegones. Conserva la arquitectura antigua y su carta junta guiso de mondongo, empanadas de carne cortada a cuchillo, milanesas XL, pastas caseras y parrilla.',
+    tip: 'Tiene doble vereda para sentarse afuera cuando el clima acompaña, y la coliflor gratinada es el símbolo de la casa. Confirmá días y horarios en la fuente.',
+    source: 'https://www.ambito.com/lifestyle/mondongo-coliflor-una-propuesta-bodegonera-platos-abundantes-precios-accesibles-n6056515',
+  },
+  'turf-parrilla-boedo': {
+    about: 'Turf Parrilla queda en Inclán 3802, en Boedo, y según una nota del Cronista abrió en 1995. Es una parrilla de barrio con aire de bodegón: sirve cortes a la parrilla, pastas caseras, milanesas gigantes y la Fonduita, una cabutiá rellena de queso y crema con milanesa y achuras de cerdo.',
+    tip: 'Las porciones son grandes: conviene ir en grupo y compartir varios platos. Confirmá días, horarios y reservas en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne',
+  },
+  'la-casa-blanca-de-habana': {
+    about: 'La Casa Blanca de Habana está en la esquina de Nazca 4301 y Habana, en Villa Pueyrredón. Fue una pizzería muy popular en los años 90 y reabrió en septiembre de 2024: cocina pizzas a leña con masa madre de harina napolitana y fermentación de dos días, y también hace empanadas de estilo armenio.',
+    tip: 'Es una esquina de barrio, ideal para una cena tranquila lejos del circuito de Palermo. Confirmá días y horarios en la fuente, que pueden cambiar.',
+    source: 'https://www.infogastronomica.com.ar/en-villa-pueyrredon-5-restaurantes-imperdibles-y-para-todo-presupuesto-en-un-barrio-con-cada-vez-mas-y-mejores-propuestas-gastronomicas/',
+  },
+  'parrilla-don-jorge': {
+    about: 'Parrilla Don Jorge ocupa la esquina de Villarroel 1201 y Darwin, en Villa Crespo, y la eligen Time Out y el Cronista como parrilla de barrio. Sirve bife de chorizo, bondiola, tira de asado, provoleta y achuras como mollejas y morcilla, con guarniciones y postres caseros.',
+    tip: 'Es una parrilla de barrio sencilla y concurrida: conviene ir con tiempo y compartir las achuras. Confirmá días, horarios y reservas en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne',
+  },
+  'fantasy-skate': {
+    about: 'Fantasy Skate es una pista de patinaje sobre hielo techada en José Pedro Varela 4650, en Villa Devoto, que se presenta como la más grande de Sudamérica. Ofrece patinaje recreativo libre, clases de patinaje artístico y de hockey sobre hielo, curling, torneos, cumpleaños y gastronomía en el mismo predio.',
+    tip: 'Es un plan bajo techo para los días de calor o de lluvia. Llevá medias gruesas y confirmá turnos, reservas y horarios en el sitio oficial.',
+    source: 'https://www.fantasyskate.com.ar',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
@@ -2019,6 +2049,10 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Villa Luro corre a lo largo de la avenida Rivadavia, con cocina porteña de toda la vida: El Bodegón de Villa Luro, con guisos y milanesas, y Puchero, una cantina familiar con puchero, paella y milanesas.',
   'Villa Ortúzar':
     'Villa Ortúzar es un barrio de bodegones y pizzerías de esquina, a pasos de Chacarita y Parque Chas: La Mezzetta, con su fugazzeta de pie en la barra desde 1939, y Cervecería López, de 1943, famosa por su bife de chorizo.',
+  Floresta:
+    'Floresta es un barrio tranquilo del oeste, pegado al Barrio Coreano de Flores, con bodegones de platos grandes para compartir como La Cocina de Batata\'s y NoSSo, famoso por su milanesa de entraña de 50 centímetros.',
+  'Villa Pueyrredón':
+    'Villa Pueyrredón queda en el límite con Villa Urquiza y Saavedra, y suma propuestas de barrio como el Bodegón 17 de Agosto y la pizzería a leña La Casa Blanca de Habana, en la esquina de Nazca y Habana.',
   'Villa Soldati':
     'Villa Soldati es el barrio del Parque de la Ciudad, con la Torre Espacial y entrada libre, y de la Reserva Ecológica Lago Lugano, con senderos, miradores y más de 150 especies de aves: dos paseos al aire libre para ir con chicos.',
   'Nueva Pompeya':

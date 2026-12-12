@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-11. 439 ítems: 84 planes, 326 lugares y 29 guías. Con 10 por día, el ciclo completo es de 44 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-12. 516 ítems: 84 planes, 399 lugares y 33 guías. Con 10 por día, el ciclo completo es de 52 días.
 
 Lo más viejo: 2026-11-11. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -8,16 +8,16 @@ Lo más viejo: 2026-11-11. Cada ítem revisado lleva la fecha de hoy y baja al f
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | plan | [Salida con regla de color](https://www.chehagamos.com/idea/carta-014) (`carta-014`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 2 | plan | [Karaoke con lo que haya](https://www.chehagamos.com/idea/carta-015) (`carta-015`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 3 | plan | [Trivia armada por ustedes](https://www.chehagamos.com/idea/carta-016) (`carta-016`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 4 | plan | [Búsqueda del tesoro en el barrio](https://www.chehagamos.com/idea/carta-017) (`carta-017`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 5 | plan | [Picada colaborativa](https://www.chehagamos.com/idea/carta-018) (`carta-018`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 6 | plan | [Caminata de murales](https://www.chehagamos.com/idea/carta-019) (`carta-019`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 7 | plan | [Noche de cortos](https://www.chehagamos.com/idea/carta-020) (`carta-020`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 8 | plan | [Mímica por equipos](https://www.chehagamos.com/idea/carta-021) (`carta-021`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 9 | plan | [Ronda de recomendaciones](https://www.chehagamos.com/idea/carta-022) (`carta-022`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 10 | plan | [Desafío de cocina por equipos](https://www.chehagamos.com/idea/carta-023) (`carta-023`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 1 | plan | [Mate y juego en la plaza](https://www.chehagamos.com/idea/carta-024) (`carta-024`) | 2026-11-11 | src/content/missions_drafts_claude.json |
+| 2 | plan | [Canasta de tesoros](https://www.chehagamos.com/idea/familia-001) (`familia-001`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 3 | plan | [Rato de piso con espejo](https://www.chehagamos.com/idea/familia-002) (`familia-002`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 4 | plan | [Concierto en el living](https://www.chehagamos.com/idea/familia-003) (`familia-003`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 5 | plan | [Paseo de primeras veces](https://www.chehagamos.com/idea/familia-004) (`familia-004`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 6 | plan | [Picnic de manta en la plaza](https://www.chehagamos.com/idea/familia-005) (`familia-005`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 7 | plan | [Circuito de almohadones](https://www.chehagamos.com/idea/familia-006) (`familia-006`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 8 | plan | [Búsqueda de colores en el barrio](https://www.chehagamos.com/idea/familia-007) (`familia-007`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 9 | plan | [Cuento con linternas](https://www.chehagamos.com/idea/familia-008) (`familia-008`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 10 | plan | [Baile congelado](https://www.chehagamos.com/idea/familia-009) (`familia-009`) | 2026-11-13 | src/content/missions_family_claude.json |
 
 ## Qué se revisa en cada uno
 
@@ -29,16 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- plan · Mate y juego en la plaza (2026-11-11)
-- plan · Canasta de tesoros (2026-11-13)
-- plan · Rato de piso con espejo (2026-11-13)
-- plan · Concierto en el living (2026-11-13)
-- plan · Paseo de primeras veces (2026-11-13)
-- plan · Picnic de manta en la plaza (2026-11-13)
-- plan · Circuito de almohadones (2026-11-13)
-- plan · Búsqueda de colores en el barrio (2026-11-13)
-- plan · Cuento con linternas (2026-11-13)
-- plan · Baile congelado (2026-11-13)
 - plan · Carpa en el living (2026-11-13)
 - plan · Pizza casera: cada uno la suya (2026-11-13)
 - plan · Búsqueda del tesoro con pistas (2026-11-13)
@@ -56,6 +46,16 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - plan · Ciudad de cartón (2026-11-30)
 - plan · Radio de living (2026-11-30)
 - plan · Minitalleres de lo que sabemos (2026-11-30)
-- guia · Qué hacer con chicos en Buenos Aires, según la edad (2026-11-30)
+- guia · Salir con chicos en Buenos Aires: lugares, parques y museos por edad (2026-11-30)
 - guia · Qué hacer en Buenos Aires un día de lluvia (2026-11-30)
 - guia · Planes en pareja en Buenos Aires: ideas originales para salir (2026-11-30)
+- guia · Qué hacer en San Telmo: feria, mercado, parque y el barrio más antiguo (2026-11-30)
+- guia · Qué hacer en verano en Buenos Aires si te quedás en la ciudad (2026-11-30)
+- guia · Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar (2026-11-30)
+- guia · Planes con amigos sin gastar plata en Buenos Aires (2026-12-01)
+- guia · Qué hacer en Navidad y Año Nuevo en Buenos Aires (2026-12-01)
+- guia · Qué hacer en Palermo: parques, museos y calles para caminar (2026-12-01)
+- lugar · Altitude Trampoline Park (2026-12-02)
+- lugar · Borges 1975 (2026-12-02)
+- lugar · Club del Escape (2026-12-02)
+- lugar · Ecoparque de Buenos Aires (2026-12-02)

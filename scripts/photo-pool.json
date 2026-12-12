@@ -1586,6 +1586,26 @@
    "exclude": [
     "Restaurante La Pulpería Parrilla, Avenida San Gabriel y Estrada, Tandil.jpg"
    ]
+  },
+  "blog-bodegones-de-buenos-aires": {
+   "queries": [
+    "bodegón Buenos Aires restaurante",
+    "milanesa napolitana",
+    "Buenos Aires restaurant interior"
+   ],
+   "count": 1
+  },
+  "blog-planes-distintos-en-buenos-aires": {
+   "queries": [
+    "escalada boulder muro",
+    "indoor climbing wall",
+    "escape room puzzle",
+    "pinball machines"
+   ],
+   "count": 1,
+   "exclude": [
+    "Depart – karting electrique.jpg"
+   ]
   }
  }
 }

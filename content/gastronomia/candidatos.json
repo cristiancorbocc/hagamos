@@ -180,18 +180,6 @@
    "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
   },
   {
-   "id": "gardiner",
-   "nombre": "Gardiner",
-   "rubro": "restaurantes",
-   "direccion": "Av. Costanera Rafael Obligado 6311",
-   "sello": "iconico",
-   "fuentes": [
-    "https://turismo.buenosaires.gob.ar/es/gastronomico/gardiner",
-    "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-   ],
-   "falta": "11/12: Turismo BA, Gobierno de la Ciudad y Canal26 (04/09/2026) confirman Av. Costanera Rafael Obligado 6311 y apertura en 1989. Falta solo barrio y coordenadas con OSM (Nominatim no devolvió la dirección)."
-  },
-  {
    "id": "kalis-pizza",
    "nombre": "Kalis Pizza",
    "rubro": "pizzerias",
@@ -381,6 +369,29 @@
     "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha"
    ],
    "falta": "Time Out lo ubica en Villa Devoto con mención Michelin 2024 (no vigente). Falta fuente de hoy y confirmar 2 años o más abierto."
+  },
+  {
+   "id": "la-miralla",
+   "nombre": "Parrilla La Miralla",
+   "rubro": "parrillas",
+   "barrio": "Villa Lugano",
+   "direccion": "Dellepiane Norte 5101",
+   "fuentes": [
+    "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
+   ],
+   "falta": "Time Out (08/03/2026) la ubica en Lugano. Falta una segunda fuente independiente que confirme que sigue abierta. Villa Lugano no tiene lugares en la guía."
+  },
+  {
+   "id": "di-berni",
+   "nombre": "Di Berni",
+   "rubro": "bodegones",
+   "barrio": "Parque Patricios",
+   "direccion": "Santa Cruz 20",
+   "fuentes": [
+    "https://www.iprofesional.com/turismo/433902-el-bodegon-con-las-comidas-mas-abundantes-de-buenos-aires-donde-queda",
+    "https://www.cronista.com/clase/gourmet/el-bodegon-de-parque-patricios-que-deja-curiosos-mensajes-y-ya-es-un-nuevo-favorito"
+   ],
+   "falta": "Falta la fecha de apertura (2 años o más) y confirmar con OSM el barrio y la dirección."
   }
  ],
  "sellosPorConfirmar": [

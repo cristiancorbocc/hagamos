@@ -394,4 +394,10 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'los-inmortales': [-34.6038313, -58.3860258],
   'el-palacio-de-la-pizza': [-34.603296, -58.3773242],
   'la-americana': [-34.603839, -58.3862438],
+  'nosso-floresta': [-34.636581, -58.478876],
+  'mondongo-y-coliflor': [-34.6380696, -58.43256],
+  'turf-parrilla-boedo': [-34.6330562, -58.4179978],
+  'la-casa-blanca-de-habana': [-34.5891379, -58.4995025],
+  'parrilla-don-jorge': [-34.5932879, -58.444356],
+  'fantasy-skate': [-34.6095995, -58.5151988],
 };

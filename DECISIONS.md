@@ -2421,3 +2421,10 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **06–09/12** (detalle en `DECISIONS.md`): fotos ilustrativas sin personas ni Unsplash (abierto: la portada repite
   Caminito); una historia por pieza; links `/ig`, `/fb/<ruta>`, `/yt/<ruta>`; redes sin duplicados; alarma de robots;
   Desafío del día, Gastronomía, TikTok en bandeja, auditoría total; curaduría (84 fuentes), COO, `/en`, `/juegos`, Ideas.
+
+## Mejora diaria (12/12/2026)
+- **Revisión rotativa:** 10 planes de casa/barrio (`carta-014` a `carta-023`) revisados: pasos posibles, sin precios ni horarios; `updatedAt` 12/12.
+- **Lugares:** +6 verificados con dos fuentes abiertas (NoSSo, Mondongo & Coliflor, Turf, La Casa Blanca de Habana, Don Jorge, Fantasy Skate); Floresta y Villa Pueyrredón suman intro de barrio. 398 lugares; meta 10x lejos (no llegó a 10-15: sin segunda fuente se descarta). Sin foto propia: sale la de referencia. Gardiner quedó afuera: sin coordenadas exactas no se publica.
+- **Blog:** `bodegones-de-buenos-aires` y `planes-distintos-en-buenos-aires` (portada del segundo con cartel chico de marca al fondo: revisar).
+- **Prioridades del analista:** ninguna pendiente que me correspondiera (las que quedan son del curador).
+- **Propuestas nuevas:** #26 "Si llueve mañana" en portada, #27 guía de enero, #28 WhatsApp por ficha. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
