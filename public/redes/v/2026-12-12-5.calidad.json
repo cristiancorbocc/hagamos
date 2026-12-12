@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2542324,
+  "bitrate": 2886104,
   "seconds": 46.8,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -17,9 +17,9 @@
     "fecha": "2026-12-11",
     "video": "presentación con Albus",
     "musica": "Happy Alley, Kevin MacLeod, CC BY 4.0",
-    "zonaSegura": "reencuadrado dentro de la zona segura de TikTok y Reels (arriba 220, abajo 480, izq 60, der 140)"
+    "zonaSegura": "rearmado a pantalla completa: celular a la izquierda, Albus más chico, subtítulos arriba de la franja de TikTok (zonas de TikTok y Reels)"
   },
-  "at": "2026-12-11T23:19:29.895Z",
+  "at": "2026-12-12T00:55:45.606Z",
   "ok": true,
   "problems": []
 }
