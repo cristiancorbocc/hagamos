@@ -14,6 +14,7 @@ import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
 import { VolverArriba } from './VolverArriba';
 import { MiSalidaAcceso } from './MiSalidaAcceso';
+import { AlbusPie } from './Albus';
 import { isEnglishPath, otherLanguagePath } from '../i18n/langSwitch';
 import { ssrComponents } from '../ssrComponents';
 
@@ -282,6 +283,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="container footer-inner">
+          <AlbusPie />
           <nav className="footer-social" aria-label={en ? 'Follow us' : 'Nuestras redes'}>
             <span className="footer-social__label">
               {en ? 'Follow @chehagamos: a new plan every day (in Spanish)' : 'Seguinos en @chehagamos: un plan nuevo todos los días'}

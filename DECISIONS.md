@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Albus, la mascota, animado en el sitio y los juegos (11/12/2026, dueño)
+- Pedido del dueño: "presencia de Albus en todo el sitio web como así también en los juegos con diferentes
+  animaciones […] Son detalles, no es parte del foco del sitio web". Las poses son sus dibujos (mandados por WhatsApp,
+  recortados sin fondo): 8 WebP de 200 px y ~9 kB en `public/marca/albus/`, todas con el mismo encuadre para poder
+  cambiar de pose sin que el cuerpo salte. No se generó ninguna imagen nueva.
+- Dónde aparece: pie de todas las páginas (respira, deja huellitas y cada tanto saluda; saluda al pasar el mouse),
+  404 en castellano e inglés (se asoma sorprendido), Guardadas vacía (duerme), agenda vacía (aburrido) y búsqueda sin
+  resultados (huellitas), portada de Juegos (guiña), carteles de Famoso por barrio (festeja al acertar, se sorprende
+  con el rebote), Desafío del día (festeja o se sorprende en cada respuesta; al final, según el puntaje) y final de
+  Famoso por barrio (festeja).
+- Reglas: siempre decorativo (`aria-hidden`, alt vacío), nunca tapa texto ni botones (flota o va en su propia fila) y
+  nunca recibe toques; todo se apaga con `prefers-reduced-motion`. Su CSS va aparte (`src/components/Albus.css`, se
+  baja cuando aparece) porque app.css está en 11,0 de 11 kB; lo de los juegos vive en `JuegosPage.css`.
 ## Albus, la mascota, y su material en el repo para rehacer el video (11/12/2026, dueño)
 
 - **Personaje:** para el video de presentación ("la pieza más importante porque es la presentación pública") el dueño

@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import './SavedPage.css';
+import { Albus } from '../components/Albus';
 import { ClearData } from '../components/ClearData';
 import { InstallApp } from '../components/InstallApp';
 import { DraftBadge, MissionMeta } from '../components/MissionMeta';
@@ -216,6 +217,7 @@ export function SavedPage() {
       >
         {items.length === 0 ? (
           <div className="empty-state">
+            <Albus pose="duerme" size={80} />
             <p className="empty-title">
               {active === 'saved'
                 ? hayFinde

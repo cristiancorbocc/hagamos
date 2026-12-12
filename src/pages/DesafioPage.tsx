@@ -4,6 +4,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { PageHeading } from "../components/PageHeading";
 import { trackEvent } from "../analytics/analytics";
 import { Link } from "../router";
+import { Albus } from "../components/Albus";
 import { FAMOSO_PATH, verbo } from "../juegos/famosoPorBarrio";
 import {
   DESAFIO_FAQ,
@@ -220,6 +221,7 @@ function Pregunta({
       </div>
       {respondida && (
         <div className="juego-resultado" role="status" tabIndex={-1} ref={foco}>
+          <Albus key={i} pose={bien ? "festeja" : "sorpresa"} size={64} className="juego-albus juego-albus--lado" />
           <p className="juego-resultado-titulo">{bien ? "¡Bien!" : `No: era ${era}.`}</p>
           <p>{p.dato}</p>
           <button type="button" className="btn btn--primary" onClick={onSeguir}>
@@ -266,6 +268,7 @@ function Final({
   return (
     <>
       <section className="juego-resultado desafio-final" aria-labelledby="desafio-final">
+        <Albus pose={n >= 4 ? "festeja" : n >= 2 ? "feliz" : "guino"} size={72} className="juego-albus juego-albus--lado" />
         <h2 className="juego-resultado-titulo" id="desafio-final" tabIndex={-1} ref={foco}>
           {n} de {PREGUNTAS_DESAFIO}. {frase(n)}
         </h2>

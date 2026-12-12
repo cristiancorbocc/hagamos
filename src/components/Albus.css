@@ -1,0 +1,97 @@
+/* Albus, la mascota (dueño, 11/12/2026). Detalle: chico, decorativo, nunca tapa ni recibe toques.
+   Se baja aparte (app.css está al límite de 11 kB): lo pide useAlbusCss() en src/components/Albus.tsx. */
+.albus {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+@media (prefers-color-scheme: dark) {
+  .albus { filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.5)); }
+}
+.albus-huellas {
+  display: inline-flex;
+  gap: 6px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.albus-huella {
+  width: 14px;
+  height: 14px;
+  background: var(--ink-muted);
+  opacity: 0.35;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='13.5' rx='4.6' ry='3.8'/%3E%3Cellipse cx='4.2' cy='8.2' rx='1.9' ry='2.4'/%3E%3Cellipse cx='8' cy='5' rx='1.9' ry='2.5'/%3E%3Cellipse cx='12' cy='5' rx='1.9' ry='2.5'/%3E%3Cellipse cx='15.8' cy='8.2' rx='1.9' ry='2.4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transform: rotate(90deg);
+  animation: albus-pisa 6s var(--ease) infinite both;
+}
+.albus-huella:nth-child(odd) {
+  margin-bottom: 9px;
+}
+.albus-huella--1 { animation-delay: 0.35s; }
+.albus-huella--2 { animation-delay: 0.7s; }
+.albus-huella--3 { animation-delay: 1.05s; }
+.albus-huella--4 { animation-delay: 1.4s; }
+@keyframes albus-pisa {
+  0%, 4% { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  10%, 70% { opacity: 0.35; transform: rotate(90deg) scale(1); }
+  85%, 100% { opacity: 0; transform: rotate(90deg) scale(1); }
+}
+.albus-pie {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+.albus-pie__gato {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  transform-origin: 50% 100%;
+  animation: albus-respira 3.2s ease-in-out infinite;
+}
+.albus-pie .albus-pie__saluda {
+  display: block;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: albus-saluda 6s steps(1) infinite;
+}
+.albus-pie:hover .albus-pie__saluda {
+  opacity: 1;
+  animation: none;
+}
+@keyframes albus-respira {
+  50% { transform: scale(1.03, 0.97); }
+}
+@keyframes albus-saluda {
+  0%, 30%, 40%, 100% { opacity: 0; }
+  25%, 35% { opacity: 1; }
+}
+.albus-asoma {
+  overflow: hidden;
+  height: 88px;
+  margin-top: var(--s5);
+  border-bottom: 2px solid var(--border);
+}
+.albus-asoma .albus {
+  margin-left: var(--s4);
+  transform: translateY(26px);
+  animation: albus-sube 900ms 400ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes albus-sube {
+  from { transform: translateY(100%); }
+}
+.empty-state .albus,
+.empty-results .albus-huellas {
+  margin-bottom: var(--s3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .albus,
+  .albus-huella,
+  .albus-pie__gato,
+  .albus-pie__saluda {
+    animation: none !important;
+  }
+  .albus-huella { opacity: 0.35; }
+}

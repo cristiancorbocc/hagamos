@@ -59,6 +59,8 @@ eso está `--accent`. Nunca violeta, degradés en texto ni colores fijos en el C
 ## 5. Movimiento
 
 - Corto y con propósito: 180–220 ms (`--motion`), curva `--ease`. Todo se apaga con `prefers-reduced-motion`.
+- Excepción: Albus, la mascota (dueño, 11/12/2026), es el único detalle que se mueve solo (respira, saluda, huellitas).
+  Chico, decorativo y en lugares de pausa (pie, 404, estados vacíos, juegos); nunca en tarjetas ni filtros.
 - **Todo lo que se toca responde:** hover visible (tinte o cambio de fondo), foco con anillo `--focus`, presionado
   `scale(0.98)`. Sin inclinaciones, carruseles automáticos, parallax en texto ni cosas que aparecen al hacer scroll.
 - Estados obligatorios en cada componente: hover, foco, activo, deshabilitado, cargando ("Cargando…", nunca un hueco)

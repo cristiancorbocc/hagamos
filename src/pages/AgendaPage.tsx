@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useSyncExternalStore, type MouseEvent } from 'react';
+import { Albus, Huellitas } from '../components/Albus';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
 import { trackEvent } from '../analytics/analytics';
@@ -489,6 +490,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
       {scoped.length === 0 ? (
         <div className="empty-state">
+          <Albus pose="aburrido" size={80} />
           <p className="empty-title">Todavía no hay actividades vigentes para mostrar.</p>
           <p>
             Las fuentes todavía no publicaron actividades vigentes. Las revisamos automáticamente todos los días;
@@ -725,6 +727,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           )}
           {visible.length === 0 ? (
             <div className="empty-results">
+              <Huellitas />
               <div className="notice notice--info">
                 <p>
                   {searching

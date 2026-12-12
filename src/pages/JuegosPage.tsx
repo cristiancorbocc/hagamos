@@ -1,4 +1,5 @@
 import "./JuegosPage.css";
+import { Albus } from "../components/Albus";
 import { PageHeading } from "../components/PageHeading";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Link } from "../router";
@@ -16,6 +17,8 @@ export function JuegosPage() {
     <>
       <Breadcrumbs trail={[["Juegos", "/juegos"]]} />
       <div className="juego">
+        {/* Flota a la derecha del título: el texto lo rodea, nunca queda tapado. */}
+        <Albus pose="guino" size={64} className="juego-albus juego-albus--hub" />
         <p className="eyebrow">Gratis y sin registrarse</p>
         <PageHeading title="Juegos porteños" />
         <p className="juegos-bajada">Cultura porteña para jugar en la mesa o de a uno.</p>

@@ -17,6 +17,8 @@ Para lo visual, sumar `hagamos-ux-ui` e `impeccable`; para el código, `web-dev`
 - Verdad: cada dato del juego sale de una fuente verificada (pistas: barrio + año y después hitos reales).
   Excluidos y quiénes se quedan: `EXCLUIDOS` en `src/juegos/famosos.ts` (no volver a proponer sacar a Moria ni a Sofovich).
 - Música propia lo-fi + funk suave (`src/juegos/musica.ts`); nunca 8-bit ni retro. Video explicativo antes de jugar.
+- Albus, la mascota (dueño, 11/12/2026), acompaña los juegos: festeja al acertar, se sorprende con el error y guiña
+  en la portada. Componente `Albus` (`src/components/Albus.tsx`), siempre decorativo y sin tapar nada.
 
 ## La vara de calidad (qué hace grande a un juego)
 1. **Bucle central claro en 5 segundos:** la persona entiende qué hacer sin leer. Primera jugada en ≤10 s desde que entra.

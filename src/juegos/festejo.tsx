@@ -6,6 +6,7 @@
  */
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { Jugada } from './famosoPorBarrio';
+import { Albus } from '../components/Albus';
 
 /** Sin movimiento: tests (jsdom), pre-render o quien pidió menos animación. */
 export function sinMovimiento(): boolean {
@@ -110,6 +111,7 @@ export function Cartel({ tipo, texto, puntos, color, pasa }: { tipo: 'bien' | 'm
   }, [sonar, tipo]);
   return (
     <div className={`juego-cartel juego-cartel--${tipo} juego-c-${color}${pasa ? ' juego-cartel--pasa' : ''}`} aria-hidden="true" data-t={texto} data-p={puntos}>
+      <Albus pose={tipo === 'bien' ? 'festeja' : 'sorpresa'} size={56} className="juego-albus" />
       {tipo === 'bien' && <span className="juego-tilde" />}
       {tipo === 'bien' && <Confeti />}
     </div>

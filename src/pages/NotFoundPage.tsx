@@ -1,3 +1,4 @@
+import { Albus } from '../components/Albus';
 import { PageHeading } from '../components/PageHeading';
 import { isEnglishPath } from '../i18n/langSwitch';
 import { Link, useRouter } from '../router';
@@ -21,6 +22,9 @@ export function NotFoundPage() {
             Places in English
           </Link>
         </div>
+        <div className="albus-asoma" aria-hidden="true">
+          <Albus pose="sorpresa" size={96} />
+        </div>
       </div>
     );
   }
@@ -35,6 +39,9 @@ export function NotFoundPage() {
         <Link to="/ideas" className="btn btn--secondary">
           Buscar un plan
         </Link>
+      </div>
+      <div className="albus-asoma" aria-hidden="true">
+        <Albus pose="sorpresa" size={96} />
       </div>
     </div>
   );

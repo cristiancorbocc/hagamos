@@ -1,5 +1,6 @@
 import './JuegosPage.css';
 import { useMusica } from '../juegos/musica';
+import { Albus } from '../components/Albus';
 import { Cartel, Confeti, PuntosVivos, Racha, SonidoEncendido, rachas } from '../juegos/festejo';
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { PageHeading } from '../components/PageHeading';
@@ -1387,6 +1388,7 @@ function Final({ p, onOtra, onNueva }: { p: Partida; onOtra: () => void; onNueva
       <span className={`juego-c-${p.config.equipos[orden[0]!]!.color}`} aria-hidden="true">
         <Confeti largo n={40} />
       </span>
+      <Albus pose="festeja" size={72} className="juego-albus juego-albus--lado" />
       <p className="eyebrow">Final</p>
       <h2 className="juego-titulo">{gan.length === 1 ? `¡Ganó ${p.config.equipos[gan[0]!]!.nombre}!` : '¡Empate en el primer puesto!'}</h2>
       <ol className="juego-tabla juego-podio">
