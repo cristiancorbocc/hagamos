@@ -16,7 +16,7 @@ para sumar o sacar actividades.
 `content/analytics/latest.json` (qué buscan y qué miran en la agenda: `pages`, `searchConsole`, `noResults`).
 
 ## Qué agenda cubrís
-- `content/events.json` lo llena solo el importador de fuentes abiertas (Turismo BA, Complejo Teatral, Palacio Libertad). **No lo toques.**
+- `content/events.json` lo llena solo el importador: fuentes abiertas (Turismo BA, Complejo Teatral, Palacio Libertad) y, desde el 12/12/2026, Teatrina, Livepass y AllAccess (solo hechos: qué, cuándo, dónde y link). **No lo toques.** Lo que el robot ya trae de esas tres no hace falta cargarlo a mano.
 - `content/curated-events.json` es tuyo: lo que no está en fuentes abiertas, es decir, recitales, teatro comercial e independiente, ópera, ballet, stand-up, jazz, fiestas, festivales, ferias, mercados, gastronomía, muestras, deporte, actividades para chicos y todo lo gratis.
 - Mirá los próximos 30 días, con prioridad a **hoy, este finde y lo gratis**, que es lo que más se busca.
 
@@ -35,6 +35,9 @@ para sumar o sacar actividades.
       7 a 14 días, con mes y año (4 de rubros flojos, 3 de la rueda de barrios, 1 del barrio con menos cobertura, 2 de
       nicho y 2 de gratis del finde). Rueda: Chacarita, Villa Crespo, Colegiales, San Telmo, Almagro, Boedo, Caballito,
       Belgrano, Saavedra, Parque Patricios (tres por día, desde donde quedó la bitácora);
+   0. **Los lunes, radar de fuentes** (dueño, 12/12/2026: "Que pueda encontrarlos sólo"): antes del barrido, buscá
+      salas, ciclos y organizadores que no están en el catálogo, validalos y sumalos o proponé un robot. Paso a paso en
+      `docs/PROTOCOLO_CURADURIA.md`, "Radar semanal de fuentes"; lo anotás en `content/curaduria/radar-fuentes.md`;
    3. **Auto-aprendizaje:** cada fuente oficial nueva que te dio un plan válido (sala, centro cultural, organizador,
       ticketera) se suma al catálogo con `vertical`, `acceso`, `estado`, `alta` y `origen: "descubrimiento"`.
       Medios, blogs, agregadores y redes no entran como fuente;

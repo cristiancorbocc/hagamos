@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { extractCtCards, importComplejoTeatral } from './complejoTeatral';
 import { normalizeCategory, parseSchedule, validateEvent } from './importer';
 import { findJsonLdEvents, localDate, normalizeJsonLdEvent } from './jsonld';
-import { ENABLED_SOURCES, SOURCES } from './sources';
+import { ENABLED_SOURCES, LECTORES_SOLO_HECHOS, SOURCES } from './sources';
 
 describe('registro de fuentes', () => {
   it('solo se habilitan fuentes con licencia abierta o permiso escrito, con evidencia', () => {
@@ -13,15 +13,23 @@ describe('registro de fuentes', () => {
     }
   });
 
-  it('ninguna fuente privada está habilitada sin permiso escrito', () => {
+  it('una fuente privada solo se habilita con permiso escrito o, solo para hechos, con la decisión del dueño anotada', () => {
     for (const s of SOURCES.filter((x) => x.kind === 'privada')) {
-      if (s.permission !== 'written') expect(ENABLED_SOURCES).not.toContain(s);
+      if (s.permission === 'written') continue;
+      if (s.permission !== 'public-facts') {
+        expect(ENABLED_SOURCES).not.toContain(s);
+        continue;
+      }
+      // Solo hechos (dueño, 12/12/2026): un lector que no copia textos ni precios, con el robots.txt relevado.
+      expect(LECTORES_SOLO_HECHOS, s.id).toContain(s.reader);
+      expect(s.evidence, s.id).toMatch(/Dueño, 12\/12\/2026/);
+      expect(s.evidence, s.id).toMatch(/robots\.txt/);
     }
   });
 
-  it('hoy: Turismo BA, Complejo Teatral y Palacio Libertad habilitadas; ninguna privada sin permiso', () => {
-    expect(ENABLED_SOURCES.map((s) => s.id)).toEqual(['tba', 'ct', 'pl']);
-    expect(ENABLED_SOURCES.every((s) => s.kind === 'oficial')).toBe(true);
+  it('hoy: las tres oficiales y, solo para hechos, Teatrina, Livepass y AllAccess', () => {
+    expect(ENABLED_SOURCES.map((s) => s.id)).toEqual(['tba', 'ct', 'pl', 'teatrina', 'livepass', 'allaccess']);
+    expect(ENABLED_SOURCES.filter((s) => s.kind === 'privada').every((s) => s.permission === 'public-facts')).toBe(true);
   });
 
   it('ids únicos', () => {

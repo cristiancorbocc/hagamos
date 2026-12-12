@@ -55,6 +55,35 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
 - Una fuente que da 3 corridas seguidas sin planes nuevos o que se cae pasa a `estado: "dormida"` (se mira una vez
   por semana) y se dice en la bitácora.
 
+## Radar semanal de fuentes: el sitio busca fuentes solo (dueño, 12/12/2026)
+El dueño (12/12/2026): "Que pueda encontrarlos sólo, no esperar a que yo tenga que venir con el input. Proactividad
+espero". Por eso, **todos los lunes**, antes del barrido, el curador corre el radar de fuentes. Solo WebSearch y
+WebFetch (gratis): sin Firecrawl y sin leer Instagram hasta que el dueño diga que sí.
+1. **Dónde buscar salas, ciclos y organizadores que faltan** (mínimo 15 búsquedas):
+   - barrio + rubro ("centro cultural Boedo agenda", "milonga Almagro", "ciclo de jazz Colegiales"), recorriendo los
+     48 barrios en tres semanas, empezando por los de menos cobertura;
+   - los lugares que nombran las guías y medios de la semana (Baires Secreta, Descubrir Buenos Aires, la agenda LINDA de
+     la Ciudad, suplementos de espectáculos): cada sala u organizador que aparece se mira contra el catálogo;
+   - las salas que ya trae el robot desde Teatrina y las boleterías (`venue` en `content/events.json`) y que no
+     tienen entrada propia en `content/fuentes-curaduria.json`.
+2. **Validación automática de cada candidata** (todo tiene que dar sí):
+   - su página propia abre hoy (sala, centro cultural, organizador; no una red ni un medio);
+   - su robots.txt deja leer esa página;
+   - queda en la Ciudad (dirección con calle y barrio);
+   - publica planes con fecha en los próximos 30 días;
+   - cuántos de esos planes **no** están en `content/events.json` ni en `content/curated-events.json`.
+3. **Qué se hace con cada una:**
+   - **hasta 30 planes que faltan:** se suma al catálogo con `origen: "radar"` y `alta` de hoy, y sus planes entran
+     esa misma noche por la curaduría (verificados como siempre);
+   - **más de 30:** conviene un robot. Va a la lista "Para revisar" con la propuesta (qué páginas leer y cuántos planes
+     suma); el robot se arma en un PR y se suma recién cuando el dueño diga que sí;
+   - **no pasa la validación:** queda anotada con el motivo y no se vuelve a mirar en 8 semanas.
+4. **Control de huecos (porcentaje):** se toman 20 planes al azar de las candidatas y de las guías de la semana y se
+   cuenta cuántos ya están en la agenda. El porcentaje que falta es el número a bajar semana a semana.
+5. **Dónde queda:** `content/curaduria/radar-fuentes.md`, una sección por lunes con las búsquedas, las candidatas
+   (sumadas, para revisar, descartadas y por qué) y el control de huecos. Una línea en la bitácora de la agenda y en
+   el resumen de los lunes: "Radar: N fuentes nuevas, N para revisar, huecos X %".
+
 ## Agenda anual de la Ciudad: fecha y lugar (dueño, 11/12/2026)
 La agenda anual de la Ciudad (`linda.buenosaires.gob.ar/agenda-anual/<año>?mes=<mes>`, fuente `linda-agenda-anual`)
 es fuente oficial de **fecha y lugar** de los grandes eventos (recitales, festivales, fiestas). Si la boletería o la

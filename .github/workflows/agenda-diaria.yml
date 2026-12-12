@@ -45,7 +45,8 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 25 min (12/12/2026): Teatrina y las boleterías suman ~4 min de pedidos espaciados.
+    timeout-minutes: 25
     steps:
       # Sin el token en .git/config (auditoría SEG-02): npm ci y el build no lo ven. Lo recibe solo el paso que guarda.
       - uses: actions/checkout@v5
