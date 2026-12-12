@@ -29,7 +29,8 @@ describe('motor editorial evolutivo 70/20/10', () => {
     expect(reg.formatos.filter((f) => f.estado === 'ALWAYS_ON')).toHaveLength(3);
     expect(reg.formatos.filter((f) => f.estado === 'TESTING')).toHaveLength(9);
     expect(reg.formatos).toHaveLength(12);
-    expect(reg.formatos.every((f) => f.pruebas_realizadas === 0)).toBe(true);
+    // El robot suma pruebas a medida que publica (12/12): solo exigimos un conteo válido.
+    expect(reg.formatos.every((f) => Number.isInteger(f.pruebas_realizadas) && f.pruebas_realizadas >= 0)).toBe(true);
   });
 
   it('reparte cerca de 70/20/10, explota lo que más rinde y nunca repite formato en turnos seguidos', () => {

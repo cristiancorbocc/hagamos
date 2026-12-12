@@ -24,7 +24,8 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 ## Las reglas de siempre (no se negocian)
 - **Nada generado por IA**, nada de Google Maps, nada de fotos de las fuentes (sitios de los lugares).
 - **Una foto de banco casi nunca muestra ESE lugar.** Si no es el lugar exacto, se marca "Foto ilustrativa" (es
-  verdad, no es crédito: se mantiene).
+  verdad, no es crédito: se mantiene). Nunca se le saca color a ninguna foto, tampoco a las ilustrativas (dueño,
+  12/12/2026: "le saca atractividad"); el pie alcanza para distinguirlas.
 - **Jerarquía (dueño, 06/12/2026: "100% de planes con referencia fotográfica, cero placas vacías y cero
   repetición"):** 1) foto exacta del lugar, la sala o la escapada (única en todo el sitio); 2) si no hay, una foto
   real de **referencia de su categoría** (museos, escena, gastronomía, aire libre, escapadas y, desde el 08/12/2026,

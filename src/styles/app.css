@@ -3825,16 +3825,13 @@ a.who-option {
   font-weight: 750;
 }
 
-/* Todas las fotos con el mismo tratamiento (mismo tono aunque vengan de autores distintos). */
+/* Fotos con su color completo (dueño, 12/12/2026): ninguna foto pierde color, tampoco las ilustrativas
+   (ya llevan el pie "Foto ilustrativa"). Solo un toque de contraste parejo entre autores. */
 .card-photo img,
 .city-thumb,
 .photo-tile img,
 .escapada-card__media img {
-  filter: saturate(0.9) contrast(1.05);
-}
-/* Fotos de referencia con un tinte cálido propio (07/12/2026): se distinguen de un vistazo de la foto real. */
-.card-photo:has(.ilustrativa) img {
-  filter: grayscale(0.6) sepia(0.35) contrast(1.05);
+  filter: contrast(1.05);
 }
 
 /* Baldosas con foto: el texto va sobre la foto, con degradé (más atractivas y la mitad de alto). */
