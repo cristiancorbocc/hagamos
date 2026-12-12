@@ -236,3 +236,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Fuentes nuevas al catálogo:** no se tocó el catálogo (Centro Cultural Nueva Uriarte y Café Berlín venden por Livepass, ya listada).
 - **Hueco más grande:** ferias y gastronomía del finde fuera de Palermo, y teatro independiente (Alternativa Teatral sigue bloqueada).
 - **Idea:** que el importador lea la cartelera de Livepass (88 eventos con fecha y hora en la ficha) para Café Berlín y el CCNU.
+
+## 12/12/2026 (barrios sin plan, scorecard)
+- **Barrios sin ningún plan vigente (17):** Agronomía, Boedo, Constitución, Flores, Monte Castro, Parque Chas, Vélez Sarsfield, Versalles, Villa del Parque, Villa General Mitre, Villa Lugano, Villa Luro, Villa Ortúzar, Villa Pueyrredón, Villa Real, Villa Riachuelo, Villa Santa Rita.
+- **Resultado:** 0 barrios nuevos cubiertos; 1 corrección (Divididos en Teatro Flores: fechas 9, 10, 16 y 17 según teatroflores.com, antes figuraban 10, 11, 15 y 17). El teatro queda en Floresta por dirección (Rivadavia 7806), aunque la sala dice "Barrio Flores".
+- **Descartado por no verificable:** Muestras de talleres de centros culturales (PDF de la Ciudad): casi todas terminan antes del 12/12 (solo Discepolín 12/12 en Saavedra y Pugliese 14/12 en Villa Crespo). "Aniversarios Porteños" (Casa de la Cultura, Av. de Mayo 575): Vélez Sarsfield 12/12 y Liniers 18/12 se hacen en Monserrat, no en el barrio. 100 Vueltas del autódromo: la nota era de 2024. Sin cronograma 2026 publicado de Navidad en los barrios, Sabe la Tierra ni Verano en las plazas.
+- **Idea:** programar una corrida con Firecrawl sobre las páginas de cada comuna y de los centros culturales de la Ciudad en enero, cuando salga Verano en las plazas (7/1 a 21/2).

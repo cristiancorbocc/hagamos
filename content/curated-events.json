@@ -4772,19 +4772,19 @@
     "lat": -34.63223,
     "lng": -58.47476,
     "free": null,
-    "start": "2026-12-10",
+    "start": "2026-12-09",
     "end": "2026-12-17",
     "days": [
+      "2026-12-09",
       "2026-12-10",
-      "2026-12-11",
-      "2026-12-15",
+      "2026-12-16",
       "2026-12-17"
     ],
-    "schedule": "Jueves 10, viernes 11, martes 15 y jueves 17 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
+    "schedule": "Miércoles 9, jueves 10, miércoles 16 y jueves 17 de diciembre. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://teatroflores.com/evento.php?id=421",
+    "sourceName": "Teatro Flores",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "cur-bandalos-chinos-c-art-media-2026",
