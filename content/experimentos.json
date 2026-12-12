@@ -23,6 +23,21 @@
       "origen": "content/orquestador/mejoras.md (08/12)"
     },
     {
+      "id": "G-1412-citas-ia",
+      "area": "medicion",
+      "titulo": "Citas en IAs: % de 20 preguntas fijas donde ChatGPT, Copilot, Perplexity, Gemini o Google AI Overviews nos nombran",
+      "hipotesis": "Con respuestas directas de 40 a 60 palabras, tablas y fechas de verificación en las guías, las IAs empiezan a nombrarnos o linkearnos en preguntas de planes en Buenos Aires.",
+      "metrica": { "tipo": "manual", "fuente": "content/geo/citas.json (node scripts/geo/citas.mjs --sumar) → meses → pct_preguntas_citadas; preguntas en content/geo/preguntas.json" },
+      "fuente": "content/geo/citas-AAAA-MM-DD.md, anotado a mano o por la rutina SEO/GEO (docs/SEO_GEO.md §7)",
+      "linea_base": { "valor": null, "nota": "primera medición 14/12" },
+      "umbral": { "texto": "Enero 2027: al menos 10 % de las 20 preguntas con una cita (nombre o link) en alguna IA, o subir 5 puntos sobre la primera medición si esa ya fue 10 % o más", "fijado_12_12": true },
+      "inicio": "2026-12-14",
+      "lectura": "2027-01-01",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "hallazgo GEO-03 (auditoría 12/12/2026)"
+    },
+    {
       "id": "M-0909-fechas-exactas",
       "area": "seo",
       "titulo": "Fechas exactas en los títulos de las páginas de fechas",

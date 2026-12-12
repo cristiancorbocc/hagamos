@@ -3,7 +3,7 @@
 > Lo escribe `node scripts/experimentos.mjs --reporte` desde `content/experimentos.json` (registro único). La propuesta es del evaluador:
 > la decisión escrita la deja quien cierra el experimento. Reglas: `.claude/agents/orquestador.md` y `daily-product-growth-engine`.
 
-**13 experimentos para leer esta semana, 10 sin datos (1 con la fecha ya vencida; detalle en content/experimentos.md).** Abiertos: 22 de 22.
+**13 experimentos para leer esta semana, 10 sin datos (1 con la fecha ya vencida; detalle en content/experimentos.md).** Abiertos: 23 de 23.
 
 ## Para leer esta semana (o vencidos)
 
@@ -35,4 +35,5 @@
 | G-1112-nos-vemos-el-31 | producto | "Nos vemos el 31": invitación por WhatsApp desde la página de fin de año | 25/12 | perdió (adelanto, aún no vence) | 4 share (28 días) |
 | P3 | redes | Los lenguajes de edición collage y giro 3D enganchan más que la clásica. | 26/12 | sin datos | retención media y vistas por edición en content/social/aprendizajes.md y personas por pieza en por-pieza.mjs (todavía no hay cálcu |
 | S-0912-paginas-fechas | seo | Páginas de fechas (Nochebuena, Navidad, 31/12, Año Nuevo, Reyes): sesiones de Google en su | 26/12 | sin datos | sin cálculo automático: GA4: sessionSource = google y landingPage = cada página, por fecha (el 26/12 las del 24 y 25; el 02/01 las |
+| G-1412-citas-ia | medicion | Citas en IAs: % de 20 preguntas fijas donde ChatGPT, Copilot, Perplexity, Gemini o Google  | 01/01 | sin datos | sin cálculo automático: content/geo/citas.json (node scripts/geo/citas.mjs --sumar) → meses → pct_preguntas_citadas; preguntas en  |
 | P5 | redes | Un corte de 12 a 16 s en loop retiene más y llega a más no seguidores que el video de 21 a | – | sin datos | cuando video.mjs arme el corte corto; el cierre es 2 semanas después |
