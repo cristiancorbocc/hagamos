@@ -12,5 +12,13 @@
     "format": "photo",
     "at": "2026-12-12T18:30:20.890Z",
     "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1694823559057708",
+    "url": "https://www.facebook.com/reel/1694823559057708",
+    "format": "reel",
+    "at": "2026-12-12T18:30:34.954Z",
+    "texto_final": "Cómo hacer una tarde en San Telmo sin cansarte: el Mercado de San Telmo, Bar El Federal y Parque Lezama.\nEl error típico es querer verlo todo. Confirmá días y horarios en la fuente. Los 4 lugares de San Telmo, con mapa y cómo llegar: https://www.chehagamos.com/fb/barrios/san-telmo",
+    "link_final": "https://www.chehagamos.com/fb/barrios/san-telmo"
   }
 }
