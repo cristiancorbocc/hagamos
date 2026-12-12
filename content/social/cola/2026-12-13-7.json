@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-13",
+  "publishAt": "18:30",
+  "pillar": "Plan para guardar",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/cafe-de-garcia",
+  "barrio": "Villa Devoto",
+  "formatoEditorial": "segun-con-quien",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#plaza-arenales",
+    "src/places/details.ts#plaza-arenales",
+    "src/places/places.ts#cafe-de-garcia",
+    "src/places/details.ts#cafe-de-garcia",
+    "src/places/places.ts#bar-aleman",
+    "src/places/details.ts#bar-aleman"
+  ],
+  "contexto": {
+    "dia_semana": "domingo",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "domingo",
+    "angulo": "Domingo con lunes hábil: planes tranquilos de tarde, temprano a la noche y cerca, o anticipar la agenda de la semana.",
+    "serie": "finde-en-caba",
+    "franja": "tarde"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Una salida a Devoto que cambia según la compañía se manda al grupo más que un lugar suelto.",
+    "cambio": "Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Devoto un domingo, según con quién vayas",
+      "subtitle": "Plaza, billares o bodegón"
+    },
+    {
+      "kind": "item",
+      "title": "En pareja: Plaza Arenales",
+      "lines": [
+        "El centro de Devoto, con casonas alrededor.",
+        "Calles arboladas para caminar."
+      ],
+      "grafico": true,
+      "lugar": "plaza-arenales",
+      "barrio": "Villa Devoto"
+    },
+    {
+      "kind": "item",
+      "title": "Con amigos: Café de García",
+      "lines": [
+        "Bar notable abierto en 1927.",
+        "Billares y picada de muchos platitos."
+      ],
+      "grafico": true,
+      "lugar": "cafe-de-garcia",
+      "barrio": "Villa Devoto"
+    },
+    {
+      "kind": "item",
+      "title": "Con hambre: Bar Alemán",
+      "lines": [
+        "Bodegón con más de un siglo de historia.",
+        "Milanesas enormes."
+      ],
+      "grafico": true,
+      "lugar": "bar-aleman",
+      "barrio": "Villa Devoto"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo a quien va con vos",
+      "subtitle": "Más barrios en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Devoto un domingo, según con quién vayas:\n\nEn pareja: Plaza Arenales, el centro del barrio, con casonas alrededor\nCon amigos: Café de García, bar notable abierto en 1927, con billares y picada\nCon hambre: Bar Alemán, bodegón de más de un siglo, famoso por sus milanesas\n\nConfirmá días y horarios en la fuente. Mandáselo a quien va con vos.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #villadevoto #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Devoto un domingo, según con quién vayas.",
+      "En pareja: Plaza Arenales, el centro de Villa Devoto.",
+      "Con amigos: Café de García, bar notable de 1927 con billares.",
+      "Con hambre: Bar Alemán, bodegón de más de un siglo.",
+      "Cierre: mandáselo a quien va con vos. Más barrios en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Devoto un domingo según con quién vayas",
+    "caption": "Plaza Arenales, Café de García y Bar Alemán. Mandáselo a quien va con vos. Más en chehagamos.com #buenosaires #villadevoto #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 planes en Villa Devoto según con quién vayas, Buenos Aires #Shorts",
+    "description": "Villa Devoto según con quién vayas: Plaza Arenales, Café de García y Bar Alemán. Más: https://www.chehagamos.com/lugares/cafe-de-garcia\n\n#buenosaires #villadevoto"
+  },
+  "facebook": {
+    "text": "Devoto un domingo. Plaza Arenales en pareja, Café de García con amigos y Bar Alemán con hambre. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/cafe-de-garcia"
+  },
+  "voz": {
+    "quien": "tomas",
+    "cierre": "mandaselo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Devoto un domingo? Nadie va igual, según con quién vayas.",
+      "En pareja, la *Plaza Arenales*, con casonas alrededor.",
+      "Con amigos, el *Café de García*, con billares y picada.",
+      "Con hambre, el *Bar Alemán*, un bodegón de más de un siglo."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-13-6",
+      "publishAt": "15:30",
+      "barrio": "Recoleta"
+    }
+  }
+}
