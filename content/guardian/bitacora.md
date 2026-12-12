@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-12) — sábado (nube)
+- Reporte del robot (11/12): 1033 páginas, 0 problemas. 13 fuentes sin responder (9 de turismo.buenosaires.gob.ar con TimeoutError, 2 de centroculturalrecoleta.org con ERR_SSL_WRONG_VERSION_NUMBER por quinto día seguido, 2 de movistararena.com.ar con TypeError): errores de red, no 404; no se saca nada.
+- `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (10 días); nada que re-verificar.
+- Sábado: `visual.json` (24 páginas, 0 problemas) y `flujos.json` (11/12) sin problemas viejos pendientes; guardian-ux corrió ayer.
+- `qa:visual` y `seguridad --prod` no corridos (sin Chromium/red en la sesión).
+
 ## Guardián (2026-12-11) — viernes (nube)
 - Reporte del robot (10/12): 1003 páginas, 0 problemas. 6 fuentes sin responder (canal26 ECONNRESET; centroculturalrecoleta.org ERR_SSL_WRONG_VERSION_NUMBER por cuarto día seguido; movistararena.com.ar TypeError): errores de red del lado del robot o del sitio, no 404; no se saca nada.
 - `npm run check` fallaba por ortografía ("inflables", agenda importada /agenda/tba-b9yr6m): sumada a `.cspell/palabras.txt`; check en verde.
