@@ -22,7 +22,7 @@ export const EN_PLACES_PATH = '/en/places';
 export const enPlacePath = (id: string) => `${EN_PLACES_PATH}/${id}`;
 
 /** Sections of /en/places, in order. */
-export const EN_SECTIONS = ['Sights and walks', 'Parks', 'Museums', 'Historic cafés', 'Where to eat', 'Bars, jazz and tango', 'Day trips'] as const;
+export const EN_SECTIONS = ['Sights and walks', 'Parks', 'Museums', 'Theaters', 'Historic cafés', 'Where to eat', 'Bars, jazz and tango', 'Day trips'] as const;
 export type EnSection = (typeof EN_SECTIONS)[number];
 
 export const EN_KIND: Record<PlaceKind, string> = {
@@ -65,7 +65,7 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
     tip: 'Walk on along Avenida de Mayo to the Congress: Café Tortoni and Palacio Barolo are on the way.',
   },
   'teatro-colon': {
-    section: 'Sights and walks',
+    section: 'Theaters',
     why: 'One of the world’s great opera houses. Besides the performances, it offers guided tours.',
     about:
       'One of the most important opera houses in the world, famous for its acoustics and its horseshoe-shaped hall. Besides opera, ballet and concerts, it runs guided tours of the hall, the salons and the history of the building.',
@@ -364,6 +364,118 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
     about:
       'Colonia del Sacramento, in Uruguay, is a day trip from Buenos Aires across the Río de la Plata by ferry. Its historic quarter, a UNESCO World Heritage Site, has cobbled streets, a lighthouse and colonial houses.',
     tip: 'Bring your passport or ID: it’s an international trip. Check the entry requirements before you travel.',
+  },
+  'gran-rex': {
+    section: 'Theaters',
+    why: 'A 1937 rationalist landmark on Corrientes: the hall for the big musical shows, with more than three thousand seats.',
+    about:
+      'A classic of Argentine rationalist architecture, designed by Alberto Prebisch, the same architect as the Obelisk. Its large glass facade lets you see the lobby from the sidewalk, and the asymmetrical hall hosts the biggest names in the country and the world.',
+    tip: 'Check the official listings before you go: there is almost always a big show. Arrive early to photograph the lit-up facade.',
+  },
+  'teatro-opera': {
+    section: 'Theaters',
+    why: 'An art deco hall from 1936 on Corrientes, a listed landmark, with big musicals and concerts in a huge auditorium.',
+    about:
+      'A Corrientes classic with roots in 1872, when it was the first theater in Buenos Aires lit by gas. The current building dates from 1936, with an art deco facade inspired by the Rex in Paris, and since the late 1990s it has hosted big musicals and concerts.',
+    tip: 'Pair it with a pizza on the same block before the show: Corrientes is best explored on foot.',
+  },
+  'teatro-el-nacional': {
+    section: 'Theaters',
+    why: 'A Corrientes hall opened in 1906, reopened in 2000 and now one of the most modern in the country.',
+    about:
+      'Opened by Jerónimo Podestá in 1906, it hosted Gardel and Tita Merello. After a fire in 1982 and almost two decades in ruins, it reopened in 2000 with state-of-the-art technology and is one of the strong halls of the commercial theater circuit.',
+    tip: 'A good starting point for an evening on Corrientes: a show, a standing-up slice of pizza and a coffee afterwards.',
+  },
+  'teatro-astros': {
+    section: 'Theaters',
+    why: 'A Corrientes hall opened in 1973 that went from revues to rock and now offers theater, music and dance.',
+    about:
+      'More than fifty years of history on the avenue: it was the revue hall of the Sofovich family, a stage for 1980s rock and, after a full renovation, it now programs theater, music, dance and film.',
+    tip: 'Its listings change often: check the official website and choose among plays, music shows or dance.',
+  },
+  'teatro-lola-membrives': {
+    section: 'Theaters',
+    why: 'A traditional Corrientes hall opened in 1914, with a Neo-Renaissance facade and a horseshoe-shaped auditorium.',
+    about:
+      'One of the most emblematic theaters on the avenue, with an Italianate facade, period stained glass and a horseshoe-shaped hall with an illuminated dome. Tita Merello, Libertad Lamarque and Mirtha Legrand have performed on its stage, and today it usually stages comedies and musicals.',
+    tip: 'Stop to look at the marble lobby and the chandeliers: it is worth it even if you arrive just before the show.',
+  },
+  'multiteatro': {
+    section: 'Theaters',
+    why: 'A four-hall complex on Corrientes in a 1914 building, with several plays running at once.',
+    about:
+      'A modern complex with four halls in the historic building of the old Teatro Smart, where Gardel and García Lorca shared an evening in 1933. It reopened in 2001 with new technology and usually has several plays on at the same time.',
+    tip: 'With four halls, see which plays are on the same day and choose by the genre you want.',
+  },
+  'teatro-metropolitan': {
+    section: 'Theaters',
+    why: 'An art deco gem from 1937 on Corrientes, with two halls and a stepped staircase.',
+    about:
+      'It opened in 1937 as a movie theater and stage on the land freed up when the avenue was widened. It has two halls, a marble-clad lobby and stepped art deco architecture, restored in 2012. It usually programs big, high-impact productions.',
+    tip: 'Look at the ceiling and the marble lobby as you walk in: it is one of the prettiest halls on Corrientes for photos.',
+  },
+  'teatro-apolo': {
+    section: 'Theaters',
+    why: 'A century-old Corrientes hall, opened in 1892 and saved from demolition by a law that protects theaters.',
+    about:
+      'It has more than 130 years of history and an anecdote that changed the city: in 1958 it was about to be demolished, and the protest of the theater world ended in the law that protects the halls. Restored in 2008, it keeps its original wooden floor.',
+    tip: 'It is one of the oldest halls still in use: take a moment to look at the room and its history before the show.',
+  },
+  'teatro-broadway': {
+    section: 'Theaters',
+    why: 'An almost century-old Corrientes hall, opened in 1930 as a movie theater and stage, now home to revues and shows.',
+    about:
+      'It opened in 1930, designed by the Hungarian architect Jorge Kálnay, and Carlos Gardel performed on its stage in 1931. Its upper floors are now a hotel, and the hall keeps large stained-glass windows and a column-free balcony, an engineering feat of the time.',
+    tip: 'Check the official website to see what is on: it usually programs revues and large-format shows.',
+  },
+  'teatro-presidente-alvear': {
+    section: 'Theaters',
+    why: 'A public hall on Corrientes, opened in 1942 and reopened in 2023 after a full restoration.',
+    about:
+      'It belongs to the Complejo Teatral de Buenos Aires and opened in 1942. Tita Merello, Troilo and Goyeneche performed on its stage. It reopened in July 2023 after renovating the facade, dressing rooms and stage machinery, and recovered the spirit of the original hall.',
+    tip: 'As part of the official circuit, check the Complejo Teatral de Buenos Aires programming to choose a show.',
+  },
+  'teatro-astral': {
+    section: 'Theaters',
+    why: 'A Corrientes icon since 1927, with an art deco facade and a stage that hosted Gardel and Spinetta’s rock.',
+    about:
+      'One of the architectural jewels of the avenue, founded in 1927 by the Méndez family, with an art deco facade by Alberto Bourdon and an unusual sliding roof. Gardel, Tita Merello and Susana Giménez performed on its stage, and so did 1970s rock.',
+    tip: 'Ideal for a full evening out: a show at the Astral and pizza or a coffee around the Obelisk.',
+  },
+  'teatro-general-san-martin': {
+    section: 'Theaters',
+    why: 'The big public complex on Corrientes, with three halls and a cinema, a few blocks from the Obelisk.',
+    about:
+      'One of the most important cultural spaces in the city, opened in 1960. It has three halls (Martín Coronado, Casacuberta and Cunill Cabanellas), an art cinema, a photo gallery and a documentation center for theater and dance. It is part of the Complejo Teatral de Buenos Aires.',
+    tip: 'Also look at the Centro Cultural San Martín, which shares the building and has exhibitions and activities.',
+  },
+  'teatro-politeama': {
+    section: 'Theaters',
+    why: 'A new hall on Corrientes that returned in 2022 to the site of the historic 1879 Politeama.',
+    about:
+      'The first Politeama opened in 1879 and was demolished in 1958. More than six decades later, and thanks to Juan José Campanella, the site has a hall again, modern and with cutting-edge technology, staging plays, musicals and concerts.',
+    tip: 'It has an entrance on Paraná as well as on Corrientes: check which to use for your show and avoid the lines.',
+  },
+  'teatro-avenida': {
+    section: 'Theaters',
+    why: 'A 1908 hall on Avenida de Mayo, a site of cultural interest, now devoted mostly to opera and classical music.',
+    about:
+      'An icon of Avenida de Mayo, opened in 1908 and the historic home of Spanish zarzuela and flamenco companies. The Casa de Bernarda Alba premiered here in 1945. Its horseshoe-shaped hall improves the acoustics, and since the late 1990s it has focused mainly on opera.',
+    tip: 'Combine it with a stroll along Avenida de Mayo: Café Tortoni and Palacio Barolo are on the way.',
+  },
+  'teatro-maipo': {
+    section: 'Theaters',
+    why: 'The “cathedral of the revue”: a hall on Esmeralda opened in 1908, with Italian architecture and art deco details.',
+    about:
+      'One of the most emblematic halls in the city, opened in 1908 as the Scala and renamed Maipo in 1922. It combines Italian-style boxes and stalls with art deco details and keeps an intimate, popular feel. It was fully restored in 1994.',
+    tip: 'It sits on Esmeralda, steps from Corrientes: ideal for adding a show to a walk through the center.',
+  },
+  'teatro-nacional-cervantes': {
+    section: 'Theaters',
+    why: 'A national theater from 1921 whose facade evokes the University of Alcalá de Henares, a historic monument with guided tours.',
+    about:
+      'One of the main theaters in the country, opened in 1921 with María Guerrero. Its Plateresque facade evokes the University of Alcalá de Henares and it is a National Historic Monument. Besides performances, it has a museum, an archive, a library and guided tours led by actors.',
+    tip: 'If you like history, add the guided tour: it is told by actors who play the Guerrero family.',
   },
 };
 

@@ -124,7 +124,7 @@ export const TYPE_PAGES: readonly TypePage[] = [
   },
   {
     slug: 'teatros',
-    title: 'Teatros de Buenos Aires: Corrientes y el Obelisco',
+    title: 'Teatros de Corrientes y el Obelisco',
     short: 'Teatros',
     intro:
       'La avenida Corrientes es la calle de los teatros: desde el Obelisco se suceden salas históricas como el Gran Rex, el Ópera, el Lola Membrives o el Astral, y alrededor están el Maipo, el Avenida y el Cervantes. Hay musicales, comedias, revistas y el circuito oficial del Complejo Teatral. Mirá la cartelera de cada sala en su sitio oficial y combiná la función con una pizza de parado en la misma cuadra.',

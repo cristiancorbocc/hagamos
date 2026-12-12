@@ -134,6 +134,12 @@ function EnPlacesIndex() {
             <h2 id={id} className="section-title">
               {s} <span className="section-count">{list.length}</span>
             </h2>
+            {s === 'Theaters' && (
+              <p>
+                Avenida Corrientes is the theater street of Buenos Aires, running past the Obelisk, with many of these halls
+                within a few blocks of each other. Check each theater’s official website for what is on.
+              </p>
+            )}
             <ul className="card-list">
               {list.map((p, i) => (
                 <li key={p.id}>
