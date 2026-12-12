@@ -36,6 +36,8 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Fotos con todo su color (dueño 12/12):** las ilustrativas ya no tienen el tinte sepia/gris y ninguna foto se
+  desatura (`src/styles/app.css`); el pie "Foto ilustrativa" las distingue.
 - **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** pie, 404, estados vacíos y juegos, animado y
   decorativo (`src/components/Albus.tsx`). Publicado el 11/12. **Albus se asoma** (12/12, `src/albus/`): 2 o 3 veces
   por página detrás de tarjetas y portadas (mira, chusmea, mariposa, come, camina, cartel "¡Compartila!"); portadas
