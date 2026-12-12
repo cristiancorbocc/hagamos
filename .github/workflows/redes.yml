@@ -82,10 +82,36 @@ jobs:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
           STEMS: ${{ steps.reemplazo.outputs.stems }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/social/guardar.mjs -m "Redes: reemplazo en el mismo horario ($STEMS) [skip ci]" content/social public/redes/p
+      # Lo que falla, sale después (dueño, 12/12/2026: "si un video se queda sin publicar, tiene que salir después"). Si la pieza
+      # pendiente más vieja de las últimas 48 h ya no vale (vencida, calendario, regla de 4 h), acá entra una reserva en
+      # este turno, solo para la red que faltó; si todavía vale, la publica publish.mjs al final del turno. Nunca frena el
+      # turno: si falla, la pieza sigue pendiente. Criterio en scripts/social/reintento.mjs.
+      - name: Reintento (reserva si la pieza pendiente ya no vale)
+        id: reintento
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          nuevo=$(node scripts/social/reintento-reserva.mjs preparar || true)
+          if [ -z "$nuevo" ]; then exit 0; fi
+          npm ci --no-audit --no-fund
+          node scripts/social/render.mjs "$nuevo"
+          echo "stems=$nuevo" >> "$GITHUB_OUTPUT"
+      - name: Guardar el reintento
+        if: steps.reintento.outputs.stems != ''
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          STEMS: ${{ steps.reintento.outputs.stems }}
+        run: |
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/social/guardar.mjs -m "Redes: reintento con reserva ($STEMS) [skip ci]" content/social public/redes/p
       # Placas que faltan (08/12/2026: el turno de las 15:30 no salió en ninguna red porque 5 piezas del día llegaron a
       # la cola sin sus placas y el video no se pudo armar). Toda pieza de hoy o mañana sin 01.jpg se dibuja acá.
       - name: Dibujar placas que faltan
@@ -102,6 +128,8 @@ jobs:
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
+          # Medios vivos (fase A, 12/12/2026): el Release medios-vivos recibe también los binarios (scripts/social/medios-vivos.mjs).
+          GH_TOKEN: ${{ github.token }}
           STEMS: ${{ steps.placas.outputs.stems }}
         run: |
           if [ -z "$(git status --porcelain -- public/redes/p)" ]; then exit 0; fi
@@ -124,6 +152,8 @@ jobs:
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
+          # Medios vivos (fase A, 12/12/2026): el Release medios-vivos recibe también los binarios (scripts/social/medios-vivos.mjs).
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- public/redes/p content/social)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
@@ -165,6 +195,8 @@ jobs:
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
+          # Medios vivos (fase A, 12/12/2026): el Release medios-vivos recibe también los binarios (scripts/social/medios-vivos.mjs).
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- public/redes/v)" ]; then exit 0; fi
           git config user.name "hagamos-redes-bot"
@@ -259,6 +291,8 @@ jobs:
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
+          # Medios vivos (fase A, 12/12/2026): el Release medios-vivos recibe también los binarios (scripts/social/medios-vivos.mjs).
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- public/redes content/social/mapas)" ]; then echo "Videos, placas y mapas al día."; exit 0; fi
           git config user.name "hagamos-redes-bot"
@@ -325,6 +359,8 @@ jobs:
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
+          # Medios vivos (fase A, 12/12/2026): el Release medios-vivos recibe también los binarios (scripts/social/medios-vivos.mjs).
+          GH_TOKEN: ${{ github.token }}
         run: |
           (
             node scripts/social/podar-medios.mjs --una-vez-por-dia

@@ -90,6 +90,15 @@ jobs:
         run: |
           npm run lint
           npm test
+      # Medios vivos (fase A de medios fuera de git, 12/12/2026; docs/MEDIOS_FUERA_DE_GIT.md): baja del Release medios-vivos los
+      # binarios de redes que no estén en el árbol (sin pisar nada) para que el sitio sirva la ventana viva aunque el
+      # binario no esté en git. Hoy git los tiene todos, así que casi no baja nada. Si el Release falla, sale un aviso y la
+      # subida sigue igual con lo que hay en git. Solo lectura: el permiso del workflow (contents: read) alcanza.
+      - name: Bajar los medios vivos de redes (Release medios-vivos)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/social/medios-vivos.mjs bajar
       # El mismo build que corría Cloudflare (tsc + vite + SSR + prerender). Si falla, no se sube nada y queda en el aire
       # la versión anterior, igual que antes.
       - run: npm run build

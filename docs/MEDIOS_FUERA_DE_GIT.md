@@ -53,3 +53,14 @@ turnos vigentes (hoy, mañana y reservas). Por eso se necesita un "estado" de me
   y el dueño re-clonen y rompe SHAs. Se hace después del paso 5, coordinado, con aviso al dueño y copia de respaldo.
 - Tocar workflows, `publish.mjs` o `guardar.mjs` hasta aprobar el plan.
 - Cuentas nuevas (R2, S3, YouTube privado como almacén): fuera por costo/cuentas.
+
+## Fase A hecha (12/12/2026): escritura doble en el Release `medios-vivos`
+- `scripts/social/medios-vivos.mjs`: cada vez que el robot guarda binarios de `public/redes` (`guardar.mjs`, solo en Actions con
+  `GH_TOKEN`), sube lo que falte al Release fijo `medios-vivos` (se crea solo; assets planos `v__<pieza>.mp4`,
+  `p__<pieza>__NN.jpg`, `p__<pieza>__historia__NN.png`; solo piezas de los últimos 3 días en adelante; tope de 150 s por llamada).
+  git sigue teniendo todo igual que hoy: si el Release falla queda un aviso y nada más.
+- `subida-cloudflare.yml` baja del Release lo que falte en el árbol antes del build (sin pisar nada).
+- `podar-medios.mjs` borra también del Release las piezas ya cerradas hace más de 3 días y nunca las que tienen una red pendiente de reintento.
+- Fase B (NO prendida): `MEDIOS_SOLO_RELEASE = true` en `medios-vivos.mjs` hace que `guardar.mjs` deje de commitear los binarios de
+  piezas; hay que sumar `public/redes/p/**` y `public/redes/v/*.mp4` a `.gitignore` en el mismo cambio. La decide quien verifica un turno real.
+- Medir: `node scripts/social/medios-vivos.mjs listar` (con `GH_TOKEN`), y `subir --dry-run` / `bajar --dry-run`.

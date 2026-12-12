@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { unirRegistro } from './registro.mjs';
 import { avisarSubida, pideDeploy } from '../subida/cloudflare.mjs';
 import { entornoGit } from '../lib/git-token.mjs';
+import { MEDIOS_SOLO_RELEASE, esBinarioDeMedios, hayAccesoAlRelease, subirMedios } from './medios-vivos.mjs';
 
 const ESTE = fileURLToPath(import.meta.url);
 export const RUTA_PUBLICADO = /^content\/social\/publicado\/[^/]+\.json$/;
@@ -292,9 +293,16 @@ function destrabar(cwd, config, resueltos, errorGit) {
  * [skip ci], o sea algo que se tiene que ver en el sitio.
  * `antesDeSubir(intento)`: solo para los tests (simula que otro empuja en el medio).
  */
-export function guardar({ cwd = '.', mensaje = 'Redes: guardado [skip ci]', rutas = [], intentos = 4, remoto = 'origin', rama = 'main', esperar = esperarSync, antesDeSubir } = {}) {
+export function guardar({ cwd = '.', mensaje = 'Redes: guardado [skip ci]', rutas = [], intentos = 4, remoto = 'origin', rama = 'main', esperar = esperarSync, antesDeSubir, soloRelease = MEDIOS_SOLO_RELEASE } = {}) {
   if (rebaseEnCurso(cwd)) git(cwd, ['rebase', '--abort']);
   for (const ruta of rutas) git(cwd, ['add', '-A', '--', ruta]);
+  // Fase B de medios fuera de git (apagada, MEDIOS_SOLO_RELEASE en medios-vivos.mjs): los binarios de piezas van solo al
+  // Release; acá se sacan de lo que se commitea (los JSON, .vtt y demás datos de public/redes siguen en git).
+  if (soloRelease) {
+    const staged = git(cwd, ['diff', '--cached', '--name-only', '-z']);
+    const binarios = staged.ok ? staged.out.split('\u0000').filter((r) => r && esBinarioDeMedios(r)) : [];
+    if (binarios.length) git(cwd, ['reset', '--quiet', '--', ...binarios]);
+  }
   let commit = false;
   if (!git(cwd, ['diff', '--cached', '--quiet']).ok) {
     const c = git(cwd, ['commit', '--quiet', '-m', mensaje]);
@@ -349,6 +357,15 @@ if (process.argv[1]?.endsWith('guardar.mjs')) {
   const mensaje = i >= 0 ? args[i + 1] : undefined;
   const rutas = args.filter((_, j) => i < 0 || (j !== i && j !== i + 1));
   const r = guardar({ mensaje, rutas });
+  // Fase A de medios fuera de git (12/12/2026): lo que el robot dejó en public/redes también va al Release `medios-vivos`,
+  // además de git. Después del guardado y sin frenar nada: si el Release falla, queda un aviso y todo sigue como hoy.
+  if (process.env.GITHUB_ACTIONS === 'true' && hayAccesoAlRelease() && !/poda/i.test(mensaje ?? '') && rutas.some((x) => x.replace(/\\/g, '/').startsWith('public/redes'))) {
+    try {
+      subirMedios();
+    } catch (e) {
+      console.log(`::warning::Medios vivos: ${String(e.message).slice(0, 200)}`);
+    }
+  }
   // Anotaciones de Actions (se ven en el resumen de la corrida sin abrir el log); escape del formato de comandos.
   const anotar = (texto) => String(texto).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
   for (const x of r.resueltos) console.log(`Resuelto al guardar: ${x}`);

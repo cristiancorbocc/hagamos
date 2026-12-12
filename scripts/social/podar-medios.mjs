@@ -5,12 +5,16 @@
 // Nunca toca reservas, piezas pendientes, la cola de mañana ni nada sin registro en content/social/publicado/.
 // Lo que se poda queda anotado en content/social/podado.json: los lectores (calidad.mjs, publish.mjs) lo toleran.
 //
+// Fase A de medios fuera de git (12/12/2026): la poda también borra del Release `medios-vivos` los assets de esas mismas
+// piezas (medios-vivos.mjs). Nunca poda piezas con una red pendiente de reintento (reintento.mjs).
 //   node scripts/social/podar-medios.mjs [--dry-run] [--una-vez-por-dia]
 //     --dry-run         lista lo que borraría y cuántos MB, sin tocar nada
 //     --una-vez-por-dia  sale sin hacer nada si ya podó hoy (hora de Buenos Aires) o si todavía no son las 22:00
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fechaBA as fechaBAFn, horaBA as horaBAFn } from '../../src/lib/fechaBA.ts';
+import { hayAccesoAlRelease, podarRelease } from './medios-vivos.mjs';
+import { redesPendientes } from './reintento.mjs';
 
 export const DIAS_DE_GRACIA = 3;
 export const PODADO = 'content/social/podado.json';
@@ -76,15 +80,16 @@ function binariosDe(dir) {
   return out;
 }
 
-/** Qué se borraría: { stems: [...], archivos: [{ ruta, bytes, stem }] }. No toca nada.
+/** Piezas podables: salieron en todas sus redes (o su día ya cerró) y el último registro tiene más de `dias` días. No mira
+ * los archivos: sirve igual para el árbol y para el Release. Nunca incluye una pieza con una red pendiente de reintento.
  * @param {Record<string, any>} opts
  */
-export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA } = {}) {
+export function stemsPodables({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA } = {}) {
   const pubDir = `${root}/content/social/publicado`;
   const corte = nowMs - dias * 864e5;
-  const stems = [];
-  const archivos = [];
-  if (!existsSync(pubDir)) return { stems, archivos };
+  /** @type {string[]} */ const stems = [];
+  if (!existsSync(pubDir)) return stems;
+  const now = { date: fechaBA(nowMs), time: horaBAFn(nowMs) };
   for (const f of readdirSync(pubDir).sort()) {
     const stem = f.replace(/\.json$/, '');
     if (!f.endsWith('.json') || !STEM.test(stem)) continue;
@@ -92,10 +97,23 @@ export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRAC
     const ultimo = ultimoRegistro(pub);
     if (!ultimo || ultimo > corte) continue;
     const post = leer(`${root}/content/social/cola/${stem}.json`, null);
-    // Una red sin registro solo se espera dentro del día de la pieza (publish.mjs no reintenta días anteriores): pasado
-    // ese día queda cerrada. Una pieza de hoy o de mañana nunca se poda.
+    // Una red sin registro se espera hasta que se agota el reintento (48 h, reintento.mjs); después de eso, pasado el día
+    // de la pieza, queda cerrada. Una pieza de hoy o de mañana nunca se poda.
     const cerrada = Date.parse(`${stem.slice(0, 10)}T23:59:00-03:00`) <= corte;
     if (!cerrada && !salioEnTodas(post, pub)) continue;
+    if (post && redesPendientes(post, pub, now, nowMs).length) continue;
+    stems.push(stem);
+  }
+  return stems;
+}
+
+/** Qué se borraría: { stems: [...], archivos: [{ ruta, bytes, stem }] }. No toca nada.
+ * @param {Record<string, any>} opts
+ */
+export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA } = {}) {
+  const stems = [];
+  const archivos = [];
+  for (const stem of stemsPodables({ nowMs, root, dias })) {
     const propios = [...binariosDe(`${root}/public/redes/p/${stem}`)];
     const vDir = `${root}/public/redes/v`;
     if (existsSync(vDir)) {
@@ -144,7 +162,10 @@ if (process.argv[1]?.endsWith('podar-medios.mjs')) {
       process.exit(0);
     }
   }
+  const podables = stemsPodables({ nowMs: ahora });
   const r = podar({ nowMs: ahora, dryRun });
   console.log(`${dryRun ? '[prueba] borraría' : 'Borré'} ${r.archivos.length} archivos (${(r.bytes / 1e6).toFixed(1)} MB) de ${r.stems.length} piezas.`);
   if (dryRun) for (const s of r.stems.slice(0, 200)) console.log(`  ${s}: ${r.archivos.filter((a) => a.stem === s).length} archivos`);
+  // Fase A de medios fuera de git: lo mismo en el Release (en el robot, con GH_TOKEN; en prueba, solo cuenta si hay acceso).
+  if (hayAccesoAlRelease()) podarRelease({ stems: podables, dryRun });
 }
