@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-13",
+  "publishAt": "22:00",
+  "pillar": "Plan para guardar",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/pasaje-lanin",
+  "barrio": "Barracas",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#pasaje-lanin",
+    "src/places/details.ts#pasaje-lanin",
+    "src/places/places.ts#circuito-cultural-barracas",
+    "src/places/details.ts#circuito-cultural-barracas",
+    "src/places/places.ts#el-puentecito",
+    "src/places/details.ts#el-puentecito"
+  ],
+  "contexto": {
+    "dia_semana": "domingo",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "domingo",
+    "angulo": "Domingo con lunes hábil: planes tranquilos de tarde, temprano a la noche y cerca, o anticipar la agenda de la semana.",
+    "serie": "finde-en-caba",
+    "franja": "noche"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Una receta de tres pasos para Barracas, con un error típico, invita a guardar el plan para el finde siguiente.",
+    "cambio": "Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Cómo hacer Barracas sin perderte lo bueno",
+      "subtitle": "3 pasos para el próximo finde"
+    },
+    {
+      "kind": "item",
+      "title": "1. Pasaje Lanín",
+      "lines": [
+        "Una cuadra con fachadas de mosaicos.",
+        "Es gratis y es una parada corta."
+      ],
+      "grafico": true,
+      "lugar": "pasaje-lanin",
+      "barrio": "Barracas"
+    },
+    {
+      "kind": "item",
+      "title": "2. Circuito Cultural Barracas",
+      "lines": [
+        "Teatro comunitario de vecinos.",
+        "Su obra más conocida es El casamiento de Anita y Mirko."
+      ],
+      "grafico": true,
+      "lugar": "circuito-cultural-barracas",
+      "barrio": "Barracas"
+    },
+    {
+      "kind": "item",
+      "title": "3. El Puentecito",
+      "lines": [
+        "Bodegón que nació como pulpería.",
+        "Parrilla y cocina española."
+      ],
+      "grafico": true,
+      "lugar": "el-puentecito",
+      "barrio": "Barracas",
+      "evitar": "Querer verlo todo en una tarde"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el finde",
+      "subtitle": "Más en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Cómo hacer Barracas sin perderte lo bueno, en tres pasos.\n\n1. Pasaje Lanín: una cuadra con las fachadas cubiertas de mosaicos\n2. Circuito Cultural Barracas: teatro comunitario de vecinos\n3. El Puentecito: bodegón que nació como pulpería, con parrilla y cocina española\n\nEl error típico: querer verlo todo en una tarde. Confirmá días y horarios en la fuente. Guardalo para el finde.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #barracas #quehacerenbuenosaires",
+    "alt": [
+      "Portada: cómo hacer Barracas sin perderte lo bueno, tres pasos.",
+      "Pasaje Lanín, una cuadra con fachadas de mosaicos.",
+      "Circuito Cultural Barracas, teatro comunitario de vecinos.",
+      "El Puentecito, bodegón que nació como pulpería.",
+      "Cierre: guardalo para el finde. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Cómo hacer Barracas en 3 pasos",
+    "caption": "Pasaje Lanín, Circuito Cultural Barracas y El Puentecito. Guardalo. Más en chehagamos.com #buenosaires #barracas #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 pasos para conocer Barracas, Buenos Aires #Shorts",
+    "description": "Tres pasos para Barracas: el Pasaje Lanín, el Circuito Cultural Barracas y El Puentecito. Más: https://www.chehagamos.com/lugares/pasaje-lanin\n\n#buenosaires #barracas"
+  },
+  "facebook": {
+    "text": "Cómo hacer Barracas en tres pasos: Pasaje Lanín, Circuito Cultural Barracas y El Puentecito. El error típico es querer verlo todo en una tarde. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/pasaje-lanin"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "sin-vueltas",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Barracas sin perderte nada! Tres pasos para el finde.",
+      "Paso uno: el *Pasaje Lanín*, una cuadra de mosaicos.",
+      "Paso dos: el *Circuito Cultural*, teatro de vecinos.",
+      "Paso tres: *El Puentecito*, un bodegón con historia."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-13-3",
+      "publishAt": "08:00",
+      "barrio": "Belgrano"
+    }
+  }
+}

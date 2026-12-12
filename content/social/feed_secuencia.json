@@ -785,6 +785,62 @@
    "serie": "finde-en-caba",
    "estado": "planificada",
    "at": "2026-12-12T04:23:38.295Z"
+  },
+  {
+   "stem": "2026-12-13-6",
+   "date": "2026-12-13",
+   "publishAt": "15:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Recoleta",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T09:27:47.701Z"
+  },
+  {
+   "stem": "2026-12-13-7",
+   "date": "2026-12-13",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Villa Devoto",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T09:27:52.365Z"
+  },
+  {
+   "stem": "2026-12-13-8",
+   "date": "2026-12-13",
+   "publishAt": "20:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Boedo",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T09:27:56.871Z"
+  },
+  {
+   "stem": "2026-12-13-4",
+   "date": "2026-12-13",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Barracas",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T09:28:01.684Z"
   }
  ]
 }

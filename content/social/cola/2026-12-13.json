@@ -122,8 +122,8 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 2,
-    "total": 2,
-    "rol": "cierra",
+    "total": 6,
+    "rol": "sigue",
     "ancla": {
       "stem": "2026-12-13-3",
       "publishAt": "08:00",
