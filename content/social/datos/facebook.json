@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-12T15:43:35.510Z",
+  "fetchedAt": "2026-12-12T18:31:43.608Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109169071566504",
+      "createdAt": "2026-12-12T18:30:47+0000",
+      "url": "https://www.facebook.com/reel/1694823559057708/",
+      "text": "Cómo hacer una tarde en San Telmo sin cansarte: el Mercado de San Telmo, Bar El Federal y Parque Lezama.\nEl error típico es querer verlo todo. Confirmá días y h",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109116565566504",
       "createdAt": "2026-12-12T15:30:47+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-09T20:30:39+0000",
       "url": "https://www.facebook.com/reel/2276895056196547/",
       "text": "Barrio Chino sin la marea del finde, en tres pasos:\nandá un día hábil, bajá a las Barrancas de Belgrano y cerrá en el jardín andaluz del Museo Larreta. Confirmá",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107786053566504",
-      "createdAt": "2026-12-09T18:30:53+0000",
-      "url": "https://www.facebook.com/reel/2275321930004782/",
-      "text": "Chacarita, cinco paradas para una tarde libre:\nel Cementerio de la Chacarita, Albamonte, El Imperio de la Pizza, Scannapieco y el Bar de Rodney. Confirmá días y",
       "reactions": 0,
       "comments": 0,
       "shares": 0
