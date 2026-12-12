@@ -32,17 +32,30 @@ const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidab
 const PARECE_LINK = /https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|ar|net|org|io|ly|co|me|tv|app|link)\b/i;
 
 const CLAVES = ['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_SECRET'];
+/**
+ * @param {any} [env]
+ */
 export const xReady = (env = process.env) => CLAVES.every((k) => Boolean(env[k]));
+/**
+ * @param {any} [env]
+ */
 export const xLinkMode = (env = process.env) => (env.X_LINK === 'post' ? 'post' : 'perfil');
+/**
+ * @param {any} [env]
+ */
 export const xTope = (env = process.env) => {
   const n = Number(env.X_TOPE_USD);
   return Number.isFinite(n) && n >= 0 && env.X_TOPE_USD !== '' && env.X_TOPE_USD !== undefined ? n : 5;
 };
 
-/** ¿Va a X? Todo lo de la cola con link al sitio, salvo "x": { "skip": true }. */
+/** ¿Va a X? Todo lo de la cola con link al sitio, salvo "x": { "skip": true }.
+ * @param {Post} post
+ */
 export const goesToX = (post) => Boolean(post?.link) && !post.x?.skip;
 
-/** Link con UTM para medir en GA4 lo que llega desde X. */
+/** Link con UTM para medir en GA4 lo que llega desde X.
+ * @param {any} link
+ */
 export function xLink(link) {
   const u = new URL(link);
   u.searchParams.set('utm_source', 'x');
@@ -51,7 +64,9 @@ export function xLink(link) {
   return u.toString();
 }
 
-/** Largo como lo cuenta X: cada link vale 23. */
+/** Largo como lo cuenta X: cada link vale 23.
+ * @param {any} text
+ */
 export const largoX = (text) => text.replace(/https?:\/\/\S+/g, 'x'.repeat(URL_CHARS)).length;
 
 const CIERRE_PERFIL = 'El plan completo, en el link del perfil.';
@@ -59,14 +74,16 @@ const CIERRE_PERFIL = 'El plan completo, en el link del perfil.';
 /**
  * Copy: (serie del día) + gancho + 1 o 2 planes + cierre. Máximo MAX_CHARS como cuenta X.
  * Si el equipo escribió "x": { "text" } en la cola, manda ese texto (en modo post se le suma el link si no lo trae).
+ * @param {Post} post
+ * @param {any} [mode]
  */
 export function xText(post, mode = 'perfil') {
   const link = xLink(post.link);
   const cierreLink = mode === 'post' ? `El plan completo: ${link}` : CIERRE_PERFIL;
   const propio = post.x?.text && sanitize(post.x.text);
   if (propio) return mode === 'post' && !propio.includes('chehagamos.com') ? `${propio}\n\n${link}` : propio;
-  const cover = (post.slides ?? []).find((s) => s.kind === 'cover');
-  const closing = (post.slides ?? []).find((s) => s.kind === 'closing');
+  const cover = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'cover');
+  const closing = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'closing');
   const gancho = limpio(post.x?.gancho ?? post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');
   const invitacion = limpio(post.x?.cierre ?? post.threads?.cierre ?? closing?.title ?? '¿A cuál vas?');
   const cierre = `${conPunto(invitacion)} ${cierreLink}`;
@@ -74,7 +91,7 @@ export function xText(post, mode = 'perfil') {
   const planes = lineasDePlanes(post);
   for (let n = Math.min(2, planes.length); n >= 0; n--) {
     for (const corta of [false, true]) {
-      const body = planes.slice(0, n).map((l) => (corta ? l.split('. ')[0] : l));
+      const body = planes.slice(0, n).map((/** @type {any} */ l) => (corta ? l.split('. ')[0] : l));
       for (const cab of serie ? [serie, null] : [null]) {
         const text = sanitize([cab, gancho, body.join('\n'), cierre].filter(Boolean).join('\n\n'));
         if (largoX(text) <= MAX_CHARS) return text;
@@ -84,7 +101,10 @@ export function xText(post, mode = 'perfil') {
   return sanitize(`${gancho}\n\n${cierre}`);
 }
 
-/** Controles del texto antes de mandarlo. En modo perfil NO puede haber nada que X convierta en link (cuesta 13 veces más). */
+/** Controles del texto antes de mandarlo. En modo perfil NO puede haber nada que X convierta en link (cuesta 13 veces más).
+ * @param {any} text
+ * @param {any} [mode]
+ */
 export function xProblems(text, mode = 'perfil') {
   const e = [];
   if (!text) return ['texto vacío'];
@@ -94,7 +114,7 @@ export function xProblems(text, mode = 'perfil') {
   const links = text.match(/https?:\/\/\S+/g) ?? [];
   if (mode === 'post') {
     if (!links.length) e.push('falta el link a chehagamos.com');
-    if (links.some((l) => !l.startsWith(SITE))) e.push('solo links a https://www.chehagamos.com');
+    if (links.some((/** @type {any} */ l) => !l.startsWith(SITE))) e.push('solo links a https://www.chehagamos.com');
   } else if (PARECE_LINK.test(text)) e.push('modo perfil: sin links ni dominios en el texto (X los cobra como post con URL)');
   if (APP.test(text)) e.push('dice “app”: somos un sitio web');
   if (PRECIO.test(text)) e.push('sin precios (a lo sumo GRATIS)');
@@ -105,15 +125,24 @@ export function xProblems(text, mode = 'perfil') {
 }
 
 // ---------- Plata ----------
+/**
+ * @param {number} ms
+ */
 const mesBA = (ms) => new Date(ms - 3 * 3600e3).toISOString().slice(0, 7);
-/** Gasto estimado del mes calendario (hora de Buenos Aires) según lo publicado en x-historial.json. */
+/** Gasto estimado del mes calendario (hora de Buenos Aires) según lo publicado en x-historial.json.
+ * @param {any} historial
+ * @param {any} nowMs
+ */
 export function gastoDelMes(historial, nowMs) {
   const mes = mesBA(nowMs);
-  return historial.filter((h) => mesBA(Date.parse(h.at)) === mes).reduce((s, h) => s + (h.costo ?? COSTO_USD.texto), 0);
+  return historial.filter((/** @type {any} */ h) => mesBA(Date.parse(h.at)) === mes).reduce((/** @type {any} */ s, /** @type {any} */ h) => s + (h.costo ?? COSTO_USD.texto), 0);
 }
 
 // ---------- Payload ----------
-/** Todo lo que se mandaría a X y por qué sale o no. No llama a ninguna API. */
+/** Todo lo que se mandaría a X y por qué sale o no. No llama a ninguna API.
+ * @param {Post} post
+ * @param {Record<string, any>} opts
+ */
 export function prepararX(post, { stem, nowMs = Date.now(), hoy, agenda = leerAgenda(), historial = [], mode = xLinkMode(), tope = xTope() } = {}) {
   const text = xText(post, mode);
   const problemas = xProblems(text, mode);
@@ -132,8 +161,16 @@ export function prepararX(post, { stem, nowMs = Date.now(), hoy, agenda = leerAg
 }
 
 // ---------- OAuth 1.0a (HMAC-SHA1) ----------
+/**
+ * @param {any} s
+ */
 const pct = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-/** Cabecera Authorization de OAuth 1.0a. El cuerpo JSON no entra en la firma (solo los parámetros oauth_ y de la URL). */
+/** Cabecera Authorization de OAuth 1.0a. El cuerpo JSON no entra en la firma (solo los parámetros oauth_ y de la URL).
+ * @param {any} method
+ * @param {string} url
+ * @param {any} [env]
+ * @param {Record<string, any>} opts
+ */
 export function oauthHeader(method, url, env = process.env, { nonce = randomBytes(16).toString('hex'), timestamp = Math.floor(Date.now() / 1000) } = {}) {
   const u = new URL(url);
   const oauth = {
@@ -150,6 +187,10 @@ export function oauthHeader(method, url, env = process.env, { nonce = randomByte
   return `OAuth ${Object.entries({ ...oauth, oauth_signature: firma }).map(([k, v]) => `${pct(k)}="${pct(v)}"`).join(', ')}`;
 }
 
+/**
+ * @param {any} path
+ * @param {Record<string, any>} opts
+ */
 async function xApi(path, { method = 'GET', json, env = process.env }) {
   const url = `${X_API}${path}`;
   const res = await fetch(url, {
@@ -165,25 +206,37 @@ async function xApi(path, { method = 'GET', json, env = process.env }) {
   return data;
 }
 
-/** Publica el post. Devuelve id y link público. */
+/** Publica el post. Devuelve id y link público.
+ * @param {any} prep
+ * @param {Record<string, any>} opts
+ */
 export async function publicarX(prep, { env = process.env } = {}) {
   const { data } = await xApi('/tweets', { method: 'POST', json: prep.payload, env });
   return { id: data.id, url: `https://x.com/i/web/status/${data.id}`, mode: prep.mode, costo: prep.costo, clave: prep.clave, at: new Date().toISOString() };
 }
 
-/** Borra un post propio. Solo por pedido del dueño (borrar.json). */
+/** Borra un post propio. Solo por pedido del dueño (borrar.json).
+ * @param {any} id
+ * @param {any} [env]
+ */
 export const xBorrar = (id, env = process.env) => xApi(`/tweets/${encodeURIComponent(id)}`, { method: 'DELETE', env });
 
 export const leerHistorial = () => (existsSync(HISTORIAL) ? JSON.parse(readFileSync(HISTORIAL, 'utf8')) : []);
+/**
+ * @param {any} entry
+ */
 export function anotarHistorial(entry) {
   const h = leerHistorial();
   h.push(entry);
   const corte = Date.now() - 90 * 864e5;
   mkdirSync('content/social', { recursive: true });
-  writeFileSync(HISTORIAL, JSON.stringify(h.filter((x) => Date.parse(x.at) >= corte), null, 2) + '\n');
+  writeFileSync(HISTORIAL, JSON.stringify(h.filter((/** @type {any} */ x) => Date.parse(x.at) >= corte), null, 2) + '\n');
 }
 
-/** Vista de la prueba: el payload exacto (las claves nunca se muestran). */
+/** Vista de la prueba: el payload exacto (las claves nunca se muestran).
+ * @param {any} prep
+ * @param {any} now
+ */
 export function mostrarPrueba(prep, now) {
   const v = prep.vigencia;
   return [
@@ -191,7 +244,7 @@ export function mostrarPrueba(prep, now) {
     `POST ${X_API}/tweets`,
     JSON.stringify(prep.payload, null, 2),
     `Caracteres: ${prep.chars}/${MAX_CHARS} · costo USD ${prep.costo} · mes: USD ${prep.gastado.toFixed(3)} de ${prep.tope} · clave: ${prep.clave}`,
-    `Regla de 4 h: ${v.eventos ? v.chequeos.map((c) => (c.ok ? `ok "${c.id}" ${c.que} en ${c.faltan} min (${c.dia})` : `✗ ${c.motivo}`)).join(' | ') : 'sin eventos con fecha (lugar o guía siempre disponible)'}`,
+    `Regla de 4 h: ${v.eventos ? v.chequeos.map((/** @type {any} */ c) => (c.ok ? `ok "${c.id}" ${c.que} en ${c.faltan} min (${c.dia})` : `✗ ${c.motivo}`)).join(' | ') : 'sin eventos con fecha (lugar o guía siempre disponible)'}`,
     ...(prep.motivos.length ? [`Motivos: ${prep.motivos.join(' · ')}`] : []),
   ].join('\n');
 }

@@ -1,17 +1,18 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-12 15:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-12 18:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 81 | 2 / 0 / 0 | 4.9 % | 2 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 46 | 0 / 0 / 0 | 4.3 % | – | – | – |
+| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 102 | 2 / 0 / 0 | 4.9 % | 37 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-11 22:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | 103 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-11 20:30 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 12 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | 62 | 2 / 0 / 0 | 8.1 % | – | – | – |
+| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 30 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | 64 | 2 / 0 / 0 | 7.8 % | – | – | – |
 | 2026-12-11 15:30 | Un viernes en San Telmo: de la tarde a la noche | Mapa de San Telmo con portada de pérdida y cierre "mandáselo", a las 15:30 | 7 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-11 12:30 | ¿Café de teatro o de barrio? | Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30 | 50 | 0 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-11 08:00 | Un viernes en Monserrat: no te pierdas esto | Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00 | 61 | 1 / 0 / 0 | 1.6 % | 73 | 3 / 0 / 0 | 4.1 % |
@@ -25,7 +26,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | 110 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-09 18:30 | Para salir del laburo: cinco barras que no son las de siempre | Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico. | 9 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-09 17:30 | Barrio Chino sin la marea del finde | Primer "Cómo Hacerlo Bien": Barrio Chino entre semana, Barrancas y Larreta, en placas, a las 17:30 de un día hábil. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-09 15:30 | Chacarita: no termines en la cuadra equivocada | Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre "guardalo", a las 15:30 | 8 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-09 15:30 | Chacarita: no termines en la cuadra equivocada | Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre "guardalo", a las 15:30 | – | – | – | – | – | – |
 | 2026-12-09 12:30 | ¿Sívori o Arte Popular? | Duelo Sívori contra Arte Popular con gancho de curiosidad en vez de contraste, a las 12:30 | – | – | – | – | – | – |
 | 2026-12-09 10:30 | La Boca sin Caminito: 3 paradas en orden | Micro-itinerario de La Boca sin Caminito (cine, casa de Quinquela y Proa) con gancho de curiosidad por el orden, a las 10:30 | – | – | – | – | – | – |
 | 2026-12-09 08:00 | ¿Mirar o tocar? Dos museos de Recoleta | Duelo Bellas Artes contra Prohibido No Tocar con gancho de contraste (mirar o tocar), a las 08:00 | – | – | – | – | – | – |

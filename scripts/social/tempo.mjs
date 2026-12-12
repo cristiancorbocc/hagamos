@@ -18,7 +18,9 @@ export function ffmpegBin() {
   return process.platform === 'win32' && existsSync(win) ? win : 'ffmpeg';
 }
 
-/** Muestras de un WAV PCM de 16 bits (mono) como números entre -1 y 1. */
+/** Muestras de un WAV PCM de 16 bits (mono) como números entre -1 y 1.
+ * @param {any} buf
+ */
 export function leerWav(buf) {
   let i = 12;
   while (i + 8 <= buf.length) {
@@ -35,7 +37,9 @@ export function leerWav(buf) {
   throw new Error('WAV sin datos');
 }
 
-/** Fuerza de los ataques: cuánto sube la energía (en escala logarítmica) de un tramo de 23 ms al siguiente. */
+/** Fuerza de los ataques: cuánto sube la energía (en escala logarítmica) de un tramo de 23 ms al siguiente.
+ * @param {any} muestras
+ */
 export function ataques(muestras) {
   const n = Math.floor(muestras.length / HOP);
   const energia = new Float32Array(n);
@@ -49,7 +53,13 @@ export function ataques(muestras) {
   return { ataques: out, energia };
 }
 
-/** Puntaje de un tempo y una fase: suma de ataques justo en cada golpe del tramo [desde, hasta). */
+/** Puntaje de un tempo y una fase: suma de ataques justo en cada golpe del tramo [desde, hasta).
+ * @param {any} env
+ * @param {any} periodo
+ * @param {any} fase
+ * @param {any} desde
+ * @param {any} hasta
+ */
 function peine(env, periodo, fase, desde, hasta) {
   let s = 0;
   let n = 0;
@@ -65,6 +75,8 @@ function peine(env, periodo, fase, desde, hasta) {
 /**
  * BPM y segundo de arranque. Elige el tramo más movido de `largo` segundos (las intros suelen ser flojas), busca el
  * tempo por autocorrelación entre 90 y 160 BPM, lo afina con un peine y alinea el arranque a un golpe.
+ * @param {any} muestras
+ * @param {Record<string, any>} opts
  */
 export function analizar(muestras, { largo = 24 } = {}) {
   const { ataques: env, energia } = ataques(muestras);
@@ -82,7 +94,7 @@ export function analizar(muestras, { largo = 24 } = {}) {
   const a = mejor;
   const b = Math.min(env.length, a + L);
   // Autocorrelación en el tramo.
-  const lag = (bpm) => (60 / bpm) * ENV_FPS;
+  const lag = (/** @type {any} */ bpm) => (60 / bpm) * ENV_FPS;
   let best = { bpm: 120, r: -Infinity };
   for (let bpm = 90; bpm <= 160; bpm += 0.5) {
     const l = lag(bpm);
@@ -111,7 +123,10 @@ export function analizar(muestras, { largo = 24 } = {}) {
   return { bpm: Math.round(fino.bpm * 100) / 100, desde: Math.round(desde * 1000) / 1000, segundos: Math.round(segs) };
 }
 
-/** Tempo de un mp3 (decodifica con ffmpeg). Guarda el resultado por huella del archivo. */
+/** Tempo de un mp3 (decodifica con ffmpeg). Guarda el resultado por huella del archivo.
+ * @param {any} mp3
+ * @param {Record<string, any>} opts
+ */
 export function tempo(mp3, { dir = '.cache/tempo', bin = ffmpegBin() } = {}) {
   const buf = readFileSync(mp3);
   const huella = createHash('sha256').update(buf).digest('hex').slice(0, 16);

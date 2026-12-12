@@ -36,38 +36,6 @@
   10%, 70% { opacity: 0.35; transform: rotate(90deg) scale(1); }
   85%, 100% { opacity: 0; transform: rotate(90deg) scale(1); }
 }
-.albus-pie {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--s3);
-  margin-bottom: var(--s3);
-}
-.albus-pie__gato {
-  position: relative;
-  flex: none;
-  width: 64px;
-  height: 64px;
-  transform-origin: 50% 100%;
-  animation: albus-respira 3.2s ease-in-out infinite;
-}
-.albus-pie .albus-pie__saluda {
-  display: block;
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  animation: albus-saluda 6s steps(1) infinite;
-}
-.albus-pie:hover .albus-pie__saluda {
-  opacity: 1;
-  animation: none;
-}
-@keyframes albus-respira {
-  50% { transform: scale(1.03, 0.97); }
-}
-@keyframes albus-saluda {
-  0%, 30%, 40%, 100% { opacity: 0; }
-  25%, 35% { opacity: 1; }
-}
 .albus-asoma {
   overflow: hidden;
   height: 88px;
@@ -88,9 +56,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .albus,
-  .albus-huella,
-  .albus-pie__gato,
-  .albus-pie__saluda {
+  .albus-huella {
     animation: none !important;
   }
   .albus-huella { opacity: 0.35; }

@@ -28,7 +28,9 @@ export const VIGENCIA_DIAS = 7;
 export const VIGENCIA7_DESDE = '2026-12-08T15:30';
 /** Desde este turno ya no rige la vara de 7 días (dueño, 09/12/2026); las reservas la mantienen. */
 export const VIGENCIA7_HASTA = '2026-12-09T12:30';
-/** Una reserva puesta en la cola (reemplazo.mjs) o una pieza marcada como reserva. */
+/** Una reserva puesta en la cola (reemplazo.mjs) o una pieza marcada como reserva.
+ * @param {Post} post
+ */
 const esReserva = (post) => Boolean(post?.reemplazo?.reserva || post?.reserva);
 
 const DIAS = 'lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo';
@@ -50,14 +52,21 @@ export const CADUCAN = [
   [/(?<!\p{L})(?:[uú]ltimos? d[ií]as?|[uú]ltima semana|arranca hoy|empieza hoy|ahora mismo|en este momento)(?!\p{L})/iu, '"últimos días / ahora mismo"'],
 ];
 
+/**
+ * @param {any} fecha
+ * @param {any} n
+ */
 const sumarDias = (fecha, n) => new Date(Date.parse(`${fecha}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
-/** Fechas explícitas del texto (5/12, 13 de diciembre) como AAAA-MM-DD, con el año más cercano a la pieza. */
+/** Fechas explícitas del texto (5/12, 13 de diciembre) como AAAA-MM-DD, con el año más cercano a la pieza.
+ * @param {any} texto
+ * @param {any} fecha
+ */
 export function fechasDelTexto(texto, fecha) {
   const anio = Number(fecha.slice(0, 4));
   const mesPieza = Number(fecha.slice(5, 7));
   const out = [];
-  const armar = (d, m) => {
+  const armar = (/** @type {any} */ d, /** @type {any} */ m) => {
     if (d < 1 || d > 31 || m < 1 || m > 12) return;
     const y = m < mesPieza - 6 ? anio + 1 : m > mesPieza + 6 ? anio - 1 : anio;
     out.push(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
@@ -71,12 +80,14 @@ export function fechasDelTexto(texto, fecha) {
  * Actividades "solo web" (dueño, 08/12/2026: "No lo publiques en redes sociales. Sólo agregalo a la web"): las que
  * tienen `redes: false` en la agenda (p. ej. propuestas que llegan por mail) no salen en ninguna red, ni como fuente
  * de la pieza ni nombradas en sus textos. Rige siempre, sin fecha de inicio.
+ * @param {Post} post
+ * @param {Record<string, any>} opts
  */
 export function soloWebProblems(post, { agenda = [] } = {}) {
   const e = [];
-  const soloWeb = agenda.filter((ev) => ev && ev.redes === false);
+  const soloWeb = agenda.filter((/** @type {any} */ ev) => ev && ev.redes === false);
   if (!soloWeb.length) return e;
-  const ids = new Set((post.sources ?? []).map((x) => String(x).split('#')[1]).filter(Boolean));
+  const ids = new Set((post.sources ?? []).map((/** @type {any} */ x) => String(x).split('#')[1]).filter(Boolean));
   if (/^https:\/\//.test(post.link ?? '')) for (const ev of eventosDelPost(post, soloWeb)) if (!ev.faltante) ids.add(ev.id);
   const texto = textosDe(post).toLowerCase();
   for (const ev of soloWeb) {
@@ -90,6 +101,8 @@ export function soloWebProblems(post, { agenda = [] } = {}) {
 /**
  * Problemas de vigencia de una pieza. Hasta VIGENCIA7_HASTA (y siempre para las reservas): vacío = le sirve a quien la
  * vea hasta 7 días después. Desde VIGENCIA7_HASTA: vacío = es verdad el día que sale.
+ * @param {Post} post
+ * @param {Record<string, any>} opts
  */
 export function vigencia7Problems(post, { agenda = [] } = {}) {
   if (!rigeDesde(post, VIGENCIA7_DESDE)) return [];
@@ -114,6 +127,8 @@ export function vigencia7Problems(post, { agenda = [] } = {}) {
 /**
  * Verdad del día (dueño, 09/12/2026, sin la vara de 7 días): la pieza puede hablar del momento ("hoy", "este finde"),
  * pero no nombrar una fecha anterior al día en que sale ni un evento de la agenda que ya no tiene funciones ese día.
+ * @param {Post} post
+ * @param {Record<string, any>} opts
  */
 export function verdadDelDiaProblems(post, { agenda = [] } = {}) {
   const e = [];

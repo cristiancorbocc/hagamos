@@ -6,8 +6,7 @@
  * (`pointer-events: none` en el CSS). Las animaciones viven en `Albus.css`, que se baja aparte (app.css está al
  * límite de 11 kB) y se apagan con `prefers-reduced-motion`. Las poses son los dibujos del dueño (WebP de 200 px en `public/marca/albus/`).
  */
-import { useEffect, useSyncExternalStore } from 'react';
-import { CLAVE_DESCANSA, EVENTO_DESCANSA, descansa, ponerADescansar } from '../albus/escenas';
+import { useEffect } from 'react';
 
 export type PoseAlbus = 'saluda' | 'feliz' | 'festeja' | 'sorpresa' | 'guino' | 'senala' | 'aburrido' | 'duerme';
 
@@ -38,7 +37,7 @@ export function Albus({ pose, className = '', size = 72, hidden }: { pose: PoseA
   );
 }
 
-/** Huellitas de Albus que cruzan de a una (estados vacíos y pie). Puro CSS: cada `<i>` es una huella. */
+/** Huellitas de Albus que cruzan de a una (estados vacíos). Puro CSS: cada `<i>` es una huella. */
 export function Huellitas({ n = 5, className = '' }: { n?: number; className?: string }) {
   useAlbusCss();
   return (
@@ -47,49 +46,5 @@ export function Huellitas({ n = 5, className = '' }: { n?: number; className?: s
         <i key={k} className={`albus-huella albus-huella--${k}`} />
       ))}
     </span>
-  );
-}
-
-/** Albus en el pie: respira, deja sus huellitas y cada tanto saluda (o saluda cuando le pasás el mouse). Va primero
- * para que nada se corra cuando llega su CSS. */
-export function AlbusPie() {
-  const duerme = useDescansa();
-  return (
-    <div className="albus-pie" aria-hidden="true">
-      <span className="albus-pie__gato">
-        <Albus pose={duerme ? 'duerme' : 'feliz'} size={64} />
-        {/* `hidden` hasta que llega Albus.css: así el pie no muestra dos gatos mientras tanto. */}
-        <Albus pose="saluda" size={64} className="albus-pie__saluda" hidden />
-      </span>
-      <Huellitas n={4} />
-    </div>
-  );
-}
-
-function suscribir(f: () => void) {
-  const g = (e: Event) => (e.type !== 'storage' || (e as StorageEvent).key === CLAVE_DESCANSA) && f();
-  window.addEventListener(EVENTO_DESCANSA, g);
-  window.addEventListener('storage', g);
-  return () => {
-    window.removeEventListener(EVENTO_DESCANSA, g);
-    window.removeEventListener('storage', g);
-  };
-}
-
-/** Si la persona mandó a Albus a descansar (queda en este dispositivo). En el pre-render, despierto. */
-export function useDescansa(): boolean {
-  return useSyncExternalStore(suscribir, descansa, () => false);
-}
-
-/** Botón del pie para apagar o prender a Albus compañero (que no moleste a quien no lo quiere). */
-export function AlbusInterruptor({ en }: { en: boolean }) {
-  const duerme = useDescansa();
-  const texto = duerme ? (en ? 'Wake Albus up' : 'Despertar a Albus') : en ? 'Let Albus rest' : 'Que Albus descanse';
-  return (
-    <p>
-      <button type="button" className="btn btn--quiet btn--small" aria-pressed={duerme} onClick={() => ponerADescansar(!duerme)}>
-        {texto}
-      </button>
-    </p>
   );
 }

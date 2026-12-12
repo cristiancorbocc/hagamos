@@ -48,7 +48,7 @@ El guardián del sitio (`guardian-sitio`) cuida que nada esté roto (links, SEO,
    bitácora velocidad, LCP, CLS y TBT de las 6 páginas. Si una página quedó bajo 85, buscá la causa sin pasarte de
    `npm run size` (JS 150 kB, CSS 11 kB).
 6. `npm run check`, `npm run qa:visual` y `npm run qa:flujos` en verde, como máximo tres veces; si la última falla,
-   descartá tus cambios (`git checkout -- . && git clean -fd`) y dejá solo la bitácora.
+   descartá tus cambios (`git restore -- <archivo>` solo de lo que tocaste, y borrá solo lo que creaste (nunca `git clean` ni `checkout -- .`: otras sesiones trabajan en el mismo repo)) y dejá solo la bitácora.
 7. **Bitácora** `content/ux/bitacora.md`: arriba de todo, "Guardián UX (fecha) · superficie", el puntaje /20, qué
    arreglaste, qué quedó y por qué. Lo que cambie mucho cómo se ve el sitio o un texto principal no lo hagas solo:
    línea "👤 Para el dueño:" con la propuesta en una oración.

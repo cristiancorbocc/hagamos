@@ -48,7 +48,7 @@ describe('cola de redes', () => {
   it.for(files)('%s pasa el control', async (f, { annotate }) => {
     const post = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
     expect(post.date).toBe(f.slice(0, 10));
-    const forma: string[] = validatePost(post, { sinAgenda: true });
+    const forma: string[] = validatePost(post, { sinAgenda: true, stem: f.slice(0, -5) });
     expect(forma).toEqual([]);
     if (yaSalio(f)) return;
     expect(linkExists(post.link), post.link).toBe(true);

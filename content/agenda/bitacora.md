@@ -27,6 +27,17 @@ Desde el 12/12/2026:
 <!-- /repetidos -->
 
 
+## 2026-12-12 — búsqueda a pedido del dueño
+
+- **Sumadas (5, fuente Teatrina, sin coordenadas: a completar):** Kito Replay en Sala Lúcida (17/12), Festival Morango
+  N.º 27 en Cultural Morán (16/12), Un inquilino muy particular en Paseo La Plaza (18/12), Intrusando décadas, capítulo
+  dos, en El Portón de Sánchez (13/12) y Vino al teatro, edición IX, en El Popular (18/12).
+- **Afuera hasta que las confirme la organización o el lugar (8 ferias que solo figuran en EZ Ferias):** Feria Kawaii,
+  Random Navidad, Makers, Mercado Creativo, Ojos Negros, Navidead, Yukai Fest y Feria del Bodegón.
+- **Descartadas por no confirmarse:** El amor brujo en el Colón, Les Diabolettes y Hate Moss en Bellas Artes.
+- **Para revisar:** BOM (Lali y Miranda!) tiene funciones el 17, 18 y 19/12 en el Movistar Arena y la agenda trae solo
+  el 17.
+
 ## 2026-12-11 — despacho del orquestador (boleterías, Palacio Libertad, Complejo Teatral y ferias)
 - **Sumadas: 16** (re-verificadas: 0, sacadas: 0; descarté 2 que ya estaban: Leo Álvarez Quinteto y Ballet Hispania). Total curado: 273. Quality Gate en `--dry-run`: 273 publicadas, 0 descartadas (54 con datos a completar en total). `npx vitest run src/events --reporter=dot`: 268 pruebas en verde.
 - **Por rubro:** Música 12 (Café Berlín 11 funciones y Baglietto + Vitale), Exposición 3 (Salón Nacional, Tita Merello, Colección Amalita), Paseo 1 (visita a la AMIA), Danza 0 nuevas. **Por fuente:** Livepass 11 (Café Berlín, Villa Devoto), Palacio Libertad 2, Fever 1 (Amalita), Ticketek 1 (Baglietto + Vitale), Tuentrada 1 (AMIA).

@@ -672,7 +672,7 @@
    "barrio": "Palermo",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T15:43:32.787Z"
+   "at": "2026-12-12T18:43:31.672Z"
   },
   {
    "stem": "2026-12-12",
@@ -686,7 +686,7 @@
    "barrio": "Caballito",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T15:43:32.776Z"
+   "at": "2026-12-12T18:43:31.660Z"
   },
   {
    "stem": "2026-12-12-6",
@@ -699,8 +699,8 @@
    "encuadre": "dividido",
    "barrio": "San Telmo",
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-12T04:23:04.565Z"
+   "estado": "publicada",
+   "at": "2026-12-12T18:43:31.854Z"
   },
   {
    "stem": "2026-12-12-7",
@@ -715,6 +715,20 @@
    "serie": "finde-en-caba",
    "estado": "planificada",
    "at": "2026-12-11T18:31:18.616Z"
+  },
+  {
+   "stem": "2026-12-12-9",
+   "date": "2026-12-12",
+   "publishAt": "18:45",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Palermo",
+   "serie": "finde-en-caba",
+   "estado": "planificada",
+   "at": "2026-12-12T18:28:45.509Z"
   },
   {
    "stem": "2026-12-12-5",

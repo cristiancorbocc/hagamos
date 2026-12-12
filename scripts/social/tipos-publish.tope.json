@@ -1,0 +1,1 @@
+{ "tope": 268, "nota": "Errores de tsc (strict) al chequear scripts/social/publish.mjs y sus imports con scripts/social/tsconfig.publish.json. Solo puede bajar: si bajás errores, bajá el tope (12/12/2026: 1257 -> 268)." }

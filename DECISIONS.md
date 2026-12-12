@@ -1,5 +1,6 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+<<<<<<< HEAD
 ## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
 
 - Pedido del dueño (12/12): "NO tenemos todos los eventos de Buenos Aires… 700 planes siento son pocos. Deberían ser
@@ -34,6 +35,17 @@
   de Meta; B: proveedor de datos vía Firecrawl, ~80 créditos/mes); Firecrawl para el radar (~40 créditos/mes); redes
   como pista en todos los rubros (hoy, desde el 11/12, solo fiestas y recitales importantes). Nunca con la cuenta
   personal del dueño.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). Al juntarlo con main quedó una sola entrada
+  `teatrina` en el catálogo (la del robot, con la nota de la otra: WebFetch abre las fichas, Firecrawl recibe 403).
+=======
+## El juego del calamar a la agenda y a redes el mismo día (12/12/2026, dueño)
+
+- Dueño: "Me gustaría que lo sumes y luego que salga en redes sociales porque sale en 2 días. En redes tiene que salir hoy."
+  No estaba en la agenda. Se carga en `content/curated-events.json` con la web oficial como fuente (febrero 2027, sin
+  días exactos todavía: rango 01/02 al 28/02 y horario "en la fuente"; preventa con registro el martes 15/12).
+- Redes: pieza propia a las 18:45 con `horarioDelDueno` (cae en la corrida del reloj de las 18:42), formato `como-hacer`,
+  placas gráficas sin imágenes de la serie (la marca y las fotos de Netflix no se usan).
+>>>>>>> origin/main
 
 ## Robot de agenda con Firecrawl como plan B (12/12/2026, dueño: "Si, activalo")
 
@@ -45,6 +57,15 @@
   igual que leyendo directo.
 
 ## Albus se asoma detrás de tarjetas y portadas (12/12/2026, dueño)
+- Ajuste del mismo día (dueño: "ajustalo ahora, usá otros elementos" y, sobre el Albus del pie con "Despertar a
+  Albus", "sacalo, no tiene sentido"): sale Albus del pie con sus huellitas y el botón para hacerlo descansar o
+  despertarlo (ya no hay forma de apagarlo; con menos movimiento queda quieto). Ahora también se asoma desde filas de
+  opciones, recuadros del blog, secciones con fondo, fotos y botones grandes que no se mueven con la pantalla, y se
+  cuelga cabeza abajo del borde de abajo de una tarjeta, hamacándose (`cuelga`). Esquiva lo que de verdad hay:
+  cada línea de texto, botones, links, fotos y la cabecera, y no repite escena si tiene otra a mano. Medido en el
+  celular: 2 o 3 apariciones por página en Ideas, Escapadas, Lugares, Agenda, Blog e Inicio.
+- En la compu (dueño: "en desktop no lo veo"): aparecía, pero a 64 px se perdía; ahora mide 1,25 veces más en tablet y 1,5
+  en la compu, y en las filas de botones usa el borde real de los botones (no la caja invisible que los junta).
 - Dueño, al ver el compañero que paseaba: "está molestando más que acompañando […] la portada anterior estaba buena".
   Vio las propuestas en capturas y eligió a Albus "apareciendo detrás" de las tarjetas: "es la solución que estaba
   buscando", "no quiero que genere más espacio", "no siempre en la misma posición", "al menos 2 veces en cada página",

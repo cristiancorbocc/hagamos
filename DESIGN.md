@@ -61,7 +61,7 @@ eso está `--accent`. Nunca violeta, degradés en texto ni colores fijos en el C
 - Corto y con propósito: 180–220 ms (`--motion`), curva `--ease`. Todo se apaga con `prefers-reduced-motion`.
 - Excepción: Albus, la mascota (dueño, 11 y 12/12/2026), es el único detalle que se mueve solo: se asoma 2 o 3 veces
   por página detrás del borde de una tarjeta o de la portada (`src/albus/`), en el hueco libre, sin agregar lugar ni
-  tapar botones, links, textos o fotos, y se apaga con "Que Albus descanse" o con menos movimiento.
+  tapar botones, links, textos o fotos; con menos movimiento queda quieto.
 - **Todo lo que se toca responde:** hover visible (tinte o cambio de fondo), foco con anillo `--focus`, presionado
   `scale(0.98)`. Sin inclinaciones, carruseles automáticos, parallax en texto ni cosas que aparecen al hacer scroll.
 - Estados obligatorios en cada componente: hover, foco, activo, deshabilitado, cargando ("Cargando…", nunca un hueco)

@@ -30,13 +30,24 @@ export const PRUEBAS_ARCHIVAR = 5;
  * Lo usan este archivo y evolve-formats.mjs.
  */
 export const MIN_PIEZAS_CON_DATOS = 6;
-/** ¿La observación trae datos reales de impacto? Retención medida o alguna interacción que sume al índice. */
+/** ¿La observación trae datos reales de impacto? Retención medida o alguna interacción que sume al índice.
+ * @param {any} o
+ */
 export const conDatosReales = (o) => o?.retencion != null || (o?.guardados ?? 0) + (o?.compartidos ?? 0) + (o?.comentarios ?? 0) > 0;
 
+/**
+ * @param {any} [file]
+ */
 export const leerRegistroVoz = (file = REGISTRO_VOZ) => JSON.parse(readFileSync(file, 'utf8'));
+/**
+ * @param {any} reg
+ * @param {any} [file]
+ */
 export const guardarRegistroVoz = (reg, file = REGISTRO_VOZ) => writeFileSync(file, `${JSON.stringify(reg, null, 2)}\n`);
 
-/** Azar reproducible (FNV + mulberry32): la misma pieza siempre sale igual. */
+/** Azar reproducible (FNV + mulberry32): la misma pieza siempre sale igual.
+ * @param {any} semilla
+ */
 export function azarVoz(semilla) {
   let h = 2166136261;
   for (const c of String(semilla)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
@@ -49,23 +60,32 @@ export function azarVoz(semilla) {
   };
 }
 
+/**
+ * @param {any} lista
+ * @param {any} reparto
+ * @param {any} rnd
+ * @param {any} [evitar]
+ */
 function elegir(lista, reparto, rnd, evitar = null) {
-  const vivos = lista.filter((x) => x.estado !== 'ARCHIVED');
-  const fijos = vivos.filter((x) => x.estado === 'ALWAYS_ON' && x.id !== evitar);
-  const prueba = vivos.filter((x) => x.estado === 'TESTING' && x.id !== evitar);
+  const vivos = lista.filter((/** @type {any} */ x) => x.estado !== 'ARCHIVED');
+  const fijos = vivos.filter((/** @type {any} */ x) => x.estado === 'ALWAYS_ON' && x.id !== evitar);
+  const prueba = vivos.filter((/** @type {any} */ x) => x.estado === 'TESTING' && x.id !== evitar);
   const r = rnd();
   let pool = r < reparto.explotacion ? fijos : prueba;
   if (!pool.length) pool = fijos.length ? fijos : prueba;
   if (!pool.length) pool = vivos;
   // Explotación: ponderado por score (sin dato vale 1); prueba: parejo, con más chance para las menos probadas.
-  const peso = (x) => (x.estado === 'ALWAYS_ON' ? Math.max(1, x.score_promedio ?? 1) : 1 / (1 + (x.pruebas_realizadas ?? 0)));
-  const total = pool.reduce((s, x) => s + peso(x), 0);
+  const peso = (/** @type {any} */ x) => (x.estado === 'ALWAYS_ON' ? Math.max(1, x.score_promedio ?? 1) : 1 / (1 + (x.pruebas_realizadas ?? 0)));
+  const total = pool.reduce((/** @type {any} */ s, /** @type {any} */ x) => s + peso(x), 0);
   let k = rnd() * total;
   for (const x of pool) if ((k -= peso(x)) <= 0) return x;
   return pool.at(-1);
 }
 
-/** Cierre y perfil de una pieza. `anterior`: id del cierre de la pieza anterior (no se repite seguido). */
+/** Cierre y perfil de una pieza. `anterior`: id del cierre de la pieza anterior (no se repite seguido).
+ * @param {any} stem
+ * @param {Record<string, any>} opts
+ */
 export function elegirVoz(stem, { reg = leerRegistroVoz(), anterior = null } = {}) {
   const rnd = azarVoz(`voz/${stem}`);
   const cierre = elegir(reg.cierres, REPARTO_CIERRE, rnd, anterior);
@@ -76,25 +96,34 @@ export function elegirVoz(stem, { reg = leerRegistroVoz(), anterior = null } = {
 /**
  * Voz (locutor) de una pieza: la fija (Elena) en el 70 %; en el 30 % rota entre las demás vivas, con más chance para
  * las menos probadas (las graduadas pesan por score) y sin repetir la prueba del turno anterior.
+ * @param {any} stem
+ * @param {Record<string, any>} opts
  */
 export function elegirLocutor(stem, { reg = leerRegistroVoz(), anterior = null } = {}) {
-  const vivas = (reg.voces ?? []).filter((x) => x.estado !== 'ARCHIVED');
-  const fija = vivas.find((x) => x.fija) ?? vivas[0];
+  const vivas = (reg.voces ?? []).filter((/** @type {any} */ x) => x.estado !== 'ARCHIVED');
+  const fija = vivas.find((/** @type {any} */ x) => x.fija) ?? vivas[0];
   if (!fija) return null;
   const rnd = azarVoz(`locutor/${stem}`);
   if (rnd() < REPARTO_LOCUTOR.fija) return fija;
-  let otras = vivas.filter((x) => x !== fija);
-  if (otras.length > 1 && anterior) otras = otras.filter((x) => x.id !== anterior);
+  let otras = vivas.filter((/** @type {any} */ x) => x !== fija);
+  if (otras.length > 1 && anterior) otras = otras.filter((/** @type {any} */ x) => x.id !== anterior);
   if (!otras.length) return fija;
-  const peso = (x) => (x.estado === 'ALWAYS_ON' ? Math.max(1, x.score_promedio ?? 1) : 1 / (1 + (x.pruebas_realizadas ?? 0)));
-  let k = rnd() * otras.reduce((a, x) => a + peso(x), 0);
+  const peso = (/** @type {any} */ x) => (x.estado === 'ALWAYS_ON' ? Math.max(1, x.score_promedio ?? 1) : 1 / (1 + (x.pruebas_realizadas ?? 0)));
+  let k = rnd() * otras.reduce((/** @type {any} */ a, /** @type {any} */ x) => a + peso(x), 0);
   for (const x of otras) if ((k -= peso(x)) <= 0) return x;
   return otras.at(-1);
 }
 
-export const locutorPorId = (id, reg = leerRegistroVoz()) => (reg.voces ?? []).find((x) => x.id === id) ?? null;
+/**
+ * @param {any} id
+ * @param {any} [reg]
+ */
+export const locutorPorId = (id, reg = leerRegistroVoz()) => (reg.voces ?? []).find((/** @type {any} */ x) => x.id === id) ?? null;
 
-/** Turno anterior del día (por ORDEN_TURNOS de voz.mjs) o null si es el primero. stem: AAAA-MM-DD[-N]. */
+/** Turno anterior del día (por ORDEN_TURNOS de voz.mjs) o null si es el primero. stem: AAAA-MM-DD[-N].
+ * @param {any} stem
+ * @param {any} orden
+ */
 export function turnoAnterior(stem, orden) {
   const m = String(stem).match(/^(\d{4}-\d\d-\d\d)(-\d+)?$/);
   if (!m) return null;
@@ -105,6 +134,9 @@ export function turnoAnterior(stem, orden) {
 /**
  * Cierre y perfil de una pieza: lo que pide la pieza ("voz": { "cierre", "perfil" }) o, si falta, lo que elige el
  * registro sin repetir el cierre del turno anterior. `leerPieza(stem)` devuelve la pieza de otro turno (o null).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {Record<string, any>} opts
  */
 export function vozDePieza(post, stem, { reg = leerRegistroVoz(), orden = [], leerPieza = () => null } = {}) {
   const prev = turnoAnterior(stem, orden);
@@ -114,19 +146,32 @@ export function vozDePieza(post, stem, { reg = leerRegistroVoz(), orden = [], le
   const cierre = cierrePorId(post?.voz?.cierre ?? auto.cierre, reg);
   const perfil = perfilPorId(post?.voz?.perfil ?? auto.perfil, reg);
   // Voz: la que pide la pieza ("locutor", o "quien" de edge-tts) o la rotación 70/30.
-  const pedida = post?.voz?.locutor ? locutorPorId(post.voz.locutor, reg) : post?.voz?.quien ? (reg.voces ?? []).find((x) => x.motor === 'edge' && x.lider === post.voz.quien) : null;
+  const pedida = post?.voz?.locutor ? locutorPorId(post.voz.locutor, reg) : post?.voz?.quien ? (reg.voces ?? []).find((/** @type {any} */ x) => x.motor === 'edge' && x.lider === post.voz.quien) : null;
   const locutor = pedida ?? elegirLocutor(stem, { reg, anterior: prev ? (pp?.voz?.locutor ?? elegirLocutor(prev, { reg })?.id ?? null) : null });
   return { cierre, perfil, locutor };
 }
 
-export const cierrePorId =(id, reg = leerRegistroVoz()) => reg.cierres.find((c) => c.id === id) ?? reg.cierres.find((c) => c.estado === 'ALWAYS_ON') ?? reg.cierres[0];
-export const perfilPorId = (id, reg = leerRegistroVoz()) => reg.perfiles.find((p) => p.id === id) ?? reg.perfiles.find((p) => p.estado === 'ALWAYS_ON') ?? reg.perfiles[0];
+/**
+ * @param {any} id
+ * @param {any} [reg]
+ */
+export const cierrePorId =(id, reg = leerRegistroVoz()) => reg.cierres.find((/** @type {any} */ c) => c.id === id) ?? reg.cierres.find((/** @type {any} */ c) => c.estado === 'ALWAYS_ON') ?? reg.cierres[0];
+/**
+ * @param {any} id
+ * @param {any} [reg]
+ */
+export const perfilPorId = (id, reg = leerRegistroVoz()) => reg.perfiles.find((/** @type {any} */ p) => p.id === id) ?? reg.perfiles.find((/** @type {any} */ p) => p.estado === 'ALWAYS_ON') ?? reg.perfiles[0];
 
+/**
+ * @param {any} t
+ */
 const sinTildes = (t) => String(t ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const RATE = /^[+-]\d{1,2}%$/;
 const PITCH = /^[+-]\d{1,2}Hz$/;
 
-/** Un cierre nuevo es válido si termina en la web, es corto, va en dos renglones y no es folleto. */
+/** Un cierre nuevo es válido si termina en la web, es corto, va en dos renglones y no es folleto.
+ * @param {any} c
+ */
 export function cierreProblems(c) {
   const e = [];
   if (!/^[a-z0-9-]+$/.test(c?.id ?? '')) e.push('cierre: id en minúsculas con guiones');
@@ -134,13 +179,15 @@ export function cierreProblems(c) {
   if (!/chehagamos punto com\.?$/i.test(t.trim())) e.push(`cierre ${c?.id}: tiene que terminar en "chehagamos punto com."`);
   const n = t.trim().split(/\s+/).length;
   if (n > 12) e.push(`cierre ${c?.id}: ${n} palabras (máximo 12)`);
-  if (!Array.isArray(c?.lineas) || c.lineas.length !== 2 || c.lineas.some((l) => !l || l.length > 20)) e.push(`cierre ${c?.id}: "lineas" son 2 renglones de hasta 20 letras para la placa final`);
+  if (!Array.isArray(c?.lineas) || c.lineas.length !== 2 || c.lineas.some((/** @type {any} */ l) => !l || l.length > 20)) e.push(`cierre ${c?.id}: "lineas" son 2 renglones de hasta 20 letras para la placa final`);
   if (/(?<![\p{L}])app(?![\p{L}])/iu.test(t) || /[!¡]/.test(t)) e.push(`cierre ${c?.id}: sin "app" ni exclamaciones`);
   if (/imperdible|planazo|seguinos/.test(sinTildes(t))) e.push(`cierre ${c?.id}: tono de folleto`);
   return e;
 }
 
-/** Un perfil es válido si su prosodia es moderada (que no suene a dibujito ni a robot). */
+/** Un perfil es válido si su prosodia es moderada (que no suene a dibujito ni a robot).
+ * @param {any} p
+ */
 export function perfilProblems(p) {
   const e = [];
   for (const parte of ['gancho', 'parada', 'cierre']) {
@@ -153,9 +200,12 @@ export function perfilProblems(p) {
   return e;
 }
 
+/**
+ * @param {any} reg
+ */
 export function registroVozProblems(reg) {
   const e = [];
-  const ids = (xs) => xs.map((x) => x.id);
+  const ids = (/** @type {any} */ xs) => xs.map((/** @type {any} */ x) => x.id);
   for (const [k, xs] of [['cierres', reg.cierres], ['perfiles', reg.perfiles]]) {
     if (!Array.isArray(xs) || !xs.length) e.push(`${k}: vacío`);
     else if (new Set(ids(xs)).size !== xs.length) e.push(`${k}: ids repetidos`);
@@ -164,8 +214,8 @@ export function registroVozProblems(reg) {
   if (reg.voces !== undefined) {
     const vs = Array.isArray(reg.voces) ? reg.voces : [];
     if (!vs.length) e.push('voces: vacío');
-    if (new Set(vs.map((x) => x.id)).size !== vs.length) e.push('voces: ids repetidos');
-    if (vs.filter((x) => x.fija).length !== 1) e.push('voces: tiene que haber exactamente una fija (Elena)');
+    if (new Set(vs.map((/** @type {any} */ x) => x.id)).size !== vs.length) e.push('voces: ids repetidos');
+    if (vs.filter((/** @type {any} */ x) => x.fija).length !== 1) e.push('voces: tiene que haber exactamente una fija (Elena)');
     for (const v of vs) {
       if (!MOTORES_VOZ.includes(v.motor)) e.push(`voz ${v.id}: motor ${MOTORES_VOZ.join(' o ')}`);
       if (v.motor === 'edge' && !['elena', 'tomas'].includes(v.lider)) e.push(`voz ${v.id}: lider elena o tomas`);
@@ -178,27 +228,34 @@ export function registroVozProblems(reg) {
   return e;
 }
 
-/** La pieza pide un cierre o perfil que existe y no está archivado (lo usa validate.mjs). */
+/** La pieza pide un cierre o perfil que existe y no está archivado (lo usa validate.mjs).
+ * @param {any} voz
+ * @param {any} [reg]
+ */
 export function vozElegidaProblems(voz, reg = existsSync(REGISTRO_VOZ) ? leerRegistroVoz() : null) {
   if (!voz || !reg) return [];
   const e = [];
   for (const [k, lista] of [['cierre', reg.cierres], ['perfil', reg.perfiles], ['locutor', reg.voces ?? []]]) {
     if (voz[k] === undefined) continue;
-    const x = lista.find((y) => y.id === voz[k]);
-    if (!x) e.push(`voz.${k} "${voz[k]}" no está en ${REGISTRO_VOZ} (${lista.filter((y) => y.estado !== 'ARCHIVED').map((y) => y.id).join(', ')})`);
+    const x = lista.find((/** @type {any} */ y) => y.id === voz[k]);
+    if (!x) e.push(`voz.${k} "${voz[k]}" no está en ${REGISTRO_VOZ} (${lista.filter((/** @type {any} */ y) => y.estado !== 'ARCHIVED').map((/** @type {any} */ y) => y.id).join(', ')})`);
     else if (x.estado === 'ARCHIVED') e.push(`voz.${k} "${voz[k]}" está archivado: ${x.motivo_archivo ?? 'no funcionó'}`);
   }
   return e;
 }
 
-/** Pruebas y score de cada cierre y perfil, desde las observaciones de analyze-learnings (no cambia estados). */
+/** Pruebas y score de cada cierre y perfil, desde las observaciones de analyze-learnings (no cambia estados).
+ * @param {any} reg
+ * @param {any} obs
+ * @param {any} hoy
+ */
 export function actualizarRegistroVoz(reg, obs, hoy) {
   for (const [lista, dim] of [[reg.cierres, 'cierre'], [reg.perfiles, 'perfil'], [reg.voces ?? [], 'locutor']]) {
     for (const x of lista) {
-      const xs = obs.filter((o) => o.dims[dim] === x.id);
+      const xs = obs.filter((/** @type {any} */ o) => o.dims[dim] === x.id);
       x.pruebas_realizadas = xs.length;
       x.piezas_con_datos = xs.filter(conDatosReales).length;
-      if (xs.length) x.score_promedio = Math.round((xs.reduce((a, o) => a + o.indice, 0) / xs.length) * 100) / 100;
+      if (xs.length) x.score_promedio = Math.round((xs.reduce((/** @type {any} */ a, /** @type {any} */ o) => a + o.indice, 0) / xs.length) * 100) / 100;
     }
   }
   reg.actualizado = hoy;
@@ -210,11 +267,15 @@ export function actualizarRegistroVoz(reg, obs, hoy) {
  * ARCHIVED con motivo. Nunca se archiva el último ALWAYS_ON. Devuelve los cambios (texto).
  * Solo informe (LOOP-01): sin MIN_PIEZAS_CON_DATOS piezas con datos reales no cambia nada; lo que haría queda en
  * `informe` (texto).
+ * @param {any} reg
+ * @param {any} promedio
+ * @param {any} hoy
+ * @param {any} [informe]
  */
 export function evolucionarVoz(reg, promedio, hoy, informe = []) {
   const cambios = [];
   for (const [nombre, lista] of [['cierre', reg.cierres], ['perfil', reg.perfiles], ['voz', reg.voces ?? []]]) {
-    for (const x of lista.filter((y) => y.estado === 'TESTING' && !y.fija)) {
+    for (const x of lista.filter((/** @type {any} */ y) => y.estado === 'TESTING' && !y.fija)) {
       const s = x.score_promedio ?? 0;
       const gradua = promedio > 0 && (x.pruebas_realizadas ?? 0) >= PRUEBAS_GRADUAR && s >= promedio * GRADUA;
       const archiva = !gradua && promedio > 0 && (x.pruebas_realizadas ?? 0) >= PRUEBAS_ARCHIVAR && s <= promedio * ARCHIVA;

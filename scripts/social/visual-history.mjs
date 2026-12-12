@@ -17,6 +17,7 @@ const QUEUE = /^(\d{4}-\d{2}-\d{2})(-[2-9])?\.json$/;
 /**
  * Clave estable de un visual: la misma foto se llama distinto según dónde se use (/lugares/x.webp en placas,
  * "x" en Remotion → /fotos/x.webp). Las del sitio comparten la clave "sitio:<nombre>".
+ * @param {any} ref
  */
 export function claveVisual(ref) {
   if (!ref) return null;
@@ -35,21 +36,28 @@ export function claveVisual(ref) {
   return `otro:${s}`;
 }
 
-/** Todas las claves visuales de una publicación (placas, clips, guion de Remotion). */
+/** Todas las claves visuales de una publicación (placas, clips, guion de Remotion).
+ * @param {Post} post
+ */
 export function visualesDe(post) {
   const refs = [];
   for (const s of post.slides ?? []) refs.push(s.photo, s.video?.url);
   const g = post.remotion;
-  if (g) for (const f of [...(g.gancho?.fotos ?? []), ...(g.paradas ?? []).flatMap((p) => p.fotos ?? [])]) refs.push(f.id);
+  if (g) for (const f of [...(g.gancho?.fotos ?? []), ...(g.paradas ?? []).flatMap((/** @type {any} */ p) => p.fotos ?? [])]) refs.push(f.id);
   for (const c of post.broll ?? []) refs.push(c.url ?? c.id);
   return [...new Set(refs.map(claveVisual).filter(Boolean))];
 }
 
+/**
+ * @param {any} [file]
+ */
 export function leerHistorial(file = HISTORIAL) {
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { _nota: '', bloqueoDias: BLOQUEO_DIAS, usos: [] };
 }
 
-/** Usos que salen de la cola (lo planificado bloquea igual que lo publicado). */
+/** Usos que salen de la cola (lo planificado bloquea igual que lo publicado).
+ * @param {any} [dir]
+ */
 export function usosDeCola(dir = COLA) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -62,11 +70,18 @@ export function usosDeCola(dir = COLA) {
     });
 }
 
+/**
+ * @param {any} a
+ * @param {any} b
+ */
 const dias = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
 
 /**
  * Qué visuales de la publicación se usaron en otra pieza dentro de los BLOQUEO_DIAS anteriores (o posteriores ya
  * planificados: una foto no puede salir dos veces en una ventana de 45 días, en ningún orden).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} usos
  */
 export function repetidosProblems(post, stem, usos) {
   const mias = new Set(visualesDe(post));
@@ -79,17 +94,23 @@ export function repetidosProblems(post, stem, usos) {
   return [...new Set(e)];
 }
 
-/** Historial + cola, sin duplicados (clave+stem). */
+/** Historial + cola, sin duplicados (clave+stem).
+ * @param {Record<string, any>} opts
+ */
 export function todosLosUsos({ file = HISTORIAL, dir = COLA } = {}) {
   const m = new Map();
   for (const u of [...leerHistorial(file).usos, ...usosDeCola(dir)]) m.set(`${u.clave}|${u.stem}`, u);
   return [...m.values()];
 }
 
-/** Registra los visuales de una publicación (lo llama publish.mjs después de publicar). Devuelve cuántos sumó. */
+/** Registra los visuales de una publicación (lo llama publish.mjs después de publicar). Devuelve cuántos sumó.
+ * @param {Post} post
+ * @param {any} stem
+ * @param {Record<string, any>} opts
+ */
 export function registrar(post, stem, { file = HISTORIAL, hoy = fechaBA() } = {}) {
   const h = leerHistorial(file);
-  const ya = new Set(h.usos.map((u) => `${u.clave}|${u.stem}`));
+  const ya = new Set(h.usos.map((/** @type {any} */ u) => `${u.clave}|${u.stem}`));
   const nuevos = visualesDe(post)
     .filter((clave) => !ya.has(`${clave}|${stem}`))
     .map((clave) => ({ clave, stem, date: post.date ?? hoy }));
@@ -104,13 +125,16 @@ export function registrar(post, stem, { file = HISTORIAL, hoy = fechaBA() } = {}
   return nuevos.length;
 }
 
-/** Fotos aptas de cada banco que hoy no están bloqueadas (para saber cuándo hace falta la capa gráfica). */
+/** Fotos aptas de cada banco que hoy no están bloqueadas (para saber cuándo hace falta la capa gráfica).
+ * @param {any} date
+ * @param {any} [usos]
+ */
 export function libresHoy(date, usos = todosLosUsos()) {
-  const bloqueadas = new Set(usos.filter((u) => Math.abs(dias(date, u.date)) < BLOQUEO_DIAS).map((u) => u.clave));
-  const leer = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).medios ?? [] : []);
-  const pexels = leer('content/social/banco/pexels.json').filter((m) => m.apto && !bloqueadas.has(`pexels:${m.pexels}`));
-  const libres = leer('content/social/banco/libre.json').filter((m) => m.apto && !bloqueadas.has(claveVisual(m.foto)));
-  return { pexels: pexels.map((m) => m.id), libre: libres.map((m) => m.foto), bloqueadas: bloqueadas.size };
+  const bloqueadas = new Set(usos.filter((/** @type {any} */ u) => Math.abs(dias(date, u.date)) < BLOQUEO_DIAS).map((/** @type {any} */ u) => u.clave));
+  const leer = (/** @type {any} */ f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).medios ?? [] : []);
+  const pexels = leer('content/social/banco/pexels.json').filter((/** @type {any} */ m) => m.apto && !bloqueadas.has(`pexels:${m.pexels}`));
+  const libres = leer('content/social/banco/libre.json').filter((/** @type {any} */ m) => m.apto && !bloqueadas.has(claveVisual(m.foto)));
+  return { pexels: pexels.map((/** @type {any} */ m) => m.id), libre: libres.map((/** @type {any} */ m) => m.foto), bloqueadas: bloqueadas.size };
 }
 
 if (process.argv[1]?.endsWith('visual-history.mjs')) {

@@ -75,6 +75,15 @@
   to { transform: translateY(-6px); }
 }
 
+/* Escala por pantalla (Companero.tsx pone --k): crece desde el borde donde se apoya. */
+.ap {
+  transform: scale(var(--k, 1));
+  transform-origin: 0 100%;
+}
+.ap--cuelga {
+  transform-origin: 0 0;
+}
+
 /* ── La ventana: recorta al gato en el borde de la tarjeta ── */
 .ap-ventana {
   position: absolute;
@@ -333,6 +342,42 @@
 @keyframes ap-cartel {
   from { transform: rotate(-3deg); }
   to { transform: rotate(3deg); }
+}
+
+/* Colgado cabeza abajo del borde de abajo de la tarjeta, hamacándose. */
+.ap--cuelga .ap-gato {
+  left: 20px;
+  top: -24px;
+  bottom: auto;
+  animation: ap-cuelga 8s ease-in-out forwards;
+}
+.ap--cuelga .acomp-gato {
+  transform: rotate(180deg);
+}
+/* Se hamaca desde el borde (en el dibujo dado vuelta, el borde queda a 44 px de arriba). */
+.ap--cuelga .ab {
+  transform-origin: 32px 44px;
+  animation: ap-hamaca 1.5s ease-in-out infinite alternate;
+}
+.ap--cuelga .ap-patas i {
+  top: 21px;
+  bottom: auto;
+  border-radius: 4px 4px 8px 8px;
+}
+.ap--cuelga .ap-cola {
+  top: 16px;
+  bottom: auto;
+  transform-origin: 50% 0;
+}
+@keyframes ap-cuelga {
+  0% { transform: translate(0, -70px); }
+  8% { transform: translate(0, 6px); }
+  12%, 86% { transform: translate(0, 0); }
+  100% { transform: translate(0, -70px); }
+}
+@keyframes ap-hamaca {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
 }
 
 /* ── Festeja cuando guardás un plan ── */

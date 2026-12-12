@@ -157,7 +157,7 @@
       "estado": "ok",
       "alta": "2026-12-12",
       "origen": "descubrimiento",
-      "nota": "Más de 300 obras con sala y próxima función (12/12/2026). La lee el robot de las 03:30 (dueño, 12/12: solo hechos): /salas/todas para barrio y dirección y los índices de teatro, música, cine y otros (src/events/teatrina.ts); solo salas de la Ciudad. Su robots.txt deja /obras/ y /salas/ a robots que no son de entrenamiento de IA. El curador completa horarios y fechas en la ficha de la obra o de la sala.",
+      "nota": "Más de 300 obras con sala y próxima función (12/12/2026). La lee el robot de las 03:30 (dueño, 12/12: solo hechos): /salas/todas para barrio y dirección y los índices de teatro, música, cine y otros (src/events/teatrina.ts); solo salas de la Ciudad. Su robots.txt deja /obras/ y /salas/ a robots que no son de entrenamiento de IA. El curador completa horarios y fechas en la ficha de la obra o de la sala; WebFetch abre las fichas y Firecrawl recibe 403 (no forzar).",
       "importador": "teatrina"
     },
     {
@@ -1262,6 +1262,20 @@
       "vertical": "salas",
       "acceso": "libre",
       "alta": "2026-12-11",
+      "origen": "descubrimiento"
+    },
+    {
+      "id": "ez-ferias",
+      "nombre": "EZ Ferias (emprenzona)",
+      "categoria": "agenda-publica",
+      "url": "https://ferias.emprenzona.com.ar/ferias-navidenas",
+      "barrio": "Varios",
+      "tipo": "agregador",
+      "estado": "ok",
+      "nota": "Listado de ferias por fecha y barrio con el Instagram de cada organización. Sirve para enterarse: la feria entra cuando la confirma la organización o el lugar (regla de la bitácora del 11/12).",
+      "vertical": "agenda-publica",
+      "acceso": "solo-busqueda",
+      "alta": "2026-12-12",
       "origen": "descubrimiento"
     }
   ]

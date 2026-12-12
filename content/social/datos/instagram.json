@@ -1,20 +1,20 @@
 {
-  "fetchedAt": "2026-12-12T15:43:32.758Z",
+  "fetchedAt": "2026-12-12T18:43:31.639Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
     "follows_count": 2,
-    "media_count": 67
+    "media_count": 68
   },
   "media": [
     {
-      "id": "18117477275130985",
-      "caption": "Tres parques para un sábado, según con quién vayas.\n\nCon chicos: Parque Centenario (Caballito), con lago con patos, anfiteatro y el Museo de Ciencias Naturales ",
+      "id": "18149445331593410",
+      "caption": "Cómo hacer una tarde en San Telmo sin cansarte, en tres pasos.\n\n1. Mercado de San Telmo: estructura de hierro del siglo XIX con puestos de comida y antigüedades",
       "comments_count": 0,
       "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
-      "timestamp": "2026-12-12T15:30:06+0000",
+      "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
+      "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
         "reach": 0,
         "views": 0,
@@ -24,19 +24,35 @@
       }
     },
     {
+      "id": "18117477275130985",
+      "caption": "Tres parques para un sábado, según con quién vayas.\n\nCon chicos: Parque Centenario (Caballito), con lago con patos, anfiteatro y el Museo de Ciencias Naturales ",
+      "comments_count": 0,
+      "like_count": 2,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
+      "timestamp": "2026-12-12T15:30:06+0000",
+      "insights": {
+        "reach": 46,
+        "views": 57,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 2
+      }
+    },
+    {
       "id": "18152282416606032",
       "caption": "Un sábado en Palermo: cinco paradas entre parques y museos.\n\nJardín Japonés: estanque con carpas, puentes y cascadas\nRosedal: miles de rosales junto al lago; te",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
-        "reach": 81,
-        "views": 98,
+        "reach": 102,
+        "views": 119,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 4
+        "total_interactions": 5
       }
     },
     {
@@ -65,7 +81,7 @@
       "timestamp": "2026-12-11T23:30:17+0000",
       "insights": {
         "reach": 3,
-        "views": 9,
+        "views": 10,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
       "timestamp": "2026-12-11T22:42:12+0000",
       "insights": {
-        "reach": 12,
-        "views": 16,
+        "reach": 30,
+        "views": 35,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -96,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg0shvnitJM/",
       "timestamp": "2026-12-11T21:29:21+0000",
       "insights": {
-        "reach": 62,
-        "views": 74,
+        "reach": 64,
+        "views": 78,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -193,7 +209,7 @@
       "timestamp": "2026-12-10T21:30:06+0000",
       "insights": {
         "reach": 7,
-        "views": 14,
+        "views": 17,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -314,22 +330,6 @@
       "insights": {
         "reach": 3,
         "views": 6,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18151230199575279",
-      "caption": "Chacarita, más allá del cementerio: cinco paradas para armar una tarde sin terminar en la cuadra equivocada.\n\nCementerio de la Chacarita: el más grande de la ci",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/DgvOavOoLWJ/",
-      "timestamp": "2026-12-09T18:29:51+0000",
-      "insights": {
-        "reach": 8,
-        "views": 11,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0

@@ -92,7 +92,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/mapa-real.mjs` | Mini-mapa real de OpenStreetMap para placas y videos (`--cola` baja lo que falta a `content/social/mapas/`) |
 | `scripts/social/zonas-seguras.json`, `buenas-practicas.mjs` | Zona segura única (placas, formatos, video y Remotion) y buenas prácticas de texto por red (`docs/REDES_BUENAS_PRACTICAS.md`) |
 | `scripts/social/feed-armonia.mjs`, `portada.mjs` | Armonía de feed: familias de portada A/B/C, guardia, hilo del día y portada oficial; `seleccionar.mjs --simular <fecha>` simula 8 turnos |
-| `scripts/compose_track.py` | Música propia por síntesis (sin samples) |
+| `scripts/compose_track.py` | Música propia por síntesis (respaldo; la de los videos es MusicGen de `banco-musical/`) |
 | `scripts/lib/media-safety.mjs` | Toda descarga de fotos/videos pasa por acá |
 
 ## Comandos

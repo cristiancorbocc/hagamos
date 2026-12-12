@@ -6,15 +6,30 @@ export const FORMATOS = ['placas', 'paseo', 'versus', 'adivina', 'cuenta', 'pov'
 /** Frase de un POV: la portada empieza con "POV:" (así se reconoce el formato en TikTok y Reels). */
 export const POV = /^POV: \S/;
 
-const items = (post) => (post.slides ?? []).filter((s) => s.kind === 'item');
+/**
+ * @param {Post} post
+ */
+const items = (post) => (post.slides ?? []).filter((/** @type {any} */ s) => s.kind === 'item');
+/**
+ * @param {...any} t
+ */
 const words = (...t) => t.filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
+/**
+ * @param {any} n
+ */
 const secs = (n) => Math.round(n * 10) / 10;
 
 /** Errores del formato (los suma validatePost). */
-/** Clip filmado de una placa (banco de videos): el video reemplaza a la foto de fondo; la foto queda para placas e historias. */
+/** Clip filmado de una placa (banco de videos): el video reemplaza a la foto de fondo; la foto queda para placas e historias.
+ * @param {any} s
+ * @param {any} offset
+ */
 const clipOf = (s, offset) => (s.video?.url ? { clip: { url: s.video.url, start: secs((s.video.start ?? 0) + offset), height: s.video.height } } : {});
 const CLIP_URL = /^https:\/\/cdn\.pixabay\.com\/video\/[\w./-]+\.mp4$/;
 
+/**
+ * @param {Post} post
+ */
 export function formatoErrors(post) {
   const f = post.formato ?? 'placas';
   if (!FORMATOS.includes(f)) return [`formato debe ser ${FORMATOS.join(', ')}`];
@@ -22,18 +37,18 @@ export function formatoErrors(post) {
   const e = [];
   if (post.instagram?.format !== 'reel' && post.tiktok?.format !== 'video') e.push(`formato ${f}: es video, pedí reel en Instagram o video en TikTok`);
   const its = items(post);
-  const photos = its.map((s) => s.photo).filter(Boolean);
+  const photos = its.map((/** @type {any} */ s) => s.photo).filter(Boolean);
   if (photos.length !== its.length) e.push(`formato ${f}: cada plan necesita su foto`);
   if (new Set(photos).size !== photos.length) e.push(`formato ${f}: no repitas una foto en la misma publicación`);
   for (const s of its) if (s.video && !CLIP_URL.test(s.video.url ?? '')) e.push(`formato ${f}: el video de “${s.title}” tiene que ser de Pixabay (cdn.pixabay.com)`);
-  if (its.some((s) => s.video) && f !== 'paseo') e.push('los videos filmados van en el formato paseo');
+  if (its.some((/** @type {any} */ s) => s.video) && f !== 'paseo') e.push('los videos filmados van en el formato paseo');
   if (f === 'paseo') {
     if (its.length < 3 || its.length > 7) e.push('formato paseo: entre 3 y 7 fotos');
     for (const s of its) if ((s.title ?? '').length > 42) e.push(`formato paseo: “${s.title}” es largo para leerlo sobre la foto (máximo 42)`);
   }
   if (f === 'versus') {
     if (its.length !== 2) e.push('formato versus: exactamente 2 planes (A y B)');
-    if (!post.slides?.find((s) => s.kind === 'cover')?.title) e.push('formato versus: la portada lleva la pregunta');
+    if (!post.slides?.find((/** @type {any} */ s) => s.kind === 'cover')?.title) e.push('formato versus: la portada lleva la pregunta');
     for (const s of its) if ((s.title ?? '').length > 30) e.push(`formato versus: “${s.title}” es largo para la etiqueta (máximo 30)`);
   }
   if (f === 'adivina' && (its.length < 2 || its.length > 5)) e.push('formato adivina: entre 2 y 5 lugares');
@@ -42,7 +57,7 @@ export function formatoErrors(post) {
     for (const s of its) if ((s.title ?? '').length > 38) e.push(`formato cuenta: “${s.title}” es largo para el puesto (máximo 38)`);
   }
   if (f === 'pov') {
-    const c = post.slides?.find((s) => s.kind === 'cover');
+    const c = post.slides?.find((/** @type {any} */ s) => s.kind === 'cover');
     if (!POV.test(c?.title ?? '')) e.push('formato pov: la portada empieza con "POV: " (la frase queda fija arriba todo el video)');
     if ((c?.title ?? '').length > 70) e.push('formato pov: la frase del POV hasta 70 caracteres (se lee de un vistazo)');
     if (its.length < 3 || its.length > 6) e.push('formato pov: entre 3 y 6 fotos');
@@ -54,13 +69,14 @@ export function formatoErrors(post) {
 /**
  * Plan del video (puro, sin dibujar): cada segmento con su fondo, su capa de texto, cuánto dura y cómo se mueve.
  * bg: { photo } | { split: [fotoA, fotoB] } | { frame: índice de placa }. motion: in, out, pan, reveal o none.
+ * @param {Post} post
  */
 export function planSegments(post) {
   const f = post.formato ?? 'placas';
   const slides = post.slides ?? [];
   const its = items(post);
-  const cover = slides.findIndex((s) => s.kind === 'cover');
-  const closing = slides.findIndex((s) => s.kind === 'closing');
+  const cover = slides.findIndex((/** @type {any} */ s) => s.kind === 'cover');
+  const closing = slides.findIndex((/** @type {any} */ s) => s.kind === 'closing');
   const out = [];
   const end = () => closing >= 0 && out.push({ bg: { frame: closing }, overlay: null, seconds: 2.6, motion: 'none' });
   if (f === 'paseo') {
@@ -69,7 +85,7 @@ export function planSegments(post) {
     const coverSecs = c ? secs(Math.max(2.4, 1.2 + words(c.title, c.subtitle) / 3.5)) : 0;
     if (c) out.push({ bg: { photo: its[0].photo }, ...clipOf(its[0], 0), overlay: { type: 'title', title: c.title, subtitle: c.subtitle }, seconds: coverSecs, motion: 'in-a', slide: 'p0' });
     const moves = ['out', 'pan', 'in'];
-    its.forEach((s, i) =>
+    its.forEach((/** @type {any} */ s, /** @type {any} */ i) =>
       out.push({
         bg: { photo: s.photo },
         ...clipOf(s, i === 0 ? coverSecs : 0),
@@ -87,7 +103,7 @@ export function planSegments(post) {
     end();
   } else if (f === 'adivina') {
     if (cover >= 0) out.push({ bg: { frame: cover }, overlay: null, seconds: 2.4, motion: 'none' });
-    its.forEach((s, i) => {
+    its.forEach((/** @type {any} */ s, /** @type {any} */ i) => {
       out.push({ bg: { photo: s.photo }, overlay: { type: 'quiz', n: i + 1, total: its.length, hint: (s.lines ?? [])[0] }, seconds: 3.8, motion: 'reveal', slide: `q${i}` });
       out.push({ bg: { photo: s.photo }, overlay: { type: 'answer', title: s.title, lines: (s.lines ?? []).slice(1), credit: s.credit }, seconds: 2.6, motion: 'none', slide: `q${i}` });
     });
@@ -112,7 +128,7 @@ export function planSegments(post) {
     // "POV: …": la frase de la portada queda fija arriba y las fotos pasan rápido abajo (cortes de 1,6 a 2,2 s):
     // el gancho se lee desde el primer cuadro, sin placa de portada, y el ritmo cambia respecto de los otros formatos.
     const line = slides[cover]?.title ?? '';
-    its.forEach((s, i) =>
+    its.forEach((/** @type {any} */ s, /** @type {any} */ i) =>
       out.push({
         bg: { photo: s.photo },
         overlay: { type: 'pov', pov: line, title: s.title, credit: s.credit },

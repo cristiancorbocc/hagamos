@@ -20,7 +20,7 @@ tarde"), duración de 15 a 25 s y un barrio concreto. Perdedores: adivina, paseo
 
 ## Reglas para todas las redes
 
-1. **Gancho con número y momento** en el primer segundo y en la portada ("Hoy sábado: 3 planes gratis").
+1. **Gancho con número y momento** en el primer segundo y en la portada ("3 planes gratis en Palermo", sin "hoy" ni día de la semana).
 2. **15 a 25 segundos**. Más largo solo si el formato lo gana con datos.
 3. **Un barrio concreto** siempre que se pueda (La Boca y Belgrano encabezan el índice; "sin barrio" queda último).
 4. **Link medido** (UTM por red) a páginas que retienen: `/lugares/tipo/...`, `/agenda/gratis` y guías del blog del finde.
