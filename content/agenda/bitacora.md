@@ -7,7 +7,6 @@ Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. L
 
 Desde el 12/12/2026:
 
-- Feria de joyería contemporánea y DJ set de Villa Diamante: se ve `tba-v7syxg` (hasta el 13/12/2026); queda oculta `pl-16l5qxx` (hasta el 12/12/2026).
 - Concierto entre almohadones: se ve `tba-uhifjp` (hasta el 13/12/2026); queda oculta `cur-concierto-entre-almohadones-colon` (hasta el 13/12/2026).
 - Historias secretas del Teatro Colón: se ve `cur-historias-secretas-colon` (hasta el 19/12/2026); queda oculta `tba-dx1wkl` (hasta el 12/12/2026).
 - Árbol: se ve `tba-1dt422h` (hasta el 12/12/2026); queda oculta `cur-arbol-konex-2026` (hasta el 12/12/2026).
@@ -24,7 +23,7 @@ Desde el 12/12/2026:
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 13/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 13/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 13/12/2026).
-- Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `tba-1l0zsq` (hasta el 13/12/2026).
+- Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `tba-4nvsl8` (hasta el 13/12/2026).
 <!-- /repetidos -->
 
 
