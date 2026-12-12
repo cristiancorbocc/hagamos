@@ -57,6 +57,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Importar agenda y aplicar el Quality Gate
+        # Plan B (dueño, 12/12/2026): si una fuente le responde 403 al robot, se lee por Firecrawl (solo ese paso ve la clave).
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: npm run import:agenda
       - name: Verificar (pruebas de la agenda y build)
         # Solo lo que este robot toca: una pieza de redes o una guía del blog vencida no frenan la agenda (ING-01).

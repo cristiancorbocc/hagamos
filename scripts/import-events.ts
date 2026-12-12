@@ -19,6 +19,8 @@ import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { importComplejoTeatral } from '../src/events/complejoTeatral.ts';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { archivosEnv, fetchRawHtml, loadKey } from './firecrawl-scrape.mjs';
 import {
   agendaConPagina,
   armarAgenda,
@@ -101,8 +103,13 @@ async function fetchHtml(url: string): Promise<string> {
     headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' },
     signal: AbortSignal.timeout(30_000),
   });
-  if (!response.ok) throw new Error(`respondió ${response.status}`);
-  return response.text();
+  if (response.ok) return response.text();
+  // Plan B (dueño, 12/12/2026): si la fuente bloquea al robot (403), se lee por Firecrawl, solo con clave cargada.
+  const key = response.status === 403 ? loadKey(process.env, archivosEnv()) : '';
+  if (!key) throw new Error(`respondió ${response.status}`);
+  const html = await fetchRawHtml(url, key);
+  console.log(`plan B: ${url} respondió 403 y se leyó por Firecrawl`);
+  return html;
 }
 
 async function readSource(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {

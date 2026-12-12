@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Robot de agenda con Firecrawl como plan B (12/12/2026, dueño: "Si, activalo")
+
+- Palacio Libertad y el Complejo Teatral responden 403 a las IPs de GitHub Actions desde el 09/12; desde la PC, 200.
+  Los lectores no estaban rotos.
+- `fetchHtml` de `scripts/import-events.ts` ahora reintenta por Firecrawl (`fetchRawHtml`, HTML crudo, sin caché)
+  solo si la fuente responde 403 y hay `FIRECRAWL_API_KEY`. `agenda-diaria.yml` le pasa la clave solo al paso de
+  importar. Gasto: unas 2 páginas por día de los créditos gratis (sin pago). Probado en vivo el 12/12: 8 y 33 planes,
+  igual que leyendo directo.
+
 ## Albus se asoma detrás de tarjetas y portadas (12/12/2026, dueño)
 - Dueño, al ver el compañero que paseaba: "está molestando más que acompañando […] la portada anterior estaba buena".
   Vio las propuestas en capturas y eligió a Albus "apareciendo detrás" de las tarjetas: "es la solución que estaba

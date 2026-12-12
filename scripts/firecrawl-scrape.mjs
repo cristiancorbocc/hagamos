@@ -74,6 +74,39 @@ export function pickMarkdown(json) {
   return { markdown: md.length > MAX_CHARS ? `${md.slice(0, MAX_CHARS)}\n\n[recortado a ${MAX_CHARS} caracteres]` : md };
 }
 
+/**
+ * Plan B del robot de agenda (dueño, 12/12/2026): Palacio Libertad y el Complejo Teatral le responden 403 a las IPs de
+ * GitHub Actions desde el 09/12. Sus lectores parsean HTML, así que acá se pide el HTML crudo (no Markdown).
+ */
+export const rawHtmlBody = (url) => ({ url, formats: ['rawHtml'], onlyMainContent: false, maxAge: 0 });
+
+/** Saca el HTML crudo de la respuesta o explica por qué no hay. */
+export function pickRawHtml(json) {
+  if (!json?.success) return { error: `Firecrawl respondió sin éxito${json?.error ? `: ${String(json.error).slice(0, 200)}` : ''}` };
+  const status = json.data?.metadata?.statusCode;
+  if (status && status >= 400) return { error: `la página respondió ${status}` };
+  const html = String(json.data?.rawHtml ?? '').trim();
+  if (!html) return { error: 'la página vino vacía también por Firecrawl' };
+  return { html };
+}
+
+/** Pide el HTML crudo a Firecrawl. Lanza un error claro si no se puede (sin créditos, clave rechazada, vacío). */
+export async function fetchRawHtml(url, key, fetchImpl = fetch) {
+  const bad = urlProblem(url);
+  if (bad) throw new Error(`Firecrawl: ${bad}`);
+  const res = await fetchImpl(ENDPOINT, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(rawHtmlBody(url)),
+    signal: AbortSignal.timeout(90_000),
+  });
+  if (res.status === 401 || res.status === 403) throw new Error('Firecrawl: clave rechazada (revisá FIRECRAWL_API_KEY)');
+  if (res.status === 402 || res.status === 429) throw new Error(`Firecrawl: sin créditos o límite de uso (HTTP ${res.status})`);
+  const out = pickRawHtml(await res.json().catch(() => null));
+  if (out.error) throw new Error(`Firecrawl: ${out.error}`);
+  return out.html;
+}
+
 if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
   const [url, ...rest] = process.argv.slice(2);
   const i = rest.indexOf('--esperar');

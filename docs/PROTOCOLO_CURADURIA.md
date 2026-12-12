@@ -22,6 +22,8 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
 - **WebFetch primero; si vuelve vacío o sin fechas, Firecrawl automático** (`node scripts/firecrawl-scrape.mjs <url>`,
   con `--esperar 3000` si hace falta). Pasa en casi todas las ticketeras y carteleras armadas con JavaScript. Código 2 =
   sin clave: seguir sin esa fuente y anotarlo.
+- **Robot de agenda (dueño, 12/12/2026):** si una fuente abierta le responde 403, la lee por Firecrawl en HTML crudo
+  (`fetchRawHtml`); solo ante 403 y con clave cargada.
 - **Qué permite cada una (`acceso` en el JSON):** `libre` (se lee la cartelera), `fichas` (el robots.txt deja leer
   las fichas de cada evento pero no el listado: se llega a la ficha desde WebSearch) y `solo-busqueda` (el robots.txt
   bloquea hasta las fichas, como Passline: la ticketera solo sirve para enterarse; el plan se verifica en la página
