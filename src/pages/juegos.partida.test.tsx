@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * QA de jugabilidad: un "anfitrión robot" juega partidas completas tocando la pantalla al azar (respuestas,
  * correcciones, faltas, comodines, ajustes en la pausa, anular jugadas) y tiene que llegar siempre al final,

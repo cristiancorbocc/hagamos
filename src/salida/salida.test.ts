@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { cleanStops, decodeVoto, encodeVoto, moveStop, readSalida, toggleStop, votarPath, writeSalida, type Stop } from './miSalida';
 import { GUEST_STORAGE_KEY, LEGACY_SALIDA_KEY, absorberSalidaVieja, emptyGuestData, loadGuestData } from '../storage/guestStorage';
