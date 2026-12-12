@@ -1,0 +1,115 @@
+{
+  "reserva": "Reserva apta para feriados: parques sobre el río en el norte (espacios públicos gratis). Sin fechas ni eventos.",
+  "pillar": "Plan para hoy",
+  "estilo": "foto",
+  "link": "https://www.chehagamos.com/lugares/parque-memoria",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Núñez",
+  "sources": [
+    "src/places/details.ts#parque-memoria",
+    "src/places/details.ts#parque-de-los-ninos",
+    "src/places/details.ts#barrancas-belgrano",
+    "src/places/details.ts#parque-saavedra"
+  ],
+  "experimento": {
+    "hipotesis": "Una reserva al aire libre sostiene el horario también en feriados (todo abre).",
+    "cambio": "Reserva de feriado: mapa de parques del norte con vista al río."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Norte con aire: 4 parques para un día libre",
+      "subtitle": "Núñez y Saavedra, junto al río"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de la Memoria",
+      "lines": [
+        "Monumento con miles de nombres a orillas del río.",
+        "Para recorrer con calma y en silencio."
+      ],
+      "grafico": true,
+      "lugar": "parque-memoria",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de los Niños",
+      "lines": [
+        "Un espacio verde sobre el Río de la Plata.",
+        "Con juegos, bicisendas y mesas para picnic."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-los-ninos",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "item",
+      "title": "Barrancas de Belgrano",
+      "lines": [
+        "Parque en desnivel con árboles añosos.",
+        "Con una glorieta en el medio."
+      ],
+      "grafico": true,
+      "lugar": "barrancas-belgrano",
+      "barrio": "Belgrano"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Saavedra",
+      "lines": [
+        "Parque amplio con árboles y pasto.",
+        "Patio de juegos con calesita renovado."
+      ],
+      "grafico": true,
+      "lugar": "parque-saavedra",
+      "barrio": "Saavedra"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próxima salida",
+      "subtitle": "Todos los parques en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Norte con aire: 4 parques para un día libre.\n\nParque de la Memoria (Núñez): monumento con miles de nombres a orillas del río, para recorrer con calma.\nParque de los Niños (Núñez): espacio verde sobre el Río de la Plata, con juegos, bicisendas y mesas para picnic.\nBarrancas de Belgrano: parque en desnivel con árboles añosos y una glorieta.\nParque Saavedra: parque amplio con árboles, pasto y un patio de juegos con calesita.\n\nGuardalo para tu próxima salida. Todos los parques en chehagamos.com (link en la bio).\n\n#buenosaires #parques #nunez #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Norte con aire, 4 parques para un día libre.",
+      "Parque de la Memoria.",
+      "Parque de los Niños.",
+      "Barrancas de Belgrano.",
+      "Parque Saavedra.",
+      "Cierre: todos los parques en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "4 parques del norte de Buenos Aires para un día libre",
+    "caption": "Parque de la Memoria, Parque de los Niños, Barrancas de Belgrano y Parque Saavedra. Guardalo. Más en chehagamos.com #buenosaires #parques #nunez"
+  },
+  "youtube": {
+    "title": "4 parques del norte de Buenos Aires para un día libre #Shorts",
+    "description": "Parque de la Memoria, Parque de los Niños, Barrancas de Belgrano y Parque Saavedra. Más parques: https://www.chehagamos.com/lugares/parque-memoria\n\n#buenosaires #parques"
+  },
+  "facebook": {
+    "text": "Norte con aire: 4 parques para un día libre. Parque de la Memoria, Parque de los Niños y Parque Saavedra. Guardalo. Más: https://www.chehagamos.com/lugares/parque-memoria"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Aire de río? Cuatro parques al norte.",
+      "La *Memoria*, a orillas del río, para ir con calma.",
+      "El *Parque de los Niños*, con bicisenda y picnic.",
+      "Las *Barrancas*, en desnivel y con glorieta.",
+      "Y *Saavedra*, con pasto de sobra."
+    ]
+  }
+}

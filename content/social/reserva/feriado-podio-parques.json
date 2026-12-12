@@ -1,0 +1,104 @@
+{
+  "reserva": "Reserva apta para feriados: podio de parques abiertos todos los días (espacios públicos gratis). Sin fechas ni eventos.",
+  "pillar": "Salir",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/parque-centenario",
+  "formatoEditorial": "ranking",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Caballito",
+  "sources": [
+    "src/places/details.ts#parque-lezama",
+    "src/places/details.ts#rosedal",
+    "src/places/details.ts#parque-centenario"
+  ],
+  "experimento": {
+    "hipotesis": "Una reserva al aire libre sostiene el horario también en feriados (todo abre).",
+    "cambio": "Reserva de feriado: podio de parques para una tarde libre."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Podio de parques para una tarde libre",
+      "subtitle": "De la tercera a la primera"
+    },
+    {
+      "kind": "item",
+      "title": "3. Parque Lezama",
+      "lines": [
+        "Barranca con árboles enormes.",
+        "Entre San Telmo y La Boca."
+      ],
+      "grafico": true,
+      "lugar": "parque-lezama",
+      "barrio": "San Telmo",
+      "numero": 3
+    },
+    {
+      "kind": "item",
+      "title": "2. Parque Centenario",
+      "lines": [
+        "Parque circular con lago y patos.",
+        "Muelle mirador y anfiteatro."
+      ],
+      "grafico": true,
+      "lugar": "parque-centenario",
+      "barrio": "Caballito",
+      "numero": 2
+    },
+    {
+      "kind": "item",
+      "title": "1. Rosedal de Palermo",
+      "lines": [
+        "Miles de rosales junto al lago.",
+        "Puentes y Jardín de los Poetas."
+      ],
+      "grafico": true,
+      "lugar": "rosedal",
+      "barrio": "Palermo",
+      "numero": 1
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál pondrías primero?",
+      "subtitle": "Más parques en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "carousel",
+    "caption": "Nuestro podio de parques para una tarde libre, de la tercera a la primera.\n\n3. Parque Lezama: barranca con árboles enormes y esculturas, entre San Telmo y La Boca.\n2. Parque Centenario: parque circular con lago, patos y un muelle mirador.\n1. Rosedal de Palermo: miles de rosales junto al lago, con puentes y el Jardín de los Poetas.\n\n¿Cuál pondrías primero? Más parques en chehagamos.com (link en la bio).\n\n#buenosaires #parques #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Podio de parques para una tarde libre.",
+      "3. Parque Lezama.",
+      "2. Parque Centenario.",
+      "1. Rosedal de Palermo.",
+      "Cierre: Más parques en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Podio de parques de Buenos Aires para una tarde libre",
+    "caption": "Parque Lezama, Parque Centenario y el Rosedal. ¿Cuál pondrías primero? Más en chehagamos.com #buenosaires #parques"
+  },
+  "youtube": {
+    "title": "Podio de parques de Buenos Aires para una tarde libre #Shorts",
+    "description": "Tercero, Parque Lezama; segundo, Parque Centenario; primero, el Rosedal de Palermo. Más: https://www.chehagamos.com/lugares/parque-centenario\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Nuestro podio de parques para una tarde libre: tercero, Parque Lezama; segundo, Parque Centenario; primero, el Rosedal de Palermo. ¿Cuál pondrías primero? Más: https://www.chehagamos.com/lugares/parque-centenario"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Dónde tirarte hoy? Podio de parques, de la tercera a la primera.",
+      "Tercero, *Lezama*: barranca y árboles enormes.",
+      "Segundo, *Centenario*, con su lago y su muelle.",
+      "Y primero, el *Rosedal*, con miles de rosales."
+    ]
+  }
+}
