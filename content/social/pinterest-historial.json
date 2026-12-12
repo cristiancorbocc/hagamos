@@ -70,5 +70,17 @@
     "url": "https://www.pinterest.com/pin/222787512813678439/",
     "sandbox": true,
     "at": "2026-12-11T18:30:48.949Z"
+  },
+  {
+    "clave": "/lugares/homero-manzi#b",
+    "path": "/lugares/homero-manzi",
+    "tipo": "lugar",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "planes",
+    "id": "222787512813704541",
+    "url": "https://www.pinterest.com/pin/222787512813704541/",
+    "sandbox": true,
+    "at": "2026-12-12T13:29:33.429Z"
   }
 ]

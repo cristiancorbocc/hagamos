@@ -1,18 +1,18 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-12 11:13 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-12 13:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 57 | 1 / 0 / 0 | 3.5 % | – | – | – |
 | 2026-12-11 22:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | 101 | 1 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-11 20:30 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 6 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | 30 | 1 / 0 / 0 | 3.3 % | – | – | – |
+| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 9 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | 36 | 1 / 0 / 0 | 2.8 % | – | – | – |
 | 2026-12-11 15:30 | Un viernes en San Telmo: de la tarde a la noche | Mapa de San Telmo con portada de pérdida y cierre "mandáselo", a las 15:30 | 6 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 12:30 | ¿Café de teatro o de barrio? | Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30 | 44 | 0 / 0 / 0 | 2.3 % | – | – | – |
+| 2026-12-11 12:30 | ¿Café de teatro o de barrio? | Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30 | 48 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-11 08:00 | Un viernes en Monserrat: no te pierdas esto | Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00 | 61 | 1 / 0 / 0 | 1.6 % | 73 | 3 / 0 / 0 | 4.1 % |
 | 2026-12-10 22:00 | Villa Crespo según con quién vayas | Formato según-con-quién en exploración, en carrusel de placas: Villa Crespo en pareja, con amigos y en grupo con chicos, con cierre para mandar, a las 22:00 | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-10 20:30 | Un almacén de 1769 que hoy es tanguería | Formato zoom en exploración: un lugar, tres datos con fuente y cierre para mandar, a las 20:30 | 65 | 0 / 0 / 0 | 1.5 % | – | – | – |
