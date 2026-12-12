@@ -48,7 +48,7 @@ El social media manager es el jefe: decide el plan y aprueba. Llama a cinco espe
 
 | Especialista | Qué hace |
 |---|---|
-| Skills `trend-pulse-scanner` + `chehagamos-creative-director` (desde el 04/12/2026) | Radar del día (clima, agenda, tendencias) y grilla de formatos F01–F20 con voz y efectos; bitácora en `context/format-evolution-log.md` |
+| Skills `trend-pulse-scanner` + `chehagamos-creative-director` (desde el 04/12/2026) | Radar del día (clima, agenda, tendencias) y grilla de los 12 formatos editoriales (F01–F20 derogados) con voz y efectos; bitácora en `context/format-evolution-log.md` |
 | `redes-datos` (Social Data Analytics) | Lee Instagram, TikTok, YouTube y GA4; evalúa los experimentos y deja `content/social/datos/informe.md` con las decisiones del día |
 | `redes-produccion` (Producción) | Convierte el plan en publicaciones: gancho, guion, datos verificados del sitio y fuentes |
 | `redes-diseno` (Diseño) | Estilo, placas, zonas seguras y legibilidad; mira la hoja y corrige |
@@ -104,8 +104,8 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes, más el texto de Threads (`threads.*`, opcional) | Producción y diseño |
 | | Robot de Pinterest (`pinterest.mjs`, paso de `redes.yml`) | Actions, 5 por día 10:27–20:27 | Pines propios de Pinterest (no copia la cola; `docs/PINTEREST_ESTRATEGIA.md`); señal `pinterest` en el parte del orquestador | La cola de las otras redes |
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares (comer y beber, solo si no corrió el curador gastronómico), fotos, UX, blog, código nuevo | Agenda y redes |
-| | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
-| | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` y `avion.ts` (sección Escapadas, en auto y en avión) | El resto del código |
+| | `curador-agenda` | Nube, 01:00 | `content/curated-events.json` (agenda investigada) | Código |
+| | `curador-escapadas` | Nube, 01:00 | `src/escapadas/escapadas.ts` y `avion.ts` (sección Escapadas, en auto y en avión) | El resto del código |
 | | `curador-gastronomico` | Nube, 15:00 | Lugares de comer y beber (`src/places/`, sus fotos y `content/gastronomia/`) | Agenda, Escapadas, redes y el resto del código |
 | | Tarea local "propuestas de difusión" | Local, 09:00 | Mails de quienes quieren difundir algo: validar, publicar en la agenda curada, pedir datos y avisar con el link | Código |
 | | `analista-seo-geo` | Nube, diario 10:00 | Prioridades, auditoría técnica, títulos/descripciones, enlaces internos y huérfanas de páginas existentes | Páginas nuevas (las hace la mejora diaria) |

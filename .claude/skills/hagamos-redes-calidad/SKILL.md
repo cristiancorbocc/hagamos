@@ -11,7 +11,7 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 - **En hora y en forma (dueño, 08/12/2026)**: ninguna pieza entra a la cola sin `render.mjs <stem>` y sus placas
   miradas (`cobertura.mjs --sin-placas` vacío; también después de reescribir una pieza). Video con voz cortada no sale. Un turno sale entre 10 min antes y 5 min después; nada del robot puede
   bloquear "Publicar". Auditoría y causas: `docs/AUDITORIA_REDES_PUBLICACION.md`.
-- **Las 4 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts y Facebook; si son placas, se
+- **Las 5 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts, Facebook y Threads (texto con link); si son placas, se
   convierten en video para las redes de video. `validate.mjs` rechaza saltear redes.
 - **Nunca dos veces la misma pieza (09/12/2026, RED-01/RED-02)**: cada red queda en main apenas responde
   (`registro.mjs`); YouTube va en el mismo bucle del turno, sin esperar a otra red, y antes de subir mira registro,
@@ -64,4 +64,4 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 
 ## Herramientas
 ffmpeg (formatos paseo, versus, adivina, placas animadas: `scripts/social/video.mjs`), resvg/sharp para placas.
-Remotion queda fuera hasta que el dueño confirme si su licencia gratis aplica (`docs/PRINCIPIOS.md`).
+Remotion se usa gratis mientras el equipo sea de 3 personas o menos (OK del dueño, 04/12/2026; `docs/PRINCIPIOS.md`).

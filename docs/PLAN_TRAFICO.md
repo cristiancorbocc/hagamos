@@ -47,7 +47,7 @@ comparta. Más contenido ayuda solo si es:
    vista previa linda (foto + título). Cada envío es una visita nueva y gente que conoce el sitio.
 4. **Redes**: dos TikTok por día con lo que funcionó (listas de planes, "qué plan te pinta"), siempre llevando a
    `/agenda/este-finde`, `/agenda/hoy` o `/agenda/gratis`.
-5. **IAs (GEO)**: el analista revisa lunes y jueves qué responden ChatGPT, Perplexity y Google sobre "qué hacer en
+5. **IAs (GEO)**: el analista revisa todos los días qué responden ChatGPT, Perplexity y Google sobre "qué hacer en
    Buenos Aires" y ajusta las páginas para que nos citen.
 6. **Medir**: cada lunes, en el resumen, visitas por canal, páginas indexadas, primeras búsquedas y vistas en redes.
 
