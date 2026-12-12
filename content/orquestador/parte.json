@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-11T14:53:05.744Z",
+  "generadoEn": "2026-12-12T02:33:23.795Z",
   "fecha": "2026-12-11",
-  "hora": "11:53",
+  "hora": "23:33",
   "general": "🔴",
   "senales": [
     {
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": []
   },
   "puntualidad": {
@@ -137,7 +137,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 268 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 332 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -185,27 +185,57 @@
   },
   "agenda": {
     "estado": "🔴",
-    "nota": "383 planes vigentes · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 3 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 3 d); ver el resumen de agenda-diaria.yml",
+    "nota": "410 planes vigentes · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 3 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 3 d); ver el resumen de agenda-diaria.yml",
     "cuenta": {
-      "total": 383,
+      "total": 410,
       "stand-up": 12,
       "Exposición": 44,
       "Paseo": 30,
       "Cine": 13,
       "Teatro": 52,
-      "Música": 154,
+      "Música": 161,
       "Otros": 19,
-      "Infantil": 17,
+      "Infantil": 22,
       "Deporte": 8,
       "Feria": 12,
-      "Danza": 6,
-      "Gastronomía": 11,
-      "Fiesta": 17
+      "Danza": 7,
+      "Gastronomía": 20,
+      "Fiesta": 22
     }
   },
   "pedidos": [
     "Fuentes:** Firecrawl cortó con 429 durante la corrida (créditos agotados): 👤 para el dueño, revisar el plan de Firecrawl; sin él, Ticketek, Atrápalo y las fichas de Passline/AllAccess no se pueden cerrar. WebFetch abre bien: feverup.com/m/<id>, tuentrada.com, livepass.com.ar, entradauno.com. No abren: allaccess.com.ar (403, también fichas), atrapalo.com.ar fichas (JavaScript), ticketek.com.ar fichas (JavaScript). Dominio que necesitó Firecrawl: palaciolibertad.gob.ar, complejoteatral.gob.ar, ticketek.com.ar, allaccess.com.ar (listado), atrapalo.com.ar (listado), alpogo.com, livepass.com.ar, plateanet.com, entradauno.com y laruralticket.com.ar (listados). _(content/agenda/bitacora.md)_",
-    "👤 Para el dueño: los sellos Michelin sin dirección frenan la tanda; si podés, habilitá el navegador de Playwright para abrir guide.michelin.com (docs/AGENTES.md). _(content/gastronomia/bitacora.md)_"
+    "👤 Para llegar a 20 hacen falta cafés del sur y oeste que hoy no están en listas abiertas: conviene decidir si se acepta un local con Instagram oficial activo más una sola nota, o si se esperan más notas. _(content/gastronomia/bitacora.md)_"
   ],
-  "avisos": []
+  "avisos": [],
+  "relojes": [
+    {
+      "id": "agenda-diaria",
+      "nombre": "Agenda + Quality Gate",
+      "estado": "🟡",
+      "atrasoMin": 109,
+      "nota": "tocaba 12-11 03:30 ART; guardó 12-11 05:31, atraso 109 min"
+    },
+    {
+      "id": "analytics-diario",
+      "nombre": "Analytics diario",
+      "estado": "🟡",
+      "atrasoMin": 110,
+      "nota": "tocaba 12-11 04:30 ART; guardó 12-11 06:23, atraso 110 min"
+    },
+    {
+      "id": "guardian",
+      "nombre": "Robot guardián",
+      "estado": "🟡",
+      "atrasoMin": 90,
+      "nota": "tocaba 12-11 06:00 ART; guardó 12-11 07:42, atraso 90 min"
+    },
+    {
+      "id": "semanal",
+      "nombre": "Resumen semanal (lunes)",
+      "estado": "🟡",
+      "atrasoMin": 62,
+      "nota": "tocaba 12-07 09:00 ART; guardó 12-07 10:05, atraso 62 min"
+    }
+  ]
 }

@@ -153,3 +153,9 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - 🔴 Alarma #7 `agenda-diaria` (03:30): 5 corridas seguidas en rojo, siempre en el paso "Resumen de fuentes" (marca error si UNA fuente abierta falla; la agenda igual se publica, por eso el parte la ve en verde). Candidatas por el parte: Palacio Libertad y Complejo Teatral de Buenos Aires (sin leer desde el 08/12). Local no se pudo reproducir: `--dry-run` no escribe `importer-report.json`. Mañana: leer el log de la corrida de las 03:30 y, si la fuente está caída de verdad, marcarla como aviso y no error (sin aflojar el resto).
 - 🔴 Parte: "Revisión visual y flujos" (40 h) e "Informe de datos de redes" (41 h) en rojo por antigüedad; ambos corren a las 06:00 y el guardián de hoy salió success, así que se re-mide mañana tras esa corrida.
 - 🟡 Cobertura de agenda: Feria 3/10.
+
+## Orquestador (11/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes, 100 % en hora; cola de las próximas 24 h completa y válida (`cobertura.mjs --horas 24`). Sin despachos.
+
+**Abierto:** 🔴 cobertura de agenda por Palacio Libertad y Complejo Teatral sin leer por el robot desde el 08/12 (403 a GitHub; conocido, decisión del 09/12 de no saltearlo, lo cubre el curador). Atrasos de cron de 90 a 110 min (🟡, GitHub atrasa). Meta del mes 🟡.

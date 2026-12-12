@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-11 11:53 (Buenos Aires)
+# Parte del orquestador · 2026-12-11 23:33 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,7 +7,7 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes.
+- 🟢 Turnos de hoy ya vencidos: 6, todos salieron en las 5 redes.
 - 🟢 Puntualidad de la semana: 10/12 al 10/12: 100 % en hora (30 de 30; Instagram 100 %, Facebook 100 %, TikTok (bandeja) 100 %, YouTube 100 %, Threads 100 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
@@ -30,11 +30,22 @@
 | 🟢 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | al día | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
 | 🟢 | Rutina de redes (cola del día siguiente) | Redes | al día | social-media-manager |
 
+## Puntualidad de los robots de Actions
+
+> Horario del cron contra la hora en que el robot guardó en main (descontando lo que tarda). 🟢 hasta 30 min, 🟡 hasta 2 h, 🔴 más o no llegó. GitHub atrasa los crons hasta 2 h.
+
+| | Robot | Detalle |
+|---|---|---|
+| 🟡 | Agenda + Quality Gate | tocaba 12-11 03:30 ART; guardó 12-11 05:31, atraso 109 min |
+| 🟡 | Analytics diario | tocaba 12-11 04:30 ART; guardó 12-11 06:23, atraso 110 min |
+| 🟡 | Robot guardián | tocaba 12-11 06:00 ART; guardó 12-11 07:42, atraso 90 min |
+| 🟡 | Resumen semanal (lunes) | tocaba 12-07 09:00 ART; guardó 12-07 10:05, atraso 62 min |
+
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 268 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 332 ms)
 - 🟢 Recorrido del robot guardián: 1033 páginas sin problemas
-- 🔴 Cobertura de la agenda: 383 planes vigentes · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 3 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 3 d); ver el resumen de agenda-diaria.yml
+- 🔴 Cobertura de la agenda: 410 planes vigentes · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 3 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 3 d); ver el resumen de agenda-diaria.yml
 
 ## Números (medición)
 
@@ -57,4 +68,4 @@
 ## 👤 Para charlar con el dueño
 
 - Fuentes:** Firecrawl cortó con 429 durante la corrida (créditos agotados): 👤 para el dueño, revisar el plan de Firecrawl; sin él, Ticketek, Atrápalo y las fichas de Passline/AllAccess no se pueden cerrar. WebFetch abre bien: feverup.com/m/<id>, tuentrada.com, livepass.com.ar, entradauno.com. No abren: allaccess.com.ar (403, también fichas), atrapalo.com.ar fichas (JavaScript), ticketek.com.ar fichas (JavaScript). Dominio que necesitó Firecrawl: palaciolibertad.gob.ar, complejoteatral.gob.ar, ticketek.com.ar, allaccess.com.ar (listado), atrapalo.com.ar (listado), alpogo.com, livepass.com.ar, plateanet.com, entradauno.com y laruralticket.com.ar (listados). _(content/agenda/bitacora.md)_
-- 👤 Para el dueño: los sellos Michelin sin dirección frenan la tanda; si podés, habilitá el navegador de Playwright para abrir guide.michelin.com (docs/AGENTES.md). _(content/gastronomia/bitacora.md)_
+- 👤 Para llegar a 20 hacen falta cafés del sur y oeste que hoy no están en listas abiertas: conviene decidir si se acepta un local con Instagram oficial activo más una sola nota, o si se esperan más notas. _(content/gastronomia/bitacora.md)_
