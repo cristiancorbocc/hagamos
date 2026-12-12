@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-13",
+  "publishAt": "20:30",
+  "pillar": "Plan para guardar",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/homero-manzi",
+  "barrio": "Boedo",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#homero-manzi",
+    "src/places/details.ts#homero-manzi",
+    "src/places/places.ts#cafe-margot",
+    "src/places/details.ts#cafe-margot",
+    "src/places/places.ts#jobs-boedo",
+    "src/places/details.ts#jobs-boedo",
+    "src/places/places.ts#re-saltar",
+    "src/places/details.ts#re-saltar"
+  ],
+  "contexto": {
+    "dia_semana": "domingo",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "domingo",
+    "angulo": "Domingo con lunes hábil: planes tranquilos de tarde, temprano a la noche y cerca, o anticipar la agenda de la semana.",
+    "serie": "finde-en-caba",
+    "franja": "noche"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de Boedo con cuatro paradas de barrio y qué evitar se guarda más que una lista suelta.",
+    "cambio": "Mapa de Boedo con cuatro paradas, portada que afirma el domingo a la noche, a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un domingo a la noche en Boedo: no termines en la cuadra equivocada",
+      "subtitle": "4 paradas de barrio"
+    },
+    {
+      "kind": "item",
+      "title": "Esquina Homero Manzi",
+      "lines": [
+        "La esquina del tango “Sur”.",
+        "Bar notable en San Juan y Boedo."
+      ],
+      "grafico": true,
+      "lugar": "homero-manzi",
+      "barrio": "Boedo",
+      "evitar": "Pasar de largo sin sentarte"
+    },
+    {
+      "kind": "item",
+      "title": "Café Margot",
+      "lines": [
+        "Edificio de 1904 en una esquina protegida.",
+        "Sándwich de pavita al escabeche."
+      ],
+      "grafico": true,
+      "lugar": "cafe-margot",
+      "barrio": "Boedo"
+    },
+    {
+      "kind": "item",
+      "title": "Jobs Boedo",
+      "lines": [
+        "Bar de juegos con pool y ping pong.",
+        "También tiene arquería."
+      ],
+      "grafico": true,
+      "lugar": "jobs-boedo",
+      "barrio": "Boedo",
+      "evitar": "Ir en grupo sin reservar mesa"
+    },
+    {
+      "kind": "item",
+      "title": "Re-Saltar",
+      "lines": [
+        "Parque de camas elásticas bajo techo.",
+        "Se reserva turno los fines de semana."
+      ],
+      "grafico": true,
+      "lugar": "re-saltar",
+      "barrio": "Boedo"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo antes de ir",
+      "subtitle": "Más barrios en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Un domingo a la noche en Boedo, en cuatro paradas:\n\n1. Esquina Homero Manzi: la esquina del tango “Sur”, con su bar notable\n2. Café Margot: edificio de 1904 y sándwich de pavita al escabeche\n3. Jobs Boedo: bar de juegos con pool, ping pong y arquería\n4. Re-Saltar: parque de camas elásticas bajo techo\n\nConfirmá días y horarios en la fuente. Guardalo antes de ir.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #boedo #quehacerenbuenosaires",
+    "alt": [
+      "Portada: un domingo a la noche en Boedo, cuatro paradas.",
+      "Esquina Homero Manzi, la esquina del tango Sur.",
+      "Café Margot, edificio de 1904 en Boedo.",
+      "Jobs Boedo, bar de juegos con pool y arquería.",
+      "Re-Saltar, parque de camas elásticas bajo techo.",
+      "Cierre: guardalo antes de ir. Más barrios en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Un domingo a la noche en Boedo: 4 paradas",
+    "caption": "Esquina Homero Manzi, Café Margot, Jobs Boedo y Re-Saltar. Guardalo antes de ir. Más en chehagamos.com #buenosaires #boedo #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "4 paradas en Boedo para un domingo a la noche, Buenos Aires #Shorts",
+    "description": "Cuatro paradas en Boedo: la Esquina Homero Manzi, Café Margot, Jobs Boedo y Re-Saltar. Más: https://www.chehagamos.com/lugares/homero-manzi\n\n#buenosaires #boedo"
+  },
+  "facebook": {
+    "text": "Un domingo a la noche en Boedo: Esquina Homero Manzi, Café Margot, Jobs Boedo y Re-Saltar. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/homero-manzi"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "aprobada",
+    "bloques": [
+      "¡Boedo, sin perderte! Cuatro paradas de barrio.",
+      "La *Esquina Homero Manzi*, la del tango Sur.",
+      "El *Café Margot*, con su sándwich de pavita.",
+      "*Jobs*, para jugar al pool y tirar con arco.",
+      "Y *Re-Saltar*, para saltar bajo techo."
+    ]
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-13-7",
+      "publishAt": "18:30",
+      "barrio": "Villa Devoto"
+    }
+  }
+}
