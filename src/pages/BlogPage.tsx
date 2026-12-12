@@ -33,6 +33,7 @@ import { PLACES } from '../places/places';
 import { postCover } from '../photos/covers';
 import { CardPhoto } from '../components/CardPhoto';
 import { ShareGuide } from '../components/ShareGuide';
+import { CardIconActions } from '../components/CardIconActions';
 import { Link } from '../router';
 import { withGlance } from '../blog/glance';
 import { useAppState } from '../state/AppState';
@@ -302,6 +303,7 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
         </Link>
       </Heading>
       <p className="card-hook">{p.description}</p>
+      <CardIconActions path={postPath(p.slug)} title={p.title} type="post" id={p.slug} campaign="guia" en={p.lang === 'en'} />
     </article>
   );
 }

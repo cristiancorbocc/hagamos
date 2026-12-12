@@ -2,7 +2,7 @@ import { SITE_URL } from '../config/site';
 import { ShareMenu } from './ShareMenu';
 
 /** Link para compartir, con UTM: así GA4 muestra cuántas visitas trae cada guía (o lugar) compartido. */
-export function guideShareUrl(path: string, source: 'whatsapp', campaign: 'guia' | 'lugar' = 'guia'): string {
+export function guideShareUrl(path: string, source: 'whatsapp', campaign: 'guia' | 'lugar' | 'escapada' = 'guia'): string {
   const u = new URL(`${SITE_URL}${path}`);
   u.searchParams.set('utm_source', source);
   u.searchParams.set('utm_medium', 'share');

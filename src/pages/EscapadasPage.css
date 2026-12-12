@@ -431,3 +431,13 @@
 .escapadas-tabs .btn::before {
   content: none;
 }
+
+/* Fila de íconos (dueño, 11/12/2026): mandar por WhatsApp, compartir y guardar, como en la agenda; arriba del link
+   que cubre toda la tarjeta y pegada al pie. */
+.escapada-card .card-icon-actions {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: var(--s2);
+  margin-left: calc(-1 * var(--s3));
+}

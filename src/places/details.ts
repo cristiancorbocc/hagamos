@@ -1210,6 +1210,106 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Mirá la cartelera y elegí sala: la Terraza Teatro Bar tiene formato con mesas y tragos. Después, pizza en Corrientes.',
     source: 'https://www.paseolaplaza.com.ar/off',
   },
+  'gran-rex': {
+    about: 'Un clásico de la arquitectura racionalista argentina, diseñado por Alberto Prebisch, el mismo del Obelisco. Su gran fachada de vidrio deja ver el interior desde la vereda y la sala asimétrica recibe a los artistas más convocantes del país y del mundo.',
+    tip: 'Mirá la cartelera oficial antes de ir: casi siempre hay un show grande. Llegá con tiempo para sacarle una foto a la fachada iluminada.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-gran-rex',
+  },
+  'teatro-opera': {
+    about: 'Un clásico de Corrientes con raíces en 1872, cuando fue el primer teatro porteño con luz de gas. El edificio actual es de 1936, con fachada art decó inspirada en el Rex de París, y desde fines de los noventa recibe grandes musicales y conciertos.',
+    tip: 'Combinalo con una pizza en la misma cuadra antes de la función: Corrientes se recorre mejor a pie.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-%C3%B3pera',
+  },
+  'teatro-el-nacional': {
+    about: 'Inaugurado por Jerónimo Podestá en 1906, vio pasar a Gardel y a Tita Merello. Después de un incendio en 1982 y de casi dos décadas en ruinas, volvió a abrir en 2000 con tecnología de última generación y es una de las salas fuertes del circuito comercial.',
+    tip: 'Es un buen punto de partida para una salida por Corrientes: teatro, pizza de parado y un café a la salida.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-el-nacional',
+  },
+  'teatro-astros': {
+    about: 'Más de cincuenta años de historia sobre la avenida: fue sala de revistas de los Sofovich, escenario del rock de los ochenta y hoy, tras una renovación completa, programa teatro, música, danza y cine con una propuesta variada.',
+    tip: 'Su cartelera cambia seguido: revisala en el sitio oficial y elegí entre obras de teatro, shows de música o danza.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-astros',
+  },
+  'teatro-lola-membrives': {
+    about: 'Uno de los teatros más emblemáticos de la avenida, con fachada italianizante, vitrales de época y una sala en herradura con cúpula iluminada. Por su escenario pasaron Tita Merello, Libertad Lamarque y Mirtha Legrand, y hoy suele dar comedias y musicales.',
+    tip: 'Pasá a mirar el hall de mármol y las arañas: vale la pena aunque llegues apenas antes de la función.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-lola-membrives',
+  },
+  'multiteatro': {
+    about: 'Un complejo moderno que reúne cuatro salas en el edificio histórico del viejo Teatro Smart, donde en 1933 compartieron una velada Gardel y García Lorca. Reabrió en 2001 con tecnología nueva y suele tener varias obras en cartel al mismo tiempo.',
+    tip: 'Como tiene cuatro salas, mirá qué obras hay en cartel el mismo día y elegí según el género que busques.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/multiteatro',
+  },
+  'teatro-metropolitan': {
+    about: 'Abrió en 1937 como cine-teatro sobre el terreno que liberó el ensanche de la avenida. Tiene dos salas, un hall revestido en mármol y una arquitectura art decó escalonada, restaurada en 2012. Suele programar grandes producciones de alto impacto.',
+    tip: 'Mirá el techo y el hall de mármol al entrar: es una de las salas más lindas de Corrientes para fotos.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-metropolitan-sura',
+  },
+  'teatro-apolo': {
+    about: 'Tiene más de 130 años de historia y una anécdota que cambió la ciudad: en 1958 estuvo a punto de demolerse y la protesta del mundo teatral terminó en la ley que protege las salas. Restaurado en 2008, conserva su piso de madera original.',
+    tip: 'Es una de las salas más antiguas que siguen activas: aprovechá para mirar la sala y su historia antes de la función.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-apolo',
+  },
+  'teatro-broadway': {
+    about: 'Abrió en 1930, diseñado por el arquitecto húngaro Jorge Kálnay, y Carlos Gardel actuó en su escenario en 1931. Sus pisos superiores hoy son un hotel y la sala conserva grandes vitrales y un balcón sin columnas, una proeza de ingeniería de la época.',
+    tip: 'Buscá en el sitio oficial qué espectáculo hay: suele programar revistas y shows de gran formato.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-broadway',
+  },
+  'teatro-presidente-alvear': {
+    about: 'Pertenece al Complejo Teatral de Buenos Aires y se inauguró en 1942. Por su escenario pasaron Tita Merello, Troilo y Goyeneche. Reabrió en julio de 2023 después de renovar la fachada, los camarines y la maquinaria, y recuperó el espíritu de la sala original.',
+    tip: 'Al ser parte del circuito oficial, revisá la programación del Complejo Teatral de Buenos Aires para elegir función.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-presidente-alvear',
+  },
+  'teatro-astral': {
+    about: 'Una de las joyas arquitectónicas de la avenida, fundado en 1927 por la familia Méndez, con fachada art decó de Alberto Bourdon y un techo corredizo poco común. Por su escenario pasaron Gardel, Tita Merello y Susana Giménez, y también el rock de los setenta.',
+    tip: 'Ideal para armar una salida completa: función en el Astral y pizza o un café por la zona del Obelisco.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-astral',
+  },
+  'teatro-general-san-martin': {
+    about: 'Uno de los espacios culturales más importantes de la Ciudad, abierto en 1960. Tiene tres salas (Martín Coronado, Casacuberta y Cunill Cabanellas), un cine de arte, una fotogalería y un centro de documentación de teatro y danza. Funciona como parte del Complejo Teatral de Buenos Aires.',
+    tip: 'Fijate además en el Centro Cultural San Martín, que comparte edificio y tiene muestras y actividades.',
+    source: 'https://turismo.buenosaires.gob.ar/atractivo/teatro-general-san-mart%C3%ADn',
+  },
+  'teatro-politeama': {
+    about: 'El primer Politeama abrió en 1879 y se demolió en 1958. Más de seis décadas después, y por impulso de Juan José Campanella, el terreno volvió a tener una sala, moderna y con tecnología de punta, donde se dan obras, musicales y conciertos.',
+    tip: 'Tiene entrada por Paraná además de por Corrientes: fijate cuál usar según la función y evitá filas.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-politeama',
+  },
+  'teatro-avenida': {
+    about: 'Un ícono de la Avenida de Mayo, inaugurado en 1908 y sede histórica de compañías españolas de zarzuela y flamenco. Allí se estrenó La casa de Bernarda Alba en 1945. Su sala en herradura mejora la acústica y desde fines de los noventa se dedica sobre todo a la ópera.',
+    tip: 'Combinalo con un paseo por la Avenida de Mayo: el Café Tortoni y el Palacio Barolo están en el camino.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-avenida',
+  },
+  'teatro-maipo': {
+    about: 'Una de las salas más emblemáticas de la ciudad, abierta en 1908 como Scala y rebautizada Maipo en 1922. Combina palcos y plateas de estilo italiano con detalles art decó y mantiene un carácter íntimo y popular. Fue restaurada por completo en 1994.',
+    tip: 'Queda sobre Esmeralda, a pasos de Corrientes: ideal para sumar una función a una caminata por el centro.',
+    source: 'https://maipo.com.ar',
+  },
+  'teatro-nacional-cervantes': {
+    about: 'Uno de los principales teatros del país, inaugurado en 1921 con María Guerrero. Su fachada plateresca evoca la Universidad de Alcalá de Henares y es Monumento Histórico Nacional. Además de funciones, tiene museo, archivo, biblioteca y visitas guiadas con actores.',
+    tip: 'Si te gusta la historia, sumá la visita guiada: la cuentan actores que representan a la familia Guerrero.',
+    source: 'https://turismo.buenosaires.gob.ar/atractivo/teatro-nacional-cervantes',
+  },
+  'los-inmortales': {
+    about: 'Un clásico enfrente de Güerrín, especializado en pizza a la piedra finita y crocante. En las paredes cuelgan fotos de figuras del espectáculo como Tita Merello y Alberto Olmedo, y su nombre rinde homenaje a los artistas del viejo Café de los Inmortales.',
+    tip: 'Pedí una pizza a la piedra y sumá fainá. Es ideal para comer antes o después de una función en los teatros de la zona.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/los-inmortales',
+  },
+  'el-palacio-de-la-pizza': {
+    about: 'Una pizzería histórica del tramo de Corrientes cercano al Obelisco, abierta en 1956 en el local que antes ocupaba el Palacio del Café. Se destacan la fugazzeta, la de anchoas y la de verduras con salsa blanca, tanto al molde como a la piedra.',
+    tip: 'Probá la fugazzeta o la de verduras con salsa blanca. Por la zona, combinala con un paseo por Corrientes.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-palacio-de-la-pizza',
+  },
+  'la-americana': {
+    about: 'Una de las paradas clásicas del tramo de Corrientes entre los teatros, pensada para comer al paso en el mostrador. Ofrece pizzas enteras, porciones, calzones y empanadas, y es conocida por la fugazzeta rellena. Nació en el barrio de Congreso.',
+    tip: 'Pedí una porción de fugazzeta rellena en el mostrador, como se hace desde siempre, y seguí caminando por la avenida.',
+    source: 'https://www.canal26.com/turismo/2026/09/13/el-paraiso-de-la-pizza-en-buenos-aires-de-guerrin-a-el-imperio-la-irresistible-ruta-por-corrientes-con-precios-actualizados/',
+  },
+  'pin-pun': {
+    about: 'Una de las pizzerías más antiguas de Buenos Aires, abierta en 1927 sobre la Corrientes de Almagro. Su salón mantiene viva la tradición de la pizza al molde, alta y con mucho queso. La fugazzeta rellena es una de las recomendadas de la casa.',
+    tip: 'Probá la fugazzeta rellena. Si sos de la zona, es una opción clásica para una cena de barrio.',
+    source: 'https://www.canal26.com/turismo/2026/09/13/el-paraiso-de-la-pizza-en-buenos-aires-de-guerrin-a-el-imperio-la-irresistible-ruta-por-corrientes-con-precios-actualizados/',
+  },
   'la-paila': {
     about: 'Es una de las peñas porteñas de siempre, enfocada en el folklore del noroeste y en la cocina regional. Hay música en vivo y, si se da, baile entre las mesas. Para quien tiene raíces del interior y para turistas que quieren conocer el folklore.',
     tip: 'Pedí empanadas y un vino del norte, y quedate hasta tarde: la peña se arma de verdad cuando avanza la noche.',
@@ -1710,11 +1810,6 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'Es una esquina histórica de Mataderos: en 1908 fue el bodegón La Primera Curva y en 1935 Manuel Cedrón le dio el nombre actual. Conserva azulejos y mesas de época, y la pizza de verdura con salsa blanca, la fugazzeta rellena y el fainá la hicieron famosa.',
     tip: 'Combinalo con la Feria de Mataderos, que funciona los domingos, a unas cuadras. Confirmá días de apertura en la fuente.',
     source: 'https://www.canal26.com/historia/2025/12/05/la-joya-de-mataderos-la-pizzeria-de-90-anos-que-es-emblema-del-barrio-y-se-destaca-por-un-curioso-sabor/',
-  },
-  'pin-pun': {
-    about: 'Abrió en 1927 sobre la avenida Corrientes, a metros del subte B en Medrano, y la fundaron los mismos inmigrantes italianos que abrieron Güerrín en el centro. Es una pizzería de salón de barrio, conocida por la pizza al molde, la fugazzeta rellena y las empanadas de carne fritas.',
-    tip: 'Queda a pasos de la estación Medrano del subte B: sirve para combinar con un paseo por Almagro. Confirmá días y horarios en la fuente.',
-    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pin-pun',
   },
   'cafe-de-la-u': {
     about: 'Funciona desde 1986 en la esquina de Triunvirato y Roosevelt, frente a la estación Villa Urquiza del Ferrocarril Mitre. La U del nombre homenajea al barrio. Se renovó en 2018 y hoy combina café de barrio con cocina casera: bife de chorizo, ñoquis, crepe de espinaca y flan casero.',

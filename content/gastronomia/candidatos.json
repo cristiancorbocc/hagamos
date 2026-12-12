@@ -292,16 +292,6 @@
    "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Confirmar barrio en la fuente. Sin sello: confirmar 2 años o más abierto."
   },
   {
-   "id": "la-americana",
-   "nombre": "La Americana",
-   "rubro": "pizzerias",
-   "barrio": "San Nicolás",
-   "fuentes": [
-    "https://www.infogastronomica.com.ar/en-congreso-los-90-anos-de-la-pizzeria-que-empezo-como-cantina-y-se-hizo-famosa-por-sus-empanadas-y-sus-pizzas-de-hasta-1-kilo-de-mozzarella/"
-   ],
-   "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-  },
-  {
    "id": "la-poesia",
    "nombre": "La Poesía",
    "rubro": "cafes",

@@ -146,7 +146,7 @@ export const CLIMA_PICKS: Record<ClimaKind, ClimaPicks> = {
     chip: 'Frío',
     title: 'Planes para el frío',
     text: 'Un café histórico, un museo o una función en una sala para entrar en calor.',
-    places: [{ id: 'cafe-tortoni', name: 'Café Tortoni', barrio: 'Monserrat', kind: 'Café y bar' }, { id: 'bellas-artes', name: 'Museo Nacional de Bellas Artes', barrio: 'Recoleta', kind: 'Museo' }, { id: 'teatro-colon', name: 'Teatro Colón', barrio: 'San Nicolás', kind: 'Cultura' }],
+    places: [{ id: 'cafe-tortoni', name: 'Café Tortoni', barrio: 'Monserrat', kind: 'Café y bar' }, { id: 'bellas-artes', name: 'Museo Nacional de Bellas Artes', barrio: 'Recoleta', kind: 'Museo' }, { id: 'teatro-colon', name: 'Teatro Colón', barrio: 'San Nicolás', kind: 'Teatro' }],
     guide: { to: '/blog/tema/bajo-techo', label: 'Guías de planes bajo techo' },
   },
 };

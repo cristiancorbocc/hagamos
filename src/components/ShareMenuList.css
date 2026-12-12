@@ -1,0 +1,23 @@
+/* Compartir en la fila de íconos (11/12/2026): flota hacia arriba en lugar de estirar la tarjeta. Vive en el trozo
+   que se carga al abrir el menú, para no sumar peso a la carga de cada página. */
+.card-actions--row .share-menu {
+  position: relative;
+  flex-basis: auto;
+}
+
+.card-actions--row .cal-menu-list {
+  position: absolute;
+  bottom: 100%;
+  left: -40px;
+  z-index: 5;
+  width: max-content;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+/* Con el menú abierto, la tarjeta deja ver lo que sale de su borde (si no, lo corta). */
+.card:has(.share-menu[open]),
+.escapada-card:has(.share-menu[open]) {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}

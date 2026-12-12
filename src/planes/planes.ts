@@ -15,7 +15,7 @@ const AGENDA_DAYS = 30;
 export type Intencion = 'gratis' | 'lluvia' | 'con-chicos' | 'de-noche';
 
 /** Lugares bajo techo: sirven si llueve (los parques, paseos, ferias, terrazas y miradores, no). */
-const BAJO_TECHO: readonly PlaceKind[] = ['Museo', 'Cultura', 'Café y bar', 'Bar notable', 'Coctelería', 'Restaurante', 'Milonga', 'Música en vivo', 'Experiencia', 'Parrilla', 'Bodegón', 'Pizzería', 'Café de especialidad', 'Cervecería', 'Stand-up', 'Peña', 'Boliche', 'Juegos', 'Clases'];
+const BAJO_TECHO: readonly PlaceKind[] = ['Museo', 'Cultura', 'Teatro', 'Café y bar', 'Bar notable', 'Coctelería', 'Restaurante', 'Milonga', 'Música en vivo', 'Experiencia', 'Parrilla', 'Bodegón', 'Pizzería', 'Café de especialidad', 'Cervecería', 'Stand-up', 'Peña', 'Boliche', 'Juegos', 'Clases'];
 const AGENDA_BAJO_TECHO = new Set(['Teatro', 'Cine', 'Exposición', 'Danza']);
 
 export interface IntencionInfo {

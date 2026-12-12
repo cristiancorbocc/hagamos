@@ -29,7 +29,7 @@ export const POSTALES = [
 ];
 
 /** Lo que sí buscamos: tipos de lugar de porteños (src/places/places.ts → kind). */
-export const KINDS_PORTENOS = ['Café y bar', 'Bar notable', 'Café de especialidad', 'Cultura', 'Música en vivo', 'Bodegón', 'Pizzería', 'Heladería', 'Cervecería', 'Coctelería', 'Peña', 'Milonga', 'Stand-up', 'Restaurante', 'Parrilla', 'Feria y mercado', 'Terraza', 'Museo', 'Parque', 'Paseo', 'Experiencia', 'Mirador', 'Clases'];
+export const KINDS_PORTENOS = ['Café y bar', 'Bar notable', 'Café de especialidad', 'Cultura', 'Música en vivo', 'Bodegón', 'Pizzería', 'Heladería', 'Cervecería', 'Coctelería', 'Peña', 'Milonga', 'Stand-up', 'Teatro', 'Restaurante', 'Parrilla', 'Feria y mercado', 'Terraza', 'Museo', 'Parque', 'Paseo', 'Experiencia', 'Mirador', 'Clases'];
 
 const sinTildes = (t) => String(t ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 

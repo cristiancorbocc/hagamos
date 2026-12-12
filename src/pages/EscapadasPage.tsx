@@ -30,6 +30,7 @@ import { BackLink, Link, escribirDireccion, useEstadoDeLaDireccion } from '../ro
 import { NotFoundPage } from './NotFoundPage';
 import { useCardImage } from '../components/PhotoScope';
 import { SumarASalida } from '../components/SumarASalida';
+import { CardIconActions } from '../components/CardIconActions';
 import { AgendarEscapada } from '../components/AgendarEscapada';
 import { PLACA_NOTA } from '../components/BrandPlaca';
 import { CategoryIcon } from '../components/CategoryIcon';
@@ -134,7 +135,9 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
           ))}
           <li>{e.km} km</li>
         </ul>
-        <SumarASalida kind="escapada" id={e.slug} title={e.nombre} small />
+        <CardIconActions path={escapadaPath(e.slug)} title={`Escapada a ${e.nombre}`} type="escapada" id={e.slug} campaign="escapada">
+          <SumarASalida kind="escapada" id={e.slug} title={e.nombre} icon />
+        </CardIconActions>
       </div>
     </li>
   );

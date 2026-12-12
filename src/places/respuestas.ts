@@ -76,7 +76,7 @@ export function tipoRespuesta(t: TypePage): string {
   const list = placesOfType(t);
   const barrios = barriosDe(list);
   const sellos = frasesDeSellos(list);
-  return `${t.question.replace(/^¿|\?$/g, '')}: la guía de Che, hagamos tiene ${list.length} ${t.short.toLowerCase()} en ${plural(barrios.length, 'barrio', 'barrios')}, sobre todo ${join(barrios.slice(0, 3).map(([b]) => b))}. ${sellos.length > 0 ? `Con sello abierto: ${join(sellos)}. ` : ''}Cada una tiene su ficha con fuente; sin horarios ni precios.`;
+  return `${t.question.replace(/^¿|\?$/g, '')}: la guía de Che, hagamos tiene ${list.length} ${t.short.toLowerCase()} en ${plural(barrios.length, 'barrio', 'barrios')}, sobre todo ${join(barrios.slice(0, 3).map(([b]) => b))}. ${sellos.length > 0 ? `Con sello abierto: ${join(sellos)}. ` : ''}Cada lugar tiene su ficha con fuente; sin horarios ni precios.`;
 }
 
 /** Pregunta extra de una lista por tipo: qué lugares de la lista tienen sello (solo si alguno lo tiene). */

@@ -48,6 +48,7 @@ export const EN_KIND: Record<PlaceKind, string> = {
   Terraza: 'Rooftop',
   Cervecería: 'Craft beer',
   'Stand-up': 'Stand-up comedy',
+  Teatro: 'Theater',
   Peña: 'Folk music',
   Boliche: 'Nightclub',
   Juegos: 'Games',

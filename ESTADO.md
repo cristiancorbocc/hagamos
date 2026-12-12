@@ -51,6 +51,12 @@ Horas de Buenos Aires (UTC−3).
   `/blog/playas-y-rios-cerca-de-buenos-aires`; cierre de redes con motivo para entrar; lista de menciones en
   `context/propuesta-menciones.md` (descartado por el dueño el 11/12: no se contacta a medios).
 
+- **Botones en escapadas y guías + teatros de Corrientes (dueño 11/12):** las tarjetas de escapadas y del blog
+  llevan la misma fila de íconos que los planes (WhatsApp, compartir, guardar en escapadas); el menú de compartir
+  ahora flota (antes estiraba la tarjeta, también en la agenda). Tipo nuevo "Teatro" con 16 salas de Corrientes y el
+  Obelisco (`/lugares/tipo/teatros`) y 3 pizzerías (Los Inmortales, El Palacio de la Pizza, La Americana). Faltan:
+  Liceo, Picadero y Margarita Xirgu (sin fuente verificada aún); corregir a mano el punto de Lola Membrives y
+  Metropolitan (interpolado); teatros sin versión en inglés.
 - **Barrios sin planes (11/12):** de 22 quedaron 17: sumadas 5 Colonias Deportivas de Verano 2027 (Parque Patricios, Parque Chacabuco, Saavedra, Parque Avellaneda, Villa Soldati). Las muestras de centros culturales ya terminaron; falta fuente con fechas para el resto (Flores, Lugano, Villa Luro, etc.).
 ## Pendiente (responsable: Claude salvo 👤)
 
