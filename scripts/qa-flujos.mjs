@@ -320,6 +320,32 @@ const FLUJOS = [
     },
   },
   {
+    id: 'buscar-ideas-guardadas-juegos',
+    nombre: 'Buscar da resultados, Guardadas vacía tiene salida, Ideas abre una idea y vuelve, Juegos carga',
+    async run(page, origin) {
+      await open(page, origin, '/buscar?q=tango');
+      check((await page.locator('.search-page .detail-section a').count()) >= 1, '/buscar?q=tango no muestra resultados');
+      check((await page.locator('.search-page input[type="search"], .search-page input').first().inputValue()) === 'tango', 'la búsqueda no trae "tango" en el campo');
+
+      await open(page, origin, '/guardadas');
+      check((await page.locator('.saved a[href="/agenda"]').count()) >= 1, 'Guardadas vacía no manda a la agenda');
+      check((await page.locator('.saved a[href="/arma-tu-salida"]').count()) >= 1, 'Guardadas vacía no ofrece Armá tu salida');
+
+      await open(page, origin, '/ideas');
+      await page.getByRole('button', { name: 'Dale, mostrame' }).click();
+      const idea = page.locator('.results .card-link').first();
+      await idea.waitFor({ timeout: 8_000 });
+      await idea.click();
+      await page.waitForURL(/\/idea\//, { timeout: 8_000 });
+      await page.getByRole('link', { name: /Volver/ }).first().click();
+      await wait(500);
+      check((await here(page)).startsWith('/ideas'), `volver de una idea no regresa a Ideas (${await here(page)})`);
+
+      await open(page, origin, '/juegos');
+      check((await page.locator('.juegos-lista a').count()) >= 1, 'Juegos no muestra ningún juego');
+    },
+  },
+  {
     id: 'objetivos-tactiles',
     nombre: 'Nada tocable de menos de 24 px en el celular',
     async run(page, origin) {
