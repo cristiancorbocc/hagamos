@@ -199,7 +199,8 @@ export type EventName =
   | 'select_content' // abrió una ficha desde una tarjeta (paso 2 del embudo; type = event o place, label = de dónde)
   | 'albus' // Albus compañero (label = aparece, toque o festeja; item_id = escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar)
   | 'nav' // tocó un link del menú, de la cabecera o del pie (item_id = sección: inicio, ideas, agenda…; label = menu o pie). PRO-02: el menú se decide con datos
-  | 'map_pick'; // abrió una ficha desde un pop-up del mapa (item_id = lugar o actividad; type = place o event)
+  | 'map_pick' // abrió una ficha desde un pop-up del mapa (item_id = lugar o actividad; type = place o event)
+  | 'affiliate_click'; // tocó un link de afiliado (content_type = programa: civitatis; item_id = producto; label = página). Ver docs/AFILIADOS.md
 
 export type EventParams = Record<string, string | number | boolean | undefined>;
 

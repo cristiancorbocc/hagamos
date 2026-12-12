@@ -37,6 +37,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `nav` | Un link del menú (compu y barra del celular, con Buscar, Guardadas y las secciones de Ideas) o del pie (10/12/2026, auditoría PRO-02: decidir el menú con datos) | item_id (sección: `inicio`, `ideas`, `agenda`, `escapadas`, `juegos`, `mapa`, `buscar`, `guardadas`, `ideas/en-casa`…), label (`menu` o `pie`) | |
 | `select_content` | Abrió una ficha desde una tarjeta (agenda, lugares, destacado, últimos días, empieza pronto; 07/12/2026) | content_type (event/place), item_id, label (tarjeta, destacado, ultimos_dias, empieza_pronto) | |
 | `map_pick` | Link dentro de un pop-up del mapa (/mapa) | item_id (lugar o actividad), type (place o event) | |
+| `affiliate_click` | Link de afiliado marcado (Civitatis, 12/12/2026; sale solo con el código cargado en `src/config/afiliados.ts`) | content_type (programa: `civitatis`), item_id (producto: `buenos-aires`, `tigre-barco`, `day-trips-en`), label (página: `de-visita`, `escapada-tigre`, `en-day-trips`). Si un programa no da un clic en 60 días, sale (DECISIONS 11/12) | |
 | `salida_toggle` | "+ Sumar a mi salida" (06/12/2026) | content_type (lugar/evento/escapada), item_id | |
 | `salida_open` | Abrió el panel "Mi salida" | label (cantidad de paradas) | |
 | `vote` | "Voto por esta" en /votar | content_type, item_id | sí |

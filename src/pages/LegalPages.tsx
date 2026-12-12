@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { civitatisActivo } from '../config/afiliados';
 import { CONTACT_EMAIL, contactLink } from '../config/site';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
@@ -143,6 +144,15 @@ function Privacy() {
           tenés sesión iniciada en Facebook o Instagram, puede asociar la visita a tu cuenta según su propia política
           de datos, incluido el uso para publicidad. Desde Europa no se carga.
         </li>
+        {civitatisActivo() && (
+          <li>
+            <strong>Links de afiliado</strong>: algunos links a Civitatis, una agencia de tours y excursiones, van marcados
+            “Link de afiliado”. Si tocás uno, pasás al sitio de Civitatis, que usa sus propias cookies (según su política
+            de privacidad) para saber que llegaste desde acá y, si reservás dentro de los 30 días, pagarnos una comisión.
+            Nosotros solo contamos el toque en Google Analytics (qué programa y en qué página), sin ningún dato tuyo. A
+            vos no te cuesta más y no cambia el orden de lo que recomendamos.
+          </li>
+        )}
         <li>
           <strong>Unión Europea, Reino Unido y Suiza</strong>: desde esos lugares la medición funciona sin cookies.
         </li>
