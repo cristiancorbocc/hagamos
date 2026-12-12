@@ -26,6 +26,10 @@ export const LEGAL_PAGES = {
     title: 'Contacto',
     description: 'Cómo escribirle a Che, hagamos: datos mal, sumar tu evento o tu lugar, prensa y propuestas comerciales. Un solo email y respondemos rápido.',
   },
+  'como-nos-financiamos': {
+    title: 'Cómo se financia Che, hagamos',
+    description: 'Che, hagamos es gratis. Cómo pensamos financiarlo: sin publicidad de terceros, con links de afiliado y destacados siempre marcados, y una curaduría que no se vende.',
+  },
   fotosbuenosaires: {
     title: 'Mandanos tus fotos de Buenos Aires',
     description: 'Si sacás fotos de Buenos Aires, mandanos las tuyas: no hace falta que sean artísticas. Qué fotos buscamos, cómo mandarlas, el crédito con tu Instagram y tu portfolio, y los términos, en lenguaje claro.',
@@ -38,6 +42,41 @@ export type LegalSlug = keyof typeof LEGAL_PAGES;
 export const isLegalSlug = (s: string): s is LegalSlug => s in LEGAL_PAGES;
 
 const Mail = () => <a href={contactLink('Consulta desde el sitio')}>{CONTACT_EMAIL}</a>;
+
+function Financiacion() {
+  return (
+    <>
+      <p className="lead">
+        Che, hagamos es gratis y va a seguir siéndolo para quien lo usa. Esta página cuenta, con claridad, cómo
+        pensamos sostenerlo cuando llegue el momento, para que nada de lo que veas te sorprenda.
+      </p>
+      <h2>Lo que no vamos a hacer</h2>
+      <ul>
+        <li>No vamos a poner publicidad de terceros (banners ni anuncios de otras marcas).</li>
+        <li>No te vamos a cobrar por usar el sitio.</li>
+        <li>No vamos a vender lugares en la curaduría: que un plan esté en la guía no depende de que alguien pague.</li>
+      </ul>
+      <h2>Lo que podría haber, siempre marcado</h2>
+      <ul>
+        <li>
+          <strong>Links de afiliado.</strong> Cuando un link lleve a una actividad de un socio y nosotros podamos recibir
+          una comisión si comprás, lo vas a ver con la etiqueta “Enlace de afiliado”. A vos no te cuesta más.
+        </li>
+        <li>
+          <strong>Destacados.</strong> Si una sala o un lugar paga por aparecer destacado, la ficha va a decir
+          “Destacado · patrocinado”. Un destacado no cambia el orden de las recomendaciones.
+        </li>
+      </ul>
+      <h2>Cómo cuidamos la curaduría</h2>
+      <p>
+        Los planes se eligen y se verifican en la fuente oficial, con el mismo criterio para todos (mirá{' '}
+        <Link to="/quienes-somos#verificacion">cómo se verifica cada plan</Link>). Si algún día algo es pago o de
+        afiliado, lo vas a saber antes de tocarlo. Si ves algo sin marcar que debería estarlo, escribinos desde{' '}
+        <Link to="/contacto">Contacto</Link>.
+      </p>
+    </>
+  );
+}
 
 function AboutUs() {
   return (
@@ -429,6 +468,7 @@ const BODY: Record<LegalSlug, () => ReactNode> = {
   privacidad: Privacy,
   terminos: Terms,
   contacto: Contact,
+  'como-nos-financiamos': Financiacion,
   fotosbuenosaires: Photographers,
 };
 

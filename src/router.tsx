@@ -299,7 +299,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/en/whats-on') return { name: 'en-whats-on' };
   // Escapadas en inglés (PRO-04): salen solas de los datos de cada escapada.
   if (clean === '/en/day-trips') return { name: 'en-day-trips' };
-  if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos' || clean === '/contacto' || clean === '/fotosbuenosaires') return { name: 'legal', page: clean.slice(1) };
+  if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos' || clean === '/contacto' || clean === '/fotosbuenosaires' || clean === '/como-nos-financiamos') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };
   const tipo = /^\/lugares\/tipo\/([a-z0-9-]+)$/.exec(clean);
   if (tipo?.[1]) return { name: 'places', tipo: tipo[1] };
