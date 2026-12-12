@@ -299,6 +299,11 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   },
 
   // ---------- Experiencias (verificadas el 02/12/2026) ----------
+  'autodromo-galvez': {
+    about: 'El Autódromo Oscar y Juan Gálvez se inauguró el 9 de marzo de 1952 en Villa Riachuelo, en la avenida Coronel Roca, y lleva el nombre de los hermanos que dominaron el Turismo Carretera. Es el circuito más importante del país: recibe al Turismo Carretera, el TC 2000, el Top Race y el Turismo Nacional, y fue sede del Gran Premio de Argentina de Fórmula 1.',
+    tip: 'Se va a ver carreras en fechas puntuales del calendario: mirá la agenda del autódromo antes de salir y confirmá entradas y accesos en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/aut%C3%B3dromo-oscar-y-juan-g%C3%A1lvez',
+  },
   'kartodromo-villa-riachuelo': {
     about: 'Un circuito de karting al aire libre en el sur de la ciudad, con alquiler de karts para correr con amigos y escuela de manejo para quien quiere aprender. Es uno de los pocos lugares para manejar un kart sin salir de la Capital.',
     tip: 'Andá con zapatillas cerradas y ropa cómoda; si van en grupo, consultá por tandas privadas en su sitio oficial.',
@@ -2055,6 +2060,18 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Villa Pueyrredón queda en el límite con Villa Urquiza y Saavedra, y suma propuestas de barrio como el Bodegón 17 de Agosto y la pizzería a leña La Casa Blanca de Habana, en la esquina de Nazca y Habana.',
   'Villa Soldati':
     'Villa Soldati es el barrio del Parque de la Ciudad, con la Torre Espacial y entrada libre, y de la Reserva Ecológica Lago Lugano, con senderos, miradores y más de 150 especies de aves: dos paseos al aire libre para ir con chicos.',
+  'Villa Riachuelo':
+    'Villa Riachuelo es el barrio más austral de la ciudad, sobre el Riachuelo: el Autódromo Oscar y Juan Gálvez, inaugurado en 1952, y el Kartódromo, un circuito para manejar un kart sin salir de la Capital.',
   'Nueva Pompeya':
     'Nueva Pompeya es el barrio del tango: el santuario, las esquinas que nombran las letras y bares de barrio como El Buzón.',
+  Retiro:
+    'Retiro es la puerta del centro y de los trenes: la Plaza San Martín en barranca, el Museo Fernández Blanco en el Palacio Noel, el Museo de la Inmigración, cafés de especialidad y coctelerías como Florería Atlántico o el Sky Bar del Pulitzer.',
+  'San Nicolás':
+    'San Nicolás es el barrio del teatro y de la noche del centro: el Teatro Colón, los teatros de Corrientes como el Gran Rex y el Maipo, pizzerías de siempre como Güerrín y Las Cuartetas, y bares notables como La Ideal.',
+  'San Cristóbal':
+    'San Cristóbal es un barrio de bodegones y esquinas con historia: la heladería Saverio, abierta desde 1909, el Bar de Cao, Miramar sobre la avenida San Juan y el Club Gricel, con milongas durante la semana.',
+  Constitución:
+    'Constitución es el portal del sur: la estación y la Plaza Constitución, terminal del tren Roca, y el bodegón El Nuevo Castel\'s sobre la avenida Entre Ríos, con porciones para compartir.',
+  Agronomía:
+    'Agronomía es un barrio tranquilo del oeste con dos planes muy distintos: el Barrio Rawson, el rincón de Cortázar, con sus casitas de los años treinta y calles curvas, y el parque acuático del Club Comunicaciones.',
 };

@@ -63,6 +63,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'salon-canning': [-34.59289, -58.42749],
   'la-viruta': [-34.592, -58.429],
   'niceto-club': [-34.58741, -58.43891],
+  'autodromo-galvez': [-34.69427, -58.45935],
   'kartodromo-villa-riachuelo': [-34.69666, -58.46835],
   'aeropark': [-34.62684, -58.45749],
   'trepark': [-34.54359, -58.45756],

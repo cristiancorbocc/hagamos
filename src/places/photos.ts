@@ -277,4 +277,5 @@ export const PLACE_PHOTOS: Readonly<Record<string, PlacePhoto>> = {
   "kissaten-tostador": {"file":"Bila kava 074032.jpg","author":"Quahadi Añtó","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Bila_kava_074032.jpg"},
   "tres-cafe-colegiales": {"file":"Cappuccino at ARS Cafe.jpg","author":"Robert Smith","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0","page":"https://commons.wikimedia.org/wiki/File:Cappuccino_at_ARS_Cafe.jpg"},
   "bien-etre-cafe": {"file":"Cappuccino 2023-12-6.jpg","author":"ArielR20130725","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","page":"https://commons.wikimedia.org/wiki/File:Cappuccino_2023-12-6.jpg"},
+  "autodromo-galvez": {"file":"Autódromo Oscar y Juan Gálvez de la Ciudad de Buenos Aires.jpg","author":"GCBA","license":"CC BY 2.5 ar","licenseUrl":"https://creativecommons.org/licenses/by/2.5/ar/deed.en","page":"https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Oscar_y_Juan_G%C3%A1lvez_de_la_Ciudad_de_Buenos_Aires.jpg"},
 };

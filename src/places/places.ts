@@ -210,6 +210,7 @@ export const PLACES: readonly Place[] = [
   { id: 'niceto-club', name: 'Niceto Club', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Música en vivo', why: 'Sala de recitales y fiestas de Palermo, un clásico de la noche porteña.', photoIllustrative: true, verified: '2026-12-02' },
 
   // ---------- Experiencias (verificadas: fuente + fecha) ----------
+  { id: 'autodromo-galvez', name: 'Autódromo Oscar y Juan Gálvez', barrio: 'Villa Riachuelo', zone: 'Oeste', kind: 'Experiencia', why: 'La catedral del automovilismo argentino, inaugurada en 1952: el circuito donde se corre el Turismo Carretera y otras categorías.', verified: '2026-12-12' },
   { id: 'kartodromo-villa-riachuelo', name: 'Kartódromo de Villa Riachuelo', barrio: 'Villa Riachuelo', zone: 'Oeste', kind: 'Experiencia', why: 'Circuito de karting de unos 900 metros en la ciudad, con alquiler de karts y escuela de manejo.', photoIllustrative: true, verified: '2026-12-02' },
   { id: 'laser-games', name: 'Laser Games', barrio: 'Caballito', zone: 'Oeste', kind: 'Experiencia', why: 'Laser tag en equipos en arenas oscuras con luces y humo, con sedes en Caballito y Núñez.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
   { id: 'eureka-escape', name: 'Eureka, desafío de escape', barrio: 'Palermo', zone: 'Palermo y Chacarita', kind: 'Experiencia', why: 'Escape rooms en Palermo: un equipo, una sala temática y una hora para resolver acertijos y salir.', kids: true, photoIllustrative: true, verified: '2026-12-02' },
