@@ -18,6 +18,10 @@ const BINARIOS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.m
 const STEM = /^\d{4}-\d{2}-\d{2}(-\d+)?$/;
 const REDES = ['instagram', 'tiktok', 'facebook', 'youtube'];
 
+/**
+ * @param {any} f
+ * @param {any} def
+ */
 const leer = (f, def) => {
   try {
     return JSON.parse(readFileSync(f, 'utf8'));
@@ -25,11 +29,18 @@ const leer = (f, def) => {
     return def;
   }
 };
-/** Fecha de Buenos Aires de un instante. */
+/** Fecha de Buenos Aires de un instante.
+ * @param {number} ms
+ */
 export const fechaBA = (ms) => fechaBAFn(ms);
+/**
+ * @param {number} ms
+ */
 export const horaBA = (ms) => Number(horaBAFn(ms).slice(0, 2));
 
-/** Último instante registrado en el archivo de publicado (cualquier red, historias incluidas). */
+/** Último instante registrado en el archivo de publicado (cualquier red, historias incluidas).
+ * @param {any} pub
+ */
 export function ultimoRegistro(pub) {
   let max = 0;
   for (const v of Object.values(pub ?? {})) {
@@ -39,16 +50,21 @@ export function ultimoRegistro(pub) {
   return max;
 }
 
-/** ¿Cada red que le tocaba a la pieza tiene registro (publicada u omitida)? Sin pieza en la cola alcanza con tener alguno. */
+/** ¿Cada red que le tocaba a la pieza tiene registro (publicada u omitida)? Sin pieza en la cola alcanza con tener alguno.
+ * @param {Post} post
+ * @param {any} pub
+ */
 export function salioEnTodas(post, pub) {
-  const tiene = (red) => Boolean(pub?.[red] && (pub[red].id || pub[red].publish_id || pub[red].omitido || pub[red].url));
+  const tiene = (/** @type {any} */ red) => Boolean(pub?.[red] && (pub[red].id || pub[red].publish_id || pub[red].omitido || pub[red].url));
   if (!post) return REDES.some(tiene);
-  const le = (red) => post[red] && !post[red].skip && !post[red].manual;
+  const le = (/** @type {any} */ red) => post[red] && !post[red].skip && !post[red].manual;
   const pedidas = REDES.filter(le);
   return pedidas.length ? pedidas.every(tiene) : REDES.some(tiene);
 }
 
-/** Archivos binarios de una carpeta (recursivo). */
+/** Archivos binarios de una carpeta (recursivo).
+ * @param {any} dir
+ */
 function binariosDe(dir) {
   const out = [];
   if (!existsSync(dir)) return out;
@@ -60,7 +76,9 @@ function binariosDe(dir) {
   return out;
 }
 
-/** Qué se borraría: { stems: [...], archivos: [{ ruta, bytes, stem }] }. No toca nada. */
+/** Qué se borraría: { stems: [...], archivos: [{ ruta, bytes, stem }] }. No toca nada.
+ * @param {Record<string, any>} opts
+ */
 export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA } = {}) {
   const pubDir = `${root}/content/social/publicado`;
   const corte = nowMs - dias * 864e5;
@@ -92,7 +110,9 @@ export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRAC
   return { stems, archivos };
 }
 
-/** Borra lo planeado y anota las piezas en podado.json. */
+/** Borra lo planeado y anota las piezas en podado.json.
+ * @param {Record<string, any>} opts
+ */
 export function podar({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA, dryRun = false } = {}) {
   const plan = planDePoda({ nowMs, root, dias });
   const bytes = plan.archivos.reduce((s, a) => s + a.bytes, 0);
@@ -106,7 +126,10 @@ export function podar({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRACIA, d
   return { ...plan, bytes };
 }
 
-/** ¿La pieza ya se podó? Los lectores de medios viejos lo usan para no tomar la ausencia como un error. */
+/** ¿La pieza ya se podó? Los lectores de medios viejos lo usan para no tomar la ausencia como un error.
+ * @param {any} stem
+ * @param {any} [root]
+ */
 export function estaPodada(stem, root = '.') {
   return Boolean(leer(`${root}/${PODADO}`, {})[stem]);
 }

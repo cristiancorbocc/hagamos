@@ -1,3 +1,4 @@
+// @ts-check
 // Publicador de redes de Che, hagamos (Instagram + TikTok) con las API oficiales.
 // Uso:
 //   node scripts/social/publish.mjs run      → sincroniza datos, manda respuestas pendientes y publica si toca
@@ -41,8 +42,13 @@ import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 import { aplicar, aplicarInstagram, conDestino, motivoDe } from './motivo-link.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
+/** Pieza de la cola (content/social/cola/<pieza>.json): forma abierta, la valida validate.mjs. @typedef {Record<string, any>} Post */
+/** Opciones de api(): token = Bearer, form = cuerpo urlencoded, json = cuerpo JSON. @typedef {{ method?: string, token?: string, form?: Record<string, any>, json?: any }} ApiOpts */
+
 const SITE = 'https://www.chehagamos.com';
-/** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph). */
+/** Base de la API de Instagram según el tipo de token (EAA… = Facebook Graph; IGAA… = Instagram Graph).
+ * @param {string} [token]
+ */
 export const igBase = (token = '') => (token.startsWith('EAA') ? 'https://graph.facebook.com/v23.0' : 'https://graph.instagram.com');
 const IG = igBase(process.env.IG_TOKEN);
 const TT = 'https://open.tiktokapis.com';
@@ -51,15 +57,31 @@ const DRY = mode !== 'run';
 const env = process.env;
 /** Registro por red en main (registro.mjs, auditoría RED-01): solo el robot de GitHub empuja; una corrida a mano no. */
 const EN_MAIN = !DRY && env.GITHUB_ACTIONS === 'true';
+/**
+ * @param {...any} a
+ */
 const log = (...a) => console.log(...a);
+/**
+ * @param {number} ms
+ */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/**
+ * @param {any} f
+ * @param {any} fallback
+ */
 const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : fallback);
+/**
+ * @param {any} f
+ * @param {any} v
+ */
 const writeJson = (f, v) => {
   mkdirSync(f.replace(/\/[^/]+$/, ''), { recursive: true });
   writeFileSync(f, JSON.stringify(v, null, 2) + '\n');
 };
 
-/** Fecha y hora de Buenos Aires (UTC−3, sin horario de verano). */
+/** Fecha y hora de Buenos Aires (UTC−3, sin horario de verano).
+ * @param {any} [d]
+ */
 export function nowBA(d = new Date()) {
   return { date: fechaBA(d), time: horaBA(d) };
 }
@@ -72,13 +94,21 @@ export const EARLY_MIN = 10;
 /** Threads no recupera turnos viejos: solo hasta THREADS_TARDE_MIN después de la hora pedida (así el primer turno con
  * credenciales no larga de golpe todas las piezas del día, y nunca sale un "para hoy" tarde). */
 export const THREADS_TARDE_MIN = 60;
+/**
+ * @param {Post} post
+ * @param {any} now
+ */
 export function threadsATiempo(post, now) {
   const [h, m] = post.publishAt.split(':').map(Number);
   const [nh, nm] = now.time.split(':').map(Number);
   return nh * 60 + nm - (h * 60 + m) <= THREADS_TARDE_MIN;
 }
 
-/** ¿Toca publicar? Desde EARLY_MIN minutos antes de la hora pedida (con 6 h de margen por si un turno falló) y si todavía no salió. */
+/** ¿Toca publicar? Desde EARLY_MIN minutos antes de la hora pedida (con 6 h de margen por si un turno falló) y si todavía no salió.
+ * @param {Post} post
+ * @param {any} published
+ * @param {any} now
+ */
 export function isDue(post, published, now) {
   if (post.date !== now.date || published) return false;
   const [h, m] = post.publishAt.split(':').map(Number);
@@ -93,6 +123,9 @@ export function isDue(post, published, now) {
  * omitida) y su turno no venció: todavía no llegó la hora o está dentro de las 6 h en que isDue la reintenta. Threads y
  * X no cuentan: tienen su propia ventana de una hora y su propio control de la agenda (prepararThreads, prepararX). Una
  * pieza mal armada cuenta como pendiente: el control completo dice qué le falta.
+ * @param {Post} post
+ * @param {any} [published]
+ * @param {any} [now]
  */
 export function quedaPorSalir(post, published = {}, now = nowBA()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') || !/^\d{2}:\d{2}$/.test(post?.publishAt ?? '')) return true;
@@ -112,13 +145,22 @@ export function quedaPorSalir(post, published = {}, now = nowBA()) {
  * validar: no queda nada que frenar, y la agenda y el pronóstico cambian durante el día. Si un curador sacaba un
  * evento a media tarde, la pieza ya publicada de las 12:30 ponía en rojo cada turno siguiente ("no pasa el control") y
  * llegaba una falsa alarma. Lo pendiente pasa el control completo. `ctx` va tal cual a validatePost (tests).
+ * @param {Post} post
+ * @param {any} published
+ * @param {any} now
+ * @param {any} [ctx]
  */
 export function controlDelTurno(post, published, now, ctx = {}) {
   return quedaPorSalir(post, published, now) ? validatePost(post, ctx) : [];
 }
 
+/**
+ * @param {string} url
+ * @param {ApiOpts} [opts]
+ * @returns {Promise<any>}
+ */
 async function api(url, { method = 'GET', token, form, json } = {}) {
-  const headers = { Authorization: `Bearer ${token}` };
+  /** @type {Record<string, string>} */ const headers = { Authorization: `Bearer ${token}` };
   let body;
   if (form) body = new URLSearchParams(form);
   if (json) {
@@ -139,8 +181,19 @@ async function api(url, { method = 'GET', token, form, json } = {}) {
 
 // ---------- Instagram ----------
 const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID);
+/**
+ * @param {any} path
+ * @param {any} [opts]
+ */
 const ig = (path, opts = {}) => api(`${IG}${path}`, { token: env.IG_TOKEN, ...opts });
 
+/**
+ * @param {Post} post
+ * @param {any} images
+ * @param {any} videoUrl
+ * @param {any} [coverUrl]
+ * @param {Record<string, any>} opts
+ */
 async function igPublish(post, images, videoUrl, coverUrl = null, { prueba = false } = {}) {
   // Los reels llevan música de licencia libre: la licencia pide el crédito en el texto.
   const music = postCredits(post, post.instagram.format === 'reel');
@@ -154,13 +207,13 @@ async function igPublish(post, images, videoUrl, coverUrl = null, { prueba = fal
   } else if (images.length > 1) {
     const children = [];
     for (const [i, url] of images.entries()) {
-      const form = { image_url: url, is_carousel_item: 'true' };
+      /** @type {Record<string, any>} */ const form = { image_url: url, is_carousel_item: 'true' };
       if (post.instagram.alt?.[i]) form.alt_text = post.instagram.alt[i];
       children.push((await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form })).id);
     }
     container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form: { media_type: 'CAROUSEL', children: children.join(','), caption } });
   } else {
-    const form = { image_url: images[0], caption };
+    /** @type {Record<string, any>} */ const form = { image_url: images[0], caption };
     if (post.instagram.alt?.[0]) form.alt_text = post.instagram.alt[0];
     container = await ig(`/${env.IG_USER_ID}/media`, { method: 'POST', form });
   }
@@ -170,7 +223,9 @@ async function igPublish(post, images, videoUrl, coverUrl = null, { prueba = fal
   return conTextoFinal({ id, permalink, at: new Date().toISOString(), ...(prueba ? { prueba: true } : {}) }, caption, conDestino(post).link);
 }
 
-/** Espera a que Instagram procese el contenedor (los videos tardan hasta ~6 minutos) y lo publica. */
+/** Espera a que Instagram procese el contenedor (los videos tardan hasta ~6 minutos) y lo publica.
+ * @param {any} containerId
+ */
 async function igFinish(containerId) {
   for (let i = 0; ; i++) {
     const { status_code } = await ig(`/${containerId}?fields=status_code`);
@@ -187,14 +242,18 @@ async function igFinish(containerId) {
  * Historias de una pieza: UNA sola. Dueño, 09/12/2026: «Sólo tiene que subir a las historias la primer foto del
  * carrusel, no todas». En carrusel va la primera placa vertical (historia/01.jpg); en reel, el mismo video. Las piezas
  * que ya estaban armadas con 2 a 4 placas verticales también suben una sola.
+ * @param {Record<string, any>} opts
  */
 export function historiasDeLaPieza({ reel, videoUrl, archivos = [], base }) {
   if (reel) return [videoUrl];
-  const primera = archivos.filter((f) => f.endsWith('.jpg')).sort()[0];
+  const primera = archivos.filter((/** @type {any} */ f) => f.endsWith('.jpg')).sort()[0];
   return primera ? [`${base}/${primera}`] : [];
 }
 
-/** Sube las historias que le pasan, en orden (hoy, una por pieza: ver historiasDeLaPieza). */
+/** Sube las historias que le pasan, en orden (hoy, una por pieza: ver historiasDeLaPieza).
+ * @param {any} urls
+ * @param {any} isVideo
+ */
 async function igStories(urls, isVideo) {
   const ids = [];
   for (const url of urls) {
@@ -212,33 +271,33 @@ async function igSync() {
   for (const m of media) {
     try {
       const { data } = await ig(`/${m.id}/insights?metric=reach,views,saved,shares,total_interactions`);
-      m.insights = Object.fromEntries(data.map((x) => [x.name, x.values?.[0]?.value ?? x.total_value?.value ?? null]));
+      m.insights = Object.fromEntries(data.map((/** @type {any} */ x) => [x.name, x.values?.[0]?.value ?? x.total_value?.value ?? null]));
     } catch (e) {
       m.insights = { error: String(e.message).slice(0, 120) };
     }
     if (m.comments_count > 0) {
       const { data: comments = [] } = await ig(`/${m.id}/comments?fields=id,text,timestamp,replies{id,from}&limit=50`);
       // Sin nombre de usuario: no guardamos datos personales. Solo si ya respondimos nosotros.
-      m.comments = comments.map((c) => ({
+      m.comments = comments.map((/** @type {any} */ c) => ({
         id: c.id,
         text: c.text,
         timestamp: c.timestamp,
-        answered: (c.replies?.data ?? []).some((r) => r.from?.id === env.IG_USER_ID),
+        answered: (c.replies?.data ?? []).some((/** @type {any} */ r) => r.from?.id === env.IG_USER_ID),
       }));
     }
     m.caption = m.caption?.slice(0, 160);
   }
   // Los reels de prueba no siempre aparecen en la lista del perfil: se piden por id para poder compararlos.
-  const vistos = new Set(media.map((m) => m.id));
+  const vistos = new Set(media.map((/** @type {any} */ m) => m.id));
   for (const id of idsDePrueba()) {
     if (vistos.has(id)) {
-      media.find((m) => m.id === id).prueba = true;
+      media.find((/** @type {any} */ m) => m.id === id).prueba = true;
       continue;
     }
     try {
       const m = await ig(`/${id}?fields=id,media_type,timestamp,permalink,like_count,comments_count`);
       const { data } = await ig(`/${id}/insights?metric=reach,views,saved,shares,total_interactions`);
-      media.push({ ...m, prueba: true, insights: Object.fromEntries(data.map((x) => [x.name, x.values?.[0]?.value ?? x.total_value?.value ?? null])) });
+      media.push({ ...m, prueba: true, insights: Object.fromEntries(data.map((/** @type {any} */ x) => [x.name, x.values?.[0]?.value ?? x.total_value?.value ?? null])) });
     } catch {
       /* borrado o sin permiso: queda fuera de la comparación */
     }
@@ -246,6 +305,9 @@ async function igSync() {
   return { fetchedAt: new Date().toISOString(), account, media };
 }
 
+/**
+ * @param {any} state
+ */
 async function igRefreshIfOld(state) {
   // El token largo dura 60 días; se renueva cada 7. El nuevo se guarda en GitHub Secrets si hay GH_SECRETS_TOKEN.
   // El token de usuario del sistema (EAA…) no vence: no hay nada que renovar.
@@ -294,6 +356,7 @@ async function ttToken() {
 /**
  * TikTok deja hasta 5 envíos a la bandeja sin publicar en 24 h (spam_risk_too_many_pending_share). Si se llena, el
  * aviso dice qué hacer; el turno siguiente lo reintenta solo (dentro de las 6 h de margen).
+ * @param {any} e
  */
 export function ttMotivo(e) {
   if (e?.code === 'spam_risk_too_many_pending_share')
@@ -305,6 +368,9 @@ export function ttMotivo(e) {
  * Estado del envío a la bandeja (dueño, 11/12/2026: "no tengo el video en TikTok"). Que TikTok acepte el envío no
  * quiere decir que haya bajado el video: lo baja después y puede fallar. Se consulta hasta que deja de procesar
  * (≤ 2 min) y se anota; SEND_TO_USER_INBOX = llegó a la notificación de la bandeja, FAILED trae el motivo.
+ * @param {any} publishId
+ * @param {string} token
+ * @param {Record<string, any>} opts
  */
 export async function ttEstado(publishId, token, { intentos = 12, espera = 10_000, pedir = api } = {}) {
   let ultimo = { status: 'SIN_DATO' };
@@ -321,6 +387,12 @@ export async function ttEstado(publishId, token, { intentos = 12, espera = 10_00
   return ultimo;
 }
 
+/**
+ * @param {Post} post
+ * @param {any} images
+ * @param {string} token
+ * @param {any} videoUrl
+ */
 async function ttPublish(post, images, token, videoUrl) {
   if (post.tiktok.format === 'video') {
     // El mismo video del reel: TikTok lo baja del sitio (dominio verificado).
@@ -360,6 +432,9 @@ async function ttEmpresaTokenGuardado() {
   return tok;
 }
 
+/**
+ * @param {string} token
+ */
 async function ttSync(token) {
   try {
     const { data } = await api(`${TT}/v2/video/list/?fields=id,title,create_time,share_url,view_count,like_count,comment_count,share_count`, {
@@ -386,10 +461,13 @@ const fbReady = () => Boolean(env.FB_PAGE_ID && env.FB_TOKEN);
 /**
  * Link medido de Facebook, limpio a la vista: https://www.chehagamos.com/fb/<ruta>. El sitio lo lleva con 302 a la ruta
  * con utm_source=facebook, utm_medium=social y utm_campaign=pagina (link-medido.mjs y functions/_middleware.ts).
+ * @param {any} link
  */
 export const facebookLink = (link) => linkMedido(link, 'facebook');
 
-/** Texto del post de Facebook: el de Instagram sin "link en la bio" (acá el link se clica) más el link medido. */
+/** Texto del post de Facebook: el de Instagram sin "link en la bio" (acá el link se clica) más el link medido.
+ * @param {Post} post
+ */
 export function fbText(post) {
   // Buenas prácticas (08/12/2026): en Facebook rinden hasta 3 hashtags; los de más (los de Instagram) se sacan.
   // Y el gancho (primera oración) va en su propio renglón para que se lea antes del "Ver más".
@@ -405,7 +483,9 @@ export function fbText(post) {
   return [medirLinks(baseExacta, 'facebook'), plan, music ?? ''].filter(Boolean).join('\n\n');
 }
 
-/** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }. */
+/** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }.
+ * @param {Post} post
+ */
 export const goesToFacebook = (post) => Boolean(post.instagram) && !post.facebook?.skip;
 
 const FB_DELETE = 'content/social/borrar-facebook.json';
@@ -419,7 +499,12 @@ async function fbPageToken() {
   }
 }
 
-/** Reel (si hay video) o post con las placas. */
+/** Reel (si hay video) o post con las placas.
+ * @param {Post} post
+ * @param {any} images
+ * @param {any} videoUrl
+ * @param {string} token
+ */
 async function fbPublish(post, images, videoUrl, token) {
   const text = fbText(post);
   const video = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
@@ -441,13 +526,15 @@ async function fbPublish(post, images, videoUrl, token) {
   return conTextoFinal({ id, url: `https://www.facebook.com/${id}`, format: 'fotos', at: new Date().toISOString() }, text);
 }
 
-/** Datos para el equipo: seguidores y últimos posts con reacciones, comentarios y compartidos (sin datos de personas). */
+/** Datos para el equipo: seguidores y últimos posts con reacciones, comentarios y compartidos (sin datos de personas).
+ * @param {string} token
+ */
 async function fbSync(token) {
   try {
     const page = await api(`${FB}/${env.FB_PAGE_ID}?fields=followers_count,fan_count`, { token });
     // Con reacciones y comentarios si Meta lo permite; si no (falta un permiso), al menos la lista de posts.
     const base = `${FB}/${env.FB_PAGE_ID}/posts?limit=20&fields=id,created_time,permalink_url,message`;
-    let posts = [];
+    /** @type {any[]} */ let posts = [];
     let warning;
     try {
       ({ data: posts = [] } = await api(`${base},shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)`, { token }));
@@ -456,14 +543,14 @@ async function fbSync(token) {
       ({ data: posts = [] } = await api(base, { token }));
     }
     // Los comentarios de cada post (texto y si ya respondimos): para que el equipo conteste. Sin nombres de personas.
-    const commentsOf = async (id) => {
+    const commentsOf = async (/** @type {any} */ id) => {
       try {
         const { data = [] } = await api(`${FB}/${id}/comments?fields=id,message,created_time,comments.limit(20){from}&limit=50`, { token });
-        return data.map((c) => ({
+        return data.map((/** @type {any} */ c) => ({
           id: c.id,
           text: c.message,
           at: c.created_time,
-          answered: (c.comments?.data ?? []).some((r) => r.from?.id === env.FB_PAGE_ID),
+          answered: (c.comments?.data ?? []).some((/** @type {any} */ r) => r.from?.id === env.FB_PAGE_ID),
         }));
       } catch {
         return undefined;
@@ -494,7 +581,9 @@ async function fbSync(token) {
   }
 }
 
-/** El motivo que da Meta (lo que sigue a la flecha), no la URL: así se lee en los datos. */
+/** El motivo que da Meta (lo que sigue a la flecha), no la URL: así se lee en los datos.
+ * @param {any} e
+ */
 export const metaReason = (e) => String(e?.message ?? e).split(' → ').pop().slice(0, 200);
 
 // ---------- YouTube ----------
@@ -504,10 +593,17 @@ const ytReady = () => Boolean(env.YT_CLIENT_ID && env.YT_CLIENT_SECRET && env.YT
 /** Huella de la pieza en YouTube (auditoría RED-01, 09/12/2026): una etiqueta que no se ve, con el nombre de la pieza.
  * Antes de subir, el robot la busca en el canal y, si ya está, no sube otro igual. */
 const HUELLA = 'chehagamos-';
+/**
+ * @param {any} stem
+ */
 export const huellaYoutube = (stem) => `${HUELLA}${stem}`;
 
 /** Datos del Short: título (con #Shorts), descripción con link medido, categoría Viajes y eventos, idioma, no es para
- * niños y, si se sabe la pieza, su huella entre las etiquetas. */
+ * niños y, si se sabe la pieza, su huella entre las etiquetas.
+ * @param {Post} post
+ * @param {any} [privacy]
+ * @param {any} [stem]
+ */
 export function ytMetadata(post, privacy = 'public', stem = null) {
   const yt = youtubeText(post);
   if (!yt) return null;
@@ -517,7 +613,9 @@ export function ytMetadata(post, privacy = 'public', stem = null) {
   };
 }
 
-/** ¿Va a YouTube? Toda publicación con video, salvo que pida "youtube": { "skip": true }. */
+/** ¿Va a YouTube? Toda publicación con video, salvo que pida "youtube": { "skip": true }.
+ * @param {Post} post
+ */
 export const goesToYoutube = (post) => Boolean(ytMetadata(post)) && !post.youtube?.skip;
 
 async function ytToken() {
@@ -531,7 +629,11 @@ async function ytToken() {
   return data.access_token;
 }
 
-/** Miniatura del video (thumbnails.set, 50 unidades de cuota). */
+/** Miniatura del video (thumbnails.set, 50 unidades de cuota).
+ * @param {any} videoId
+ * @param {any} file
+ * @param {string} token
+ */
 async function ytThumbnail(videoId, file, token) {
   const res = await fetch(`${YT}/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/jpeg' }, body: readFileSync(file) });
   if (!res.ok) {
@@ -547,19 +649,26 @@ const DESCRIPCION_LISTA = {
   'radar-de-barrio': 'Un barrio de Buenos Aires por vez: qué hacer cerca, curado y verificado. Más en chehagamos.com',
   'sin-auto': 'Recorridos a pie por los barrios de Buenos Aires, sin auto. Más en chehagamos.com',
 };
-/** Título y descripción de la lista de una serie (null si la serie no existe). */
+/** Título y descripción de la lista de una serie (null si la serie no existe).
+ * @param {any} serie
+ */
 export function listaYoutube(serie) {
-  return SERIES[serie] ? { titulo: SERIES[serie], descripcion: DESCRIPCION_LISTA[serie] } : null;
+  return /** @type {Record<string, string>} */ (SERIES)[serie] ? { titulo: /** @type {Record<string, string>} */ (SERIES)[serie], descripcion: /** @type {Record<string, string>} */ (DESCRIPCION_LISTA)[serie] } : null;
 }
-/** Serie de la pieza para YouTube: la del hilo, si ya se calculó; si no, la de la pieza. */
+/** Serie de la pieza para YouTube: la del hilo, si ya se calculó; si no, la de la pieza.
+ * @param {Post} post
+ */
 export const serieYoutube = (post) => post.hilo?.serie ?? serieDe(post);
 
-/** Id de la lista de la serie: la busca en el canal (1 unidad) y, si no está, la crea pública (50 unidades). */
+/** Id de la lista de la serie: la busca en el canal (1 unidad) y, si no está, la crea pública (50 unidades).
+ * @param {any} serie
+ * @param {string} token
+ */
 async function ytLista(serie, token) {
   const lista = listaYoutube(serie);
   if (!lista) return null;
   const { items = [] } = await api(`${YT}/youtube/v3/playlists?part=snippet&mine=true&maxResults=50`, { token });
-  const ya = items.find((it) => it.snippet?.title === lista.titulo);
+  const ya = items.find((/** @type {any} */ it) => it.snippet?.title === lista.titulo);
   if (ya) return ya.id;
   const nueva = await api(`${YT}/youtube/v3/playlists?part=snippet,status`, {
     method: 'POST',
@@ -569,32 +678,59 @@ async function ytLista(serie, token) {
   return nueva.id;
 }
 
-/** Suma el video a la lista de su serie (50 unidades). Devuelve el título de la lista. */
+/** Suma el video a la lista de su serie (50 unidades). Devuelve el título de la lista.
+ * @param {Post} post
+ * @param {any} videoId
+ * @param {string} token
+ */
 async function ytSumarALista(post, videoId, token) {
   const serie = serieYoutube(post);
   const playlistId = await ytLista(serie, token);
   if (!playlistId) return null;
   await api(`${YT}/youtube/v3/playlistItems?part=snippet`, { method: 'POST', token, json: { snippet: { playlistId, resourceId: { kind: 'youtube#video', videoId } } } });
-  return SERIES[serie];
+  return /** @type {Record<string, string>} */ (SERIES)[serie];
 }
 
 /** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. videos.insert tiene su propio cupo de
- * 100 subidas por día (no sale de las 10.000 unidades de datos). Lleva la huella de la pieza entre las etiquetas. */
+ * 100 subidas por día (no sale de las 10.000 unidades de datos). Lleva la huella de la pieza entre las etiquetas.
+ * @param {any} meta
+ * @param {any} largo
+ * @param {string} token
+ */
 const ytPedirSubida = (meta, largo, token) =>
   fetch(`${YT}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(largo), 'X-Upload-Content-Type': 'video/mp4' },
     body: JSON.stringify(meta),
   });
+/**
+ * @param {any} res
+ */
 const ytMotivo = async (res) => (await res.json().catch(() => ({}))).error?.message ?? res.status;
 
 /** YouTube normal (dueño, 11/12/2026: «que suba todo a YouTube, no solamente Shorts»): una pieza del dueño puede
  * pedir "youtube": { "formato": "normal", "video": "public/redes/v/<nombre>.mp4" } (16:9, con su sello); si no, el
- * Short de siempre con el video de la pieza. */
+ * Short de siempre con el video de la pieza.
+ * @param {Post} post
+ */
 export const ytNormal = (post) => Boolean(post?.piezaDelDueno && post.youtube?.formato === 'normal' && /^public\/redes\/v\/[a-z0-9-]+\.mp4$/.test(post.youtube.video ?? ''));
+/**
+ * @param {Post} post
+ * @param {any} videoFile
+ */
 export const ytArchivo = (post, videoFile) => (ytNormal(post) ? post.youtube.video : videoFile);
+/**
+ * @param {Post} post
+ * @param {any} id
+ */
 export const ytUrl = (post, id) => (ytNormal(post) ? `https://www.youtube.com/watch?v=${id}` : `https://www.youtube.com/shorts/${id}`);
 
+/**
+ * @param {Post} post
+ * @param {any} videoFile
+ * @param {string} token
+ * @param {any} stem
+ */
 export async function ytUpload(post, videoFile, token, stem) {
   const bytes = readFileSync(videoFile);
   const pedida = env.YT_PRIVACY || 'public';
@@ -631,7 +767,10 @@ export const YT_DAILY = 12;
 /** Subidas ATRASADAS por corrida (cada una tarda): la pieza en hora nunca espera; lo que quedó atrás (una falla, un
  * video que tardó) se pone al día de a YT_POR_CORRIDA, para no demorar el turno. */
 export const YT_POR_CORRIDA = 3;
-/** Minutos desde la hora pedida de la pieza (negativo = antes). */
+/** Minutos desde la hora pedida de la pieza (negativo = antes).
+ * @param {Post} post
+ * @param {any} now
+ */
 export function minutosDesde(post, now) {
   const [h, m] = post.publishAt.split(':').map(Number);
   const [nh, nm] = now.time.split(':').map(Number);
@@ -642,6 +781,10 @@ export function minutosDesde(post, now) {
  * en otra vuelta, y esperaba a que la pieza saliera antes en otra red). Ahora es una red más del turno, dentro del mismo
  * bucle: mismo isDue que las otras (desde 10 min antes hasta 6 h después, una sola vez, nunca de otro día).
  * null = no le toca; { sube: false, motivo, falla? } = le toca pero no puede; { sube: true, atrasada }.
+ * @param {Post} post
+ * @param {any} published
+ * @param {any} now
+ * @param {Record<string, any>} opts
  */
 export function decidirYoutube(post, published, now, { hayVideo = true, atrasadasEnCorrida = 0, quedanHoy = YT_DAILY, esperandoAuditoria = false } = {}) {
   if (!goesToYoutube(post) || !isDue(post, published?.youtube, now)) return null;
@@ -654,14 +797,22 @@ export function decidirYoutube(post, published, now, { hayVideo = true, atrasada
 }
 /** ¿YouTube cortó por cuota o por el tope de subidas del canal? Entonces no se insiste en esta corrida (se reintenta en
  * la próxima). El tope del canal (09/12/2026, ~10 Shorts en 24 h) llega con el mensaje "The user has exceeded the number
- * of videos they may upload" (motivo uploadLimitExceeded). */
+ * of videos they may upload" (motivo uploadLimitExceeded).
+ * @param {any} [msg]
+ */
 export const esCuotaYoutube = (msg = '') => /quota|uploadLimitExceeded|rateLimitExceeded|exceeded the number of videos/i.test(msg);
+/**
+ * @param {any} [msg]
+ */
 export const esTopeDelCanal = (msg = '') => /uploadLimitExceeded|exceeded the number of videos/i.test(msg);
 /**
  * ¿La pieza se quedó sin YouTube? Salió en otra red, iba a YouTube, no tiene registro de YouTube (ni subida ni omitida)
  * y ya no le queda ventana: 6 h desde su horario y nunca de otro día (isDue). Es lo único del tope del canal que sale en
  * rojo; el tope en sí es un aviso en amarillo mientras la pieza tenga tiempo (dueño, 09/12/2026: "Sí, en amarillo").
  * Devuelve el motivo para anotar, o null.
+ * @param {Post} post
+ * @param {any} published
+ * @param {any} now
  */
 export function sinYoutube(post, published, now) {
   if (!goesToYoutube(post) || published?.youtube) return null;
@@ -669,31 +820,49 @@ export function sinYoutube(post, published, now) {
   const vencio = post.date < now.date || (post.date === now.date && minutosDesde(post, now) > 360);
   return vencio ? `se quedó sin YouTube: venció su ventana (6 h desde las ${post.publishAt}, nunca de otro día) sin subir` : null;
 }
-/** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires. */
+/** La cuota de YouTube se renueva a la medianoche del Pacífico (05:00 de Buenos Aires), no a la de Buenos Aires.
+ * @param {any} [d]
+ */
 export const ytQuotaDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
+/**
+ * @param {any} state
+ * @param {any} date
+ */
 export function ytLeft(state, date) {
   if (state.ytDay?.date !== date) state.ytDay = { date, count: 0 };
   return YT_DAILY - state.ytDay.count;
 }
 
-/** Publicación y archivo de un nombre de la fila: <fecha>[-N] (cola) o ejemplo-<formato> (modelos de formato). */
+/** Publicación y archivo de un nombre de la fila: <fecha>[-N] (cola) o ejemplo-<formato> (modelos de formato).
+ * @param {any} stem
+ */
 export function backlogPaths(stem) {
   const m = stem.match(/^ejemplo-([a-z]+)$/);
   return { post: m ? `content/social/ejemplos/${m[1]}.json` : `content/social/cola/${stem}.json`, video: `public/redes/v/${stem}.mp4` };
 }
 
 // Interacción en Instagram, Facebook y TikTok (para los informes de métricas).
+/**
+ * @param {any} [s]
+ */
 const norm = (s = '') => String(s).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim();
+/**
+ * @param {...any} n
+ */
 const sum = (...n) => n.reduce((a, b) => a + (Number(b) || 0), 0);
 
-/** Interacción de una publicación en las otras tres redes (me gusta, comentarios, guardados y compartidos) y vistas. */
+/** Interacción de una publicación en las otras tres redes (me gusta, comentarios, guardados y compartidos) y vistas.
+ * @param {Post} post
+ * @param {any} pub
+ * @param {any} datos
+ */
 export function engagementOf(post, pub, datos) {
-  const ig = (datos.instagram?.media ?? []).find((m) => pub.instagram?.id && m.id === pub.instagram.id);
-  const fb = (datos.facebook?.posts ?? []).find((x) => pub.facebook?.id && String(x.url ?? x.id).includes(pub.facebook.id));
+  const ig = (datos.instagram?.media ?? []).find((/** @type {any} */ m) => pub.instagram?.id && m.id === pub.instagram.id);
+  const fb = (datos.facebook?.posts ?? []).find((/** @type {any} */ x) => pub.facebook?.id && String(x.url ?? x.id).includes(pub.facebook.id));
   // TikTok en directo devuelve el id del video (post_ids); desde la bandeja lo publica el dueño y se reconoce por el texto.
   const ttIds = (pub.tiktok?.post_ids ?? []).map(String);
   const cap = norm(post.tiktok?.caption ?? post.tiktok?.title ?? '');
-  const tt = (ttIds.length ? (datos.tiktok?.videos ?? []).find((v) => ttIds.includes(String(v.id))) : undefined) ?? (cap.length >= 20 ? (datos.tiktok?.videos ?? []).find((v) => {
+  const tt = (ttIds.length ? (datos.tiktok?.videos ?? []).find((/** @type {any} */ v) => ttIds.includes(String(v.id))) : undefined) ?? (cap.length >= 20 ? (datos.tiktok?.videos ?? []).find((/** @type {any} */ v) => {
     const t = norm(v.title);
     return t.length >= 20 && (cap.includes(t.slice(0, 40)) || t.includes(cap.slice(0, 40)));
   }) : undefined);
@@ -707,26 +876,38 @@ export function engagementOf(post, pub, datos) {
 // El 08/12 a las 22:00 y el 09/12 a las 12:30 el mismo Short subió dos veces (corridas encoladas con el registro viejo).
 // El token del robot no puede borrar ni privatizar: hay que prevenir. Antes de subir se mira el registro (el de main,
 // ya unido por registro.mjs) y el canal: la huella de la pieza o el mismo título.
+/**
+ * @param {any} [t]
+ */
 const normTitulo = (t = '') => norm(String(t).replace(/#shorts/gi, ''));
-const stemDeHuella = (tags = []) => tags.find((t) => t.startsWith(HUELLA))?.slice(HUELLA.length) ?? null;
+/**
+ * @param {any} [tags]
+ */
+const stemDeHuella = (tags = []) => tags.find((/** @type {any} */ t) => t.startsWith(HUELLA))?.slice(HUELLA.length) ?? null;
 
 /**
  * ¿La pieza ya está en el canal? Por la huella (su etiqueta) o por el mismo título. `videos`: los últimos del canal
  * ({ id, title, tags, publishedAt, privacy }). `ajenos`: { idDeVideo: stem } de los registros de todas las piezas.
  * Devuelve null o { video, por, deOtraPieza } (deOtraPieza: la pieza dueña de ese video, si no es esta).
+ * @param {Record<string, any>} opts
+ * @param {any} [videos]
+ * @param {any} [ajenos]
  */
 export function yaEnElCanal({ stem, titulo }, videos = [], ajenos = {}) {
-  const porHuella = videos.find((v) => (v.tags ?? []).includes(huellaYoutube(stem)));
+  const porHuella = videos.find((/** @type {any} */ v) => (v.tags ?? []).includes(huellaYoutube(stem)));
   if (porHuella) return { video: porHuella, por: 'huella', deOtraPieza: null };
   const t = normTitulo(titulo);
-  const video = t ? videos.find((v) => normTitulo(v.title) === t) : null;
+  const video = t ? videos.find((/** @type {any} */ v) => normTitulo(v.title) === t) : null;
   if (!video) return null;
   const duenio = ajenos[video.id] ?? stemDeHuella(video.tags);
   return { video, por: 'título', deOtraPieza: duenio && duenio !== stem ? duenio : null };
 }
 
 /** Lo que queda anotado cuando la pieza ya estaba en el canal: su id (se recupera el registro perdido) o, si el video
- * es de otra pieza con el mismo título, un omitido con el motivo (nunca dos Shorts iguales en el canal). */
+ * es de otra pieza con el mismo título, un omitido con el motivo (nunca dos Shorts iguales en el canal).
+ * @param {Record<string, any>} opts
+ * @param {Record<string, any>} opts
+ */
 export function registroDelCanal({ video, por, deOtraPieza }, { stem, titulo }) {
   const at = new Date().toISOString();
   if (deOtraPieza) return { omitido: `ya hay un Short con el mismo título (${video.id}, de ${deOtraPieza}): no se sube otro igual`, at };
@@ -737,6 +918,7 @@ export function registroDelCanal({ video, por, deOtraPieza }, { stem, titulo }) 
  * Sube la pieza a YouTube solo si no está ya: registro (el de main), huella o mismo título en el canal. `canal()` trae
  * los videos recientes del canal; `subir()` hace la subida. Devuelve { registro, subio, motivo }: el registro se anota
  * siempre, así la corrida siguiente tampoco insiste.
+ * @param {Record<string, any>} opts
  */
 export async function youtubeSinDuplicar({ stem, post, published = {}, canal, subir, ajenos = {} }) {
   if (salio(published.youtube)) return { registro: published.youtube, subio: false, motivo: 'ya estaba en el registro' };
@@ -750,9 +932,11 @@ export async function youtubeSinDuplicar({ stem, post, published = {}, canal, su
   return { registro: { ...subida, titulo, huella: subida.sinHuella ? null : huellaYoutube(stem) }, subio: true, motivo: 'subido' };
 }
 
-/** { idDeVideo: pieza } de los registros de YouTube de todas las piezas (para saber de quién es un título repetido). */
+/** { idDeVideo: pieza } de los registros de YouTube de todas las piezas (para saber de quién es un título repetido).
+ * @param {any} [dir]
+ */
 export function youtubeDeRegistros(dir = 'content/social/publicado') {
-  const out = {};
+  /** @type {Record<string, string>} */ const out = {};
   if (!existsSync(dir)) return out;
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
     try {
@@ -765,47 +949,51 @@ export function youtubeDeRegistros(dir = 'content/social/publicado') {
   return out;
 }
 
-/** Los últimos 50 videos del canal con sus etiquetas (3 unidades de la cuota de datos; incluye los privados). */
+/** Los últimos 50 videos del canal con sus etiquetas (3 unidades de la cuota de datos; incluye los privados).
+ * @param {string} token
+ */
 async function ytCanal(token) {
   const { items: [ch] = [] } = await api(`${YT}/youtube/v3/channels?part=contentDetails&mine=true`, { token });
   const uploads = ch?.contentDetails?.relatedPlaylists?.uploads;
   if (!uploads) throw new Error('la cuenta no tiene canal');
   const { items: lista = [] } = await api(`${YT}/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${uploads}`, { token });
-  const ids = lista.map((x) => x.contentDetails?.videoId).filter(Boolean);
+  const ids = lista.map((/** @type {any} */ x) => x.contentDetails?.videoId).filter(Boolean);
   if (!ids.length) return [];
   const { items = [] } = await api(`${YT}/youtube/v3/videos?part=snippet,status&id=${ids.join(',')}`, { token });
-  return items.map((v) => ({ id: v.id, title: v.snippet?.title ?? '', tags: v.snippet?.tags ?? [], publishedAt: v.snippet?.publishedAt ?? null, privacy: v.status?.privacyStatus ?? null }));
+  return items.map((/** @type {any} */ v) => ({ id: v.id, title: v.snippet?.title ?? '', tags: v.snippet?.tags ?? [], publishedAt: v.snippet?.publishedAt ?? null, privacy: v.status?.privacyStatus ?? null }));
 }
 
 /** Si la lista del canal no llega: los videos que bajó la corrida anterior (sin etiquetas: se compara por título). */
 function ytCanalDeDatos() {
   try {
-    return (readJson('content/social/datos/youtube.json', {}).videos ?? []).map((v) => ({ id: v.id, title: v.title ?? '', tags: [], publishedAt: v.publishedAt ?? null, privacy: v.privacy ?? null }));
+    return (readJson('content/social/datos/youtube.json', {}).videos ?? []).map((/** @type {any} */ v) => ({ id: v.id, title: v.title ?? '', tags: [], publishedAt: v.publishedAt ?? null, privacy: v.privacy ?? null }));
   } catch {
     return [];
   }
 }
 
 
-/** Datos para el agente: suscriptores, vistas y los últimos 20 Shorts con sus números (sin datos de personas). */
+/** Datos para el agente: suscriptores, vistas y los últimos 20 Shorts con sus números (sin datos de personas).
+ * @param {string} token
+ */
 async function ytSync(token) {
   try {
     const { items: [ch] = [] } = await api(`${YT}/youtube/v3/channels?part=statistics,contentDetails&mine=true`, { token });
     if (!ch) return { fetchedAt: new Date().toISOString(), error: 'la cuenta no tiene canal' };
     const uploads = ch.contentDetails?.relatedPlaylists?.uploads;
     const { items: list = [] } = await api(`${YT}/youtube/v3/playlistItems?part=contentDetails&maxResults=20&playlistId=${uploads}`, { token });
-    const ids = list.map((x) => x.contentDetails.videoId).join(',');
+    const ids = list.map((/** @type {any} */ x) => x.contentDetails.videoId).join(',');
     const { items: videos = [] } = ids ? await api(`${YT}/youtube/v3/videos?part=snippet,statistics,status&id=${ids}`, { token }) : { items: [] };
     // Comentarios de cada Short (texto y si el canal ya respondió), para que el equipo conteste. Sin nombres de personas.
     let warning;
-    const commentsOf = async (videoId) => {
+    const commentsOf = async (/** @type {any} */ videoId) => {
       try {
         const { items = [] } = await api(`${YT}/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=${videoId}`, { token });
-        return items.map((t) => ({
+        return items.map((/** @type {any} */ t) => ({
           id: t.snippet?.topLevelComment?.id ?? t.id,
           text: t.snippet?.topLevelComment?.snippet?.textDisplay,
           at: t.snippet?.topLevelComment?.snippet?.publishedAt,
-          answered: (t.replies?.comments ?? []).some((r) => r.snippet?.authorChannelId?.value === ch.id),
+          answered: (t.replies?.comments ?? []).some((/** @type {any} */ r) => r.snippet?.authorChannelId?.value === ch.id),
         }));
       } catch (e) {
         warning = `sin comentarios: ${String(e.message).slice(0, 160)}`;
@@ -828,11 +1016,17 @@ async function ytSync(token) {
  * Espera a que el sitio sirva las URLs. Para el video compara además el tamaño con el archivo local (dueño, 07/12/2026):
  * si el video se rearmó con el mismo nombre (por ejemplo, para sumarle la voz), el viejo ya responde 200 y la red se
  * llevaba ese. `tamaños`: { url: bytes }.
+ * @param {any} r
+ * @param {any} esperado
  */
 export const sirveLaVersion = (r, esperado) => r.ok && (!esperado || !r.headers.get('content-length') || Number(r.headers.get('content-length')) === esperado);
+/**
+ * @param {any} urls
+ * @param {any} [tamaños]
+ */
 async function waitForUrls(urls, tamaños = {}) {
   for (let i = 0; i < 30; i++) {
-    const ok = await Promise.all(urls.map((u) => fetch(u, { method: 'HEAD', cache: 'no-store' }).then((r) => sirveLaVersion(r, tamaños[u]), () => false)));
+    const ok = await Promise.all(urls.map((/** @type {any} */ u) => fetch(u, { method: 'HEAD', cache: 'no-store' }).then((r) => sirveLaVersion(r, tamaños[u]), () => false)));
     if (ok.every(Boolean)) return;
     await sleep(20000);
   }
@@ -849,7 +1043,7 @@ export async function main() {
   // Estado de los envíos a la bandeja de TikTok: se consulta en paralelo y se espera al final, sin atrasar a las otras redes.
   const estadosTT = [];
   // Avisos en amarillo: se ven en la corrida pero no la ponen en rojo (el tope de subidas del canal de YouTube).
-  const avisos = [];
+  /** @type {any[]} */ const avisos = [];
   if (paused) {
     log('Redes en pausa: no se publica ni se responde.');
     return;
@@ -865,7 +1059,7 @@ export async function main() {
     const repliesPath = 'content/social/respuestas.json';
     const replies = readJson(repliesPath, []);
     let sent = 0;
-    for (const r of replies.filter((x) => x.platform === 'instagram' && x.status === 'pendiente').slice(0, 30)) {
+    for (const r of replies.filter((/** @type {any} */ x) => x.platform === 'instagram' && x.status === 'pendiente').slice(0, 30)) {
       const problems = validateReply(r);
       if (problems.length) {
         r.status = 'rechazada';
@@ -909,13 +1103,13 @@ export async function main() {
   let fbTok = null;
   // YouTube, una red más del turno (RED-02): el canal se mira una sola vez por corrida (3 unidades de la cuota de datos)
   // y lo atrasado se pone al día de a YT_POR_CORRIDA.
-  let ytVideos = null;
+  /** @type {any[] | null} */ let ytVideos = null;
   let ytAjenos = null;
   let ytAtrasadas = 0;
   let ytCortado = false;
   for (const stem of stems) {
     const pubPath = `content/social/publicado/${stem}.json`;
-    let published;
+    /** @type {any} */ let published;
     try {
       published = readJson(pubPath, {});
     } catch (e) {
@@ -945,7 +1139,7 @@ export async function main() {
     // Cada red queda anotada apenas responde: en el archivo y, si publicó, también en main (registro.mjs). Así un corte
     // a mitad de turno no hace repetir nada. Lo demás (omitidos, miniatura y lista de YouTube) lo sube el paso "Guardar
     // el registro" del workflow, enseguida después de publicar.
-    const anotar = (red, valor) => {
+    const anotar = (/** @type {any} */ red, /** @type {any} */ valor) => {
       published[red] = valor;
       if (DRY) return;
       writeJson(pubPath, published);
@@ -981,7 +1175,7 @@ export async function main() {
     if ((post.date ?? '') >= FEED_DESDE) post.hilo = hiloDe(post, stem);
     const portadaFile = `public/redes/p/${stem}/portada.jpg`;
     const coverUrl = existsSync(portadaFile) ? `${SITE}/redes/p/${stem}/portada.jpg` : null;
-    const images = post.slides.map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
+    const images = post.slides.map((/** @type {any} */ _, /** @type {any} */ i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
     const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
     const videoFile = `public/redes/v/${stem}.mp4`;
     const tamVideo = existsSync(videoFile) ? { [videoUrl]: statSync(videoFile).size } : {};
@@ -1298,7 +1492,7 @@ export async function main() {
   // Threads: comentarios de los posts de las últimas 2 semanas (para que el equipo los conteste).
   if (thReady() && !DRY) {
     try {
-      const respondidos = new Set(readJson('content/social/respuestas.json', []).filter((r) => r.platform === 'threads' && r.status === 'enviada').map((r) => r.commentId));
+      const respondidos = new Set(readJson('content/social/respuestas.json', []).filter((/** @type {any} */ r) => r.platform === 'threads' && r.status === 'enviada').map((/** @type {any} */ r) => r.commentId));
       writeJson('content/social/datos/threads.json', await thSync({ respondidos }));
     } catch (e) {
       report.push(`Aviso: Threads sin comentarios (${String(e.message).slice(0, 120)})`);
@@ -1310,9 +1504,9 @@ export async function main() {
   {
     const repliesPath = 'content/social/respuestas.json';
     const replies = readJson(repliesPath, []);
-    const listo = { facebook: fbReady(), youtube: ytReady(), threads: thReady() };
-    const enviadas = { facebook: 0, youtube: 0, threads: 0 };
-    for (const r of replies.filter((x) => listo[x.platform] && x.status === 'pendiente').slice(0, 30)) {
+    /** @type {Record<string, any>} */ const listo = { facebook: fbReady(), youtube: ytReady(), threads: thReady() };
+    /** @type {Record<string, number>} */ const enviadas = { facebook: 0, youtube: 0, threads: 0 };
+    for (const r of replies.filter((/** @type {any} */ x) => listo[x.platform] && x.status === 'pendiente').slice(0, 30)) {
       const problems = validateReply(r);
       if (problems.length) {
         r.status = 'rechazada';
@@ -1354,13 +1548,17 @@ export async function main() {
   if (failures.length) throw new Error(`No se pudo publicar:\n- ${failures.join('\n- ')}`);
 }
 
-/** Una anotación de GitHub Actions en una sola línea: sin saltos que abran otro comando y sin tokens a la vista. */
+/** Una anotación de GitHub Actions en una sola línea: sin saltos que abran otro comando y sin tokens a la vista.
+ * @param {any} nivel
+ * @param {any} titulo
+ * @param {any} texto
+ */
 export function anotacionGithub(nivel, titulo, texto) {
   const tapado = String(texto)
     .replace(/\b(access_token|refresh_token|client_secret|token)=[^&\s"']+/gi, '$1=***')
     .replace(/\bBearer\s+[^\s"']+/gi, 'Bearer ***');
-  const dato = (s) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
-  const propiedad = (s) => dato(s).replace(/:/g, '%3A').replace(/,/g, '%2C');
+  const dato = (/** @type {any} */ s) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  const propiedad = (/** @type {any} */ s) => dato(s).replace(/:/g, '%3A').replace(/,/g, '%2C');
   return `::${nivel} title=${propiedad(titulo)}::${dato(tapado)}`;
 }
 

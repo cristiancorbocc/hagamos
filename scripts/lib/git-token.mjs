@@ -14,7 +14,9 @@ import { spawnSync } from 'node:child_process';
 
 export const CABECERA = 'http.https://github.com/.extraheader';
 
-/** Variables de entorno que le dan a git el token del paso (o {} si el paso no lo tiene). */
+/** Variables de entorno que le dan a git el token del paso (o {} si el paso no lo tiene).
+ * @param {any} [env]
+ */
 export function entornoGit(env = process.env) {
   const token = env.GIT_PUSH_TOKEN;
   if (!token) return {};
@@ -32,6 +34,8 @@ export function entornoGit(env = process.env) {
  * Sumar lo propio sobre el main de ese momento y empujar, con reintentos (los robots y las rutinas empujan a main todo el
  * día: un solo `pull --rebase` + `push` pierde el reporte si otro empujó en el medio). `git(args)` devuelve el código de
  * salida. Un rebase que choca se aborta antes de reintentar. → true si quedó empujado.
+ * @param {any} git
+ * @param {Record<string, any>} opts
  */
 export function empujarConReintentos(git, { intentos = 4, esperaMs = 4000 } = {}) {
   for (let i = 1; i <= intentos; i++) {
@@ -52,7 +56,7 @@ if (process.argv[1]?.endsWith('git-token.mjs')) {
   }
   if (process.argv[2] === 'empujar') {
     const env = { ...process.env, ...entornoGit() };
-    const ok = empujarConReintentos((a) => spawnSync('git', a, { stdio: 'inherit', env }).status ?? 1);
+    const ok = empujarConReintentos((/** @type {any} */ a) => spawnSync('git', a, { stdio: 'inherit', env }).status ?? 1);
     process.exit(ok ? 0 : 1);
   }
   const r = spawnSync('git', process.argv.slice(2), { stdio: 'inherit', env: { ...process.env, ...entornoGit() } });

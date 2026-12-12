@@ -10,12 +10,17 @@ import { cortarPorPalabra } from './buenas-practicas.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 import { aplicar, conDestino, motivoDe } from './motivo-link.mjs';
 
+/**
+ * @param {any} s
+ */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 /**
  * Link del sticker de la historia de Instagram, con UTM para medir en GA4 (canal Organic Social, campaña "historia").
  * El sticker no muestra la URL: lleva la pieza (`stem`) en utm_content (auditoría RED-30, 10/12/2026).
+ * @param {any} link
+ * @param {any} stem
  */
 export const storyLink = (link, stem) => {
   const u = new URL(link);
@@ -30,10 +35,13 @@ export const storyLink = (link, stem) => {
  * Link de la descripción de YouTube, limpio a la vista (dueño, 09/12/2026: «quedan horribles las utms»):
  * https://www.chehagamos.com/yt/<ruta>. El sitio lo lleva con 302 a la ruta con utm_source=youtube, utm_medium=social y
  * utm_campaign=shorts, las de siempre (link-medido.mjs y functions/_middleware.ts): GA4 sigue midiendo igual.
+ * @param {any} link
  */
 export const youtubeLink = (link) => linkMedido(link, 'youtube');
 
-/** Título y descripción para YouTube Shorts (solo publicaciones con video). Título hasta 100 caracteres. */
+/** Título y descripción para YouTube Shorts (solo publicaciones con video). Título hasta 100 caracteres.
+ * @param {Post} post
+ */
 export function youtubeText(post) {
   const isVideo = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
   if (!isVideo) return null;
@@ -57,7 +65,10 @@ export function youtubeText(post) {
   return { title, description };
 }
 
-/** Publicaciones de TikTok o Instagram desde ayer en adelante (fecha de Buenos Aires), en orden. */
+/** Publicaciones de TikTok o Instagram desde ayer en adelante (fecha de Buenos Aires), en orden.
+ * @param {any} [dir]
+ * @param {any} [now]
+ */
 export function captionEntries(dir = 'content/social/cola', now = new Date()) {
   const yesterday = new Date(now.getTime() - 27 * 3600e3).toISOString().slice(0, 10);
   if (!existsSync(dir)) return [];
@@ -68,9 +79,12 @@ export function captionEntries(dir = 'content/social/cola', now = new Date()) {
     .sort((a, b) => (a.post.date + a.post.publishAt).localeCompare(b.post.date + b.post.publishAt));
 }
 
+/**
+ * @param {any} entries
+ */
 export function captionsHtml(entries) {
   const cards = entries
-    .map(({ stem, post }, i) => {
+    .map(({ stem, post }, /** @type {any} */ i) => {
       const d = new Date(`${post.date}T12:00:00Z`);
       const when = `${DAYS[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1} · ${post.publishAt}`;
       const video = post.tiktok?.format === 'video';
@@ -134,6 +148,9 @@ ${cards || '<p>No hay publicaciones en cola.</p>'}
 `;
 }
 
+/**
+ * @param {any} [out]
+ */
 export function writeCaptionsPage(out = 'public/redes/p/textos.html') {
   writeFileSync(out, captionsHtml(captionEntries()));
   return out;

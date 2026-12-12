@@ -53,12 +53,20 @@ export const REGLAS = [
 ];
 export const MAX_PALABRAS_GANCHO = 6;
 
-/** Familia que le sale natural a un formato del registro (campo familia_visual o, si falta, por plantilla). */
+/** Familia que le sale natural a un formato del registro (campo familia_visual o, si falta, por plantilla).
+ * @param {any} f
+ */
 export const familiaDeFormato = (f) => (f?.familia_visual && FAMILIAS[f.familia_visual] ? f.familia_visual : f?.plantilla_remotion === 'versus' ? 'C' : f?.plantilla_remotion === 'placas' ? 'B' : 'A');
 
+/**
+ * @param {Post} post
+ */
 const esCarrusel = (post) => !post.remotion && (post.formato ?? 'placas') === 'placas';
 
-/** Ruta del sitio de una foto de Remotion ("ateneo" → /lugares/ateneo.webp o /fotos/ateneo.webp), si existe. */
+/** Ruta del sitio de una foto de Remotion ("ateneo" → /lugares/ateneo.webp o /fotos/ateneo.webp), si existe.
+ * @param {any} id
+ * @param {any} [root]
+ */
 function rutaDeFoto(id, root = 'public') {
   if (!id) return null;
   if (id.startsWith('/')) return existsSync(`${root}${id}`) ? id : null;
@@ -66,11 +74,14 @@ function rutaDeFoto(id, root = 'public') {
   return null;
 }
 
-/** La foto de la portada: la de la placa de tapa (carrusel) o la primera del video. null = no hay foto local. */
+/** La foto de la portada: la de la placa de tapa (carrusel) o la primera del video. null = no hay foto local.
+ * @param {Post} post
+ * @param {any} [root]
+ */
 export function fotoDePortada(post, root = 'public') {
   if (esCarrusel(post)) return rutaDeFoto(post.slides?.[0]?.photo, root);
   const g = post.remotion;
-  const ids = [post.slides?.[0]?.photo, ...(g?.gancho?.fotos ?? []).map((f) => f.id), ...(g?.paradas ?? []).flatMap((p) => (p.fotos ?? []).map((f) => f.id)), ...(post.slides ?? []).map((s) => s.photo)];
+  const ids = [post.slides?.[0]?.photo, ...(g?.gancho?.fotos ?? []).map((/** @type {any} */ f) => f.id), ...(g?.paradas ?? []).flatMap((/** @type {any} */ p) => (p.fotos ?? []).map((/** @type {any} */ f) => f.id)), ...(post.slides ?? []).map((/** @type {any} */ s) => s.photo)];
   for (const id of ids) {
     const r = rutaDeFoto(id, root);
     if (r) return r;
@@ -78,7 +89,10 @@ export function fotoDePortada(post, root = 'public') {
   return null;
 }
 
-/** Familia que pide el contenido, antes de mirar la secuencia. */
+/** Familia que pide el contenido, antes de mirar la secuencia.
+ * @param {Post} post
+ * @param {any} [root]
+ */
 export function familiaNatural(post, root = 'public') {
   if (FAMILIAS[post.portada?.familia]) return post.portada.familia;
   if (esCarrusel(post)) return VARIANTES[ESTILO_A_VARIANTE[post.estilo ?? 'naranja']]?.familia ?? 'B';
@@ -87,7 +101,9 @@ export function familiaNatural(post, root = 'public') {
 }
 
 const FRANJA = { mañana: 'a la mañana', tarde: 'a la tarde', noche: 'a la noche', madrugada: 'de madrugada' };
-/** "Barrio · momento": la del guion si existe; si no, barrio y día (lo único que se sabe seguro). */
+/** "Barrio · momento": la del guion si existe; si no, barrio y día (lo único que se sabe seguro).
+ * @param {Post} post
+ */
 export function etiquetaPortada(post) {
   const propia = post.portada?.etiqueta ?? post.remotion?.gancho?.etiqueta;
   if (propia) return propia.toUpperCase();
@@ -98,12 +114,14 @@ export function etiquetaPortada(post) {
   return (momento ? `${barrio} · ${momento}` : barrio).toUpperCase();
 }
 
-/** Gancho corto: el de la portada, o la primera frase del gancho del guion o de la placa de tapa (hasta 8 palabras). */
+/** Gancho corto: el de la portada, o la primera frase del gancho del guion o de la placa de tapa (hasta 8 palabras).
+ * @param {Post} post
+ */
 export function ganchoPortada(post) {
   if (post.portada?.gancho) return post.portada.gancho;
   const g = post.remotion?.gancho;
-  const base = (g?.lineas?.length ? g.lineas.join(' ') : (post.slides?.find((s) => s.kind === 'cover')?.title ?? post.pillar ?? '')).trim();
-  const palabras = (t) => t.split(/\s+/).filter(Boolean).length;
+  const base = (g?.lineas?.length ? g.lineas.join(' ') : (post.slides?.find((/** @type {any} */ s) => s.kind === 'cover')?.title ?? post.pillar ?? '')).trim();
+  const palabras = (/** @type {any} */ t) => t.split(/\s+/).filter(Boolean).length;
   if (palabras(base) <= 6) return base;
   // Corta en ? ! o en . : después de una palabra de 3 letras o más ("Manuel B. Gonnet" o "Av. Corrientes" no cortan).
   const primera = base.split(/(?<=[?!]|[\p{L}]{3}[.:])\s+/u)[0];
@@ -113,17 +131,26 @@ export function ganchoPortada(post) {
 /**
  * Huella de lo que dibuja la portada (auditoría RED-31, 09/12/2026: la portada de las 10:30 salió con el texto anterior
  * de la pieza): estilo, etiqueta, gancho, serie y foto. portada.mjs la guarda en public/redes/p/<pieza>/portada.json.
+ * @param {Post} post
+ * @param {any} [root]
  */
 export const huellaPortada = (post, root = 'public') =>
   createHash('sha256')
     .update(JSON.stringify([perfilVisual(post, root).variante, etiquetaPortada(post), ganchoPortada(post), post.hilo?.nombre ?? null, fotoDePortada(post, root)]))
     .digest('hex')
     .slice(0, 16);
+/**
+ * @param {any} stem
+ * @param {any} [root]
+ */
 export const archivoHuellaPortada = (stem, root = 'public') => `${root}/redes/p/${stem}/portada.json`;
 
 /**
  * ¿La portada se dibujó con otros datos que los que tiene hoy la pieza? Solo con huella: las dibujadas antes del
  * 09/12/2026 no la tienen y se dan por buenas (se redibujan igual si cambia la guardia o se redibujan las placas).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [root]
  */
 export function portadaVieja(post, stem, root = 'public') {
   try {
@@ -134,7 +161,10 @@ export function portadaVieja(post, stem, root = 'public') {
   }
 }
 
-/** Perfil visual de una pieza: familia, variante, dominante, densidad y encuadre. */
+/** Perfil visual de una pieza: familia, variante, dominante, densidad y encuadre.
+ * @param {Post} post
+ * @param {any} [root]
+ */
 export function perfilVisual(post, root = 'public') {
   let variante = VARIANTES[post.portada?.variante] ? post.portada.variante : null;
   if (!variante && esCarrusel(post)) variante = ESTILO_A_VARIANTE[post.estilo ?? 'naranja'];
@@ -148,10 +178,16 @@ export function perfilVisual(post, root = 'public') {
 }
 
 // ---------- Secuencia del feed ----------
+/**
+ * @param {any} [file]
+ */
 export function leerSecuencia(file = SECUENCIA) {
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { entradas: [] };
 }
 
+/**
+ * @param {any} [dir]
+ */
 function colaCompleta(dir = COLA) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -159,47 +195,66 @@ function colaCompleta(dir = COLA) {
     .map((f) => ({ stem: f.slice(0, -5), post: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) }));
 }
 
+/**
+ * @param {any} e
+ */
 const clave = (e) => `${e.date} ${e.publishAt} ${e.stem}`;
 
 /**
  * La secuencia del perfil: lo publicado (tal cual salió, del archivo) + lo planificado en la cola, sin lo borrado,
  * en orden de salida. Cada entrada: { stem, date, publishAt, familia, variante, dominante, densidad, encuadre, estado }.
+ * @param {Record<string, any>} opts
  */
 export function secuenciaFeed({ file = SECUENCIA, cola = colaCompleta(), root = 'public' } = {}) {
-  const borrados = new Set(cola.filter((x) => x.post.borrado).map((x) => x.stem));
+  const borrados = new Set(cola.filter((/** @type {any} */ x) => x.post.borrado).map((/** @type {any} */ x) => x.stem));
   const m = new Map();
   for (const { stem, post } of cola) if (!post.borrado && post.date && post.publishAt) m.set(stem, { stem, date: post.date, publishAt: post.publishAt, ...perfilVisual(post, root), barrio: post.barrio ?? null, estado: 'planificada' });
   for (const e of leerSecuencia(file).entradas ?? []) if (!borrados.has(e.stem) && (e.estado === 'publicada' || !m.has(e.stem))) m.set(e.stem, e);
   return [...m.values()].sort((a, b) => clave(a).localeCompare(clave(b)));
 }
 
-/** Las `n` publicaciones anteriores a la pieza (más reciente primero). */
+/** Las `n` publicaciones anteriores a la pieza (más reciente primero).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} secuencia
+ * @param {any} [n]
+ */
 export function previas(post, stem, secuencia, n = 2) {
   const k = `${post.date} ${post.publishAt} ${stem}`;
-  return secuencia.filter((e) => e.stem !== stem && clave(e) < k).slice(-n).reverse();
+  return secuencia.filter((/** @type {any} */ e) => e.stem !== stem && clave(e) < k).slice(-n).reverse();
 }
 
-/** Hace cuántas publicaciones salió una variante (99 = no está entre las recientes; recientes: la más nueva primero). */
+/** Hace cuántas publicaciones salió una variante (99 = no está entre las recientes; recientes: la más nueva primero).
+ * @param {any} usadas
+ * @param {any} v
+ */
 const hace = (usadas, v) => (usadas.includes(v) ? usadas.indexOf(v) : 99);
 
-/** Qué rompe la pieza (con este perfil) contra las anteriores. [] = armónica. */
+/** Qué rompe la pieza (con este perfil) contra las anteriores. [] = armónica.
+ * @param {any} perfil
+ * @param {any} prev
+ */
 export function armoniaProblems(perfil, prev) {
   return prev
-    .map((p, i) => ({ p, campos: REGLAS.filter((r) => i < r.ventana && p[r.campo] && p[r.campo] === perfil[r.campo]).map((r) => `${r.que} (${perfil[r.campo]})`) }))
-    .filter((x) => x.campos.length)
-    .map((x) => `repite con ${x.p.stem} ${x.campos.join(', ')}: la grilla del perfil se ve repetida`);
+    .map((/** @type {any} */ p, /** @type {any} */ i) => ({ p, campos: REGLAS.filter((r) => i < r.ventana && p[r.campo] && p[r.campo] === perfil[r.campo]).map((r) => `${r.que} (${perfil[r.campo]})`) }))
+    .filter((/** @type {any} */ x) => x.campos.length)
+    .map((/** @type {any} */ x) => `repite con ${x.p.stem} ${x.campos.join(', ')}: la grilla del perfil se ve repetida`);
 }
 
 /**
  * Elige la variante de portada que respeta la secuencia: primero las de la familia natural, después las otras; dentro
  * de la familia B alterna papel y naranja. Una portada A necesita foto local. Si nada cumple todo, la de menos quiebres.
+ * @param {Post} post
+ * @param {any} prev
+ * @param {any} [root]
+ * @param {Record<string, any>} opts
  */
 export function elegirVariante(post, prev, root = 'public', { sinFoto = false, recientes = prev } = {}) {
   const hayFoto = !sinFoto && Boolean(fotoDePortada(post, root));
   const natural = !hayFoto && familiaNatural(post, root) === 'A' ? 'B' : familiaNatural(post, root);
   const orden = [natural, ...['A', 'B', 'C'].filter((f) => f !== natural)];
   // Dentro de una familia, primero la variante que hace más que no sale (papel y naranja se turnan en B).
-  const usadas = recientes.map((p) => p.variante);
+  const usadas = recientes.map((/** @type {any} */ p) => p.variante);
   const candidatas = orden.flatMap((f) =>
     Object.entries(VARIANTES)
       .filter(([, v]) => v.familia === f && (f !== 'A' || hayFoto))
@@ -221,10 +276,13 @@ export function elegirVariante(post, prev, root = 'public', { sinFoto = false, r
  * Plan de portadas de un día (lo usa seleccionar.mjs antes de escribir): por turno, la familia y la variante que
  * respetan la secuencia, partiendo de la familia natural de su formato. items: [{ hora, familia }] en orden.
  * Supone foto disponible (la guardia corrige al dibujar si la pieza no la tiene).
+ * @param {any} fecha
+ * @param {any} items
+ * @param {any} [secuencia]
  */
 export function planPortadas(fecha, items, secuencia = secuenciaFeed()) {
-  const sec = secuencia.filter((e) => `${e.date} ${e.publishAt}` < `${fecha} ${items[0]?.hora ?? '00:00'}`);
-  return items.map((it, i) => {
+  const sec = secuencia.filter((/** @type {any} */ e) => `${e.date} ${e.publishAt}` < `${fecha} ${items[0]?.hora ?? '00:00'}`);
+  return items.map((/** @type {any} */ it, /** @type {any} */ i) => {
     const post = { date: fecha, publishAt: it.hora, portada: { familia: it.familia }, slides: [{ kind: 'cover', photo: '/__plan__' }] };
     const prev = sec.slice(-2).reverse();
     const mejor = elegirVarianteConFoto(post, prev, sec.slice(-6).reverse());
@@ -234,11 +292,15 @@ export function planPortadas(fecha, items, secuencia = secuenciaFeed()) {
   });
 }
 
-/** elegirVariante suponiendo que hay foto (para planificar). */
+/** elegirVariante suponiendo que hay foto (para planificar).
+ * @param {Post} post
+ * @param {any} prev
+ * @param {any} [recientes]
+ */
 function elegirVarianteConFoto(post, prev, recientes = prev) {
   const natural = post.portada.familia;
   const orden = [natural, ...['A', 'B', 'C'].filter((f) => f !== natural)];
-  const usadas = recientes.map((p) => p.variante);
+  const usadas = recientes.map((/** @type {any} */ p) => p.variante);
   let mejor = null;
   for (const f of orden)
     for (const variante of Object.keys(VARIANTES).filter((id) => VARIANTES[id].familia === f).sort((a, b) => hace(usadas, b) - hace(usadas, a))) {
@@ -251,10 +313,12 @@ function elegirVarianteConFoto(post, prev, recientes = prev) {
   return mejor;
 }
 
-/** Plan del hilo de un día: serie por turno y su posición (abre, sigue, cierra) con el turno ancla. items: [{ hora, formato, serie }]. */
+/** Plan del hilo de un día: serie por turno y su posición (abre, sigue, cierra) con el turno ancla. items: [{ hora, formato, serie }].
+ * @param {any} items
+ */
 export function planHilo(items) {
-  return items.map((it) => {
-    const mismos = items.filter((x) => x.serie === it.serie);
+  return items.map((/** @type {any} */ it) => {
+    const mismos = items.filter((/** @type {any} */ x) => x.serie === it.serie);
     const i = mismos.indexOf(it);
     const rol = i === 0 ? 'abre' : i === mismos.length - 1 ? 'cierra' : 'sigue';
     const ancla = i > 0 ? (rol === 'cierra' ? mismos[0] : mismos[i - 1]) : null;
@@ -266,27 +330,35 @@ export function planHilo(items) {
 /** Series identificables (nombre visible en Threads y en la etiqueta de la portada). */
 export const SERIES = { 'finde-en-caba': 'Finde en CABA', 'radar-de-barrio': 'Radar de Barrio', 'sin-auto': 'Sin Auto' };
 
-/** Serie de una pieza: la ruta a pie es "Sin Auto"; si no, la del turno (finde/feriado o día hábil). */
+/** Serie de una pieza: la ruta a pie es "Sin Auto"; si no, la del turno (finde/feriado o día hábil).
+ * @param {Post} post
+ */
 export function serieDe(post) {
   if (post.formatoEditorial === 'micro-itinerario' || post.remotion?.plantilla === 'ruta') return 'sin-auto';
   return serieDelTurno(contextoTemporal({ fecha: post.date, hora: post.publishAt }));
 }
 
+/**
+ * @param {Post} post
+ */
 const barrioDe = (post) => post.barrio ?? post.remotion?.paradas?.[0]?.barrio ?? null;
 
 /**
  * Hilo del día de una pieza, sacado de la cola (siempre verdadero): serie, posición entre las piezas de esa serie ese
  * día, rol (abre, sigue, cierra) y el ancla (la primera de la serie, con su barrio) para retomarla.
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [cola]
  */
 export function hiloDe(post, stem, cola = colaCompleta()) {
   const serie = serieDe(post);
   const delDia = cola
-    .filter((x) => !x.post.borrado && x.post.date === post.date && x.post.publishAt)
-    .map((x) => (x.stem === stem ? { stem, post } : x))
-    .concat(cola.some((x) => x.stem === stem) ? [] : [{ stem, post }])
-    .filter((x) => serieDe(x.post) === serie)
-    .sort((a, b) => a.post.publishAt.localeCompare(b.post.publishAt));
-  const i = delDia.findIndex((x) => x.stem === stem);
+    .filter((/** @type {any} */ x) => !x.post.borrado && x.post.date === post.date && x.post.publishAt)
+    .map((/** @type {any} */ x) => (x.stem === stem ? { stem, post } : x))
+    .concat(cola.some((/** @type {any} */ x) => x.stem === stem) ? [] : [{ stem, post }])
+    .filter((/** @type {any} */ x) => serieDe(x.post) === serie)
+    .sort((/** @type {any} */ a, /** @type {any} */ b) => a.post.publishAt.localeCompare(b.post.publishAt));
+  const i = delDia.findIndex((/** @type {any} */ x) => x.stem === stem);
   const total = delDia.length;
   const rol = i === 0 ? 'abre' : i === total - 1 ? 'cierra' : 'sigue';
   // Bitácora encadenada: cada pieza retoma la anterior de su serie; la que cierra, la que abrió el día.
@@ -296,20 +368,28 @@ export function hiloDe(post, stem, cola = colaCompleta()) {
   return hilo;
 }
 
-/** Frase para retomar la línea del día (para el copy de IG/TikTok/YouTube y la bitácora de Threads). */
+/** Frase para retomar la línea del día (para el copy de IG/TikTok/YouTube y la bitácora de Threads).
+ * @param {any} hilo
+ */
 export function retomaTexto(hilo) {
   if (!hilo?.ancla) return null;
   // Vigencia de 7 días (dueño, 08/12/2026): sin "hoy", así el copy se entiende aunque lo vean días después.
   return hilo.rol === 'cierra' ? `Para cerrar el plan que te pasamos antes en ${hilo.ancla.barrio}:` : `Antes pasamos por ${hilo.ancla.barrio}. Seguimos.`;
 }
 
-/** Encabezado de bitácora para Threads ("Finde en CABA · 3/5"). */
+/** Encabezado de bitácora para Threads ("Finde en CABA · 3/5").
+ * @param {any} hilo
+ */
 export const cabeceraHilo = (hilo) => (hilo?.nombre ? (hilo.total > 1 ? `${hilo.nombre} · ${hilo.posicion}/${hilo.total}` : hilo.nombre) : null);
 
 /** Frases que prometen una continuidad: solo valen si el hilo tiene ancla y el barrio coincide. */
 const RETOMA = /(te pasamos|te contamos|te mostramos) (hoy )?(temprano|m[aá]s temprano|a la ma[ñn]ana|antes)|lo de (hoy )?(temprano|m[aá]s temprano|esta ma[ñn]ana)|(?:m[aá]s temprano|antes) pasamos por/i;
 
-/** Verdad del hilo: si el copy retoma algo de más temprano, tiene que existir y ser del barrio que dice. */
+/** Verdad del hilo: si el copy retoma algo de más temprano, tiene que existir y ser del barrio que dice.
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [cola]
+ */
 export function hiloProblems(post, stem, cola = colaCompleta()) {
   const textos = [post.instagram?.caption, post.tiktok?.caption, post.tiktok?.title, post.facebook?.text, post.youtube?.title, post.youtube?.description, post.threads?.text].filter(Boolean);
   const retoma = textos.find((t) => RETOMA.test(t));
@@ -321,7 +401,10 @@ export function hiloProblems(post, stem, cola = colaCompleta()) {
 }
 
 // ---------- Guardia ----------
-/** Problemas de forma de "portada" (los de secuencia los arregla la guardia, no frenan). */
+/** Problemas de forma de "portada" (los de secuencia los arregla la guardia, no frenan).
+ * @param {Post} post
+ * @param {any} [root]
+ */
 export function portadaProblems(post, root = 'public') {
   const p = post.portada;
   if (!p) return [];
@@ -337,6 +420,9 @@ export function portadaProblems(post, root = 'public') {
 /**
  * Re-estiliza la pieza para que no rompa la secuencia y le completa "hilo". Devuelve { post, cambios } (no escribe).
  * En un carrusel de placas cambia también "estilo" (la primera placa es la portada de la grilla).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {Record<string, any>} opts
  */
 export function guardiaArmonia(post, stem, { secuencia = secuenciaFeed(), cola = colaCompleta(), root = 'public', sinFoto = false } = {}) {
   if ((post.date ?? '') < FEED_DESDE || post.borrado) return { post, cambios: [] };
@@ -365,23 +451,30 @@ export function guardiaArmonia(post, stem, { secuencia = secuenciaFeed(), cola =
   return { post: out, cambios };
 }
 
-/** Anota (o actualiza) una pieza en la secuencia persistida. estado: planificada | publicada. */
+/** Anota (o actualiza) una pieza en la secuencia persistida. estado: planificada | publicada.
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [estado]
+ * @param {Record<string, any>} opts
+ */
 export function anotarSecuencia(post, stem, estado = 'planificada', { file = SECUENCIA, root = 'public', at = new Date().toISOString() } = {}) {
   const s = leerSecuencia(file);
-  const previa = (s.entradas ?? []).find((e) => e.stem === stem);
+  const previa = (s.entradas ?? []).find((/** @type {any} */ e) => e.stem === stem);
   if (previa?.estado === 'publicada' && estado !== 'publicada') return;
   const entrada = { stem, date: post.date, publishAt: post.publishAt, ...perfilVisual(post, root), barrio: post.barrio ?? null, serie: post.hilo?.serie ?? null, estado, at };
-  const entradas = [...(s.entradas ?? []).filter((e) => e.stem !== stem), entrada].sort((a, b) => clave(a).localeCompare(clave(b))).slice(-GUARDAR);
+  const entradas = [...(s.entradas ?? []).filter((/** @type {any} */ e) => e.stem !== stem), entrada].sort((a, b) => clave(a).localeCompare(clave(b))).slice(-GUARDAR);
   writeFileSync(
     file,
     `${JSON.stringify({ _nota: 'Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.', actualizado: at.slice(0, 10), entradas }, null, 1)}\n`,
   );
 }
 
-/** Quiebres de armonía en una secuencia (para el reporte semanal y la simulación). */
+/** Quiebres de armonía en una secuencia (para el reporte semanal y la simulación).
+ * @param {any} secuencia
+ */
 export function quiebres(secuencia) {
   const out = [];
-  secuencia.forEach((e, i) => {
+  secuencia.forEach((/** @type {any} */ e, /** @type {any} */ i) => {
     const prev = secuencia.slice(Math.max(0, i - 2), i).reverse();
     const q = armoniaProblems(e, prev);
     if (q.length) out.push({ stem: e.stem, problemas: q });
@@ -389,14 +482,18 @@ export function quiebres(secuencia) {
   return out;
 }
 
-/** Una fila del perfil en texto: A B C A … */
-export const filaTexto = (secuencia) => secuencia.map((e) => `${e.familia}`).join(' ');
+/** Una fila del perfil en texto: A B C A …
+ * @param {any} secuencia
+ */
+export const filaTexto = (secuencia) => secuencia.map((/** @type {any} */ e) => `${e.familia}`).join(' ');
 
 /**
  * Piezas del día que el robot de redes (GitHub Actions) tiene que poner en regla antes de armar el video y publicar
  * (dueño, 07/12/2026: "sumalo"): sin portada oficial, o que la guardia re-estilizaría. No mira lo ya publicado ni lo
  * bajado. rehacerPlacas: carrusel cuyo estilo de placas cambia (hay que volver a dibujarlas con render.mjs).
  * No usa sharp: sirve para decidir si hace falta instalar dependencias.
+ * @param {any} dia
+ * @param {Record<string, any>} opts
  */
 export function portadasPendientes(dia, { root = 'public', dir = COLA, publicados = 'content/social/publicado', secuencia, cola } = {}) {
   if (!existsSync(dir) || dia < FEED_DESDE) return [];

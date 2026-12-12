@@ -19,6 +19,9 @@ export const VIDEO_QUALITY = 'v2-crf18';
  */
 export const MIN_BITRATE = 200_000;
 
+/**
+ * @param {any} f
+ */
 const read = (f) => {
   try {
     return JSON.parse(readFileSync(f, 'utf8'));
@@ -27,12 +30,17 @@ const read = (f) => {
   }
 };
 
+/**
+ * @param {Post} post
+ */
 export const wantsVideo = (post) => post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
 
 /**
  * Huella de lo que se dibuja en las placas (texto de cada placa y estilo). render.mjs la anota en el sello
  * (p/<nombre>/calidad.json). El 08/12/2026 una pieza de mañana se reescribió de 2 a 5 placas, nadie las volvió a
  * dibujar y el video salía de 7 s con la voz cortada.
+ * @param {any} [slides]
+ * @param {any} [estilo]
  */
 export const guionPlacas = (slides = [], estilo = 'naranja') =>
   createHash('sha256')
@@ -40,7 +48,11 @@ export const guionPlacas = (slides = [], estilo = 'naranja') =>
     .digest('hex')
     .slice(0, 16);
 
-/** ¿Las placas dibujadas corresponden al guion actual de la pieza? Sin huella (sellos viejos): cuenta las placas. */
+/** ¿Las placas dibujadas corresponden al guion actual de la pieza? Sin huella (sellos viejos): cuenta las placas.
+ * @param {any} stem
+ * @param {Post} post
+ * @param {any} [root]
+ */
 export function placasAlDia(stem, post, root = 'public') {
   if (!post?.slides?.length) return true;
   // Pieza publicada hace más de 3 días: sus placas se podaron a propósito (podar-medios.mjs, 11/12/2026).
@@ -52,7 +64,9 @@ export function placasAlDia(stem, post, root = 'public') {
   return readdirSync(dir).filter((f) => /^\d\d\.jpg$/.test(f)).length === post.slides.length;
 }
 
-/** Lo que mide video.mjs de un video armado. */
+/** Lo que mide video.mjs de un video armado.
+ * @param {any} v
+ */
 export function videoProblems(v) {
   if (!v) return ['el video no tiene sello de calidad (armado antes del control): hay que rehacerlo'];
   const out = [];
@@ -66,7 +80,11 @@ export function videoProblems(v) {
   return out;
 }
 
-/** Todo lo que impide publicar esta publicación con calidad. Vacío = puede salir. */
+/** Todo lo que impide publicar esta publicación con calidad. Vacío = puede salir.
+ * @param {any} stem
+ * @param {Post} post
+ * @param {any} [root]
+ */
 export function qualityProblems(stem, post, root = 'public') {
   if (estaPodada(stem)) return []; // ya salió y sus medios se podaron: no hay nada que publicar ni que frenar
   const out = [];

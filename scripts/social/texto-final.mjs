@@ -5,7 +5,9 @@
 const SITE = 'https://www.chehagamos.com';
 const MAX = 2500;
 
-/** Primer link a chehagamos.com que trae un texto (sin puntuación final), o null. */
+/** Primer link a chehagamos.com que trae un texto (sin puntuación final), o null.
+ * @param {any} texto
+ */
 export function primerLink(texto) {
   try {
     const m = String(texto ?? '').match(/https:\/\/www\.chehagamos\.com[^\s)"']*/);
@@ -15,10 +17,16 @@ export function primerLink(texto) {
   }
 }
 
-/** El texto sin nada que parezca un token (clave larga seguida de "token=", "access_token", etc.): por las dudas. */
+/** El texto sin nada que parezca un token (clave larga seguida de "token=", "access_token", etc.): por las dudas.
+ * @param {any} t
+ */
 const limpiar = (t) => String(t).replace(/(access_token|token|key)=\S+/gi, '$1=…').slice(0, MAX);
 
-/** Suma texto_final y link_final al registro de una red. Si no hay texto, lo deja como está. */
+/** Suma texto_final y link_final al registro de una red. Si no hay texto, lo deja como está.
+ * @param {any} registro
+ * @param {any} texto
+ * @param {any} [link]
+ */
 export function conTextoFinal(registro, texto, link = null) {
   try {
     if (!registro || typeof registro !== 'object' || typeof texto !== 'string' || !texto.trim()) return registro;

@@ -10,7 +10,13 @@ import { readFileSync } from 'node:fs';
 import { lugaresDelSitio } from './anti-turista.mjs';
 import { SITE, paginaDe } from './link-medido.mjs';
 
+/**
+ * @param {any} s
+ */
 const slug = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/**
+ * @param {any} s
+ */
 const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 let cache = null;
@@ -27,28 +33,38 @@ function datos() {
   return cache;
 }
 
-/** Lugares de la guía que el texto de la pieza nombra (por nombre completo o por su primera parte antes de " y "). */
+/** Lugares de la guía que el texto de la pieza nombra (por nombre completo o por su primera parte antes de " y ").
+ * @param {Post} post
+ * @param {any} texto
+ */
 export function lugaresNombrados(post, texto) {
   const t = norm(texto);
-  return datos().lugares.filter((l) => {
+  return datos().lugares.filter((/** @type {any} */ l) => {
     const n = norm(l.name);
     return t.includes(n) || (n.includes(' y ') && t.includes(n.split(' y ')[0]));
   });
 }
 
-const textoDe = (post) => [post.instagram?.caption, post.facebook?.text, post.youtube?.description, post.tiktok?.caption, ...(post.slides ?? []).map((s) => `${s.title ?? ''} ${s.text ?? ''}`)].filter(Boolean).join('\n');
+/**
+ * @param {Post} post
+ */
+const textoDe = (post) => [post.instagram?.caption, post.facebook?.text, post.youtube?.description, post.tiktok?.caption, ...(post.slides ?? []).map((/** @type {any} */ s) => `${s.title ?? ''} ${s.text ?? ''}`)].filter(Boolean).join('\n');
 
-/** Barrio de la pieza con página indexable y, si nombra 2 o más de sus lugares, cuántos y cuál. */
+/** Barrio de la pieza con página indexable y, si nombra 2 o más de sus lugares, cuántos y cuál.
+ * @param {Post} post
+ */
 function barrioDePieza(post) {
   const { lugares, intros } = datos();
-  const barrio = post.barrio && lugares.find((l) => norm(l.barrio) === norm(post.barrio))?.barrio;
+  const barrio = post.barrio && lugares.find((/** @type {any} */ l) => norm(l.barrio) === norm(post.barrio))?.barrio;
   if (!barrio || !intros.has(barrio)) return null;
-  if (lugares.filter((l) => l.barrio === barrio).length < 2) return null;
-  const nombrados = lugaresNombrados(post, textoDe(post)).filter((l) => l.barrio === barrio);
+  if (lugares.filter((/** @type {any} */ l) => l.barrio === barrio).length < 2) return null;
+  const nombrados = lugaresNombrados(post, textoDe(post)).filter((/** @type {any} */ l) => l.barrio === barrio);
   return nombrados.length >= 2 ? { barrio, n: nombrados.length } : null;
 }
 
-/** Página exacta adonde debe llevar la pieza. Devuelve el link de siempre si no hay una mejor. */
+/** Página exacta adonde debe llevar la pieza. Devuelve el link de siempre si no hay una mejor.
+ * @param {Post} post
+ */
 export function destinoDe(post) {
   try {
     const pag = paginaDe(post.link ?? '');
@@ -58,7 +74,7 @@ export function destinoDe(post) {
       if (b) return `${SITE}/barrios/${slug(b.barrio)}`;
       // Varios lugares del mismo tipo en distintos barrios (3 parques, 4 museos): la lista de ese tipo, no una ficha.
       const nom = lugaresNombrados(post, textoDe(post));
-      const tipo = nom.length >= 3 ? datos().tipos.find((t) => t.kinds.length && nom.every((l) => t.kinds.includes(l.kind))) : null;
+      const tipo = nom.length >= 3 ? datos().tipos.find((/** @type {any} */ t) => t.kinds.length && nom.every((/** @type {any} */ l) => t.kinds.includes(l.kind))) : null;
       if (tipo) return `${SITE}/lugares/tipo/${tipo.slug}`;
     }
   } catch {
@@ -67,7 +83,9 @@ export function destinoDe(post) {
   return post.link;
 }
 
-/** Línea que dice qué se va a encontrar del otro lado (sin el link). Solo lo que esa página tiene arriba. */
+/** Línea que dice qué se va a encontrar del otro lado (sin el link). Solo lo que esa página tiene arriba.
+ * @param {Post} post
+ */
 export function motivoDe(post) {
   try {
     const dest = destinoDe(post);
@@ -79,7 +97,7 @@ export function motivoDe(post) {
     if (r.startsWith('/barrios/')) return 'Los lugares del barrio, con mapa y cómo llegar:';
     if (r.startsWith('/lugares/tipo/')) return 'La lista completa, con barrio y cómo llegar:';
     if (r.startsWith('/lugares/')) {
-      const l = datos().lugares.find((x) => x.id === r.split('/')[2]);
+      const l = datos().lugares.find((/** @type {any} */ x) => x.id === r.split('/')[2]);
       return l ? `${l.name}: cómo llegar y la fuente para confirmar horarios:` : 'Cómo llegar y la fuente para confirmar días y horarios:';
     }
     if (r.startsWith('/agenda/')) return /\/(hoy|manana|este-finde|gratis|semana)$/.test(r) || /-este-finde$/.test(r) ? 'La lista completa, con días y cómo llegar:' : 'Día, lugar y la fuente para confirmar:';
@@ -92,19 +110,27 @@ export function motivoDe(post) {
   }
 }
 
-/** "Más: <link>" o "Todo el plan: <link>" → "<motivo> <link>". Si el texto ya trae un motivo propio, queda como está. */
+/** "Más: <link>" o "Todo el plan: <link>" → "<motivo> <link>". Si el texto ya trae un motivo propio, queda como está.
+ * @param {any} texto
+ * @param {any} motivo
+ */
 export function conMotivo(texto, motivo) {
   if (!motivo || !texto) return texto;
-  return texto.replace(/(^|\n|\s)(?:Más|Todo el plan)\s*:\s*(https:\/\/www\.chehagamos\.com\S*)/i, (_m, pre, url) => `${pre}${motivo} ${url}`);
+  return texto.replace(/(^|\n|\s)(?:Más|Todo el plan)\s*:\s*(https:\/\/www\.chehagamos\.com\S*)/i, (/** @type {any} */ _m, /** @type {any} */ pre, /** @type {any} */ url) => `${pre}${motivo} ${url}`);
 }
 
-/** Copia de la pieza con el destino exacto (solo cambia `link`; el resto, igual). */
+/** Copia de la pieza con el destino exacto (solo cambia `link`; el resto, igual).
+ * @param {Post} post
+ */
 export function conDestino(post) {
   const link = destinoDe(post);
   return link && link !== post.link ? { ...post, link } : post;
 }
 
-/** Texto de una red con el link al destino exacto y el cierre con motivo. `post` es el original (con su link de cola). */
+/** Texto de una red con el link al destino exacto y el cierre con motivo. `post` es el original (con su link de cola).
+ * @param {any} texto
+ * @param {Post} post
+ */
 export function aplicar(texto, post) {
   try {
     if (!texto) return texto;
@@ -117,7 +143,10 @@ export function aplicar(texto, post) {
   }
 }
 
-/** Instagram no lleva link en el texto: el motivo va antes de "link en la bio". */
+/** Instagram no lleva link en el texto: el motivo va antes de "link en la bio".
+ * @param {any} caption
+ * @param {Post} post
+ */
 export function aplicarInstagram(caption, post) {
   try {
     const motivo = motivoDe(post);

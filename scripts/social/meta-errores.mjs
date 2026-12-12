@@ -6,6 +6,8 @@
 /**
  * Motivo completo de un error de Meta: el texto, el detalle para personas (si viene) y los códigos (si hay subcódigo).
  * Sin objeto de error devuelve el estado HTTP. Sirve también para TikTok, que usa `error.code` con texto.
+ * @param {any} error
+ * @param {any} [status]
  */
 export function motivoMeta(error, status = '') {
   if (!error || typeof error !== 'object') return String(status);

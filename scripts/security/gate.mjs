@@ -38,11 +38,12 @@ export const SECRET_PATTERNS = [
 /**
  * `.env.example` es la única excepción a FORBIDDEN_FILES: lista los nombres de las claves para el que arma el .env, y
  * solo pasa si todas están vacías (KEY= sin nada). Con un valor cargado, es un secreto más.
+ * @param {any} text
  */
 export const envExampleProblems = (text) =>
   text
     .split(/\r?\n/)
-    .map((l, i) => ({ l: l.trim(), i: i + 1 }))
+    .map((/** @type {any} */ l, /** @type {any} */ i) => ({ l: l.trim(), i: i + 1 }))
     .filter(({ l }) => l && !l.startsWith('#') && !/^[A-Z][A-Z0-9_]*=$/.test(l))
     .map(({ l, i }) => `línea ${i}: "${l.split('=')[0]}" tiene que quedar vacía (KEY=)`);
 /**
@@ -51,15 +52,21 @@ export const envExampleProblems = (text) =>
  */
 export const FORBIDDEN_FILES = /(^|\/)(\.env(\.[\w-]+)?|.*\.pem|.*\.p12|id_rsa|credentials\.json|client_secret.*\.json|token\.json|.*service[-_]?account.*\.json|che-hagamos-.*\.json)$/i;
 
+/**
+ * @param {any} text
+ */
 export function findSecrets(text) {
   const out = [];
-  text.split('\n').forEach((line, i) => {
+  text.split('\n').forEach((/** @type {any} */ line, /** @type {any} */ i) => {
     for (const [name, re] of SECRET_PATTERNS) if (re.test(line)) out.push({ line: i + 1, name });
   });
   return out;
 }
 
-/** Problemas de las cabeceras (texto de _headers o cabeceras HTTP ya unidas como "nombre: valor"). */
+/** Problemas de las cabeceras (texto de _headers o cabeceras HTTP ya unidas como "nombre: valor").
+ * @param {any} text
+ * @param {Record<string, any>} opts
+ */
 export function headerProblems(text, { hsts = false } = {}) {
   const h = text.toLowerCase();
   const p = [];
@@ -80,7 +87,10 @@ export function headerProblems(text, { hsts = false } = {}) {
   return p;
 }
 
-/** Problemas de un security.txt (RFC 9116): Contact y Expires obligatorios, Expires futuro y a menos de un año. */
+/** Problemas de un security.txt (RFC 9116): Contact y Expires obligatorios, Expires futuro y a menos de un año.
+ * @param {any} text
+ * @param {any} [now]
+ */
 export function securityTxtProblems(text, now = new Date()) {
   const p = [];
   if (!/^Contact:\s*(mailto:|https:)\S+/m.test(text)) p.push('security.txt sin Contact (mailto: o https:)');
@@ -98,6 +108,7 @@ export function securityTxtProblems(text, now = new Date()) {
 /**
  * Pasos de un workflow (el texto de cada `- …` de cada `steps:`). Alcanza con el YAML de este repo: sangría pareja,
  * un paso por guion.
+ * @param {any} text
  */
 export function pasosDeWorkflow(text) {
   const pasos = [];
@@ -132,11 +143,13 @@ export function pasosDeWorkflow(text) {
   return pasos;
 }
 
-/** Bloques `env:` a nivel del workflow o de un job (sangría 0 o 4 en este repo), con sus líneas. */
+/** Bloques `env:` a nivel del workflow o de un job (sangría 0 o 4 en este repo), con sus líneas.
+ * @param {any} text
+ */
 function envDeJobOWorkflow(text) {
   const lineas = text.split(/\r?\n/);
   const out = [];
-  lineas.forEach((l, i) => {
+  lineas.forEach((/** @type {any} */ l, /** @type {any} */ i) => {
     const m = /^( {0}| {4})env:\s*$/.exec(l);
     if (!m) return;
     const bloque = [];
@@ -157,6 +170,8 @@ const INSTALA_DE_TERCEROS = /\b(npm (ci|install|i)\b|npx |pip3? install)/;
 /**
  * Paquetes de un `pip install` sin versión fija (`==`). Los `-r archivo` se revisan con `leer(archivo)`: cada
  * requisito tiene que ir con `==` (mejor con --hash).
+ * @param {any} text
+ * @param {any} [leer]
  */
 export function pipSinVersion(text, leer = () => null) {
   const out = [];
@@ -173,7 +188,7 @@ export function pipSinVersion(text, leer = () => null) {
           const texto = leer(archivo);
           if (texto === null) out.push(`${archivo} (no se pudo leer)`);
           else
-            for (const req of texto.replace(/\\\r?\n/g, ' ').split(/\r?\n/).map((r) => r.split('#')[0].trim()).filter(Boolean))
+            for (const req of texto.replace(/\\\r?\n/g, ' ').split(/\r?\n/).map((/** @type {any} */ r) => r.split('#')[0].trim()).filter(Boolean))
               if (!/^[A-Za-z0-9_.[\]-]+==[^\s;]+/.test(req)) out.push(`${archivo}: ${req.split(/\s/)[0]}`);
         }
         i++;
@@ -190,6 +205,8 @@ export function pipSinVersion(text, leer = () => null) {
  * sin `persist-credentials: false` (el token queda en .git/config para todos los pasos), el token de Actions en el
  * env del job o en un paso que instala paquetes de terceros, y `pip install` sin versión fija. `leer(ruta)` da el texto
  * de los `-r requirements` (null si no existe).
+ * @param {any} text
+ * @param {Record<string, any>} opts
  */
 export function workflowProblems(text, { leer = () => null } = {}) {
   const p = [];
@@ -197,7 +214,7 @@ export function workflowProblems(text, { leer = () => null } = {}) {
   if (/^\s*(pull_request_target|workflow_run):/m.test(text)) p.push('trigger pull_request_target/workflow_run');
   if (/permissions:\s*write-all/.test(text)) p.push('permissions: write-all');
   if (/skills\/watch\b|watch\.mjs/.test(text)) p.push('usa la skill watch, que es solo para sesiones locales (decisión del 06/12/2026)');
-  const n = text.split(/\r?\n/).filter((l) => /\$\{\{\s*github\.(event|head_ref)/.test(l)).length;
+  const n = text.split(/\r?\n/).filter((/** @type {any} */ l) => /\$\{\{\s*github\.(event|head_ref)/.test(l)).length;
   if (n) p.push(`datos del evento interpolados (${n} línea/s): pasalos por env:`);
   for (const paso of pasosDeWorkflow(text)) {
     const nombre = /name:\s*(.+)/.exec(paso)?.[1]?.trim() ?? /uses:\s*(\S+)/.exec(paso)?.[1] ?? paso.trim().split('\n')[0];
@@ -213,7 +230,10 @@ export function workflowProblems(text, { leer = () => null } = {}) {
   return p;
 }
 
-/** Secretos en los parches de todo el historial. Saltea los tests y este archivo (traen patrones de ejemplo). */
+/** Secretos en los parches de todo el historial. Saltea los tests y este archivo (traen patrones de ejemplo).
+ * @param {any} lines
+ * @param {any} [st]
+ */
 export function historySecrets(lines, st = { file: '', commit: '' }) {
   const out = new Set();
   for (const line of lines) {
@@ -225,6 +245,9 @@ export function historySecrets(lines, st = { file: '', commit: '' }) {
   return [...out];
 }
 
+/**
+ * @param {any} dir
+ */
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 
 if (process.argv[1]?.endsWith('gate.mjs')) {
@@ -238,14 +261,14 @@ if (process.argv[1]?.endsWith('gate.mjs')) {
     if (/(^|\/)\.env\.example$/.test(f)) for (const pr of envExampleProblems(readFileSync(f, 'utf8'))) block.push(`${f}, ${pr}`);
     else if (FORBIDDEN_FILES.test(f)) block.push(`archivo que no se sube: ${f}`);
   }
-  const files = [...tracked.filter((f) => !/package-lock\.json$|\.(png|jpe?g|webp|mp4|mp3|woff2?|ttf|ico|pdf|zip)$/i.test(f)), ...(existsSync('dist') ? walk('dist').filter((f) => /\.(html|js|txt|json|xml|md|css)$/.test(f)) : [])];
+  const files = [...tracked.filter((f) => !/package-lock\.json$|\.(png|jpe?g|webp|mp4|mp3|woff2?|ttf|ico|pdf|zip)$/i.test(f)), ...(existsSync('dist') ? walk('dist').filter((/** @type {any} */ f) => /\.(html|js|txt|json|xml|md|css)$/.test(f)) : [])];
   for (const f of files) {
     if (!existsSync(f)) continue;
     for (const s of findSecrets(readFileSync(f, 'utf8'))) block.push(`posible secreto (${s.name}) en ${f}:${s.line}`);
   }
 
   // 1b) Workflows de GitHub Actions: permisos declarados y sin triggers riesgosos.
-  const leer = (ruta) => (ruta && existsSync(ruta) ? readFileSync(ruta, 'utf8') : null);
+  const leer = (/** @type {any} */ ruta) => (ruta && existsSync(ruta) ? readFileSync(ruta, 'utf8') : null);
   for (const f of tracked.filter((t) => /^\.github\/workflows\/.+\.ya?ml$/.test(t)))
     for (const p of workflowProblems(readFileSync(f, 'utf8'), { leer })) block.push(`${f}: ${p}`);
 

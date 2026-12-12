@@ -44,10 +44,15 @@ export const CADENCIA = [
   { desde: '2026-12-10', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
   { desde: '2027-01-30', turnos: ['08:00', '12:30', '18:30', '20:30'] },
 ];
+/**
+ * @param {any} [date]
+ */
 export const slotsFor = (date = '') => (date < '2026-12-04' ? OLD_SLOTS : CADENCIA.filter((c) => date >= c.desde).at(-1).turnos);
 /** Archivo de cada turno (se mantienen los nombres que ya existían para no romper la cola): <fecha><sufijo>.json. */
 export const SLOT_STEM = { '08:00': '-3', '10:30': '-5', '12:30': '', '15:30': '-6', '17:30': '-2', '18:30': '-7', '20:30': '-8', '22:00': '-4' };
-/** El turno de un archivo de la cola ('2026-12-04-6' → '15:30'). */
+/** El turno de un archivo de la cola ('2026-12-04-6' → '15:30').
+ * @param {any} stem
+ */
 export const slotOfStem = (stem) => Object.entries(SLOT_STEM).find(([, s]) => stem.slice(10) === s)?.[0] ?? null;
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
 export const HISTORY_PILLAR = 'Lugar con historia';
@@ -63,8 +68,11 @@ export const NIVEL_PRO = '2026-12-04';
  */
 const BANCO = 'content/social/banco/libre.json';
 let aptas;
+/**
+ * @param {any} foto
+ */
 export function fotoLibreApta(foto) {
-  aptas ??= new Set(existsSync(BANCO) ? JSON.parse(readFileSync(BANCO, 'utf8')).medios.filter((m) => m.apto).map((m) => m.foto) : []);
+  aptas ??= new Set(existsSync(BANCO) ? JSON.parse(readFileSync(BANCO, 'utf8')).medios.filter((/** @type {any} */ m) => m.apto).map((/** @type {any} */ m) => m.foto) : []);
   return aptas.has(foto);
 }
 export const LIBRE = /^\/fotos\/libres\/[a-z0-9-]+\.jpg$/;
@@ -73,9 +81,12 @@ const MARKETING = /imperdible|incre[ií]ble|m[aá]gic[oa]|espectacular|inolvidab
 
 /** Archivos de la cola: <fecha>.json (la publicación principal) y <fecha>-2.json (la segunda del día, por ejemplo solo TikTok). */
 export const QUEUE_FILE = /^(\d{4}-\d{2}-\d{2})(-[2-9])?\.json$/;
-/** Publicaciones en cola para una fecha → nombres sin .json, en orden. */
+/** Publicaciones en cola para una fecha → nombres sin .json, en orden.
+ * @param {any} files
+ * @param {any} date
+ */
 export function queueStems(files, date) {
-  return files.map((f) => f.match(QUEUE_FILE)).filter((m) => m && m[1] === date).map((m) => m[0].slice(0, -5)).sort();
+  return files.map((/** @type {any} */ f) => f.match(QUEUE_FILE)).filter((/** @type {any} */ m) => m && m[1] === date).map((/** @type {any} */ m) => m[0].slice(0, -5)).sort();
 }
 
 export const REGLA_4H_DESDE = '2026-12-08';
@@ -93,6 +104,7 @@ export const ID_EVENTO = /^(?:cur|tba|ct|pl)-[a-z0-9][a-z0-9-]*$/;
 /**
  * Ids de la agenda que cita una pieza: sources "content/events.json#<id>" o "content/curated-events.json#<id>",
  * threads.evento y links a chehagamos.com/agenda/<id> en cualquier texto (link, captions, títulos, descripciones).
+ * @param {Post} post
  */
 export function idsDeAgenda(post) {
   const ids = new Set();
@@ -107,9 +119,11 @@ export function idsDeAgenda(post) {
  * Ids que cita la pieza y que no están en la agenda que muestra el sitio (leerAgenda): lo terminado, lo que sacó el
  * Quality Gate, la copia oculta de un plan repetido y los ids viejos (content/curaduria/alias-agenda.json), que no
  * tienen ficha propia.
+ * @param {Post} post
+ * @param {any} [agenda]
  */
 export function faltantesEnAgenda(post, agenda = []) {
-  const hay = new Set(agenda.map((ev) => ev?.id));
+  const hay = new Set(agenda.map((/** @type {any} */ ev) => ev?.id));
   return idsDeAgenda(post).filter((id) => !hay.has(id));
 }
 
@@ -119,6 +133,8 @@ export function faltantesEnAgenda(post, agenda = []) {
  * que dura más; la otra no tiene ficha) o un id viejo del mismo plan (el sitio lo redirige a la ficha que se ve). La
  * frena la validación del turno y, al arrancar el turno, reemplazo.mjs la
  * cambia por una reserva en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación").
+ * @param {Post} post
+ * @param {any} [agenda]
  */
 export function agendaFaltanteProblems(post, agenda = []) {
   const reemplazo = 'en su turno, reemplazo.mjs cambia la pieza por una reserva en el mismo horario';
@@ -145,9 +161,14 @@ export function agendaFaltanteProblems(post, agenda = []) {
  * y los textos son los que aprobó el dueño, así que no pasa por las reglas editoriales del robot (turno fijo,
  * experimento, contexto, formato, motor, voz, gancho, sello humano, Short obligatorio). Sigue controlando fecha, link,
  * fuentes, "app", la regla de 4 h y Threads; y calidad.mjs le sigue exigiendo el sello del video medido con ffprobe.
+ * @param {any} p
  */
 export const esPiezaDelDueno = (p) => /^\d{4}-\d{2}-\d{2}$/.test(p?.piezaDelDueno?.aprobada ?? '') && Boolean(p.piezaDelDueno.que);
 
+/**
+ * @param {any} p
+ * @param {Record<string, any>} opts
+ */
 function validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }) {
   const e = [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
@@ -166,6 +187,10 @@ function validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }) {
   return e;
 }
 
+/**
+ * @param {any} p
+ * @param {any} [ctx]
+ */
 export function validatePost(p, ctx = {}) {
   const e = [];
   const sinAgenda = ctx.sinAgenda === true;
@@ -228,8 +253,8 @@ export function validatePost(p, ctx = {}) {
   const slides = p.slides ?? [];
   // Historia (pedido del dueño, 02/12/2026): contada desde la realidad, sin marketing, y con fuentes que cualquiera pueda abrir.
   if (p.pillar === HISTORY_PILLAR) {
-    if (!(p.sources ?? []).some((s) => /^https:\/\//.test(s))) e.push('historia: falta al menos una fuente web (https://…) para los datos');
-    const texts = [...slides.flatMap((s) => [s.title, s.subtitle, ...(s.lines ?? [])]), p.instagram?.caption, p.tiktok?.caption];
+    if (!(p.sources ?? []).some((/** @type {any} */ s) => /^https:\/\//.test(s))) e.push('historia: falta al menos una fuente web (https://…) para los datos');
+    const texts = [...slides.flatMap((/** @type {any} */ s) => [s.title, s.subtitle, ...(s.lines ?? [])]), p.instagram?.caption, p.tiktok?.caption];
     for (const t of texts) if (t && MARKETING.test(t)) e.push(`historia: sin marketing (“${t.match(MARKETING)[0]}”)`);
   }
   if (slides.length < 2 || slides.length > 10) e.push('entre 2 y 10 placas');
@@ -265,9 +290,9 @@ export function validatePost(p, ctx = {}) {
     if (p.facebook?.skip) e.push('facebook.skip no va más: cada publicación sale también en Facebook');
     // Ninguna foto se repite en la misma publicación, portada incluida (04/12/2026: la prueba A/B encontró la portada
     // con la misma foto que la última placa; el control de formatos solo miraba las placas de planes).
-    const fotos = slides.map((s) => s.photo).filter(Boolean);
+    const fotos = slides.map((/** @type {any} */ s) => s.photo).filter(Boolean);
     if (new Set(fotos).size !== fotos.length) e.push('no repitas una foto en la misma publicación (tampoco la de la portada)');
-    const close = slides.find((s) => s.kind === 'closing');
+    const close = slides.find((/** @type {any} */ s) => s.kind === 'closing');
     if (close && (close.title || close.subtitle) && !/chehagamos\.com/.test(`${close.title ?? ''} ${close.subtitle ?? ''}`)) e.push('el cierre lleva al sitio: nombrá chehagamos.com en el título o el subtítulo');
   }
   const ig = p.instagram;
@@ -303,7 +328,9 @@ export function validatePost(p, ctx = {}) {
   return e;
 }
 
-/** Partes del video de Remotion sin el cierre (gancho + paradas, A/B/duelo o datos): una por bloque de voz. */
+/** Partes del video de Remotion sin el cierre (gancho + paradas, A/B/duelo o datos): una por bloque de voz.
+ * @param {any} g
+ */
 export function partesConVoz(g) {
   if (!g) return null;
   if (g.plantilla === 'versus') return 4;
@@ -320,15 +347,23 @@ export function partesConVoz(g) {
  * "Llevá mate y una lona" tachado mientras la voz lo recomendaba. Un consejo ("Llevá…", "Confirmá…") va en "porque".
  */
 const CONSEJO = /^(llev[aá]|confirm[aá]|reserv[aá]|and[aá]|ped[ií]|lleg[aá]|prob[aá]|mir[aá]|combin[aá]|busc[aá]|arranc[aá]|segu[ií]|cerr[aá]|ven[ií]|sum[aá]|eleg[ií]|traé|tra[eé]|us[aá]|aprovech[aá])(?=[\s,.:;]|$)/i;
+/**
+ * @param {any} p
+ */
 export function evitarProblems(p) {
   if ((p.date ?? '') < GOLPE_DESDE) return [];
-  const xs = [...(p.remotion?.paradas ?? []).map((x) => [x.nombre, x.evitar]), ...(p.slides ?? []).map((x) => [x.title, x.evitar])];
+  const xs = [...(p.remotion?.paradas ?? []).map((/** @type {any} */ x) => [x.nombre, x.evitar]), ...(p.slides ?? []).map((/** @type {any} */ x) => [x.title, x.evitar])];
   return xs.filter(([, ev]) => ev && CONSEJO.test(String(ev).trim())).map(([n, ev]) => `"${n}": evitar "${ev}" es un consejo y en pantalla sale tachado ("Evitá ~${ev}~"), lo contrario de lo que dice la voz. Escribí qué esquivar ("Ir sin reserva") o pasalo a "porque"`);
 }
 
-/** Placas con voz: un bloque para la portada y uno por placa de ítem (el cierre lo suma el robot). */
-export const partesConVozPlacas = (slides) => slides.filter((x) => x.kind !== 'closing').length;
+/** Placas con voz: un bloque para la portada y uno por placa de ítem (el cierre lo suma el robot).
+ * @param {any} slides
+ */
+export const partesConVozPlacas = (slides) => slides.filter((/** @type {any} */ x) => x.kind !== 'closing').length;
 
+/**
+ * @param {any} p
+ */
 export function vozObligatoriaProblems(p) {
   if ((p.date ?? '') < GOLPE_DESDE || p.borrado) return [];
   // Dueño, 07/12/2026: también el video de TikTok que sale de un carrusel de placas lleva locución.
@@ -337,7 +372,10 @@ export function vozObligatoriaProblems(p) {
   return esVideo && !p.voz ? ['video sin voz en off: poné "voz": { "bloques": [golpe + promesa, una oración por parada] } (estándar aprobado; el cierre lo suma el robot)'] : [];
 }
 
-/** Formato editorial, modo del motor, orden, voz y repetición visual. `ctx.stem` = nombre en la cola; ctx.cola / ctx.usos para tests. */
+/** Formato editorial, modo del motor, orden, voz y repetición visual. `ctx.stem` = nombre en la cola; ctx.cola / ctx.usos para tests.
+ * @param {any} p
+ * @param {any} [ctx]
+ */
 export function editorialProblems(p, ctx = {}) {
   const stem = ctx.stem ?? `${p.date}${SLOT_STEM[p.publishAt] ?? ''}`;
   return [
@@ -352,7 +390,7 @@ export function editorialProblems(p, ctx = {}) {
     ...vozVsPlacaProblems(p),
     // Dueño, 06/12/2026: en el video ninguna parada sin foto (nada de tarjeta vacía con el número): cambiá el lugar
     // por otro con foto real (node scripts/social/anti-turista.mjs --lugares <fecha>).
-    ...(p.remotion?.paradas ?? []).filter((x) => !x.fotos?.length).map((x) => `parada "${x.nombre}" sin foto: en el video cada parada lleva foto real; cambiá el lugar por otro con foto (anti-turista.mjs --lugares)`),
+    ...(p.remotion?.paradas ?? []).filter((/** @type {any} */ x) => !x.fotos?.length).map((/** @type {any} */ x) => `parada "${x.nombre}" sin foto: en el video cada parada lleva foto real; cambiá el lugar por otro con foto (anti-turista.mjs --lugares)`),
     ...vozEditorialProblems(p),
     ...rotacionProblems(p, stem, ctx.cola),
     ...variedadDiaProblems(p, stem, ctx.cola),
@@ -361,6 +399,9 @@ export function editorialProblems(p, ctx = {}) {
   ];
 }
 
+/**
+ * @param {any} r
+ */
 export function validateReply(r) {
   const e = [];
   if (!['instagram', 'facebook', 'youtube', 'threads'].includes(r.platform)) e.push('se responde por API en Instagram, Facebook, YouTube y Threads (TikTok y Pinterest no lo permiten)');
@@ -368,7 +409,7 @@ export function validateReply(r) {
   if (!r.text || r.text.length > 300) e.push('respuesta entre 1 y 300 caracteres');
   if (APP.test(r.text ?? '')) e.push('dice “app”');
   const links = (r.text ?? '').match(/https?:\/\/\S+/g) ?? [];
-  if (links.some((l) => !l.startsWith('https://www.chehagamos.com'))) e.push('solo links a chehagamos.com');
+  if (links.some((/** @type {any} */ l) => !l.startsWith('https://www.chehagamos.com'))) e.push('solo links a chehagamos.com');
   if (/@\w/.test(r.text ?? '')) e.push('sin menciones a usuarios');
   return e;
 }
@@ -381,7 +422,7 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
   const fecha = process.argv[2];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '')) throw new Error('Uso: node scripts/social/validate.mjs <AAAA-MM-DD> [--armonizar]');
   const dir = 'content/social/cola';
-  const stems = queueStems(readdirSync(dir), fecha).sort((a, b) => (JSON.parse(readFileSync(`${dir}/${a}.json`, 'utf8')).publishAt ?? '').localeCompare(JSON.parse(readFileSync(`${dir}/${b}.json`, 'utf8')).publishAt ?? ''));
+  const stems = queueStems(readdirSync(dir), fecha).sort((/** @type {any} */ a, /** @type {any} */ b) => (JSON.parse(readFileSync(`${dir}/${a}.json`, 'utf8')).publishAt ?? '').localeCompare(JSON.parse(readFileSync(`${dir}/${b}.json`, 'utf8')).publishAt ?? ''));
   let mal = 0;
   for (const stem of stems) {
     let post = JSON.parse(readFileSync(`${dir}/${stem}.json`, 'utf8'));

@@ -33,22 +33,34 @@ const HUB = /^\/(agenda(\/(hoy|manana|este-finde|gratis|semana|[a-z-]+-este-find
 
 // Se publica en la cuenta dueña del token (/me): el número de cuenta no hace falta. El 06/12/2026 el primer turno falló
 // con "The requested resource does not exist" porque THREADS_USER_ID no era el de la cuenta (queda solo como referencia).
+/**
+ * @param {any} [env]
+ */
 export const thReady = (env = process.env) => Boolean(env.THREADS_ACCESS_TOKEN);
 export const TH_CUENTA = 'me';
+/**
+ * @param {any} [env]
+ */
 export const thMode = (env = process.env) => (env.THREADS_MODE === 'video' ? 'video' : 'text');
 
-/** ¿Va a Threads? Todo lo de la cola, salvo "threads": { "skip": true }. */
+/** ¿Va a Threads? Todo lo de la cola, salvo "threads": { "skip": true }.
+ * @param {Post} post
+ */
 export const goesToThreads = (post) => Boolean(post?.link) && !post.threads?.skip;
 
 /**
  * Link con UTM para medir en GA4 lo que llega desde Threads. Va en la tarjeta del post (link_attachment), que muestra
  * foto, título y dominio, nunca la URL entera. En el texto, si hace falta un link, va el corto (link-medido.mjs).
  * Con la pieza (`stem`) en utm_content: así GA4 sabe qué post trajo a cada persona (auditoría RED-30, 10/12/2026).
+ * @param {any} link
+ * @param {any} stem
  */
 export const threadsLink = (link, stem) => conUtm(link, 'threads', stem);
 
 // ---------- Texto ----------
-/** Sanitiza: NFC, sin caracteres de control ni invisibles, sin espacios dobles, máximo 2 saltos seguidos. */
+/** Sanitiza: NFC, sin caracteres de control ni invisibles, sin espacios dobles, máximo 2 saltos seguidos.
+ * @param {any} [text]
+ */
 export function sanitize(text = '') {
   return String(text)
     .normalize('NFC')
@@ -60,20 +72,28 @@ export function sanitize(text = '') {
     .trim();
 }
 
+/**
+ * @param {any} [s]
+ */
 export const limpio = (s = '') => sanitize(s).replace(/\s*\(link en la bio\)/gi, '').replace(/\s*(Más|Todas?|Todos)[^.]*chehagamos\.com\.?/gi, '').trim();
+/**
+ * @param {any} s
+ */
 export const conPunto = (s) => (/[.!?…:]$/.test(s) ? s : `${s}.`);
 
-/** Líneas de planes: las placas de cada plan; si el video no tiene placas de plan, las líneas con emoji del texto de IG. */
+/** Líneas de planes: las placas de cada plan; si el video no tiene placas de plan, las líneas con emoji del texto de IG.
+ * @param {Post} post
+ */
 export function lineasDePlanes(post) {
-  const items = (post.slides ?? []).filter((s) => s.kind === 'item' && s.title);
-  if (items.length >= 2) return items.map((s) => `• ${limpio(s.title)}${s.lines?.[0] ? `. ${conPunto(limpio(s.lines[0]))}` : ''}`);
+  const items = (post.slides ?? []).filter((/** @type {any} */ s) => s.kind === 'item' && s.title);
+  if (items.length >= 2) return items.map((/** @type {any} */ s) => `• ${limpio(s.title)}${s.lines?.[0] ? `. ${conPunto(limpio(s.lines[0]))}` : ''}`);
   const cap = post.instagram?.caption ?? post.tiktok?.caption ?? '';
   return cap
     .split('\n')
     .slice(1)
-    .map((l) => l.trim())
-    .filter((l) => /^\p{Extended_Pictographic}|^[•·-]\s/u.test(l))
-    .map((l) => `• ${limpio(l.replace(/^(\p{Extended_Pictographic}|️|[•·-])+\s*/u, ''))}`);
+    .map((/** @type {any} */ l) => l.trim())
+    .filter((/** @type {any} */ l) => /^\p{Extended_Pictographic}|^[•·-]\s/u.test(l))
+    .map((/** @type {any} */ l) => `• ${limpio(l.replace(/^(\p{Extended_Pictographic}|️|[•·-])+\s*/u, ''))}`);
 }
 
 /** ¿El link va en la tarjeta? Sí en los posts de texto; un video no lleva tarjeta (link_attachment es solo de texto). */
@@ -85,6 +105,8 @@ const conTarjeta = () => thMode() !== 'video';
  * Dueño, 09/12/2026 («quedan horribles las utms»): en un post de texto el link va solo en la tarjeta, con la UTM, y el
  * texto invita a abrirla; en un video va en el texto, corto y medido (www.chehagamos.com/th/<ruta>). Cualquier otro
  * link al sitio que traiga el texto también se acorta y se mide.
+ * @param {Post} post
+ * @param {Record<string, any>} opts
  */
 export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
   const original = post;
@@ -99,8 +121,8 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
     const conCabecera = cabecera && !conLink.includes(cabecera.split('\n')[0]) ? `${cabecera}\n\n${conLink}` : conLink;
     return conCabecera.length <= MAX_CHARS ? conCabecera : conLink;
   }
-  const cover = (post.slides ?? []).find((s) => s.kind === 'cover');
-  const closing = (post.slides ?? []).find((s) => s.kind === 'closing');
+  const cover = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'cover');
+  const closing = (post.slides ?? []).find((/** @type {any} */ s) => s.kind === 'closing');
   const gancho = limpio(post.threads?.gancho ?? cover?.title ?? post.pillar ?? '');
   const invitacion = limpio(post.threads?.cierre ?? closing?.title ?? '¿A cuál vas?');
   const motivo = motivoDe(original)?.replace(/:$/, '');
@@ -112,7 +134,7 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
   for (let n = Math.min(3, planes.length); n >= 0; n--) {
     for (const cab of cabecera ? [cabecera, cabecera.split('\n')[0]] : [null]) {
       for (const corta of [false, true]) {
-        const body = planes.slice(0, n).map((l) => (corta ? l.split('. ')[0] : l));
+        const body = planes.slice(0, n).map((/** @type {any} */ l) => (corta ? l.split('. ')[0] : l));
         const resto = planes.length - n;
         if (resto > 0 && n > 0) body.push(`Y ${resto} más en el link.`);
         const text = medirLinks(sanitize([cab, gancho, body.join('\n'), cierre].filter(Boolean).join('\n\n')), 'threads');
@@ -123,7 +145,9 @@ export function threadsText(post, { tarjeta = conTarjeta() } = {}) {
   return medirLinks(sanitize(`${gancho}\n\n${cierre}`), 'threads').slice(0, MAX_CHARS);
 }
 
-/** Encabezado de la bitácora de Threads: serie y posición, y cómo retoma (o que sigue más tarde). */
+/** Encabezado de la bitácora de Threads: serie y posición, y cómo retoma (o que sigue más tarde).
+ * @param {any} hilo
+ */
 export function cabeceraBitacora(hilo) {
   const cab = cabeceraHilo(hilo);
   if (!cab) return null;
@@ -134,6 +158,8 @@ export function cabeceraBitacora(hilo) {
 /**
  * Controles del texto antes de mandarlo (mismos patrones de secretos que scripts/security/gate.mjs). Con tarjeta, el
  * link va en link_attachment y el texto puede no traer ninguno; sin tarjeta (video), el texto lo tiene que traer.
+ * @param {any} text
+ * @param {Record<string, any>} opts
  */
 export function threadsProblems(text, { tarjeta = conTarjeta() } = {}) {
   const e = [];
@@ -143,7 +169,7 @@ export function threadsProblems(text, { tarjeta = conTarjeta() } = {}) {
   if (secretos.length) e.push(`parece traer un secreto (${secretos.map((s) => s.name).join(', ')})`);
   const links = text.match(/https?:\/\/\S+/g) ?? [];
   if (!links.length && !tarjeta) e.push('falta el link a chehagamos.com');
-  if (links.some((l) => !l.startsWith(SITE))) e.push('solo links a https://www.chehagamos.com');
+  if (links.some((/** @type {any} */ l) => !l.startsWith(SITE))) e.push('solo links a https://www.chehagamos.com');
   if (APP.test(text)) e.push('dice “app”: somos un sitio web');
   if (PRECIO.test(text)) e.push('sin precios (a lo sumo GRATIS)');
   if (MARKETING.test(text)) e.push(`sin marketing (“${text.match(MARKETING)[0]}”)`);
@@ -153,18 +179,29 @@ export function threadsProblems(text, { tarjeta = conTarjeta() } = {}) {
 }
 
 // ---------- Regla de 4 horas ----------
-/** Epoch (ms) de un día y hora de Buenos Aires (UTC−3 fijo, sin horario de verano). */
+/** Epoch (ms) de un día y hora de Buenos Aires (UTC−3 fijo, sin horario de verano).
+ * @param {any} day
+ * @param {any} [hhmm]
+ */
 export const baEpoch = (day, hhmm = '00:00') => {
   const [y, m, d] = day.split('-').map(Number);
   const [h, min] = hhmm.split(':').map(Number);
   return Date.UTC(y, m - 1, d, h + 3, min);
 };
+/**
+ * @param {any} [s]
+ */
 const norm = (s = '') => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+/**
+ * @param {any} h
+ * @param {any} m
+ */
 const hh = (h, m) => `${String(h).padStart(2, '0')}:${m ?? '00'}`;
 
 /**
  * Hora del evento leída del texto de horarios. Conservadora: con varias funciones toma la MÁS TEMPRANA; con horario de
  * apertura ("de 14 a 20 h") devuelve el rango. Sin hora clara → null (nunca se inventa).
+ * @param {any} [schedule]
  */
 export function horaDelEvento(schedule = '') {
   const t = norm(schedule)
@@ -184,16 +221,25 @@ export function horaDelEvento(schedule = '') {
   return { kind: 'times', times: [...new Set(horas)].sort() };
 }
 
+/**
+ * @param {any} day
+ */
 const diaSemana = (day) => new Date(`${day}T12:00:00Z`).getUTCDay();
-/** ¿Tiene función ese día? (días puntuales, días de la semana o rango corrido). */
+/** ¿Tiene función ese día? (días puntuales, días de la semana o rango corrido).
+ * @param {any} e
+ * @param {any} day
+ */
 export function ocurreEl(e, day) {
   if (e.days) return e.days.includes(day);
   if (!e.start || day < e.start || day > (e.end ?? e.start)) return false;
   return !e.weekdays || e.weekdays.includes(diaSemana(day));
 }
-/** Próximo día con función desde `day` (inclusive), o null si ya terminó. */
+/** Próximo día con función desde `day` (inclusive), o null si ya terminó.
+ * @param {any} e
+ * @param {any} day
+ */
 export function proximoDia(e, day) {
-  if (e.days) return e.days.filter((d) => d >= day).sort()[0] ?? null;
+  if (e.days) return e.days.filter((/** @type {any} */ d) => d >= day).sort()[0] ?? null;
   const fin = e.end ?? e.start;
   for (let d = e.start > day ? e.start : day, i = 0; d <= fin && i < 400; i++) {
     if (ocurreEl(e, d)) return d;
@@ -205,6 +251,8 @@ export function proximoDia(e, day) {
 /**
  * Día del que habla la pieza (dueño, 07/12/2026: "Mañana también es feriado" se frenó porque se juzgó la función de
  * HOY). "diaDelPlan" explícito manda; si no, una pieza que dice "mañana" (no "a la mañana") habla del día siguiente.
+ * @param {Post} post
+ * @param {any} hoy
  */
 export function diaDelPlan(post, hoy) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(post?.diaDelPlan ?? '')) return post.diaDelPlan;
@@ -220,6 +268,10 @@ export function diaDelPlan(post, hoy) {
  * - Horario de apertura ("de 14 a 20 h", muestras y paseos): sale si abre en 4 h o más, o si ya abrió y quedan 4 h o
  *   más antes del cierre (07/12/2026: una muestra abierta no "empezó" para el que lee).
  * - Terminado → no sale.
+ * @param {any} e
+ * @param {any} nowMs
+ * @param {any} hoy
+ * @param {any} [dia]
  */
 export function chequeoHorario(e, nowMs, hoy, dia = hoy) {
   const base = dia > hoy ? dia : hoy;
@@ -239,9 +291,12 @@ export function chequeoHorario(e, nowMs, hoy, dia = hoy) {
   return { ok: false, motivo: `"${e.title}" empieza en ${faltan} min (mínimo ${MIN_ANTICIPACION_MIN})`, dia: day, faltan };
 }
 
-/** Eventos de la agenda que nombra la publicación: link /agenda/<id>, sources "content/…events.json#id" o threads.evento. */
+/** Eventos de la agenda que nombra la publicación: link /agenda/<id>, sources "content/…events.json#id" o threads.evento.
+ * @param {Post} post
+ * @param {any} agenda
+ */
 export function eventosDelPost(post, agenda) {
-  const byId = new Map(agenda.map((e) => [e.id, e]));
+  const byId = new Map(agenda.map((/** @type {any} */ e) => [e.id, e]));
   const ids = new Set();
   const path = new URL(post.link).pathname;
   const m = path.match(/^\/agenda\/([a-z0-9-]+)\/?$/);
@@ -260,6 +315,10 @@ export function eventosDelPost(post, agenda) {
  * /agenda/<id>). No están lo terminado, lo inválido, la copia oculta de un plan repetido ni los ids viejos de
  * `alias` (content/curaduria/alias-agenda.json): no tienen ficha y el sitio los redirige con 301 a la que se ve.
  * `agenda.ocultas`: id sin ficha → id de la ficha que se ve del mismo plan.
+ * @param {any} raw
+ * @param {any} curated
+ * @param {any} [hoy]
+ * @param {any} [alias]
  */
 export function agendaDelSitio(raw, curated, hoy = todayInBuenosAires(), alias = {}) {
   const { eventos, redirecciones } = agendaConPagina(raw, curated, hoy, alias);
@@ -271,17 +330,26 @@ export function agendaDelSitio(raw, curated, hoy = todayInBuenosAires(), alias =
  * content/curated-events.json + content/curaduria/alias-agenda.json por agendaDelSitio). Antes se leían los JSON
  * crudos, con las copias ocultas y lo inválido: una pieza que linkeaba una copia oculta pasaba todos los controles y su
  * link no llevaba a ninguna ficha.
+ * @param {any} [hoy]
  */
 export function leerAgenda(hoy = todayInBuenosAires()) {
-  const read = (f, vacio = []) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : vacio);
+  const read = (/** @type {any} */ f, /** @type {any} */ vacio = []) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : vacio);
   const ev = read('content/events.json');
   return agendaDelSitio(Array.isArray(ev) ? ev : (ev.events ?? []), read('content/curated-events.json'), hoy, read('content/curaduria/alias-agenda.json', {}));
 }
 
-/** Si `id` no tiene ficha (copia oculta de un plan repetido o id viejo), el id de la ficha que el sitio muestra en su lugar; si no, null. */
+/** Si `id` no tiene ficha (copia oculta de un plan repetido o id viejo), el id de la ficha que el sitio muestra en su lugar; si no, null.
+ * @param {any} id
+ * @param {any} agenda
+ */
 export const copiaQueSeVe = (id, agenda) => (agenda?.ocultas && Object.hasOwn(agenda.ocultas, id) ? agenda.ocultas[id] : null);
 
-/** Vigencia de toda la publicación: si UN evento no llega a las 4 h (o no está en la agenda), no sale en Threads. */
+/** Vigencia de toda la publicación: si UN evento no llega a las 4 h (o no está en la agenda), no sale en Threads.
+ * @param {Post} post
+ * @param {any} agenda
+ * @param {any} nowMs
+ * @param {any} hoy
+ */
 export function vigencia(post, agenda, nowMs, hoy) {
   const eventos = eventosDelPost(post, agenda);
   const dia = diaDelPlan(post, hoy);
@@ -291,18 +359,29 @@ export function vigencia(post, agenda, nowMs, hoy) {
 }
 
 // ---------- Repetidos ----------
-/** Clave de repetido: la URL del plan; en páginas de lista (agenda de hoy, gratis…), el texto. */
+/** Clave de repetido: la URL del plan; en páginas de lista (agenda de hoy, gratis…), el texto.
+ * @param {Post} post
+ * @param {any} text
+ */
 export function claveThreads(post, text) {
   const path = new URL(post.link).pathname;
   if (HUB.test(path)) return `texto:${createHash('sha256').update(text).digest('hex').slice(0, 16)}`;
   return `url:${path.replace(/\/$/, '')}`;
 }
+/**
+ * @param {any} clave
+ * @param {any} historial
+ * @param {any} nowMs
+ */
 export function repetido(clave, historial, nowMs) {
-  return historial.find((h) => h.clave === clave && (clave.startsWith('texto:') || nowMs - Date.parse(h.at) < DIAS_SIN_REPETIR * 864e5)) ?? null;
+  return historial.find((/** @type {any} */ h) => h.clave === clave && (clave.startsWith('texto:') || nowMs - Date.parse(h.at) < DIAS_SIN_REPETIR * 864e5)) ?? null;
 }
 
 // ---------- Payload y API ----------
-/** Todo lo que se mandaría a Threads y por qué sale o no. No llama a ninguna API. */
+/** Todo lo que se mandaría a Threads y por qué sale o no. No llama a ninguna API.
+ * @param {Post} post
+ * @param {Record<string, any>} opts
+ */
 export function prepararThreads(post, { stem, nowMs = Date.now(), hoy, agenda = leerAgenda(), historial = [], mode = thMode(), hayVideo = false, videoUrl } = {}) {
   const video = mode === 'video' && hayVideo;
   const text = threadsText(post, { tarjeta: !video });
@@ -315,6 +394,10 @@ export function prepararThreads(post, { stem, nowMs = Date.now(), hoy, agenda = 
   return { stem, sale: motivos.length === 0, motivos, payload, chars: text.length, clave, vigencia: vig };
 }
 
+/**
+ * @param {any} path
+ * @param {Record<string, any>} opts
+ */
 async function th(path, { method = 'GET', form = {}, token }) {
   const url = new URL(`${TH}${path}`);
   let body;
@@ -328,8 +411,11 @@ async function th(path, { method = 'GET', form = {}, token }) {
   return data;
 }
 
-/** Publica: contenedor → espera a que termine (texto: segundos; video: hasta ~5 min) → threads_publish → permalink. */
-export async function publicarThreads(prep, { env = process.env, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+/** Publica: contenedor → espera a que termine (texto: segundos; video: hasta ~5 min) → threads_publish → permalink.
+ * @param {any} prep
+ * @param {Record<string, any>} opts
+ */
+export async function publicarThreads(prep, { env = process.env, sleep = (/** @type {any} */ ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const token = env.THREADS_ACCESS_TOKEN;
   const uid = TH_CUENTA;
   const { id: creation } = await th(`/${uid}/threads`, { method: 'POST', form: prep.payload, token });
@@ -348,6 +434,8 @@ export async function publicarThreads(prep, { env = process.env, sleep = (ms) =>
 /**
  * El token largo de Threads dura 60 días; se renueva cada 7 (tiene que tener más de 24 h y no estar vencido).
  * Devuelve el token nuevo (redes.yml lo guarda en GitHub Secrets con GH_SECRETS_TOKEN) o null si no tocaba.
+ * @param {any} state
+ * @param {any} [env]
  */
 export async function thRefreshIfOld(state, env = process.env) {
   const last = state.threadsTokenRefreshedAt ? Date.parse(state.threadsTokenRefreshedAt) : 0;
@@ -362,16 +450,22 @@ export async function thRefreshIfOld(state, env = process.env) {
 }
 
 export const leerHistorial = () => (existsSync(HISTORIAL) ? JSON.parse(readFileSync(HISTORIAL, 'utf8')) : []);
+/**
+ * @param {any} entry
+ */
 export function anotarHistorial(entry) {
   const h = leerHistorial();
   h.push(entry);
   // 90 días alcanzan para los repetidos; el archivo no crece sin fin.
   const corte = Date.now() - 90 * 864e5;
   mkdirSync('content/social', { recursive: true });
-  writeFileSync(HISTORIAL, JSON.stringify(h.filter((x) => Date.parse(x.at) >= corte), null, 2) + '\n');
+  writeFileSync(HISTORIAL, JSON.stringify(h.filter((/** @type {any} */ x) => Date.parse(x.at) >= corte), null, 2) + '\n');
 }
 
-/** Vista de la prueba: el payload exacto, sin el token. */
+/** Vista de la prueba: el payload exacto, sin el token.
+ * @param {any} prep
+ * @param {any} now
+ */
 export function mostrarPrueba(prep, now) {
   const v = prep.vigencia;
   return [
@@ -379,7 +473,7 @@ export function mostrarPrueba(prep, now) {
     `POST ${TH}/me/threads`,
     JSON.stringify(prep.payload, null, 2),
     `Caracteres: ${prep.chars}/${MAX_CHARS} · clave de repetido: ${prep.clave}`,
-    `Regla de 4 h: ${v.eventos ? v.chequeos.map((c) => (c.ok ? `ok "${c.id}" ${c.que} en ${c.faltan} min (${c.dia})` : `✗ ${c.motivo}`)).join(' | ') : 'sin eventos con fecha (lugar o guía siempre disponible)'}`,
+    `Regla de 4 h: ${v.eventos ? v.chequeos.map((/** @type {any} */ c) => (c.ok ? `ok "${c.id}" ${c.que} en ${c.faltan} min (${c.dia})` : `✗ ${c.motivo}`)).join(' | ') : 'sin eventos con fecha (lugar o guía siempre disponible)'}`,
     ...(prep.motivos.length ? [`Motivos: ${prep.motivos.join(' · ')}`] : []),
   ].join('\n');
 }
@@ -405,16 +499,17 @@ if (process.argv[1]?.endsWith('threads.mjs')) {
 /**
  * Comentarios de los posts de los últimos `dias` (permiso threads_read_replies). Sin nombres de usuario: no guardamos
  * datos personales. `respondidos` = ids que ya contestamos (de respuestas.json).
+ * @param {Record<string, any>} opts
  */
 export async function thSync({ historial = leerHistorial(), respondidos = new Set(), dias = 14, env = process.env } = {}) {
   const token = env.THREADS_ACCESS_TOKEN;
   const corte = Date.now() - dias * 864e5;
   const posts = [];
-  for (const h of historial.filter((x) => x.id && Date.parse(x.at) >= corte)) {
+  for (const h of historial.filter((/** @type {any} */ x) => x.id && Date.parse(x.at) >= corte)) {
     try {
       const { data = [] } = await th(`/${h.id}/replies`, { form: { fields: 'id,text,timestamp,is_reply_owned_by_me' }, token });
-      const ajenos = data.filter((r) => !r.is_reply_owned_by_me && r.text);
-      posts.push({ id: h.id, stem: h.stem, commentList: ajenos.map((r) => ({ id: r.id, text: r.text, timestamp: r.timestamp, answered: respondidos.has(r.id) })) });
+      const ajenos = data.filter((/** @type {any} */ r) => !r.is_reply_owned_by_me && r.text);
+      posts.push({ id: h.id, stem: h.stem, commentList: ajenos.map((/** @type {any} */ r) => ({ id: r.id, text: r.text, timestamp: r.timestamp, answered: respondidos.has(r.id) })) });
     } catch (e) {
       posts.push({ id: h.id, stem: h.stem, error: String(e.message).slice(0, 120) });
     }
@@ -422,8 +517,12 @@ export async function thSync({ historial = leerHistorial(), respondidos = new Se
   return { fetchedAt: new Date().toISOString(), posts };
 }
 
-/** Responde un comentario (permiso threads_manage_replies): contenedor de texto con reply_to_id → publicar. */
-export async function thResponder(commentId, text, { env = process.env, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+/** Responde un comentario (permiso threads_manage_replies): contenedor de texto con reply_to_id → publicar.
+ * @param {any} commentId
+ * @param {any} text
+ * @param {Record<string, any>} opts
+ */
+export async function thResponder(commentId, text, { env = process.env, sleep = (/** @type {any} */ ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const token = env.THREADS_ACCESS_TOKEN;
   const { id: creation } = await th(`/${TH_CUENTA}/threads`, { method: 'POST', form: { media_type: 'TEXT', text, reply_to_id: commentId }, token });
   await sleep(3000);
@@ -431,7 +530,10 @@ export async function thResponder(commentId, text, { env = process.env, sleep = 
   return id;
 }
 
-/** Borra un post propio (DELETE /{threads-media-id}; permiso threads_delete). Solo por pedido del dueño (borrar.json). */
+/** Borra un post propio (DELETE /{threads-media-id}; permiso threads_delete). Solo por pedido del dueño (borrar.json).
+ * @param {any} id
+ * @param {any} [env]
+ */
 export async function thBorrar(id, env = process.env) {
   const url = new URL(`${TH}/${encodeURIComponent(id)}`);
   url.searchParams.set('access_token', env.THREADS_ACCESS_TOKEN);
