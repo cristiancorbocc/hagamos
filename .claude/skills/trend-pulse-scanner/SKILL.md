@@ -1,6 +1,6 @@
 ---
 name: trend-pulse-scanner
-description: Use FIRST every social day of Che, hagamos, before planning the grid — runs scripts/social/radar.mjs (weather now and next 12 h, the site's verified agenda for today, fixed holidays), adds Buenos Aires events, street closures, the day's conversation and Argentina TikTok/Reels trends via WebSearch, and decides which creative format (F01–F20) goes in each slot.
+description: Use FIRST every social day of Che, hagamos, before planning the grid — runs scripts/social/radar.mjs (weather now and next 12 h, the site's verified agenda for today, fixed holidays), adds Buenos Aires events, street closures, the day's conversation and Argentina TikTok/Reels trends via WebSearch, and decides which editorial format (the 12 of formatos-editoriales.mjs) goes in each slot.
 ---
 
 # Radar del día (paso obligatorio antes de la grilla)
@@ -20,7 +20,7 @@ Sale `content/social/radar/<fecha>.md` con:
   trasladables incluidos; los `confirmado: false` se verifican con WebSearch en argentina.gob.ar) y una tabla por turno
   con franja, `mood_calendario`, after office sí/no y clima a esa hora. Además guarda `<fecha>.clima.json` (clima por
   hora de CABA), que usan `seleccionar.mjs` y `validate.mjs` para no recomendar aire libre con lluvia.
-- **Grilla propuesta**: cupos 50/35/15, sin formato repetido en turnos seguidos. La lluvia sube F09, el calor F06 y
+- **Grilla propuesta** (los formatos F01–F20 y los cupos 50/35/15 están derogados: rigen los 12 formatos y el motor 70/20/10 de `chehagamos-creative-director`): cupos 50/35/15, sin formato repetido en turnos seguidos. La lluvia sube F09, el calor F06 y
   F09, el finde y los feriados F12 y F10, y muchos gratis F06.
 
 ## 2. Lo que hay que buscar (WebSearch, 5 búsquedas como mucho)

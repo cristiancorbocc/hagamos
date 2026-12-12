@@ -39,11 +39,16 @@ Horas de Buenos Aires (UTC−3).
 - **Agenda del 12 al 20/12 (pedido del dueño, 12/12):** 5 obras de teatro independiente con ficha de Teatrina
   (fuente nueva). 8 ferias navideñas que solo figuran en EZ Ferias (Feria Kawaii, Random Navidad, Makers, Mercado
   Creativo, Ojos Negros, Navidead, Yukai Fest, Feria del Bodegón) siguen afuera hasta que las confirme la organización.
+- **El juego del calamar: The Experience (dueño 12/12):** sumado a mano a la agenda (`cur-juego-del-calamar-experience-ba-ferial`,
+  BA Ferial, Palermo, febrero 2027, fuente oficial; preventa el 15/12) y pieza fuera de turno hoy 18:45
+  (`cola/2026-12-12-9.json`, `horarioDelDueno`, valida OK). 13/12: verificar en `publicado/` que salió en las 5 redes; cuando
+  publiquen fechas exactas, cargar `days` y horario.
 - **Fotos con todo su color (dueño 12/12):** las ilustrativas ya no tienen el tinte sepia/gris y ninguna foto se
   desatura (`src/styles/app.css`); el pie "Foto ilustrativa" las distingue.
-- **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** pie, 404, estados vacíos y juegos, animado y
+- **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** 404, estados vacíos y juegos, animado y
   decorativo (`src/components/Albus.tsx`). Publicado el 11/12. **Albus se asoma** (12/12, `src/albus/`): 2 o 3 veces
-  por página detrás de tarjetas y portadas (mira, chusmea, mariposa, come, camina, cartel "¡Compartila!"); portadas
+  por página detrás de tarjetas, portadas y recuadros (mira, chusmea, mariposa, come, camina, se cuelga, cartel
+  "¡Compartila!"); sin Albus en el pie ni botón para apagarlo (dueño, 12/12); portadas
   como antes. Publicado con OK del dueño el 12/12 ("me encantó"). Medir el evento `albus` y `utm_campaign=albus` en GA4.
 - **Video de presentación con Albus** (46,8 s, 9x16 y 16x9; aprobado y publicado el 11/12): Albus es la mascota, dibujada con las fotos del gato del dueño. Todo para rehacerlo en `content/social/presentacion/albus/` (pasos abajo). Tablero de 5 números en `context/tablero.md`.
 - **Firecrawl:** no hace falta pagar (699 créditos, se renuevan el 6/1); el 429 del 11/12 fue por pedir demasiado rápido.
@@ -61,6 +66,7 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente (responsable: Claude salvo 👤)
 
 - **Scorecard 12/12, tarde (6,6 → 6,7):** Redes 5. Reservas de Navidad y Año Nuevo: 3 que validan en cada uno; estudio mensual `scripts/social/benchmark.mjs` (falta cargar cuentas en `content/social/referentes/cuentas.json`). Los 17 barrios sin plan no tienen nada verificable al 12/12: reintentar en enero con "Verano en las plazas".
+- **Coherencia 12/12:** barrido de textos viejos (cinco redes, git destructivo en guardianes, F01–F20, YouTube 12, horarios de curadores, Remotion, "Hoy sábado") y prueba `src/coherencia.test.ts` en el check. Quedan a decidir por el dueño: gasto en nivel en redes (CTR-19), TikTok en bandeja (8 toques) y qué hacer con Google Maps en gastronomía.
 - **Palacio Libertad y Complejo Teatral dan 403 a GitHub desde el 09/12:** desde el 12/12 el robot de agenda las lee por Firecrawl (plan B solo ante 403, dueño: "Si, activalo"). Verificar en el resumen de agenda-diaria.yml del 13/12 que digan "plan B". Reloj de Cloudflare con la 5.ª cron (`45 6,7,9 * * *`) pegado por el dueño el 12/12: el 13/12 verificar en Actions que la agenda, Analytics y el guardián salieron a horario o por `workflow_dispatch`.
 - **Video de presentación con Albus** (aprobado 11/12): salió el 11/12 en Instagram, Facebook y TikTok (bandeja); Threads no (rechazó la tarjeta del link; arreglo con 👤 OK). YouTube 16:9 como video normal desde la pieza 2026-12-11-9; la versión achicada (2026-12-11-5) no le gustó al dueño; versión rearmada a pantalla completa (celular a la izquierda, Albus más chico y animado, subtítulos arriba de la franja) aprobada al verla: TikTok 11/12 22:00 (2026-12-11-2) y reel de Instagram 12/12 19:00 (2026-12-12-5). 👤 Publicar ese TikTok desde la notificación (y descartar los anteriores), fijar el reel en el perfil y el tráiler de YouTube. Videos hechos afuera del robot: solo con `piezaDelDueno` (DECISIONS 11/12).
 - 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (las destacadas de Instagram con Albus, que arma él desde la app). 👤 Mails de GitHub a chehagamos@: lo cambia el dueño. 👤 Borrar voz.mp3 y happy-alley.mp3 del Drive del proyecto. Search Console: validación de canónicas pedida por el dueño el 11/12 (Google tarda unos días).

@@ -3,7 +3,7 @@ description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por
 ---
 
 Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 8, 6 o 4 publicaciones
-por día según la cadencia de abajo, cada una en las cuatro redes (Instagram reel, TikTok video, YouTube Short y Facebook), decidido por el dueño
+por día según la cadencia de abajo, cada una en las cinco redes (Instagram reel, TikTok video, YouTube Short, Facebook y Threads), decidido por el dueño
 el 04/12/2026.
 
 ## 1. Turnos y archivos (hora de Buenos Aires)

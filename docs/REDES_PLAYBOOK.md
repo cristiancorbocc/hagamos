@@ -92,7 +92,7 @@ Formatos de cada publicación, con las mismas placas:
   música en composé. Rige para lista, ruta, versus/duelo y foco. El **cierre** y el **perfil de voz** rotan desde
   `content/social/voz_registro.json` (ALWAYS_ON / TESTING / ARCHIVED): `analyze-learnings.mjs` mide cada uno
   (LEARNINGS: "Cierre de la voz" y "Perfil de voz") y los lunes `evolve-formats.mjs` gradúa (+15 %) o archiva (−30 %).
-- **Formatos creativos F01–F20** (dueño, 04/12/2026): 16 fijos (4 estrellas y 12 complementarios) y 4 de laboratorio
+- **Formatos creativos F01–F20** (derogados el 08/12/2026: rigen los 12 formatos editoriales; antes, dueño 04/12/2026): 16 fijos (4 estrellas y 12 complementarios) y 4 de laboratorio
   por semana, con voz en off porteña opcional y efectos. Cada uno se dibuja con uno de los seis renderizadores de abajo.
   Detalle, tono y reglas: `.claude/skills/chehagamos-creative-director/SKILL.md`; radar diario:
   `.claude/skills/trend-pulse-scanner/SKILL.md`; evolución y labs: `context/format-evolution-log.md`.

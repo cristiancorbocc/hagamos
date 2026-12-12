@@ -29,12 +29,16 @@ export const LARGO = { videoTexto: 2200, fotoTitulo: 90, fotoTexto: 4000, fotos:
 /** Motores de voz sintética que usa video.mjs (sello "motorVoz"). Una voz grabada por una persona no va acá. */
 export const VOCES_IA = ['edge', 'chatterbox'];
 
+/**
+ * @param {any} [env]
+ */
 export const empresaReady = (env = process.env) =>
   Boolean(env.TIKTOK_EMPRESA_APP_ID && env.TIKTOK_EMPRESA_SECRET && env.TIKTOK_EMPRESA_REFRESH_TOKEN);
 
 /**
  * Modo de TikTok para este turno. "directo" solo si se pidió (TIKTOK_MODE=directo) y están las tres credenciales de
  * la App para empresas; si falta algo, sigue en bandeja con un aviso (nunca se queda una pieza sin salir).
+ * @param {any} [env]
  */
 export function modoTikTok(env = process.env) {
   const pedido = String(env.TIKTOK_MODE ?? '').trim().toLowerCase();
@@ -43,8 +47,16 @@ export function modoTikTok(env = process.env) {
   return { modo: 'directo' };
 }
 
+/**
+ * @param {any} s
+ * @param {any} max
+ */
 const recortar = (s, max) => (s.length <= max ? s : `${s.slice(0, Math.max(max - 1, 0)).trimEnd()}…`);
-/** Texto + créditos sin pasar el máximo: si no entra, se recorta el texto y los créditos quedan enteros (licencias). */
+/** Texto + créditos sin pasar el máximo: si no entra, se recorta el texto y los créditos quedan enteros (licencias).
+ * @param {any} texto
+ * @param {any} creditos
+ * @param {any} max
+ */
 function conCreditos(texto, creditos, max) {
   const base = String(texto ?? '').trim();
   if (!creditos) return recortar(base, max);
@@ -53,10 +65,14 @@ function conCreditos(texto, creditos, max) {
   return `${recortar(base, lugar)}\n\n${creditos}`;
 }
 
-/** Texto del video: el de TikTok más los créditos que pide la licencia (música CC BY, fotos), hasta 2200. */
+/** Texto del video: el de TikTok más los créditos que pide la licencia (música CC BY, fotos), hasta 2200.
+ * @param {Post} post
+ */
 export const textoVideo = (post) => conCreditos(post.tiktok?.caption, postCredits(post, true), LARGO.videoTexto);
 
-/** Título y texto de las fotos (TikTok les pone su música: solo van los créditos de las fotos). */
+/** Título y texto de las fotos (TikTok les pone su música: solo van los créditos de las fotos).
+ * @param {Post} post
+ */
 export const textoFotos = (post) => ({
   title: recortar(String(post.tiktok?.title ?? '').trim(), LARGO.fotoTitulo),
   caption: conCreditos(post.tiktok?.caption, postCredits(post, false), LARGO.fotoTexto),
@@ -67,6 +83,7 @@ export const textoFotos = (post) => ({
  * - "patrocinado" en la pieza (nos pagan o hay canje) → Colaboración pagada (is_branded_content);
  * - "tiktok.promocional" (la pieza promociona a Che, hagamos en sí) → Contenido promocional (is_brand_organic);
  * - las recomendaciones editoriales de siempre van sin etiqueta, igual que hoy desde la bandeja.
+ * @param {Post} post
  */
 export function etiquetasComerciales(post) {
   const pago = Boolean(post?.patrocinado);
@@ -77,6 +94,8 @@ export function etiquetasComerciales(post) {
  * Etiqueta "Generado por IA". TikTok exige etiquetar el contenido de IA con imagen, audio o video realistas
  * (support.tiktok.com, "Acerca del contenido generado con IA"); la voz sintética de los videos lo es. auto = sí cuando
  * el sello del video dice que la voz es sintética; si / no = siempre / nunca (decisión del dueño, docs/TIKTOK_AUDITORIA.md).
+ * @param {any} sello
+ * @param {any} [env]
  */
 export function etiquetaIA(sello, env = process.env) {
   const pedido = String(env.TIKTOK_ETIQUETA_IA ?? 'auto').trim().toLowerCase();
@@ -85,7 +104,9 @@ export function etiquetaIA(sello, env = process.env) {
   return Boolean(sello?.voz) && VOCES_IA.includes(sello?.motorVoz);
 }
 
-/** Sello de calidad del video (video.mjs): duración, voz y cuadro de portada. Sin sello, vacío. */
+/** Sello de calidad del video (video.mjs): duración, voz y cuadro de portada. Sin sello, vacío.
+ * @param {any} videoFile
+ */
 export function selloDe(videoFile) {
   try {
     return JSON.parse(readFileSync(videoFile.replace(/\.mp4$/, '.calidad.json'), 'utf8'));
@@ -94,7 +115,10 @@ export function selloDe(videoFile) {
   }
 }
 
-/** Lo que impide publicar según los ajustes de la cuenta (/business/video/settings/). Vacío = se puede. */
+/** Lo que impide publicar según los ajustes de la cuenta (/business/video/settings/). Vacío = se puede.
+ * @param {any} ajustes
+ * @param {Record<string, any>} opts
+ */
 export function problemasDeAjustes(ajustes, { duracionSeg } = {}) {
   const p = [];
   const opciones = ajustes?.privacy_level_options ?? [];
@@ -105,13 +129,18 @@ export function problemasDeAjustes(ajustes, { duracionSeg } = {}) {
   return p;
 }
 
-/** Interacciones: abiertas, salvo las que la cuenta tiene cerradas en su configuración (TikTok no deja abrirlas). */
+/** Interacciones: abiertas, salvo las que la cuenta tiene cerradas en su configuración (TikTok no deja abrirlas).
+ * @param {any} [ajustes]
+ * @param {any} [video]
+ */
 const interacciones = (ajustes = {}, video = true) => ({
   disable_comment: Boolean(ajustes.comment_disabled),
   ...(video ? { disable_duet: Boolean(ajustes.duet_disabled), disable_stitch: Boolean(ajustes.stitch_disabled) } : {}),
 });
 
-/** Cuerpo de /business/video/publish/ (video público en la cuenta propia; TikTok lo baja del sitio verificado). */
+/** Cuerpo de /business/video/publish/ (video público en la cuenta propia; TikTok lo baja del sitio verificado).
+ * @param {Record<string, any>} opts
+ */
 export function cuerpoVideo({ businessId, post, videoUrl, portadaMs, ajustes = {}, ia = false }) {
   return {
     business_id: businessId,
@@ -126,7 +155,9 @@ export function cuerpoVideo({ businessId, post, videoUrl, portadaMs, ajustes = {
   };
 }
 
-/** Cuerpo de /business/photo/publish/ (carrusel público con la música automática de TikTok). */
+/** Cuerpo de /business/photo/publish/ (carrusel público con la música automática de TikTok).
+ * @param {Record<string, any>} opts
+ */
 export function cuerpoFotos({ businessId, post, images, ajustes = {} }) {
   const { title, caption } = textoFotos(post);
   return {
@@ -140,6 +171,8 @@ export function cuerpoFotos({ businessId, post, images, ajustes = {} }) {
 /**
  * Llamada a la API para empresas. Responde { code, message, request_id, data }: code 0 es OK. El error lleva el
  * código de TikTok (err.code) y nunca el token (va en la cabecera Access-Token, no en la URL).
+ * @param {any} path
+ * @param {Record<string, any>} opts
  */
 export async function empresaApi(path, { token, method = 'GET', query, json, fetchImpl = fetch } = {}) {
   const url = new URL(`${EMPRESA_API}${path}`);
@@ -155,7 +188,10 @@ export async function empresaApi(path, { token, method = 'GET', query, json, fet
   return data.data ?? {};
 }
 
-/** Acceso del día (vence en 24 h) con el refresh token (dura un año). Trae open_id = business_id de la cuenta. */
+/** Acceso del día (vence en 24 h) con el refresh token (dura un año). Trae open_id = business_id de la cuenta.
+ * @param {any} [env]
+ * @param {any} [fetchImpl]
+ */
 export async function empresaToken(env = process.env, fetchImpl = fetch) {
   const data = await empresaApi('/tt_user/oauth2/refresh_token/', {
     method: 'POST',
@@ -168,7 +204,9 @@ export async function empresaToken(env = process.env, fetchImpl = fetch) {
   return data;
 }
 
-/** Espera el resultado (/business/publish/status/): PUBLISH_COMPLETE o FAILED; si tarda, devuelve el último estado. */
+/** Espera el resultado (/business/publish/status/): PUBLISH_COMPLETE o FAILED; si tarda, devuelve el último estado.
+ * @param {Record<string, any>} opts
+ */
 export async function esperarPublicacion({ token, businessId, publishId, intentos = 9, esperaMs = 10000, fetchImpl = fetch, dormir }) {
   let estado = {};
   for (let i = 0; i < intentos; i++) {
@@ -184,6 +222,7 @@ export async function esperarPublicacion({ token, businessId, publishId, intento
  * video más largo que lo permitido), publica y espera el resultado. Devuelve el registro para publicado/<stem>.json.
  * Si tira error, la pieza NO salió (así el turno puede mandarla a la bandeja sin duplicarla): un problema al consultar
  * el estado después de publicar no es error, queda "sin_confirmar".
+ * @param {Record<string, any>} opts
  */
 export async function publicarEmpresa({ post, images, videoUrl, videoFile, token, businessId, env = process.env, fetchImpl = fetch, dormir }) {
   const video = post.tiktok?.format === 'video';
@@ -211,7 +250,9 @@ export async function publicarEmpresa({ post, images, videoUrl, videoFile, token
   };
 }
 
-/** Lo que mostraría el turno de prueba (dry-run): el cuerpo exacto que se mandaría, sin credenciales. */
+/** Lo que mostraría el turno de prueba (dry-run): el cuerpo exacto que se mandaría, sin credenciales.
+ * @param {Record<string, any>} opts
+ */
 export function cuerpoDePrueba({ post, images, videoUrl, videoFile, env = process.env }) {
   const video = post.tiktok?.format === 'video';
   const sello = video ? selloDe(videoFile) : {};
@@ -221,7 +262,9 @@ export function cuerpoDePrueba({ post, images, videoUrl, videoFile, env = proces
   return { endpoint: '/business/video/publish/', cuerpo: cuerpoVideo({ businessId, post, videoUrl, portadaMs, ia: etiquetaIA(sello, env) }) };
 }
 
-/** Código de autorización de la dirección a la que vuelve TikTok (solo si vuelve a chehagamos.com). */
+/** Código de autorización de la dirección a la que vuelve TikTok (solo si vuelve a chehagamos.com).
+ * @param {any} direccion
+ */
 export function codigoDeVuelta(direccion) {
   let u;
   try {
@@ -245,6 +288,7 @@ export const DOMINIO = 'chehagamos.com';
  * Verificación del dominio en TikTok para empresas (una sola vez, la corre el dueño con tiktok-empresa-auth.mjs dominio).
  * Lo suma a la App (si ya estaba, sigue) y consulta el estado. Devuelve la firma que va en el registro TXT.
  * Estados de TikTok: 0 pendiente, 1 verificado, 2 falló (falta el TXT o todavía no se propagó: probar de nuevo).
+ * @param {Record<string, any>} opts
  */
 export async function dominioTikTok({ appId, secret, fetchImpl = fetch }) {
   const json = { app_id: appId, secret, url_property_meta: { property_type: 1, url: DOMINIO } };
@@ -264,7 +308,9 @@ export async function dominioTikTok({ appId, secret, fetchImpl = fetch }) {
   return { verificado: estado === 1, estado, firma: String(info?.signature ?? '') };
 }
 
-/** El link de autorización tiene que ser de TikTok (se abre en el navegador del dueño). */
+/** El link de autorización tiene que ser de TikTok (se abre en el navegador del dueño).
+ * @param {any} texto
+ */
 export function linkDeAutorizacion(texto) {
   let u;
   try {
@@ -289,7 +335,7 @@ if (process.argv[1]?.endsWith('tiktok-empresa.mjs')) {
     console.log(`${stem} no va a TikTok.`);
     process.exit(0);
   }
-  const images = (post.slides ?? []).map((_, i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
+  const images = (post.slides ?? []).map((/** @type {any} */ _, /** @type {any} */ i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
   const { endpoint, cuerpo } = cuerpoDePrueba({ post, images, videoUrl: `${SITE}/redes/v/${stem}.mp4`, videoFile: `public/redes/v/${stem}.mp4` });
   console.log(`POST ${EMPRESA_API}${endpoint}\n${JSON.stringify(cuerpo, null, 2)}`);
 }

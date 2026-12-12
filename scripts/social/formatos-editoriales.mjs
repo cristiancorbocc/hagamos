@@ -43,19 +43,31 @@ export const MAX_DOBLES_DIA = 2;
 /** Pruebas medidas (48 h con datos) que necesita un formato TESTING antes de que el lunes lo gradúe o lo archive. */
 export const PRUEBAS_PARA_DECIDIR = 3;
 
+/**
+ * @param {any} [file]
+ */
 export function leerRegistro(file = REGISTRO) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
+/**
+ * @param {any} reg
+ * @param {any} [file]
+ */
 export function guardarRegistro(reg, file = REGISTRO) {
   writeFileSync(file, `${JSON.stringify(reg, null, 2)}
 `);
 }
-const porId = (reg) => Object.fromEntries(reg.formatos.map((f) => [f.id, f]));
-/** Renders aceptados de un formato: los explícitos o el de su plantilla. */
+/**
+ * @param {any} reg
+ */
+const porId = (reg) => Object.fromEntries(reg.formatos.map((/** @type {any} */ f) => [f.id, f]));
+/** Renders aceptados de un formato: los explícitos o el de su plantilla.
+ * @param {any} f
+ */
 export const rendersDe = (f) => f.render ?? [f.plantilla_remotion === 'placas' ? 'placas' : `remotion:${f.plantilla_remotion}`];
 
 /** Compatibilidad: mapa id → formato (con pieza, gancho, que) para radar y scripts viejos. */
-export const FORMATOS_EDITORIALES = existsSync(REGISTRO) ? Object.fromEntries(leerRegistro().formatos.map((f) => [f.id, { ...f, que: f.hipotesis }])) : {};
+export const FORMATOS_EDITORIALES = existsSync(REGISTRO) ? Object.fromEntries(leerRegistro().formatos.map((/** @type {any} */ f) => [f.id, { ...f, que: f.hipotesis }])) : {};
 export const ORDEN = Object.keys(FORMATOS_EDITORIALES);
 export const GASTOS = ['gratis', 'bajo', 'medio', 'alto'];
 export const CLIMAS = ['lluvia', 'calor', 'frio', 'lindo'];
@@ -63,15 +75,24 @@ const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 const TURNOS = ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'];
 const TURNOS_N = { 8: TURNOS, 6: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'], 4: ['08:00', '12:30', '18:30', '20:30'] };
 
-/** Con qué se dibuja la publicación: "remotion:<plantilla>" o el formato de placas. */
+/** Con qué se dibuja la publicación: "remotion:<plantilla>" o el formato de placas.
+ * @param {Post} post
+ */
 export const renderDe = (post) => (post.remotion ? `remotion:${post.remotion.plantilla ?? 'lista'}` : (post.formato ?? 'placas'));
 
+/**
+ * @param {any} t
+ * @param {any} n
+ */
 const largo = (t, n) => typeof t === 'string' && t.trim().length > 0 && t.length <= n;
 
-/** Lo que exige el formato a la pieza (además de validatePost): requisitos del registro + reglas propias de los 6 de base. */
+/** Lo que exige el formato a la pieza (además de validatePost): requisitos del registro + reglas propias de los 6 de base.
+ * @param {Post} post
+ * @param {any} [reg]
+ */
 export function formatoEditorialProblems(post, reg = leerRegistro()) {
   const id = post.formatoEditorial;
-  const ids = reg.formatos.map((f) => f.id);
+  const ids = reg.formatos.map((/** @type {any} */ f) => f.id);
   if (!id) return [`falta formatoEditorial (${ids.join(', ')})`];
   const f = porId(reg)[id];
   if (!f) return [`formatoEditorial "${id}" no existe en ${REGISTRO} (${ids.join(', ')})`];
@@ -82,7 +103,7 @@ export function formatoEditorialProblems(post, reg = leerRegistro()) {
   const g = post.remotion;
   const paradas = g?.paradas ?? [];
   if (g && g.formato !== id) e.push(`remotion.formato tiene que ser "${id}" (igual a formatoEditorial: sale como etiqueta y habilita la capa gráfica)`);
-  const items = (post.slides ?? []).filter((s) => s.kind === 'item');
+  const items = (post.slides ?? []).filter((/** @type {any} */ s) => s.kind === 'item');
   const q = f.requisitos ?? {};
   if (q.barrio && !post.barrio) e.push(`${id}: falta "barrio" (el principal de la pieza)`);
   if (q.paradas && g) {
@@ -97,15 +118,15 @@ export function formatoEditorialProblems(post, reg = leerRegistro()) {
   if (q.carrusel && post.instagram?.format !== 'carousel' && post.tiktok?.format !== 'photo') e.push(`${id}: es carrusel (instagram.format carousel o tiktok.format photo)`);
   if (q.datos && g && (g.datos ?? []).length !== q.datos) e.push(`${id}: ${q.datos} datos con contexto`);
   if (id === 'anti-plan') {
-    const conEvitar = g ? paradas.filter((p) => largo(p.evitar, 42)).length : items.filter((s) => largo(s.evitar, 60) || (s.lines ?? []).some((l) => /^(evit[aá]|ojo|no vayas|esquiv[aá])/i.test(l))).length;
+    const conEvitar = g ? paradas.filter((/** @type {any} */ p) => largo(p.evitar, 42)).length : items.filter((/** @type {any} */ s) => largo(s.evitar, 60) || (s.lines ?? []).some((/** @type {any} */ l) => /^(evit[aá]|ojo|no vayas|esquiv[aá])/i.test(l))).length;
     if (conEvitar < 1) e.push('anti-plan: al menos una parada con "evitar" (qué esquivar: fila, hora pico, combo turístico), hasta 42 caracteres');
   }
   if (id === 'micro-itinerario') {
-    const horas = paradas.map((p) => p.hora);
-    if (!horas.every((h) => HORA.test(h ?? ''))) e.push('micro-itinerario: cada parada con "hora" HH:MM (hora sugerida de la ruta, no el horario del lugar)');
-    else if (horas.some((h, i) => i && h <= horas[i - 1])) e.push('micro-itinerario: las horas van en orden cronológico');
+    const horas = paradas.map((/** @type {any} */ p) => p.hora);
+    if (!horas.every((/** @type {any} */ h) => HORA.test(h ?? ''))) e.push('micro-itinerario: cada parada con "hora" HH:MM (hora sugerida de la ruta, no el horario del lugar)');
+    else if (horas.some((/** @type {any} */ h, /** @type {any} */ i) => i && h <= horas[i - 1])) e.push('micro-itinerario: las horas van en orden cronológico');
     if (!GASTOS.includes(g?.gasto)) e.push(`micro-itinerario: "gasto" total estimado: ${GASTOS.join(', ')} (sin montos: regla de precios)`);
-    if (new Set(paradas.map((p) => p.barrio)).size > 1) e.push('micro-itinerario: las 3 paradas en el mismo barrio');
+    if (new Set(paradas.map((/** @type {any} */ p) => p.barrio)).size > 1) e.push('micro-itinerario: las 3 paradas en el mismo barrio');
   }
   if (id === 'duelo' && g && !g.duelo?.pregunta) e.push('duelo: falta duelo.pregunta');
   if (id === 'clima' && (post.date ?? '') >= VARIEDAD_DESDE) {
@@ -119,7 +140,9 @@ export function formatoEditorialProblems(post, reg = leerRegistro()) {
   return e;
 }
 
-/** El modo del motor (desde EVOLUTIVO_DESDE): "motor": { "modo": explotacion|iteracion|exploracion, "iteracion"?: { parametro, valor } }. */
+/** El modo del motor (desde EVOLUTIVO_DESDE): "motor": { "modo": explotacion|iteracion|exploracion, "iteracion"?: { parametro, valor } }.
+ * @param {Post} post
+ */
 export function motorProblems(post) {
   if ((post.date ?? '') < EVOLUTIVO_DESDE) return [];
   const m = post.motor;
@@ -131,7 +154,9 @@ export function motorProblems(post) {
   return [];
 }
 
-/** Publicaciones de la cola: { stem, post }, ordenadas por fecha y turno. */
+/** Publicaciones de la cola: { stem, post }, ordenadas por fecha y turno.
+ * @param {any} [dir]
+ */
 export function colaOrdenada(dir = 'content/social/cola') {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -141,30 +166,43 @@ export function colaOrdenada(dir = 'content/social/cola') {
     .sort((a, b) => `${a.post.date} ${a.post.publishAt}`.localeCompare(`${b.post.date} ${b.post.publishAt}`));
 }
 
-/** Única regla de orden que queda: nunca el mismo formato en dos turnos seguidos (también 22:00 → 08:00). */
+/** Única regla de orden que queda: nunca el mismo formato en dos turnos seguidos (también 22:00 → 08:00).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [cola]
+ */
 export function rotacionProblems(post, stem, cola = colaOrdenada()) {
   const id = post.formatoEditorial;
   if (!id) return [];
   const clave = `${post.date} ${post.publishAt}`;
-  const previo = cola.filter((x) => `${x.post.date} ${x.post.publishAt}` < clave && x.stem !== stem && x.post.formatoEditorial).at(-1);
+  const previo = cola.filter((/** @type {any} */ x) => `${x.post.date} ${x.post.publishAt}` < clave && x.stem !== stem && x.post.formatoEditorial).at(-1);
   return previo && previo.post.formatoEditorial === id ? [`mismo formato editorial que el turno anterior (${previo.stem}: ${id})`] : [];
 }
 
-/** Variedad del día: el mismo formato no más de MAX_POR_DIA veces en una fecha (desde VARIEDAD_DESDE). */
+/** Variedad del día: el mismo formato no más de MAX_POR_DIA veces en una fecha (desde VARIEDAD_DESDE).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [cola]
+ */
 export function variedadDiaProblems(post, stem, cola = colaOrdenada()) {
   const id = post.formatoEditorial;
   if (!id || (post.date ?? '') < VARIEDAD_DESDE) return [];
-  const otros = cola.filter((x) => x.post.date === post.date && x.stem !== stem && x.post.formatoEditorial === id);
-  return otros.length >= MAX_POR_DIA ? [`variedad: "${id}" ya sale ${otros.length} veces el ${post.date} (${otros.map((x) => x.stem).join(', ')}); tope ${MAX_POR_DIA} por día: elegí otro de los ${MIN_FORMATOS_SEMANA}+ formatos`] : [];
+  const otros = cola.filter((/** @type {any} */ x) => x.post.date === post.date && x.stem !== stem && x.post.formatoEditorial === id);
+  return otros.length >= MAX_POR_DIA ? [`variedad: "${id}" ya sale ${otros.length} veces el ${post.date} (${otros.map((/** @type {any} */ x) => x.stem).join(', ')}); tope ${MAX_POR_DIA} por día: elegí otro de los ${MIN_FORMATOS_SEMANA}+ formatos`] : [];
 }
 
-/** Formatos distintos usados en los 7 días que terminan en `date` (para el aviso de variedad semanal). */
+/** Formatos distintos usados en los 7 días que terminan en `date` (para el aviso de variedad semanal).
+ * @param {any} date
+ * @param {any} [cola]
+ */
 export function formatosSemana(date, cola = colaOrdenada()) {
   const desde = new Date(Date.parse(`${date}T12:00:00Z`) - 6 * 864e5).toISOString().slice(0, 10);
-  return [...new Set(cola.filter((x) => x.post.date >= desde && x.post.date <= date && x.post.formatoEditorial).map((x) => x.post.formatoEditorial))];
+  return [...new Set(cola.filter((/** @type {any} */ x) => x.post.date >= desde && x.post.date <= date && x.post.formatoEditorial).map((/** @type {any} */ x) => x.post.formatoEditorial))];
 }
 
-/** Azar reproducible por fecha (la misma fecha da la misma grilla, en la rutina y en los tests). */
+/** Azar reproducible por fecha (la misma fecha da la misma grilla, en la rutina y en los tests).
+ * @param {any} semilla
+ */
 export function azar(semilla) {
   let h = 1779033703 ^ semilla.length;
   for (const c of semilla) {
@@ -180,8 +218,13 @@ export function azar(semilla) {
   };
 }
 
+/**
+ * @param {any} lista
+ * @param {any} peso
+ * @param {any} rnd
+ */
 function elegirPonderado(lista, peso, rnd) {
-  const total = lista.reduce((s, x) => s + peso(x), 0);
+  const total = lista.reduce((/** @type {any} */ s, /** @type {any} */ x) => s + peso(x), 0);
   let r = rnd() * total;
   for (const x of lista) if ((r -= peso(x)) <= 0) return x;
   return lista.at(-1);
@@ -191,35 +234,38 @@ function elegirPonderado(lista, peso, rnd) {
  * Grilla 70/20/10 de un día. Por turno: 70 % explotación (ALWAYS_ON ponderado por score_promedio), 20 % iteración
  * (ALWAYS_ON con un parámetro cambiado: barrio, horario o gancho) y 10 % exploración (TESTING con menos de 3 pruebas,
  * contando las que ya están en la cola). Nunca el mismo formato en dos turnos seguidos.
+ * @param {any} date
+ * @param {any} [n]
+ * @param {Record<string, any>} opts
  */
 export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = colaOrdenada() } = {}) {
   const turnos = TURNOS_N[n] ?? TURNOS;
   const rnd = azar(`${date}/${turnos.length}`);
-  const fijos = reg.formatos.filter((f) => f.estado === 'ALWAYS_ON');
-  const prueba = reg.formatos.filter((f) => f.estado === 'TESTING');
-  const conScore = fijos.map((f) => f.score_promedio).filter((x) => typeof x === 'number' && x > 0);
-  const piso = conScore.length ? Math.max(0.5, (conScore.reduce((a, b) => a + b, 0) / conScore.length) * 0.5) : 1;
-  const peso = (f) => Math.max(piso, f.score_promedio ?? 0);
-  const otrosDias = cola.filter((x) => x.post.date !== date && (x.post.date ?? '') >= EVOLUTIVO_DESDE);
-  const usos = (id) => otrosDias.filter((x) => x.post.formatoEditorial === id).length;
+  const fijos = reg.formatos.filter((/** @type {any} */ f) => f.estado === 'ALWAYS_ON');
+  const prueba = reg.formatos.filter((/** @type {any} */ f) => f.estado === 'TESTING');
+  const conScore = fijos.map((/** @type {any} */ f) => f.score_promedio).filter((/** @type {any} */ x) => typeof x === 'number' && x > 0);
+  const piso = conScore.length ? Math.max(0.5, (conScore.reduce((/** @type {any} */ a, /** @type {any} */ b) => a + b, 0) / conScore.length) * 0.5) : 1;
+  const peso = (/** @type {any} */ f) => Math.max(piso, f.score_promedio ?? 0);
+  const otrosDias = cola.filter((/** @type {any} */ x) => x.post.date !== date && (x.post.date ?? '') >= EVOLUTIVO_DESDE);
+  const usos = (/** @type {any} */ id) => otrosDias.filter((/** @type {any} */ x) => x.post.formatoEditorial === id).length;
   const asignados = {};
-  let previo = cola.filter((x) => `${x.post.date}` < date && x.post.formatoEditorial).at(-1)?.post.formatoEditorial ?? null;
+  let previo = cola.filter((/** @type {any} */ x) => `${x.post.date}` < date && x.post.formatoEditorial).at(-1)?.post.formatoEditorial ?? null;
   // Conciencia de secuencia de feed (dueño, 06/12/2026): un formato de la misma familia visual que el turno anterior
   // (A foto limpia, B placa tipográfica, C contraste) pesa un tercio, así la grilla del perfil alterna sola. La guardia
   // de feed-armonia.mjs re-estiliza la portada si igual se repite.
   // Se miran las 2 últimas (la guardia compara encuadre, layout y color con las 2 anteriores).
-  const recientes = cola.filter((x) => `${x.post.date}` < date).slice(-2).map((x) => perfilVisual(x.post).familia);
-  const castigo = (f) => (recientes.includes(familiaDeFormato(f)) ? (recientes.at(-1) === familiaDeFormato(f) ? 1 / 4 : 1 / 2) : 1);
-  const pesoSecuencia = (f) => peso(f) * castigo(f);
+  const recientes = cola.filter((/** @type {any} */ x) => `${x.post.date}` < date).slice(-2).map((/** @type {any} */ x) => perfilVisual(x.post).familia);
+  const castigo = (/** @type {any} */ f) => (recientes.includes(familiaDeFormato(f)) ? (recientes.at(-1) === familiaDeFormato(f) ? 1 / 4 : 1 / 2) : 1);
+  const pesoSecuencia = (/** @type {any} */ f) => peso(f) * castigo(f);
   const grilla = [];
   // Variedad (08/12/2026): tope de MAX_POR_DIA por formato en el día (contando lo que ya está en la cola de esa fecha).
-  const delDia = (id) => cola.filter((x) => x.post.date === date && x.post.formatoEditorial === id).length + (asignados[id] ?? 0);
+  const delDia = (/** @type {any} */ id) => cola.filter((/** @type {any} */ x) => x.post.date === date && x.post.formatoEditorial === id).length + (asignados[id] ?? 0);
   // Y como mucho MAX_DOBLES_DIA formatos repiten en el día: 8 turnos = 6 formatos distintos o más.
-  const dobles = () => new Set([...cola.filter((x) => x.post.date === date).map((x) => x.post.formatoEditorial), ...Object.keys(asignados)].filter((id) => id && delDia(id) >= 2)).size;
-  const cabe = (f) => date < VARIEDAD_DESDE || (delDia(f.id) < MAX_POR_DIA && (delDia(f.id) === 0 || dobles() < MAX_DOBLES_DIA));
-  const menosUsado = (f) => castigo(f) / (1 + usos(f.id) + (asignados[f.id] ?? 0));
+  const dobles = () => new Set([...cola.filter((/** @type {any} */ x) => x.post.date === date).map((/** @type {any} */ x) => x.post.formatoEditorial), ...Object.keys(asignados)].filter((id) => id && delDia(id) >= 2)).size;
+  const cabe = (/** @type {any} */ f) => date < VARIEDAD_DESDE || (delDia(f.id) < MAX_POR_DIA && (delDia(f.id) === 0 || dobles() < MAX_DOBLES_DIA));
+  const menosUsado = (/** @type {any} */ f) => castigo(f) / (1 + usos(f.id) + (asignados[f.id] ?? 0));
   // Un formato que ya salió hoy pesa un cuarto: el segundo uso queda para cuando no hay otro mejor.
-  const pesoDia = (f) => (date >= VARIEDAD_DESDE && delDia(f.id) ? pesoSecuencia(f) / 4 : pesoSecuencia(f));
+  const pesoDia = (/** @type {any} */ f) => (date >= VARIEDAD_DESDE && delDia(f.id) ? pesoSecuencia(f) / 4 : pesoSecuencia(f));
   for (const hora of turnos) {
     const r = rnd();
     let modo = r < REPARTO.explotacion ? 'explotacion' : r < REPARTO.explotacion + REPARTO.iteracion ? 'iteracion' : 'exploracion';
@@ -227,24 +273,24 @@ export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = cola
     if (modo === 'exploracion') {
       // Desde VARIEDAD_DESDE un formato en prueba sigue saliendo después de sus 3 pruebas (hasta que el lunes lo gradúe o
       // lo archive): la variedad no espera. Se elige primero el menos usado.
-      candidatos = prueba.filter((f) => f.id !== previo && cabe(f) && (date >= VARIEDAD_DESDE || Math.max(f.pruebas_realizadas ?? 0, usos(f.id)) + (asignados[f.id] ?? 0) < PRUEBAS_PARA_DECIDIR));
+      candidatos = prueba.filter((/** @type {any} */ f) => f.id !== previo && cabe(f) && (date >= VARIEDAD_DESDE || Math.max(f.pruebas_realizadas ?? 0, usos(f.id)) + (asignados[f.id] ?? 0) < PRUEBAS_PARA_DECIDIR));
       if (!candidatos.length) modo = 'explotacion';
     }
     if (modo !== 'exploracion') {
-      candidatos = fijos.filter((f) => f.id !== previo && cabe(f));
+      candidatos = fijos.filter((/** @type {any} */ f) => f.id !== previo && cabe(f));
       if (!candidatos.length) {
         // Los fijos ya llegaron al tope del día: el turno pasa a probar un formato nuevo (más variedad, no menos).
-        candidatos = prueba.filter((f) => f.id !== previo && cabe(f));
+        candidatos = prueba.filter((/** @type {any} */ f) => f.id !== previo && cabe(f));
         if (candidatos.length) modo = 'exploracion';
       }
     }
-    if (!candidatos.length) candidatos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED' && f.id !== previo && cabe(f));
-    if (!candidatos.length) candidatos = reg.formatos.filter((f) => f.estado !== 'ARCHIVED' && f.id !== previo);
+    if (!candidatos.length) candidatos = reg.formatos.filter((/** @type {any} */ f) => f.estado !== 'ARCHIVED' && f.id !== previo && cabe(f));
+    if (!candidatos.length) candidatos = reg.formatos.filter((/** @type {any} */ f) => f.estado !== 'ARCHIVED' && f.id !== previo);
     const f = modo === 'exploracion' ? elegirPonderado(candidatos, menosUsado, rnd) : elegirPonderado(candidatos, pesoDia, rnd);
     const item = { hora, formato: f.id, modo, familia: familiaDeFormato(f) };
     if (modo === 'iteracion') {
       const parametro = PARAMETROS_ITERACION[Math.floor(rnd() * PARAMETROS_ITERACION.length)];
-      const barrios = [...new Set(cola.filter((x) => x.post.formatoEditorial === f.id && x.post.barrio).map((x) => x.post.barrio))].slice(-3);
+      const barrios = [...new Set(cola.filter((/** @type {any} */ x) => x.post.formatoEditorial === f.id && x.post.barrio).map((/** @type {any} */ x) => x.post.barrio))].slice(-3);
       const otras = PALANCAS.filter((p) => p !== f.gancho);
       const valor =
         parametro === 'gancho'
@@ -263,7 +309,10 @@ export function grillaEditorial(date, n = 8, { reg = leerRegistro(), cola = cola
   return grilla;
 }
 
-/** Primeras líneas útiles de LEARNINGS.md (lo que el guionista tiene que tener en la cabeza). */
+/** Primeras líneas útiles de LEARNINGS.md (lo que el guionista tiene que tener en la cabeza).
+ * @param {any} [file]
+ * @param {any} [max]
+ */
 export function resumenAprendizajes(file = 'content/social/datos/LEARNINGS.md', max = 14) {
   if (!existsSync(file)) return ['(todavía no hay LEARNINGS.md: correr node scripts/social/analyze-learnings.mjs)'];
   return readFileSync(file, 'utf8')

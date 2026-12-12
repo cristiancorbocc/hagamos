@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-12",
+  "publishAt": "18:45",
+  "horarioDelDueno": true,
+  "pillar": "Se viene",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/agenda/cur-juego-del-calamar-experience-ba-ferial",
+  "barrio": "Palermo",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "sabado",
+    "angulo": "Sábado: planes de día y la salida de la noche.",
+    "serie": "finde-en-caba",
+    "franja": "tarde"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "sources": [
+    "content/curated-events.json#cur-juego-del-calamar-experience-ba-ferial"
+  ],
+  "experimento": {
+    "hipotesis": "Avisar un plan muy buscado antes de que abra la preventa se guarda y se manda al grupo más que un plan del día.",
+    "cambio": "Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Viste toda la serie? Ahora te toca jugar",
+      "subtitle": "El juego del calamar · Palermo · febrero"
+    },
+    {
+      "kind": "item",
+      "title": "5 juegos, un solo ganador",
+      "lines": [
+        "Unos 60 minutos, basados en la serie.",
+        "Luz roja, luz verde y otros que no viste."
+      ],
+      "grafico": true,
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "BA Ferial, ex Costa Salguero",
+      "lines": [
+        "Durante febrero de 2027.",
+        "Al final, mercado coreano con comida y merch."
+      ],
+      "grafico": true,
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "Preventa: martes 15 de diciembre",
+      "lines": [
+        "Hay que registrarse antes en la web oficial.",
+        "Desde los 8 años; hasta los 16, con un adulto."
+      ],
+      "grafico": true,
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al que vio toda la serie",
+      "subtitle": "Todo el plan en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Viste toda la serie de El juego del calamar? Ahora te toca jugar, en Buenos Aires.\n\nLa experiencia inmersiva basada en la serie llega a BA Ferial (ex Costa Salguero, Palermo) en febrero de 2027: unos 60 minutos, 5 juegos como luz roja, luz verde, y un solo ganador. Al final, mercado coreano con comida y merch.\n\nLa preventa abre el martes 15 de diciembre y hay que registrarse antes en la web oficial. Fechas y precios, en la fuente.\n\nMandáselo al que vio toda la serie. Todo el plan en chehagamos.com (link en la bio).\n\n#buenosaires #eljuegodelcalamar #squidgame #quehacerenbuenosaires",
+    "alt": [
+      "Portada: ¿Viste toda la serie? Ahora te toca jugar. El juego del calamar, Palermo, febrero.",
+      "Cinco juegos y un solo ganador, en unos 60 minutos.",
+      "BA Ferial, ex Costa Salguero, durante febrero de 2027.",
+      "La preventa abre el martes 15 de diciembre.",
+      "Cierre: mandáselo al que vio toda la serie. Todo el plan en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El juego del calamar se juega en Buenos Aires",
+    "caption": "El juego del calamar llega a BA Ferial en febrero 2027. Preventa el martes 15/12. ¿A quién llevás? chehagamos.com #buenosaires #eljuegodelcalamar #squidgame"
+  },
+  "youtube": {
+    "title": "El juego del calamar: The Experience llega a Buenos Aires #Shorts",
+    "description": "La experiencia inmersiva llega a BA Ferial (ex Costa Salguero) en febrero de 2027. Preventa: martes 15 de diciembre. Todo el plan: https://www.chehagamos.com/agenda/cur-juego-del-calamar-experience-ba-ferial\n\n#buenosaires #eljuegodelcalamar"
+  },
+  "facebook": {
+    "text": "¿Viste toda la serie de El juego del calamar? Ahora te toca jugar, en Buenos Aires. La experiencia inmersiva llega a BA Ferial (ex Costa Salguero, Palermo) en febrero de 2027: 5 juegos y un solo ganador. La preventa abre el martes 15 de diciembre y hay que registrarse antes. Fechas y precios, en la fuente. Todo el plan: https://www.chehagamos.com/agenda/cur-juego-del-calamar-experience-ba-ferial"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "mandaselo",
+    "perfil": "aprobada",
+    "bloques": [
+      "¿Viste toda la serie? Ahora te toca jugar, en Palermo.",
+      "Cinco juegos, como *luz roja, luz verde*, y un solo ganador.",
+      "Es en *BA Ferial*, la ex Costa Salguero, durante febrero.",
+      "Y ojo: la preventa abre el *martes 15*. Registrate antes."
+    ]
+  }
+}

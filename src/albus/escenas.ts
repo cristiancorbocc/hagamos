@@ -5,10 +5,10 @@
  * una mariposa, chusmea, come, camina por atrás o levanta un cartel para compartir la página.
  * Acá vive la lógica pura, para testearla: qué hace en cada página, dónde entra y que nunca tape nada.
  */
-export type Accion = 'asoma' | 'chusmea' | 'mariposa' | 'come' | 'camina' | 'cartel';
+export type Accion = 'asoma' | 'chusmea' | 'mariposa' | 'come' | 'camina' | 'cartel' | 'cuelga';
 export type Rect = { left: number; top: number; right: number; bottom: number };
 
-export const ACCIONES: readonly Accion[] = ['asoma', 'chusmea', 'mariposa', 'come', 'camina'];
+export const ACCIONES: readonly Accion[] = ['asoma', 'chusmea', 'mariposa', 'come', 'camina', 'cuelga'];
 /** Probabilidad de que una de las apariciones de la página sea el cartel de "pasáselo a tu grupo". */
 export const PROB_CARTEL = 0.6;
 
@@ -20,6 +20,8 @@ export const TAMANO: Record<Accion, { ancho: number; alto: number; dura: number 
   come: { ancho: 120, alto: 44, dura: 8000 },
   camina: { ancho: 150, alto: 44, dura: 9000 },
   cartel: { ancho: 188, alto: 48, dura: 10000 },
+  // Colgado cabeza abajo del borde de abajo, hamacándose (en páginas cargadas suele haber lugar abajo de las tarjetas).
+  cuelga: { ancho: 84, alto: 44, dura: 8000 },
 };
 
 /** Segundos de calma entre una aparición y la siguiente (que acompañe, no que moleste). */
@@ -66,32 +68,16 @@ export function lugarLibre(r: Rect, ocupados: Rect[], vw: number, vh: number, ar
 
 /** Detrás de qué se puede asomar: tarjetas, la portada, los recuadros de la home y, si no hay nada, el pie. */
 export const OBJETIVOS =
-  'main .card, main .escapada-card, main .salida-card, main .quiz-card, main .hero-art, main .who-options, main .hero-stats, main figure, main .photo-tile, main .salida-panel, main .notice, footer';
+  'main .card, main .escapada-card, main .salida-card, main .quiz-card, main .hero-art, main .who-options, main .choice-options, main .hero-stats, main figure, main .photo-tile, main .salida-panel, main .notice, main .blog-toc, main .blog-table-wrap, main .blog-home-cta, footer';
 
-/** Lo que Albus nunca puede tapar: botones, links, campos, textos, fotos, créditos y la cabecera. */
+/** Más lugares (dueño, 12/12/2026: que aparezca también en páginas con pocas tarjetas, como Ideas): solo si tienen un
+ * borde que se vea (fondo distinto, línea o foto), para que el gato quede cortado en algo real. */
+export const OBJETIVOS_EXTRA =
+  'main details, main fieldset, main aside, main blockquote, main table, main .btn--large, main img';
+
+/** Lo que Albus nunca puede tapar: botones, links, campos, fotos, créditos y la cabecera (los textos se miden aparte, línea por línea). */
 export const INTOCABLES =
-  'a,button,input,select,textarea,summary,label,[role="button"],[tabindex]:not([tabindex="-1"]),.photo-credit,.ilustrativa,.badge,figcaption,small,[class*="fecha"],.to-top,.toast--visible,h1,h2,h3,h4,p,li,img,picture,video,iframe,article,.card,header,nav';
-
-export const CLAVE_DESCANSA = 'albus-descansa';
-export const EVENTO_DESCANSA = 'albus:descansa';
-
-export function descansa(): boolean {
-  try {
-    return localStorage.getItem(CLAVE_DESCANSA) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function ponerADescansar(si: boolean): void {
-  try {
-    if (si) localStorage.setItem(CLAVE_DESCANSA, '1');
-    else localStorage.removeItem(CLAVE_DESCANSA);
-  } catch {
-    /* sin almacenamiento: queda como está */
-  }
-  window.dispatchEvent(new Event(EVENTO_DESCANSA));
-}
+  'a,button,input,select,textarea,summary,label,[role="button"],[tabindex]:not([tabindex="-1"]),.photo-credit,.ilustrativa,.badge,.to-top,.toast--visible,img,picture,video,iframe,svg,canvas,header,nav';
 
 /** Link para el cartel: la página actual por WhatsApp, con UTM propia para medir cuánto comparte Albus. */
 export function linkCartel(origen: string, path: string, titulo: string): string {

@@ -35,6 +35,14 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 - **Fuentes que fallaron:** noticiasdebariloche.com dio 403; Nominatim no devolvió Posadas 1042 ni la Costanera 6311 (solo Piegari Carnes en Posadas 1089, Retiro). Parrilla Los Martínez, La Barra del Parque y De Flores Café quedaron con una sola fuente fechada y sin prueba de 2 años: siguen de candidatos.
 - **Candidatos para mañana (37):** Piegari y Gardiner ya tienen dos fuentes abiertas (falta barrio y coordenadas con OSM); luego Marcelo, Sorrento, Estilo Campo, Kalis Pizza, Nuvola, y los barrios sin nada: Agronomía, Villa Real, Villa Riachuelo y Villa Soldati.
 
+## 2026-12-12 — curador gastronómico
+
+- **Sumados (0):** hoy no entró ninguno: los candidatos con sello (Piegari, Marcelo, Sorrento, Gardiner) tienen dos fuentes abiertas, pero OpenStreetMap (Nominatim) no ubica el número de ninguno y el barrio de Piegari no cierra (Recoleta o Retiro). Mejor 0 que dudosos.
+- **Re-verificados (3):** Bar Conde (Colegiales), Café Rivas (San Telmo) y Confitería El Greco (Caballito), fecha 12/12: la nota de la Ciudad (13/08/2026) y Nota al Pie (10/08/2026) los listan entre los 12 Bares Notables nuevos, con las mismas direcciones. Las fichas de Turismo BA que probé dieron 404.
+- **Salió:** nadie.
+- **Fuentes que sirvieron hoy:** Turismo BA (categoría Restaurante Icónico y fichas de Piegari, Gardiner, Marcelo y Sorrento), piegari.com.ar, marcelorestaurante.com.ar, sorrentorestaurante.com.ar, gardiner.com.ar, Time Out (La Miralla, 08/03/2026). Ojo: Sorrento figura en 420 (Turismo BA) y 410 (su sitio).
+- **Candidatos (38):** se sumó Gardiner (Núñez, Icónico) y se actualizó lo que falta de Piegari, Marcelo, Sorrento y La Miralla. Para mañana: resolver coordenadas de Puerto Madero y Costanera Norte con otra consulta a OSM, y los barrios sin nada (Agronomía, Villa Real, Villa Riachuelo, Villa Soldati, Villa Lugano).
+
 ## 2026-12-09 — estrellas Michelin (sesión de gastronomía)
 
 - **Pedido del dueño:** «Todo lo que tenga reconocimiento como "estrella Michelín" sumar en la tarjeta».

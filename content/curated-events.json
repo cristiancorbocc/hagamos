@@ -6976,5 +6976,25 @@
     "sourceUrl": "https://teatrina.com/obras/vino-al-teatro-edicion-ix-monologos",
     "sourceName": "Teatrina",
     "pago": true
+  },
+  {
+    "id": "cur-juego-del-calamar-experience-ba-ferial",
+    "title": "El juego del calamar: The Experience",
+    "description": "La experiencia inmersiva basada en la serie de Netflix: unos 60 minutos y 5 juegos (luz roja, luz verde y otros), con ranking y un solo ganador. Al final, mercado coreano con comida, merch y rincones para fotos. Recomendada desde los 8 años; hasta los 16, con un adulto.",
+    "category": "Otros",
+    "venue": "BA Ferial (ex Costa Salguero)",
+    "address": "Av. Costanera Rafael Obligado 1221",
+    "barrio": "Palermo",
+    "lat": -34.57001,
+    "lng": -58.39604,
+    "free": null,
+    "start": "2027-02-01",
+    "end": "2027-02-28",
+    "schedule": "Febrero de 2027. La preventa abre el martes 15 de diciembre de 2026 (hay que registrarse antes); fechas y horarios, en la fuente.",
+    "sourceUrl": "https://eljuegodelcalamarexperience.com/buenos-aires",
+    "sourceName": "El juego del calamar: The Experience (sitio oficial)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-12",
+    "ticketUrl": "https://feverup.com/m/841431"
   }
 ]

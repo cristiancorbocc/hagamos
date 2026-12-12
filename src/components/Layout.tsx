@@ -14,7 +14,6 @@ import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
 import { VolverArriba } from './VolverArriba';
 import { MiSalidaAcceso } from './MiSalidaAcceso';
-import { AlbusInterruptor, AlbusPie } from './Albus';
 import { isEnglishPath, otherLanguagePath } from '../i18n/langSwitch';
 import { ssrComponents } from '../ssrComponents';
 
@@ -112,6 +111,7 @@ const FOOTER: ReadonlyArray<readonly [string, ReadonlyArray<readonly [string, st
       ['/quienes-somos', 'Quiénes somos'],
       ['/como-funciona', 'Cómo funciona y qué se guarda'],
       ['/fotosbuenosaires', 'Mandanos tus fotos'],
+      ['/como-nos-financiamos', 'Cómo nos financiamos'],
       ['/contacto', 'Contacto'],
       ['/en', 'In English'],
     ],
@@ -292,8 +292,6 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <AlbusPie />
-          <AlbusInterruptor en={en} />
           <nav className="footer-social" aria-label={en ? 'Follow us' : 'Nuestras redes'}>
             <span className="footer-social__label">
               {en ? 'Follow @chehagamos: a new plan every day (in Spanish)' : 'Seguinos en @chehagamos: un plan nuevo todos los días'}

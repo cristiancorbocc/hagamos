@@ -20,10 +20,19 @@ export const SPECS = {
 export const SEGUNDOS_VIDEO = [3, 90];
 
 const HASHTAG = /#[\p{L}\p{N}_]+/gu;
+/**
+ * @param {any} [t]
+ */
 const hashtags = (t = '') => t.match(HASHTAG) ?? [];
-const primeraLinea = (t = '') => t.split('\n').find((l) => l.trim())?.trim() ?? '';
+/**
+ * @param {any} [t]
+ */
+const primeraLinea = (t = '') => t.split('\n').find((/** @type {any} */ l) => l.trim())?.trim() ?? '';
 
-/** Corta un texto en el último espacio antes de `max` caracteres (nunca a mitad de palabra) y saca la puntuación suelta. */
+/** Corta un texto en el último espacio antes de `max` caracteres (nunca a mitad de palabra) y saca la puntuación suelta.
+ * @param {any} texto
+ * @param {any} max
+ */
 export function cortarPorPalabra(texto, max) {
   const t = String(texto ?? '').trim();
   if (t.length <= max) return t;
@@ -32,7 +41,10 @@ export function cortarPorPalabra(texto, max) {
   return (i > max * 0.5 ? corte.slice(0, i) : t.slice(0, max)).replace(/[\s,;:·—–-]+$/u, '').trim();
 }
 
-/** Deja solo los primeros `max` hashtags (los de más se borran con su espacio). */
+/** Deja solo los primeros `max` hashtags (los de más se borran con su espacio).
+ * @param {any} texto
+ * @param {any} max
+ */
 export function recortarHashtags(texto, max) {
   let n = 0;
   return String(texto ?? '')
@@ -45,6 +57,8 @@ export function recortarHashtags(texto, max) {
 /**
  * Gancho aparte: si el primer renglón pasa de `max` caracteres (se corta en "Ver más"), la primera oración que entra
  * queda sola en su renglón. Las palabras no cambian: solo el salto de línea.
+ * @param {any} texto
+ * @param {any} max
  */
 export function ganchoAparte(texto, max) {
   const t = String(texto ?? '');
@@ -57,7 +71,9 @@ export function ganchoAparte(texto, max) {
   return `${l1.slice(0, corte)}\n${l1.slice(corte).trimStart()}${fin === -1 ? '' : t.slice(fin)}`;
 }
 
-/** Lo que conviene corregir al producir (no frena la publicación). Frases cortas, en castellano. */
+/** Lo que conviene corregir al producir (no frena la publicación). Frases cortas, en castellano.
+ * @param {any} p
+ */
 export function avisosBuenasPracticas(p) {
   if (!p || p.borrado) return [];
   const out = [];

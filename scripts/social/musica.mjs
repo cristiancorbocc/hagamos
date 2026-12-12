@@ -25,23 +25,43 @@ const TODOS = JSON.parse(readFileSync(CATALOG_FILE, 'utf8')).tracks;
  */
 export const MOODS_FUERA = ['alegre', 'misterio'];
 export const TEMAS_FUERA = ['maple-leaf-rag', 'hep-cats', 'kool-kats', 'stringed-disco', 'tiki-bar-mixer', 'electrodoodle'];
-export const CATALOG = TODOS.filter((t) => !MOODS_FUERA.includes(t.mood) && !TEMAS_FUERA.includes(t.id));
-const BY_ID = new Map(TODOS.map((t) => [t.id, t]));
-/** ¿El tema quedó afuera (videojuego o dibujito)? Un video ya armado con uno así se rehace (video.mjs, needsVideo). */
+export const CATALOG = TODOS.filter((/** @type {any} */ t) => !MOODS_FUERA.includes(t.mood) && !TEMAS_FUERA.includes(t.id));
+const BY_ID = new Map(TODOS.map((/** @type {any} */ t) => [t.id, t]));
+/** ¿El tema quedó afuera (videojuego o dibujito)? Un video ya armado con uno así se rehace (video.mjs, needsVideo).
+ * @param {any} id
+ */
 export const temaFuera = (id) => {
   const t = BY_ID.get(id);
   return Boolean(t && (MOODS_FUERA.includes(t.mood) || TEMAS_FUERA.includes(t.id)));
 };
 
+/**
+ * @param {any} t
+ */
 export const trackUrl = (t) => `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(t.title)}.mp3`;
+/**
+ * @param {any} t
+ */
 export const creditOf = (t) => `Música: “${t.title}”, Kevin MacLeod (incompetech.com), CC BY 4.0`;
+/**
+ * @param {any} id
+ */
 export const trackById = (id) => BY_ID.get(id) ?? null;
 
-/** Fecha (AAAA-MM-DD) de un stem de la cola: 2026-12-04-3 → 2026-12-04. */
+/** Fecha (AAAA-MM-DD) de un stem de la cola: 2026-12-04-3 → 2026-12-04.
+ * @param {any} stem
+ */
 const dayOf = (stem) => stem.slice(0, 10);
+/**
+ * @param {any} a
+ * @param {any} b
+ */
 const daysBetween = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
 
-/** Historial: [{ stem, music }] leído de los sellos de los videos ya hechos. */
+/** Historial: [{ stem, music }] leído de los sellos de los videos ya hechos.
+ * @param {any} [root]
+ * @param {any} [queueDir]
+ */
 export function musicHistory(root = 'public/redes/v', queueDir = 'content/social/cola') {
   if (!existsSync(root)) return [];
   const out = [];
@@ -64,7 +84,10 @@ export function musicHistory(root = 'public/redes/v', queueDir = 'content/social
   return out;
 }
 
-/** Clima que le va al turno: noche para los de la noche, misterio para el juego de adivinar. */
+/** Clima que le va al turno: noche para los de la noche, misterio para el juego de adivinar.
+ * @param {Post} post
+ * @param {any} stem
+ */
 export function moodsFor(post, stem) {
   if (post?.formato === 'adivina') return ['groove', 'tranqui'];
   // Remotion corta al compás: temas con pulso marcado.
@@ -74,12 +97,18 @@ export function moodsFor(post, stem) {
   return ['groove', 'tranqui', 'latina'];
 }
 
-/** Número estable a partir de un texto (desempata sin azar: el mismo día da el mismo orden). */
+/** Número estable a partir de un texto (desempata sin azar: el mismo día da el mismo orden).
+ * @param {any} s
+ */
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /**
  * Temas posibles para una publicación, en orden de preferencia. Nunca uno que sonó en los últimos 7 días
  * (ni otro video del mismo día). Si todo el catálogo sonó en la semana (no debería pasar), el que sonó hace más.
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [history]
+ * @param {any} [catalog]
  */
 export function rankTracks(post, stem, history = musicHistory(), catalog = CATALOG) {
   const today = dayOf(stem);
@@ -89,11 +118,11 @@ export function rankTracks(post, stem, history = musicHistory(), catalog = CATAL
     const d = dayOf(h.stem);
     if (!last.has(h.music) || last.get(h.music) < d) last.set(h.music, d);
   }
-  const age = (t) => (last.has(t.id) ? daysBetween(last.get(t.id), today) : Infinity);
-  const fresh = catalog.filter((t) => age(t) >= NO_REPEAT_DAYS);
+  const age = (/** @type {any} */ t) => (last.has(t.id) ? daysBetween(last.get(t.id), today) : Infinity);
+  const fresh = catalog.filter((/** @type {any} */ t) => age(t) >= NO_REPEAT_DAYS);
   const moods = moodsFor(post, stem);
-  const fit = (t) => (moods.includes(t.mood) ? moods.indexOf(t.mood) : moods.length);
-  const byPreference = (a, b) => fit(a) - fit(b) || age(b) - age(a) || hash(stem + a.id) - hash(stem + b.id);
+  const fit = (/** @type {any} */ t) => (moods.includes(t.mood) ? moods.indexOf(t.mood) : moods.length);
+  const byPreference = (/** @type {any} */ a, /** @type {any} */ b) => fit(a) - fit(b) || age(b) - age(a) || hash(stem + a.id) - hash(stem + b.id);
   const asked = post?.music && post.music !== 'ninguna' ? trackById(post.music) : null;
   if (fresh.length) {
     const ranked = [...fresh].sort(byPreference);
@@ -102,7 +131,10 @@ export function rankTracks(post, stem, history = musicHistory(), catalog = CATAL
   return [...catalog].sort((a, b) => age(b) - age(a) || hash(stem + a.id) - hash(stem + b.id));
 }
 
-/** Baja un tema a .cache/musica/<id>.mp3 (una vez). */
+/** Baja un tema a .cache/musica/<id>.mp3 (una vez).
+ * @param {any} t
+ * @param {Record<string, any>} opts
+ */
 export async function downloadTrack(t, { dir = '.cache/musica', download = safeDownload } = {}) {
   const file = `${dir}/${t.id}.mp3`;
   if (existsSync(file)) return file;
@@ -116,6 +148,9 @@ export async function downloadTrack(t, { dir = '.cache/musica', download = safeD
 /**
  * Tema para el video de `stem`: { id, file, credit } o null si la publicación pide "ninguna".
  * Prueba los primeros temas del ranking; si ninguno baja, usa uno guardado en el repo.
+ * @param {Post} post
+ * @param {any} stem
+ * @param {Record<string, any>} opts
  */
 export async function chooseMusic(post, stem, { history = musicHistory(), download = safeDownload, dir = '.cache/musica' } = {}) {
   if (post?.music === 'ninguna') return null;
@@ -137,14 +172,22 @@ export async function chooseMusic(post, stem, { history = musicHistory(), downlo
  * El crédito completo de cada foto (autor y licencia) sigue guardado en la cola (slides[].credit).
  */
 export const FOTOS_COMMONS = 'Fotos: Wikimedia Commons';
-export const photoCredit = (post) => ((post?.slides ?? []).some((s) => /commons/i.test(s.credit ?? '')) ? FOTOS_COMMONS : null);
+/**
+ * @param {Post} post
+ */
+export const photoCredit = (post) => ((post?.slides ?? []).some((/** @type {any} */ s) => /commons/i.test(s.credit ?? '')) ? FOTOS_COMMONS : null);
 
-/** Créditos para el texto de la publicación: música (si es video) y fotos. */
+/** Créditos para el texto de la publicación: música (si es video) y fotos.
+ * @param {Post} post
+ * @param {any} [video]
+ */
 export function postCredits(post, video = true) {
   return [video ? musicCredit(post) : null, photoCredit(post)].filter(Boolean).join('\n') || null;
 }
 
-/** Crédito de la música de una publicación ("music": id del catálogo; sin dato, el tema por defecto). */
+/** Crédito de la música de una publicación ("music": id del catálogo; sin dato, el tema por defecto).
+ * @param {Post} post
+ */
 export function musicCredit(post) {
   if (post?.music === 'ninguna') return null;
   const t = trackById(post?.music ?? 'bossa-antigua');
@@ -154,6 +197,9 @@ export function musicCredit(post) {
 /**
  * La publicación con el tema que de verdad suena en su video (lo dice el sello), para que el crédito no mienta.
  * Videos de antes del 04/12/2026 no tienen "music" en el sello: queda lo que pedía la publicación. No se guarda.
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [root]
  */
 export function withPlayedMusic(post, stem, root = 'public/redes/v') {
   try {

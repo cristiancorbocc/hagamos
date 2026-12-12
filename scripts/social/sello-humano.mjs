@@ -21,6 +21,10 @@ import { norm } from './variedad.mjs';
 
 /** Fecha y hora (Buenos Aires) del primer turno con las reglas del 08/12: la próxima publicación después del pedido. */
 export const REGLAS_NUEVAS_DESDE = '2026-12-08T15:30';
+/**
+ * @param {Post} post
+ * @param {any} [desde]
+ */
 export const rigeDesde = (post, desde = REGLAS_NUEVAS_DESDE) => Boolean(post?.date) && `${post.date}T${post.publishAt ?? '23:59'}` >= desde;
 
 /** [id, expresión]: muletillas que delatan plantilla si se repiten. */
@@ -46,15 +50,23 @@ export const LOCUCION_DIAS = 45;
 export const LOCUCION_PARECIDO = 0.5;
 /** Voces muy cortas (menos frases de tres palabras que esto) no se comparan: el parecido no dice nada. */
 const LOCUCION_MIN_FRASES = 6;
-/** La voz sin el último bloque (el cierre rota a propósito entre un puñado de opciones). */
+/** La voz sin el último bloque (el cierre rota a propósito entre un puñado de opciones).
+ * @param {any} p
+ */
 export const locucionDe = (p) => (p?.voz?.bloques ?? []).slice(0, -1).join(' ');
+/**
+ * @param {any} t
+ */
 const frases3 = (t) => {
   const w = norm(t).split(/\s+/).filter(Boolean);
   const s = new Set();
   for (let i = 0; i + 2 < w.length; i++) s.add(`${w[i]} ${w[i + 1]} ${w[i + 2]}`);
   return s;
 };
-/** Parte de las frases de tres palabras de la voz más corta que también están en la otra (0 a 1). */
+/** Parte de las frases de tres palabras de la voz más corta que también están en la otra (0 a 1).
+ * @param {any} a
+ * @param {any} b
+ */
 export function parecidoLocucion(a, b) {
   const A = frases3(a);
   const B = frases3(b);
@@ -74,15 +86,22 @@ export const MARCAS_IA = [
   [/(?<!\p{L})(?:¿listo|¿lista|¿listos|¿preparad[oa]s?)(?!\p{L})/iu, '"¿listo para…?"'],
 ];
 
-/** El gancho que se oye (o se lee primero). */
+/** El gancho que se oye (o se lee primero).
+ * @param {any} p
+ */
 export const ganchoDePieza = (p) =>
-  p.voz?.bloques?.[0] ?? (p.remotion ? [...(p.remotion.gancho?.lineas ?? [])].join(' ') : p.slides?.find((s) => s.kind === 'cover')?.title) ?? '';
-/** El cierre que se oye (o la placa de cierre). */
-export const cierreDePieza = (p) => p.voz?.bloques?.at(-1) ?? p.slides?.find((s) => s.kind === 'closing')?.title ?? '';
+  p.voz?.bloques?.[0] ?? (p.remotion ? [...(p.remotion.gancho?.lineas ?? [])].join(' ') : p.slides?.find((/** @type {any} */ s) => s.kind === 'cover')?.title) ?? '';
+/** El cierre que se oye (o la placa de cierre).
+ * @param {any} p
+ */
+export const cierreDePieza = (p) => p.voz?.bloques?.at(-1) ?? p.slides?.find((/** @type {any} */ s) => s.kind === 'closing')?.title ?? '';
+/**
+ * @param {any} p
+ */
 const textos = (p) =>
   [
     ...(p.voz?.bloques ?? []),
-    ...(p.slides ?? []).flatMap((s) => [s.title, s.subtitle, ...(s.lines ?? [])]),
+    ...(p.slides ?? []).flatMap((/** @type {any} */ s) => [s.title, s.subtitle, ...(s.lines ?? [])]),
     ...(p.remotion ? [...(p.remotion.gancho?.lineas ?? []), ...(p.remotion.cierre?.lineas ?? [])] : []),
     p.instagram?.caption,
     p.tiktok?.title,
@@ -95,49 +114,63 @@ const textos = (p) =>
     .filter((t) => typeof t === 'string')
     .map((t) => t.replace(/\*/g, ''));
 
+/**
+ * @param {any} fecha
+ * @param {any} n
+ */
 const sumarDias = (fecha, n) => new Date(Date.parse(`${fecha}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+/**
+ * @param {any} t
+ */
 const arranque = (t) => norm(t).split(' ').slice(0, 2).join(' ');
+/**
+ * @param {any} p
+ */
 const clave = (p) => `${p.date} ${p.publishAt}`;
 
-/** Problemas de sello humano de una pieza frente al resto de la cola (`cola`: [{ stem, post }]). */
+/** Problemas de sello humano de una pieza frente al resto de la cola (`cola`: [{ stem, post }]).
+ * @param {Post} post
+ * @param {any} stem
+ * @param {any} [cola]
+ */
 export function selloHumanoProblems(post, stem, cola = colaOrdenada()) {
   if (!rigeDesde(post)) return [];
   const e = [];
   for (const t of textos(post)) for (const [re, que] of MARCAS_IA) if (re.test(t)) e.push(`sello humano: ${que} en "${t.slice(0, 50)}": suena a texto generado; escribilo como lo diría una persona`);
 
-  const otras = cola.filter((x) => x.stem !== stem && !x.post.borrado);
-  const delDia = otras.filter((x) => x.post.date === post.date);
-  const semana = otras.filter((x) => x.post.date > sumarDias(post.date, -7) && x.post.date <= post.date);
+  const otras = cola.filter((/** @type {any} */ x) => x.stem !== stem && !x.post.borrado);
+  const delDia = otras.filter((/** @type {any} */ x) => x.post.date === post.date);
+  const semana = otras.filter((/** @type {any} */ x) => x.post.date > sumarDias(post.date, -7) && x.post.date <= post.date);
   const g = ganchoDePieza(post);
 
   for (const [id, re] of MULETILLAS) {
     if (!re.test(g)) continue;
-    const dia = delDia.filter((x) => re.test(ganchoDePieza(x.post)));
-    const sem = semana.filter((x) => re.test(ganchoDePieza(x.post)));
-    if (dia.length >= MULETILLA_MAX_DIA) e.push(`sello humano: el gancho repite "${id}" el mismo día (${dia.map((x) => x.stem).join(', ')}); cambiá la forma de abrir`);
-    else if (sem.length >= MULETILLA_MAX_SEMANA) e.push(`sello humano: "${id}" ya abrió ${sem.length} ganchos en 7 días (${sem.map((x) => x.stem).join(', ')}); se nota la plantilla`);
+    const dia = delDia.filter((/** @type {any} */ x) => re.test(ganchoDePieza(x.post)));
+    const sem = semana.filter((/** @type {any} */ x) => re.test(ganchoDePieza(x.post)));
+    if (dia.length >= MULETILLA_MAX_DIA) e.push(`sello humano: el gancho repite "${id}" el mismo día (${dia.map((/** @type {any} */ x) => x.stem).join(', ')}); cambiá la forma de abrir`);
+    else if (sem.length >= MULETILLA_MAX_SEMANA) e.push(`sello humano: "${id}" ya abrió ${sem.length} ganchos en 7 días (${sem.map((/** @type {any} */ x) => x.stem).join(', ')}); se nota la plantilla`);
   }
 
   const a = arranque(g);
   if (a) {
-    const previos = otras.filter((x) => clave(x.post) < clave(post)).slice(-3);
+    const previos = otras.filter((/** @type {any} */ x) => clave(x.post) < clave(post)).slice(-3);
     const igual = [...new Set([...delDia, ...previos])].filter((x) => arranque(ganchoDePieza(x.post)) === a);
     if (igual.length) e.push(`sello humano: el gancho arranca igual ("${a}…") que ${igual.map((x) => x.stem).join(', ')}; variá la primera palabra`);
   }
 
   if (DOBLE.test(g)) {
-    const dobles = delDia.filter((x) => DOBLE.test(ganchoDePieza(x.post)));
-    if (dobles.length >= MAX_DOBLE_SIGNO_DIA) e.push(`sello humano: "¡¿…?!" ya abre ${dobles.map((x) => x.stem).join(', ')} ese día; usá una pregunta o una exclamación simple`);
+    const dobles = delDia.filter((/** @type {any} */ x) => DOBLE.test(ganchoDePieza(x.post)));
+    if (dobles.length >= MAX_DOBLE_SIGNO_DIA) e.push(`sello humano: "¡¿…?!" ya abre ${dobles.map((/** @type {any} */ x) => x.stem).join(', ')} ese día; usá una pregunta o una exclamación simple`);
   } else if (/^\s*¿/.test(g)) {
-    const preguntas = delDia.filter((x) => /^\s*¿/.test(ganchoDePieza(x.post)) && !DOBLE.test(ganchoDePieza(x.post)));
+    const preguntas = delDia.filter((/** @type {any} */ x) => /^\s*¿/.test(ganchoDePieza(x.post)) && !DOBLE.test(ganchoDePieza(x.post)));
     if (preguntas.length >= MAX_PREGUNTAS_DIA) e.push(`sello humano: ya hay ${preguntas.length} ganchos con pregunta ese día; abrí con una exclamación sobre un dato ("¡Gardel descansa en Chacarita!")`);
   }
 
   const c = norm(cierreDePieza(post));
   if (c) {
-    const mismo = delDia.filter((x) => norm(cierreDePieza(x.post)) === c);
-    if (mismo.length) e.push(`sello humano: mismo cierre que ${mismo.map((x) => x.stem).join(', ')} ("${cierreDePieza(post).slice(0, 40)}"); cerrá distinto`);
-    else if (/cual elegis/.test(c) && delDia.some((x) => /cual elegis/.test(norm(cierreDePieza(x.post))))) e.push('sello humano: "¿cuál elegís?" ya cierra otra pieza ese día; usá otra pregunta o ninguna');
+    const mismo = delDia.filter((/** @type {any} */ x) => norm(cierreDePieza(x.post)) === c);
+    if (mismo.length) e.push(`sello humano: mismo cierre que ${mismo.map((/** @type {any} */ x) => x.stem).join(', ')} ("${cierreDePieza(post).slice(0, 40)}"); cerrá distinto`);
+    else if (/cual elegis/.test(c) && delDia.some((/** @type {any} */ x) => /cual elegis/.test(norm(cierreDePieza(x.post))))) e.push('sello humano: "¿cuál elegís?" ya cierra otra pieza ese día; usá otra pregunta o ninguna');
   }
 
   if (rigeDesde(post, LOCUCION_DESDE)) {

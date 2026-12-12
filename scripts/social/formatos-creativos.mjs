@@ -24,7 +24,9 @@ export const COMPLEMENTARIOS = {
 export const LAB = /^F(17|18|19|20)-lab-[a-z0-9]+(-[a-z0-9]+)*$/;
 export const RENDERERS = { ...ESTRELLAS, ...COMPLEMENTARIOS };
 
-/** Rol en la grilla: estrella (50 %), complementario (35 %) o laboratorio (15 %). */
+/** Rol en la grilla: estrella (50 %), complementario (35 %) o laboratorio (15 %).
+ * @param {any} id
+ */
 export function rolDe(id) {
   if (ESTRELLAS[id]) return 'estrella';
   if (COMPLEMENTARIOS[id]) return 'complementario';
@@ -35,6 +37,9 @@ export function rolDe(id) {
 /** Cupos por etapa: mes 1 = 8 por día, mes 2 = 6, mes 3 en adelante = 4. */
 export const CUPOS = { 8: { estrella: 4, complementario: 3, lab: 1 }, 6: { estrella: 3, complementario: 2, lab: 1 }, 4: { estrella: 2, complementario: 1, lab: 1 } };
 
+/**
+ * @param {any} p
+ */
 export function formatoCreativoProblems(p) {
   const id = p.formatoCreativo;
   if (id === undefined) return [];
@@ -45,7 +50,9 @@ export function formatoCreativoProblems(p) {
   return [];
 }
 
-/** Reglas del día: nunca el mismo formato creativo, barrio ni voz en dos turnos seguidos; cupos por rol. */
+/** Reglas del día: nunca el mismo formato creativo, barrio ni voz en dos turnos seguidos; cupos por rol.
+ * @param {any} posts
+ */
 export function gridProblems(posts) {
   const e = [];
   const sorted = [...posts].sort((a, b) => (a.publishAt ?? '').localeCompare(b.publishAt ?? ''));
