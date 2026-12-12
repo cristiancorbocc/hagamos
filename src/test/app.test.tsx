@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Pruebas funcionales del flujo invitado (05 §3) con catálogo sintético aprobado.
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';

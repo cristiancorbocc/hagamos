@@ -1121,7 +1121,7 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
   Detalle y pasos de GA para el dueño: `docs/AUDITORIA_ANALYTICS.md`.
 - GA y el píxel se cargan con la primera señal de una persona (toque, clic, mouse, rueda, desplazamiento, tecla) o a
   los 8 s con la página a la vista ("no perder ningún usuario real"): los robots se van en 3 a 5 s y no cuentan.
-- `?equipo=1` marca un navegador como del equipo (traffic_type=internal + sin píxel); `?equipo=0` lo desmarca.
+- la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`) marca un navegador como del equipo (traffic_type=internal + sin píxel); la marca opuesta lo desmarca.
 - `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
   para comparar y `engagedSessions` es el número principal.
 - Configuración de GA hecha por el dueño el mismo día (tabla en la sección 2 de la auditoría). Sin filtro de
@@ -2429,7 +2429,7 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
   chehagamos@: lo cambia el dueño (pasos en el chat). Pendiente: repaso editorial de datos generales de 4 fichas de avión.
 - **11/12 — GA4 desde el 08/12 y fiestas:** Google trae la mayoría (/agenda/feriado-8-de-diciembre); redes casi nada
   (27 de 29 "visitas" de Facebook eran el lector de Meta: 412×915, inglés, centros de datos; ya no cuentan) y el equipo
-  (`?equipo=1`) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.
+  (la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`)) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.
 - **11/12 — QA del celular de PRO-03 (claro y oscuro):** /guardadas decía "no guardaste ningún plan" con algo guardado y el
   botón flotante tapaba acciones; arreglado con test. /arma-tu-salida e /ideas, sin hallazgos.
 - **11/12 — TikTok en bandeja:** el turno anota si TikTok bajó el envío (`estado`, `fail_reason`). 15:30 →

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Links de las guías en inglés (auditoría PRO-04, 10/12/2026): cada link del cuerpo lleva a la página en inglés si existe
 // (la ficha /en/places, el recorrido /en/walks…); si no, a la de castellano, avisado antes del clic y con hrefLang="es".
 // Se resuelve en un solo lugar (BlogPage + enLink) para todas las guías en inglés, no artículo por artículo.

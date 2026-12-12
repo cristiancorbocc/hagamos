@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T14:37:25.855Z",
+  "generatedAt": "2026-12-12T23:17:12.666Z",
   "goal": {
     "month": "2026-12",
     "target": 5000,
@@ -79,7 +79,7 @@
     "engagedSessions": 199,
     "screenPageViews": 931,
     "engagementRate": 0.8652173913043478,
-    "averageSessionDuration": 221.53567917826086
+    "averageSessionDuration": 221.53567917826092
   },
   "last28": {
     "activeUsers": 201,
@@ -87,7 +87,7 @@
     "engagedSessions": 251,
     "screenPageViews": 1170,
     "engagementRate": 0.8715277777777778,
-    "averageSessionDuration": 229.3239828715278
+    "averageSessionDuration": 229.32398287152773
   },
   "daily": [
     {
@@ -951,7 +951,7 @@
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 145,
       "engagementRate": 0.8896551724137931,
-      "averageSessionDuration": 116.98700796551726,
+      "averageSessionDuration": 116.98700796551724,
       "screenPageViews": 471
     },
     {
@@ -972,7 +972,7 @@
       "sessionDefaultChannelGroup": "Unassigned",
       "sessions": 5,
       "engagementRate": 0.2,
-      "averageSessionDuration": 65.314361,
+      "averageSessionDuration": 65.31436099999999,
       "screenPageViews": 26
     }
   ],
