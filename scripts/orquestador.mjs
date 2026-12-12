@@ -195,7 +195,7 @@ try {
   experimentos = `no se pudo evaluar el registro (${e.message.slice(0, 100)})`;
 }
 
-const { general, md } = armarParte({ experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
+const { general, md } = armarParte({ minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(

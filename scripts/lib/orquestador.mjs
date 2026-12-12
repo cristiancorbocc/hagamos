@@ -2,6 +2,7 @@
 // scripts/orquestador.mjs junta los datos (git, archivos, producción) y acá se decide el semáforo de cada área.
 // Tests: src/content/orquestador.test.ts.
 import { FUENTES, NOMBRE_FUENTE } from './fuentes-trafico.mjs';
+import { lineaMinutos } from './minutos-actions.mjs';
 
 export const VERDE = '🟢';
 export const AMARILLO = '🟡';
@@ -275,7 +276,7 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, relojes = [], experimentos = null }) {
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, relojes = [], experimentos = null, minutos = null }) {
   const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
@@ -310,6 +311,7 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
           ...relojes.map((r) => `| ${r.estado} | ${r.nombre} | ${r.nota} |`),
         ]
       : ['- Sin medir.']),
+    ...(lineaMinutos(minutos) ? ['', `- ${lineaMinutos(minutos)}`] : []),
     '',
     ...(experimentos ? ['## Experimentos (registro único)', '', `- ${experimentos}`, ''] : []),
     '## Sitio en producción',
