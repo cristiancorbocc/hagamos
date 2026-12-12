@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { existsSync, statSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';

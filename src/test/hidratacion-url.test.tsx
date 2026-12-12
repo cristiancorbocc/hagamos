@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Links compartidos que traen la elección en la dirección (auditoría PRO-06 y PRO-01, 10/12/2026). El HTML
 // pre-armado se hace sin la parte "?…"; al hidratar con el link de verdad tiene que quedar a la vista lo que pide el
 // link, sin que React tenga que rehacer la página. Antes, /arma-tu-salida?con=amigos abría con "En pareja" marcado y

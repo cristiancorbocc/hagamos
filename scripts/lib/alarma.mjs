@@ -11,6 +11,7 @@ export const ROBOTS = [
   { archivo: 'videos-banco.yml', nombre: 'Banco de videos', umbral: 2 },
   { archivo: 'ci.yml', nombre: 'CI', umbral: 2 },
   { archivo: 'guardian.yml', nombre: 'Guardián del sitio', umbral: 1 },
+  { archivo: 'pistas-redes.yml', nombre: 'Pistas de redes (00:20)', umbral: 1 },
   { archivo: 'redes.yml', nombre: 'Redes', umbral: 2 },
   { archivo: 'reporte-diario.yml', nombre: 'Reporte diario', umbral: 1 },
   { archivo: 'reporte-semanal.yml', nombre: 'Reporte semanal', umbral: 1 },

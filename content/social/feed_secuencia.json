@@ -602,7 +602,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T01:26:40.143Z"
+   "at": "2026-12-12T23:33:43.870Z"
   },
   {
    "stem": "2026-12-11-5",
@@ -672,7 +672,7 @@
    "barrio": "Palermo",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T21:43:50.732Z"
+   "at": "2026-12-12T23:43:38.079Z"
   },
   {
    "stem": "2026-12-12",
@@ -686,7 +686,7 @@
    "barrio": "Caballito",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T21:43:50.719Z"
+   "at": "2026-12-12T23:43:38.064Z"
   },
   {
    "stem": "2026-12-12-6",
@@ -700,7 +700,7 @@
    "barrio": "San Telmo",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T21:43:50.971Z"
+   "at": "2026-12-12T23:43:38.312Z"
   },
   {
    "stem": "2026-12-12-7",
@@ -714,7 +714,7 @@
    "barrio": "San Nicolás",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T21:43:50.975Z"
+   "at": "2026-12-12T23:43:38.317Z"
   },
   {
    "stem": "2026-12-12-9",
@@ -728,7 +728,7 @@
    "barrio": "Palermo",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T21:45:40.617Z"
+   "at": "2026-12-12T23:43:50.866Z"
   },
   {
    "stem": "2026-12-12-5",
@@ -741,8 +741,8 @@
    "encuadre": "tipografico",
    "barrio": null,
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-12T04:23:07.456Z"
+   "estado": "publicada",
+   "at": "2026-12-12T23:43:38.298Z"
   },
   {
    "stem": "2026-12-12-8",
@@ -755,8 +755,8 @@
    "encuadre": "dividido",
    "barrio": "Chacarita",
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-12T04:23:08.798Z"
+   "estado": "publicada",
+   "at": "2026-12-12T23:43:50.856Z"
   },
   {
    "stem": "2026-12-12-4",

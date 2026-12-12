@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { existsSync } from 'node:fs';
 import { looseAll } from '../test/ld';
 import { render, screen, within } from '@testing-library/react';

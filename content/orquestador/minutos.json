@@ -1,0 +1,120 @@
+{
+  "generadoEn": "2026-12-12T23:17:12.727Z",
+  "mes": "2026-12",
+  "total": 6482,
+  "corridas": 1491,
+  "proyeccionMes": 16745,
+  "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
+  "porWorkflow": [
+    {
+      "nombre": "CI",
+      "minutos": 3376,
+      "corridas": 594
+    },
+    {
+      "nombre": "Avisar a buscadores",
+      "minutos": 987,
+      "corridas": 243
+    },
+    {
+      "nombre": "Redes",
+      "minutos": 971,
+      "corridas": 282
+    },
+    {
+      "nombre": "Subida a Cloudflare",
+      "minutos": 795,
+      "corridas": 240
+    },
+    {
+      "nombre": "Voces",
+      "minutos": 150,
+      "corridas": 54
+    },
+    {
+      "nombre": "Guardián del sitio",
+      "minutos": 65,
+      "corridas": 11
+    },
+    {
+      "nombre": "Prueba de video",
+      "minutos": 35,
+      "corridas": 6
+    },
+    {
+      "nombre": "Agenda diaria (03:30)",
+      "minutos": 32,
+      "corridas": 8
+    },
+    {
+      "nombre": "Alarma de robots",
+      "minutos": 17,
+      "corridas": 17
+    },
+    {
+      "nombre": "Analytics diario",
+      "minutos": 14,
+      "corridas": 14
+    },
+    {
+      "nombre": "Reporte diario",
+      "minutos": 7,
+      "corridas": 7
+    },
+    {
+      "nombre": "Graph Update: pip in /scripts/social #1777334327",
+      "minutos": 6,
+      "corridas": 1
+    },
+    {
+      "nombre": "Agenda (lun, mié, vie)",
+      "minutos": 5,
+      "corridas": 2
+    },
+    {
+      "nombre": "Banco sin créditos",
+      "minutos": 5,
+      "corridas": 2
+    },
+    {
+      "nombre": "Remotion prueba",
+      "minutos": 3,
+      "corridas": 1
+    },
+    {
+      "nombre": "Banco de videos",
+      "minutos": 2,
+      "corridas": 2
+    },
+    {
+      "nombre": "Graph Update: pip in /scripts, /scripts/social, /scripts/visual #1774872864",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for ws - Update #1774875240",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for ws - Update #1775200307",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for ws - Update #1775243820",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "Reporte semanal",
+      "minutos": 2,
+      "corridas": 2
+    },
+    {
+      "nombre": "Resumen semanal",
+      "minutos": 2,
+      "corridas": 1
+    }
+  ]
+}

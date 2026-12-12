@@ -1,0 +1,45 @@
+# Pistas de redes para la agenda (dueño, 12/12/2026): lee los últimos posts públicos de cuentas de planes de Buenos Aires
+# (content/curaduria/cuentas-pistas.json) y deja las novedades en content/curaduria/pistas-redes.md. Corre 00:20 de
+# Buenos Aires, antes del curador de la 01:00, que confirma cada pista en una web oficial antes de sumar un plan.
+# Primero intenta la vía oficial de Meta (gratis); si Meta no lo permite, usa Firecrawl con tope mensual de créditos.
+name: Pistas de redes
+
+on:
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenda
+  cancel-in-progress: false
+
+jobs:
+  pistas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Sin el token en .git/config (auditoría SEG-02). El script no usa dependencias: no hace falta npm ci.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Leer cuentas
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: node scripts/redes-pistas.mjs
+      - name: Guardar
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "hagamos-pistas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/curaduria/pistas-redes.md content/curaduria/pistas-estado.json
+          git diff --cached --quiet || git commit -m "Agenda: pistas de redes [skip ci]"
+          node scripts/lib/git-token.mjs empujar

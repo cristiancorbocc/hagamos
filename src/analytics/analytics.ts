@@ -79,7 +79,7 @@ export function saveConsent(store: Pick<Storage, 'setItem'> | null, consent: Con
 }
 
 /**
- * ¿Este navegador es del equipo? Abrir una vez el sitio con ?equipo=1 lo marca para siempre; ?equipo=0 lo desmarca.
+ * ¿Este navegador es del equipo? Abrir una vez el sitio con el parámetro de equipo lo marca; con el valor opuesto lo desmarca.
  * Marcado: no se cargan ni GA ni el píxel de Meta (11/12/2026: con traffic_type=internal las visitas marcadas seguían
  * contando en GA). Así no cuentan las visitas del dueño ni las revisiones de Claude en producción.
  */

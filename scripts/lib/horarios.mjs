@@ -20,6 +20,7 @@ export const ROBOTS_RELOJ = [
   { id: 'agenda-diaria', nombre: 'Agenda + Quality Gate', flujo: 'agenda-diaria.yml', autor: 'hagamos-agenda-bot', duraMin: 12 },
   { id: 'analytics-diario', nombre: 'Analytics diario', flujo: 'analytics-diario.yml', autor: 'hagamos-analytics-bot', duraMin: 3 },
   { id: 'guardian', nombre: 'Robot guardián', flujo: 'guardian.yml', autor: 'hagamos-guardian-bot', duraMin: 12 },
+  { id: 'pistas-redes', nombre: 'Pistas de redes', flujo: 'pistas-redes.yml', autor: 'hagamos-pistas-bot', duraMin: 1 },
   { id: 'semanal', nombre: 'Resumen semanal (lunes)', flujo: 'semanal.yml', autor: 'hagamos-semanal-bot', duraMin: 4 },
 ];
 

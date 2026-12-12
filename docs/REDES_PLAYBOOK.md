@@ -41,7 +41,7 @@ Antes de publicar, la placa 1 tiene que pasar tres preguntas: ¿la frenaría alg
 ## 4. Cadencia (punto de partida; se ajusta con métricas)
 **Vigente (dueño, 09/12/2026): 6 piezas por día desde el 10/12/2026** en las 5 redes (08:00, 12:30, 15:30, 18:30, 20:30 y 22:00) y 4 por día desde el 30/01/2027. En TikTok llegan a la bandeja y el dueño las publica desde la notificación a lo largo del día (dueño, 09/12: "Sí, también de día"): con 5 sin publicar en 24 h TikTok frena el envío, y la de las 22:00, que no tiene turno después, se pierde. La tabla que manda es `CADENCIA` en `scripts/social/validate.mjs` (resumen en `/social-8x4`); lo de abajo es el punto de partida del 02/12.
 
-Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 11 M en TikTok). En Instagram, 3 a 5 por semana es el punto dulce y más suma, pero cada vez menos. En TikTok, más publicaciones = más chances de pegar una que explote.
+**Histórico (02/12/2026; desde el 09/12 rige lo vigente de arriba: la misma pieza en las 5 redes, 6 por día):** decidido con datos de Buffer (2 M de publicaciones en Instagram y 11 M en TikTok). En Instagram, 3 a 5 por semana es el punto dulce y más suma, pero cada vez menos. En TikTok, más publicaciones = más chances de pegar una que explote.
 - **Instagram: 1 por día** (7 por semana; sale sola). Si los datos muestran que el alcance por publicación cae, bajamos a 5.
 - **TikTok: 2 por día**: la misma de Instagram más una propia (`cola/<fecha>-2.json`) en el otro turno. Llegan a la bandeja y el dueño toca Publicar dos veces.
 - **Calidad primero:** si no hay material bueno para la segunda de TikTok, ese día va una sola.
@@ -65,14 +65,14 @@ Decidido el 02/12/2026 con datos de Buffer (2 M de publicaciones en Instagram y 
   5. **Duración:** entre 15 y 35 s (5 a 7 placas). Cada placa dura lo que lleva leerla, y más corto rinde mejor porque se mira entero y se repite.
   6. **Texto grande y poco:** título de 8 palabras como máximo y 3 líneas de dato. Si no se lee en el celular a un brazo de distancia, sobra texto.
   7. **Contenido nativo, no publicidad:** tono de recomendación de amigo, primero el dato. Nada de "compre", "oferta" ni precios destacados como en un aviso.
-  8. **Sonido:** por API va sin música. Cuando le llega a la bandeja, el dueño puede sumar un sonido de moda de la biblioteca de TikTok, y conviene hacerlo porque suele dar más alcance.
+  8. **Sonido:** el video ya lleva la música propia de `banco-musical/` (MusicGen, 08/12/2026). Cuando le llega a la bandeja, el dueño puede sumar un sonido de moda de la biblioteca de TikTok, y conviene hacerlo porque suele dar más alcance.
   9. **Un tema por video** y una sola acción al final (guardar, mandar o seguir).
 - **Buenas prácticas por ubicación de Instagram** (aplicadas en render.mjs, video.mjs y publish.mjs):
   | Ubicación | Formato | Qué cuidamos |
   |---|---|---|
   | **Feed (carrusel)** | 1080×1350 (4:5), el más alto que muestra el feed | La grilla del perfil lo recorta a 3:4 (unos 34 px por lado): todo el texto queda a 80 px del borde. La placa 1 es el gancho y la caption arranca con la frase que se busca. Lleva texto alternativo por placa. |
   | **Reels** | 1080×1920 (9:16), el mismo video que TikTok | Zona segura: la universal (arriba 290, abajo 560, derecha 200 px; ver §26). La portada es el gancho (`thumb_offset`). Sin marcas de agua de otras redes, porque Instagram baja el alcance de los reels reciclados con logo de TikTok: usamos el archivo original. Se comparte también en el feed. |
-  | **Historias** | 1080×1920 | Zona segura: arriba unos 250 px (barra de progreso y perfil), abajo unos 340 px (caja de respuesta). La placa va en 1000×1250, entre y=300 y y=1550. Van 2 a 4 por día: gancho, planes y cierre. |
+  | **Historias** | 1080×1920 | Zona segura: arriba unos 250 px (barra de progreso y perfil), abajo unos 340 px (caja de respuesta). La placa va en 1000×1250, entre y=300 y y=1550. Sale una sola por pieza (dueño, 09/12/2026): la primera placa, o el video si es reel. |
   | **Grilla del perfil** | Recorte 3:4 | Placa 1 y portada del reel legibles en miniatura: título grande, pocas palabras. |
   - Por API no se pueden poner música, stickers (link, encuesta, pregunta) ni colaboraciones. Si un día conviene una historia con sticker de link a una guía, el agente lo anota en `para-el-dueno.md` para que la suba a mano.
   - Las publicaciones de fotos llegan con el texto ya cargado.
@@ -82,8 +82,8 @@ Formatos de cada publicación, con las mismas placas:
   - **Video vertical** (`instagram.format: "reel"`, `tiktok.format: "video"`): las placas con zoom suave y fundidos, ~3 s cada una. Llega a más gente nueva; ideal para un lugar o una experiencia.
   - Punto de partida: video 4 días por semana y carrusel 3 (jueves, finde, siempre carrusel). Se ajusta con datos.
 - **YouTube igual que las otras redes** (dueño, 07/12/2026 noche): cada pieza del día sube a YouTube en su mismo turno, en orden; si alguna quedó atrás se recupera en la corrida siguiente (hasta 3 por corrida, tope 12 por día). Causa raíz del faltante: el código creía que cada subida costaba 1.600 de las 10.000 unidades diarias y se frenaba en 5 (primero las de ayer, después 5 turnos); hoy `videos.insert` tiene su propio cupo de 100 subidas por día. Un carrusel que va a YouTube también arma su video (con voz). Nunca una pieza de otro día.
-- El video sale sin música (por API no se pueden usar los audios de moda): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
-- Jueves: siempre "el finde". **Jueves 17:30: serie fija "El finde en 30 segundos"** (desde el 04/12/2026, #3 del motor de crecimiento): los 3 planes gratis del finde que trae el brief (sección "El finde en 30 segundos"), en video, con cierre y link a `/agenda/este-finde` (UTM `utm_campaign=finde`). Son los mismos que muestra la vista previa de esa página al mandarla por WhatsApp. Se evalúa a los 3 jueves en `postmortem.md`: si no supera el promedio de su red, se cambia. Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
+- Todo video lleva la música propia de `banco-musical/` (MusicGen, dueño 08/12/2026; los audios de moda no se pueden usar por API): el gancho tiene que funcionar en silencio, con texto grande en la primera placa.
+- Jueves: siempre "el finde". **Jueves 18:30 (el turno de 17:30 se derogó el 10/12/2026): serie fija "El finde en 30 segundos"** (desde el 04/12/2026, #3 del motor de crecimiento): los 3 planes gratis del finde que trae el brief (sección "El finde en 30 segundos"), en video, con cierre y link a `/agenda/este-finde` (UTM `utm_campaign=finde`). Son los mismos que muestra la vista previa de esa página al mandarla por WhatsApp. Se evalúa a los 3 jueves en `postmortem.md`: si no supera el promedio de su red, se cambia. Lunes: "experiencia distinta" o "gratis en la semana". Martes: una en inglés para turistas (/en).
 - **Fase 2**: historias por API y videos con material propio (si el dueño graba).
 
 ## 5. Formatos
@@ -214,7 +214,7 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
   trabó (dura más de 3 veces lo esperable); si no, edge-tts. El sello anota `motorVoz` y, si un video salió con
   edge-tts y después llega la voz de Chatterbox, se rearma en el turno siguiente.
 - Para que todo salga con Chatterbox, la cola tiene que estar escrita con ~1 h de anticipación por pieza (cada pieza
-  tarda ~10 a 25 min en el robot). Las de 08:00 y 10:30, la noche anterior.
+  tarda ~10 a 25 min en el robot). La de 08:00, la noche anterior (el turno de 10:30 se derogó el 10/12/2026).
 - Subtítulos: Chatterbox no da tiempos por palabra; `palabrasAprox` los reparte según el largo de cada palabra.
 
 ## 14. Lo que se ve dice lo mismo que la voz (07/12/2026, dueño)
@@ -295,7 +295,7 @@ Detalle completo en `docs/IDENTIDAD_PERFILES_REDES.md`. Lo mínimo para producir
 - Hueco conocido: en feriados (24, 25 y 31/12, 1/1) los bares y pizzerías del banco no tienen apertura confirmada y no
   validan; hace falta una reserva al aire libre o con `"abreFeriado": "<url>"` en cada parada.
 
-## 18. YouTube: las 8 piezas y edición según sus números (07/12/2026, dueño)
+## 18. YouTube: todas las piezas y edición según sus números (07/12/2026, dueño)
 
 - "Si podemos tener 8 por día, subí los 8": cada pieza va a YouTube en su mismo turno (tope 12 por día; `videos.insert`
   tiene cupo propio de 100). El carrusel que va a YouTube también arma su video con voz.

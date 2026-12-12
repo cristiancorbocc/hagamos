@@ -46,7 +46,7 @@ API el 08/12 lo que la API deja leer (✅); el resto se confirma en la consola o
 | 3 | Regla de tráfico interno "Dueño" (`traffic_type = internal`): IPv4 del dueño con "es igual a" (+ IPv6 con `::/64` si la tiene) | **Tag Manager** (la etiqueta de Google se migró al contenedor `GTM-5D7ZVNKB`): Configuración → etiqueta de Google → Definir el tráfico interno. Ya no está en "Configurar los ajustes de la etiqueta" de GA | Hecho (la API no lo muestra) |
 | 4 | Filtros de datos **activos**: "Internal Traffic" (excluir `traffic_type = internal`), "Tráfico de desarrolladores" (excluir) y "Tráfico de nombre de host web" (**incluir solo** `www.chehagamos.com`, coincide exactamente) | GA → Administrar → Recopilación y modificación de datos → Filtros de datos | Hecho (la API no lo muestra) |
 | 5 | Retención de datos de eventos: 14 meses | GA → Administrar → Retención de datos | ✅ API |
-| 6 | Dispositivos del dueño marcados con `?equipo=1` (compu, celular y los navegadores internos de Instagram y Facebook) | Cada navegador; se confirma en "Cómo funciona" | Hecho por el dueño |
+| 6 | Dispositivos del dueño marcados con la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`) (compu, celular y los navegadores internos de Instagram y Facebook) | Cada navegador; se confirma en "Cómo funciona" | Hecho por el dueño |
 | 7 | Eventos clave: `compartir_whatsapp`, `save_plan`, `ticket_click`, `directions_click`, `add_to_calendar`, `guardar`, `agregar_pantalla_inicio` (+ `purchase` de fábrica) | GA → Administrar → Eventos clave, con "Crear con código" (nunca "Crear sin código": duplica desde `page_view`) | ✅ API |
 
 Notas para la próxima vez:
@@ -62,9 +62,9 @@ Notas para la próxima vez:
 ## 3. Lo que hace el código (hecho el 08/12/2026, salvo 5)
 
 1. **Marca "equipo" por dispositivo** (resuelve tus visitas aunque cambie la IP, y las de Claude):
-   abrir una vez `https://www.chehagamos.com/?equipo=1` en cada navegador/celular tuyo deja guardada la marca;
+   abrir una vez el sitio con la marca de equipo (el parámetro está en `esEquipo`, `src/analytics/analytics.ts`) en cada navegador/celular tuyo deja guardada la marca;
    desde ahí GA recibe `traffic_type: internal` (lo descarta el mismo filtro del punto 2.3) y el píxel de Meta no se
-   carga. `?equipo=0` la saca. En "Cómo funciona" se ve si el dispositivo está marcado. Claude, cuando revise
+   carga. la marca opuesta la saca. En "Cómo funciona" se ve si el dispositivo está marcado. Claude, cuando revise
    producción, entra siempre con esa marca (regla nueva en la skill `hagamos-qa`), y nunca más con `?v=` o `?fbclid=`
    inventados. Mientras tanto, hoy ya podés usar "Cómo funciona → Medición de visitas → Desactivar" en tus
    dispositivos: apaga GA y el píxel en ese navegador.

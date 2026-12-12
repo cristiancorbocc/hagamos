@@ -86,6 +86,15 @@ describe('parte del orquestador', () => {
     expect(con('11:45').estado).toBe(ROJO);
   });
 
+  it('mide cada red con el mismo umbral: una red atrasada con otra puntual no queda en verde (RED-21)', () => {
+    const hoy = '2026-12-09';
+    const pub = Object.fromEntries(['instagram', 'facebook', 'tiktok', 'youtube', 'threads'].map((k) => [k, { at: `${hoy}T11:01:00Z` }]));
+    pub.facebook = { at: `${hoy}T11:50:00Z` };
+    const r = evaluarTurnos([{ fecha: hoy, hora: '08:00', stem: hoy }], () => pub, '12:30');
+    expect(r.estado).toBe(ROJO);
+    expect(r.problemas.map((p: { falta: string }) => p.falta)).toEqual(['salió 50 min tarde (facebook)']);
+  });
+
   it('números: tendencia, meta y tráfico por fuente', () => {
     const latest = {
       generatedAt: new Date().toISOString(),

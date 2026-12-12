@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Test de calidad de /en/whats-on (auditoría PRO-04, 10/12/2026): solo la agenda de la semana, el título tal como lo
 // publica la fuente, categoría y barrio traducidos, fecha en inglés y link a una ficha que existe. Nada inventado: sin
 // precios ni horarios, y “Free” solo si la fuente dice que es gratis.
