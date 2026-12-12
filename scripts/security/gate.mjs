@@ -218,6 +218,8 @@ export function workflowProblems(text, { leer = () => null } = {}) {
   if (n) p.push(`datos del evento interpolados (${n} línea/s): pasalos por env:`);
   for (const paso of pasosDeWorkflow(text)) {
     const nombre = /name:\s*(.+)/.exec(paso)?.[1]?.trim() ?? /uses:\s*(\S+)/.exec(paso)?.[1] ?? paso.trim().split('\n')[0];
+    const us = /^\s*(?:-\s*)?uses:\s*([^\s#]+)/m.exec(paso)?.[1];
+    if (us && !us.startsWith('./') && !/@[0-9a-f]{40}$/.test(us)) p.push(`acción de terceros sin fijar por SHA de 40 caracteres: ${us}`);
     if (/uses:\s*actions\/checkout@/.test(paso) && !/persist-credentials:\s*false/.test(paso))
       p.push(`checkout sin persist-credentials: false (el token queda en .git/config para todos los pasos): ${nombre}`);
     if (TOKEN_DE_ACTIONS.test(paso) && INSTALA_DE_TERCEROS.test(paso.replace(/^\s*#.*$/gm, '')))

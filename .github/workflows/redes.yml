@@ -53,11 +53,11 @@ jobs:
       # arranca con el commit viejo, sin el registro de lo que publicó la primera, y vuelve a publicar todo (09/12/2026:
       # un cron atrasado y el disparo del Worker se encolaron y el turno de las 12:30 salió dos veces en Instagram,
       # Facebook y YouTube; el 08/12 a las 22:00, lo mismo en YouTube). Auditoría RED-01.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -162,7 +162,7 @@ jobs:
       # Voces de Chatterbox que dejó el robot de voces (voces.yml) en la caché; si falta una, ese video va con edge-tts.
       - name: Voces de Chatterbox (caché)
         if: ${{ !cancelled() && github.event_name != 'push' }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/voz-cb
           key: voz-cb-turno-${{ github.run_id }}

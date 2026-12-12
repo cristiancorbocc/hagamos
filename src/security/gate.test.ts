@@ -58,11 +58,17 @@ describe('control de seguridad (pre-deploy-security-gate)', () => {
     expect(pasos[2]).toContain('echo chau');
   });
 
+  it('frena acciones sin fijar por SHA (SEG-10)', () => {
+    const base = 'permissions:\n  contents: read\njobs:\n  x:\n    runs-on: ubuntu-latest\n    steps:\n';
+    expect(workflowProblems(base + '      - uses: actions/setup-node@v5\n')[0]).toMatch(/sin fijar por SHA/);
+    expect(workflowProblems(base + '      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5\n')).toEqual([]);
+  });
+
   it('frena el token en disco o junto a paquetes de terceros, y pip sin versión fija (SEG-02)', () => {
     const base = 'permissions:\n  contents: write\njobs:\n  x:\n    runs-on: ubuntu-latest\n    steps:\n';
-    const checkout = '      - uses: actions/checkout@v5\n        with:\n          persist-credentials: false\n';
+    const checkout = '      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09\n        with:\n          persist-credentials: false\n';
     expect(workflowProblems(base + checkout)).toEqual([]);
-    expect(workflowProblems(base + '      - uses: actions/checkout@v5\n')[0]).toMatch(/persist-credentials: false/);
+    expect(workflowProblems(base + '      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09\n')[0]).toMatch(/persist-credentials: false/);
     // El token de Actions solo en el paso que guarda; si ese paso también instala paquetes, frena.
     const guarda = '      - name: Guardar\n        env:\n          GIT_PUSH_TOKEN: ${{ github.token }}\n        run: node scripts/lib/git-token.mjs push\n';
     expect(workflowProblems(base + checkout + guarda)).toEqual([]);
