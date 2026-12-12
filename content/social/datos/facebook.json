@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-11T23:43:32.252Z",
+  "fetchedAt": "2026-12-12T00:59:54.948Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122108863341566504",
+      "createdAt": "2026-12-12T00:59:22+0000",
+      "url": "https://www.facebook.com/reel/1830316488239861/",
+      "text": "Tres lugares con historia para un finde:\nel Museo de la Inmigración (Retiro), Villa Ocampo (Béccar) y la Estación Constitución (Constitución). Confirmá días y h",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122108840595566504",
       "createdAt": "2026-12-11T23:30:54+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-09T13:30:48+0000",
       "url": "https://www.facebook.com/reel/1601110971822527/",
       "text": "La Boca sin Caminito: tres paradas, en orden.\n\n15:00 Museo del Cine\n16:15 Museo Quinquela\n17:30 Fundación Proa\n\nLas horas son una sugerencia de ruta; confirmá e",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107546389566504",
-      "createdAt": "2026-12-09T11:00:35+0000",
-      "url": "https://www.facebook.com/reel/4673935026177464/",
-      "text": "¿Mirar o tocar? Dos museos de Recoleta:\nBellas Artes, con la colección de arte más importante del país, o Prohibido No Tocar, de ciencia interactiva. Confirmá d",
       "reactions": 0,
       "comments": 0,
       "shares": 0
