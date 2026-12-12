@@ -6,6 +6,9 @@
  * Acá vive la lógica pura, para testearla: qué hace en cada página, dónde entra y que nunca tape nada.
  */
 export type Accion = 'asoma' | 'chusmea' | 'mariposa' | 'come' | 'camina' | 'cartel' | 'cuelga';
+/** Solo las tarjetas de un plan llevan el cartel "¡Compartila!" (dueño, 12/12: no en las de navegación). */
+export const PLANES = 'main .event-card, main .place-card, main .mission-card, main .escapada-card, main .salida-card';
+
 export type Rect = { left: number; top: number; right: number; bottom: number };
 
 export const ACCIONES: readonly Accion[] = ['asoma', 'chusmea', 'mariposa', 'come', 'camina', 'cuelga'];
@@ -25,8 +28,8 @@ export const TAMANO: Record<Accion, { ancho: number; alto: number; dura: number 
 };
 
 /** Segundos de calma entre una aparición y la siguiente (que acompañe, no que moleste). */
-export const PAUSA_MIN = 6000;
-export const PAUSA_EXTRA = 6000;
+export const PAUSA_MIN = 2500;
+export const PAUSA_EXTRA = 2500;
 
 function mezclar<T>(xs: T[], r: () => number): T[] {
   const a = [...xs];

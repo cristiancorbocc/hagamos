@@ -19,6 +19,7 @@ import {
   OBJETIVOS_EXTRA,
   PAUSA_EXTRA,
   PAUSA_MIN,
+  PLANES,
   TAMANO,
   linkCartel,
   lugarLibre,
@@ -48,7 +49,7 @@ function sirve(el: Element): boolean {
   return true;
 }
 
-type Aparicion = { accion: Accion; x: number; y: number; n: number };
+type Aparicion = { accion: Accion; x: number; y: number; n: number; plan?: { path: string; titulo: string } };
 type Festejo = { x: number; y: number };
 
 type Obstaculo = { el: Element; r: Rect };
@@ -141,6 +142,13 @@ const POSE = {
   cuelga: { ojos: 'abierto', boca: 'abierta' },
 } as const;
 
+/** El plan de la tarjeta: su link propio y su título. */
+function planDe(v: Element): { path: string; titulo: string } | undefined {
+  const a = v.querySelector<HTMLAnchorElement>('a[href^="/"]');
+  const titulo = (v.querySelector('h2, h3, h4')?.textContent ?? a?.textContent ?? '').trim();
+  return a && titulo ? { path: a.getAttribute('href')!, titulo } : undefined;
+}
+
 function Asomada({ ap }: { ap: Aparicion }) {
   const [mimos, setMimos] = useState(0);
   const { ancho, alto } = TAMANO[ap.accion];
@@ -155,13 +163,13 @@ function Asomada({ ap }: { ap: Aparicion }) {
           {ap.accion === 'cartel' && (
             <a
               className="ap-cartel"
-              href={linkCartel(SITE_URL, window.location.pathname, titulo)}
+              href={linkCartel(SITE_URL, ap.plan?.path ?? window.location.pathname, ap.plan?.titulo ?? titulo)}
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={-1}
               data-ev="share"
               data-ev-type="albus"
-              data-ev-id={window.location.pathname}
+              data-ev-id={ap.plan?.path ?? window.location.pathname}
               data-ev-label="whatsapp-albus"
             >
               ¡Compartila!
@@ -211,7 +219,7 @@ export default function Companero() {
     let ocupado = false;
     let fallos = 0;
     const hechas = new Set<Accion>();
-    let proximo = performance.now() + 1200 + Math.random() * 2500;
+    let proximo = performance.now() + 250 + Math.random() * 500;
     let reloj = 0;
 
     const intentar = () => {
@@ -219,7 +227,7 @@ export default function Companero() {
       if (ocupado || i >= plan.length) return;
       const falta = proximo - performance.now();
       if (falta > 0 || document.hidden) {
-        reloj = window.setTimeout(intentar, Math.max(falta, 1500));
+        reloj = window.setTimeout(intentar, Math.max(falta, 150));
         return;
       }
       const pensada = plan[i];
@@ -236,13 +244,15 @@ export default function Companero() {
       const lista = (nuevos.length ? nuevos : [...visibles]).sort(() => Math.random() - 0.5);
       let todos: Obstaculo[] | undefined;
       for (const accion of opciones) for (const v of lista) {
+        // El cartel, solo sobre un plan; comparte ese plan.
+        if (accion === 'cartel' && !v.matches(PLANES)) continue;
         const lugar = lugarAsomado(v, accion, (todos ??= obstaculos()));
         if (!lugar) continue;
         fallos = 0;
         usados.add(v);
         ocupado = true;
         hechas.add(accion);
-        setAp({ accion, ...lugar, n: i });
+        setAp({ accion, ...lugar, n: i, plan: accion === 'cartel' ? planDe(v) : undefined });
         trackEvent('albus', { label: 'aparece', item_id: accion });
         reloj = window.setTimeout(() => {
           setAp(null);
@@ -256,7 +266,7 @@ export default function Companero() {
       // Nada libre a la vista: prueba de nuevo cuando la persona se mueva (lo avisa el observador) o en un rato.
       fallos += 1;
       vigilar();
-      reloj = window.setTimeout(intentar, 3000);
+      reloj = window.setTimeout(intentar, 800);
     };
 
     const io = new IntersectionObserver(

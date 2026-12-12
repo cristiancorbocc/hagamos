@@ -73,6 +73,9 @@
   cuelga cabeza abajo del borde de abajo de una tarjeta, hamacándose (`cuelga`). Esquiva lo que de verdad hay:
   cada línea de texto, botones, links, fotos y la cabecera, y no repite escena si tiene otra a mano. Medido en el
   celular: 2 o 3 apariciones por página en Ideas, Escapadas, Lugares, Agenda, Blog e Inicio.
+- 12/12 (dueño): el cartel "¡Compartila!" sale solo sobre tarjetas de planes (eventos, lugares, ideas, escapadas, salidas) y
+  comparte ese plan; nunca sobre las de navegación. Albus sale más rápido (empieza a los 0,4 s, primer intento al 0,3–0,8 s,
+  pausa de 2,5–5 s entre escenas) para no perderse si la persona baja rápido.
 - En la compu (dueño: "en desktop no lo veo"): aparecía, pero a 64 px se perdía; ahora mide 1,25 veces más en tablet y 1,5
   en la compu, y en las filas de botones usa el borde real de los botones (no la caja invisible que los junta).
 - Dueño, al ver el compañero que paseaba: "está molestando más que acompañando […] la portada anterior estaba buena".

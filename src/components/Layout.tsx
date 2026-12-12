@@ -138,7 +138,7 @@ export function Layout({ children }: { children: ReactNode }) {
   // de los juegos (tienen su propio Albus y reloj) ni en el mapa (pantalla llena de controles).
   const [conAlbus, setConAlbus] = useState(false);
   useEffect(() => {
-    const t = window.setTimeout(() => setConAlbus(true), 1500);
+    const t = window.setTimeout(() => setConAlbus(true), 400);
     return () => window.clearTimeout(t);
   }, []);
   const albusAca = conAlbus && !path.startsWith('/juegos/') && !path.startsWith('/mapa');
