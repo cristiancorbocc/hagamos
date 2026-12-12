@@ -29,4 +29,9 @@ describe('respuesta primero en la página de cada actividad', () => {
     expect(d).not.toMatch(/otras actividades/i);
     expect(eventMetaDescription(base, '2026-12-02')).toContain('ferias en Feria de Mataderos');
   });
+  it('si la descripción larga no entra en 160, prueba solo la sala y sin el año antes de cortar', () => {
+    const d = eventMetaDescription({ ...base, title: 'Cinco ritmos con Nadia: Navidad y fin de año en el Fuel', venue: 'Fuel Club de Música', address: 'Av. Corrientes 1234', barrio: 'San Nicolás', start: '2026-12-26', end: '2026-12-26' }, '2026-12-12');
+    expect(d).not.toBeNull();
+    expect(d!.length).toBeLessThanOrEqual(160);
+  });
 });

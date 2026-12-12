@@ -2,6 +2,12 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-12 (sábado): ronda diaria
+
+**Datos:** `latest.json` sigue siendo el del 11/12 (hasta el 10/12: 271 sesiones, 142 de Google, 34 por día, faltan 464 por día; la meta de 10.000 no está en camino). Sin datos nuevos de Search Console hoy: no se tocaron títulos por números. **GEO (WebSearch):** para "qué hacer en Navidad en Buenos Aires" salen Time Out (cenas de Nochebuena, Parque de la Navidad), Revista Gente (5 paseos gratis el 25), el cronograma oficial de servicios del 24 y 25 y agendas de ferias navideñas. Oportunidad: el Parque de la Navidad en Plaza Seeber (Palermo) no está en nuestra agenda: el curador lo verifica en su fuente antes de sumarlo.
+
+(Ronda anterior, 11/12, abajo.)
+
 ## 2026-12-11 (viernes): ronda diaria
 
 **Meta:** 271 sesiones en diciembre al 10/12 (142 orgánicas de Google, 112 directas, 10 de redes, 7 sin asignar). Ritmo de 7 días: 34 por día; proyección 985 contra 10.000; faltan unas 9.730 (464 por día). No está en camino: la meta de 10.000 solo se acerca con páginas de fechas (Navidad, 31/12) que hoy recién empiezan a indexarse.
@@ -19,7 +25,8 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 | 5 | Versión en inglés de Navidad/Año Nuevo con `alternate` | "Christmas in Buenos Aires" | Turistas | Alta (orquestador, 10/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Crear | Hecho (11/12): guía `christmas-and-new-years-in-buenos-aires` con `alternate` y su par en español |
 | 6 | Títulos de Café Plaza y Acuario Bar (nearTop, pos. 6 a 10 y 7) | "café plaza caballito", "acuario bar fotos" | 18 y 2 impr., 1 clic | Baja | Mejorar | Hecho (09/12), medir desde el 23/12 |
 | 7 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
-| 8 | 200 textos cortados con "…" (descripciones de agenda con título largo) | `/agenda/ct-*`, `/agenda/cur-*` | Backlog técnico (eran 381) | Baja | Técnico | En curso: -181 hoy; falta acortar títulos/lugares largos |
+| 8 | 224 textos cortados con "…" (descripciones de agenda con título largo) | `/agenda/ct-*`, `/agenda/cur-*` | Backlog técnico (eran 381 el 11/12 y 253 esta mañana) | Baja | Técnico | En curso: -29 el 12/12 (prueba solo la sala y sin el año antes de cortar); falta acortar títulos largos |
+| 11 | Sumar el Parque de la Navidad (Plaza Seeber) y paseos gratis del 25 si su fuente lo confirma | "qué hacer en navidad en buenos aires" | Aparece en Time Out y Revista Gente | Media | Mejorar | Pendiente (curador) |
 | 9 | Que `/agenda/fin-de-ano` mencione la San Silvestre del 31/12 si la curaduría la tiene verificada | "que hacer el 31 de diciembre en buenos aires" (pos. 3,4) | Fuente: sansilvestrebuenosaires.com | Media | Mejorar | Pendiente (curador) |
 | 10 | Títulos y descripciones de 4 páginas con 0 clics: Lacadé, Al Fondo Bar, cine Parque de la Memoria, festival de streamers | "bodegon de racing" (8,4), "al fondo bar" (10,2), "cine bajo las estrellas parque de la memoria" (9,5), festival de streamers (56 impr., 9,5) | 16 a 56 impr., 0 clics | Baja | Mejorar | Hecho (11/12), medir el 18/12. Lacadé y Al Fondo: título y meta en `quickWins.ts`. Streamers: la descripción ya no dice "otras actividades" (`eventMetaDescription`). Cine: ya terminó y redirige al lugar, no se toca |
 
@@ -38,7 +45,11 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - Páginas de fechas (SEO-01): `/agenda/fin-de-ano` ya trae clics (6) con CTR 14 %; las demás se miden el 26/12, 02/01 y 07/01.
 - Descripciones repetidas y contenido corto: siguen en 0.
 
-## Lo que cerré hoy
+## Lo que cerré hoy (12/12)
+- Técnica: `eventMetaDescription` ahora prueba, antes de caer al texto cortado, la versión con solo la sala y la versión sin el año. Textos cortados 253 → 224, con test nuevo. Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas. `npm run check` en verde.
+- Datos/GEO: ritmo medido (sin datos nuevos), búsqueda de Navidad revisada y tarea 11 anotada.
+
+## Lo que cerré el 11/12
 - Técnica: las descripciones de `/agenda/<id>` arrancaban con "X es una propuesta de ... en la Ciudad de Buenos Aires..." y se cortaban con "…". Ahora `eventMetaDescription` (`src/events/eventSummary.ts`) pone primero qué es, dónde y cuándo ("Airbag en el Estadio River Plate: música en vivo en ..., el viernes 11 de diciembre de 2026") y, si no entra en 160, cae al resumen de siempre. Textos cortados: 381 → 200. Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas.
 - Datos/GEO: medido el ritmo (34 por día, 464 necesarias), el crecimiento de la página del 8/12 y de fin-de-ano, y la competencia del 31/12 (San Silvestre, Time Out). Sin títulos nuevos: los quick wins aún no cumplen 14 días y los `nearTop` son fichas de eventos vencidos.
 - `npm run check` en verde.
@@ -49,3 +60,4 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - 10/12: una página de fecha pasada se vuelve huérfana si solo la enlazaba "Fechas que vienen"; los mensuales la sostienen.
 - 10/12: Google ya trae 135 de 252 sesiones (54 %), contra 14 % el 08/12.
 - 11/12: abrir la descripción con "qué es, dónde y cuándo" en vez de la frase de relleno liberó 181 de 381 descripciones cortadas sin perder datos; mirar el CTR de las fichas de evento desde el 25/12.
+- 12/12: probar la sala sola y la fecha sin año rescató 29 descripciones más sin perder datos; quedan 224, casi todas de títulos muy largos.
