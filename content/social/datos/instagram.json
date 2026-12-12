@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-12T10:58:03.998Z",
+  "fetchedAt": "2026-12-12T11:13:35.118Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
     "follows_count": 2,
-    "media_count": 65
+    "media_count": 66
   },
   "media": [
+    {
+      "id": "18152282416606032",
+      "caption": "Un sábado en Palermo: cinco paradas entre parques y museos.\n\nJardín Japonés: estanque con carpas, puentes y cascadas\nRosedal: miles de rosales junto al lago; te",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
+      "timestamp": "2026-12-12T10:58:38+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18398000464229856",
       "caption": "Tres lugares con historia para un finde: de Retiro a Constitución, pasando por Béccar.\n\nMuseo de la Inmigración (Retiro): funciona en el edificio donde se aloja",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dg1EePROH3b/",
       "timestamp": "2026-12-12T00:58:38+0000",
       "insights": {
-        "reach": 100,
+        "reach": 101,
         "views": 114,
         "saved": 1,
         "shares": 0,
@@ -49,7 +65,7 @@
       "timestamp": "2026-12-11T22:42:12+0000",
       "insights": {
         "reach": 6,
-        "views": 8,
+        "views": 9,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -112,7 +128,7 @@
       "permalink": "https://www.instagram.com/reel/DgzkXxSTLFv/",
       "timestamp": "2026-12-11T10:58:54+0000",
       "insights": {
-        "reach": 60,
+        "reach": 61,
         "views": 66,
         "saved": 1,
         "shares": 0,
@@ -264,7 +280,7 @@
       "permalink": "https://www.instagram.com/p/Dgvi_63HFjn/",
       "timestamp": "2026-12-09T21:29:30+0000",
       "insights": {
-        "reach": 8,
+        "reach": 9,
         "views": 18,
         "saved": 0,
         "shares": 0,
@@ -326,22 +342,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "18335760643263729",
-      "caption": "La Boca sin Caminito: un recorrido de tres paradas, en orden.\n\n15:00 Museo del Cine: cámaras, vestuario y afiches del cine argentino\n16:15 Museo Quinquela: la c",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgusCDAu9l2/",
-      "timestamp": "2026-12-09T13:29:39+0000",
-      "insights": {
-        "reach": 87,
-        "views": 103,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 3
-      }
     }
   ]
 }
