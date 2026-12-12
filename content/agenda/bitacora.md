@@ -5,19 +5,26 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 11/12/2026:
+Desde el 12/12/2026:
 
+- Feria de joyería contemporánea y DJ set de Villa Diamante: se ve `tba-v7syxg` (hasta el 13/12/2026); queda oculta `pl-16l5qxx` (hasta el 12/12/2026).
+- Concierto entre almohadones: se ve `tba-uhifjp` (hasta el 13/12/2026); queda oculta `cur-concierto-entre-almohadones-colon` (hasta el 13/12/2026).
 - Historias secretas del Teatro Colón: se ve `cur-historias-secretas-colon` (hasta el 19/12/2026); queda oculta `tba-dx1wkl` (hasta el 12/12/2026).
+- Árbol: se ve `tba-1dt422h` (hasta el 12/12/2026); queda oculta `cur-arbol-konex-2026` (hasta el 12/12/2026).
 - Elena Roger en concierto: se ve `tba-krdsp2` (hasta el 12/12/2026); queda oculta `cur-elena-roger-en-concierto-coliseo` (hasta el 12/12/2026).
 - Festival La Porteña: se ve `tba-qwdhdj` (hasta el 12/12/2026); queda oculta `cur-festival-la-portena-hipodromo-2026` (hasta el 12/12/2026).
 - Alejo Igoa: Rescatando la navidad: se ve `tba-a57dl2` (hasta el 13/12/2026); queda oculta `cur-alejo-igoa-rescatando-la-navidad-movistar-arena` (hasta el 13/12/2026).
 - Generación: festival de streamers: se ve `cur-generacion-festival-de-streamers-ba-ferial` (hasta el 13/12/2026); queda oculta `tba-spe6t9` (hasta el 12/12/2026).
+- Final del 133° Abierto Argentino de Polo: se ve `tba-qw6co2` (hasta el 12/12/2026); queda oculta `cur-abierto-argentino-polo-palermo-2026` (hasta el 12/12/2026).
+- Atardecer en el Colón: se ve `tba-rm3g1c` (hasta el 13/12/2026); queda oculta `cur-atardecer-teatro-colon-2026` (hasta el 13/12/2026).
+- El prisionero de Zenda en Sábados de superacción: se ve `cur-prisionero-de-zenda-recoleta-2026-12-12` (hasta el 12/12/2026); queda oculta `cur-ccr-el-prisionero-de-zenda` (hasta el 12/12/2026).
 - Fiesta Back to the 80s en Teatro Vorterix: se ve `cur-fiesta-back-to-the-80s-vorterix` (hasta el 12/12/2026); queda oculta `tba-krze3v` (hasta el 12/12/2026).
 - De la Rose: se ve `tba-66pq0l` (hasta el 12/12/2026); queda oculta `cur-de-la-rose-c-art-media` (hasta el 12/12/2026).
 - La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-vmj92f` (hasta el 13/12/2026).
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 13/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 13/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 13/12/2026).
+- Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `tba-1l0zsq` (hasta el 13/12/2026).
 <!-- /repetidos -->
 
 
@@ -210,3 +217,10 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - Conteo de planes vigentes a 30 días (curados + importados), con 0 o 1: Agronomía, Boedo, Constitución, Flores, Monte Castro, Parque Avellaneda, Parque Chacabuco, Parque Chas, Parque Patricios, Saavedra, Versalles, Villa del Parque, Villa General Mitre, Villa Lugano, Villa Luro, Villa Ortúzar, Villa Pueyrredón, Villa Real, Villa Riachuelo, Villa Santa Rita, Villa Soldati, Villa Urquiza, Vélez Sarsfield (0); Barracas, Coghlan, Floresta, La Paternal, Liniers (1).
 - Sumados 5: Circuito gastronómico y Arte urbano (Villa Urquiza), Recorrida por Villa Devoto (Turismo BA, Circuito Sin Pausa y Bienestar), La Usina (Barracas) y Olivari (Boedo) del PDF de Muestras del Programa Cultural en Barrios (Firecrawl). Renovadas al 31/01/2027 las 7 ferias de Turismo BA cuyas fichas siguen dando días (Plaza Francia, Centenario, Belgrano, Houssay, libros de Rivadavia, Lezama, Cortázar). Mercado de Pulgas queda al 31/12: su ficha ya no trae "¿Cuándo?".
 - Casi todo el PDF de muestras de talleres terminó el 10/12; el resto de los barrios no tiene plan con fecha publicada en fuente oficial abierta para el 11/12 en adelante (LINDA 757 y 758, agenda de la Ciudad, ferias itinerantes de la Ciudad sin fechas nuevas). Idea: revisar el 18/12 la LINDA 759 y los PDF de muestras de enero.
+
+## 2026-12-12 — corrida diaria de la nube (solo limpieza)
+- **Sumadas: 0** (re-verificadas: 0, sacadas: 26 terminadas el 11/12: Rave3000, Airbag River, El Plan de la Mariposa, Gabriel Rolón, Candlelight, Blues Motel y otras). Quedan 274 vigentes; ninguna con `fetchedAt` de 10 días o más.
+- **Por qué no se sumó nada:** la agenda anual de la Ciudad (linda.buenosaires.gob.ar, diciembre) abrió con WebFetch y todo lo con fecha ya figura en las agendas. La Semana del Tango (Escalandrum, 13/12, Parque Centenario) también está. La nota de bairessecreta.com volvió vacía y turismo.buenosaires.gob.ar/es/article/agenda-de-la-semana dio 404; palaciolibertad.gob.ar dio 502 por el proxy. Un resultado de búsqueda sin ficha oficial abierta no se publica (Roseti, Alto Avellaneda: solo en notas).
+- **Cuota 40/40/20:** 0/0/0. Rueda de barrios: Chacarita, Villa Crespo y Colegiales buscados sin hallazgos verificables.
+- 👤 Para el dueño: habilitar en la red de la nube palaciolibertad.gob.ar y los dominios de salas que no resuelven (docs/AGENTES.md).
+- **Idea:** que el robot lea cada semana la ficha oficial de la Semana del Tango y la agenda de la Ciudad para planes de fin de semana.
