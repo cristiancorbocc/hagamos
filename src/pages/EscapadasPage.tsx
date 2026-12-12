@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { LinkCivitatis } from '../components/LinkCivitatis';
+import { CIVITATIS_ESCAPADAS } from '../config/afiliados';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import './EscapadasPage.css';
 import { DataTable } from '../components/DataTable';
@@ -221,6 +223,15 @@ function Detail({ e }: { e: Escapada }) {
           </li>
         ))}
       </ol>
+      {CIVITATIS_ESCAPADAS[e.slug] && (
+        <LinkCivitatis
+          producto={CIVITATIS_ESCAPADAS[e.slug]!}
+          pagina={`escapada-${e.slug}`}
+          intro={`Si preferís ir a ${e.nombre} con todo resuelto, hay paseos con reserva online que salen desde la Ciudad.`}
+        >
+          Ver el paseo en Civitatis
+        </LinkCivitatis>
+      )}
       <h2 className="section-title">Dónde comer</h2>
       <p>{e.comer}</p>
       <h2 className="section-title">Cómo llegar</h2>

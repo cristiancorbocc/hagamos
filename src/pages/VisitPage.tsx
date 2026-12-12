@@ -1,4 +1,6 @@
 import { PageHeading } from '../components/PageHeading';
+import { LinkCivitatis } from '../components/LinkCivitatis';
+import { civitatisActivo } from '../config/afiliados';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, highlights } from '../events/agenda';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { Link, useRouter } from '../router';
@@ -123,6 +125,21 @@ export function VisitPage({ events = AGENDA_EVENTS, now }: { events?: readonly A
           </li>
         </ul>
       </section>
+
+      {civitatisActivo() && (
+        <section className="home-city" aria-labelledby="visit-tours">
+          <h2 id="visit-tours" className="section-title">
+            Tours y excursiones
+          </h2>
+          <LinkCivitatis
+            producto="buenos-aires"
+            pagina="de-visita"
+            intro="Si querés un tour guiado, una excursión de un día o un show de tango con la reserva hecha, Civitatis tiene opciones en Buenos Aires."
+          >
+            Ver tours y excursiones en Civitatis
+          </LinkCivitatis>
+        </section>
+      )}
 
       <section className="home-city" aria-labelledby="visit-plans">
         <h2 id="visit-plans" className="section-title">
