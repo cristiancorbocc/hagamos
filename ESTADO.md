@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **11/12/2026** (noche).
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **12/12/2026**.
 
 ## Corre solo (100% automático)
 
@@ -36,6 +36,9 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Agenda del 12 al 20/12 (pedido del dueño, 12/12):** 5 obras de teatro independiente con ficha de Teatrina
+  (fuente nueva). 8 ferias navideñas que solo figuran en EZ Ferias (Feria Kawaii, Random Navidad, Makers, Mercado
+  Creativo, Ojos Negros, Navidead, Yukai Fest, Feria del Bodegón) siguen afuera hasta que las confirme la organización.
 - **Albus, la mascota, en el sitio y los juegos (dueño 11/12):** pie, 404, estados vacíos y juegos, animado y
   decorativo (`src/components/Albus.tsx`). Publicado el 11/12. **Albus se asoma** (12/12, `src/albus/`): 2 o 3 veces
   por página detrás de tarjetas y portadas (mira, chusmea, mariposa, come, camina, cartel "¡Compartila!"); portadas

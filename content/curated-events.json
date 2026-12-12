@@ -6864,5 +6864,117 @@
     "schedule": "Sábado 19 de diciembre, a las 19 h, con entrada gratuita.",
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
     "sourceName": "Turismo de la Ciudad de Buenos Aires"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-12",
+    "id": "cur-kito-replay-sala-lucida-2026",
+    "title": "Kito Replay: podcast en vivo en Sala Lúcida",
+    "description": "Grabación en vivo del podcast, con público, en una sala de Núñez.",
+    "category": "Otros",
+    "venue": "Sala Lúcida",
+    "address": "Av. Cabildo 4740",
+    "barrio": "Núñez",
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre a las 20 h.",
+    "sourceUrl": "https://teatrina.com/obras/kito-replay",
+    "sourceName": "Teatrina",
+    "pago": true
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-12",
+    "id": "cur-festival-morango-27-cultural-moran-2026",
+    "title": "Festival Morango N.º 27 en Cultural Morán",
+    "description": "Muestra de fin de año de su escuela de teatro, que termina con karaoke.",
+    "category": "Teatro",
+    "venue": "Cultural Morán",
+    "address": "Pedro Morán 2147",
+    "barrio": "Agronomía",
+    "start": "2026-12-16",
+    "end": "2026-12-16",
+    "days": [
+      "2026-12-16"
+    ],
+    "schedule": "Miércoles 16 de diciembre a las 20 h. Entradas por Passline.",
+    "sourceUrl": "https://teatrina.com/obras/festival-morango-no-27",
+    "sourceName": "Teatrina"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-12",
+    "id": "cur-un-inquilino-muy-particular-paseo-la-plaza-2026",
+    "title": "Un inquilino muy particular en Paseo La Plaza",
+    "description": "Comedia en la Sala Cortázar de Paseo La Plaza, sobre Corrientes.",
+    "category": "Teatro",
+    "venue": "Paseo La Plaza, Sala Cortázar",
+    "address": "Av. Corrientes 1660",
+    "barrio": "San Nicolás",
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "days": [
+      "2026-12-18"
+    ],
+    "schedule": "Viernes 18 de diciembre a las 22 h. Entradas por Plateanet.",
+    "sourceUrl": "https://teatrina.com/obras/un-inquilino-muy-particular",
+    "sourceName": "Teatrina"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-12",
+    "id": "cur-intrusando-decadas-cap-dos-porton-de-sanchez-2026",
+    "title": "Intrusando décadas, capítulo dos, en El Portón de Sánchez",
+    "description": "Danza y performance de Roxana Grinstein y El Escote.",
+    "category": "Danza",
+    "venue": "El Portón de Sánchez",
+    "address": "Sánchez de Bustamante 1034",
+    "barrio": "Almagro",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-13"
+    ],
+    "schedule": "Domingo 13 de diciembre a las 19 h.",
+    "sourceUrl": "https://teatrina.com/obras/intrusando-decadas-una-travesia-performatica-en-capitulos-dos",
+    "sourceName": "Teatrina"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-12",
+    "id": "cur-vino-al-teatro-ix-el-popular-2026",
+    "title": "Vino al teatro, edición IX: monólogos con degustación",
+    "description": "Monólogos con degustación de vinos, para mayores de edad.",
+    "category": "Teatro",
+    "venue": "Teatro El Popular",
+    "address": "Chile 2080",
+    "barrio": "Balvanera",
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "days": [
+      "2026-12-18"
+    ],
+    "schedule": "Viernes 18 de diciembre a las 20:30 h. Solo mayores de edad.",
+    "sourceUrl": "https://teatrina.com/obras/vino-al-teatro-edicion-ix-monologos",
+    "sourceName": "Teatrina",
+    "pago": true
   }
 ]
