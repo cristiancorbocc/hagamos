@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **11/12/2026** (noche).
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **12/12/2026**.
 
 ## Corre solo (100% automático)
 
@@ -56,6 +56,8 @@ Horas de Buenos Aires (UTC−3).
   Metropolitan (interpolado).
 - **Barrios sin planes (11/12):** de 22 quedaron 17: sumadas 5 Colonias Deportivas de Verano 2027 (Parque Patricios, Parque Chacabuco, Saavedra, Parque Avellaneda, Villa Soldati). Las muestras de centros culturales ya terminaron; falta fuente con fechas para el resto (Flores, Lugano, Villa Luro, etc.).
 ## Pendiente (responsable: Claude salvo 👤)
+
+- **Agenda al doble (12/12, PR `agenda/robots-teatrina-boleterias`, sin sumar a main):** robots de Teatrina (~219 obras), Livepass y AllAccess (solo hechos, respetan robots.txt) y radar semanal de fuentes los lunes. 👤 Decide: sumarlo a main; leer Instagram (opción A o B); Firecrawl para el radar (~40 créditos/mes); redes como pista en todos los rubros. Después: medir cuánto sube la guía y si Cloudflare frena a Livepass.
 
 - **Scorecard 12/12, tarde (6,6 → 6,7):** Redes 5. Reservas de Navidad y Año Nuevo: 3 que validan en cada uno; estudio mensual `scripts/social/benchmark.mjs` (falta cargar cuentas en `content/social/referentes/cuentas.json`). Los 17 barrios sin plan no tienen nada verificable al 12/12: reintentar en enero con "Verano en las plazas".
 - **Palacio Libertad y Complejo Teatral dan 403 a GitHub desde el 09/12:** desde el 12/12 el robot de agenda las lee por Firecrawl (plan B solo ante 403, dueño: "Si, activalo"). Verificar en el resumen de agenda-diaria.yml del 13/12 que digan "plan B". Reloj de Cloudflare con la 5.ª cron (`45 6,7,9 * * *`) pegado por el dueño el 12/12: el 13/12 verificar en Actions que la agenda, Analytics y el guardián salieron a horario o por `workflow_dispatch`.

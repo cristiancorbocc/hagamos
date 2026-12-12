@@ -1,5 +1,40 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
+
+- Pedido del dueño (12/12): "NO tenemos todos los eventos de Buenos Aires… 700 planes siento son pocos. Deberían ser
+  el doble"; redes (ej. conociendo.ba) como primera pista, validando en la web; y "Que pueda encontrarlos sólo, no
+  esperar a que yo tenga que venir con el input. Proactividad espero". Plan completo en el Claude Doc "Cómo duplicar
+  los planes de Che, hagamos".
+- Foto del 12/12: en la guía 382 planes de agenda (90 días, sin repetidos) + 398 lugares = 780. De los 382, 90 del
+  robot (Turismo BA 73, Palacio Libertad 30, Complejo Teatral 7) y 292 del curador, cargados de a uno (~20 por día).
+- **Cambio de regla:** hasta hoy el importador leía solo fuentes abiertas (licencia escrita). Desde el 12/12, con el sí
+  del dueño, también lee tres sitios privados **solo para hechos** (qué, cuándo, dónde y link a la fuente), sin
+  textos, fotos ni precios, y solo si su robots.txt lo permite (lo chequea en cada corrida; si cambia, no lee):
+  - **Teatrina** (`src/events/teatrina.ts`): carteleras de teatro, música, cine y otros + la lista de salas con su
+    barrio. Una ficha por obra y sala, con la próxima función ("Próxima función: vie 18/12. Más fechas y horarios en
+    Teatrina."), solo en salas de la Ciudad. Con las páginas del 12/12: 219 obras de teatro en salas de CABA.
+  - **Livepass y AllAccess** (`src/events/boleterias.ts`): de los listados saca los links a fichas y lee hasta 40
+    fichas nuevas por boletería por noche, 2 s entre pedidos (las fechas del link: solo próximas 90 días). Toma el
+    JSON-LD de la ficha; solo entra lo que tiene localidad de la Ciudad o coordenadas dentro de CABA. Sin hora:
+    "Hora a confirmar en la fuente". Lo leído queda en `content/curaduria/boleterias-leidas.json` (se re-lee a los 7
+    días; se borra a los 60).
+  - Sin Firecrawl para estas tres (no gasta créditos). Ticketek, Tuentrada, Plateanet y Atrápalo se arman con
+    JavaScript: quedan para después. Livepass usa Cloudflare en sus fichas: si bloquea al robot de GitHub, queda como
+    aviso amarillo en el resumen y sigue el curador.
+  - `agenda-diaria.yml`: tope de 15 a 25 minutos (las pausas suman ~4 min).
+  - A confirmar con un abogado antes del lanzamiento comercial (como el resto de las fuentes privadas).
+- **Radar semanal de fuentes** (`docs/PROTOCOLO_CURADURIA.md`): los lunes el curador busca salas, ciclos y
+  organizadores que no están en el catálogo (barrio + rubro, lo que nombran guías y medios de la semana, salas de
+  Teatrina y boleterías sin entrada propia), los valida solo (página propia que abre, robots.txt, en CABA, planes con
+  fecha en 30 días) y cuenta los planes que faltan. Hasta 30: al catálogo y al curador esa noche. Más de 30: propuesta
+  de robot en un PR que espera el sí del dueño. Control de huecos semanal (% de planes de guías que ya están). Queda en
+  `content/curaduria/radar-fuentes.md`. Solo WebSearch y WebFetch, gratis.
+- **Esperan el sí del dueño:** leer Instagram (A: API oficial de Meta "Business Discovery", gratis, puede pedir revisión
+  de Meta; B: proveedor de datos vía Firecrawl, ~80 créditos/mes); Firecrawl para el radar (~40 créditos/mes); redes
+  como pista en todos los rubros (hoy, desde el 11/12, solo fiestas y recitales importantes). Nunca con la cuenta
+  personal del dueño.
+
 ## Robot de agenda con Firecrawl como plan B (12/12/2026, dueño: "Si, activalo")
 
 - Palacio Libertad y el Complejo Teatral responden 403 a las IPs de GitHub Actions desde el 09/12; desde la PC, 200.

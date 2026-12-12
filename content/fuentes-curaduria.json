@@ -59,9 +59,10 @@
       "barrio": "Varios",
       "tipo": "boleteria",
       "estado": "ok",
-      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Gran Rex, Ópera y estadios. 08/12: las fichas /event/<slug> traen fecha y sala, pero casi nunca la hora de inicio (solo la trae Fiesta Back to the 80s); sin hora no se publica. La home sirve para descubrir.",
+      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Gran Rex, Ópera y estadios. 08/12: las fichas /event/<slug> traen fecha y sala, pero casi nunca la hora de inicio (solo la trae Fiesta Back to the 80s); sin hora no se publica. La home sirve para descubrir. 12/12: la lee también el robot de las 03:30 (dueño: solo hechos): home, especial fiestas, Vorterix y The Roxy → hasta 40 fichas por día con su bloque schema.org (src/events/boleterias.ts). El curador sigue con lo que el robot no ve.",
       "vertical": "ticketeras",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "allaccess"
     },
     {
       "id": "tuentrada",
@@ -141,7 +142,23 @@
       "estado": "ok",
       "alta": "2026-12-08",
       "origen": "catalogo-08-12",
-      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios."
+      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. 12/12: la lee también el robot de las 03:30 (dueño: solo hechos): home y rubros teatro, show y fiesta → hasta 40 fichas por día con su bloque schema.org, solo lo que es en CABA (src/events/boleterias.ts).",
+      "importador": "livepass"
+    },
+    {
+      "id": "teatrina",
+      "nombre": "Teatrina (cartelera de teatro independiente)",
+      "vertical": "salas",
+      "categoria": "salas",
+      "url": "https://teatrina.com/obras/todas",
+      "barrio": "Varios",
+      "tipo": "agregador",
+      "acceso": "libre",
+      "estado": "ok",
+      "alta": "2026-12-12",
+      "origen": "descubrimiento",
+      "nota": "Más de 300 obras con sala y próxima función (12/12/2026). La lee el robot de las 03:30 (dueño, 12/12: solo hechos): /salas/todas para barrio y dirección y los índices de teatro, música, cine y otros (src/events/teatrina.ts); solo salas de la Ciudad. Su robots.txt deja /obras/ y /salas/ a robots que no son de entrenamiento de IA. El curador completa horarios y fechas en la ficha de la obra o de la sala.",
+      "importador": "teatrina"
     },
     {
       "id": "entradauno",

@@ -1,11 +1,22 @@
 // Registro de fuentes de la agenda. REGLA: solo se importan fuentes con `permission` distinto de 'none',
-// y cada una deja asentada la evidencia (licencia abierta o autorización escrita con fecha).
+// y cada una deja asentada la evidencia (licencia abierta, autorización escrita o decisión del dueño, con fecha).
 // Para sumar un socio: conseguir su OK por escrito, completar `permission: 'written'` y `evidence`,
 // y elegir `reader: 'jsonld'` si publica schema.org Event, o pedir un lector a medida.
 
-/** 'public-info': organismo público que publica su agenda para difusión; se toman solo hechos (qué, cuándo, dónde) con cita y link. */
-export type Permission = 'open-license' | 'public-info' | 'written' | 'none';
-export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld';
+/**
+ * - 'public-info': organismo público que publica su agenda para difusión; se toman solo hechos (qué, cuándo, dónde) con cita y link.
+ * - 'public-facts': sitio privado que el dueño decidió leer solo para hechos (12/12/2026: "Armalos"): qué, cuándo y dónde,
+ *   con link a la ficha de la fuente; nunca textos, fotos ni precios. Solo con un lector de hechos (LECTORES_SOLO_HECHOS)
+ *   y solo lo que el robots.txt del sitio deja (el importador lo mira antes de cada pedido, src/events/robots.ts).
+ */
+export type Permission = 'open-license' | 'public-info' | 'public-facts' | 'written' | 'none';
+export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld' | 'teatrina' | 'boleteria';
+
+/** Lectores que toman solo hechos (sin descripción ni precio): los únicos que pueden leer una fuente 'public-facts'. */
+export const LECTORES_SOLO_HECHOS: readonly Reader[] = ['teatrina', 'boleteria'];
+
+const SOLO_HECHOS_DUENO =
+  'Dueño, 12/12/2026 ("Armalos", tarea "Duplicar los planes de la agenda"): leer sitios privados solo para hechos (qué, cuándo, dónde) con link a la ficha de la fuente, sin textos, fotos ni precios, a 1 pedido cada 2 s o más.';
 
 export interface SourceEntry {
   id: string;
@@ -58,6 +69,43 @@ export const SOURCES: SourceEntry[] = [
     reader: 'palacio-libertad',
     license: 'información pública, Ley 27.275',
     defaultCategory: 'Otros',
+  },
+  // ---- Privadas leídas solo para hechos (dueño, 12/12/2026) ----
+  {
+    id: 'teatrina',
+    name: 'Teatrina',
+    url: 'https://teatrina.com/obras/todas',
+    kind: 'privada',
+    covers: 'Cartelera de teatro independiente (más de 300 obras): obra, sala de la Ciudad y próxima función',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de teatrina.com deja /obras/ y /salas/ a robots que no son de entrenamiento de IA (relevado el 12/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'teatrina',
+    license: 'Datos de hecho con link a la fuente',
+    defaultCategory: 'Teatro',
+  },
+  {
+    id: 'livepass',
+    name: 'Livepass',
+    url: 'https://livepass.com.ar/',
+    kind: 'privada',
+    covers: 'Boletería: recitales, teatro y fiestas (Café Berlín, Teatro Ópera, salas de la Ciudad)',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de livepass.com.ar deja /events/<ficha> y /t/<rubro> (no carritos ni /api; relevado el 12/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de venta',
+    defaultCategory: 'Música',
+  },
+  {
+    id: 'allaccess',
+    name: 'AllAccess',
+    url: 'https://www.allaccess.com.ar/',
+    kind: 'privada',
+    covers: 'Boletería: recitales, fiestas y teatro (Vorterix, The Roxy, Gran Rex, Ópera, estadios)',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de allaccess.com.ar solo pone reglas a Google y deja todo lo demás (relevado el 12/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de venta',
+    defaultCategory: 'Música',
   },
   // ---- Privadas: listas para importar apenas den permiso por escrito ----
   {
@@ -158,5 +206,7 @@ export const SOURCES: SourceEntry[] = [
   },
 ];
 
-/** Fuentes habilitadas: las únicas que el importador puede leer. */
-export const ENABLED_SOURCES = SOURCES.filter((s) => s.permission !== 'none' && s.evidence.trim().length > 0);
+/** Fuentes habilitadas: las únicas que el importador puede leer. Una 'public-facts' solo con un lector de hechos. */
+export const ENABLED_SOURCES = SOURCES.filter(
+  (s) => s.permission !== 'none' && s.evidence.trim().length > 0 && (s.permission !== 'public-facts' || LECTORES_SOLO_HECHOS.includes(s.reader)),
+);

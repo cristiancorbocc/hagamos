@@ -14,6 +14,10 @@
 //   node scripts/import-events.ts --solo-curaduria   solo el gate (lo corren los curadores antes de pushear)
 //   --sin-red                                   sin internet: salta fuentes, chequeo de URLs y rutas (solo pruebas)
 // Un pedido por fuente, identificado, con 10 s entre fuentes. Si una fuente falla, las demás siguen.
+// Sitios privados leídos solo para hechos (dueño, 12/12/2026): Teatrina (5 páginas) y las boleterías Livepass y AllAccess
+// (listados + hasta 40 fichas cada una, 1 pedido cada 2 s). Antes de cada pedido se mira su robots.txt; si no deja, no se
+// pide. Nunca pasan por el plan B de Firecrawl (gastaría créditos todos los días). Lo leído de cada boletería queda
+// anotado en content/curaduria/boleterias-leidas.json para no volver a pedir lo mismo.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -32,6 +36,17 @@ import {
   type AgendaEvent,
 } from '../src/events/importer.ts';
 import { findJsonLdEvents, normalizeJsonLdEvent } from '../src/events/jsonld.ts';
+import {
+  BOLETERIAS,
+  elegirFichas,
+  eventosDeFicha,
+  linksAFichas,
+  PAUSA_FICHAS_MS,
+  podarLeidas,
+  type FichasLeidas,
+} from '../src/events/boleterias.ts';
+import { robotsPermite } from '../src/events/robots.ts';
+import { importTeatrina, TEATRINA_INDICES, TEATRINA_SALAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 import {
@@ -68,6 +83,8 @@ const aliasFile = join(root, 'content', 'curaduria', 'alias-agenda.json');
 const fichasFile = join(root, 'content', 'curaduria', 'fichas-agenda.json');
 // Fichas de lo que terminó hace poco (propuesta #14, 11/12/2026): siguen abiertas con aviso (src/events/terminadas.ts).
 const terminadasFile = join(root, 'content', 'curaduria', 'terminadas.json');
+// Fichas de boleterías ya leídas (12/12/2026): cuándo y qué dio cada una, para leer primero lo nuevo (src/events/boleterias.ts).
+const leidasFile = join(root, 'content', 'curaduria', 'boleterias-leidas.json');
 
 /** Un JSON del repo: undefined si no existe; null si está roto (avisa y el robot sigue). */
 function leerJson(file: string): unknown {
@@ -98,21 +115,116 @@ interface SourceReport {
   error?: string;
 }
 
-async function fetchHtml(url: string): Promise<string> {
+async function fetchHtml(url: string, { planB = true }: { planB?: boolean } = {}): Promise<string> {
   const response = await fetch(url, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' },
     signal: AbortSignal.timeout(30_000),
   });
   if (response.ok) return response.text();
   // Plan B (dueño, 12/12/2026): si la fuente bloquea al robot (403), se lee por Firecrawl, solo con clave cargada.
-  const key = response.status === 403 ? loadKey(process.env, archivosEnv()) : '';
+  // Los sitios privados de solo hechos no lo usan: si bloquean, no se insiste.
+  const key = planB && response.status === 403 ? loadKey(process.env, archivosEnv()) : '';
   if (!key) throw new Error(`respondió ${response.status}`);
   const html = await fetchRawHtml(url, key);
   console.log(`plan B: ${url} respondió 403 y se leyó por Firecrawl`);
   return html;
 }
 
-async function readSource(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+/** robots.txt de un sitio: un 4xx = sin reglas (todo permitido); un 5xx o sin respuesta = no se lee nada (RFC 9309). */
+const robotsCache = new Map<string, string>();
+async function robotsDe(url: string): Promise<string> {
+  const origen = new URL(url).origin;
+  const guardado = robotsCache.get(origen);
+  if (guardado !== undefined) return guardado;
+  let txt = 'User-agent: *\nDisallow: /';
+  try {
+    const r = await fetch(`${origen}/robots.txt`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
+    if (r.ok) txt = await r.text();
+    else if (r.status >= 400 && r.status < 500) txt = '';
+  } catch {
+    // Sin respuesta: no se lee el sitio hoy.
+  }
+  robotsCache.set(origen, txt);
+  return txt;
+}
+
+/** Pide una página de un sitio privado solo si su robots.txt lo deja, sin plan B. */
+async function fetchPermitido(url: string): Promise<string> {
+  const u = new URL(url);
+  if (!robotsPermite(await robotsDe(url), `${u.pathname}${u.search}`)) throw new Error('robots.txt no deja leerla');
+  return fetchHtml(url, { planB: false });
+}
+
+/** Teatrina: salas (barrio y dirección) y los cuatro índices de obras, con 3 s entre pedidos. */
+async function readTeatrina(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  const today = todayInBuenosAires(now);
+  const salas = await fetchPermitido(TEATRINA_SALAS);
+  const indices: Array<{ categoria: string; html: string }> = [];
+  const fallas: string[] = [];
+  for (const { url, categoria } of TEATRINA_INDICES) {
+    await sleep(3000);
+    try {
+      indices.push({ categoria, html: await fetchPermitido(url) });
+    } catch (error) {
+      fallas.push(`${url}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  if (indices.length === 0) throw new Error(fallas[0]?.replace(/^.*: /, '') ?? 'sin índices');
+  const { events, report } = importTeatrina(indices, salas, now);
+  if (report.totalInSource === 0) throw new Error('cambió el formato de la página: no se encontró ninguna obra');
+  for (const f of fallas) console.log(`::warning::Teatrina: ${f}`);
+  const current = events.filter((e) => inWindow(e, today));
+  return {
+    events: current,
+    report: { id: source.id, name: source.name, ok: true, stale: false, total: report.totalInSource, accepted: report.accepted, inWindow: current.length, rejected: report.rejected.length },
+  };
+}
+
+/** Boletería: listados → fichas elegidas (tope por día) → solo hechos de lo que es en CABA. */
+async function readBoleteria(source: SourceEntry, now: Date, leidas: FichasLeidas): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  const today = todayInBuenosAires(now);
+  const b = BOLETERIAS[source.id as keyof typeof BOLETERIAS];
+  if (!b) throw new Error(`sin configuración de boletería para ${source.id}`);
+  const categoriaDe = new Map<string, string>();
+  const caminos: string[] = [];
+  let primeraFalla: unknown = null;
+  for (const [i, listado] of b.listados.entries()) {
+    if (i > 0) await sleep(PAUSA_FICHAS_MS);
+    try {
+      for (const c of linksAFichas(await fetchPermitido(listado.url), b)) {
+        if (!categoriaDe.has(c)) categoriaDe.set(c, listado.categoria);
+        if (!caminos.includes(c)) caminos.push(c);
+      }
+    } catch (error) {
+      primeraFalla ??= error;
+      console.log(`::warning::${b.nombre}: ${listado.url}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  if (caminos.length === 0) throw primeraFalla ?? new Error('cambió el formato de la página: los listados no traen fichas');
+  const events: AgendaEvent[] = [];
+  let rejected = 0;
+  for (const url of elegirFichas(caminos, b, leidas, today)) {
+    await sleep(PAUSA_FICHAS_MS);
+    try {
+      const r = eventosDeFicha(await fetchPermitido(url), url, b, categoriaDe.get(new URL(url).pathname) ?? source.defaultCategory, today);
+      const vigentes = r.events.filter((e) => inWindow(e, today));
+      events.push(...vigentes);
+      rejected += r.motivos.length;
+      leidas[url] = { leida: today, resultado: vigentes.length > 0 ? 'ok' : (r.motivos[0] ?? 'fuera de los próximos 90 días') };
+    } catch (error) {
+      rejected += 1;
+      leidas[url] = { leida: today, resultado: error instanceof Error ? error.message : String(error) };
+    }
+  }
+  return {
+    events,
+    report: { id: source.id, name: source.name, ok: true, stale: false, total: caminos.length, accepted: events.length, inWindow: events.length, rejected },
+  };
+}
+
+async function readSource(source: SourceEntry, now: Date, leidas: FichasLeidas): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  if (source.reader === 'teatrina') return readTeatrina(source, now);
+  if (source.reader === 'boleteria') return readBoleteria(source, now, leidas);
   const today = todayInBuenosAires(now);
   const html = await fetchHtml(source.url);
   const base = { id: source.id, name: source.name, ok: true };
@@ -294,12 +406,15 @@ async function main(): Promise<void> {
   const existing: AgendaEvent[] = existsSync(eventsFile) ? JSON.parse(readFileSync(eventsFile, 'utf8')) : [];
   const incoming: AgendaEvent[] = [];
   const reports: SourceReport[] = [];
+  const leidasArchivo = leerJson(leidasFile);
+  const leidas: FichasLeidas =
+    leidasArchivo && typeof leidasArchivo === 'object' && !Array.isArray(leidasArchivo) ? { ...(leidasArchivo as FichasLeidas) } : {};
 
   if (!SOLO_CURADURIA && !SIN_RED) {
     for (const [i, source] of ENABLED_SOURCES.entries()) {
       if (i > 0) await sleep(10_000);
       try {
-        const { events, report } = await readSource(source, now);
+        const { events, report } = await readSource(source, now, leidas);
         incoming.push(...events);
         reports.push(report);
       } catch (error) {
@@ -364,6 +479,8 @@ async function main(): Promise<void> {
     }
     if (!SOLO_CURADURIA) {
       writeFileSync(eventsFile, `${JSON.stringify(events, null, 2)}\n`);
+      // Con el anotador roto no se pisa: mañana se vuelve a intentar leerlo (leerJson ya avisó).
+      if (leidasArchivo !== null && !SIN_RED) writeFileSync(leidasFile, `${JSON.stringify(podarLeidas(leidas, today), null, 2)}\n`);
       writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
     }
     if (cur.descartados.length > 0) writeFileSync(curatedFile, `${JSON.stringify(cur.aprobados, null, 2)}\n`);
