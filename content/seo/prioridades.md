@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-13 (domingo): ronda diaria
+
+**Meta:** 306 sesiones en diciembre al 12/12 (158 de Google, 126 directas, 15 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección 933 contra la meta de 5.000; faltan unas 248 por día. No está en camino. Search Console (hasta el 11/12) no trae datos nuevos para decidir: `/agenda/feriado-8-de-diciembre` 1.241 impr., 70 clics; `/agenda/fin-de-ano` 70 impr., 9 clics (12,9 %, pos. 5,8); `/agenda/gratis` 100 impr., 7 clics (pos. 9,2) ya en primera página. Hormiga Negra y los quick wins siguen sin cumplir 14 días (se miden el 20/12 y el 22/12).
+
+**GEO (WebSearch, 13/12):** para "qué hacer el finde del 19 y 20 de diciembre" salen El Economista, Prensa Libre y Time Out. Lo que citan (Noche de las Librerías el 19, Paseo de Navidad en Plaza Sicilia, Desfile Alparamis del 20) ya está en nuestra agenda curada: no hay hueco que cubrir hoy. Tareas 2, 9 y 11 siguen con el curador.
+
+**Cerré hoy:** técnica: las 2 páginas huérfanas (un evento de febrero y uno de marzo de 2027, que ninguna página mensual enlazaba) quedan enlazadas desde una sección nueva "Más adelante" en la página del mes siguiente (`masAdelante` en `src/events/month.ts`, con test). Datos: ritmo y GEO medidos; sin números nuevos para cambiar títulos.
+
 ## 2026-12-12 (sábado): ronda diaria
 
 **Datos:** `latest.json` sigue siendo el del 11/12 (hasta el 10/12: 271 sesiones, 142 de Google, 34 por día, faltan 464 por día; la meta de 10.000 no está en camino). Sin datos nuevos de Search Console hoy: no se tocaron títulos por números. **GEO (WebSearch):** para "qué hacer en Navidad en Buenos Aires" salen Time Out (cenas de Nochebuena, Parque de la Navidad), Revista Gente (5 paseos gratis el 25), el cronograma oficial de servicios del 24 y 25 y agendas de ferias navideñas. Oportunidad: el Parque de la Navidad en Plaza Seeber (Palermo) no está en nuestra agenda: el curador lo verifica en su fuente antes de sumarlo.
@@ -64,3 +72,4 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - 10/12: Google ya trae 135 de 252 sesiones (54 %), contra 14 % el 08/12.
 - 11/12: abrir la descripción con "qué es, dónde y cuándo" en vez de la frase de relleno liberó 181 de 381 descripciones cortadas sin perder datos; mirar el CTR de las fichas de evento desde el 25/12.
 - 12/12: probar la sala sola y la fecha sin año rescató 29 descripciones más sin perder datos; quedan 224, casi todas de títulos muy largos.
+- 13/12: los eventos que empiezan después del mes siguiente quedaban huérfanos (solo estaban en el sitemap); una sección "Más adelante" en la página del mes los enlaza y la auditoría baja a 0 huérfanas. Google ya trae 158 de 306 sesiones (52 %).

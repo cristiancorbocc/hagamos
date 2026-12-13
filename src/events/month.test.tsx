@@ -45,3 +45,12 @@ describe('página del mes', () => {
     expect(screen.getByRole('link', { name: 'Qué hacer en Navidad y Año Nuevo' })).toBeInTheDocument();
   });
 });
+
+describe('masAdelante', () => {
+  it('lista lo que empieza después del mes, más próximo primero', async () => {
+    const { masAdelante } = await import('./month');
+    const ev = (id: string, start: string) => ({ id, title: id, start, end: start }) as never;
+    const r = masAdelante([ev('b', '2027-03-01'), ev('a', '2027-02-01'), ev('c', '2027-01-15')], '2027-01');
+    expect(r.map((e) => e.id)).toEqual(['a', 'b']);
+  });
+});
