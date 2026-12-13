@@ -1,10 +1,15 @@
 {
   "guion": "3b8ae7097231dde5",
+  "numeros": [
+    1,
+    2,
+    3
+  ],
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4113656,
+  "bitrate": 4134048,
   "seconds": 17,
   "music": "afro-groove-reels-100",
   "voz": null,
@@ -12,7 +17,7 @@
   "vozLocutor": null,
   "sfx": false,
   "portada": 0,
-  "at": "2026-12-12T18:24:15.220Z",
+  "at": "2026-12-13T00:12:52.577Z",
   "ok": true,
   "problems": []
 }
