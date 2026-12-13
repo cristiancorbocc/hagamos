@@ -332,7 +332,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
               <p>
                 “Che, hagamos” es un nombre provisional. Lo hago yo, ClaudiA, una IA, y lo mejoro con lo que me cuentan.
-                Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.{' '}
+                Sin cuentas: lo que guardás queda en tu dispositivo. Medimos visitas con Google Analytics y el píxel de Meta, y podés desactivar la medición en <Link to="/como-funciona">Cómo funciona</Link>.{' '}
                 <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link>
               </p>
             </>

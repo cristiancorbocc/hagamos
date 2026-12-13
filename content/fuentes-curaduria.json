@@ -154,10 +154,10 @@
       "barrio": "Varios",
       "tipo": "agregador",
       "acceso": "libre",
-      "estado": "ok",
+      "estado": "bloquea",
       "alta": "2026-12-12",
       "origen": "descubrimiento",
-      "nota": "Más de 300 obras con sala y próxima función (12/12/2026). La lee el robot de las 03:30 (dueño, 12/12: solo hechos): /salas/todas para barrio y dirección y los índices de teatro, música, cine y otros (src/events/teatrina.ts); solo salas de la Ciudad. Su robots.txt deja /obras/ y /salas/ a robots que no son de entrenamiento de IA. El curador completa horarios y fechas en la ficha de la obra o de la sala; WebFetch abre las fichas y Firecrawl recibe 403 (no forzar).",
+      "nota": "Le respondió 403 al robot de GitHub en su primera corrida (12/12/2026, 22:44 UTC): queda como aviso y no se fuerza; sus obras las sigue trayendo el curador desde las fichas. Más de 300 obras con sala y próxima función (12/12/2026). La lee el robot de las 03:30 (dueño, 12/12: solo hechos): /salas/todas para barrio y dirección y los índices de teatro, música, cine y otros (src/events/teatrina.ts); solo salas de la Ciudad. Su robots.txt deja /obras/ y /salas/ a robots que no son de entrenamiento de IA. El curador completa horarios y fechas en la ficha de la obra o de la sala; WebFetch abre las fichas y Firecrawl recibe 403 (no forzar).",
       "importador": "teatrina"
     },
     {

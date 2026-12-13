@@ -165,13 +165,24 @@ export function pendientes({ now, ahoraMs = Date.now(), dirs = {}, ventanaH = VE
  * ahora, regla de 4 h, agenda y vigencia de hoy). Devuelve los problemas ([] = vale).
  * @param {any} post
  * @param {string} stem
- * @param {{ now: { date: string, time: string }, turno: string, agenda?: any[], validar?: Function, contexto?: Function }} o
+ * @param {{ now: { date: string, time: string }, turno: string, agenda?: any[], validar?: Function, contexto?: Function, dirs?: Record<string, string> }} o
  */
-export function problemasDeReintento(post, stem, { now, turno, agenda, validar = validatePost, contexto = contextoTemporal }) {
+export function problemasDeReintento(post, stem, { now, turno, agenda, validar = validatePost, contexto = contextoTemporal, dirs = {} }) {
   const publishAt = turno.slice(11);
   const comoHoy = { ...post, date: now.date, publishAt, contexto: contexto({ fecha: now.date, hora: publishAt }) };
   // La variedad del feed y el hilo del día se resolvieron cuando la pieza se armó para su turno: no frenan un reintento.
-  return validar(comoHoy, { stem, hoy: now.date, ...(agenda ? { agenda } : {}) }).filter((/** @type {string} */ p) => !SOLO_DE_ARMADO.test(p));
+  const problemas = validar(comoHoy, { stem, hoy: now.date, ...(agenda ? { agenda } : {}) }).filter((/** @type {string} */ p) => !SOLO_DE_ARMADO.test(p));
+  // RED-14: una pieza que pide voz y cuyo video quedó mudo no se reintenta tal cual: entra una reserva (con video con voz).
+  if (post?.voz && sinVozEnVideo(stem, dirs.videos)) problemas.push('el video salió sin voz (falló la voz)');
+  return problemas;
+}
+/** ¿El video armado de la pieza tiene sello y quedó sin voz? Sin sello (todavía no se armó) no cuenta: se armará con voz.
+ * @param {string} stem
+ * @param {string} [dir]
+ */
+function sinVozEnVideo(stem, dir = 'public/redes/v') {
+  const s = leer(`${dir}/${stem}.calidad.json`, null);
+  return Boolean(s && !s.voz && !s.hechoAfuera);
 }
 const SOLO_DE_ARMADO = /^(variedad|hilo):|mismo formato editorial/;
 
@@ -186,7 +197,7 @@ export function planDelReintento({ now, ahoraMs = Date.now(), dirs = {}, agenda,
   if (leer(d.estado, {}).turno === turno) return { accion: 'nada', turno, motivo: 'este turno ya tuvo su reintento' };
   const cand = pendientes({ now, ahoraMs, dirs, redes })[0];
   if (!cand) return { accion: 'nada', turno, motivo: 'nada pendiente' };
-  const problemas = problemasDeReintento(cand.post, cand.stem, { now, turno, agenda, validar });
+  const problemas = problemasDeReintento(cand.post, cand.stem, { now, turno, agenda, validar, dirs });
   return { accion: problemas.length ? 'reserva' : 'original', turno, stem: cand.stem, red: cand.red, post: cand.post, problemas, intentos: cand.intentos };
 }
 

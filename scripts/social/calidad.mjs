@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { estaPodada } from './podar-medios.mjs';
+import { numerosAlDia } from './puestos.mjs';
 
 /** Versión de la codificación del video: si cambia, los videos viejos se rehacen antes de publicarse. */
 export const VIDEO_QUALITY = 'v2-crf18';
@@ -48,6 +49,11 @@ export const guionPlacas = (slides = [], estilo = 'naranja') =>
     .digest('hex')
     .slice(0, 16);
 
+/** ¿Ya salió en alguna red? (lo mismo que yaPublicada de zonas-seguras.mjs, sin sumar ese módulo al control de tipos).
+ * @param {string} stem
+ */
+const salio = (stem) => Object.values(read(`content/social/publicado/${stem}.json`) ?? {}).some((x) => x && /** @type {any} */ (x).id);
+
 /** ¿Las placas dibujadas corresponden al guion actual de la pieza? Sin huella (sellos viejos): cuenta las placas.
  * @param {any} stem
  * @param {Post} post
@@ -60,14 +66,17 @@ export function placasAlDia(stem, post, root = 'public') {
   const dir = `${root}/redes/p/${stem}`;
   if (!existsSync(`${dir}/01.jpg`)) return false;
   const sello = read(`${dir}/calidad.json`);
+  // Ranking dibujado antes del 12/12/2026 (01, 02, 03 con la voz contando 3, 2, 1): se redibuja si no salió todavía.
+  if (sello?.guion && !numerosAlDia(sello, post.slides) && !salio(stem)) return false;
   if (sello?.guion) return sello.guion === guionPlacas(post.slides, post.estilo);
   return readdirSync(dir).filter((f) => /^\d\d\.jpg$/.test(f)).length === post.slides.length;
 }
 
 /** Lo que mide video.mjs de un video armado.
  * @param {any} v
+ * @param {any} [post] si se pasa, también se controla que un reel que pide voz la lleve
  */
-export function videoProblems(v) {
+export function videoProblems(v, post) {
   if (!v) return ['el video no tiene sello de calidad (armado antes del control): hay que rehacerlo'];
   const out = [];
   if (v.version !== VIDEO_QUALITY) out.push(`el video es de una codificación vieja (${v.version ?? 'sin versión'})`);
@@ -75,6 +84,9 @@ export function videoProblems(v) {
   if (!(v.bitrate >= MIN_BITRATE)) out.push(`el video está comprimido de más (${Math.round((v.bitrate ?? 0) / 1000)} kb/s)`);
   // En forma (dueño, 08/12/2026): un video con la voz cortada no sale.
   if (v.vozCortada) out.push('la voz no entra entera en el video');
+  // Sin voz no hay reel (dueño; RED-14, 12/12/2026): si edge-tts falló y el video salió mudo, ese video no se publica. La pieza
+  // queda pendiente: video.mjs lo rearma (needsVideo) y, si no se arregla, el reintento la cambia por una reserva.
+  if (post?.voz && !v.voz && !v.hechoAfuera) out.push('la pieza pide voz y el video salió sin voz (falló la voz): no sale mudo, se rearma o entra una reserva');
   // Buenas prácticas (08/12/2026): lo que aceptan las cinco redes de video a la vez (Reels de Facebook por API: 3 a 90 s).
   if (typeof v.seconds === 'number' && (v.seconds < 3 || v.seconds > 90)) out.push(`el video dura ${v.seconds} s; las cinco redes lo aceptan entre 3 y 90 s`);
   return out;
@@ -106,7 +118,9 @@ export function qualityProblems(stem, post, root = 'public') {
       if (f.upscale > (s.maxUpscale ?? 1.15)) out.push(`la foto ${f.photo} (${f.source}) se estira ×${f.upscale}: se ve pixelada`);
   if (wantsVideo(post)) {
     const sello = read(`${root}/redes/v/${stem}.calidad.json`);
-    out.push(...videoProblems(sello));
+    out.push(...videoProblems(sello, post));
+    // Dueño, 12/12/2026: el video no sale si sus placas muestran otros números que los que cuenta la voz (puestos.mjs).
+    if (sello && !post.remotion && !numerosAlDia(sello, post.slides)) out.push('el video muestra en las placas otros números que los que dice la voz: volver a armarlo (video.mjs)');
     // Video hecho afuera del robot (11/12/2026): solo sale si la pieza dice que el dueño lo aprobó (validate.mjs).
     if (sello?.hechoAfuera && !/^\d{4}-\d{2}-\d{2}$/.test(post.piezaDelDueno?.aprobada ?? '')) out.push('el video se hizo afuera del robot y la pieza no tiene "piezaDelDueno" (aprobación del dueño)');
   }

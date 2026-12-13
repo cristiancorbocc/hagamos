@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
@@ -14,7 +15,7 @@ describe('mapa', () => {
       const c = PLACE_COORDS[p.id];
       if (!c) continue;
       const pt = toMap(c[0], c[1]);
-      if (p.zone === 'Escapadas' && !['tecnopolis', 'memphis-social-bowling', 'irondriver-maldini-park'].includes(p.id)) expect(pt, p.id).toBeNull();
+      if (p.zone === 'Escapadas' && !['tecnopolis', 'memphis-social-bowling', 'irondriver-maldini-park', 'gridx-kart-lanus'].includes(p.id)) expect(pt, p.id).toBeNull();
       else if (p.zone !== 'Escapadas') expect(pt, p.id).not.toBeNull();
     }
     // Los imperdibles están en el mapa.

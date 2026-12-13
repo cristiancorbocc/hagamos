@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo .mjs sin tipos
 import { THREADS_TARDE_MIN, decidirYoutube, isDue } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo .mjs sin tipos
-import { REDES_BASE, THREADS_VENTANA_MIN, anotarReintento, cerrada, enVentanaNormal, pendientes, planDelReintento, redesListas, redesPendientes, turnoActual } from '../../scripts/social/reintento.mjs';
+import { REDES_BASE, THREADS_VENTANA_MIN, anotarReintento, cerrada, enVentanaNormal, pendientes, problemasDeReintento, planDelReintento, redesListas, redesPendientes, turnoActual } from '../../scripts/social/reintento.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { prepararReserva } from '../../scripts/social/reintento-reserva.mjs';
 
@@ -258,5 +258,19 @@ describe('reintento de YouTube y Threads (12/12/2026)', () => {
     expect(redesListas({ YT_CLIENT_ID: 'a', YT_CLIENT_SECRET: 'b', YT_REFRESH_TOKEN: 'c', THREADS_ACCESS_TOKEN: 'd' })).toEqual(TODAS);
     expect(redesListas({ YT_LISTO: 'true', THREADS_LISTO: 'false' })).toEqual([...REDES_BASE, 'youtube']);
     expect(redesListas({ YT_LISTO: 'true' }, { ytBloqueado: true })).toEqual(REDES_BASE);
+  });
+});
+
+describe('RED-14: reintento de un reel sin voz', () => {
+  it('si el video quedó mudo y la pieza pide voz, la pieza ya no vale (va una reserva)', () => {
+    const root = mkdtempSync(join(tmpdir(), 'sinvoz-'));
+    writeFileSync(join(root, 'x.calidad.json'), JSON.stringify({ voz: null }));
+    writeFileSync(join(root, 'y.calidad.json'), JSON.stringify({ voz: 'Elena' }));
+    const o = { now: { date: '2026-12-13', time: '12:00' }, turno: '2026-12-13T12:30', validar: () => [], dirs: { videos: root } };
+    expect(problemasDeReintento({ voz: { texto: 'hola' } }, 'x', o).join()).toMatch(/sin voz/);
+    expect(problemasDeReintento({ voz: { texto: 'hola' } }, 'y', o)).toEqual([]);
+    expect(problemasDeReintento({}, 'x', o)).toEqual([]);
+    expect(problemasDeReintento({ voz: { texto: 'hola' } }, 'sin-sello', o)).toEqual([]);
+    rmSync(root, { recursive: true, force: true });
   });
 });

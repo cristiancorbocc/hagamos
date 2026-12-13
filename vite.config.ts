@@ -46,7 +46,8 @@ export default defineConfig(({ command, mode }) => {
       sourcemap: false,
     },
     test: {
-      environment: 'jsdom',
+      // Por defecto `node` (rápido). Los tests que necesitan DOM llevan `// @vitest-environment jsdom` en la 1.ª línea.
+      environment: 'node',
       setupFiles: ['./src/test/setup.ts'],
       include: ['src/**/*.test.{ts,tsx}'],
       restoreMocks: true,

@@ -25,6 +25,7 @@ import { elegirPistaPropia, pistasGroove, vibraDe } from './musica-propia.mjs';
 import { historial, remotionProblems } from './variedad.mjs';
 import { ZONAS_VERSION, yaPublicada, zona } from './zonas-seguras.mjs';
 import { coordsLugar, mapaDeParadas } from './mapa-real.mjs';
+import { numerosAlDia, numerosVisibles } from './puestos.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 
 /** Paradas con coordenadas (las del guion o las del lugar del sitio), para saber si su mapa real ya está bajado. */
@@ -391,6 +392,7 @@ export function makeVideo(date, root = 'public', music = undefined) {
   // Sello de calidad: medido con ffprobe (tamaño, bitrate, duración). publish.mjs no publica un video sin sello.
   const stamp = {
     guion: guionDe(post),
+    numeros: remotion ? null : numerosVisibles(post?.slides),
     version: VIDEO_QUALITY,
     zonas: ZONAS_VERSION,
     ...probe(out),
@@ -406,6 +408,9 @@ export function makeVideo(date, root = 'public', music = undefined) {
   };
   // Chequeo de choques (dueño, 11/12/2026): si quedó algo que se pisa y ningún recorte lo arregla, se avisa y sale igual.
   if (remotion?.choques && !remotion.choques.ok) console.warn(`::warning::${date}: el video salió con choques sin arreglar o chequeo incompleto: ${(remotion.choques.sinArreglo ?? []).slice(0, 3).join('; ')}`);
+  // RED-14: la pieza pedía voz y no se pudo generar (edge-tts caído): se avisa; calidad.mjs no deja salir este video mudo y
+  // needsVideo lo rearma en la próxima pasada (Adelantar o el turno de respaldo).
+  if (nuevo && post?.voz && !vo) console.warn(`::warning::${date}: la pieza pide voz y no se pudo generar; el video queda sin publicar hasta rearmarlo con voz`);
   // La voz tiene que entrar entera en el video (unos 13 caracteres por segundo a +10 %): si no, el final se corta.
   if (vo && !remotion?.voz && vo.seconds + 0.3 > stamp.seconds) {
     stamp.vozCortada = true;
@@ -530,6 +535,8 @@ export function needsVideo(post, root = 'public', stem = post.date, { mejoras = 
   try {
     const sello = JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8'));
     if (sello.version !== VIDEO_QUALITY) return true;
+    // Ranking armado con las placas 01, 02, 03 y la voz 3, 2, 1 (dueño, 12/12/2026): se rehace, también en el turno.
+    if (!post.remotion && !numerosAlDia(sello, post.slides) && !yaPublicada(stem)) return true;
     // Zonas seguras (dueño, 08/12/2026): lo armado con el diseño anterior se rehace, pero solo "sin apuro" (paso
     // Adelantar, mejoras = true) y si todavía no salió. En el turno (--turno) no: el video viejo sale igual en hora.
     if (mejoras && sello.zonas !== ZONAS_VERSION && !yaPublicada(stem)) return true;

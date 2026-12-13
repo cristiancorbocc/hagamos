@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
@@ -46,7 +47,7 @@ describe('páginas de confianza', () => {
     );
     expect(screen.getByRole('link', { name: 'Organizás algo' })).toHaveAttribute('href', expect.stringContaining('Quiero%20sumar%20mi%20evento'));
     expect(screen.getByRole('contentinfo')).toContainElement(screen.getByRole('link', { name: 'Contacto' }));
-    expect(screen.getByText(/No lo sumamos a listas/)).toBeInTheDocument();
+    expect(screen.getByText(/guardamos tu contacto para seguir la/)).toBeInTheDocument();
   });
 
   it('quiénes somos dice que lo hace una IA, de dónde salen los datos y cómo contactarnos', () => {

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Pruebas de la tanda “Ahora” del roadmap: zonas, orden y filtro inicial de la agenda, página propia por
 // actividad, vista previa para redes y personalización en el dispositivo.
 import { render, screen, within } from '@testing-library/react';

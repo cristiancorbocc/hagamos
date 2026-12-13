@@ -7,15 +7,18 @@ setCatalogBase(AVAILABLE_MISSIONS);
 import { cleanup } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
-// jsdom no implementa scroll; la app lo usa solo como mejora visual.
-window.scrollTo = () => undefined;
+// Solo en los tests con DOM (`// @vitest-environment jsdom`); en `node` no hay window.
+if (typeof window !== 'undefined') {
+  // jsdom no implementa scroll; la app lo usa solo como mejora visual.
+  window.scrollTo = () => undefined;
 
-afterEach(() => {
-  cleanup();
-  window.localStorage.clear();
-  window.sessionStorage.clear();
-  window.history.replaceState({}, '', '/');
-});
+  afterEach(() => {
+    cleanup();
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    window.history.replaceState({}, '', '/');
+  });
+}
 
 // Páginas que en el navegador se cargan aparte: en los tests se renderizan al toque, como en el pre-render.
 import { PlacesRoute } from '../pages/PlacesPage';

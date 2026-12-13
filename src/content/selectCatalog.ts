@@ -13,11 +13,11 @@ export function selectBuildCatalog(all: unknown[], includeDrafts: boolean): unkn
 }
 
 /**
- * INTERRUPTOR DE BETA (decisión del CEO, 2026-11-10): mientras sea `true`, hagamos.pages.dev
+ * INTERRUPTOR DE BETA (decisión del CEO, 2026-11-10): mientras sea `true`, el sitio
  * muestra los borradores con la etiqueta “Borrador” para juntar feedback con un único link.
  * Antes del lanzamiento comercial: pasarlo a `false` (solo se verán ideas aprobadas).
  */
-export const BETA_SHOWS_DRAFTS = true;
+export const BETA_SHOWS_DRAFTS = false;
 
 /**
  * Dev server, `--mode drafts` y tests incluyen borradores siempre. Los builds de producción

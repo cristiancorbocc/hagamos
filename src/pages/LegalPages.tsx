@@ -223,7 +223,11 @@ function Privacy() {
         de activarla y a explicar qué cookies usa y cómo elegir.
       </p>
       <h2>Lo que no hacemos</h2>
-      <p>No vendemos ni compartimos datos personales, no armamos perfiles y no te mandamos mensajes.</p>
+      <p>
+        No vendemos tus datos personales y no armamos perfiles. Las visitas las miden Google y Meta con sus propias
+        cookies, como se explica arriba, y cada uno las usa según su política. No te mandamos novedades ni mensajes que
+        no pediste.
+      </p>
       <h2>Tus derechos</h2>
       <p>
         Según la Ley 25.326 de Protección de Datos Personales de Argentina, podés pedir acceso, rectificación o supresión de
@@ -456,7 +460,8 @@ function Contact() {
       </p>
       <h2>Qué hacemos con tu mail</h2>
       <p>
-        Lo usamos solo para responderte. No lo sumamos a listas ni te mandamos novedades. Más detalle en{' '}
+        Lo usamos para responderte. Si es una propuesta comercial o de difusión, guardamos tu contacto para seguir la
+        charla y lo borramos si lo pedís. No te mandamos novedades. Más detalle en{' '}
         <Link to="/privacidad">Privacidad</Link>.
       </p>
     </>

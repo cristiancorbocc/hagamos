@@ -1,10 +1,28 @@
 {
-  "fetchedAt": "2026-12-12T21:45:42.008Z",
+  "fetchedAt": "2026-12-13T05:26:51.310Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109269499566504",
+      "createdAt": "2026-12-13T00:59:21+0000",
+      "url": "https://www.facebook.com/reel/1496509432446434/",
+      "text": "Un sábado de noche en Balvanera: Café de los Angelitos, Grau Cebichería, VR Parque, El Beso y Konex.\nEl show de tango conviene reservarlo; confirmá días y horar",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122109256467566504",
+      "createdAt": "2026-12-12T23:32:46+0000",
+      "url": "https://www.facebook.com/reel/2692677297820079/",
+      "text": "Un sábado de noche en Chacarita, según con quién vayas:\nvermut en La Fuerza, pastas en Albamonte o un bar histórico, el Bar de Rodney. Confirmá días y horarios ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109232023566504",
       "createdAt": "2026-12-12T21:44:51+0000",
@@ -163,24 +181,6 @@
       "createdAt": "2026-12-10T11:00:01+0000",
       "url": "https://www.facebook.com/reel/2067892670494850/",
       "text": "Palermo sin Rosedal: tres paradas, en orden.\n\n11:00 Museo Evita\n12:30 Museo de Arte Decorativo\n14:00 Ecoparque\n\nLas horas son una sugerencia de ruta; confirmá e",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107901253566504",
-      "createdAt": "2026-12-10T01:00:19+0000",
-      "url": "https://www.facebook.com/reel/4268117259984872/",
-      "text": "¿Cuál sos vos? El Beso, un salón chico y tradicional del centro, o Club Sunderland, el club de barrio de Villa Urquiza.\nConfirmá qué milonga hay cada día en la ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107875297566504",
-      "createdAt": "2026-12-09T23:29:32+0000",
-      "url": "https://www.facebook.com/reel/1827598562703850/",
-      "text": "Si llueve, tres bares notables para quedarte:\nBar Británico (San Telmo), El Banderín (Almagro) y Bar La Academia (San Nicolás). Confirmá días y horarios en la f",
       "reactions": 0,
       "comments": 0,
       "shares": 0

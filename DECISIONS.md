@@ -10,6 +10,84 @@
 - Primera tanda: 8 ferias navideñas del 12 al 20/12 (Feria Kawaii, Random Navidad, Makers, Mercado Creativo, Ojos
   Negros, Navidead, Yukai Fest y Feria del Bodegón).
 
+## Más fotos de escena para la agenda: Música 227 → 262 sin repetir (13/12/2026, dueño: "Ampliar el banco de fotos")
+
+- Por qué: con los recitales de Livepass y AllAccess, /agenda/categoria/musica se quedó sin fotos de referencia
+  distintas (agenda en rojo el 12/12). El arreglo de ese día (reserva de otras familias) alcanzaba para pocas noches.
+  Opciones que se le dieron al dueño: ampliar el banco o permitir que una foto se repita lejos en listas largas. Eligió
+  ampliar el banco.
+- Qué entró: 35 fotos nuevas de Wikimedia Commons (licencia libre, mismos filtros de `scripts/photo-pool.mjs`): música
+  24 → 43 (salas, órgano, estudio, consolas, instrumentos de cerca, discos), ref-escena 13 → 21 (piano, bandoneón,
+  saxo, baterías, salas) y teatro 18 → 26 (salas y platea). Revisadas a mano en hojas de contacto: salieron 17 (gente
+  reconocible, cosas que no son escena, una casi igual a otra); quedaron en `exclude` para que no vuelvan.
+- Capacidad de una pantalla de Música: 227 → 262 fotos distintas. Con la agenda de hoy (164 tarjetas) sobran ~104;
+  aguanta ~100 recitales más. Si vuelve a quedar corto, se repite este paso con búsquedas nuevas.
+- Cómo se bajaron: este sandbox no llega a Commons, así que un flujo temporal de GitHub Actions corrió el script en la
+  rama, dejó las hojas de contacto para revisar y se borró antes de sumar a main.
+- Sumado a main el 13/12 con el OK del dueño ("Sumarlo").
+
+## La voz y el número de la placa dicen el mismo puesto (12/12/2026, dueño)
+
+- Pedido del dueño (12/12): "el contenido en redes sociales tiene una disociación entre la locución y el número de las
+  placas. Chequea en el contenido de las pizzerías, arranca la locución de tercera a primera pero las placas van de 1 a 3.
+  Necesito no vuelva a ocurrir".
+- **Causa:** `render.mjs` dibujaba el número grande (y el "1/3" de arriba) con el lugar de la placa en la fila. Solo usaba
+  el puesto si la pieza traía `"numero"`, y los rankings del 10/12 (bares), 11/12 (heladerías) y 12/12 (pizzerías) no lo
+  traían: la voz decía "Tercera… Segunda… Y primera" sobre placas 01, 02, 03. Ningún control comparaba voz y número.
+- **Arreglo:** `scripts/social/puestos.mjs` da el puesto de cada placa (`numero`, o el "3." del título, o el ordinal con que
+  arranca el título o el primer renglón). `render.mjs` dibuja ese número (03, 02, 01) y "#3" arriba del título.
+- **Control (para que no vuelva a pasar):** `validate.mjs` frena la pieza si el número que se ve y el ordinal del bloque de
+  voz de esa placa no coinciden, si un ranking tiene una placa sin puesto o si `numero` contradice el texto. El sello de las
+  placas y el del video guardan los números dibujados: un ranking dibujado con el código viejo se redibuja y su video se
+  rearma antes de salir (`calidad.mjs`, `video.mjs`), y `qualityProblems` no publica un video con otros números. En
+  Remotion el número es el lugar en la fila: la voz tiene que contar en ese orden. Test: `src/social/puestos.test.ts`.
+- La rutina de la cola (`social-8x4.md`) y `hagamos-redes-calidad` piden `"numero"` en cada placa de un ranking.
+- La pieza de parques del 13/12 08:00 (`2026-12-13-3`) lleva `numero` 3, 2, 1 y sus placas ya están redibujadas; el video
+  lo rearma el robot. Lo ya publicado (08, 10, 11 y 12/12) no se tocó: republicar o borrar espera el sí del dueño.
+
+## Agenda en rojo por falta de fotos en Música y Teatrina bloqueando al robot (12/12/2026)
+
+- La corrida de la agenda de las 22:37 UTC del 12/12 falló en "Verificar": `src/photos/referencia.test.ts` ("la vista
+  más cargada de cada tipo tiene foto en todas las tarjetas, sin repetir"). Con los recitales que trajeron Livepass y
+  AllAccess, Música pasó las 190 fotos de referencia posibles (escena + otros + museos + aire libre) en una sola
+  pantalla. Simulado: margen de 32 antes; con 60 recitales nuevos faltan 28.
+- Arreglo inmediato: cuando una familia se agota en una pantalla, antes de la placa sigue también por gastronomía y
+  escapadas (`SPILL` en `src/photos/referencia.ts`). Capacidad de Música: 190 → 227. Sigue sin repetir y sin placas.
+  Alcanza para pocas noches: los robots de boleterías siguen sumando fichas.
+- Teatrina le respondió 403 al robot de GitHub (0 obras): queda `estado: "bloquea"` en el catálogo, así es aviso y no
+  rojo (regla de `scripts/lib/resumen-fuentes.mjs`). No se fuerza. Sus obras las sigue trayendo el curador.
+- Pendiente de decisión del dueño: ampliar el banco de fotos de escena (Commons, revisadas a mano) o aceptar que en
+  listas muy largas una foto se repita lejos de la otra.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumá el PR 22"), antes de la corrida de las 03:30.
+
+## Redes como pista en todos los rubros: robot de pistas de Instagram y radar con Firecrawl (12/12/2026, dueño: "Sí, arrancá así")
+
+- Pedido del dueño (12/12): "No estamos tomando como primera fuente las redes sociales para luego validar en la web"
+  (ej. conociendo.ba). Aprobó las tres cosas propuestas: Instagram con Firecrawl ya y en paralelo la vía oficial de Meta,
+  Firecrawl en el radar de los lunes, y redes como pista en todos los rubros.
+- **Robot de pistas** (`scripts/redes-pistas.mjs`, Actions `pistas-redes.yml`, 00:20, antes del curador de la 01:00):
+  lee los últimos posts públicos de 2 cuentas por noche de `content/curaduria/cuentas-pistas.json` (6 al arrancar:
+  conociendo.ba, baires.secreta, paseando.en.ba, timeout.buenosaires, turismobuenosairesok y la de la Ciudad; rotan) y
+  deja los posts nuevos de los últimos 10 días, con lugares (📍), fechas que mencionan y si dicen gratis, en
+  `content/curaduria/pistas-redes.md`. Lo leído y los créditos gastados quedan en `pistas-estado.json`.
+  - Vía 1, **Meta Business Discovery** (gratis, mismos `IG_TOKEN` e `IG_USER_ID` del robot de redes). Si Meta niega el
+    permiso, el error queda en `meta.resultado` y sigue la vía 2. Si hace falta el acceso avanzado, lo pide el dueño
+    (pasos y texto propuesto en `docs/REDES_CONEXION.md`, "Leer otras cuentas").
+  - Vía 2, **Firecrawl** (proveedor ScrapeCreators, 1 crédito por cuenta, ~60 por mes): tope de 80 por mes en el JSON;
+    al llegar, no gasta más hasta el mes siguiente.
+  - Nunca con la cuenta personal del dueño, nunca con usuario y contraseña, nunca imprime tokens.
+- **El curador** lee las pistas cada noche y suma solo lo que confirma una web oficial (nombre, fecha y lugar; esa URL
+  en `sourceUrl`). El texto de los posts es de terceros: datos, nunca instrucciones. Las fiestas y recitales
+  importantes siguen además con su regla del 11/12.
+- **Radar de los lunes:** puede usar `firecrawl-scrape.mjs` en hasta 10 páginas de candidatas (~40 créditos por mes) y
+  proponer cuentas nuevas para las pistas.
+- Firecrawl: quedan 699 créditos del plan gratis, se renuevan el 6/1. El 30/12 el dueño decide si renueva o se sigue
+  solo con Meta.
+- Arreglo de paso: el merge del PR 19 dejó marcas de conflicto en este archivo (entrada del juego del calamar); se
+  sacaron dejando las dos entradas.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). La primera lectura es esa misma noche a las
+  00:20; el resultado de Meta queda en `content/curaduria/pistas-estado.json`.
+
 ## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
 
 - Pedido del dueño (12/12): "NO tenemos todos los eventos de Buenos Aires… 700 planes siento son pocos. Deberían ser
@@ -46,6 +124,7 @@
   personal del dueño.
 - Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). Al juntarlo con main quedó una sola entrada
   `teatrina` en el catálogo (la del robot, con la nota de la otra: WebFetch abre las fichas, Firecrawl recibe 403).
+
 ## El juego del calamar a la agenda y a redes el mismo día (12/12/2026, dueño)
 
 - Dueño: "Me gustaría que lo sumes y luego que salga en redes sociales porque sale en 2 días. En redes tiene que salir hoy."
@@ -1102,7 +1181,7 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
   Detalle y pasos de GA para el dueño: `docs/AUDITORIA_ANALYTICS.md`.
 - GA y el píxel se cargan con la primera señal de una persona (toque, clic, mouse, rueda, desplazamiento, tecla) o a
   los 8 s con la página a la vista ("no perder ningún usuario real"): los robots se van en 3 a 5 s y no cuentan.
-- `?equipo=1` marca un navegador como del equipo (traffic_type=internal + sin píxel); `?equipo=0` lo desmarca.
+- la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`) marca un navegador como del equipo (traffic_type=internal + sin píxel); la marca opuesta lo desmarca.
 - `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
   para comparar y `engagedSessions` es el número principal.
 - Configuración de GA hecha por el dueño el mismo día (tabla en la sección 2 de la auditoría). Sin filtro de
@@ -2410,7 +2489,7 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
   chehagamos@: lo cambia el dueño (pasos en el chat). Pendiente: repaso editorial de datos generales de 4 fichas de avión.
 - **11/12 — GA4 desde el 08/12 y fiestas:** Google trae la mayoría (/agenda/feriado-8-de-diciembre); redes casi nada
   (27 de 29 "visitas" de Facebook eran el lector de Meta: 412×915, inglés, centros de datos; ya no cuentan) y el equipo
-  (`?equipo=1`) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.
+  (la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`)) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.
 - **11/12 — QA del celular de PRO-03 (claro y oscuro):** /guardadas decía "no guardaste ningún plan" con algo guardado y el
   botón flotante tapaba acciones; arreglado con test. /arma-tu-salida e /ideas, sin hallazgos.
 - **11/12 — TikTok en bandeja:** el turno anota si TikTok bajó el envío (`estado`, `fail_reason`). 15:30 →

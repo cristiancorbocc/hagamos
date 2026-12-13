@@ -1,8 +1,8 @@
 ---
-description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en Instagram, TikTok, YouTube y Facebook, cada una con el circuito de calidad completo
+description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en las 5 redes (Instagram, TikTok, YouTube, Facebook y Threads), cada una con el circuito de calidad completo
 ---
 
-Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 8, 6 o 4 publicaciones
+Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 6 o 4 publicaciones (8 solo hasta el 09/12/2026)
 por día según la cadencia de abajo, cada una en las cinco redes (Instagram reel, TikTok video, YouTube Short, Facebook y Threads), decidido por el dueño
 el 04/12/2026.
 
@@ -32,7 +32,7 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 | 10/12/2026 (dueño, 09/12: "Podemos bajar a 6 piezas por día a partir de mañana") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
 | 30/01/2027 (siempre) | 4 | 08:00, 12:30, 18:30, 20:30 |
 
-Siempre en las 4 redes (y en Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
+Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 
 ## 1 bis. Con 24 h de anticipación (dueño, 07/12/2026: "al menos tenemos que tener todo el contenido a publicar 24 hs antes")
 
@@ -73,6 +73,8 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
   (`voz-editorial.mjs`, `formatos-editoriales.mjs`, `visual-history.mjs`) y `src/social/editorial.test.ts`.
   `"formatoCreativo"` (F01–F20) ya no se usa.
+  **Ranking** (dueño, 12/12/2026): cada placa lleva `"numero"` con su puesto (3, 2, 1 en el orden de la voz); la voz y
+  el número grande de la placa dicen lo mismo (`node scripts/social/puestos.mjs <stem>`).
 - **Contexto calendario y realidad porteña** (dueño, 06/12/2026, después del "after office del lunes" publicado un
   domingo víspera de finde XL): después del radar, `node scripts/social/seleccionar.mjs <fecha>` y en cada pieza
   `"contexto"` del turno; hook, guion y los copys de las 5 redes se escriben desde su ángulo. Si `validate.mjs` frena

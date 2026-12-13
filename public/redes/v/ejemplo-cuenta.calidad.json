@@ -1,10 +1,16 @@
 {
   "guion": "3bc24407729f45a5",
+  "numeros": [
+    1,
+    2,
+    3,
+    4
+  ],
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3320253,
+  "bitrate": 3319177,
   "seconds": 18.3,
   "music": "neosoul-urbano-reels-88",
   "voz": null,
@@ -12,7 +18,7 @@
   "vozLocutor": null,
   "sfx": false,
   "portada": 0,
-  "at": "2026-12-12T18:23:41.837Z",
+  "at": "2026-12-13T01:08:41.556Z",
   "ok": true,
   "problems": []
 }
