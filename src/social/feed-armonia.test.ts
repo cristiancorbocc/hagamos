@@ -1,7 +1,10 @@
 // Armonía de feed y coherencia de perfil (dueño, 06/12/2026): familias de portada, guardia, hilo narrativo, bitácora
 // de Threads, grilla maestra de portadas (sharp y Remotion) y portada como primer cuadro del video.
 import { existsSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// El registro real de podas (content/social) cambia cada noche: los tests no dependen de él (13/12/2026).
+vi.mock('../../scripts/social/podar-medios.mjs', async (orig) => ({ ...(await orig()), estaPodada: () => false }));
+
 import {
   FAMILIAS,
   FEED_DESDE,
