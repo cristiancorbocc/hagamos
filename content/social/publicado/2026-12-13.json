@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7718811004531951636",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-13T15:29:29.258Z"
+    "at": "2026-12-13T15:29:29.258Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2065652957457916",
@@ -30,6 +31,8 @@
     "titulo": "3 lugares de historia de Buenos Aires: ¿mito o verdad? #Shorts",
     "huella": "chehagamos-2026-12-13",
     "texto_final": "Tres lugares de historia: Manzana de las Luces, Museo Histórico Nacional y Cementerio de la Chacarita. Manzana de las Luces: cómo llegar y la fuente para confirmar horarios: https://www.chehagamos.com/yt/lugares/manzana-de-las-luces\n\n#buenosaires #historia",
-    "link_final": "https://www.chehagamos.com/yt/lugares/manzana-de-las-luces"
+    "link_final": "https://www.chehagamos.com/yt/lugares/manzana-de-las-luces",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
