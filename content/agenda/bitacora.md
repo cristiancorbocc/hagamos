@@ -15,6 +15,17 @@ Desde el 13/12/2026:
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 13/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 13/12/2026).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
+- Leo Simavorian en Cafe Berlin: se ve `livepass-87cs9k` (hasta el 14/12/2026); queda oculta `cur-leo-simavorian-cafe-berlin` (hasta el 13/12/2026).
+- The End en Cafe Berlin: se ve `livepass-1gre0w1` (hasta el 20/12/2026); queda oculta `cur-the-end-cafe-berlin` (hasta el 19/12/2026).
+- JAF en Café Berlín: se ve `cur-jaf-cafe-berlin` (hasta el 20/12/2026); queda oculta `livepass-94zzpu` (hasta el 20/12/2026).
+- Miguel Botafogo en Café Berlín: se ve `cur-miguel-botafogo-cafe-berlin` (hasta el 22/12/2026); queda oculta `livepass-fhrz9p` (hasta el 22/12/2026).
+- Más Música en Café Berlín: se ve `cur-mas-musica-cafe-berlin` (hasta el 13/12/2026); queda oculta `livepass-1nh18hw` (hasta el 13/12/2026).
+- Las Lobas y Astroarmonía en Café Berlín: se ve `cur-las-lobas-astroarmonia-cafe-berlin` (hasta el 14/12/2026); queda oculta `livepass-e58w8b` (hasta el 14/12/2026).
+- Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2: se ve `cur-sobredosis-de-soda-cafe-berlin` (hasta el 17/12/2026); queda oculta `livepass-uoshuk` (hasta el 17/12/2026).
+- Gabriel Carambula en Cafe Berlin: se ve `livepass-1teb48x` (hasta el 18/12/2026); queda oculta `cur-gabriel-carambula-cafe-berlin` (hasta el 17/12/2026).
+- Johnny Tedesco en Café Berlín: se ve `cur-johnny-tedesco-cafe-berlin` (hasta el 18/12/2026); queda oculta `livepass-4gl1xp` (hasta el 18/12/2026).
+- Klan en Cafe Berlin: se ve `livepass-8nq5p2` (hasta el 19/12/2026); queda oculta `cur-klan-cafe-berlin` (hasta el 18/12/2026).
+- Nicolás Bonillo en Café Berlín: se ve `cur-nicolas-bonillo-cafe-berlin` (hasta el 21/12/2026); queda oculta `livepass-109tglu` (hasta el 21/12/2026).
 <!-- /repetidos -->
 
 

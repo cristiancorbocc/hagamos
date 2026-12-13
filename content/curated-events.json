@@ -135,25 +135,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-arbol-konex-2026",
-    "title": "Árbol: último show del año",
-    "description": "Árbol, banda de rock con más de treinta años de historia, cierra el año en el patio del Konex, de pie y al aire libre, con los temas de siempre y lo de su disco Atemporal. Si llueve, pasa a la Sala de las Columnas.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "schedule": "Sábado 12 de diciembre: puertas a las 19, show a las 20. Patio.",
-    "sourceUrl": "https://entradas.cckonex.org/event/arbol",
-    "sourceName": "Ciudad Cultural Konex",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-cumbia-konex-damas-gratis",
     "title": "Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli",
     "description": "Noche de cumbia en el patio del Konex con Damas Gratis y Nico Mattioli, para bailar después de Navidad. Solo mayores de 18.",
@@ -342,29 +323,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-la-gente-timbre4",
-    "title": "La gente",
-    "description": "Obra dirigida por Maite Velo sobre una asamblea de vecinos que quiere cambiar algo en común y no logra ponerse de acuerdo. Teatro independiente para la noche del sábado.",
-    "category": "Teatro",
-    "venue": "Timbre 4 · Sala Boedo",
-    "address": "Boedo 640",
-    "barrio": "Almagro",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-05",
-      "2026-12-12"
-    ],
-    "schedule": "Sábados 5 y 12 de diciembre a las 22.30.",
-    "sourceUrl": "https://www.timbre4.com/teatro/1270-la-gente.html",
-    "sourceName": "Timbre 4",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-fernandez-fierro-caff-19-dic",
     "title": "Fernández Fierro y Al Amigo Todo en el CAFF",
     "description": "La orquesta de tango contemporáneo Fernández Fierro toca en su propio club de Almagro, en una noche compartida con el grupo Al Amigo Todo.",
@@ -468,48 +426,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-salon-manuel-belgrano-70-sivori",
-    "title": "70° Salón de Artes Plásticas Manuel Belgrano: inauguración",
-    "description": "Abre la edición aniversario del salón de arte con premio de la Ciudad: cerca de 200 obras elegidas por un jurado, en el museo frente al puente del Rosedal.",
-    "category": "Exposición",
-    "venue": "Museo Sívori",
-    "address": "Av. Infanta Isabel 555",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "schedule": "Sábado 12 de diciembre a las 12 (inauguración).",
-    "sourceUrl": "https://buenosaires.gob.ar/noticias/inaugura-el-70deg-salon-de-artes-plasticas-manuel-belgrano",
-    "sourceName": "Museo Sívori",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-la-forma-sonambula-cooperacion",
-    "title": "La forma sonámbula",
-    "description": "Obra que nació de una investigación teatral sobre la fuerza poética de los cuerpos y la actuación, con imágenes, textos y estructuras físicas. Para quien busca teatro experimental.",
-    "category": "Teatro",
-    "venue": "Espacio Experimental Leónidas Barletta",
-    "address": "Av. Roque Sáenz Peña 943",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-05",
-      "2026-12-12"
-    ],
-    "schedule": "Sábados 5 y 12 de diciembre a las 20.",
-    "sourceUrl": "https://www.centrocultural.coop/eventos/la-forma-sonambula",
-    "sourceName": "Centro Cultural de la Cooperación Floreal Gorini",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-el-campo-en-mi-extraordinaria-ccr",
     "title": "El campo en mí + Extraordinaria",
     "description": "Doble proyección de la directora Tamara Mesri: el cortometraje Extraordinaria, sobre una superheroína retirada de 75 años, y el documental El campo en mí, sobre la vida de su abuela.",
@@ -530,29 +446,6 @@
     "schedule": "Jueves 3, 10 y 17 de diciembre a las 18. Entrada libre y gratuita, sujeta a la capacidad de la sala; las reservas se hacen en Entradas BA.",
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-campo-en-mi-proyeccion-del-cortometraje-extraordinaria",
     "sourceName": "Centro Cultural Recoleta (Gobierno de la Ciudad)",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-elena-roger-en-concierto-coliseo",
-    "title": "Elena Roger en concierto",
-    "description": "Concierto íntimo con los éxitos que la consagraron en el teatro musical y la música popular, con Nicolás Guerschberg al piano.",
-    "category": "Música",
-    "venue": "Teatro Coliseo",
-    "address": "Marcelo T. de Alvear 1125",
-    "barrio": "Retiro",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-11",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-11",
-      "2026-12-12"
-    ],
-    "schedule": "Viernes 11 y sábado 12 de diciembre a las 20.30.",
-    "sourceUrl": "https://www.teatrocoliseo.org.ar/elena-roger-11-y-12-de-diciembre-20-30-hs-2026/",
-    "sourceName": "Teatro Coliseo",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
   },
@@ -621,28 +514,6 @@
     ],
     "schedule": "Jueves 17, viernes 18 y sábado 19 de diciembre a las 20.",
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/margarita",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-festival-la-portena-hipodromo-2026",
-    "title": "Festival La Porteña",
-    "description": "Jornada al aire libre de folklore, baile y cumbia para todas las edades, que cumple diez años. Cierra Karina «La Princesita».",
-    "category": "Música",
-    "venue": "Hipódromo de Palermo",
-    "address": "Av. del Libertador 4101",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre desde las 15.30.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/festival-la-portena",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -782,50 +653,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-visita-casal-de-catalunya-2026",
-    "title": "Casal de Catalunya: visita guiada al edificio modernista",
-    "description": "Recorrido por la sede de la colectividad catalana, fundada en 1886, con su teatro, biblioteca, Salón Blanco y Sala Gaudí. Mezcla arquitectura e historia de la inmigración.",
-    "category": "Paseo",
-    "venue": "Casal de Catalunya",
-    "address": "Chacabuco 863",
-    "barrio": "San Telmo",
-    "lat": -34.61812,
-    "lng": -58.37594,
-    "free": true,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 11 h. Gratis, con reserva previa.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/casal-de-catalunya-un-recorrido-por-la-historia-inmigrante-y-el-modernismo",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-recorrido-futbol-casco-historico-2026",
-    "title": "Casco Histórico en clave futbolera",
-    "description": "Circuito a pie que lee el centro histórico a través del fútbol como identidad colectiva, en el año en que la Ciudad es Capital Mundial del Deporte 2027.",
-    "category": "Paseo",
-    "venue": "Av. Belgrano y Av. 9 de Julio",
-    "address": "Av. Belgrano y Av. 9 de Julio",
-    "barrio": "Monserrat",
-    "lat": -34.6122,
-    "lng": -58.3815,
-    "free": true,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 10 h. Gratis.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/recorrido-tematico-casco-historico-en-clave-futbolera",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-recorrido-rock-casco-historico-2026",
     "title": "Rock en el Casco Histórico",
     "description": "Recorrido a pie por los puntos del centro ligados al rock nacional, desde sus orígenes en los años 50. Sale de la puerta del Teatro Avenida.",
@@ -866,28 +693,6 @@
     ],
     "schedule": "Domingo 6 y sábado 26 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/ano-2000-carrera-mortal-rutas-salvajes",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-ccr-el-prisionero-de-zenda",
-    "title": "El prisionero de Zenda",
-    "description": "Aventura de 1952 con Stewart Granger, sobre un hombre idéntico al rey de un reino lejano.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/el-prisionero-de-zenda",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -959,28 +764,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-orquesta-del-plata-anfiteatro-centenario-2026",
-    "title": "Orquesta del Plata en el Anfiteatro del Parque Centenario",
-    "description": "Concierto gratuito al aire libre en el anfiteatro del parque. Se suspende por lluvia.",
-    "category": "Música",
-    "venue": "Anfiteatro del Parque Centenario",
-    "address": "Av. Leopoldo Marechal 832",
-    "barrio": "Caballito",
-    "lat": -34.6066,
-    "lng": -58.4357,
-    "free": true,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 20 h. Entrada libre y gratuita.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/la-orquesta-del-plata-0",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-escalandrum-piazzolla-74-centenario-2026",
     "title": "Escalandrum presenta Piazzolla 74",
     "description": "El sexteto de Pipi Piazzolla lleva al jazz las obras de su abuelo, tal como las grabó en vivo en el Teatro Colón. Gratis y al aire libre.",
@@ -998,28 +781,6 @@
     ],
     "schedule": "Domingo 13 de diciembre a las 20 h. Entrada gratuita; se suspende por lluvia.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/escalandrum-presenta-piazzolla-74",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-cuarto-soda-arena-sur-2026",
-    "title": "El Cuarto Soda: tributo a Soda Stereo",
-    "description": "Show que recorre la historia de Soda Stereo, de los hits obligados a los temas que piden los fanáticos, armado como fiesta de fin de año.",
-    "category": "Música",
-    "venue": "Arena Sur",
-    "address": "Av. Sáenz 459",
-    "barrio": "Nueva Pompeya",
-    "lat": -34.64482,
-    "lng": -58.4163,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 20 h.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/el-cuarto-soda",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -1683,29 +1444,6 @@
     "ticketUrl": "https://venti.live/evento/bailaromorir-party-lalifest-aftershow-en-humboldt-niceto-club-18-a-os"
   },
   {
-    "id": "cur-la-rolinga-stone-konex-2026",
-    "title": "La Rolinga Stone en Konex",
-    "description": "Show de medianoche en Ciudad Cultural Konex.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "lat": -34.60605,
-    "lng": -58.41027,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, puerta 0.30 h.",
-    "sourceUrl": "https://www.cckonex.org/",
-    "sourceName": "Ciudad Cultural Konex",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03",
-    "ticketUrl": "https://entradas.cckonex.org/event/la-rolinga-stone"
-  },
-  {
     "id": "cur-bebop-rb-collective-miercoles-2026",
     "title": "Bebop R&B Collective: miércoles de diciembre",
     "description": "Ciclo de R&B y soul con banda residente y dos elencos de cantantes que se alternan: Stevie Wonder, Anita Baker, D’Angelo. El 30 hay edición especial de cierre de año.",
@@ -1754,46 +1492,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-04",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/7029e92a-a0a4-4761-806e-d6fa23bb5e4c"
-  },
-  {
-    "id": "cur-elis-y-tom-bebop-2026",
-    "title": "Elis & Tom, con Josi Dias e Iván Buraschi",
-    "description": "Homenaje al disco de 1974 de Elis Regina y Tom Jobim, con la cantante Josi Dias y el pianista Iván Buraschi.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "schedule": "Sábado 12 de diciembre a las 20 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/1545fdc9-acc1-44e5-92ec-9be03c3c9333",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/1545fdc9-acc1-44e5-92ec-9be03c3c9333"
-  },
-  {
-    "id": "cur-prince-experience-bebop-2026",
-    "title": "La Fundación de Funk: Prince Experience",
-    "description": "Tributo a Prince con tres voces, vientos y mucho groove funk, para bailar sus grandes éxitos.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "schedule": "Sábado 12 de diciembre a las 22.30 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c6136f7f-8759-443d-8dd9-f83a7dbaee7a",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-04",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c6136f7f-8759-443d-8dd9-f83a7dbaee7a"
   },
   {
     "id": "cur-grito-sagrado-bebop-2026",
@@ -1982,30 +1680,6 @@
     "sourceName": "Timbre 4",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-04"
-  },
-  {
-    "id": "cur-abierto-argentino-polo-palermo-2026",
-    "title": "133° Abierto Argentino de Polo",
-    "description": "Fase de Palermo del torneo de polo con ocho equipos, en el Campo Argentino de Polo. Quedan fechas el sábado 5, el domingo 6 y la final del sábado 12.",
-    "category": "Deporte",
-    "venue": "Campo Argentino de Polo",
-    "address": "Av. del Libertador y Dorrego",
-    "barrio": "Palermo",
-    "lat": -34.5683,
-    "lng": -58.4272,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-05",
-      "2026-12-06",
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 5, domingo 6 y sábado 12 de diciembre; la ficha de la Ciudad indica las 14 h. Confirmá el horario en la boletería porque el calendario cambió.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/133deg-abierto-argentino-de-polo",
-    "sourceName": "Agenda de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-05"
   },
   {
     "lat": null,
@@ -2240,28 +1914,6 @@
     "fetchedAt": "2026-12-06"
   },
   {
-    "id": "cur-prisionero-de-zenda-recoleta-2026-12-12",
-    "title": "El prisionero de Zenda en Sábados de superacción",
-    "description": "Clásico de aventuras en pantalla grande, dentro del ciclo mensual que recupera el cine de los sábados de la tele de antes.",
-    "category": "Cine",
-    "venue": "Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 18 h. Sin cargo para argentinos y residentes, con reserva en Entradas BA; sujeto a capacidad de sala.",
-    "sourceUrl": "https://www.centroculturalrecoleta.org/agenda/ciclos/sabados-de-superaccion",
-    "sourceName": "Centro Cultural Recoleta",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
-  },
-  {
     "id": "cur-back-to-black-20-anos-bebop",
     "title": "Back to Black, 20 años: homenaje a Amy Winehouse",
     "description": "Mariú Fernández repasa en vivo el disco de Amy Winehouse con soul, jazz y R&B, en la noche de Navidad.",
@@ -2375,29 +2027,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71"
-  },
-  {
-    "id": "cur-candlelight-juan-luis-guerra-aca",
-    "title": "Candlelight: tributo a Juan Luis Guerra",
-    "description": "Concierto de una hora a la luz de las velas con canciones de Juan Luis Guerra, en el auditorio del Automóvil Club Argentino.",
-    "category": "Música",
-    "venue": "Automóvil Club Argentino",
-    "address": "Av. del Libertador 1850",
-    "barrio": "Recoleta",
-    "lat": -34.58294,
-    "lng": -58.40016,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 17:30 h en el Auditorio Carman. Dura una hora.",
-    "sourceUrl": "https://feverup.com/m/736931",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/736931"
   },
   {
     "id": "cur-candlelight-coldplay-imagine-dragons-aca",
@@ -3512,29 +3141,6 @@
     "ticketUrl": "https://www.tuentrada.com/monte-adentro-rondeman"
   },
   {
-    "id": "cur-fiesta-back-to-the-80s-vorterix",
-    "title": "Fiesta Back to the 80s en Teatro Vorterix",
-    "description": "Fiesta con música de los años 80 en el Teatro Vorterix, en Colegiales. El show arranca pasada la medianoche.",
-    "category": "Fiesta",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre; el show empieza a las 23:59 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/fiesta--back-to-the-80s--",
-    "sourceName": "AllAccess",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://www.allaccess.com.ar/event/fiesta--back-to-the-80s--"
-  },
-  {
     "id": "cur-dolina-venganza-sera-terrible-trastienda",
     "title": "Alejandro Dolina y Patricio Barton: La venganza será terrible",
     "description": "Alejandro Dolina y Patricio Barton llevan al escenario de La Trastienda el programa radial en versión de show en vivo.",
@@ -3552,28 +3158,6 @@
       "2026-12-23"
     ],
     "schedule": "Miércoles 9 de diciembre a las 21 h (entradas agotadas) y función nueva el miércoles 23 a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-marcela-morelo-cumpleanos-trastienda",
-    "title": "Marcela Morelo celebra su cumpleaños",
-    "description": "Marcela Morelo festeja su cumpleaños con un show en La Trastienda.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre a las 21 h.",
     "sourceUrl": "https://www.latrastienda.com/",
     "sourceName": "La Trastienda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -3711,116 +3295,6 @@
     "sourceName": "La Trastienda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-gustavo-cordera-caravana-vorterix",
-    "title": "Gustavo Cordera y La Caravana despiden el año",
-    "description": "Recital de cierre de año con los clásicos de Cordera y su banda en Teatro Vorterix.",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/gustavo-cordera-y-la-caravana",
-    "sourceName": "AllAccess · Teatro Vorterix",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-kurz-y-amigos-roxy-live",
-    "title": "Kurz y amigos en The Roxy Live",
-    "description": "Ale Kurz, ex El Bordo, festeja su cumpleaños con invitados y toca temas de su disco \"La otra mitad\".",
-    "category": "Música",
-    "venue": "The Roxy Live",
-    "address": "Cnel. Niceto Vega 5542",
-    "barrio": "Palermo",
-    "lat": -34.58714,
-    "lng": -58.43897,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 19 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/kurz-amigos",
-    "sourceName": "AllAccess · The Roxy Live",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-de-la-rose-c-art-media",
-    "title": "De La Rose en C Art Media",
-    "description": "La cantante puertorriqueña de reggaetón presenta en Chacarita su gira \"Tu Vaquerita Reggaetonera\".",
-    "category": "Música",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 20 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/de-la-rose",
-    "sourceName": "AllAccess · C Art Media",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-del-lado-b-10-anios-roxy-grill",
-    "title": "Del Lado B: 10 años de homenaje al rock nacional",
-    "description": "Banda tributo que repasa clásicos del rock argentino para celebrar su década en The Roxy Bar & Grill.",
-    "category": "Música",
-    "venue": "The Roxy Bar & Grill",
-    "address": "Av. Federico Lacroze 3499",
-    "barrio": "Colegiales",
-    "lat": -34.58033,
-    "lng": -58.45097,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 20.30 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/del-lado-b---homenaje-al-rock-nacional",
-    "sourceName": "AllAccess · The Roxy Bar & Grill",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-fiesta-debar-20-anios-roxy-live",
-    "title": "Fiesta Debar 20 años",
-    "description": "Fiesta de cierre del aniversario del bar Debar con rock de los 90 y 2000 y metal para cantar y bailar, en The Roxy Live.",
-    "category": "Fiesta",
-    "venue": "The Roxy Live",
-    "address": "Cnel. Niceto Vega 5542",
-    "barrio": "Palermo",
-    "lat": -34.58714,
-    "lng": -58.43897,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 23.59 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/fiesta-debar-20-anios",
-    "sourceName": "AllAccess · The Roxy Live",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
   },
   {
     "id": "cur-genova-amuleto-roxy-live",
@@ -4578,25 +4052,6 @@
     "schedule": "Del 12 al 26 de diciembre, a las 22.30 h. Elegí fecha en la ficha.",
     "sourceUrl": "https://www.atrapalo.com.ar/entradas/martin-pugliese-verano-y-stand-up_e4938892/",
     "sourceName": "Atrápalo · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
-    "id": "cur-cosenza-crobar-2026-12-12",
-    "title": "Cosenza, Fran Tettamanti, Lulù Matheou y Pato Mallet & Tres en Crobar",
-    "description": "Noche de música electrónica en la pista principal de Crobar, con cuatro artistas en el cartel.",
-    "category": "Fiesta",
-    "venue": "Crobar",
-    "address": "Paseo de la Infanta, Bosques de Palermo",
-    "barrio": "Palermo",
-    "lat": -34.5692392,
-    "lng": -58.420215,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "schedule": "Sábado 12 de diciembre, desde las 23.59 h.",
-    "sourceUrl": "https://www.crobar.com.ar/club",
-    "sourceName": "Crobar",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-10"
   },
@@ -5378,52 +4833,6 @@
     "sourceUrl": "https://www.tuentrada.com/visita-guiada-amia",
     "sourceName": "AMIA (entradas en Tuentrada)",
     "ticketUrl": "https://www.tuentrada.com/visita-guiada-amia"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "id": "cur-el-reloj-zabala-frezza-cafe-berlin",
-    "title": "El Reloj, Zabala y Frezza en Café Berlín",
-    "description": "Show en vivo de Zabala y Frezza en el escenario de Café Berlín, en Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 20 h.",
-    "sourceUrl": "https://livepass.com.ar/events/el-reloj-zabala-frezza-en-cafe-berlin-2026-12-12-20-00-00-0300",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/el-reloj-zabala-frezza-en-cafe-berlin-2026-12-12-20-00-00-0300"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "id": "cur-zurdo-araoz-cafe-berlin",
-    "title": "Ariel \"Zurdo\" Araoz en Café Berlín",
-    "description": "Show en vivo de Ariel \"Zurdo\" Araoz en la función de medianoche de Café Berlín.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 23 h.",
-    "sourceUrl": "https://livepass.com.ar/events/ariel-zurdo-araoz-en-cafe-berlin-2026-12-12-23-00-00-0300",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/ariel-zurdo-araoz-en-cafe-berlin-2026-12-12-23-00-00-0300"
   },
   {
     "lat": -34.59295,
@@ -6455,29 +5864,6 @@
     "sourceUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin",
     "sourceName": "Café Berlín (venta en Livepass)",
     "ticketUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin"
-  },
-  {
-    "lat": -34.589729,
-    "lng": -58.435387,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-vale-tubert-ccnu",
-    "title": "Vale Tubert en el Centro Cultural Nueva Uriarte",
-    "description": "Show de Vale Tubert en la sala de Uriarte, en Palermo.",
-    "category": "Música",
-    "venue": "Centro Cultural Nueva Uriarte",
-    "address": "Uriarte 1289",
-    "barrio": "Palermo",
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "days": [
-      "2026-12-12"
-    ],
-    "schedule": "Sábado 12 de diciembre, a las 20 h.",
-    "sourceUrl": "https://livepass.com.ar/events/vale-tubert-en-ccnu-2026-12-12-20-00-00-0300",
-    "sourceName": "Centro Cultural Nueva Uriarte (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/vale-tubert-en-ccnu-2026-12-12-20-00-00-0300"
   },
   {
     "lat": -34.589729,
