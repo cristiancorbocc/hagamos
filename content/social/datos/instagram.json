@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T21:43:27.173Z",
+  "fetchedAt": "2026-12-13T23:28:39.290Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
@@ -16,11 +16,11 @@
       "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
-        "saved": 0,
+        "reach": 44,
+        "views": 54,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
       "timestamp": "2026-12-13T18:29:04+0000",
       "insights": {
-        "reach": 21,
-        "views": 33,
+        "reach": 35,
+        "views": 46,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5M6dNCPzG/",
       "timestamp": "2026-12-13T15:29:18+0000",
       "insights": {
-        "reach": 44,
-        "views": 55,
+        "reach": 52,
+        "views": 64,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
       "timestamp": "2026-12-13T00:58:46+0000",
       "insights": {
-        "reach": 104,
-        "views": 110,
+        "reach": 105,
+        "views": 113,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 54,
-        "views": 64,
+        "reach": 55,
+        "views": 66,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -107,16 +107,16 @@
       "id": "17908523439361972",
       "caption": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
       "timestamp": "2026-12-12T23:30:30+0000",
       "insights": {
-        "reach": 24,
-        "views": 26,
+        "reach": 25,
+        "views": 28,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
