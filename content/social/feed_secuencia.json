@@ -1,6 +1,6 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-12",
+ "actualizado": "2026-12-13",
  "entradas": [
   {
    "stem": "2026-12-06-3",
@@ -672,7 +672,7 @@
    "barrio": "Palermo",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T23:43:38.079Z"
+   "at": "2026-12-13T00:58:09.908Z"
   },
   {
    "stem": "2026-12-12",
@@ -686,7 +686,7 @@
    "barrio": "Caballito",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T23:43:38.064Z"
+   "at": "2026-12-13T00:58:09.892Z"
   },
   {
    "stem": "2026-12-12-6",
@@ -700,7 +700,7 @@
    "barrio": "San Telmo",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T23:43:38.312Z"
+   "at": "2026-12-13T00:59:27.317Z"
   },
   {
    "stem": "2026-12-12-7",
@@ -714,7 +714,7 @@
    "barrio": "San Nicolás",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T23:43:38.317Z"
+   "at": "2026-12-13T00:59:27.321Z"
   },
   {
    "stem": "2026-12-12-9",
@@ -728,7 +728,7 @@
    "barrio": "Palermo",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T23:43:50.866Z"
+   "at": "2026-12-13T00:59:27.338Z"
   },
   {
    "stem": "2026-12-12-5",
@@ -742,7 +742,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T23:43:38.298Z"
+   "at": "2026-12-13T00:59:27.304Z"
   },
   {
    "stem": "2026-12-12-8",
@@ -756,7 +756,7 @@
    "barrio": "Chacarita",
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-12T23:43:50.856Z"
+   "at": "2026-12-13T00:59:27.333Z"
   },
   {
    "stem": "2026-12-12-4",
@@ -769,8 +769,8 @@
    "encuadre": "dividido",
    "barrio": "Balvanera",
    "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-11T18:31:12.953Z"
+   "estado": "publicada",
+   "at": "2026-12-13T00:59:27.297Z"
   },
   {
    "stem": "2026-12-13-3",

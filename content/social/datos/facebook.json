@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-12T23:43:53.004Z",
+  "fetchedAt": "2026-12-13T00:59:28.268Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109269499566504",
+      "createdAt": "2026-12-13T00:59:21+0000",
+      "url": "https://www.facebook.com/reel/1496509432446434/",
+      "text": "Un sábado de noche en Balvanera: Café de los Angelitos, Grau Cebichería, VR Parque, El Beso y Konex.\nEl show de tango conviene reservarlo; confirmá días y horar",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109256467566504",
       "createdAt": "2026-12-12T23:32:46+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-10T11:00:01+0000",
       "url": "https://www.facebook.com/reel/2067892670494850/",
       "text": "Palermo sin Rosedal: tres paradas, en orden.\n\n11:00 Museo Evita\n12:30 Museo de Arte Decorativo\n14:00 Ecoparque\n\nLas horas son una sugerencia de ruta; confirmá e",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122107901253566504",
-      "createdAt": "2026-12-10T01:00:19+0000",
-      "url": "https://www.facebook.com/reel/4268117259984872/",
-      "text": "¿Cuál sos vos? El Beso, un salón chico y tradicional del centro, o Club Sunderland, el club de barrio de Villa Urquiza.\nConfirmá qué milonga hay cada día en la ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

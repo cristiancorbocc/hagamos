@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T23:43:37.886Z",
+  "fetchedAt": "2026-12-13T00:58:09.654Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 7,
+        "views": 7,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
       "timestamp": "2026-12-12T23:30:30+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 2,
+        "views": 2,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,11 +48,11 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 23,
-        "views": 35,
-        "saved": 0,
+        "reach": 50,
+        "views": 54,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
       "insights": {
-        "reach": 46,
-        "views": 55,
+        "reach": 58,
+        "views": 65,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 58,
-        "views": 63,
+        "reach": 59,
+        "views": 64,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -112,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
-        "reach": 114,
+        "reach": 115,
         "views": 135,
         "saved": 2,
         "shares": 0,
