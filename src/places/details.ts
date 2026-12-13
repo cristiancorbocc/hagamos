@@ -2026,7 +2026,7 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   'Puerto Madero':
     'Puerto Madero es el antiguo puerto reciclado: diques, docks de ladrillo, el Puente de la Mujer y, al lado, la Reserva Ecológica Costanera Sur, el mejor lugar para caminar junto al río.',
   Almagro:
-    'Almagro es barrio de cafés y de tango: la Confitería Las Violetas, el bar El Banderín con sus banderines de fútbol, La Catedral Club para bailar, la sala Timbre 4 y cervecerías para el after office.',
+    'Almagro es barrio de cafés y de tango: la Confitería Las Violetas, el bar El Banderín con sus banderines de fútbol, La Catedral Club para bailar, la sala Timbre 4 y cervecerías para el after office, como Hormiga Negra, sobre Lavalle.',
   Boedo:
     'Boedo es el barrio del tango Sur: la Esquina Homero Manzi en San Juan y Boedo, el Café Margot y, a pasos, Timbre 4, una de las grandes salas del teatro independiente.',
   Mataderos:
