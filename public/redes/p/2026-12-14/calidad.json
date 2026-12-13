@@ -9,10 +9,12 @@
   ],
   "maxUpscale": 1.15,
   "guion": "43772d935d768132",
-  "at": "2026-12-12T17:16:18.912Z",
+  "numeros": [
+    1,
+    2,
+    3
+  ],
+  "at": "2026-12-13T03:04:50.422Z",
   "zonas": "2026-12-11-maqueta",
-  "zonaSegura": [],
-  "sinMapa": [
-    "parque-sarmiento"
-  ]
+  "zonaSegura": []
 }

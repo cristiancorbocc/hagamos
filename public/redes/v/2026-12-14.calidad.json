@@ -1,0 +1,25 @@
+{
+  "guion": "4987675f00134c91",
+  "numeros": [
+    1,
+    2,
+    3
+  ],
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 673986,
+  "seconds": 19.8,
+  "music": "afro-groove-reels-100",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "innovar",
+  "vozPerfil": "aprobada",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-13T03:06:08.145Z",
+  "ok": true,
+  "problems": []
+}
