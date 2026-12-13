@@ -15,7 +15,7 @@
 | 115 | 0 | remotion-lista | 15 a 25 s | 3 bares notables de Buenos Aires para un día de lluvia #Shorts |
 | 91 | 0 | paseo | 15 a 25 s | 3 lugares con historia en Buenos Aires #Shorts |
 | 68 | 0 | placas | 15 a 25 s | 3 heladerías con historia en Buenos Aires #Shorts |
-| 45 | 0 | placas | 15 a 25 s | 5 paradas con historia en Monserrat, Buenos Aires #Shorts |
+| 47 | 0 | placas | 15 a 25 s | 5 paradas con historia en Monserrat, Buenos Aires #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |

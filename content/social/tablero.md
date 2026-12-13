@@ -1,17 +1,17 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-13 03:04 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-13 05:26 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-12 22:00 | Un sábado de noche en Balvanera | Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00 | 10 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | 11 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-12 19:00 | Qué hacer en Buenos Aires hoy | – | 4 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-12 18:45 | ¿Jugar El juego del calamar de verdad? Llega a Buenos Aires | Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45 | 51 | 1 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-12 18:30 | 3 pizzerías clásicas para el sábado | Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre "mandáselo", a las 18:30 | 58 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | 61 | 0 / 0 / 0 | 1.6 % | 76 | 1 / 0 / 0 | 1.3 % |
-| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 51 | 0 / 0 / 0 | 3.9 % | – | – | – |
-| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 116 | 2 / 0 / 0 | 4.3 % | 152 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-12 22:00 | Un sábado de noche en Balvanera | Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00 | 51 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | 16 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-12 19:00 | Qué hacer en Buenos Aires hoy | – | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-12 18:45 | ¿Jugar El juego del calamar de verdad? Llega a Buenos Aires | Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45 | 54 | 1 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-12 18:30 | 3 pizzerías clásicas para el sábado | Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre "mandáselo", a las 18:30 | 62 | 0 / 0 / 0 | 1.6 % | – | – | – |
+| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | 64 | 0 / 0 / 0 | 1.6 % | 76 | 1 / 0 / 0 | 1.3 % |
+| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 53 | 0 / 0 / 0 | 3.8 % | – | – | – |
+| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 124 | 2 / 0 / 0 | 4.0 % | 152 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-11 22:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | 104 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-11 20:30 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
@@ -25,7 +25,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-10 20:30 | Un almacén de 1769 que hoy es tanguería | Formato zoom en exploración: un lugar, tres datos con fuente y cierre para mandar, a las 20:30 | 65 | 0 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-10 18:30 | 3 bares notables con historia para una tarde de semana | Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30 | 7 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-10 15:30 | Buenos Aires vieja: 3 paradas con historia | Formato historia en exploración con paseo de fotos reales: tres lugares con historia, de La Boca a Saavedra, a las 15:30 | 123 | 1 / 0 / 0 | 3.3 % | – | – | – |
-| 2026-12-10 12:30 | Núñez más allá de la cancha: no te pierdas esto | Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre "guardalo", a las 12:30 (iteración: horario) | 8 | 1 / 0 / 0 | 25.0 % | – | – | – |
+| 2026-12-10 12:30 | Núñez más allá de la cancha: no te pierdas esto | Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre "guardalo", a las 12:30 (iteración: horario) | 9 | 1 / 0 / 0 | 22.2 % | – | – | – |
 | 2026-12-10 08:00 | Palermo sin Rosedal: 3 paradas en orden | Micro-itinerario de Palermo (Museo Evita, Arte Decorativo y Ecoparque) con gancho de curiosidad por el orden, a las 08:00; iteración: barrio nuevo | – | – | – | – | – | – |
 | 2026-12-09 22:00 | Tango de salón o milonga de club de barrio | Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00 | – | – | – | – | – | – |
 | 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | – | – | – | – | – | – |

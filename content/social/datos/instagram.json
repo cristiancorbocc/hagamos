@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-13T03:04:33.290Z",
+  "fetchedAt": "2026-12-13T05:26:48.287Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 19,
+    "followers_count": 20,
     "follows_count": 2,
     "media_count": 73
   },
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
       "timestamp": "2026-12-13T00:58:46+0000",
       "insights": {
-        "reach": 10,
-        "views": 17,
+        "reach": 51,
+        "views": 63,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 11,
-        "views": 12,
+        "reach": 16,
+        "views": 20,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
       "timestamp": "2026-12-12T23:30:30+0000",
       "insights": {
-        "reach": 4,
-        "views": 4,
+        "reach": 5,
+        "views": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 51,
-        "views": 56,
+        "reach": 54,
+        "views": 61,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -75,16 +75,16 @@
       "id": "18019935050995161",
       "caption": "Tres pizzerías clásicas para un sábado, de la tercera a la primera.\n\n3. El Cuartito (Retiro): sigue en el mismo local de Talcahuano, con mesas compartidas y bar",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
       "insights": {
-        "reach": 58,
-        "views": 65,
+        "reach": 62,
+        "views": 69,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 61,
-        "views": 67,
+        "reach": 64,
+        "views": 70,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
       "insights": {
-        "reach": 51,
-        "views": 63,
+        "reach": 53,
+        "views": 66,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
-        "reach": 116,
-        "views": 136,
+        "reach": 124,
+        "views": 145,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -320,8 +320,8 @@
       "permalink": "https://www.instagram.com/p/DgxelLbkb4n/",
       "timestamp": "2026-12-10T15:29:22+0000",
       "insights": {
-        "reach": 8,
-        "views": 18,
+        "reach": 9,
+        "views": 19,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
