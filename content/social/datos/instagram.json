@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-13T15:28:32.492Z",
+  "fetchedAt": "2026-12-13T15:43:30.408Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 20,
     "follows_count": 2,
-    "media_count": 74
+    "media_count": 75
   },
   "media": [
+    {
+      "id": "18135747559810331",
+      "caption": "Tres lugares de historia de Buenos Aires, ¿mito o verdad?\n\n1. Manzana de las Luces (Monserrat): además de colegio, incluye la Iglesia de San Ignacio, la más ant",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg5M6dNCPzG/",
+      "timestamp": "2026-12-13T15:29:18+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18113930798189875",
       "caption": "Tres parques para un domingo a la mañana, del tercero al primero.\n\n3. Barrancas de Belgrano (Belgrano): parque en desnivel con glorieta, a metros del Barrio Chi",
@@ -112,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 85,
-        "views": 98,
+        "reach": 91,
+        "views": 99,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18134663980858723",
-      "caption": "Buenos Aires vieja: tres paradas con historia, de La Boca a Saavedra.\n\nBar El Estaño 1880, en La Boca: activo en la zona desde 1880, famoso por su mostrador de ",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgxzKhszGaL/",
-      "timestamp": "2026-12-10T18:29:41+0000",
-      "insights": {
-        "reach": 123,
-        "views": 166,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 6
       }
     }
   ]
