@@ -939,6 +939,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-13T15:55:02.419Z"
+  },
+  {
+   "stem": "2026-12-15-3",
+   "date": "2026-12-15",
+   "publishAt": "08:00",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Villa Crespo",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-13T17:16:51.088Z"
   }
  ]
 }
