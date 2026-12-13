@@ -2555,13 +2555,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Severnaya_Stena_Bouldering_Gym_SpB.jpg"
  },
- "musica-19": {
-  "file": "Rockenheim 2014 Stages before Festival.jpg",
-  "author": "ZweiteVersuchung",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Rockenheim_2014_Stages_before_Festival.jpg"
- },
  "musica-25": {
   "file": "Oamaru Public Gardens - Band Rotunda and lawn area.jpg",
   "author": "David Nind",
@@ -2576,20 +2569,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bandshell-1.jpg"
  },
- "musica-28": {
-  "file": "Elagin island. Music pavilion. Hall.jpg",
-  "author": "Александр Байдуков",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Elagin_island._Music_pavilion._Hall.jpg"
- },
- "musica-29": {
-  "file": "Budweiser Stage 2023 outside.jpg",
-  "author": "Moxy",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Budweiser_Stage_2023_outside.jpg"
- },
  "musica-30": {
   "file": "Cassel Open Air Theatre at Doane College.jpg",
   "author": "Kellynkerr",
@@ -2597,26 +2576,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Cassel_Open_Air_Theatre_at_Doane_College.jpg"
  },
- "musica-31": {
-  "file": "XX0989 - Kobe FESPIC Night Stage Drum Kit - 5 of 6 - Scan.jpg",
-  "author": "Don Worley",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:XX0989_-_Kobe_FESPIC_Night_Stage_Drum_Kit_-_5_of_6_-_Scan.jpg"
- },
  "musica-32": {
   "file": "Fender Blues Deluxe Guitar Amplifier.jpg",
   "author": "TaurusEmerald",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fender_Blues_Deluxe_Guitar_Amplifier.jpg"
- },
- "musica-33": {
-  "file": "M-AUDIO Accent 88 key stage piano with hammer action, with M-AUDIO AV32.1 2.1 channel powered speaker system - 2016 NAMM Show (2016-01-24 18.28.15 by Pete Brown @ Flickr 24297339840).jpg",
-  "author": "Pete Brown",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:M-AUDIO_Accent_88_key_stage_piano_with_hammer_action,_with_M-AUDIO_AV32.1_2.1_channel_powered_speaker_system_-_2016_NAMM_Show_(2016-01-24_18.28.15_by_Pete_Brown_@_Flickr_24297339840).jpg"
  },
  "musica-34": {
   "file": "Mixing console.jpg",
@@ -2632,13 +2597,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:The_Cavern_Club_stage_set_up,_Mathew_Street,_Liverpool,_2012.jpg"
  },
- "musica-36": {
-  "file": "Facing the stage of the open air theatre - geograph.org.uk - 4016183.jpg",
-  "author": "Pauline E",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Facing_the_stage_of_the_open_air_theatre_-_geograph.org.uk_-_4016183.jpg"
- },
  "musica-37": {
   "file": "Miles on Stage (3452773408).jpg",
   "author": "Faisal Akram from Dhaka, Bangladesh",
@@ -2653,13 +2611,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Symphony_Hall_Birmingham_ceiling.jpg"
  },
- "musica-39": {
-  "file": "Interior of The Music Hall, Aberdeen.jpg",
-  "author": "Ian Watt",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Interior_of_The_Music_Hall,_Aberdeen.jpg"
- },
  "musica-40": {
   "file": "Firenze, Auditorium Fondazione CR - Organo a canne, Tromboncini 8'.jpg",
   "author": "Pufui PcPifpef",
@@ -2673,20 +2624,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Iconica_Vegas_Recording_Studio,_Control_Room.jpg"
- },
- "musica-42": {
-  "file": "CC Japanese pianist playing grand piano in a concert hall.jpg",
-  "author": "Musicipedia",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:CC_Japanese_pianist_playing_grand_piano_in_a_concert_hall.jpg"
- },
- "musica-43": {
-  "file": "Bow Fiddle Rock East.jpg",
-  "author": "Lucas Kendall",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Bow_Fiddle_Rock_East.jpg"
  },
  "musica-44": {
   "file": "Cello strung gut.JPG",
@@ -2723,13 +2660,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flute_with_musicial_notes.jpg"
  },
- "musica-49": {
-  "file": "Biram harp.jpg",
-  "author": "Amadouibrahim2",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Biram_harp.jpg"
- },
  "musica-50": {
   "file": "Toetsen Johannusorgel Heilig Hartkerk Hasselt.jpg",
   "author": "LanderBik",
@@ -2751,13 +2681,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Berliner_Record_Player_in_the_Phono_Museum.jpg"
  },
- "musica-53": {
-  "file": "Music stand of Music Salon at TAPO 1F 20190908.jpg",
-  "author": "Solomon203",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Music_stand_of_Music_Salon_at_TAPO_1F_20190908.jpg"
- },
  "musica-54": {
   "file": "Bateria.jpg",
   "author": "Danel Solabarrieta",
@@ -2771,27 +2694,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:A_Red_Piano_at_the_Stage.jpg"
- },
- "ref-escena-15": {
-  "file": "RuRu at TAPO Music Salon stage 20190901d.jpg",
-  "author": "Solomon203",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:RuRu_at_TAPO_Music_Salon_stage_20190901d.jpg"
- },
- "ref-escena-16": {
-  "file": "Alphorn & Wood bass - Daebang Little Switzerland.jpg",
-  "author": "Jinho Jung from Seoul, South Korea",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Alphorn_%26_Wood_bass_-_Daebang_Little_Switzerland.jpg"
- },
- "ref-escena-17": {
-  "file": "Microphone and Standing Bass with Contemporary Photo - Sun Studio - Memphis - Tennessee - USA.jpg",
-  "author": "Adam Jones, Ph.D.",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Microphone_and_Standing_Bass_with_Contemporary_Photo_-_Sun_Studio_-_Memphis_-_Tennessee_-_USA.jpg"
  },
  "ref-escena-18": {
   "file": "Bandoneon-inside.jpg",
@@ -2813,13 +2715,6 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Dorfler%26JorkaTenorSaxophone.jpg"
- },
- "ref-escena-21": {
-  "file": "Jurandy do Sax tocando Bolero de Ravel no rio Paraíba.jpg",
-  "author": "Rosanetur",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Jurandy_do_Sax_tocando_Bolero_de_Ravel_no_rio_Para%C3%ADba.jpg"
  },
  "ref-escena-22": {
   "file": "5-piece drum kit with two crash cymbals.jpg",
@@ -2898,25 +2793,11 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Theatre_interior,_December_2013.jpg"
  },
- "teatro-26": {
-  "file": "Roman theatre, interior, Orange, Provence, France-LCCN2001698596.jpg",
-  "author": "Photochrom Print Collection",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Roman_theatre,_interior,_Orange,_Provence,_France-LCCN2001698596.jpg"
- },
  "teatro-27": {
   "file": "Inside the Teresa Yuchengco Auditorium, view from stage.jpg",
   "author": "Kinlonfan",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Teresa_Yuchengco_Auditorium,_view_from_stage.jpg"
- },
- "teatro-28": {
-  "file": "HK YTM Kln West 西九龍文化區 WKCD HKPM 香港故宮文化博物館 Hong Kong Palace Museum 賽馬會演講廳 HKJC Auditorium red seats n interior design July 2022 Px3 16.jpg",
-  "author": "LAMBGRABUSAM 73820T ONFAT",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HK_YTM_Kln_West_%E8%A5%BF%E4%B9%9D%E9%BE%8D%E6%96%87%E5%8C%96%E5%8D%80_WKCD_HKPM_%E9%A6%99%E6%B8%AF%E6%95%85%E5%AE%AE%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Palace_Museum_%E8%B3%BD%E9%A6%AC%E6%9C%83%E6%BC%94%E8%AC%9B%E5%BB%B3_HKJC_Auditorium_red_seats_n_interior_design_July_2022_Px3_16.jpg"
  }
 };
