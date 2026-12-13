@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Más fotos de escena para la agenda: Música 227 → 262 sin repetir (13/12/2026, dueño: "Ampliar el banco de fotos")
+
+- Por qué: con los recitales de Livepass y AllAccess, /agenda/categoria/musica se quedó sin fotos de referencia
+  distintas (agenda en rojo el 12/12). El arreglo de ese día (reserva de otras familias) alcanzaba para pocas noches.
+  Opciones que se le dieron al dueño: ampliar el banco o permitir que una foto se repita lejos en listas largas. Eligió
+  ampliar el banco.
+- Qué entró: 35 fotos nuevas de Wikimedia Commons (licencia libre, mismos filtros de `scripts/photo-pool.mjs`): música
+  24 → 43 (salas, órgano, estudio, consolas, instrumentos de cerca, discos), ref-escena 13 → 21 (piano, bandoneón,
+  saxo, baterías, salas) y teatro 18 → 26 (salas y platea). Revisadas a mano en hojas de contacto: salieron 17 (gente
+  reconocible, cosas que no son escena, una casi igual a otra); quedaron en `exclude` para que no vuelvan.
+- Capacidad de una pantalla de Música: 227 → 262 fotos distintas. Con la agenda de hoy (164 tarjetas) sobran ~104;
+  aguanta ~100 recitales más. Si vuelve a quedar corto, se repite este paso con búsquedas nuevas.
+- Cómo se bajaron: este sandbox no llega a Commons, así que un flujo temporal de GitHub Actions corrió el script en la
+  rama, dejó las hojas de contacto para revisar y se borró antes de sumar a main.
+- Sumado a main el 13/12 con el OK del dueño ("Sumarlo").
+
 ## La voz y el número de la placa dicen el mismo puesto (12/12/2026, dueño)
 
 - Pedido del dueño (12/12): "el contenido en redes sociales tiene una disociación entre la locución y el número de las
