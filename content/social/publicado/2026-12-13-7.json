@@ -12,5 +12,13 @@
     "format": "photo",
     "at": "2026-12-13T21:29:28.936Z",
     "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1549403160393793",
+    "url": "https://www.facebook.com/reel/1549403160393793",
+    "format": "reel",
+    "at": "2026-12-13T21:29:40.745Z",
+    "texto_final": "Devoto un domingo. Plaza Arenales en pareja, Café de García con amigos y Bar Alemán con hambre.\nConfirmá días y horarios en la fuente. Los 3 lugares de Villa Devoto, con mapa y cómo llegar: https://www.chehagamos.com/fb/barrios/villa-devoto",
+    "link_final": "https://www.chehagamos.com/fb/barrios/villa-devoto"
   }
 }
