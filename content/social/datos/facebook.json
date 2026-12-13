@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-13T20:43:32.142Z",
+  "fetchedAt": "2026-12-13T21:31:05.070Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109599913566504",
+      "createdAt": "2026-12-13T21:29:58+0000",
+      "url": "https://www.facebook.com/reel/1549403160393793/",
+      "text": "Devoto un domingo. Plaza Arenales en pareja, Café de García con amigos y Bar Alemán con hambre.\nConfirmá días y horarios en la fuente. Los 3 lugares de Villa De",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109561099566504",
       "createdAt": "2026-12-13T18:29:39+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-10T23:30:24+0000",
       "url": "https://www.facebook.com/reel/2517558022068137/",
       "text": "El Viejo Almacén, en Independencia 303 (San Telmo):\nel edificio funcionaba como almacén en 1769 y en 1969 Edmundo Rivero lo convirtió en templo del tango. Es ce",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108322165566504",
-      "createdAt": "2026-12-10T21:30:55+0000",
-      "url": "https://www.facebook.com/reel/1167237682426578/",
-      "text": "Tres bares notables con historia para una tarde de semana:\n36 Billares (Monserrat), La Biela (Recoleta) y Las Violetas (Almagro). Es un orden editorial, ¿cuál p",
       "reactions": 0,
       "comments": 0,
       "shares": 0
