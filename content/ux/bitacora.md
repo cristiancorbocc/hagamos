@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (13/12/2026) · blog, páginas en inglés y 404 (domingo)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:visual` (120 vistas, sin avisos) y `qa:flujos` (15 recorridos) en verde. `visual.json` y `flujos.json` de producción sin problemas.
+- Mirado en celular oscuro: /blog (filtros con contador, tarjetas parejas con foto y acciones) y /en (título, guías, barra inferior en inglés). Sin textos cortados ni encimados; la barra inferior sobre el contenido es artefacto de captura de página entera. No se vio la 404 en capturas (no está en las vistas de qa:visual) ni la compu al detalle. Sin arreglos hoy: nada visible lo justificaba.
+
 ## Guardián UX (12/12/2026) · fichas de actividad y de plan, búsqueda (sábado)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
