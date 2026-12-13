@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-13T13:43:26.375Z",
+  "fetchedAt": "2026-12-13T15:30:49.942Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109510207566504",
+      "createdAt": "2026-12-13T15:29:59+0000",
+      "url": "https://www.facebook.com/reel/2065652957457916/",
+      "text": "Tres lugares de historia de Buenos Aires, ¿mito o verdad?\nManzana de las Luces (Monserrat), Museo Histórico Nacional (San Telmo) y Cementerio de la Chacarita. C",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109421569566504",
       "createdAt": "2026-12-13T10:59:37+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-10T18:30:17+0000",
       "url": "https://www.facebook.com/reel/2187895195420616/",
       "text": "Buenos Aires vieja, tres paradas con historia:\nel Bar El Estaño 1880 (La Boca), el Café de García (Devoto) y Raíces (Saavedra). Confirmá días y horarios en la f",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108203983566504",
-      "createdAt": "2026-12-10T15:29:58+0000",
-      "url": "https://www.facebook.com/reel/1142683245195045/",
-      "text": "Núñez más allá de la cancha: el Monumental, Bodegón 1901, Jobs Núñez, La Escuela y Al Fondo Bar.\nLos días de partido o recital el estadio y el bodegón no abren ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

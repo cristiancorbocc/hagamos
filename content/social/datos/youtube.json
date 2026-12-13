@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-13T13:43:26.805Z",
+  "fetchedAt": "2026-12-13T15:30:52.045Z",
   "account": {
     "viewCount": "8328",
     "subscriberCount": "8",
     "hiddenSubscriberCount": false,
-    "videoCount": "62"
+    "videoCount": "63"
   },
   "videos": [
+    {
+      "id": "hocSGOh4s58",
+      "title": "3 lugares de historia de Buenos Aires: ¿mito o verdad? #Shorts",
+      "publishedAt": "2026-12-13T15:30:05Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "GItGIu7Y4rA",
       "title": "3 parques de Buenos Aires, un domingo a la mañana #Shorts",
       "publishedAt": "2026-12-13T10:59:56Z",
       "privacy": "public",
-      "viewCount": "1",
+      "viewCount": "21",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -89,7 +100,7 @@
       "title": "5 paradas para un sábado en Palermo, Buenos Aires #Shorts",
       "publishedAt": "2026-12-12T10:59:31Z",
       "privacy": "public",
-      "viewCount": "38",
+      "viewCount": "40",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -144,7 +155,7 @@
       "title": "Los Galgos o Bar de Cao: 2 bares notables #Shorts",
       "publishedAt": "2026-12-11T15:30:11Z",
       "privacy": "public",
-      "viewCount": "1",
+      "viewCount": "2",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "319",
       "likeCount": "2",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "WJ0OxtawSkY",
-      "title": "Palermo sin Rosedal: 3 paradas en orden #Shorts",
-      "publishedAt": "2026-12-10T11:00:05Z",
-      "privacy": "public",
-      "viewCount": "33",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
