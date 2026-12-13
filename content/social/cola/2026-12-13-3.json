@@ -48,6 +48,7 @@
     {
       "kind": "item",
       "title": "Barrancas de Belgrano",
+      "numero": 3,
       "lines": [
         "Tercera: un parque en desnivel con glorieta.",
         "Está a metros del Barrio Chino."
@@ -59,6 +60,7 @@
     {
       "kind": "item",
       "title": "Parque Saavedra",
+      "numero": 2,
       "lines": [
         "Segunda: pasto, árboles y una calesita renovada.",
         "Lo eligen las familias del barrio."
@@ -70,6 +72,7 @@
     {
       "kind": "item",
       "title": "Rosedal",
+      "numero": 1,
       "lines": [
         "Primero: miles de rosales junto al lago de Palermo.",
         "Temprano hay menos gente."

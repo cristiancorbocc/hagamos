@@ -73,6 +73,8 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
   visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
   (`voz-editorial.mjs`, `formatos-editoriales.mjs`, `visual-history.mjs`) y `src/social/editorial.test.ts`.
   `"formatoCreativo"` (F01–F20) ya no se usa.
+  **Ranking** (dueño, 12/12/2026): cada placa lleva `"numero"` con su puesto (3, 2, 1 en el orden de la voz); la voz y
+  el número grande de la placa dicen lo mismo (`node scripts/social/puestos.mjs <stem>`).
 - **Contexto calendario y realidad porteña** (dueño, 06/12/2026, después del "after office del lunes" publicado un
   domingo víspera de finde XL): después del radar, `node scripts/social/seleccionar.mjs <fecha>` y en cada pieza
   `"contexto"` del turno; hook, guion y los copys de las 5 redes se escriben desde su ángulo. Si `validate.mjs` frena
