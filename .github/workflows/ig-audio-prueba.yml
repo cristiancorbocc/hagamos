@@ -1,0 +1,46 @@
+# Prueba de solo lectura de la API de audio de Instagram (dueño, 13/12/2026): qué temas de la biblioteca de Instagram nos
+# ofrece la API, para decidir si los reels salen con música en tendencia. No publica ni cambia nada en la cuenta.
+# Corre sola cuando cambia el script y a mano desde Actions. Deja content/social/ig-audio-prueba.json en main.
+name: Prueba de audio de Instagram
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/social/ig-audio-prueba.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-audio-prueba
+  cancel-in-progress: true
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar
+        run: npm ci --no-audit --no-fund
+      - name: Leer la biblioteca de audio
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node scripts/social/ig-audio-prueba.mjs
+      - name: Guardar en main
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/social/guardar.mjs -m "Redes: prueba de audio de Instagram [skip ci]" content/social/ig-audio-prueba.json
