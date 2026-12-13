@@ -12,5 +12,13 @@
     "format": "photo",
     "at": "2026-12-13T18:29:15.117Z",
     "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1849037656300698",
+    "url": "https://www.facebook.com/reel/1849037656300698",
+    "format": "reel",
+    "at": "2026-12-13T18:29:27.666Z",
+    "texto_final": "Recoleta sin la foto de siempre: Centro Cultural Recoleta, Museo Xul Solar y Biblioteca Nacional.\nEl error típico es saltearte la visita guiada. Confirmá días y horarios en la fuente. Los 2 lugares de Recoleta, con mapa y cómo llegar: https://www.chehagamos.com/fb/barrios/recoleta",
+    "link_final": "https://www.chehagamos.com/fb/barrios/recoleta"
   }
 }
