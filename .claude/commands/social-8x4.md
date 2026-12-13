@@ -8,7 +8,7 @@ el 04/12/2026.
 
 ## 1. Turnos y archivos (hora de Buenos Aires)
 
-> Desde el 14/12/2026 rigen 4 turnos: 08:00, 15:30, 18:30 y 22:00 (dueño, 13/12/2026: "4 por día ya"). Las filas 10:30, 12:30, 17:30 y 20:30 son solo historia.
+> Dueño, 13/12/2026 (tarde): del 14/12 al 31/12 vuelven los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00) y desde el 01/01/2027 quedan 4 (08:00, 15:30, 18:30, 22:00). Los 6 moldes de video aprobados ese día (`docs/REDES_MOLDES.md`) son la forma de trabajo: una pieza con `"molde"` y `"piezaDelDueno"` ya tiene su video hecho y **no se toca ni se reemplaza**; los turnos sin molde los sigue cubriendo esta rutina.
 > **Nada repetido en el mes** (dueño, 13/12/2026; `scripts/social/sin-repetir.mjs`, lo frena `validate.mjs`): un lugar no vuelve en 30 días, un tema (parques, pizzerías, bares notables, heladerías…) sale una vez por semana como mucho, historia o "ayer y hoy" hasta 2 por semana (lunes a domingo). Antes de elegir lugares: `node scripts/social/sin-repetir.mjs <fecha>` (lista lo bloqueado). **Instagram solo reels** desde el 14/12 (`instagram.format` "reel"; los carruseles tuvieron 5 a 8 de alcance).
 
 | Turno | Archivo en `content/social/cola/` | Carpeta de placas |
@@ -32,7 +32,8 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 | 05/12/2026 al 09/12/2026 | 8 | los 8 de la tabla |
 | 10/12/2026 (dueño, 09/12: "Podemos bajar a 6 piezas por día a partir de mañana") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
 | 13/12/2026 (ya habían salido 08:00 y 12:30) | 5 | 08:00, 12:30, 15:30, 18:30, 22:00 |
-| 14/12/2026 en adelante (dueño, 13/12: "4 por día ya"; los 4 de mejor alcance en IG según `content/social/datos/informe.md`) | 4 | 08:00, 15:30, 18:30, 22:00 |
+| 14/12/2026 al 31/12/2026 (dueño, 13/12 tarde: "volvamos a los 6 videos por día … de acá a fin de año") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
+| 01/01/2027 en adelante (dueño, 13/12: "a partir de enero podemos bajar a 4"; los 4 de mejor alcance en IG) | 4 | 08:00, 15:30, 18:30, 22:00 |
 
 Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 

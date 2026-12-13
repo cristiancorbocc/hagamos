@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: 6 moldes de video aprobados, 6 por día hasta fin de año y música en tendencia (13/12/2026, dueño)
+
+- **Moldes:** el dueño aprobó 6 moldes, uno por uno: Se termina, Gratis y bueno, La historia detrás, ¿Mito o verdad?, ¿De qué
+  barrio es? y Plan según el cielo. "El nuevo playbook va a ser esto": `docs/REDES_MOLDES.md`. Un molde se repite con
+  contenido siempre distinto; del 7 en adelante se suman al playbook.
+- **Cadencia:** "volvamos a los 6 videos por día … de acá a fin de año. Y a partir de enero podemos bajar a 4". Son 6 turnos
+  del 14/12 al 31/12 y 4 desde el 01/01/2027 (`CADENCIA` en validate.mjs).
+- **Música:** el dueño quiere temas en tendencia en todas las redes, automáticos.
+  - Instagram: hay API oficial de biblioteca (`/ig_audio` + `audio_configuration`); la prueba de lectura dio 198 temas,
+    con hits reales en la lista de tendencia.
+  - TikTok: solo por publicación directa, que pide la auditoría de TikTok.
+  - Facebook, Threads, YouTube y Pinterest: no hay vía legal. Llevan música propia de MusicGen al estilo de lo que pega.
+  - Nunca se pega un tema de una biblioteca en el archivo para otra red: la licencia es por red.
+- **Pendiente 👤:** si se pide la auditoría de publicación directa de TikTok.
+
 ## Redes: nada repetido en el mes, solo reels y 4 por día ya (13/12/2026, dueño)
 - Datos: 0 compartidos en 60 piezas, carruseles de IG con 5 a 8 de alcance contra ~70 de los reels, ganchos y parques
   repetidos (Rosedal, Barrancas, Saavedra, Sarmiento).

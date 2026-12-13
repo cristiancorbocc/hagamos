@@ -49,9 +49,11 @@ describe('reemplazo en el mismo horario', () => {
     expect(turnosVacios('2026-12-10', ['2026-12-10-3'], '10:15')).toEqual([]);
     expect(turnosVacios('2026-12-10', ['2026-12-10-3', '2026-12-10', '2026-12-10-6'], '17:15')).toEqual([]);
     expect(turnosVacios('2026-12-10', [], '12:10').map((x: { hora: string }) => x.hora)).toEqual(['08:00', '12:30']);
-    // Desde el 14/12/2026, 4 por día (dueño, 13/12: "4 por día ya"): 08:00, 15:30, 18:30 y 22:00; ni 12:30 ni 20:30.
-    expect(turnosVacios('2026-12-14', ['2026-12-14-3'], '12:10')).toEqual([]);
-    expect(turnosVacios('2026-12-14', ['2026-12-14-3', '2026-12-14-6'], '20:15')).toEqual([{ hora: '18:30', stem: '2026-12-14-7' }]);
+    // Del 14/12 al 31/12/2026 vuelven los 6 por día (dueño, 13/12 tarde): 12:30 y 20:30 también piden reserva.
+    expect(turnosVacios('2026-12-14', ['2026-12-14-3'], '12:10').map((x: { hora: string }) => x.hora)).toEqual(['12:30']);
+    // Desde el 01/01/2027, 4 por día (08:00, 15:30, 18:30 y 22:00): ni 12:30 ni 20:30.
+    expect(turnosVacios('2027-01-04', ['2027-01-04-3'], '12:10')).toEqual([]);
+    expect(turnosVacios('2027-01-04', ['2027-01-04-3', '2027-01-04-6'], '20:15')).toEqual([{ hora: '18:30', stem: '2027-01-04-7' }]);
   });
 });
 

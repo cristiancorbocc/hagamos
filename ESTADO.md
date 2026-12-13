@@ -28,7 +28,7 @@ Horas de Buenos Aires (UTC−3).
 | 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`; desde el 10/12 también la puntualidad de la semana por red), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube `trig_01QtiEXT7aiEsLT9WwvieiR6` y `trig_01KdVxuxq7giM4YksDwSk6fT` | `content/orquestador/` |
 | Cada subida | Avisar a IndexNow solo lo que cambió (desde el 10/12; antes, todo el sitemap a las 10:30) | Actions `subida-cloudflare.yml` | — |
 | 15:00 | Curador gastronómico: tanda de comer y beber (sellos abiertos, dos fuentes, cupo por barrio, sin Maps) | Rutina nube `trig_01RJgrsxNu6q9VZd7CPSvSKM` | `src/places/`, `content/gastronomia/bitacora.md` |
-| 08:00, 15:30, 18:30, 22:00 (4 por día desde el 14/12; el 13/12 salieron 5) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
+| 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 (6 por día del 14/12 al 31/12; 4 desde el 01/01/2027: 08:00, 15:30, 18:30, 22:00) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
 | Lunes | Resumen semanal, reporte semanal, banco sin créditos | Actions `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml` | `content/semanal/` |
 | Cada push a main | CI completo (Cloudflare ya no construye: el dueño lo apagó el 10/12) | `ci.yml` | — |
@@ -37,6 +37,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Redes, moldes de video (13/12, dueño):** 6 moldes aprobados = nuevo playbook (`docs/REDES_MOLDES.md`, fuente en `remotion/moldes/`). Salen por la vía "aprobado por el dueño" con `scripts/social/pieza-molde.mjs` hasta que el robot los arme solo (próximo paso). 14/12: 12:30 Plan según el cielo y 20:30 La historia detrás (Cabildo); 15/12 en adelante, más moldes con contenido nuevo. Música: Instagram tiene API de biblioteca (prueba OK, 198 temas, `content/social/ig-audio-prueba.json`); el resto de las redes, música propia. 👤 Pendiente del dueño: decidir si pide la auditoría de publicación directa de TikTok (única vía para temas de moda automáticos ahí).
 - **Redes, reglas del dueño del 13/12 (0 compartidos en 60 piezas):** nada repetido en el mes (`scripts/social/sin-repetir.mjs`
   en `validate.mjs` y `reemplazo.mjs`: lugar 30 días, tema 1 por semana, historia hasta 2 por semana), Instagram solo reels
   (`SOLO_REELS_DESDE`, publish convierte un carrusel en reel), 4 por día desde ya (08:00, 15:30, 18:30, 22:00, por datos de

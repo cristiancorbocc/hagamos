@@ -1,25 +1,24 @@
 {
-  "guion": "61c4c89a39acc551",
-  "numeros": [
-    3,
-    2,
-    1
-  ],
+  "guion": "c1ccad4f1a784ad0",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 303348,
-  "seconds": 20.7,
-  "music": "afro-groove-reels-100",
+  "bitrate": 3290111,
+  "seconds": 35.8,
+  "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
-  "vozCierre": "te-tiramos",
-  "vozPerfil": "charla",
   "sfx": true,
-  "portada": 0.2,
-  "at": "2026-12-13T11:02:28.713Z",
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "historia-detras",
+    "musica": "propia (cama-lofi-voz-82, MusicGen)"
+  },
+  "at": "2026-12-13T20:10:10.857Z",
   "ok": true,
   "problems": []
 }

@@ -52,13 +52,17 @@ export const soloReels = (post) =>
  * Dueño, 13/12/2026: "4 por día ya" (estaba previsto para el 30/01/2027). Los 4 turnos salen de los datos
  * (content/social/datos/informe.md, alcance de IG por horario): 08:00 (93), 15:30 (65), 22:00 (54) y 18:30 (47); salen
  * 12:30 (38) y 20:30 (29). Arranca hoy mismo: el 13/12 ya no sale la de las 20:30.
+ * Dueño, 13/12/2026 (tarde, con los 6 moldes nuevos aprobados): "volvamos a los 6 videos por día … de acá a fin de año. Y a
+ * partir de enero podemos bajar a 4". Del 14/12 al 31/12 vuelven los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00);
+ * desde el 01/01/2027, los 4 de mejor alcance.
  */
 export const CADENCIA = [
   { desde: '2026-12-04', turnos: SLOTS },
   { desde: '2026-12-10', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
   // El 13/12 ya habían salido las de las 08:00 y las 12:30: ese día quedan 5 (sale la de las 20:30).
   { desde: '2026-12-13', turnos: ['08:00', '12:30', '15:30', '18:30', '22:00'] },
-  { desde: '2026-12-14', turnos: ['08:00', '15:30', '18:30', '22:00'] },
+  { desde: '2026-12-14', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
+  { desde: '2027-01-01', turnos: ['08:00', '15:30', '18:30', '22:00'] },
 ];
 /**
  * @param {any} [date]

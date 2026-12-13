@@ -136,7 +136,10 @@ describe('ocho turnos por día y YouTube Shorts', () => {
     expect(slotsFor('2026-12-10')).not.toContain('17:30');
     // Dueño, 13/12/2026: "4 por día ya" (estaba previsto para el 30/01/2027); el 13/12 quedan 5 (sale la de las 20:30).
     expect(slotsFor('2026-12-13')).toEqual(['08:00', '12:30', '15:30', '18:30', '22:00']);
-    expect(slotsFor('2026-12-14')).toEqual(['08:00', '15:30', '18:30', '22:00']);
+    // Dueño, 13/12/2026 (tarde): 6 por día del 14/12 al 31/12 con los moldes nuevos; 4 desde el 01/01/2027.
+    expect(slotsFor('2026-12-14')).toEqual(['08:00', '12:30', '15:30', '18:30', '20:30', '22:00']);
+    expect(slotsFor('2026-12-31')).toHaveLength(6);
+    expect(slotsFor('2027-01-01')).toEqual(['08:00', '15:30', '18:30', '22:00']);
     expect(slotsFor('2027-01-02')).toHaveLength(4);
     expect(slotsFor('2027-01-30')).toHaveLength(4);
     expect(slotsFor('2027-08-15')).toHaveLength(4);

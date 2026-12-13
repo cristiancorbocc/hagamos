@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "20:30",
+  "pillar": "Historia",
+  "molde": "historia-detras",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "El Cabildo de Buenos Aires está incompleto #Shorts",
+    "description": "Al Cabildo de Buenos Aires le faltan arcos: la historia detrás. Un día en el centro histórico: https://www.chehagamos.com/recorridos/centro-historico\n\n#buenosaires #historia"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/recorridos/centro-historico",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 3 \"La historia detrás\" aprobado por el dueño el 13/12/2026 con esta misma pieza: el Cabildo de Buenos Aires y los arcos que le cortaron (datos de Wikipedia).",
+    "musica": "propia (cama-lofi-voz-82, MusicGen)"
+  },
+  "sources": [
+    "https://es.wikipedia.org/wiki/Cabildo_de_Buenos_Aires",
+    "src/places/recorridos.ts#centro-historico"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Cabildo que ves está incompleto",
+      "subtitle": "La historia detrás"
+    },
+    {
+      "kind": "closing",
+      "title": "La historia completa",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos.\n\nGuardalo para cuando pases por Plaza de Mayo. Un día en el centro histórico, en chehagamos.com\n\n#buenosaires #historia #cabildo #centrohistorico"
+  },
+  "facebook": {
+    "text": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos. Un día en el centro histórico: https://www.chehagamos.com/recorridos/centro-historico"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Al Cabildo le faltan arcos",
+    "caption": "El Cabildo de Buenos Aires está incompleto. ¿Lo sabías? Comentá qué dato no sabías. Más en chehagamos.com #buenosaires #historia #cabildo"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-14-7",
+      "publishAt": "18:30",
+      "barrio": "San Nicolás"
+    }
+  }
+}

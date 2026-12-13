@@ -874,15 +874,15 @@
    "stem": "2026-12-14",
    "date": "2026-12-14",
    "publishAt": "12:30",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "Saavedra",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T03:04:50.974Z"
+   "at": "2026-12-13T20:10:08.305Z"
   },
   {
    "stem": "2026-12-14-6",
@@ -921,10 +921,10 @@
    "dominante": "papel",
    "densidad": "alta",
    "encuadre": "tipografico",
-   "barrio": "Almagro",
+   "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T09:18:20.074Z"
+   "at": "2026-12-13T20:10:10.225Z"
   },
   {
    "stem": "2026-12-14-4",

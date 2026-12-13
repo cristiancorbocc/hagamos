@@ -13,7 +13,7 @@ la web), fotos reales, nada inventado, sin precios ni horarios garantizados, con
 
 **Dueño, 13/12/2026** (0 compartidos en 60 piezas, carruseles de IG con 5 a 8 de alcance, los mismos parques): **nada
 repetido en el mes** (lugar 30 días, tema una vez por semana: `sin-repetir.mjs`, lo frena `validate.mjs`), **Instagram
-solo reels**, **4 por día ya** (08:00, 15:30, 18:30, 22:00), historia o "ayer y hoy" hasta 2 por semana sin lugares
+solo reels**, **6 por día del 14/12 al 31/12 y 4 desde el 01/01/2027** (dueño, 13/12 tarde; moldes aprobados en `docs/REDES_MOLDES.md`), historia o "ayer y hoy" hasta 2 por semana sin lugares
 repetidos, opinión editorial en Threads con argumento y sin rankings inventados, estudio de cuentas mensual con la vara
 del dueño (`content/social/referentes/cuentas.json`, `vara`: influencers con cara, no para copiar) y grupos de Facebook
 no viables (Meta sacó la API de grupos el 22/04/2024). Detalle: `docs/REDES_PLAYBOOK.md` §4.

@@ -1,25 +1,24 @@
 {
-  "guion": "4987675f00134c91",
-  "numeros": [
-    1,
-    2,
-    3
-  ],
+  "guion": "5deda524577e1dcd",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 673986,
-  "seconds": 19.8,
-  "music": "afro-groove-reels-100",
+  "bitrate": 6486517,
+  "seconds": 26.2,
+  "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
-  "vozCierre": "innovar",
-  "vozPerfil": "aprobada",
   "sfx": true,
-  "portada": 0.2,
-  "at": "2026-12-13T03:06:08.145Z",
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "plan-segun-el-cielo",
+    "musica": "propia (groove-house-tiktok-122, MusicGen)"
+  },
+  "at": "2026-12-13T20:10:09.131Z",
   "ok": true,
   "problems": []
 }

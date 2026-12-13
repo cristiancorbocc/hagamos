@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "12:30",
+  "pillar": "Plan para hoy",
+  "molde": "plan-segun-el-cielo",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo en Buenos Aires #Shorts",
+    "description": "Lunes de tormenta en Buenos Aires: bowling en Paloko, boulder en V_ONCE y escape room en Game House. Más planes con lluvia: https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia\n\n#buenosaires #lluvia"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 6 \"Plan según el cielo\" (v2) aprobado por el dueño el 13/12/2026; pronóstico real de CABA para el lunes 14/12 (Open-Meteo: 76 % de lluvia, tormenta de 15 a 19 h) y tres planes bajo techo que abren los lunes (Paloko, V_ONCE, Game House).",
+    "musica": "propia (groove-house-tiktok-122, MusicGen)"
+  },
+  "sources": [
+    "src/places/places.ts#paloko-bowling",
+    "src/places/places.ts#v-once-escalada",
+    "src/places/places.ts#game-house",
+    "https://www.instagram.com/palokobowling/",
+    "https://www.instagram.com/v_once_escalada/",
+    "https://www.gamehouseba.com/es/palermo",
+    "https://open-meteo.com/"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "mediodía",
+    "es_feriado": false,
+    "clima_caba": {
+      "lluvia": 76,
+      "tormenta": true
+    }
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Hoy llueve? ¡Mejor!",
+      "subtitle": "3 planes bajo techo"
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes para hoy",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo para este lunes de tormenta en Buenos Aires ⛈️\n\n01 Bowling en Paloko\n02 Boulder en V_ONCE\n03 Escape room en Game House\n\nMandáselo a tu plan B. Más planes con lluvia en chehagamos.com\n\n#buenosaires #quehacerenbuenosaires #lluvia #planesbajotecho"
+  },
+  "facebook": {
+    "text": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo para este lunes de tormenta: bowling en Paloko, boulder en V_ONCE y escape room en Game House. Más planes con lluvia: https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo",
+    "caption": "Lunes de tormenta en Buenos Aires: bowling, boulder o escape room. ¿Cuál elegís? Más en chehagamos.com #buenosaires #quehacerenbuenosaires #lluvia"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-14-3",
+      "publishAt": "08:00",
+      "barrio": "San Telmo"
+    }
+  }
+}
