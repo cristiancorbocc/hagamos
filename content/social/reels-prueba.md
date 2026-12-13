@@ -1,11 +1,11 @@
 # Reels de prueba de Instagram
 
-Lo escribe el robot (scripts/social/reels-prueba.mjs); datos al 2026-12-12. Prueba = Instagram lo muestra solo a gente que no sigue la cuenta y lo pasa al perfil si rinde.
+Lo escribe el robot (scripts/social/reels-prueba.mjs); datos al 2026-12-13. Prueba = Instagram lo muestra solo a gente que no sigue la cuenta y lo pasa al perfil si rinde.
 
 | Grupo | Reels | Alcance prom. | Vistas prom. | Guardados prom. | Compartidos prom. |
 |---|---|---|---|---|---|
 | De prueba | 0 | – | – | – | – |
-| Normales | 15 | 64 | 75 | 0,5 | 0,0 |
+| Normales | 15 | 59 | 70 | 0,5 | 0,0 |
 
 **Veredicto:** Todavía no alcanza: hacen falta 5 reels de cada lado (hay 0 de prueba y 15 normales).
 

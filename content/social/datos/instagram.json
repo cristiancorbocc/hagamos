@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-13T00:58:09.654Z",
+  "fetchedAt": "2026-12-13T03:04:33.290Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 19,
     "follows_count": 2,
-    "media_count": 72
+    "media_count": 73
   },
   "media": [
+    {
+      "id": "17973579696207763",
+      "caption": "Un sábado de noche en Balvanera: cinco paradas entre tango, cebiche y juegos.\n\nCafé de los Angelitos: café histórico ligado a Gardel, con espectáculos de tango\n",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
+      "timestamp": "2026-12-13T00:58:46+0000",
+      "insights": {
+        "reach": 10,
+        "views": 17,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18129353080907334",
       "caption": "Un sábado de noche en Chacarita, según con quién vayas.\n\nEn pareja: La Fuerza, con vermut propio hecho con uvas de Mendoza\nCon hambre: Albamonte, bodegón ítalo-",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 7,
-        "views": 7,
+        "reach": 11,
+        "views": 12,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
       "timestamp": "2026-12-12T23:30:30+0000",
       "insights": {
-        "reach": 2,
-        "views": 2,
+        "reach": 4,
+        "views": 4,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 50,
-        "views": 54,
+        "reach": 51,
+        "views": 56,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -80,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 59,
-        "views": 64,
+        "reach": 61,
+        "views": 67,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -96,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
       "insights": {
-        "reach": 49,
-        "views": 60,
+        "reach": 51,
+        "views": 63,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -112,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
-        "reach": 115,
-        "views": 135,
+        "reach": 116,
+        "views": 136,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "18223023757360569",
-      "caption": "Palermo sin Rosedal: un recorrido de tres paradas, en orden.\n\n11:00 Museo Evita: la vida de Eva Duarte de Perón en un petit hotel, con vestidos, documentos y ob",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dgw_lZ1yBT0/",
-      "timestamp": "2026-12-10T10:59:20+0000",
-      "insights": {
-        "reach": 107,
-        "views": 116,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
