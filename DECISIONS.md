@@ -14,6 +14,7 @@
   aguanta ~100 recitales más. Si vuelve a quedar corto, se repite este paso con búsquedas nuevas.
 - Cómo se bajaron: este sandbox no llega a Commons, así que un flujo temporal de GitHub Actions corrió el script en la
   rama, dejó las hojas de contacto para revisar y se borró antes de sumar a main.
+- Sumado a main el 13/12 con el OK del dueño ("Sumarlo").
 
 ## La voz y el número de la placa dicen el mismo puesto (12/12/2026, dueño)
 
