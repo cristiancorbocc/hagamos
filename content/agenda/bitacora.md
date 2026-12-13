@@ -5,20 +5,11 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 12/12/2026:
+Desde el 13/12/2026:
 
 - Concierto entre almohadones: se ve `tba-uhifjp` (hasta el 13/12/2026); queda oculta `cur-concierto-entre-almohadones-colon` (hasta el 13/12/2026).
-- Historias secretas del Teatro Colón: se ve `cur-historias-secretas-colon` (hasta el 19/12/2026); queda oculta `tba-dx1wkl` (hasta el 12/12/2026).
-- Árbol: se ve `tba-1dt422h` (hasta el 12/12/2026); queda oculta `cur-arbol-konex-2026` (hasta el 12/12/2026).
-- Elena Roger en concierto: se ve `tba-krdsp2` (hasta el 12/12/2026); queda oculta `cur-elena-roger-en-concierto-coliseo` (hasta el 12/12/2026).
-- Festival La Porteña: se ve `tba-qwdhdj` (hasta el 12/12/2026); queda oculta `cur-festival-la-portena-hipodromo-2026` (hasta el 12/12/2026).
 - Alejo Igoa: Rescatando la navidad: se ve `tba-a57dl2` (hasta el 13/12/2026); queda oculta `cur-alejo-igoa-rescatando-la-navidad-movistar-arena` (hasta el 13/12/2026).
-- Generación: festival de streamers: se ve `cur-generacion-festival-de-streamers-ba-ferial` (hasta el 13/12/2026); queda oculta `tba-spe6t9` (hasta el 12/12/2026).
-- Final del 133° Abierto Argentino de Polo: se ve `tba-qw6co2` (hasta el 12/12/2026); queda oculta `cur-abierto-argentino-polo-palermo-2026` (hasta el 12/12/2026).
 - Atardecer en el Colón: se ve `tba-rm3g1c` (hasta el 13/12/2026); queda oculta `cur-atardecer-teatro-colon-2026` (hasta el 13/12/2026).
-- El prisionero de Zenda en Sábados de superacción: se ve `cur-prisionero-de-zenda-recoleta-2026-12-12` (hasta el 12/12/2026); queda oculta `cur-ccr-el-prisionero-de-zenda` (hasta el 12/12/2026).
-- Fiesta Back to the 80s en Teatro Vorterix: se ve `cur-fiesta-back-to-the-80s-vorterix` (hasta el 12/12/2026); queda oculta `tba-krze3v` (hasta el 12/12/2026).
-- De la Rose: se ve `tba-66pq0l` (hasta el 12/12/2026); queda oculta `cur-de-la-rose-c-art-media` (hasta el 12/12/2026).
 - La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-vmj92f` (hasta el 13/12/2026).
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 13/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 13/12/2026).
@@ -253,3 +244,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Resultado:** 0 barrios nuevos cubiertos; 1 corrección (Divididos en Teatro Flores: fechas 9, 10, 16 y 17 según teatroflores.com, antes figuraban 10, 11, 15 y 17). El teatro queda en Floresta por dirección (Rivadavia 7806), aunque la sala dice "Barrio Flores".
 - **Descartado por no verificable:** Muestras de talleres de centros culturales (PDF de la Ciudad): casi todas terminan antes del 12/12 (solo Discepolín 12/12 en Saavedra y Pugliese 14/12 en Villa Crespo). "Aniversarios Porteños" (Casa de la Cultura, Av. de Mayo 575): Vélez Sarsfield 12/12 y Liniers 18/12 se hacen en Monserrat, no en el barrio. 100 Vueltas del autódromo: la nota era de 2024. Sin cronograma 2026 publicado de Navidad en los barrios, Sabe la Tierra ni Verano en las plazas.
 - **Idea:** programar una corrida con Firecrawl sobre las páginas de cada comuna y de los centros culturales de la Ciudad en enero, cuando salga Verano en las plazas (7/1 a 21/2).
+
+## 2026-12-13 — corrida diaria de la nube (solo bitácora)
+- **Sumadas: 0, re-verificadas: 0 publicadas, sacadas: 0.** Se re-verificaron con la página oficial abierta 17 planes (Paseo La Plaza, Niceto, Bebop, Cascanueces del Colón: siguen vigentes; "2H fiesta" de Niceto ya no figura) y había 28 terminadas para sacar, pero `npm run check` falló por una palabra ("sept") en la fecha de un plan de `content/events.json` que termina hoy (/agenda/categoria/paseos: "Del vie, 18 sept al dom, 13 dic"). No viene de la agenda curada ni de esta corrida, y yo no toco código ni `events.json`, así que se descartaron los cambios de `curated-events.json`. Se resuelve solo mañana (el plan termina hoy); si no, sumar "sept" a `.cspell/palabras.txt`.
+- **Pendientes de re-verificar (`fetchedAt` de 10 días o más, 65 vigentes):** Multiteatro (la ficha no trae fechas), Astral, MNBA (la web pasó a bellasartes.gob.ar: cambiar `sourceUrl`), MALBA, resto del Colón, LINDA y buenosaires.gob.ar/descubrir.
+- linda.buenosaires.gob.ar carga la agenda por JavaScript ("Cargando eventos…"): sin fichas oficiales nuevas no se sumó nada. No hubo barrido de ticketeras ni WebSearch. Cuota 40/40/20: 0/0/0.
+- 👤 Para el dueño: arreglar el formato de fecha "sept" en la agenda (src/events) o sumarlo al diccionario.
