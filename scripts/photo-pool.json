@@ -1685,6 +1685,22 @@
    "exclude": [
     "Depart – karting electrique.jpg"
    ]
+  },
+  "blog-jazz-en-vivo-en-buenos-aires": {
+   "queries": [
+    "Palermo Soho noche",
+    "Palermo Buenos Aires de noche calle",
+    "Buenos Aires night street lights"
+   ],
+   "count": 1,
+   "exclude": [
+    "Sexteto Paco Manosa Buenos Aires 1963.jpg",
+    "Yamaha Custom Saxophone Necks, NAMM 2013.jpg",
+    "Héli en el Festival Internacional Buenos Aires Jazz.jpg",
+    "Roxana en Vinilo.JPG",
+    "Buenos-Aires, tango. Paroles argentines de Manuel Romero. Chant et piano - bpt6k3916107 (2 of 3).jpg",
+    "Museo Histórico Alfredo E. Múlgura - Sociedad Coral en los Carnavales de 1908, General Belgrano.jpg"
+   ]
   }
  }
 }

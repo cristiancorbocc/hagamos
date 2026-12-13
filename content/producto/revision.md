@@ -1,23 +1,23 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-12. 516 ítems: 84 planes, 399 lugares y 33 guías. Con 10 por día, el ciclo completo es de 52 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-13. 519 ítems: 84 planes, 402 lugares y 33 guías. Con 10 por día, el ciclo completo es de 52 días.
 
-Lo más viejo: 2026-11-11. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
+Lo más viejo: 2026-11-13. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
 ## Lote de hoy
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | plan | [Mate y juego en la plaza](https://www.chehagamos.com/idea/carta-024) (`carta-024`) | 2026-11-11 | src/content/missions_drafts_claude.json |
-| 2 | plan | [Canasta de tesoros](https://www.chehagamos.com/idea/familia-001) (`familia-001`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 3 | plan | [Rato de piso con espejo](https://www.chehagamos.com/idea/familia-002) (`familia-002`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 4 | plan | [Concierto en el living](https://www.chehagamos.com/idea/familia-003) (`familia-003`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 5 | plan | [Paseo de primeras veces](https://www.chehagamos.com/idea/familia-004) (`familia-004`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 6 | plan | [Picnic de manta en la plaza](https://www.chehagamos.com/idea/familia-005) (`familia-005`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 7 | plan | [Circuito de almohadones](https://www.chehagamos.com/idea/familia-006) (`familia-006`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 8 | plan | [Búsqueda de colores en el barrio](https://www.chehagamos.com/idea/familia-007) (`familia-007`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 9 | plan | [Cuento con linternas](https://www.chehagamos.com/idea/familia-008) (`familia-008`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 10 | plan | [Baile congelado](https://www.chehagamos.com/idea/familia-009) (`familia-009`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 1 | plan | [Carpa en el living](https://www.chehagamos.com/idea/familia-010) (`familia-010`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 2 | plan | [Pizza casera: cada uno la suya](https://www.chehagamos.com/idea/familia-011) (`familia-011`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 3 | plan | [Búsqueda del tesoro con pistas](https://www.chehagamos.com/idea/familia-012) (`familia-012`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 4 | plan | [Safari de plaza](https://www.chehagamos.com/idea/familia-013) (`familia-013`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 5 | plan | [Títeres hechos en casa](https://www.chehagamos.com/idea/familia-014) (`familia-014`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 6 | plan | [Cine en casa con entradas dibujadas](https://www.chehagamos.com/idea/familia-015) (`familia-015`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 7 | plan | [Masa de sal para modelar](https://www.chehagamos.com/idea/familia-016) (`familia-016`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 8 | plan | [Museo con misión secreta](https://www.chehagamos.com/idea/familia-017) (`familia-017`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 9 | plan | [Torneo de juegos de mesa](https://www.chehagamos.com/idea/familia-018) (`familia-018`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 10 | plan | [Bicicleteada con parada](https://www.chehagamos.com/idea/familia-019) (`familia-019`) | 2026-11-13 | src/content/missions_family_claude.json |
 
 ## Qué se revisa en cada uno
 
@@ -29,16 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- plan · Carpa en el living (2026-11-13)
-- plan · Pizza casera: cada uno la suya (2026-11-13)
-- plan · Búsqueda del tesoro con pistas (2026-11-13)
-- plan · Safari de plaza (2026-11-13)
-- plan · Títeres hechos en casa (2026-11-13)
-- plan · Cine en casa con entradas dibujadas (2026-11-13)
-- plan · Masa de sal para modelar (2026-11-13)
-- plan · Museo con misión secreta (2026-11-13)
-- plan · Torneo de juegos de mesa (2026-11-13)
-- plan · Bicicleteada con parada (2026-11-13)
 - plan · Exploradores de un barrio nuevo (2026-11-13)
 - plan · Foto-safari de cuadra (2026-11-30)
 - plan · Paseo a la suerte (2026-11-30)
@@ -59,3 +49,13 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Borges 1975 (2026-12-02)
 - lugar · Club del Escape (2026-12-02)
 - lugar · Ecoparque de Buenos Aires (2026-12-02)
+- lugar · Escape Games (2026-12-02)
+- lugar · Eureka, desafío de escape (2026-12-02)
+- lugar · Florería Atlántico (2026-12-02)
+- lugar · Kartódromo de Villa Riachuelo (2026-12-02)
+- lugar · Kayak en el Delta de Tigre (2026-12-02)
+- lugar · La Catedral Club (2026-12-02)
+- lugar · La Viruta Tango Club (2026-12-02)
+- lugar · Laser Games (2026-12-02)
+- lugar · Niceto Club (2026-12-02)
+- lugar · Paloko (2026-12-02)

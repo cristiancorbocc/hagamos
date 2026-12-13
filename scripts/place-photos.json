@@ -1896,10 +1896,8 @@
   "ilustrativa": true
  },
  {
-  "id": "club-lanus-pileta",
-  "name": "Pileta del Polideportivo del Club Lanús",
-  "file": "Pileta club lanus 1940.jpg",
   "id": "bien-etre-cafe",
+  "name": "Pileta del Polideportivo del Club Lanús",
   "file": "Cappuccino 2023-12-6.jpg",
   "ilustrativa": true
  },
@@ -1967,5 +1965,13 @@
   "id": "tres-cafe-colegiales",
   "file": "Cappuccino at ARS Cafe.jpg",
   "ilustrativa": true
+ },
+ {
+  "id": "bar-el-progreso",
+  "file": "ElProgresoCentral.jpg"
+ },
+ {
+  "id": "la-farmacia-flores",
+  "file": "La Farmacia.jpg"
  }
 ]

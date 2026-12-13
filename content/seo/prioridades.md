@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-13 (domingo): ronda diaria
+
+**Meta:** 306 sesiones en diciembre al 12/12 (158 de Google, 126 directas, 15 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección 933 contra la meta de 5.000; faltan unas 248 por día. No está en camino. Search Console (hasta el 11/12) no trae datos nuevos para decidir: `/agenda/feriado-8-de-diciembre` 1.241 impr., 70 clics; `/agenda/fin-de-ano` 70 impr., 9 clics (12,9 %, pos. 5,8); `/agenda/gratis` 100 impr., 7 clics (pos. 9,2) ya en primera página. Hormiga Negra y los quick wins siguen sin cumplir 14 días (se miden el 20/12 y el 22/12).
+
+**GEO (WebSearch, 13/12):** para "qué hacer el finde del 19 y 20 de diciembre" salen El Economista, Prensa Libre y Time Out. Lo que citan (Noche de las Librerías el 19, Paseo de Navidad en Plaza Sicilia, Desfile Alparamis del 20) ya está en nuestra agenda curada: no hay hueco que cubrir hoy. Tareas 2, 9 y 11 siguen con el curador.
+
+**Cerré hoy:** técnica: las 2 páginas huérfanas (un evento de febrero y uno de marzo de 2027, que ninguna página mensual enlazaba) quedan enlazadas desde una sección nueva "Más adelante" en la página del mes siguiente (`masAdelante` en `src/events/month.ts`, con test). Datos: ritmo y GEO medidos; sin números nuevos para cambiar títulos.
+
 ## 2026-12-12 (sábado): ronda diaria
 
 **Datos:** `latest.json` sigue siendo el del 11/12 (hasta el 10/12: 271 sesiones, 142 de Google, 34 por día, faltan 464 por día; la meta de 10.000 no está en camino). Sin datos nuevos de Search Console hoy: no se tocaron títulos por números. **GEO (WebSearch):** para "qué hacer en Navidad en Buenos Aires" salen Time Out (cenas de Nochebuena, Parque de la Navidad), Revista Gente (5 paseos gratis el 25), el cronograma oficial de servicios del 24 y 25 y agendas de ferias navideñas. Oportunidad: el Parque de la Navidad en Plaza Seeber (Palermo) no está en nuestra agenda: el curador lo verifica en su fuente antes de sumarlo.
@@ -29,7 +37,7 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 | 7 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
 | 8 | 224 textos cortados con "…" (descripciones de agenda con título largo) | `/agenda/ct-*`, `/agenda/cur-*` | Backlog técnico (eran 381 el 11/12 y 253 esta mañana) | Baja | Técnico | En curso: -29 el 12/12 (prueba solo la sala y sin el año antes de cortar); falta acortar títulos largos |
 | 11 | Sumar el Parque de la Navidad (Plaza Seeber) y paseos gratis del 25 si su fuente lo confirma | "qué hacer en navidad en buenos aires" | Aparece en Time Out y Revista Gente | Media | Mejorar | Pendiente (curador) |
-| 12 | Hormiga Negra (Almagro) de pos. 11 a la primera página: ya tiene título nuevo (08/12) y no alcanzó; falta autoridad interna. Enlazarla desde la intro de Almagro (`BARRIO_INTROS`), las guías de cervecerías/after office y 2 fichas vecinas, y sumarle a la ficha lo que su fuente dice (estilos, horario de barrio) | "hormiga negra almagro" (84 impr., pos. 11,7) + 3 variantes (49 impr., pos. 10 a 11) | 133 impr. en 4 búsquedas, 0 clics: la búsqueda de marca más grande que tenemos fuera del top 10 | Alta (orquestador, 12/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Mejorar | Pendiente (rutina mejora diaria / `analista-seo-geo`) |
+| 12 | Hormiga Negra (Almagro) de pos. 11 a la primera página: ya tiene título nuevo (08/12) y no alcanzó; falta autoridad interna. Enlazarla desde la intro de Almagro (`BARRIO_INTROS`), las guías de cervecerías/after office y 2 fichas vecinas, y sumarle a la ficha lo que su fuente dice (estilos, horario de barrio) | "hormiga negra almagro" (84 impr., pos. 11,7) + 3 variantes (49 impr., pos. 10 a 11) | 133 impr. en 4 búsquedas, 0 clics: la búsqueda de marca más grande que tenemos fuera del top 10 | Alta (orquestador, 12/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Mejorar | En curso (13/12): Almagro nombra a Hormiga Negra en su intro; falta enlazar desde guías y fichas vecinas |
 | 9 | Que `/agenda/fin-de-ano` mencione la San Silvestre del 31/12 si la curaduría la tiene verificada | "que hacer el 31 de diciembre en buenos aires" (pos. 3,4) | Fuente: sansilvestrebuenosaires.com | Media | Mejorar | Pendiente (curador) |
 | 10 | Títulos y descripciones de 4 páginas con 0 clics: Lacadé, Al Fondo Bar, cine Parque de la Memoria, festival de streamers | "bodegon de racing" (8,4), "al fondo bar" (10,2), "cine bajo las estrellas parque de la memoria" (9,5), festival de streamers (56 impr., 9,5) | 16 a 56 impr., 0 clics | Baja | Mejorar | Hecho (11/12), medir el 18/12. Lacadé y Al Fondo: título y meta en `quickWins.ts`. Streamers: la descripción ya no dice "otras actividades" (`eventMetaDescription`). Cine: ya terminó y redirige al lugar, no se toca |
 
@@ -64,3 +72,4 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - 10/12: Google ya trae 135 de 252 sesiones (54 %), contra 14 % el 08/12.
 - 11/12: abrir la descripción con "qué es, dónde y cuándo" en vez de la frase de relleno liberó 181 de 381 descripciones cortadas sin perder datos; mirar el CTR de las fichas de evento desde el 25/12.
 - 12/12: probar la sala sola y la fecha sin año rescató 29 descripciones más sin perder datos; quedan 224, casi todas de títulos muy largos.
+- 13/12: los eventos que empiezan después del mes siguiente quedaban huérfanos (solo estaban en el sitemap); una sección "Más adelante" en la página del mes los enlaza y la auditoría baja a 0 huérfanas. Google ya trae 158 de 306 sesiones (52 %).

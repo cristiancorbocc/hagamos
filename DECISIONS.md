@@ -2633,3 +2633,10 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **Blog:** `bodegones-de-buenos-aires` y `planes-distintos-en-buenos-aires` (portada del segundo con cartel chico de marca al fondo: revisar).
 - **Prioridades del analista:** ninguna pendiente que me correspondiera (las que quedan son del curador).
 - **Propuestas nuevas:** #26 "Si llueve mañana" en portada, #27 guía de enero, #28 WhatsApp por ficha. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Mejora diaria (13/12/2026)
+- **Revisión rotativa:** 10 planes (`carta-024`, `familia-001` a `009`) revisados: pasos posibles, sin precios ni horarios; `updatedAt` 13/12.
+- **Lugares:** +5 con dos fuentes abiertas (La Pulpería del Cotorro e Il Ombú en Parque Patricios, Bar El Progreso en Barracas, La Farmacia en Flores, Ahora Buenos Aires en Coghlan), 407 de 750. Quedaron en 5 y no en 10 a 15: sin segunda fuente para el resto; ninguna experiencia confirmable hoy (escalada solo con una nota de 2023). Fotos reales de Commons para El Progreso y La Farmacia (CC BY y CC BY-SA); las otras tres con foto de referencia. Revisar: coordenada aproximada de El Progreso.
+- **Blog:** `jazz-en-vivo-en-buenos-aires` (portada de calle nocturna, sin foto de clubes: Commons no tiene libres). Solo una guía: menos y mejor.
+- **Prioridades del analista:** #12 Hormiga Negra a medias: Almagro la nombra en su intro; falta enlazarla desde guías y fichas vecinas.
+- **Propuestas nuevas:** #29 "Gratis hoy" en portada, #30 guía "este finde" que se renueva sola, #31 resultado de Armá tu salida por WhatsApp. 👤 Para el dueño: elegir propuesta (Aprobado el #N).

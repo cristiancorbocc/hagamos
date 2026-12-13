@@ -2799,5 +2799,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Teresa_Yuchengco_Auditorium,_view_from_stage.jpg"
+ },
+ "blog-jazz-en-vivo-en-buenos-aires-01": {
+  "file": "Street Lights (18470595288).jpg",
+  "author": "Rodrigo Paredes from Ciudad Autónoma de Buenos Aires, Argentina",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Street_Lights_(18470595288).jpg"
  }
 };

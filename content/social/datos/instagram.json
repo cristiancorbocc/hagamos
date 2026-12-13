@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T11:13:45.224Z",
+  "fetchedAt": "2026-12-13T13:43:24.180Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 20,
@@ -11,16 +11,16 @@
       "id": "18113930798189875",
       "caption": "Tres parques para un domingo a la mañana, del tercero al primero.\n\n3. Barrancas de Belgrano (Belgrano): parque en desnivel con glorieta, a metros del Barrio Chi",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg4t-NAz_QS/",
       "timestamp": "2026-12-13T10:59:03+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 107,
+        "views": 122,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
       "timestamp": "2026-12-13T00:58:46+0000",
       "insights": {
-        "reach": 86,
-        "views": 91,
+        "reach": 96,
+        "views": 107,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 46,
-        "views": 52,
+        "reach": 47,
+        "views": 53,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
       "timestamp": "2026-12-12T23:30:30+0000",
       "insights": {
-        "reach": 19,
-        "views": 21,
+        "reach": 20,
+        "views": 22,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -81,7 +81,7 @@
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
         "reach": 65,
-        "views": 74,
+        "views": 75,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
       "insights": {
-        "reach": 65,
-        "views": 72,
+        "reach": 67,
+        "views": 76,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 72,
-        "views": 79,
+        "reach": 77,
+        "views": 85,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
       "insights": {
-        "reach": 58,
-        "views": 71,
+        "reach": 60,
+        "views": 75,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -145,7 +145,7 @@
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
         "reach": 137,
-        "views": 159,
+        "views": 160,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -209,7 +209,7 @@
       "timestamp": "2026-12-11T21:29:21+0000",
       "insights": {
         "reach": 72,
-        "views": 88,
+        "views": 93,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6
@@ -241,7 +241,7 @@
       "timestamp": "2026-12-11T15:29:29+0000",
       "insights": {
         "reach": 51,
-        "views": 64,
+        "views": 69,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -315,16 +315,16 @@
       "id": "18134663980858723",
       "caption": "Buenos Aires vieja: tres paradas con historia, de La Boca a Saavedra.\n\nBar El Estaño 1880, en La Boca: activo en la zona desde 1880, famoso por su mostrador de ",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DgxzKhszGaL/",
       "timestamp": "2026-12-10T18:29:41+0000",
       "insights": {
         "reach": 123,
-        "views": 161,
+        "views": 166,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 5
+        "total_interactions": 6
       }
     }
   ]

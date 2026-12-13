@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-13 (domingo, lluvia 59 %; el lunes 69 % y el martes 14 %)
+
+### #29 · "Gratis hoy": atajo fijo en la portada a las actividades gratis confirmadas
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir · nota 6 → 7
+- **Qué es:** un chip "Gratis hoy" en la portada que abre la agenda con el filtro gratis y la fecha de hoy ya puestos, con el conteo real ("17 confirmadas") sin prometer nada que su fuente no diga.
+- **Por qué mueve la aguja:** foto del día: 17 actividades gratis confirmadas en los próximos 3 días y `/agenda/gratis` ya trae 11 entradas sin ayuda; la portada recibe 97 de 306 sesiones y hoy no ofrece ese atajo.
+- **Qué archivos toca:** `src/pages/Home.tsx` (chip diferido), `src/events/` (conteo), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics de la portada a la agenda gratis; se mide con el evento `filtro` a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial en 145,8 de 150 kB: cargar aparte.
+- **Plan técnico:** 1. Conteo con la agenda ya cargada en el servidor. 2. Chip con enlace `?gratis=1&fecha=hoy`. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #30 · Guía del finde largo → "Qué hacer este fin de semana en Buenos Aires" que se renueva sola
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A7 Google · nota 4 → 5
+- **Qué es:** convertir la guía del finde largo (pasó el feriado) en una página permanente de "este finde" con título y bloque de planes que cambian cada semana desde la agenda confirmada, más FAQ.
+- **Por qué mueve la aguja:** foto del día: la guía del finde largo suma 164 impresiones en la posición 9,2 y la consulta semanal es evergreen; hoy esa autoridad se pierde al vencer el feriado.
+- **Qué archivos toca:** `src/blog/articulos/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires.ts` (o página nueva), `src/seo/`, test de calidad.
+- **Impacto esperado:** mantener y subir las 164 impresiones a primera página; se mide en Search Console a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** redirecciones: conservar la URL actual.
+- **Plan técnico:** 1. Bloque dinámico desde la agenda. 2. Título y FAQ. 3. Enlaces desde la portada y la agenda. 4. Check.
+- **Estado:** Propuesta
+
+### #31 · Resultado de "Armá tu salida" para mandar por WhatsApp con link medible
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión · nota 3 → 4
+- **Qué es:** al terminar Armá tu salida, un botón "Mandar esta salida" con texto corto y link con `utm_source=whatsapp` que reabre la misma salida para el grupo.
+- **Por qué mueve la aguja:** foto del día: solo 15 de 306 sesiones vienen de redes; salir se decide en grupo y hoy el resultado no se comparte (exploración: no hay dato de uso del flujo en la foto).
+- **Qué archivos toca:** `src/pages/` de Armá tu salida, `docs/ANALYTICS_EVENTOS.md`, test.
+- **Impacto esperado:** sesiones directas con UTM de WhatsApp; se mide con el evento `share` a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** sin datos personales; el texto no lleva precios ni horarios.
+- **Plan técnico:** 1. Reusar `mensajeFinde.ts`. 2. Botón y link con la selección. 3. Evento y test.
+- **Estado:** Propuesta
+
 ## 2026-12-12 (sábado, lluvia 8 %; el domingo 49 % y el lunes 68 %)
 
 ### #26 · "Si llueve mañana": aviso en la portada con atajo a lo que se hace bajo techo

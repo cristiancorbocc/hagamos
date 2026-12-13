@@ -404,4 +404,9 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'la-casa-blanca-de-habana': [-34.5891379, -58.4995025],
   'parrilla-don-jorge': [-34.5932879, -58.444356],
   'fantasy-skate': [-34.6095995, -58.5151988],
+  'la-pulperia-del-cotorro': [-34.6419274, -58.4090879],
+  'il-ombu': [-34.6383668, -58.4048154],
+  'bar-el-progreso': [-34.6466243, -58.3728373],
+  'la-farmacia-flores': [-34.6335539, -58.4605754],
+  'ahora-buenos-aires': [-34.5571056, -58.4797941],
 };
