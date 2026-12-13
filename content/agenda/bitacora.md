@@ -19,6 +19,10 @@ Desde el 13/12/2026:
 - The End en Cafe Berlin: se ve `livepass-1gre0w1` (hasta el 20/12/2026); queda oculta `cur-the-end-cafe-berlin` (hasta el 19/12/2026).
 - JAF en Café Berlín: se ve `cur-jaf-cafe-berlin` (hasta el 20/12/2026); queda oculta `livepass-94zzpu` (hasta el 20/12/2026).
 - Miguel Botafogo en Café Berlín: se ve `cur-miguel-botafogo-cafe-berlin` (hasta el 22/12/2026); queda oculta `livepass-fhrz9p` (hasta el 22/12/2026).
+- Sergio Pangaro y Baccarat en Café Berlín: se ve `cur-sergio-pangaro-baccarat-cafe-berlin` (hasta el 23/12/2026); queda oculta `livepass-1ijjqng` (hasta el 23/12/2026).
+- Santiago Molina en Café Berlín: se ve `cur-santiago-molina-cafe-berlin` (hasta el 26/12/2026); queda oculta `livepass-s25bcp` (hasta el 26/12/2026).
+- Cosmic Funk en Cafe Berlin: se ve `livepass-1lvtik9` (hasta el 27/12/2026); queda oculta `cur-cosmic-funk-cafe-berlin` (hasta el 26/12/2026).
+- Las Hermanas Vera en Café Berlín: se ve `cur-las-hermanas-vera-cafe-berlin` (hasta el 27/12/2026); queda oculta `livepass-bdsf3p` (hasta el 27/12/2026).
 - Más Música en Café Berlín: se ve `cur-mas-musica-cafe-berlin` (hasta el 13/12/2026); queda oculta `livepass-1nh18hw` (hasta el 13/12/2026).
 - Las Lobas y Astroarmonía en Café Berlín: se ve `cur-las-lobas-astroarmonia-cafe-berlin` (hasta el 14/12/2026); queda oculta `livepass-e58w8b` (hasta el 14/12/2026).
 - Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2: se ve `cur-sobredosis-de-soda-cafe-berlin` (hasta el 17/12/2026); queda oculta `livepass-uoshuk` (hasta el 17/12/2026).
@@ -26,6 +30,8 @@ Desde el 13/12/2026:
 - Johnny Tedesco en Café Berlín: se ve `cur-johnny-tedesco-cafe-berlin` (hasta el 18/12/2026); queda oculta `livepass-4gl1xp` (hasta el 18/12/2026).
 - Klan en Cafe Berlin: se ve `livepass-8nq5p2` (hasta el 19/12/2026); queda oculta `cur-klan-cafe-berlin` (hasta el 18/12/2026).
 - Nicolás Bonillo en Café Berlín: se ve `cur-nicolas-bonillo-cafe-berlin` (hasta el 21/12/2026); queda oculta `livepass-109tglu` (hasta el 21/12/2026).
+- Oscar Kreimer en Café Berlín: se ve `cur-oscar-kreimer-cafe-berlin` (hasta el 29/12/2026); queda oculta `livepass-1c6ddm9` (hasta el 29/12/2026).
+- Mario Parmisano en Café Berlín: se ve `cur-mario-parmisano-cafe-berlin` (hasta el 30/12/2026); queda oculta `livepass-1f63kfc` (hasta el 30/12/2026).
 <!-- /repetidos -->
 
 
