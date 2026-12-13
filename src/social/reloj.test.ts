@@ -51,12 +51,13 @@ describe('reloj del robot de redes (Cloudflare Worker)', () => {
     await expect(robotDiario(env, Date.parse('2026-12-12T07:45:00Z'), fake(true))).resolves.toBe('ya corrió analytics-diario.yml');
     await expect(robotDiario(env, Date.parse('2026-12-12T09:45:00Z'), fake(false))).resolves.toBe('pedido guardian.yml');
     await expect(robotDiario(env, Date.parse('2026-12-12T13:45:00Z'), fake(false))).resolves.toBe('nada');
+    await expect(robotDiario(env, Date.parse('2026-12-13T03:45:00Z'), fake(true))).resolves.toBe('ya corrió pistas-redes.yml');
     expect(pedidos).toEqual([
       'https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/agenda-diaria.yml/dispatches',
       'https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/guardian.yml/dispatches',
     ]);
   });
   it('la cron de los robots diarios coincide con sus horas', () => {
-    expect(CRON_DIARIOS).toBe('45 6,7,9 * * *');
+    expect(CRON_DIARIOS).toBe('45 3,6,7,9 * * *');
   });
 });

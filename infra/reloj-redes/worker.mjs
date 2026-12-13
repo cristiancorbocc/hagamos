@@ -15,8 +15,10 @@ export const TURNOS_UTC = ['11:00', '13:30', '15:30', '18:30', '20:30', '21:30',
 // Robots diarios (12/12/2026): ese día GitHub salteó las corridas programadas de la agenda (03:30), Analytics (04:30)
 // y el guardián (06:00). Con una sola cron más (CRON_DIARIOS), el Worker mira a los 45 de cada hora si el robot ya
 // corrió desde su horario y, si no, lo pide. Hora UTC → workflow y desde qué minuto UTC cuenta como "ya corrió".
-export const CRON_DIARIOS = '45 6,7,9 * * *';
+export const CRON_DIARIOS = '45 3,6,7,9 * * *';
 export const ROBOTS_DIARIOS = {
+  // Pistas de redes (13/12/2026): su cron de las 00:20 de Buenos Aires no largó la primera noche.
+  3: { workflow: 'pistas-redes.yml', desde: '03:20' },
   6: { workflow: 'agenda-diaria.yml', desde: '06:30' },
   7: { workflow: 'analytics-diario.yml', desde: '07:30' },
   9: { workflow: 'guardian.yml', desde: '09:00' },

@@ -58,8 +58,8 @@
       "url": "https://www.allaccess.com.ar/",
       "barrio": "Varios",
       "tipo": "boleteria",
-      "estado": "ok",
-      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Gran Rex, Ópera y estadios. 08/12: las fichas /event/<slug> traen fecha y sala, pero casi nunca la hora de inicio (solo la trae Fiesta Back to the 80s); sin hora no se publica. La home sirve para descubrir. 12/12: la lee también el robot de las 03:30 (dueño: solo hechos): home, especial fiestas, Vorterix y The Roxy → hasta 40 fichas por día con su bloque schema.org (src/events/boleterias.ts). El curador sigue con lo que el robot no ve.",
+      "estado": "bloquea",
+      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Gran Rex, Ópera y estadios. 08/12: las fichas /event/<slug> traen fecha y sala, pero casi nunca la hora de inicio (solo la trae Fiesta Back to the 80s); sin hora no se publica. La home sirve para descubrir. 12/12: la lee también el robot de las 03:30 (dueño: solo hechos): home, especial fiestas, Vorterix y The Roxy → hasta 40 fichas por día con su bloque schema.org (src/events/boleterias.ts). El curador sigue con lo que el robot no ve. 13/12: le respondió 403 al robot de GitHub en la corrida de las 03:30 (0 planes): queda como aviso y no se fuerza; sus funciones las sigue trayendo el curador desde las fichas.",
       "vertical": "ticketeras",
       "acceso": "libre",
       "importador": "allaccess"

@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Teatrina y AllAccess sin robot: las cubre el curador (13/12/2026, propuesta, espera OK del dueño)
+- La corrida del 13/12 publicó pero quedó en rojo: AllAccess le respondió 403 al robot de GitHub, igual que Teatrina el 12/12. AllAccess pasa a `bloquea` (aviso, no rojo).
+- Firecrawl no sirve para Teatrina (también le responde 403, nota del 12/12) y para AllAccess costaría hasta ~45 créditos por noche (listados + 40 fichas), muy por encima del presupuesto aprobado (~120 por mes). Por eso: las cubre el curador de la 01:00 desde sus fichas, gratis, empezando por Teatrina.
+- Las pistas de redes (00:20) no corrieron la primera noche: GitHub no largó su cron. El reloj de Cloudflare las pide a las 00:45 si no arrancaron, como ya hace con la agenda, Analytics y el guardián.
+
 ## Famoso por barrio después de la primera partida real (13/12/2026, dueño: "generó mucho engagement")
 - Video de cómo se juega: de 3:44 a 1:36 ("muy largo, muy tedioso"). Quedan la presentación, armar equipos, las dos
   reglas, el título de cada ronda con una frase, la final y el podio; salen el anfitrión, el detalle de puntos de cada
