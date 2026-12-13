@@ -45,4 +45,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet && exit 0
           git commit -m "Fotos: bancos de escena ampliados (para revisar a mano)"
-          node scripts/lib/git-token.mjs empujar
+          # Solo a esta rama (nunca a main): `empujar` hace pull de main y acá no corresponde.
+          node scripts/lib/git-token.mjs push origin HEAD:fotos/ampliar-escena
