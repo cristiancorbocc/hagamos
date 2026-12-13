@@ -40,7 +40,7 @@ describe('interruptor de beta', () => {
     expect(shouldIncludeDrafts('build', 'test', false)).toBe(true);
   });
 
-  it('estado actual: beta activa (decisión del CEO 2026-11-10)', () => {
-    expect(BETA_SHOWS_DRAFTS).toBe(true);
+  it('estado actual: sin borradores en producción (todo el catálogo está aprobado y publicado)', () => {
+    expect(BETA_SHOWS_DRAFTS).toBe(false);
   });
 });
