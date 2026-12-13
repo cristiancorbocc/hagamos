@@ -1,15 +1,20 @@
 {
-  "generadoEn": "2026-12-12T23:17:12.727Z",
+  "generadoEn": "2026-12-13T07:46:04.628Z",
   "mes": "2026-12",
-  "total": 6482,
-  "corridas": 1491,
-  "proyeccionMes": 16745,
+  "total": 6893,
+  "corridas": 1552,
+  "proyeccionMes": 16437,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 3376,
-      "corridas": 594
+      "minutos": 3641,
+      "corridas": 613
+    },
+    {
+      "nombre": "Redes",
+      "minutos": 992,
+      "corridas": 288
     },
     {
       "nombre": "Avisar a buscadores",
@@ -17,49 +22,49 @@
       "corridas": 243
     },
     {
-      "nombre": "Redes",
-      "minutos": 971,
-      "corridas": 282
-    },
-    {
       "nombre": "Subida a Cloudflare",
-      "minutos": 795,
-      "corridas": 240
+      "minutos": 871,
+      "corridas": 264
     },
     {
       "nombre": "Voces",
-      "minutos": 150,
-      "corridas": 54
+      "minutos": 157,
+      "corridas": 56
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 65,
-      "corridas": 11
+      "minutos": 77,
+      "corridas": 12
     },
     {
       "nombre": "Prueba de video",
-      "minutos": 35,
-      "corridas": 6
-    },
-    {
-      "nombre": "Agenda diaria (03:30)",
-      "minutos": 32,
+      "minutos": 44,
       "corridas": 8
     },
     {
+      "nombre": "Agenda diaria (03:30)",
+      "minutos": 39,
+      "corridas": 9
+    },
+    {
       "nombre": "Alarma de robots",
-      "minutos": 17,
-      "corridas": 17
+      "minutos": 18,
+      "corridas": 18
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 14,
-      "corridas": 14
+      "minutos": 16,
+      "corridas": 15
+    },
+    {
+      "nombre": "Fotos de escena (temporal)",
+      "minutos": 10,
+      "corridas": 3
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 7,
-      "corridas": 7
+      "minutos": 8,
+      "corridas": 8
     },
     {
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
