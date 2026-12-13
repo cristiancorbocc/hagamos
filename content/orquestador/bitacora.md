@@ -3,6 +3,17 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (12/12/2026 23:30) · cierre del día
+
+**Estado: 🟡** (redes en orden; amarillos de puntualidad).
+
+- **Redes:** los 8 turnos de hoy salieron (8 registros publicados); Threads tardó 14 min en 08:00 y 20:30. Puntualidad semana 88 % (59 de 67), Threads 85 %, YouTube 85 %: sigue a vigilar.
+- **Cola de mañana:** `cobertura.mjs --horas 24` completa y `validate.mjs 2026-12-13` todo ✓. Agenda: robots en verde, sin vencidos marcados en el parte.
+- **🔴 Informe de datos de redes** sin correr hace 41 h (último 11/12); lo toma `social-media-manager` → `redes-datos` en su rutina de mañana.
+- **Relojes de Actions** (agenda, analytics, guardián, pistas de redes) atrasados hasta 16 h el 12/12: ya anotado en la corrida de las 11:30, depende del Worker del dueño.
+
+**A verificar mañana 11:30:** informe de redes al día, puntualidad de Threads.
+
 ## Orquestador (12/12/2026 11:30) · corrida completa (sábado: el finde)
 
 **Estado: 🔴 → 🟡** (quedan en rojo la puntualidad de hoy de los robots, ya relanzados, y la lectura de Palacio Libertad y Complejo Teatral por el robot, que cubre el curador).

@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-12 11:48 (Buenos Aires)
+# Parte del orquestador · 2026-12-12 23:33 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,11 +7,11 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes.
-- 🟡 Puntualidad de la semana: 10/12 al 11/12: 88 % en hora (59 de 67; Instagram 92 %, Facebook 92 %, TikTok (bandeja) 87 %, YouTube 85 %, Threads 85 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟡 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
-  - 🟡 feriado 2026-12-25 (Navidad): 1 reservas validan, hacen falta 2
-  - 🟡 feriado 2027-01-01 (Año Nuevo): 1 reservas validan, hacen falta 2
+- 🟡 Turnos de hoy ya vencidos: 6.
+  - 08:00 (`publicado/2026-12-12-3.json`): salió 14 min tarde (threads)
+  - 20:30 (`publicado/2026-12-12-8.json`): salió 14 min tarde (threads)
+- 🔴 Puntualidad de la semana: 10/12 al 11/12: 88 % en hora (59 de 67; Instagram 92 %, Facebook 92 %, TikTok (bandeja) 87 %, YouTube 85 %, Threads 85 %). Misma pieza dos veces a la vista: 1. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
 
@@ -28,7 +28,7 @@
 | 🟢 | Guardián de UX/UI (07:15) | UX/UI | al día | guardian-ux |
 | 🟢 | Analista SEO/GEO (10:00) | SEO/GEO | al día | analista-seo-geo |
 | 🟢 | Reporte de GA4 y Search Console (04:30) | Medición | al día | workflow analytics-diario.yml (secretos GA_*) |
-| 🟢 | Informe de datos de redes (06:00) | Redes | al día | social-media-manager → redes-datos |
+| 🔴 | Informe de datos de redes (06:00) | Redes | sin correr hace 41 h | social-media-manager → redes-datos |
 | 🟢 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | al día | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
 | 🟢 | Rutina de redes (cola del día siguiente) | Redes | al día | social-media-manager |
 
@@ -39,15 +39,22 @@
 | | Robot | Detalle |
 |---|---|---|
 | 🔴 | Agenda + Quality Gate | tocaba 12-12 03:30 ART; guardó 12-12 11:40, atraso 479 min |
-| 🔴 | Analytics diario | tocaba 12-12 04:30 ART; guardó 12-12 11:37, atraso 424 min |
-| 🔴 | Robot guardián | tocaba 12-12 06:00 ART y no llegó (van 336 min); lo último fue 12-11 07:42 |
+| 🔴 | Analytics diario | tocaba 12-12 04:30 ART; guardó 12-12 20:18, atraso 945 min |
+| 🔴 | Robot guardián | tocaba 12-12 06:00 ART; guardó 12-12 21:59, atraso 948 min |
+| 🔴 | Pistas de redes | tocaba 12-12 00:20 ART y no llegó (van 1393 min) |
 | 🟡 | Resumen semanal (lunes) | tocaba 12-07 09:00 ART; guardó 12-07 10:05, atraso 62 min |
+
+- Actions: 6482 min en 2026-12 en 1491 corridas (top 3: CI 3376 min, Avisar a buscadores 987 min, Redes 971 min)
+
+## Experimentos (registro único)
+
+- 13 experimentos para leer esta semana, 10 sin datos (1 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 202 ms)
-- 🟢 Recorrido del robot guardián: 1033 páginas sin problemas
-- 🔴 Cobertura de la agenda: 411 planes vigentes · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 4 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 4 d); ver el resumen de agenda-diaria.yml
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 404 ms)
+- 🟢 Recorrido del robot guardián: 1246 páginas sin problemas
+- 🟡 Cobertura de la agenda: 417 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…)
 
 ## Números (medición)
 
@@ -69,5 +76,4 @@
 
 ## 👤 Para charlar con el dueño
 
-- 👤 Para el dueño: habilitar en la red de la nube palaciolibertad.gob.ar y los dominios de salas que no resuelven (docs/AGENTES.md). _(content/agenda/bitacora.md)_
-- 👤 Para llegar a 20 hacen falta cafés del sur y oeste que hoy no están en listas abiertas: conviene decidir si se acepta un local con Instagram oficial activo más una sola nota, o si se esperan más notas. _(content/gastronomia/bitacora.md)_
+- Nada pendiente que dependa del dueño.
