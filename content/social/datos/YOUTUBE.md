@@ -14,20 +14,20 @@
 | 84 | 0 | placas | 15 a 25 s | 3 heladerías con historia en Buenos Aires #Shorts |
 | 49 | 0 | placas | 15 a 25 s | 3 pizzerías clásicas de Buenos Aires, un sábado #Shorts |
 | 49 | 0 | placas | 15 a 25 s | 5 paradas con historia en Monserrat, Buenos Aires #Shorts |
-| 46 | 0 | remotion-versus | 15 a 25 s | Fortabat o Perlotti: 2 museos de Buenos Aires para el finde #Shorts |
+| 45 | 0 | remotion-versus | 15 a 25 s | Fortabat o Perlotti: 2 museos de Buenos Aires para el finde #Shorts |
 | 41 | 0 | placas | 15 a 25 s | 3 pasos para una tarde en San Telmo, Buenos Aires #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 10 | 37 | 0.1 |
+| placas | 10 | 38 | 0.1 |
 | remotion-versus | 2 (poco) | 24 | 0 |
 | remotion-foco | 1 (poco) | 4 | 0 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 1 (poco) | 40 | 0 |
+| 26 a 40 s | 1 (poco) | 41 | 0 |
 | 15 a 25 s | 11 | 35 | 0 |
 | más de 40 s | 1 (poco) | 5 | 1 |
 

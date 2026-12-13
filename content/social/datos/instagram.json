@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-13T21:28:40.558Z",
+  "fetchedAt": "2026-12-13T21:43:27.173Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
     "follows_count": 2,
-    "media_count": 76
+    "media_count": 77
   },
   "media": [
+    {
+      "id": "18488053597113940",
+      "caption": "Devoto un domingo, según con quién vayas:\n\nEn pareja: Plaza Arenales, el centro del barrio, con casonas alrededor\nCon amigos: Café de García, bar notable abiert",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
+      "timestamp": "2026-12-13T21:29:18+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18092844395730446",
       "caption": "Cómo hacer Recoleta sin la foto de siempre, en tres pasos.\n\n1. Centro Cultural Recoleta: un ex convento con muestras, música y talleres\n2. Museo Xul Solar: la c",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
       "timestamp": "2026-12-13T18:29:04+0000",
       "insights": {
-        "reach": 17,
-        "views": 26,
+        "reach": 21,
+        "views": 33,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-13T15:29:18+0000",
       "insights": {
         "reach": 44,
-        "views": 54,
+        "views": 55,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -309,22 +325,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18348407866259750",
-      "caption": "Un almacén de 1769 que hoy es una de las tanguerías más tradicionales de San Telmo.\n\nEl Viejo Almacén, en Independencia 303: el edificio funcionaba como almacén",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgyVhWCzUyl/",
-      "timestamp": "2026-12-10T23:29:50+0000",
-      "insights": {
-        "reach": 65,
-        "views": 77,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
