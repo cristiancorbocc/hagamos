@@ -16,7 +16,7 @@ para sumar o sacar actividades.
 `content/analytics/latest.json` (qué buscan y qué miran en la agenda: `pages`, `searchConsole`, `noResults`).
 
 ## Qué agenda cubrís
-- `content/events.json` lo llena solo el importador: fuentes abiertas (Turismo BA, Complejo Teatral, Palacio Libertad) y, desde el 12/12/2026, Teatrina, Livepass y AllAccess (solo hechos: qué, cuándo, dónde y link). **No lo toques.** Lo que el robot ya trae de esas tres no hace falta cargarlo a mano.
+- `content/events.json` lo llena solo el importador: fuentes abiertas (Turismo BA, Complejo Teatral, Palacio Libertad) y, desde el 12/12/2026, Teatrina, Livepass y AllAccess (solo hechos: qué, cuándo, dónde y link). **No lo toques.** Lo que el robot ya trae no hace falta cargarlo a mano. **Ojo (13/12/2026):** Teatrina y AllAccess le responden 403 al robot (figuran `bloquea` en `content/fuentes-curaduria.json`), así que hoy NO las trae: cubrilas vos desde sus carteleras y fichas, empezando por Teatrina (cientos de obras de teatro independiente), de a tandas y verificando función por función.
 - `content/curated-events.json` es tuyo: lo que no está en fuentes abiertas, es decir, recitales, teatro comercial e independiente, ópera, ballet, stand-up, jazz, fiestas, festivales, ferias, mercados, gastronomía, muestras, deporte, actividades para chicos y todo lo gratis.
 - Mirá los próximos 30 días, con prioridad a **hoy, este finde y lo gratis**, que es lo que más se busca.
 
