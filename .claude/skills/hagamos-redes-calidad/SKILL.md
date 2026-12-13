@@ -64,7 +64,7 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   `validate.mjs`) frena la pieza si la voz dice "Tercera" donde la placa muestra otro número. En Remotion el número es el
   lugar en la fila: la voz cuenta en ese orden.
 - **Sin precios**, sin política, sin sorteos, sin mensajes privados.
-- Entretenimiento primero; historia como mucho una cada 14 días.
+- Entretenimiento primero; historia o "ayer y hoy" hasta 2 por semana, sin lugares repetidos (dueño, 13/12/2026).
 - Música propia de `banco-musical/` (desde 08/12/2026; nunca chiptune ni de videojuego), respaldo con licencia y crédito; video filmado de Pixabay con crédito.
 
 ## Herramientas

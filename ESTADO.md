@@ -28,7 +28,7 @@ Horas de Buenos Aires (UTC−3).
 | 11:30 y 23:30 | **Orquestador / COO**: parte con semáforo (`scripts/orquestador.mjs`; desde el 10/12 también la puntualidad de la semana por red), despacha y verifica, control de calidad del día, una mejora medible, 👤 para el dueño | Rutinas nube `trig_01QtiEXT7aiEsLT9WwvieiR6` y `trig_01KdVxuxq7giM4YksDwSk6fT` | `content/orquestador/` |
 | Cada subida | Avisar a IndexNow solo lo que cambió (desde el 10/12; antes, todo el sitemap a las 10:30) | Actions `subida-cloudflare.yml` | — |
 | 15:00 | Curador gastronómico: tanda de comer y beber (sellos abiertos, dos fuentes, cupo por barrio, sin Maps) | Rutina nube `trig_01RJgrsxNu6q9VZd7CPSvSKM` | `src/places/`, `content/gastronomia/bitacora.md` |
-| 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 (6 por día desde el 10/12; 4 desde el 30/01) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
+| 08:00, 15:30, 18:30, 22:00 (4 por día desde el 14/12; el 13/12 salieron 5) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link, solo la pieza de su turno) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | Lunes 18:00 | Segunda pasada de la agenda (Turismo BA publica su semana tarde) | Actions `agenda-diaria.yml` | `content/events.json` |
 | Lunes | Resumen semanal, reporte semanal, banco sin créditos | Actions `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml` | `content/semanal/` |
 | Cada push a main | CI completo (Cloudflare ya no construye: el dueño lo apagó el 10/12) | `ci.yml` | — |
@@ -37,6 +37,12 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Redes, reglas del dueño del 13/12 (0 compartidos en 60 piezas):** nada repetido en el mes (`scripts/social/sin-repetir.mjs`
+  en `validate.mjs` y `reemplazo.mjs`: lugar 30 días, tema 1 por semana, historia hasta 2 por semana), Instagram solo reels
+  (`SOLO_REELS_DESDE`, publish convierte un carrusel en reel), 4 por día desde ya (08:00, 15:30, 18:30, 22:00, por datos de
+  alcance), opinión en Threads OK, vara de 33 cuentas en `referentes/cuentas.json` (mensual), grupos de Facebook no viables
+  (API cerrada desde el 22/04/2024). Cola del 14/12 rearmada a 4 sin repetidos (3 retiradas a `retiradas/`). Las 8 reservas
+  viejas ya no validan (repiten lugares): hay que escribir reservas nuevas.
 - **Voz y número de placa, siempre el mismo puesto (dueño 12/12: "Necesito no vuelva a ocurrir"):** los rankings de bares (10/12),
   heladerías (11/12) y pizzerías (12/12) salieron con la voz contando 3, 2, 1 y las placas 01, 02, 03. Arreglo en `render.mjs` +
   control `scripts/social/puestos.mjs` (frena en `validate.mjs`, sellos de placas y video). Parques del 13/12 08:00 redibujado (PR pendiente del sí). Lo publicado no se tocó.
@@ -72,6 +78,10 @@ Horas de Buenos Aires (UTC−3).
   Metropolitan (interpolado).
 - **Barrios sin planes (11/12):** de 22 quedaron 17: sumadas 5 Colonias Deportivas de Verano 2027 (Parque Patricios, Parque Chacabuco, Saavedra, Parque Avellaneda, Villa Soldati). Las muestras de centros culturales ya terminaron; falta fuente con fechas para el resto (Flores, Lugano, Villa Luro, etc.).
 ## Pendiente (responsable: Claude salvo 👤)
+
+- **Reservas de redes (13/12):** las 8 de `content/social/reserva/` no pasan "nada repetido en el mes"; la rutina de redes
+  tiene que escribir al menos 4 nuevas (y 2 para Navidad y Año Nuevo). 👤 Pasar el usuario exacto de buenisairesrandom,
+  visitantopaisajes y amanteadelmorfi (no existen con ese nombre).
 
 - **Agenda al doble (12/12):** robots de Teatrina (~219 obras), Livepass y AllAccess y radar de los lunes, en main. Verificar el 13/12 en el resumen de agenda-diaria.yml cuántos planes trajo cada uno y si Cloudflare frena a Livepass. **Redes como pista en todos los rubros** (dueño 12/12: "Sí, arrancá así"; sumado a main con su OK el 12/12): robot de pistas 00:20, radar con Firecrawl (10 páginas por lunes) y el curador confirma cada pista en la web. Ver `meta.resultado` en `content/curaduria/pistas-estado.json` tras la primera corrida: si Meta no lo permite, 👤 pedir el acceso avanzado (pasos en `docs/REDES_CONEXION.md`, "Leer otras cuentas").
 - **Agenda del 13/12 (03:45):** publicó (Livepass +29) pero quedó en rojo solo porque AllAccess le respondió 403 al robot (Teatrina también, ya era aviso). Las fotos ya no frenan (banco de escena ampliado, 35 fotos, sumado el 13/12). Sumado a main el 13/12 con OK del dueño ("Sumarlo"): AllAccess como `bloquea` (verde esta noche), el curador de la 01:00 cubre Teatrina y AllAccess desde las fichas (gratis; Firecrawl recibe 403 en Teatrina) y el reloj de Cloudflare pide las pistas de redes a las 00:45 si GitHub no las larga (la primera noche no corrieron). 👤 Al sumarlo: volver a pegar `infra/reloj-redes/worker.mjs` en Cloudflare y cambiar la cron (pasos en su README).
@@ -120,7 +130,7 @@ Material en `content/social/presentacion/albus/` (qué es cada archivo: su `READ
    Ciclo semanal (`context/ciclo-semanal.md`, el resumen del lunes marca vencidas): P1 piletas (aplicada el 11/12) cierra 14/12, P2 botón grupo 18/12.
 1. 11/12: en GA4, que las visitas de los posts lleguen como `facebook / social / pagina`, `threads / social / perfil` y
    `youtube / social / shorts`, y que bajen `facebook.com / referral` y `youtube.com / referral`.
-2. 17/12: cerrar RED-01 y RED-02 con 7 días de 6 turnos (`node scripts/social/puntualidad.mjs`).
+2. 17/12: cerrar RED-01 y RED-02 con 7 días de turnos (4 por día desde el 14/12) (`node scripts/social/puntualidad.mjs`).
 3. Rutina de las 01:00: los dos modos (bitácora con "Ticketeras" y búsquedas), la hora de los recitales de la agenda
    anual y un plan por barrio en los barrios sin planes (CON-05).
 4. SEO: el 1/1 tiene 8 planes, justo el mínimo (el 24/12, 9): sumar más. Medir Google por fecha el 26/12, 02/01 y 07/01.

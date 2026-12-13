@@ -1,13 +1,18 @@
 {
   "fotos": [],
   "maxUpscale": 1.15,
-  "guion": "ba693d2219460943",
+  "guion": "33f4237ecbba7acf",
   "numeros": [
     1,
     2,
-    3
+    3,
+    4
   ],
-  "at": "2026-12-13T09:18:18.603Z",
+  "at": "2026-12-13T15:54:34.275Z",
   "zonas": "2026-12-11-maqueta",
-  "zonaSegura": []
+  "zonaSegura": [],
+  "sinMapa": [
+    "la-opera-corrientes",
+    "los-inmortales"
+  ]
 }

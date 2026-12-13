@@ -7,3 +7,8 @@ Piezas armadas que no salen (el robot solo mira `cola/`). Quedan acá por si sir
 - `2026-12-10-5` (duelo de museos, 10:30) y `2026-12-10-2` (porteño vs. turista, 17:30): el dueño bajó a 6 piezas por día
   desde el 10/12/2026 (09/12, después de la auditoría) y esos dos turnos ya no salen. Placas y video quedan en
   `public/redes/` por si sirven de base.
+- `2026-12-13-8` (mapa de Boedo, 20:30), `2026-12-14` (Parque Sarmiento, 12:30) y `2026-12-14-7` (mito o verdad de
+  pizzerías, 18:30): el dueño pasó a 4 piezas por día desde ya (13/12/2026: 08:00, 15:30, 18:30, 22:00) y pidió nada
+  repetido en el mes. Las dos del 14/12 repetían tema de la semana (parques del 13/12, pizzerías del 12/12) y lugares
+  (Güerrín, El Imperio). La de las 20:30 del 14/12 (ranking de barrios) pasó a las 15:30 y la de Corrientes de las
+  15:30 a las 18:30, con Los Inmortales y La Ópera en lugar de Las Cuartetas y Cadore (ya habían salido en el mes).

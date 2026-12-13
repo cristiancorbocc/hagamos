@@ -529,7 +529,8 @@ export function needsVideo(post, root = 'public', stem = post.date, { mejoras = 
   // stem = nombre en la cola (fecha o fecha-2). El mismo video sirve para el reel, la historia y TikTok.
   // También si el video es de antes del control de calidad o de otra codificación: se rehace.
   // Un carrusel también lleva video si va a YouTube (dueño, 07/12/2026: "en todas las redes"): Shorts es solo video.
-  const wants = post.instagram?.format === 'reel' || post.tiktok?.format === 'video' || Boolean(post.youtube && !post.youtube.skip);
+  // Desde el 14/12/2026 Instagram es solo reels (validate.mjs SOLO_REELS_DESDE): toda pieza con Instagram lleva video.
+  const wants = post.instagram?.format === 'reel' || (Boolean(post.instagram) && (post.date ?? '') >= '2026-12-14') || post.tiktok?.format === 'video' || Boolean(post.youtube && !post.youtube.skip);
   if (!wants || estaPodada(stem)) return false; // podada: salió hace más de 3 días y no se rearma
   if (!existsSync(`${root}/redes/v/${stem}.mp4`)) return true;
   try {

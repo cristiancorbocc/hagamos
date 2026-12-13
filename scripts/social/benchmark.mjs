@@ -88,7 +88,7 @@ export function propias(leer = (f) => (existsSync(f) ? JSON.parse(readFileSync(f
   });
 }
 
-export function informeMd(mes, { cuentas = [], nuestras = [], hoy = fechaBA(), previoExiste = false } = {}) {
+export function informeMd(mes, { cuentas = [], nuestras = [], hoy = fechaBA(), previoExiste = false, vara = [], pendientes = [] } = {}) {
   const L = [`# Estudio de cuentas parecidas, ${mes}`, '', `> Lo arma \`node scripts/social/benchmark.mjs\` (${hoy}) con datos públicos de \`${CUENTAS}\` y nuestros números de \`content/social/datos/\`. Sin iniciar sesión, sin seguir cuentas, sin copiar contenido (skill hagamos-redes-alcance, sección 8).`, ''];
   L.push('## Dónde estamos', '', '| Red | Seguidores | Piezas | Vistas típicas | Vistas por seguidor |', '|---|---|---|---|---|');
   for (const n of nuestras) L.push(`| ${n.red} | ${n.seguidores ?? 's/d'} | ${n.piezas} | ${n.vistasTipicas ?? 's/d'} | ${n.alcance ?? 's/d'} |`);
@@ -111,6 +111,16 @@ export function informeMd(mes, { cuentas = [], nuestras = [], hoy = fechaBA(), p
     }
   }
   if (problemas.length) L.push('', '## Datos para corregir', '', ...problemas.map((p) => `- ${p}`));
+  // Vara del dueño (13/12/2026): cuentas grandes con cara; no se copian, se miden contra nosotros una vez por mes.
+  if (vara.length) {
+    const nuestra = (red) => nuestras.find((x) => x.red === red);
+    L.push('', '## Vara del dueño (cuentas grandes, no para copiar)', '', 'Influencers con cara: sirven de vara, no de modelo. Para mirar: qué tema y qué gancho les da más vistas que seguidores.', '', '| Red | Cuenta | Seguidores | Publicaciones | Vistas típicas | Veces nuestros seguidores | Visto el |', '|---|---|---|---|---|---|---|');
+    for (const c of [...vara].sort((a, b) => (num(b.seguidores) ?? 0) - (num(a.seguidores) ?? 0))) {
+      const s = num(nuestra(c.red)?.seguidores);
+      L.push(`| ${c.red} | [${c.cuenta}](${c.url}) | ${c.seguidores_visto ?? c.seguidores ?? 's/d'} | ${c.publicaciones ?? 's/d'} | ${mediana((c.piezas ?? []).map((p) => num(p.vistas))) ?? 's/d'} | ${s && num(c.seguidores) ? Math.round(num(c.seguidores) / s) : 's/d'} | ${c.observado ?? 's/d'} |`);
+    }
+  }
+  if (pendientes.length) L.push('', '## Cuentas pendientes', '', ...pendientes.map((p) => `- ${p.red} ${p.cuenta}: ${p.motivo}`));
   L.push('', '## 3 prácticas para probar', '', 'Se completan mirando 2 a 3 piezas por cuenta (`watch` si hace falta). Cada una entra como prueba (`TESTING` en `content/social/formatos_activos.json` o una P de `context/ciclo-semanal.md`) con métrica, umbral y cierre a 2 semanas. Nunca copiar contenido, fotos, música ni frases.', '', '1. (práctica, de qué cuentas sale, métrica y umbral)', '2. ', '3. ', '', '## Pruebas abiertas y resultado del mes anterior', '', previoExiste ? '- Ver el informe del mes anterior en esta carpeta y cerrar sus pruebas.' : '- Es el primer estudio: no hay mes anterior.');
   return `${L.join('\n')}\n`;
 }
@@ -128,9 +138,10 @@ if (process.argv[1]?.endsWith('benchmark.mjs')) {
     process.exit(0);
   }
   const mes = process.argv.find((a) => /^\d{4}-\d{2}$/.test(a)) ?? hoy.slice(0, 7);
-  const cuentas = existsSync(CUENTAS) ? (JSON.parse(readFileSync(CUENTAS, 'utf8')).cuentas ?? []) : [];
+  const datos = existsSync(CUENTAS) ? JSON.parse(readFileSync(CUENTAS, 'utf8')) : {};
+  const cuentas = datos.cuentas ?? [];
   mkdirSync(CARPETA, { recursive: true });
-  const md = informeMd(mes, { cuentas, nuestras: propias(), hoy, previoExiste: existsSync(`${CARPETA}/${mesAnterior(mes)}.md`) });
+  const md = informeMd(mes, { cuentas, vara: datos.vara ?? [], pendientes: datos.pendientes ?? [], nuestras: propias(), hoy, previoExiste: existsSync(`${CARPETA}/${mesAnterior(mes)}.md`) });
   writeFileSync(`${CARPETA}/${mes}.md`, md);
   console.log(`Escribí ${CARPETA}/${mes}.md (${cuentas.length} cuentas cargadas).`);
 }

@@ -868,7 +868,7 @@
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T03:04:56.035Z"
+   "at": "2026-12-13T15:53:55.843Z"
   },
   {
    "stem": "2026-12-14",
@@ -893,10 +893,10 @@
    "dominante": "noche",
    "densidad": "media",
    "encuadre": "dividido",
-   "barrio": "San Nicolás",
+   "barrio": "Almagro",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T09:18:10.569Z"
+   "at": "2026-12-13T15:54:14.401Z"
   },
   {
    "stem": "2026-12-14-7",
@@ -907,10 +907,10 @@
    "dominante": "naranja",
    "densidad": "alta",
    "encuadre": "tipografico",
-   "barrio": "La Boca",
+   "barrio": "San Nicolás",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T09:18:15.696Z"
+   "at": "2026-12-13T15:54:25.848Z"
   },
   {
    "stem": "2026-12-14-8",
@@ -938,7 +938,7 @@
    "barrio": "Balvanera",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T09:18:25.737Z"
+   "at": "2026-12-13T15:55:02.419Z"
   }
  ]
 }

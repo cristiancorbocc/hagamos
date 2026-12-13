@@ -1,14 +1,17 @@
 {
   "fotos": [],
   "maxUpscale": 1.15,
-  "guion": "42b4acb8751648c1",
+  "guion": "3212f61b6ec6d39d",
   "numeros": [
     1,
     2,
     3,
     4
   ],
-  "at": "2026-12-13T03:04:59.269Z",
+  "at": "2026-12-13T15:54:10.109Z",
   "zonas": "2026-12-11-maqueta",
-  "zonaSegura": []
+  "zonaSegura": [],
+  "sinMapa": [
+    "la-ventana"
+  ]
 }

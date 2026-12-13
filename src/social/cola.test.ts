@@ -113,7 +113,9 @@ describe('video del día (reels y TikTok)', () => {
     expect(slideSeconds({ kind: 'item', title: 'x '.repeat(60) })).toBe(6);
     const slow: string[] = videoArgs(['a.jpg', 'b.jpg'], 'o.mp4', [5, 3]);
     expect(slow[slow.indexOf('-filter_complex') + 1]).toContain('offset=4.60');
-    expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(false);
+    // Desde el 14/12/2026 Instagram es solo reels: un carrusel también lleva video (antes de esa fecha, no).
+    expect(needsVideo({ date: '2026-12-12', instagram: { format: 'carousel' } })).toBe(false);
+    expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(true);
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'reel' } })).toBe(true);
     expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(true);
     const args: string[] = videoArgs(['a.jpg', 'b.jpg', 'c.jpg'], 'out.mp4');

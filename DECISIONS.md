@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: nada repetido en el mes, solo reels y 4 por día ya (13/12/2026, dueño)
+- Datos: 0 compartidos en 60 piezas, carruseles de IG con 5 a 8 de alcance contra ~70 de los reels, ganchos y parques
+  repetidos (Rosedal, Barrancas, Saavedra, Sarmiento).
+- "Nada repetido en el mes": un lugar no vuelve en 30 días y un tema (parques, pizzerías, bares notables…) sale una vez
+  por semana, en todas las redes (`scripts/social/sin-repetir.mjs`, desde el 14/12). La pieza que lo rompe se cambia por
+  una reserva en el mismo horario.
+- Instagram solo reels desde el 14/12. 4 por día desde ya (estaba para el 30/01/2027): 08:00, 15:30, 18:30 y 22:00, los
+  4 de más alcance en IG del informe de datos (93, 65, 54, 47; afuera 12:30 con 38 y 20:30 con 29).
+- Historia o "ayer y hoy": hasta 2 por semana (antes, una cada dos semanas), sin lugares repetidos.
+- Threads: opinión editorial con argumento, sin rankings inventados ("dale").
+- Estudio de cuentas una vez por mes, con la vara de 33 cuentas grandes del dueño (no para copiar: son influencers con cara).
+- Grupos de Facebook: sí solo si se automatiza; no se puede (Meta sacó la API de grupos el 22/04/2024). No viable.
+
 ## Teatrina y AllAccess sin robot: las cubre el curador (13/12/2026, dueño: "Sumarlo")
 - La corrida del 13/12 publicó pero quedó en rojo: AllAccess le respondió 403 al robot de GitHub, igual que Teatrina el 12/12. AllAccess pasa a `bloquea` (aviso, no rojo).
 - Firecrawl no sirve para Teatrina (también le responde 403, nota del 12/12) y para AllAccess costaría hasta ~45 créditos por noche (listados + 40 fichas), muy por encima del presupuesto aprobado (~120 por mes). Por eso: las cubre el curador de la 01:00 desde sus fichas, gratis, empezando por Teatrina.

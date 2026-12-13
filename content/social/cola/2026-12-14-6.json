@@ -3,21 +3,19 @@
   "publishAt": "15:30",
   "pillar": "Plan para hoy",
   "estilo": "noche",
-  "link": "https://www.chehagamos.com/lugares/cadore",
-  "barrio": "San Nicolás",
-  "formatoEditorial": "mapa-barrio",
+  "link": "https://www.chehagamos.com/lugares/el-boliche-de-roberto",
+  "barrio": "Almagro",
+  "formatoEditorial": "ranking",
   "motor": {
-    "modo": "explotacion"
+    "modo": "exploracion"
   },
   "sources": [
-    "src/places/places.ts#las-cuartetas",
-    "src/places/details.ts#las-cuartetas",
-    "src/places/places.ts#cadore",
-    "src/places/details.ts#cadore",
-    "src/places/places.ts#gran-rex",
-    "src/places/details.ts#gran-rex",
-    "src/places/places.ts#paseo-la-plaza",
-    "src/places/details.ts#paseo-la-plaza"
+    "src/places/places.ts#centro-cultural-25-de-mayo",
+    "src/places/details.ts#centro-cultural-25-de-mayo",
+    "src/places/places.ts#lacade",
+    "src/places/details.ts#lacade",
+    "src/places/places.ts#el-boliche-de-roberto",
+    "src/places/details.ts#el-boliche-de-roberto"
   ],
   "contexto": {
     "dia_semana": "lunes",
@@ -38,112 +36,101 @@
     "variante": "contraste-noche"
   },
   "experimento": {
-    "hipotesis": "Un mapa de una sola avenida con cuatro paradas en orden y un gancho que afirma el momento (un lunes a la tarde) se guarda más que un mapa de barrio.",
-    "cambio": "Mapa de la avenida Corrientes un lunes a la tarde: pizza, helado, teatro y stand-up en orden, a las 15:30"
+    "hipotesis": "Un ranking 3, 2, 1 de planes de barrio lejos del centro, con la pregunta de cuál va primera, genera más respuestas que un ranking de parques.",
+    "cambio": "Ranking de tres planes de barrio para un lunes de noche con cierre en pregunta, a las 20:30 (pasó de las 20:30 a las 18:30: 4 turnos por día desde el 13/12)"
   },
   "slides": [
     {
       "kind": "cover",
-      "title": "Corrientes un lunes a la tarde, en este orden",
-      "subtitle": "4 paradas sobre la avenida"
+      "title": "3 planes de barrio para un lunes de noche",
+      "subtitle": "De la tercera a la primera"
     },
     {
       "kind": "item",
-      "title": "Las Cuartetas",
+      "title": "Centro Cultural 25 de Mayo",
       "lines": [
-        "Pizzería de Corrientes desde 1932.",
-        "Pizza al molde alta y cargada de queso."
+        "Tercera: antiguo cine teatro de Villa Urquiza.",
+        "Teatro, música, cine y milonga."
       ],
       "grafico": true,
-      "lugar": "las-cuartetas",
-      "barrio": "San Nicolás"
+      "lugar": "centro-cultural-25-de-mayo",
+      "barrio": "Villa Urquiza",
+      "numero": 3
     },
     {
       "kind": "item",
-      "title": "Cadore",
+      "title": "Lacadé",
       "lines": [
-        "Heladería artesanal de 1957 sobre Corrientes.",
-        "Famosa por su dulce de leche."
+        "Segundo: un bodegón abierto en 2026 en Villa del Parque.",
+        "Platos dedicados a la historia de Racing."
       ],
       "grafico": true,
-      "lugar": "cadore",
-      "barrio": "San Nicolás"
+      "lugar": "lacade",
+      "barrio": "Villa del Parque",
+      "numero": 2
     },
     {
       "kind": "item",
-      "title": "Gran Rex",
+      "title": "El Boliche de Roberto",
       "lines": [
-        "Joya racionalista de 1937.",
-        "Sala de grandes shows, con más de tres mil lugares."
+        "Primero: un bar notable de barrio, en una esquina centenaria.",
+        "Mostrador de madera y botellas antiguas."
       ],
       "grafico": true,
-      "lugar": "gran-rex",
-      "barrio": "San Nicolás",
-      "evitar": "Ir sin mirar la cartelera"
-    },
-    {
-      "kind": "item",
-      "title": "Paseo La Plaza",
-      "lines": [
-        "Complejo de salas de la calle Corrientes.",
-        "Stand-up desde temprano hasta la trasnoche."
-      ],
-      "grafico": true,
-      "lugar": "paseo-la-plaza",
-      "barrio": "San Nicolás"
+      "lugar": "el-boliche-de-roberto",
+      "barrio": "Almagro",
+      "numero": 1
     },
     {
       "kind": "closing",
-      "title": "Guardalo para tu próximo lunes",
-      "subtitle": "Más Corrientes en chehagamos.com"
+      "title": "¿Cuál pondrías primera?",
+      "subtitle": "Más planes en chehagamos.com"
     }
   ],
   "instagram": {
     "format": "reel",
-    "caption": "Corrientes un lunes a la tarde, en este orden: pizza, helado y dos salas.\n\nLas Cuartetas: pizzería de Corrientes desde 1932, con pizza al molde alta y cargada de queso\nCadore: heladería artesanal de 1957, famosa por su dulce de leche\nGran Rex: joya racionalista de 1937, con más de tres mil lugares\nPaseo La Plaza: salas de la calle Corrientes con stand-up desde temprano hasta la trasnoche\n\nEl orden es una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para tu próximo lunes.\n\nMás Corrientes en chehagamos.com (link en la bio).\n\n#buenosaires #corrientes #quehacerenbuenosaires",
+    "caption": "Tres planes de barrio para un lunes de noche, del tercero al primero.\n\n3. Centro Cultural 25 de Mayo (Villa Urquiza): antiguo cine teatro con teatro, música, cine y milonga\n2. Lacadé (Villa del Parque): bodegón abierto en 2026 con platos dedicados a la historia de Racing\n1. El Boliche de Roberto (Almagro): bar notable de barrio, con mostrador de madera y botellas antiguas\n\nEs un orden editorial. Confirmá días y horarios en la fuente. ¿Cuál pondrías primera?\n\nMás planes en chehagamos.com (link en la bio).\n\n#buenosaires #barrios #quehacerenbuenosaires",
     "alt": [
-      "Portada: Corrientes un lunes a la tarde, 4 paradas en orden.",
-      "Las Cuartetas, pizzería de Corrientes desde 1932.",
-      "Cadore, heladería artesanal de 1957.",
-      "Gran Rex, sala de 1937 con más de tres mil lugares.",
-      "Paseo La Plaza, salas de stand-up sobre Corrientes.",
-      "Cierre: guardalo para tu próximo lunes. Más Corrientes en chehagamos.com."
+      "Portada: 3 planes de barrio para un lunes de noche.",
+      "Centro Cultural 25 de Mayo, tercero del ranking.",
+      "Lacadé, segundo del ranking.",
+      "El Boliche de Roberto, primero del ranking.",
+      "Cierre: ¿cuál pondrías primera? Más planes en chehagamos.com."
     ]
   },
   "tiktok": {
     "format": "photo",
-    "title": "Corrientes un lunes: pizza, helado y stand-up",
-    "caption": "Cuatro paradas sobre Corrientes, en orden. Guardalo para tu lunes. Más en chehagamos.com #buenosaires #corrientes #quehacerenbuenosaires"
+    "title": "3 planes de barrio para un lunes de noche",
+    "caption": "¿Cuál va primera? Centro Cultural 25 de Mayo, Lacadé o El Boliche de Roberto. Más en chehagamos.com #buenosaires #barrios #quehacerenbuenosaires"
   },
   "youtube": {
-    "title": "4 paradas en Corrientes, Buenos Aires, un lunes a la tarde #Shorts",
-    "description": "Corrientes en orden: Las Cuartetas, Cadore, Gran Rex y Paseo La Plaza. El orden es una sugerencia de ruta. Más: https://www.chehagamos.com/lugares/cadore\n\n#buenosaires #corrientes"
+    "title": "3 planes de barrio en Buenos Aires para un lunes de noche #Shorts",
+    "description": "Ranking de tres planes de barrio: Centro Cultural 25 de Mayo, Lacadé y El Boliche de Roberto. Más: https://www.chehagamos.com/lugares/el-boliche-de-roberto\n\n#buenosaires #barrios"
   },
   "facebook": {
-    "text": "Corrientes un lunes a la tarde, en este orden: Las Cuartetas (pizza al molde), Cadore (helado de dulce de leche), Gran Rex y Paseo La Plaza (stand-up). El orden es una sugerencia de ruta; confirmá en la fuente cuándo abre cada uno. Más: https://www.chehagamos.com/lugares/cadore"
+    "text": "Tres planes de barrio para un lunes de noche: Centro Cultural 25 de Mayo (Villa Urquiza), Lacadé (Villa del Parque) y El Boliche de Roberto (Almagro). Es un orden editorial; confirmá días y horarios en la fuente. ¿Cuál pondrías primera? Más: https://www.chehagamos.com/lugares/el-boliche-de-roberto"
   },
   "voz": {
     "quien": "elena",
-    "cierre": "innovar",
+    "cierre": "te-tiramos",
     "perfil": "charla",
     "bloques": [
-      "¿Pizza, helado o teatro? Corrientes, cuatro paradas en orden.",
-      "Primero, pizza al molde en *Las Cuartetas*.",
-      "Después, helado de dulce de leche en *Cadore*.",
-      "Seguí por el *Gran Rex*, una joya de 1937.",
-      "Y para cerrar, stand-up en el *Paseo La Plaza*."
+      "¿Lunes de barrio? Tres planes, pero una sola primera.",
+      "Tercero: el *Centro Cultural 25 de Mayo*, en Villa Urquiza.",
+      "Segundo: *Lacadé*, el bodegón de Racing en Villa del Parque.",
+      "Y primero, *El Boliche de Roberto*, en Almagro."
     ]
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 3,
-    "total": 6,
+    "posicion": 2,
+    "total": 4,
     "rol": "sigue",
     "ancla": {
-      "stem": "2026-12-14",
-      "publishAt": "12:30",
-      "barrio": "Saavedra"
+      "stem": "2026-12-14-3",
+      "publishAt": "08:00",
+      "barrio": "San Telmo"
     }
   }
 }

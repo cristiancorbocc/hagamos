@@ -1,10 +1,10 @@
-# Cobertura de la cola (2026-12-13 12:45 de Buenos Aires)
+# Cobertura de la cola (2026-12-13 13:09 de Buenos Aires)
 
 > Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 24 h tiene su pieza lista y validada.
 
-OK: los 6 turnos de las próximas 24 h tienen pieza y validan.
+OK: los 4 turnos de las próximas 24 h tienen pieza y validan.
 
 ## Reservas para feriados (próximos 30 días; mínimo 2 que validen)
 
-- 2026-12-25 (Navidad): 4 ok (feriado-como-hacer-sur, feriado-mapa-norte-rio, feriado-podio-parques, feriado-segun-con-quien-oeste)
-- 2027-01-01 (Año Nuevo): 4 ok (feriado-como-hacer-sur, feriado-mapa-norte-rio, feriado-podio-parques, feriado-segun-con-quien-oeste)
+- 2026-12-25 (Navidad): 0 **FALTAN**
+- 2027-01-01 (Año Nuevo): 0 **FALTAN**

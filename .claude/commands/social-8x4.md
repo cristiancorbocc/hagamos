@@ -8,7 +8,8 @@ el 04/12/2026.
 
 ## 1. Turnos y archivos (hora de Buenos Aires)
 
-> Desde el 10/12/2026 rigen 6 turnos (sin 10:30 ni 17:30; ver `docs/PRINCIPIOS.md` > Derogado). Las filas 10:30 y 17:30 son solo historia.
+> Desde el 14/12/2026 rigen 4 turnos: 08:00, 15:30, 18:30 y 22:00 (dueño, 13/12/2026: "4 por día ya"). Las filas 10:30, 12:30, 17:30 y 20:30 son solo historia.
+> **Nada repetido en el mes** (dueño, 13/12/2026; `scripts/social/sin-repetir.mjs`, lo frena `validate.mjs`): un lugar no vuelve en 30 días, un tema (parques, pizzerías, bares notables, heladerías…) sale una vez por semana como mucho, historia o "ayer y hoy" hasta 2 por semana (lunes a domingo). Antes de elegir lugares: `node scripts/social/sin-repetir.mjs <fecha>` (lista lo bloqueado). **Instagram solo reels** desde el 14/12 (`instagram.format` "reel"; los carruseles tuvieron 5 a 8 de alcance).
 
 | Turno | Archivo en `content/social/cola/` | Carpeta de placas |
 |---|---|---|
@@ -30,7 +31,8 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 |---|---|---|
 | 05/12/2026 al 09/12/2026 | 8 | los 8 de la tabla |
 | 10/12/2026 (dueño, 09/12: "Podemos bajar a 6 piezas por día a partir de mañana") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
-| 30/01/2027 (siempre) | 4 | 08:00, 12:30, 18:30, 20:30 |
+| 13/12/2026 (ya habían salido 08:00 y 12:30) | 5 | 08:00, 12:30, 15:30, 18:30, 22:00 |
+| 14/12/2026 en adelante (dueño, 13/12: "4 por día ya"; los 4 de mejor alcance en IG según `content/social/datos/informe.md`) | 4 | 08:00, 15:30, 18:30, 22:00 |
 
 Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 
@@ -90,11 +92,11 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
 - **Lo que funciona (análisis del 07/12 noche, revisar el lunes 14/12 con `analyze-learnings.mjs` y `redes-datos`):**
   los carruseles de placas rinden unas 2,5 veces más vistas que el video en TikTok (293 contra 119 de promedio, n=4
   contra 8) y tienen el índice más alto en LEARNINGS (1,6, n=8); los ganchos que afirman un momento son los 3 mejores;
-  las listas y duelos de Remotion sin momento quedaron en 0. Mientras no haya más datos: **al menos 2 carruseles por
-  día** (mapa-barrio u otro con `instagram.format` "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30;
+  las listas y duelos de Remotion sin momento quedaron en 0. Mientras no haya más datos: **al menos 2 carruseles de
+  fotos en TikTok por día** (mapa-barrio u otro con `tiktok.format` "photo"; en Instagram siempre reel desde el 14/12), uno en el turno de 15:30;
   gancho que **afirma un momento** ("para un sábado a la tarde", "un domingo de lluvia" o, desde el 09/12, el del día:
   "hoy", "este finde", si es verdad cuando sale). Muestra chica: es pista, no ley; el motor y la variedad siguen mandando.
-- **Nunca un turno vacío, tampoco en feriado** (dueño, 08/12/2026: "el contenido tiene que estar 24 h antes, ¿por qué no teníamos contenido hoy?"). El 08/12 (feriado) la rutina dejó 5 turnos sin escribir porque no le alcanzaban los lugares con foto sin repetir, y las reservas eran todas de lugares cerrados en feriado. Si faltan fotos o es feriado: carrusel de placas con capa gráfica (`grafico: true`, no gasta fotos) en un formato distinto por turno (ranking, mito o verdad, cómo hacerlo, según con quién, clima como condición) y lugares de tipo Parque, Paseo o Mirador (o con `abreFeriado` y fuente). Ningún lugar se repite en el mismo día. Abandonar un turno no es una opción; si de verdad no sale, `PushNotification` al dueño en ese momento con el turno y el motivo. `cobertura.mjs` avisa cuando un feriado de los próximos 30 días tiene menos de 2 reservas que validan.
+- **Nunca un turno vacío, tampoco en feriado** (dueño, 08/12/2026: "el contenido tiene que estar 24 h antes, ¿por qué no teníamos contenido hoy?"). El 08/12 (feriado) la rutina dejó 5 turnos sin escribir porque no le alcanzaban los lugares con foto sin repetir, y las reservas eran todas de lugares cerrados en feriado. Si faltan fotos o es feriado: placas con capa gráfica (reel en Instagram) (`grafico: true`, no gasta fotos) en un formato distinto por turno (ranking, mito o verdad, cómo hacerlo, según con quién, clima como condición) y lugares de tipo Parque, Paseo o Mirador (o con `abreFeriado` y fuente). Ningún lugar se repite en el mismo día. Abandonar un turno no es una opción; si de verdad no sale, `PushNotification` al dueño en ese momento con el turno y el motivo. `cobertura.mjs` avisa cuando un feriado de los próximos 30 días tiene menos de 2 reservas que validan.
 - **Sello humano** (dueño, 08/12/2026: "no quiero que sea repetitivo y que no quede en evidencia que es una IA"; `sello-humano.mjs` en `validate.mjs` desde el turno 08/12 15:30): cada muletilla del gancho ("otra vez", "cortá la rutina", "mirá", "lo mismo", "sin plan", "guardalo", "no termines") una vez por día y 2 en 7 días; el arranque del gancho (dos primeras palabras) no se repite en el día ni en los 3 turnos anteriores; hasta 4 golpes con "¿" por día (el resto con "¡" sobre un dato: "¡Gardel descansa en Chacarita!") y "¡¿…?!" una vez por día; el cierre no se repite en el día. Nada de giros de texto generado: raya larga (—), "no es solo…", "en el corazón de", "descubrí", "explorá", "ideal para", "sin dudas", "y lo mejor". Los ejemplos de esta guía son ejemplos, no moldes: escribí como alguien de Buenos Aires que le cuenta un plan a un amigo, cada pieza distinta.
 - **Verdad del día, sin vigencia de 7 días** (dueño, 09/12/2026: "Podemos sacarlo… si podemos asegurar que los
   recursos en redes sociales no se van a reutilizar rápidamente"; la vara de 7 días rigió del 08/12 15:30 al 09/12
@@ -183,7 +185,7 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
 ## 3. Circuito de calidad (obligatorio, en este orden)
 0. Alcance primero → `hagamos-redes-alcance` (dueño, 11/12/2026): superficie de descubrimiento de cada red, frase de
    búsqueda real en la voz, el primer renglón y el título, gancho que se entiende sin conocernos. **Primer lunes de cada
-   mes:** además, el estudio de cuentas similares (§8 de esa skill) → cargá lo público en `content/social/referentes/cuentas.json`, corré `node scripts/social/benchmark.mjs --si-toca` → `content/social/referentes/AAAA-MM.md` y 3 pruebas.
+   mes:** además, el estudio de cuentas similares (§8 de esa skill; incluye la vara del dueño, `vara` en cuentas.json: actualizá seguidores con el og:description público, sin iniciar sesión) → cargá lo público en `content/social/referentes/cuentas.json`, corré `node scripts/social/benchmark.mjs --si-toca` → `content/social/referentes/AAAA-MM.md` y 3 pruebas.
 1. Guion → `viral-retention-critic` (gancho en el segundo 1, portada con foto, cada placa se entiende sin sonido).
 2. Texto → `humanizer-editor` (voz porteña, sin muletillas de IA, nunca "app").
 3. Fotos → `zero-attribution-image-pipeline` (sin IA; reales del sitio o Commons en alta; nunca Unsplash).

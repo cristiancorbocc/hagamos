@@ -23,7 +23,7 @@
 //     uso: X_LINK = perfil (por defecto, sin link) o post; X_TOPE_USD = tope de gasto del mes (por defecto 5).
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { queueStems, validatePost, validateReply } from './validate.mjs';
+import { queueStems, soloReels, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { conTextoFinal } from './texto-final.mjs';
@@ -1142,7 +1142,8 @@ export async function main() {
     }
     // Medios podados (salió hace más de 3 días, podar-medios.mjs): nunca se vuelve a publicar ni se pide el binario.
     if (estaPodada(stem)) continue;
-    const queued = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
+    // Instagram solo reels (dueño, 13/12/2026): un carrusel que quedó en la cola sale como reel, no se frena.
+    const queued = soloReels(JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')));
     const problems = controlDelTurno(queued, published, now, { stem });
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);

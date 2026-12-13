@@ -21,6 +21,7 @@ import { vozEditorialProblems } from './voz-editorial.mjs';
 import { factualProblems, vozVsPlacaProblems } from './guion-verificado.mjs';
 import { puestosProblems } from './puestos.mjs';
 import { repetidosProblems, todosLosUsos } from './visual-history.mjs';
+import { sinRepetirProblems } from './sin-repetir.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, threadsProblems, threadsText, vigencia } from './threads.mjs';
 import { xLinkMode, xProblems, xText } from './x.mjs';
 import { calendarioProblems } from './contexto-temporal.mjs';
@@ -34,16 +35,30 @@ const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 export const SLOTS = ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'];
 export const OLD_SLOTS = ['10:00', '12:30', '19:30', '22:00'];
 /**
+ * Instagram, solo reels (dueño, 13/12/2026): los carruseles tuvieron de 5 a 8 de alcance contra ~70 de los reels. Desde
+ * esta fecha instagram.format es "reel" y, si una pieza vieja llega como carrusel, publish.mjs la saca como reel (el
+ * video existe igual: va a YouTube) en lugar de frenarla.
+ */
+export const SOLO_REELS_DESDE = '2026-12-14';
+/** La pieza con Instagram en reel desde SOLO_REELS_DESDE (no toca la original). @param {any} post */
+export const soloReels = (post) =>
+  post?.instagram && (post.date ?? '') >= SOLO_REELS_DESDE && post.instagram.format !== 'reel' ? { ...post, instagram: { ...post.instagram, format: 'reel' } } : post;
+/**
  * Cuántas por día (dueño, 04/12/2026: "8 publicaciones durante las primeras cuatro semanas, 6 las siguientes 4 semanas y
  * luego always on 4 posteos por día en las 4 redes"). Los turnos que salen son un subconjunto de SLOTS: el robot corre
  * en los 8 igual y, si no hay pieza, no publica nada.
  * Dueño, 09/12/2026 (después de la auditoría): "Podemos bajar a 6 piezas por día a partir de mañana". Las 6 arrancan
- * el 10/12/2026 en lugar del 02/01/2027 (salen los turnos de 10:30 y 17:30); el paso a 4 sigue el 30/01/2027.
+ * el 10/12/2026 en lugar del 02/01/2027 (salen los turnos de 10:30 y 17:30).
+ * Dueño, 13/12/2026: "4 por día ya" (estaba previsto para el 30/01/2027). Los 4 turnos salen de los datos
+ * (content/social/datos/informe.md, alcance de IG por horario): 08:00 (93), 15:30 (65), 22:00 (54) y 18:30 (47); salen
+ * 12:30 (38) y 20:30 (29). Arranca hoy mismo: el 13/12 ya no sale la de las 20:30.
  */
 export const CADENCIA = [
   { desde: '2026-12-04', turnos: SLOTS },
   { desde: '2026-12-10', turnos: ['08:00', '12:30', '15:30', '18:30', '20:30', '22:00'] },
-  { desde: '2027-01-30', turnos: ['08:00', '12:30', '18:30', '20:30'] },
+  // El 13/12 ya habían salido las de las 08:00 y las 12:30: ese día quedan 5 (sale la de las 20:30).
+  { desde: '2026-12-13', turnos: ['08:00', '12:30', '15:30', '18:30', '22:00'] },
+  { desde: '2026-12-14', turnos: ['08:00', '15:30', '18:30', '22:00'] },
 ];
 /**
  * @param {any} [date]
@@ -337,6 +352,7 @@ export function validatePost(p, ctx = {}) {
   }
   if (ig?.alt && ig.alt.length !== slides.length) e.push('un texto alternativo por placa');
   if (ig?.format && !['carousel', 'reel'].includes(ig.format)) e.push('instagram.format: carousel o reel');
+  if (ig && (p.date ?? '') >= SOLO_REELS_DESDE && ig.format !== 'reel') e.push('Instagram solo reels desde el 14/12/2026 (dueño: los carruseles tuvieron 5 a 8 de alcance): instagram.format "reel"');
   if (p.estilo && !['naranja', 'noche', 'papel', 'foto'].includes(p.estilo)) e.push('estilo: naranja, noche, papel o foto');
   if (p.tiktok?.format && !['photo', 'video'].includes(p.tiktok.format)) e.push('tiktok.format: photo o video');
   e.push(...formatoErrors(p));
@@ -430,6 +446,8 @@ export function editorialProblems(p, ctx = {}) {
     ...variedadDiaProblems(p, stem, ctx.cola),
     ...selloHumanoProblems(p, stem, ctx.cola),
     ...repetidosProblems(p, stem, ctx.usos ?? todosLosUsos()),
+    // Dueño, 13/12/2026: "nada repetido en el mes" (lugar 30 días, tema 1 por semana, historia hasta 2 por semana).
+    ...sinRepetirProblems(p, stem, ctx.cola),
   ];
 }
 

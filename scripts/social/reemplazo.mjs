@@ -17,6 +17,8 @@ import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
 import { SLOT_STEM, faltantesEnAgenda, queueStems, slotsFor, validatePost } from './validate.mjs';
 import { soloWebProblems } from './vigencia7.mjs';
+import { sinRepetirProblems } from './sin-repetir.mjs';
+import { colaOrdenada } from './formatos-editoriales.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
 export const RESERVA = 'content/social/reserva';
@@ -40,9 +42,11 @@ const ahoraEnBA = () => {
  * - cita un evento que ya no está en la agenda que muestra el sitio (link /agenda/<id>, sources o threads.evento:
  *   faltantesEnAgenda), o un id sin ficha propia (copia oculta de un plan repetido o id viejo: leerAgenda);
  * - no llega a la regla de 4 h a la hora de su turno (terminado, empieza en menos de 4 h o es hoy sin hora);
- * - nombra una actividad "solo web" (redes: false, dueño 08/12/2026).
+ * - nombra una actividad "solo web" (redes: false, dueño 08/12/2026);
+ * - repite un lugar del mes, un tema de la semana o pasa el tope de historias (dueño, 13/12/2026: "nada repetido en el
+ *   mes"; sin-repetir.mjs). Con `stem` (el nombre en la cola); `cola` para tests.
  */
-export function motivoReemplazo(post, agenda) {
+export function motivoReemplazo(post, agenda, { stem, cola } = {}) {
   if (!post || post.borrado || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '')) return null;
   const motivos = faltantesEnAgenda(post, agenda).map((id) => {
     const visible = copiaQueSeVe(id, agenda);
@@ -53,6 +57,7 @@ export function motivoReemplazo(post, agenda) {
     motivos.push(...vig.chequeos.filter((c) => !c.ok && !c.faltante).map((c) => c.motivo));
   }
   motivos.push(...soloWebProblems(post, { agenda }));
+  if (stem) motivos.push(...sinRepetirProblems(post, stem, cola));
   return motivos.length ? motivos.join(' · ') : null;
 }
 
@@ -150,7 +155,7 @@ export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAge
   for (const stem of queueStems(readdirSync(d.cola), dia)) {
     const post = leer(`${d.cola}/${stem}.json`, null);
     if (!post || post.reemplazo || yaResuelta(stem)) continue;
-    const motivo = motivoReemplazo(post, agenda);
+    const motivo = motivoReemplazo(post, agenda, { stem, cola: colaOrdenada(d.cola) });
     if (!motivo) continue;
     const elegido = elegirReserva(post, stem, { reservas, usadas, validar, contexto });
     if (!elegido) {
