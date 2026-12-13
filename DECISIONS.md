@@ -13,6 +13,8 @@
   pantalla y el marcador (antes solo párrafos, títulos, botones y listas) y reserva el aire del saltito.
 - Pregunta final: al terminar el tiempo o con "Ya escribieron todos", pausa ("¡Lápices abajo!") y botón "Ver la
   respuesta final"; antes el nombre aparecía solo.
+- Largo de la partida: el dueño la sintió "un poco larga", pero decidió dejarla como está ("Dejala como está",
+  13/12): por defecto sigue ≈35 min (2 preguntas por ronda, reloj de 60 s).
 
 ## EZ Ferias alcanza como fuente de ferias (12/12/2026, dueño: "Sí, sumalas")
 
