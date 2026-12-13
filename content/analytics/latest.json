@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-13T07:46:04.586Z",
+  "generatedAt": "2026-12-13T23:00:13.280Z",
   "goal": {
     "month": "2026-12",
     "target": 5000,
     "base": null,
     "regla": "5.000 en diciembre",
-    "sessions": 306,
+    "sessions": 304,
     "engagedSessions": 262,
     "pct": 6.1,
     "daysElapsed": 12,
     "daysLeft": 19,
     "neededPerDay": 248,
     "pace7": 33,
-    "projection": 933,
+    "projection": 931,
     "onTrack": false,
     "byChannel": {
       "Organic Search": 158,
       "Direct": 126,
       "Organic Social": 15,
-      "Unassigned": 7
+      "Unassigned": 5
     },
     "daily": [
       {
@@ -67,13 +67,13 @@
       },
       {
         "date": "20261212",
-        "sessions": 18
+        "sessions": 16
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
-    "sessions": 742,
+    "sessions": 743,
     "engagedSessions": 630,
     "personasPct": 41
   },
@@ -83,7 +83,7 @@
     "engagedSessions": 194,
     "screenPageViews": 885,
     "engagementRate": 0.8434782608695652,
-    "averageSessionDuration": 201.11401667826087
+    "averageSessionDuration": 201.16369124347824
   },
   "last28": {
     "activeUsers": 216,
@@ -91,7 +91,7 @@
     "engagedSessions": 262,
     "screenPageViews": 1214,
     "engagementRate": 0.8618421052631579,
-    "averageSessionDuration": 226.4659887861842
+    "averageSessionDuration": 226.50357151644744
   },
   "daily": [
     {
@@ -663,12 +663,6 @@
       "bounceRate": 0
     },
     {
-      "landingPage": "",
-      "sessions": 2,
-      "engagementRate": 0,
-      "bounceRate": 1
-    },
-    {
       "landingPage": "(not set)",
       "sessions": 2,
       "engagementRate": 0,
@@ -757,6 +751,12 @@
       "sessions": 1,
       "engagementRate": 0,
       "bounceRate": 1
+    },
+    {
+      "landingPage": "/agenda/cur-nadia-larcher-santiago-arias-vinilo",
+      "sessions": 1,
+      "engagementRate": 1,
+      "bounceRate": 0
     }
   ],
   "events": [
@@ -956,8 +956,8 @@
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 7,
-      "engagementRate": 0.14285714285714285
+      "sessions": 5,
+      "engagementRate": 0.2
     }
   ],
   "channelsArgentina": [
@@ -965,22 +965,15 @@
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 153,
       "engagementRate": 0.8823529411764706,
-      "averageSessionDuration": 113.71671515032679,
+      "averageSessionDuration": 113.79138933333334,
       "screenPageViews": 482
     },
     {
       "sessionDefaultChannelGroup": "Direct",
       "sessions": 110,
       "engagementRate": 0.8818181818181818,
-      "averageSessionDuration": 402.18784962727267,
+      "averageSessionDuration": 402.1878496272728,
       "screenPageViews": 591
-    },
-    {
-      "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 7,
-      "engagementRate": 0.14285714285714285,
-      "averageSessionDuration": 46.653115,
-      "screenPageViews": 26
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
@@ -988,6 +981,13 @@
       "engagementRate": 0.8,
       "averageSessionDuration": 451.0090948,
       "screenPageViews": 22
+    },
+    {
+      "sessionDefaultChannelGroup": "Unassigned",
+      "sessions": 5,
+      "engagementRate": 0.2,
+      "averageSessionDuration": 65.31436099999999,
+      "screenPageViews": 26
     }
   ],
   "traffic": {
@@ -1023,10 +1023,10 @@
         "bouncePct": 17
       },
       "directo": {
-        "sessions": 76,
+        "sessions": 74,
         "engagedSessions": 61,
-        "secondsPerSession": 39,
-        "bouncePct": 20
+        "secondsPerSession": 40,
+        "bouncePct": 18
       },
       "otros": {
         "sessions": 4,

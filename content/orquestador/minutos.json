@@ -1,20 +1,20 @@
 {
-  "generadoEn": "2026-12-13T07:46:04.628Z",
+  "generadoEn": "2026-12-13T23:00:13.326Z",
   "mes": "2026-12",
-  "total": 6893,
-  "corridas": 1552,
-  "proyeccionMes": 16437,
+  "total": 7273,
+  "corridas": 1626,
+  "proyeccionMes": 17343,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 3641,
-      "corridas": 613
+      "minutos": 3814,
+      "corridas": 627
     },
     {
       "nombre": "Redes",
-      "minutos": 992,
-      "corridas": 288
+      "minutos": 1047,
+      "corridas": 300
     },
     {
       "nombre": "Avisar a buscadores",
@@ -23,38 +23,38 @@
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 871,
-      "corridas": 264
+      "minutos": 979,
+      "corridas": 299
     },
     {
       "nombre": "Voces",
-      "minutos": 157,
-      "corridas": 56
+      "minutos": 170,
+      "corridas": 61
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 77,
-      "corridas": 12
+      "minutos": 90,
+      "corridas": 13
     },
     {
       "nombre": "Prueba de video",
-      "minutos": 44,
-      "corridas": 8
-    },
-    {
-      "nombre": "Agenda diaria (03:30)",
-      "minutos": 39,
+      "minutos": 49,
       "corridas": 9
     },
     {
+      "nombre": "Agenda diaria (03:30)",
+      "minutos": 46,
+      "corridas": 10
+    },
+    {
       "nombre": "Alarma de robots",
-      "minutos": 18,
-      "corridas": 18
+      "minutos": 19,
+      "corridas": 19
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 16,
-      "corridas": 15
+      "minutos": 18,
+      "corridas": 16
     },
     {
       "nombre": "Fotos de escena (temporal)",
@@ -112,6 +112,11 @@
       "corridas": 1
     },
     {
+      "nombre": "Pistas de redes",
+      "minutos": 2,
+      "corridas": 2
+    },
+    {
       "nombre": "Reporte semanal",
       "minutos": 2,
       "corridas": 2
@@ -119,6 +124,11 @@
     {
       "nombre": "Resumen semanal",
       "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "Prueba de audio de Instagram",
+      "minutos": 1,
       "corridas": 1
     }
   ]
