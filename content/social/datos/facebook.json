@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-13T05:26:51.310Z",
+  "fetchedAt": "2026-12-13T11:00:29.092Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109421569566504",
+      "createdAt": "2026-12-13T10:59:37+0000",
+      "url": "https://www.facebook.com/reel/1563921458897747/",
+      "text": "Tres parques para un domingo a la mañana: Barrancas de Belgrano, Parque Saavedra y Rosedal. Es un orden editorial.\nConfirmá días y horarios en la fuente. La guí",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109269499566504",
       "createdAt": "2026-12-13T00:59:21+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-10T15:29:58+0000",
       "url": "https://www.facebook.com/reel/1142683245195045/",
       "text": "Núñez más allá de la cancha: el Monumental, Bodegón 1901, Jobs Núñez, La Escuela y Al Fondo Bar.\nLos días de partido o recital el estadio y el bodegón no abren ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108104455566504",
-      "createdAt": "2026-12-10T11:00:01+0000",
-      "url": "https://www.facebook.com/reel/2067892670494850/",
-      "text": "Palermo sin Rosedal: tres paradas, en orden.\n\n11:00 Museo Evita\n12:30 Museo de Arte Decorativo\n14:00 Ecoparque\n\nLas horas son una sugerencia de ruta; confirmá e",
       "reactions": 0,
       "comments": 0,
       "shares": 0

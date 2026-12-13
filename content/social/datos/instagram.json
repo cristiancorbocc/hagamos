@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T05:26:48.287Z",
+  "fetchedAt": "2026-12-13T10:58:05.556Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 20,
@@ -11,16 +11,16 @@
       "id": "17973579696207763",
       "caption": "Un sábado de noche en Balvanera: cinco paradas entre tango, cebiche y juegos.\n\nCafé de los Angelitos: café histórico ligado a Gardel, con espectáculos de tango\n",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
       "timestamp": "2026-12-13T00:58:46+0000",
       "insights": {
-        "reach": 51,
-        "views": 63,
+        "reach": 83,
+        "views": 89,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 16,
-        "views": 20,
+        "reach": 46,
+        "views": 52,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
       "timestamp": "2026-12-12T23:30:30+0000",
       "insights": {
-        "reach": 5,
-        "views": 5,
+        "reach": 19,
+        "views": 21,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 54,
-        "views": 61,
+        "reach": 65,
+        "views": 74,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
       "insights": {
-        "reach": 62,
-        "views": 69,
+        "reach": 64,
+        "views": 72,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 64,
-        "views": 70,
+        "reach": 72,
+        "views": 78,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
       "insights": {
-        "reach": 53,
-        "views": 66,
+        "reach": 58,
+        "views": 71,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
       "insights": {
-        "reach": 124,
-        "views": 145,
+        "reach": 137,
+        "views": 159,
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
@@ -161,7 +161,7 @@
       "timestamp": "2026-12-11T23:30:17+0000",
       "insights": {
         "reach": 5,
-        "views": 13,
+        "views": 14,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
