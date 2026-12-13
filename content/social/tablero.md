@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-13 23:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-13 23:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 44 | 1 / 0 / 0 | 2.3 % | – | – | – |
-| 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 35 | 0 / 0 / 0 | 0.0 % | 33 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-13 12:30 | Tres lugares de historia: ¿mito o verdad? | Mito o verdad con tres lugares de historia, gancho de pregunta y cierre "guardalo", a las 12:30 | 52 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 52 | 1 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 37 | 0 / 0 / 0 | 2.7 % | 33 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-13 12:30 | Tres lugares de historia: ¿mito o verdad? | Mito o verdad con tres lugares de historia, gancho de pregunta y cierre "guardalo", a las 12:30 | 53 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-13 08:00 | 3 parques para un domingo a la mañana | Ranking 3, 2, 1 de parques del norte porteño con cierre "mandáselo", a las 08:00 | 110 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-12 22:00 | Un sábado de noche en Balvanera | Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00 | 105 | 0 / 0 / 0 | 1.0 % | 144 | 1 / 0 / 0 | 0.7 % |
-| 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | 55 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | 56 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-12 19:00 | Qué hacer en Buenos Aires hoy | – | 25 | 0 / 0 / 0 | 4.0 % | – | – | – |
 | 2026-12-12 18:45 | ¿Jugar El juego del calamar de verdad? Llega a Buenos Aires | Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45 | 74 | 1 / 0 / 0 | 1.4 % | – | – | – |
 | 2026-12-12 18:30 | 3 pizzerías clásicas para el sábado | Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre "mandáselo", a las 18:30 | 79 | 0 / 0 / 0 | 1.3 % | – | – | – |
