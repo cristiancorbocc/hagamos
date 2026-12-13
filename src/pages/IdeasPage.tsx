@@ -302,7 +302,7 @@ function ResultsView() {
 
       {result.recycled && n > 0 && (
         <p className="notice notice--info">
-          Ya te mostramos todos los planes para esta búsqueda. Acá van de nuevo los que mejor encajan.
+          Ya te mostramos todas las ideas para esta búsqueda. Acá van de nuevo los que mejor encajan.
         </p>
       )}
 

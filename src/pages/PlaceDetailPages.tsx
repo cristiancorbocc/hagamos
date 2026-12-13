@@ -95,7 +95,7 @@ function AgendaList({ barrio }: { barrio: string }) {
   );
 }
 
-/** Barrio sin planes con fecha en 30 días: los más cercanos de los barrios vecinos, con el barrio y la distancia. */
+/** Barrio sin actividades con fecha en 30 días: los más cercanos de los barrios vecinos, con el barrio y la distancia. */
 function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
   const c = barrioCentro(barrio);
   const end = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10) + 30)).toISOString().slice(0, 10);
@@ -115,7 +115,7 @@ function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
       <h2 id="agenda-cerca">Planes cerca de {barrio}</h2>
       {cerca.length > 0 ? (
         <>
-          <p>Por ahora no hay planes con fecha en {barrio}. Estos son los más cercanos, en los barrios de al lado:</p>
+          <p>Por ahora no hay actividades con fecha en {barrio}. Estos son los más cercanos, en los barrios de al lado:</p>
           <ul className="link-list">
             {cerca.map(({ e, d }) => (
               <li key={e.id}>
@@ -129,7 +129,7 @@ function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
           </ul>
         </>
       ) : (
-        <p>Por ahora no hay planes con fecha en {barrio} ni en los barrios de al lado. Mirá la agenda de toda la ciudad.</p>
+        <p>Por ahora no hay actividades con fecha en {barrio} ni en los barrios de al lado. Mirá la agenda de toda la ciudad.</p>
       )}
       <p>
         <Link to="/agenda" className="section-link">
@@ -502,7 +502,7 @@ function BarrioPage({ barrio }: { barrio: string }) {
         <h2 id="lugares-barrio">Lugares para ir en {barrio}</h2>
         {places.length === 0 && (
           <p>
-            Todavía no sumamos lugares de {barrio} a la guía: los vamos agregando con fuente abierta. Mientras tanto, mirá los planes y los barrios de al lado, o <Link to={PLACES_PATH}>todos los lugares</Link>.
+            Todavía no sumamos lugares de {barrio} a la guía: los vamos agregando con fuente abierta. Mientras tanto, mirá las actividades y los barrios de al lado, o <Link to={PLACES_PATH}>todos los lugares</Link>.
           </p>
         )}
         <ul className="card-list">

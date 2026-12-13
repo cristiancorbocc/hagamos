@@ -67,7 +67,7 @@ export function HomePage() {
   const nWeek = filterEvents(AGENDA_EVENTS, 'week', today).length;
   const nAll = filterEvents(AGENDA_EVENTS, 'all', today).length + PLACES_COUNT;
   const stats = [
-    { n: nToday, label: nToday === 1 ? 'plan hoy' : 'planes hoy', to: '/agenda?cuando=hoy', ev: 'hoy' },
+    { n: nToday, label: nToday === 1 ? 'actividad hoy' : 'actividades hoy', to: '/agenda?cuando=hoy', ev: 'hoy' },
     { n: nWeek, label: 'esta semana', to: '/agenda?cuando=semana', ev: 'semana' },
     { n: nAll, label: 'en la guía', to: '/mapa', ev: 'total' },
   ];
@@ -84,7 +84,7 @@ export function HomePage() {
             <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
             <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
             <CuentaRegresiva />
-            <ul className="hero-stats" aria-label="Planes en la guía">
+            <ul className="hero-stats" aria-label="Números de la guía">
               {stats.map((s) => (
                 <li key={s.ev}>
                   <Link to={s.to} className="hero-stat" data-ev="explore" data-ev-id={`contador-${s.ev}`} data-ev-label="portada">

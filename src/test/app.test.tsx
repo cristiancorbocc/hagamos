@@ -189,7 +189,7 @@ describe('flujo invitado completo', () => {
     // Ya se vieron todas: vuelve a mostrar, avisa y no aparece el callejón “Ya viste todo”.
     await user.click(screen.getByRole('button', { name: 'Mostrame otros' }));
     expect(screen.getAllByRole('article')).toHaveLength(3);
-    expect(screen.getByText(/Ya te mostramos todos los planes para esta búsqueda/)).toBeInTheDocument();
+    expect(screen.getByText(/Ya te mostramos todas las ideas para esta búsqueda/)).toBeInTheDocument();
     expect(screen.queryByText('Ya viste todo lo que hay para esto')).not.toBeInTheDocument();
   });
 
@@ -285,7 +285,7 @@ describe('estados y degradación', () => {
     local.setItem(GUEST_STORAGE_KEY, JSON.stringify({ version: 1, items: {}, bookmarks: { [`escapada:${ESCAPADAS[0]!.slug}`]: { kind: 'escapada', id: ESCAPADAS[0]!.slug, savedAt: '2026-12-11T10:00:00.000Z' } } }));
     setup({ local, path: '/guardadas' });
     expect(screen.queryByText('Todavía no guardaste ningún plan.')).not.toBeInTheDocument();
-    expect(screen.getByText('Todavía no tenés planes de Ideas para después.')).toBeInTheDocument();
+    expect(screen.getByText('Todavía no tenés ideas guardadas para después.')).toBeInTheDocument();
   });
 });
 

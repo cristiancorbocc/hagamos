@@ -65,7 +65,7 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
         <p className="salida-panel__meta">
           {resolved.length} {resolved.length === 1 ? 'guardada' : 'guardadas'} · quedan en este navegador, sin registrarte.{' '}
           <Link to="/guardadas" onClick={onClose}>
-            Ver todas, con tus planes de Ideas
+            Ver todas, con tus ideas guardadas
           </Link>
         </p>
         {resolved.length === 0 ? (

@@ -222,13 +222,13 @@ export function SavedPage() {
             <p className="empty-title">
               {active === 'saved'
                 ? hayFinde
-                  ? 'Todavía no tenés planes de Ideas para después.'
+                  ? 'Todavía no tenés ideas guardadas para después.'
                   : 'Todavía no guardaste ningún plan.'
                 : 'Todavía no marcaste ningún plan como hecho.'}
             </p>
             <p>
               {hayFinde
-                ? 'Lo que guardaste de la agenda, los lugares y las escapadas está arriba, en Mi finde. Acá van los planes de Ideas que dejes para después.'
+                ? 'Lo que guardaste de la agenda, los lugares y las escapadas está arriba, en Mi finde. Acá van las ideas que dejes para después.'
                 : 'Cuando un plan te cope, tocá “Guardar” y aparece acá.'}
             </p>
             <Link
@@ -255,8 +255,8 @@ export function SavedPage() {
                 return (
                   <li key={item.id}>
                     <div className="card saved-card">
-                      <h2 className="card-title">Plan no disponible</h2>
-                      <p>Este plan ya no está en el catálogo.</p>
+                      <h2 className="card-title">Idea no disponible</h2>
+                      <p>Esta idea ya no está en el catálogo.</p>
                       <div className="card-actions">
                         <button type="button" className="btn btn--quiet" onClick={() => remove(item.id)}>
                           Quitar de la lista

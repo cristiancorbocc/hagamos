@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Glosario del sitio (13/12/2026, dueño: "Sí, así"; PRO-08)
+
+- Actividad = algo con fecha de la agenda. Lugar = un sitio fijo. Idea = una propuesta armada sin fecha (Ideas). Salida = lo
+  que arma la persona en Armá tu salida. "Plan" queda como palabra libre en los textos.
+- Vive en `.claude/skills/hagamos-content/SKILL.md` (Glosario); `src/content/glosario.test.ts` frena las mezclas. No cambian
+  URLs ni nombres de secciones ("Buscar un plan", "Planes caseros" siguen).
+
 ## Redes: 6 moldes de video aprobados, 6 por día hasta fin de año y música en tendencia (13/12/2026, dueño)
 
 - **Moldes:** el dueño aprobó 6 moldes, uno por uno: Se termina, Gratis y bueno, La historia detrás, ¿Mito o verdad?, ¿De qué
