@@ -43,6 +43,16 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 - **Fuentes que sirvieron hoy:** Turismo BA (categoría Restaurante Icónico y fichas de Piegari, Gardiner, Marcelo y Sorrento), piegari.com.ar, marcelorestaurante.com.ar, sorrentorestaurante.com.ar, gardiner.com.ar, Time Out (La Miralla, 08/03/2026). Ojo: Sorrento figura en 420 (Turismo BA) y 410 (su sitio).
 - **Candidatos (38):** se sumó Gardiner (Núñez, Icónico) y se actualizó lo que falta de Piegari, Marcelo, Sorrento y La Miralla. Para mañana: resolver coordenadas de Puerto Madero y Costanera Norte con otra consulta a OSM, y los barrios sin nada (Agronomía, Villa Real, Villa Riachuelo, Villa Soldati, Villa Lugano).
 
+## 2026-12-13 — curador gastronómico
+
+- **Sumados (0):** hoy no se cargó ningún lugar porque ninguno quedó con coordenadas exactas de OpenStreetMap (sin ellas no entra, mejor ninguno que uno mal ubicado).
+- **Re-verificados (0):** no se llegó a la ronda de re-verificación.
+- **Salió:** nadie.
+- **Fuentes abiertas hoy (el entorno sí abre sitios):** Piegari Ristorante (Turismo BA, 1994, Posadas 1042, + piegari.com.ar, mismo dato, en La Recova), Marcelo Restaurante (Turismo BA + marcelorestaurante.com.ar, Av. Alicia Moreau de Justo 1140, Puerto Madero) y Gardiner (Turismo BA + gardiner.com.ar, Av. Rafael Obligado 6311, más de 30 años). Los tres listos salvo coordenadas.
+- **Bloqueo:** Nominatim no ubica los números 1140 y 6311 ni el nombre de Marcelo o Gardiner; Posadas 1042 solo da la calle (Recoleta), y por nombre aparece Piegari Carnes (Posadas 1089, Retiro), que es otro local.
+- **Candidatos para mañana:** esos tres con sello Restaurante Icónico (resolver coordenadas con otra consulta de OSM o dejar mapQuery sin coordenada si el sitio lo admite), Sorrento (número 420 vs 410 sin resolver), Estilo Campo, La Miralla (Villa Lugano, falta segunda fuente) y los barrios sin nada: Agronomía, Villa Real, Villa Riachuelo, Villa Soldati.
+- 👤 Para el dueño: nada urgente.
+
 ## 2026-12-09 — estrellas Michelin (sesión de gastronomía)
 
 - **Pedido del dueño:** «Todo lo que tenga reconocimiento como "estrella Michelín" sumar en la tarjeta».

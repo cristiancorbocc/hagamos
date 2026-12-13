@@ -2,16 +2,16 @@
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**186 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**191 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 26 |
+| Restaurantes | 27 |
 | Parrillas | 12 |
-| Bodegones | 31 |
+| Bodegones | 33 |
 | Pizzerías | 21 |
-| Cafés | 58 |
-| Bares | 69 |
+| Cafés | 60 |
+| Bares | 71 |
 | Heladerías | 7 |
 
 | Sello | Lugares |
@@ -19,7 +19,7 @@ Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso
 | Guía Michelin | 18 |
 | Ranking internacional | 2 |
 | Restaurante Icónico | 19 |
-| Bar Notable | 33 |
+| Bar Notable | 35 |
 
 ## Por dónde arranca la tanda de hoy
 
@@ -33,18 +33,17 @@ los barrios de arriba y los rubros en 0.
 | Villa Real | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Villa Riachuelo | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Villa Soldati | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Coghlan | Norte | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Constitución | Sur | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Flores | Oeste | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | La Paternal | Oeste | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Liniers | Oeste | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Monte Castro | Oeste | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Nueva Pompeya | Sur | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | Parque Chas | Oeste | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Parque Patricios | Sur | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | Saavedra | Norte | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Versalles | Oeste | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 |
 | Villa General Mitre | Oeste | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Coghlan | Norte | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Flores | Oeste | 2 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | Floresta | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 |
 | Parque Avellaneda | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Parque Chacabuco | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -52,14 +51,15 @@ los barrios de arriba y los rubros en 0.
 | Villa Ortúzar | Norte | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Villa Pueyrredón | Norte | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Balvanera | Centro | 3 | 2 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
-| Barracas | Sur | 3 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
 | Boedo | Oeste | 3 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 0 |
 | Colegiales | Palermo y Chacarita | 3 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
 | Mataderos | Oeste | 3 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 1 |
+| Parque Patricios | Sur | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 1 |
 | San Cristóbal | Centro | 3 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Villa del Parque | Oeste | 3 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 0 |
 | Villa Santa Rita | Oeste | 3 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 0 |
 | Villa Urquiza | Norte | 3 | 0 | 1 | 0 | 0 | 1 | 2 | 0 | 0 |
+| Barracas | Sur | 4 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Núñez | Norte | 4 | 1 | 0 | 1 | 0 | 1 | 2 | 0 | 1 |
 | Puerto Madero | Centro | 4 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 3 |
 | Monserrat | Centro | 5 | 1 | 0 | 1 | 0 | 3 | 3 | 0 | 1 |
