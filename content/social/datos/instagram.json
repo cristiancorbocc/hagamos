@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-13T10:58:05.556Z",
+  "fetchedAt": "2026-12-13T11:13:45.224Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 20,
     "follows_count": 2,
-    "media_count": 73
+    "media_count": 74
   },
   "media": [
+    {
+      "id": "18113930798189875",
+      "caption": "Tres parques para un domingo a la mañana, del tercero al primero.\n\n3. Barrancas de Belgrano (Belgrano): parque en desnivel con glorieta, a metros del Barrio Chi",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg4t-NAz_QS/",
+      "timestamp": "2026-12-13T10:59:03+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17973579696207763",
       "caption": "Un sábado de noche en Balvanera: cinco paradas entre tango, cebiche y juegos.\n\nCafé de los Angelitos: café histórico ligado a Gardel, con espectáculos de tango\n",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
       "timestamp": "2026-12-13T00:58:46+0000",
       "insights": {
-        "reach": 83,
-        "views": 89,
+        "reach": 86,
+        "views": 91,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -80,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
       "insights": {
-        "reach": 64,
+        "reach": 65,
         "views": 72,
         "saved": 0,
         "shares": 0,
@@ -97,7 +113,7 @@
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
         "reach": 72,
-        "views": 78,
+        "views": 79,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 5
-      }
-    },
-    {
-      "id": "18123096509235395",
-      "caption": "Núñez más allá de la cancha: cinco paradas para armar un plan con amigos.\n\nEl Monumental: la cancha de River desde 1938, el estadio más grande de Sudamérica\nBod",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/DgxelLbkb4n/",
-      "timestamp": "2026-12-10T15:29:22+0000",
-      "insights": {
-        "reach": 9,
-        "views": 19,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]
