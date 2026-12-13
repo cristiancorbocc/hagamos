@@ -273,6 +273,17 @@ describe('agenda en SEO', () => {
     fetchedAt: '2026-11-09',
   };
 
+  it('el mismo show en dos fechas: cada ficha lleva su fecha en el título; una copia terminada idéntica no repite página', () => {
+    const otra = { ...event, id: 'tba-y', start: '2026-11-21', end: '2026-11-21' };
+    const copia = { ...event, id: 'cur-x', start: '2026-11-01', end: '2026-11-01' };
+    const pages = seoPages([], [event, otra], '2026-11-10', [copia, { ...copia, id: 'cur-x2' }]);
+    const t = (id: string) => pages.find((p) => p.path === `/agenda/${id}`)?.title;
+    expect(t('tba-x')).toContain('(14/11)');
+    expect(t('tba-y')).toContain('(21/11)');
+    expect(t('cur-x')).toContain('(01/11)');
+    expect(t('cur-x2')).toBeUndefined();
+  });
+
   it('Event con lugar, fechas, gratuidad y URL de la fuente', () => {
     const ld = eventLd(event);
     expect(ld).toMatchObject({

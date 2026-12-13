@@ -451,10 +451,36 @@ export function escapadaSeoTitles(nombre: string, tiempo: string): string[] {
   ];
 }
 
+/** "2026-12-19" → "19/12": desempata dos fichas con el mismo título (mismo show en dos fechas). */
+const fechaCorta = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+
+/** Títulos de la agenda que se repiten entre fichas: esas llevan la fecha para que cada página tenga título propio. */
+function titulosRepetidos(eventos: readonly AgendaEvent[]): Set<string> {
+  const n = new Map<string, number>();
+  for (const e of eventos) n.set(displayTitle(e.title).toLowerCase(), (n.get(displayTitle(e.title).toLowerCase()) ?? 0) + 1);
+  return new Set([...n].filter(([, k]) => k > 1).map(([t]) => t));
+}
+
+/**
+ * Fichas terminadas sin copias: la misma actividad (título, sala y fechas) cargada con dos ids deja una sola página; la
+ * otra ya redirige a esta por content/curaduria/alias-agenda.json.
+ */
+function terminadasSinCopias(terminadas: readonly AgendaEvent[], vigentes: readonly AgendaEvent[]): AgendaEvent[] {
+  const vistas = new Set<string>();
+  return terminadas
+    .filter((e) => !vigentes.some((x) => x.id === e.id))
+    .filter((e) => {
+      const k = [displayTitle(e.title).toLowerCase(), e.venue ?? '', e.start, e.end].join('|');
+      if (vistas.has(k)) return false;
+      vistas.add(k);
+      return true;
+    });
+}
+
 /** Actividad de la agenda oficial como schema.org Event, con la fuente original como URL. */
 /** "La ratonera en Teatro Liceo: fechas y horarios", del más completo al más corto. */
-export function eventSeoTitles(e: AgendaEvent): string[] {
-  const t = displayTitle(e.title);
+export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
+  const t = conFecha ? `${displayTitle(e.title)} (${fechaCorta(e.start)})` : displayTitle(e.title);
   const venue = e.venue ? e.venue.split(' · ')[0]!.trim() : '';
   return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t];
 }
@@ -962,6 +988,7 @@ export function seoPages(
   today: string = todayInBuenosAires(),
   terminadas: readonly AgendaEvent[] = [],
 ): PageMeta[] {
+  const repetidos = titulosRepetidos([...events, ...terminadasSinCopias(terminadas, events)]);
   return conFechaDeActualizacion([
     {
       path: '/',
@@ -1072,7 +1099,7 @@ export function seoPages(
       path: `/agenda/${e.id}`,
       file: `agenda/${e.id}.html`,
       // Las búsquedas que llegan a una actividad piden sala y horario ("la ratonera teatro liceo horarios").
-      title: seoTitle(eventSeoTitles(e), SITE_NAME),
+      title: seoTitle(eventSeoTitles(e, repetidos.has(displayTitle(e.title).toLowerCase())), SITE_NAME),
       description: eventMetaDescription(e, today) ?? clip(eventSummary(e, today).text),
       type: 'article',
       jsonLd: [
@@ -1089,12 +1116,12 @@ export function seoPages(
     // Fichas de lo que terminó hace poco (propuesta #14, 11/12/2026): abiertas para quien llega desde un buscador, con el
     // aviso "Ya terminó" y links a lo vigente. Fuera del sitemap y de llms.txt (`listed: false`): Google no recibe
     // eventos terminados como novedad, pero la URL que ya conoce no da 404.
-    ...terminadas
-      .filter((e) => !events.some((x) => x.id === e.id))
-      .map<PageMeta>((e) => ({
+    ...terminadasSinCopias(terminadas, events).map<PageMeta>((e) => {
+      const t = repetidos.has(displayTitle(e.title).toLowerCase()) ? `${displayTitle(e.title)} (${fechaCorta(e.start)})` : displayTitle(e.title);
+      return {
         path: `/agenda/${e.id}`,
         file: `agenda/${e.id}.html`,
-        title: seoTitle([`${displayTitle(e.title)}: ya terminó, mirá qué sigue`, `${displayTitle(e.title)}: ya terminó`, displayTitle(e.title)], SITE_NAME),
+        title: seoTitle([`${t}: ya terminó, mirá qué sigue`, `${t}: ya terminó`, t], SITE_NAME),
         description: descripcionTerminada(e),
         type: 'article',
         jsonLd: [
@@ -1106,7 +1133,8 @@ export function seoPages(
           ]),
         ],
         listed: false,
-      })),
+      };
+    }),
     ...missions.map<PageMeta>((m) => ({
       path: ideaPath(m.id),
       file: `idea/${m.id}.html`,

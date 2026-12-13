@@ -60,7 +60,12 @@ const withPageCss = (html, path) => {
 </head>`) : html;
 };
 
-const pages = server.seoPages(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS, undefined, server.ENDED_EVENTS);
+// Una ficha terminada que es la copia oculta de otra (content/curaduria/alias-agenda.json) no tiene página propia si la
+// que se ve también la tiene: dos páginas iguales con el mismo título (13/12/2026).
+const aliasAgenda = JSON.parse(readFileSync('content/curaduria/alias-agenda.json', 'utf8'));
+const conFicha = new Set([...server.CURRENT_EVENTS, ...server.ENDED_EVENTS].map((e) => e.id));
+const terminadas = server.ENDED_EVENTS.filter((e) => !(Object.hasOwn(aliasAgenda, e.id) && conFicha.has(aliasAgenda[e.id]?.destino)));
+const pages = server.seoPages(server.AVAILABLE_MISSIONS, server.CURRENT_EVENTS, undefined, terminadas);
 // Huella de lo que se lee en cada página del sitemap, para su fecha real de cambio (SEO-02, 10/12/2026).
 const huellas = [];
 for (const page of pages) {
@@ -139,7 +144,9 @@ for (const [path, data] of Object.entries(openData)) {
 // Ids sin ficha (dueño, 09/12/2026): copia oculta de un plan repetido o id viejo (content/curaduria/alias-agenda.json)
 // → la ficha que se ve. functions/_middleware.ts la lee cuando una ficha /agenda/<id> no existe y, si el id está en la
 // lista, redirige con 301 a la ficha que se ve.
-const redirecciones = server.AGENDA_REDIRECCIONES;
+const redirecciones = { ...server.AGENDA_REDIRECCIONES };
+// Las copias terminadas que quedaron sin página (arriba) también redirigen a la que se ve.
+for (const e of server.ENDED_EVENTS) if (!terminadas.includes(e)) redirecciones[e.id] ??= aliasAgenda[e.id].destino;
 const redireccionesFile = join(dist, server.AGENDA_REDIRECCIONES_PATH.slice(1));
 mkdirSync(dirname(redireccionesFile), { recursive: true });
 writeFileSync(redireccionesFile, `${JSON.stringify(redirecciones, null, 1)}
