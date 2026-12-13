@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-13T14:49:53.242Z",
+  "generadoEn": "2026-12-13T14:50:06.146Z",
   "fecha": "2026-12-13",
-  "hora": "11:49",
+  "hora": "11:50",
   "general": "🔴",
   "senales": [
     {
@@ -25,8 +25,8 @@
       "area": "Contenido",
       "nombre": "Curador de Escapadas (01:00)",
       "arregla": "curador-escapadas",
-      "estado": "🔴",
-      "nota": "sin correr hace 35 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "curador-gastronomico",
@@ -145,7 +145,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 195 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 193 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -241,8 +241,8 @@
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🔴",
-      "atrasoMin": 689,
-      "nota": "tocaba 12-13 00:20 ART y no llegó (van 689 min)"
+      "atrasoMin": 677,
+      "nota": "tocaba 12-13 00:20 ART; guardó 12-13 11:37, atraso 677 min"
     },
     {
       "id": "semanal",

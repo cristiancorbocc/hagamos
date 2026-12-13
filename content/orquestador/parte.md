@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-13 11:49 (Buenos Aires)
+# Parte del orquestador · 2026-12-13 11:50 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | 🟢 | Robot de agenda + Quality Gate (03:30) | Contenido | al día | guardian-sitio (workflow agenda-diaria.yml) |
 | 🟢 | Curador de la agenda (01:00) | Contenido | al día | curador-agenda |
-| 🔴 | Curador de Escapadas (01:00) | Contenido | sin correr hace 35 h | curador-escapadas |
+| 🟢 | Curador de Escapadas (01:00) | Contenido | al día | curador-escapadas |
 | 🟢 | Curador gastronómico (15:00) | Contenido | al día | curador-gastronomico |
 | 🟢 | Mejora diaria (09:00) | Producto | al día | rutina mejora diaria (/mejora-diaria) |
 | 🟢 | Robot guardián (06:00) | Salud del sitio | al día | guardian-sitio (workflow guardian.yml) |
@@ -40,7 +40,7 @@
 | 🟢 | Agenda + Quality Gate | tocaba 12-13 03:30 ART; guardó 12-13 03:51, atraso 10 min |
 | 🟢 | Analytics diario | tocaba 12-13 04:30 ART; guardó 12-13 04:46, atraso 14 min |
 | 🟡 | Robot guardián | tocaba 12-13 06:00 ART; guardó 12-13 06:58, atraso 46 min |
-| 🔴 | Pistas de redes | tocaba 12-13 00:20 ART y no llegó (van 689 min) |
+| 🔴 | Pistas de redes | tocaba 12-13 00:20 ART; guardó 12-13 11:37, atraso 677 min |
 | 🟡 | Resumen semanal (lunes) | tocaba 12-07 09:00 ART; guardó 12-07 10:05, atraso 62 min |
 
 - Actions: 6893 min en 2026-12 en 1552 corridas (top 3: CI 3641 min, Redes 992 min, Avisar a buscadores 987 min)
@@ -51,7 +51,7 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 195 ms)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 193 ms)
 - 🟢 Recorrido del robot guardián: 1234 páginas sin problemas
 - 🟢 Cobertura de la agenda: 410 planes vigentes
 
