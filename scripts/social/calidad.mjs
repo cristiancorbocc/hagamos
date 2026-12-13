@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { estaPodada } from './podar-medios.mjs';
+import { numerosAlDia } from './puestos.mjs';
 
 /** Versión de la codificación del video: si cambia, los videos viejos se rehacen antes de publicarse. */
 export const VIDEO_QUALITY = 'v2-crf18';
@@ -48,6 +49,11 @@ export const guionPlacas = (slides = [], estilo = 'naranja') =>
     .digest('hex')
     .slice(0, 16);
 
+/** ¿Ya salió en alguna red? (lo mismo que yaPublicada de zonas-seguras.mjs, sin sumar ese módulo al control de tipos).
+ * @param {string} stem
+ */
+const salio = (stem) => Object.values(read(`content/social/publicado/${stem}.json`) ?? {}).some((x) => x && /** @type {any} */ (x).id);
+
 /** ¿Las placas dibujadas corresponden al guion actual de la pieza? Sin huella (sellos viejos): cuenta las placas.
  * @param {any} stem
  * @param {Post} post
@@ -60,6 +66,8 @@ export function placasAlDia(stem, post, root = 'public') {
   const dir = `${root}/redes/p/${stem}`;
   if (!existsSync(`${dir}/01.jpg`)) return false;
   const sello = read(`${dir}/calidad.json`);
+  // Ranking dibujado antes del 12/12/2026 (01, 02, 03 con la voz contando 3, 2, 1): se redibuja si no salió todavía.
+  if (sello?.guion && !numerosAlDia(sello, post.slides) && !salio(stem)) return false;
   if (sello?.guion) return sello.guion === guionPlacas(post.slides, post.estilo);
   return readdirSync(dir).filter((f) => /^\d\d\.jpg$/.test(f)).length === post.slides.length;
 }
@@ -107,6 +115,8 @@ export function qualityProblems(stem, post, root = 'public') {
   if (wantsVideo(post)) {
     const sello = read(`${root}/redes/v/${stem}.calidad.json`);
     out.push(...videoProblems(sello));
+    // Dueño, 12/12/2026: el video no sale si sus placas muestran otros números que los que cuenta la voz (puestos.mjs).
+    if (sello && !post.remotion && !numerosAlDia(sello, post.slides)) out.push('el video muestra en las placas otros números que los que dice la voz: volver a armarlo (video.mjs)');
     // Video hecho afuera del robot (11/12/2026): solo sale si la pieza dice que el dueño lo aprobó (validate.mjs).
     if (sello?.hechoAfuera && !/^\d{4}-\d{2}-\d{2}$/.test(post.piezaDelDueno?.aprobada ?? '')) out.push('el video se hizo afuera del robot y la pieza no tiene "piezaDelDueno" (aprobación del dueño)');
   }

@@ -1,5 +1,24 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## La voz y el número de la placa dicen el mismo puesto (12/12/2026, dueño)
+
+- Pedido del dueño (12/12): "el contenido en redes sociales tiene una disociación entre la locución y el número de las
+  placas. Chequea en el contenido de las pizzerías, arranca la locución de tercera a primera pero las placas van de 1 a 3.
+  Necesito no vuelva a ocurrir".
+- **Causa:** `render.mjs` dibujaba el número grande (y el "1/3" de arriba) con el lugar de la placa en la fila. Solo usaba
+  el puesto si la pieza traía `"numero"`, y los rankings del 10/12 (bares), 11/12 (heladerías) y 12/12 (pizzerías) no lo
+  traían: la voz decía "Tercera… Segunda… Y primera" sobre placas 01, 02, 03. Ningún control comparaba voz y número.
+- **Arreglo:** `scripts/social/puestos.mjs` da el puesto de cada placa (`numero`, o el "3." del título, o el ordinal con que
+  arranca el título o el primer renglón). `render.mjs` dibuja ese número (03, 02, 01) y "#3" arriba del título.
+- **Control (para que no vuelva a pasar):** `validate.mjs` frena la pieza si el número que se ve y el ordinal del bloque de
+  voz de esa placa no coinciden, si un ranking tiene una placa sin puesto o si `numero` contradice el texto. El sello de las
+  placas y el del video guardan los números dibujados: un ranking dibujado con el código viejo se redibuja y su video se
+  rearma antes de salir (`calidad.mjs`, `video.mjs`), y `qualityProblems` no publica un video con otros números. En
+  Remotion el número es el lugar en la fila: la voz tiene que contar en ese orden. Test: `src/social/puestos.test.ts`.
+- La rutina de la cola (`social-8x4.md`) y `hagamos-redes-calidad` piden `"numero"` en cada placa de un ranking.
+- La pieza de parques del 13/12 08:00 (`2026-12-13-3`) lleva `numero` 3, 2, 1 y sus placas ya están redibujadas; el video
+  lo rearma el robot. Lo ya publicado (08, 10, 11 y 12/12) no se tocó: republicar o borrar espera el sí del dueño.
+
 ## Redes como pista en todos los rubros: robot de pistas de Instagram y radar con Firecrawl (12/12/2026, dueño: "Sí, arrancá así")
 
 - Pedido del dueño (12/12): "No estamos tomando como primera fuente las redes sociales para luego validar en la web"

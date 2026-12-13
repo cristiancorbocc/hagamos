@@ -58,6 +58,11 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 - **El video se ordena como un todo** (dueño, 11/12/2026): una sola maqueta por escena (`remotion/src/maqueta.ts`), franja de
   subtítulos de 2 renglones reservada, mapa y texto separados, nada dos veces en pantalla, y chequeo automático de choques
   (`node remotion/scripts/choques.mjs --todos`; corre solo antes de cada render). Un video con texto pisado no sale prolijo.
+- **La voz y el número de la placa dicen el mismo puesto** (dueño, 12/12/2026: "en las pizzerías arranca la locución de
+  tercera a primera pero las placas van de 1 a 3. Necesito no vuelva a ocurrir"): un ranking lleva `"numero"` en cada placa
+  (3, 2, 1 en el orden en que lo cuenta la voz); `render.mjs` dibuja ese puesto (03 y "#3") y `puestos.mjs` (en
+  `validate.mjs`) frena la pieza si la voz dice "Tercera" donde la placa muestra otro número. En Remotion el número es el
+  lugar en la fila: la voz cuenta en ese orden.
 - **Sin precios**, sin política, sin sorteos, sin mensajes privados.
 - Entretenimiento primero; historia como mucho una cada 14 días.
 - Música propia de `banco-musical/` (desde 08/12/2026; nunca chiptune ni de videojuego), respaldo con licencia y crédito; video filmado de Pixabay con crédito.
