@@ -12,5 +12,13 @@
     "format": "photo",
     "at": "2026-12-13T00:58:55.812Z",
     "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1496509432446434",
+    "url": "https://www.facebook.com/reel/1496509432446434",
+    "format": "reel",
+    "at": "2026-12-13T00:59:07.105Z",
+    "texto_final": "Un sábado de noche en Balvanera: Café de los Angelitos, Grau Cebichería, VR Parque, El Beso y Konex.\nEl show de tango conviene reservarlo; confirmá días y horarios en la fuente. Guardalo antes de ir. Los 5 lugares de Balvanera, con mapa y cómo llegar: https://www.chehagamos.com/fb/barrios/balvanera",
+    "link_final": "https://www.chehagamos.com/fb/barrios/balvanera"
   }
 }
