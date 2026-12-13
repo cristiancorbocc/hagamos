@@ -2001,6 +2001,31 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es un plan bajo techo para los días de calor o de lluvia. Llevá medias gruesas y confirmá turnos, reservas y horarios en el sitio oficial.',
     source: 'https://www.fantasyskate.com.ar',
   },
+  'la-pulperia-del-cotorro': {
+    about: 'Funciona en Pepirí 320, en un local que fue establo a principios del 1900 y después fábrica, y que hoy está lleno de objetos antiguos que aportaron vecinos y clientes. Abrió en 2011 y se hizo conocido por sus porciones abundantes, como la milanesa «Endemoniada» y «El nido del cotorro», y por el pizarrón de la entrada con una frase nueva cada día.',
+    tip: 'Queda a pocas cuadras del Parque de los Patricios: sirve para ir en grupo y pedir para compartir. Confirmá días, horarios y si conviene reservar en la fuente.',
+    source: 'https://www.c5n.com/lifestyle/el-bodegon-barato-buenos-aires-que-vende-una-milanesa-endemoniada-n196387',
+  },
+  'il-ombu': {
+    about: 'Il Ombú es una trattoria italiana de estética de bodegón sobre Patagones 2976, en Parque Patricios. Según una nota de La Nación, abrió en 2020 y su fuerte son las pastas y los risottos; en la entrada hay una foto de Perón y Balbín, y lo eligen vecinos, hinchas y figuras del fútbol y la música.',
+    tip: 'Queda a pocos pasos de El Globito y cerca de la cancha de Huracán, así que se puede armar una vuelta por los clásicos del barrio. Confirmá días, horarios y reserva en la fuente.',
+    source: 'https://www.lanacion.com.ar/sabado/lo-visitan-tinelli-y-calamaro-el-neobodegon-de-parque-patricios-que-eligen-los-famosos-nid10022025/',
+  },
+  'bar-el-progreso': {
+    about: 'Bar El Progreso ocupa la esquina de Montes de Oca y California, en un edificio de 1911, y es lugar de encuentro de Barracas desde 1942. Conserva mesas y barra de madera, piso damero, fotos antiguas del barrio y objetos como molinillos de café, una balanza y sifones. Es Bar Notable de la Ciudad y aparece en películas como «Puán».',
+    tip: 'Es un bar de barrio para un café o una charla tranquila; a veces tiene shows y exposiciones. Confirmá días y horarios en la fuente antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/confiter%C3%ADa-el-progreso',
+  },
+  'la-farmacia-flores': {
+    about: 'La Farmacia funciona en la esquina de Directorio y Rivera Indarte, donde desde 1910 y por décadas estuvo la farmacia Santa Elena, y es el primer Bar Notable de Flores. Conserva las vitrinas y estanterías de madera de la botica y el piso de mosaico, y en la carta hay picadas, panqueques y fondue.',
+    tip: 'Está a pocas cuadras de la Plaza Pueyrredón, la de Flores. A veces hay shows en vivo, algunos con reserva: confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-farmacia-bar-caf%C3%A9',
+  },
+  'ahora-buenos-aires': {
+    about: 'Ahora es un restaurante de Coghlan, en Ñuñez 3802, que abrió a fines de 2023 de la mano de cuatro amigos. Propone comfort food casero y abundante, con la milanesa de ojo de bife con conchiglie como plato insignia, y un ambiente con música, discos y libros. Time Out lo recomienda en su guía del barrio de febrero de 2026.',
+    tip: 'Tiene patio y también opciones vegetarianas y veganas. Confirmá días, horarios y si conviene reservar en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-coghlan-barrio-estacion-restaurantes-plazas-centros-culturales-museos',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
