@@ -22,7 +22,7 @@ export const FAMOSO_VIDEO = {
   tarjeta: '/juegos/famoso-por-barrio-tarjeta.webp',
   /** Los subtítulos también van en la imagen; esta pista es para lectores y quien los quiera aparte. */
   subtitulos: '/juegos/famoso-por-barrio.vtt',
-  duracion: 'PT3M44S',
+  duracion: 'PT1M36S',
 } as const;
 /** Una partida guardada vence a las 12 h. */
 export const VENCE_MS = 12 * 60 * 60 * 1000;

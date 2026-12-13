@@ -18,8 +18,10 @@ export type ReaccionAlbus = 'bien' | 'racha' | 'mal';
 const ANCLAS = ['.juego-placa:not(.juego-placa--chica)', '.juego-pistas > li', '.juego-placa--chica'];
 /** Al final, sobre el botón de compartir el resultado. */
 const ANCLA_FINAL = '.juego-compartir > a';
-/** Lo que nunca tapa. */
-const OBSTACULOS = 'h2, p, button, a, input, .juego-reloj, .juego-turno, .juego-cartel, .juego-chip, li';
+/** Lo que nunca tapa, además de todo texto visible (las cajas enteras: botones, campos, reloj, chips y carteles). */
+const OBSTACULOS = 'button, a, input, select, label, img, svg, [role="timer"], .juego-reloj, .juego-turno, .juego-cartel, .juego-chip, .juego-papel, .juego-placa--chica';
+/** Lo que sube al festejar (saltito y corazones): la caja reserva ese aire arriba para no pisar nada al saltar. */
+const AIRE_ARRIBA = 14;
 
 const POSE: Record<string, { ojos: OjosAlbus; boca: BocaAlbus; pata?: PataAlbus }> = {
   piensa: { ojos: 'abierto', boca: 'sonrisa' },
@@ -40,12 +42,21 @@ function escala(): number {
   return w >= 1024 ? 1.4 : w >= 768 ? 1.2 : 1;
 }
 
-/** Un párrafo o título ocupa lo que ocupan sus líneas, no todo el ancho de la caja. */
-function cajas(e: Element): DOMRect[] {
-  if (!/^(P|H2)$/.test(e.tagName)) return [e.getBoundingClientRect()];
+/**
+ * Cada renglón de texto visible dentro de `raiz`, medido por lo que ocupan sus letras (no todo el ancho de la caja).
+ * Así cuenta cualquier texto: nombres de famosos, etiquetas, números, pistas, avisos (dueño, 13/12/2026: "Albus está
+ * arriba de palabras en algunos juegos").
+ */
+function textos(raiz: Element): DOMRect[] {
+  const out: DOMRect[] = [];
+  const andar = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
   const rango = document.createRange();
-  rango.selectNodeContents(e);
-  return [...rango.getClientRects()];
+  for (let n = andar.nextNode(); n; n = andar.nextNode()) {
+    if (!n.textContent?.trim() || n.parentElement?.closest('.aj')) continue;
+    rango.selectNodeContents(n);
+    for (const r of rango.getClientRects()) if (r.width > 0 && r.height > 0) out.push(r);
+  }
+  return out;
 }
 
 type Lugar = { x: number; y: number; k: number };
@@ -74,10 +85,13 @@ function lugarEn(raiz: HTMLElement, pantalla: Element, ancla: Element, abajo: bo
   const marcador = raiz.querySelector('.juego-marcador');
   const techo = marcador?.getBoundingClientRect().bottom ?? 0;
   if (!abajo && r.top < techo + 8) return null;
-  const ocupados = [...pantalla.querySelectorAll(OBSTACULOS), ...(marcador?.querySelectorAll('button, p, a') ?? [])]
-    .filter((e) => !e.contains(ancla) && !ancla.contains(e))
-    .flatMap(cajas)
-    .filter((o) => o.width > 0);
+  const ocupados = [
+    ...[...pantalla.querySelectorAll(OBSTACULOS), ...(marcador?.querySelectorAll('button, a') ?? [])]
+      .filter((e) => !e.contains(ancla) && !ancla.contains(e))
+      .map((e) => e.getBoundingClientRect()),
+    ...textos(pantalla),
+    ...(marcador ? textos(marcador) : []),
+  ].filter((o) => o.width > 0 && o.height > 0);
   const y = abajo ? r.bottom : r.top - al;
   // Primero a la derecha (lejos del texto, que arranca a la izquierda), después al medio y a la izquierda.
   // El gato siempre sobre la tarjeta; el cartel del final puede sobresalir hacia el costado, sin salirse de la pantalla.
@@ -85,7 +99,7 @@ function lugarEn(raiz: HTMLElement, pantalla: Element, ancla: Element, abajo: bo
   for (const x of [r.right - an - 24, r.left + (r.width - an) / 2, r.left + 24, r.right - gato - 8]) {
     if (x < r.left || x + gato > r.right || x + an > window.innerWidth - 4) continue;
     // La cola asoma un poco a la izquierda de la caja.
-    const caja: Rect = { left: x - 16 * k, top: y, right: x + an, bottom: y + al };
+    const caja: Rect = { left: x - 16 * k, top: abajo ? y : y - AIRE_ARRIBA * k, right: x + an, bottom: abajo ? y + al + AIRE_ARRIBA * k : y + al };
     if (!ocupados.some((o) => intersecta(caja, o, 0))) return { x: x - R.left, y: (abajo ? r.bottom : r.top - alto) - R.top, k };
   }
   return null;

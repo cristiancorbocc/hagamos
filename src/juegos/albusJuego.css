@@ -98,3 +98,18 @@
   font-family: inherit;
   cursor: pointer;
 }
+
+/* Corazones del festejo: en el juego suben poco, dentro del aire que reserva la caja (AIRE_ARRIBA), para no pisar el
+   marcador ni la línea de la ronda (dueño, 13/12/2026). */
+.aj .acomp-corazones {
+  top: 2px;
+}
+.aj .acomp-corazones i {
+  font-size: 0.8rem;
+  animation-name: aj-flota;
+}
+@keyframes aj-flota {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px) scale(1); }
+}

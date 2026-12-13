@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Famoso por barrio después de la primera partida real (13/12/2026, dueño: "generó mucho engagement")
+- Video de cómo se juega: de 3:44 a 1:36 ("muy largo, muy tedioso"). Quedan la presentación, armar equipos, las dos
+  reglas, el título de cada ronda con una frase, la final y el podio; salen el anfitrión, el detalle de puntos de cada
+  ronda (ya se explica en pantalla antes de jugarla) y las correcciones. Cortes en los silencios de la voz.
+- Albus nunca pisa texto ("está arriba de palabras en algunos juegos"): busca lugar contra todo texto visible de la
+  pantalla y el marcador (antes solo párrafos, títulos, botones y listas) y reserva el aire del saltito.
+- Pregunta final: al terminar el tiempo o con "Ya escribieron todos", pausa ("¡Lápices abajo!") y botón "Ver la
+  respuesta final"; antes el nombre aparecía solo.
+
 ## EZ Ferias alcanza como fuente de ferias (12/12/2026, dueño: "Sí, sumalas")
 
 - Hasta hoy una feria que solo figuraba en EZ Ferias (ferias.emprenzona.com.ar) quedaba afuera. Desde el 12/12 la

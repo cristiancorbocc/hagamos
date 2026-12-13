@@ -290,7 +290,7 @@ function VideoIntro() {
   return (
     <section className="juego-video" aria-labelledby="juego-video-titulo">
       <h2 id="juego-video-titulo" className="juego-video-titulo">
-        Mirá cómo se juega <span className="juego-nota">(menos de 4 minutos)</span>
+        Mirá cómo se juega <span className="juego-nota">(un minuto y medio)</span>
       </h2>
       <video
         ref={video}
@@ -1166,9 +1166,11 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
   const eqs = p.config.equipos;
   const t = puntajes(p);
   const apuestas = eqs.map((_, k) => p.apuestas?.[k] ?? 0);
-  const [estado, setEstado] = useState<'escribir' | 'revelar' | 'listo'>('escribir');
+  // Pausa antes de revelar (dueño, 13/12/2026: "se devela muy rápido la respuesta"): al terminar el tiempo, o cuando
+  // todos escribieron, el nombre no aparece solo; el anfitrión lo muestra con un botón.
+  const [estado, setEstado] = useState<'escribir' | 'tiempo' | 'revelar' | 'listo'>('escribir');
   const [aciertos, setAciertos] = useState<boolean[]>(eqs.map(() => false));
-  const resta = useReloj(p.config.tiempo, 'final', estado === 'escribir', () => setEstado('revelar'));
+  const resta = useReloj(p.config.tiempo, 'final', estado === 'escribir', () => setEstado('tiempo'));
   const jugadas: Nueva[] = eqs.map((_, k) => {
     const a = apuestas[k]!;
     const pts = puntosApuesta(a, aciertos[k]!, t[k]!);
@@ -1195,9 +1197,19 @@ function RondaFinal({ p, onFin }: { p: Partida; onFin: (r: Resolucion) => void }
         <>
           <p>Cada equipo escribe el nombre en un papel y lo da vuelta. Nadie lo dice en voz alta.</p>
           <Reloj resta={resta} total={p.config.tiempo} />
-          <button type="button" className="btn btn--secondary" onClick={() => setEstado('revelar')}>
+          <button type="button" className="btn btn--secondary" onClick={() => setEstado('tiempo')}>
             Ya escribieron todos
           </button>
+        </>
+      )}
+      {estado === 'tiempo' && (
+        <>
+          <p className="juego-regla-fuerte">¡Lápices abajo! Todos los papeles boca abajo. ¿Listos para saber quién era?</p>
+          <div className="juego-acciones">
+            <button type="button" className="btn btn--primary juego-grande" onClick={() => setEstado('revelar')}>
+              Ver la respuesta final
+            </button>
+          </div>
         </>
       )}
       {estado === 'revelar' && (

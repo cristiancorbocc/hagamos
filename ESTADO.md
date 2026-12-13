@@ -55,6 +55,10 @@ Horas de Buenos Aires (UTC−3).
   por página detrás de tarjetas, portadas y recuadros (mira, chusmea, mariposa, come, camina, se cuelga, cartel
   "¡Compartila!"); sin Albus en el pie ni botón para apagarlo (dueño, 12/12); en Famoso por barrio reacciona a cada jugada y al final invita a compartir el resultado; portadas
   como antes. Publicado con OK del dueño el 12/12 ("me encantó"). Medir el evento `albus` y `utm_campaign=albus` en GA4.
+- **Famoso por barrio, feedback de la primera partida (dueño 13/12):** "generó mucho engagement". Video de cómo se
+  juega de 3:44 a 1:36 (solo el título de cada ronda); Albus mide contra todo texto visible para no pisar nada; la
+  pregunta final ya no revela sola: pausa + botón "Ver la respuesta final". 👤 El dueño sintió la partida "un poco
+  larga": ¿bajar el largo por defecto (hoy ≈35 min)?
 - Tablero de 5 números en `context/tablero.md`.
 - **Firecrawl:** no hace falta pagar (699 créditos, se renuevan el 6/1; el 429 del 11/12 fue por pedir rápido). Presupuesto aprobado el 12/12: ~80/mes pistas de Instagram y ~40/mes radar; el 30/12 el dueño decide si renueva.
 - **Plan de tráfico (dueño 11/12, DECISIONS.md):** guías `/blog/things-to-do-in-buenos-aires-in-january` y
