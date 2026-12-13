@@ -9,6 +9,13 @@
   horario, lugar, entrada libre) con descripción de texto propio. Si otra fuente oficial dice otra cosa, manda la oficial.
 - Primera tanda: 8 ferias navideñas del 12 al 20/12 (Feria Kawaii, Random Navidad, Makers, Mercado Creativo, Ojos
   Negros, Navidead, Yukai Fest y Feria del Bodegón).
+## Seis redes, un solo evento de guardar y la página de Facebook (13/12/2026, dueño)
+
+- "Son 6 redes. Instagram, Facebook, YouTube, Threads, TikTok y Pinterest." Las 5 primeras reciben la misma pieza de la
+  cola; Pinterest va con estrategia propia. "Las 5 redes" en los docs quiere decir las de la cola (`docs/REDES_PLAYBOOK.md`).
+- Eventos clave de GA4 marcados por el dueño. `save_plan` y `guardar` salen juntos en cada guardado (`guardar` es el
+  nombre para Meta): en GA4 queda clave solo `save_plan` (`docs/ANALYTICS_EVENTOS.md`).
+- Renombrar la página de Facebook ("Che, Hagamos.") no es importante por ahora.
 
 ## Más fotos de escena para la agenda: Música 227 → 262 sin repetir (13/12/2026, dueño: "Ampliar el banco de fotos")
 

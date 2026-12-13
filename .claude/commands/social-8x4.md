@@ -1,5 +1,5 @@
 ---
-description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en las 5 redes (Instagram, TikTok, YouTube, Facebook y Threads), cada una con el circuito de calidad completo
+description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en las 5 redes de la cola (Pinterest, la 6.ª, va con estrategia propia: `docs/PINTEREST_ESTRATEGIA.md`) (Instagram, TikTok, YouTube, Facebook y Threads), cada una con el circuito de calidad completo
 ---
 
 Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 6 o 4 publicaciones (8 solo hasta el 09/12/2026)

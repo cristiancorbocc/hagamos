@@ -41,7 +41,7 @@ describe('coherencia de las instrucciones con las decisiones vigentes', () => {
     expect(docsVivos.length).toBeGreaterThan(10)
   })
 
-  it('son cinco redes: nadie manda "las 4 redes siempre" ni "las cuatro redes"', () => {
+  it('son seis redes (las 5 de la cola + Pinterest con estrategia propia): nadie manda "las 4 redes siempre" ni "las cuatro redes"', () => {
     expect(hallazgos(instrucciones, /las 4 redes siempre|las cuatro redes|solo instagram y tiktok/i)).toEqual([])
   })
 

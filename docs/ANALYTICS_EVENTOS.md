@@ -79,7 +79,8 @@ tipo de página trae más boca a boca, y "Fuente de la sesión" para ver el cana
 
 1. **Marcar eventos clave**: Admin → Visualización de datos → Eventos clave → "Nuevo evento clave" y escribir, uno por uno:
    `ticket_click`, `directions_click`, `add_to_calendar`, `share`, `save_plan`, `generate_plans`, `vote`.
-   Recomendados además (12/12/2026, medir boca a boca y planificación): `compartir_whatsapp` y `guardar` (las conversiones
+   **`save_plan` y `guardar` son el mismo gesto** (cada vez que alguien guarda salen los dos: `guardar` es el nombre de la conversión para Meta, `conversionDe`): en GA4 se marca uno solo, `save_plan` (dueño, 13/12/2026); si `guardar` quedó marcado, desmarcarlo para no contar doble.
+   Recomendados además (12/12/2026, medir boca a boca y planificación): `compartir_whatsapp` (la conversión
    de abajo) y `salida_toggle`. No marcar como clave `filtro`, `nav`, `select_content`, `albus`, `cerca` ni `page_view`: son
    señales de uso, no logros.
    (Los eventos aparecen en GA unas horas después de que alguien los dispara por primera vez.)

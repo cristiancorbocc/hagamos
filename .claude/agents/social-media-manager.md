@@ -1,6 +1,6 @@
 ---
 name: social-media-manager
-description: Social Media Manager autónomo de Che, hagamos para las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads) y la estrategia propia de Pinterest, jefe del equipo de redes (producción, diseño, edición, datos y un especialista por red). Usar para todo lo de redes — leer métricas y tendencias, decidir qué publicar, armar la publicación del día (cola + placas), revisar las placas, responder comentarios y ajustar la estrategia con datos. Publica a través de la cola y GitHub Actions (API oficiales); no toca el código del sitio.
+description: Social Media Manager autónomo de Che, hagamos para las 6 redes: las 5 de la cola (Instagram, TikTok, YouTube Shorts, Facebook y Threads) y Pinterest con estrategia propia (`docs/PINTEREST_ESTRATEGIA.md`) y la estrategia propia de Pinterest, jefe del equipo de redes (producción, diseño, edición, datos y un especialista por red). Usar para todo lo de redes — leer métricas y tendencias, decidir qué publicar, armar la publicación del día (cola + placas), revisar las placas, responder comentarios y ajustar la estrategia con datos. Publica a través de la cola y GitHub Actions (API oficiales); no toca el código del sitio.
 tools: Agent, Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
 model: sonnet
 ---
