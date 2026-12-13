@@ -1,0 +1,25 @@
+{
+  "guion": "61c4c89a39acc551",
+  "numeros": [
+    3,
+    2,
+    1
+  ],
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 303348,
+  "seconds": 20.7,
+  "music": "afro-groove-reels-100",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "vozCierre": "te-tiramos",
+  "vozPerfil": "charla",
+  "sfx": true,
+  "portada": 0.2,
+  "at": "2026-12-13T11:02:28.713Z",
+  "ok": true,
+  "problems": []
+}
