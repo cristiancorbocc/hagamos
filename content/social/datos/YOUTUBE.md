@@ -14,8 +14,8 @@
 | 92 | 0 | paseo | 15 a 25 s | 3 lugares con historia en Buenos Aires #Shorts |
 | 84 | 0 | placas | 15 a 25 s | 3 heladerías con historia en Buenos Aires #Shorts |
 | 49 | 0 | placas | 15 a 25 s | 5 paradas con historia en Monserrat, Buenos Aires #Shorts |
-| 46 | 0 | remotion-versus | 15 a 25 s | Fortabat o Perlotti: 2 museos de Buenos Aires para el finde #Shorts |
-| 41 | 0 | placas | 15 a 25 s | 3 pasos para una tarde en San Telmo, Buenos Aires #Shorts |
+| 45 | 0 | remotion-versus | 15 a 25 s | Fortabat o Perlotti: 2 museos de Buenos Aires para el finde #Shorts |
+| 42 | 0 | placas | 15 a 25 s | 3 pasos para una tarde en San Telmo, Buenos Aires #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
