@@ -19,6 +19,21 @@
 - La pieza de parques del 13/12 08:00 (`2026-12-13-3`) lleva `numero` 3, 2, 1 y sus placas ya están redibujadas; el video
   lo rearma el robot. Lo ya publicado (08, 10, 11 y 12/12) no se tocó: republicar o borrar espera el sí del dueño.
 
+## Agenda en rojo por falta de fotos en Música y Teatrina bloqueando al robot (12/12/2026)
+
+- La corrida de la agenda de las 22:37 UTC del 12/12 falló en "Verificar": `src/photos/referencia.test.ts` ("la vista
+  más cargada de cada tipo tiene foto en todas las tarjetas, sin repetir"). Con los recitales que trajeron Livepass y
+  AllAccess, Música pasó las 190 fotos de referencia posibles (escena + otros + museos + aire libre) en una sola
+  pantalla. Simulado: margen de 32 antes; con 60 recitales nuevos faltan 28.
+- Arreglo inmediato: cuando una familia se agota en una pantalla, antes de la placa sigue también por gastronomía y
+  escapadas (`SPILL` en `src/photos/referencia.ts`). Capacidad de Música: 190 → 227. Sigue sin repetir y sin placas.
+  Alcanza para pocas noches: los robots de boleterías siguen sumando fichas.
+- Teatrina le respondió 403 al robot de GitHub (0 obras): queda `estado: "bloquea"` en el catálogo, así es aviso y no
+  rojo (regla de `scripts/lib/resumen-fuentes.mjs`). No se fuerza. Sus obras las sigue trayendo el curador.
+- Pendiente de decisión del dueño: ampliar el banco de fotos de escena (Commons, revisadas a mano) o aceptar que en
+  listas muy largas una foto se repita lejos de la otra.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumá el PR 22"), antes de la corrida de las 03:30.
+
 ## Redes como pista en todos los rubros: robot de pistas de Instagram y radar con Firecrawl (12/12/2026, dueño: "Sí, arrancá así")
 
 - Pedido del dueño (12/12): "No estamos tomando como primera fuente las redes sociales para luego validar en la web"
