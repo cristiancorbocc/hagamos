@@ -43,6 +43,7 @@ Horas de Buenos Aires (UTC−3).
 - **Agenda del 12 al 20/12 (pedido del dueño, 12/12):** 5 obras de teatro independiente con ficha de Teatrina
   (fuente nueva). 8 ferias navideñas que solo figuran en EZ Ferias (Feria Kawaii, Random Navidad, Makers, Mercado
   Creativo, Ojos Negros, Navidead, Yukai Fest, Feria del Bodegón) siguen afuera hasta que las confirme la organización.
+- **GridX Kart Experience (dueño 13/12, "Quiero que lo sumes a la agenda de chehagamos.com"):** es un karting fijo, no un evento con fecha, así que va en Lugares (`gridx-kart-lanus`, Lanús, zona Escapadas, junto a Go Karts), fuente gridxkart.com.ar. Sin foto propia (usa la de referencia). Push sin `npm run check` local (la sesión en la nube no tenía dependencias): la compuerta de lint y tests de `subida-cloudflare.yml` decide si sale.
 - **El juego del calamar: The Experience (dueño 12/12):** sumado a mano a la agenda (`cur-juego-del-calamar-experience-ba-ferial`,
   BA Ferial, Palermo, febrero 2027, fuente oficial; preventa el 15/12) y pieza fuera de turno hoy 18:45 (rehecha 15:50 a pedido del dueño: "no deja en claro qué es"; ahora dice "experiencia en vivo, jugás vos")
   (`cola/2026-12-12-9.json`, `horarioDelDueno`, valida OK). 13/12: verificar en `publicado/` que salió en las 5 redes; cuando

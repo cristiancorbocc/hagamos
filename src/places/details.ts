@@ -650,6 +650,11 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Se reserva con anticipación, hay que ir con calzado cerrado y existe una altura mínima para manejar: confirmalo en su Instagram.',
     source: 'https://www.instagram.com/_gokarts/',
   },
+  'gridx-kart-lanus': {
+    about: 'Un circuito de karting de 420 metros en Lanús, con sectores bajo techo y al aire libre, chicanes y una recta de largada. Los karts tienen motor de cuatro tiempos y una pantalla en el volante con tus tiempos. Hay dos formatos: Open Track, con 15 vueltas cronometradas, y Sprint Race, con clasificación y carrera de 12 vueltas. No hace falta experiencia: antes de salir hay un briefing de seguridad.',
+    tip: 'Hay que medir al menos 1,55 m, ir con calzado cerrado y llegar 15 minutos antes del turno. Se puede ir sin reserva, pero el finde conviene reservar en su web.',
+    source: 'https://gridxkart.com.ar/',
+  },
   'a-racing-quilmes': {
     about: 'Sede de Quilmes de una red de simuladores de automovilismo, en pleno centro de la ciudad. Se juega por hora, solo o en equipo, y la empresa organiza torneos, cumpleaños y eventos privados. Para correr hay que tener al menos 12 años por la distancia entre el asiento y los pedales.',
     tip: 'Reservá por WhatsApp o Instagram: los turnos y las sedes se coordinan ahí. Con grupo, pedí el local completo para un evento.',

@@ -76,6 +76,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'memphis-social-bowling': [-34.67853, -58.33344],
   'snack-bowling': [-34.49046, -58.48499],
   'go-karts-san-cristobal': [-34.62469, -58.39463],
+  'gridx-kart-lanus': [-34.68972, -58.41934],
   'a-racing-quilmes': [-34.72289, -58.25525],
   'a-racing-palermo': [-34.59581, -58.42787],
   'irondriver-devoto': [-34.597, -58.50485],
