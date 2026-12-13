@@ -3,6 +3,7 @@
 // semanal), compara con el umbral y PROPONE el estado. Nunca escribe el registro: la decisión la escribe una persona
 // o la rutina que cierra el experimento. Sin dato: "sin datos" y qué falta.
 import { decidir, medir } from './ciclo.mjs';
+import { atribuir } from '../social/por-pieza.mjs';
 
 const num = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
 const fmt = (x) => (num(x) == null ? 'sin dato' : x.toLocaleString('es-AR', { maximumFractionDigits: 1 }));
@@ -82,7 +83,7 @@ function juntar(filas) {
  * Lee el dato de un experimento y propone: 'gano' | 'perdio' | 'sin_datos' | 'repite'.
  * Devuelve { propuesta, dato, falta }: `dato` es lo medido (texto corto), `falta` lo que no se encontró.
  */
-export function leer(e, { analytics = {}, tablero = null, maxRepeticiones = 1 } = {}) {
+export function leer(e, { analytics = {}, tablero = null, maxRepeticiones = 1, piezas = null } = {}) {
   const m = e.metrica;
   if (m.tipo === 'ciclo') {
     if (e.faltaCiclo) return { propuesta: 'sin_datos', dato: null, falta: `la prueba ${e.ciclo} no está en context/ciclo-semanal.json` };
@@ -107,10 +108,15 @@ export function leer(e, { analytics = {}, tablero = null, maxRepeticiones = 1 } 
     return { propuesta: pasa(m.op, v, m.valor) ? 'gano' : 'perdio', dato: `${v} ${m.evento} (28 días)`, falta: null };
   }
   if (m.tipo === 'social_pieza_pct') {
-    const rows = analytics.social?.rows ?? [];
+    // Solo las visitas desde el arranque (antes, el link no podía traer la pieza). La pieza cuenta si viene en
+    // utm_content o si por-pieza.mjs la reconoce por página y día: los links cortos /fb/ y /yt/ no llevan utm_content
+    // por decisión del dueño (09/12/2026, «quedan horribles las utms»). Orquestador, 13/12/2026.
+    const rows = (analytics.social?.rows ?? []).filter((r) => !e.inicio || !r.date || r.date >= e.inicio);
     const total = rows.reduce((a, r) => a + (num(r.sessions) ?? 0), 0);
-    if (!total) return { propuesta: 'sin_datos', dato: null, falta: 'latest.json → social.rows sin sesiones desde redes' };
-    const con = rows.filter((r) => r.content).reduce((a, r) => a + (num(r.sessions) ?? 0), 0);
+    if (!total) return { propuesta: 'sin_datos', dato: null, falta: `latest.json → social.rows sin sesiones desde redes${e.inicio ? ` desde ${dmy(e.inicio)}` : ''}` };
+    const con = Array.isArray(piezas)
+      ? total - atribuir(rows, piezas).sinPieza.sesiones
+      : rows.filter((r) => r.content).reduce((a, r) => a + (num(r.sessions) ?? 0), 0);
     const pct = (con / total) * 100;
     return { propuesta: pasa(m.op, pct, m.valor) ? 'gano' : 'perdio', dato: `${fmt(pct)} % de ${total} sesiones traen la pieza`, falta: null };
   }
@@ -144,14 +150,14 @@ export function leer(e, { analytics = {}, tablero = null, maxRepeticiones = 1 } 
 }
 
 /** Evalúa todo el registro. `esta_semana` = abiertos con lectura vencida o dentro de los próximos 7 días. */
-export function evaluar({ registro, ciclo = { pruebas: [], maxRepeticiones: 1 }, analytics = {}, tablero = null, hoy }) {
+export function evaluar({ registro, ciclo = { pruebas: [], maxRepeticiones: 1 }, analytics = {}, tablero = null, hoy, piezas = null }) {
   const hasta = sumarDias(hoy, 7);
   const filas = registro.experimentos.map((raw) => {
     const e = resolver(raw, ciclo);
     const abierto = e.estado === 'abierto';
     const vencido = abierto && !!e.lectura && e.lectura <= hoy;
     const estaSemana = abierto && !!e.lectura && e.lectura <= hasta;
-    const lect = abierto ? leer(e, { analytics, tablero, maxRepeticiones: ciclo.maxRepeticiones ?? 1 }) : { propuesta: e.estado, dato: null, falta: null };
+    const lect = abierto ? leer(e, { analytics, tablero, maxRepeticiones: ciclo.maxRepeticiones ?? 1, piezas }) : { propuesta: e.estado, dato: null, falta: null };
     return { e, abierto, vencido, estaSemana, ...lect };
   });
   const leer_ = filas.filter((f) => f.estaSemana);

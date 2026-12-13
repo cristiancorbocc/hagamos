@@ -4,7 +4,7 @@
 // validatePost(p, { sinAgenda: true }): el robot de la agenda cambia los datos todos los días y eso no puede romper el
 // check de todo el repo (auditoría 09/12/2026, CUR-01/ING-01/AUT-07/RED-17).
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync as leerDir, readFileSync } from 'node:fs';
 import { avisosBuenasPracticas } from './buenas-practicas.mjs';
 import { formatoErrors } from './formatPlan.mjs';
 import { trackById } from './musica.mjs';
@@ -189,6 +189,35 @@ function validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }) {
 }
 
 /**
+ * La misma pieza no sale dos veces a la vista en Instagram (puntualidad.mjs lo marca en rojo; 13/12/2026: el reel de
+ * presentación de 2026-12-11-9 volvió en 2026-12-12-5 porque las piezas del dueño no pasan por los demás controles).
+ * Compara la primera línea del texto de Instagram con los registros de content/social/publicado/ de los últimos 14 días.
+ * Un repost a propósito se declara en la pieza: "piezaDelDueno": { …, "repite": true }.
+ * @param {any} p @param {string} [stem] @param {{ stem: string, linea: string, at: string }[]} [previos]
+ */
+export function repostIgProblems(p, stem = '', previos = leerPublicadosIg()) {
+  const linea = (/** @type {string} */ t) => String(t ?? '').split('\n')[0].trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 80);
+  const mia = linea(p.instagram?.caption ?? '');
+  if (!mia || p.instagram?.skip || p.piezaDelDueno?.repite === true) return [];
+  const otro = previos.find((x) => x.stem < stem && x.linea === mia);
+  return otro ? [`Instagram: la primera línea del texto ya salió a la vista en ${otro.stem} (${otro.at.slice(0, 10)}): sería la misma pieza dos veces; cambiá el gancho o, si el dueño pidió el repost, marcá "piezaDelDueno": { "repite": true }`] : [];
+}
+
+/** @returns {{ stem: string, linea: string, at: string }[]} */
+export function leerPublicadosIg(dir = 'content/social/publicado', dias = 14) {
+  if (!existsSync(dir)) return [];
+  const desde = Date.now() - dias * 864e5;
+  const out = [];
+  for (const f of leerDir(dir).filter((x) => x.endsWith('.json'))) {
+    try {
+      const ig = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')).instagram;
+      if (ig?.id && ig.texto_final && Date.parse(ig.at) >= desde) out.push({ stem: f.replace(/\.json$/, ''), linea: String(ig.texto_final).split('\n')[0].trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 80), at: ig.at });
+    } catch { /* registro ilegible: se ignora */ }
+  }
+  return out;
+}
+
+/**
  * @param {any} p
  * @param {any} [ctx]
  */
@@ -197,7 +226,8 @@ export function validatePost(p, ctx = {}) {
   const sinAgenda = ctx.sinAgenda === true;
   const agendaDelDia = () => (sinAgenda ? [] : (ctx.agenda ?? (agendaCache ??= leerAgenda())));
   const hoy = ctx.hoy ?? hoyBA();
-  if (esPiezaDelDueno(p)) return validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy });
+  const repost = repostIgProblems(p, ctx.stem ?? '', ctx.publicadosIg);
+  if (esPiezaDelDueno(p)) return [...validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }), ...repost];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   // Excepción puntual pedida por el dueño: horario fuera de turno, marcado en la publicación con horarioDelDueno.
   const ownerSlot = p.horarioDelDueno === true && /^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '');
@@ -326,6 +356,7 @@ export function validatePost(p, ctx = {}) {
   // Nivel editorial (dueño, 06/12/2026): formatos del registro vivo (motor 70/20/10), manual de voz y ningún visual
   // repetido en 45 días.
   if ((p.date ?? '') >= EDITORIAL_DESDE) e.push(...editorialProblems(p, ctx));
+  e.push(...repost);
   return e;
 }
 

@@ -3,6 +3,23 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (13/12/2026 11:30) · corrida completa (domingo: retro de la semana)
+
+**Estado: 🔴 → 🟡** (Escapadas al día otra vez; queda el atraso de Threads y las alarmas que se cierran solas esta noche).
+
+- **Verificado de ayer:** turnos de hoy en las 5 redes (08:00 con Threads 14 min tarde); cola de 24 h valida; sitio responde (303 ms la más lenta); guardián 1234 páginas sin problemas; agenda 410 vigentes.
+- **Alarmas #25 (Agenda) y #26 (Redes):** la de agenda era el 403 de AllAccess al robot ("Resumen de fuentes"); ya quedó como `bloquea` en el PR #29 (otra sesión, con OK del dueño), se cierra sola con la corrida de esta noche. Redes: las últimas 3 corridas en verde (13:28 y 13:42 UTC); se cierra sola.
+- **🔴 Pistas de redes nunca corrieron** (workflow nuevo del 12/12; GitHub no largó la cron de las 00:20). Pedidas a mano: corrida 49122522261 ✅. El Worker nuevo las respalda a las 00:45 → 👤 volver a pegarlo.
+- **🔴 Misma pieza dos veces en Instagram** (presentación con Albus, 11/12 y 12/12) → `social-media-manager`: era el repost que pidió el dueño el 11/12. Arreglo del control: `validate.mjs` ahora frena la misma primera línea en Instagram de los últimos 14 días salvo `piezaDelDueno.repite: true` (marcado en `cola/2026-12-12-5.json`; `cola.test.ts` 127/127), y `puntualidad.mjs` ya no cuenta como repetido un repost pedido (test nuevo, 31/31). Puntualidad después: "dos veces a la vista: ninguna". Threads sigue 80 % en hora (atraso de ~14 min a las 08:00 y 20:30): sin causa todavía, se mira el 14/12.
+- **🔴 Curador de Escapadas sin correr hace 34 h** → `curador-escapadas` despachado: +1 en auto, **Tapalqué y su complejo termal** (271 km, 202 min, 2 notas de iProfesional de 2026, foto de Commons); re-verificadas Campanópolis y Tigre (sacó datos que la fuente no dice) y Córdoba en avión. `vitest src/escapadas src/seo src/events` 426/426. Ninguna en avión nueva (candidatas en `content/escapadas/bitacora.md`). El check frenó "parquizadas" → al diccionario. También bajó el tope de tipos de `publish.mjs` de 268 a 265 (la JSDoc de `validatePost` había quedado suelta).
+- **Retro de la semana (domingo):** sesiones 230 (▼ 30 %), pero Google 140 (▲ 678 %) y permanencia 201 s; meta del mes 306 de 5.000 (proyección 933). Mejoras: fechas exactas en títulos (09/12) va adelante (`/agenda/feriado-8-de-diciembre` CTR 5,6 % contra meta 4 %; `/agenda/fin-de-ano` pos. 5,7); el resto todavía sin datos (Search Console llega hasta el 11/12). **Arreglo de medición:** el experimento redes → sitio por pieza (08/12) leía "0 % de 6" porque contaba visitas de antes del cambio y no reconocía la pieza por página y día (los links /fb/ y /yt/ no llevan `utm_content` por decisión del dueño del 09/12). `scripts/lib/experimentos.mjs` ahora cuenta desde el inicio y usa `por-pieza.mjs` (test nuevo, 14/14): 33 % de 3 sesiones, lectura el 15/12.
+
+**Mejora del día:** fichas de agenda en pos. 8 a 10 con CTR bajo: "Margarita en vivo" (80 impr., 0 clics) y "Concierto de Navidad en la Floralis" (67 impr., 1 clic). Tarea 13 de `content/seo/prioridades.md` en Alta; meta ≥ 4 clics en 7 días (`mejoras.md`, `experimentos.json` M-1312, lectura 20/12).
+
+**A verificar (23:30 y mañana):** alarmas #25 y #26 cerradas; pistas de redes de esta noche corrieron solas (o por el Worker); Escapadas al día; atraso de Threads.
+
+👤 Nuevo: volver a pegar el reloj de Cloudflare (en `pendientes-dueno.md`, con paso a paso).
+
 ## Orquestador (12/12/2026 23:30) · cierre del día
 
 **Estado: 🟡** (redes en orden; amarillos de puntualidad).

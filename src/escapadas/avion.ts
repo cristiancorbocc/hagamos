@@ -114,7 +114,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-31.4201, -64.1888],
     fuentes: ['https://www.cordobaturismo.gov.ar', VUELOS_AEROLINEAS, FRECUENCIAS_VERANO],
-    verified: '2026-12-11',
+    verified: '2026-12-13',
   },
   {
     slug: 'esteros-del-ibera',

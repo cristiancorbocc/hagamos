@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { evaluar, lineaResumen, reporteMarkdown, validarRegistro } from './lib/experimentos.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
+import { piezasPublicadas } from './social/por-pieza.mjs';
 
 const leerJson = (f, fallback) => {
   try {
@@ -22,7 +23,13 @@ export function evaluarRepo({ hoy = fechaBA() } = {}) {
   const ciclo = leerJson('context/ciclo-semanal.json', { pruebas: [] });
   const analytics = leerJson('content/analytics/latest.json', {});
   const tablero = leerJson('content/analytics/tablero.json', null);
-  const r = evaluar({ registro, ciclo, analytics, tablero, hoy });
+  let piezas = null;
+  try {
+    piezas = piezasPublicadas();
+  } catch {
+    piezas = null;
+  }
+  const r = evaluar({ registro, ciclo, analytics, tablero, hoy, piezas });
   return { ...r, hoy, linea: lineaResumen(r), problemas: validarRegistro(registro, ciclo) };
 }
 

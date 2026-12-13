@@ -78,6 +78,26 @@
       "origen": "content/orquestador/mejoras.md (10/12), content/seo/prioridades.md tarea 5"
     },
     {
+      "id": "M-1312-fichas-agenda-ctr",
+      "area": "seo",
+      "titulo": "Título y descripción de 2 fichas de agenda en posición 8 a 10 con CTR bajo (Margarita en vivo, Concierto de Navidad en la Floralis)",
+      "hipotesis": "Con título y descripción que dicen quién, dónde y qué día, las fichas que ya están en la primera página pasan de 1 clic en 147 impresiones a recibir clics.",
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          { "tipo": "pagina", "match": ["/agenda/cur-margarita-en-vivo-campo-de-polo", "/agenda/cur-concierto-de-navidad-floralis-2026"], "campo": "clicks", "op": ">=", "valor": 4, "nota": "total de las 2 fichas" }
+        ]
+      },
+      "fuente": "content/analytics/latest.json → searchConsole.pages",
+      "linea_base": { "valor": 1, "nota": "Margarita 80 impr., 0 clics, pos. 9,7; Floralis 67 impr., 1 clic, pos. 7,9 (Search Console hasta el 11/12; orquestador 13/12)" },
+      "umbral": { "texto": "4 clics o más en total en esas 2 fichas" },
+      "inicio": "2026-12-13",
+      "lectura": "2026-12-20",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (13/12), content/seo/prioridades.md tarea 13"
+    },
+    {
       "id": "M-1111-cero-clics",
       "area": "seo",
       "titulo": "Título y descripción para la búsqueda exacta en Lacadé, Al Fondo y el festival de streamers",

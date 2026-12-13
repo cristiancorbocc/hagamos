@@ -95,6 +95,26 @@ describe('leer', () => {
     expect(r.propuesta).toBe('gano');
     expect(r.dato).toContain('80');
   });
+  it('piezas en redes: solo desde el arranque y reconoce la pieza por página y día (links /fb/ sin utm_content)', () => {
+    const social = {
+      rows: [
+        { date: '2026-12-04', network: 'facebook', content: null, landingPage: '/agenda/gratis', sessions: 5 },
+        { date: '2026-12-12', network: 'facebook', content: null, landingPage: '/barrios/san-telmo', sessions: 3 },
+        { date: '2026-12-12', network: 'threads', content: 'pieza-x', landingPage: '/hoy', sessions: 1 },
+      ],
+    };
+    const piezas = [
+      { stem: 'pieza-x', ruta: '/hoy', rutas: { threads: '/hoy' }, redes: { threads: '2026-12-12' } },
+      { stem: 'pieza-y', ruta: '/barrios/san-telmo', rutas: { facebook: '/barrios/san-telmo' }, redes: { facebook: '2026-12-12' } },
+    ];
+    const e = base({ tipo: 'social_pieza_pct', op: '>=', valor: 80 }, { inicio: '2026-12-08' });
+    const sin = leer(e, { analytics: { ...analytics, social } });
+    expect(sin.dato).toContain('de 4 sesiones');
+    expect(sin.propuesta).toBe('perdio');
+    const con = leer(e, { analytics: { ...analytics, social }, piezas });
+    expect(con.propuesta).toBe('gano');
+    expect(con.dato).toContain('100');
+  });
   it('métrica manual: sin datos y dice qué falta', () => {
     const r = leer(base({ tipo: 'manual', fuente: 'retención en TikTok Studio' }), { analytics });
     expect(r.propuesta).toBe('sin_datos');

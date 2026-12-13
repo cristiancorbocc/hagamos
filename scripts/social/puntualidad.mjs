@@ -123,9 +123,10 @@ const normalizarHora = (s) => String(s ?? '').replace(/([+-]\d\d)(\d\d)$/, '$1:$
 
 /**
  * Registros perdidos (RED-01). `datos` = { youtube, instagram } de content/social/datos; `publicados` = { stem: registro }
- * (todos, no solo los del rango); `desde` = 'AAAA-MM-DD'.
+ * (todos, no solo los del rango); `desde` = 'AAAA-MM-DD'; `aPedido` = ids de Instagram de reposts que pidió el dueño
+ * ("piezaDelDueno": { "repite": true } en la cola): no cuentan como la misma pieza dos veces (orquestador, 13/12/2026).
  */
-export function perdidos(datos, publicados, desde) {
+export function perdidos(datos, publicados, desde, aPedido = new Set()) {
   const desdeMs = Date.parse(`${desde}T00:00:00-03:00`);
   const yt = new Set();
   const ig = new Set();
@@ -149,7 +150,7 @@ export function perdidos(datos, publicados, desde) {
   }
   return {
     repetidos: [...porTitulo.values()].filter((vs) => vs.length > 1).map((vs) => ({ titulo: vs[0].title, ids: vs.map((v) => v.id) })),
-    instagramRepetidos: [...porLinea.values()].filter((ms) => ms.length > 1).map((ms) => ({ linea: String(ms[0].caption).split('\n')[0].slice(0, 80), ids: ms.map((m) => m.id) })),
+    instagramRepetidos: [...porLinea.values()].filter((ms) => ms.filter((m) => !aPedido.has(m.id)).length > 1).map((ms) => ({ linea: String(ms[0].caption).split('\n')[0].slice(0, 80), ids: ms.map((m) => m.id) })),
     youtubeSinRegistro: videos.filter((v) => Date.parse(normalizarHora(v.publishedAt)) >= desdeMs && !yt.has(v.id)).map((v) => ({ id: v.id, at: v.publishedAt, titulo: v.title, privacy: v.privacy ?? null })),
     instagramSinRegistro: media.filter((m) => Date.parse(normalizarHora(m.timestamp)) >= desdeMs && !ig.has(m.id)).map((m) => ({ id: m.id, at: m.timestamp, permalink: m.permalink ?? null })),
     cobertura: {
@@ -236,9 +237,12 @@ export function medir(desde, hasta, { root = '.', ahora = Date.now() } = {}) {
   const publicados = {};
   if (existsSync(pub)) for (const f of readdirSync(pub)) if (f.endsWith('.json')) publicados[f.slice(0, -5)] = leerJson(path.join(pub, f));
   const filas = [];
+  const aPedido = new Set();
   for (const f of existsSync(cola) ? readdirSync(cola) : []) {
     if (!/^\d{4}-\d{2}-\d{2}(-\d+)?\.json$/.test(f)) continue;
     const post = leerJson(path.join(cola, f));
+    const idIg = publicados[f.slice(0, -5)]?.instagram?.id;
+    if (post?.piezaDelDueno?.repite === true && idIg) aPedido.add(idIg);
     if (!post?.date || !/^\d{2}:\d{2}$/.test(post.publishAt ?? '') || post.date < desde || post.date > hasta) continue;
     const stem = f.slice(0, -5);
     const reg = publicados[stem] ?? null;
@@ -246,7 +250,7 @@ export function medir(desde, hasta, { root = '.', ahora = Date.now() } = {}) {
   }
   filas.sort((a, b) => `${a.date} ${a.publishAt} ${a.stem}`.localeCompare(`${b.date} ${b.publishAt} ${b.stem}`));
   const datos = { youtube: leerJson(path.join(root, DATOS, 'youtube.json')), instagram: leerJson(path.join(root, DATOS, 'instagram.json')) };
-  return { desde, hasta, filas, perdidos: perdidos(datos, publicados, desde) };
+  return { desde, hasta, filas, perdidos: perdidos(datos, publicados, desde, aPedido) };
 }
 
 export { hoyBA };

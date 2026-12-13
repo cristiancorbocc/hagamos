@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-13T02:33:43.516Z",
-  "fecha": "2026-12-12",
-  "hora": "23:33",
+  "generadoEn": "2026-12-13T14:49:53.242Z",
+  "fecha": "2026-12-13",
+  "hora": "11:49",
   "general": "🔴",
   "senales": [
     {
@@ -25,8 +25,8 @@
       "area": "Contenido",
       "nombre": "Curador de Escapadas (01:00)",
       "arregla": "curador-escapadas",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 35 h"
     },
     {
       "id": "curador-gastronomico",
@@ -97,8 +97,8 @@
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🔴",
-      "nota": "sin correr hace 41 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "pinterest",
@@ -119,27 +119,20 @@
   ],
   "turnos": {
     "estado": "🟡",
-    "vencidos": 6,
+    "vencidos": 1,
     "problemas": [
       {
-        "fecha": "2026-12-12",
+        "fecha": "2026-12-13",
         "hora": "08:00",
-        "stem": "2026-12-12-3",
-        "grave": false,
-        "falta": "salió 14 min tarde (threads)"
-      },
-      {
-        "fecha": "2026-12-12",
-        "hora": "20:30",
-        "stem": "2026-12-12-8",
+        "stem": "2026-12-13-3",
         "grave": false,
         "falta": "salió 14 min tarde (threads)"
       }
     ]
   },
   "puntualidad": {
-    "estado": "🔴",
-    "nota": "10/12 al 11/12: 88 % en hora (59 de 67; Instagram 92 %, Facebook 92 %, TikTok (bandeja) 87 %, YouTube 85 %, Threads 85 %). Misma pieza dos veces a la vista: 1. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "estado": "🟡",
+    "nota": "10/12 al 12/12: 89 % en hora (92 de 103; Instagram 90 %, Facebook 95 %, TikTok (bandeja) 91 %, YouTube 90 %, Threads 80 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -148,11 +141,11 @@
   "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1246 páginas sin problemas"
+    "nota": "1234 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 404 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 195 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -163,31 +156,31 @@
       ],
       [
         "Sesiones con interacción (7 días)",
-        "199"
+        "194"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "87 %"
+        "84 %"
       ],
       [
         "Permanencia promedio",
-        "222 s (▲ 202 %)"
+        "201 s (▲ 174 %)"
       ],
       [
         "Meta del mes",
-        "288 de 5000 (5.8 %) · ritmo 7 d 33/día · hace falta 236/día"
+        "306 de 5000 (6.1 %) · ritmo 7 d 33/día · hace falta 248/día"
       ],
       [
         "↳ Google",
-        "139 sesiones (▲ 1290 %) · 59 s · rebote 12 %"
+        "140 sesiones (▲ 678 %) · 56 s · rebote 13 %"
       ],
       [
         "↳ Redes sociales",
-        "11 sesiones (▲ 450 %) · 163 s · rebote 9 %"
+        "12 sesiones (▲ 300 %) · 175 s · rebote 17 %"
       ],
       [
         "↳ Directo",
-        "76 sesiones (▲ 65 %) · 39 s · rebote 14 %"
+        "76 sesiones (▲ 43 %) · 39 s · rebote 20 %"
       ],
       [
         "↳ Otros sitios",
@@ -195,59 +188,61 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 948 contra 5000."
+      "Meta del mes fuera de ritmo: proyección 933 contra 5000."
     ]
   },
   "agenda": {
-    "estado": "🟡",
-    "nota": "417 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…)",
+    "estado": "🟢",
+    "nota": "410 planes vigentes",
     "cuenta": {
-      "total": 417,
+      "total": 410,
       "stand-up": 12,
-      "Exposición": 42,
-      "Paseo": 30,
-      "Cine": 12,
-      "Otros": 21,
+      "Exposición": 41,
+      "Paseo": 27,
+      "Cine": 10,
+      "Otros": 18,
       "Infantil": 22,
-      "Deporte": 8,
-      "Música": 171,
-      "Teatro": 52,
-      "Feria": 12,
-      "Danza": 8,
+      "Deporte": 6,
+      "Música": 176,
+      "Teatro": 48,
+      "Feria": 20,
+      "Danza": 6,
       "Gastronomía": 20,
-      "Fiesta": 19
+      "Fiesta": 16
     }
   },
-  "pedidos": [],
+  "pedidos": [
+    "👤 Para el dueño: arreglar el formato de fecha \"sept\" en la agenda (src/events) o sumarlo al diccionario. _(content/agenda/bitacora.md)_"
+  ],
   "avisos": [],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
-      "estado": "🔴",
-      "atrasoMin": 479,
-      "nota": "tocaba 12-12 03:30 ART; guardó 12-12 11:40, atraso 479 min"
+      "estado": "🟢",
+      "atrasoMin": 10,
+      "nota": "tocaba 12-13 03:30 ART; guardó 12-13 03:51, atraso 10 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
-      "estado": "🔴",
-      "atrasoMin": 945,
-      "nota": "tocaba 12-12 04:30 ART; guardó 12-12 20:18, atraso 945 min"
+      "estado": "🟢",
+      "atrasoMin": 14,
+      "nota": "tocaba 12-13 04:30 ART; guardó 12-13 04:46, atraso 14 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
-      "estado": "🔴",
-      "atrasoMin": 948,
-      "nota": "tocaba 12-12 06:00 ART; guardó 12-12 21:59, atraso 948 min"
+      "estado": "🟡",
+      "atrasoMin": 46,
+      "nota": "tocaba 12-13 06:00 ART; guardó 12-13 06:58, atraso 46 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🔴",
-      "atrasoMin": 1393,
-      "nota": "tocaba 12-12 00:20 ART y no llegó (van 1393 min)"
+      "atrasoMin": 689,
+      "nota": "tocaba 12-13 00:20 ART y no llegó (van 689 min)"
     },
     {
       "id": "semanal",

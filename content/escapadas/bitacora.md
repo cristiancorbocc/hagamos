@@ -126,3 +126,14 @@ Candidatas en auto: Brandsen, Punta Indio, Giles (ya cubierta), Gualeguay y Chiv
 Sumado: Esquel, Trevelin y Los Alerces (Chubut; 3 días; ~2 h 30 de vuelo directo desde Ezeiza según Kayak/Aerolíneas, hoy solo los viernes; coords Nominatim -42.91731, -71.32165). Fuentes abiertas hoy: Parques Nacionales (Los Alerces), welcomeargentina (Esquel), Ámbito (2024, Trevelin y Lago Verde; fecha vieja, solo apoyo) y Kayak. Foto: Lago Futalaufquen (Commons, CC BY-SA 4.0, 2048 px, sin personas; descartada una de 1200 px por pesar 234 KB).
 Re-verificada: Mar del Plata (Kayak: vuelo directo AEP-MDQ de 1 h 5 min, jueves a sábado ida). Sigue con Wikipedia como fuente principal: falta sitio oficial de turismo.
 Candidatas: Catamarca (AEP, domingos), La Rioja (Talampaya; AEP, domingos), San Rafael y Malargüe (sin vuelo en la tabla de Kayak), Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+## 2026-12-13
+
+Sumada (en auto): Tapalqué y su complejo termal (271 km, 202 min por OSRM; Nominatim -36.35631, -60.02513; banda `finde`). Fuentes abiertas hoy (WebFetch): iProfesional 03/02/2026 (pueblo, costanera, balneario, pulpería San Gervasio, Museo de Crotto, ruta 3 a Azul y 51, combis desde el AMBA) e iProfesional 24/01/2026 (17 hectáreas, piscinas de 26 a 39 grados, patio comercial). Sin precios ni horarios en la ficha: las dos notas dan días distintos (jueves a domingo vs. miércoles a domingo). Foto de Commons: estación de Tapalqué (CC BY-SA 4.0, sin personas), aproximada al plan, no al atractivo; las consultas a Commons dieron 429 un rato (reintentar espaciado).
+
+Re-verificadas y corregidas: Campanópolis (Canal 26 06/08/2026: entrada con visita guiada de unos 90 minutos y después recorrido libre, compra online anticipada, Ruta 3 km 31,2; saqué "no se entra por libre" y "abre algunos días") y Tigre (La Nación 2025 y welcomeargentina: sin Acceso Norte ni tren Mitre; ahora Panamericana y tren hasta la estación de Tigre). Ambas verified 13/12. Pilar sigue con verified 05/12 (no la tocó el curador hoy; es la próxima).
+
+Candidatas en auto: Vicente Casares (Cañuelas, 50 km, Canal 26 2026/08/29), Villa Lía (Fiesta del Pan Dulce, iProfesional), Brandsen, Chivilcoy, Pergamino.
+
+### En avión
+Re-verificada: Córdoba (cordobaturismo.gov.ar solo se leyó con Firecrawl: WebFetch vuelve vacío en ese dominio; Forbes Argentina confirma Córdoba con 70 frecuencias semanales desde Buenos Aires en enero 2027). verified 13/12. No sumé destino nuevo hoy (sin tiempo para foto y fuentes por top); candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.

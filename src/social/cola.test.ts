@@ -13,6 +13,8 @@ import { matchRoute } from '../router';
 import { idsDeAgenda, queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { repostIgProblems } from '../../scripts/social/validate.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -407,5 +409,17 @@ describe('youtube: título', () => {
     const { youtubeText } = await import('../../scripts/social/captions.mjs');
     const t = youtubeText({ instagram: { format: 'reel', caption: 'x' }, youtube: { title: 'Un domingo en San Telmo #Shorts' } });
     expect(t?.title).toBe('Un domingo en San Telmo #Shorts');
+  });
+});
+
+describe('repost en Instagram (13/12/2026)', () => {
+  const previos = [{ stem: '2026-12-11-9', linea: 'che, hagamos: qué hacer', at: '2026-12-11T22:42:00Z' }];
+  const post = (extra: object = {}) => ({ instagram: { caption: 'Che, hagamos: qué hacer\nmás' }, ...extra });
+  it('frena la misma primera línea ya publicada en otro turno', () => {
+    expect(repostIgProblems(post(), '2026-12-12-5', previos)).toHaveLength(1);
+  });
+  it('deja pasar el propio turno o el repost declarado', () => {
+    expect(repostIgProblems(post(), '2026-12-10-1', previos)).toEqual([]);
+    expect(repostIgProblems(post({ piezaDelDueno: { repite: true } }), '2026-12-12-5', previos)).toEqual([]);
   });
 });
