@@ -1,0 +1,1687 @@
+{
+  "fecha": "2026-12-13T19:59:55.477Z",
+  "cuenta_configurada": true,
+  "tipo_token": "facebook-login",
+  "resultados": [
+    {
+      "busqueda": "tendencia (music)",
+      "tipo": "music",
+      "cantidad": 25,
+      "temas": [
+        {
+          "audio_id": "1553375639730183",
+          "titulo": "Demasiado Fanfarrón",
+          "artista": "Prieto Gang",
+          "segundos": 229,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1162230486265554",
+          "titulo": "Vintage December",
+          "artista": "Peaceful Reveries",
+          "segundos": 123,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2311855989235805",
+          "titulo": "Merry Christmas (Instrumental)",
+          "artista": "Adharsh Arjun",
+          "segundos": 113,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "322565551554019",
+          "titulo": "Deck The Halls (Jazz)",
+          "artista": "Global Genius",
+          "segundos": 142,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1692379198281052",
+          "titulo": "Jingle Bell Rock",
+          "artista": "Bobby Helms",
+          "segundos": 131,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "6583932111665576",
+          "titulo": "Donde estas Narigon",
+          "artista": "Martes13",
+          "segundos": 168,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1149816874296018",
+          "titulo": "December Magic",
+          "artista": "Peaceful Reveries",
+          "segundos": 177,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1552451322367047",
+          "titulo": "El que no salta murio en madrid",
+          "artista": "Hinchadas Argentinas",
+          "segundos": 81,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1356549001484100",
+          "titulo": "Dinamica De Lo Impensado",
+          "artista": "N'eloy",
+          "segundos": 240,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "316984721369334",
+          "titulo": "Los Graduados",
+          "artista": "Chano Moreno Charpentier",
+          "segundos": 157,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1845385749933597",
+          "titulo": "El Jingle Bells",
+          "artista": "HAZHLOW",
+          "segundos": 102,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1159144543745470",
+          "titulo": "Pa' que te enamores",
+          "artista": "RVSSIAN",
+          "segundos": 64,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "944456601590030",
+          "titulo": "Merry Christmas",
+          "artista": "Vladimir Takinov",
+          "segundos": 106,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "675411754615282",
+          "titulo": "Diciembre",
+          "artista": "DJ Windows 7",
+          "segundos": 295,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2058998797514397",
+          "titulo": "Last Christmas",
+          "artista": "Wham!",
+          "segundos": 263,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "521711751036658",
+          "titulo": "Twinkling Lights (Reimagined)",
+          "artista": "Auni",
+          "segundos": 121,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1133500433704076",
+          "titulo": "The Reason",
+          "artista": "Hoobastank",
+          "segundos": 233,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "811030625097521",
+          "titulo": "Diciembre a Diciembre",
+          "artista": "ANGEL22",
+          "segundos": 150,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "718217325792439",
+          "titulo": "Navidad Atr (Perreo Cumbiero)",
+          "artista": "DJ Luc14no Antileo",
+          "segundos": 82,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "909603828599648",
+          "titulo": "Rivers and Roads",
+          "artista": "The Head And The Heart",
+          "segundos": 284,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1146000641124414",
+          "titulo": "Soba Que Soba (feat. Dicky Ranking)",
+          "artista": "Sir Andy Vaney",
+          "segundos": 107,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2012644745620584",
+          "titulo": "Mockingbird",
+          "artista": "Eminem",
+          "segundos": 251,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "565504148204215",
+          "titulo": "Estoy Listo",
+          "artista": "TeenAngels",
+          "segundos": 196,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "872134142019221",
+          "titulo": "Christmas Joy",
+          "artista": "Vladimir Takinov",
+          "segundos": 97,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "981890369595494",
+          "titulo": "Fix You (Cover)",
+          "artista": "Pablo Adame",
+          "segundos": 301,
+          "apto_anuncios": false,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "tendencia (original_sound)",
+      "tipo": "original_sound",
+      "cantidad": 25,
+      "temas": [
+        {
+          "audio_id": "29160450836987137",
+          "titulo": "Audio original",
+          "artista": "monzamecanica",
+          "segundos": 19,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28937744125834894",
+          "titulo": "Audio original",
+          "artista": "uzlife21",
+          "segundos": 15,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29054326794259715",
+          "titulo": "Audio original",
+          "artista": "tomi.fuentesok",
+          "segundos": 16,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29141608388855587",
+          "titulo": "Audio original",
+          "artista": "nicoocorrea7",
+          "segundos": 14,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28352264227783904",
+          "titulo": "Audio original",
+          "artista": "jererolando",
+          "segundos": 28,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "30329957429963563",
+          "titulo": "Audio original",
+          "artista": "atlanticapinturarevestimientos",
+          "segundos": 20,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29753979984195570",
+          "titulo": "Audio original",
+          "artista": "good.guys_",
+          "segundos": 23,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29435578136037095",
+          "titulo": "Audio original",
+          "artista": "cleocelldrone",
+          "segundos": 52,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28346960188333334",
+          "titulo": "Audio original",
+          "artista": "sua_vidaperruna",
+          "segundos": 18,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28720947487608196",
+          "titulo": "Audio original",
+          "artista": "fragacinthiaa",
+          "segundos": 62,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "40440138022299303",
+          "titulo": "Audio original",
+          "artista": "felipe.t.v",
+          "segundos": 29,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29173107542287055",
+          "titulo": "Audio original",
+          "artista": "biondo.jonathan",
+          "segundos": 23,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28777225101955180",
+          "titulo": "Audio original",
+          "artista": "yasmi._lop",
+          "segundos": 29,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28257315980612002",
+          "titulo": "Audio original",
+          "artista": "palaciosconi",
+          "segundos": 63,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "26931003806539058",
+          "titulo": "🫨🔊🤑🎸",
+          "artista": "audioss.79",
+          "segundos": 44,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29554945960798159",
+          "titulo": "Audio original",
+          "artista": "gikoppe",
+          "segundos": 6,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29515464104770401",
+          "titulo": "Audio original",
+          "artista": "ars_detailing_kokshetau",
+          "segundos": 13,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "29599533746347870",
+          "titulo": "Prende los motores coffi",
+          "artista": "coffi.salchi",
+          "segundos": 10,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "25380652201629097",
+          "titulo": "Audio original",
+          "artista": "reflexiones_sl",
+          "segundos": 58,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "40474802935497586",
+          "titulo": "Audio original",
+          "artista": "sensillocons",
+          "segundos": 16,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "26004961962439119",
+          "titulo": "Audio original",
+          "artista": "nessa_forastera",
+          "segundos": 13,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "675030277562280",
+          "titulo": "Les voy a sacar una foto eh! 📸",
+          "artista": "gustavoceraticlips",
+          "segundos": 76,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1107660630498769",
+          "titulo": "Audio original",
+          "artista": "erewhon",
+          "segundos": 29,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "3132622323696161",
+          "titulo": "I Know What You Want x Madison Calley",
+          "artista": "madisoncalley",
+          "segundos": 58,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "416692467665146",
+          "titulo": "Flowered by",
+          "artista": "floweredbythierryferet",
+          "segundos": 20,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "cumbia",
+      "tipo": "music",
+      "cantidad": 16,
+      "temas": [
+        {
+          "audio_id": "1082541846044402",
+          "titulo": "Feelgood, Letter To The Side",
+          "artista": "Mike Floss",
+          "segundos": 150,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1834841137494500",
+          "titulo": "Cool",
+          "artista": "LAVLO",
+          "segundos": 58,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "296396337516448",
+          "titulo": "Quiero Quiero",
+          "artista": "Kolektivo",
+          "segundos": 206,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "375454166415596",
+          "titulo": "Al Son Del Canalete",
+          "artista": "Julian Mendihuaca",
+          "segundos": 158,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2517549261944616",
+          "titulo": "Batucada",
+          "artista": "Chela Rivas",
+          "segundos": 126,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "645551997925278",
+          "titulo": "Toda La Vida (Instrumental)",
+          "artista": "Sara Jaramillo",
+          "segundos": 178,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2621187548040675",
+          "titulo": "Personal (feat. Arnold & Lane)",
+          "artista": "Swell Sound",
+          "segundos": 146,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1586769505565154",
+          "titulo": "Latina",
+          "artista": "Tony Dark Eyes",
+          "segundos": 183,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1575929684035411",
+          "titulo": "Salsa Loca",
+          "artista": "Team Icon Music",
+          "segundos": 43,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2356521751037353",
+          "titulo": "La Norteñita",
+          "artista": "Mariachi Sol De Mexico de Jose Hernandez",
+          "segundos": 109,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "250735022954740",
+          "titulo": "Cumbia",
+          "artista": "Luis Escamilla",
+          "segundos": 198,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "807916016668836",
+          "titulo": "Cumbia De La Selva",
+          "artista": "Masilva",
+          "segundos": 212,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1074773895104806",
+          "titulo": "Cumbia Pura",
+          "artista": "Team Icon Music",
+          "segundos": 58,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "571974397610815",
+          "titulo": "Cumbia Azul",
+          "artista": "Ecklectic Music",
+          "segundos": 244,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "431031239099153",
+          "titulo": "Cumbia Del Gran Inka",
+          "artista": "Ecklectic Music",
+          "segundos": 211,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "373032146435658",
+          "titulo": "Cumbia del Gato",
+          "artista": "Kolektivo",
+          "segundos": 160,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "reggaeton",
+      "tipo": "music",
+      "cantidad": 14,
+      "temas": [
+        {
+          "audio_id": "505113355148554",
+          "titulo": "Superman",
+          "artista": "ROMderful",
+          "segundos": 182,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "298631822825202",
+          "titulo": "Waste My Time",
+          "artista": "5WEST",
+          "segundos": 193,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "753392087040831",
+          "titulo": "Watch Me (Instrumental)",
+          "artista": "Alex Blue",
+          "segundos": 190,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2517549261944616",
+          "titulo": "Batucada",
+          "artista": "Chela Rivas",
+          "segundos": 126,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "634177839298356",
+          "titulo": "Rose Petal Love",
+          "artista": "Shuba",
+          "segundos": 174,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1586769505565154",
+          "titulo": "Latina",
+          "artista": "Tony Dark Eyes",
+          "segundos": 183,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "283066584103655",
+          "titulo": "Go Go Go!",
+          "artista": "Dhruv Goel",
+          "segundos": 118,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "3452691564961388",
+          "titulo": "Take Me Home",
+          "artista": "Giulio Cercato",
+          "segundos": 170,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "3679159392392793",
+          "titulo": "Luxe Motion",
+          "artista": "Giulio Cercato",
+          "segundos": 113,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2797624833755821",
+          "titulo": "Shake It (feat. Drumboi)",
+          "artista": "Tony Dark Eyes",
+          "segundos": 158,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "899249715012511",
+          "titulo": "Reggaeton Chill Pill",
+          "artista": "Last Jerónimo",
+          "segundos": 174,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1057262183518059",
+          "titulo": "Reggaetón Chillado",
+          "artista": "Auralux",
+          "segundos": 64,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "280941811096674",
+          "titulo": "Reggaetonic (Reels Sound - Listicle)",
+          "artista": "Black Box",
+          "segundos": 13,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "773744160428565",
+          "titulo": "Reggaetonic",
+          "artista": "Black Box",
+          "segundos": 182,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "trap argentino",
+      "tipo": "music",
+      "cantidad": 0,
+      "temas": [],
+      "paginas": false
+    },
+    {
+      "busqueda": "cuarteto",
+      "tipo": "music",
+      "cantidad": 10,
+      "temas": [
+        {
+          "audio_id": "3291848807625493",
+          "titulo": "Pomp And Circumstance Remix (Mike Block)",
+          "artista": "Sleeping Lion",
+          "segundos": 124,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28698629429734011",
+          "titulo": "Wrong",
+          "artista": "Tony Dark Eyes",
+          "segundos": 133,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1581810036850575",
+          "titulo": "It's Wine O'clock",
+          "artista": "Max Holm",
+          "segundos": 68,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "918385440306471",
+          "titulo": "Nayi Rahein (Instrumental)",
+          "artista": "Dhruv Goel",
+          "segundos": 178,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1935590030271715",
+          "titulo": "You're My Favorite",
+          "artista": "Ruby Amanfu",
+          "segundos": 213,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "805084881045302",
+          "titulo": "Vivaldi's Winter 3",
+          "artista": "Mike Block",
+          "segundos": 204,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "690679001456619",
+          "titulo": "Chimbangle Romance",
+          "artista": "Kolektivo",
+          "segundos": 164,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "375866989901089",
+          "titulo": "Chemistry",
+          "artista": "Jumbo",
+          "segundos": 151,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1271962893540659",
+          "titulo": "Tchaikovsky Quartet No. 1",
+          "artista": "Mike Block",
+          "segundos": 178,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "3895751013823326",
+          "titulo": "More Than You Know (feat. David Davidson, Jeff Taylor)",
+          "artista": "Global Genius",
+          "segundos": 147,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "tango",
+      "tipo": "music",
+      "cantidad": 14,
+      "temas": [
+        {
+          "audio_id": "296396337516448",
+          "titulo": "Quiero Quiero",
+          "artista": "Kolektivo",
+          "segundos": 206,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "723877549765908",
+          "titulo": "Take A Walk (Instrumental)",
+          "artista": "Sleeping Lion",
+          "segundos": 190,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1372666635060078",
+          "titulo": "Breathtaker",
+          "artista": "Giulio Cercato",
+          "segundos": 60,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2500408860199222",
+          "titulo": "Christmas",
+          "artista": "Jonny Houlihan",
+          "segundos": 228,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1161720104958407",
+          "titulo": "Swan Lake Waltz",
+          "artista": "Mike Block",
+          "segundos": 212,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1722943014680398",
+          "titulo": "Fiesta",
+          "artista": "Kolektivo",
+          "segundos": 177,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "516804252013498",
+          "titulo": "Vientos Andinos (feat. Ramon Stagnaro)",
+          "artista": "Kolektivo",
+          "segundos": 174,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2679024372137008",
+          "titulo": "Love Always Wins",
+          "artista": "Jonny Houlihan",
+          "segundos": 241,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "422693843320121",
+          "titulo": "Eclipse",
+          "artista": "Ella Joy Meir",
+          "segundos": 182,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1434741170361824",
+          "titulo": "London Sunrise",
+          "artista": "Jack William",
+          "segundos": 204,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "365389397717474",
+          "titulo": "Tango Para Dos",
+          "artista": "Miguel Brignole",
+          "segundos": 164,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "855435657951507",
+          "titulo": "Tango Para Isabela",
+          "artista": "Kolektivo",
+          "segundos": 146,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "3136114940005949",
+          "titulo": "Tango Paraiso",
+          "artista": "Global Genius",
+          "segundos": 161,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "932384134129006",
+          "titulo": "Tango Durango",
+          "artista": "Symphonic Planet",
+          "segundos": 232,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "house",
+      "tipo": "music",
+      "cantidad": 24,
+      "temas": [
+        {
+          "audio_id": "624522329201744",
+          "titulo": "Moondust",
+          "artista": "Flow Loris",
+          "segundos": 195,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1532889486896230",
+          "titulo": "Busy",
+          "artista": "Kiri T",
+          "segundos": 176,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "833018958171774",
+          "titulo": "Neon Circuit",
+          "artista": "Adam Griffith",
+          "segundos": 174,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "388435120670721",
+          "titulo": "Paradiso",
+          "artista": "Chela Rivas",
+          "segundos": 144,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2098310263661733",
+          "titulo": "Angelina (feat. Duane)",
+          "artista": "Afro Sound Machine",
+          "segundos": 206,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "150504705576125",
+          "titulo": "Quirky Bossa (Vocals)",
+          "artista": "Scott Dugdale",
+          "segundos": 48,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "586437170014537",
+          "titulo": "Comuna 13",
+          "artista": "Ross Lara",
+          "segundos": 182,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1692493197904534",
+          "titulo": "I Feel The Sun (feat. Alex Blue)",
+          "artista": "Giulio Cercato",
+          "segundos": 172,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "523966117385305",
+          "titulo": "Big Leagues (Instrumental)",
+          "artista": "Mike Floss",
+          "segundos": 128,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1198038750753302",
+          "titulo": "Run It Up",
+          "artista": "SugarBeats",
+          "segundos": 204,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "386452888870935",
+          "titulo": "House Of The Samurai",
+          "artista": "Jumbo",
+          "segundos": 160,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "599646228466512",
+          "titulo": "House Of The Word",
+          "artista": "Jamie West-Oram",
+          "segundos": 194,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "577257377106054",
+          "titulo": "House Party",
+          "artista": "Chela Rivas",
+          "segundos": 149,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "458415298169476",
+          "titulo": "Standing",
+          "artista": "House of Waters",
+          "segundos": 218,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "841658394206763",
+          "titulo": "House Party (Reels Sound - Listicle)",
+          "artista": "Chela Rivas",
+          "segundos": 21,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "437952925255755",
+          "titulo": "House Of My Ancestors",
+          "artista": "Last Jerónimo",
+          "segundos": 204,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1153957846393824",
+          "titulo": "House Party (Portuguese) (Reels Sound - Listicle)",
+          "artista": "Chela Rivas",
+          "segundos": 21,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "980429143807821",
+          "titulo": "House Party (Spanish) (Reels Sound - Listicle)",
+          "artista": "Chela Rivas",
+          "segundos": 20,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "768252612510434",
+          "titulo": "House Of Terrors (feat. Molly Monahan) (Reels Sound - Reveal)",
+          "artista": "Daria Novo",
+          "segundos": 28,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1662378053903957",
+          "titulo": "Flight",
+          "artista": "House of Waters",
+          "segundos": 186,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "781211055694589",
+          "titulo": "Bounce",
+          "artista": "House of Waters",
+          "segundos": 187,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "323863576367828",
+          "titulo": "Housefly",
+          "artista": "Brent Bourgeois",
+          "segundos": 188,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "233397167817984",
+          "titulo": "House On Little Green",
+          "artista": "Jennah Bell",
+          "segundos": 220,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "468719560476514",
+          "titulo": "Shivranjani (feat. Priya Darshini)",
+          "artista": "House of Waters",
+          "segundos": 237,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "pop",
+      "tipo": "music",
+      "cantidad": 24,
+      "temas": [
+        {
+          "audio_id": "2301778509958269",
+          "titulo": "Let Me Love You (feat. Ariza)",
+          "artista": "Julia Gartha",
+          "segundos": 179,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "145543906097356",
+          "titulo": "Ghouls Night Out",
+          "artista": "Ethan Schreiber",
+          "segundos": 68,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "298631822825202",
+          "titulo": "Waste My Time",
+          "artista": "5WEST",
+          "segundos": 193,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "622819303274042",
+          "titulo": "Good Time",
+          "artista": "Alex Blue",
+          "segundos": 141,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "634316708789696",
+          "titulo": "Remembering When (Instrumental)",
+          "artista": "Global Genius",
+          "segundos": 214,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "302055452405923",
+          "titulo": "Me Gusta (Instrumental)",
+          "artista": "Giulio Cercato",
+          "segundos": 171,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "976299230340697",
+          "titulo": "Someday (Instrumental)",
+          "artista": "Cy Curnin",
+          "segundos": 219,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "441492899942129",
+          "titulo": "Sweater",
+          "artista": "Neko Fuzz",
+          "segundos": 236,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "248622797387636",
+          "titulo": "So Good",
+          "artista": "Alex Blue",
+          "segundos": 221,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2098310263661733",
+          "titulo": "Angelina (feat. Duane)",
+          "artista": "Afro Sound Machine",
+          "segundos": 206,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1043917344672967",
+          "titulo": "Pop It",
+          "artista": "Giulio Cercato",
+          "segundos": 57,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "28090235627274671",
+          "titulo": "Pop The Top",
+          "artista": "Mark Rudin",
+          "segundos": 61,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1167636591306065",
+          "titulo": "Popz",
+          "artista": "half.cool",
+          "segundos": 116,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1957849711558092",
+          "titulo": "Popcorn",
+          "artista": "Dana Point",
+          "segundos": 65,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1365468520903345",
+          "titulo": "Pop Pop Pop 15s",
+          "artista": "Global Genius",
+          "segundos": 15,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1905642733538802",
+          "titulo": "Popz (Instrumental)",
+          "artista": "half.cool",
+          "segundos": 106,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "371180223309583",
+          "titulo": "Pop Pop Pop",
+          "artista": "Global Genius",
+          "segundos": 157,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1255970944945193",
+          "titulo": "Popozão",
+          "artista": "Quincas Moreira",
+          "segundos": 187,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1621714395319708",
+          "titulo": "Pop Something (feat. Fada Kane)",
+          "artista": "Afro Sound Machine",
+          "segundos": 167,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1248975248599177",
+          "titulo": "Watoto",
+          "artista": "Popal Isse",
+          "segundos": 310,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1664355843658477",
+          "titulo": "Pop Rox",
+          "artista": "Brent Bourgeois",
+          "segundos": 163,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "397734274157810",
+          "titulo": "Rwenzori Tumefika",
+          "artista": "Popal Isse",
+          "segundos": 321,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1187372264782442",
+          "titulo": "Vunoka",
+          "artista": "Popal Isse",
+          "segundos": 206,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "315720522679997",
+          "titulo": "Ishango",
+          "artista": "Popal Isse",
+          "segundos": 152,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "rock nacional",
+      "tipo": "music",
+      "cantidad": 10,
+      "temas": [
+        {
+          "audio_id": "476940304650643",
+          "titulo": "Rolling Out (feat. Jacquire King, The Waterville Three)",
+          "artista": "The K Club",
+          "segundos": 123,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "483869933712364",
+          "titulo": "Disco Love",
+          "artista": "Chela Rivas",
+          "segundos": 203,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "776855123643462",
+          "titulo": "Hola",
+          "artista": "Chela Rivas",
+          "segundos": 150,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "440780749836530",
+          "titulo": "Sweet Love",
+          "artista": "Jonny Houlihan",
+          "segundos": 223,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "171285696797856",
+          "titulo": "70's Rockin Road Trip",
+          "artista": "Scott Dugdale",
+          "segundos": 83,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1722943014680398",
+          "titulo": "Fiesta",
+          "artista": "Kolektivo",
+          "segundos": 177,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "204635329143577",
+          "titulo": "Superhot",
+          "artista": "Giulio Cercato",
+          "segundos": 125,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1760819431391733",
+          "titulo": "Endless Summer",
+          "artista": "half.cool",
+          "segundos": 142,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1615649653514803",
+          "titulo": "Stronger",
+          "artista": "LAVLO",
+          "segundos": 63,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1954469791536563",
+          "titulo": "Donde Esteras (feat. Sammy Arriaga)",
+          "artista": "Gia Sky",
+          "segundos": 148,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "lofi",
+      "tipo": "music",
+      "cantidad": 25,
+      "temas": [
+        {
+          "audio_id": "544713431841568",
+          "titulo": "Lofi Street",
+          "artista": "bbox",
+          "segundos": 182,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "302055452405923",
+          "titulo": "Me Gusta (Instrumental)",
+          "artista": "Giulio Cercato",
+          "segundos": 171,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "150504705576125",
+          "titulo": "Quirky Bossa (Vocals)",
+          "artista": "Scott Dugdale",
+          "segundos": 48,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "790840559270029",
+          "titulo": "Number One",
+          "artista": "Charlie Peacock",
+          "segundos": 238,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1197857668796525",
+          "titulo": "Carry On (Instrumental)",
+          "artista": "Giulio Cercato",
+          "segundos": 140,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1033455569449469",
+          "titulo": "Peace",
+          "artista": "LAVLO",
+          "segundos": 66,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1043917344672967",
+          "titulo": "Pop It",
+          "artista": "Giulio Cercato",
+          "segundos": 57,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2263439694405407",
+          "titulo": "Golden Ascent",
+          "artista": "Afterlight",
+          "segundos": 65,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1231319578396529",
+          "titulo": "Getaway (Instrumental)",
+          "artista": "Lady Jazmon",
+          "segundos": 157,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1379743266787702",
+          "titulo": "Imagination",
+          "artista": "Giulio Cercato",
+          "segundos": 136,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "912937830269606",
+          "titulo": "Lofi Return",
+          "artista": "half.cool",
+          "segundos": 119,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1272137963366391",
+          "titulo": "Lofi Love (feat. Plum Soul)",
+          "artista": "Jumbo",
+          "segundos": 209,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "722014056738966",
+          "titulo": "Lofi Funk",
+          "artista": "half.cool",
+          "segundos": 138,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "37788696224111486",
+          "titulo": "Lofi Jingle Bells",
+          "artista": "Afterlight",
+          "segundos": 63,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1066045312481746",
+          "titulo": "Lofi Dreams",
+          "artista": "Neon Avenue",
+          "segundos": 64,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1308088923495332",
+          "titulo": "Lofi Swag",
+          "artista": "bbox",
+          "segundos": 158,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "624445130386044",
+          "titulo": "Lofi Love",
+          "artista": "Ella Joy Meir",
+          "segundos": 186,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "902471383520180",
+          "titulo": "LoFi Monday",
+          "artista": "Otis McDonald",
+          "segundos": 179,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1213218503365575",
+          "titulo": "Lofi Memoir",
+          "artista": "Adam Griffith",
+          "segundos": 175,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "496700212782181",
+          "titulo": "Lofi Magic",
+          "artista": "Ella Joy Meir",
+          "segundos": 153,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1340976656950287",
+          "titulo": "Lofi Vibes (Reels Sound - Reaction)",
+          "artista": "POTG",
+          "segundos": 20,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "6649404295148094",
+          "titulo": "Lofi Sunset",
+          "artista": "Neko Fuzz",
+          "segundos": 191,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1116990936786838",
+          "titulo": "Lofi Magic (Reels Sound - Before & After)",
+          "artista": "Ella Joy Meir",
+          "segundos": 27,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "963982810863384",
+          "titulo": "LoFi&Chill (feat. My City Glory)",
+          "artista": "Ross Lara",
+          "segundos": 172,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "602395363936390",
+          "titulo": "LoFiLand",
+          "artista": "Ella Joy Meir",
+          "segundos": 150,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    },
+    {
+      "busqueda": "afrobeat",
+      "tipo": "music",
+      "cantidad": 11,
+      "temas": [
+        {
+          "audio_id": "2098310263661733",
+          "titulo": "Angelina (feat. Duane)",
+          "artista": "Afro Sound Machine",
+          "segundos": 206,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "399402702133878",
+          "titulo": "Cash Money Mantra",
+          "artista": "Mani Draper",
+          "segundos": 146,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "843481004054430",
+          "titulo": "In My Life (Instrumental)",
+          "artista": "Afro Sound Machine",
+          "segundos": 181,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2714980212157052",
+          "titulo": "Blessings Follow Me (feat. RukyClassic)",
+          "artista": "Afro Sound Machine",
+          "segundos": 232,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "564360139214020",
+          "titulo": "Same (Instrumental)",
+          "artista": "Global Genius",
+          "segundos": 186,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1504661446894951",
+          "titulo": "Secrets (Instrumental)",
+          "artista": "GEEZ",
+          "segundos": 188,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "2514331165461587",
+          "titulo": "Don't Change",
+          "artista": "Bils",
+          "segundos": 179,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1361915537947793",
+          "titulo": "Smooth Like Silk",
+          "artista": "Brian Withycombe",
+          "segundos": 168,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1075231887305593",
+          "titulo": "Jeje (Instrumental)",
+          "artista": "Afro Sound Machine",
+          "segundos": 171,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "258070178385696",
+          "titulo": "Boundless",
+          "artista": "Eveningland",
+          "segundos": 236,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        },
+        {
+          "audio_id": "1637382623549499",
+          "titulo": "Afrobeat Chill (Reels Sound - Photo Dump)",
+          "artista": "POTG",
+          "segundos": 13,
+          "apto_anuncios": null,
+          "tiene_vista_previa": true
+        }
+      ],
+      "paginas": false
+    }
+  ],
+  "conclusion": "La API respondió 12 de 12 búsquedas con 198 temas en total."
+}
