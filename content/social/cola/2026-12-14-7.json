@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "18:30",
+  "pillar": "Plan para hoy",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/banchero",
+  "barrio": "La Boca",
+  "formatoEditorial": "mito-verdad",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#banchero",
+    "src/places/details.ts#banchero",
+    "src/places/places.ts#guerrin",
+    "src/places/details.ts#guerrin",
+    "src/places/places.ts#el-imperio",
+    "src/places/details.ts#el-imperio"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un mito o verdad de pizza porteña, con un tema que todos tienen opinión, se manda al grupo más que la versión de lugares de historia.",
+    "cambio": "Mito o verdad con tres pizzerías clásicas y gancho de desafío (a ver si sabés), a las 18:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Pizza porteña: ¿mito o verdad?",
+      "subtitle": "Banchero, Güerrín y El Imperio"
+    },
+    {
+      "kind": "item",
+      "title": "Banchero",
+      "lines": [
+        "Mito: la fugazzeta con queso se inventó en el centro.",
+        "Verdad: nació en Banchero, en La Boca."
+      ],
+      "grafico": true,
+      "lugar": "banchero",
+      "barrio": "La Boca"
+    },
+    {
+      "kind": "item",
+      "title": "Güerrín",
+      "lines": [
+        "Mito: en Güerrín hay que sentarse a comer.",
+        "Verdad: se come de parado en la barra o sentado en el salón."
+      ],
+      "grafico": true,
+      "lugar": "guerrin",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "item",
+      "title": "El Imperio de la Pizza",
+      "lines": [
+        "Mito: la mejor fugazzeta rellena está en el centro.",
+        "Verdad: muchos eligen la de El Imperio, en Chacarita."
+      ],
+      "grafico": true,
+      "lugar": "el-imperio",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "closing",
+      "title": "Mandáselo al que dice que sabe",
+      "subtitle": "Más pizzerías en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Pizza porteña, ¿mito o verdad? Tres para el que dice que sabe.\n\nBanchero (La Boca): mito que la fugazzeta con queso se inventó en el centro; nació acá, en la misma esquina desde 1932\nGüerrín (San Nicolás): mito que hay que sentarse; se come de parado en la barra o sentado en el salón\nEl Imperio de la Pizza (Chacarita): mito que la mejor fugazzeta rellena está en el centro; muchos eligen la de esta esquina de Corrientes y Federico Lacroze\n\nConfirmá días y horarios en la fuente. Mandáselo al que dice que sabe.\n\nMás pizzerías en chehagamos.com (link en la bio).\n\n#buenosaires #pizza #quehacerenbuenosaires",
+    "alt": [
+      "Portada: pizza porteña, mito o verdad.",
+      "Banchero, La Boca: donde nació la fugazzeta con queso.",
+      "Güerrín, San Nicolás: pizza de parado o sentado.",
+      "El Imperio de la Pizza, Chacarita: fugazzeta rellena.",
+      "Cierre: mandáselo al que dice que sabe. Más pizzerías en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Pizza porteña: ¿mito o verdad?",
+    "caption": "¿Cuál sabías? Banchero, Güerrín y El Imperio. Más en chehagamos.com #buenosaires #pizza #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 pizzerías de Buenos Aires: ¿mito o verdad? #Shorts",
+    "description": "Tres mitos de pizza porteña: Banchero, Güerrín y El Imperio de la Pizza. Más: https://www.chehagamos.com/lugares/banchero\n\n#buenosaires #pizza"
+  },
+  "facebook": {
+    "text": "Pizza porteña, ¿mito o verdad? La fugazzeta con queso nació en Banchero (La Boca), en Güerrín se come de parado o sentado y en El Imperio (Chacarita) está la fugazzeta rellena que muchos eligen. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/banchero"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "no-sea-lo-mismo",
+    "perfil": "charla",
+    "bloques": [
+      "¿Pizza porteña? A ver si sabés. Tres mitos.",
+      "*Banchero*, en La Boca: ahí nació la fugazzeta con queso.",
+      "En *Güerrín* te comés la porción de parado o sentado.",
+      "Y en *El Imperio*, en Chacarita, la fugazzeta rellena que muchos eligen."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-14-6",
+      "publishAt": "15:30",
+      "barrio": "San Nicolás"
+    }
+  }
+}

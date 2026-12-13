@@ -883,6 +883,62 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-13T03:04:50.974Z"
+  },
+  {
+   "stem": "2026-12-14-6",
+   "date": "2026-12-14",
+   "publishAt": "15:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "San Nicolás",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-13T09:18:10.569Z"
+  },
+  {
+   "stem": "2026-12-14-7",
+   "date": "2026-12-14",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "La Boca",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-13T09:18:15.696Z"
+  },
+  {
+   "stem": "2026-12-14-8",
+   "date": "2026-12-14",
+   "publishAt": "20:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Almagro",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-13T09:18:20.074Z"
+  },
+  {
+   "stem": "2026-12-14-4",
+   "date": "2026-12-14",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": "Balvanera",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-13T09:18:25.737Z"
   }
  ]
 }

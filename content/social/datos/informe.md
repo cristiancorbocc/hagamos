@@ -1,59 +1,63 @@
-# Informe de datos de redes, 2026-12-11 (viernes)
+# Informe de datos de redes, 2026-12-13 (domingo)
 
-Fuentes: `datos/instagram.json`, `tiktok.json`, `youtube.json`, `facebook.json` (cortados el 11/12 ~03:00 UTC, es decir 00:00 en Buenos Aires), `tablero.md`, LEARNINGS y YOUTUBE (11/12), `analytics/latest.json` (generado el 10/12 09:37 UTC).
-Cuentas con menos de 10 seguidores: todo es **exploración**. Ningún grupo llega a n≥3 con diferencia clara salvo donde se indica.
+Fuentes: `datos/instagram.json`, `tiktok.json`, `youtube.json` y `facebook.json` (cortados el 13/12 entre 00:58 y 05:26 UTC, o sea de madrugada del sábado a domingo en Buenos Aires), `analytics/latest.json` (generado el 13/12 07:46 UTC, llega hasta el 12/12), `cola/` del 10 al 12/12 y `datos/LEARNINGS.md`.
+Cuentas de 1 a 20 seguidores (IG 20, TikTok 15, YouTube 8, Facebook 1): todo es **exploración**. Un grupo con menos de 3 publicaciones es pista, no conclusión.
 
 Fuentes con problemas:
-- `latest.json` llega hasta el **08/12**: no hay visitas del 09 ni del 10/12. Sin dato de ayer.
-- Facebook: 0 reacciones, comentarios y compartidos en las 20 publicaciones; no hay vara.
-- TikTok no devuelve el id de la cola: cruce por hora de subida (aproximado; los turnos de la noche del 09/12 se mezclan). `postmortem.md` es del 08/12 (viejo, no lo uso).
-- Las piezas del 10/12 con menos de 48 h (y las del 11/12) son parciales y no cuentan.
+- **TikTok no devuelve el id de la cola**: el cruce es por hora de subida y es aproximado. No hay vistas de TikTok para los turnos de las 08:00 y las 20:30 del 10/12 con certeza (aparece una publicación a las 09:02 y otra a las 21:59).
+- **YouTube no tiene Short del 11/12 22:00** (historia del Museo de la Inmigración) en las últimas 20: no sé si no salió o quedó fuera de la ventana. Revisar `puntualidad.mjs`.
+- **Facebook**: 0 reacciones, comentarios y compartidos en las 20 publicaciones. Sin vara posible.
+- `postmortem.md` es del 08/12 (viejo): no lo usé.
+- Piezas del 11/12 (28 a 44 h) y del 12/12 (menos de 24 h) son parciales: solo adelanto. Cuentan como 48 h las del 10/12 y anteriores.
+- `noResults` no trae los términos buscados, solo la página (`/buscar` 2 eventos, `/mapa` 1).
 
-Varas de la cuenta (últimas 20 publicaciones de cada red): Instagram alcance promedio **37**; TikTok **107** vistas; YouTube **35** vistas (LEARNINGS: 36 en 14 Shorts de 24 h o más).
+Varas de la cuenta (últimas 20 de cada red, sin las piezas de presentación): Instagram alcance **52** (18 publicaciones; 9 guardados, 0 compartidos y 18 likes en total); TikTok **87** vistas (100 con las presentaciones; 27 likes, 0 comentarios en total); YouTube **51** vistas (3 likes en total, 0 comentarios).
 
-## 1. Ganadores y perdedores de hace 48 h (piezas del 09/12)
-| Pieza 09/12 | Formato | IG alcance | TikTok vistas | YouTube vistas | Lectura |
+## 1. Ganadores y perdedores de hace 48 h (piezas del 10/12)
+| Pieza 10/12 | Formato | IG alcance | TikTok vistas | YouTube vistas | Lectura |
 |---|---|---|---|---|---|
-| 08:00 ¿Mirar o tocar? Bellas Artes / Prohibido No Tocar | duelo | 37 | 111 | 51 | empata IG, TikTok +4 %, YouTube +46 %: gana en YouTube |
-| 10:30 La Boca sin Caminito: 3 paradas | micro-itinerario | 85 | 105 | 56 | gana IG (+130 %) y YouTube (+60 %), TikTok -2 % |
-| 12:30 ¿Sívori o Arte Popular? | duelo | 98 | 160 | 61 | **ganó en las 3** (IG +165 %, TikTok +50 %, YouTube +74 %) |
-| 15:30 Chacarita: no termines en la cuadra equivocada | mapa | 5 | 112 | 30 | perdió en IG (-86 %), TikTok +5 %, YouTube -14 % |
-| 17:30 Barrio Chino sin la marea del finde | placas "cómo hacerlo bien" | 3 | 81 | 35 | perdió en IG (-92 %) y TikTok (-24 %), YouTube empata |
-| 18:30 After office: 5 barras | mapa | 6 | 95 | 26 | perdió en las 3 (IG -84 %, TikTok -11 %, YouTube -26 %) |
-| 20:30 Si llueve, 3 bares notables | clima | 107 | 114 a 129 (aprox.) | 108 | ganó en IG (+189 %) y YouTube (+209 %, el Short más visto del período) |
-| 22:00 Tango de salón o milonga de club | porteño vs turista | 70 | 95 a 129 (aprox.) | 70 | ganó en IG (+89 %) y YouTube (+100 %) |
+| 08:00 Palermo sin Rosedal, 3 paradas | micro-itinerario | 104 (dato del 11/12) | sin cruce seguro | 32 | IG +100 %, YouTube -37 %: mixto |
+| 12:30 Núñez más allá de la cancha | mapa de barrio | 9 (-83 %) | 138 (+59 %) | **319 (+526 %)** | YouTube: el Short más visto del período; IG perdió. Un solo dato |
+| 15:30 Buenos Aires vieja, 3 paradas con historia | historia (paseo) | **123 (+137 %)** | 138 (+59 %) | 91 (+78 %) | **ganó en las 3** |
+| 18:30 3 bares notables con historia | ranking 3, 2, 1 | 7 (-87 %) | 118 (+36 %, hora 18:52, aprox.) | 21 (-59 %) | perdió en IG y YouTube |
+| 20:30 El Viejo Almacén, 3 datos | zoom | 65 (+25 %) | sin cruce seguro | 4 (-92 %) | IG gana, YouTube pierde feo |
+| 22:00 Villa Crespo según con quién vayas | según con quién | 6 (-88 %) | 78 (-10 %, hora 21:59, aprox.) | 34 (-33 %) | **perdió en las 3** |
 
-Piezas del 10/12 (parciales, menos de 48 h; adelanto): 08:00 Palermo sin Rosedal IG 104, YouTube 23; 15:30 Buenos Aires vieja IG 105, YouTube 89; 12:30 mapa de Núñez IG 5, YouTube 72; 18:30, 20:30 y 22:00 todavía sin tracción.
+Adelanto de las piezas del 11/12 (parciales): 22:00 historia Museo de la Inmigración IG 104 (+100 %); 18:30 Fortabat o Perlotti IG 72, YouTube 44, TikTok 4; 08:00 mapa Monserrat IG 61, YouTube 47, TikTok 73; 12:30 duelo Los Galgos / Bar de Cao IG 51, YouTube 1, TikTok 126; 15:30 mapa San Telmo IG 8, YouTube 18, TikTok 119; 20:30 ranking heladerías IG 5, YouTube 68, TikTok 117.
+Adelanto del 12/12 (menos de 24 h): 08:00 Palermo IG 124 (la mayor de la ventana), 12:30 parques según con quién IG 53, 15:30 cómo hacer San Telmo IG 64, 18:30 pizzerías ranking IG 62, 18:45 Juego del calamar IG 54 (1 guardado), 20:30 Chacarita IG 16, 22:00 Balvanera IG 51.
 
-## 2. Por formato, horario y tema (muestra chica)
-- Formato en Instagram (alcance): paseo/micro-itinerario 85 (La Boca; con Palermo y Buenos Aires vieja del 10/12, parcial, 98 con n=3) contra mapa **5** (Chacarita, Núñez, after office: n=3, 5, 5 y 6) y placas "cómo hacerlo bien" 3 (n=1). El patrón: **lo que lleva fotos reales de paradas (paseo, duelo con foto) alcanza ~100; los mapas dan 5**. n=3 por grupo: pista fuerte, no ley.
-- Duelo (versus): IG 37, 98 y 70 (n=3, promedio 68, +84 %); YouTube 51, 61 y 70 (promedio 61, 1,7 veces la cuenta, coincide con YOUTUBE.md: remotion-versus 61, n=3). Es lo más estable de la semana.
-- Horario: 08:00 y 12:30 y 10:30 alcanzan 37 a 98 en IG; 15:30 a 18:30 con mapas 3 a 6. No es el horario: es el formato (el 15:30 del 10/12 con fotos reales hizo 105). **No usar el horario para concluir.**
-- TikTok: todo entre 81 y 160 (1,0 a 1,5 veces la cuenta); casi no discrimina. Mejor: duelo Sívori 160 (12:30).
-- Tema: museos y milongas (duelo) y clima/lluvia ganan; barrio "cómo hacerlo bien" y after office pierden (n=1 cada uno).
-- Voz (cierre y perfil): LEARNINGS trae solo 8 publicaciones con datos: cierre "innovar" índice 2 (n=2) contra "te-tiramos" 0 (n=2); perfil entusiasta 4 (n=1) contra charla 0 (n=1). **Insuficiente para concluir.**
-- YouTube: título con número + categoría 46 vistas (n=3) contra otros 34 (n=11); placas 18 vistas (n=9) contra versus 61 (n=3).
+## 2. Por formato, horario, tema y voz (muestra chica)
+Alcance en IG y vistas en YouTube, promedio por grupo (n entre paréntesis; incluye parciales, porque el alcance de IG madura rápido):
+- **Formato.** Historia con paseo de fotos reales: IG **114** (123 y 104, n=2), YouTube 91 (n=1), TikTok 138 (n=1): lo mejor en las 3 redes. Mapa de barrio: IG 51 (n=5, de 8 a 124: no es un formato, depende del gancho y la hora), YouTube **89** (n=5, 319 lo infla; sin ese, 32). Cómo hacer: IG 59 (n=2). Zoom: IG 65 (n=1). Porteño vs turista IG 72 (n=1). Ranking: IG **25** (n=3: 62, 7, 5), YouTube 45 (n=3). **Según con quién: IG 25 (n=3: 16, 53, 6), YouTube 39 (n=3), TikTok 78 (n=1): bajo la cuenta en las 3.**
+- **Horario (IG).** 08:00 **93** (n=2: 124 y 61; con Palermo del 10/12, 104, el 08:00 queda en 96 con n=3); 22:00 54 (n=3: 51, 6, 104); 18:30 47 (n=3); 15:30 65 (n=3: 64, 8, 123); 12:30 38 (n=3); 20:30 29 (n=3: 16, 65, 5). En YouTube el 12:30 promedia 118 (n=3) solo por el Short de Núñez (sin él, 17). **El horario no alcanza para concluir: 08:00 se repite alto en IG, el resto depende del formato.**
+- **Tema.** Historia y paseo con fotos de lugares reales ganan; mapa y ranking de barrios sin foto de cada parada, no. Las pizzerías del 12/12 (IG 62) rinden más que los bares y heladerías con historia (7 y 5): n=1 cada uno.
+- **Voz, cierre** (IG; YouTube entre paréntesis): "mandáselo" 52 (n=5; YouTube 95 por Núñez, 36 sin él); "innovar" 61 (n=6; YouTube 40, n=5); "te-tiramos" 66 (n=2; YouTube 55); "sin-vueltas" 65 (n=1; YouTube 18, n=2); **"no-sea-lo-mismo" 28 (n=4: 51, 51, 7, 5; YouTube 15, n=3)**. Es el cierre que menos rinde en las dos redes, con n=4 y n=3: pista fuerte, todavía no ley.
+- **Voz, perfil**: "aprobada" IG 62 (n=14; YouTube 54, n=14); "charla" IG **12** (n=2: 16 y 7; YouTube 35, n=2); "entusiasta" IG 61 (n=1). Charla debajo en las dos redes, pero n=2: no se archiva todavía; con una tercera publicación bajo 30 de alcance, `voz-evolutiva.mjs` debería bajarlo.
+- Un patrón mezclado: los formatos flojos cayeron a la noche (20:30 y 22:00) y con cierre/perfil distintos. No se puede separar el efecto de la hora del de la voz.
 
 ## 3. Tres decisiones para hoy
-1. **Mantener el duelo (versus) con foto real en 12:30 y 22:00** (IG 98 y 70, YouTube 61 y 70, n=3).
-2. **Sacar el mapa de la cola de Instagram** (alcance 5 en 4 de 4: Chacarita, Núñez, after office, "cómo hacerlo bien" Barrio Chino 3) o reemplazarlo por paseo con fotos reales de paradas (85 a 105 en 3 de 3). Probar una vez más el mapa con foto como primera placa antes de descartarlo.
-3. **Clima con condición ("si llueve") a las 20:30** repite: IG 107 y YouTube 108 (n=1, exploración). Usarlo cuando el pronóstico lo justifique.
+1. **Repetir historia con paseo de fotos reales a las 15:30 o 22:00** (IG 123 y 104; TikTok 138; YouTube 91; n=2 en IG). Es el candidato a "ganó" con la tercera publicación; ponerlo hoy domingo a las 15:30 con un tema de otro barrio y cierre distinto de "innovar" para separar la voz.
+2. **Dejar "según con quién" en la cola de la noche (20:30 y 22:00)**: perdió 3 de 3 en IG (16, 6; 53 al mediodía) y bajo la cuenta en YouTube (39 contra 51). Si se repite, solo a las 12:30 (53) y con la foto real de cada parada.
+3. **No usar "no-sea-lo-mismo" ni "charla" en las dos primeras piezas de hoy** (IG 28 en n=4 y 12 en n=2). Usar "mandáselo" o "te-tiramos" (IG 52 y 66). Y el 08:00 sigue mapa con gancho que afirma, que se repite alto en IG (124 y 61).
+Sin decisión: el Short de Núñez (319): un solo dato; mirar si el 12:30 de mapa repite en YouTube antes de cambiar nada.
 
 ## 4. Visitas al sitio
-- Ayer (10/12) y 09/12: **sin dato** (el archivo llega al 08/12).
-- Hasta el 08/12: 252 sesiones del mes contra meta 10.000 (2,5 %); ritmo 7 días 33 por día según `goal` (los 7 días traen 231 sesiones), proyección 978, necesita 444 por día: **fuera de meta**. Días pico 07 y 08/12: 62 y 62 (feriado).
-- Personas desde Argentina (`channelsArgentina`): Búsqueda 132 sesiones, Directo 91, Unassigned 7, **Orgánico social 3** (1 %, 12 páginas vistas, 213 s por sesión, 67 % con interacción).
-- Por red (`byNetwork`): Facebook 3 sesiones (3 con interacción, 5 a 6 s: lector de links de Meta, no gente) y Threads 1 (0 de interacción). Instagram, TikTok y YouTube: **0 sesiones identificadas**, los links no llevan utm.
-- Cruce por pieza: Facebook 04/12 `/lugares/teatro-colon` y `/agenda/gratis`, 06/12 `/lugares/tipo/museos`; Threads 06/12 `/lugares/tipo/coctelerias` (no se quedó). Ninguna de las piezas del 09/12 trae visitas medibles. **La vara "visitas que se quedan" sigue ciega** hasta que los links lleven utm.
+Fuente: `social.rows`, `byNetworkArgentina` (personas) y `goal`.
+- **Redes, 28 días**: 7 sesiones, contra 306 del mes (2 %). Facebook 5 (4 con interacción), Threads 1 (0), Instagram 1 (1). **Personas argentinas**: Facebook 1 (1 con interacción, 8 páginas, 1.611 s: una persona real), Instagram 1 (1 interacción, 2 páginas, **5 s**), Threads 1 (0). TikTok y YouTube: 0 identificadas.
+- **Ayer (12/12)**: 1 sesión de redes: Facebook a `/barrios/chacarita` (campaña "pagina"), **0 con interacción**, 1 página, 0 s, no argentina (sospecho el lector de links). El día 11/12: 1 sesión de Instagram a `/arma-tu-salida` (argentina, con interacción, 2 páginas, 5 s). **Ninguna se puede cruzar con una publicación**: faltan `utm_content` por pieza y la campaña de Facebook es "pagina" para todas. Chacarita del 12/12 20:30 coincide por barrio, pero no es prueba.
+- **Visitas que se quedan por publicación**: no se puede calcular. Pedido a producción, otra vez: `utm_source` y `utm_content=<id de la pieza>` en IG, TikTok y YouTube.
+- **Meta**: 306 de 5.000 sesiones al 12/12 (6,1 %); ritmo de los últimos 7 días 33 por día; hacen falta 248 por día; proyección **933** (no llega). Canales del mes: búsqueda orgánica 158, directo 126, social orgánico 15, sin asignar 7. El pico fue el 07 y 08/12 (62 y 62 sesiones, feriado), no las redes.
 
 ## 5. El sitio como destino
-- Páginas de llegada: `/` 81 sesiones (88 % con interacción), `/agenda/feriado-8-de-diciembre` 78 (92 %, rebote 8 %), `/blog/piletas-en-buenos-aires-para-pasar-el-dia` 13 (100 %), `/agenda/gratis` 7 (100 %), `/agenda/fin-de-ano` 5 (100 %), blog del fin de semana largo 4 (100 %). Mandar los próximos posts a `/agenda/gratis`, `/agenda/fin-de-ano` y a la guía de piletas (verano) en vez de la home.
-- Directo retiene 361 s por sesión y Búsqueda 114 s; "Unassigned" (7 sesiones) tiene 0 de interacción.
-- `noResults`: 2 eventos en `/buscar` y 1 en `/mapa`, sin texto de búsqueda. Sin ideas de contenido por esa vía.
+- Páginas de llegada con retención perfecta y volumen: `/agenda/gratis` 11 sesiones (100 %), `/agenda/este-finde` 5 (100 %), `/arma-tu-salida` 3 (100 %), `/mapa` 3 (100 %), `/agenda/diciembre-2026` 4 (100 %), blog del finde largo 4 (100 %). Con rebote alto: `/agenda/cur-corporum-solidorum-cierre-nora-fisch` (20 % con interacción, 5 sesiones) y `/lugares` (50 %).
+- El **blog de piletas** trajo 13 sesiones, todas con interacción: es tema de búsqueda de verano (diciembre), idea para un carrusel, siempre sin precios.
+- Mandar los próximos posts a `/agenda/gratis`, `/agenda/este-finde` y `/arma-tu-salida`; los links por lugar (`/lugares/<id>`) todavía no tienen sesiones de redes medidas.
+- Sin resultados: `/buscar` 2 eventos y `/mapa` 1; no hay términos. No hay idea de contenido que sacar de ahí.
 
-## 6. Hallazgos del día
-- Duelo: IG 98, 70 y 37 (n=3, promedio 68 contra 37 de la cuenta, +84 %); YouTube 61 promedio (n=3).
-- Mapa en IG: alcance 3 a 6 en 4 de 4 piezas contra 85 a 105 de los paseos con fotos reales (n=3). El formato manda más que el horario.
-- Sitio: 3 de 235 sesiones argentinas vienen de redes (1 %); 252 sesiones del mes, proyección 978 contra meta 10.000; sin dato del 09 y 10/12.
+## 6. Marcador de la semana
+Hoy es domingo: el marcador completo es el lunes 14/12.
 
-(No es lunes: sin marcador semanal.)
+## Hallazgos del día
+1. Historia con paseo de fotos reales: IG 123 y 104 contra 52 de la cuenta (n=2), TikTok 138, YouTube 91; ganó las 3 redes el 10/12.
+2. "Según con quién" IG 25 (n=3) y YouTube 39 contra 52 y 51; los cierres "no-sea-lo-mismo" (IG 28, n=4) y perfil "charla" (IG 12, n=2) van por debajo. Pistas, no leyes.
+3. Sitio: 7 sesiones de redes de 306 en el mes, 1 persona real por red (Facebook) y ninguna asignable a una pieza; proyección 933 contra 5.000. Mientras no haya `utm_content`, la vara "visitas que se quedan" no se puede medir.

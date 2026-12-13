@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "20:30",
+  "pillar": "Plan para hoy",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/el-boliche-de-roberto",
+  "barrio": "Almagro",
+  "formatoEditorial": "ranking",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#centro-cultural-25-de-mayo",
+    "src/places/details.ts#centro-cultural-25-de-mayo",
+    "src/places/places.ts#lacade",
+    "src/places/details.ts#lacade",
+    "src/places/places.ts#el-boliche-de-roberto",
+    "src/places/details.ts#el-boliche-de-roberto"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un ranking 3, 2, 1 de planes de barrio lejos del centro, con la pregunta de cuál va primera, genera más respuestas que un ranking de parques.",
+    "cambio": "Ranking de tres planes de barrio para un lunes de noche con cierre en pregunta, a las 20:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes de barrio para un lunes de noche",
+      "subtitle": "De la tercera a la primera"
+    },
+    {
+      "kind": "item",
+      "title": "Centro Cultural 25 de Mayo",
+      "lines": [
+        "Tercera: antiguo cine teatro de Villa Urquiza.",
+        "Teatro, música, cine y milonga."
+      ],
+      "grafico": true,
+      "lugar": "centro-cultural-25-de-mayo",
+      "barrio": "Villa Urquiza",
+      "numero": 3
+    },
+    {
+      "kind": "item",
+      "title": "Lacadé",
+      "lines": [
+        "Segundo: un bodegón abierto en 2026 en Villa del Parque.",
+        "Platos dedicados a la historia de Racing."
+      ],
+      "grafico": true,
+      "lugar": "lacade",
+      "barrio": "Villa del Parque",
+      "numero": 2
+    },
+    {
+      "kind": "item",
+      "title": "El Boliche de Roberto",
+      "lines": [
+        "Primero: un bar notable de barrio, en una esquina centenaria.",
+        "Mostrador de madera y botellas antiguas."
+      ],
+      "grafico": true,
+      "lugar": "el-boliche-de-roberto",
+      "barrio": "Almagro",
+      "numero": 1
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál pondrías primera?",
+      "subtitle": "Más planes en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres planes de barrio para un lunes de noche, del tercero al primero.\n\n3. Centro Cultural 25 de Mayo (Villa Urquiza): antiguo cine teatro con teatro, música, cine y milonga\n2. Lacadé (Villa del Parque): bodegón abierto en 2026 con platos dedicados a la historia de Racing\n1. El Boliche de Roberto (Almagro): bar notable de barrio, con mostrador de madera y botellas antiguas\n\nEs un orden editorial. Confirmá días y horarios en la fuente. ¿Cuál pondrías primera?\n\nMás planes en chehagamos.com (link en la bio).\n\n#buenosaires #barrios #quehacerenbuenosaires",
+    "alt": [
+      "Portada: 3 planes de barrio para un lunes de noche.",
+      "Centro Cultural 25 de Mayo, tercero del ranking.",
+      "Lacadé, segundo del ranking.",
+      "El Boliche de Roberto, primero del ranking.",
+      "Cierre: ¿cuál pondrías primera? Más planes en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "3 planes de barrio para un lunes de noche",
+    "caption": "¿Cuál va primera? Centro Cultural 25 de Mayo, Lacadé o El Boliche de Roberto. Más en chehagamos.com #buenosaires #barrios #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 planes de barrio en Buenos Aires para un lunes de noche #Shorts",
+    "description": "Ranking de tres planes de barrio: Centro Cultural 25 de Mayo, Lacadé y El Boliche de Roberto. Más: https://www.chehagamos.com/lugares/el-boliche-de-roberto\n\n#buenosaires #barrios"
+  },
+  "facebook": {
+    "text": "Tres planes de barrio para un lunes de noche: Centro Cultural 25 de Mayo (Villa Urquiza), Lacadé (Villa del Parque) y El Boliche de Roberto (Almagro). Es un orden editorial; confirmá días y horarios en la fuente. ¿Cuál pondrías primera? Más: https://www.chehagamos.com/lugares/el-boliche-de-roberto"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "te-tiramos",
+    "perfil": "charla",
+    "bloques": [
+      "¿Lunes de barrio? Tres planes, pero una sola primera.",
+      "Tercero: el *Centro Cultural 25 de Mayo*, en Villa Urquiza.",
+      "Segundo: *Lacadé*, el bodegón de Racing en Villa del Parque.",
+      "Y primero, *El Boliche de Roberto*, en Almagro."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-14-7",
+      "publishAt": "18:30",
+      "barrio": "La Boca"
+    }
+  }
+}

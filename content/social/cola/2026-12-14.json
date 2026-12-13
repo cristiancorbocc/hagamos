@@ -121,8 +121,8 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 2,
-    "total": 2,
-    "rol": "cierra",
+    "total": 6,
+    "rol": "sigue",
     "ancla": {
       "stem": "2026-12-14-3",
       "publishAt": "08:00",

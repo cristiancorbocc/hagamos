@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "15:30",
+  "pillar": "Plan para hoy",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/cadore",
+  "barrio": "San Nicolás",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#las-cuartetas",
+    "src/places/details.ts#las-cuartetas",
+    "src/places/places.ts#cadore",
+    "src/places/details.ts#cadore",
+    "src/places/places.ts#gran-rex",
+    "src/places/details.ts#gran-rex",
+    "src/places/places.ts#paseo-la-plaza",
+    "src/places/details.ts#paseo-la-plaza"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de una sola avenida con cuatro paradas en orden y un gancho que afirma el momento (un lunes a la tarde) se guarda más que un mapa de barrio.",
+    "cambio": "Mapa de la avenida Corrientes un lunes a la tarde: pizza, helado, teatro y stand-up en orden, a las 15:30"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Corrientes un lunes a la tarde, en este orden",
+      "subtitle": "4 paradas sobre la avenida"
+    },
+    {
+      "kind": "item",
+      "title": "Las Cuartetas",
+      "lines": [
+        "Pizzería de Corrientes desde 1932.",
+        "Pizza al molde alta y cargada de queso."
+      ],
+      "grafico": true,
+      "lugar": "las-cuartetas",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "item",
+      "title": "Cadore",
+      "lines": [
+        "Heladería artesanal de 1957 sobre Corrientes.",
+        "Famosa por su dulce de leche."
+      ],
+      "grafico": true,
+      "lugar": "cadore",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "item",
+      "title": "Gran Rex",
+      "lines": [
+        "Joya racionalista de 1937.",
+        "Sala de grandes shows, con más de tres mil lugares."
+      ],
+      "grafico": true,
+      "lugar": "gran-rex",
+      "barrio": "San Nicolás",
+      "evitar": "Ir sin mirar la cartelera"
+    },
+    {
+      "kind": "item",
+      "title": "Paseo La Plaza",
+      "lines": [
+        "Complejo de salas de la calle Corrientes.",
+        "Stand-up desde temprano hasta la trasnoche."
+      ],
+      "grafico": true,
+      "lugar": "paseo-la-plaza",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próximo lunes",
+      "subtitle": "Más Corrientes en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Corrientes un lunes a la tarde, en este orden: pizza, helado y dos salas.\n\nLas Cuartetas: pizzería de Corrientes desde 1932, con pizza al molde alta y cargada de queso\nCadore: heladería artesanal de 1957, famosa por su dulce de leche\nGran Rex: joya racionalista de 1937, con más de tres mil lugares\nPaseo La Plaza: salas de la calle Corrientes con stand-up desde temprano hasta la trasnoche\n\nEl orden es una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para tu próximo lunes.\n\nMás Corrientes en chehagamos.com (link en la bio).\n\n#buenosaires #corrientes #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Corrientes un lunes a la tarde, 4 paradas en orden.",
+      "Las Cuartetas, pizzería de Corrientes desde 1932.",
+      "Cadore, heladería artesanal de 1957.",
+      "Gran Rex, sala de 1937 con más de tres mil lugares.",
+      "Paseo La Plaza, salas de stand-up sobre Corrientes.",
+      "Cierre: guardalo para tu próximo lunes. Más Corrientes en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Corrientes un lunes: pizza, helado y stand-up",
+    "caption": "Cuatro paradas sobre Corrientes, en orden. Guardalo para tu lunes. Más en chehagamos.com #buenosaires #corrientes #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "4 paradas en Corrientes, Buenos Aires, un lunes a la tarde #Shorts",
+    "description": "Corrientes en orden: Las Cuartetas, Cadore, Gran Rex y Paseo La Plaza. El orden es una sugerencia de ruta. Más: https://www.chehagamos.com/lugares/cadore\n\n#buenosaires #corrientes"
+  },
+  "facebook": {
+    "text": "Corrientes un lunes a la tarde, en este orden: Las Cuartetas (pizza al molde), Cadore (helado de dulce de leche), Gran Rex y Paseo La Plaza (stand-up). El orden es una sugerencia de ruta; confirmá en la fuente cuándo abre cada uno. Más: https://www.chehagamos.com/lugares/cadore"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "charla",
+    "bloques": [
+      "¿Pizza, helado o teatro? Corrientes, cuatro paradas en orden.",
+      "Primero, pizza al molde en *Las Cuartetas*.",
+      "Después, helado de dulce de leche en *Cadore*.",
+      "Seguí por el *Gran Rex*, una joya de 1937.",
+      "Y para cerrar, stand-up en el *Paseo La Plaza*."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-14",
+      "publishAt": "12:30",
+      "barrio": "Saavedra"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "fotos": [
+    {
+      "photo": "/lugares/el-tropezon.webp",
+      "source": "3840×2560",
+      "upscale": 0.38,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/el-tokio.webp",
+      "source": "3840×2880",
+      "upscale": 0.34,
+      "mode": "sangre"
+    },
+    {
+      "photo": "/lugares/salon-marabu.webp",
+      "source": "3840×2560",
+      "upscale": 0.38,
+      "mode": "sangre"
+    }
+  ],
+  "maxUpscale": 1.15,
+  "guion": "2070f94d6f404a70",
+  "numeros": [
+    1,
+    2,
+    3
+  ],
+  "at": "2026-12-13T09:18:31.988Z",
+  "zonas": "2026-12-11-maqueta",
+  "zonaSegura": []
+}
