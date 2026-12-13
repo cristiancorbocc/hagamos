@@ -106,5 +106,17 @@
     "url": "https://www.pinterest.com/pin/222787512813714483/",
     "sandbox": true,
     "at": "2026-12-12T18:32:12.029Z"
+  },
+  {
+    "clave": "/lugares/barrancas-belgrano#b",
+    "path": "/lugares/barrancas-belgrano",
+    "tipo": "lugar",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "paseos",
+    "id": "222787512813755316",
+    "url": "https://www.pinterest.com/pin/222787512813755316/",
+    "sandbox": true,
+    "at": "2026-12-13T18:31:02.766Z"
   }
 ]

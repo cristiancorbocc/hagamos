@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-13T15:43:33.717Z",
+  "fetchedAt": "2026-12-13T18:30:29.989Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109561099566504",
+      "createdAt": "2026-12-13T18:29:39+0000",
+      "url": "https://www.facebook.com/reel/1849037656300698/",
+      "text": "Recoleta sin la foto de siempre: Centro Cultural Recoleta, Museo Xul Solar y Biblioteca Nacional.\nEl error típico es saltearte la visita guiada. Confirmá días y",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109510207566504",
       "createdAt": "2026-12-13T15:29:59+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-10T21:30:55+0000",
       "url": "https://www.facebook.com/reel/1167237682426578/",
       "text": "Tres bares notables con historia para una tarde de semana:\n36 Billares (Monserrat), La Biela (Recoleta) y Las Violetas (Almagro). Es un orden editorial, ¿cuál p",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108267253566504",
-      "createdAt": "2026-12-10T18:30:17+0000",
-      "url": "https://www.facebook.com/reel/2187895195420616/",
-      "text": "Buenos Aires vieja, tres paradas con historia:\nel Bar El Estaño 1880 (La Boca), el Café de García (Devoto) y Raíces (Saavedra). Confirmá días y horarios en la f",
       "reactions": 0,
       "comments": 0,
       "shares": 0
