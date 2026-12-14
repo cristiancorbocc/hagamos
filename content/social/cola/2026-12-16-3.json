@@ -94,8 +94,8 @@
     "plantilla": "ruta",
     "formato": "micro-itinerario",
     "look": {
-      "paleta": "papel",
-      "titulo": "contorno",
+      "paleta": "sol",
+      "titulo": "sticker",
       "transicion": "barrido"
     },
     "gancho": {

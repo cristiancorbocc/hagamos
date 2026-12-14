@@ -994,7 +994,7 @@
    "barrio": "Palermo",
    "serie": "sin-auto",
    "estado": "planificada",
-   "at": "2026-12-14T17:11:51.181Z"
+   "at": "2026-12-14T17:14:03.372Z"
   },
   {
    "stem": "2026-12-16",
@@ -1008,7 +1008,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-14T17:11:52.371Z"
+   "at": "2026-12-14T17:14:01.872Z"
   }
  ]
 }

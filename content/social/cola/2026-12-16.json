@@ -56,8 +56,8 @@
     "formato": "duelo",
     "look": {
       "paleta": "naranja",
-      "titulo": "bloque",
-      "transicion": "flash"
+      "titulo": "contorno",
+      "transicion": "zoom"
     },
     "gancho": {
       "etiqueta": "Miradores",
