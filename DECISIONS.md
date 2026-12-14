@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Pistas de Instagram: 21 cuentas y 6 por noche (14/12/2026, dueño: "Sumarlas")
+
+- El dueño preguntó si las cuentas que pasó el 13/12 alimentan la agenda: no, estaban solo como vara de redes
+  (`content/social/referentes/cuentas.json`). Eligió sumarlas como pistas.
+- Se suman a `content/curaduria/cuentas-pistas.json` las 15 de planes y paseos (buenosaires.laposta, turistaenbuenosaires,
+  coolbuenosaires, camaraturista, vamos_gratis, planazo.ok, amartebsas, adondemabydiga, buenosaires.ar, modoturista,
+  destino.baires, todomundosantelmo, vivamosba, vivoenpalermo_, depaseitook). Quedan 21. Las de comida, viajes y perfiles
+  personales siguen solo como vara: casi no publican eventos con fecha.
+- `porNoche` pasa de 2 a 6, así cada cuenta se lee cada 3 o 4 noches. Por Meta es gratis; si Meta falla, Firecrawl sigue
+  con tope de 80 créditos por mes. Siguen siendo pistas: cada plan se confirma en una web oficial.
+- buenisairesrandom, visitantopaisajes y amanteadelmorfi no existen con ese nombre: se suman cuando el dueño pase el usuario exacto.
+
 ## Solo GRATIS en redes y TikTok contado de verdad (13/12/2026, dueño: "Ambos en A"; CTR-19 y CTR-02)
 
 - **Gasto:** el micro-itinerario ya no lleva nivel de gasto estimado (`bajo`/`medio`/`alto`). A lo sumo "GRATIS", y solo
