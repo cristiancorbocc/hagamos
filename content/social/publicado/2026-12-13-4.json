@@ -12,5 +12,13 @@
     "format": "photo",
     "at": "2026-12-14T00:58:46.008Z",
     "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1866592684482700",
+    "url": "https://www.facebook.com/reel/1866592684482700",
+    "format": "reel",
+    "at": "2026-12-14T00:58:56.849Z",
+    "texto_final": "Cómo hacer Barracas en tres pasos: Pasaje Lanín, Circuito Cultural Barracas y El Puentecito.\nEl error típico es querer verlo todo en una tarde. Confirmá días y horarios en la fuente. Los 3 lugares de Barracas, con mapa y cómo llegar: https://www.chehagamos.com/fb/barrios/barracas",
+    "link_final": "https://www.chehagamos.com/fb/barrios/barracas"
   }
 }
