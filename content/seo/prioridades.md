@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-14 (lunes): ronda diaria
+
+**Meta:** 327 sesiones en diciembre al 13/12 (173 de Google, 131 directas, 16 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección 921 contra la meta de 5.000; faltan unas 260 por día. No está en camino. Search Console (hasta el 12/12): `/agenda/feriado-8-de-diciembre` 1.242 impr., 70 clics; `/agenda/fin-de-ano` 82 impr., 10 clics (12,2 %, pos. 5,7); `/agenda/gratis` 167 impr., 10 clics (pos. 8,6); `/agenda/este-finde` 159 impr., 4 clics (pos. 9,5; ya lleva fecha en el título). Sin datos de Search Console, no se tocó ningún título que ya esté midiendo.
+
+**GEO (WebSearch, 14/12):** para "qué hacer el finde del 18 al 20 de diciembre" aparece Prensa Libre (Feria de Agronomía, Floralis, festival de Villa Pueyrredón) y Time Out. Nuestra agenda ya tiene el concierto de la Floralis; la feria de Agronomía y el festival de Villa Pueyrredón no los vimos: queda para el curador (tarea 2 y 11) con su fuente.
+
+**Cerré hoy:** técnica: la última página huérfana (`/agenda/cur-the-jazz-room-nueva-orleans`: función el 13/12 y otra el 14/02) queda enlazada; `masAdelante` ahora suma lo que ya empezó pero tiene días sueltos después del mes (`src/events/month.ts`, con test). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas. Datos: títulos y descripciones de Bien être café (30 impr., pos. 9,5) y Albamonte (26 impr., pos. 10,5) en `quickWins.ts`; se miden desde el 28/12.
+
 ## 2026-12-13 (domingo): ronda diaria
 
 **Meta:** 306 sesiones en diciembre al 12/12 (158 de Google, 126 directas, 15 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección 933 contra la meta de 5.000; faltan unas 248 por día. No está en camino. Search Console (hasta el 11/12) no trae datos nuevos para decidir: `/agenda/feriado-8-de-diciembre` 1.241 impr., 70 clics; `/agenda/fin-de-ano` 70 impr., 9 clics (12,9 %, pos. 5,8); `/agenda/gratis` 100 impr., 7 clics (pos. 9,2) ya en primera página. Hormiga Negra y los quick wins siguen sin cumplir 14 días (se miden el 20/12 y el 22/12).
@@ -74,3 +82,4 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - 11/12: abrir la descripción con "qué es, dónde y cuándo" en vez de la frase de relleno liberó 181 de 381 descripciones cortadas sin perder datos; mirar el CTR de las fichas de evento desde el 25/12.
 - 12/12: probar la sala sola y la fecha sin año rescató 29 descripciones más sin perder datos; quedan 224, casi todas de títulos muy largos.
 - 13/12: los eventos que empiezan después del mes siguiente quedaban huérfanos (solo estaban en el sitemap); una sección "Más adelante" en la página del mes los enlaza y la auditoría baja a 0 huérfanas. Google ya trae 158 de 306 sesiones (52 %).
+- 14/12: una función suelta lejana (13/12 y 14/02) dejaba la ficha sin ningún link entrante: la auditoría ya está en 0 avisos. Google trae 173 de 327 sesiones (53 %); el ritmo sigue en 33 por día contra 260 necesarios.

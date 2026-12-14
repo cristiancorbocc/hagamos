@@ -1,6 +1,6 @@
-# Auditoría técnica de SEO (2026-12-13)
+# Auditoría técnica de SEO (2026-12-14)
 
-Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 1278 páginas indexables, 1240 en el sitemap. Errores: 0. Avisos: 0.
+Generada por `node scripts/check-seo.mjs --reporte` sobre el build. 1222 páginas indexables, 1181 en el sitemap. Errores: 0. Avisos: 1.
 Los errores frenan `npm run check`; los avisos los trabaja el analista SEO/GEO (los más visitados primero).
 
 ## Errores (0)
@@ -9,11 +9,11 @@ Frenan la publicación.
 
 - Ninguna.
 
-## Páginas huérfanas (0)
+## Páginas huérfanas (1)
 
 Están en el sitemap pero ninguna otra página las enlaza: sumarles links desde su barrio, tipo, guía o agenda.
 
-- Ninguna.
+- /agenda/cur-the-jazz-room-nueva-orleans
 
 ## Contenido corto (0)
 

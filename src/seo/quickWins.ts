@@ -32,6 +32,9 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   // Fichas con apariciones y cero clics en Search Console (11/11 al 09/12/2026), propuesta del 11/12/2026:
   // "bodegon de racing" (8,4), "bodegon racing" (8,2), "bodegón racing villa del parque" (6,9)
   lacade: ['Bodegón de Racing en Villa del Parque: Lacadé, en Nogoyá 3065', 'Lacadé, el bodegón de Racing en Villa del Parque'],
+  // "bien être café" (30 impr., 9,5), "albamonte" (26 impr., 10,5), sin clics (SC al 12/12) — 14/12/2026
+  'bien-etre-cafe': ['Bien être café, Villa del Parque: café de especialidad con patio y cómo llegar', 'Bien être café, Villa del Parque'],
+  albamonte: ['Albamonte, Chacarita: bodegón de pastas caseras y flan, cómo llegar', 'Albamonte, bodegón en Chacarita'],
   // "al fondo bar" (10,2)
   'al-fondo-bar': ['Al Fondo Bar, Núñez: el bar oculto de Piedra Pasillo y cómo entrar', 'Al Fondo Bar, bar oculto en Núñez'],
   // "bodegon 17 de agosto" (10,4), "bodegon club 17 de agosto" (11)
@@ -49,6 +52,8 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
  */
 export const PLACE_SEO_DESCRIPTIONS: Readonly<Record<string, string>> = {
   lacade: 'Lacadé es el bodegón de la sede de Racing en Villa del Parque: platos que homenajean al club y lugar para 150. Suele llenarse: reservá. Cómo llegar.',
+  'bien-etre-cafe': 'Café de especialidad en Villa del Parque: patio con plantas, mesas al aire libre y pastelería con opciones sin TACC. Cómo llegar y qué hay cerca.',
+  albamonte: 'Bodegón ítalo-porteño frente al cementerio de Chacarita: pastas caseras y uno de los flanes más elogiados de la ciudad. Cómo llegar y qué hay cerca.',
   'al-fondo-bar': 'Bar escondido en Núñez: entrás por el restaurante Piedra Pasillo, preguntás por el bar y subís una escalera. Dónde queda, cómo llegar y qué hay cerca.',
   'bodegon-17-de-agosto': 'El bodegón del club 17 de Agosto, en Villa Pueyrredón: milanesas gigantes, parrilla y pastas para compartir. No hace falta ser socio. Cómo llegar.',
   'club-chacabuco': 'El restaurante del Club Gimnasio Chacabuco, en Miró 750: bodegón de club de barrio famoso por su tortilla de papas. Qué pedir y cómo llegar.',

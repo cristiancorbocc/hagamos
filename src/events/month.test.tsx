@@ -53,4 +53,10 @@ describe('masAdelante', () => {
     const r = masAdelante([ev('b', '2027-03-01'), ev('a', '2027-02-01'), ev('c', '2027-01-15')], '2027-01');
     expect(r.map((e) => e.id)).toEqual(['a', 'b']);
   });
+
+  it('suma lo que ya empezó pero tiene una función suelta más adelante', async () => {
+    const { masAdelante } = await import('./month');
+    const sueltos = { id: 'x', title: 'x', start: '2026-12-13', end: '2027-02-14', days: ['2026-12-13', '2027-02-14'] } as never;
+    expect(masAdelante([sueltos], '2027-01').map((e) => e.id)).toEqual(['x']);
+  });
 });
