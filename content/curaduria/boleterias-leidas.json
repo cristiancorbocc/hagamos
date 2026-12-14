@@ -23,6 +23,10 @@
     "leida": "2026-12-13",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://livepass.com.ar/events/chica-material-tributo-a-madonna-en-cafe-berlin-2027-02-20-23-00-00-0300": {
+    "leida": "2026-12-14",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/concierto-de-fin-de-ano-ensambles-de-jazz-en-ccnu": {
     "leida": "2026-12-13",
     "resultado": "ok"
@@ -117,6 +121,10 @@
   },
   "https://livepass.com.ar/events/jazz-legends-en-ccnu": {
     "leida": "2026-12-13",
+    "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/joe-fernandez-en-cafe-berlin-2027-01-30-20-30-00-0300": {
+    "leida": "2026-12-14",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/johnny-tedesco-en-cafe-berlin-18-12-26": {
