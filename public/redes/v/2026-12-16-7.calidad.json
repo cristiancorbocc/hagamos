@@ -1,0 +1,24 @@
+{
+  "guion": "e879bf34e7ceff57",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3579598,
+  "seconds": 36.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "a-o-b",
+    "musica": "cortina de cumbia del molde «A o B», fija bajo la voz"
+  },
+  "at": "2026-12-14T21:21:27.076Z",
+  "ok": true,
+  "problems": []
+}
