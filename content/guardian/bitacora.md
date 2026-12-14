@@ -2,6 +2,11 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-14) — lunes (nube)
+- Reporte del robot (14/12): 1265 páginas, 0 problemas. 6 fuentes sin responder (3 de turismo.buenosaires.gob.ar TimeoutError, virasoro-bar timeout, 3 de movistararena.com.ar TypeError): errores de red, no 404; no se saca nada.
+- `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (12 días, tope 25); nada que re-verificar.
+- Lunes: agenda con 72 ítems y `fetchedAt` del 13 y 14/12 (importador sano). Fotos: 137/407 lugares sin foto propia (van con referencia), 285/317 salas de agenda con referencia, 9 fotos >80 KB. `seguridad --prod` y `qa:visual` no corridos (sin red/Chromium en la sesión); el gate sin red pasó.
+
 ## Guardián (2026-12-13) — domingo (nube)
 - Reporte del robot (13/12): 1246 páginas, 0 problemas. 5 fuentes sin responder (virasoro-bar ETIMEDOUT; centroculturalrecoleta.org ERR_SSL_WRONG_VERSION_NUMBER por sexto día seguido; 3 de movistararena.com.ar TypeError/ETIMEDOUT): errores de red, no 404; no se saca nada.
 - `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (11 días); nada que re-verificar.
