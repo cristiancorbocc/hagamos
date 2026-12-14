@@ -21,9 +21,12 @@ Archivos de `src/`:
 | `Marca.tsx` | 14 Che, hagamos: la marca (comercial; capturas reales con `herramientas/capturas-sitio.mjs`) |
 | `Root.tsx` | El contenido de cada pieza: armadores `armarM`, `armarB`, `armarS2`, etc. |
 
+`piezas/`: una ficha por pieza publicada del formato 14 (guion, estructura, materiales con créditos, render).
+
 Qué falta en git y dónde vive:
 - **Fotos de Commons y voces:** en la carpeta `public/` del proyecto de trabajo, no en git.
 - **Música:** en `banco-musical/`.
+- **Formato 14 (comercial):** proyecto completo de trabajo, con materiales y cortes finales, en `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\` (14/12/2026). La cortina del comercial va a −30 LUFS y la de los 12 formatos, a −39.
 
 Para armar una pieza nueva:
 1. Crear un proyecto de Remotion 4.0.549 con React 19 y copiar `src/`.

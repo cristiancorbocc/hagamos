@@ -9,7 +9,7 @@ El contenido comercial es **el más importante de todos** (dueño, 13/12/2026: �
 tiene que ser top mundial. Es el contenido comercial»). Vende la marca, el producto y sus funciones. Formato 14 de
 `docs/REDES_MOLDES.md`: 1 pieza por día del 14/12 al 31/12/2026 en las 5 redes; cada pieza se puede repetir **una sola vez**.
 
-Pieza de referencia aprobada: el manifiesto (v3, 14/12) → molde `remotion/moldes/src/Marca.tsx`, armador `armarM14` en
+Pieza de referencia: el manifiesto (v3, sale el 14/12 a las 22:00; ficha completa en `remotion/moldes/piezas/marca-01-manifiesto.md`, una ficha por pieza en esa carpeta) → molde `remotion/moldes/src/Marca.tsx`, armador `armarM14` en
 `remotion/moldes/src/Root.tsx`. Partí siempre de ahí.
 
 ## Lo que el dueño rechazó (no repetir)
@@ -49,7 +49,7 @@ Pieza de referencia aprobada: el manifiesto (v3, 14/12) → molde `remotion/mold
 **Color (brandbook, `DESIGN.md`)**
 - Fondos: tinta `#121212` y papel `#f6f5f2`, alternados para dar ritmo. Naranja `#ff4a1c` **solo de acento** (palabras
   clave, logo, botones); texto sobre naranja en tinta. Amarillo `#ffc21a` solo en etiquetas chicas.
-- Fotos de Buenos Aires de Commons a todo color, sin caras ni marcas legibles.
+- Fotos de Buenos Aires de Commons a todo color, sin caras ni marcas legibles. Como pasan al ritmo, el crédito no va en pantalla: autor y licencia de cada una van en el texto de IG, FB y YouTube (campo `creditos` de la pieza) y en la ficha. Anotá el nombre del archivo en Commons al bajarlo (después cuesta rastrearlo).
 
 **Cifras**
 - Nunca el conteo del día. Se dice «casi 1000 planes» y «se actualiza todos los días» (conteo real 13/12 ≈ 880 entre agenda,
@@ -79,5 +79,9 @@ Pieza de referencia aprobada: el manifiesto (v3, 14/12) → molde `remotion/mold
    de algo, cuadros vacíos. Arreglar los 3 peores y repetir (mínimo 2 vueltas antes de mostrar).
 5. Render de los 3 cortes (instagram 260, tiktok 300, youtube 220 de zona abajo), compresión, **medir la mezcla**
    (picos de voz ≈ −17, sin silencios raros).
-6. Mandar al dueño. Con su OK: pieza en la cola con `molde: "marca"` y `piezaDelDueno`, `node scripts/social/pieza-molde.mjs <stem> <video>`
+6. Escribir la ficha en `remotion/moldes/piezas/` (versiones y pedidos del dueño, guion, estructura, materiales con créditos, render) y copiar el proyecto de trabajo, sin `node_modules`, a `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\`: el scratchpad se borra y las fotos, voces y música no van a git.
+7. Mandar al dueño. Con su OK: pieza en la cola con `molde: "marca"` y `piezaDelDueno`, `node scripts/social/pieza-molde.mjs <stem> <video>`
    (necesita `ffprobe` en el PATH), `node scripts/social/validate.mjs <fecha>`.
+   Si la pieza reemplaza a otra de la cola: pasar la vieja a `content/social/retiradas/` con `retirada.motivo`. Al hacer
+   rebase, el robot pudo haber adelantado el video del turno viejo ("videos adelantados"): quedarse con el nuestro
+   (`git checkout --theirs` del mp4 y su `.calidad.json` durante el rebase) y revisar que el sello diga `hechoAfuera`.

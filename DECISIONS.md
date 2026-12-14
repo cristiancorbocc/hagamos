@@ -33,6 +33,7 @@
 - Pedido: «Este último vídeo quiero que salga mañana» → pieza 2026-12-14-4 (22:00, molde `marca`); el paseo de Balvanera que tenía ese turno quedó en `content/social/retiradas/`.
 - Skills: `hagamos-video-comercial` (formato 14) y `hagamos-redes-comunicacion` (los 12 formatos).
 - Locución del manifiesto: una sola línea discursiva que nombra a Buenos Aires (dueño: «la locución se rompe»).
+- «Absolutamente todo quiero que quede documentado» (dueño, 14/12): ficha por pieza en `remotion/moldes/piezas/`, respaldo de las fuentes fuera de git en `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\` y créditos de fotos en el texto de la publicación.
 - Arreglo: un turno de molde corta la racha de «mismo formato editorial seguido» (`rotacionProblems`).
 
 ## Música de los videos: Pixabay Music en todas las redes, TikTok incluido (13/12/2026, dueño: "Sí, sumalo")

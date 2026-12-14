@@ -80,6 +80,9 @@ Horas de Buenos Aires (UTC−3).
 - **Barrios sin planes (11/12):** de 22 quedaron 17: sumadas 5 Colonias Deportivas de Verano 2027 (Parque Patricios, Parque Chacabuco, Saavedra, Parque Avellaneda, Villa Soldati). Las muestras de centros culturales ya terminaron; falta fuente con fechas para el resto (Flores, Lugano, Villa Luro, etc.).
 ## Pendiente (responsable: Claude salvo 👤)
 
+- **Formato 14, comercial de marca (14/12):** ficha del manifiesto en `remotion/moldes/piezas/marca-01-manifiesto.md`; fuentes fuera de git en `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\`. Falta: grilla de las piezas 2 a 18 (una función por día del 15/12 al 31/12: Agenda, Armá tu salida, Mapa, Escapadas, Juegos…), cada una se repite una sola vez (también el manifiesto), y que el robot arme los moldes solo. Formato 13 (Opinión, solo Threads): 3 borradores mandados sin respuesta, no volver a preguntar.
+- **Bug del sitio visto en las capturas (13/12, sin arreglar):** «3 salidas para este finde» mostró actividades ya vencidas y la fecha «dom 12 dic» (el 12/12 fue sábado). Revisar Armá tu salida (`src/domain/`) con tests.
+- **Analytics (13/12):** las primeras capturas del comercial no bloquearon GA4 y Meta y pudieron sumar ~8 visitas de robot ese día; desde `capturas-sitio.mjs` se bloquean.
 - **Reservas de redes (13/12):** las 8 de `content/social/reserva/` no pasan "nada repetido en el mes"; la rutina de redes
   tiene que escribir al menos 4 nuevas (y 2 para Navidad y Año Nuevo). El dueño pasó los usuarios exactos (14/12):
   buenosairesrandom, visitandopaisajes y amantesdelmorfi; ya están como pistas de la agenda, falta sumarlos a la vara.
