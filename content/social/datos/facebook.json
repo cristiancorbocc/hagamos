@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-14T04:45:02.702Z",
+  "fetchedAt": "2026-12-14T11:00:08.347Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109801843566504",
+      "createdAt": "2026-12-14T10:59:28+0000",
+      "url": "https://www.facebook.com/reel/1200123869727380/",
+      "text": "Buenos Aires tiene 58 restaurantes en la Guía Michelin: 5 con estrella, 11 Bib Gourmand y 42 recomendados.\nY uno solo tiene dos estrellas. ¿Cuántos probaste? Lo",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109638253566504",
       "createdAt": "2026-12-14T00:59:07+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-11T10:59:35+0000",
       "url": "https://www.facebook.com/reel/3159818821019121/",
       "text": "Un viernes en Monserrat: la Manzana de las Luces, Bar El Colonial, El Imparcial, El Globo y El Querandí.\nLos túneles de la Manzana figuran cerrados y la cena sh",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108368341566504",
-      "createdAt": "2026-12-11T00:56:50+0000",
-      "url": "https://www.facebook.com/reel/1320542786929270/",
-      "text": "Villa Crespo según con quién vayas: Angelín en pareja, Café San Bernardo con amigos y Lumiverse en grupo con chicos.\nConfirmá días, horarios y reservas en la fu",
       "reactions": 0,
       "comments": 0,
       "shares": 0
