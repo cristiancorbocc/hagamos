@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-14T18:43:35.725Z",
+  "fetchedAt": "2026-12-14T20:28:37.382Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 21,
+    "followers_count": 22,
     "follows_count": 2,
     "media_count": 81
   },
@@ -11,16 +11,16 @@
       "id": "17919287619483494",
       "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehaga",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 23,
+        "views": 67,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7xwfUB6yQ/",
       "timestamp": "2026-12-14T15:29:47+0000",
       "insights": {
-        "reach": 4,
-        "views": 5,
+        "reach": 10,
+        "views": 11,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,11 +48,11 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 17,
-        "views": 25,
-        "saved": 0,
+        "reach": 33,
+        "views": 42,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
-        "reach": 97,
-        "views": 114,
+        "reach": 98,
+        "views": 115,
         "saved": 2,
         "shares": 0,
         "total_interactions": 2
@@ -192,8 +192,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 76,
-        "views": 84,
+        "reach": 77,
+        "views": 86,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
