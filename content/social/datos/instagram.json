@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T02:34:20.719Z",
+  "fetchedAt": "2026-12-14T04:44:53.828Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
@@ -10,14 +10,14 @@
     {
       "id": "18145167103618495",
       "caption": "Cómo hacer Barracas sin perderte lo bueno, en tres pasos.\n\n1. Pasaje Lanín: una cuadra con las fachadas cubiertas de mosaicos\n2. Circuito Cultural Barracas: tea",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
       "timestamp": "2026-12-14T00:58:34+0000",
+      "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 68,
-        "views": 91,
+        "reach": 0,
+        "views": 130,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -26,46 +26,46 @@
     {
       "id": "18488053597113940",
       "caption": "Devoto un domingo, según con quién vayas:\n\nEn pareja: Plaza Arenales, el centro del barrio, con casonas alrededor\nCon amigos: Café de García, bar notable abiert",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
       "timestamp": "2026-12-13T21:29:18+0000",
+      "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 67,
-        "views": 76,
+        "reach": 0,
+        "views": 0,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18092844395730446",
       "caption": "Cómo hacer Recoleta sin la foto de siempre, en tres pasos.\n\n1. Centro Cultural Recoleta: un ex convento con muestras, música y talleres\n2. Museo Xul Solar: la c",
-      "comments_count": 0,
-      "like_count": 1,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
       "timestamp": "2026-12-13T18:29:04+0000",
+      "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
+      "like_count": 1,
+      "comments_count": 0,
       "insights": {
-        "reach": 47,
-        "views": 60,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18135747559810331",
       "caption": "Tres lugares de historia de Buenos Aires, ¿mito o verdad?\n\n1. Manzana de las Luces (Monserrat): además de colegio, incluye la Iglesia de San Ignacio, la más ant",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg5M6dNCPzG/",
       "timestamp": "2026-12-13T15:29:18+0000",
+      "permalink": "https://www.instagram.com/reel/Dg5M6dNCPzG/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 58,
-        "views": 71,
+        "reach": 62,
+        "views": 0,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -74,46 +74,46 @@
     {
       "id": "18113930798189875",
       "caption": "Tres parques para un domingo a la mañana, del tercero al primero.\n\n3. Barrancas de Belgrano (Belgrano): parque en desnivel con glorieta, a metros del Barrio Chi",
-      "comments_count": 0,
-      "like_count": 2,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg4t-NAz_QS/",
       "timestamp": "2026-12-13T10:59:03+0000",
+      "permalink": "https://www.instagram.com/reel/Dg4t-NAz_QS/",
+      "like_count": 2,
+      "comments_count": 0,
       "insights": {
-        "reach": 110,
-        "views": 126,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 0
       }
     },
     {
       "id": "17973579696207763",
       "caption": "Un sábado de noche en Balvanera: cinco paradas entre tango, cebiche y juegos.\n\nCafé de los Angelitos: café histórico ligado a Gardel, con espectáculos de tango\n",
-      "comments_count": 0,
-      "like_count": 1,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
       "timestamp": "2026-12-13T00:58:46+0000",
+      "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
+      "like_count": 1,
+      "comments_count": 0,
       "insights": {
-        "reach": 105,
-        "views": 113,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18129353080907334",
       "caption": "Un sábado de noche en Chacarita, según con quién vayas.\n\nEn pareja: La Fuerza, con vermut propio hecho con uvas de Mendoza\nCon hambre: Albamonte, bodegón ítalo-",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
+      "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 58,
-        "views": 69,
+        "reach": 0,
+        "views": 74,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -122,126 +122,126 @@
     {
       "id": "17908523439361972",
       "caption": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0",
-      "comments_count": 0,
-      "like_count": 1,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
       "timestamp": "2026-12-12T23:30:30+0000",
+      "permalink": "https://www.instagram.com/reel/Dg3fLuGNgiS/",
+      "like_count": 1,
+      "comments_count": 0,
       "insights": {
-        "reach": 25,
-        "views": 28,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18140413609677710",
       "caption": "¿Jugar El juego del calamar de verdad? Llega a Buenos Aires como experiencia en vivo.\n\nLa experiencia inmersiva basada en la serie llega a BA Ferial (ex Costa S",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
+      "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 74,
-        "views": 82,
+        "reach": 0,
+        "views": 0,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18019935050995161",
       "caption": "Tres pizzerías clásicas para un sábado, de la tercera a la primera.\n\n3. El Cuartito (Retiro): sigue en el mismo local de Talcahuano, con mesas compartidas y bar",
-      "comments_count": 0,
-      "like_count": 1,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
       "timestamp": "2026-12-12T21:29:21+0000",
+      "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
+      "like_count": 1,
+      "comments_count": 0,
       "insights": {
-        "reach": 79,
-        "views": 90,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18149445331593410",
       "caption": "Cómo hacer una tarde en San Telmo sin cansarte, en tres pasos.\n\n1. Mercado de San Telmo: estructura de hierro del siglo XIX con puestos de comida y antigüedades",
-      "comments_count": 0,
-      "like_count": 1,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
+      "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
+      "like_count": 1,
+      "comments_count": 0,
       "insights": {
-        "reach": 104,
-        "views": 111,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18117477275130985",
       "caption": "Tres parques para un sábado, según con quién vayas.\n\nCon chicos: Parque Centenario (Caballito), con lago con patos, anfiteatro y el Museo de Ciencias Naturales ",
-      "comments_count": 0,
-      "like_count": 2,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
+      "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
+      "like_count": 2,
+      "comments_count": 0,
       "insights": {
         "reach": 62,
         "views": 77,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 0
       }
     },
     {
       "id": "18152282416606032",
       "caption": "Un sábado en Palermo: cinco paradas entre parques y museos.\n\nJardín Japonés: estanque con carpas, puentes y cascadas\nRosedal: miles de rosales junto al lago; te",
-      "comments_count": 0,
-      "like_count": 3,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
       "timestamp": "2026-12-12T10:58:38+0000",
+      "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
+      "like_count": 3,
+      "comments_count": 0,
       "insights": {
-        "reach": 137,
-        "views": 160,
+        "reach": 0,
+        "views": 0,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 5
+        "total_interactions": 0
       }
     },
     {
       "id": "18398000464229856",
       "caption": "Tres lugares con historia para un finde: de Retiro a Constitución, pasando por Béccar.\n\nMuseo de la Inmigración (Retiro): funciona en el edificio donde se aloja",
-      "comments_count": 0,
-      "like_count": 1,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg1EePROH3b/",
       "timestamp": "2026-12-12T00:58:38+0000",
+      "permalink": "https://www.instagram.com/reel/Dg1EePROH3b/",
+      "like_count": 1,
+      "comments_count": 0,
       "insights": {
-        "reach": 104,
-        "views": 120,
+        "reach": 0,
+        "views": 0,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 0
       }
     },
     {
       "id": "18082455458755597",
       "caption": "Tres heladerías con historia para cerrar un viernes, de la tercera a la primera.\n\n3. La Veneziana (Caballito): heladería de barrio, conocida por sus cubanitos\n2",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dg06ZGDjjhR/",
       "timestamp": "2026-12-11T23:30:17+0000",
+      "permalink": "https://www.instagram.com/p/Dg06ZGDjjhR/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 5,
-        "views": 14,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -250,13 +250,13 @@
     {
       "id": "18084392861460599",
       "caption": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
       "timestamp": "2026-12-11T22:42:12+0000",
+      "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 41,
+        "reach": 0,
         "views": 48,
         "saved": 0,
         "shares": 0,
@@ -266,14 +266,14 @@
     {
       "id": "18003565154823254",
       "caption": "Dos museos para el finde: uno sobre los diques de Puerto Madero y otro en una casa-taller de Caballito.\n\nA) Colección Fortabat (Puerto Madero): arte argentino, ",
-      "comments_count": 0,
-      "like_count": 4,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg0shvnitJM/",
       "timestamp": "2026-12-11T21:29:21+0000",
+      "permalink": "https://www.instagram.com/reel/Dg0shvnitJM/",
+      "like_count": 4,
+      "comments_count": 0,
       "insights": {
-        "reach": 72,
-        "views": 93,
+        "reach": 0,
+        "views": 0,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6
@@ -282,14 +282,14 @@
     {
       "id": "18125286038052948",
       "caption": "Un viernes en San Telmo, de la tarde a la noche: cuatro paradas en orden.\n\nMuseo Histórico Nacional: historia argentina en la casona de la familia Lezama\nPulper",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dg0X74OFMB6/",
       "timestamp": "2026-12-11T18:29:11+0000",
+      "permalink": "https://www.instagram.com/p/Dg0X74OFMB6/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 10,
-        "views": 17,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -298,33 +298,33 @@
     {
       "id": "18103879142410203",
       "caption": "Dos bares notables de Buenos Aires: uno a una cuadra de Corrientes, otro en un barrio de cafés tradicionales.\n\nA) Los Galgos (San Nicolás): abrió en 1930 en Cal",
-      "comments_count": 0,
-      "like_count": 1,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg0DUMyvPvi/",
       "timestamp": "2026-12-11T15:29:29+0000",
+      "permalink": "https://www.instagram.com/reel/Dg0DUMyvPvi/",
+      "like_count": 1,
+      "comments_count": 0,
       "insights": {
-        "reach": 51,
-        "views": 69,
+        "reach": 0,
+        "views": 0,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     },
     {
       "id": "18076482968604008",
       "caption": "Un viernes en Monserrat: cinco paradas con historia, más allá de la plaza.\n\nManzana de las Luces: edificios coloniales con la Iglesia de San Ignacio, la más ant",
-      "comments_count": 0,
-      "like_count": 0,
       "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgzkXxSTLFv/",
       "timestamp": "2026-12-11T10:58:54+0000",
+      "permalink": "https://www.instagram.com/reel/DgzkXxSTLFv/",
+      "like_count": 0,
+      "comments_count": 0,
       "insights": {
-        "reach": 61,
-        "views": 66,
+        "reach": 0,
+        "views": 0,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 0
       }
     }
   ]

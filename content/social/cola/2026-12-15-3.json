@@ -2,7 +2,7 @@
   "date": "2026-12-15",
   "publishAt": "08:00",
   "pillar": "Plan para hoy",
-  "estilo": "naranja",
+  "estilo": "papel",
   "link": "https://www.chehagamos.com/barrios/villa-crespo",
   "barrio": "Villa Crespo",
   "formatoEditorial": "mapa-barrio",
@@ -35,7 +35,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "experimento": {
     "hipotesis": "Un mapa de barrio sin bares ni museos (café, parrilla, mercado y juegos) con gancho de pérdida y un martes como momento se guarda más que una lista.",

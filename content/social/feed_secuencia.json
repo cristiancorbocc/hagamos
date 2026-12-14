@@ -945,14 +945,14 @@
    "date": "2026-12-15",
    "publishAt": "08:00",
    "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
+   "variante": "tipo-papel",
+   "dominante": "papel",
    "densidad": "alta",
    "encuadre": "tipografico",
    "barrio": "Villa Crespo",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T17:16:51.088Z"
+   "at": "2026-12-14T04:45:18.710Z"
   }
  ]
 }
