@@ -1,5 +1,21 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Teatro independiente: 10 salas con web propia en lugar de Teatrina (14/12/2026, dueño: "Buscar otra cartelera" y "Sumar las salas")
+
+- Teatrina bloquea al robot a propósito. El dueño pidió leerla desde su compu ("No, avanza igual"); no se hizo: sería
+  esquivar un bloqueo que puso Teatrina y esa decisión es de ellos. Tampoco se arma ningún otro camino (otra IP, copias).
+- Carteleras revisadas el 14/12 (robots.txt): Alternativa Teatral, Teatrina y quehacemos.com.ar bloquean; cartelera.ar
+  deja, pero dice "Datos vía" Plateanet, Teatro Colón y Alternativa Teatral, así que leerla sería pasar el bloqueo de
+  Alternativa por una copia: no se usa. Plateanet prohíbe `/obras` y su home carga con JavaScript; Entradaweb no tiene
+  listado público.
+- Se revisaron unas 60 salas independientes: 10 tienen cartelera en su web, el robots.txt las deja leer y muestran obras con
+  día y hora. Se sumaron a `content/fuentes-curaduria.json` (vertical `salas`, acceso `libre`, alta 2026-12-14), cada una
+  con nota de dónde están los horarios. Hasta Trilce pide 60 s entre pedidos: una sola página por corrida.
+- Las descartadas y por qué (JavaScript, solo Instagram o Linktree, desactualizada, enlaza solo a Alternativa) quedan en las
+  notas de la tarea; noavestruz.com.ar muestra un sitio de apuestas (dominio tomado): no enlazar.
+- No gasta créditos de Firecrawl si la página se lee directo; si alguna vuelve vacía, aplica el presupuesto de
+  `firecrawl-scrape.mjs`.
+
 ## Redes: solo moldes desde el 16/12, nunca más formatos viejos (14/12/2026, dueño: «no quiere más formatos viejos»)
 
 - Pedido: armar el 16/12 en moldes con el comercial 3, reemplazar las dos piezas viejas que el robot ya había cargado (08:00 y
