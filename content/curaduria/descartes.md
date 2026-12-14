@@ -2,6 +2,38 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-14
+
+- Agenda `cur-concierto-entre-almohadones-colon` (Concierto entre almohadones: Cartas que cantan): [fecha] ya terminó
+- Agenda `cur-festival-cartografias-sonoras-vinilo` (Festival Cartografías Sonoras): [fecha] ya terminó
+- Agenda `cur-santos-vega-cervantes` (Santos Vega): [fecha] ya terminó
+- Agenda `cur-el-movimiento-cervantes` (El movimiento): [fecha] ya terminó
+- Agenda `cur-alejo-igoa-rescatando-la-navidad-movistar-arena` (Alejo Igoa: Rescatando la Navidad): [fecha] ya terminó
+- Agenda `cur-generacion-festival-de-streamers-ba-ferial` (Generación: festival de streamers): [fecha] ya terminó
+- Agenda `cur-escalandrum-piazzolla-74-centenario-2026` (Escalandrum presenta Piazzolla 74): [fecha] ya terminó
+- Agenda `cur-planetario-veo-veo-2026` (Veo Veo: experiencia inmersiva en el Planetario): [fecha] ya terminó
+- Agenda `cur-temble-timbre4-2026` (Temblê): [fecha] ya terminó
+- Agenda `cur-festival-plasma-niceto-2026` (Festival Plasma, 4ª edición): [fecha] ya terminó
+- Agenda `cur-trio-oriental-bebop-2026` (Trío Oriental: Fattoruso, Maza y Miodownik): [fecha] ya terminó
+- Agenda `cur-frank-sinatra-experience-bebop-2026` (The Frank Sinatra Experience, por Iván Papetti & Band): [fecha] ya terminó
+- Agenda `cur-petite-suite-filarmonica-colon-2026` (Filarmónica de Buenos Aires: Petite suite): [fecha] ya terminó
+- Agenda `cur-atardecer-teatro-colon-2026` (Atardecer en el Teatro Colón): [fecha] ya terminó
+- Agenda `cur-bingo-drag-binguisima-konex-2026` (Bingo Drag presenta Binguísima): [fecha] ya terminó
+- Agenda `cur-candlelight-coldplay-imagine-dragons-aca` (Candlelight: Coldplay vs. Imagine Dragons): [fecha] ya terminó
+- Agenda `cur-candlelight-calamaro-aca` (Candlelight: tributo a Andrés Calamaro): [fecha] ya terminó
+- Agenda `cur-cerounno-vinyltracker-trastienda` (Cerounno: cierre de año en La Trastienda): [fecha] ya terminó
+- Agenda `cur-genova-amuleto-roxy-live` (Génova presenta "Amuleto"): [fecha] ya terminó
+- Agenda `cur-dillom-la-nueva-violencia-malvinas-argentinas-2026` (Dillom presenta La Nueva Violencia (LNV Club)): [fecha] ya terminó
+- Agenda `cur-el-misterio-de-irma-vap-cervantes-2026` (El misterio de Irma Vap en el Cervantes): [fecha] ya terminó
+- Agenda `cur-visiones-figuras-del-fondo-cervantes-2026` (Visiones: Las Figuras del Fondo): [fecha] ya terminó
+- Agenda `cur-bandalos-chinos-c-art-media-2026` (Bandalos Chinos): [fecha] ya terminó
+- Agenda `cur-leo-simavorian-cafe-berlin` (Leo Simavorian en Café Berlín): [fecha] ya terminó
+- Agenda `cur-mas-musica-cafe-berlin` (Más Música en Café Berlín): [fecha] ya terminó
+- Agenda `cur-plan-vereda-ccnu` (Plan Vereda en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-jazz-legends-ccnu` (Jazz Legends en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-intrusando-decadas-cap-dos-porton-de-sanchez-2026` (Intrusando décadas, capítulo dos, en El Portón de Sánchez): [fecha] ya terminó
+- Agenda `cur-yukai-fest-navidad-adan-buenos-ayres-2026` (Yukai Fest: especial Navidad): [fecha] ya terminó
+
 ## 2026-12-13
 
 - Agenda `cur-arbol-konex-2026` (Árbol: último show del año): [fecha] ya terminó

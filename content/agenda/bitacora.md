@@ -5,17 +5,9 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 13/12/2026:
+Desde el 14/12/2026:
 
-- Concierto entre almohadones: se ve `tba-uhifjp` (hasta el 13/12/2026); queda oculta `cur-concierto-entre-almohadones-colon` (hasta el 13/12/2026).
-- Alejo Igoa: Rescatando la navidad: se ve `tba-a57dl2` (hasta el 13/12/2026); queda oculta `cur-alejo-igoa-rescatando-la-navidad-movistar-arena` (hasta el 13/12/2026).
-- Atardecer en el Colón: se ve `tba-rm3g1c` (hasta el 13/12/2026); queda oculta `cur-atardecer-teatro-colon-2026` (hasta el 13/12/2026).
-- La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-vmj92f` (hasta el 13/12/2026).
-- Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 13/12/2026).
-- Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 13/12/2026).
-- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 13/12/2026).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
-- Leo Simavorian en Cafe Berlin: se ve `livepass-87cs9k` (hasta el 14/12/2026); queda oculta `cur-leo-simavorian-cafe-berlin` (hasta el 13/12/2026).
 - The End en Cafe Berlin: se ve `livepass-1gre0w1` (hasta el 20/12/2026); queda oculta `cur-the-end-cafe-berlin` (hasta el 19/12/2026).
 - JAF en Café Berlín: se ve `cur-jaf-cafe-berlin` (hasta el 20/12/2026); queda oculta `livepass-94zzpu` (hasta el 20/12/2026).
 - Miguel Botafogo en Café Berlín: se ve `cur-miguel-botafogo-cafe-berlin` (hasta el 22/12/2026); queda oculta `livepass-fhrz9p` (hasta el 22/12/2026).
@@ -23,7 +15,6 @@ Desde el 13/12/2026:
 - Santiago Molina en Café Berlín: se ve `cur-santiago-molina-cafe-berlin` (hasta el 26/12/2026); queda oculta `livepass-s25bcp` (hasta el 26/12/2026).
 - Cosmic Funk en Cafe Berlin: se ve `livepass-1lvtik9` (hasta el 27/12/2026); queda oculta `cur-cosmic-funk-cafe-berlin` (hasta el 26/12/2026).
 - Las Hermanas Vera en Café Berlín: se ve `cur-las-hermanas-vera-cafe-berlin` (hasta el 27/12/2026); queda oculta `livepass-bdsf3p` (hasta el 27/12/2026).
-- Más Música en Café Berlín: se ve `cur-mas-musica-cafe-berlin` (hasta el 13/12/2026); queda oculta `livepass-1nh18hw` (hasta el 13/12/2026).
 - Las Lobas y Astroarmonía en Café Berlín: se ve `cur-las-lobas-astroarmonia-cafe-berlin` (hasta el 14/12/2026); queda oculta `livepass-e58w8b` (hasta el 14/12/2026).
 - Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2: se ve `cur-sobredosis-de-soda-cafe-berlin` (hasta el 17/12/2026); queda oculta `livepass-uoshuk` (hasta el 17/12/2026).
 - Gabriel Carambula en Cafe Berlin: se ve `livepass-1teb48x` (hasta el 18/12/2026); queda oculta `cur-gabriel-carambula-cafe-berlin` (hasta el 17/12/2026).
@@ -269,3 +260,12 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Pendientes de re-verificar (`fetchedAt` de 10 días o más, 65 vigentes):** Multiteatro (la ficha no trae fechas), Astral, MNBA (la web pasó a bellasartes.gob.ar: cambiar `sourceUrl`), MALBA, resto del Colón, LINDA y buenosaires.gob.ar/descubrir.
 - linda.buenosaires.gob.ar carga la agenda por JavaScript ("Cargando eventos…"): sin fichas oficiales nuevas no se sumó nada. No hubo barrido de ticketeras ni WebSearch. Cuota 40/40/20: 0/0/0.
 - 👤 Para el dueño: arreglar el formato de fecha "sept" en la agenda (src/events) o sumarlo al diccionario.
+
+## 2026-12-14 — corrida diaria de la nube (lunes)
+- **Sumadas: 4** (Teatro Picadero, Balvanera: Forever Young, Mazel Toc, El Lobizón, Verte Reír Federal 10 años; programación y fichas oficiales abiertas con Firecrawl). **Re-verificadas: 39** (Colón 5, Paseo La Plaza 8, Niceto 3, Bebop 10, Café Vinilo 3, MALBA 3, MNBA 4 con `sourceUrl` pasado a bellasartes.gob.ar, Coliseo, Timbre 4, Slayer en LINDA). **Sacadas: 30** (29 terminadas + "2H fiesta" de Niceto, que ya no figura). Corregido Diciembre negro (MALBA): solo quedan el 17 y el 18/12. El check de ayer ("sept") ya pasó. Hoy `npm run test:agenda` (508) y `npm run check` en verde. Quedan 261 vigentes.
+- **Sin re-verificar (siguen con "confirmá en la fuente"):** Multiteatro (la ficha no trae días ni horas), Konex (403), Fernández Fierro (503), Astral, y las de LINDA y buenosaires.gob.ar/descubrir (linda carga por JavaScript; solo abrió la ficha de Slayer con Firecrawl).
+- **Boleterías:** Livepass (35 vistas, todas ya estaban en events.json o curadas), Ticketek música (sin fechas en el listado), Gran Rivadavia (solo marzo y abril de 2027), Cervantes (calendario hasta el 13/12). Teatrina da 403, Alternativa Teatral carga por JavaScript, el sitio de El Cultural San Martín devolvió contenido ajeno (no se usa).
+- **Pistas de redes:** 1 post con 7 planes de la Ciudad, todos ya estaban; Van Gogh Inmersivo ya está en events.json. **Radar de lunes:** Picadero (programación semanal) es la fuente nueva útil; no se sumó al catálogo porque no lista más allá de la semana. Dominios sin resolver desde la nube: cck.gob.ar, teatrina.com.ar, teatromaipo y otros de salas.
+- **Descubrimiento:** 9 búsquedas (ferias, stand up, cine al aire libre, chicos, rueda Chacarita/Villa Crespo/Colegiales, San Telmo/Almagro/Boedo, Caballito/Belgrano/Saavedra/Parque Patricios): sin hallazgos con ficha oficial. Cuota 40/40/20: 4/0/0.
+- 👤 Para el dueño: habilitar en la red de la nube los dominios de salas que no resuelven (docs/AGENTES.md) y revisar el crédito de Firecrawl (un 429 hoy).
+- **Idea:** que el robot lea la programación semanal del Picadero cada lunes.
