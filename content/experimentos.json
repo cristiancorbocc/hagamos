@@ -327,6 +327,21 @@
       "estado": "abierto",
       "decision": null,
       "origen": "context/product-roadmap-log.md #24"
+    },
+    {
+      "id": "M-1412-threads-a-horario",
+      "area": "redes",
+      "titulo": "Threads a horario: reintento en la misma corrida cuando rechaza la tarjeta del link",
+      "hipotesis": "El atraso de Threads (~15 min) viene del error \"Invalid Link Attachment\" del primer intento; reintentar a los 30 y 60 s lo publica en su turno.",
+      "metrica": { "tipo": "manual", "fuente": "node scripts/social/puntualidad.mjs (Threads en hora, 15 al 21/12)" },
+      "fuente": "node scripts/social/puntualidad.mjs (Threads en hora, 15 al 21/12) y corridas de Redes en GitHub Actions",
+      "linea_base": { "valor": 76, "nota": "76 % en hora del 10 al 13/12 (parte del 14/12); 9 corridas de Redes en rojo por este error del 11 al 14/12" },
+      "umbral": { "texto": "Threads ≥ 95 % en hora del 15 al 21/12 y ninguna corrida de Redes en rojo por \"Invalid Link Attachment\"" },
+      "inicio": "2026-12-14",
+      "lectura": "2026-12-21",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (14/12/2026)"
     }
   ]
 }

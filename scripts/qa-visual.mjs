@@ -170,7 +170,7 @@ async function main() {
     await browser.close();
     server?.kill();
   }
-  writeFileSync(`${OUT}/reporte.json`, JSON.stringify({ origin, pages: list, problems }, null, 2));
+  writeFileSync(`${OUT}/reporte.json`, JSON.stringify({ origin, fecha: new Date().toISOString(), pages: list, problems }, null, 2));
   const n = list.length * VIEWPORTS.length * SCHEMES.length;
   if (problems.length) {
     console.error(`✗ revisión visual: ${problems.length} problema(s) en ${n} vistas\n- ${problems.join('\n- ')}`);

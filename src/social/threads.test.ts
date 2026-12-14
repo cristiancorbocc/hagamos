@@ -201,3 +201,43 @@ describe('regla de 4 h: día del plan y horario de apertura', () => {
     expect(chequeoHorario(m, baEpoch('2026-12-07', '17:30'), '2026-12-07').ok).toBe(false);
   });
 });
+
+import { vi } from 'vitest';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { publicarThreads, esLinkInvalido, ESPERAS_LINK_MS } from '../../scripts/social/threads.mjs';
+
+describe('Threads: reintento por "Invalid Link Attachment" (orquestador, 14/12/2026)', () => {
+  const prep = { payload: { media_type: 'TEXT', text: 'hola', link_attachment: 'https://www.chehagamos.com/hoy' }, clave: 'url:/hoy' };
+  const resp = (data: unknown, ok = true) => ({ ok, status: ok ? 200 : 400, json: async () => data });
+  const linkInvalido = { error: { message: 'Fatal', error_user_title: 'Invalid Link Attachment', error_subcode: 4279047, code: -1 } };
+
+  it('reconoce el error', () => {
+    expect(esLinkInvalido('Threads POST /x/threads → Fatal (Invalid Link Attachment: ...) [-1/4279047]')).toBe(true);
+    expect(esLinkInvalido('Threads POST → Invalid OAuth access token')).toBe(false);
+  });
+
+  it('reintenta en la misma corrida y publica', async () => {
+    const calls: string[] = [];
+    let intentos = 0;
+    vi.stubGlobal('fetch', async (u: URL | string, init?: { method?: string }) => {
+      const url = String(u);
+      calls.push(`${init?.method ?? 'GET'} ${url.split('?')[0]}`);
+      if (url.endsWith('/threads') && init?.method === 'POST') return ++intentos < 3 ? resp(linkInvalido, false) : resp({ id: 'c1' });
+      if (url.includes('/c1')) return resp({ status: 'FINISHED' });
+      if (url.endsWith('/threads_publish')) return resp({ id: 'p1' });
+      return resp({ permalink: 'https://www.threads.com/@chehagamos/post/x' });
+    });
+    const esperas: number[] = [];
+    const r = await publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async (ms: number) => { esperas.push(ms); } });
+    vi.unstubAllGlobals();
+    expect(r.id).toBe('p1');
+    expect(intentos).toBe(3);
+    expect(esperas.slice(0, 2)).toEqual(ESPERAS_LINK_MS);
+  });
+
+  it('después de los reintentos, el error sigue saliendo', async () => {
+    vi.stubGlobal('fetch', async () => resp(linkInvalido, false));
+    await expect(publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async () => {} })).rejects.toThrow();
+    vi.unstubAllGlobals();
+  });
+});

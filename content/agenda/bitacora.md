@@ -269,3 +269,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Descubrimiento:** 9 búsquedas (ferias, stand up, cine al aire libre, chicos, rueda Chacarita/Villa Crespo/Colegiales, San Telmo/Almagro/Boedo, Caballito/Belgrano/Saavedra/Parque Patricios): sin hallazgos con ficha oficial. Cuota 40/40/20: 4/0/0.
 - 👤 Para el dueño: habilitar en la red de la nube los dominios de salas que no resuelven (docs/AGENTES.md) y revisar el crédito de Firecrawl (un 429 hoy).
 - **Idea:** que el robot lea la programación semanal del Picadero cada lunes.
+
+## 2026-12-14 — despacho del orquestador (Fiesta y Livepass)
+- **Sumadas: 6.** Fiesta 5 (Fiesta Mermelada 18/12, Lenoise/Incidiera/Tus Delirios 17/12, Fiesta Pixie y Fiesta Rose 26/12, Club 69 Año Nuevo 31/12; todo de nicetoclub.com/agenda, con ficha de Venti) y Música 1 (Las Chékere en el CCNU, 19/12, ficha de Livepass). Fiesta pasa de 13 a 18 vigentes.
+- **Livepass:** home leída directo (sin Firecrawl): de ~100 eventos hasta marzo, solo faltaba Las Chékere dentro de enero; el resto ya estaba. Fuera de ventana (feb-may) sin cargar: Madonna tributo, Manigot, Narvaja, Marcelo San Juan.
+- **Vetado:** Hiedrah Navidad y La Raxxet (Niceto los marca Concierto, no fiesta); Crobar (web suspendida hoy); AllAccess Vorterix (403).
+- **Livepass "sin leer":** la línea sale de `fetchedAt` de los 55 planes de events.json (13/12); lo refresca el robot de las 03:30, no la curaduría.

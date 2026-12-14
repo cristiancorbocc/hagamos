@@ -3,6 +3,22 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (14/12/2026 11:30) · corrida completa (lunes: redes y marca)
+
+**Estado: 🔴 → 🟡** (los dos rojos arreglados en el código; se ven en verde con las próximas corridas).
+
+- **Verificado de ayer:** alarmas abiertas: ninguna (#25 y #26 cerradas solas). Pistas de redes corrieron solas (guardó 00:46). Escapadas al día. Sitio responde (412 ms la más lenta); guardián 1181 páginas sin problemas.
+- **🔴 Resumen semanal no se guardó** (corrida 49300471878): `semanal.mjs` reescribe `context/ciclo-semanal.*`, `content/learnings-log.md` y la regla que se queda, pero el paso "Guardar el resumen" no los agregaba → `pull --rebase` frenaba con "unstaged changes". Arreglo: `git add -u` en `semanal.yml` + test nuevo (`src/content/reportes-robot.test.ts`: todo lo que escribe semanal.mjs se agrega). Relanzado a mano después del push.
+- **🔴 "Revisión visual sin correr hace 38 h" era falso:** el robot corre bien (112 vistas hoy 09:50 UTC), pero `visual.json` no tenía fecha y un reporte idéntico no genera commit. `qa-visual.mjs` ahora escribe `fecha` (como `flujos.json`), con test.
+- **🟡 Threads 76 % en hora → causa encontrada:** 9 corridas de Redes en rojo del 11 al 14/12, todas por "Invalid Link Attachment" (4279047) en el primer intento; salía en el reintento ~15 min después. `threads.mjs` reintenta a los 30 y 60 s en la misma corrida (3 tests nuevos, `threads.test.ts`).
+- **🟡 Cobertura de la agenda** → `curador-agenda`: +6 (Fiesta 5 de Niceto, Música 1: Las Chékere, Livepass). Fiesta 13 → 18 vigentes; 339 vigentes. Livepass barrida (~100 eventos, solo faltaba uno); la línea sigue amarilla porque mide el `fetchedAt` de `events.json`, que refresca el robot de las 03:30. Vetados: 2 conciertos marcados como fiesta, Crobar (web suspendida), AllAccess (403), 4 fuera de ventana. `vitest src/events` 334/334; Gate `--dry-run` sin errores.
+- **Control del lunes (redes y marca):** cola de hoy y mañana valida entera (`validate.mjs`). Revisadas 3 piezas (San Telmo sin sufrir 15:30, Cabildo 20:30, CCR gratis mañana 08:00): verdad contra la fuente ✅ (CCR: jueves 17 a las 18, gratis con reserva), portadas A/B/C variadas, sin after office. Observación para `social-media-manager`: la portada B de la de mañana dice "BUENOS AIRES" teniendo barrio (Recoleta) — mirar en su rutina.
+- **Amarillos anotados:** reservas de feriado de Navidad y Año Nuevo (0 de 2) → 18/12 con `social-media-manager`. Planes en la guía 1052 (colchón 1100): la mejora diaria suma lugares.
+
+**Mejora del día:** puntualidad de Threads ≥ 95 % del 15 al 21/12 (`mejoras.md`, `experimentos.json` M-1412). La palanca de tráfico más grande (fichas de agenda con más impresiones, #33) espera tu "Aprobado".
+
+**A verificar (23:30 y mañana):** resumen semanal relanzado guardado; `visual.json` con fecha de hoy; turnos de Threads sin "Invalid Link Attachment"; Livepass leída por el robot de las 03:30.
+
 ## Orquestador (13/12/2026 11:30) · corrida completa (domingo: retro de la semana)
 
 **Estado: 🔴 → 🟡** (Escapadas al día otra vez; queda el atraso de Threads y las alarmas que se cierran solas esta noche).

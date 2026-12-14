@@ -411,6 +411,28 @@ async function th(path, { method = 'GET', form = {}, token }) {
   return data;
 }
 
+/** Threads rechaza seguido el primer intento con "Invalid Link Attachment" (código 4279047) porque todavía no leyó la
+ * tarjeta del link; el reintento de 15 min después siempre sale. Era la causa de casi todo el atraso de Threads (9 de 9
+ * corridas en rojo del 11 al 14/12/2026, orquestador): ahora se reintenta en la misma corrida, a los 30 y a los 60 s.
+ */
+export const ESPERAS_LINK_MS = [30000, 60000];
+/** @param {string} msg */
+export const esLinkInvalido = (msg) => /Invalid Link Attachment|4279047/i.test(msg);
+
+/** @param {string} uid @param {Record<string, any>} payload @param {string | undefined} token @param {(ms: number) => Promise<any>} sleep */
+async function crearContenedor(uid, payload, token, sleep) {
+  for (let i = 0; ; i++) {
+    try {
+      const { id } = await th(`/${uid}/threads`, { method: 'POST', form: payload, token });
+      return id;
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      if (!payload.link_attachment || !esLinkInvalido(msg) || i >= ESPERAS_LINK_MS.length) throw e;
+      await sleep(ESPERAS_LINK_MS[i]);
+    }
+  }
+}
+
 /** Publica: contenedor → espera a que termine (texto: segundos; video: hasta ~5 min) → threads_publish → permalink.
  * @param {any} prep
  * @param {Record<string, any>} opts
@@ -418,7 +440,7 @@ async function th(path, { method = 'GET', form = {}, token }) {
 export async function publicarThreads(prep, { env = process.env, sleep = (/** @type {any} */ ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const token = env.THREADS_ACCESS_TOKEN;
   const uid = TH_CUENTA;
-  const { id: creation } = await th(`/${uid}/threads`, { method: 'POST', form: prep.payload, token });
+  const creation = await crearContenedor(uid, prep.payload, token, sleep);
   for (let i = 0; ; i++) {
     const { status, error_message } = await th(`/${creation}`, { form: { fields: 'status,error_message' }, token });
     if (status === 'FINISHED') break;
