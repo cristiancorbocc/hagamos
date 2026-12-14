@@ -1,6 +1,7 @@
 {
-  "nota": "Cuentas públicas de Instagram que el robot scripts/redes-pistas.mjs lee como PISTAS de planes (dueño, 12/12/2026). Nunca son fuente: cada plan se confirma en una web oficial. Se pueden sumar cuentas de cualquier rubro (recitales, teatro, ferias, gastronomía, chicos, aire libre); el radar de los lunes propone nuevas acá.",
-  "porNoche": 6,
+  "nota": "Cuentas públicas de Instagram que el robot scripts/redes-pistas.mjs lee como PISTAS de planes (dueño, 12/12/2026). Nunca son fuente: cada plan se confirma en una web oficial. Se pueden sumar cuentas de cualquier rubro (recitales, teatro, ferias, gastronomía, chicos, aire libre); el radar de los lunes propone nuevas acá. porNoche = cuentas por noche por Meta (gratis: todas); porNocheFirecrawl = tope si Meta falla (14/12/2026).",
+  "porNoche": 24,
+  "porNocheFirecrawl": 6,
   "dias": 10,
   "topeMensualFirecrawl": 80,
   "cuentas": [

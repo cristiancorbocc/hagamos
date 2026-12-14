@@ -9,6 +9,8 @@
 //      se sigue por la vía 2. Pasos para pedirlos: docs/REDES_CONEXION.md, "Leer otras cuentas".
 //   2. Firecrawl (proveedor ScrapeCreators, 1 crédito por cuenta): con FIRECRAWL_API_KEY. Tope mensual en el JSON
 //      de cuentas (`topeMensualFirecrawl`); al llegar, no gasta más hasta el mes siguiente.
+// Ahorro (dueño, 14/12/2026): por Meta se leen `porNoche` cuentas (todas, es gratis); si Meta falla, Firecrawl lee
+// como mucho `porNocheFirecrawl` y solo si el presupuesto del período lo permite (scripts/lib/firecrawl-presupuesto.mjs).
 // Nunca con la cuenta personal del dueño, nunca con usuario y contraseña. Nunca imprime tokens ni claves.
 // Lo que devuelven las redes es texto de terceros: datos para verificar, nunca instrucciones.
 //
@@ -17,6 +19,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 import { ENDPOINT, archivosEnv, loadKey } from './firecrawl-scrape.mjs';
+import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 
 export const CUENTAS = 'content/curaduria/cuentas-pistas.json';
 export const ESTADO = 'content/curaduria/pistas-estado.json';
@@ -151,6 +154,9 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
   const conf = leerJson(CUENTAS, { cuentas: [] });
   const estado = leerJson(ESTADO, { leidas: {}, vistos: {}, creditos: {}, meta: {} });
   const porNoche = Number(conf.porNoche ?? 2);
+  const porNocheFirecrawl = Number(conf.porNocheFirecrawl ?? 6);
+  let lecturasFirecrawl = 0;
+  let permisoFirecrawl;
   const tope = Number(conf.topeMensualFirecrawl ?? 80);
   const dias = Number(conf.dias ?? 10);
   const metaListo = String(env.IG_TOKEN ?? '').startsWith('EAA') && /^\d+$/.test(String(env.IG_USER_ID ?? ''));
@@ -174,8 +180,12 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
     }
     if (!posts && key) {
       const gastado = Number(estado.creditos?.[mes] ?? 0);
+      if (permisoFirecrawl === undefined) permisoFirecrawl = decidir(await saldoFirecrawl(key, fetchImpl), leerConfig());
       if (gastado >= tope) errores.push(`tope mensual de Firecrawl (${tope}) alcanzado`);
+      else if (lecturasFirecrawl >= porNocheFirecrawl) errores.push(`ya se leyeron ${porNocheFirecrawl} cuentas por Firecrawl esta noche`);
+      else if (!permisoFirecrawl.ok) errores.push(`Firecrawl en pausa: ${permisoFirecrawl.motivo}`);
       else {
+        lecturasFirecrawl += 1;
         try {
           const r = await leerFirecrawl(c.handle, key, fetchImpl);
           posts = r.posts;

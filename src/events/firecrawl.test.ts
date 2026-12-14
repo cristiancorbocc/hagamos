@@ -1,6 +1,56 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { ENDPOINT, MAX_CHARS, fetchRawHtml, loadKey, pickMarkdown, pickRawHtml, rawHtmlBody, scrapeBody, urlProblem } from '../../scripts/firecrawl-scrape.mjs';
+import { ENDPOINT, MAX_CHARS, fetchRawHtml, leerCache, guardarCache, loadKey, textoDirecto, pickMarkdown, pickRawHtml, rawHtmlBody, scrapeBody, urlProblem } from '../../scripts/firecrawl-scrape.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { decidir, ritmoIdeal, saldoFirecrawl } from '../../scripts/lib/firecrawl-presupuesto.mjs';
+
+describe('presupuesto de Firecrawl (dueño, 14/12/2026)', () => {
+  const saldo = (restante: number) => ({ restante, plan: 1000, inicio: '2026-12-06T20:44:24Z', fin: '2027-01-06T20:44:24Z' });
+  const base = { holgura: 25, base: { desde: '2026-12-14T17:00:00Z', saldo: 454 } };
+  const ahora = Date.parse('2026-12-24T17:00:00Z');
+  it('reparte parejo lo que quedaba en la base hasta el fin del período', () => {
+    // del 14/12 al 06/01 son ~23,2 días; el 24/12 faltan ~13,2: deberían quedar ~258
+    expect(ritmoIdeal(saldo(300), base, ahora)).toBeGreaterThan(250);
+    expect(ritmoIdeal(saldo(300), base, ahora)).toBeLessThan(265);
+  });
+  it('el curador lee si va dentro del ritmo y espera si va adelantado', () => {
+    expect(decidir(saldo(300), base, { ahora }).ok).toBe(true);
+    const adelantado = decidir(saldo(200), base, { ahora });
+    expect(adelantado.ok).toBe(false);
+    expect(adelantado.motivo).toMatch(/adelantado/);
+  });
+  it('el robot de agenda tiene prioridad, pero frena en el piso', () => {
+    expect(decidir(saldo(200), base, { ahora, prioridad: 'alta' }).ok).toBe(true);
+    expect(decidir(saldo(5), base, { ahora, prioridad: 'alta' }).ok).toBe(false);
+  });
+  it('en un período nuevo el ritmo usa el plan completo', () => {
+    const nuevo = { restante: 1000, plan: 1000, inicio: '2027-01-06T20:44:24Z', fin: '2027-02-06T20:44:24Z' };
+    expect(ritmoIdeal(nuevo, base, Date.parse('2027-01-06T20:44:24Z'))).toBe(1000);
+  });
+  it('sin dato de saldo no frena, y la consulta del saldo no rompe si la API falla', async () => {
+    expect(decidir(null, base).ok).toBe(true);
+    expect(await saldoFirecrawl('k', async () => ({ ok: false }))).toBeNull();
+    const ok = async () => ({ ok: true, json: async () => ({ data: { remainingCredits: 10, planCredits: 1000, billingPeriodStart: 'a', billingPeriodEnd: 'b' } }) });
+    expect(await saldoFirecrawl('k', ok)).toMatchObject({ restante: 10, plan: 1000 });
+  });
+});
+
+describe('lecturas gratis antes de Firecrawl', () => {
+  it('usa la página directa si trae texto o eventos en JSON-LD, y no un cascarón de JavaScript', () => {
+    const largo = '<p>' + 'Funciones de teatro en la sala principal. '.repeat(60) + '</p>';
+    expect(textoDirecto(`<html><script>var x=1</script>${largo}</html>`)).toMatch(/Funciones de teatro/);
+    expect(textoDirecto('<html><div id="root"></div><script src="app.js"></script></html>')).toBe('');
+    const ld = '<script type="application/ld+json">{"@type":"TheaterEvent","name":"Obra"}</script><div id="root"></div>';
+    expect(textoDirecto(ld)).toMatch(/TheaterEvent/);
+  });
+  it('la misma URL sale de la caché del día', () => {
+    const url = `https://ejemplo.com.ar/cartelera-${Math.random()}`;
+    expect(leerCache(url)).toBe('');
+    guardarCache(url, 0, 'texto');
+    expect(leerCache(url)).toBe('texto');
+    expect(leerCache(url, 0, Date.now() + 21 * 3_600_000)).toBe('');
+  });
+});
 
 describe('plan B de los curadores con Firecrawl', () => {
   it('toma la clave del entorno y, si no está, no inventa una', () => {

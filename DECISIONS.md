@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Firecrawl con presupuesto y pistas de Instagram todas las noches (14/12/2026, dueño: "optimizar Firecrawl para no quedarnos sin créditos pero tener la agenda más que completa")
+
+- Diagnóstico: 1000 créditos por período mensual; 546 gastados del 06 al 14/12 por curadores y robot de agenda (las pistas por Meta gastaron 0; el conector de Firecrawl de las sesiones de Claude es otra cuenta).
+- `firecrawl-scrape.mjs`: caché del día y lectura directa gratis antes de gastar; ritmo parejo hasta fin de período (`scripts/lib/firecrawl-presupuesto.mjs`, base 454 el 14/12, holgura 25). Código 3 = sin presupuesto hoy. El robot de agenda tiene prioridad (piso 5).
+- Pistas de redes: `porNoche` 24 por Meta (todas, gratis), `porNocheFirecrawl` 6 si Meta falla.
+- Comprar más créditos sigue siendo decisión del dueño.
+
 ## Mejora diaria (14/12/2026)
 
 - Corrida acotada: `npm run check` en verde. Revisados 10 planes familiares (`familia-010` a `familia-019`): pasos posibles hoy, sin precios ni horarios; `updatedAt` = hoy. Lote de mañana dejado.

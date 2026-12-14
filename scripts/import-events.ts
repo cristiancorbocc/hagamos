@@ -25,6 +25,8 @@ import { fileURLToPath } from 'node:url';
 import { importComplejoTeatral } from '../src/events/complejoTeatral.ts';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { archivosEnv, fetchRawHtml, loadKey } from './firecrawl-scrape.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import {
   agendaConPagina,
   armarAgenda,
@@ -134,6 +136,9 @@ async function fetchHtml(url: string, { planB = true }: { planB?: boolean } = {}
   // Los sitios privados de solo hechos no lo usan: si bloquean, no se insiste.
   const key = planB && response.status === 403 ? loadKey(process.env, archivosEnv()) : '';
   if (!key) throw new Error(`respondió ${response.status}`);
+  // Prioridad alta (dueño, 14/12/2026): el robot no mira el ritmo de los curadores, solo el piso del saldo.
+  const permiso = decidir(await saldoFirecrawl(key), leerConfig(), { prioridad: 'alta' });
+  if (!permiso.ok) throw new Error(`respondió ${response.status} y Firecrawl no se usa: ${permiso.motivo}`);
   const html = await fetchRawHtml(url, key);
   console.log(`plan B: ${url} respondió 403 y se leyó por Firecrawl`);
   return html;

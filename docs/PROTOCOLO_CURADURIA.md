@@ -21,7 +21,7 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
   agendas y entra todo lo que falte. Bitácora: `ticketeras: N vistas, N faltaban, N sumadas` por fuente.
 - **WebFetch primero; si vuelve vacío o sin fechas, Firecrawl automático** (`node scripts/firecrawl-scrape.mjs <url>`,
   con `--esperar 3000` si hace falta). Pasa en casi todas las ticketeras y carteleras armadas con JavaScript. Código 2 =
-  sin clave: seguir sin esa fuente y anotarlo.
+  sin clave: seguir sin esa fuente y anotarlo. Código 3 = presupuesto del día agotado (ver "Presupuesto de Firecrawl").
 - **Robot de agenda (dueño, 12/12/2026):** si una fuente abierta le responde 403, la lee por Firecrawl en HTML crudo
   (`fetchRawHtml`); solo ante 403 y con clave cargada.
 - **Fuente caída (12/12/2026, CUR-09):** una falla de DNS o un dominio estacionado saca el plan recién en la 2.ª
@@ -66,6 +66,19 @@ orquestador lo lee en producción todos los días: rojo debajo de 1000, amarillo
 agenda vence sola). Con amarillo o rojo, la corrida siguiente de los curadores (agenda, gastronómico, escapadas) suma
 hasta volver a pasar 1100, con la misma verificación de siempre. Los lugares rinden más que la agenda: no vencen.
 Fuentes que rindieron el 14/12 para lugares: ver la entrada de ese día en `content/learnings-log.md`.
+
+## Presupuesto de Firecrawl (dueño, 14/12/2026: "no quedarnos sin créditos pero tener la agenda más que completa")
+
+El plan trae 1000 créditos por período mensual (1 por página leída; 2 por búsqueda). El 14/12 se habían gastado 546 en
+8 días, todo por los curadores y el robot de agenda: las pistas de Instagram van por Meta y no gastan.
+- `scripts/firecrawl-scrape.mjs` gasta solo como último recurso: primero la caché del día (20 h) y la lectura directa con
+  navegador común (si la página ya trae el texto o JSON-LD de eventos). Las dos son gratis.
+- Ritmo parejo (`scripts/lib/firecrawl-presupuesto.mjs`, base en `content/curaduria/firecrawl-presupuesto.json`): si el
+  gasto del período va adelantado, el script sale con código 3 y no gasta. El robot de agenda (Palacio Libertad y
+  Complejo Teatral, 2 páginas por día) tiene prioridad y solo frena con 5 créditos.
+- Pistas de redes: por Meta se leen las 24 cuentas cada noche (gratis); si Meta falla, Firecrawl lee 6 como mucho.
+- El parte del orquestador muestra el saldo y el ritmo por día; rojo con menos de 50 créditos.
+- Más créditos cuestan plata: solo con aprobación del dueño.
 
 ## Radar semanal de fuentes: el sitio busca fuentes solo (dueño, 12/12/2026)
 El dueño (12/12/2026): "Que pueda encontrarlos sólo, no esperar a que yo tenga que venir con el input. Proactividad

@@ -38,7 +38,7 @@ Reglas de validación (las controlan los tests):
 | Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
 
 **Páginas armadas por JavaScript (06/12/2026):** si WebFetch vuelve vacío, los curadores usan
-`node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v2/scrape` sin caché, Markdown limpio; necesita `FIRECRAWL_API_KEY`).
+`node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v2/scrape` sin caché, Markdown limpio; necesita `FIRECRAWL_API_KEY`). Antes de gastar prueba gratis (caché del día y lectura directa) y respeta el presupuesto del período: código 3 = sin presupuesto hoy (`docs/PROTOCOLO_CURADURIA.md`).
 Sirve para renderizar, no para saltar bloqueos: lo marcado ⛔ sigue afuera, y también robots.txt, login y captcha.
 
 **Catálogo y modos de búsqueda (08/12/2026):** el detalle de cada fuente (vertical, acceso y estado) vive en

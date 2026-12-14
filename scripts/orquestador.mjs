@@ -10,6 +10,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import {
   AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
+import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
+import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import { ROBOTS_RELOJ, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
@@ -201,6 +203,18 @@ const agenda = evaluarAgenda(
   if (fuentes.nota) {
     agenda.estado = peor(agenda.estado, fuentes.estado);
     agenda.nota += ` · ${fuentes.nota}`;
+  }
+}
+
+// Créditos de Firecrawl (dueño, 14/12/2026): saldo contra el ritmo parejo del período (la consulta no gasta).
+if (!SIN_RED) {
+  const key = loadKey(process.env, archivosEnv());
+  const saldo = key ? await saldoFirecrawl(key) : null;
+  if (saldo) {
+    const p = decidir(saldo, leerConfig());
+    agenda.nota += ` · Firecrawl: quedan ${saldo.restante} de ${saldo.plan} hasta el ${saldo.fin.slice(8, 10)}/${saldo.fin.slice(5, 7)} (${p.porDia} por día)${p.ok ? '' : ', curadores en pausa por ritmo'}`;
+    if (saldo.restante < 50) agenda.estado = peor(agenda.estado, ROJO);
+    else if (!p.ok) agenda.estado = peor(agenda.estado, AMARILLO);
   }
 }
 

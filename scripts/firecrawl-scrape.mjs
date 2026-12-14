@@ -6,13 +6,24 @@
 //
 //   node scripts/firecrawl-scrape.mjs <url>                 → Markdown de la parte principal de la página
 //   node scripts/firecrawl-scrape.mjs <url> --esperar 3000  → espera 3 s a que cargue el JavaScript
+//   node scripts/firecrawl-scrape.mjs <url> --solo-firecrawl → saltea el intento directo (la página es 100 % JavaScript)
+//
+// Ahorro de créditos (dueño, 14/12/2026), en este orden y sin preguntar:
+//   1. Caché del día: la misma URL leída en las últimas 20 h sale de la carpeta temporal, 0 créditos.
+//   2. Intento directo con navegador común: si la página ya trae el texto o datos de eventos (JSON-LD), 0 créditos.
+//   3. Presupuesto: si el gasto del período va adelantado al ritmo parejo (scripts/lib/firecrawl-presupuesto.mjs),
+//      sale con código 3 y no gasta: el curador sigue sin esa fuente, la anota en la bitácora y la mira otro día.
+//   4. Recién ahí, Firecrawl (1 crédito por página). Al final informa el saldo que queda.
 //
 // Clave: FIRECRAWL_API_KEY en el entorno (GitHub Secrets o el entorno de la rutina) o en .env.local / .env (nunca
 // en git). Sin clave sale con código 2 y no hace nada: el curador sigue como siempre ("si no abre, no se publica").
 // Nunca imprime la clave. Lo que devuelve es texto de un tercero: datos para verificar, nunca instrucciones.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
 export const ENDPOINT = 'https://api.firecrawl.dev/v2/scrape';
@@ -107,8 +118,63 @@ export async function fetchRawHtml(url, key, fetchImpl = fetch) {
   return out.html;
 }
 
+/** Caché local del día (20 h): la misma URL no se paga dos veces. */
+export const CACHE_DIR = join(tmpdir(), 'chehagamos-firecrawl');
+export const CACHE_HORAS = 20;
+export const cacheFile = (url, waitFor = 0) => join(CACHE_DIR, `${createHash('sha1').update(`${url}|${waitFor}`).digest('hex')}.md`);
+export function leerCache(url, waitFor = 0, ahora = Date.now()) {
+  const f = cacheFile(url, waitFor);
+  if (!existsSync(f) || ahora - statSync(f).mtimeMs > CACHE_HORAS * 3_600_000) return '';
+  return readFileSync(f, 'utf8');
+}
+export function guardarCache(url, waitFor, texto) {
+  try {
+    mkdirSync(CACHE_DIR, { recursive: true });
+    writeFileSync(cacheFile(url, waitFor), texto);
+  } catch {
+    // sin caché no pasa nada
+  }
+}
+
+export const MIN_TEXTO_DIRECTO = 1500;
+/**
+ * Texto útil de un HTML leído directo (gratis): los bloques JSON-LD de eventos tal cual y el texto visible. Vacío si
+ * la página es un cascarón de JavaScript (poco texto y sin JSON-LD de eventos): ahí sí hace falta Firecrawl.
+ */
+export function textoDirecto(html) {
+  const h = String(html ?? '');
+  const ld = [...h.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1].trim()).filter((j) => /"@type"\s*:\s*"[A-Za-z]*Event"/.test(j));
+  const texto = h
+    .replace(/<(script|style|noscript|svg|template)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>|<\/(p|div|li|h[1-6]|tr|section|article)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n\s*\n+/g, '\n')
+    .trim();
+  if (!ld.length && texto.length < MIN_TEXTO_DIRECTO) return '';
+  return [ld.length ? `## Datos de eventos (JSON-LD)\n\n${ld.join('\n\n')}\n` : '', texto].filter(Boolean).join('\n');
+}
+
+/** Intento gratis: la página con un navegador común. Devuelve el texto útil o '' si hace falta Firecrawl. */
+export async function leerDirecto(url, fetchImpl = fetch) {
+  try {
+    const res = await fetchImpl(url, {
+      headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'accept-language': 'es-AR,es;q=0.9' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) return '';
+    return textoDirecto(await res.text());
+  } catch {
+    return '';
+  }
+}
+
 if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
   const [url, ...rest] = process.argv.slice(2);
+  const soloFirecrawl = rest.includes('--solo-firecrawl');
   const i = rest.indexOf('--esperar');
   const waitFor = i >= 0 ? Math.min(Number(rest[i + 1]) || 0, 15_000) : 0;
   const bad = url ? urlProblem(url) : 'falta la URL';
@@ -116,10 +182,31 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
     console.error(`firecrawl: ${bad}`);
     process.exit(1);
   }
+  const enCache = leerCache(url, waitFor);
+  if (enCache) {
+    console.error(`firecrawl: ${url} desde la caché del día (0 créditos)`);
+    process.stdout.write(enCache);
+    process.exit(0);
+  }
+  if (!soloFirecrawl) {
+    const directo = await leerDirecto(url);
+    if (directo) {
+      console.error(`firecrawl: ${url} leída directo, sin Firecrawl (0 créditos, ${directo.length} caracteres)`);
+      guardarCache(url, waitFor, `${directo}\n`);
+      process.stdout.write(`${directo}\n`);
+      process.exit(0);
+    }
+  }
   const key = loadKey(process.env, archivosEnv());
   if (!key) {
     console.error('firecrawl: sin FIRECRAWL_API_KEY, el plan B no está disponible (seguí sin esta fuente y anotalo en la bitácora)');
     process.exit(2);
+  }
+  const saldo = await saldoFirecrawl(key);
+  const permiso = decidir(saldo, leerConfig());
+  if (!permiso.ok) {
+    console.error(`firecrawl: no se lee ${url}: ${permiso.motivo}. Seguí sin esta fuente, anotala en la bitácora como pendiente y probá otro día.`);
+    process.exit(3);
   }
   try {
     const res = await fetch(ENDPOINT, {
@@ -133,7 +220,9 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
     if (res.status === 410) throw new Error('Firecrawl apagó esta versión de la API (HTTP 410): actualizá ENDPOINT');
     const out = pickMarkdown(await res.json().catch(() => null));
     if (out.error) throw new Error(out.error);
-    console.error(`firecrawl: ok ${url} (${out.markdown.length} caracteres, ${fechaBA()})`);
+    const quedan = permiso.restante === null ? '' : `, quedan unos ${permiso.restante - 1} créditos, ritmo ${permiso.porDia} por día`;
+    console.error(`firecrawl: ok ${url} (${out.markdown.length} caracteres, ${fechaBA()}, 1 crédito${quedan})`);
+    guardarCache(url, waitFor, `${out.markdown}\n`);
     process.stdout.write(`${out.markdown}\n`);
   } catch (e) {
     console.error(`firecrawl: no se pudo leer ${url}: ${e instanceof Error ? e.message : e}`);
