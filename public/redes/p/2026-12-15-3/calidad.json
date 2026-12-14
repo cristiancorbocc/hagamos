@@ -1,18 +1,14 @@
 {
   "fotos": [],
   "maxUpscale": 1.15,
-  "guion": "4bf69dee89884933",
+  "guion": "b2729cb6f969721b",
   "numeros": [
     1,
     2,
     3,
     4
   ],
-  "at": "2026-12-13T17:16:50.919Z",
+  "at": "2026-12-14T04:45:18.564Z",
   "zonas": "2026-12-11-maqueta",
-  "zonaSegura": [],
-  "sinMapa": [
-    "mercat-villa-crespo",
-    "la-board-game-house"
-  ]
+  "zonaSegura": []
 }

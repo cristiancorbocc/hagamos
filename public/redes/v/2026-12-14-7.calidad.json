@@ -1,5 +1,5 @@
 {
-  "guion": "2eae6cb71c1a92c3",
+  "guion": "6bbf2efd7b35493f",
   "numeros": [
     1,
     2,
@@ -10,7 +10,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 292016,
+  "bitrate": 260008,
   "seconds": 22.3,
   "music": "cama-lofi-voz-82",
   "voz": "es-AR-ElenaNeural",
@@ -20,7 +20,7 @@
   "vozPerfil": "charla",
   "sfx": true,
   "portada": 0.2,
-  "at": "2026-12-13T18:35:06.007Z",
+  "at": "2026-12-14T04:46:02.561Z",
   "ok": true,
   "problems": []
 }
