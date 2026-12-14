@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-14T10:58:15.810Z",
+  "fetchedAt": "2026-12-14T11:13:46.636Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
     "follows_count": 2,
-    "media_count": 78
+    "media_count": 79
   },
   "media": [
+    {
+      "id": "17924870949244320",
+      "caption": "Buenos Aires tiene 58 restaurantes en la Guía Michelin. Uno solo tiene dos estrellas.\n\n5 con estrella, 11 Bib Gourmand y 42 recomendados.\n\n¿Cuántos probaste? Co",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
+      "timestamp": "2026-12-14T10:58:50+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18145167103618495",
       "caption": "Cómo hacer Barracas sin perderte lo bueno, en tres pasos.\n\n1. Pasaje Lanín: una cuadra con las fachadas cubiertas de mosaicos\n2. Circuito Cultural Barracas: tea",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
       "timestamp": "2026-12-14T00:58:34+0000",
       "insights": {
-        "reach": 120,
+        "reach": 121,
         "views": 147,
         "saved": 0,
         "shares": 0,
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
-        "reach": 75,
-        "views": 86,
+        "reach": 77,
+        "views": 87,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -64,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5M6dNCPzG/",
       "timestamp": "2026-12-13T15:29:18+0000",
       "insights": {
-        "reach": 65,
-        "views": 80,
+        "reach": 67,
+        "views": 82,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -307,22 +323,6 @@
         "reach": 51,
         "views": 69,
         "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
-      }
-    },
-    {
-      "id": "18076482968604008",
-      "caption": "Un viernes en Monserrat: cinco paradas con historia, más allá de la plaza.\n\nManzana de las Luces: edificios coloniales con la Iglesia de San Ignacio, la más ant",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DgzkXxSTLFv/",
-      "timestamp": "2026-12-11T10:58:54+0000",
-      "insights": {
-        "reach": 61,
-        "views": 66,
-        "saved": 1,
         "shares": 0,
         "total_interactions": 1
       }
