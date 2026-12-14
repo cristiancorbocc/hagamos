@@ -59,6 +59,14 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
 - Una fuente que da 3 corridas seguidas sin planes nuevos o que se cae pasa a `estado: "dormida"` (se mira una vez
   por semana) y se dice en la bitácora.
 
+## Piso de 1000 planes (dueño, 14/12/2026: "la web no puede tener menos de 1000 planes")
+
+El contador "en la guía" de la portada (agenda vigente + lugares + escapadas) nunca baja de 1000. El parte del
+orquestador lo lee en producción todos los días: rojo debajo de 1000, amarillo debajo de 1100 (colchón, porque la
+agenda vence sola). Con amarillo o rojo, la corrida siguiente de los curadores (agenda, gastronómico, escapadas) suma
+hasta volver a pasar 1100, con la misma verificación de siempre. Los lugares rinden más que la agenda: no vencen.
+Fuentes que rindieron el 14/12 para lugares: ver la entrada de ese día en `content/learnings-log.md`.
+
 ## Radar semanal de fuentes: el sitio busca fuentes solo (dueño, 12/12/2026)
 El dueño (12/12/2026): "Que pueda encontrarlos sólo, no esperar a que yo tenga que venir con el input. Proactividad
 espero". Por eso, **todos los lunes**, antes del barrido, el curador corre el radar de fuentes. WebSearch y WebFetch

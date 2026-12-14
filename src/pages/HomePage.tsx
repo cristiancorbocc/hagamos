@@ -10,7 +10,7 @@ import { PlanThumb } from '../components/PlanThumb';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, formatDay, highlights, ultimosDias } from '../events/agenda';
-import { PLACES_COUNT } from '../places/count';
+import { ESCAPADAS_COUNT, PLACES_COUNT } from '../places/count';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { MONTHS, monthPath } from '../events/month';
 import { fechaChip, fechasCercanas } from '../events/fechas';
@@ -65,7 +65,8 @@ export function HomePage() {
   const fecha = fechasCercanas(today, 14)[0];
   const nToday = filterEvents(AGENDA_EVENTS, 'today', today).length;
   const nWeek = filterEvents(AGENDA_EVENTS, 'week', today).length;
-  const nAll = filterEvents(AGENDA_EVENTS, 'all', today).length + PLACES_COUNT;
+  // Agenda vigente + lugares + escapadas: todo lo que está en la guía (piso de 1000, dueño 14/12/2026).
+  const nAll = filterEvents(AGENDA_EVENTS, 'all', today).length + PLACES_COUNT + ESCAPADAS_COUNT;
   const stats = [
     { n: nToday, label: nToday === 1 ? 'actividad hoy' : 'actividades hoy', to: '/agenda?cuando=hoy', ev: 'hoy' },
     { n: nWeek, label: 'esta semana', to: '/agenda?cuando=semana', ev: 'semana' },

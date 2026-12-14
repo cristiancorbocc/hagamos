@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { ROBOTS_RELOJ, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
@@ -161,6 +161,7 @@ try {
 
 // 3) Producción
 let produccion = { estado: VERDE, nota: 'sin revisar (--sin-red)' };
+let piso = null;
 if (!SIN_RED) {
   const rutas = ['/', '/agenda', '/escapadas', '/blog', '/sitemap.xml', '/llms.txt'];
   const malas = [];
@@ -170,6 +171,7 @@ if (!SIN_RED) {
     try {
       const res = await fetch(`${SITE}${r}`, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'chehagamos-orquestador' } });
       if (!res.ok) malas.push(`${r} → ${res.status}`);
+      else if (r === '/') piso = evaluarPisoPlanes(await res.text());
       lenta = Math.max(lenta, Date.now() - t0);
     } catch (e) {
       malas.push(`${r} → ${e.name === 'TimeoutError' ? 'no respondió en 15 s' : e.message}`);
@@ -178,6 +180,11 @@ if (!SIN_RED) {
   produccion = malas.length
     ? { estado: ROJO, nota: `www.chehagamos.com con problemas: ${malas.join(', ')}` }
     : { estado: lenta > 3000 ? AMARILLO : VERDE, nota: `www.chehagamos.com responde (${rutas.length} páginas clave, la más lenta ${lenta} ms)` };
+  // Piso de 1000 planes (dueño, 14/12/2026): el contador de la portada publicada.
+  if (piso) {
+    produccion.estado = peor(produccion.estado, piso.estado);
+    produccion.nota += ` · ${piso.nota}`;
+  }
 }
 const guardian = evaluarGuardian(leerJson('content/guardian/latest.json'));
 const agenda = evaluarAgenda(

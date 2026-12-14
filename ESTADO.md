@@ -37,6 +37,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Piso de 1000 planes (14/12, dueño: "la web no puede tener menos de 1000 planes"):** +262 lugares verificados ese día (comer y noche 78, cultura 108, aire libre 76; fuentes: turismo.buenosaires.gob.ar, buenosaires.gob.ar/cultura, Time Out 2025-2026, La Nación), barrios controlados con USIG; el contador "en la guía" suma también las escapadas (66). Total ≈1050 (669 lugares + agenda vigente + escapadas). El parte del orquestador lee el contador en producción: rojo <1000, amarillo <1100; con amarillo los curadores suman (`docs/PROTOCOLO_CURADURIA.md`). Banco de fotos de referencia agrandado de 401 a 507 (Commons, revisadas a mano).
 - **Redes, moldes de video (13–14/12, dueño):** 12 moldes aprobados (skill `hagamos-redes-comunicacion`), TikTok también con música, cortina a −39 LUFS. Formato 14 = comercial de marca (skill `hagamos-video-comercial`, molde `Marca.tsx`), 1 por día del 14/12 al 31/12: el manifiesto v3 sale el 14/12 a las 22:00 (cedió el turno el paseo de Balvanera, en `content/social/retiradas/`). Próximo: pieza 2 del formato 14.
 - **Redes, reglas del dueño del 13/12 (0 compartidos en 60 piezas):** nada repetido en el mes (`scripts/social/sin-repetir.mjs`
   en `validate.mjs` y `reemplazo.mjs`: lugar 30 días, tema 1 por semana, historia hasta 2 por semana), Instagram solo reels

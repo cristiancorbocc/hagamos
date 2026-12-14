@@ -69,16 +69,6 @@
       "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
     },
     {
-      "id": "casa-cavia",
-      "nombre": "Casa Cavia",
-      "rubro": "restaurantes",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
       "id": "mishiguene",
       "nombre": "Mishiguene",
       "rubro": "restaurantes",
@@ -278,16 +268,6 @@
         "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mazacote"
       ],
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Confirmar barrio en la fuente. Sin sello: confirmar 2 años o más abierto."
-    },
-    {
-      "id": "la-poesia",
-      "nombre": "La Poesía",
-      "rubro": "cafes",
-      "barrio": "San Telmo",
-      "fuentes": [
-        "https://buenosaires.gob.ar/gcaba_historico/cafe-la-poesia"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
     },
     {
       "id": "el-gato-negro",

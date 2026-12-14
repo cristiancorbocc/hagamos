@@ -283,6 +283,22 @@ export function evaluarAgenda(eventos, hoy, bitacora = '') {
 }
 
 /**
+ * Piso de planes (dueño, 14/12/2026: "la web no puede tener menos de 1000 planes"). Lee el contador "en la guía" de
+ * la portada publicada (agenda vigente + lugares + escapadas). Rojo debajo de 1000; amarillo debajo de 1100 (colchón:
+ * la agenda vence sola todos los días). Los curadores suman hasta volver a pasar el colchón.
+ */
+export const PISO_PLANES = 1000;
+export const COLCHON_PLANES = 1100;
+export function evaluarPisoPlanes(htmlPortada) {
+  const m = /([\d.]+)<\/strong>(?:\s|<!--\s*-->)*en la guía/.exec(String(htmlPortada ?? ''));
+  if (!m) return { estado: AMARILLO, nota: 'no encontré el contador "en la guía" en la portada', total: null };
+  const total = Number(m[1].replace(/\./g, ''));
+  if (total < PISO_PLANES) return { estado: ROJO, nota: `${total} planes en la guía, debajo del piso de ${PISO_PLANES}: los curadores suman ya`, total };
+  if (total < COLCHON_PLANES) return { estado: AMARILLO, nota: `${total} planes en la guía (piso ${PISO_PLANES}, colchón ${COLCHON_PLANES}): sumar lugares o agenda`, total };
+  return { estado: VERDE, nota: `${total} planes en la guía (piso ${PISO_PLANES})`, total };
+}
+
+/**
  * Fuentes abiertas de la agenda (content/events.json) que el robot de las 03:30 no pudo leer (09/12/2026: Palacio
  * Libertad y Complejo Teatral responden 403 al robot desde el 07/12 y el parte seguía en verde porque el commit diario
  * salía igual). Cada actividad lleva `fetchedAt`: si la lectura más nueva de una fuente es anterior a hoy, no se leyó.

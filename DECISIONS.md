@@ -7,6 +7,12 @@
 - Propuestas nuevas: #32 búsqueda sin resultado con sugerencias, #33 fichas de agenda con más impresiones, #34 mandar guía por WhatsApp.
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N). Siguen sin aprobar #29, #30 y #31.
 
+## Piso de 1000 planes en la guía (14/12/2026, dueño: "La web no puede tener menos de 1000 planes")
+
+- Cuenta el contador "en la guía" de la portada: agenda vigente + lugares + escapadas (en auto y en avión). Antes no sumaba escapadas.
+- Alarma diaria en el parte del orquestador (`evaluarPisoPlanes`): rojo debajo de 1000, amarillo debajo de 1100. Los curadores suman hasta pasar 1100; los lugares rinden más porque no vencen.
+- El 14/12 se sumaron 262 lugares de fuentes abiertas verificadas ese día. Se descartaron patios de juegos con fuente de 2023 y lugares sin fuente 2025-2026.
+
 ## Redes: el 15/12 también sale 100% en moldes, con la pieza 2 del comercial (14/12/2026, dueño: «Si»)
 
 - El dueño aceptó seguir con el 15/12: los 7 pilotos aprobados se volvieron a renderizar con la cortina fija y 5 ocupan los turnos (Se termina, Mito, Barrio que no, A o B, Gratis y bueno). El mapa-barrio de Villa Crespo de las 08:00 pasó a `content/social/retiradas/`.

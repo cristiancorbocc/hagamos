@@ -1973,5 +1973,274 @@
  {
   "id": "la-farmacia-flores",
   "file": "La Farmacia.jpg"
+ },
+ {
+  "id": "la-poesia",
+  "file": "Café La Poesía.jpg"
+ },
+ {
+  "id": "thibon",
+  "file": "Café Thibon.jpg"
+ },
+ {
+  "id": "don-victoriano",
+  "file": "El Gato Negro - Bar Notable 04.JPG"
+ },
+ {
+  "id": "la-perla-boca",
+  "file": "La Perla - La Boca.jpg"
+ },
+ {
+  "id": "montecarlo-bar",
+  "file": "Café Montecarlo.jpg"
+ },
+ {
+  "id": "la-puerto-rico",
+  "file": "Cappuccino 7.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "shelter-coffee",
+  "file": "Cappuccino 8.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "hobby-cafe",
+  "file": "Latte art 3.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "la-kitchen",
+  "file": "Cup of espresso 02.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "clorindo",
+  "file": "Coffee Pour Over Setup.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "blanca-cafe",
+  "file": "Latte art 4.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "cuadra-cafe",
+  "file": "Classical Cappuccino in Savour Cafe.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "lab-tostadores",
+  "file": "Manual Brew V60.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "malcriada",
+  "file": "Espresso Coffee 01.jpg",
+  "ilustrativa": true
+ },
+ {
+  "id": "museo-roca",
+  "file": "Museo Roca, Buenos Aires 02.jpg"
+ },
+ {
+  "id": "museo-del-mate",
+  "file": "Museo del Mate, Buenos Aires 01.jpg"
+ },
+ {
+  "id": "museo-historico-sarmiento",
+  "file": "Museo Histórico Sarmiento.jpg"
+ },
+ {
+  "id": "museo-marq-arquitectura-y-diseno",
+  "file": "Museo de Arquitectura y Diseño.jpg"
+ },
+ {
+  "id": "museo-legislatura-portena",
+  "file": "Museo de la Legislatura de la Ciudad de Buenos Aires.jpg"
+ },
+ {
+  "id": "museo-convento-franciscano",
+  "file": "Museo Convento San Francisco y Catacumbas.jpg"
+ },
+ {
+  "id": "museo-fotografico-simik",
+  "file": "Museo Fotográfico Simik 1.jpg"
+ },
+ {
+  "id": "museo-nacional-historia-del-traje",
+  "file": "Museo de la Historia del Traje.jpg"
+ },
+ {
+  "id": "museo-judio-templo-libertad",
+  "file": "Templo Libertad - Congregación Israelita de la República Argentina 01.jpg"
+ },
+ {
+  "id": "centro-cultural-de-la-ciencia-c3",
+  "file": "Centro Cultural de la Ciencia (C3) 01.jpg"
+ },
+ {
+  "id": "buenos-aires-museo-bam",
+  "file": "Buenos Aires Museo.jpg"
+ },
+ {
+  "id": "museo-fragata-sarmiento",
+  "file": "Fragata Sarmiento en Madero.JPG"
+ },
+ {
+  "id": "museo-corbeta-uruguay",
+  "file": "Corbeta Uruguay - Puerto Madero.jpg"
+ },
+ {
+  "id": "centro-metropolitano-de-diseno",
+  "file": "Centro Metropolitano de Diseño 01.JPG"
+ },
+ {
+  "id": "centro-cultural-borges",
+  "file": "Centro Cultural Borges - Pabellón I.JPG"
+ },
+ {
+  "id": "marco-museo-arte-contemporaneo-la-boca",
+  "file": "MARCO-La-Boca-museo.jpg"
+ },
+ {
+  "id": "teatro-liceo",
+  "file": "Teatro Liceo - Buenos Aires.JPG"
+ },
+ {
+  "id": "teatro-sarmiento",
+  "file": "Teatro Sarmiento de la ciudad de Buenos Aires.jpg"
+ },
+ {
+  "id": "teatro-premier",
+  "file": "Teatro Premier.jpg"
+ },
+ {
+  "id": "museo-de-la-casa-rosada",
+  "file": "Museo Casa Rosada - Antigua entrada.jpg"
+ },
+ {
+  "id": "museo-nacional-ferroviario",
+  "file": "Museo Nacional Ferroviario.JPG"
+ },
+ {
+  "id": "parque-rivadavia",
+  "file": "Parque Rivadavia - Imagen aérea.jpg"
+ },
+ {
+  "id": "parque-los-andes",
+  "file": "Parque Los Andes.jpg"
+ },
+ {
+  "id": "parque-micaela-bastidas",
+  "file": "Parque Micaela Bastidas 1.jpg"
+ },
+ {
+  "id": "plaza-mafalda",
+  "file": "Plaza Mafalda en Colegiales Buenos Aires.jpg"
+ },
+ {
+  "id": "plaza-armenia",
+  "file": "Plaza Armenia 01.jpg"
+ },
+ {
+  "id": "plaza-lavalle",
+  "file": "Plaza Lavalle - 2023.jpg"
+ },
+ {
+  "id": "parque-las-heras",
+  "file": "Parque Las Heras (Las Heras y Cnel. Díaz).JPG"
+ },
+ {
+  "id": "feria-plaza-houssay",
+  "file": "Plaza Houssay.jpg"
+ },
+ {
+  "id": "mirador-galeria-guemes",
+  "file": "Galería Güemes.jpg"
+ },
+ {
+  "id": "torre-monumental",
+  "file": "Torre Monumental, Buenos Aires.jpg"
+ },
+ {
+  "id": "hipodromo-argentino-de-palermo",
+  "file": "Hipódromo Argentino de Palermo.jpg"
+ },
+ {
+  "id": "tranvia-historico-de-caballito",
+  "file": "Tranvía Histórico de Buenos Aires 01.jpg"
+ },
+ {
+  "id": "museo-casa-rogelio-yrurtia",
+  "file": "Museo Casa de Yrurtia, fachada 2022.jpg"
+ },
+ {
+  "id": "avenida-melian-belgrano-r",
+  "file": "Avenida Melián, Belgrano \"R\".jpg"
+ },
+ {
+  "id": "pasajes-santa-rosa-rusell-soria",
+  "file": "Pasaje Russell.jpg"
+ },
+ {
+  "id": "galeria-solar-de-french",
+  "file": "Solar de French in San Telmo.jpg"
+ },
+ {
+  "id": "mercado-de-belgrano",
+  "file": "Ingreso al Mercado Belgrano.jpg"
+ },
+ {
+  "id": "parque-indoamericano",
+  "file": "ParqueIndoamericanoPlayaSur.jpg"
+ },
+ {
+  "id": "centro-cultural-de-la-cooperacion",
+  "file": "Centro Cultural de Cooperación (fachada).JPG"
+ },
+ {
+  "id": "museo-automovil-club-argentino",
+  "file": "Automóvil Club Argentino - Sede Central 01.jpg"
+ },
+ {
+  "id": "teatro-regio",
+  "file": "Teatro Regio, año 2023.jpg"
+ },
+ {
+  "id": "teatro-de-la-ribera",
+  "file": "TeatrodelaRibera-Frente.jpg"
+ },
+ {
+  "id": "teatro-coliseo",
+  "file": "Teatro coliseo gcba 01.jpg"
+ },
+ {
+  "id": "museo-etnografico-ambrosetti",
+  "file": "Museo Etnográfico de la UBA.JPG"
+ },
+ {
+  "id": "macba-museo-arte-contemporaneo",
+  "file": "Museo de Arte Contemporáneo de Buenos Aires.jpg"
+ },
+ {
+  "id": "parque-carlos-thays",
+  "file": "Parque Thays.jpg"
+ },
+ {
+  "id": "museo-mundial-del-tango",
+  "file": "Academia Nacional del Tango, Av. de Mayo, Buenos Aires.jpg"
+ },
+ {
+  "id": "parque-roca",
+  "file": "Parque Roca.png"
+ },
+ {
+  "id": "plaza-las-canitas",
+  "file": "Plaza de Las Cañitas.jpg"
+ },
+ {
+  "id": "reserva-ciudad-universitaria-costanera-norte",
+  "file": "ReservaNaturalCostaneraNorte-0066.jpg"
  }
 ]

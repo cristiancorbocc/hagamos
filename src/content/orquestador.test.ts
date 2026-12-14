@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarGuardian, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -262,4 +262,14 @@ describe('TikTok contado de verdad (dueño, 13/12/2026, CTR-02)', () => {
     const { md } = armarParte({ fecha: '2026-12-13', hora: '11:30', senales: [], turnos: { estado: VERDE, vencidos: 0, problemas: [] }, cobertura: { estado: VERDE, nota: 'ok' }, feriados: [], guardian: { estado: VERDE, nota: '' }, kpi: { estado: VERDE, filas: [], alertas: [] }, produccion: { estado: VERDE, nota: '' }, pedidos: [], tiktok: { estado: VERDE, nota: '3 publicados' } });
     expect(md).toMatch(/TikTok \(lo publica el dueño desde la bandeja\): 3 publicados/);
   });
+});
+
+describe('piso de 1000 planes (dueño, 14/12/2026)', () => {
+  const portada = (n: string) => `<li><strong>${n}</strong> <!-- -->en la guía</li>`;
+  it('rojo debajo de 1000, amarillo debajo del colchón y verde arriba', () => {
+    expect(evaluarPisoPlanes(portada('724')).estado).toBe(ROJO);
+    expect(evaluarPisoPlanes(portada('1050')).estado).toBe(AMARILLO);
+    expect(evaluarPisoPlanes(portada('1.120'))).toMatchObject({ estado: VERDE, total: 1120 });
+  });
+  it('sin contador en la portada avisa en amarillo', () => expect(evaluarPisoPlanes('<html></html>').estado).toBe(AMARILLO));
 });
