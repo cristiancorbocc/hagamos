@@ -10,6 +10,7 @@
     "publish_id": "p_inbox_url~v2.7718957318747097089",
     "mode": "bandeja",
     "format": "photo",
-    "at": "2026-12-14T00:58:46.008Z"
+    "at": "2026-12-14T00:58:46.008Z",
+    "estado": "SEND_TO_USER_INBOX"
   }
 }
