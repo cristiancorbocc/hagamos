@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-14T00:57:58.895Z",
+  "fetchedAt": "2026-12-14T01:13:32.742Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
     "follows_count": 2,
-    "media_count": 77
+    "media_count": 78
   },
   "media": [
+    {
+      "id": "18145167103618495",
+      "caption": "Cómo hacer Barracas sin perderte lo bueno, en tres pasos.\n\n1. Pasaje Lanín: una cuadra con las fachadas cubiertas de mosaicos\n2. Circuito Cultural Barracas: tea",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
+      "timestamp": "2026-12-14T00:58:34+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18488053597113940",
       "caption": "Devoto un domingo, según con quién vayas:\n\nEn pareja: Plaza Arenales, el centro del barrio, con casonas alrededor\nCon amigos: Café de García, bar notable abiert",
@@ -17,7 +33,7 @@
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
         "reach": 64,
-        "views": 73,
+        "views": 75,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 57,
+        "reach": 58,
         "views": 69,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "17980925307176014",
-      "caption": "Villa Crespo cambia según con quién vayas.\n\nEn pareja: Angelín, un clásico de barrio entre Villa Crespo y Palermo; probá la canchera en la barra\nCon amigos: Caf",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dgyfbd0Fvzf/",
-      "timestamp": "2026-12-11T00:56:11+0000",
-      "insights": {
-        "reach": 6,
-        "views": 18,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]
