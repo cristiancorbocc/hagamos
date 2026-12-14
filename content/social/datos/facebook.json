@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-14T20:43:33.177Z",
+  "fetchedAt": "2026-12-14T21:31:07.933Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109987843566504",
+      "createdAt": "2026-12-14T21:30:22+0000",
+      "url": "https://www.facebook.com/reel/1635028651184874/",
+      "text": "Desde Retiro llegás en tren a Baradero, un pueblo de 1615 a 150 km, con tres planes:\nla reserva Parque del Este, el río y el centro de las familias suizas. Mirá",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109942207566504",
       "createdAt": "2026-12-14T18:29:54+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-11T21:29:59+0000",
       "url": "https://www.facebook.com/reel/2673364009830753/",
       "text": "Dos museos para el finde.\n\nA) Colección Fortabat (Puerto Madero): arte argentino en un edificio de vidrio sobre el dique\nB) Museo Perlotti (Caballito): la casa ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108727069566504",
-      "createdAt": "2026-12-11T18:29:49+0000",
-      "url": "https://www.facebook.com/reel/1663746595232060/",
-      "text": "Un viernes en San Telmo, de la tarde a la noche:\nel Museo Histórico Nacional, la Pulpería Argentina, El Desnivel y Torquato Tasso. Confirmá días y horarios en l",
       "reactions": 0,
       "comments": 0,
       "shares": 0
