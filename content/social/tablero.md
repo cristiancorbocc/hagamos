@@ -1,12 +1,12 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-14 20:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-14 20:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 23 | 0 / 0 / 0 | 8.7 % | – | – | – |
+| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 57 | 0 / 0 / 0 | 3.5 % | – | – | – |
 | 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | 10 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 33 | 1 / 0 / 0 | 9.1 % | – | – | – |
+| 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 34 | 1 / 0 / 0 | 8.8 % | – | – | – |
 | 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
 | 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 98 | 2 / 0 / 0 | 2.0 % | 11 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 81 | 0 / 0 / 0 | 1.2 % | 134 | 1 / 0 / 0 | 0.7 % |

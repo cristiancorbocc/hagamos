@@ -11,11 +11,11 @@
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 97 | 0 | placas | 15 a 25 s | 3 heladerías con historia en Buenos Aires #Shorts |
+| 98 | 0 | placas | 15 a 25 s | 3 heladerías con historia en Buenos Aires #Shorts |
 | 64 | 0 | placas | 15 a 25 s | 3 planes de noche en Chacarita, según con quién vas #Shorts |
 | 59 | 0 | placas | 15 a 25 s | 5 paradas para un sábado de noche en Balvanera #Shorts |
 | 54 | 1 | placas | 15 a 25 s | El juego del calamar: The Experience llega a Buenos Aires #Shorts |
-| 49 | 0 | placas | 15 a 25 s | 3 pizzerías clásicas de Buenos Aires, un sábado #Shorts |
+| 50 | 1 | remotion-versus | 15 a 25 s | Fortabat o Perlotti: 2 museos de Buenos Aires para el finde #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
