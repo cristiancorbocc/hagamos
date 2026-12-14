@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-13T14:50:06.146Z",
+  "generadoEn": "2026-12-14T02:33:12.745Z",
   "fecha": "2026-12-13",
-  "hora": "11:50",
+  "hora": "23:33",
   "general": "🔴",
   "senales": [
     {
@@ -119,12 +119,19 @@
   ],
   "turnos": {
     "estado": "🟡",
-    "vencidos": 1,
+    "vencidos": 5,
     "problemas": [
       {
         "fecha": "2026-12-13",
         "hora": "08:00",
         "stem": "2026-12-13-3",
+        "grave": false,
+        "falta": "salió 14 min tarde (threads)"
+      },
+      {
+        "fecha": "2026-12-13",
+        "hora": "22:00",
+        "stem": "2026-12-13-4",
         "grave": false,
         "falta": "salió 14 min tarde (threads)"
       }
@@ -135,17 +142,20 @@
     "nota": "10/12 al 12/12: 89 % en hora (92 de 103; Instagram 90 %, Facebook 95 %, TikTok (bandeja) 91 %, YouTube 90 %, Threads 80 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
-    "estado": "🟢",
+    "estado": "🟡",
     "nota": "todos los turnos tienen pieza y validan."
   },
-  "feriados": [],
+  "feriados": [
+    "🟡 feriado 2026-12-25 (Navidad): 0 reservas validan, hacen falta 2",
+    "🟡 feriado 2027-01-01 (Año Nuevo): 0 reservas validan, hacen falta 2"
+  ],
   "guardian": {
     "estado": "🟢",
-    "nota": "1234 páginas sin problemas"
+    "nota": "1265 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 193 ms)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 964 ms)"
   },
   "kpi": {
     "estado": "🟡",
@@ -168,7 +178,7 @@
       ],
       [
         "Meta del mes",
-        "306 de 5000 (6.1 %) · ritmo 7 d 33/día · hace falta 248/día"
+        "304 de 5000 (6.1 %) · ritmo 7 d 33/día · hace falta 248/día"
       ],
       [
         "↳ Google",
@@ -180,7 +190,7 @@
       ],
       [
         "↳ Directo",
-        "76 sesiones (▲ 43 %) · 39 s · rebote 20 %"
+        "74 sesiones (▲ 40 %) · 40 s · rebote 18 %"
       ],
       [
         "↳ Otros sitios",
@@ -188,14 +198,14 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 933 contra 5000."
+      "Meta del mes fuera de ritmo: proyección 931 contra 5000."
     ]
   },
   "agenda": {
     "estado": "🟢",
-    "nota": "410 planes vigentes",
+    "nota": "440 planes vigentes",
     "cuenta": {
-      "total": 410,
+      "total": 440,
       "stand-up": 12,
       "Exposición": 41,
       "Paseo": 27,
@@ -203,7 +213,7 @@
       "Otros": 18,
       "Infantil": 22,
       "Deporte": 6,
-      "Música": 176,
+      "Música": 206,
       "Teatro": 48,
       "Feria": 20,
       "Danza": 6,
@@ -212,37 +222,38 @@
     }
   },
   "pedidos": [
-    "👤 Para el dueño: arreglar el formato de fecha \"sept\" en la agenda (src/events) o sumarlo al diccionario. _(content/agenda/bitacora.md)_"
+    "👤 Para el dueño: arreglar el formato de fecha \"sept\" en la agenda (src/events) o sumarlo al diccionario. _(content/agenda/bitacora.md)_",
+    "👤 Para el dueño: nada urgente. _(content/gastronomia/bitacora.md)_"
   ],
   "avisos": [],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
-      "estado": "🟢",
-      "atrasoMin": 10,
-      "nota": "tocaba 12-13 03:30 ART; guardó 12-13 03:51, atraso 10 min"
+      "estado": "🔴",
+      "atrasoMin": 930,
+      "nota": "tocaba 12-13 03:30 ART; guardó 12-13 19:12, atraso 930 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
-      "estado": "🟢",
-      "atrasoMin": 14,
-      "nota": "tocaba 12-13 04:30 ART; guardó 12-13 04:46, atraso 14 min"
+      "estado": "🔴",
+      "atrasoMin": 928,
+      "nota": "tocaba 12-13 04:30 ART; guardó 12-13 20:01, atraso 928 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
-      "estado": "🟡",
-      "atrasoMin": 46,
-      "nota": "tocaba 12-13 06:00 ART; guardó 12-13 06:58, atraso 46 min"
+      "estado": "🔴",
+      "atrasoMin": 925,
+      "nota": "tocaba 12-13 06:00 ART; guardó 12-13 21:36, atraso 925 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🔴",
-      "atrasoMin": 677,
-      "nota": "tocaba 12-13 00:20 ART; guardó 12-13 11:37, atraso 677 min"
+      "atrasoMin": 877,
+      "nota": "tocaba 12-13 00:20 ART; guardó 12-13 14:57, atraso 877 min"
     },
     {
       "id": "semanal",
