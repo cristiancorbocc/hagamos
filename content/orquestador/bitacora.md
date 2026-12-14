@@ -203,3 +203,9 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 **Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes, 100 % en hora; cola de las próximas 24 h completa y válida (`cobertura.mjs --horas 24`). Sin despachos.
 
 **Abierto:** 🔴 cobertura de agenda por Palacio Libertad y Complejo Teatral sin leer por el robot desde el 08/12 (403 a GitHub; conocido, decisión del 09/12 de no saltearlo, lo cubre el curador). Atrasos de cron de 90 a 110 min (🟡, GitHub atrasa). Meta del mes 🟡.
+
+## Orquestador (13/12/2026 23:30)
+
+**Redes 🟢:** los 5 turnos vencidos de hoy salieron en las 5 redes (solo Threads con 14 min de atraso en 08:00 y 22:00, el patrón de siempre); cola de las próximas 24 h completa y válida (`cobertura.mjs --horas 24`). Agenda de mañana: 0 ítems vencidos en `curated-events.json`. Sin despachos.
+
+**Abierto:** 🟡 faltan 2 reservas que validen para los feriados del 25/12 y el 01/01 (al aire libre o con `abreFeriado`; a tiempo, se despacha a `social-media-manager` el 20/12). 🟡 Atrasos de cron de GitHub de ~15 h el 13/12 (agenda, analytics, guardián, pistas): el parte los marca 🔴 pero las corridas guardaron; mirar mañana 11:30 que las de hoy lleguen a horario.
