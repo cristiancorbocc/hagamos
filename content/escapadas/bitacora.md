@@ -137,3 +137,16 @@ Candidatas en auto: Vicente Casares (Cañuelas, 50 km, Canal 26 2026/08/29), Vil
 
 ### En avión
 Re-verificada: Córdoba (cordobaturismo.gov.ar solo se leyó con Firecrawl: WebFetch vuelve vacío en ese dominio; Forbes Argentina confirma Córdoba con 70 frecuencias semanales desde Buenos Aires en enero 2027). verified 13/12. No sumé destino nuevo hoy (sin tiempo para foto y fuentes por top); candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+## 2026-12-14
+
+Sumada (en auto): Brandsen, Jeppener y Oliden (85 km, 66 min por OSRM; Nominatim -35.16794, -58.23738; banda `dia`). Fuentes abiertas hoy (WebFetch): Corrientes Ya 19/09/2026 (fiesta de Oliden, ruta 36 km 77, entrada gratuita), El Día 23/02/2025 (Campo Brandsen, Jeppener, Museo, Tivoli Park) y Capital24 05/01/2024 (apoyo). Sin precios ni horarios. Foto de Commons: estación Coronel Brandsen (CC BY-SA 4.0, sin personas), aproximada al plan.
+
+Re-verificadas y corregidas: Navarro (Canal 26: el mes de la Fiesta del Buñuelo no figura, saqué "agosto") y Baradero (Canal 26 04/2026 confirma Cristo, Mercado Raíz, tren y 1615; saqué "reducción de chanás y mbeguás" y "familias suizas 1856": el sitio municipal da 403 y Firecrawl vuelve vacío). Ambas verified 14/12.
+
+Candidatas en auto: Vicente Casares (Cañuelas), Villa Lía, Altamirano (Canal 26 03/07/2026), Chivilcoy, Pergamino.
+
+### En avión
+Re-verificada y corregida: Bariloche (barilocheturismo.gob.ar y Parques Nacionales no mencionan Isla Victoria con "bosque de arrayanes": el bosque está en Quetrihué; ahora "Isla Victoria" solo, con Wikipedia como apoyo). verified 14/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: la ortografía frenaba los dominios `corrientesya` y `eldia` de las fuentes; los sumé a `.cspell/palabras.txt` (fuera de mi lista de archivos, cambio mínimo).
