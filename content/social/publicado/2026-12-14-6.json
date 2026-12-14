@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7719228155026032646",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-14T18:29:26.496Z"
+    "at": "2026-12-14T18:29:26.496Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1945752103077008",
@@ -30,6 +31,8 @@
     "titulo": "Cómo ir a la Feria de San Telmo sin sufrir #Shorts",
     "huella": "chehagamos-2026-12-14-6",
     "texto_final": "Abre un solo día por semana: 3 pasos y una yapa para disfrutarla. La feria en el sitio: https://www.chehagamos.com/lugares/feria-san-telmo\n\n#buenosaires #santelmo #feria",
-    "link_final": "https://www.chehagamos.com/lugares/feria-san-telmo"
+    "link_final": "https://www.chehagamos.com/lugares/feria-san-telmo",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
