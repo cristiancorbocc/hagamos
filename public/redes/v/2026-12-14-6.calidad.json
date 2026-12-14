@@ -1,25 +1,24 @@
 {
-  "guion": "e66536d6faa20e43",
-  "numeros": [
-    3,
-    2,
-    1
-  ],
+  "guion": "af898d453eea21fb",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 320617,
-  "seconds": 20.6,
-  "music": "groove-house-tiktok-122",
+  "bitrate": 3061960,
+  "seconds": 30.3,
+  "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
-  "vozCierre": "te-tiramos",
-  "vozPerfil": "charla",
   "sfx": true,
-  "portada": 0.2,
-  "at": "2026-12-13T18:34:44.084Z",
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "sin-sufrir",
+    "musica": "Pixabay Music, cortina fija"
+  },
+  "at": "2026-12-14T05:03:06.718Z",
   "ok": true,
   "problems": []
 }

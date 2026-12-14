@@ -3,6 +3,7 @@
 ## Redes: la estrategia de moldes queda fija hasta nuevo aviso (14/12/2026, dueño)
 
 - Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 12 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.
+- «El 100% de los contenidos de hoy tienen que salir con la estrategia de este chat» (dueño, 14/12): los turnos de 08:00, 15:30 y 18:30 del 14/12 pasaron a piezas piloto aprobadas el 13/12 que no habían salido: La ciudad en números (Guía Michelin), Cómo hacer X sin sufrir (Feria de San Telmo) y Escapada sin auto (Baradero). Las viejas quedan en `content/social/retiradas/`. El 14/12 sale 100% en moldes.
 - Al 14/12, 4 de los turnos del 14 y 15/12 todavía eran formatos viejos del robot (mapa-barrio, ranking), porque el robot aún no arma los moldes solo. Eso es lo que falta.
 
 ## Pistas de Instagram: 21 cuentas y 6 por noche (14/12/2026, dueño: "Sumarlas")

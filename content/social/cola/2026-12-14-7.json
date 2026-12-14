@@ -1,149 +1,62 @@
 {
   "date": "2026-12-14",
   "publishAt": "18:30",
-  "pillar": "Plan para hoy",
+  "pillar": "Escapadas",
+  "molde": "escapada-sin-auto",
   "estilo": "papel",
-  "link": "https://www.chehagamos.com/lugares/los-inmortales",
-  "barrio": "San Nicolás",
-  "formatoEditorial": "mapa-barrio",
-  "motor": {
-    "modo": "explotacion"
+  "music": "ninguna",
+  "youtube": {
+    "title": "Escapada sin auto: Baradero en tren desde Retiro #Shorts",
+    "description": "Un pueblo de 1615 a 150 km, con reserva, río y centro histórico. La escapada completa: https://www.chehagamos.com/escapadas/baradero\n\n#buenosaires #escapadas #baradero"
   },
-  "sources": [
-    "src/places/places.ts#la-opera-corrientes",
-    "src/places/details.ts#la-opera-corrientes",
-    "src/places/places.ts#los-inmortales",
-    "src/places/details.ts#los-inmortales",
-    "src/places/places.ts#gran-rex",
-    "src/places/details.ts#gran-rex",
-    "src/places/places.ts#paseo-la-plaza",
-    "src/places/details.ts#paseo-la-plaza"
-  ],
-  "contexto": {
-    "dia_semana": "lunes",
-    "franja": "tarde",
-    "es_feriado": false,
-    "vispera_feriado": false,
-    "finde_largo": false,
-    "finde_xl": false,
-    "dias_libres_restantes": 0,
-    "after_office_ok": true,
-    "clima_caba": null,
-    "mood_calendario": "semana",
-    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-    "serie": "radar-de-barrio"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
   },
   "portada": {
     "familia": "B",
     "variante": "tipo-papel"
   },
-  "experimento": {
-    "hipotesis": "Un mapa de una sola avenida con cuatro paradas en orden y un gancho que afirma el momento (un lunes a la tarde) se guarda más que un mapa de barrio.",
-    "cambio": "Mapa de la avenida Corrientes un lunes a la tarde: café, pizza, teatro y stand-up en orden, a las 15:30 (sin Las Cuartetas ni Cadore desde el 13/12: ya habían salido en el mes)"
+  "link": "https://www.chehagamos.com/escapadas/baradero",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 12 «Escapada sin auto alquilado» aprobado por el dueño el 13/12/2026 con esta misma pieza: Baradero en tren desde Retiro.",
+    "musica": "Pixabay Music, cortina fija"
   },
+  "sources": [
+    "src/escapadas/escapadas.ts#baradero"
+  ],
   "slides": [
     {
       "kind": "cover",
-      "title": "Corrientes un lunes a la tarde, en este orden",
-      "subtitle": "4 paradas sobre la avenida"
-    },
-    {
-      "kind": "item",
-      "title": "La Ópera",
-      "lines": [
-        "Bar Notable de Corrientes desde 2026.",
-        "Un café para arrancar la tarde."
-      ],
-      "grafico": true,
-      "lugar": "la-opera-corrientes",
-      "barrio": "San Nicolás"
-    },
-    {
-      "kind": "item",
-      "title": "Los Inmortales",
-      "lines": [
-        "Pizzería de Corrientes de 1952.",
-        "Pizza a la piedra, finita y crocante."
-      ],
-      "grafico": true,
-      "lugar": "los-inmortales",
-      "barrio": "San Nicolás"
-    },
-    {
-      "kind": "item",
-      "title": "Gran Rex",
-      "lines": [
-        "Joya racionalista de 1937.",
-        "Sala de grandes shows, con más de tres mil lugares."
-      ],
-      "grafico": true,
-      "lugar": "gran-rex",
-      "barrio": "San Nicolás",
-      "evitar": "Ir sin mirar la cartelera"
-    },
-    {
-      "kind": "item",
-      "title": "Paseo La Plaza",
-      "lines": [
-        "Complejo de salas de la calle Corrientes.",
-        "Stand-up desde temprano hasta la trasnoche."
-      ],
-      "grafico": true,
-      "lugar": "paseo-la-plaza",
-      "barrio": "San Nicolás"
+      "title": "De Retiro a Baradero en tren",
+      "subtitle": "Escapada sin auto"
     },
     {
       "kind": "closing",
-      "title": "Guardalo para tu próximo lunes",
-      "subtitle": "Más Corrientes en chehagamos.com"
+      "title": "Guardalo para el finde",
+      "subtitle": "chehagamos.com"
     }
   ],
   "instagram": {
     "format": "reel",
-    "caption": "Corrientes un lunes a la tarde, en este orden: café, pizza y dos salas.\n\nLa Ópera: bar de Corrientes 1799 que la Ciudad sumó en 2026 a Bares Notables\nLos Inmortales: pizzería de 1952 con pizza a la piedra finita y fotos de artistas en las paredes\nGran Rex: joya racionalista de 1937, con más de tres mil lugares\nPaseo La Plaza: salas de la calle Corrientes con stand-up desde temprano hasta la trasnoche\n\nEl orden es una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para tu próximo lunes.\n\nMás Corrientes en chehagamos.com (link en la bio).\n\n#buenosaires #corrientes #quehacerenbuenosaires",
-    "alt": [
-      "Portada: Corrientes un lunes a la tarde, 4 paradas en orden.",
-      "La Ópera, bar notable de Corrientes.",
-      "Los Inmortales, pizzería de Corrientes de 1952.",
-      "Gran Rex, sala de 1937 con más de tres mil lugares.",
-      "Paseo La Plaza, salas de stand-up sobre Corrientes.",
-      "Cierre: guardalo para tu próximo lunes. Más Corrientes en chehagamos.com."
-    ]
-  },
-  "tiktok": {
-    "format": "photo",
-    "title": "Corrientes un lunes: café, pizza y stand-up",
-    "caption": "Cuatro paradas sobre Corrientes, en orden. Guardalo para tu lunes. Más en chehagamos.com #buenosaires #corrientes #quehacerenbuenosaires"
-  },
-  "youtube": {
-    "title": "4 paradas en Corrientes, Buenos Aires, un lunes a la tarde #Shorts",
-    "description": "Corrientes en orden: La Ópera, Los Inmortales, Gran Rex y Paseo La Plaza. El orden es una sugerencia de ruta. Más: https://www.chehagamos.com/lugares/los-inmortales\n\n#buenosaires #corrientes"
+    "caption": "¿Sabías que desde Retiro llegás en tren a un pueblo de 1615? Es Baradero.\n\nEstá a 150 km y tiene tres planes: la reserva Parque del Este, el río con paradores y el centro donde llegaron las familias suizas.\n\nUn consejo: mirá el horario de la vuelta antes de ir. Guardalo para el próximo finde. La escapada completa, en chehagamos.com\n\n#buenosaires #escapadas #baradero #findesemana"
   },
   "facebook": {
-    "text": "Corrientes un lunes a la tarde, en este orden: La Ópera (bar notable), Los Inmortales (pizza a la piedra), Gran Rex y Paseo La Plaza (stand-up). El orden es una sugerencia de ruta; confirmá en la fuente cuándo abre cada uno. Más: https://www.chehagamos.com/lugares/los-inmortales"
+    "text": "Desde Retiro llegás en tren a Baradero, un pueblo de 1615 a 150 km, con tres planes: la reserva Parque del Este, el río y el centro de las familias suizas. Mirá el horario de la vuelta antes de ir: https://www.chehagamos.com/escapadas/baradero"
   },
-  "voz": {
-    "quien": "elena",
-    "cierre": "innovar",
-    "perfil": "charla",
-    "bloques": [
-      "¿Café, pizza o teatro? Corrientes, cuatro paradas en orden.",
-      "Primero, un café en *La Ópera*, bar notable.",
-      "Después, pizza a la piedra en *Los Inmortales*.",
-      "Seguí por el *Gran Rex*, una joya de 1937.",
-      "Y para cerrar, stand-up en el *Paseo La Plaza*."
-    ]
+  "tiktok": {
+    "format": "video",
+    "title": "Baradero en tren desde Retiro",
+    "caption": "Desde Retiro llegás en tren a un pueblo de 1615.\n¿Con quién irías? Etiquetalo. Más escapadas en chehagamos.com #buenosaires #escapadas #baradero"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 4,
     "total": 6,
-    "rol": "sigue",
-    "ancla": {
-      "stem": "2026-12-14-6",
-      "publishAt": "15:30",
-      "barrio": "Almagro"
-    }
+    "rol": "sigue"
   }
 }

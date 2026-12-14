@@ -1,14 +1,11 @@
 {
   "fotos": [],
   "maxUpscale": 1.15,
-  "guion": "3212f61b6ec6d39d",
-  "numeros": [
-    1,
-    2,
-    3,
-    4
-  ],
-  "at": "2026-12-13T18:33:13.420Z",
+  "guion": "4c962072d38163a8",
+  "numeros": [],
+  "at": "2026-12-14T05:03:04.768Z",
   "zonas": "2026-12-11-maqueta",
-  "zonaSegura": []
+  "zonaSegura": [
+    "portada · 58 restaurantes en la Guía M: 17 px bajo los botones de la derecha"
+  ]
 }
