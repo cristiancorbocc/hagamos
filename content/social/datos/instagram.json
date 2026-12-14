@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-14T18:28:41.597Z",
+  "fetchedAt": "2026-12-14T18:43:35.725Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
     "follows_count": 2,
-    "media_count": 80
+    "media_count": 81
   },
   "media": [
+    {
+      "id": "17919287619483494",
+      "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehaga",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
+      "timestamp": "2026-12-14T18:29:17+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18142656766648803",
       "caption": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo para este lunes de tormenta en Buenos Aires ⛈️\n\n01 Bowling en Paloko\n02 Boulder en V_ONCE\n03 Escape room en Game House\n",
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 16,
-        "views": 24,
+        "reach": 17,
+        "views": 25,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -309,22 +325,6 @@
         "saved": 2,
         "shares": 0,
         "total_interactions": 6
-      }
-    },
-    {
-      "id": "18125286038052948",
-      "caption": "Un viernes en San Telmo, de la tarde a la noche: cuatro paradas en orden.\n\nMuseo Histórico Nacional: historia argentina en la casona de la familia Lezama\nPulper",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dg0X74OFMB6/",
-      "timestamp": "2026-12-11T18:29:11+0000",
-      "insights": {
-        "reach": 10,
-        "views": 17,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]
