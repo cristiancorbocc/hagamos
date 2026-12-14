@@ -15,10 +15,10 @@ import { WORDMARK_CHE, WORDMARK_REST, WORDMARK_WIDTH, WORDMARK_HEIGHT } from './
 export const BPM = 148;
 export const B = 60 / BPM;
 export const T = (b: number) => b * B;
-const FPS = 30, M = 72;
-const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
-const IN = Easing.bezier(0.7, 0, 0.84, 0);
-const BUBBLE = 'M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z';
+export const FPS = 30, M = 72;
+export const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
+export const IN = Easing.bezier(0.7, 0, 0.84, 0);
+export const BUBBLE = 'M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z';
 
 export type CorteM = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number;
@@ -27,29 +27,29 @@ export type CorteM = {
 };
 
 /* Paleta del brandbook (DESIGN.md): fondos tinta y papel; el naranja de marca solo como acento (dueño 14/12) */
-const PAPEL = '#f6f5f2';
+export const PAPEL = '#f6f5f2';
 const CLARO = { placa: PAPEL, texto: TIN, sobre: NAR };
 const OSCURO = { placa: TIN, texto: '#f5f5f7', sobre: NAR };
 
 /* ---------- utilidades de movimiento ---------- */
-const ent = (t: number, t0: number, d = 0.28) => interpolate(t, [t0, t0 + d], [0, 1], { ...clamp, easing: EXPO });
-const sal = (t: number, t0: number, d = 0.18) => interpolate(t, [t0, t0 + d], [0, 1], { ...clamp, easing: IN });
-const logz = (a: number, b: number, p: number) => a * Math.pow(b / a, p);
-const sp = (t: number, t0: number, damping = 12, stiffness = 140) => (t < t0 ? 0 : spring({ frame: (t - t0) * FPS, fps: FPS, config: { damping, stiffness } }));
-const slam = (t: number, t0: number, desde = 2.2) => (t < t0 ? 0 : logz(desde, 1, ent(t, t0, 0.2)));
-const rgb = (t: number, t0: number, k = 10) => {
+export const ent = (t: number, t0: number, d = 0.28) => interpolate(t, [t0, t0 + d], [0, 1], { ...clamp, easing: EXPO });
+export const sal = (t: number, t0: number, d = 0.18) => interpolate(t, [t0, t0 + d], [0, 1], { ...clamp, easing: IN });
+export const logz = (a: number, b: number, p: number) => a * Math.pow(b / a, p);
+export const sp = (t: number, t0: number, damping = 12, stiffness = 140) => (t < t0 ? 0 : spring({ frame: (t - t0) * FPS, fps: FPS, config: { damping, stiffness } }));
+export const slam = (t: number, t0: number, desde = 2.2) => (t < t0 ? 0 : logz(desde, 1, ent(t, t0, 0.2)));
+export const rgb = (t: number, t0: number, k = 10) => {
   const q = t - t0; if (q < 0 || q > 0.16) return 'none';
   const o = k * (1 - q / 0.16);
   return `drop-shadow(${o}px 0 0 rgba(255,40,90,0.85)) drop-shadow(${-o}px 0 0 rgba(0,220,255,0.85))`;
 };
-const temblor = (t: number, t0: number, f = 26) => { const q = t - t0; if (q < 0 || q > 0.3) return [0, 0]; const s = f * (1 - q / 0.3); return [Math.sin(q * 87) * s, Math.cos(q * 111) * s]; };
+export const temblor = (t: number, t0: number, f = 26) => { const q = t - t0; if (q < 0 || q > 0.3) return [0, 0]; const s = f * (1 - q / 0.3); return [Math.sin(q * 87) * s, Math.cos(q * 111) * s]; };
 
-const Foto: React.FC<{ src: string; z?: number; x?: number; y?: number; style?: React.CSSProperties }> = ({ src, z = 1, x = 0, y = 0, style }) => (
+export const Foto: React.FC<{ src: string; z?: number; x?: number; y?: number; style?: React.CSSProperties }> = ({ src, z = 1, x = 0, y = 0, style }) => (
   <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${x}px, ${y}px) scale(${z})`, ...style }} />
 );
 
 /* Celular con el sitio real */
-const Celular: React.FC<{ src: string; nav: string; y: number; w?: number; zoom?: number }> = ({ src, nav, y, w = 500, zoom = 1 }) => {
+export const Celular: React.FC<{ src: string; nav: string; y: number; w?: number; zoom?: number }> = ({ src, nav, y, w = 500, zoom = 1 }) => {
   const h = Math.round((w * 844) / 390), bz = Math.round(w * 0.042), px = w / 1170;
   return (
     <div style={{ width: w + bz * 2, height: h + bz * 2, borderRadius: w * 0.18, background: 'linear-gradient(145deg,#33363d,#0b0c0e 60%)', padding: bz, boxShadow: '0 50px 90px rgba(0,0,0,0.32), 0 0 0 3px #43464e inset', position: 'relative' }}>
@@ -66,7 +66,7 @@ const Celular: React.FC<{ src: string; nav: string; y: number; w?: number; zoom?
 };
 
 /* Número tragamonedas */
-const Slot: React.FC<{ n: string; t: number; t0: number; dur?: number; size: number; color: string }> = ({ n, t, t0, dur = 0.7, size, color }) => {
+export const Slot: React.FC<{ n: string; t: number; t0: number; dur?: number; size: number; color: string }> = ({ n, t, t0, dur = 0.7, size, color }) => {
   const H = size * 0.9;
   return (
     <div style={{ display: 'flex', height: H, overflow: 'hidden' }}>
@@ -84,20 +84,20 @@ const Slot: React.FC<{ n: string; t: number; t0: number; dur?: number; size: num
 };
 
 /* Palabra que golpea */
-const Golpe: React.FC<{ t: number; t0: number; size: number; color?: string; children: React.ReactNode; style?: React.CSSProperties; desde?: number; origen?: string }> = ({ t, t0, size, color = '#fff', children, style, desde = 2.2, origen = 'left center' }) => {
+export const Golpe: React.FC<{ t: number; t0: number; size: number; color?: string; children: React.ReactNode; style?: React.CSSProperties; desde?: number; origen?: string }> = ({ t, t0, size, color = '#fff', children, style, desde = 2.2, origen = 'left center' }) => {
   if (t < t0 - 0.001) return null;
   const k = slam(t, t0, desde);
   return <div style={{ fontFamily: F, fontWeight: 900, fontSize: size, lineHeight: 0.9, letterSpacing: -size * 0.045, color, whiteSpace: 'nowrap', transform: `scale(${k})`, transformOrigin: origen, filter: rgb(t, t0), opacity: interpolate(t, [t0, t0 + 0.04], [0.3, 1], clamp), ...style }}>{children}</div>;
 };
 
-const Chip: React.FC<{ t: number; t0: number; children: React.ReactNode; bg?: string; color?: string; size?: number; rot?: number }> = ({ t, t0, children, bg = SOL, color = TIN, size = 46, rot = -2 }) => {
+export const Chip: React.FC<{ t: number; t0: number; children: React.ReactNode; bg?: string; color?: string; size?: number; rot?: number }> = ({ t, t0, children, bg = SOL, color = TIN, size = 46, rot = -2 }) => {
   if (t < t0) return null;
   const a = sp(t, t0, 10, 220);
   return <span style={{ display: 'inline-block', fontFamily: F, fontWeight: 900, fontSize: size, color, background: bg, padding: `${size * 0.2}px ${size * 0.55}px ${size * 0.28}px`, borderRadius: size * 0.3, whiteSpace: 'nowrap', transform: `scale(${a}) rotate(${rot}deg)`, transformOrigin: 'left center' }}>{children}</span>;
 };
 
 /* Fondo oscuro con manchas de marca */
-const Fondo: React.FC<{ t: number; base?: string }> = ({ t, base = '#0e0f12' }) => (
+export const Fondo: React.FC<{ t: number; base?: string }> = ({ t, base = '#0e0f12' }) => (
   <AbsoluteFill style={{ background: base, overflow: 'hidden' }}>
     <div style={{ position: 'absolute', width: 1400, height: 1400, borderRadius: '50%', left: -520 + 160 * Math.sin(t / 2.2), top: -420 + 120 * Math.cos(t / 2.6), background: 'radial-gradient(circle, rgba(255,74,28,0.32) 0%, rgba(255,74,28,0) 62%)' }} />
     <div style={{ position: 'absolute', width: 1300, height: 1300, borderRadius: '50%', left: 340 + 140 * Math.cos(t / 3), top: 980 + 150 * Math.sin(t / 2.4), background: 'radial-gradient(circle, rgba(255,194,26,0.16) 0%, rgba(255,194,26,0) 62%)' }} />
@@ -394,7 +394,7 @@ const Cierre: React.FC<{ t: number; c: CorteM }> = ({ t, c }) => {
 };
 
 /* Destello de luz en los cambios grandes (fusión "screen") */
-const Destello: React.FC<{ t: number; en: number[] }> = ({ t, en }) => (
+export const Destello: React.FC<{ t: number; en: number[] }> = ({ t, en }) => (
   <>{en.map((e, i) => {
     const q = (t - e + 0.12) / 0.45; if (q < 0 || q > 1) return null;
     return <AbsoluteFill key={i} style={{ mixBlendMode: 'screen', opacity: Math.sin(q * Math.PI) * 0.85, background: `radial-gradient(ellipse 70% 50% at ${-20 + q * 140}% ${30 + q * 30}%, rgba(255,194,26,0.95) 0%, rgba(255,74,28,0.6) 35%, rgba(255,74,28,0) 70%)` }} />;
@@ -402,7 +402,7 @@ const Destello: React.FC<{ t: number; en: number[] }> = ({ t, en }) => (
 );
 
 /* Grano de película */
-const Grano: React.FC<{ f: number }> = ({ f }) => (
+export const Grano: React.FC<{ f: number }> = ({ f }) => (
   <AbsoluteFill style={{ mixBlendMode: 'overlay', opacity: 0.13, pointerEvents: 'none' }}>
     <svg width={1080} height={1920}><filter id={'gr' + (f % 6)}><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f % 6} /></filter><rect width={1080} height={1920} filter={`url(#gr${f % 6})`} /></svg>
   </AbsoluteFill>
@@ -430,7 +430,7 @@ const Visual: React.FC<{ c: CorteM }> = ({ c }) => {
 };
 
 /* Subtítulos: grupos cortos, palabra activa en amarillo, se apagan al terminar */
-const Subtitulos: React.FC<{ c: CorteM; t: number }> = ({ c, t }) => {
+export const Subtitulos: React.FC<{ c: CorteM; t: number }> = ({ c, t }) => {
   const g: CorteM['palabras'][] = [];
   c.palabras.forEach((p, i) => { const prev = c.palabras[i - 1]; const ult = g[g.length - 1];
     if (!ult || ult.length >= 3 || (prev && p.t - (prev.t + prev.d) > 0.25)) g.push([p]); else ult.push(p); });

@@ -3,20 +3,6 @@
  "actualizado": "2026-12-14",
  "entradas": [
   {
-   "stem": "2026-12-06-3",
-   "date": "2026-12-06",
-   "publishAt": "08:00",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T02:33:17.267Z"
-  },
-  {
    "stem": "2026-12-06-5",
    "date": "2026-12-06",
    "publishAt": "10:30",
@@ -949,10 +935,80 @@
    "dominante": "papel",
    "densidad": "alta",
    "encuadre": "tipografico",
-   "barrio": "Villa Crespo",
+   "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-14T04:45:18.710Z"
+   "at": "2026-12-14T07:19:39.174Z"
+  },
+  {
+   "stem": "2026-12-15",
+   "date": "2026-12-15",
+   "publishAt": "12:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-14T07:19:46.302Z"
+  },
+  {
+   "stem": "2026-12-15-6",
+   "date": "2026-12-15",
+   "publishAt": "15:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "Caballito",
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-14T07:19:55.489Z"
+  },
+  {
+   "stem": "2026-12-15-7",
+   "date": "2026-12-15",
+   "publishAt": "18:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-14T07:44:44.860Z"
+  },
+  {
+   "stem": "2026-12-15-8",
+   "date": "2026-12-15",
+   "publishAt": "20:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-14T07:48:14.345Z"
+  },
+  {
+   "stem": "2026-12-15-4",
+   "date": "2026-12-15",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-14T07:49:31.082Z"
   }
  ]
 }

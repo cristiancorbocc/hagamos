@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: el 15/12 también sale 100% en moldes, con la pieza 2 del comercial (14/12/2026, dueño: «Si»)
+
+- El dueño aceptó seguir con el 15/12: los 7 pilotos aprobados se volvieron a renderizar con la cortina fija y 5 ocupan los turnos (Se termina, Mito, Barrio que no, A o B, Gratis y bueno). El mapa-barrio de Villa Crespo de las 08:00 pasó a `content/social/retiradas/`.
+- Pieza 2 del comercial: **Escapadas** (en auto a menos de 4 h, en avión de 2 a 4 días), no Armá tu salida, porque esa función muestra actividades vencidas (bug abierto) y un comercial no puede mostrar un dato viejo. Ficha: `remotion/moldes/piezas/marca-02-escapadas.md`.
+- Verdad: el A o B decía «Palermo o Boedo», pero El Mirasol de Boedo está en Almagro (Boedo 136): se regrabó la toma y la fila dice ALMAGRO.
+
 ## Redes: la estrategia de moldes queda fija hasta nuevo aviso (14/12/2026, dueño)
 
 - Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 12 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.

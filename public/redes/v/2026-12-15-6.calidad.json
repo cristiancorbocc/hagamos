@@ -1,0 +1,24 @@
+{
+  "guion": "0dcfe6ab66a84da0",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4826372,
+  "seconds": 30.4,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "barrio-que-no",
+    "musica": "Música propia (folk de paseo 113), cortina fija"
+  },
+  "at": "2026-12-14T07:19:58.879Z",
+  "ok": true,
+  "problems": []
+}

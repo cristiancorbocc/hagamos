@@ -7,7 +7,7 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { albus } from './albusDibujo';
 
-export type Accion = 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco' | 'baila' | 'moneda' | 'paraguas' | 'despertador' | 'estrella' | 'tren' | 'celular';
+export type Accion = 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco' | 'baila' | 'moneda' | 'paraguas' | 'despertador' | 'estrella' | 'tren' | 'celular' | 'valija';
 const SOMBRA = /<ellipse cx="200" cy="384" rx="125" ry="16"[^>]*\/>/;
 const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const SOL = '#FFC21A', NAR = '#FF4A1C', TIN = '#121212';
@@ -283,6 +283,31 @@ export const AlbusAccion: React.FC<{ accion: Accion; W: number; H: number; S?: n
         return <g key={k} opacity={o} transform={`translate(${cx + (k - 1) * S * 0.42 * u} ${cy - ph / 2 - 30 - u * S * 0.45 - k * 4}) scale(${0.3 + 0.7 * u})`}>
           <rect x={-46} y={-30} width={92} height={60} rx={12} fill={k === 1 ? SOL : '#fff'} stroke={TIN} strokeWidth={5} />
           <rect x={-32} y={-16} width={64} height={9} rx={4} fill={NAR} /><rect x={-32} y={2} width={44} height={8} rx={4} fill={TIN} opacity={0.5} /></g>; })}
+    </svg>);
+  } else if (accion === 'valija') {
+    // Albus se va de escapada: camina con su valija de rueditas (con calcos) y saluda; arriba cruza un avioncito
+    const paso = Math.sin(f * 0.55);
+    x = W * 0.22; alto = Math.abs(paso) * 10;
+    Object.assign(p, { mirar: [6, 0], cabeza: 4 * paso, ojos: 'feliz', boca: 'sonrisa', pata: 'senala', pataAng: -70 + 22 * Math.sin(f / 3), cola: 18 * Math.sin(f / 3.5), oreja: 3 * paso, squash: 0.03 * Math.abs(paso) });
+    const vx = x + S * 1.08, vb = piso - 4, vh = S * 0.62, vw = S * 0.46;
+    const giro = (f * 18) % 360;
+    const ax = interpolate(f, [6, 70], [-140, W + 140], cl), ay = H * 0.16 + 18 * Math.sin(f / 6);
+    extra.push(<svg key="va" width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
+      <path d={`M${ax - 40} ${ay} L${Math.max(0, ax - 520)} ${ay + 24}`} stroke={TIN} strokeWidth={5} strokeDasharray="16 14" strokeLinecap="round" opacity={0.4} />
+      <g transform={`translate(${ax} ${ay}) rotate(-6)`}>
+        <path d="M-46 0 L40 -6 Q56 -2 40 6 L-46 4 Z" fill="#fff" stroke={TIN} strokeWidth={5} strokeLinejoin="round" />
+        <path d="M-4 -2 L-26 -34 L-12 -34 L16 -3 Z M-4 4 L-22 30 L-9 30 L14 5 Z" fill={NAR} stroke={TIN} strokeWidth={4} strokeLinejoin="round" />
+        <path d="M-44 0 L-54 -18 L-44 -18 L-34 -2 Z" fill={NAR} stroke={TIN} strokeWidth={4} strokeLinejoin="round" />
+      </g>
+      <g transform={`rotate(${4 * paso} ${vx} ${vb})`}>
+        <path d={`M${vx - vw * 0.18} ${vb - vh} V${vb - vh - S * 0.28} H${vx + vw * 0.18} V${vb - vh}`} fill="none" stroke={TIN} strokeWidth={9} strokeLinejoin="round" />
+        <rect x={vx - vw / 2} y={vb - vh} width={vw} height={vh - S * 0.06} rx={18} fill={SOL} stroke={TIN} strokeWidth={8} />
+        <line x1={vx - vw * 0.2} y1={vb - vh + 16} x2={vx - vw * 0.2} y2={vb - S * 0.1} stroke={TIN} strokeWidth={6} opacity={0.35} />
+        <line x1={vx + vw * 0.2} y1={vb - vh + 16} x2={vx + vw * 0.2} y2={vb - S * 0.1} stroke={TIN} strokeWidth={6} opacity={0.35} />
+        <circle cx={vx - vw * 0.05} cy={vb - vh * 0.62} r={S * 0.07} fill={NAR} stroke={TIN} strokeWidth={4} />
+        <rect x={vx + vw * 0.02} y={vb - vh * 0.38} width={S * 0.13} height={S * 0.08} rx={6} fill="#fff" stroke={TIN} strokeWidth={4} transform={`rotate(-12 ${vx} ${vb - vh * 0.35})`} />
+        {[vx - vw * 0.3, vx + vw * 0.3].map((cx, n) => <g key={n} transform={`translate(${cx} ${vb - S * 0.03}) rotate(${giro})`}><circle r={S * 0.05} fill={TIN} /><line x1={0} y1={0} x2={S * 0.035} y2={0} stroke={SOL} strokeWidth={4} /></g>)}
+      </g>
     </svg>);
   } else if (accion === 'lupa') {
     // detective: busca con la lupa de un lado al otro, se acerca, la encuentra (¡!) y salta contento

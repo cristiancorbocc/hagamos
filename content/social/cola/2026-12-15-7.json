@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "18:30",
+  "pillar": "Comer y beber",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Don Julio o El Mirasol de Boedo: ¿A o B? #Shorts",
+    "description": "Parrilla con estrella o parrilla de barrio. Comentá A o B. Las parrillas de Buenos Aires: https://www.chehagamos.com/lugares/tipo/parrillas\n\n#buenosaires #parrilla"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/parrillas",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 8 «A o B» aprobado por el dueño el 13/12/2026 con esta misma pieza: Don Julio contra El Mirasol de Boedo.",
+    "musica": "Música propia (cumbia 100), cortina fija"
+  },
+  "sources": [
+    "src/places/places.ts#don-julio",
+    "src/places/places.ts#el-mirasol-de-boedo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Don Julio o El Mirasol de Boedo",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Parrilla con estrella o parrilla de barrio. Sin tibios: ¿Don Julio o El Mirasol de Boedo?\n\nComentá A o B. Las dos, en chehagamos.com\n\n#buenosaires #parrilla #asado #donjulio"
+  },
+  "facebook": {
+    "text": "Parrilla con estrella o parrilla de barrio: ¿Don Julio o El Mirasol de Boedo? Comentá A o B. Las parrillas de Buenos Aires: https://www.chehagamos.com/lugares/tipo/parrillas"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Don Julio o El Mirasol de Boedo",
+    "caption": "¿Don Julio o El Mirasol de Boedo? A o B. Sin tibios. #buenosaires #parrilla #asado"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-15-6",
+      "publishAt": "15:30",
+      "barrio": "Caballito"
+    }
+  }
+}

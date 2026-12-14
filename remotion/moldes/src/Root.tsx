@@ -433,7 +433,7 @@ const armarD = (red: string, fin: string, finLineas: string[], webLineas: [strin
       { src: 'd-as2.jpg', a: { x: 0.5, y: 0.6, w: 0.45 }, b: { x: 0.45, y: 0.6, w: 0.38 }, credito: ALE },
       { src: 'd-bo1.jpg', a: { x: 0.7, y: 0.5, w: 0.45 }, b: { x: 0.65, y: 0.5, w: 0.38 }, credito: ALP },
       { src: 'd-pv.jpg', a: { x: 0.5, y: 0.5, w: 0.4 }, b: { x: 0.5, y: 0.5, w: 0.34 }, credito: CAM } ] };
-  const duelo = { t: tD, filas: [{ a: 'PALERMO', b: 'BOEDO', enA: d.w('Palermo'), enB: d.w('Boedo') }, { a: '★ ESTRELLA', b: 'TRADICIÓN', subA: 'Michelin', subB: 'Icónico de la Ciudad', enA: d.w('Estrella'), enB: d.w('tradición') }] };
+  const duelo = { t: tD, filas: [{ a: 'PALERMO', b: 'ALMAGRO', enA: d.w('Palermo'), enB: d.w('Almagro') }, { a: '★ ESTRELLA', b: 'TRADICIÓN', subA: 'Michelin', subB: 'Icónico de la Ciudad', enA: d.w('Estrella'), enB: d.w('tradición') }] };
   const tP = arriba(Math.max(d.fin + 0.5, tD + 6 * B)); const pp = poner('porteno', tP + 0.1);
   const porteno = { t: tP, a: ['HACÉS FILA', 'POR LA MEJOR'], b: ['TENÉS TU MOZO', 'DE CONFIANZA'], enA: pp.w('A'), enB: pp.w('B') };
   const fT = arriba(Math.max(pp.fin + 0.35, tP + 6 * B)); const f = poner('fin-' + fin, fT + 0.15);
@@ -655,8 +655,31 @@ const marca14: CorteM[] = [
   armarM14('marca-youtube', 220, 1.2),
 ];
 
+// Pieza 2 del formato 14 (Escapadas): toma A corrida con «Escapate» en el drop (golpe 10), toma B desde el golpe 29,5
+// y el cierre del manifiesto (toma j-c) con «Sin» en el golpe 57
+import { MarcaEscapadas } from './Marca2';
+const mkk = (n: string): Palabra[] => require('../public/' + n + '.json');
+const armarM14b = (red: string, zonaAbajo: number, cola: number): CorteM => {
+  const segs: { src: string; at: number }[] = []; const palabras: Palabra[] = []; const w: Record<string, number> = {};
+  const poner = (k: string, at: number, nombres: string[]) => { const v = mkk(k); segs.push({ src: k + '.mp3', at });
+    v.forEach((x, i) => { palabras.push({ ...x, t: x.t + at }); if (nombres[i]) w[nombres[i]] = x.t + at; }); return at + v[v.length - 1].t + v[v.length - 1].d; };
+  poner('k-a', TM(10) - mkk('k-a')[8].t, ['che', 'finde', 'largo', 'y', 'no', 'sabes', 'adonde', 'ir', 'escapate', 'de', 'buenos', 'aires', 'pueblos', 'lagunas', 'rios', 'y2', 'campo', 'a', 'menos', 'de2', 'cuatro', 'horas', 'en', 'auto']);
+  poner('k-b', TM(29.5) - mkk('k-b')[0].t, ['tenes', 'mas', 'dias', 'en2', 'avion', 'montanas', 'glaciares', 'cataratas', 'y3', 'quebradas', 'de3', 'dos', 'a2', 'cuatro2', 'dias2', 'cada', 'escapada', 'te', 'dice', 'cuanto', 'tardas', 'y4', 'que', 'hacer']);
+  const fin = poner('j-c', TM(57) - mkk('j-c')[0].t, ['sin', 'cuenta', 'y5', 'sin2', 'vueltas', 'che2', 'hagamos', 'entra', 'a3', 'chehagamos', 'punto', 'com']);
+  return { red, zonaAbajo, musica: 'pix-stylish-504589-c30.mp3', musicaDesde: 0.395, segs, palabras, w, fin2: fin + cola };
+};
+const marca14b: CorteM[] = [
+  armarM14b('marca2-instagram', 260, 1.4),
+  armarM14b('marca2-tiktok', 300, 1.0),
+  armarM14b('marca2-youtube', 220, 1.2),
+];
+
 export const Root: React.FC = () => (
   <>
+    {marca14b.map((c) => (
+      <Composition key={c.red} id={c.red} component={MarcaEscapadas as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c }} />
+    ))}
     {marca14.map((c) => (
       <Composition key={c.red} id={c.red} component={MarcaManifiesto as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />

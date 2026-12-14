@@ -2,144 +2,62 @@
   "date": "2026-12-15",
   "publishAt": "08:00",
   "pillar": "Plan para hoy",
+  "molde": "se-termina",
   "estilo": "papel",
-  "link": "https://www.chehagamos.com/barrios/villa-crespo",
-  "barrio": "Villa Crespo",
-  "formatoEditorial": "mapa-barrio",
-  "motor": {
-    "modo": "explotacion"
+  "music": "ninguna",
+  "youtube": {
+    "title": "Cine gratis en Buenos Aires: queda una sola función #Shorts",
+    "description": "Jueves 17 en el Centro Cultural Recoleta, con reserva en Entradas BA. La actividad en el sitio: https://www.chehagamos.com/agenda/cur-el-campo-en-mi-extraordinaria-ccr\n\n#buenosaires #cinegratis #recoleta"
   },
-  "sources": [
-    "src/places/places.ts#artifice-cafe",
-    "src/places/details.ts#artifice-cafe",
-    "src/places/places.ts#parrilla-don-jorge",
-    "src/places/details.ts#parrilla-don-jorge",
-    "src/places/places.ts#mercat-villa-crespo",
-    "src/places/details.ts#mercat-villa-crespo",
-    "src/places/places.ts#la-board-game-house",
-    "src/places/details.ts#la-board-game-house"
-  ],
-  "contexto": {
-    "dia_semana": "martes",
-    "franja": "mañana",
-    "es_feriado": false,
-    "vispera_feriado": false,
-    "finde_largo": false,
-    "finde_xl": false,
-    "dias_libres_restantes": 0,
-    "after_office_ok": true,
-    "clima_caba": null,
-    "mood_calendario": "semana",
-    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-    "serie": "radar-de-barrio"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
   },
   "portada": {
     "familia": "B",
     "variante": "tipo-papel"
   },
-  "experimento": {
-    "hipotesis": "Un mapa de barrio sin bares ni museos (café, parrilla, mercado y juegos) con gancho de pérdida y un martes como momento se guarda más que una lista.",
-    "cambio": "Mapa de Villa Crespo un martes (Artífice Café, Parrilla Don Jorge, Mercat y La Board Game House) con gancho de pérdida, a las 08:00"
+  "link": "https://www.chehagamos.com/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 1 «Se termina» aprobado por el dueño el 13/12/2026 con esta misma pieza: la última función gratis de El campo en mí + Extraordinaria (Centro Cultural Recoleta, jueves 17/12).",
+    "musica": "Música propia (groove house 122), cortina fija"
   },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/el-campo-en-mi-proyeccion-del-cortometraje-extraordinaria",
+    "content/curated-events.json#cur-el-campo-en-mi-extraordinaria-ccr"
+  ],
   "slides": [
     {
       "kind": "cover",
-      "title": "Un martes en Villa Crespo: no termines en la cuadra equivocada",
-      "subtitle": "4 paradas de barrio"
-    },
-    {
-      "kind": "item",
-      "title": "10:00 · Artífice Café",
-      "lines": [
-        "Café de especialidad en Godoy Cruz.",
-        "Filtrado, espresso y matcha."
-      ],
-      "grafico": true,
-      "lugar": "artifice-cafe",
-      "barrio": "Villa Crespo",
-      "evitar": "Pedir sin probar el filtrado"
-    },
-    {
-      "kind": "item",
-      "title": "13:00 · Parrilla Don Jorge",
-      "lines": [
-        "Parrilla de esquina en Villarroel y Darwin.",
-        "Bife de chorizo, achuras y provoleta."
-      ],
-      "grafico": true,
-      "lugar": "parrilla-don-jorge",
-      "barrio": "Villa Crespo"
-    },
-    {
-      "kind": "item",
-      "title": "16:00 · Mercat Villa Crespo",
-      "lines": [
-        "Mercado gastronómico de tres plantas.",
-        "Hay un callejón asiático en el primer piso."
-      ],
-      "grafico": true,
-      "lugar": "mercat-villa-crespo",
-      "barrio": "Villa Crespo"
-    },
-    {
-      "kind": "item",
-      "title": "19:00 · La Board Game House",
-      "lines": [
-        "Café de juegos de mesa sobre Aguirre.",
-        "Te explican las reglas."
-      ],
-      "grafico": true,
-      "lugar": "la-board-game-house",
-      "barrio": "Villa Crespo",
-      "evitar": "Ir sin saber cuántos juegan"
+      "title": "Queda una sola función, y es gratis",
+      "subtitle": ""
     },
     {
       "kind": "closing",
-      "title": "Guardalo para tu próximo martes",
-      "subtitle": "Más Villa Crespo en chehagamos.com"
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
     }
   ],
   "instagram": {
     "format": "reel",
-    "caption": "Un martes en Villa Crespo: no termines en la cuadra equivocada. Un plan de barrio con café, parrilla, mercado y juegos.\n\n10:00 Artífice Café: café de especialidad en Godoy Cruz 1369, con filtrados, espresso y matcha\n13:00 Parrilla Don Jorge: la esquina de Villarroel y Darwin, con bife de chorizo, achuras y provoleta\n16:00 Mercat Villa Crespo: mercado gastronómico de tres plantas en Thames 747, con un callejón asiático\n19:00 La Board Game House: café de juegos de mesa sobre la calle Aguirre\n\nLas horas son una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para tu próximo martes.\n\nMás Villa Crespo en chehagamos.com (link en la bio).\n\n#buenosaires #villacrespo #quehacerenbuenosaires",
-    "alt": [
-      "Portada: Villa Crespo un martes, 4 paradas en orden.",
-      "Artífice Café, primera parada, a las 10:00.",
-      "Parrilla Don Jorge, segunda parada, a las 13:00.",
-      "Mercat Villa Crespo, tercera parada, a las 16:00.",
-      "La Board Game House, cuarta parada, a las 19:00.",
-      "Cierre: guardalo para tu próximo martes. Más Villa Crespo en chehagamos.com."
-    ]
-  },
-  "tiktok": {
-    "format": "photo",
-    "title": "Martes en Villa Crespo: café, parrilla y juegos",
-    "caption": "Villa Crespo en 4 paradas: café, parrilla, mercado y juegos. Guardalo para tu martes. chehagamos.com #buenosaires #villacrespo #quehacerenbuenosaires"
-  },
-  "youtube": {
-    "title": "4 paradas en Villa Crespo para un martes, Buenos Aires #Shorts",
-    "description": "Un martes en Villa Crespo, en orden: Artífice Café, Parrilla Don Jorge, Mercat Villa Crespo y La Board Game House. Las horas son una sugerencia de ruta. Más: https://www.chehagamos.com/barrios/villa-crespo\n\n#buenosaires #villacrespo"
+    "caption": "Queda una sola función, y es gratis:\ncine en el Centro Cultural Recoleta. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. Jueves 17, con reserva en Entradas BA.\n\nMandáselo a quien siempre llega tarde. Todo en chehagamos.com\n\n#buenosaires #cinegratis #recoleta #planesgratis"
   },
   "facebook": {
-    "text": "Martes en Villa Crespo: café, parrilla, mercado y juegos de mesa. Cuatro paradas, en orden.\n\n10:00 Artífice Café\n13:00 Parrilla Don Jorge\n16:00 Mercat Villa Crespo\n19:00 La Board Game House\n\nLas horas son una sugerencia de ruta; confirmá en la fuente cuándo abre cada uno. Más: https://www.chehagamos.com/barrios/villa-crespo"
+    "text": "Queda una sola función, y es gratis: cine en el Centro Cultural Recoleta, el jueves 17. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. Se reserva en Entradas BA: https://www.chehagamos.com/agenda/cur-el-campo-en-mi-extraordinaria-ccr"
   },
-  "voz": {
-    "quien": "elena",
-    "cierre": "te-tiramos",
-    "perfil": "entusiasta",
-    "bloques": [
-      "¡Villa Crespo, sin perderte! Cuatro paradas de martes.",
-      "Primero, un filtrado en *Artífice Café*.",
-      "Al mediodía, achuras y bife en *Parrilla Don Jorge*.",
-      "A la tarde, un paseo por el *Mercat Villa Crespo*.",
-      "Y de cierre, una partida en *La Board Game House*."
-    ]
+  "tiktok": {
+    "format": "video",
+    "title": "Queda una sola función, y es gratis",
+    "caption": "Si no vas el jueves, no lo ves más. Cine gratis en el Centro Cultural Recoleta.\n¿Con quién vas? Más en chehagamos.com #buenosaires #cinegratis #recoleta"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 1,
-    "total": 1,
+    "total": 6,
     "rol": "abre"
   }
 }

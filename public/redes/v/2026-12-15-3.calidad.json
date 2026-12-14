@@ -1,26 +1,24 @@
 {
-  "guion": "a55573fc9976e30c",
-  "numeros": [
-    1,
-    2,
-    3,
-    4
-  ],
+  "guion": "848eee0ab2611c02",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 346073,
-  "seconds": 20.4,
-  "music": "afro-groove-reels-100",
+  "bitrate": 4333067,
+  "seconds": 26.8,
+  "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
-  "vozCierre": "te-tiramos",
-  "vozPerfil": "entusiasta",
   "sfx": true,
-  "portada": 0.2,
-  "at": "2026-12-14T04:47:21.232Z",
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "se-termina",
+    "musica": "Música propia (groove house 122), cortina fija"
+  },
+  "at": "2026-12-14T07:19:41.824Z",
   "ok": true,
   "problems": []
 }

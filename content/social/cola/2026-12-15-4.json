@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "22:00",
+  "pillar": "Marca",
+  "molde": "marca",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Escapadas desde Buenos Aires: en auto o en avión #Shorts",
+    "description": "Pueblos, lagunas, ríos y campo a menos de 4 horas en auto; montañas, glaciares, cataratas y quebradas en avión, de 2 a 4 días. Todas las escapadas: https://www.chehagamos.com/escapadas\n\n#buenosaires #escapadas\n\nFotos (Wikimedia Commons): Fernando Archuby, Rodrigob876, Bernard Gagnon, MIKEMDP, Analía Fiocca Solimei, Vlasta x y Fernando CC BY-SA 4.0; Roberto Fiadone, yamiljm, Almonroth y Diego Delso CC BY-SA 3.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/escapadas",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-14",
+    "que": "Formato 14 «Che, hagamos: la marca» (contenido comercial), pieza 2: Escapadas, en auto a menos de 4 horas o en avión de 2 a 4 días. Mismo oficio que el manifiesto aprobado (14/12); el dueño pidió seguir con la pieza 2 (14/12: «Si»).",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://www.chehagamos.com/escapadas",
+    "https://www.chehagamos.com/escapadas/en-avion",
+    "src/escapadas/escapadas.ts",
+    "src/escapadas/avion.ts"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Che, hagamos: escapadas",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Finde largo y no sabés adónde ir?\nEscapate de Buenos Aires: pueblos, lagunas, ríos y campo a menos de 4 horas en auto. Y si tenés más días, en avión: montañas, glaciares, cataratas y quebradas, de 2 a 4 días.\n\nCada escapada te dice cuánto tardás y qué hacer. Sin cuenta y sin vueltas: chehagamos.com\n\n#buenosaires #escapadas #findelargo #viajar\n\nFotos (Wikimedia Commons): Fernando Archuby, Rodrigob876, Bernard Gagnon, MIKEMDP, Analía Fiocca Solimei, Vlasta x y Fernando CC BY-SA 4.0; Roberto Fiadone, yamiljm, Almonroth y Diego Delso CC BY-SA 3.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+  },
+  "facebook": {
+    "text": "¿Finde largo y no sabés adónde ir? Escapadas a menos de 4 horas en auto y destinos en avión de 2 a 4 días, cada una con cuánto tardás y qué hacer. Sin cuenta y sin vueltas: https://www.chehagamos.com/escapadas\n\nFotos (Wikimedia Commons): Fernando Archuby, Rodrigob876, Bernard Gagnon, MIKEMDP, Analía Fiocca Solimei, Vlasta x y Fernando CC BY-SA 4.0; Roberto Fiadone, yamiljm, Almonroth y Diego Delso CC BY-SA 3.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Che, hagamos: escapadas",
+    "caption": "¿Finde largo? Escapate de Buenos Aires: en auto o en avión. Che, hagamos. #buenosaires #escapadas #findelargo"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  },
+  "creditos": "Fotos (Wikimedia Commons): Fernando Archuby, Rodrigob876, Bernard Gagnon, MIKEMDP, Analía Fiocca Solimei, Vlasta x y Fernando CC BY-SA 4.0; Roberto Fiadone, yamiljm, Almonroth y Diego Delso CC BY-SA 3.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+}

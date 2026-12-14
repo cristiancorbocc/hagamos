@@ -1,0 +1,24 @@
+{
+  "guion": "8f201c30b72d13d3",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4543634,
+  "seconds": 28.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "gratis-y-bueno",
+    "musica": "Música propia (groove house 122), cortina fija"
+  },
+  "at": "2026-12-14T07:48:18.524Z",
+  "ok": true,
+  "problems": []
+}

@@ -141,7 +141,7 @@ const Duelo: React.FC<{ c: CorteD; dur: number }> = ({ c, dur }) => {
   const celda = (txt: string, sub: string | undefined, en: number, lado: 'A' | 'B', y: number) => {
     const d = fr(en - t0);
     const a = interpolate(f, [d - 1, d + 6], [0, 1], { ...clamp, easing: EXPO });
-    const tam = Math.min(92, Math.round(720 / txt.length));
+    const tam = Math.min(84, Math.round(600 / txt.length)); // nunca toca el borde (ALMAGRO, 14/12)
     return <div key={lado + y} style={{ position: 'absolute', top: y, left: lado === 'A' ? 24 : 564, width: 492, textAlign: 'center', opacity: a, transform: `translateX(${(1 - a) * (lado === 'A' ? -200 : 200)}px) scale(${interpolate(f, [d, d + 5], [1.3, 1], { ...clamp, easing: EXPO })})` }}>
       <div style={{ display: 'inline-block', fontFamily: F, fontWeight: 900, fontSize: tam, color: lado === 'A' ? TIN : '#fff', background: color(lado), padding: '10px 22px 16px', borderRadius: 16, whiteSpace: 'nowrap', letterSpacing: -2 }}>{txt}</div>
       {sub && <div style={{ fontFamily: F, fontWeight: 800, fontSize: 34, color: '#fff', marginTop: 10, textShadow: '0 4px 16px rgba(0,0,0,0.8)' }}>{sub}</div>}

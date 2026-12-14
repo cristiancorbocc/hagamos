@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "20:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis en Buenos Aires este finde #Shorts",
+    "description": "Del 18 al 20 de diciembre: Usina del Arte, Floralis Genérica y Feria de Mataderos. Todos los planes gratis: https://www.chehagamos.com/agenda/gratis\n\n#buenosaires #planesgratis"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 2 «Gratis y bueno» aprobado por el dueño el 13/12/2026 con esta misma pieza: el finde del 18 al 20 de diciembre (Usina del Arte, Floralis Genérica y Feria de Mataderos).",
+    "musica": "Música propia (groove house 122), cortina fija"
+  },
+  "sources": [
+    "content/curated-events.json",
+    "https://www.buenosaires.gob.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis este finde",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres planes gratis este finde, del 18 al 20:\nla Banda Sinfónica en la Usina del Arte, concierto y El cascanueces en la Floralis Genérica, y la Feria de Mataderos (si llueve, se suspende).\n\nGuardalo para el viernes. Todo gratis, en chehagamos.com\n\n#buenosaires #planesgratis #finde #navidad"
+  },
+  "facebook": {
+    "text": "Este finde, del 18 al 20, gratis: la Banda Sinfónica en la Usina del Arte, El cascanueces en la Floralis Genérica y la Feria de Mataderos. Todos los planes gratis: https://www.chehagamos.com/agenda/gratis"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis este finde",
+    "caption": "En otro país esto lo cobran. Acá, gratis este finde. ¿A cuál vas? #buenosaires #planesgratis #finde"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
