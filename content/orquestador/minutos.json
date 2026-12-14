@@ -1,20 +1,25 @@
 {
-  "generadoEn": "2026-12-13T23:00:13.326Z",
+  "generadoEn": "2026-12-14T07:46:19.295Z",
   "mes": "2026-12",
-  "total": 7273,
-  "corridas": 1626,
-  "proyeccionMes": 17343,
+  "total": 7540,
+  "corridas": 1679,
+  "proyeccionMes": 16696,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 3814,
-      "corridas": 627
+      "minutos": 3929,
+      "corridas": 636
     },
     {
       "nombre": "Redes",
-      "minutos": 1047,
-      "corridas": 300
+      "minutos": 1074,
+      "corridas": 306
+    },
+    {
+      "nombre": "Subida a Cloudflare",
+      "minutos": 1064,
+      "corridas": 326
     },
     {
       "nombre": "Avisar a buscadores",
@@ -22,39 +27,34 @@
       "corridas": 243
     },
     {
-      "nombre": "Subida a Cloudflare",
-      "minutos": 979,
-      "corridas": 299
-    },
-    {
       "nombre": "Voces",
-      "minutos": 170,
-      "corridas": 61
+      "minutos": 182,
+      "corridas": 65
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 90,
-      "corridas": 13
+      "minutos": 103,
+      "corridas": 14
     },
     {
       "nombre": "Prueba de video",
-      "minutos": 49,
-      "corridas": 9
-    },
-    {
-      "nombre": "Agenda diaria (03:30)",
-      "minutos": 46,
+      "minutos": 53,
       "corridas": 10
     },
     {
+      "nombre": "Agenda diaria (03:30)",
+      "minutos": 52,
+      "corridas": 11
+    },
+    {
       "nombre": "Alarma de robots",
-      "minutos": 19,
-      "corridas": 19
+      "minutos": 20,
+      "corridas": 20
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 18,
-      "corridas": 16
+      "minutos": 20,
+      "corridas": 17
     },
     {
       "nombre": "Fotos de escena (temporal)",
@@ -63,8 +63,8 @@
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 8,
-      "corridas": 8
+      "minutos": 9,
+      "corridas": 9
     },
     {
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
@@ -80,6 +80,11 @@
       "nombre": "Banco sin créditos",
       "minutos": 5,
       "corridas": 2
+    },
+    {
+      "nombre": "Pistas de redes",
+      "minutos": 3,
+      "corridas": 3
     },
     {
       "nombre": "Remotion prueba",
@@ -110,11 +115,6 @@
       "nombre": "npm_and_yarn in /remotion for ws - Update #1775243820",
       "minutos": 2,
       "corridas": 1
-    },
-    {
-      "nombre": "Pistas de redes",
-      "minutos": 2,
-      "corridas": 2
     },
     {
       "nombre": "Reporte semanal",
