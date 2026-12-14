@@ -10,7 +10,8 @@
   personales siguen solo como vara: casi no publican eventos con fecha.
 - `porNoche` pasa de 2 a 6, así cada cuenta se lee cada 3 o 4 noches. Por Meta es gratis; si Meta falla, Firecrawl sigue
   con tope de 80 créditos por mes. Siguen siendo pistas: cada plan se confirma en una web oficial.
-- buenisairesrandom, visitantopaisajes y amanteadelmorfi no existen con ese nombre: se suman cuando el dueño pase el usuario exacto.
+- buenisairesrandom, visitantopaisajes y amanteadelmorfi no existían con ese nombre. El dueño pasó los usuarios exactos el
+  14/12 (buenosairesrandom, amantesdelmorfi, visitandopaisajes) y se suman como pistas: quedan 24.
 
 ## Solo GRATIS en redes y TikTok contado de verdad (13/12/2026, dueño: "Ambos en A"; CTR-19 y CTR-02)
 
