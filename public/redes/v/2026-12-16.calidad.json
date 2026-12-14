@@ -1,0 +1,24 @@
+{
+  "guion": "074be220574021ca",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2937484,
+  "seconds": 28.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "«Elegant Music» (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "at": "2026-12-14T20:50:07.968Z",
+  "ok": true,
+  "problems": []
+}
