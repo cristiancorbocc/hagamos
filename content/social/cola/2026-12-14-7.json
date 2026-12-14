@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "publishAt": "18:30",
   "pillar": "Plan para hoy",
-  "estilo": "naranja",
+  "estilo": "papel",
   "link": "https://www.chehagamos.com/lugares/los-inmortales",
   "barrio": "San Nicolás",
   "formatoEditorial": "mapa-barrio",
@@ -35,7 +35,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "experimento": {
     "hipotesis": "Un mapa de una sola avenida con cuatro paradas en orden y un gancho que afirma el momento (un lunes a la tarde) se guarda más que un mapa de barrio.",
@@ -137,8 +137,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 3,
-    "total": 4,
+    "posicion": 4,
+    "total": 6,
     "rol": "sigue",
     "ancla": {
       "stem": "2026-12-14-6",

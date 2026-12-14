@@ -903,28 +903,28 @@
    "date": "2026-12-14",
    "publishAt": "18:30",
    "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
+   "variante": "tipo-papel",
+   "dominante": "papel",
    "densidad": "alta",
    "encuadre": "tipografico",
    "barrio": "San Nicolás",
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T18:33:14.619Z"
+   "at": "2026-12-14T04:43:12.166Z"
   },
   {
    "stem": "2026-12-14-8",
    "date": "2026-12-14",
    "publishAt": "20:30",
    "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
    "densidad": "alta",
    "encuadre": "tipografico",
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T20:10:10.225Z"
+   "at": "2026-12-14T04:43:15.316Z"
   },
   {
    "stem": "2026-12-14-4",
