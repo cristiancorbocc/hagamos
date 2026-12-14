@@ -5,6 +5,8 @@
 - El dueño pidió sumar a los Shorts un video estándar por semana, más largo, y propuso mini-documentales de 3 a 5 min.
 - Se recomendó y aceptó: guías de 4 a 6 min con intención de búsqueda («Buenos Aires en 5 minutos»), una por guía o sección del sitio, con capítulos, miniatura propia y 2–3 Shorts que lleven al largo. La historia queda solo de vez en cuando (entretenimiento primero).
 - Piloto: «5 escapadas a menos de 2 horas de Buenos Aires» (Tigre, Uribelarrea, Lobos, Areco, San Pedro), datos de `src/escapadas/escapadas.ts`. Ficha: `remotion/moldes/piezas/youtube-01-escapadas.md`. No se publica hasta que el dueño lo apruebe.
+- v1 rechazada el mismo día (dueño): «el pacing es bastante flat… necesito picos… números… más color… un editor de video con calidad profesional senior… el cierre más corto, un call to action». v2 (3:42): un pico cada 5–8 s, cuentakilómetros desde el Obelisco como hilo, números verificados (lo dudoso afuera), ganchos que venden el capítulo siguiente, remate «¿Cuál elegir?» prometido en el intro, montaje al pulso de la música, cierre de 5 s «Más escapadas en chehagamos.com» + Albus con la valija, sin pedir comentarios. Reglas en la skill `hagamos-video-comercial` («Piezas largas horizontales»).
+- v2 aprobada (dueño, 14/12): «Te quedó hermoso el vídeo. Documenta este criterio para YouTube horizontal. Programa este contenido para el día viernes a las 9am». Queda el largo semanal los viernes 09:00; el robot sube como privado en el turno de las 08:00 y YouTube lo publica a la hora (`youtube.programar`). Criterio en `docs/REDES_MOLDES.md`.
 
 ## Firecrawl con presupuesto y pistas de Instagram todas las noches (14/12/2026, dueño: "optimizar Firecrawl para no quedarnos sin créditos pero tener la agenda más que completa")
 

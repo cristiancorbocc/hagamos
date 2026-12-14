@@ -121,6 +121,12 @@ export function planDePoda({ nowMs = Date.now(), root = '.', dias = DIAS_DE_GRAC
         if (g.startsWith(`${stem}.`) && BINARIOS.has(extname(g).toLowerCase())) propios.push(`${vDir}/${g}`);
       }
     }
+    // El largo horizontal (formato 15, 14/12/2026) vive en content/youtube/ porque pesa más que el tope de Cloudflare:
+    // una vez publicado se poda igual que el resto (queda en el canal y en el respaldo local).
+    const largo = leer(`${root}/content/social/cola/${stem}.json`, null)?.youtube;
+    for (const r of [largo?.video, largo?.miniatura]) {
+      if (typeof r === 'string' && /^content\/youtube\/[a-z0-9-]+\.(mp4|jpg)$/.test(r) && existsSync(`${root}/${r}`)) propios.push(`${root}/${r}`);
+    }
     if (!propios.length) continue;
     stems.push(stem);
     for (const ruta of propios) archivos.push({ ruta, bytes: statSync(ruta).size, stem });

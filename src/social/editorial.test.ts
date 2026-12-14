@@ -65,7 +65,11 @@ describe('motor editorial evolutivo 70/20/10', () => {
     expect(cuenta.iteracion! / total).toBeLessThan(0.25);
     expect(cuenta.exploracion! / total).toBeGreaterThan(0.06);
     expect(cuenta.exploracion! / total).toBeLessThan(0.4);
-    expect(porFormato['duelo']!).toBeGreaterThan(porFormato['micro-itinerario']!);
+    // Explota lo que más rinde: el fijo con mejor score sale más que el de peor score. Los scores los mueve el robot
+    // semanal (14/12 dejó duelo y micro-itinerario empatados en 0), así que se comparan los extremos reales.
+    const fijos = reg.formatos.filter((f) => f.estado === 'ALWAYS_ON').sort((a, b) => (b.score_promedio ?? 0) - (a.score_promedio ?? 0));
+    const [mejor, peor] = [fijos[0]!, fijos.at(-1)!];
+    if ((mejor.score_promedio ?? 0) - (peor.score_promedio ?? 0) >= 1) expect(porFormato[mejor.id] ?? 0).toBeGreaterThan(porFormato[peor.id] ?? 0);
   });
 
   it('semana a semana usa 10 formatos distintos o más (dueño 08/12)', () => {

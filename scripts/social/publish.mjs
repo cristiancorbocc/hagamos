@@ -610,7 +610,9 @@ export function ytMetadata(post, privacy = 'public', stem = null) {
   if (!yt) return null;
   return {
     snippet: { title: yt.title.slice(0, 100), description: yt.description.slice(0, 4900), categoryId: '19', defaultLanguage: 'es-419', defaultAudioLanguage: 'es-419', tags: ['Buenos Aires', 'qué hacer en Buenos Aires', 'Che hagamos', ...(stem ? [huellaYoutube(stem)] : [])] },
-    status: { privacyStatus: ['public', 'unlisted', 'private'].includes(privacy) ? privacy : 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false },
+    status: ytProgramada(post)
+      ? { privacyStatus: 'private', publishAt: ytProgramada(post), selfDeclaredMadeForKids: false, containsSyntheticMedia: false }
+      : { privacyStatus: ['public', 'unlisted', 'private'].includes(privacy) ? privacy : 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false },
   };
 }
 
@@ -714,7 +716,16 @@ const ytMotivo = async (res) => (await res.json().catch(() => ({}))).error?.mess
  * Short de siempre con el video de la pieza.
  * @param {Post} post
  */
-export const ytNormal = (post) => Boolean(post?.piezaDelDueno && post.youtube?.formato === 'normal' && /^public\/redes\/v\/[a-z0-9-]+\.mp4$/.test(post.youtube.video ?? ''));
+export const ytNormal = (post) => Boolean(post?.piezaDelDueno && post.youtube?.formato === 'normal' && YT_NORMAL_VIDEO.test(post.youtube.video ?? ''));
+/** Dónde puede estar el 16:9: junto a los videos del sitio o, si pesa más de lo que acepta Cloudflare (25 MiB), en
+ * content/youtube/ (fuera del sitio). Los largos semanales (formato 15, dueño 14/12/2026) van ahí. */
+export const YT_NORMAL_VIDEO = /^(public\/redes\/v|content\/youtube)\/[a-z0-9-]+\.mp4$/;
+/** Hora de salida programada en YouTube (dueño, 14/12/2026: «Programa este contenido para el viernes a las 9am»): la
+ * pieza sube antes como privada con "youtube": { "programar": "HH:MM" } y YouTube la hace pública a esa hora (Buenos
+ * Aires, UTC−3) del día de la pieza. Sin "programar", sale pública al subir.
+ * @param {Post} post
+ */
+export const ytProgramada = (post) => (/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') && /^([01]\d|2[0-3]):[0-5]\d$/.test(post?.youtube?.programar ?? '') ? new Date(`${post.date}T${post.youtube.programar}:00-03:00`).toISOString() : null);
 /**
  * @param {Post} post
  * @param {any} videoFile
@@ -1339,6 +1350,9 @@ export async function main() {
             // video ya está publicado igual. Quedan en el archivo; a main las sube el paso "Guardar el registro".
             const extra = {};
             const portadaYt = `public/redes/p/${stem}/portada.jpg`;
+            // El largo trae su miniatura propia (youtube.miniatura, jpg); el Short usa la portada de la grilla.
+            const miniNormal = ytNormal(post) && /^(public|content)\/[a-z0-9/_-]+\.jpg$/.test(post.youtube.miniatura ?? '') && existsSync(post.youtube.miniatura) ? post.youtube.miniatura : null;
+            if (miniNormal) extra.portada = await ytThumbnail(up.id, miniNormal, tok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
             if (!ytNormal(post) && existsSync(portadaYt)) extra.portada = await ytThumbnail(up.id, portadaYt, tok).then(() => true).catch((e) => (report.push(`YouTube: miniatura no aplicada (${e.message})`), false));
             extra.lista = await ytSumarALista(post, up.id, tok).catch((e) => (report.push(`YouTube: no se sumó a la lista (${e.message})`), null));
             published.youtube = { ...published.youtube, ...extra };

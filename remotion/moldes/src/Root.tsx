@@ -659,6 +659,7 @@ const marca14: CorteM[] = [
 // y el cierre del manifiesto (toma j-c) con «Sin» en el golpe 57
 import { MarcaEscapadas } from './Marca2';
 import { DocEscapadas, DOC_FIN, DocMiniatura } from './Doc';
+import { DocEscapadas2, DOC2_FIN } from './Doc2';
 const mkk = (n: string): Palabra[] => require('../public/' + n + '.json');
 const armarM14b = (red: string, zonaAbajo: number, cola: number): CorteM => {
   const segs: { src: string; at: number }[] = []; const palabras: Palabra[] = []; const w: Record<string, number> = {};
@@ -678,6 +679,7 @@ const marca14b: CorteM[] = [
 export const Root: React.FC = () => (
   <>
       <Composition id="doc-miniatura" component={DocMiniatura} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="doc-escapadas2" component={DocEscapadas2} durationInFrames={Math.round(DOC2_FIN * 30)} fps={30} width={1920} height={1080} />
       <Composition id="doc-escapadas" component={DocEscapadas} durationInFrames={Math.round(DOC_FIN * 30)} fps={30} width={1920} height={1080} />
     {marca14b.map((c) => (
       <Composition key={c.red} id={c.red} component={MarcaEscapadas as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}

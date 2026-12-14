@@ -1,6 +1,11 @@
 # YouTube horizontal 01 — «5 escapadas a menos de 2 horas de Buenos Aires» (piloto)
 
-**Estado:** piloto armado el 14/12/2026 para que el dueño lo apruebe. No está en la cola ni se publicó.
+**Estado:** v2 armada el 14/12/2026 para que el dueño la apruebe. No está en la cola ni se publicó.
+**v1 rechazada (14/12, dueño):** «el pacing es bastante flat… muy informativo… la gente no va a ver más allá del
+segundo 10 o 15… necesito picos… números… más color… un editor de video con calidad profesional senior… el cierre más
+corto, un call to action: "Para más planes, consultá en chehagamos.com"… me gusta el bus con la valijita». La v2
+(`remotion/moldes/src/Doc2.tsx`, composición `doc-escapadas2`, 3:42) cambia todo eso; las reglas quedaron en la skill
+`hagamos-video-comercial` («Piezas largas horizontales»).
 **Pedido del dueño (14/12/2026):** «además de los shorts de YouTube, me gustaría agregar vídeos en formato estándar…
 una vez por semana y con una duración mayor». Se le recomendaron guías de 4 a 6 min con intención de búsqueda en vez
 de mini-documentales, y contestó «Sí, armalo».
@@ -9,17 +14,18 @@ de mini-documentales, y contestó «Sí, armalo».
 
 - 16:9, 1920×1080, 30 fps, 4 a 6 minutos. Uno por semana (propuesta: jueves a la tarde, cuando se planea el finde).
 - Tema = una búsqueda real con su guía en el sitio. Cada video lleva a su sección o artículo, y el sitio enlaza el video.
-- Estructura: portada con el título desde el cuadro 0 → gancho que nombra cada parada con su foto → regla del tiempo
-  desde el Obelisco (es un dato, no un mapa: no rompe la regla del mini-mapa real) → capítulos con número gigante,
-  nombre, tiempo en auto y para cuánto da → fotos con movimiento lento que cambian con la palabra clave de la voz →
-  rótulos con datos (abajo a la izquierda) y placas tipográficas cuando no hay foto honesta → cierre con el sitio real
-  (navegador con la sección, la ficha, la dirección que se tipea) → «¿Cuál hacés primero?» → logo y Albus con la valija.
+- Estructura v2 (dueño 14/12): kilómetro 0 en el Obelisco desde el cuadro 0 → cinco números del recorrido + promesa del
+  remate → capítulos que arrancan con el cuentakilómetros gigante rodando por la ruta hasta el km del destino, nombre
+  enorme y tiempo en auto → un pico cada 5 a 8 s (número que cuenta en un bloque, lista que salta, «★ LO MEJOR»,
+  etiqueta «OJO», número a pantalla completa) → gancho a pantalla completa que vende el capítulo siguiente → remate
+  «¿Cuál elegir?» → cierre de 5 s «Más escapadas en chehagamos.com» con Albus y la valija. Sin pedir comentarios.
+- Montaje al pulso de la música (120 bpm, fase medida con `fase.py`); el drop del segundo tema cae en «Kilómetro 172».
+  Tomas con látigo y golpe de zoom; bloques en tinta y papel, naranja de acento, amarillo solo en etiquetas.
 - Subtítulos abajo siempre prendidos (frases cortas, la palabra que suena en amarillo); crédito de cada foto arriba a
-  la derecha; capítulo actual arriba a la izquierda. Nada se superpone: los rótulos se esconden durante las placas
-  del capítulo y las tipográficas, y se van con la foto.
-- Música: cortina fija de Pixabay (−39 LUFS, como los moldes): «Road Adventure» (autor 51604229) hasta Areco y
-  «Elegant» (The_Mountain) hasta el final. Ninguna tiene Content ID (`banco-musical/pixabay.json`).
-- Voz: Elena (es-AR), velocidad +6 %, un archivo por capítulo (`public/doc/v-*.mp3` + tiempos por palabra).
+  la derecha; cuentakilómetros y avance de capítulos arriba a la izquierda. Nada se superpone (revisado en hoja de cuadros).
+- Música: cortina fija de Pixabay: «Road Adventure» (51604229) hasta Areco y «Afro House» (artissizm) hasta el final.
+  Ninguna tiene Content ID (`banco-musical/pixabay.json`). Efectos: barrido, golpe, pop, sello y tic del proyecto.
+- Voz: Elena (es-AR), velocidad +13 %, un archivo por bloque (`public/doc/w-*.mp3` + tiempos por palabra).
 - Miniatura propia 1280×720 (`doc-miniatura`).
 
 ## Datos (todos de `src/escapadas/escapadas.ts`, verificados en sus fuentes)
@@ -34,11 +40,26 @@ de mini-documentales, y contestó «Sí, armalo».
 
 Sin precios ni horarios; el cierre pide confirmar horarios en la fuente oficial.
 
-## Guion (voz)
+## Guion (voz) — v2
 
-Está entero en el proyecto, `guion-doc.json`. Resumen: gancho («¿Tenés un día libre y ganas de salir de Buenos Aires?
-No hace falta irse lejos…»), un capítulo por escapada con 3 o 4 cosas para hacer, dónde comer y un consejo, y el
-cierre («Las cinco, y más de cuarenta escapadas más… están en chehagamos punto com, barra escapadas…»).
+Entero en `remotion/moldes/piezas/youtube-01-guion.json` (voz de Elena a +13 %). Hilo conductor: el cuentakilómetros desde
+el Obelisco (km 0 → 32 → 87 → 103 → 120 → 172). El intro abre con cinco números y promete el remate («Y al final, te digo
+cuál elegir según tu plan»); cada capítulo dice «Lo mejor: …» y cierra vendiendo el siguiente («Pero si lo que buscás es
+comer, la que sigue es para vos»). Remate: «¿Cuál elegir? Si tenés medio día: Tigre…». Cierre de 5 s: «Más escapadas,
+en chehagamos punto com» + Albus con la valija.
+
+**Números y sus fuentes** (búsqueda del 14/12/2026; lo dudoso quedó afuera):
+- Tigre: 220 km² de islas (Wikipedia, «Partido de Tigre»); Puerto de Frutos 1938 (dato del sitio); más de 500 puestos
+  (C5N, dato del municipio).
+- Uribelarrea: 1282 habitantes (censo 2010; Wikipedia, «Uribelarrea»); fundada en 1890; iglesia inaugurada en 1890.
+- Lobos: laguna de unas 800 ha (guía turística, ruta0.com; se dice «800 hectáreas»); capital nacional del paracaidismo
+  (dato del sitio); Perón nació en Lobos en 1895.
+- Areco: fundada en 1730; Puente Viejo de 1857, Monumento Nacional (Billiken); Fiesta de la Tradición desde 1939
+  (Wikipedia); capital de la tradición gaucha.
+- San Pedro: Escalera de las Flores, 114 escalones con mosaicos (La Nación, 12/04/2024); Vuelta de Obligado,
+  20/11/1845, tres cadenas cruzaron el Paraná (La Nación, 21/11/2025); capital nacional de la ensaimada (Wikipedia).
+- Kilómetros: distancia aproximada en ruta desde el Obelisco, consistente con los tiempos del sitio.
+- Afuera por dudosos: películas filmadas en Uribelarrea, poblaciones 2022 de Lobos y San Pedro (las fuentes no coinciden).
 
 ## Para YouTube
 
@@ -52,19 +73,19 @@ la capital de la tradición gaucha y las barrancas del Paraná. Las 44 escapadas
 y dónde comer: https://www.chehagamos.com/yt/escapadas
 
 0:00 Intro
-0:21 Tigre y el Delta (25 min)
-1:08 Uribelarrea (1 h 10 min)
-1:44 Laguna de Lobos (1 h 20 min)
-2:24 San Antonio de Areco (1 h 25 min)
-3:02 San Pedro (menos de 2 h)
-3:41 Las 44 escapadas en el sitio
+0:31 Km 32 · Tigre y el Delta (25 min)
+1:07 Km 87 · Uribelarrea (1 h 10 min)
+1:41 Km 103 · Laguna de Lobos (1 h 20 min)
+2:11 Km 120 · San Antonio de Areco (1 h 25 min)
+2:46 Km 172 · San Pedro (menos de 2 h)
+3:20 ¿Cuál elegir según tu plan?
 
 Confirmá horarios en la fuente oficial de cada lugar antes de salir.
 
-Fotos (Wikimedia Commons): Federico Zabala, Roberto Fiadone, ProtoplasmaKid, Rodrigob876, Fernando Archuby, Vlasta x,
+Fotos (Wikimedia Commons): Sombra Inquieta, Horacio Cambeiro, Federico Zabala, Roberto Fiadone, ProtoplasmaKid, Rodrigob876, Fernando Archuby, Vlasta x,
 Aleposta, Dario Alpern (CC BY-SA 4.0); Fernando bonsembiante, Pablozeta, Danirepe, Macarenatielli, Analia Caprodossi
 (CC BY-SA 3.0); François Bianco (CC BY-SA 2.0); Irisfz (CC BY 3.0); Ezerma (CC0); Loctus31, Banfield, Thialfi
-(dominio público). Música: «Road Adventure» (51604229) y «Elegant» (The_Mountain), Pixabay.
+(dominio público). Música: «Road Adventure» (51604229) y «Afro House» (artissizm), Pixabay.
 ```
 
 ## Archivos

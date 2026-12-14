@@ -70,6 +70,26 @@ Pieza de referencia: el manifiesto (v3, sale el 14/12 a las 22:00; ficha complet
 
 **Albus**: aparece en el cierre con la acción `celular` (toca el celular y saltan tarjetitas de planes): la acción sale del tema.
 
+## Piezas largas horizontales (YouTube 16:9, formato 15; dueño 14/12/2026)
+
+El dueño rechazó la v1 del piloto «5 escapadas»: «el pacing es bastante flat… muy informativo… la gente no va a ver
+más allá del segundo 10 o 15. Necesito un editor de video con calidad profesional senior. No quiero más videos básicos».
+Molde de la v2: `remotion/moldes/src/Doc2.tsx`. Reglas:
+- **Picos cada 5 a 8 s**: número que cuenta en un bloque que entra desde el costado, lista que salta palabra por palabra,
+  sello «LO MEJOR», etiqueta «OJO», número gigante a pantalla completa. Nunca más de 8 s con la misma información.
+- **Bucles abiertos**: el intro promete algo que se paga al final («Y al final, te digo cuál elegir según tu plan»), y cada
+  capítulo cierra con un gancho a pantalla completa que vende el que sigue («¿Y si lo que buscás es comer?»).
+- **Números siempre**: cada capítulo trae de 2 a 4 cifras verificadas (población del censo, año de fundación, km,
+  hectáreas). Hilo conductor numérico: el cuentakilómetros desde el Obelisco (km 0 → destino), que rueda en cada capítulo.
+- **Decir qué tiene de bueno cada opción** («Lo mejor: …»), no solo qué hay.
+- **Locución más rápida** (`RATE=+13%`) y con golpes: frases cortas, el número primero.
+- **Montaje al pulso**: medir la fase de la música (`fase.py`) y hacer caer cada corte, número y sello en el golpe; el
+  drop del segundo tema cae en el último capítulo.
+- **Tomas con látigo** (desenfoque de movimiento al entrar), golpe de zoom con el pulso y fotos más saturadas: el color lo
+  ponen las fotos. Los bloques van en tinta y papel; el naranja queda como acento y el amarillo solo en etiquetas.
+- **Cierre corto (≤5 s) y como llamado a la acción al sitio**, nunca a comentar: «Más escapadas en chehagamos.com» +
+  Albus con la valija (al dueño le gustó). Nada de «¿cuál hacés primero?» ni de pedir interacción.
+
 ## Pipeline
 
 1. Capturas del día (`capturas-sitio.mjs`) → `m-*.jpg`, `m-nav-*.png`, recortes de tarjetas.

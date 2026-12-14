@@ -102,8 +102,10 @@ export function qualityProblems(stem, post, root = 'public') {
   const out = [];
   const stamps = [];
   const placas = read(`${root}/redes/p/${stem}/calidad.json`);
-  if (!placas) out.push('las placas no tienen sello de calidad (dibujadas antes del control): volver a correr render.mjs');
-  else stamps.push(placas);
+  // El largo horizontal del dueño (formato 15, 14/12/2026) va solo a YouTube y no tiene placas: no se le piden.
+  const sinPlacas = Boolean(post.piezaDelDueno && post.youtube?.formato === 'normal' && !post.slides?.length && !post.instagram && !post.tiktok);
+  if (!placas && !sinPlacas) out.push('las placas no tienen sello de calidad (dibujadas antes del control): volver a correr render.mjs');
+  else if (placas) stamps.push(placas);
   if (placas && !placasAlDia(stem, post, root)) out.push('las placas no coinciden con el guion actual: volver a correr render.mjs');
   // Cuadros verticales del video animado (placas que se arman de a una línea).
   const animado = read(`${root}/redes/p/${stem}/animado/calidad.json`);
@@ -127,7 +129,9 @@ export function qualityProblems(stem, post, root = 'public') {
   // YouTube normal de una pieza del dueño (11/12/2026): el 16:9 también lleva su sello medido.
   if (post.piezaDelDueno && post.youtube?.formato === 'normal' && !post.youtube.skip) {
     const v = post.youtube.video ?? '';
-    const s = /^public\/redes\/v\/[a-z0-9-]+\.mp4$/.test(v) ? read(`${root}/${v.slice('public/'.length).replace(/\.mp4$/, '.calidad.json')}`) : null;
+    const s = /^public\/redes\/v\/[a-z0-9-]+\.mp4$/.test(v)
+      ? read(`${root}/${v.slice('public/'.length).replace(/\.mp4$/, '.calidad.json')}`)
+      : /^content\/youtube\/[a-z0-9-]+\.mp4$/.test(v) ? read(v.replace(/\.mp4$/, '.calidad.json')) : null;
     if (!s) out.push(`YouTube normal: falta el sello del video ${v || '(sin "video")'}`);
     else if (s.width !== 1920 || s.height !== 1080 || !(s.bitrate >= MIN_BITRATE) || !(s.seconds >= 3)) out.push(`YouTube normal: el video ${v} no mide 1920×1080 con buena calidad`);
   }

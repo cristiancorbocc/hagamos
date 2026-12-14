@@ -87,7 +87,8 @@ describe('ciclo semanal: propuestas y datos', () => {
     expect(cicloJson.pruebas.map((p) => p.id)).toEqual(['P1', 'P2', 'P3', 'P4', 'P5']);
     for (const p of cicloJson.pruebas) {
       expect(p.numero).toMatch(/^N[1-5]$/);
-      expect(['abierta', 'sin_arrancar']).toContain(p.estado);
+      // El cierre de cada lunes deja las pruebas vencidas en se_queda o descartada (14/12 fue el primero).
+      expect(['abierta', 'sin_arrancar', 'se_queda', 'descartada']).toContain(p.estado);
       expect(p.umbral.valor).toBeTypeOf('number');
       expect(p.reglaSiSeQueda.archivo).toBeTruthy();
     }

@@ -43,7 +43,8 @@ export const youtubeLink = (link) => linkMedido(link, 'youtube');
  * @param {Post} post
  */
 export function youtubeText(post) {
-  const isVideo = post.instagram?.format === 'reel' || post.tiktok?.format === 'video';
+  // El largo horizontal del dueño (formato 15) puede ir solo a YouTube, sin reel ni TikTok.
+  const isVideo = post.instagram?.format === 'reel' || post.tiktok?.format === 'video' || Boolean(post.piezaDelDueno && post.youtube?.formato === 'normal');
   if (!isVideo) return null;
   // Pieza del dueño (11/12/2026): título y descripción tal cual; video normal sin #Shorts.
   if (post.piezaDelDueno && post.youtube?.title && post.youtube?.description) {

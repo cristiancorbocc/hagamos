@@ -12,7 +12,7 @@ import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { idsDeAgenda, queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
+import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytArchivo, ytLeft, ytMetadata, ytNormal, ytProgramada, ytQuotaDay, ytUrl } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { repostIgProblems } from '../../scripts/social/validate.mjs';
 
@@ -327,6 +327,23 @@ describe('YouTube Shorts', () => {
     expect(m.status).toMatchObject({ privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: false });
     expect(ytMetadata(versus, 'cualquiera').status.privacyStatus).toBe('public');
     expect(ytMetadata(versus, 'unlisted').status.privacyStatus).toBe('unlisted');
+  });
+  // Formato 15 (dueño, 14/12/2026: «Programa este contenido para el día viernes a las 9am»): el largo horizontal va solo
+  // a YouTube, sin #Shorts, desde content/youtube/ (pesa más que el tope de Cloudflare) y sale a la hora programada.
+  it('el largo horizontal sube solo a YouTube, sin #Shorts, privado y programado para su hora', () => {
+    const largo = { date: '2026-12-18', publishAt: '08:00', slides: [], piezaDelDueno: { aprobada: '2026-12-14' }, facebook: { skip: true }, youtube: { formato: 'normal', video: 'content/youtube/escapadas-5-menos-2h.mp4', programar: '09:00', title: '5 escapadas a menos de 2 horas de Buenos Aires', description: 'Capítulos…' } };
+    expect(ytNormal(largo)).toBe(true);
+    expect(goesToYoutube(largo)).toBe(true);
+    expect(goesToFacebook(largo)).toBe(false);
+    expect(ytArchivo(largo, 'public/redes/v/x.mp4')).toBe('content/youtube/escapadas-5-menos-2h.mp4');
+    expect(ytUrl(largo, 'abc')).toBe('https://www.youtube.com/watch?v=abc');
+    expect(ytProgramada(largo)).toBe('2026-12-18T12:00:00.000Z');
+    const m = ytMetadata(largo);
+    expect(m.snippet.title).toBe('5 escapadas a menos de 2 horas de Buenos Aires');
+    expect(m.status).toMatchObject({ privacyStatus: 'private', publishAt: '2026-12-18T12:00:00.000Z' });
+    // Sin hora válida no se programa: sale pública al subir, como siempre.
+    expect(ytProgramada({ ...largo, youtube: { ...largo.youtube, programar: '9am' } })).toBeNull();
+    expect(ytNormal({ ...largo, youtube: { ...largo.youtube, video: 'content/otra/x.mp4' } })).toBe(false);
   });
   // Dueño, 09/12/2026: «quedan horribles las utms». La descripción muestra /yt/<ruta> y el sitio le pone la UTM.
   it('el link de la descripción se lee limpio (www.chehagamos.com/yt/<ruta>) y va una sola vez', async () => {

@@ -155,6 +155,30 @@ inscripción»).
 - Cada plan muestra un dato comprobado para ESE día, por ejemplo «abre los lunes»; un lugar que cierra ese día no entra.
 - Variantes por clima: lluvia (vidrio mojado), calor y frío.
 
+### YouTube horizontal (formato 15) — criterio aprobado (dueño, 14/12/2026: «Te quedó hermoso el vídeo. Documentá este criterio»)
+
+Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/moldes/src/Doc2.tsx`, ficha
+`remotion/moldes/piezas/youtube-01-escapadas.md`). La v1 se rechazó por informativa y chata. Todo largo nuevo sigue esto:
+- **Tema:** una búsqueda real con su sección o guía en el sitio, 3:30 a 6 min, 16:9. Uno por semana, **viernes 09:00**.
+- **Hilo conductor numérico** que recorre todo el video (ej.: el cuentakilómetros desde el Obelisco, km 0 → destino).
+- **Primeros 30 s:** el hilo arranca en el cuadro 0, cinco números fuertes en ritmo y un **bucle abierto** que se paga
+  al final («Y al final, te digo cuál elegir según tu plan»).
+- **Un pico cada 5 a 8 s:** número que cuenta en un bloque que entra de costado, lista que salta palabra por palabra al
+  pulso, sello «★ LO MEJOR», etiqueta («OJO: EL FINDE SE LLENA»), número gigante a pantalla completa. Nunca 8 s seguidos
+  con la misma información en pantalla.
+- **Cada capítulo:** entrada con el hilo (cuentakilómetros que rueda por la ruta), nombre enorme y tiempo, 2 a 4
+  números verificados (censo, año, km, hectáreas), «Lo mejor: …» de esa opción y un **gancho a pantalla completa** que
+  vende el que sigue («¿Y si lo que buscás es comer?»).
+- **Remate** prometido («¿Cuál elegir?»: cada opción según el plan) y **cierre de ≤5 s** con llamado al sitio («Más
+  escapadas en chehagamos.com») y Albus con la acción del tema. Nunca pedir comentarios ni «¿cuál hacés primero?».
+- **Voz** de Elena a +13 %, frases cortas, el número primero. **Montaje al pulso** de la música (fase medida); el drop
+  del segundo tema cae en el último capítulo. Tomas con látigo y golpe de zoom; color de las fotos, no de los fondos.
+- **Verdad:** cada número con fuente en la ficha; lo dudoso queda afuera. Sin precios ni horarios.
+- **Publicación:** pieza `AAAA-MM-DD-9` de la cola con `piezaDelDueno`, solo YouTube (`youtube.formato: "normal"`), video
+  en `content/youtube/<nombre>.mp4` (fuera del sitio: pesa más de 25 MiB) con su `.calidad.json`, miniatura jpg propia
+  y `youtube.programar: "09:00"`: sube en el turno de las 08:00 como privado y YouTube la hace pública a las 09:00.
+  Después de que salga, borrar el mp4 de `content/youtube/` (queda en el canal y en el respaldo).
+
 ## Cadencia (dueño, 13/12/2026)
 
 - **Del 14/12 al 31/12/2026:** 6 por día (08:00, 12:30, 15:30, 18:30, 20:30, 22:00).
@@ -201,4 +225,4 @@ inscripción»).
 | 12 ✓ aprobado | Escapada sin auto alquilado (hasta 4 h) | Cortar la semana | Feriado largo | YouTube, Pinterest, Facebook | `src/escapadas/` | «A dos horas hay un pueblo donde no pasa nada, y está bien.» · «Finde largo: una laguna que nadie nombra.» · «Volvés el domingo y parece que estuviste una semana.» | Guardados y clics a /escapadas |
 | 13 (borradores al dueño 13/12) | Opinión con argumento (solo texto en Threads) | Una postura clara | Genera conversación | Threads, **solo con OK del dueño** | Criterio editorial del sitio | «El mejor plan de diciembre no está en Palermo.» · «Sobrevaloramos los rooftops.» · «La medialuna de barrio le gana a la de cadena. Discutamos.» | Respuestas |
 | 14 | **Che, hagamos: la marca (contenido comercial, el más importante)** | Explica la marca, el producto y una función por pieza con el sitio real en pantalla | Comercial de nivel mundial: motion graphics, capturas reales del sitio en un celular animado, tipografía cinética, diseño de sonido. Molde `Marca.tsx` (v2) | Las 5 redes, **1 por día del 14/12 al 31/12/2026** (dueño, 13/12: "Este es el más importante de todos… el nivel de edición y motion graphic tiene que ser top mundial. Es el contenido comercial") | El sitio en vivo. **Cifras: nunca las del día, que envejecen** (dueño, 14/12: «calcula aprox 1000 planes por hacer con una agenda dinámica de constante actualización»): se dice «casi 1000 planes» y «se actualiza todos los días»; el resto, con atributos que no cambian (cerca tuyo, auto o avión, desafío diario). **Color: paleta del brandbook (DESIGN.md)**, fondos tinta #121212 y papel #f6f5f2 alternados, naranja #ff4a1c solo de acento y amarillo solo en etiquetas (dueño, 14/12: «mantené los colores del brandbook… sólo no uses ese naranja como tono principal»). **Ritmo**: todo al beat de la música, algo nuevo en cada golpe, quiebre y subida antes del drop, desenfoque de movimiento real (dueño, 13/12: «le falta ritmo… clase mundial»). **Pieza 1, el manifiesto (v3), sale el 14/12 a las 22:00; ficha completa en `remotion/moldes/piezas/marca-01-manifiesto.md`.** **Pieza 2, Escapadas (auto o avión), sale el 15/12 a las 22:00; ficha en `remotion/moldes/piezas/marca-02-escapadas.md`.** Las funciones con un dato vencido en pantalla no entran hasta arreglarlo (14/12: Armá tu salida espera el arreglo de actividades vencidas). **Créditos de fotos en el texto** de IG, FB y YouTube (campo `creditos`), porque las fotos pasan al ritmo y no entra un © por foto (14/12). **Locución corrida**: el texto se graba en tomas enteras con una sola línea discursiva y se corta solo en sus pausas naturales para caer en el golpe; nunca frases sueltas pegadas (dueño, 14/12: «la locución se rompe. No mantiene una línea discursiva»). **Siempre dice Buenos Aires** (dueño, 14/12: «Recordá que los planes son en Buenos Aires»). Cada pieza se puede repetir **una sola vez** (dueño, 13/12: "Podemos repetir las piezas de sólo 1 vez"); el manifiesto muestra también el mapa y los juegos | Manifiesto (14/12) y una función por día | Visitas al sitio y búsquedas de la marca |
-| 15 | **YouTube horizontal: «Buenos Aires en 5 minutos»** (piloto, dueño 14/12) | Una guía con intención de búsqueda por semana, 4 a 6 min, 16:9 | Título desde el cuadro 0, gancho que nombra cada parada con su foto, regla de tiempo desde el Obelisco (dato, no mapa), capítulos con número, fotos de Commons con movimiento lento y crédito arriba a la derecha, rótulos con datos del sitio, placas tipográficas si no hay foto honesta, subtítulos abajo, cortina fija, cierre con el sitio real y Albus. Miniatura propia y capítulos en la descripción. Piloto: `remotion/moldes/piezas/youtube-01-escapadas.md`; espera el OK del dueño |
+| 15 | **YouTube horizontal: «Buenos Aires en 5 minutos»** (piloto, dueño 14/12) | Una guía con intención de búsqueda por semana, 4 a 6 min, 16:9 | v2 (dueño 14/12: «más ritmo, picos, números, editor senior»): km 0 en el Obelisco, cuentakilómetros que rueda hasta cada destino, un pico cada 5–8 s (número en bloque, lista, «LO MEJOR», etiqueta), gancho que vende el capítulo siguiente, remate «¿Cuál elegir?», cierre de 5 s a chehagamos.com con Albus; molde `Doc2.tsx`, reglas en `hagamos-video-comercial` |
