@@ -3,6 +3,13 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (14/12/2026) · portada (lunes)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:flujos` (15 recorridos) en verde. `qa:visual`: solo avisos 429 del pedido de clima externo (open-meteo) desde la nube. `visual.json` y `flujos.json` de producción sin problemas. No se corrió `npm run check` ni Lighthouse (sin cambios de código).
+- Mirado en celular oscuro: título, 3 contadores, "¿Con quién salís?" con 4 opciones táctiles, chips de la semana. Se entiende en 3 s y se elige un plan sin scrollear. Pendiente de verificar a mano: que los contadores (48 / 215 / 724) sean enlaces. No se vio la compu al detalle. Sin arreglos hoy.
+
 ## Guardián UX (13/12/2026) · blog, páginas en inglés y 404 (domingo)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
