@@ -1,6 +1,6 @@
 {
   "_que_es": "Registro vivo de formatos editoriales de redes (motor evolutivo 70/20/10, dueño 06/12/2026). Lo lee scripts/social/formatos-editoriales.mjs (selector y validación), lo actualiza analyze-learnings.mjs (pruebas y score) y evolve-formats.mjs (graduación, archivo y formatos nuevos). Estados: ALWAYS_ON, TESTING, ARCHIVED. plantilla_remotion: lista, versus, foco, ruta o placas (carrusel). familia_visual: A (foto limpia), B (placa tipográfica) o C (contraste): la familia de portada que le sale natural (armonía de feed, feed-armonia.mjs). Variedad (dueño, 08/12/2026): 12 formatos, tope de 2 por formato por día y 10 o más formatos distintos por semana.",
-  "actualizado": "2026-12-13",
+  "actualizado": "2026-12-14",
   "formatos": [
     {
       "id": "duelo",
@@ -24,8 +24,8 @@
         ]
       },
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 0,
-      "score_promedio": 2,
+      "pruebas_realizadas": 1,
+      "score_promedio": 0,
       "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-06",
       "origen": "6 formatos editoriales del 06/12",
@@ -60,9 +60,9 @@
         "carrusel": true
       },
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 2,
-      "score_promedio": 1.5,
-      "score_origen": "medido: 2 publicaciones con 48 h o más",
+      "pruebas_realizadas": 3,
+      "score_promedio": 3.33,
+      "score_origen": "medido: 3 publicaciones con 48 h o más",
       "creado": "2026-12-06",
       "origen": "6 formatos editoriales del 06/12",
       "historial": [
@@ -95,7 +95,7 @@
         ]
       },
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 1,
+      "pruebas_realizadas": 0,
       "score_promedio": 0,
       "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-06",
@@ -198,7 +198,7 @@
         "barrio": false
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 1,
+      "pruebas_realizadas": 0,
       "score_promedio": 0,
       "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-06",
@@ -381,7 +381,7 @@
       },
       "estado": "TESTING",
       "pruebas_realizadas": 1,
-      "score_promedio": 0,
+      "score_promedio": 6,
       "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-08",
       "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
@@ -392,7 +392,7 @@
           "motivo": "variedad pedida por el dueño (10 a 12 variantes)"
         }
       ],
-      "piezas_con_datos": 0
+      "piezas_con_datos": 1
     },
     {
       "id": "mito-verdad",
