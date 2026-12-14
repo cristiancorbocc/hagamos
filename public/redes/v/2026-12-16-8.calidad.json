@@ -1,0 +1,24 @@
+{
+  "guion": "88de3a396d7c9e39",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3288124,
+  "seconds": 27,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "gratis-y-bueno",
+    "musica": "Música propia (neo soul urbano 88), cortina fija"
+  },
+  "at": "2026-12-14T21:31:47.240Z",
+  "ok": true,
+  "problems": []
+}

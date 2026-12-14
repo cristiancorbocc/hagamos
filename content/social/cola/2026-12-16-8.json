@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-16",
+  "publishAt": "20:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes de Navidad gratis en Buenos Aires este finde #Shorts",
+    "description": "Tres planes de Navidad gratis del 18 al 20 de diciembre: viernes, Navidad en el Dorado, concierto en la Casa de la Cultura (Monserrat); sábado, villancicos a la luz de las velas en Belgrano; domingo, el Desfile Mágico en el Rosedal, con Papá Noel. Confirmalo en la fuente: https://www.chehagamos.com/agenda/gratis\n\nFotos: Hersims, Banfield, CarolMdza, ElGuruCesar y Roberto Fiadone (Wikimedia Commons, CC BY-SA).\n\n#buenosaires #navidad #planesgratis"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 2 «Gratis y bueno» aprobado por el dueño el 13/12/2026 (piloto: el finde del 18 al 20/12 con Usina, Floralis y Mataderos). Esta pieza: otros tres planes gratis de Navidad del mismo finde, de la agenda curada (Casa de la Cultura, villancicos en Belgrano, Desfile Mágico en el Rosedal).",
+    "musica": "Música propia (neo soul urbano 88), cortina fija"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
+    "https://linda.buenosaires.gob.ar/eventos/villancicos-en-la-ciudad",
+    "https://linda.buenosaires.gob.ar/eventos/desfile-magico-alparamis"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes de Navidad gratis",
+      "subtitle": "Monserrat · Belgrano · Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Para que el finde no sea lo mismo",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres planes de Navidad este finde, y no pagás ni una entrada.\n\nViernes: concierto en la Casa de la Cultura. Sábado: villancicos a la luz de las velas en Belgrano. Domingo: el Desfile Mágico en el Rosedal, con Papá Noel. Guardalo y confirmalo en la fuente: chehagamos.com\n\nFotos: Hersims, Banfield, CarolMdza, ElGuruCesar y Roberto Fiadone (Wikimedia Commons)\n\n#buenosaires #navidad #planesgratis #findeenba"
+  },
+  "facebook": {
+    "text": "Tres planes de Navidad gratis este finde: viernes 18, concierto en la Casa de la Cultura; sábado 19, villancicos a la luz de las velas en Belgrano; domingo 20, el Desfile Mágico en el Rosedal, con Papá Noel. Confirmalo en la fuente: https://www.chehagamos.com/agenda/gratis"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes de Navidad gratis",
+    "caption": "Viernes, sábado y domingo, Navidad sin pagar entrada. Guardalo. #buenosaires #navidad #planesgratis"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 5,
+    "rol": "cierra"
+  }
+}
