@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T15:43:37.320Z",
+  "fetchedAt": "2026-12-14T18:28:41.597Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7xwfUB6yQ/",
       "timestamp": "2026-12-14T15:29:47+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 4,
+        "views": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 7,
-        "views": 11,
+        "reach": 16,
+        "views": 24,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
       "timestamp": "2026-12-14T00:58:34+0000",
       "insights": {
-        "reach": 123,
-        "views": 149,
+        "reach": 124,
+        "views": 150,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
-        "reach": 84,
-        "views": 99,
+        "reach": 97,
+        "views": 114,
         "saved": 2,
         "shares": 0,
         "total_interactions": 2
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
       "timestamp": "2026-12-13T18:29:04+0000",
       "insights": {
-        "reach": 65,
-        "views": 87,
+        "reach": 81,
+        "views": 102,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -96,11 +96,11 @@
       "permalink": "https://www.instagram.com/reel/Dg5M6dNCPzG/",
       "timestamp": "2026-12-13T15:29:18+0000",
       "insights": {
-        "reach": 70,
+        "reach": 71,
         "views": 87,
         "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
+        "shares": 1,
+        "total_interactions": 1
       }
     },
     {

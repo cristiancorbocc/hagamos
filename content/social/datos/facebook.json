@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-14T15:43:39.548Z",
+  "fetchedAt": "2026-12-14T18:31:06.000Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109942207566504",
+      "createdAt": "2026-12-14T18:29:54+0000",
+      "url": "https://www.facebook.com/reel/1945752103077008/",
+      "text": "La Feria de San Telmo abre un solo día por semana. Cómo ir sin sufrir, en 3 pasos y una yapa. Guardalo para el domingo:\nhttps://www.chehagamos.com/fb/lugares/fe",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109892479566504",
       "createdAt": "2026-12-14T15:30:30+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-11T18:29:49+0000",
       "url": "https://www.facebook.com/reel/1663746595232060/",
       "text": "Un viernes en San Telmo, de la tarde a la noche:\nel Museo Histórico Nacional, la Pulpería Argentina, El Desnivel y Torquato Tasso. Confirmá días y horarios en l",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108654937566504",
-      "createdAt": "2026-12-11T15:30:07+0000",
-      "url": "https://www.facebook.com/reel/1817482176202491/",
-      "text": "¿Los Galgos o Bar de Cao?\n\nA) Los Galgos (San Nicolás): abrió en 1930 y reabrió en 2015, a una cuadra de Corrientes\nB) Bar de Cao (San Cristóbal): empezó como a",
       "reactions": 0,
       "comments": 0,
       "shares": 0
