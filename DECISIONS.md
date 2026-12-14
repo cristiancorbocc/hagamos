@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## YouTube: videos horizontales semanales, piloto de guía (14/12/2026, dueño: «Sí, armalo»)
+
+- El dueño pidió sumar a los Shorts un video estándar por semana, más largo, y propuso mini-documentales de 3 a 5 min.
+- Se recomendó y aceptó: guías de 4 a 6 min con intención de búsqueda («Buenos Aires en 5 minutos»), una por guía o sección del sitio, con capítulos, miniatura propia y 2–3 Shorts que lleven al largo. La historia queda solo de vez en cuando (entretenimiento primero).
+- Piloto: «5 escapadas a menos de 2 horas de Buenos Aires» (Tigre, Uribelarrea, Lobos, Areco, San Pedro), datos de `src/escapadas/escapadas.ts`. Ficha: `remotion/moldes/piezas/youtube-01-escapadas.md`. No se publica hasta que el dueño lo apruebe.
+
 ## Firecrawl con presupuesto y pistas de Instagram todas las noches (14/12/2026, dueño: "optimizar Firecrawl para no quedarnos sin créditos pero tener la agenda más que completa")
 
 - Diagnóstico: 1000 créditos por período mensual; 546 gastados del 06 al 14/12 por curadores y robot de agenda (las pistas por Meta gastaron 0; el conector de Firecrawl de las sesiones de Claude es otra cuenta).

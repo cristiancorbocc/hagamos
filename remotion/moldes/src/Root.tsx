@@ -658,6 +658,7 @@ const marca14: CorteM[] = [
 // Pieza 2 del formato 14 (Escapadas): toma A corrida con «Escapate» en el drop (golpe 10), toma B desde el golpe 29,5
 // y el cierre del manifiesto (toma j-c) con «Sin» en el golpe 57
 import { MarcaEscapadas } from './Marca2';
+import { DocEscapadas, DOC_FIN, DocMiniatura } from './Doc';
 const mkk = (n: string): Palabra[] => require('../public/' + n + '.json');
 const armarM14b = (red: string, zonaAbajo: number, cola: number): CorteM => {
   const segs: { src: string; at: number }[] = []; const palabras: Palabra[] = []; const w: Record<string, number> = {};
@@ -676,6 +677,8 @@ const marca14b: CorteM[] = [
 
 export const Root: React.FC = () => (
   <>
+      <Composition id="doc-miniatura" component={DocMiniatura} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="doc-escapadas" component={DocEscapadas} durationInFrames={Math.round(DOC_FIN * 30)} fps={30} width={1920} height={1080} />
     {marca14b.map((c) => (
       <Composition key={c.red} id={c.red} component={MarcaEscapadas as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
