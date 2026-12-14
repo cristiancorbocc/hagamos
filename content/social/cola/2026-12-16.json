@@ -26,7 +26,6 @@
     "musica": "«Elegant Music» (Pixabay Music, sin Content ID), cortina fija"
   },
   "sources": [
-    "src/places/places.ts#teatros",
     "https://www.chehagamos.com/lugares/tipo/teatros"
   ],
   "slides": [
