@@ -532,6 +532,10 @@ export function needsVideo(post, root = 'public', stem = post.date, { mejoras = 
   // Desde el 14/12/2026 Instagram es solo reels (validate.mjs SOLO_REELS_DESDE): toda pieza con Instagram lleva video.
   const wants = post.instagram?.format === 'reel' || (Boolean(post.instagram) && (post.date ?? '') >= '2026-12-14') || post.tiktok?.format === 'video' || Boolean(post.youtube && !post.youtube.skip);
   if (!wants || estaPodada(stem)) return false; // podada: salió hace más de 3 días y no se rearma
+  // Video hecho afuera y aprobado por el dueño (molde, comercial o YouTube largo): el robot nunca lo rearma. El 14/12/2026
+  // a las 08:00 el paso Adelantar pisó 4 moldes del 15/12 con videos de 4 s porque cambió la huella del guion. Si falta
+  // el video, calidad.mjs frena la pieza; el robot no tiene con qué armarla.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(post?.piezaDelDueno?.aprobada ?? '')) return false;
   if (!existsSync(`${root}/redes/v/${stem}.mp4`)) return true;
   try {
     const sello = JSON.parse(readFileSync(`${root}/redes/v/${stem}.calidad.json`, 'utf8'));

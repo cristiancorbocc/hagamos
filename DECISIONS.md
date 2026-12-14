@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: solo moldes desde el 16/12, nunca más formatos viejos (14/12/2026, dueño: «no quiere más formatos viejos»)
+
+- Pedido: armar el 16/12 en moldes con el comercial 3, reemplazar las dos piezas viejas que el robot ya había cargado (08:00 y
+  12:30) y que de acá en adelante no salga ningún formato viejo en los turnos sin molde.
+- Regla en código: `esFormatoViejo` (`scripts/social/validate.mjs`, desde `SOLO_MOLDES_DESDE` = 2026-12-16). Una pieza
+  sin `molde` + `piezaDelDueno` no sale: `publish.mjs` la saltea (queda en el parte, la corrida no se pone en rojo) y
+  `validate.mjs <fecha>` la marca. Las reservas de formato viejo tampoco salen. Un turno sin molde queda vacío.
+- La rutina `/social-8x4` ya no escribe piezas de formato viejo para esas fechas.
+- Arreglo encontrado de paso: el paso «Adelantar» del robot rearmó el 14/12 a las 08:00 cinco moldes (el Cabildo del
+  14/12 a las 20:30 y los del 15/12 de las 12:30, 15:30, 18:30 y 22:00) con videos de 4 a 5 s porque cambió la huella
+  del guion. Se restauraron los originales y `needsVideo` (`video.mjs`) ya no rearma nunca una pieza del dueño.
+
 ## YouTube: videos horizontales semanales, piloto de guía (14/12/2026, dueño: «Sí, armalo»)
 
 - El dueño pidió sumar a los Shorts un video estándar por semana, más largo, y propuso mini-documentales de 3 a 5 min.

@@ -183,6 +183,16 @@ export function agendaFaltanteProblems(post, agenda = []) {
  * fuentes, "app", la regla de 4 h y Threads; y calidad.mjs le sigue exigiendo el sello del video medido con ffprobe.
  * @param {any} p
  */
+/**
+ * Solo moldes (dueño, 14/12/2026: «no quiero más formatos viejos»): desde el 16/12/2026 sale únicamente lo que tiene su
+ * video hecho afuera y aprobado (molde de docs/REDES_MOLDES.md o pieza del dueño). Una pieza de formato viejo (la que
+ * escribía la rutina en los turnos sin molde, o una reserva) no sale: el turno queda vacío antes que salir con formato viejo.
+ */
+export const SOLO_MOLDES_DESDE = '2026-12-16';
+/** @param {any} p */
+export const esFormatoViejo = (p) => (p?.date ?? '') >= SOLO_MOLDES_DESDE && !esPiezaDelDueno(p);
+export const FORMATO_VIEJO = `formato viejo: desde el ${SOLO_MOLDES_DESDE} solo salen moldes con su video hecho ("molde" + "piezaDelDueno", docs/REDES_MOLDES.md); el turno sin molde queda vacío (dueño, 14/12/2026)`;
+/** @param {any} p */
 export const esPiezaDelDueno = (p) => /^\d{4}-\d{2}-\d{2}$/.test(p?.piezaDelDueno?.aprobada ?? '') && Boolean(p.piezaDelDueno.que);
 
 /**
@@ -491,7 +501,7 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
       }
       post = g.post;
     }
-    const e = validatePost(post, { stem });
+    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : validatePost(post, { stem });
     if (e.length) mal++;
     console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
     // Buenas prácticas de cada red (08/12/2026): avisos para corregir al producir; no frenan la publicación.

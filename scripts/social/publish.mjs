@@ -23,7 +23,7 @@
 //     uso: X_LINK = perfil (por defecto, sin link) o post; X_TOPE_USD = tope de gasto del mes (por defecto 5).
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { queueStems, soloReels, validatePost, validateReply } from './validate.mjs';
+import { esFormatoViejo, queueStems, soloReels, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
 import { conTextoFinal } from './texto-final.mjs';
@@ -1155,6 +1155,12 @@ export async function main() {
     if (estaPodada(stem)) continue;
     // Instagram solo reels (dueño, 13/12/2026): un carrusel que quedó en la cola sale como reel, no se frena.
     const queued = soloReels(JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8')));
+    // Solo moldes desde el 16/12/2026 (dueño, 14/12): la pieza de formato viejo no sale. Es lo pedido, no una falla:
+    // queda anotado en el parte y la corrida no se pone en rojo.
+    if (esFormatoViejo(queued)) {
+      report.push(`${stem}: no sale (formato viejo; desde el 16/12 solo moldes)`);
+      continue;
+    }
     const problems = controlDelTurno(queued, published, now, { stem });
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);

@@ -10,7 +10,7 @@ import { POSTS } from '../blog/posts';
 import { PLACES } from '../places/places';
 import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { idsDeAgenda, queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
+import { esFormatoViejo, idsDeAgenda, queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytArchivo, ytLeft, ytMetadata, ytNormal, ytProgramada, ytQuotaDay, ytUrl } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -50,6 +50,11 @@ describe('cola de redes', () => {
   it.for(files)('%s pasa el control', async (f, { annotate }) => {
     const post = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
     expect(post.date).toBe(f.slice(0, 10));
+    // Formato viejo desde el 16/12/2026: no sale (publish.mjs la saltea), así que no se controla (dueño, 14/12).
+    if (esFormatoViejo(post)) {
+      await annotate('formato viejo: no sale');
+      return;
+    }
     const forma: string[] = validatePost(post, { sinAgenda: true, stem: f.slice(0, -5) });
     expect(forma).toEqual([]);
     if (yaSalio(f)) return;
