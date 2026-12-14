@@ -9,7 +9,7 @@ Horas de Buenos Aires (UTC−3).
 
 | Hora | Qué | Dónde | Deja rastro en |
 |---|---|---|---|
-| 00:20 | Pistas de redes: posts públicos de 6 cuentas de Instagram de planes por noche (21 en total, rotan) (Meta si lo permite; si no, Firecrawl, tope 80 créditos/mes) para que el curador los confirme en la web | Actions `pistas-redes.yml` | `content/curaduria/pistas-redes.md`, `pistas-estado.json` |
+| 00:20 | Pistas de redes: posts públicos de 6 cuentas de Instagram de planes por noche (24 en total, rotan) (Meta si lo permite; si no, Firecrawl, tope 80 créditos/mes) para que el curador los confirme en la web | Actions `pistas-redes.yml` | `content/curaduria/pistas-redes.md`, `pistas-estado.json` |
 | 01:00 | Curador de la agenda (publica solo si pasa el Quality Gate) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 01:00 | Curador de escapadas | Rutina nube `trig_012wybdKFjxkCaNN2uPhX1Mu` | `src/escapadas/escapadas.ts` |
 | 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta solo lo terminado, con fuente caída o >4 h (lo repetido se ve una vez, sin borrarse; lo demás sale con aviso), corre solo `npm run test:agenda` + build, deploy e IndexNow; una fuente que le rechaza el acceso (403) y figura `bloquea` en `content/fuentes-curaduria.json` es aviso, no rojo (11/12) | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md`, bloque "Planes repetidos" de `content/agenda/bitacora.md` |
@@ -81,8 +81,8 @@ Horas de Buenos Aires (UTC−3).
 ## Pendiente (responsable: Claude salvo 👤)
 
 - **Reservas de redes (13/12):** las 8 de `content/social/reserva/` no pasan "nada repetido en el mes"; la rutina de redes
-  tiene que escribir al menos 4 nuevas (y 2 para Navidad y Año Nuevo). 👤 Pasar el usuario exacto de buenisairesrandom,
-  visitantopaisajes y amanteadelmorfi (no existen con ese nombre).
+  tiene que escribir al menos 4 nuevas (y 2 para Navidad y Año Nuevo). El dueño pasó los usuarios exactos (14/12):
+  buenosairesrandom, visitandopaisajes y amantesdelmorfi; ya están como pistas de la agenda, falta sumarlos a la vara.
 
 - **Agenda al doble (12/12):** robots de Teatrina (~219 obras), Livepass y AllAccess y radar de los lunes, en main. Verificar el 13/12 en el resumen de agenda-diaria.yml cuántos planes trajo cada uno y si Cloudflare frena a Livepass. **Redes como pista en todos los rubros** (dueño 12/12: "Sí, arrancá así"; sumado a main con su OK el 12/12): robot de pistas 00:20, radar con Firecrawl (10 páginas por lunes) y el curador confirma cada pista en la web. Ver `meta.resultado` en `content/curaduria/pistas-estado.json` tras la primera corrida: si Meta no lo permite, 👤 pedir el acceso avanzado (pasos en `docs/REDES_CONEXION.md`, "Leer otras cuentas").
 - **Agenda del 13/12 (03:45):** publicó (Livepass +29) pero quedó en rojo solo porque AllAccess le respondió 403 al robot (Teatrina también, ya era aviso). Las fotos ya no frenan (banco de escena ampliado, 35 fotos, sumado el 13/12). Sumado a main el 13/12 con OK del dueño ("Sumarlo"): AllAccess como `bloquea` (verde esta noche), el curador de la 01:00 cubre Teatrina y AllAccess desde las fichas (gratis; Firecrawl recibe 403 en Teatrina) y el reloj de Cloudflare pide las pistas de redes a las 00:45 si GitHub no las larga (la primera noche no corrieron). 👤 Al sumarlo: volver a pegar `infra/reloj-redes/worker.mjs` en Cloudflare y cambiar la cron (pasos en su README).
