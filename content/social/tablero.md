@@ -1,14 +1,14 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-14 23:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-14 23:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | – | – | – | – | – | – |
-| 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 10 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 103 | 0 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 12 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 104 | 0 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | 17 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 56 | 1 / 0 / 0 | 5.4 % | – | – | – |
+| 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 61 | 1 / 0 / 0 | 4.9 % | – | – | – |
 | 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
 | 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 99 | 2 / 0 / 0 | 2.0 % | 13 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 82 | 0 / 0 / 0 | 1.2 % | 136 | 1 / 0 / 0 | 0.7 % |
@@ -26,7 +26,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | 105 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-11 20:30 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 41 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | – | – | – | – | – | – |
 | 2026-12-11 15:30 | Un viernes en San Telmo: de la tarde a la noche | Mapa de San Telmo con portada de pérdida y cierre "mandáselo", a las 15:30 | – | – | – | – | – | – |
 | 2026-12-11 12:30 | ¿Café de teatro o de barrio? | Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30 | – | – | – | – | – | – |
