@@ -113,7 +113,40 @@ const armarG = (red: string, n: string, v: Palabra[], cv: Palabra[], lineas: [st
     a: { dias: [en(v, 'Viernes') - 0.1, en(v, 'Sábado') - 0.1, en(v, 'Domingo') - 0.1], tres: en(v, 'Las') - 0.1, gratis: en(v, 'gratis', v.filter((x) => x.w === 'gratis').length), guarda: en(v, fin) - 0.1, fin: ult.t + ult.d + 1.6 },
     guarda, icono, dias: DIAS };
 };
+// 16/12/2026, 20:30: tres planes de Navidad gratis del finde 18 al 20/12 (agenda curada: turismo.buenosaires.gob.ar y linda.buenosaires.gob.ar)
+import g16 from '../public/g-voz-16.json';
+const F16 = (a: string) => 'Foto: ' + a + ' / Wikimedia Commons';
+const DIAS16: Dia[] = [
+  { dia: 'VIERNES', corto: 'VIE', num: '18', lugar: 'Casa de la / Cultura', barrio: 'Monserrat', que: 'Navidad en el Dorado · concierto', punto: [-34.60833, -58.37444], claves: ['Casa', 'Monserrat'],
+    planos: [
+      { src: 'p16/dor1.jpg', a: { x: 0.5, y: 0.22, w: 0.3 }, b: { x: 0.5, y: 0.2, w: 0.24 }, credito: F16('Hersims, CC BY-SA 4.0') },
+      { src: 'p16/dor1.jpg', a: { x: 0.3, y: 0.3, w: 0.22 }, b: { x: 0.34, y: 0.28, w: 0.2 }, credito: F16('Hersims, CC BY-SA 4.0') },
+      { src: 'p16/dor1.jpg', a: { x: 0.68, y: 0.25, w: 0.24 }, b: { x: 0.62, y: 0.25, w: 0.2 }, credito: F16('Hersims, CC BY-SA 4.0') },
+    ] },
+  { dia: 'SÁBADO', corto: 'SÁB', num: '19', lugar: 'La Inmaculada / Concepción', barrio: 'Belgrano', que: 'Villancicos a la luz de las velas', punto: [-34.5617, -58.4563], claves: ['velas', 'Belgrano'],
+    planos: [
+      { src: 'p16/red2.jpg', a: { x: 0.5, y: 0.3, w: 0.36 }, b: { x: 0.5, y: 0.26, w: 0.3 }, credito: F16('Banfield, CC BY-SA 2.5 AR') },
+      { src: 'p16/red1.jpg', a: { x: 0.45, y: 0.5, w: 0.42 }, b: { x: 0.5, y: 0.45, w: 0.36 }, credito: F16('CarolMdza, CC BY-SA 4.0') },
+      { src: 'p16/red2.jpg', a: { x: 0.5, y: 0.2, w: 0.26 }, b: { x: 0.5, y: 0.18, w: 0.22 }, credito: F16('Banfield, CC BY-SA 2.5 AR') },
+    ] },
+  { dia: 'DOMINGO', corto: 'DOM', num: '20', lugar: 'El Rosedal', barrio: 'Palermo', que: 'Desfile Mágico · Papá Noel', punto: [-34.5736, -58.4153], claves: ['Rosedal', 'Papá'],
+    planos: [
+      { src: 'p16/ros2.jpg', a: { x: 0.2, y: 0.55, w: 0.3 }, b: { x: 0.24, y: 0.55, w: 0.26 }, credito: F16('ElGuruCesar, CC BY-SA 4.0') },
+      { src: 'p16/ros3.jpg', a: { x: 0.35, y: 0.5, w: 0.42 }, b: { x: 0.4, y: 0.5, w: 0.36 }, credito: F16('Roberto Fiadone, CC BY-SA 4.0') },
+      { src: 'p16/ros1.jpg', a: { x: 0.5, y: 0.5, w: 0.3 }, b: { x: 0.5, y: 0.5, w: 0.26 }, credito: F16('Roberto Fiadone, CC BY-SA 4.0') },
+    ] },
+];
+const armarGr16 = (red: string, zonaAbajo: number): CorteG => {
+  const v = g16 as Palabra[]; const u = unir(v, gcIg);
+  const ult = u.palabras[u.palabras.length - 1];
+  return { red, voz: 'g-voz-16.mp3', palabras: u.palabras, musica: 'neosoul-urbano-reels-88.mp3', musicaDesde: 0.023, zonaAbajo,
+    web: { voz: 'g-cierre-ig.mp3', desde: u.desde, lineas: ['Para que el finde', 'no sea lo mismo'], marca: u.marca },
+    gancho: { lineas: ['3 PLANES', 'DE NAVIDAD'], tiempos: [en(v, 'Tres'), en(v, 'Navidad')], sello: 'SIN PAGAR ENTRADA', tSello: en(v, 'entrada') },
+    a: { dias: [en(v, 'Viernes') - 0.1, en(v, 'Sábado') - 0.1, en(v, 'Domingo') - 0.1], tres: en(v, 'Las') - 0.1, gratis: en(v, 'gratis'), guarda: en(v, 'Guardalo') - 0.1, fin: ult.t + ult.d + 1.6 },
+    guarda: ['GUARDALO', 'para el / finde.'], icono: 'guardar', dias: DIAS16 };
+};
 const gratis: CorteG[] = [
+  armarGr16('navidad16-instagram', 260),
   armarG('gratis-instagram', 'ig', gIg, gcIg, ['Para que el finde', 'no sea lo mismo'], { lineas: ['ESTE FINDE', 'SALÍS 3 VECES'], tiempos: [en(gIg, 'Este'), en(gIg, 'salís')], sello: 'SIN PAGAR ENTRADA', tSello: en(gIg, 'entrada') }, ['GUARDALO', 'para el / finde.'], 'guardar', 'Guardalo', 260),
   armarG('gratis-tiktok', 'tt', gTt, gcTt, ['Para innovar', 'en tus planes'], { lineas: ['LO PAGAN', 'TUS IMPUESTOS'], tiempos: [en(gTt, 'Lo'), en(gTt, 'tus')], sello: 'USALO.', tSello: en(gTt, 'usalo') }, ['COMENTÁ', 'a cuál vas / primero.'], 'comentar', 'Comentá', 300),
   armarG('gratis-youtube', 'yt', gYt, gcYt, ['Más planes así,', 'sin vueltas'], { lineas: ['3 PLANES', 'GRATIS EN', 'BUENOS AIRES'], tiempos: [en(gYt, 'Tres'), en(gYt, 'gratis'), en(gYt, 'Buenos')], sello: 'ESTE FINDE', tSello: en(gYt, 'finde') }, ['GUARDALO', 'para el / finde.'], 'guardar', 'Guardalo', 220),
@@ -244,16 +277,23 @@ const RONDAS = [
     planos: [pl('ingles5.jpg', 0.35, 0.35, 0.08, 0.01, 0, 0.02, IN), pl('ingles2.jpg', 0.3, 0.45, 0.16, 0.02, 0, 0.03, IN), pl('ingles7.jpg', 0.6, 0.5, 0.25, -0.02, 0, 0.03, IN), pl('ingles5.jpg', 0.45, 0.5, 0.31, 0, 0, 0, IN)],
     polaroid: pl('ingles5.jpg', 0.45, 0.45, 0.3, 0, 0, 0, IN) },
 ];
-const armarB = (red: string, n: string, intro: string[], introW: string[], finLineas: string[], webLineas: [string, string], zonaAbajo: number, cola: number): CorteB => {
+// 16/12/2026: la ronda 3 pasa a la Torre de los Ingleses (Retiro); el Barrio Inglés sale el 15/12 en otro molde
+const TOR = 'Eugenio Hansen, OFS, CC BY-SA 4.0';
+const RONDAS16 = [RONDAS[0], RONDAS[1],
+  { lugar: 'LA TORRE DE LOS INGLESES', opciones: ['SAN NICOLÁS', 'RETIRO', 'PUERTO MADERO'], correcta: 1, geo: 'Retiro', datos: ['TORRE DE 1916', 'REGALO DE LA COMUNIDAD BRITÁNICA'] as [string, string], clave: 'británica', voz: 't',
+    planos: [pl('p16/torre1.jpg', 0.5, 0.13, 0.14, 0, 0.01, 0.02, TOR), pl('p16/torre1.jpg', 0.48, 0.42, 0.22, 0.01, -0.02, 0.04, TOR), pl('p16/torre1.jpg', 0.5, 0.25, 0.32, 0, 0.02, 0.05, TOR), pl('p16/torre1.jpg', 0.5, 0.45, 0.62, 0, 0, 0.02, TOR)],
+    polaroid: pl('p16/torre1.jpg', 0.5, 0.42, 0.7, 0, 0, 0, TOR) },
+];
+const armarB = (red: string, n: string, intro: string[], introW: string[], finLineas: string[], webLineas: [string, string], zonaAbajo: number, cola: number, rondas: any[] = RONDAS): CorteB => {
   const arriba = (t: number) => Math.ceil(t / BEAT_M - 1e-6) * BEAT_M;
   const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
   const poner = (k: string, at: number) => { const v = bj(k); segs.push({ src: 'b-' + k + '.mp3', at }); v.forEach((p) => pal.push({ ...p, t: p.t + at })); const e = v[v.length - 1]; return { v, at, fin: at + e.t + e.d }; };
   const i0 = poner('intro-' + n, 0.05);
   let t = arriba(i0.fin + 0.1);
-  const items: Ronda[] = RONDAS.map((b, i) => {
-    const tClaim = t; const c = poner('c' + (i + 1), tClaim + 0.3);
+  const items: Ronda[] = rondas.map((b: any, i: number) => {
+    const tClaim = t; const c = poner('c' + (i + 1) + (b.voz ?? ''), tClaim + 0.3);
     const tCount = arriba(Math.max(c.fin + 0.05, tClaim + 4 * BEAT_M)); const tVer = tCount + 3 * BEAT_M;
-    const v = poner('v' + (i + 1), tVer + 0.12);
+    const v = poner('v' + (i + 1) + (b.voz ?? ''), tVer + 0.12);
     const tClave = v.at + v.v.find((p) => p.w === b.clave)!.t;
     t = arriba(Math.max(v.fin + 0.3, tVer + 4.2));
     return { ...b, tClaim, tCount, tVer, tClave, tFin: t, veredicto: 'VERDAD' as const, titular: [b.lugar], prueba: 'colores' as const };
@@ -274,6 +314,7 @@ const barrio: CorteB[] = [
   armarB('barrio-instagram', 'ig', ['¿DE QUÉ BARRIO ES?', 'SI SOS PORTEÑO, LAS SACÁS'], ['De', 'Si'], ['¿Cuántas', 'sacaste?'], ['Más juegos', 'porteños'], 260, 1.4),
   armarB('barrio-tiktok', 'tt', ['SI SOS PORTEÑO', 'LA SACÁS EN 3 SEGUNDOS'], ['Si', 'sacás'], ['Comentá', 'tu puntaje'], ['Seguí', 'jugando'], 300, 0.9),
   armarB('barrio-youtube', 'yt', ['¿DE QUÉ BARRIO ES?', '3 LUGARES DE BA'], ['De', 'Tres'], ['¿Cuántas', 'sacaste?'], ['Más juegos', 'porteños'], 220, 1.1),
+  armarB('barrio16-instagram', 'ig', ['¿DE QUÉ BARRIO ES?', 'SI SOS PORTEÑO, LAS SACÁS'], ['De', 'Si'], ['¿Cuántas', 'sacaste?'], ['Más juegos', 'porteños'], 260, 1.4, RONDAS16),
 ];
 
 import { Cielo, BEAT_S, type CorteS, type PlanS } from './Cielo';
@@ -446,7 +487,41 @@ const armarD = (red: string, fin: string, finLineas: string[], webLineas: [strin
   const e = cv[cv.length - 1];
   return { red, zonaAbajo, ...MUS_D, segs, palabras: pal, gancho, lados: [LA, LB], duelo, porteno, fin: { t: fT, lineas: finLineas }, web: { voz: '', desde, lineas: webLineas, marca }, fin2: desde + e.t + e.d + cola };
 };
+// 16/12/2026, 18:30: Peñón del Águila o Untertürkheim (datos de src/places/details.ts, fuente Time Out)
+const armarD16 = (red: string, zonaAbajo: number, cola: number): CorteD => {
+  const B = MUS_D.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = dj(k); segs.push({ src: 'd-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { v, at, fin: at + e.t + e.d, w: (n: string, k2 = 1) => at + buscar(v, n, k2) }; };
+  const Q = (src: string, x: number, y: number, w: number, credito: string) => ({ src: 'p16/' + src, a: { x, y, w }, b: { x: x - 0.04, y, w: w * 0.86 }, credito });
+  const JL = 'Jorge Láscar, CC BY-SA 3.0', GM = 'Green Mostaza, CC BY 4.0', MD = 'Mariordo, CC BY-SA 4.0', AR = 'Armineaghayan, CC BY-SA 4.0', SV = 'Stefano Vigorelli, CC BY-SA 4.0';
+  const i0 = poner('16-intro', 0.05);
+  const gancho = { a: ['¿CON VISTA', 'AL PUENTE'], b: ['¿O BIRRA', 'ALEMANA?'], enB: i0.w('o'), tTibios: i0.w('Sin'), sello: 'SIN TIBIOS' };
+  const tA = arriba(i0.fin + 0.3); const a = poner('16-a', tA + 0.1);
+  const tB = arriba(Math.max(a.fin + 0.3, tA + 8 * B)); const b = poner('16-b', tB + 0.1);
+  const LA: Lado = { letra: 'A', nombre: ['PEÑÓN', 'DEL ÁGUILA'], tNombre: a.w('Peñón'), ilustrativa: true, t: tA, fin: tB,
+    chips: [{ t: 'NACIÓ EN LA CUMBRECITA', en: a.w('Cumbrecita') }, { t: 'PUERTO MADERO', en: a.w('Puerto') }, { t: 'SOBRE EL AGUA', en: a.w('agua') }], planos: [
+      Q('pm2.jpg', 0.62, 0.45, 0.45, GM), Q('pm1.jpg', 0.6, 0.45, 0.45, JL), Q('pm3.jpg', 0.42, 0.5, 0.42, MD) ] };
+  const tD = arriba(Math.max(b.fin + 0.3, tB + 8 * B)); const d = poner('16-duelo', tD + 0.1);
+  const LB: Lado = { letra: 'B', nombre: ['UNTER-', 'TÜRKHEIM'], tNombre: b.w('Untertürkheim'), ilustrativa: true, t: tB, fin: tD,
+    chips: [{ t: 'SAN TELMO', en: b.w('San') }, { t: 'DESDE 2004', en: b.w('dos') }, { t: 'BOTA DE 2 LITROS', en: b.w('bota') }], planos: [
+      Q('st2.jpg', 0.36, 0.5, 0.36, SV), Q('st2.jpg', 0.22, 0.62, 0.3, SV), Q('st1.jpg', 0.46, 0.35, 0.3, SV) ] };
+  const duelo = { t: tD, filas: [{ a: 'MADERO', b: 'SAN TELMO', enA: d.w('Puerto'), enB: d.w('San') }, { a: 'LA VISTA', b: 'LOS VASOS', subA: 'Puente de la Mujer', subB: 'colección', enA: d.w('Vista'), enB: d.w('colección') }] };
+  const tP = arriba(Math.max(d.fin + 0.5, tD + 6 * B)); const pp = poner('16-porteno', tP + 0.1);
+  const porteno = { t: tP, a: ['VAS AL', 'ATARDECER'], b: ['TE ANIMÁS', 'A LA BOTA'], enA: pp.w('A'), enB: pp.w('B') };
+  const fT = arriba(Math.max(pp.fin + 0.35, tP + 6 * B)); const f = poner('16-fin', fT + 0.15);
+  const desde = arriba(Math.max(f.fin + 0.35, fT + 5 * B));
+  const cv = dj('cierre'); segs.push({ src: 'd-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w === 'com') { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...MUS_D, segs, palabras: pal, gancho, lados: [LA, LB], duelo, porteno, fin: { t: fT, lineas: ['COMENTÁ', 'A O B'] }, web: { voz: '', desde, lineas: ['Las dos cervecerías,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
+};
 const duelo: CorteD[] = [
+  armarD16('birra16-instagram', 260, 1.3),
   armarD('duelo-instagram', 'ig', ['COMENTÁ', 'A O B'], ['Las dos parrillas,', 'en un toque'], 260, 1.3),
   armarD('duelo-tiktok', 'tt', ['A O B.', 'SIN TIBIOS.'], ['Las dos parrillas,', 'en un toque'], 300, 0.8),
   armarD('duelo-youtube', 'yt', ['COMENTÁ', 'A O B'], ['Las dos parrillas,', 'en un toque'], 220, 1.0),
@@ -532,8 +607,39 @@ const armarGuia = (red: string, fin: string, finLineas: string[], webLineas: [st
   const e = cv[cv.length - 1];
   return { red, zonaAbajo, ...MUS_G, segs, palabras: pal, gancho, pasos, yapa, fin: { t: fT, lineas: finLineas }, web: { voz: '', desde, lineas: webLineas, marca }, fin2: desde + e.t + e.d + cola };
 };
+// 16/12/2026, 15:30: La Noche de las Librerías (sábado 19/12), fuentes linda.buenosaires.gob.ar y turismo.buenosaires.gob.ar
+const armarG16 = (red: string, zonaAbajo: number, cola: number): CorteG => {
+  const M = MUS_PAFRO; const B = M.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = gj(k); segs.push({ src: 's-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { at, fin: at + e.t + e.d, w: (n: string) => { const x = v.find((p) => limpia(p.w) === limpia(n)); if (!x) throw new Error('falta ' + n + ' en ' + k); return at + x.t; } }; };
+  const P = (src: string, x: number, credito: string, w = 0.42, y = 0.5) => ({ src: 'p16/' + src, a: { x, y, w }, b: { x: x + 0.03, y, w: w * 0.86 }, credito });
+  const PK = 'ProtoplasmaKid, CC BY-SA 4.0', RF = 'Roberto Fiadone, CC BY-SA 3.0';
+  const i0 = poner('16-intro', 0.02);
+  const gancho = { tema: 'NOCHE DE LAS LIBRERÍAS', lineas: [{ t: 'CORRIENTES', en: 0 }, { t: 'SIN AUTOS', en: i0.w('sin') }], tError: i0.w('sábado'), sello: ['SÁB 19', 'DE DICIEMBRE'], planos: [P('cor7.jpg', 0.5, PK, 0.8, 0.45), P('cor3.jpg', 0.5, PK, 0.9, 0.55), P('gandhi.jpg', 0.3, RF, 0.4)] };
+  const pasos: Paso[] = []; let t = arriba(i0.fin + 0.3);
+  const paso = (k: string, n: string, titulo: string[], wT: string, chips: [string, string][], planos: any[], resumen: string, minB = 7) => {
+    const v = poner(k, t + 0.1);
+    const p: Paso = { n, t, titulo, tTitulo: v.w(wT), chips: chips.map(([tx, w]) => ({ t: tx, en: v.w(w) })), planos, resumen };
+    t = arriba(Math.max(v.fin + 0.35, t + minB * B)); return p; };
+  pasos.push(paso('16-uno', '1', ['ES', 'GRATIS'], 'gratis', [['SIN ENTRADA', 'entrada'], ['DESDE LAS 18 H', 'seis']], [P('gandhi.jpg', 0.3, RF, 0.45), P('cor3.jpg', 0.5, PK, 0.9, 0.55)], 'GRATIS, DESDE LAS 18'));
+  pasos.push(paso('16-dos', '2', ['CORRIENTES', 'PEATONAL'], 'peatonal', [['DE CALLAO A CERRITO', 'Callao']], [P('cor5.jpg', 0.5, PK, 0.9, 0.5), P('cor1.jpg', 0.5, PK, 0.8, 0.45)], 'CALLAO A CERRITO'));
+  pasos.push(paso('16-tres', '3', ['MIRÁ', 'EL MAPA'], 'mapa', [['FESTIVALESBA.ORG', 'oficial'], ['VARIOS BARRIOS', 'barrios']], [P('cor7.jpg', 0.5, PK, 0.8, 0.5), P('cor3.jpg', 0.5, PK, 0.9, 0.55)], 'EL MAPA OFICIAL'));
+  const yapa = paso('16-yapa', 'DE YAPA', ['SHOWS', 'Y DESCUENTOS'], 'descuentos', [['PARA CHICOS', 'chicos']], [P('gandhi.jpg', 0.3, RF, 0.42), P('cor5.jpg', 0.5, PK, 0.9, 0.5)], 'SHOWS Y DESCUENTOS', 6);
+  const fT = t; const f = poner('16-fin', fT + 0.15);
+  const desde = arriba(Math.max(f.fin + 0.35, fT + 6 * B));
+  const cv = gj('cierre'); segs.push({ src: 's-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...M, segs, palabras: pal, gancho, pasos, yapa, fin: { t: fT, lineas: ['MANDÁSELO', 'AL QUE DICE QUE', 'NO HAY NADA'] }, web: { voz: '', desde, lineas: ['Más planes así,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
+};
 const conMus = (m: typeof MUS_AFRO, fn: () => CorteG) => { MUS_G = m; const c = fn(); MUS_G = MUS_REG; return c; };
 const guia: CorteG[] = [
+  armarG16('libros16-instagram', 260, 1.3),
   armarGuia('guia-instagram', 'amigo', ['MANDÁSELO', 'A TU AMIGO QUE', 'HACE TODO AL REVÉS'], ['Más datos así,', 'en un toque'], 260, 1.3),
   armarGuia('guia-tiktok', 'amigo', ['MANDÁSELO', 'A TU AMIGO QUE', 'HACE TODO AL REVÉS'], ['Más datos así,', 'en un toque'], 300, 0.8),
   armarGuia('guia-youtube', 'amigo', ['MANDÁSELO', 'A TU AMIGO QUE', 'HACE TODO AL REVÉS'], ['Más datos así,', 'en un toque'], 220, 1.0),
@@ -580,7 +686,47 @@ const armarN = (red: string, zonaAbajo: number, cola: number, mus = MUS_N): Cort
   return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'Guía Michelin Buenos Aires 2026 (El Cronista, 31/07/2026)', gancho, desg, dato, lista, fin,
     web: { voz: '', desde, lineas: ['Más datos así,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
 };
+// 16/12/2026, 12:30: los 44 teatros de la guía (conteo de src/places/places.ts al 14/12/2026)
+const armarN16 = (red: string, zonaAbajo: number, cola: number, mus = MUS_N): CorteN => {
+  const B = mus.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = nj(k); segs.push({ src: 'n-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { at, fin: at + e.t + e.d, w: (n: string) => { const x = v.find((p) => limpia(p.w) === limpia(n)); if (!x) throw new Error('falta ' + n + ' en ' + k); return at + x.t; } }; };
+  const P = (src: string, x: number, credito: string, w = 0.42, y = 0.5) => ({ src: 'p16/' + src, a: { x, y, w }, b: { x: x + 0.03, y, w: w * 0.86 }, credito });
+  const PK = 'ProtoplasmaKid, CC BY-SA 4.0', FL = 'FLfotos, CC BY-SA 4.0', RF = 'Roberto Fiadone, CC BY-SA 3.0', SC = 'Secretaría de Cultura de la Nación, CC BY-SA 2.0', JR = 'Jrivell, CC BY-SA 3.0';
+  const i0 = poner('16-intro', 0.02);
+  const gancho = { numero: 44, arriba: 'BUENOS AIRES', tFin: i0.w('cuatro'), abajo: { t: 'TEATROS', en: i0.w('teatros') }, chip: { t: 'EN NUESTRA GUÍA', en: i0.w('guía') },
+    planos: [P('cerv2.jpg', 0.5, RF, 0.4), P('cor3.jpg', 0.5, PK, 0.9, 0.55), P('rex2.jpg', 0.45, FL, 0.42)] };
+  let t = arriba(i0.fin + 0.25);
+  const t1 = t; const v1 = poner('16-desg', t1 + 0.1);
+  const desg = { t: t1, total: 44, partes: [
+    { n: 25, label: 'EN EL CENTRO', en: v1.w('Veinticinco'), color: '#ff4a1c' },
+    { n: 11, label: 'PALERMO Y CHACARITA', en: v1.w('once'), color: '#ffc21a' },
+    { n: 8, label: 'EL RESTO', en: v1.w('ocho'), color: '#ffffff' } ] };
+  t = arriba(v1.fin + 0.3);
+  const t2 = t; const v2 = poner('16-dato', t2 + 0.1);
+  const dato = { t: t2, lineas: [{ t: '20 EN UN', en: v2.w('veinte') }, { t: 'BARRIO', en: v2.w('barrio') }], sello: { t: 'CORRIENTES', en: v2.w('calle') }, nombre: { t: 'SAN NICOLÁS', en: v2.w('San') },
+    planos: [P('cor3.jpg', 0.5, PK, 0.9, 0.55), P('cor5.jpg', 0.5, PK, 0.9, 0.5)] };
+  t = arriba(Math.max(v2.fin + 0.35, t2 + 6 * B));
+  const t3 = t; const v3 = poner('16-otras', t3 + 0.1);
+  const lista = { t: t3, titulo: 'DE SIEMPRE', nombres: [{ t: 'GRAN REX', en: v3.w('Gran') }, { t: 'ÓPERA', en: v3.w('Ópera') }, { t: 'MAIPO', en: v3.w('Maipo') }, { t: 'CERVANTES', en: v3.w('Cervantes'), chip: { t: 'NACIONAL', en: v3.w('Nacional') } }],
+    planos: [P('cerv2.jpg', 0.5, RF, 0.4), P('rex2.jpg', 0.5, FL, 0.42), P('cor3.jpg', 0.5, PK, 0.9, 0.55)] };
+  t = arriba(v3.fin + 0.3);
+  const fT = t; const v4 = poner('16-fin', fT + 0.1);
+  const fin = { t: fT, lineas: ['¿Y VOS,', 'CUÁNTOS', 'PISASTE?'], chip: null };
+  const desde = arriba(Math.max(v4.fin + 0.35, fT + 6 * B));
+  const cv = gj('cierre'); segs.push({ src: 's-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'guía de Che, hagamos (44 teatros al 14/12/2026)', icono: 'entrada', pieFoto: 'Fotos: ', gancho, desg, dato, lista, fin,
+    web: { voz: '', desde, lineas: ['Más datos así,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
+};
 const numeros: CorteN[] = [
+  armarN16('teatros16-instagram', 260, 1.3),
   armarN('numeros-instagram', 260, 1.3),
   armarN('numeros-tiktok', 300, 0.8),
   armarN('numeros-youtube', 220, 1.0),
@@ -670,6 +816,18 @@ const armarM14b = (red: string, zonaAbajo: number, cola: number): CorteM => {
   const fin = poner('j-c', TM(57) - mkk('j-c')[0].t, ['sin', 'cuenta', 'y5', 'sin2', 'vueltas', 'che2', 'hagamos', 'entra', 'a3', 'chehagamos', 'punto', 'com']);
   return { red, zonaAbajo, musica: 'pix-stylish-504589-c30.mp3', musicaDesde: 0.395, segs, palabras, w, fin2: fin + cola };
 };
+// 16/12/2026, 22:00: comercial 3, la Agenda
+import { MarcaAgenda } from './Marca3';
+const armarM16 = (red: string, zonaAbajo: number, cola: number): CorteM => {
+  const segs: { src: string; at: number }[] = []; const palabras: Palabra[] = []; const w: Record<string, number> = {};
+  const poner = (k: string, at: number, nombres: string[]) => { const v = mkk(k); segs.push({ src: k + '.mp3', at });
+    v.forEach((x, i) => { palabras.push({ ...x, t: x.t + at }); if (nombres[i]) w[nombres[i]] = x.t + at; }); return at + v[v.length - 1].t + v[v.length - 1].d; };
+  poner('q-a', TM(12) - mkk('q-a')[11].t, ['che', 'que', 'hay', 'para', 'hacer', 'hoy', 'en', 'buenos', 'aires', 'abri', 'la', 'agenda', 'teatro', 'musica', 'en2', 'vivo', 'cine', 'ferias', 'y', 'planes', 'gratis']);
+  poner('q-b', TM(24) - 0.1, ['elegi', 'el', 'dia', 'el2', 'finde', 'o', 'toca', 'gratis2', 'cada', 'plan', 'te', 'dice', 'donde', 'es', 'y2', 'de', 'donde2', 'sale', 'el3', 'dato', 'y3', 'se', 'actualiza', 'todos', 'los', 'dias']);
+  const fin = poner('j-c', TM(47) - mkk('j-c')[0].t, ['sin', 'cuenta', 'y5', 'sin2', 'vueltas', 'che2', 'hagamos', 'entra', 'a3', 'chehagamos', 'punto', 'com']);
+  return { red, zonaAbajo, musica: 'pix-stylish-504589-c30.mp3', musicaDesde: 0.395, segs, palabras, w, fin2: fin + cola };
+};
+const marca16: CorteM[] = [armarM16('marca3-instagram', 260, 1.4)];
 const marca14b: CorteM[] = [
   armarM14b('marca2-instagram', 260, 1.4),
   armarM14b('marca2-tiktok', 300, 1.0),
@@ -681,6 +839,9 @@ export const Root: React.FC = () => (
       <Composition id="doc-miniatura" component={DocMiniatura} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="doc-escapadas2" component={DocEscapadas2} durationInFrames={Math.round(DOC2_FIN * 30)} fps={30} width={1920} height={1080} />
       <Composition id="doc-escapadas" component={DocEscapadas} durationInFrames={Math.round(DOC_FIN * 30)} fps={30} width={1920} height={1080} />
+    {marca16.map((c) => (
+      <Composition key={c.red} id={c.red} component={MarcaAgenda as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30} width={1080} height={1920} defaultProps={{ c }} />
+    ))}
     {marca14b.map((c) => (
       <Composition key={c.red} id={c.red} component={MarcaEscapadas as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />

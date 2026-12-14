@@ -1,0 +1,24 @@
+{
+  "guion": "e05877b429eda733",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3654345,
+  "seconds": 26.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-14",
+    "molde": "marca",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "at": "2026-12-14T21:46:04.771Z",
+  "ok": true,
+  "problems": []
+}

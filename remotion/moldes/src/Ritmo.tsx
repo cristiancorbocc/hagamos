@@ -7,6 +7,7 @@
  * - La imagen se adelanta apenas a la voz (corte J): el corte cae en el golpe anterior a la palabra.
  * - Sonido en capas: subida antes de los momentos clave, barrido en cada whip, golpe en los dos remates.
  */
+import { FOTOS16 } from './fotos16';
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
@@ -49,7 +50,7 @@ type Plano = Dia['planos'][number];
 /** Foto: punch en el corte (entra 14 % más cerca y se asienta en 6 cuadros), deriva continua y pulso en cada bombo. */
 const Foto: React.FC<{ p: Plano; dur: number; t0: number; sombra?: number; oscuro?: number }> = ({ p, dur, t0, sombra = 0.55, oscuro = 0 }) => {
   const f = useCurrentFrame();
-  const [iw, ih] = FOTOS[p.src];
+  const [iw, ih] = FOTOS[p.src] ?? FOTOS16[p.src];
   const W = 1080, H = 1920;
   const q = interpolate(f, [0, Math.max(1, dur)], [0, 1], clamp);
   const x = p.a.x + (p.b.x - p.a.x) * q, y = p.a.y + (p.b.y - p.a.y) * q;

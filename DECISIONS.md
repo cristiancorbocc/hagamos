@@ -11,6 +11,12 @@
 - Arreglo encontrado de paso: el paso «Adelantar» del robot rearmó el 14/12 a las 08:00 cinco moldes (el Cabildo del
   14/12 a las 20:30 y los del 15/12 de las 12:30, 15:30, 18:30 y 22:00) con videos de 4 a 5 s porque cambió la huella
   del guion. Se restauraron los originales y `needsVideo` (`video.mjs`) ya no rearma nunca una pieza del dueño.
+- Cómo quedó el 16/12 (los 6 turnos en moldes): 08:00 ¿De qué barrio es? (la ronda 3 pasa a la Torre de los Ingleses para no
+  repetir el Barrio Inglés del 15/12), 12:30 La ciudad en números (44 teatros de la guía, 20 en San Nicolás), 15:30 Cómo
+  hacer X sin sufrir (La Noche de las Librerías, sáb 19/12), 18:30 A o B (Peñón del Águila o Untertürkheim), 20:30 Gratis
+  y bueno (3 planes de Navidad del finde, distintos de los del 15/12) y 22:00 comercial 3, la Agenda
+  (`remotion/moldes/piezas/marca-03-agenda.md`). «Se termina» no salió: su plantilla está atada al piloto del CCR y hay que
+  generalizarla antes de volver a usarla.
 
 ## YouTube: videos horizontales semanales, piloto de guía (14/12/2026, dueño: «Sí, armalo»)
 

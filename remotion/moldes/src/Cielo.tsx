@@ -4,6 +4,7 @@
  * y gotas en el vidrio; cada plan se ve "a través de la ventana" y pasa al siguiente con el barrido de un limpiaparabrisas.
  * Cierre con Albus saltando en un charco. Música propia lofi a 82 bpm (cama-lofi-voz-82, MusicGen), cortes en la grilla.
  */
+import { FOTOS16 } from './fotos16';
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
@@ -70,7 +71,7 @@ export const Relampago: React.FC<{ en: number[] }> = ({ en }) => {
 /* ---------- Foto con deriva ---------- */
 export const Foto: React.FC<{ p: Plano; dur: number; oscuro?: number }> = ({ p, dur, oscuro = 0.15 }) => {
   const f = useCurrentFrame();
-  const [iw, ih] = FOTOS[p.src];
+  const [iw, ih] = FOTOS[p.src] ?? FOTOS16[p.src];
   const q = interpolate(f, [0, Math.max(1, dur)], [0, 1], clamp);
   const x = p.a.x + (p.b.x - p.a.x) * q, y = p.a.y + (p.b.y - p.a.y) * q;
   const w = Math.min((ih * 1080) / (iw * 1920), p.a.w + (p.b.w - p.a.w) * q);
