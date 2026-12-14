@@ -165,7 +165,7 @@
         "datos": 3
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 1,
+      "pruebas_realizadas": 0,
       "score_promedio": 0,
       "score_origen": "medido: 1 publicaciones con 48 h o más",
       "creado": "2026-12-06",
@@ -312,9 +312,9 @@
         ]
       },
       "estado": "TESTING",
-      "pruebas_realizadas": 1,
+      "pruebas_realizadas": 2,
       "score_promedio": 0,
-      "score_origen": "medido: 1 publicaciones con 48 h o más",
+      "score_origen": "medido: 2 publicaciones con 48 h o más",
       "creado": "2026-12-08",
       "origen": "dueño 08/12: entre 10 y 12 variantes de contenido",
       "historial": [

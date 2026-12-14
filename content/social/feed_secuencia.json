@@ -3,34 +3,6 @@
  "actualizado": "2026-12-14",
  "entradas": [
   {
-   "stem": "2026-12-06-5",
-   "date": "2026-12-06",
-   "publishAt": "10:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T02:33:17.279Z"
-  },
-  {
-   "stem": "2026-12-06",
-   "date": "2026-12-06",
-   "publishAt": "12:30",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T02:33:17.258Z"
-  },
-  {
    "stem": "2026-12-06-6",
    "date": "2026-12-06",
    "publishAt": "15:30",
@@ -1009,6 +981,34 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-14T07:49:31.082Z"
+  },
+  {
+   "stem": "2026-12-16-3",
+   "date": "2026-12-16",
+   "publishAt": "08:00",
+   "familia": "A",
+   "variante": "foto-velo",
+   "dominante": "foto",
+   "densidad": "baja",
+   "encuadre": "foto-plena",
+   "barrio": "Palermo",
+   "serie": "sin-auto",
+   "estado": "planificada",
+   "at": "2026-12-14T17:11:51.181Z"
+  },
+  {
+   "stem": "2026-12-16",
+   "date": "2026-12-16",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-14T17:11:52.371Z"
   }
  ]
 }

@@ -10,8 +10,8 @@
         "en tus planes"
       ],
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 4,
-      "score_promedio": 3.25,
+      "pruebas_realizadas": 5,
+      "score_promedio": 2.6,
       "origen": "aprobado por el dueño en la referencia final (06/12/2026: 'me encantó el cierre')",
       "piezas_con_datos": 2
     },
@@ -49,7 +49,7 @@
         "sin vueltas"
       ],
       "estado": "TESTING",
-      "pruebas_realizadas": 1,
+      "pruebas_realizadas": 0,
       "score_promedio": 0,
       "origen": "variante del 06/12/2026: 'sin registrarte, sin vueltas' de la portada del sitio",
       "piezas_con_datos": 0
