@@ -1,14 +1,29 @@
 {
   "nota": "Cuentas públicas de Instagram que el robot scripts/redes-pistas.mjs lee como PISTAS de planes (dueño, 12/12/2026). Nunca son fuente: cada plan se confirma en una web oficial. Se pueden sumar cuentas de cualquier rubro (recitales, teatro, ferias, gastronomía, chicos, aire libre); el radar de los lunes propone nuevas acá.",
-  "porNoche": 2,
+  "porNoche": 6,
   "dias": 10,
   "topeMensualFirecrawl": 80,
   "cuentas": [
-    { "handle": "conociendo.ba", "red": "instagram", "que": "planes y paseos en Buenos Aires", "alta": "2026-12-12", "origen": "dueño" },
-    { "handle": "baires.secreta", "red": "instagram", "que": "planes, gastronomía y eventos", "alta": "2026-12-12", "origen": "búsqueda" },
-    { "handle": "paseando.en.ba", "red": "instagram", "que": "paseos y planes gratis", "alta": "2026-12-12", "origen": "búsqueda" },
-    { "handle": "timeout.buenosaires", "red": "instagram", "que": "agenda cultural y gastronomía", "alta": "2026-12-12", "origen": "búsqueda" },
-    { "handle": "turismobuenosairesok", "red": "instagram", "que": "turismo y eventos de la Ciudad", "alta": "2026-12-12", "origen": "búsqueda" },
-    { "handle": "buenosaires", "red": "instagram", "que": "cuenta oficial de la Ciudad", "alta": "2026-12-12", "origen": "búsqueda" }
+    {"handle": "conociendo.ba", "red": "instagram", "que": "planes y paseos en Buenos Aires", "alta": "2026-12-12", "origen": "dueño"},
+    {"handle": "baires.secreta", "red": "instagram", "que": "planes, gastronomía y eventos", "alta": "2026-12-12", "origen": "búsqueda"},
+    {"handle": "paseando.en.ba", "red": "instagram", "que": "paseos y planes gratis", "alta": "2026-12-12", "origen": "búsqueda"},
+    {"handle": "timeout.buenosaires", "red": "instagram", "que": "agenda cultural y gastronomía", "alta": "2026-12-12", "origen": "búsqueda"},
+    {"handle": "turismobuenosairesok", "red": "instagram", "que": "turismo y eventos de la Ciudad", "alta": "2026-12-12", "origen": "búsqueda"},
+    {"handle": "buenosaires", "red": "instagram", "que": "cuenta oficial de la Ciudad", "alta": "2026-12-12", "origen": "búsqueda"},
+    {"handle": "buenosaires.laposta", "red": "instagram", "que": "planes y salidas en Buenos Aires", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "turistaenbuenosaires", "red": "instagram", "que": "paseos y planes en Buenos Aires", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "coolbuenosaires", "red": "instagram", "que": "planes y lugares en Buenos Aires", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "camaraturista", "red": "instagram", "que": "paseos y planes en Buenos Aires", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "vamos_gratis", "red": "instagram", "que": "planes gratis", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "planazo.ok", "red": "instagram", "que": "planes y salidas", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "amartebsas", "red": "instagram", "que": "arte, muestras y cultura", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "adondemabydiga", "red": "instagram", "que": "planes y salidas", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "buenosaires.ar", "red": "instagram", "que": "planes y paseos en Buenos Aires", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "modoturista", "red": "instagram", "que": "paseos y planes", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "destino.baires", "red": "instagram", "que": "paseos y planes en Buenos Aires", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "todomundosantelmo", "red": "instagram", "que": "San Telmo: ferias, cultura y salidas", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "vivamosba", "red": "instagram", "que": "planes y eventos en Buenos Aires", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "vivoenpalermo_", "red": "instagram", "que": "Palermo: planes, ferias y salidas", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"},
+    {"handle": "depaseitook", "red": "instagram", "que": "paseos y planes", "alta": "2026-12-14", "origen": "dueño (13/12, vara de redes)"}
   ]
 }

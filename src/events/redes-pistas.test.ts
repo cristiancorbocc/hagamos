@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { armarInforme, elegirCuentas, main, normalizarFirecrawl, normalizarMeta, pistasDeTexto, podarVistos, postsNuevos } from '../../scripts/redes-pistas.mjs';
@@ -67,7 +68,9 @@ describe('pistas de redes', () => {
     };
     const env = { IG_TOKEN: 'EAAprueba', IG_USER_ID: '123', FIRECRAWL_API_KEY: 'fc-prueba' };
     const lecturas = await main({ argv: ['--dry-run'], env, fetchImpl, hoy: '2026-12-12' });
-    expect(lecturas).toHaveLength(2);
+    // Lee tantas cuentas por noche como diga la configuración (porNoche: 6 desde el 14/12/2026).
+    const conf = JSON.parse(readFileSync('content/curaduria/cuentas-pistas.json', 'utf8'));
+    expect(lecturas).toHaveLength(conf.porNoche);
     expect(lecturas[0].via).toBe('Firecrawl');
     expect(lecturas[0].posts.map((p: { code: string }) => p.code)).toEqual(['P1']);
     expect(urls.some((u) => u.includes('EAAprueba'))).toBe(false);
