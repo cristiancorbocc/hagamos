@@ -165,6 +165,12 @@ describe('lo que exige cada formato', () => {
     const ruta = { formatoEditorial: 'micro-itinerario', barrio: 'San Telmo', remotion: { plantilla: 'ruta', formato: 'micro-itinerario', gasto: 'medio', paradas: [{ hora: '17:00', barrio: 'X' }, { hora: '19:00', barrio: 'X' }, { hora: '21:00', barrio: 'X' }] } };
     expect(formatoEditorialProblems(ruta)).toEqual([]);
     expect(formatoEditorialProblems({ ...ruta, remotion: { ...ruta.remotion, gasto: '$5000' } }).join(' ')).toMatch(/gasto/);
+    // Solo GRATIS desde el 14/12/2026 (dueño, 13/12, CTR-19): sin nivel estimado; "gratis" con la fuente que lo dice.
+    const nueva = { ...ruta, date: '2026-12-14', remotion: { ...ruta.remotion, gasto: undefined } };
+    expect(formatoEditorialProblems(nueva)).toEqual([]);
+    expect(formatoEditorialProblems({ ...nueva, remotion: { ...nueva.remotion, gasto: 'medio' } }).join(' ')).toMatch(/sin nivel de gasto/);
+    expect(formatoEditorialProblems({ ...nueva, remotion: { ...nueva.remotion, gasto: 'gratis' } }).join(' ')).toMatch(/gratisFuente/);
+    expect(formatoEditorialProblems({ ...nueva, remotion: { ...nueva.remotion, gasto: 'gratis', gratisFuente: 'https://turismo.buenosaires.gob.ar/' } })).toEqual([]);
     expect(formatoEditorialProblems({ ...ruta, remotion: { ...ruta.remotion, paradas: [{ hora: '21:00', barrio: 'X' }, { hora: '19:00', barrio: 'X' }, { hora: '22:00', barrio: 'X' }] } }).join(' ')).toMatch(/cronológico/);
     expect(formatoEditorialProblems({ formatoEditorial: 'clima', formato: 'placas' }).join(' ')).toMatch(/clima/);
     expect(formatoEditorialProblems({ formatoEditorial: 'anti-plan', barrio: 'La Boca', formato: 'paseo', slides: [{ kind: 'item', lines: ['Andá temprano'] }] }).join(' ')).toMatch(/evitar/);

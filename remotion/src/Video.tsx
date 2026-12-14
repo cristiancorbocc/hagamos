@@ -102,7 +102,8 @@ const Gancho: React.FC<{ g: Guion; look: Look; fotos: Foto[] }> = ({ g, look, fo
           ))}
         </div>
         <div style={{ marginTop: 40, display: 'flex', gap: 18 }}>
-          {g.gasto ? <BadgeGasto gasto={g.gasto} desde={golpe(4, bpm)} /> : null}
+          {/* Solo GRATIS en pantalla (dueño, 13/12/2026): ningún nivel de gasto estimado. */}
+          {g.gasto === 'gratis' ? <BadgeGasto gasto={g.gasto} desde={golpe(4, bpm)} /> : null}
           {g.clima ? <BadgeClima tipo={g.clima.tipo} temp={g.clima.temp} desde={golpe(4, bpm)} /> : null}
         </div>
       </AbsoluteFill>

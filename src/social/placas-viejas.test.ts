@@ -116,9 +116,9 @@ describe('portada con huella', () => {
     writeFileSync(join(root, 'redes/p/2026-12-10/portada.jpg'), 'x');
     writeFileSync(join(root, 'redes/p/2026-12-10/portada.json'), JSON.stringify({ huella: huellaPortada(antes, root) }));
     const cola = [{ stem: '2026-12-10', post: ahora }];
-    expect(portadasPendientes('2026-12-10', { root, dir, publicados, secuencia: [], cola })).toMatchObject([{ stem: '2026-12-10', motivo: 'portada vieja', rehacerPlacas: false }]);
+    expect(portadasPendientes('2026-12-10', { root, dir, publicados, secuencia: [], cola, podada: () => false })).toMatchObject([{ stem: '2026-12-10', motivo: 'portada vieja', rehacerPlacas: false }]);
     writeFileSync(join(publicados, '2026-12-10.json'), '{}');
-    expect(portadasPendientes('2026-12-10', { root, dir, publicados, secuencia: [], cola })).toEqual([]);
+    expect(portadasPendientes('2026-12-10', { root, dir, publicados, secuencia: [], cola, podada: () => false })).toEqual([]);
   });
 });
 

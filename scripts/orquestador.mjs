@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { ROBOTS_RELOJ, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
@@ -101,6 +101,24 @@ let puntualidad = null;
       puntualidad = { estado: AMARILLO, nota: `no se pudo medir (${e.message.slice(0, 120)})` };
     }
   }
+}
+// TikTok contado de verdad (dueño, 13/12/2026, CTR-02): lo que el robot dejó en la bandeja contra los videos que la
+// cuenta muestra publicados (content/social/datos/tiktok.json). Los últimos 4 días de envíos.
+let tiktok = null;
+try {
+  const enviados = [];
+  for (let d = -4; d <= 0; d++) {
+    const dia = sumarDias(hoy, d);
+    for (const h of slotsFor(dia)) {
+      const stem = `${dia}${SLOT_STEM[h] ?? ''}`;
+      const t = leerPublicado(stem)?.tiktok;
+      const atMs = Date.parse(t?.at ?? '');
+      if (t && !t.error && t.mode === 'bandeja' && Number.isFinite(atMs)) enviados.push({ stem, atMs });
+    }
+  }
+  tiktok = evaluarTikTok(enviados, leerJson('content/social/datos/tiktok.json'));
+} catch (e) {
+  tiktok = { estado: AMARILLO, nota: `no se pudo medir (${e.message.slice(0, 120)})` };
 }
 const leerCola = (stem) => leerJson(`content/social/cola/${stem}.json`);
 let cobertura;
@@ -206,7 +224,7 @@ try {
   experimentos = `no se pudo evaluar el registro (${e.message.slice(0, 100)})`;
 }
 
-const { general, md } = armarParte({ minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
+const { general, md } = armarParte({ minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(

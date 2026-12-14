@@ -164,6 +164,42 @@ export function evaluarPuntualidad(porRed, perdidos = {}, { desde = '', hasta = 
   };
 }
 
+/** Horas que un video puede esperar en la bandeja de TikTok antes de contarse como perdido. */
+export const TIKTOK_ESPERA_H = 24;
+
+/**
+ * TikTok contado de verdad (dueño, 13/12/2026, CTR-02 opción A): el robot solo deja el video en la bandeja y el dueño lo
+ * publica desde la notificación, así que "salió del robot" no es "está publicado". `enviados`: [{ stem, atMs }] de
+ * content/social/publicado (modo bandeja, sin error); `tt`: content/social/datos/tiktok.json ({ fetchedAt, videos }).
+ * Cada envío se empareja, en orden, con el primer video de la cuenta creado después (sin repetir). Sin pareja: "en
+ * bandeja" hasta TIKTOK_ESPERA_H horas, después "perdido". La lista de la cuenta trae los últimos 20: lo anterior a su
+ * video más viejo no se juzga.
+ */
+export function evaluarTikTok(enviados, tt) {
+  const videos = (tt?.videos ?? []).map((v) => v.create_time * 1000).filter(Number.isFinite).sort((a, b) => a - b);
+  const leidoMs = Date.parse(tt?.fetchedAt ?? '');
+  if (!Number.isFinite(leidoMs)) return { estado: AMARILLO, publicados: 0, enBandeja: 0, perdidos: [], nota: 'sin datos de la cuenta (content/social/datos/tiktok.json): no se puede saber qué se publicó.' };
+  const desdeMs = videos.length >= 20 ? videos[0] : -Infinity;
+  const juzgables = enviados.filter((e) => e.atMs >= desdeMs && e.atMs <= leidoMs).sort((a, b) => a.atMs - b.atMs);
+  const usados = new Set();
+  let publicados = 0;
+  let enBandeja = 0;
+  const perdidos = [];
+  for (const e of juzgables) {
+    const i = videos.findIndex((ms, k) => !usados.has(k) && ms >= e.atMs - 5 * 60e3);
+    if (i >= 0) {
+      usados.add(i);
+      publicados++;
+    } else if (leidoMs - e.atMs < TIKTOK_ESPERA_H * 3600e3) enBandeja++;
+    else perdidos.push(e.stem);
+  }
+  const estado = perdidos.length ? AMARILLO : VERDE;
+  const nota = juzgables.length
+    ? `${publicados} publicados, ${enBandeja} en bandeja, ${perdidos.length} perdidos (más de ${TIKTOK_ESPERA_H} h sin publicar${perdidos.length ? `: ${perdidos.join(', ')}` : ''}) de ${juzgables.length} enviados. Se publican desde la notificación de TikTok.`
+    : 'ningún envío en la ventana que muestra la cuenta.';
+  return { estado, publicados, enBandeja, perdidos, nota };
+}
+
 const pct = (a, b) => (b ? Math.round(((a - b) / b) * 100) : null);
 const flecha = (d) => (d == null ? '' : d > 0 ? ` (▲ ${d} %)` : d < 0 ? ` (▼ ${Math.abs(d)} %)` : ' (=)');
 
@@ -283,8 +319,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, relojes = [], experimentos = null, minutos = null }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, ...relojes.map((r) => r.estado));
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -295,9 +331,10 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     '',
     '## Redes (relojito)',
     '',
-    `- ${turnos.estado} Turnos de hoy ya vencidos: ${turnos.vencidos}${turnos.problemas.length ? '' : ', todos salieron en las 5 redes'}.`,
+    `- ${turnos.estado} Turnos de hoy ya vencidos: ${turnos.vencidos}${turnos.problemas.length ? '' : ', todos salieron en las 5 redes del robot (TikTok, a la bandeja)'}.`,
     ...turnos.problemas.map((p) => `  - ${p.hora} (\`publicado/${p.stem}.json\`): ${p.falta}`),
     ...(puntualidad ? [`- ${puntualidad.estado} Puntualidad de la semana: ${puntualidad.nota}`] : []),
+    ...(tiktok ? [`- ${tiktok.estado} TikTok (lo publica el dueño desde la bandeja): ${tiktok.nota}`] : []),
     `- ${cobertura.estado} Cola de las próximas 24 h: ${cobertura.nota}`,
     ...(feriados.length ? feriados.map((f) => `  - ${f}`) : []),
     '',

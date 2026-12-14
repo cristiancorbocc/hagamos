@@ -70,6 +70,8 @@ export const rendersDe = (f) => f.render ?? [f.plantilla_remotion === 'placas' ?
 export const FORMATOS_EDITORIALES = existsSync(REGISTRO) ? Object.fromEntries(leerRegistro().formatos.map((/** @type {any} */ f) => [f.id, { ...f, que: f.hipotesis }])) : {};
 export const ORDEN = Object.keys(FORMATOS_EDITORIALES);
 export const GASTOS = ['gratis', 'bajo', 'medio', 'alto'];
+/** Desde esta fecha el micro-itinerario no lleva nivel de gasto: solo "gratis" con fuente (dueño, 13/12/2026). */
+export const SOLO_GRATIS_DESDE = '2026-12-14';
 export const CLIMAS = ['lluvia', 'calor', 'frio', 'lindo'];
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 const TURNOS = ['08:00', '10:30', '12:30', '15:30', '17:30', '18:30', '20:30', '22:00'];
@@ -125,7 +127,12 @@ export function formatoEditorialProblems(post, reg = leerRegistro()) {
     const horas = paradas.map((/** @type {any} */ p) => p.hora);
     if (!horas.every((/** @type {any} */ h) => HORA.test(h ?? ''))) e.push('micro-itinerario: cada parada con "hora" HH:MM (hora sugerida de la ruta, no el horario del lugar)');
     else if (horas.some((/** @type {any} */ h, /** @type {any} */ i) => i && h <= horas[i - 1])) e.push('micro-itinerario: las horas van en orden cronológico');
-    if (!GASTOS.includes(g?.gasto)) e.push(`micro-itinerario: "gasto" total estimado: ${GASTOS.join(', ')} (sin montos: regla de precios)`);
+    // Solo GRATIS (dueño, 13/12/2026, CTR-19 opción A): desde SOLO_GRATIS_DESDE no hay nivel de gasto estimado; "gasto"
+    // es opcional y vale únicamente "gratis", con la fuente que lo dice en "gratisFuente". Antes, el nivel era obligatorio.
+    if ((post.date ?? '') >= SOLO_GRATIS_DESDE) {
+      if (g?.gasto != null && g.gasto !== 'gratis') e.push(`micro-itinerario: sin nivel de gasto estimado ("${g.gasto}"): "gasto" va solo como "gratis" y cuando la fuente lo dice (dueño, 13/12/2026)`);
+      else if (g?.gasto === 'gratis' && !/^https?:\/\//.test(g.gratisFuente ?? '')) e.push('micro-itinerario: "gasto": "gratis" necesita "gratisFuente" con el link de la fuente que lo dice');
+    } else if (!GASTOS.includes(g?.gasto)) e.push(`micro-itinerario: "gasto" total estimado: ${GASTOS.join(', ')} (sin montos: regla de precios)`);
     if (new Set(paradas.map((/** @type {any} */ p) => p.barrio)).size > 1) e.push('micro-itinerario: las 3 paradas en el mismo barrio');
   }
   if (id === 'duelo' && g && !g.duelo?.pregunta) e.push('duelo: falta duelo.pregunta');

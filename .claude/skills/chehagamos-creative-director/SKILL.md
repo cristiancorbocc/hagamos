@@ -79,7 +79,7 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   "este finde" si es verdad el día que sale: sin fechas pasadas ni eventos sin funciones ese día (`vigencia7.mjs`).
   Las reservas siguen atemporales. **Locución nueva siempre**: la voz no repite la mitad de sus frases con otra pieza
   de los 45 días anteriores (`sello-humano.mjs`, regla 6).
-- Reglas propias que siguen valiendo: micro-itinerario (3 paradas, HH:MM creciente, mismo barrio, gasto en nivel),
+- Reglas propias que siguen valiendo: micro-itinerario (3 paradas, HH:MM creciente, mismo barrio, sin gasto estimado),
   anti-plan (al menos un `evitar`), duelo (`duelo.pregunta`), clima (desde el 10/12 el clima como condición:
   `"clima": { "tipo" }`, "si pasa los 30 °C"; sin el dato de hoy), carrusel en placas.
 
@@ -123,8 +123,9 @@ Arranque (06/12): ALWAYS_ON `duelo`, `mapa-barrio`, `micro-itinerario`; TESTING 
   culturales, ciclos de música o cine, librerías, comida real. Elegí con
   `node scripts/social/anti-turista.mjs --lugares <fecha> [--barrio X]` (solo lugares con foto real libre).
 - Sin "!", sin emojis en pantalla, máximo 2 funcionales en el texto de cada red, sin la lista negra.
-- Sin precios en pantalla ni voz: el gasto va como nivel (`gratis`, `bajo`, `medio`, `alto`) estimado por el tipo de
-  lugar; montos reales recién cuando el dueño decida (ver `ESTADO.md`). Las horas del micro-itinerario son la hora
+- Sin precios en pantalla ni voz, y **sin nivel de gasto estimado** (dueño, 13/12/2026, CTR-19): a lo sumo "GRATIS",
+  solo cuando la fuente lo dice (`"gasto": "gratis"` + `"gratisFuente"` con el link; `formatos-editoriales.mjs` frena
+  `bajo`/`medio`/`alto` desde el 14/12). Las horas del micro-itinerario son la hora
   sugerida de la ruta, no el horario del lugar.
 
 ## Visuales: 3 capas y bloqueo de 45 días

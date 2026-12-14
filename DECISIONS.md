@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Solo GRATIS en redes y TikTok contado de verdad (13/12/2026, dueño: "Ambos en A"; CTR-19 y CTR-02)
+
+- **Gasto:** el micro-itinerario ya no lleva nivel de gasto estimado (`bajo`/`medio`/`alto`). A lo sumo "GRATIS", y solo
+  con la fuente que lo dice (`"gasto": "gratis"` + `"gratisFuente"`). Rige desde el 14/12 (`SOLO_GRATIS_DESDE` en
+  `scripts/social/formatos-editoriales.mjs`); el video solo dibuja el sello GRATIS.
+- **TikTok:** "automático salvo TikTok" en ESTADO. El parte (`evaluarTikTok`) cruza lo que el robot dejó en la bandeja
+  con los videos de la cuenta (`content/social/datos/tiktok.json`): publicado, en bandeja (menos de 24 h) o perdido
+  (amarillo). El dueño sigue publicando desde la notificación, sin pasos nuevos.
+
 ## Glosario del sitio (13/12/2026, dueño: "Sí, así"; PRO-08)
 
 - Actividad = algo con fecha de la agenda. Lugar = un sitio fijo. Idea = una propuesta armada sin fecha (Ideas). Salida = lo

@@ -493,9 +493,9 @@ export const filaTexto = (secuencia) => secuencia.map((/** @type {any} */ e) => 
  * bajado. rehacerPlacas: carrusel cuyo estilo de placas cambia (hay que volver a dibujarlas con render.mjs).
  * No usa sharp: sirve para decidir si hace falta instalar dependencias.
  * @param {any} dia
- * @param {Record<string, any>} opts
+ * @param {Record<string, any>} opts podada: (stem) → bool, por defecto el registro real de poda (los tests pasan otro).
  */
-export function portadasPendientes(dia, { root = 'public', dir = COLA, publicados = 'content/social/publicado', secuencia, cola } = {}) {
+export function portadasPendientes(dia, { root = 'public', dir = COLA, publicados = 'content/social/publicado', secuencia, cola, podada = estaPodada } = {}) {
   if (!existsSync(dir) || dia < FEED_DESDE) return [];
   const stems = readdirSync(dir)
     .map((f) => f.match(/^(\d{4}-\d{2}-\d{2})(-\d)?\.json$/))
@@ -504,7 +504,7 @@ export function portadasPendientes(dia, { root = 'public', dir = COLA, publicado
     .sort();
   const out = [];
   for (const stem of stems) {
-    if (existsSync(`${publicados}/${stem}.json`) || estaPodada(stem)) continue;
+    if (existsSync(`${publicados}/${stem}.json`) || podada(stem)) continue;
     const post = JSON.parse(readFileSync(`${dir}/${stem}.json`, 'utf8'));
     if (post.borrado || (post.date ?? '') < FEED_DESDE) continue;
     // El hilo no cuenta: publish.mjs lo recalcula al publicar. Solo portada y estilo de placas cambian lo que se ve.
