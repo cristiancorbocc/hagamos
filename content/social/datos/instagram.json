@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T13:43:53.782Z",
+  "fetchedAt": "2026-12-14T15:29:09.804Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 21,
@@ -11,16 +11,16 @@
       "id": "17924870949244320",
       "caption": "Buenos Aires tiene 58 restaurantes en la Guía Michelin. Uno solo tiene dos estrellas.\n\n5 con estrella, 11 Bib Gourmand y 42 recomendados.\n\n¿Cuántos probaste? Co",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 3,
-        "views": 4,
+        "reach": 6,
+        "views": 10,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
       "timestamp": "2026-12-14T00:58:34+0000",
       "insights": {
-        "reach": 122,
+        "reach": 123,
         "views": 148,
         "saved": 0,
         "shares": 0,
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
-        "reach": 81,
-        "views": 96,
+        "reach": 84,
+        "views": 98,
         "saved": 2,
         "shares": 0,
         "total_interactions": 2
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
       "timestamp": "2026-12-13T18:29:04+0000",
       "insights": {
-        "reach": 58,
-        "views": 78,
+        "reach": 64,
+        "views": 87,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -81,7 +81,7 @@
       "timestamp": "2026-12-13T15:29:18+0000",
       "insights": {
         "reach": 69,
-        "views": 84,
+        "views": 85,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -160,8 +160,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 75,
-        "views": 83,
+        "reach": 76,
+        "views": 84,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1

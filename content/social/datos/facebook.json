@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-14T13:43:56.246Z",
+  "fetchedAt": "2026-12-14T15:31:32.026Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109892479566504",
+      "createdAt": "2026-12-14T15:30:30+0000",
+      "url": "https://www.facebook.com/reel/1347235760848030/",
+      "text": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo para este lunes de tormenta:\nbowling en Paloko, boulder en V_ONCE y escape room en Game House. Más planes con lluvia: h",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109801843566504",
       "createdAt": "2026-12-14T10:59:28+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-11T15:30:07+0000",
       "url": "https://www.facebook.com/reel/1817482176202491/",
       "text": "¿Los Galgos o Bar de Cao?\n\nA) Los Galgos (San Nicolás): abrió en 1930 y reabrió en 2015, a una cuadra de Corrientes\nB) Bar de Cao (San Cristóbal): empezó como a",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108550891566504",
-      "createdAt": "2026-12-11T10:59:35+0000",
-      "url": "https://www.facebook.com/reel/3159818821019121/",
-      "text": "Un viernes en Monserrat: la Manzana de las Luces, Bar El Colonial, El Imparcial, El Globo y El Querandí.\nLos túneles de la Manzana figuran cerrados y la cena sh",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -21,26 +21,26 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | placas | 13 | 44 | 0.2 |
-| remotion-versus | 2 (poco) | 25 | 0 |
+| remotion-versus | 2 (poco) | 25 | 0.5 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | 26 a 40 s | 1 (poco) | 46 | 0 |
-| 15 a 25 s | 13 | 44 | 0.1 |
+| 15 a 25 s | 13 | 44 | 0.2 |
 | más de 40 s | 1 (poco) | 5 | 1 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | número + categoría ("3 mercados…") | 11 | 47 | 0 |
-| otro | 4 | 27 | 0.5 |
+| otro | 4 | 27 | 0.8 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | sin momento | 5 | 47 | 0.2 |
-| con momento | 10 | 39 | 0.1 |
+| con momento | 10 | 39 | 0.2 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |

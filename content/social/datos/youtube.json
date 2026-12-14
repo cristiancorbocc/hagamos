@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-14T13:43:56.703Z",
+  "fetchedAt": "2026-12-14T15:31:32.395Z",
   "account": {
     "viewCount": "8697",
     "subscriberCount": "8",
     "hiddenSubscriberCount": false,
-    "videoCount": "67"
+    "videoCount": "68"
   },
   "videos": [
+    {
+      "id": "P6Hwdm2Ae0c",
+      "title": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-14T15:30:38Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "07XsAckW9UA",
       "title": "Buenos Aires en la Guía Michelin: 58 restaurantes #Shorts",
       "publishedAt": "2026-12-14T10:59:48Z",
       "privacy": "public",
-      "viewCount": "4",
+      "viewCount": "9",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -23,7 +34,7 @@
       "title": "3 pasos para conocer Barracas, Buenos Aires #Shorts",
       "publishedAt": "2026-12-14T00:59:29Z",
       "privacy": "public",
-      "viewCount": "42",
+      "viewCount": "44",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "3 pasos para un domingo en Recoleta, Buenos Aires #Shorts",
       "publishedAt": "2026-12-13T18:29:54Z",
       "privacy": "public",
-      "viewCount": "23",
+      "viewCount": "22",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "3 parques de Buenos Aires, un domingo a la mañana #Shorts",
       "publishedAt": "2026-12-13T10:59:56Z",
       "privacy": "public",
-      "viewCount": "28",
+      "viewCount": "27",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -178,7 +189,7 @@
       "publishedAt": "2026-12-11T21:30:04Z",
       "privacy": "public",
       "viewCount": "48",
-      "likeCount": "0",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-11T10:59:37Z",
       "privacy": "public",
       "viewCount": "49",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "oiybTA6YDQw",
-      "title": "3 planes en Villa Crespo según con quién vayas #Shorts",
-      "publishedAt": "2026-12-11T00:56:51Z",
-      "privacy": "public",
-      "viewCount": "33",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
