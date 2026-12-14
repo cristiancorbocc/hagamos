@@ -935,10 +935,10 @@
    "dominante": "noche",
    "densidad": "media",
    "encuadre": "dividido",
-   "barrio": "Balvanera",
+   "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-13T15:55:02.419Z"
+   "at": "2026-12-14T04:26:35.944Z"
   },
   {
    "stem": "2026-12-15-3",

@@ -356,8 +356,335 @@ const cielo2: CorteS2[] = [
   armarS2('cielo2-youtube', 'yt', '¿TORMENTA?', ['3 PLANES', 'BAJO TECHO'], ['Tres', 'bajo'], ['GUARDALO', 'PARA LA LLUVIA'], ['Planes según', 'el clima'], 220, 1.0),
 ];
 
+import { Salida, type CorteA, type Parada, type MapaA } from './Salida';
+import mapaVC from '../public/mapa-vc.json';
+const aj = (n: string): Palabra[] => require('../public/a-' + n + '.json');
+const MUS_A = { musica: 'electro-swing-reels-124.mp3', musicaDesde: 0.13, beat: 60 / 124 };
+const NEG = 'Will Shenton, CC BY-SA 3.0', VER = 'ProtoplasmaKid, CC BY 4.0', ATL = 'Ulises Icardi, CC BY-SA 4.0', MIL = 'Horacio Cambeiro, CC BY 3.0', SAX = 'Sally V, CC BY-SA 4.0', TRP = 'Eusebius, CC BY 3.0', TEN = 'Nabokov, CC BY-SA 4.0';
+type ParadaDef = Omit<Parada, 't' | 'tFoto' | 'fin' | 'tNombre' | 'tVerbo' | 'chips'> & { wNombre: string; wVerbo: string; wFoto: string | null; chips: [string, string][] };
+const PARADAS_A: ParadaDef[] = [
+  { momento: 'PREVIA', etiqueta: '878', nombre: ['EL 878', 'THAMES 878'], wNombre: '878', verbo: 'TOCÁ EL|TIMBRE', wVerbo: 'tocá', wFoto: null, chips: [['SIN CARTEL', 'cartel'], ['DESDE 2004', '2004']], planos: [
+    { src: 'a-ver.jpg', a: { x: 0.5, y: 0.55, w: 0.6 }, b: { x: 0.5, y: 0.5, w: 0.5 }, credito: VER },
+    { src: 'a-neg.jpg', a: { x: 0.45, y: 0.5, w: 0.4 }, b: { x: 0.4, y: 0.5, w: 0.34 }, credito: NEG } ] },
+  { momento: 'CENA', etiqueta: 'LOS BOHEMIOS', nombre: ['LOS BOHEMIOS', 'CLUB ATLANTA'], wNombre: 'Bohemios', verbo: 'PEDÍ', wVerbo: 'Pedí', wFoto: 'cenar', chips: [['MILANESA GIGANTE', 'milanesa']], planos: [
+    { src: 'a-atl.jpg', a: { x: 0.35, y: 0.62, w: 0.42 }, b: { x: 0.28, y: 0.64, w: 0.36 }, credito: ATL },
+    { src: 'a-mila.jpg', a: { x: 0.6, y: 0.45, w: 0.48 }, b: { x: 0.55, y: 0.45, w: 0.4 }, credito: MIL } ] },
+  { momento: 'CIERRE', etiqueta: 'SWING CITY', nombre: ['SWING CITY', 'SCALABRINI 103'], wNombre: 'Swing', wVerbo: 'bailá', verbo: 'BAILÁ', wFoto: 'cierre', chips: [['BIG BAND EN VIVO', 'big'], ['AUNQUE NO SEPAS', 'Aunque']], planos: [
+    { src: 'a-sax.jpg', a: { x: 0.45, y: 0.5, w: 0.42 }, b: { x: 0.55, y: 0.48, w: 0.36 }, credito: SAX },
+    { src: 'a-trp.jpg', a: { x: 0.75, y: 0.45, w: 0.32 }, b: { x: 0.6, y: 0.45, w: 0.32 }, credito: TRP },
+    { src: 'a-tenor.jpg', a: { x: 0.6, y: 0.5, w: 0.4 }, b: { x: 0.5, y: 0.5, w: 0.34 }, credito: TEN } ] },
+];
+const buscar = (v: Palabra[], w: string, n = 1) => { const x = v.filter((p) => p.w === w)[n - 1]; if (!x) throw new Error('falta la palabra ' + w); return x.t; };
+const armarA = (red: string, fin: string, finLineas: string[], webLineas: [string, string], zonaAbajo: number, cola: number): CorteA => {
+  const B = MUS_A.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = aj(k); segs.push({ src: 'a-' + k + '.mp3', at }); v.forEach((p) => pal.push({ ...p, t: p.t + at })); const e = v[v.length - 1]; return { v, at, fin: at + e.t + e.d }; };
+  const i0 = poner('intro', 0.05);
+  const w = (n: string, k = 1) => i0.at + buscar(i0.v, n, k);
+  const gancho = { palabras: [{ texto: '¿VIERNES', en: 0 }, { texto: 'Y NADIE', en: w('nadie') }, { texto: 'ARMA', en: w('arma') }, { texto: 'NADA?', en: w('nada') }],
+    tArme: w('Te'), arme: ['TE ARMÉ', 'LA SALIDA'] as [string, string], tTres: w('tres') - 0.1, tPie: w('pie'), tBarrio: w('Villa'), barrio: 'VILLA CRESPO', km: '2,1 KM A PIE' };
+  let t = arriba(Math.max(i0.fin + 0.3, gancho.tTres + 8 * B));
+  const planes: Parada[] = PARADAS_A.map((d, i) => {
+    const t0 = t; const v = poner('p' + (i + 1), t0 + 0.1);
+    const tFoto = d.wFoto ? v.at + buscar(v.v, d.wFoto) - 0.22 : t0;
+    t = arriba(Math.max(v.fin + 0.35, t0 + 8 * B));
+    const { wNombre, wVerbo, wFoto, chips, ...resto } = d;
+    return { ...resto, t: t0, tFoto, fin: t, tNombre: v.at + buscar(v.v, wNombre), tVerbo: v.at + buscar(v.v, wVerbo), chips: chips.map(([tx, ww]) => ({ t: tx, en: v.at + buscar(v.v, ww) })) };
+  });
+  const fT = t; const f = poner('fin-' + fin, fT + 0.25);
+  const desde = arriba(Math.max(f.fin + 0.35, fT + 5 * B));
+  const cv = aj('cierre'); segs.push({ src: 'a-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w === 'com') { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...MUS_A, segs, palabras: pal, gancho, planes, fin: { t: fT, lineas: finLineas }, web: { voz: '', desde, lineas: webLineas, marca }, fin2: desde + e.t + e.d + cola };
+};
+const salida: CorteA[] = [
+  armarA('salida-instagram', 'ig', ['MANDÁSELO A', 'QUIEN DICE', '«NO HAY NADA»'], ['Armá tu salida', 'en un toque'], 260, 1.3),
+  armarA('salida-tiktok', 'tt', ['¿CON QUIÉN', 'VAS?'], ['Armá tu salida', 'en un toque'], 300, 0.8),
+  armarA('salida-youtube', 'yt', ['GUARDALO', 'PARA EL VIERNES'], ['Armá tu salida', 'en un toque'], 220, 1.0),
+];
+
+import { DueloAB, type CorteD, type Lado } from './Duelo';
+const dj = (n: string): Palabra[] => require('../public/d-' + n + '.json');
+const MUS_D = { musica: 'cumbia-duelo-reels-100.mp3', musicaDesde: 0.125, beat: 60 / 100 };
+const AMA = 'amanderson2, CC BY 2.0', FIA = 'Roberto Fiadone, CC BY 4.0', ALP = 'Dario Alpern, CC BY-SA 4.0', ALE = 'Aleposta, CC BY-SA 4.0', CAM = 'Horacio Cambeiro, CC BY-SA 4.0';
+const armarD = (red: string, fin: string, finLineas: string[], webLineas: [string, string], zonaAbajo: number, cola: number): CorteD => {
+  const B = MUS_D.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = dj(k); segs.push({ src: 'd-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { v, at, fin: at + e.t + e.d, w: (n: string, k2 = 1) => at + buscar(v, n, k2) }; };
+  const i0 = poner('intro', 0.05);
+  const gancho = { a: ['¿CON', '★ ESTRELLA'], b: ['¿O DE', 'BARRIO?'], enB: i0.w('o'), tTibios: i0.w('Sin'), sello: 'SIN TIBIOS' };
+  const tA = arriba(i0.fin + 0.3); const a = poner('a', tA + 0.1);
+  const tB = arriba(Math.max(a.fin + 0.3, tA + 8 * B)); const b = poner('b', tB + 0.1);
+  const LA: Lado = { letra: 'A', nombre: ['DON JULIO'], tNombre: a.w('Don'), ilustrativa: false, t: tA, fin: tB,
+    chips: [{ t: 'PALERMO', en: a.w('Palermo') }, { t: 'DESDE 1999', en: a.w('1999') }, { t: '★ ESTRELLA MICHELIN', en: a.w('estrella') }], planos: [
+      { src: 'd-dj2.jpg', a: { x: 0.5, y: 0.5, w: 0.45 }, b: { x: 0.45, y: 0.5, w: 0.38 }, credito: AMA },
+      { src: 'd-dj1.jpg', a: { x: 0.35, y: 0.5, w: 0.5 }, b: { x: 0.4, y: 0.5, w: 0.42 }, credito: AMA },
+      { src: 'd-dj4.jpg', a: { x: 0.5, y: 0.55, w: 0.7 }, b: { x: 0.5, y: 0.55, w: 0.6 }, credito: AMA } ] };
+  const tD = arriba(Math.max(b.fin + 0.3, tB + 8 * B)); const d = poner('duelo', tD + 0.1);
+  const LB: Lado = { letra: 'B', nombre: ['EL MIRASOL', 'DE BOEDO'], tNombre: b.w('El'), ilustrativa: true, t: tB, fin: tD,
+    chips: [{ t: 'CASONA DE BARRIO', en: b.w('casona') }, { t: 'DESDE 1967', en: b.w('1967') }, { t: 'RESTAURANTE ICÓNICO', en: b.w('Restaurante') }], planos: [
+      { src: 'd-as2.jpg', a: { x: 0.5, y: 0.6, w: 0.45 }, b: { x: 0.45, y: 0.6, w: 0.38 }, credito: ALE },
+      { src: 'd-bo1.jpg', a: { x: 0.7, y: 0.5, w: 0.45 }, b: { x: 0.65, y: 0.5, w: 0.38 }, credito: ALP },
+      { src: 'd-pv.jpg', a: { x: 0.5, y: 0.5, w: 0.4 }, b: { x: 0.5, y: 0.5, w: 0.34 }, credito: CAM } ] };
+  const duelo = { t: tD, filas: [{ a: 'PALERMO', b: 'BOEDO', enA: d.w('Palermo'), enB: d.w('Boedo') }, { a: '★ ESTRELLA', b: 'TRADICIÓN', subA: 'Michelin', subB: 'Icónico de la Ciudad', enA: d.w('Estrella'), enB: d.w('tradición') }] };
+  const tP = arriba(Math.max(d.fin + 0.5, tD + 6 * B)); const pp = poner('porteno', tP + 0.1);
+  const porteno = { t: tP, a: ['HACÉS FILA', 'POR LA MEJOR'], b: ['TENÉS TU MOZO', 'DE CONFIANZA'], enA: pp.w('A'), enB: pp.w('B') };
+  const fT = arriba(Math.max(pp.fin + 0.35, tP + 6 * B)); const f = poner('fin-' + fin, fT + 0.15);
+  const desde = arriba(Math.max(f.fin + 0.35, fT + 5 * B));
+  const cv = dj('cierre'); segs.push({ src: 'd-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w === 'com') { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...MUS_D, segs, palabras: pal, gancho, lados: [LA, LB], duelo, porteno, fin: { t: fT, lineas: finLineas }, web: { voz: '', desde, lineas: webLineas, marca }, fin2: desde + e.t + e.d + cola };
+};
+const duelo: CorteD[] = [
+  armarD('duelo-instagram', 'ig', ['COMENTÁ', 'A O B'], ['Las dos parrillas,', 'en un toque'], 260, 1.3),
+  armarD('duelo-tiktok', 'tt', ['A O B.', 'SIN TIBIOS.'], ['Las dos parrillas,', 'en un toque'], 300, 0.8),
+  armarD('duelo-youtube', 'yt', ['COMENTÁ', 'A O B'], ['Las dos parrillas,', 'en un toque'], 220, 1.0),
+];
+
+import { RinconNo, type CorteI } from './Rincon';
+const ij = (n: string): Palabra[] => require('../public/i-' + n + '.json');
+const MUS_I = { musica: 'paseo-ingles-reels-112.mp3', musicaDesde: 0.34, beat: 60 / 113 };
+const OEH = 'OneEuropeanHeart, CC BY 4.0';
+const limpia = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]/g, '').toLowerCase();
+const armarI = (red: string, fin: string, finLineas: string[], webLineas: [string, string], zonaAbajo: number, cola: number): CorteI => {
+  const B = MUS_I.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = ij(k); segs.push({ src: 'i-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { at, fin: at + e.t + e.d, w: (n: string) => { const x = v.find((p) => limpia(p.w) === limpia(n)); if (!x) throw new Error('falta ' + n + ' en ' + k); return at + x.t; } }; };
+  const P = (src: string, x: number, credito = OEH) => ({ src, a: { x, y: 0.5, w: 0.3 }, b: { x: x + 0.04, y: 0.5, w: 0.26 }, credito });
+  const i0 = poner('intro', 0.05);
+  const gancho = { pregunta: ['¿ESTO ES', 'LONDRES?'] as [string, string], tNo: i0.w('No'), tLugar: i0.w('Caballito'), lugar: 'ES CABALLITO', planos: [P('i-lad.jpg', 0.2), P('i-rosa.jpg', 0.55), P('i-bla.jpg', 0.3)] };
+  const tN = arriba(i0.fin + 0.3); const n = poner('nombre', tN + 0.1);
+  const nombre = { t: tN, tTitulo: n.w('Barrio'), titulo: ['BARRIO', 'INGLÉS'] as [string, string], tChip: n.w('estilo'), chip: ['CASAS GRANDES', 'DE ESTILO INGLÉS'] as [string, string], planos: [P('i-vil.jpg', 0.5), P('i-bla.jpg', 0.75), P('i-rosa.jpg', 0.35)] };
+  const tM = arriba(Math.max(n.fin + 0.3, tN + 6 * B)); const mm = poner('mapa', tM + 0.1);
+  const mapa = { t: tM, m: require('../public/mapa-bi.json'), tLleno: mm.w('Centenera') + 0.5, rotulo: 'BARRIO INGLÉS', calles: [
+    { n: 'Avenida Pedro Goyena', label: ['PEDRO GOYENA'], en: mm.w('Pedro'), lado: 's' as const },
+    { n: 'Valle', label: ['VALLE'], en: mm.w('Valle'), lado: 'n' as const },
+    { n: 'Emilio Mitre', label: ['EMILIO', 'MITRE'], en: mm.w('Emilio'), lado: 'o' as const },
+    { n: 'Del Barco Centenera', label: ['DEL BARCO', 'CENTENERA'], en: mm.w('Del'), lado: 'e' as const } ] };
+  const tP = arriba(Math.max(mapa.tLleno + 0.9, tM + 8 * B)); const pr = poner('prot', tP + 0.1);
+  const prot = { t: tP, tAnio: pr.w('2007'), anio: '2007', tSello: pr.w('Área'), sello: ['ÁREA DE', 'PROTECCIÓN', 'HISTÓRICA'], planos: [P('i-esq.jpg', 0.45), P('i-cal.jpg', 0.5), P('i-lad.jpg', 0.7)] };
+  const tC = arriba(Math.max(pr.fin + 0.35, tP + 6 * B)); const ce = poner('tran', tC + 0.1);
+  const cerca = { t: tC, tChip: ce.w('cuadras'), chip: 'A POCAS CUADRAS', tTitulo: ce.w('tranvía'), titulo: ['TRANVÍA', 'HISTÓRICO'] as [string, string],
+    planos: [P('i-tr1.jpg', 0.55, 'Roberto Fiadone, CC BY 4.0'), { src: 'i-tr2.jpg', a: { x: 0.6, y: 0.55, w: 0.42 }, b: { x: 0.62, y: 0.55, w: 0.36 }, credito: 'Dubstar, CC BY-SA 4.0' }] };
+  const fT = arriba(Math.max(ce.fin + 0.4, tC + 5 * B)); const f = poner('fin-' + fin, fT + 0.15);
+  const desde = arriba(Math.max(f.fin + 0.35, fT + 5 * B));
+  const cv = ij('cierre'); segs.push({ src: 'i-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...MUS_I, segs, palabras: pal, gancho, nombre, mapa, prot, cerca, fin: { t: fT, lineas: finLineas }, web: { voz: '', desde, lineas: webLineas, marca }, fin2: desde + e.t + e.d + cola };
+};
+const rincon: CorteI[] = [
+  armarI('rincon-instagram', 'ig', ['GUARDALO', 'Y MANDÁSELO'], ['Más rincones así,', 'en un toque'], 260, 1.3),
+  armarI('rincon-tiktok', 'tt', ['GUARDALO', 'Y CAMINALO'], ['Más rincones así,', 'en un toque'], 300, 0.8),
+  armarI('rincon-youtube', 'yt', ['GUARDALO', 'PARA EL FINDE'], ['Más rincones así,', 'en un toque'], 220, 1.0),
+];
+
+import { GuiaSinSufrir, type CorteG, type Paso } from './Guia';
+const gj = (n: string): Palabra[] => require('../public/s-' + n + '.json');
+const MUS_AFRO = { musica: 'afrohouse-feria-reels-122.mp3', musicaDesde: 0.235, beat: 60 / 122 };
+const MUS_RKT = { musica: 'rkt-feria-reels-98.mp3', musicaDesde: 0.175, beat: 60 / 98 };
+const MUS_REG = { musica: 'pix-reggaeton-511839.mp3', musicaDesde: 0.265, beat: 60 / 97 };
+const MUS_PAFRO = { musica: 'pix-afro-house-455843.mp3', musicaDesde: 32.002, beat: 60 / 120.5 };
+const MUS_NADA = { musica: '', musicaDesde: 0, beat: 60 / 97 };
+let MUS_G = MUS_REG;
+const armarGuia = (red: string, fin: string, finLineas: string[], webLineas: [string, string], zonaAbajo: number, cola: number): CorteG => {
+  const B = MUS_G.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = gj(k); segs.push({ src: 's-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { at, fin: at + e.t + e.d, w: (n: string) => { const x = v.find((p) => limpia(p.w) === limpia(n)); if (!x) throw new Error('falta ' + n + ' en ' + k); return at + x.t; } }; };
+  const P = (src: string, x: number, credito: string, w = 0.42, y = 0.5) => ({ src, a: { x, y, w }, b: { x: x + 0.03, y, w: w * 0.86 }, credito });
+  const LQ = 'Liam Quinn, CC BY-SA 2.0', LJ = 'Jorge Láscar, CC BY 2.0', AQ = 'Alxqueiroz, CC BY-SA 3.0', LW = 'LWY, CC BY 2.0', BT = 'Ben Tavener, CC BY 2.0', EH = 'Eugenio Hansen, OFS, CC BY-SA 4.0', HH = 'Helge Høifødt, CC BY-SA 3.0', BB = 'Brian Barbutti, CC BY 2.0';
+  const i0 = poner('intro3', 0.02);
+  const gancho = { tema: 'FERIA DE SAN TELMO', lineas: [{ t: 'UNA FERIA', en: 0 }, { t: 'QUE ABRE', en: i0.w('abre') }], tError: i0.w('un'), sello: ['1 DÍA', 'POR SEMANA'], planos: [P('s-gente.jpg', 0.5, AQ, 0.75, 0.3), P('s-pue1.jpg', 0.45, LQ), P('s-cont.jpg', 0.5, LW)] };
+  const pasos: Paso[] = []; let t = arriba(i0.fin + 0.3);
+  const paso = (k: string, n: string, titulo: string[], wT: string, chips: [string, string][], planos: any[], resumen: string, minB = 7) => {
+    const v = poner(k, t + 0.1);
+    const p: Paso = { n, t, titulo, tTitulo: v.w(wT), chips: chips.map(([tx, w]) => ({ t: tx, en: v.w(w) })), planos, resumen };
+    t = arriba(Math.max(v.fin + 0.35, t + minB * B)); return p; };
+  pasos.push(paso('uno', '1', ['LOS', 'DOMINGOS'], 'domingos', [['PLAZA DORREGO', 'Plaza'], ['DESDE 1970', '1970']], [P('s-dorr.jpg', 0.5, LJ), P('s-pue2.jpg', 0.5, LQ)], 'LOS DOMINGOS'));
+  pasos.push(paso('dos', '2', ['LLEGÁ', 'TEMPRANO'], 'llegá', [['A MEDIA TARDE SE LLENA', 'media']], [P('s-gente.jpg', 0.5, AQ, 0.75, 0.32), P('s-cont.jpg', 0.45, LW)], 'LLEGÁ TEMPRANO'));
+  pasos.push(paso('tres', '3', ['FERIA DE', 'LAS ARTES'], 'Feria', [['SOBRE HUMBERTO 1º', 'Humberto'], ['+40 ARTISTAS', 'cuarenta']], [P('s-file.jpg', 0.5, BT), P('s-edif.jpg', 0.5, EH, 0.9, 0.6)], 'FERIA DE LAS ARTES'));
+  const yapa = paso('tango', 'DE YAPA', ['PATIO', 'DE TANGO'], 'Patio', [['CADA DOMINGO', 'cada']], [{ src: 's-pies.jpg', a: { x: 0.5, y: 0.78, w: 0.3 }, b: { x: 0.53, y: 0.8, w: 0.26 }, credito: BB }, { src: 's-pies.jpg', a: { x: 0.62, y: 0.82, w: 0.22 }, b: { x: 0.6, y: 0.8, w: 0.19 }, credito: BB }], 'PATIO DE TANGO', 6);
+  const fT = t; const f = poner('fin-' + fin, fT + 0.15);
+  const desde = arriba(Math.max(f.fin + 0.35, fT + 6 * B));
+  const cv = gj('cierre'); segs.push({ src: 's-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...MUS_G, segs, palabras: pal, gancho, pasos, yapa, fin: { t: fT, lineas: finLineas }, web: { voz: '', desde, lineas: webLineas, marca }, fin2: desde + e.t + e.d + cola };
+};
+const conMus = (m: typeof MUS_AFRO, fn: () => CorteG) => { MUS_G = m; const c = fn(); MUS_G = MUS_REG; return c; };
+const guia: CorteG[] = [
+  armarGuia('guia-instagram', 'amigo', ['MANDÁSELO', 'A TU AMIGO QUE', 'HACE TODO AL REVÉS'], ['Más datos así,', 'en un toque'], 260, 1.3),
+  armarGuia('guia-tiktok', 'amigo', ['MANDÁSELO', 'A TU AMIGO QUE', 'HACE TODO AL REVÉS'], ['Más datos así,', 'en un toque'], 300, 0.8),
+  armarGuia('guia-youtube', 'amigo', ['MANDÁSELO', 'A TU AMIGO QUE', 'HACE TODO AL REVÉS'], ['Más datos así,', 'en un toque'], 220, 1.0),
+];
+
+import { CiudadNumeros, type CorteN } from './Numeros';
+const nj = (n: string): Palabra[] => require('../public/n-' + n + '.json');
+const MUS_N = { musica: 'pix-elegant-508012.mp3', musicaDesde: 2.649, beat: 60 / 113 };
+const armarN = (red: string, zonaAbajo: number, cola: number, mus = MUS_N): CorteN => {
+  const B = mus.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = nj(k); segs.push({ src: 'n-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { at, fin: at + e.t + e.d, w: (n: string) => { const x = v.find((p) => limpia(p.w) === limpia(n)); if (!x) throw new Error('falta ' + n + ' en ' + k); return at + x.t; } }; };
+  const P = (src: string, x: number, credito: string, w = 0.42, y = 0.5) => ({ src, a: { x, y, w }, b: { x: x + 0.03, y, w: w * 0.86 }, credito });
+  const HC = 'Horacio Cambeiro, CC BY-SA 4.0', WC = 'Wiki.cullin, CC0', LV = 'Leonardovillada, CC BY-SA 4.0', PT = 'pelican, CC BY-SA 2.0', MC = 'Marianne Casamance, CC BY-SA 4.0';
+  const i0 = poner('intro', 0.02);
+  const gancho = { numero: 58, arriba: 'BUENOS AIRES', tFin: i0.w('ocho'), abajo: { t: 'RESTAURANTES', en: i0.w('restaurantes') }, chip: { t: 'EN LA GUÍA MICHELIN', en: i0.w('Guía') },
+    planos: [P('n-chori.jpg', 0.45, HC), P('n-bife.jpg', 0.5, PT), P('n-vieira.jpg', 0.38, WC)] };
+  let t = arriba(i0.fin + 0.25);
+  const t1 = t; const v1 = poner('desg', t1 + 0.1);
+  const desg = { t: t1, total: 58, partes: [
+    { n: 5, label: 'CON ESTRELLA', en: v1.w('Cinco'), color: '#ff4a1c', estrella: true },
+    { n: 11, label: 'BIB GOURMAND', en: v1.w('Once'), color: '#ffc21a' },
+    { n: 42, label: 'RECOMENDADOS', en: v1.w('cuarenta'), color: '#ffffff' } ] };
+  t = arriba(v1.fin + 0.3);
+  const t2 = t; const v2 = poner('dato', t2 + 0.1);
+  const dato = { t: t2, lineas: [{ t: 'UNO SOLO', en: v2.w('uno') }, { t: 'TIENE', en: v2.w('tiene') }], sello: { t: '', en: v2.w('dos') }, nombre: { t: 'ARAMBURU', en: v2.w('Aramburu') },
+    planos: [P('n-vieira.jpg', 0.4, WC, 0.38), P('n-rossini.jpg', 0.5, MC, 0.5)] };
+  t = arriba(Math.max(v2.fin + 0.35, t2 + 6 * B));
+  const t3 = t; const v3 = poner('otras', t3 + 0.1);
+  const lista = { t: t3, titulo: 'LAS OTRAS', nombres: [{ t: 'DON JULIO', en: v3.w('Don') }, { t: 'TRESCHA', en: v3.w('Trescha') }, { t: 'CRIZIA', en: v3.w('Crizia') }, { t: 'HAN', en: v3.w('Han'), chip: { t: 'NUEVO', en: v3.w('nuevo') } }],
+    planos: [P('n-bife.jpg', 0.5, PT), P('n-provo.jpg', 0.5, HC, 0.75), P('n-empa.jpg', 0.6, LV, 0.36, 0.72)] };
+  t = arriba(v3.fin + 0.3);
+  const fT = t; const v4 = poner('fin', fT + 0.1);
+  const fin = { t: fT, lineas: ['¿Y VOS,', 'CUÁNTOS', 'PROBASTE?'], chip: null };
+  const desde = arriba(Math.max(v4.fin + 0.35, fT + 6 * B));
+  const cv = gj('cierre'); segs.push({ src: 's-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'Guía Michelin Buenos Aires 2026 (El Cronista, 31/07/2026)', gancho, desg, dato, lista, fin,
+    web: { voz: '', desde, lineas: ['Más datos así,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
+};
+const numeros: CorteN[] = [
+  armarN('numeros-instagram', 260, 1.3),
+  armarN('numeros-tiktok', 300, 0.8),
+  armarN('numeros-youtube', 220, 1.0),
+];
+
+import { EscapadaSinAuto, type CorteE, type Parada } from './Escapada';
+const ej = (n: string): Palabra[] => require('../public/e-' + n + '.json');
+const MUS_E = { musica: 'pix-road-584375.mp3', musicaDesde: 2.305, beat: 60 / 120 };
+const armarE = (red: string, zonaAbajo: number, cola: number): CorteE => {
+  const mus = MUS_E; const B = mus.beat;
+  const arriba = (t: number) => Math.ceil(t / B - 1e-6) * B;
+  const segs: { src: string; at: number }[] = []; const pal: Palabra[] = [];
+  const poner = (k: string, at: number) => { const v = ej(k); segs.push({ src: 'e-' + k + '.mp3', at }); v.forEach((x) => pal.push({ ...x, t: x.t + at })); const e = v[v.length - 1];
+    return { at, fin: at + e.t + e.d, w: (n: string) => { const x = v.find((q) => limpia(q.w) === limpia(n)); if (!x) throw new Error('falta ' + n + ' en ' + k); return at + x.t; } }; };
+  const P = (src: string, x: number, credito: string, w = 0.42, y = 0.5) => ({ src, a: { x, y, w }, b: { x: x + 0.03, y, w: w * 0.86 }, credito });
+  const MI = 'Miguel, CC BY-SA 2.0', FF = 'Ffrey, CC BY-SA 3.0', LK = 'Leandro Kibisz, CC BY-SA 2.5', MG = 'Miguel A Germann, CC BY-SA 4.0';
+  const i0 = poner('intro', 0.02);
+  const gancho = { tema: '¿SABÍAS QUE…?', lineas: [{ t: 'DESDE RETIRO', en: 0 }, { t: 'LLEGÁS EN TREN', en: i0.w('llegás') }], tSello: i0.w('1615'), sello: ['PUEBLO', 'DE 1615'], desde: 'RETIRO',
+    planos: [P('e-vias2.jpg', 0.5, MI), P('e-est2.jpg', 0.5, FF), P('e-vias.jpg', 0.5, MI)] };
+  let t = arriba(i0.fin + 0.25);
+  const tR = t; const vr = poner('reveal', tR + 0.1);
+  const reveal = { t: tR, nombre: 'BARADERO', tNombre: vr.w('Baradero'), km: { t: '150 KM', en: vr.w('ciento') }, planes: { t: '3 PLANES PARA HACER', en: vr.w('tres') }, planos: [P('e-puente.jpg', 0.5, MI), P('e-est1.jpg', 0.5, FF)] };
+  t = arriba(Math.max(vr.fin + 0.35, tR + 6 * B));
+  const paradas: Parada[] = [];
+  const parada = (k: string, titulo: string[], wT: string, chips: [string, string][], planos: any[], resumen: string) => {
+    const v = poner(k, t + 0.1);
+    const p: Parada = { t, titulo, tTitulo: v.w(wT), chips: chips.map(([tx, w]) => ({ t: tx, en: v.w(w) })), planos, resumen };
+    t = arriba(Math.max(v.fin + 0.35, t + 7 * B)); return p; };
+  paradas.push(parada('uno', ['PARQUE', 'DEL ESTE'], 'Parque', [['RESERVA NATURAL', 'reserva'], ['CAMINAR', 'caminar'], ['MIRAR AVES', 'aves']], [P('e-reserva.jpg', 0.3, MG, 0.26, 0.1), P('e-reserva.jpg', 0.75, MG, 0.26, 0.1)], 'RESERVA PARQUE DEL ESTE'));
+  paradas.push(parada('dos', ['EL', 'RÍO'], 'río', [['PARADORES', 'paradores'], ['PLAYAS TRANQUILAS', 'playas']], [P('e-rio.jpg', 0.4, LK), P('e-orilla.jpg', 0.5, MI)], 'EL RÍO'));
+  paradas.push(parada('tres', ['EL', 'CENTRO'], 'centro', [['1856', '1856'], ['10 FAMILIAS SUIZAS', 'diez']], [P('e-plaza.jpg', 0.5, MI), P('e-suiza.jpg', 0.5, MI)], 'EL CENTRO'));
+  const tT = t; const vt = poner('tip', tT + 0.1);
+  const tip = { t: tT, lineas: [{ t: 'MIRÁ EL HORARIO', en: vt.w('mirá') }, { t: 'DE LA VUELTA', en: vt.w('vuelta') }], tVuelta: vt.w('vuelta'), planos: [P('e-est1.jpg', 0.5, FF), P('e-vias2.jpg', 0.5, MI)] };
+  t = arriba(Math.max(vt.fin + 0.35, tT + 6 * B));
+  const fT = t; const vf = poner('fin', fT + 0.1);
+  const desde = arriba(Math.max(vf.fin + 0.35, fT + 6 * B));
+  const cv = gj('cierre'); segs.push({ src: 's-cierre.mp3', at: desde });
+  let marca = desde;
+  for (let i = 0; i < cv.length; i++) { const x = cv[i];
+    if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
+    else pal.push({ ...x, t: x.t + desde }); }
+  const e = cv[cv.length - 1];
+  return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'Trenes Argentinos y Turismo de Baradero', gancho, reveal, paradas, tip,
+    fin: { t: fT, lineas: ['GUARDALO PARA', 'EL PRÓXIMO FINDE'] }, web: { voz: '', desde, lineas: ['Más escapadas,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
+};
+const escapada: CorteE[] = [
+  armarE('escapada-instagram', 260, 1.3),
+  armarE('escapada-tiktok', 300, 0.8),
+  armarE('escapada-youtube', 220, 1.0),
+];
+
+import { MarcaManifiesto, T as TM, type CorteM } from './Marca';
+const mkj = (n: string): Palabra[] => require('../public/j-' + n + '.json');
+// Voz en tres tomas corridas (dueño 14/12: "la locución se rompe… no mantiene una línea discursiva"); la de funciones
+// se corta solo en sus pausas naturales y cada tramo entra en el golpe de su escena
+const armarM14 = (red: string, zonaAbajo: number, cola: number): CorteM => {
+  const segs: { src: string; at: number }[] = []; const palabras: Palabra[] = []; const w: Record<string, number> = {};
+  const poner = (k: string, at: number, nombres: string[]) => { const v = mkj(k); segs.push({ src: 'j-' + k + '.mp3', at });
+    v.forEach((x, i) => { palabras.push({ ...x, t: x.t + at }); if (nombres[i]) w[nombres[i]] = x.t + at; }); return at + v[v.length - 1].t + v[v.length - 1].d; };
+  const enGolpe = (k: string, b: number, nombres: string[]) => poner(k, TM(b) - mkj(k)[0].t, nombres);
+  poner('a', 0.17, ['che', 'que', 'hacemos', 'hoy', 'en', 'buenos', 'aires', 'decime', 'con', 'quien', 'salis', 'y', 'te', 'tiro', 'tres', 'planes', 'al', 'toque', 'que2', 'hacer', 'y2', 'donde', 'comer', 'cerca']);
+  enGolpe('b1', 21.5, ['toda', 'la', 'agenda', 'de', 'la2', 'ciudad', 'casi', 'mil', 'planes2', 'que3', 'se', 'actualizan']);
+  enGolpe('b2', 32.5, ['todo', 'en2', 'un', 'mapa', 'cerca2', 'tuyo']);
+  enGolpe('b3', 38, ['escapadas', 'para', 'el', 'finde']);
+  poner('b4', TM(42) - (mkj('b4')[1].t), ['y3', 'juegos', 'para2', 'jugar', 'en3', 'la3', 'mesa']);
+  const fin = poner('c', TM(47) - 0.1, ['sin', 'cuenta', 'y4', 'sin2', 'vueltas', 'che2', 'hagamos', 'entra', 'a', 'chehagamos', 'punto', 'com']);
+  return { red, zonaAbajo, musica: 'pix-stylish-504589-c30.mp3', musicaDesde: 0.395, segs, palabras, w, fin2: fin + cola };
+};
+const marca14: CorteM[] = [
+  armarM14('marca-instagram', 260, 1.4),
+  armarM14('marca-tiktok', 300, 1.0),
+  armarM14('marca-youtube', 220, 1.2),
+];
+
 export const Root: React.FC = () => (
   <>
+    {marca14.map((c) => (
+      <Composition key={c.red} id={c.red} component={MarcaManifiesto as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c }} />
+    ))}
+    {escapada.map((c) => (
+      <Composition key={c.red} id={c.red} component={EscapadaSinAuto as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c }} />
+    ))}
+    {numeros.map((c) => (
+      <Composition key={c.red} id={c.red} component={CiudadNumeros as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c }} />
+    ))}
+    {guia.map((c) => (
+      <Composition key={c.red} id={c.red} component={GuiaSinSufrir as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c }} />
+    ))}
+    {rincon.map((c) => (
+      <Composition key={c.red} id={c.red} component={RinconNo as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c }} />
+    ))}
+    {duelo.map((c) => (
+      <Composition key={c.red} id={c.red} component={DueloAB as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c }} />
+    ))}
+    {salida.map((c) => (
+      <Composition key={c.red} id={c.red} component={Salida as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+        width={1080} height={1920} defaultProps={{ c, m: mapaVC as unknown as MapaA }} />
+    ))}
     {cielo2.map((c) => (
       <Composition key={c.red} id={c.red} component={CieloV2 as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />

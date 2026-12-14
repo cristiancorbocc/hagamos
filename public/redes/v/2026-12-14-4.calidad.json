@@ -1,28 +1,24 @@
 {
-  "guion": "c5cf29a5c42af442",
-  "numeros": [
-    1,
-    2,
-    3
-  ],
+  "guion": "05f69c52c88c67a8",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3261309,
-  "seconds": 19.3,
-  "music": "neosoul-urbano-reels-88",
+  "bitrate": 4468156,
+  "seconds": 26.3,
+  "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
   "vozLocutor": "elena",
-  "vozCierre": "innovar",
-  "vozPerfil": "charla",
   "sfx": true,
-  "portada": 0.2,
-  "at": "2026-12-14T02:35:49.336Z",
-  "vozCortada": true,
-  "ok": false,
-  "problems": [
-    "la voz no entra entera en el video"
-  ]
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-14",
+    "molde": "marca",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "at": "2026-12-14T04:26:36.596Z",
+  "ok": true,
+  "problems": []
 }

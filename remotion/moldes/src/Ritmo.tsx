@@ -8,6 +8,7 @@
  * - Sonido en capas: subida antes de los momentos clave, barrido en cada whip, golpe en los dos remates.
  */
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { NAR, TIN, SOL, PAP, F, clamp, FOTOS, type Encuadre } from './Comercial2';
 import type { CorteG, Dia } from './Gratis';
@@ -376,8 +377,8 @@ export const Ritmo: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
       {/* sonido */}
       <Audio src={staticFile(c.voz)} />
       <Sequence from={fr(c.web.desde)}><Audio src={staticFile(c.web.voz)} /></Sequence>
-      <Audio src={staticFile(c.musica)} startFrom={fr(c.musicaDesde)}
-        volume={(f) => { const t = f / FPS; const base = hablando(t) ? 0.3 : 0.55; const ini = Math.min(1, t / 0.12); return (t > A.fin - 1 ? base * Math.max(0, (A.fin - t) / 1) : base) * ini; }} />
+      <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)}
+        volume={(f) => { const t = f / FPS; const base = 1; /* cortina fija (dueño 13/12) */ const ini = Math.min(1, t / 0.12); return (t > A.fin - 1 ? base * Math.max(0, (A.fin - t) / 1) : base) * ini; }} />
       <Sequence from={0}><Audio src={staticFile('golpe.wav')} volume={0.45} /></Sequence>
       {[0, 1, 2, 3, 4].map((i) => <Sequence key={'t' + i} from={fr(tTicket) + i * 3}><Audio src={staticFile('tic.wav')} volume={0.35} /></Sequence>)}
       <Sequence from={Math.max(0, fr(c.gancho.tSello - 1.1))}><Audio src={staticFile('subida.wav')} volume={0.32} /></Sequence>

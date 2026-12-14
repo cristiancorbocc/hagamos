@@ -1,0 +1,83 @@
+---
+name: hagamos-video-comercial
+description: Use to make any COMMERCIAL / brand video of Che, hagamos (format 14 "Che, hagamos: la marca", product and feature spots, launches): world-class motion graphics in Remotion with the real site on a 3D phone, everything cut on the music beat, continuous voice-over that names Buenos Aires, brandbook colors only. Holds the craft rules the owner approved on 14/12/2026 and the pipeline from site captures to the queue.
+---
+
+# Video comercial de Che, hagamos
+
+El contenido comercial es **el más importante de todos** (dueño, 13/12/2026: «el nivel de edición y motion graphic
+tiene que ser top mundial. Es el contenido comercial»). Vende la marca, el producto y sus funciones. Formato 14 de
+`docs/REDES_MOLDES.md`: 1 pieza por día del 14/12 al 31/12/2026 en las 5 redes; cada pieza se puede repetir **una sola vez**.
+
+Pieza de referencia aprobada: el manifiesto (v3, 14/12) → molde `remotion/moldes/src/Marca.tsx`, armador `armarM14` en
+`remotion/moldes/src/Root.tsx`. Partí siempre de ahí.
+
+## Lo que el dueño rechazó (no repetir)
+
+- **v1 (13/12): «Le falta ritmo, no parece entretenido. La edición y los efectos siguen siendo muy básicos».** Celular que
+  solo se desplaza, titulares que aparecen, música de fondo casi muda: eso es plantilla, no comercial.
+- **Naranja chillón como fondo** (14/12): «No quiero ese naranja chillón». Y tampoco colores fuera de marca (azul noche,
+  ladrillo): «mantené los colores del brandbook. Hay que tener coherencia de marca, sólo no uses ese naranja como tono principal».
+- **Cifras del día** (14/12): envejecen. «Calcula aprox 1000 planes por hacer con una agenda dinámica de constante actualización».
+- **Locución partida** (14/12): «En el segundo 6 la locución se rompe. No mantiene una línea discursiva. Recordá que los
+  planes son en Buenos Aires».
+
+## Reglas de oficio (las de la v3 aprobada)
+
+**Ritmo y montaje**
+- Todo vive en la grilla de la música (`B = 60/bpm`, `T(b)`). Algo nuevo en **cada golpe**; los cortes caen en el golpe
+  (el primer cuadro del golpe ya muestra lo nuevo, nunca un cuadro vacío).
+- Estructura: gancho (≤3 s) → construcción → **quiebre** (la música se corta medio golpe + subida `subida.wav`) →
+  **drop** (el celular cae con sacudón y un solo destello blanco) → funciones una por escena → remate → logo → web.
+- Transiciones con dirección y peso, nunca fundidos genéricos: zoom que **atraviesa una letra** (la «O» de HOY revela la
+  escena siguiente), látigos con los dos planos en pantalla, revelado circular desde el logo, pared de fotos al corchea.
+- Zooms en escala logarítmica (`logz(a, b, p) = a·(b/a)^p`), nunca lineales.
+- `CameraMotionBlur` (`@remotion/motion-blur`, shutter 180, 7 muestras) sobre lo visual; grano y destellos van afuera.
+  Si un barrido largo deja "fantasmas", cambiá la transición (revelado o recorte), no subas el barrido.
+- Golpes tipográficos: escala de 2,2 a 1 en 0,2 s + separación RGB 0,16 s + sacudón corto. Bombeo de cuadro con el bombo
+  (chico antes del drop, más fuerte después).
+- Números tipo tragamonedas (`Slot`) solo cuando la cifra no envejece; si no, texto grande en el acento.
+- Sonido: golpe en cada palabra fuerte, whoosh en cada transición, pop en tarjetas y etiquetas, tic al tipear la web,
+  sello al tachar. Todo sale de la misma lista de tiempos que la imagen.
+
+**Producto real, nunca inventado**
+- Capturas del sitio en producción del mismo día: `remotion/moldes/herramientas/capturas-sitio.mjs` (390×844 a 3×,
+  barra de abajo aparte). **Bloquear GA4 y Meta** en la captura (`route(/google-analytics|googletagmanager|facebook|doubleclick/)` → abort) para no ensuciar Analytics.
+- Lo que se muestra existe: Armá tu salida con sus 3 salidas reales, agenda, mapa, escapadas, juegos. Si una pantalla
+  no existe, se cambia el plano.
+
+**Color (brandbook, `DESIGN.md`)**
+- Fondos: tinta `#121212` y papel `#f6f5f2`, alternados para dar ritmo. Naranja `#ff4a1c` **solo de acento** (palabras
+  clave, logo, botones); texto sobre naranja en tinta. Amarillo `#ffc21a` solo en etiquetas chicas.
+- Fotos de Buenos Aires de Commons a todo color, sin caras ni marcas legibles.
+
+**Cifras**
+- Nunca el conteo del día. Se dice «casi 1000 planes» y «se actualiza todos los días» (conteo real 13/12 ≈ 880 entre agenda,
+  lugares y escapadas: por eso «casi»). Lo demás con atributos que no envejecen: «cerca tuyo», «auto o avión», «desafío diario».
+
+**Locución**
+- Elena (`es-AR-ElenaNeural`, `voz.py`, +10 %). Se graba en **tomas enteras con una sola línea discursiva**; si hace falta
+  encajar en el ritmo, se corta la toma **solo en sus pausas naturales** (entre oraciones) y cada tramo entra en su golpe.
+  Nunca frases sueltas grabadas por separado.
+- Siempre dice **Buenos Aires** (y en pantalla también).
+- Subtítulos propios siempre prendidos, abajo, en píldora tinta translúcida (se leen sobre papel y sobre foto); se apagan
+  al terminar la frase (no quedan pegados durante el drop).
+
+**Música**
+- Pixabay Music sin «Content ID Registered», registrada en `banco-musical/pixabay.json`. Tema con pulso marcado.
+- Cortina **fija** (nunca sube ni baja con la voz), en el comercial a **−30 LUFS** (unos 10 dB debajo de la voz) porque
+  el ritmo es el protagonista; en los moldes de los 12 formatos sigue a −39. TikTok también con música.
+
+**Albus**: aparece en el cierre con la acción `celular` (toca el celular y saltan tarjetitas de planes): la acción sale del tema.
+
+## Pipeline
+
+1. Capturas del día (`capturas-sitio.mjs`) → `m-*.jpg`, `m-nav-*.png`, recortes de tarjetas.
+2. Guion de locución en 2 o 3 tomas corridas → `voz.py` → cortes en pausas naturales (ffmpeg `atrim`) con su json.
+3. Armador en `Root.tsx`: cada tramo entra en su golpe (`enGolpe`), nombres de palabras clave en `w`.
+4. Borrador a media escala → hoja de cuadros cada 0,5 s → revisar: texto que se sale, cosas tapadas, subtítulos encima
+   de algo, cuadros vacíos. Arreglar los 3 peores y repetir (mínimo 2 vueltas antes de mostrar).
+5. Render de los 3 cortes (instagram 260, tiktok 300, youtube 220 de zona abajo), compresión, **medir la mezcla**
+   (picos de voz ≈ −17, sin silencios raros).
+6. Mandar al dueño. Con su OK: pieza en la cola con `molde: "marca"` y `piezaDelDueno`, `node scripts/social/pieza-molde.mjs <stem> <video>`
+   (necesita `ffprobe` en el PATH), `node scripts/social/validate.mjs <fecha>`.

@@ -5,6 +5,7 @@
  * Cierre con Albus saltando en un charco. Música propia lofi a 82 bpm (cama-lofi-voz-82, MusicGen), cortes en la grilla.
  */
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
@@ -17,9 +18,9 @@ const BF = BEAT_S * FPS;
 const fr = (s: number) => Math.round(s * FPS);
 const AZUL = '#6FA8DC';
 
-const FOTOS: Record<string, [number, number]> = { 'bowl1.jpg': [3264, 2448], 'bowl2.jpg': [3840, 2560], 'climb1.jpg': [3840, 2160], 'climb2.jpg': [3840, 1837], 'esc1.jpg': [3840, 2556], 'esc2.jpg': [3840, 2880] };
+const FOTOS: Record<string, [number, number]> = { 's-cont.jpg': [2804, 1864], 's-dorr.jpg': [3216, 2136], 's-edif.jpg': [3840, 5120], 's-file.jpg': [3840, 2571], 's-gente.jpg': [3456, 5184], 's-pies.jpg': [3008, 2000], 's-pue1.jpg': [3840, 2560], 's-pue2.jpg': [3840, 2560], 's-tang.jpg': [3648, 2736], 'i-rosa.jpg': [3264, 1836], 'i-lad.jpg': [3264, 1836], 'i-bla.jpg': [3264, 1836], 'i-vil.jpg': [3264, 1836], 'i-esq.jpg': [3264, 1836], 'i-cal.jpg': [3264, 1836], 'i-tr1.jpg': [3840, 1921], 'i-tr2.jpg': [3840, 2880], 'bowl1.jpg': [3264, 2448], 'bowl2.jpg': [3840, 2560], 'climb1.jpg': [3840, 2160], 'climb2.jpg': [3840, 1837], 'esc1.jpg': [3840, 2556], 'esc2.jpg': [3840, 2880], 'a-neg.jpg': [1920, 1280], 'a-ver.jpg': [1920, 2880], 'a-atl.jpg': [1920, 1440], 'a-mila.jpg': [1920, 1440], 'a-mila2.jpg': [1920, 1440], 'a-sax.jpg': [1920, 1280], 'a-trp.jpg': [1920, 1280], 'a-tenor.jpg': [1920, 1440], 'd-dj1.jpg': [3840, 2880], 'd-dj2.jpg': [3840, 2880], 'd-dj3.jpg': [1920, 1540], 'd-dj4.jpg': [3072, 4096], 'd-bo1.jpg': [2848, 2134], 'd-as2.jpg': [3072, 2304], 'd-pv.jpg': [3840, 2160], 'n-chori.jpg': [3840, 2160], 'n-provo.jpg': [3840, 2160], 'n-vieira.jpg': [3255, 1831], 'n-empa.jpg': [3840, 2553], 'n-bife.jpg': [3008, 2000], 'n-rossini.jpg': [3840, 2880], 'e-paseo.jpg': [2816, 1872], 'e-cartel.jpg': [2816, 1872], 'e-orilla.jpg': [2816, 1872], 'e-est1.jpg': [2048, 1536], 'e-est2.jpg': [2048, 1536], 'e-rio.jpg': [2304, 1536], 'e-vias.jpg': [2816, 1872], 'e-puente.jpg': [2816, 1872], 'e-vias2.jpg': [2816, 1872], 'e-suiza.jpg': [2816, 1872], 'e-reserva.jpg': [2896, 1944], 'e-plaza.jpg': [2816, 1872] };
 type Enc = { x: number; y: number; w: number };
-type Plano = { src: string; a: Enc; b: Enc; credito: string };
+export type Plano = { src: string; a: Enc; b: Enc; credito: string };
 export type PlanS = { n: string; nombre: string[]; chips: string[]; planos: Plano[]; t: number; fin: number };
 export type CorteS = {
   red: string; zonaAbajo: number; musica: string; loop: number;
@@ -226,9 +227,9 @@ export const Cielo: React.FC<{ c: CorteS }> = ({ c }) => {
       {c.segs.map((s, i) => <Sequence key={'v' + i} from={fr(s.at)}><Audio src={staticFile(s.src)} /></Sequence>)}
       {Array.from({ length: vueltas }, (_, k) => (
         <Sequence key={'m' + k} from={fr(k * c.loop)} durationInFrames={fr(c.loop) + 4}>
-          <Audio src={staticFile(c.musica)} volume={(x) => {
+          <Audio src={staticFile(cortinaDe(c.musica))} volume={(x) => {
             const tt = k * c.loop + x / FPS;
-            const base = hablando(tt) ? 0.32 : 0.6;
+            const base = 1; /* cortina fija (dueño 13/12) */
             const ini = k === 0 ? 1 : Math.min(1, x / 4); const sal = Math.min(1, (fr(c.loop) + 4 - x) / 4);
             const fin = tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
             return base * ini * sal * fin;

@@ -1,4 +1,5 @@
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import {
   NAR, TIN, SOL, PAP, F, clamp, Toma, Letras, Cromatico, temblor, Grano, Fuga, Destello, Web, Subtitulos,
@@ -257,8 +258,8 @@ export const Gratis: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
       <Subtitulos c={c as any} />
       <Audio src={staticFile(c.voz)} />
       <Sequence from={fr(c.web.desde)}><Audio src={staticFile(c.web.voz)} /></Sequence>
-      <Audio src={staticFile(c.musica)} startFrom={fr(c.musicaDesde)}
-        volume={(f) => { const t = f / fps; const base = hablando(t) ? 0.22 : 0.45; return t > A.fin - 0.8 ? base * Math.max(0, (A.fin - t) / 0.8) : base; }} />
+      <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)}
+        volume={(f) => { const t = f / fps; const base = 1; /* cortina fija (dueño 13/12) */ return t > A.fin - 0.8 ? base * Math.max(0, (A.fin - t) / 0.8) : base; }} />
       {Array.from({ length: lineas }, (_, i) => <Sequence key={'t' + i} from={fr(0.15 + (i * (t1 - 0.15)) / (lineas - 1))}><Audio src={staticFile('tic.wav')} volume={0.55} /></Sequence>)}
       <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('sello.wav')} volume={0.95} /></Sequence>
       <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>

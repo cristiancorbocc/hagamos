@@ -8,6 +8,7 @@
  * - Sonido que acompaña lo que se ve: impresora, papel, cortes; un golpe solo en los dos momentos clave.
  */
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { NAR, TIN, SOL, PAP, F, clamp, FOTOS, type Encuadre } from './Comercial2';
 import type { CorteG, Dia } from './Gratis';
@@ -329,8 +330,8 @@ export const Senior: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
       {/* sonido */}
       <Audio src={staticFile(c.voz)} />
       <Sequence from={fr(c.web.desde)}><Audio src={staticFile(c.web.voz)} /></Sequence>
-      <Audio src={staticFile(c.musica)} startFrom={fr(c.musicaDesde)}
-        volume={(f) => { const t = f / fps; const base = hablando(t) ? 0.2 : 0.4; const ini = Math.min(1, t / 0.4); return (t > A.fin - 1 ? base * Math.max(0, (A.fin - t) / 1) : base) * ini; }} />
+      <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)}
+        volume={(f) => { const t = f / fps; const base = 1; /* cortina fija (dueño 13/12) */ const ini = Math.min(1, t / 0.4); return (t > A.fin - 1 ? base * Math.max(0, (A.fin - t) / 1) : base) * ini; }} />
       {Array.from({ length: lineas }, (_, i) => <Sequence key={'t' + i} from={fr(0.2 + (i * (t1 - 0.2)) / (lineas - 1))}><Audio src={staticFile('tic.wav')} volume={0.32} /></Sequence>)}
       <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('sello.wav')} volume={0.8} /></Sequence>
       {A.dias.map((d, i) => <Sequence key={'b' + i} from={fr(d) - 3}><Audio src={staticFile('barrido.wav')} volume={0.28} /></Sequence>)}

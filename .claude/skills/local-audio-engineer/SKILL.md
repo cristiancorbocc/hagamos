@@ -1,6 +1,6 @@
 ---
 name: local-audio-engineer
-description: Use when touching audio in Che, hagamos social videos (music, loudness, fades, future voice-over): -14 LUFS loudness normalization, sidechain ducking recipes with ffmpeg, and local TTS options. All local and free.
+description: Use when touching audio in Che, hagamos social videos (music, loudness, fades, future voice-over): -14 LUFS loudness normalization, music as a fixed bed under the voice (never ducking; owner 13/12), sidechain ducking recipes with ffmpeg, and local TTS options. All local and free.
 ---
 
 # Ingeniero de audio local
@@ -40,8 +40,11 @@ Aceptable: I entre -15 y -13 LUFS, Peak ≤ -1 dBFS.
   ni afade).
 
 ## Recetas de ffmpeg (sistema con ffmpeg completo)
-- **Ducking**: la música baja sola cuando habla la voz. En ffmpeg:
-  `[musica][voz]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[musica_baja];[musica_baja][voz]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aud]`
+- **Música = cortina fija (dueño, 13/12/2026: "La música tiene que ser una cortina… que no vuelva a ocurrir en ningún
+  video"):** nada de ducking ni de subir la música en las pausas. Voz a -20 LUFS y música a -39 LUFS (era -42; el dueño pidió subirla levemente el 13/12; efectos también bajos) antes de mezclar,
+  después todo a -14:
+  `[voz]loudnorm=I=-20:TP=-2:LRA=11[v];[musica]loudnorm=I=-39:TP=-9:LRA=7[m];[m][v]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aud]`
+  (así está en `scripts/social/audio-mix.mjs`; en Remotion, `remotion/moldes/src/Cortina.tsx`).
 - **Voz local y gratis (TTS)**: Piper (licencia MIT) tiene voces en español; Kokoro tiene pocas voces en español. Antes
   de usar una voz: escucharla entera, confirmar su licencia y que suene natural en rioplatense. Una voz que suena a
   robot baja la retención más de lo que la sube. Esto es un experimento que decide el Social Media Manager con datos,

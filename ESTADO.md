@@ -37,7 +37,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
-- **Redes, moldes de video (13/12, dueño):** 6 moldes aprobados = nuevo playbook (`docs/REDES_MOLDES.md`, fuente en `remotion/moldes/`). Salen por la vía "aprobado por el dueño" con `scripts/social/pieza-molde.mjs` hasta que el robot los arme solo (próximo paso). 14/12: 12:30 Plan según el cielo y 20:30 La historia detrás (Cabildo); 15/12 en adelante, más moldes con contenido nuevo. Música: Instagram tiene API de biblioteca (prueba OK, 198 temas, `content/social/ig-audio-prueba.json`); el resto de las redes, música propia. 👤 Pendiente del dueño: decidir si pide la auditoría de publicación directa de TikTok (única vía para temas de moda automáticos ahí).
+- **Redes, moldes de video (13–14/12, dueño):** 12 moldes aprobados (skill `hagamos-redes-comunicacion`), TikTok también con música, cortina a −39 LUFS. Formato 14 = comercial de marca (skill `hagamos-video-comercial`, molde `Marca.tsx`), 1 por día del 14/12 al 31/12: el manifiesto v3 sale el 14/12 a las 22:00 (cedió el turno el paseo de Balvanera, en `content/social/retiradas/`). Próximo: pieza 2 del formato 14.
 - **Redes, reglas del dueño del 13/12 (0 compartidos en 60 piezas):** nada repetido en el mes (`scripts/social/sin-repetir.mjs`
   en `validate.mjs` y `reemplazo.mjs`: lugar 30 días, tema 1 por semana, historia hasta 2 por semana), Instagram solo reels
   (`SOLO_REELS_DESDE`, publish convierte un carrusel en reel), 4 por día desde ya (08:00, 15:30, 18:30, 22:00, por datos de

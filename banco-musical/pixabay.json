@@ -1,0 +1,54 @@
+{
+  "nota": "Temas de Pixabay Music usados en los videos (licencia: https://pixabay.com/service/license-summary/). Solo temas sin la marca Content ID Registered. Los mp3 no van a git.",
+  "temas": [
+    {
+      "archivo": "pix-reggaeton-511839.mp3",
+      "pagina": "https://pixabay.com/music/reggaeton-reggaeton-beat-511839/",
+      "autor": "prettyjohn1",
+      "bpm": 97,
+      "contentId": false,
+      "bajado": "2026-12-13"
+    },
+    {
+      "archivo": "pix-afro-house-455843.mp3",
+      "pagina": "https://pixabay.com/music/afrobeat-afro-house-455843/",
+      "autor": "artissizm",
+      "bpm": 120.5,
+      "desdeDrop": 32,
+      "contentId": false,
+      "bajado": "2026-12-13"
+    },
+    {
+      "archivo": "pix-dembow-469940.mp3",
+      "pagina": "https://pixabay.com/music/reggaeton-reggaeton-dembow-beat-que-la-gasolina-469940/",
+      "autor": "watermelon_beats",
+      "bpm": 98,
+      "contentId": false,
+      "bajado": "2026-12-13"
+    },
+    {
+      "archivo": "pix-elegant-508012.mp3",
+      "pagina": "https://pixabay.com/music/epic-classical-elegant-elegant-music-508012/",
+      "autor": "The_Mountain",
+      "bpm": 113,
+      "contentId": false,
+      "bajado": "2026-12-13"
+    },
+    {
+      "archivo": "pix-road-584375.mp3",
+      "pagina": "https://pixabay.com/music/pop-acoustic-road-adventure-584375/",
+      "autor": "51604229",
+      "bpm": 120,
+      "contentId": false,
+      "bajado": "2026-12-13"
+    },
+    {
+      "archivo": "pix-stylish-504589.mp3",
+      "pagina": "https://pixabay.com/music/electronic-stylish-beat-504589/",
+      "autor": "prettyjohn1",
+      "bpm": 148,
+      "contentId": false,
+      "bajado": "2026-12-13"
+    }
+  ]
+}

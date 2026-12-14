@@ -12,13 +12,13 @@ apruebe.
 Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 - **Arranque y ritmo:**
   - arranque en frío con montaje a medio golpe;
-  - gancho en el primer segundo (a contrapelo si se puede: «¿Llueve? ¡Mejor!»);
+  - gancho en el primer segundo (a contrapelo si se puede: «¿Llueve? ¡Mejor!»), con fuerza y nombrando las cosas tal cual son: sin metáforas que cambien qué es el lugar ("no es un museo, es una feria", dueño 13/12) y sin errores que nadie comete;
   - cortes en cada golpe de la música, con empuje de entrada, destello y barrido.
 - **Texto en pantalla:**
   - titulares gráficos cortos, nunca una transcripción;
   - impactos con flash, sacudida, separación RGB y barrido circular de color.
 - **Prueba animada:** mostrar, no contar (diagramas, mapas reales, fichas).
-- **Música:** baja cuando habla la voz y en los impactos.
+- **Música:** cortina fija, siempre ~22 dB debajo de la voz (ver «Volumen» en Música). Tiene que sonar de moda (afro house, RKT u otro estilo que hoy se viraliza), propia de MusicGen; el electro tango no pasó (dueño, 13/12).
 - **Duración:** 25–45 s.
 - **Progreso:** barra tipo historias cuando hay varios ítems.
 - **Revisión:** antes de mandar, se revisa el video entero con la hoja de cuadros (uno cada 0,5 s).
@@ -46,10 +46,27 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 
 ### Albus
 - Solo en la placa final (nunca Bondi).
-- Hace una acción tierna distinta en cada molde: pelotita, señala, mariposa, salta, lupa, charco.
+- Hace una acción tierna distinta en cada molde: pelotita, señala, mariposa, salta, lupa, charco, baila, moneda, paraguas,
+  despertador, estrella, tren.
+- **La acción sale del tema del video (dueño, 13/12/2026: "El contexto del video debe considerar la animación de Albus.
+  En este caso, hablaba del tren"):** Albus hace algo del mismo mundo que cuenta la pieza (escapada en tren → maneja la
+  locomotora; Guía Michelin → ataja estrellas; llegá temprano → apaga el despertador). Nunca una acción suelta que no
+  tenga que ver con lo que dijo la voz. Si la pieza cambia de tema, cambia la acción.
 
 ### Música
-- **Por defecto:** propia, de MusicGen (`banco-musical/`). Nunca temas de terceros pegados en el archivo.
+- **Por defecto (dueño, 13/12/2026: "Sí, sumalo"):** temas de **Pixabay Music** (licencia gratis, uso comercial, sin
+  crédito obligatorio), siempre SIN la marca «Content ID Registered» de su página. Se guarda en `banco-musical/pixabay.json`
+  la página, el autor y la fecha de descarga de cada tema (prueba de licencia ante un reclamo). Se arranca en un golpe del
+  tema, con el pulso medido, y se elige el tramo con energía (el drop). MusicGen queda de respaldo: al dueño no le
+  gustó como tendencia.
+- **TikTok SE SUBE CON MÚSICA, como todas las redes (dueño, 13/12/2026: "Tik tok se tiene que subir con la música
+  también"):** el corte de TikTok lleva la misma cortina que Instagram y YouTube. Nunca se arma un corte sin música.
+- **Volumen = CORTINA, en todos los videos (dueño, 13/12/2026, dos veces: "La música tiene que ser una cortina… que no
+  vuelva a ocurrir en ningún video"):** nivel fijo, sin subir ni bajar con la voz. La música se normaliza a -39 LUFS (era -42; el dueño 13/12: "subile levemente, ahora es casi imperceptible")
+  (`remotion/moldes/herramientas/cortina.mjs` → `<nombre>-cortina.mp3`; componente `Cortina.tsx`) y la voz queda cerca
+  de -20: unos 19 dB abajo (medido en la mezcla: pausas planas en -44, voz en -20). Los efectos (golpe, whoosh, sello…)
+  van 12 dB más bajos que antes: sonaban como si la música subiera. El robot hace lo mismo en `scripts/social/audio-mix.mjs` (`VOZ_NIVEL` y `CORTINA`, sin
+  sidechain). Prohibido volver a subir la música en las pausas.
 - **En Instagram (en curso):** un tema en tendencia de la biblioteca de Instagram, pegado por la API al publicar
   (`audio_configuration`; prueba de lectura en `content/social/ig-audio-prueba.json`).
   El tema se elige para ESE video, nunca "un tema por poner un tema" (dueño, 13/12/2026: "tiene que haber una armonía
@@ -71,7 +88,7 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 
 Mientras los moldes se arman afuera del robot, sale un solo corte para todas las redes: el de Instagram.
 
-## Los 6 moldes aprobados (13/12/2026)
+## Moldes aprobados
 
 | # | Molde (`molde` en la cola) | Qué es | Estructura | Albus | Música |
 |---|---|---|---|---|---|
@@ -81,6 +98,12 @@ Mientras los moldes se arman afuera del robot, sale un solo corte para todas las
 | 4 | ¿Mito o verdad porteño? (`mito-o-verdad`) | 3 creencias porteñas con veredicto | Apertura MITO/VERDAD a medio golpe → cada ronda: afirmación, cuenta 3-2-1, veredicto con impacto y prueba animada → puntaje | salta | afro groove 100 |
 | 5 | ¿De qué barrio es? (`de-que-barrio`) | Juego: 3 lugares, 3 opciones A/B/C | Apertura con barrios que titilan → revelado desde un detalle → opciones al compás + ruleta 3-2-1 → ✓ y tachadas → mapa real de barrios (BA Data) con pin y 2 datos → puntaje | lupa | afro groove 100 |
 | 6 | Plan según el cielo (`plan-segun-el-cielo`) | El pronóstico real como disparador de planes | Gancho a contrapelo («¿Llueve? ¡Mejor!») → pastilla con pronóstico y fuente → 3 planes con verbo gigante (TIRÁ, TREPÁ, ESCAPATE) y dato del día → limpiaparabrisas entre planes | charco | groove house 122 |
+| 7 | Armá tu salida (`arma-tu-salida`) | Una noche entera armada en un barrio: 3 paradas a pie (previa, cena, cierre) | Gancho con palabras al ritmo de la voz («¿Viernes y nadie arma nada?») → barrido «TE ARMÉ LA SALIDA» → mapa real (OSM) que se dibuja con 3 pines y el recorrido a pie real → cada parada: momento, verbo gigante, datos cuando se dicen → entre paradas el puntito camina con «N MIN A PIE» → cierre a /arma-tu-salida | baila | electro swing propio 124 (o el que pegue con la noche) |
+| 8 | A o B (`a-o-b`) | Duelo de dos lugares parecidos con datos comparables verificados; el que mira elige bando | Gancho con la pantalla partida al medio desde el cuadro 0 (rayo, «VS», A amarilla y B naranja, cada mitad con su pregunta) → sello «SIN TIBIOS» → lado A y lado B (letra, nombre cuando se dice, chips con la voz) → duelo partido fila por fila → «¿Qué porteño sos?» (opinión de la marca) → «Comentá A o B» | moneda (la tira y nunca decide) | cumbia propia 100 |
+| 9 | El barrio que no te contaron (`barrio-que-no`) | Un rincón a 20 minutos que parece de otro lado, con dato oficial | Gancho que descoloca desde el cuadro 0 («¿ESTO ES LONDRES?») → sello «NO.» → barrido con el barrio real → nombre y por qué → mapa real (OSM) con las calles que lo encierran encendiéndose con la voz y la zona pintada → protección o dato oficial con su año → algo a pocas cuadras → cierre «Guardalo» | paraguas (paseo inglés) | folk de paseo propio 113 |
+| 10 | Cómo hacer X sin sufrir (`sin-sufrir`) | Una guía de 3 pasos + yapa para ir a un lugar o evento sin errores | Gancho literal con dato que sorprende desde el cuadro 0 («UNA FERIA QUE ABRE» → sello «1 DÍA POR SEMANA») → paso 1, 2 y 3 con número gigante, título y chips con datos de la fuente oficial, barra de progreso → «DE YAPA» → lista que se tilda al compás → cierre «MANDÁSELO A TU AMIGO QUE HACE TODO AL REVÉS» | despertador (lo apaga de un manotazo) | reggaetón de Pixabay 97 (sin Content ID), también en TikTok |
+| 11 | La ciudad en números (`ciudad-numeros`) | Un número con fuente hecho imagen | Gancho desde el cuadro 0: número gigante que cuenta hasta el dato con la voz («BUENOS AIRES 58 RESTAURANTES EN LA GUÍA MICHELIN») → grilla de puntos (uno por unidad) pintada por grupo cuando la voz nombra cada parte → el dato que sorprende con sello (★★ ARAMBURU) → lista de nombres con su estrella → cierre «¿Y VOS, CUÁNTOS PROBASTE?»; fuente en pantalla | atrapa estrellas que caen | clásica de Pixabay 113 («Elegant Music», sin Content ID) para temas de alto estándar, también en TikTok |
+| 12 | Escapada sin auto alquilado (`escapada-sin-auto`) | Un pueblo a ≤4 h que se alcanza en tren o micro (dato del transporte verificado en la fuente oficial) | Gancho desde el cuadro 0: «DESDE RETIRO / SALE UN TREN» y un boleto que se sella con el dato del pueblo («PUEBLO DE 1615») → reveal con el recorrido Retiro → destino (trencito que avanza) y los km → tres paradas con el recorrido arriba que se enciende parada por parada, foto real de cada una y datos que entran con la voz → consejo «MIRÁ EL HORARIO DE LA VUELTA» con boleto de vuelta (nunca horarios) → cierre «GUARDALO PARA EL PRÓXIMO FINDE» con la lista; fuente en pantalla | viaja en la ventanilla de un vagón y saluda | acústica de viaje de Pixabay 120 («Acoustic Road Adventure», sin Content ID), también en TikTok |
 
 ### Detalles de cada molde
 
@@ -98,6 +121,34 @@ inscripción»).
 **5. ¿De qué barrio es?**
 - Barrios oficiales de CABA (los 48).
 - La trampa vale: «Abasto» no es barrio, es una zona de Balvanera.
+
+**7. Armá tu salida** (aprobado por el dueño el 13/12/2026, primera pieza: un viernes en Villa Crespo)
+- Las 3 paradas abren el día de la salida (verificado en la fuente) y quedan a pie (recorrido real con `herramientas/mapa5.mjs`: calles de OpenStreetMap y ruta de routing.openstreetmap.de).
+- Crédito del mapa en pantalla: «© colaboradores de OpenStreetMap (ODbL)».
+- Métrica: clics a /arma-tu-salida.
+
+**11. La ciudad en números** (aprobado por el dueño el 13/12/2026, primera pieza: los 58 restaurantes de la Guía Michelin Buenos Aires 2026: 5 con estrella, 11 Bib Gourmand, 42 recomendados; fuente El Cronista, 31/07/2026)
+- El número sale de una fuente firme y se muestra en pantalla («Fuente: …»); fotos de referencia marcadas «Foto ilustrativa».
+- Nada de pedidos que no suman: «Contalo en los comentarios» no pasó (dueño). El cierre es la pregunta sola.
+- La música acompaña el tema: alta gastronomía → clásica, no reggaetón (dueño, 13/12).
+- Métrica: compartidos a 7 días.
+
+**10. Cómo hacer X sin sufrir** (aprobado por el dueño el 13/12/2026, primera pieza: la Feria de San Telmo, datos de Turismo de la Ciudad)
+- El gancho nombra la cosa tal cual es y trae un dato que sorprende («una feria que abre un solo día por semana»); nunca metáforas («museo a cielo abierto» no pasó) ni errores que nadie comete («¿un sábado?» no pasó).
+- Pasos con datos verificados en la fuente oficial; consejos sin hora garantizada («llegá temprano»).
+- Títulos que nunca tocan el borde (tamaño según el largo). Cierre: «Mandáselo a tu amigo que hace todo al revés» (dueño).
+- Métrica: guardados y compartidos a 7 días.
+
+**9. El barrio que no te contaron** (aprobado por el dueño el 13/12/2026, primera pieza: el Barrio Inglés de Caballito, APH 46, Ley 2294 de 2007)
+- El rincón con fuente oficial (ley, Turismo de la Ciudad) y sin repetir lugares de los últimos 30 días.
+- Esquinas reales sacadas de OSM (cruce de calles por nombre) y calles resaltadas cuando la voz las nombra; crédito «© colaboradores de OpenStreetMap (ODbL)».
+- Métrica: vistas a 7 días.
+
+**8. A o B** (aprobado por el dueño el 13/12/2026, primera pieza: Don Julio vs El Mirasol de Boedo; el dueño pidió arrancar «bien fuerte con el gancho»: el duelo partido desde el primer cuadro)
+- Los dos lados con datos que se pueden comparar y verificados en la fuente (sello, año, barrio); nada de rankings sin fuente firme.
+- Fotos reales del lugar cuando hay en Commons; si no, «Foto ilustrativa».
+- El remate de «qué porteño sos» es opinión de la marca, nunca un dato.
+- Métrica: comentarios.
 
 **6. Plan según el cielo**
 - Pronóstico de Open-Meteo, con la fuente en pantalla.
@@ -134,12 +185,19 @@ inscripción»).
 
 - **Que el robot arme los moldes solo:** la rutina de redes escribe el contenido de cada molde en la cola, y un paso de
   GitHub Actions arma el video con estas plantillas.
-- **Moldes en revisión del dueño, uno por uno:**
-  - 7 Armá tu salida
-  - 8 A o B
-  - 9 El barrio que no te contaron
-  - 10 Cómo hacer X sin sufrir
-  - 11 La ciudad en números
-  - 12 Escapada sin auto
-  - 13 Opinión (solo texto en Threads)
-  - 14 Visiting BA (EN)
+- **Moldes en revisión del dueño, uno por uno:** la ficha de abajo es la que pasó el dueño el 13/12/2026 ("Mantené
+  estos formatos para ir trabajándolos"). Cada uno se arma a la vara senior y entra a la tabla de aprobados cuando el dueño
+  lo aprueba.
+
+## Formatos por trabajar (ficha del dueño, 13/12/2026)
+
+| # | Formato | Promesa | Por qué importa | Redes | Producción | Ganchos de ejemplo | Métrica |
+|---|---|---|---|---|---|---|---|
+| 7 ✓ aprobado | Armá tu salida: 3 paradas con mapa real y un horario que encaja | El plan ya resuelto | Ahorra el "¿adónde vamos?" | Reel + Pinterest | `/arma-tu-salida` + `mapa-real.mjs` | «Tu amiga del interior tiene 4 horas. Esto hacés.» · «Primera cita, cero riesgo.» · «Salís del laburo a las 18. Llegás a esto.» | Clics a /arma-tu-salida |
+| 8 ✓ aprobado | A o B: duelo de dos lugares parecidos | Elegir bando | El porteño opina de todo | TikTok, Threads, IG | Fichas con datos comparables (formato versus) | «¿Pizza al molde o a la piedra? Sin tibios.» · «Dos bares notables, uno solo para hoy.» · «Elegí y te digo qué clase de porteño sos.» | Comentarios |
+| 9 ✓ aprobado | El barrio que no te contaron: una cuadra o un rincón | Descubrir algo a 20 minutos | Salir de Palermo | YouTube, TikTok | Fichas por barrio + `BARRIO_INTROS` | «Hay un pasaje en Boedo que parece de otro país.» · «Esto está en Parque Chas y nadie lo filma.» · «No es Palermo, pero tiene esto.» | Vistas a 7 días |
+| 10 ✓ aprobado | Cómo hacer X sin sufrir (feria de San Telmo, Tecnópolis, recital grande) | Evitar errores | Ahorra tiempo | YouTube Shorts, Pinterest | Guías del blog | «El error que comete todo el que va a la feria de San Telmo.» · «Llegá a esta hora o hacés la fila.» · «Tres cosas que no sabías del Planetario.» | Guardados y búsqueda en YouTube |
+| 11 ✓ aprobado | La ciudad en números: un dato con fuente hecho imagen | Sorprender con un número | Da ganas de compartir | Threads, IG, Facebook | `count.ts` + sellos (Notables, Michelin) | «La Ciudad tiene [N] bares notables. ¿Cuántos pisaste?» · «Cuántos lugares gratis hay este finde.» · «Un barrio, [N] pizzerías con trayectoria.» | Compartidos |
+| 12 ✓ aprobado | Escapada sin auto alquilado (hasta 4 h) | Cortar la semana | Feriado largo | YouTube, Pinterest, Facebook | `src/escapadas/` | «A dos horas hay un pueblo donde no pasa nada, y está bien.» · «Finde largo: una laguna que nadie nombra.» · «Volvés el domingo y parece que estuviste una semana.» | Guardados y clics a /escapadas |
+| 13 (borradores al dueño 13/12) | Opinión con argumento (solo texto en Threads) | Una postura clara | Genera conversación | Threads, **solo con OK del dueño** | Criterio editorial del sitio | «El mejor plan de diciembre no está en Palermo.» · «Sobrevaloramos los rooftops.» · «La medialuna de barrio le gana a la de cadena. Discutamos.» | Respuestas |
+| 14 | **Che, hagamos: la marca (contenido comercial, el más importante)** | Explica la marca, el producto y una función por pieza con el sitio real en pantalla | Comercial de nivel mundial: motion graphics, capturas reales del sitio en un celular animado, tipografía cinética, diseño de sonido. Molde `Marca.tsx` (v2) | Las 5 redes, **1 por día del 14/12 al 31/12/2026** (dueño, 13/12: "Este es el más importante de todos… el nivel de edición y motion graphic tiene que ser top mundial. Es el contenido comercial") | El sitio en vivo. **Cifras: nunca las del día, que envejecen** (dueño, 14/12: «calcula aprox 1000 planes por hacer con una agenda dinámica de constante actualización»): se dice «casi 1000 planes» y «se actualiza todos los días»; el resto, con atributos que no cambian (cerca tuyo, auto o avión, desafío diario). **Color: paleta del brandbook (DESIGN.md)**, fondos tinta #121212 y papel #f6f5f2 alternados, naranja #ff4a1c solo de acento y amarillo solo en etiquetas (dueño, 14/12: «mantené los colores del brandbook… sólo no uses ese naranja como tono principal»). **Ritmo**: todo al beat de la música, algo nuevo en cada golpe, quiebre y subida antes del drop, desenfoque de movimiento real (dueño, 13/12: «le falta ritmo… clase mundial»). **Locución corrida**: el texto se graba en tomas enteras con una sola línea discursiva y se corta solo en sus pausas naturales para caer en el golpe; nunca frases sueltas pegadas (dueño, 14/12: «la locución se rompe. No mantiene una línea discursiva»). **Siempre dice Buenos Aires** (dueño, 14/12: «Recordá que los planes son en Buenos Aires»). Cada pieza se puede repetir **una sola vez** (dueño, 13/12: "Podemos repetir las piezas de sólo 1 vez"); el manifiesto muestra también el mapa y los juegos | Manifiesto (14/12) y una función por día | Visitas al sitio y búsquedas de la marca |

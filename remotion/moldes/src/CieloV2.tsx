@@ -5,6 +5,7 @@
  * - Cada plan abre con un verbo gigante ("TIRÁ", "TREPÁ", "ESCAPATE") sincronizado con la voz.
  */
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
@@ -21,7 +22,7 @@ export type PlanS2 = PlanS & { verbo: string; tVerbo: number };
 export type CorteS2 = Omit<CorteS, 'planes'> & { planes: PlanS2[]; musicaDesde: number; tMejor: number; tLlueve: number; pregunta: string };
 
 /* Cortes en cada golpe, con destello y empuje alterno */
-const Golpes: React.FC<{ planos: PlanS['planos']; dur: number; paso?: number; oscuro?: number }> = ({ planos, dur, paso = BF, oscuro = 0.15 }) => {
+export const Golpes: React.FC<{ planos: PlanS['planos']; dur: number; paso?: number; oscuro?: number }> = ({ planos, dur, paso = BF, oscuro = 0.15 }) => {
   const f = useCurrentFrame();
   const cortes: number[] = [];
   for (let x = 0; x < dur; x += paso) cortes.push(Math.round(x));
@@ -40,14 +41,14 @@ const Golpes: React.FC<{ planos: PlanS['planos']; dur: number; paso?: number; os
   );
 };
 
-const Sacudir: React.FC<{ en: number; fuerza?: number; children: React.ReactNode }> = ({ en, fuerza = 28, children }) => {
+export const Sacudir: React.FC<{ en: number; fuerza?: number; children: React.ReactNode }> = ({ en, fuerza = 28, children }) => {
   const f = useCurrentFrame() - en;
   const s = f >= 0 && f < 10 ? fuerza * (1 - f / 10) : 0;
   return <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.9) * s}px, ${Math.cos(f * 3.7) * s}px)` }}>{children}</AbsoluteFill>;
 };
 
 /* Texto gigante con separación RGB */
-const RGB: React.FC<{ texto: string; tam: number; color: string; desde: number; rot?: number }> = ({ texto, tam, color, desde, rot = 0 }) => {
+export const RGB: React.FC<{ texto: string; tam: number; color: string; desde: number; rot?: number }> = ({ texto, tam, color, desde, rot = 0 }) => {
   const f = useCurrentFrame() - desde;
   const s = interpolate(f, [0, 6], [desde === 0 ? 1.15 : 1.5, 1], { ...clamp, easing: EXPO });
   const d = interpolate(f, [0, 8], [16, 3], clamp);
@@ -185,9 +186,9 @@ export const CieloV2: React.FC<{ c: CorteS2 }> = ({ c }) => {
       <Subs c={c as any} naranja={[c.tMejor - 0.1, c.tMejor + BEAT_H * 2]} />
       {c.segs.map((s, i) => <Sequence key={'v' + i} from={fr(s.at)}><Audio src={staticFile(s.src)} /></Sequence>)}
       {/* Música: arranca con la cama baja bajo el trueno y entra completa en "¡MEJOR!" */}
-      <Audio src={staticFile(c.musica)} startFrom={fr(c.musicaDesde)} volume={(x) => {
+      <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)} volume={(x) => {
         const tt = x / FPS;
-        const base = x < fm - 2 ? 0.22 : hablando(tt) ? 0.38 : 0.72;
+        const base = 1; /* cortina fija (dueño 13/12) */
         const fin = tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
         return base * fin;
       }} />

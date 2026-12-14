@@ -12,6 +12,13 @@ Archivos de `src/`:
 | `Mito.tsx` | 4 ¿Mito o verdad? (v2) |
 | `Barrio.tsx` | 5 ¿De qué barrio es? |
 | `CieloV2.tsx` (más `Cielo.tsx`, que es la base) | 6 Plan según el cielo (v2) |
+| `Salida.tsx` | 7 Armá tu salida |
+| `Duelo.tsx` | 8 A o B |
+| `Rincon.tsx` | 9 El barrio que no te contaron |
+| `Guia.tsx` | 10 Cómo hacer X sin sufrir |
+| `Numeros.tsx` | 11 La ciudad en números |
+| `Escapada.tsx` | 12 Escapada sin auto alquilado |
+| `Marca.tsx` | 14 Che, hagamos: la marca (comercial; capturas reales con `herramientas/capturas-sitio.mjs`) |
 | `Root.tsx` | El contenido de cada pieza: armadores `armarM`, `armarB`, `armarS2`, etc. |
 
 Qué falta en git y dónde vive:
@@ -27,3 +34,6 @@ Para armar una pieza nueva:
 6. Subir el video a la cola con `scripts/social/pieza-molde.mjs`.
 
 `datos/barrios-svg.json` es el mapa de los 48 barrios oficiales de CABA. Sale de BA Data, con licencia CC BY 2.5 AR.
+
+**Música = cortina fija (dueño, 13/12/2026).** Antes de renderizar, normalizar cada tema con `FFMPEG=<ruta> node herramientas/cortina.mjs public <tema.mp3>` (deja `<tema>-cortina.mp3` a -39 LUFS); los moldes lo toman solos con `cortinaDe()` de `src/Cortina.tsx` y nunca suben ni bajan la música con la voz.
+Los efectos de `public/` (golpe, whoosh, barrido, sello, tic, pop, subida) van 12 dB más bajos que los originales. Después de renderizar, medir la mezcla: en las pausas la música tiene que quedar plana (cerca de -47 dB) y ningún render vale si el comando terminó con error (un render fallido deja el mp4 viejo).

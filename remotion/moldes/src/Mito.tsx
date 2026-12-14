@@ -7,6 +7,7 @@
  * Música propia afro groove a 100 bpm (golpe = 0,6 s); todo cae en la grilla.
  */
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
@@ -319,11 +320,11 @@ export const Mito: React.FC<{ c: CorteM }> = ({ c }) => {
       {c.segs.map((s, i) => <Sequence key={'v' + i} from={fr(s.at)}><Audio src={staticFile(s.src)} /></Sequence>)}
       {Array.from({ length: vueltas }, (_, k) => (
         <Sequence key={'m' + k} from={fr(k * c.loop)} durationInFrames={fr(c.loop) + 4}>
-          <Audio src={staticFile(c.musica)} startFrom={fr(c.musicaDesde)} volume={(x) => {
+          <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)} volume={(x) => {
             const tt = k * c.loop + x / FPS;
             const cuenta = its.some((it) => tt >= it.tCount && tt < it.tVer);
             const corte = its.some((it) => tt >= it.tVer && tt < it.tVer + 0.35); // la música respira en el impacto
-            const base = corte ? 0.12 : cuenta ? 0.75 : hablando(tt) ? 0.28 : 0.55;
+            const base = 1; /* cortina fija (dueño 13/12) */
             const ini = k === 0 ? 1 : Math.min(1, x / 4); const sal = Math.min(1, (fr(c.loop) + 4 - x) / 4);
             const fin = tt > c.fin2 - 1 ? Math.max(0, c.fin2 - tt) : 1;
             return base * ini * sal * fin;

@@ -7,7 +7,7 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { albus } from './albusDibujo';
 
-export type Accion = 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco';
+export type Accion = 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco' | 'baila' | 'moneda' | 'paraguas' | 'despertador' | 'estrella' | 'tren' | 'celular';
 const SOMBRA = /<ellipse cx="200" cy="384" rx="125" ry="16"[^>]*\/>/;
 const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const SOL = '#FFC21A', NAR = '#FF4A1C', TIN = '#121212';
@@ -144,6 +144,146 @@ export const AlbusAccion: React.FC<{ accion: Accion; W: number; H: number; S?: n
         extra.push(<div key={'g' + k2} style={{ position: 'absolute', left: px + dx - 9, top: piso - 20 + dy, width: 18, height: 24, borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: '#9CC8F0', border: '3px solid #fff', opacity: 1 - q }} />);
       }
     }
+  } else if (accion === 'baila') {
+    // baila swing al compás (124 bpm): se balancea de lado a lado, rebota en cada golpe, alterna la pata y suelta notas
+    const B = 30 * 60 / 124, q = (f % B) / B, n = Math.floor(f / B);
+    const lado = Math.sin((f / B) * Math.PI); // un vaivén por cada dos golpes
+    const rebote = Math.sin(q * Math.PI);
+    alto = rebote * 26;
+    x = W * 0.3 + lado * 46;
+    Object.assign(p, {
+      squash: q < 0.15 ? 0.12 * (1 - q / 0.15) : -0.04 * rebote, cabeza: lado * 12, oreja: rebote * 10,
+      ojos: 'feliz', boca: n % 4 === 3 ? 'abierta' : 'sonrisa', abre: 0.6, cola: 30 * Math.sin(f / 3),
+      pata: n % 2 ? 'saluda' : 'senala', pataAng: (n % 2 ? 1 : -1) * 25 * rebote, mirar: [lado * 5, -2],
+    });
+    for (let k2 = 0; k2 < 4; k2++) {
+      const t0 = k2 * B * 2, q2 = ((f - t0) % (B * 8)) / (B * 8);
+      if (f < t0) continue;
+      const nx = W * 0.3 + S * (0.7 + 0.25 * Math.sin(k2 * 2.1)) + Math.sin(q2 * 9 + k2) * 26, ny = piso - S * (0.9 + q2 * 0.9);
+      extra.push(<div key={'n' + k2} style={{ position: 'absolute', left: nx, top: ny, fontFamily: 'Archivo', fontWeight: 900, fontSize: S * 0.17, color: k2 % 2 ? NAR : SOL,
+        WebkitTextStroke: `${S * 0.008}px ${TIN}`, opacity: q2 < 0.1 ? q2 * 10 : 1 - Math.max(0, (q2 - 0.7) / 0.3), transform: `rotate(${15 * Math.sin(f / 6 + k2)}deg)` }}>{k2 % 2 ? '♫' : '♪'}</div>);
+    }
+  } else if (accion === 'moneda') {
+    // tira una moneda A/B al aire una y otra vez, la sigue con la mirada y la ataja; nunca decide (eso lo hacés vos)
+    const C = 34, q = (f % C) / C, n = Math.floor(f / C);
+    const vuelo = Math.sin(q * Math.PI);
+    const cx = W * 0.3 + S * 0.78, base = piso - S * 0.5;
+    const my = base - vuelo * S * 0.95;
+    const giro = q * Math.PI * 5 + n;
+    const cara = Math.cos(giro) >= 0 ? 'A' : 'B';
+    const sy = Math.max(0.08, Math.abs(Math.cos(giro)));
+    const r = S * 0.11;
+    Object.assign(p, { mirar: [5, -2 - vuelo * 5], cabeza: -vuelo * 8, ojos: vuelo > 0.6 ? 'grande' : 'feliz', boca: vuelo > 0.6 ? 'abierta' : 'sonrisa', abre: 0.5,
+      pata: 'senala', pataAng: q < 0.15 || q > 0.85 ? 30 : -10, cola: 18 * Math.sin(f / 4), squash: q < 0.08 ? 0.08 : 0, oreja: vuelo * 8 });
+    extra.push(<div key="mo" style={{ position: 'absolute', left: cx - r, top: my - r, width: r * 2, height: r * 2, borderRadius: '50%', background: cara === 'A' ? SOL : NAR,
+      border: `${r * 0.16}px solid ${TIN}`, transform: `scaleY(${sy})`, display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontFamily: 'Archivo', fontWeight: 900, fontSize: r * 1.2, color: TIN, boxShadow: '0 6px 0 rgba(0,0,0,0.25)' }}>{sy > 0.35 ? cara : ''}</div>);
+  } else if (accion === 'paraguas') {
+    // paseo inglés: camina en el lugar con el paraguas abierto, lo gira de a ratos y saluda con la cabeza
+    const paso = Math.sin(f / 6);
+    const gira = (f % 90) < 20 ? ((f % 90) / 20) * Math.PI * 2 : 0;
+    x = W * 0.3 + 18 * Math.sin(f / 24);
+    alto = Math.abs(paso) * S * 0.04;
+    Object.assign(p, { mirar: [3, -3], cabeza: 6 * Math.sin(f / 12), ojos: 'feliz', boca: 'sonrisa', pata: 'senala', pataAng: -62, cola: 10 * Math.sin(f / 6), oreja: 3 * paso });
+    const ux = x + S * 0.6, uy = piso - S * 1.0 - alto, R = S * 0.5;
+    const gajos = Array.from({ length: 6 }, (_, i) => { const a0 = Math.PI + (i / 6) * Math.PI, a1 = Math.PI + ((i + 1) / 6) * Math.PI;
+      return <path key={i} d={`M0 0 L${(R * Math.cos(a0)).toFixed(1)} ${(R * 0.62 * Math.sin(a0)).toFixed(1)} Q${(R * 1.05 * Math.cos((a0 + a1) / 2)).toFixed(1)} ${(R * 0.75 * Math.sin((a0 + a1) / 2)).toFixed(1)} ${(R * Math.cos(a1)).toFixed(1)} ${(R * 0.62 * Math.sin(a1)).toFixed(1)} Z`}
+        fill={(i + Math.floor(gira * 3 / Math.PI)) % 2 ? NAR : SOL} stroke={TIN} strokeWidth={5} />; });
+    extra.push(<svg key="pa" width={R * 2.4} height={R * 2.6} style={{ position: 'absolute', left: ux - R * 1.2, top: uy - R * 0.9, overflow: 'visible', transform: `rotate(${-8 + 6 * Math.sin(f / 10)}deg)`, transformOrigin: '50% 35%' }}>
+      <g transform={`translate(${R * 1.2} ${R * 0.9})`}>{gajos}
+        <line x1={0} y1={0} x2={0} y2={R * 1.45} stroke={TIN} strokeWidth={7} strokeLinecap="round" />
+        <path d={`M0 ${R * 1.45} q0 ${R * 0.22} ${-R * 0.2} ${R * 0.22} q${-R * 0.16} 0 ${-R * 0.16} ${-R * 0.14}`} fill="none" stroke={TIN} strokeWidth={7} strokeLinecap="round" />
+        <circle cx={0} cy={-R * 0.66} r={6} fill={TIN} /></g></svg>);
+  } else if (accion === 'despertador') {
+    // el despertador suena y tiembla, Albus se sobresalta y lo apaga de un manotazo; vuelve a sonar (llegá temprano)
+    const C = 60, q = f % C;
+    const suena = q < 36;
+    const golpe = q >= 36 && q < 42;
+    const cx = W * 0.3 + S * 0.95, cy = piso - S * 0.2;
+    const tiembla = suena ? 6 * Math.sin(f * 2.2) : 0;
+    Object.assign(p, { mirar: [6, 1], cabeza: suena ? 4 * Math.sin(f * 1.3) : -4, ojos: suena ? 'grande' : 'feliz', boca: suena ? 'abierta' : 'sonrisa', abre: 0.6,
+      pata: 'senala', pataAng: golpe ? 55 : suena ? -20 : 20, cola: suena ? 22 * Math.sin(f / 2) : 10 * Math.sin(f / 6), oreja: suena ? 10 : 0, squash: golpe ? 0.06 : 0 });
+    const R = S * 0.2;
+    extra.push(<svg key="de" width={R * 3.2} height={R * 3.2} style={{ position: 'absolute', left: cx - R * 1.6 + tiembla, top: cy - R * 1.9, overflow: 'visible', transform: `rotate(${suena ? 8 * Math.sin(f * 1.9) : 0}deg)` }}>
+      <g transform={`translate(${R * 1.6} ${R * 1.6})`}>
+        <circle cx={-R * 0.62} cy={-R * 0.92} r={R * 0.34} fill={NAR} stroke={TIN} strokeWidth={6} />
+        <circle cx={R * 0.62} cy={-R * 0.92} r={R * 0.34} fill={NAR} stroke={TIN} strokeWidth={6} />
+        <line x1={-R * 0.7} y1={R * 0.8} x2={-R * 0.95} y2={R * 1.2} stroke={TIN} strokeWidth={8} strokeLinecap="round" />
+        <line x1={R * 0.7} y1={R * 0.8} x2={R * 0.95} y2={R * 1.2} stroke={TIN} strokeWidth={8} strokeLinecap="round" />
+        <circle cx={0} cy={0} r={R} fill={SOL} stroke={TIN} strokeWidth={7} />
+        <circle cx={0} cy={0} r={R * 0.78} fill="#fff" stroke={TIN} strokeWidth={3} />
+        <line x1={0} y1={0} x2={0} y2={-R * 0.6} stroke={TIN} strokeWidth={6} strokeLinecap="round" />
+        <line x1={0} y1={0} x2={R * 0.42} y2={0} stroke={TIN} strokeWidth={6} strokeLinecap="round" />
+        {suena && [-1, 1].map((k) => <path key={k} d={`M${k * R * 1.25} ${-R * 0.5} q${k * R * 0.3} ${R * 0.5} 0 ${R}`} fill="none" stroke={NAR} strokeWidth={6} strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(f)} />)}
+      </g></svg>);
+  } else if (accion === 'estrella') {
+    // cae una estrella Michelin, Albus la sigue con la mirada, la ataja con la pata y brilla; cae otra
+    const C = 46, q = (f % C) / C, n = Math.floor(f / C);
+    const cx = W * 0.3 + S * 0.86, ataja = 0.62;
+    const cae = Math.min(1, q / ataja);
+    const sy = piso - S * 2.1 + Math.pow(cae, 2) * S * 1.05;
+    const tomada = q >= ataja;
+    const brillo = tomada ? interpolate(q, [ataja, ataja + 0.12, 1], [0, 1, 0], cl) : 0;
+    Object.assign(p, { mirar: [5, tomada ? -2 : -7 + cae * 5], cabeza: tomada ? 6 : -8 + cae * 8, ojos: tomada ? 'feliz' : 'grande', boca: tomada ? 'sonrisa' : 'abierta', abre: 0.5,
+      pata: 'senala', pataAng: tomada ? -70 : -30 - cae * 30, cola: tomada ? 24 * Math.sin(f / 2.5) : 10 * Math.sin(f / 6), oreja: tomada ? 8 : 0, squash: q >= ataja && q < ataja + 0.08 ? 0.07 : 0 });
+    const R = S * 0.13, giro = tomada ? 0 : q * 400 + n * 40;
+    const pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? R * 0.45 : R; return (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); }).join(' ');
+    extra.push(<svg key="es" width={R * 4} height={R * 4} style={{ position: 'absolute', left: cx - R * 2, top: sy - R * 2, overflow: 'visible', transform: `rotate(${giro}deg) scale(${1 + brillo * 0.35})` }}>
+      <g transform={`translate(${R * 2} ${R * 2})`}>
+        {brillo > 0 && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i * Math.PI) / 4; return <line key={i} x1={Math.cos(a) * R * 1.2} y1={Math.sin(a) * R * 1.2} x2={Math.cos(a) * R * (1.2 + brillo)} y2={Math.sin(a) * R * (1.2 + brillo)} stroke={SOL} strokeWidth={7} strokeLinecap="round" opacity={brillo} />; })}
+        <polygon points={pts} fill={NAR} stroke={TIN} strokeWidth={7} strokeLinejoin="round" />
+      </g></svg>);
+  } else if (accion === 'tren') {
+    // Albus maneja la locomotora de un tren: cabina con techo, chimenea con humo, vagón atrás, ruedas y vías que corren
+    const bob = 3 * Math.sin(f * 0.9);
+    x = W * 0.36; alto = S * 0.2 - bob;
+    Object.assign(p, { mirar: [5, -1], cabeza: 5 * Math.sin(f / 7), ojos: 'feliz', boca: 'sonrisa', pata: 'senala', pataAng: -62 + 16 * Math.sin(f / 3.2), oreja: 4 * Math.sin(f / 4) });
+    const cab0 = x - S * 0.02, cab1 = x + S * 1.02, pared = piso - S * 0.46 + bob, techo = piso - S * 1.36 + bob, base = piso - S * 0.08 + bob;
+    const loc1 = cab1 + S * 0.95, cuerpo = piso - S * 0.62 + bob, chx = cab1 + S * 0.62;
+    const vag0 = cab0 - S * 0.92;
+    const corre = (f * 14) % 90;
+    const rueda = (cx: number, r: number, k: number) => { const ang = (f * 22) % 360; return <g key={k} transform={`translate(${cx} ${base + 6})`}>
+      <circle r={r} fill={TIN} /><circle r={r * 0.45} fill={SOL} />
+      <line x1={0} y1={0} x2={Math.cos((ang * Math.PI) / 180) * r * 0.8} y2={Math.sin((ang * Math.PI) / 180) * r * 0.8} stroke={SOL} strokeWidth={6} strokeLinecap="round" /></g>; };
+    extra.push(<svg key="tr" width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
+      <line x1={0} y1={piso + 8} x2={W} y2={piso + 8} stroke={TIN} strokeWidth={8} />
+      {Array.from({ length: 16 }, (_, n) => <rect key={n} x={n * 90 - corre} y={piso + 12} width={46} height={12} rx={4} fill={TIN} opacity={0.55} />)}
+      <rect x={vag0} y={pared - S * 0.1} width={S * 0.84} height={base - pared + S * 0.1} rx={18} fill={SOL} stroke={TIN} strokeWidth={8} />
+      <rect x={vag0 + S * 0.12} y={pared + S * 0.02} width={S * 0.6} height={S * 0.16} rx={8} fill={TIN} opacity={0.85} />
+      <line x1={vag0 + S * 0.84} y1={base - S * 0.12} x2={cab0} y2={base - S * 0.12} stroke={TIN} strokeWidth={8} />
+      <rect x={loc1 - S * 0.95} y={cuerpo} width={S * 0.95} height={base - cuerpo} rx={20} fill={NAR} stroke={TIN} strokeWidth={8} />
+      <rect x={chx - S * 0.1} y={cuerpo - S * 0.3} width={S * 0.2} height={S * 0.32} rx={6} fill={TIN} />
+      <rect x={chx - S * 0.15} y={cuerpo - S * 0.36} width={S * 0.3} height={S * 0.09} rx={6} fill={TIN} />
+      <circle cx={loc1 - S * 0.02} cy={cuerpo + S * 0.16} r={S * 0.07} fill={SOL} stroke={TIN} strokeWidth={6} />
+      <path d={`M${loc1} ${base - S * 0.05} L${loc1 + S * 0.16} ${base + 10} L${loc1} ${base + 10} Z`} fill={TIN} />
+      <rect x={cab0} y={pared} width={cab1 - cab0} height={base - pared} rx={14} fill={NAR} stroke={TIN} strokeWidth={8} />
+      <rect x={cab0 + 14} y={pared + 20} width={cab1 - cab0 - 28} height={14} rx={7} fill={SOL} />
+      <rect x={cab0 - 4} y={techo + S * 0.06} width={14} height={pared - techo - S * 0.06} fill={TIN} />
+      <rect x={cab1 - 10} y={techo + S * 0.06} width={14} height={pared - techo - S * 0.06} fill={TIN} />
+      <rect x={cab0 - S * 0.08} y={techo} width={cab1 - cab0 + S * 0.16} height={S * 0.1} rx={12} fill={TIN} />
+      {[0, 1, 2].map((n) => { const q = ((f + n * 14) % 42) / 42; return <circle key={'h' + n} cx={chx - q * S * 0.7} cy={cuerpo - S * 0.4 - q * S * 0.55} r={S * (0.07 + q * 0.12)} fill="#fff" opacity={0.8 * (1 - q)} />; })}
+      {[rueda(vag0 + S * 0.2, S * 0.09, 1), rueda(vag0 + S * 0.64, S * 0.09, 2), rueda(cab0 + S * 0.3, S * 0.13, 3), rueda(cab1 + S * 0.15, S * 0.13, 4), rueda(loc1 - S * 0.22, S * 0.13, 5)]}
+    </svg>);
+  } else if (accion === 'celular') {
+    // Albus sostiene un celular, lo toca con la pata y salen tres tarjetitas de planes (el producto)
+    const C = 54, q = f % C;
+    const toca = q >= 10 && q < 16;
+    Object.assign(p, { mirar: [4, 4], cabeza: 6 + 3 * Math.sin(f / 9), ojos: q > 20 && q < 44 ? 'grande' : 'feliz', boca: q > 20 && q < 44 ? 'abierta' : 'sonrisa', abre: 0.5,
+      pata: 'senala', pataAng: toca ? 20 : -10 + 6 * Math.sin(f / 4), cola: 16 * Math.sin(f / 4), oreja: q > 20 && q < 44 ? 8 : 0, squash: toca ? 0.04 : 0 });
+    const cx = x + S * 0.9, cy = piso - S * 0.62;
+    const pw = S * 0.34, ph = S * 0.6;
+    extra.push(<svg key="ce" width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
+      <g transform={`rotate(-8 ${cx} ${cy})`}>
+        <rect x={cx - pw / 2} y={cy - ph / 2} width={pw} height={ph} rx={pw * 0.18} fill={TIN} />
+        <rect x={cx - pw / 2 + 7} y={cy - ph / 2 + 7} width={pw - 14} height={ph - 14} rx={pw * 0.13} fill="#f6f3ee" />
+        <path d={`M${cx - 14} ${cy - ph / 2 + 22} h28`} stroke={NAR} strokeWidth={8} strokeLinecap="round" />
+        {toca && <circle cx={cx} cy={cy + 8} r={10 + (q - 10) * 5} fill="none" stroke={NAR} strokeWidth={5} opacity={1 - (q - 10) / 6} />}
+      </g>
+      {[0, 1, 2].map((k) => { const d = 18 + k * 6; if (q < d || q > 50) return null; const u = Math.min(1, (q - d) / 8); const o = q > 44 ? 1 - (q - 44) / 6 : 1;
+        return <g key={k} opacity={o} transform={`translate(${cx + (k - 1) * S * 0.42 * u} ${cy - ph / 2 - 30 - u * S * 0.45 - k * 4}) scale(${0.3 + 0.7 * u})`}>
+          <rect x={-46} y={-30} width={92} height={60} rx={12} fill={k === 1 ? SOL : '#fff'} stroke={TIN} strokeWidth={5} />
+          <rect x={-32} y={-16} width={64} height={9} rx={4} fill={NAR} /><rect x={-32} y={2} width={44} height={8} rx={4} fill={TIN} opacity={0.5} /></g>; })}
+    </svg>);
   } else if (accion === 'lupa') {
     // detective: busca con la lupa de un lado al otro, se acerca, la encuentra (¡!) y salta contento
     const busca = f < 58;

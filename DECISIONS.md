@@ -27,6 +27,26 @@
   que arma la persona en Armá tu salida. "Plan" queda como palabra libre en los textos.
 - Vive en `.claude/skills/hagamos-content/SKILL.md` (Glosario); `src/content/glosario.test.ts` frena las mezclas. No cambian
   URLs ni nombres de secciones ("Buscar un plan", "Planes caseros" siguen).
+## Formato 14 (comercial de marca): el manifiesto sale el 14/12 a las 22:00 y dos skills nuevas (14/12/2026, dueño)
+
+- Pedido: «Este último vídeo quiero que salga mañana» → pieza 2026-12-14-4 (22:00, molde `marca`); el paseo de Balvanera que tenía ese turno quedó en `content/social/retiradas/`.
+- Skills: `hagamos-video-comercial` (formato 14) y `hagamos-redes-comunicacion` (los 12 formatos).
+- Locución del manifiesto: una sola línea discursiva que nombra a Buenos Aires (dueño: «la locución se rompe»).
+- Arreglo: un turno de molde corta la racha de «mismo formato editorial seguido» (`rotacionProblems`).
+
+## Música de los videos: Pixabay Music en todas las redes, TikTok incluido (13/12/2026, dueño: "Sí, sumalo")
+
+- **Contexto:** al dueño no le gustó la música propia de MusicGen («No es trendy»), tampoco el afro house ni el RKT
+  generados. Preguntó por una biblioteca gratis de tendencias.
+- **Decisión:** la música de los moldes sale de Pixabay Music (gratis, uso comercial, sin crédito), solo temas sin la
+  marca «Content ID Registered», con su página y autor anotados. TikTok también sale con la música (el dueño lo
+  corrigió el mismo día: "Tik tok se tiene que subir con la música también"). Instagram sigue con el plan del audio de tendencia por la API.
+- **Por qué:** los temas que son tendencia de verdad solo se pueden usar dentro de cada red; afuera, Pixabay es lo más
+  cercano, gratis y sin cuenta. Riesgo: un tema puede recibir un reclamo de Content ID más adelante; se baja con la
+  página del tema como prueba o se cambia el tema.
+- **Además (corregido el mismo día, dueño: "La música tiene que ser una cortina… que no vuelva a ocurrir en ningún
+  video"):** nada de subir y bajar con la voz. La música es una cortina fija a -39 LUFS con la voz cerca de -20 (~19 dB abajo; empezó en -42 y el dueño pidió "subile levemente") y los efectos 12 dB más bajos, en los
+  moldes de Remotion (`Cortina.tsx`) y en el robot (`audio-mix.mjs`, sin sidechain).
 
 ## Redes: 6 moldes de video aprobados, 6 por día hasta fin de año y música en tendencia (13/12/2026, dueño)
 

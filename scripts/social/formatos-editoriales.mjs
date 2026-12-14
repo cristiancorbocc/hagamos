@@ -182,7 +182,8 @@ export function rotacionProblems(post, stem, cola = colaOrdenada()) {
   const id = post.formatoEditorial;
   if (!id) return [];
   const clave = `${post.date} ${post.publishAt}`;
-  const previo = cola.filter((/** @type {any} */ x) => `${x.post.date} ${x.post.publishAt}` < clave && x.stem !== stem && x.post.formatoEditorial).at(-1);
+  // Una pieza de molde (sin formatoEditorial) también ocupa el turno: corta la racha (14/12/2026).
+  const previo = cola.filter((/** @type {any} */ x) => `${x.post.date} ${x.post.publishAt}` < clave && x.stem !== stem && (x.post.formatoEditorial || x.post.molde)).at(-1);
   return previo && previo.post.formatoEditorial === id ? [`mismo formato editorial que el turno anterior (${previo.stem}: ${id})`] : [];
 }
 

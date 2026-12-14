@@ -71,5 +71,6 @@ Moods: `energetico` (house, La menor, 124), `lofi-focus` (lo-fi hip hop, Fa mayo
   los 90") todo video usa `banco-musical/` según la vibra. Hacen falta más pistas `disponible` (lofi, neo-soul, urbano)
   para no repetir: con 6 pistas y 8 videos por día se repiten mucho.
 - Nada de IA generativa de terceros (Suno, Udio y similares), muestras bajadas de internet ni SoundFonts con licencia
-  dudosa: solo síntesis local.
+  dudosa: solo síntesis local. Excepción aprobada por el dueño el 13/12/2026: para los moldes de video la música sale de
+  Pixabay Music, sin la marca de Content ID (criterio en `docs/REDES_MOLDES.md`, sección Música).
 - Si una pista nueva suena mal o rara al escucharla, se borra del catálogo; no se "arregla" en la edición del video.

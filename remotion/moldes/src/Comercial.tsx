@@ -1,4 +1,5 @@
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import {
   AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
@@ -300,7 +301,7 @@ export const Comercial: React.FC<{ c: Corte; mapa: MapaDatos }> = ({ c, mapa }) 
       {[0, T.gratis, T.cine, T.mapa].filter((x) => x != null).map((s, i) => <Sequence key={i} from={fr(s)} durationInFrames={8}><Flash fuerza={i === 0 ? 0 : 0.7} /></Sequence>)}
       <Subtitulos c={c} oscuroFondo={(t) => t < T.mapa} />
       <Audio src={staticFile(c.voz)} />
-      <Audio src={staticFile(c.musica)} volume={(f) => interpolate(f, [0, 10, fr(T.fin) - 25, fr(T.fin)], [0.5, 0.16, 0.16, 0], { extrapolateRight: 'clamp' })} />
+      <Audio src={staticFile(cortinaDe(c.musica))} volume={(f) => interpolate(f, [0, 10, fr(T.fin) - 25, fr(T.fin)], [1, 1, 1, 0], { extrapolateRight: 'clamp' })} />
       {[T.gratis, T.cine, T.mapa, T.cierre].filter((x) => x != null).map((s, i) => (
         <Sequence key={'w' + i} from={Math.max(0, fr(s) - 6)}><Audio src={staticFile('whoosh.wav')} volume={0.45} /></Sequence>
       ))}

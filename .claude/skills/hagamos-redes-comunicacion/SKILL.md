@@ -1,0 +1,56 @@
+---
+name: hagamos-redes-comunicacion
+description: Use to produce or review any social video of Che, hagamos in one of the 12 owner-approved faceless formats (Se termina, Gratis y bueno, La historia detrás, ¿Mito o verdad?, ¿De qué barrio es?, Plan según el cielo, Armá tu salida, A o B, El barrio que no te contaron, Cómo hacer X sin sufrir, La ciudad en números, Escapada sin auto alquilado). Maps each format to its Remotion mold, the shared rules (voice, music, Albus, subtitles, no repeats, calendar) and the steps to get a piece into the queue.
+---
+
+# Comunicación en redes: los 12 formatos aprobados
+
+Cómo se comunica la marca en redes desde el 13/12/2026. **La fuente de verdad es `docs/REDES_MOLDES.md`** (playbook con
+la ficha completa de cada formato, cita del dueño y ganchos de ejemplo): leé la fila del formato antes de producir.
+Esta skill es el mapa rápido. El formato 14 (comercial de marca) tiene su propia skill: `hagamos-video-comercial`.
+
+## Los 12 formatos y su molde
+
+| # | Formato (`molde`) | Componente en `remotion/moldes/src/` | La promesa |
+|---|---|---|---|
+| 1 | Se termina (`se-termina`) | `Comercial2.tsx` + `AlbusAnim.tsx` | Planes que terminan pronto: urgencia real |
+| 2 | Gratis y bueno (`gratis-y-bueno`) | `Ritmo.tsx` / `Gratis.tsx` | 3 planes gratis que parecen pagos |
+| 3 | La historia detrás (`historia-detras`) | `Historia.tsx` | Un lugar y el dato que nadie cuenta |
+| 4 | ¿Mito o verdad? (`mito-o-verdad`) | `Mito.tsx` | 3 creencias porteñas con veredicto y fuente |
+| 5 | ¿De qué barrio es? (`de-que-barrio`) | `Barrio.tsx` | Juego: 3 lugares, opciones A/B/C |
+| 6 | Plan según el cielo (`plan-segun-el-cielo`) | `CieloV2.tsx` (base `Cielo.tsx`) | El pronóstico real dispara el plan |
+| 7 | Armá tu salida (`arma-tu-salida`) | `Salida.tsx` | Una noche entera armada en un barrio |
+| 8 | A o B (`a-o-b`) | `Duelo.tsx` | Duelo de dos lugares con datos comparables |
+| 9 | El barrio que no te contaron (`barrio-que-no`) | `Rincon.tsx` | Un rincón cerca que parece otro lugar |
+| 10 | Cómo hacer X sin sufrir (`sin-sufrir`) | `Guia.tsx` | Guía de 3 pasos + yapa |
+| 11 | La ciudad en números (`ciudad-numeros`) | `Numeros.tsx` | Un número con fuente hecho imagen |
+| 12 | Escapada sin auto alquilado (`escapada-sin-auto`) | `Escapada.tsx` | Un pueblo a ≤4 h en transporte público |
+
+El contenido de cada pieza vive en un armador de `Root.tsx` (`armarB`, `armarS2`, `armarE`, …): se cambia el
+contenido, no el molde. Un molde nuevo entra a `MOLDES` de `scripts/social/pieza-molde.mjs` solo cuando el dueño lo aprueba.
+
+## Reglas comunes (todas del dueño; el detalle y las fechas, en el playbook)
+
+- **Verdad**: datos verificados con fuente; sin precios ni horarios garantizados; nunca «Confirmalo en la fuente».
+- **Sin repetir**: ningún lugar dos veces en 30 días (`node scripts/social/sin-repetir.mjs AAAA-MM-DD`); historia 2 por semana.
+- **Contexto calendario**: cada pieza sale de `scripts/social/seleccionar.mjs`; nada de after office en finde o feriado,
+  nada al aire libre con lluvia, nada cerrado el feriado.
+- **Gancho literal** desde el cuadro 0 (texto en pantalla ya en el primer cuadro), sin metáforas. La pantalla nunca
+  contradice a la voz. Siempre se entiende que es **Buenos Aires**.
+- **Voz**: Elena con golpe y promesa; locución corrida (una sola línea discursiva, cortes solo en pausas naturales).
+- **Subtítulos** abajo y siempre prendidos; nada se superpone (subtítulos, textos, mapas): un diseño por escena.
+- **Música**: Pixabay Music sin Content ID, acorde al tema, como **cortina fija a −39 LUFS** (nunca sube ni baja con la
+  voz) más efectos suaves. **TikTok también se sube con música.**
+- **Albus** (nunca Bondi): aparece de vez en cuando y solo si suma; su acción sale del tema del video (en el tren para
+  una escapada en tren, con paraguas si llueve).
+- **Fotos**: Commons con crédito, nunca IA, Google Maps ni Unsplash; sin caras reconocibles ni marcas legibles.
+- **Paleta**: la del brandbook (`DESIGN.md`).
+
+## Pasos para sacar una pieza
+
+1. Elegir formato y tema con `seleccionar.mjs` y `sin-repetir.mjs`; leer la fila del formato en `docs/REDES_MOLDES.md`.
+2. Fotos (Commons) y voz (`voz.py`); música del banco de Pixabay (`banco-musical/pixabay.json`) con su cortina.
+3. Armador en `Root.tsx` → render de los 3 cortes (instagram, tiktok, youtube) → hoja de cuadros → medir la mezcla.
+4. Al dueño solo lo que pide aprobación (formato nuevo o cambio de molde). Pieza en la cola con `molde` y
+   `piezaDelDueno` → `node scripts/social/pieza-molde.mjs <stem> <video>` → `node scripts/social/validate.mjs <fecha>`.
+5. Cadencia: 6 por día del 14/12 al 31/12/2026, 4 por día desde el 01/01/2027; cada pieza lista 24 h antes.

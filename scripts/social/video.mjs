@@ -82,7 +82,7 @@ export function segundosConVoz(n, bloques) {
 }
 
 /** Audio: la música recortada al largo del video, con fundido de entrada y de salida; o silencio. */
-// Volumen estándar (-14 LUFS), ducking de música bajo la voz y efectos: scripts/social/audio-mix.mjs.
+// Volumen estándar (-14 LUFS), música de cortina fija bajo la voz y efectos: scripts/social/audio-mix.mjs.
 export { LOUDNORM };
 
 // Calidad alta (pedido del dueño, 03/12/2026: "imágenes pixeladas"): CRF 18 casi sin pérdida visible, con techo de

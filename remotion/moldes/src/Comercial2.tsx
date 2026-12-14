@@ -1,4 +1,5 @@
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import {
   AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
@@ -509,8 +510,8 @@ export const Comercial2: React.FC<{ c: Corte2; mapa: MapaDatos }> = ({ c, mapa }
       <Sequence from={fr(c.web.marca)}><Audio src={staticFile('golpe.wav')} volume={0.85} /></Sequence>
       <Sequence from={fr(c.web.desde) - 6}><Audio src={staticFile('barrido.wav')} volume={0.5} /></Sequence>
       <Sequence from={fr(A.slam)}>
-        <Audio src={staticFile(c.musica)} startFrom={fr(c.musicaDesde)}
-          volume={(f) => { const t = A.slam + f / fps; const base = hablando(t) ? 0.2 : 0.42; return t > A.fin - 0.8 ? base * Math.max(0, (A.fin - t) / 0.8) : base; }} />
+        <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)}
+          volume={(f) => { const t = A.slam + f / fps; const base = 1; /* cortina fija (dueño 13/12) */ return t > A.fin - 0.8 ? base * Math.max(0, (A.fin - t) / 0.8) : base; }} />
       </Sequence>
       <Audio src={staticFile('proyector.wav')} volume={0.5} endAt={fr(A.slam)} />
       <Audio src={staticFile('subida.wav')} volume={0.55} startFrom={Math.max(0, fr(1.1 - A.slam))} endAt={fr(1.1)} />

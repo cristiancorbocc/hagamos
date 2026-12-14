@@ -5,6 +5,7 @@
  * y el plano de la fachada que pierde sus arcos y se funde con la foto de hoy.
  */
 import React from 'react';
+import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Etiqueta, Cortina, Subs, Web } from './Ritmo';
@@ -318,8 +319,8 @@ export const Historia: React.FC<{ c: CorteH }> = ({ c }) => {
       <Sequence from={fr(c.web.desde)}><Audio src={staticFile(c.web.voz)} /></Sequence>
       {Array.from({ length: vueltas }, (_, k) => (
         <Sequence key={'m' + k} from={fr(k * LOOP)} durationInFrames={fr(LOOP) + 6}>
-          <Audio src={staticFile(c.musica)} volume={(f) => {
-            const t = k * LOOP + f / FPS; const base = hablando(t) ? 0.32 : 0.55;
+          <Audio src={staticFile(cortinaDe(c.musica))} volume={(f) => {
+            const t = k * LOOP + f / FPS; const base = 1; /* cortina fija (dueño 13/12) */
             const ini = k === 0 ? 1 : Math.min(1, f / 6); const sal = Math.min(1, (fr(LOOP) + 6 - f) / 6);
             const fin = t > T.fin - 1 ? Math.max(0, T.fin - t) : 1;
             return base * ini * sal * fin;
