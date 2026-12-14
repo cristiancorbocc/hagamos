@@ -7,7 +7,7 @@
   "music": "ninguna",
   "youtube": {
     "title": "¿Qué hacemos hoy en Buenos Aires? Che, hagamos #Shorts",
-    "description": "Decí con quién salís y en un toque tenés tres planes en Buenos Aires: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/\n\n#buenosaires #quehacerenbuenosaires #planes"
+    "description": "Decí con quién salís y en un toque tenés tres planes en Buenos Aires: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacerenbuenosaires #planes"
   },
   "pinterest": {
     "skip": true
@@ -47,10 +47,10 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\n\nCasi mil planes, todo en un mapa, escapadas para el finde y juegos para la mesa. Sin cuenta y sin vueltas.\n\nGuardalo para el próximo finde. Link en la bio 👆\n\n#buenosaires #quehacerenbuenosaires #planesenbuenosaires #salidas"
+    "caption": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\n\nCasi mil planes, todo en un mapa, escapadas para el finde y juegos para la mesa. Sin cuenta y sin vueltas.\n\nGuardalo para el próximo finde. Link en la bio 👆\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacerenbuenosaires #planesenbuenosaires #salidas"
   },
   "facebook": {
-    "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/"
+    "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
   },
   "tiktok": {
     "format": "video",
@@ -68,5 +68,6 @@
       "publishAt": "08:00",
       "barrio": "San Telmo"
     }
-  }
+  },
+  "creditos": "Fotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
 }
