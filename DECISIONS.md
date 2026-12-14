@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: la estrategia de moldes queda fija hasta nuevo aviso (14/12/2026, dueño)
+
+- Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 12 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.
+- Al 14/12, 4 de los turnos del 14 y 15/12 todavía eran formatos viejos del robot (mapa-barrio, ranking), porque el robot aún no arma los moldes solo. Eso es lo que falta.
+
 ## Pistas de Instagram: 21 cuentas y 6 por noche (14/12/2026, dueño: "Sumarlas")
 
 - El dueño preguntó si las cuentas que pasó el 13/12 alimentan la agenda: no, estaban solo como vara de redes
