@@ -116,6 +116,8 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   miramar: [iconico, notable],
   'oviedo-restaurante': [iconico],
   pucara: [iconico],
+  'piegari-ristorante': [iconico],
+  'marcelo-restaurante': [iconico],
   tancat: [iconico],
   'zum-edelweiss': [iconico],
   'puerto-cristal': [iconico],

@@ -119,31 +119,6 @@
       "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
     },
     {
-      "id": "piegari-ristorante",
-      "nombre": "Piegari Ristorante",
-      "rubro": "restaurantes",
-      "direccion": "Posadas 1042",
-      "sello": "iconico",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante",
-        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-      ],
-      "falta": "12/12: Turismo BA (1994, Posadas 1042) y piegari.com.ar (abre hoy, misma dirección) coinciden. Falta el barrio: Nominatim ubica Posadas 1042 en Recoleta y 1089 en Retiro, y Canal26 dice Recoleta; confirmar con el límite de OSM y las coordenadas del número antes de cargar."
-    },
-    {
-      "id": "marcelo-restaurante",
-      "nombre": "Marcelo Restaurante",
-      "rubro": "restaurantes",
-      "barrio": "Puerto Madero",
-      "direccion": "Av. Alicia Moreau de Justo 1140",
-      "sello": "iconico",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante",
-        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-      ],
-      "falta": "12/12: Turismo BA y marcelorestaurante.com.ar abren y coinciden en Av. Alicia Moreau de Justo 1140. Falta: coordenadas de OSM (Nominatim no ubica el número) y un medio con fecha que confirme que sigue abierto; foto de referencia."
-    },
-    {
       "id": "sorrento",
       "nombre": "Sorrento",
       "rubro": "restaurantes",
@@ -359,7 +334,7 @@
       "fuentes": [
         "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
       ],
-      "falta": "12/12: Time Out (08/03/2026) abierto hoy; el resto de las fuentes (Tripadvisor, directorios) no abrieron o no sirven. Falta una segunda fuente abierta y la antigüedad (2 años o más)."
+      "falta": "14/12: Time Out (08/03/2026) y Godiamo abren hoy y coinciden en Dellepiane Norte 5101, Villa Lugano. Falta confirmar 2 años o más abierto (Instagram da 429, Tripadvisor 403)."
     },
     {
       "id": "di-berni",
@@ -371,7 +346,7 @@
         "https://www.iprofesional.com/turismo/433902-el-bodegon-con-las-comidas-mas-abundantes-de-buenos-aires-donde-queda",
         "https://www.cronista.com/clase/gourmet/el-bodegon-de-parque-patricios-que-deja-curiosos-mensajes-y-ya-es-un-nuevo-favorito"
       ],
-      "falta": "Falta la fecha de apertura (2 años o más) y confirmar con OSM el barrio y la dirección."
+      "falta": "14/12: iProfesional (02/08/2025) confirma Santa Cruz 20; ojo: la nota del Cronista listada antes es de otro bodegón (Pepiri 320). Falta una segunda fuente propia y la antigüedad (2 años o más)."
     },
     {
       "id": "gardiner",
@@ -384,7 +359,7 @@
         "https://turismo.buenosaires.gob.ar/es/gastronomico/gardiner",
         "https://www.gardiner.com.ar"
       ],
-      "falta": "12/12: Turismo BA y gardiner.com.ar abren y coinciden en la dirección (más de 30 años según el sitio). Falta: barrio y coordenadas de OSM (Nominatim no ubica el número y lo manda a Recoleta) y foto de referencia."
+      "falta": "14/12: Turismo BA lo lista como Icónico (categoría, pág. 2) y restaurantesdebuenosaires.ar coincide en Av. Costanera Rafael Obligado 6311; gardiner.com.ar pide verificación anti-robot. Falta: el barrio por OSM (Nominatim no ubica el número ni 'Gardiner'; Tripadvisor dice Palermo, otras fuentes Núñez) y foto de referencia."
     }
   ],
   "sellosPorConfirmar": [

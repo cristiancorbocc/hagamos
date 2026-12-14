@@ -333,6 +333,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'il-matterello': [-34.63288, -58.36233],
   'spiagge-di-napoli': [-34.62077, -58.41552],
   'pucara': [-34.62209, -58.42932],
+  'piegari-ristorante': [-34.59020, -58.38203],
+  'marcelo-restaurante': [-34.61083, -58.36615],
   'tancat': [-34.59748, -58.37610],
   'puerto-cristal': [-34.60992, -58.36607],
   happening: [-34.54388, -58.43316],

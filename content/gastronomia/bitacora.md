@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-14 — curador gastronómico
+
+- **Sumados (2):** Piegari Ristorante (Retiro, restaurante, Restaurante Icónico) y Marcelo Restaurante (Puerto Madero, restaurante, Restaurante Icónico). Total: 671 lugares en la guía. Los dos con foto de referencia (`photo: false`). Mejor 2 perfectos que 10 dudosos.
+- **Fuentes abiertas hoy:** Piegari: ficha de Turismo BA (1994, Posadas 1042, Icónico) y piegari.com.ar (misma dirección, horarios y reservas vigentes). Marcelo: ficha de Turismo BA, marcelorestaurante.com.ar (teléfonos y horarios; pie de 2023) y una nota de Ámbito (02/01/2009) que dice que abrió en 2001 en Puerto Madero: no se afirma año exacto. Las dos están en la categoría Restaurante Icónico de Turismo BA (pág. 2). Coordenadas con Nominatim: Posadas 1042 cae en **Retiro** (no Recoleta, como dice Canal26).
+- **Re-verificados (3):** Alvear Roof Bar (alvearpalace.com + guía de Loomi del 20/08/2026), Arde (C5N 23/01/2026 + Ámbito 18/05/2025) y Banchero (ficha de Turismo BA, 1932, + Canal26 18/04/2026). Salió: nadie.
+- **Salió:** nadie.
+- **No entraron:** Gardiner (Icónico confirmado, pero OSM no ubica el número y no se puede afirmar el barrio: Palermo según Tripadvisor, Núñez según otras), La Miralla de Villa Lugano (dos fuentes, falta confirmar 2 años abierta), Di Berni (la nota del Cronista era de otro bodegón, Pepiri 320: corregido en candidatos). Sorrento: la ficha de Turismo BA da 404 con la dirección adivinada y sorrento.com.ar no es el restaurante; buscarla por la categoría.
+- **Fuentes que fallaron:** gardiner.com.ar (verificación anti-robot), cuisine.com.ar (403), lhw.com (403), Instagram (429), Tripadvisor (403).
+- **Candidatos para mañana (34):** Sorrento y Estilo Campo (Icónicos, Puerto Madero ya tiene 7: tope de 2 por día), Gardiner, los 5 Michelin sin barrio, y los barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano (La Miralla), Villa Real, Villa Riachuelo, Villa Soldati.
+
 ## 2026-12-11 — curador gastronómico (tanda de cafés de especialidad, pedido del dueño: llegar a 20)
 
 - **Sumados (9, cafés de especialidad):** Bien etre café (Villa del Parque), Ӧss Kaffe Devoto, Boreal Café y Korto Café (Villa Devoto), Ugá Coffee House, Tueste y Macha (Caballito), Artífice Café y Cobre Café (Villa Crespo). Cafés de especialidad en la guía: 6 a 15; faltan 5 para el piso de 20.

@@ -1,25 +1,25 @@
-# Cobertura de comer y beber (2026-12-13)
+# Cobertura de comer y beber (2026-12-14)
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**191 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**270 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 27 |
-| Parrillas | 12 |
-| Bodegones | 33 |
-| Pizzerías | 21 |
-| Cafés | 60 |
-| Bares | 71 |
-| Heladerías | 7 |
+| Restaurantes | 31 |
+| Parrillas | 22 |
+| Bodegones | 38 |
+| Pizzerías | 22 |
+| Cafés | 74 |
+| Bares | 109 |
+| Heladerías | 20 |
 
 | Sello | Lugares |
 |---|---|
 | Guía Michelin | 18 |
 | Ranking internacional | 2 |
-| Restaurante Icónico | 19 |
-| Bar Notable | 35 |
+| Restaurante Icónico | 21 |
+| Bar Notable | 41 |
 
 ## Por dónde arranca la tanda de hoy
 
@@ -28,16 +28,15 @@ los barrios de arriba y los rubros en 0.
 
 | Barrio | Zona | Total | Restaurantes | Parrillas | Bodegones | Pizzerías | Cafés | Bares | Heladerías | Candidatos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Villa Lugano | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | Agronomía | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Vélez Sarsfield | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Villa Lugano | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | Villa Real | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Villa Riachuelo | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Villa Soldati | Oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Constitución | Sur | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | La Paternal | Oeste | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Liniers | Oeste | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Monte Castro | Oeste | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| Nueva Pompeya | Sur | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | Parque Chas | Oeste | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Saavedra | Norte | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Versalles | Oeste | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 |
@@ -45,40 +44,42 @@ los barrios de arriba y los rubros en 0.
 | Coghlan | Norte | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Flores | Oeste | 2 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | Floresta | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 |
+| Liniers | Oeste | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Nueva Pompeya | Sur | 2 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
 | Parque Avellaneda | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Parque Chacabuco | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | Villa Luro | Oeste | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| Villa Ortúzar | Norte | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Villa Pueyrredón | Norte | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Balvanera | Centro | 3 | 2 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
-| Boedo | Oeste | 3 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 0 |
-| Colegiales | Palermo y Chacarita | 3 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
-| Mataderos | Oeste | 3 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 1 |
 | Parque Patricios | Sur | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 1 |
 | San Cristóbal | Centro | 3 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
-| Villa del Parque | Oeste | 3 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 0 |
+| Villa Ortúzar | Norte | 3 | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Villa Santa Rita | Oeste | 3 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 0 |
-| Villa Urquiza | Norte | 3 | 0 | 1 | 0 | 0 | 1 | 2 | 0 | 0 |
 | Barracas | Sur | 4 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
-| Núñez | Norte | 4 | 1 | 0 | 1 | 0 | 1 | 2 | 0 | 1 |
-| Puerto Madero | Centro | 4 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 3 |
-| Monserrat | Centro | 5 | 1 | 0 | 1 | 0 | 3 | 3 | 0 | 1 |
-| Belgrano | Norte | 6 | 1 | 1 | 0 | 1 | 1 | 2 | 0 | 0 |
-| La Boca | Sur | 6 | 1 | 0 | 1 | 1 | 3 | 3 | 0 | 0 |
-| Villa Devoto | Oeste | 6 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 1 |
-| Retiro | Centro | 7 | 2 | 0 | 0 | 1 | 1 | 3 | 0 | 0 |
-| Recoleta | Norte | 8 | 3 | 0 | 0 | 0 | 2 | 5 | 0 | 2 |
-| Almagro | Oeste | 9 | 0 | 1 | 2 | 1 | 4 | 5 | 0 | 1 |
-| Caballito | Oeste | 9 | 1 | 0 | 0 | 1 | 6 | 2 | 1 | 0 |
-| Chacarita | Palermo y Chacarita | 9 | 3 | 0 | 1 | 1 | 2 | 3 | 1 | 0 |
-| San Telmo | Sur | 9 | 0 | 2 | 0 | 1 | 3 | 6 | 0 | 1 |
-| Villa Crespo | Palermo y Chacarita | 10 | 2 | 1 | 1 | 1 | 4 | 2 | 0 | 4 |
-| San Nicolás | Centro | 15 | 0 | 1 | 2 | 5 | 6 | 5 | 1 | 3 |
-| Palermo | Palermo y Chacarita | 27 | 4 | 2 | 2 | 2 | 4 | 13 | 1 | 4 |
+| Boedo | Oeste | 4 | 0 | 1 | 0 | 1 | 2 | 2 | 0 | 0 |
+| Villa del Parque | Oeste | 4 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
+| Villa Urquiza | Norte | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 1 | 0 |
+| Mataderos | Oeste | 5 | 0 | 0 | 2 | 1 | 1 | 1 | 1 | 1 |
+| Núñez | Norte | 5 | 1 | 0 | 1 | 0 | 2 | 2 | 0 | 1 |
+| Colegiales | Palermo y Chacarita | 6 | 1 | 1 | 1 | 0 | 2 | 2 | 0 | 0 |
+| Monserrat | Centro | 7 | 1 | 0 | 1 | 0 | 4 | 5 | 0 | 1 |
+| La Boca | Sur | 8 | 1 | 1 | 1 | 1 | 4 | 4 | 0 | 0 |
+| Puerto Madero | Centro | 8 | 3 | 2 | 0 | 0 | 1 | 2 | 0 | 2 |
+| Villa Devoto | Oeste | 8 | 0 | 0 | 2 | 1 | 4 | 2 | 0 | 1 |
+| Caballito | Oeste | 11 | 1 | 1 | 0 | 1 | 6 | 3 | 1 | 0 |
+| San Telmo | Sur | 11 | 0 | 2 | 0 | 1 | 4 | 8 | 0 | 0 |
+| Almagro | Oeste | 12 | 0 | 1 | 2 | 1 | 4 | 6 | 2 | 1 |
+| Belgrano | Norte | 12 | 1 | 3 | 0 | 1 | 2 | 4 | 1 | 0 |
+| Chacarita | Palermo y Chacarita | 12 | 3 | 0 | 1 | 1 | 3 | 5 | 1 | 0 |
+| Recoleta | Norte | 12 | 3 | 0 | 1 | 0 | 2 | 7 | 1 | 2 |
+| Villa Crespo | Palermo y Chacarita | 13 | 2 | 2 | 1 | 1 | 4 | 3 | 1 | 4 |
+| Retiro | Centro | 14 | 3 | 0 | 0 | 1 | 2 | 8 | 0 | 0 |
+| San Nicolás | Centro | 21 | 0 | 1 | 3 | 5 | 8 | 10 | 1 | 3 |
+| Palermo | Palermo y Chacarita | 48 | 5 | 4 | 2 | 2 | 8 | 25 | 4 | 4 |
 
 ## Candidatos
 
-38 en `content/gastronomia/candidatos.json` (19 con sello, 9 sin barrio todavía: lo da OpenStreetMap).
+34 en `content/gastronomia/candidatos.json` (16 con sello, 7 sin barrio todavía: lo da OpenStreetMap).
 
 ## Sellos por confirmar
 

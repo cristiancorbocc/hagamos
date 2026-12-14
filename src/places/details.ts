@@ -1746,6 +1746,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'El salón es chico y suele haber espera en la vereda: llegá temprano. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pucar%C3%A1',
   },
+  'piegari-ristorante': {
+    about: 'Abrió en 1994 en La Recova, sobre Posadas, y se hizo conocido por la pasta artesanal, los risottos y los pescados de cocina italiana. Es un salón de ambiente familiar, pensado tanto para cenas con amigos como para festejos. La Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Tiene una carnicería hermana, Piegari Carnes, en Posadas 1089, por si preferís carne a las brasas. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante',
+  },
+  'marcelo-restaurante': {
+    about: 'Lo fundó Marcelo Piegari con sus hermanos y abrió en Puerto Madero a principios de los 2000. Sirve cocina italiana adaptada al gusto porteño: entradas, pastas frescas hechas en la casa, risottos, pescados y milanesa a la italiana, y cierra con un licor casero. Mira al dique y la Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Queda sobre el dique, así que sirve para combinar con una caminata por Puerto Madero. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante',
+  },
   tancat: {
     about: 'Es una tasca española en pleno centro, con la barra y las paredes rojas como sello, que ayudó a instalar la cultura de las tapas en Buenos Aires. La idea nació en 1968, cuando su fundador, Jorge Cavaliere, volvió inspirado de Madrid. La Ciudad la distinguió como Restaurante Icónico y una nota de abril de 2026 la sigue contando entre los clásicos.',
     tip: 'Queda a pocas cuadras de la Plaza San Martín: sirve para picar algo antes de una función o después de caminar el centro. Confirmá días y horarios en la fuente.',
