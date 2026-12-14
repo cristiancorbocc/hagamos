@@ -50,7 +50,15 @@ contenido, no el molde. Un molde nuevo entra a `MOLDES` de `scripts/social/pieza
 
 1. Elegir formato y tema con `seleccionar.mjs` y `sin-repetir.mjs`; leer la fila del formato en `docs/REDES_MOLDES.md`.
 2. Fotos (Commons) y voz (`voz.py`); música del banco de Pixabay (`banco-musical/pixabay.json`) con su cortina.
+   Control de la locución (dueño 14/12/2026), si la skill `yt-edit` está instalada (solo en la compu del dueño; en la nube
+   se saltea, nunca frena): `python -I C:\Users\ACER\.claude\skills\yt-edit\deadair.py <voz>.srt --floor 0.6`
+   → cero frases que arrancan dos veces (`REPEAT`) y ningún silencio de más de 0,6 s salvo pausas SSML a propósito.
+   En un Short, un silencio largo en los primeros 3 s es fuga del gancho: se corrige antes del render.
+   Las skills `yt-*` analizan; el estilo lo deciden estas reglas y `docs/REDES_MOLDES.md`.
 3. Armador en `Root.tsx` → render de los 3 cortes (instagram, tiktok, youtube) → hoja de cuadros → medir la mezcla.
 4. Al dueño solo lo que pide aprobación (formato nuevo o cambio de molde). Pieza en la cola con `molde` y
    `piezaDelDueno` → `node scripts/social/pieza-molde.mjs <stem> <video>` → `node scripts/social/validate.mjs <fecha>`.
 5. Cadencia: 6 por día del 14/12 al 31/12/2026, 4 por día desde el 01/01/2027; cada pieza lista 24 h antes.
+6. Retención de Shorts (dueño 14/12/2026): cuando el dueño pasa el CSV de retención de YouTube Studio de un Short,
+   `python -I C:\Users\ACER\.claude\skills\yt-retention\retention.py <csv> --duration <s> --transcript <voz>.srt`;
+   la caída más grande y un solo cambio van a `content/learnings-log.md` y a la fila del formato en el playbook.

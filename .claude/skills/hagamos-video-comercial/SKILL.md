@@ -90,6 +90,23 @@ Molde de la v2: `remotion/moldes/src/Doc2.tsx`. Reglas:
 - **Cierre corto (≤5 s) y como llamado a la acción al sitio**, nunca a comentar: «Más escapadas en chehagamos.com» +
   Albus con la valija (al dueño le gustó). Nada de «¿cuál hacés primero?» ni de pedir interacción.
 
+### Control con las skills `yt-*` (dueño 14/12/2026)
+
+Instaladas solo en la compu del dueño (`C:\Users\ACER\.claude\skills\`, MIT, de Jakeschincariol/youtube-agent-skill;
+código revisado: Python estándar, sin red). **Analizan, no deciden estilo: estas reglas mandan sobre cualquier `yt-*`.**
+Si no están (rutina en la nube), se sigue sin ellas y nunca frenan una pieza. Se corren con `python -I`.
+- **Antes del render** — `python -I C:\Users\ACER\.claude\skills\yt-edit\deadair.py <voz>.srt --floor 0.6`: cero `REPEAT`
+  (frase que arranca dos veces) y ningún silencio de más de 0,6 s que no sea una pausa SSML puesta a propósito.
+- **Capítulos** — los límites salen de los capítulos del molde (`Doc2.tsx`); se cruzan con
+  `python -I C:\Users\ACER\.claude\skills\yt-chapters\chapters.py <voz>.srt --target <n>` y cumplen las 3 reglas de YouTube
+  (primero 0:00, 3 o más, 10 s o más cada uno). Títulos reescritos a mano, en rioplatense, 3 a 5 palabras: los que
+  propone la herramienta son palabras sueltas.
+- **A los 7 días** — el dueño baja la retención (YouTube Studio → el video → Estadísticas → Participación → gráfico de
+  retención → ícono de descarga) y se corre
+  `python -I C:\Users\ACER\.claude\skills\yt-retention\retention.py <csv> --duration <s> --transcript <voz>.srt`.
+  Meta: perder menos del 25 % en los primeros 30 s. La caída más grande y un solo cambio van a
+  `content/learnings-log.md` y al molde del viernes siguiente.
+
 ## Pipeline
 
 1. Capturas del día (`capturas-sitio.mjs`) → `m-*.jpg`, `m-nav-*.png`, recortes de tarjetas.
