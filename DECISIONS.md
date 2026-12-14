@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (14/12/2026)
+
+- Corrida acotada: `npm run check` en verde. Revisados 10 planes familiares (`familia-010` a `familia-019`): pasos posibles hoy, sin precios ni horarios; `updatedAt` = hoy. Lote de mañana dejado.
+- No sumé lugares, fotos ni artículos hoy: sin verificación en fuente abierta no se publica.
+- Propuestas nuevas: #32 búsqueda sin resultado con sugerencias, #33 fichas de agenda con más impresiones, #34 mandar guía por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N). Siguen sin aprobar #29, #30 y #31.
+
 ## Redes: el 15/12 también sale 100% en moldes, con la pieza 2 del comercial (14/12/2026, dueño: «Si»)
 
 - El dueño aceptó seguir con el 15/12: los 7 pilotos aprobados se volvieron a renderizar con la cortina fija y 5 ocupan los turnos (Se termina, Mito, Barrio que no, A o B, Gratis y bueno). El mapa-barrio de Villa Crespo de las 08:00 pasó a `content/social/retiradas/`.

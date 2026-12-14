@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-13. 519 ítems: 84 planes, 402 lugares y 33 guías. Con 10 por día, el ciclo completo es de 52 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-14. 525 ítems: 84 planes, 407 lugares y 34 guías. Con 10 por día, el ciclo completo es de 53 días.
 
 Lo más viejo: 2026-11-13. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -8,16 +8,16 @@ Lo más viejo: 2026-11-13. Cada ítem revisado lleva la fecha de hoy y baja al f
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | plan | [Carpa en el living](https://www.chehagamos.com/idea/familia-010) (`familia-010`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 2 | plan | [Pizza casera: cada uno la suya](https://www.chehagamos.com/idea/familia-011) (`familia-011`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 3 | plan | [Búsqueda del tesoro con pistas](https://www.chehagamos.com/idea/familia-012) (`familia-012`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 4 | plan | [Safari de plaza](https://www.chehagamos.com/idea/familia-013) (`familia-013`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 5 | plan | [Títeres hechos en casa](https://www.chehagamos.com/idea/familia-014) (`familia-014`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 6 | plan | [Cine en casa con entradas dibujadas](https://www.chehagamos.com/idea/familia-015) (`familia-015`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 7 | plan | [Masa de sal para modelar](https://www.chehagamos.com/idea/familia-016) (`familia-016`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 8 | plan | [Museo con misión secreta](https://www.chehagamos.com/idea/familia-017) (`familia-017`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 9 | plan | [Torneo de juegos de mesa](https://www.chehagamos.com/idea/familia-018) (`familia-018`) | 2026-11-13 | src/content/missions_family_claude.json |
-| 10 | plan | [Bicicleteada con parada](https://www.chehagamos.com/idea/familia-019) (`familia-019`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 1 | plan | [Exploradores de un barrio nuevo](https://www.chehagamos.com/idea/familia-020) (`familia-020`) | 2026-11-13 | src/content/missions_family_claude.json |
+| 2 | plan | [Foto-safari de cuadra](https://www.chehagamos.com/idea/carta-025) (`carta-025`) | 2026-11-30 | src/content/missions_drafts_claude.json |
+| 3 | plan | [Paseo a la suerte](https://www.chehagamos.com/idea/carta-026) (`carta-026`) | 2026-11-30 | src/content/missions_drafts_claude.json |
+| 4 | plan | [Atardecer con ranking](https://www.chehagamos.com/idea/carta-027) (`carta-027`) | 2026-11-30 | src/content/missions_drafts_claude.json |
+| 5 | plan | [Ciudad de cartón](https://www.chehagamos.com/idea/carta-028) (`carta-028`) | 2026-11-30 | src/content/missions_drafts_claude.json |
+| 6 | plan | [Radio de living](https://www.chehagamos.com/idea/carta-029) (`carta-029`) | 2026-11-30 | src/content/missions_drafts_claude.json |
+| 7 | plan | [Minitalleres de lo que sabemos](https://www.chehagamos.com/idea/carta-030) (`carta-030`) | 2026-11-30 | src/content/missions_drafts_claude.json |
+| 8 | guia | [Salir con chicos en Buenos Aires: lugares, parques y museos por edad](https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires) (`que-hacer-con-chicos-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 9 | guia | [Qué hacer en Buenos Aires un día de lluvia](https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia) (`que-hacer-en-buenos-aires-con-lluvia`) | 2026-11-30 | src/blog/articulos/ |
+| 10 | guia | [Planes en pareja en Buenos Aires: ideas originales para salir](https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires) (`que-hacer-en-pareja-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
 
 ## Qué se revisa en cada uno
 
@@ -29,16 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- plan · Exploradores de un barrio nuevo (2026-11-13)
-- plan · Foto-safari de cuadra (2026-11-30)
-- plan · Paseo a la suerte (2026-11-30)
-- plan · Atardecer con ranking (2026-11-30)
-- plan · Ciudad de cartón (2026-11-30)
-- plan · Radio de living (2026-11-30)
-- plan · Minitalleres de lo que sabemos (2026-11-30)
-- guia · Salir con chicos en Buenos Aires: lugares, parques y museos por edad (2026-11-30)
-- guia · Qué hacer en Buenos Aires un día de lluvia (2026-11-30)
-- guia · Planes en pareja en Buenos Aires: ideas originales para salir (2026-11-30)
 - guia · Qué hacer en San Telmo: feria, mercado, parque y el barrio más antiguo (2026-11-30)
 - guia · Qué hacer en verano en Buenos Aires si te quedás en la ciudad (2026-11-30)
 - guia · Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar (2026-11-30)
@@ -59,3 +49,13 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Laser Games (2026-12-02)
 - lugar · Niceto Club (2026-12-02)
 - lugar · Paloko (2026-12-02)
+- lugar · Re-Saltar (2026-12-02)
+- lugar · Salón Canning (2026-12-02)
+- lugar · Tecnópolis (2026-12-02)
+- lugar · Temaikèn (2026-12-02)
+- lugar · Thelonious Club (2026-12-02)
+- guia · 3 days in Buenos Aires: a first-timer’s itinerary (2026-12-02)
+- guia · Barrios de Buenos Aires: qué hay en cada zona si estás de visita (2026-12-02)
+- guia · Buenos Aires nightlife: tango, jazz, bars and late nights (2026-12-02)
+- guia · Free things to do in Buenos Aires: a local’s list (2026-12-02)
+- guia · Qué hacer en Buenos Aires de noche: planes con día y horario (2026-12-02)

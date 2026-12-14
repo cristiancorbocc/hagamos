@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-14 (lunes)
+
+### #32 · Búsqueda sin resultado: sugerencias y atajos en vez de pantalla vacía
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** cuando la búsqueda interna no encuentra nada, mostrar los términos más cercanos, las categorías y 3 atajos (hoy, gratis, bajo techo) en lugar de un vacío.
+- **Por qué mueve la aguja:** foto del día: 2 búsquedas internas sin resultado en el mes; cada una es alguien que quería algo y se fue.
+- **Qué archivos toca:** `src/pages/` de búsqueda, `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** menos salidas desde búsquedas vacías; se mide con el evento de búsqueda sin resultado a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** no sumar JS inicial (145,8 de 150 kB).
+- **Plan técnico:** 1. Sugerencias por coincidencia aproximada con datos ya cargados. 2. Atajos. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #33 · Fichas de agenda con más impresiones: título y descripción con la búsqueda real
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A7 Google
+- **Qué es:** revisar título, descripción y primer párrafo de las 3 fichas de agenda con más impresiones y posición cerca de 9 para pasar a primera página.
+- **Por qué mueve la aguja:** foto del día: `/agenda/tba-qw6co2` 1.435 impresiones (pos. 9,3), `/agenda/tba-1amf7xu` 425 (pos. 9,4) y una tercera con 412 (pos. 9,4).
+- **Qué archivos toca:** `src/seo/`, `src/events/`, test de SEO.
+- **Impacto esperado:** subir 1 a 3 puestos y más clics; se mide en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** sin horarios ni precios en el título.
+- **Plan técnico:** 1. Mirar las consultas reales. 2. Reescribir meta. 3. Check.
+- **Estado:** Propuesta
+
+### #34 · "Mandar esta guía por WhatsApp" al final de cada guía del blog
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión
+- **Qué es:** botón al final de las guías con texto corto y link con `utm_source=whatsapp`.
+- **Por qué mueve la aguja:** foto del día: la guía de piletas tiene 391 impresiones y 13 sesiones; solo 16 de 327 sesiones vienen de redes y la gente planea en grupo.
+- **Qué archivos toca:** `src/pages/` del blog, `docs/ANALYTICS_EVENTOS.md`, test.
+- **Impacto esperado:** sesiones directas con UTM de WhatsApp; se mide con el evento `share` a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** sin datos personales.
+- **Plan técnico:** 1. Reusar el botón de #28. 2. Evento. 3. Test.
+- **Estado:** Propuesta
+
 ## 2026-12-13 (domingo, lluvia 59 %; el lunes 69 % y el martes 14 %)
 
 ### #29 · "Gratis hoy": atajo fijo en la portada a las actividades gratis confirmadas
