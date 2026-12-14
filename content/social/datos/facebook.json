@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-13T23:43:41.395Z",
+  "fetchedAt": "2026-12-14T00:59:53.403Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122109638253566504",
+      "createdAt": "2026-12-14T00:59:07+0000",
+      "url": "https://www.facebook.com/reel/1866592684482700/",
+      "text": "Cómo hacer Barracas en tres pasos: Pasaje Lanín, Circuito Cultural Barracas y El Puentecito.\nEl error típico es querer verlo todo en una tarde. Confirmá días y ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109599913566504",
       "createdAt": "2026-12-13T21:29:58+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-11T00:56:50+0000",
       "url": "https://www.facebook.com/reel/1320542786929270/",
       "text": "Villa Crespo según con quién vayas: Angelín en pareja, Café San Bernardo con amigos y Lumiverse en grupo con chicos.\nConfirmá días, horarios y reservas en la fu",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108350017566504",
-      "createdAt": "2026-12-10T23:30:24+0000",
-      "url": "https://www.facebook.com/reel/2517558022068137/",
-      "text": "El Viejo Almacén, en Independencia 303 (San Telmo):\nel edificio funcionaba como almacén en 1769 y en 1969 Edmundo Rivero lo convirtió en templo del tango. Es ce",
       "reactions": 0,
       "comments": 0,
       "shares": 0

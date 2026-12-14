@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-13T23:43:41.832Z",
+  "fetchedAt": "2026-12-14T00:59:53.769Z",
   "account": {
     "viewCount": "8556",
     "subscriberCount": "8",
     "hiddenSubscriberCount": false,
-    "videoCount": "65"
+    "videoCount": "66"
   },
   "videos": [
+    {
+      "id": "OQXL-ESjpd0",
+      "title": "3 pasos para conocer Barracas, Buenos Aires #Shorts",
+      "publishedAt": "2026-12-14T00:59:29Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "epT8H8H7rJY",
       "title": "3 planes en Villa Devoto según con quién vayas, Buenos Aires #Shorts",
       "publishedAt": "2026-12-13T21:30:06Z",
       "privacy": "public",
-      "viewCount": "36",
+      "viewCount": "49",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "El juego del calamar: The Experience llega a Buenos Aires #Shorts",
       "publishedAt": "2026-12-12T21:45:01Z",
       "privacy": "public",
-      "viewCount": "47",
+      "viewCount": "45",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-10T23:30:31Z",
       "privacy": "public",
       "viewCount": "4",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "x2lIBc_u1C4",
-      "title": "3 bares notables de Buenos Aires con historia #Shorts",
-      "publishedAt": "2026-12-10T21:31:02Z",
-      "privacy": "public",
-      "viewCount": "21",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
