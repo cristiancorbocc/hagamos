@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-15 11:45 (Buenos Aires)
+# Parte del orquestador · 2026-12-15 11:51 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -27,7 +27,7 @@
 | 🟢 | Guardián de UX/UI (07:15) | UX/UI | al día | guardian-ux |
 | 🟢 | Analista SEO/GEO (10:00) | SEO/GEO | al día | analista-seo-geo |
 | 🟢 | Reporte de GA4 y Search Console (04:30) | Medición | al día | workflow analytics-diario.yml (secretos GA_*) |
-| 🔴 | Informe de datos de redes (06:00) | Redes | sin correr hace 53 h | social-media-manager → redes-datos |
+| 🟢 | Informe de datos de redes (06:00) | Redes | al día | social-media-manager → redes-datos |
 | 🟢 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | al día | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
 | 🟢 | Rutina de redes (cola del día siguiente) | Redes | al día | social-media-manager |
 
@@ -51,7 +51,7 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 258 ms) · 1119 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 365 ms) · 1119 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 1534 páginas sin problemas
 - 🟡 Cobertura de la agenda: 426 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-14, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 434 de 1000 hasta el 06/01 (19 por día)
 

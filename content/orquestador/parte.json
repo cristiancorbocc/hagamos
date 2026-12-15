@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-15T14:45:47.877Z",
+  "generadoEn": "2026-12-15T14:51:46.650Z",
   "fecha": "2026-12-15",
-  "hora": "11:45",
+  "hora": "11:51",
   "general": "🔴",
   "senales": [
     {
@@ -97,8 +97,8 @@
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🔴",
-      "nota": "sin correr hace 53 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "pinterest",
@@ -137,7 +137,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 258 ms) · 1119 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 365 ms) · 1119 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
