@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T18:44:23.834Z",
+  "fetchedAt": "2026-12-15T20:28:57.720Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 26,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-rJT4huOl/",
       "timestamp": "2026-12-15T18:29:47+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 26,
+        "views": 34,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
       "timestamp": "2026-12-15T15:29:40+0000",
       "insights": {
-        "reach": 124,
-        "views": 141,
+        "reach": 128,
+        "views": 146,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -42,18 +42,26 @@
     {
       "id": "18112862042457526",
       "caption": "Queda una sola función, y es gratis:\ncine en el Centro Cultural Recoleta. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. ",
-      "comments_count": 0,
-      "like_count": 1,
+      "comments_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 65,
-        "views": 78,
+        "reach": 70,
+        "views": 89,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
-      }
+        "total_interactions": 3
+      },
+      "comments": [
+        {
+          "id": "18121447373042922",
+          "text": "Muchas gracias por la difusión! ❤️",
+          "timestamp": "2026-12-15T20:23:27+0000",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "18424754521087775",
@@ -64,8 +72,8 @@
       "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
-        "reach": 90,
-        "views": 114,
+        "reach": 91,
+        "views": 115,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -80,8 +88,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
-        "reach": 83,
-        "views": 89,
+        "reach": 88,
+        "views": 93,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -96,8 +104,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
       "timestamp": "2026-12-14T21:29:38+0000",
       "insights": {
-        "reach": 103,
-        "views": 120,
+        "reach": 104,
+        "views": 121,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -112,8 +120,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
-        "reach": 143,
-        "views": 175,
+        "reach": 147,
+        "views": 176,
         "saved": 3,
         "shares": 0,
         "total_interactions": 8
@@ -320,8 +328,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 106,
-        "views": 112,
+        "reach": 107,
+        "views": 113,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
