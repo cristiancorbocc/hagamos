@@ -1,33 +1,33 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-15 02:05 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-15 08:50 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
+| 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 65 | 1 / 0 / 0 | 3.1 % | – | – | – |
 | 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
-| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 26 | 0 / 0 / 0 | 3.8 % | – | – | – |
-| 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 36 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 107 | 0 / 0 / 0 | 1.9 % | – | – | – |
-| 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | 19 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 76 | 1 / 0 / 0 | 3.9 % | – | – | – |
-| 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | 125 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 99 | 2 / 0 / 0 | 2.0 % | 13 | 0 / 0 / 0 | 0.0 % |
-| 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 82 | 0 / 0 / 0 | 1.2 % | 136 | 1 / 0 / 0 | 0.7 % |
-| 2026-12-13 12:30 | Tres lugares de historia: ¿mito o verdad? | Mito o verdad con tres lugares de historia, gancho de pregunta y cierre "guardalo", a las 12:30 | 72 | 0 / 1 / 0 | 1.4 % | – | – | – |
-| 2026-12-13 08:00 | 3 parques para un domingo a la mañana | Ranking 3, 2, 1 de parques del norte porteño con cierre "mandáselo", a las 08:00 | 110 | 0 / 0 / 0 | 1.8 % | – | – | – |
+| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 50 | 0 / 0 / 0 | 4.0 % | – | – | – |
+| 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 99 | 0 / 0 / 0 | 1.0 % | – | – | – |
+| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 113 | 0 / 0 / 0 | 2.7 % | – | – | – |
+| 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | 23 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 135 | 2 / 0 / 0 | 3.0 % | – | – | – |
+| 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | 126 | 0 / 0 / 0 | 0.8 % | – | – | – |
+| 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 100 | 2 / 0 / 0 | 2.0 % | 13 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 83 | 0 / 0 / 0 | 1.2 % | 136 | 1 / 0 / 0 | 0.7 % |
+| 2026-12-13 12:30 | Tres lugares de historia: ¿mito o verdad? | Mito o verdad con tres lugares de historia, gancho de pregunta y cierre "guardalo", a las 12:30 | 73 | 0 / 1 / 0 | 1.4 % | – | – | – |
+| 2026-12-13 08:00 | 3 parques para un domingo a la mañana | Ranking 3, 2, 1 de parques del norte porteño con cierre "mandáselo", a las 08:00 | 111 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-12 22:00 | Un sábado de noche en Balvanera | Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00 | 107 | 0 / 0 / 0 | 0.9 % | 145 | 1 / 0 / 0 | 0.7 % |
-| 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | 60 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | 61 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-12 19:00 | Qué hacer en Buenos Aires hoy | – | 25 | 0 / 0 / 0 | 4.0 % | – | – | – |
 | 2026-12-12 18:45 | ¿Jugar El juego del calamar de verdad? Llega a Buenos Aires | Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45 | 79 | 1 / 0 / 0 | 1.3 % | – | – | – |
 | 2026-12-12 18:30 | 3 pizzerías clásicas para el sábado | Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre "mandáselo", a las 18:30 | 79 | 0 / 0 / 0 | 1.3 % | – | – | – |
 | 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | 106 | 0 / 0 / 0 | 0.9 % | 151 | 3 / 0 / 0 | 2.0 % |
-| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 62 | 0 / 0 / 0 | 3.2 % | – | – | – |
+| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 63 | 0 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 137 | 2 / 0 / 0 | 3.6 % | 185 | 0 / 1 / 0 | 0.5 % |
 | 2026-12-11 22:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | 105 | 1 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-11 20:30 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
-| 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | – | – | – | – | – | – |
 | 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | – | – | – | – | – | – |
 | 2026-12-11 15:30 | Un viernes en San Telmo: de la tarde a la noche | Mapa de San Telmo con portada de pérdida y cierre "mandáselo", a las 15:30 | – | – | – | – | – | – |
