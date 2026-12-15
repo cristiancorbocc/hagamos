@@ -108,6 +108,7 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   'cerveceria-lopez': [iconico],
   chiquilin: [iconico],
   'el-globo': [iconico],
+  'estilo-campo': [iconico],
   'el-imparcial': [iconico],
   'el-puentecito': [iconico],
   'el-tropezon': [iconico],

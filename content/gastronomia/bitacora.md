@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-15 — curador gastronómico (corrida diaria)
+
+- **Sumados (1):** Estilo Campo (Puerto Madero, parrilla, Restaurante Icónico). Total: 677. Foto de referencia (`photo: false`). Mejor 1 perfecto que 10 dudosos.
+- **Fuentes abiertas hoy:** Canal26 (23/08/2026: dirección Alicia Moreau de Justo 1840, abrió en 1998, Icónico), C5N (20/08/2026: mismo dato) y estilo-campo.com.ar (misma dirección, activo). Coordenadas: Nominatim por nombre.
+- **Re-verificados (3):** Bar Portuario (lista de la Ciudad + Infobae 05/08/2026 + barelportuario.com.ar con carta de noviembre), Bar Vía 71 (lista de la Ciudad + Infobae 05/08/2026 + La Nación 06/08/2026) y Bar Oviedo (Canal26 30/10/2026 + BarriosComuna9 2023 para el sello; la nota de 2014 de parabuenosaires no cuenta). Ojo con Oviedo: solo una fuente reciente.
+- **Salió:** nadie.
+- **No entraron:** Di Berni y La Miralla (ninguna fuente da el año de apertura), Gardiner (barrio sin resolver y gardiner.com.ar no abre), Sorrento (Turismo BA dice 420 y el sitio 410).
+- **Fuentes que fallaron:** barrioscomuna9 con WebFetch (verificación; abrió con firecrawl-scrape), Turismo BA node/49682 (404), Tripadvisor.
+- **Candidatos para mañana (33):** Sorrento, Gardiner, los Michelin sin barrio, y los barrios sin nada: Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati.
+
 ## 2026-12-15 — curador gastronómico (tanda puntual pedida por el coordinador)
 
 - **Sumados (5):** Club S.A.B.E.R. Vermutería (Parque Chas), Bodegón del Club Kimberley (Villa Devoto), Los Campeones (Barracas, pizzería), Chichilo (Villa General Mitre según OSM; las notas dicen La Paternal) y La Ochavita (Mataderos). Todos con foto de referencia (`photo: false`). Total: 676. Intro nueva de Villa General Mitre.

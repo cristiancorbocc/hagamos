@@ -2,23 +2,23 @@
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**270 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**276 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
 | Restaurantes | 31 |
-| Parrillas | 22 |
-| Bodegones | 38 |
-| Pizzerías | 22 |
+| Parrillas | 23 |
+| Bodegones | 41 |
+| Pizzerías | 23 |
 | Cafés | 74 |
-| Bares | 109 |
+| Bares | 110 |
 | Heladerías | 20 |
 
 | Sello | Lugares |
 |---|---|
 | Guía Michelin | 18 |
 | Ranking internacional | 2 |
-| Restaurante Icónico | 21 |
+| Restaurante Icónico | 22 |
 | Bar Notable | 41 |
 
 ## Por dónde arranca la tanda de hoy
@@ -37,10 +37,8 @@ los barrios de arriba y los rubros en 0.
 | Constitución | Sur | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | La Paternal | Oeste | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Monte Castro | Oeste | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| Parque Chas | Oeste | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Saavedra | Norte | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Versalles | Oeste | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 |
-| Villa General Mitre | Oeste | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Coghlan | Norte | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Flores | Oeste | 2 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | Floresta | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 1 |
@@ -48,6 +46,8 @@ los barrios de arriba y los rubros en 0.
 | Nueva Pompeya | Sur | 2 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
 | Parque Avellaneda | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Parque Chacabuco | Oeste | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Parque Chas | Oeste | 2 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
+| Villa General Mitre | Oeste | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Villa Luro | Oeste | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | Villa Pueyrredón | Norte | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Balvanera | Centro | 3 | 2 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
@@ -55,17 +55,17 @@ los barrios de arriba y los rubros en 0.
 | San Cristóbal | Centro | 3 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Villa Ortúzar | Norte | 3 | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Villa Santa Rita | Oeste | 3 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 0 |
-| Barracas | Sur | 4 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Boedo | Oeste | 4 | 0 | 1 | 0 | 1 | 2 | 2 | 0 | 0 |
 | Villa del Parque | Oeste | 4 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Villa Urquiza | Norte | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 1 | 0 |
-| Mataderos | Oeste | 5 | 0 | 0 | 2 | 1 | 1 | 1 | 1 | 1 |
+| Barracas | Sur | 5 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 0 |
 | Núñez | Norte | 5 | 1 | 0 | 1 | 0 | 2 | 2 | 0 | 1 |
 | Colegiales | Palermo y Chacarita | 6 | 1 | 1 | 1 | 0 | 2 | 2 | 0 | 0 |
+| Mataderos | Oeste | 6 | 0 | 0 | 3 | 1 | 1 | 1 | 1 | 1 |
 | Monserrat | Centro | 7 | 1 | 0 | 1 | 0 | 4 | 5 | 0 | 1 |
 | La Boca | Sur | 8 | 1 | 1 | 1 | 1 | 4 | 4 | 0 | 0 |
-| Puerto Madero | Centro | 8 | 3 | 2 | 0 | 0 | 1 | 2 | 0 | 2 |
-| Villa Devoto | Oeste | 8 | 0 | 0 | 2 | 1 | 4 | 2 | 0 | 1 |
+| Puerto Madero | Centro | 9 | 3 | 3 | 0 | 0 | 1 | 2 | 0 | 1 |
+| Villa Devoto | Oeste | 9 | 0 | 0 | 3 | 1 | 4 | 2 | 0 | 1 |
 | Caballito | Oeste | 11 | 1 | 1 | 0 | 1 | 6 | 3 | 1 | 0 |
 | San Telmo | Sur | 11 | 0 | 2 | 0 | 1 | 4 | 8 | 0 | 0 |
 | Almagro | Oeste | 12 | 0 | 1 | 2 | 1 | 4 | 6 | 2 | 1 |
@@ -79,7 +79,7 @@ los barrios de arriba y los rubros en 0.
 
 ## Candidatos
 
-34 en `content/gastronomia/candidatos.json` (16 con sello, 7 sin barrio todavía: lo da OpenStreetMap).
+33 en `content/gastronomia/candidatos.json` (15 con sello, 7 sin barrio todavía: lo da OpenStreetMap).
 
 ## Sellos por confirmar
 

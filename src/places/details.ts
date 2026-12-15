@@ -1751,6 +1751,11 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Tiene una carnicería hermana, Piegari Carnes, en Posadas 1089, por si preferís carne a las brasas. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante',
   },
+  'estilo-campo': {
+    about: 'Abrió su sede de Puerto Madero en 1998 y se volvió un clásico de la costanera: parrilla a carbón y leña, asador y horno de barro, con carnes maduradas al menos 21 días, achuras, pastas caseras y una cava de vinos argentinos. Mira al río y la Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Tiene salones grandes, así que sirve para grupos; igual conviene reservar y confirmar días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/08/23/carnes-maduradas-y-fuego-lento-la-parrilla-frente-al-rio-que-se-convirtio-en-un-clasico-de-puerto-madero/',
+  },
   'marcelo-restaurante': {
     about: 'Lo fundó Marcelo Piegari con sus hermanos y abrió en Puerto Madero a principios de los 2000. Sirve cocina italiana adaptada al gusto porteño: entradas, pastas frescas hechas en la casa, risottos, pescados y milanesa a la italiana, y cierra con un licor casero. Mira al dique y la Ciudad lo distinguió como Restaurante Icónico.',
     tip: 'Queda sobre el dique, así que sirve para combinar con una caminata por Puerto Madero. Confirmá días y horarios en la fuente.',

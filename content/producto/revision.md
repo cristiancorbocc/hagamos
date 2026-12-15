@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-15. 789 ítems: 84 planes, 671 lugares y 34 guías. Con 10 por día, el ciclo completo es de 79 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-15. 794 ítems: 84 planes, 676 lugares y 34 guías. Con 10 por día, el ciclo completo es de 80 días.
 
 Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -8,16 +8,16 @@ Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al f
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | guia | [Qué hacer en San Telmo: feria, mercado, parque y el barrio más antiguo](https://www.chehagamos.com/blog/que-hacer-en-san-telmo) (`que-hacer-en-san-telmo`) | 2026-11-30 | src/blog/articulos/ |
-| 2 | guia | [Qué hacer en verano en Buenos Aires si te quedás en la ciudad](https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires) (`que-hacer-en-verano-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 3 | guia | [Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar](https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires) (`que-hacer-gratis-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 4 | guia | [Planes con amigos sin gastar plata en Buenos Aires](https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires) (`planes-con-amigos-sin-gastar-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
-| 5 | guia | [Qué hacer en Navidad y Año Nuevo en Buenos Aires](https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires) (`que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
-| 6 | guia | [Qué hacer en Palermo: parques, museos y calles para caminar](https://www.chehagamos.com/blog/que-hacer-en-palermo) (`que-hacer-en-palermo`) | 2026-12-01 | src/blog/articulos/ |
-| 7 | lugar | [Altitude Trampoline Park](https://www.chehagamos.com/lugares/altitude-trampoline) (`altitude-trampoline`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 8 | lugar | [Borges 1975](https://www.chehagamos.com/lugares/borges-1975) (`borges-1975`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 9 | lugar | [Club del Escape](https://www.chehagamos.com/lugares/club-del-escape) (`club-del-escape`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Ecoparque de Buenos Aires](https://www.chehagamos.com/lugares/ecoparque) (`ecoparque`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 1 | guia | [Salir con chicos en Buenos Aires: lugares, parques y museos por edad](https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires) (`que-hacer-con-chicos-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 2 | guia | [Qué hacer en Buenos Aires un día de lluvia](https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia) (`que-hacer-en-buenos-aires-con-lluvia`) | 2026-11-30 | src/blog/articulos/ |
+| 3 | guia | [Planes en pareja en Buenos Aires: ideas originales para salir](https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires) (`que-hacer-en-pareja-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 4 | guia | [Qué hacer en San Telmo: feria, mercado, parque y el barrio más antiguo](https://www.chehagamos.com/blog/que-hacer-en-san-telmo) (`que-hacer-en-san-telmo`) | 2026-11-30 | src/blog/articulos/ |
+| 5 | guia | [Qué hacer en verano en Buenos Aires si te quedás en la ciudad](https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires) (`que-hacer-en-verano-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 6 | guia | [Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar](https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires) (`que-hacer-gratis-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 7 | guia | [Planes con amigos sin gastar plata en Buenos Aires](https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires) (`planes-con-amigos-sin-gastar-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
+| 8 | guia | [Qué hacer en Navidad y Año Nuevo en Buenos Aires](https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires) (`que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
+| 9 | guia | [Qué hacer en Palermo: parques, museos y calles para caminar](https://www.chehagamos.com/blog/que-hacer-en-palermo) (`que-hacer-en-palermo`) | 2026-12-01 | src/blog/articulos/ |
+| 10 | lugar | [Altitude Trampoline Park](https://www.chehagamos.com/lugares/altitude-trampoline) (`altitude-trampoline`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,6 +29,9 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
+- lugar · Borges 1975 (2026-12-02)
+- lugar · Club del Escape (2026-12-02)
+- lugar · Ecoparque de Buenos Aires (2026-12-02)
 - lugar · Escape Games (2026-12-02)
 - lugar · Eureka, desafío de escape (2026-12-02)
 - lugar · Florería Atlántico (2026-12-02)
@@ -56,6 +59,3 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Bar Oviedo (2026-12-03)
 - lugar · Bar Portuario (2026-12-03)
 - lugar · Bar Vía 71 (2026-12-03)
-- lugar · Bebop Club (2026-12-03)
-- lugar · Biblioteca Nacional Mariano Moreno (2026-12-03)
-- lugar · Boca a Boca (2026-12-03)

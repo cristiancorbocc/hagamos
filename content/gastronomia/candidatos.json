@@ -132,19 +132,6 @@
       "falta": "12/12: Turismo BA dice Av. Alicia Moreau de Justo 420 y el sitio oficial (sorrentorestaurante.com.ar) dice 410: no afirmar número hasta resolverlo. Falta coordenadas de OSM y un medio con fecha."
     },
     {
-      "id": "estilo-campo",
-      "nombre": "Estilo Campo",
-      "rubro": "parrillas",
-      "barrio": "Puerto Madero",
-      "direccion": "Av. Alicia Moreau de Justo 1840",
-      "sello": "iconico",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/estilo-campo",
-        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-      ],
-      "falta": "Una fuente independiente que confirme que sigue abierto (sitio o redes oficiales, o un medio con fecha); barrio y coordenadas con OpenStreetMap; foto exacta de Commons o de referencia. (10/12: segunda fuente no alcanzó: solo notas de 2019/2023 o listados sin fecha)."
-    },
-    {
       "id": "kalis-pizza",
       "nombre": "Kalis Pizza",
       "rubro": "pizzerias",
@@ -334,7 +321,7 @@
       "fuentes": [
         "https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne"
       ],
-      "falta": "14/12: Time Out (08/03/2026) y Godiamo abren hoy y coinciden en Dellepiane Norte 5101, Villa Lugano. Falta confirmar 2 años o más abierto (Instagram da 429, Tripadvisor 403)."
+      "falta": "14/12: Time Out (08/03/2026) y Godiamo abren hoy y coinciden en Dellepiane Norte 5101, Villa Lugano. Falta confirmar 2 años o más abierto (Instagram da 429, Tripadvisor 403). 15/12: ninguna fuente abierta da el año de apertura."
     },
     {
       "id": "di-berni",
@@ -346,7 +333,7 @@
         "https://www.iprofesional.com/turismo/433902-el-bodegon-con-las-comidas-mas-abundantes-de-buenos-aires-donde-queda",
         "https://www.cronista.com/clase/gourmet/el-bodegon-de-parque-patricios-que-deja-curiosos-mensajes-y-ya-es-un-nuevo-favorito"
       ],
-      "falta": "14/12: iProfesional (02/08/2025) confirma Santa Cruz 20; ojo: la nota del Cronista listada antes es de otro bodegón (Pepiri 320). Falta una segunda fuente propia y la antigüedad (2 años o más)."
+      "falta": "14/12: iProfesional (02/08/2025) confirma Santa Cruz 20; ojo: la nota del Cronista listada antes es de otro bodegón (Pepiri 320). Falta una segunda fuente propia y la antigüedad (2 años o más). 15/12: sigue sin aparecer el año de apertura (iProfesional 02/08/2025 y Diario El Observador no lo dicen)."
     },
     {
       "id": "gardiner",
