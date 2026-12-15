@@ -14,6 +14,8 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
   YouTube, en `youtube.sha256`). `huella-video.mjs` lo controla en `validate.mjs <fecha>` y en `publish.mjs` antes de
   cada turno: si el archivo no es exactamente ése, la pieza no sale y queda en fallas. Antes de dar un día por listo,
   además de validar, mirar la hoja de cuadros de cada video con la voz (que imagen y locución vayan juntas).
+- **Todo nuevo (dueño, 14/12/2026: «No lo quiero más. Todo tiene que ser nuevo»)**: nada de piezas retiradas, reservas
+  de formato viejo ni repeticiones vuelve a salir; cada turno lleva una pieza nueva en molde.
 - **En hora y en forma (dueño, 08/12/2026)**: ninguna pieza entra a la cola sin `render.mjs <stem>` y sus placas
   miradas (`cobertura.mjs --sin-placas` vacío; también después de reescribir una pieza). Video con voz cortada no sale. Un turno sale entre 10 min antes y 5 min después; nada del robot puede
   bloquear "Publicar". Auditoría y causas: `docs/AUDITORIA_REDES_PUBLICACION.md`.

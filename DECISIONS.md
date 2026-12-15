@@ -12,8 +12,9 @@
   próximo turno del robot). Control nuevo `scripts/social/huella-video.mjs` (sha256 del video aprobado en el sello, en
   validate.mjs y en publish.mjs; test `src/social/huella-video.test.ts`). Huella puesta a todas las piezas del 14 al 18/12.
   El comercial original quedó restaurado (`public/redes/v/2026-12-14-4.mp4`, copia en HAGAMOS_fuentes/video-comercial/finales).
-- Pendiente: rehacer el puchero en molde (voz y placa sincronizadas, foto real de puchero o del lugar) para una fecha próxima,
-  y volver a sacar el manifiesto (se puede repetir una vez).
+- Dueño, 14/12 noche: «¿El puchero es contenido viejo? No lo quiero más. Todo tiene que ser nuevo». El puchero queda
+  descartado (no se rehace) y no se re-saca el manifiesto: cada pieza que sale es nueva. Nada de `content/social/retiradas/`
+  ni reservas de formato viejo vuelve a la cola.
 
 ## Ahorro de cupo en las rutinas, con la misma calidad o mejor (14/12/2026, dueño: «bajar el consumo pero subir la calidad»)
 - Hacer los videos (ffmpeg, Remotion, voz, música) corre en GitHub Actions y no gasta cupo de Claude. Lo que gasta es
