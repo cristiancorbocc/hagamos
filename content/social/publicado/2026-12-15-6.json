@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7719599578621691905",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-15T18:29:56.525Z"
+    "at": "2026-12-15T18:29:56.525Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1426933986182807",
@@ -30,6 +31,8 @@
     "titulo": "¿Esto es Londres? No, es Caballito #Shorts",
     "huella": "chehagamos-2026-12-15-6",
     "texto_final": "El Barrio Inglés de Caballito, Área de Protección Histórica desde 2007. El barrio en el sitio: https://www.chehagamos.com/barrios/caballito\n\n#buenosaires #caballito",
-    "link_final": "https://www.chehagamos.com/barrios/caballito"
+    "link_final": "https://www.chehagamos.com/barrios/caballito",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
