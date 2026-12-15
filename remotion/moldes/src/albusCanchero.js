@@ -42,7 +42,7 @@ const brazo = (d, extra = '') => `<path d="${d}" fill="none" stroke="${C.tinta}"
 const puno = (x, y) => `<circle cx="${x}" cy="${y}" r="25" fill="${F.claro}" stroke="${C.tinta}" stroke-width="${L * 0.8}"/><path d="M${x - 12} ${y - 6} q6 -5 12 0 q6 -5 12 0" fill="none" stroke="${C.tinta}" stroke-width="3.5" stroke-linecap="round"/>`;
 
 /**
- * p: { cara: 'canchero'|'gana'|'ceja', brazos: null|'cruzados'|'puno'|'dosPunos'|'senala'|'celular',
+ * p: { cara: 'canchero'|'gana'|'ceja'|'guino'|'duerme', squash, brazoAng (grados), brazos: null|'cruzados'|'puno'|'dosPunos'|'senala'|'celular',
  *      salto (px hacia arriba), viento (0..1, el pañuelo), cola (grados), cabeza (grados), mochila (bool), mirar }
  */
 export function albus2(p = {}) {
@@ -50,7 +50,7 @@ export function albus2(p = {}) {
   const cab = p.cabeza ?? -4;
   const v = p.viento ?? 0.5;
   const salto = p.salto ?? 0;
-  const ojoTipo = cara === 'gana' ? 'feliz' : cara === 'ceja' ? 'abierto' : 'abierto';
+  const ojoTipo = cara === 'gana' ? 'feliz' : cara === 'duerme' ? 'cerrado' : 'abierto';
   const mirar = p.mirar ?? (cara === 'ceja' ? [0, 0] : [9, 3]);
 
   let brazos = '';
@@ -75,7 +75,7 @@ export function albus2(p = {}) {
   return `<g>
   <ellipse cx="200" cy="384" rx="${125 - salto * 0.4}" ry="16" fill="${C.tinta}" opacity="${0.12 - salto * 0.0005}"/>
   ${lineas}
-  <g transform="translate(0 ${-salto}) rotate(${p.inclina ?? 0} 200 384)">
+  <g transform="translate(0 ${-salto}) rotate(${p.inclina ?? 0} 200 384) translate(200 384) scale(${1 + (p.squash ?? 0) * 0.5} ${1 - (p.squash ?? 0)}) translate(-200 -384)">
   <g transform="rotate(${p.cola ?? 0} 112 352)">
     <path d="${colaD}" fill="none" stroke="${C.tinta}" stroke-width="40" stroke-linecap="round"/>
     <path d="${colaD}" fill="none" stroke="${F.pelo}" stroke-width="26" stroke-linecap="round"/>
@@ -94,7 +94,7 @@ export function albus2(p = {}) {
   <path d="M136 256 Q200 286 264 256 L262 274 Q232 290 200 318 Q168 290 138 274 Z" fill="${C.naranja}" stroke="${C.tinta}" stroke-width="${L}" stroke-linejoin="round"/>
   <path d="M176 284 l8 4 M206 296 l8 -4 M196 274 l8 2" stroke="${C.tinta}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
   <circle cx="254" cy="266" r="11" fill="${C.naranjaOsc}" stroke="${C.tinta}" stroke-width="5"/>
-  ${brazos}
+  <g transform="rotate(${p.brazoAng ?? 0} 262 300)">${brazos}</g>
   <g transform="rotate(${cab} 200 258)">
     <g transform="rotate(-6 130 110)"><path d="M98 156 Q86 100 104 46 Q150 78 174 108 Z" fill="${F.pelo}" stroke="${C.tinta}" stroke-width="${L}" stroke-linejoin="round"/><path d="M112 76 Q140 96 154 112 Q124 122 118 146 Q106 110 112 76 Z" fill="${F.orejaIn}"/></g>
     <g transform="rotate(4 270 110)"><path d="M302 156 Q311 116 306 96 L292 88 L302 74 Q300 58 296 46 Q250 78 226 108 Z" fill="${F.pelo}" stroke="${C.tinta}" stroke-width="${L}" stroke-linejoin="round"/><path d="M288 76 Q260 96 246 112 Q276 122 282 146 Q290 118 288 100 Z" fill="${F.orejaIn}"/></g>
@@ -103,8 +103,9 @@ export function albus2(p = {}) {
     <path d="M200 110 L200 138 M184 112 Q186 126 190 136 M216 112 Q214 126 210 136" stroke="${F.raya}" stroke-width="7" stroke-linecap="round" fill="none"/>
     <path d="M100 178 Q116 182 132 176 M100 200 l28 0 M104 222 l24 -6 M300 178 Q284 182 268 176 M300 200 l-28 0 M296 222 l-24 -6" stroke="${F.raya}" stroke-width="7" stroke-linecap="round" fill="none"/>
     <path d="M160 226 Q160 204 200 206 Q240 204 240 226 Q240 258 200 260 Q160 258 160 226 Z" fill="${F.blanco}"/>
-    ${ojo(158, 174, 24, 25, { tipo: ojoTipo, mirar, lado: 1 })}${ojo(242, 174, 24, 25, { tipo: cara === 'ceja' ? 'grande' : ojoTipo, mirar, lado: -1 })}
-    ${cara === 'gana' ? cejas('arriba') : cara === 'ceja' ? cejas('una') : cejas('firme')}
+    ${ojo(158, 174, 24, 25, { tipo: ojoTipo, mirar, lado: 1 })}${ojo(242, 174, 24, 25, { tipo: cara === 'ceja' ? 'grande' : cara === 'guino' ? 'cerrado' : ojoTipo, mirar, lado: -1 })}
+    ${cara === 'gana' ? cejas('arriba') : cara === 'ceja' ? cejas('una') : cara === 'duerme' ? '' : cejas('firme')}
+    ${cara === 'duerme' ? `<text x="318" y="150" font-family="Archivo, sans-serif" font-weight="900" font-size="44" fill="${C.naranja}" stroke="${C.tinta}" stroke-width="3">z</text><text x="350" y="112" font-family="Archivo, sans-serif" font-weight="900" font-size="30" fill="${C.naranja}" stroke="${C.tinta}" stroke-width="3">z</text>` : ''}
     <path d="M188 204 Q200 200 212 204 Q212 212 200 220 Q188 212 188 204 Z" fill="${F.nariz}" stroke="${F.raya}" stroke-width="4.5" stroke-linejoin="round"/>
     ${boca(cara === 'gana' ? 'gana' : 'canchera')}
     <path d="M166 226 L100 214 M166 234 L102 240 M234 226 L300 214 M234 234 L298 240" stroke="${C.tinta}" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>

@@ -4,7 +4,8 @@
  *
  * Reglas: siempre decorativo (`aria-hidden`, alt vacío), chico, nunca tapa contenido ni botones y nunca recibe toques
  * (`pointer-events: none` en el CSS). Las animaciones viven en `Albus.css`, que se baja aparte (app.css está al
- * límite de 11 kB) y se apagan con `prefers-reduced-motion`. Las poses son los dibujos del dueño (WebP de 200 px en `public/marca/albus/`).
+ * límite de 11 kB) y se apagan con `prefers-reduced-motion`. Las poses son Albus 2.0 (dueño, 15/12/2026: canchero, pañuelo naranja, no habla), WebP de 200 px en
+ * `public/marca/albus/` dibujados con `remotion/moldes/src/albusCanchero.js` (composición `albus-pose`).
  */
 import { useEffect } from 'react';
 

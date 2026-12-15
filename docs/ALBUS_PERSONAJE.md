@@ -1,4 +1,8 @@
-# Albus 2.0 — personaje (dirección aprobada por el dueño el 14/12/2026; falta aprobar el dibujo)
+# Albus 2.0 — personaje (aprobado y en uso desde el 15/12/2026)
+
+Dueño, 15/12/2026: «Está muy bien. Me gustaría que lo animarás con esa actitud. Reemplazalo». Reemplazó al Albus tierno en
+los videos (`AlbusAnim.tsx`, con las acciones `gana` y `llega`) y en las 8 poses del sitio (`public/marca/albus/*.webp`,
+mismos nombres; se regeneran con la composición `albus-pose` de `remotion/moldes`). Video de muestra: composición `albus-demo`.
 
 Pedido del dueño (14/12/2026): «No un Albus tan tierno, quiero un Albus más canchero, más rebelde, más power, más
 motivador, más inspirador… que va hacia adelante, que lucha, que busca siempre algo nuevo». Modelo de uso: el pájaro de

@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Marca: Albus 2.0 reemplaza al Albus tierno en videos y sitio (15/12/2026, dueño: «Está muy bien. Me gustaría que lo animarás con esa actitud. Reemplazalo»)
+- El 14/12 el dueño pidió un Albus «más canchero, más rebelde, más power» y corrigió: «No tiene que hablar. Igual que el pájaro de Duolingo… un gato canchero como cuando ganás en Duolingo». Aprobó la hoja de 8 poses.
+- Mismo gato atigrado, con pañuelo naranja, mirada de costado, media sonrisa, muesca en la oreja y cola en alto. Sin frases ni globos.
+- Videos: todas las acciones usan el dibujo nuevo; se suman `gana` y `llega`. Sitio: las 8 poses con los mismos nombres. Los videos ya sellados de la cola no se tocan (huella sha256).
+
 ## Marca: el manifiesto es la vibra de la marca; versión horizontal en YouTube (14/12/2026, dueño)
 
 - «Ese vídeo me encanta. Todos los comerciales tienen que tener esa vibra.» Pidió la versión horizontal para YouTube el

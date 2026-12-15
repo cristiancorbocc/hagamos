@@ -45,8 +45,12 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 - Siempre se miran antes de usarlas.
 
 ### Albus
+- **Albus 2.0 desde el 15/12/2026 (dueño: «Está muy bien. Me gustaría que lo animarás con esa actitud. Reemplazalo»):**
+  canchero, pañuelo naranja al viento, media sonrisa, no habla (como el búho de Duolingo). Personaje y poses en
+  `docs/ALBUS_PERSONAJE.md`; dibujo en `remotion/moldes/src/albusCanchero.js`. Acciones de actitud: `gana` (festejo
+  tipo Duolingo) y `llega` (entrada canchera); las de siempre se traducen solas al dibujo nuevo (`aDos` en `AlbusAnim.tsx`).
 - Solo en la placa final (nunca Bondi).
-- Hace una acción tierna distinta en cada molde: pelotita, señala, mariposa, salta, lupa, charco, baila, moneda, paraguas,
+- Hace una acción distinta en cada molde: pelotita, señala, mariposa, salta, lupa, charco, baila, moneda, paraguas,
   despertador, estrella, tren.
 - **La acción sale del tema del video (dueño, 13/12/2026: "El contexto del video debe considerar la animación de Albus.
   En este caso, hablaba del tren"):** Albus hace algo del mismo mundo que cuenta la pieza (escapada en tren → maneja la
