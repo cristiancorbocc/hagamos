@@ -479,7 +479,15 @@ function terminadasSinCopias(terminadas: readonly AgendaEvent[], vigentes: reado
 
 /** Actividad de la agenda oficial como schema.org Event, con la fuente original como URL. */
 /** "La ratonera en Teatro Liceo: fechas y horarios", del más completo al más corto. */
+/** Fichas en pos. 8 a 10 con casi 0 clics (prioridad SEO #13, 15/12/2026): el título dice artista, lugar y días; se mide el 29/12. */
+const EVENT_SEO_TITLE_OVERRIDES: Readonly<Record<string, string[]>> = {
+  'cur-margarita-en-vivo-campo-de-polo': ['Margarita en vivo en el Campo Argentino de Polo: 17, 18 y 19 de diciembre', 'Margarita en vivo, Campo de Polo: 17 al 19 de diciembre'],
+  'cur-concierto-de-navidad-floralis-2026': ['Concierto de Navidad gratis en la Floralis: 18 y 19 de diciembre', 'Concierto de Navidad en la Floralis: 18 y 19 de diciembre'],
+};
+
 export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
+  const over = EVENT_SEO_TITLE_OVERRIDES[e.id];
+  if (over) return over;
   const t = conFecha ? `${displayTitle(e.title)} (${fechaCorta(e.start)})` : displayTitle(e.title);
   const venue = e.venue ? e.venue.split(' · ')[0]!.trim() : '';
   return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t];

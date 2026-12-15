@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (15/12/2026)
+- Revisión rotativa: 10 ítems al día de hoy (7 planes: familia-020 y carta-025 a 030, sin cambios de contenido, `updatedAt`; 3 guías (chicos, lluvia, pareja): sin cambios; al poner `updated` el test best-in-class exige 600 palabras y no llegan (529 y 413), quedan para ampliar).
+- Lugares: +5 verificados con 2+ fuentes (Club S.A.B.E.R., Bodegón del Club Kimberley, Los Campeones, Chichilo, La Ochavita; Parque Chas, Villa Devoto, Barracas, Mataderos, Villa General Mitre, con intro nueva). Total 676 de 750 (meta 10x). Quedaron 5 de los 10 a 15: sin fuente reciente para experiencias ni speakeasy fuera de Palermo. Fotos: referencia de rubro (`photo: false`), sin hallazgo en Commons (API saturada).
+- Analista: tarea #13 hecha (títulos de Margarita en vivo y Floralis, se miden el 29/12). Sin propuesta aprobada pendiente y sin mejora de UX chica hoy.
+- Blog: ningún artículo nuevo (las prioridades no pedían guías; menos y mejor).
+- Propuestas nuevas: #35 "Esta semana si llueve" en la portada, #36 títulos con fecha y lugar en fichas de agenda, #37 "Los 3 gratis de hoy" por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
 ## Redes: todos los videos nuevos con la potencia del manifiesto; Albus documentado (15/12/2026, dueño)
 - «Me gustaría que los videos salgan con la potencia del video comercial que subimos hoy. Los videos que ya están creados y programados que queden. Los nuevos me gustaría que tuvieran esa vibra y ese nivel de edición.»
 - Hecho: `conPotencia` (`remotion/moldes/src/Potencia.tsx`) envuelve los 10 moldes con el desenfoque de movimiento y el grano del comercial (probado: mismo audio, subtítulos nítidos); lista «Vara manifiesto» de 9 puntos en `docs/REDES_MOLDES.md`. Lo ya sellado no se toca.

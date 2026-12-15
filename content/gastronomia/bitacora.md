@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-15 — curador gastronómico (tanda puntual pedida por el coordinador)
+
+- **Sumados (5):** Club S.A.B.E.R. Vermutería (Parque Chas), Bodegón del Club Kimberley (Villa Devoto), Los Campeones (Barracas, pizzería), Chichilo (Villa General Mitre según OSM; las notas dicen La Paternal) y La Ochavita (Mataderos). Todos con foto de referencia (`photo: false`). Total: 676. Intro nueva de Villa General Mitre.
+- **Fuentes abiertas hoy:** S.A.B.E.R.: Canal26 (06/03/2025), Cronista (25/01/2025), Perfil (30/07/2025), iProfesional (16/03/2026). Kimberley: C5N (26/02/2026), Time Out (2024), Perfil (2025). Los Campeones: Turismo BA, Canal26 (31/05/2026), Cronista (2023). Chichilo: La Nación (01/08/2026 y 12/11/2025), Cronista, Time Out. La Ochavita: Canal26 (15/01/2026), Infogastronómica (26/12/2023: diez años), Time Out (10/2024). Coordenadas: Nominatim.
+- **Re-verificados (0):** no tocados en esta tanda puntual.
+- **Salió:** nadie.
+- **No entraron:** Buffet GEVS y Club Buchardo (solo notas de 2023-2024), Los Martínez (una sola fuente), La Fonda del Artigas (Agronomía; una fuente y abrió en agosto de 2025), Bodegón Sahores (el bodegón sale solo en una nota), El Parrillón de Versalles y Acacia Negra (solo Time Out), Café Olimpo (solo Guardian y Time Out), Rayuela Bar y La Vuelta (sin segunda fuente). Mr. Ho ya no está en Floresta (se mudó a Retiro en 2019).
+- **Sin experiencias:** no apareció una fuente abierta reciente para escape rooms, karting ni escalada en barrios con poca cobertura.
+- **Fuentes que fallaron:** inkl.com (403), Time Out de barrios para Liniers, Villa Luro y Monte Castro (no existen).
+
 ## 2026-12-14 — curador gastronómico
 
 - **Sumados (2):** Piegari Ristorante (Retiro, restaurante, Restaurante Icónico) y Marcelo Restaurante (Puerto Madero, restaurante, Restaurante Icónico). Total: 671 lugares en la guía. Los dos con foto de referencia (`photo: false`). Mejor 2 perfectos que 10 dudosos.

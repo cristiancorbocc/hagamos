@@ -673,4 +673,9 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'parque-naciones-unidas': [-34.58162, -58.39416],
   'plaza-sucre-parques-nacionales': [-34.55986, -58.44924],
   'plaza-primero-de-mayo': [-34.61151, -58.39812],
+  'club-saber-vermuteria': [-34.58649, -58.47637],
+  'bodegon-club-kimberley': [-34.60389, -58.50509],
+  'los-campeones-barracas': [-34.63828, -58.37451],
+  'chichilo-cantina': [-34.60605, -58.46828],
+  'la-ochavita-mataderos': [-34.65291, -58.50241],
 };
