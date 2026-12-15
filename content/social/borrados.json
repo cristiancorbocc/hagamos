@@ -64,5 +64,12 @@
     "motivo": "Música de videojuego (dueño, 08/12: «bajá el video»). Pendiente desde el 08/12 porque el permiso viejo no dejaba.",
     "at": "2026-12-10T15:44:01.769Z",
     "noBorrado": "The video that you are trying to update cannot be found. Check the value of the <code>id</code> field in the request body to ensure that it is correct."
+  },
+  {
+    "network": "facebook",
+    "id": "1515745930450652",
+    "stem": "2026-12-14-4",
+    "motivo": "Dueño 14/12 22:20: la voz no va en sintonía con las tres opciones (el video se corrige y vuelve más adelante)",
+    "at": "2026-12-15T02:07:42.496Z"
   }
 ]
