@@ -7,41 +7,72 @@ pista y se vuelve a mirar. No se copian textos ni fotos. Detalle: `docs/PROTOCOL
 
 ## @conociendo.ba (Meta)
 
-### 2026-12-14 · https://www.instagram.com/p/Dg8obxBka5c/
-- Lugares: Av. Santa Fe 3253
+### 2026-12-15 · https://www.instagram.com/reel/Dg_JIYUx9pn/
+- Lugares: Av. Casares 3500, Palermo.
+- Dice gratis (confirmarlo en la fuente).
 
-> Pasamos por el Alto Palermo y así está decorado para Navidad 🎄 Y afuera, un árbol enorme para la foto 📸
-> 📍 Av. Santa Fe 3253
+> Sabías que podés visitar el Jardín Japonés GRATIS en Buenos Aires? 🇯🇵🎌⛩️
+> Uno de los rincones más lindos y tranquilos de la ciudad tiene un beneficio especial para residentes argentinos: los martes podés ingresar sin pagar entrada, presentando tu DNI físico. 🇦🇷
+> Ubicado en Palermo, dentro del Parque Tres de Febrero, es un paseo ideal para desconectarse un rato y disfrutar de la cultura japonesa.
+> Durante la visita vas a encontrar:
+> 🌉 Sus tradicionales puentes rojos.
+> 🐟 Lagos con carpas koi.
+> 🌳 Jardines y paisajes típicos japoneses.
+> 🏯 Espacios de exposiciones y cultura japonesa.
+> 📍 Av. Casar…
 
 ## @baires.secreta (Meta)
 
-### 2026-12-14 · https://www.instagram.com/p/Dg8WhkyCJjj/
-- Lugares: Cero + Infinito, Ciudad Universitaria, Nuñez
+### 2026-12-15 · https://www.instagram.com/p/Dg-7HLMFPar/
+- Fechas que menciona: 17 de diciembre
+- Dice gratis (confirmarlo en la fuente).
 
-> Ni Manhattan, ni Europa. Es la UBA y un orgullo nacional que vale la pena conocer: el Pabellón Cero Infinito es una maravilla de la arquitectura.
-> ¿Querés saber más? 👀🔥
-> Todos los detalles, en el link de nuestra bio.👀
-> 📍 Cero + Infinito, Ciudad Universitaria, Nuñez
-> #atracciones
+> ¿Te quedaron regalos para el último momento? Buenos Aires suma desde este 17 de diciembre mercados navideños en Parque Patricios, Villa Urquiza y Parque Centenario.🎉
+> 📅Más ferias y planes gratis antes de Nochebuena, en el link de nuestra bio.☀️
+> #lifestyle #comerybeber
+
+### 2026-12-15 · https://www.instagram.com/p/Dg-4g_2F5Dg/
+- Fechas que menciona: 19 de diciembre, este viernes
+- Dice gratis (confirmarlo en la fuente).
+
+> 🗓️Este viernes 18 y sábado 19 de diciembre a las 19 hs hay conciertos de Navidad con entrada libre en la Casa de la Cultura. Mirá la programación completa en el enlace de la BIO y en Bairessecreta.com🤩
+
+### 2026-12-15 · https://www.instagram.com/p/Dg92xrUFZN9/
+- Fechas que menciona: 19 de diciembre
+- Dice gratis (confirmarlo en la fuente).
+
+> Si te gusta cerrar el año con un concierto gratis en Buenos Aires: Jurassic Park, James Bond y Noche de Paz suenan en una iglesia de casi dos siglos 🎶
+> Sumate al Ciclo de Conciertos 2026 de la Catedral Anglicana de San Juan Bautista, la iglesia no católica romana más antigua de Sudamérica.
+> 🎬 Bandas de sonido: Pirates of the Caribbean, 007 James Bond, Jurassic Park y Superman
+> 🎄 Navidad en versión jazz-pop: Navidad, Navidad; Blanca Navidad y Noche de Paz
+> 🇮🇹 Clásicos italianos: Caruso y O Sole Mio
+> 🗓️ Sábado 19 de diciembre, 18:00
+> 💸 Entrada libre, por orden de llegada hasta completar la capa…
 
 ## @paseando.en.ba (Meta)
 
-### 2026-12-14 · https://www.instagram.com/reel/Dg8i2n-Bju9/
-- Fechas que menciona: 20 de diciembre, este sábado
-
-> Aca info del Día del Brunch 👇🏻
-> Es un evento que organiza Morfy App y del que participan más de 100 cafeterías de CABA y GBA, como Tienda de Café, Le Pain Quotidien, Café Paulin, Forno y muchas más.
-> 📅 Es este sábado 19 y domingo 20 de diciembre.
-> 🍰 El brunch para dos sale $20.000 ($10.000 por persona) e incluye dos infusiones, dos jugos, una opción salada y una porción de torta. La propuesta varía según la cafetería.
-> 📲 ¡La preventa ya arrancó! Tenés que descargarte la app Morfy, tocar el banner del Día del Brunch y ahí podés ver todas las propuestas, elegir la cafetería y comprar para el sá…
+Sin posts nuevos.
 
 ## @timeout.buenosaires (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/p/Dg-Oqw0EY_P/
+
+> ¿Y si ir a buscar un paquete se convierte en el plan? 🍻
+> A veces no hace falta organizarse demasiado para encontrarse con alguien. Una vuelta por el barrio, un mensaje de WhatsApp y cualquier excusa puede convertirse en una buena oportunidad para compartir un rato.
+> 🍻 Con Social Pick-Up Point by Heineken, retirar una compra de Mercado Libre puede ser el comienzo de una juntada. ¿Cómo funciona? Vas a uno de los bares adheridos a retirar tu paquete y recibís dos Heineken de regalo: una para vos y otra para compartir.
+> La idea es transformar un momento cotidiano del mundo online en una experiencia…
 
 ## @turismobuenosairesok (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/reel/Dg_C4awIZDd/
+
+> Así se ve Belgrano cuando lo mirás desde el cielo 🚁
+> Verde, tranquilo y lleno de lugares para descubrir.
+> ¿Ya lo recorriste? 👇
+> Para más planes, link en la bio.
+> Buenos Aires, abierta todo el año.
+> 📹: sebaolazabal
+> #Belgrano #Barrio #BuenosAires #Turismo
 
 ## @buenosaires (Meta)
 
@@ -49,13 +80,12 @@ Sin posts nuevos.
 
 ## @buenosaires.laposta (Meta)
 
-### 2026-12-14 · https://www.instagram.com/reel/Dg8UYIhSWvY/
-- Lugares: Honduras 3809, Palermo. 🕒 Abierto todos los días de 8 a 20 h.
+### 2026-12-15 · https://www.instagram.com/reel/Dg-8zWPSpQ3/
 
-> Melcha Café de Especialidad ☕️ Un espacio en Palermo ideal para disfrutar de un buen café, brunch y momentos para quedarse melchacoffee
-> Con una propuesta que combina café de especialidad, platos dulces y salados, un ambiente cálido y una onda pet friendly, es una excelente opción para hacer una pausa y disfrutar.
-> Además, próximamente van a estar realizando sesiones de After Office con música en vivo, una propuesta ideal para disfrutar de buena música y compartir algo rico. La próxima fecha será anunciada en su perfil, así que estén atentos para no perdérsela.
-> 📍 Honduras 3809, Palermo. 🕒 Abie…
+> 🍜 Caramel Store estrenó su nueva estación de ramen en Shopping Plaza Oeste y promete convertirse en una parada obligatoria para los fanáticos de la comida asiática caramel.kiosco
+> La propuesta es súper divertida: podés elegir entre una gran variedad de ramen instantáneos importados, agregarles tus ingredientes favoritos y prepararlos en el momento para disfrutar de una experiencia diferente.
+> Además, encontrás un montón de golosinas importadas, snacks asiáticos y productos que seguramente viste en las redes.
+> Yo fui a conocer la sucursal de Plaza Oeste, ubicada en el segundo nivel, pero también …
 
 ## @turistaenbuenosaires (Meta)
 
@@ -67,40 +97,57 @@ Sin posts nuevos.
 
 ## @camaraturista (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/reel/Dg-QB3WRQSD/
+- Lugares: Plaza de las Naciones Unidas, Palermo
+- Fechas que menciona: 19 de diciembre, este viernes
+- Dice gratis (confirmarlo en la fuente).
+
+> Show Navideño Gratuito en la Floralis🎄🎅🏼
+> Este viernes 18 y sábado 19 de diciembre, de 18 a 23 h, la Floralis Generica se llena de Navidad con música en vivo, un árbol gigante, pesebre, instalaciones de luces para sacarte fotos, ballety Papá Noel para los más chicos✨✨🎅🏼
+> Tambien habra patio gastronómico con foodtrucks, y el plato fuerte es “Un sueño navideño”, una versión de El Cascanueces con bailarines del ISA del Teatro Colón, a las 21 h los dos días. 🩰
+> Comenta Floralis y te envio el cronograma completo🥰
+> 📍 Plaza de las Naciones Unidas, Palermo
+> 💸 Entrada libre y gratuita
+> ⏰ Viernes y S…
 
 ## @vamos_gratis (Meta)
 
-### 2026-12-14 · https://www.instagram.com/reel/Dg8Y8ykh-dB/
-- Lugares: Plaza de las Naciones Unidas – Floralis Genérica.
-- Fechas que menciona: 16 de diciembre, 17 de diciembre, 19 de diciembre
+### 2026-12-15 · https://www.instagram.com/reel/Dg-coQdshvi/
+- Fechas que menciona: 28 de febrero
 - Dice gratis (confirmarlo en la fuente).
 
-> 🎄 NAVIDAD EN BUENOS AIRES 2026: ACTIVIDADES Y EVENTOS GRATIS
-> La Ciudad ofrece distintas propuestas gratuitas para disfrutar de la Navidad, con conciertos, espectáculos, música en vivo y actividades para toda la familia.
-> ✨ CONCIERTOS DE VILLANCICOS EN IGLESIAS
-> ▪️ Miércoles 16 de diciembre · 20 h
-> Basílica del Espíritu Santo – Parroquia Nuestra Señora de Guadalupe (Palermo).
-> Presentación del coro de niños de los colegios Etcheverry Bonero, Misericordia y San Pablo.
-> ▪️ Jueves 17 de diciembre · 20.30 h
-> Iglesia Nuestra Señora del Pilar (Recoleta).
-> Concierto de Navidad con un ensamble de 100 voces, …
+> FORMACIÓN ARTÍSTICA GRATUITA EN DANZA Y CANTO CORAL | CONVOCATORIA 2027
+> Una propuesta de la Secretaría de Cultura de la Nación, a través de la Dirección Nacional de Elencos Estables, con convocatoria abierta a chicos y adolescentes de todo el país.
+> ¿Cómo inscribirse?
+> La postulación se realiza exclusivamente a través del Registro Federal de Cultura:
+> https://somos.cultura.gob.ar/
+> Debe realizarla un adulto responsable del menor.
+> Fecha límite de inscripción: 28 de febrero de 2027.
+> Las actividades comenzarán en marzo de 2027.
+> Dirección de cursada:
+> Sánchez de Bustamante 59, barrio de Almagro, Ciudad…
 
-### 2026-12-14 · https://www.instagram.com/reel/Dg8SkJLMKH0/
+### 2026-12-15 · https://www.instagram.com/p/Dg-EnMQkYMn/
+- Lugares: Basílica de María Auxiliadora y San Carlos
+- Fechas que menciona: 20 de diciembre
 - Dice gratis (confirmarlo en la fuente).
 
-> SUBTE GRATIS CON DNI PARA JUBILADOS Y PENSIONADOS DE CABA
-> 🚇 El beneficio es para jubilados, pensionados y retirados de las Fuerzas Armadas y de Seguridad que tengan domicilio en la Ciudad de Buenos Aires registrado en el DNI y perciban hasta 2,5 haberes mínimos.
-> 📲 ¿Cómo activarlo?
-> Tenés dos modalidades:
-> 1. Online: ingresá a esta página:
-> https://buenosaires.gob.ar/tramites/boleto-gratuito-para-jubilados-pensionados-y-retirados
-> Iniciá el trámite con tu usuario y contraseña de miBA y seguí los pasos indicados.
-> Una vez aprobada la solicitud, recibirás una confirmación por WhatsApp. La notificaci…
+> 🎶 Misa Criolla en la Basílica de María Auxiliadora: un gran concierto con entrada gratuita en Almagro.
+> El domingo 20 de diciembre se realizará el último concierto del año del Ciclo de Conciertos Don Bosco 2026.
+> Se interpretarán la Misa Criolla y Navidad Nuestra, de Ariel Ramírez y Félix Luna, en una presentación con 6 coros, 200 voces, conjunto instrumental y solista.
+> La dirección estará a cargo del maestro Mariano Delli Quadri (mariano_delli_quadri), junto al Ensamble Nexus.
+> 📍 Basílica de María Auxiliadora y San Carlos
+> Av. Hipólito Yrigoyen 3999, Almagro.
+> 📅 Domingo 20 de diciembre
+> 🕣 20:30…
 
 ## @planazo.ok (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/reel/Dg-ek-3T0em/
+
+> ¡Mirá qué planazo! Te queremos mostrar estas promos porque sabemos que te encantan.
+> En Americanísima podés armar tu outfit para estas fiestas: vestidos, pantalones, tops de fiesta, calzado, carteras y hasta perfumes importados. ¡Tenés de todo para elegir!
+> Apúrate porque  todo diciembre tenés un 30% de descuento abonando de contado en efectivo, además de promos bancarias 🙌👏
 
 ## @amartebsas (Meta)
 
@@ -112,125 +159,108 @@ Sin posts nuevos.
 
 ## @buenosaires.ar (Meta)
 
-### 2026-12-14 · https://www.instagram.com/p/Dg8geE6mmwi/
+### 2026-12-15 · https://www.instagram.com/reel/Dg_MFzcucGm/
+- Lugares: Av. Corrientes 222, Piso 19, barrio de San Nicolás.
 
-> 🏛️ Buenos Aires también nos sorprende a través de sus fachadas, maravillosas, ¿no les parece?
-> 🇦🇷 Es que entre avenidas, calles y esquinas, la ciudad guarda algunas de las más increíbles. Palacios, cúpulas, balcones, esculturas y detalles que muchas veces pasan desapercibidos… hasta que alguien levanta la mirada.
-> 🔎 Cada edificio cuenta una parte de la historia de BA y, juntos, forman ese paisaje porteño que la hace tan especial.
-> 1️⃣ Palacio de las Aguas Corrientes, Balvanera.
-> 2️⃣ Ex. Bank Boston, San Nicolás.
-> 3️⃣ Palacio de los Lirios, Balvanera.
-> 4️⃣ Edificio Otto Wulff, San Nicolás.
-> 5️⃣ Ca…
+> ✨️ "En lo alto del edificio Comega, un clásico de la arquitectura art déco porteña, en la intersección de las avenidas Corrientes y Alem, se ubica este bar-restaurant donde locales y turistas están redescubriendo a la ciudad entre sabores y tragos de altura", reseña de Vogue Mexico sobre Trade Sky Bar, sin lugar a dudas uno de los mejores Rooftop de Buenos Aires.
+> 🌃 Todo es visible desde las alturas... ¿Qué lugares pueden reconocer? ¿Lo visitaron alguna vez?
+> 🥃 Abierto todos los días desde las 18 hs. Se recomienda reservar en el link de la bio del Trade.SkyBar.
+> 📍Av. Corrientes 222, Piso 19, b…
 
 ## @modoturista (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/reel/Dg-8Nzvz_Ox/
+- Fechas que menciona: 11/12, 31/12, 14/12, 20/12
+
+> AHORRÁ PARA TU VIAJE DE FIN DE AÑO
+> 🚍🇦🇷☀️🏖️⛰️🌊
+> En centraldepasajes.ar activaron unas promos re copadas para aprovechar y ahorrar unos mangos en tu viaje para visitar la familia durante las fiestas o para una escapada de fin de año. 👏🏻
+> Promos: 💸
+> En la app: 25% OFF + 3 cuotas sin interés
+> Pagando con Mercado Crédito.
+> Tope de descuento: $15.000.
+> Vigente del 11/12 al 31/12.
+> Se aplica solo: al pagar, la app te lleva a Mercado Pago, elegís Mercado Crédito y ya ves el descuento.
+> 💻 En la web: 20% OFF + 3 cuotas sin interés
+> Pagando con Tarjeta de Crédito de Mercado Pago.
+> Tope de descuento: $10.0…
 
 ## @destino.baires (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/reel/Dg_J9OIpd9f/
+- Lugares: Av. del Libertador 15900, San Isidro, Buenos Aires.
+
+> Ya sabias esto?
+> La tradición de una parrilla clásica de San Telmo también llegó a zona norte en Buenos Aires.
+> La Brigada | labrigada.sanisidro
+> Se encuentra en San Isidro y es una de las nuevas propuestas gastronómicas de la zona, que mantiene la esencia y las tradiciones de su casa original en San Telmo, incluyendo una de sus costumbres más características: cortar la carne con cuchara para demostrar la terneza de sus cortes.
+> En su carta vas a encontrar una amplia variedad de opciones, con especialidades como la entraña y el ojo de bife, además de entradas y postres clásicos. A esto se suma una…
 
 ## @todomundosantelmo (Meta)
 
-### 2026-12-14 · https://www.instagram.com/reel/Dg8eCQCoBAT/
-- Lugares: Anselmo Aieta 1095 · San Telmo
-- Fechas que menciona: 19/12, este sábado
-- Dice gratis (confirmarlo en la fuente).
-
-> Este sábado recibimos con alegría una vez más a saveriomaccne en Todo Mundo! Su blues eléctrico, crudo y personal se fue forjando en las calles de San Telmo y llegó hasta los escenarios de Europa.
-> 🍸 Tragos y cocina hasta tarde
-> 🎟️ Entrada libre
-> 📅 Sábado 19/12 · 23:59 hs
-> 📍 Anselmo Aieta 1095 · San Telmo
-> 🛎️ Reservá tu lugar desde nuestra web
-
-### 2026-12-14 · https://www.instagram.com/reel/Dg8dm1JID3D/
-- Lugares: Anselmo Aieta 1095 · San Telmo
-- Fechas que menciona: 17/12
-- Dice gratis (confirmarlo en la fuente).
-
-> Este jueves en Todo Mundo! xmode.ok presenta Depeche Mode Live Experience: un show inmersivo que recrea el sonido, la intensidad y la atmósfera inconfundible de esta emblemática banda.
-> 🍽️ Cena-show con entrada libre
-> 📅 Jueves 17/12 · 21:30 hs
-> 📍 Anselmo Aieta 1095 · San Telmo
-> 🛎️ Reservá tu lugar desde nuestra web
-
-### 2026-12-14 · https://www.instagram.com/reel/Dg8dbC_ITeh/
-- Lugares: Anselmo Aieta 1095 · San Telmo
-- Fechas que menciona: 18/12, este viernes
-- Dice gratis (confirmarlo en la fuente).
-
-> Este viernes recibimos en Todo Mundo! a rocklovers.banda para una trasnoche de rock internacional. Si ya viniste, sabés que no te lo podés perder!
-> 🍸 Tragos y cocina hasta tarde
-> 🎟️ Entrada libre
-> 📅 Viernes 18/12 · 23:59 hs
-> 📍 Anselmo Aieta 1095 · San Telmo
-> 🛎️ Reservá tu lugar desde nuestra web
+Sin posts nuevos.
 
 ## @vivamosba (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/reel/Dg-6calB8hi/
+- Fechas que menciona: hoy
+
+> CONCIERTOS A LA LUZ DE LAS VELAS EN BUENOS AIRES 🕯️
+> Un plan diferente para disfrutar de la música en algunos de los espacios más lindos de la Ciudad de Buenos Aires. Muchos emblemáticos.
+> Hoy les traigo a conocer candlelight.concerts, una propuesta de conciertos en vivo en donde la particularidad es que los escenarios se encuentran iluminados por miles de velas
+> La propuesta cuenta con distintos repertorios musicales y se desarrolla en diferentes espacios de la Ciudad, haciendo que cada concierto sea una experiencia distinta
+> Me parece un plan ideal tanto para disfrutar en pareja como para sorpr…
 
 ## @vivoenpalermo_ (Meta)
 
-### 2026-12-14 · https://www.instagram.com/p/Dg8sQDIFpXS/
-- Lugares: Dónde: Centro Cultural _lacasadelarbol_ — Av. Córdoba 5217, Palermo, CABA.
-- Fechas que menciona: 18 de diciembre, este viernes
+### 2026-12-15 · https://www.instagram.com/reel/Dg-nNxiAMen/
 
-> 🌱🎶 ¡FESTIVAL NATIVO EN PALERMO: MÚSICA EN VIVO Y SIEMBRA COLECTIVA! 🌳✨
-> Este viernes 18 de diciembre llega una noche de música, encuentro y compromiso ambiental.
-> 📍 Dónde: Centro Cultural _lacasadelarbol_ — Av. Córdoba 5217, Palermo, CABA.
-> 🕒 Cuándo: Viernes 18 de diciembre · 20:00 hs.
-> 🎶 Line up & Propuesta:
-> Música en vivo de 0800algo y sashavuela.
-> Siembra colectiva: sembramos todos juntos.
-> 🌿 Organiza: unarbol_ong (Asociación civil dedicada a la regeneración socio ambiental.)
-> 🎟️ Tickets con impacto: Con tu entrada plantás un árbol nativo y sumás vida al ecosistema.
-> Entrada anticipada: $15…
+> ecoparqueba
+
+### 2026-12-15 · https://www.instagram.com/reel/Dg-c24qtjzI/
+
+> ecoparqueba
+
+### 2026-12-15 · https://www.instagram.com/reel/Dg-W4lzBBIH/
+
+> ecoparqueba
 
 ## @depaseitook (Meta)
 
-### 2026-12-14 · https://www.instagram.com/p/Dg8U59REilP/
-- Lugares: encontrá todos los lugares en el carrusel y guardalo para cuando estés buscando …
+### 2026-12-15 · https://www.instagram.com/reel/Dg_Fa7Ly1a7/
+- Lugares: Museo de la Inmigración | Av. Antártida Argentina 1355, Retiro, Buenos Aires.
 
-> GUÍA DE CITAS: EDICIÓN VERANO ☀️
-> ¿buscando ideas de citas en Buenos Aires para estos días de calor? acá va una nueva selección de lugares y planes para salir de la típica cena.
-> en esta edición hay restaurantes con jardín, lugares para tomar algo, un concierto entre velas, un plan al aire libre para ver el atardecer y algunas experiencias bien distintas (en una cenás a oscuras y otra es un cine secreto).
-> ideas para una primera cita, una salida en pareja o simplemente para descubrir lugares distintos en Buenos Aires y hacer algo nuevo este verano.
-> 📍 encontrá todos los lugares en el carrusel y g…
+> ¿De qué país vinieron tus antepasados? 🇦🇷
+> En el Museo de la Inmigración de Buenos Aires podés buscar tu apellido y descubrir en qué barco llegaron tus familiares a Argentina y en qué fecha.
+> El museo funciona en el antiguo Hotel de Inmigrantes, en Retiro, un lugar histórico donde miles de personas que llegaron de Europa, Asia y África recibieron alojamiento, comida y ayuda para empezar una nueva vida.
+> Una visita para conocer la historia de la inmigración en Argentina y descubrir un poquito más de nuestras propias raíces.
+> 📍 Museo de la Inmigración | Av. Antártida Argentina 1355, Retiro, Bueno…
 
 ## @buenosairesrandom (Meta)
 
-### 2026-12-14 · https://www.instagram.com/reel/Dg8Xqr7TWtH/
-- Lugares: Av. Casares 3500, Palermo.
-- Dice gratis (confirmarlo en la fuente).
+### 2026-12-15 · https://www.instagram.com/reel/Dg_G5I9Rgot/
+- Lugares: Dirección: Av. Alicia Moreau de Justo 740, Puerto Madero bairesgrillar
 
-> ¿Cómo entrar gratis al Jardín Japonés en Buenos Aires? 🇯🇵✨
-> Si buscás planes económicos en la ciudad, este clásico de Palermo ofrece ingreso gratuito semanal para residentes argentinos presentando DNI. 🪪
-> 🗓️ ¿Cuándo es? Generalmente los martes (como el beneficio puede variar sin previo aviso, te recomiendo chequear su web oficial antes de ir).
-> 🎟️ ¿Quiénes entran gratis TODOS los días?
-> • Menores de 12 años (con DNI y acompañados por un mayor).
-> • Argentinos y residentes mayores de 65 años (con DNI).
-> • Personas con Certificado Único de Discapacidad (CUD).
-> 💰 Valores de entrada el resto de la s…
+> Nueva apertura en Puerto Madero! 🇦🇷✨
+> bairesgrillar
+> La parrilla argentina que nació en Miami en los 90 y conquistó a Messi en Estados Unidos acaba de abrir su primera sede en el país.🇺🇸🇦🇷🌎
+> Un espacio inspirado en la época dorada de Buenos Aires con cortes premium, pastas, pescados, milanesas y una gran carta de vinos (y en 2027 suman locales en Costanera, Nordelta y Canning). 🔥
+> 📍 Dirección: Av. Alicia Moreau de Justo 740, Puerto Madero bairesgrillar
+> 🕒 Horarios: Dom a jue de 12 a 00 h | Vie y sáb de 12 a 02 h
+> 📲 Reservas: bairesgrill.com.ar / 11 6577-5601
+> ¿Ya conocías Baires Grill bair…
 
 ## @amantesdelmorfi (Meta)
 
-Sin posts nuevos.
+### 2026-12-15 · https://www.instagram.com/reel/Dg--8sxBUe6/
+- Dice gratis (confirmarlo en la fuente).
+
+> 🇧🇷 Maragogi no está barato, ¡está regalado!
+> Entre los cocos en la playa y la excursión a las piscinas naturales, te cuento cómo pagué en este viaje y cómo conseguí ahorrar en mis compras.
+> 📲 Descargar la app de cocoscap es gratis y también podés pagar con Pix. Con el cambio que conseguí en este viaje, ahorré un 10% pagando con la tarjeta Cocos en comparación con Pix. Compré dólares al oficial en la app y usé esos mismos dólares para pagar mis compras.
+> 💳 Un tip para cuando te cobren con el posnet. Si te preguntan si querés pagar en dólares o en reales, elegí reales. 🇧🇷
+> Guardate el reel par…
 
 ## @visitandopaisajes (Meta)
 
-### 2026-12-14 · https://www.instagram.com/reel/Dg8RoK5zD32/
-- Lugares: Laguna de Lobos, Buenos Aires.
-
-> 🌿 ¿Una escapada cerca de Buenos Aires por solo $10.000 por persona? ¡Sí, en Lobos!
-> A poco más de una hora de Capital Federal, la Laguna de Lobos es una opción ideal para disfrutar de un día al aire libre, rodeado de naturaleza y con distintas actividades para hacer.
-> 🌊 Disfrutar del día junto a la laguna.
-> 🚣 Realizar actividades náuticas.
-> 🎣 Salir a pescar.
-> ⛺ Acampar.
-> 🔥 Hacer un asado y compartir el día en familia o con amigos.
-> 💰 Entrada: $10.000 por persona.
-> Una alternativa para desconectar, disfrutar de la naturaleza y hacer una escapada sin alejarte demasiado de Buenos Aires.
-> 📍 Laguna d…
+Sin posts nuevos.
