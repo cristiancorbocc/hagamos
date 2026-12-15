@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7719676451636824082",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-15T23:29:34.816Z"
+    "at": "2026-12-15T23:29:34.816Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2781950498944792",
@@ -30,6 +31,8 @@
     "titulo": "3 planes gratis en Buenos Aires este finde #Shorts",
     "huella": "chehagamos-2026-12-15-8",
     "texto_final": "Del 18 al 20 de diciembre: Usina del Arte, Floralis Genérica y Feria de Mataderos. Todos los planes gratis: https://www.chehagamos.com/agenda/gratis\n\n#buenosaires #planesgratis",
-    "link_final": "https://www.chehagamos.com/agenda/gratis"
+    "link_final": "https://www.chehagamos.com/agenda/gratis",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
