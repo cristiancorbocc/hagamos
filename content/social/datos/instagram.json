@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T23:43:53.829Z",
+  "fetchedAt": "2026-12-15T00:58:29.942Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 22,
@@ -11,16 +11,16 @@
       "id": "18119609588183070",
       "caption": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos.\n\nGuardalo para cuando pases por Plaza de Mayo. Un día en el centro hist",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 18,
+        "views": 24,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
       "timestamp": "2026-12-14T21:29:38+0000",
       "insights": {
-        "reach": 12,
-        "views": 18,
+        "reach": 21,
+        "views": 29,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
-        "reach": 104,
-        "views": 115,
+        "reach": 106,
+        "views": 116,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7xwfUB6yQ/",
       "timestamp": "2026-12-14T15:29:47+0000",
       "insights": {
-        "reach": 17,
-        "views": 18,
+        "reach": 19,
+        "views": 22,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 61,
-        "views": 72,
+        "reach": 66,
+        "views": 77,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -224,7 +224,7 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 78,
+        "reach": 79,
         "views": 88,
         "saved": 1,
         "shares": 0,
@@ -256,8 +256,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 105,
-        "views": 111,
+        "reach": 106,
+        "views": 112,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1

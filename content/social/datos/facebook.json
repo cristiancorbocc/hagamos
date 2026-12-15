@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-14T23:43:56.468Z",
+  "fetchedAt": "2026-12-15T01:02:13.672Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110025667566504",
+      "createdAt": "2026-12-15T01:00:40+0000",
+      "url": "https://www.facebook.com/reel/1515745930450652/",
+      "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\nCasi mil planes, un mapa, escapadas y j",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110007457566504",
       "createdAt": "2026-12-14T23:30:20+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-11T23:30:54+0000",
       "url": "https://www.facebook.com/reel/2218247199103436/",
       "text": "Tres heladerías con historia para cerrar un viernes:\nLa Veneziana (Caballito), Cadore (San Nicolás) y Saverio (San Cristóbal), que se considera la más antigua d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108829783566504",
-      "createdAt": "2026-12-11T22:42:56+0000",
-      "url": "https://www.facebook.com/reel/996635226499579/",
-      "text": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en https://www.chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0",
       "reactions": 0,
       "comments": 0,
       "shares": 0
