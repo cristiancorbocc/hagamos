@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Ahorro de cupo en las rutinas, con la misma calidad o mejor (14/12/2026, dueño: «bajar el consumo pero subir la calidad»)
+- Hacer los videos (ffmpeg, Remotion, voz, música) corre en GitHub Actions y no gasta cupo de Claude. Lo que gasta es
+  pensar y escribir: las rutinas de la nube, las revisiones con imágenes y las charlas largas.
+- Auditoría de las 10 rutinas: 9 en Sonnet y el orquestador de las 11:30 en Opus (unas 69 vueltas y 18 min por día).
+- Regla común `docs/AHORRO_RUTINAS.md`, enlazada desde `docs/PRINCIPIOS.md` (la leen todas las rutinas): no releer
+  `CLAUDE.md`, leer solo lo último de bitácoras y ESTADO, cortar temprano si no hay trabajo, salidas cortas, un solo
+  `npm run check`, una hoja de cuadros por pieza, subagentes con el modelo justo y sin esperas activas.
+- El orquestador sigue en Opus para decidir y verificar, pero lo mecánico va a los responsables en Sonnet. El 14/12 se
+  había puesto a curar a mano mientras el curador hacía lo mismo.
+- El curador de Escapadas pasa de las 01:00 a las 02:00 para no chocar con el de agenda: el 09/12 los dos se quedaron
+  sin cupo a la misma hora.
+- Próximo paso: medir el 21/12 cuánto duran las corridas (`list_runs`) contra esta semana.
+
 ## Redes: solo moldes desde el 16/12, nunca más formatos viejos (14/12/2026, dueño: «no quiere más formatos viejos»)
 
 - Pedido: armar el 16/12 en moldes con el comercial 3, reemplazar las dos piezas viejas que el robot ya había cargado (08:00 y
