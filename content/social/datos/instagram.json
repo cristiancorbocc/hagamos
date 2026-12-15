@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-15T21:28:44.270Z",
+  "fetchedAt": "2026-12-15T21:43:44.034Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 26,
     "follows_count": 2,
-    "media_count": 87
+    "media_count": 88
   },
   "media": [
+    {
+      "id": "17982722163168277",
+      "caption": "Parrilla con estrella o parrilla de barrio. Sin tibios: ¿Don Julio o El Mirasol de Boedo?\n\nComentá A o B. Las dos, en chehagamos.com\n\n#buenosaires #parrilla #as",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
+      "timestamp": "2026-12-15T21:29:20+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18019025792995732",
       "caption": "¿Esto es Londres?\nNo. Es Caballito. Le dicen Barrio Inglés por sus casas grandes de estilo inglés, y desde 2007 la Ciudad lo protege como Área de Protección His",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-rJT4huOl/",
       "timestamp": "2026-12-15T18:29:47+0000",
       "insights": {
-        "reach": 34,
-        "views": 43,
+        "reach": 39,
+        "views": 44,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -104,7 +120,7 @@
       "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
       "timestamp": "2026-12-14T21:29:38+0000",
       "insights": {
-        "reach": 104,
+        "reach": 105,
         "views": 122,
         "saved": 0,
         "shares": 0,
@@ -314,22 +330,6 @@
       "insights": {
         "reach": 79,
         "views": 90,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
-      }
-    },
-    {
-      "id": "18149445331593410",
-      "caption": "Cómo hacer una tarde en San Telmo sin cansarte, en tres pasos.\n\n1. Mercado de San Telmo: estructura de hierro del siglo XIX con puestos de comida y antigüedades",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
-      "timestamp": "2026-12-12T18:30:10+0000",
-      "insights": {
-        "reach": 107,
-        "views": 113,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
