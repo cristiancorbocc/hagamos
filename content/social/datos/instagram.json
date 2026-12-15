@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-15T00:58:29.942Z",
+  "fetchedAt": "2026-12-15T01:13:55.157Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 22,
     "follows_count": 2,
-    "media_count": 83
+    "media_count": 84
   },
   "media": [
+    {
+      "id": "18006777557806133",
+      "caption": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\n\nCasi mil planes, todo en un mapa, esca",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg8zASlO7e2/",
+      "timestamp": "2026-12-15T00:59:52+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18119609588183070",
       "caption": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos.\n\nGuardalo para cuando pases por Plaza de Mayo. Un día en el centro hist",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
-        "reach": 18,
-        "views": 24,
+        "reach": 20,
+        "views": 26,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
       "timestamp": "2026-12-14T21:29:38+0000",
       "insights": {
-        "reach": 21,
-        "views": 29,
+        "reach": 26,
+        "views": 32,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 66,
-        "views": 77,
+        "reach": 68,
+        "views": 80,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -309,22 +325,6 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "18082455458755597",
-      "caption": "Tres heladerías con historia para cerrar un viernes, de la tercera a la primera.\n\n3. La Veneziana (Caballito): heladería de barrio, conocida por sus cubanitos\n2",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dg06ZGDjjhR/",
-      "timestamp": "2026-12-11T23:30:17+0000",
-      "insights": {
-        "reach": 5,
-        "views": 14,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]
