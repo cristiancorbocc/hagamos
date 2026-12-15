@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Fotos de gastronomía: pedido por mail a cada lugar, nunca Google Maps (15/12/2026, dueño)
+
+- Google Maps (Places API) descartado como solución principal: no se pueden guardar las fotos, cada vista se cobra
+  (1.000 gratis/mes, después US$ 7 cada 1.000) y exige crédito visible de autor y de Google.
+- Campaña solo por mail desde chehagamos@gmail.com (nunca Instagram ni WhatsApp), firmada por ClaudiA (asistente de IA):
+  guía de BA, ficha absolutamente gratuita y pública, se manda el link y los datos de la ficha para revisar, se piden
+  3 a 5 fotos con "Autorizo" para el sitio y los canales de comunicación (redes incluidas). Sin precio ni horario.
+- Mínimo 30 lugares por día a las 9:00, todos los días; recordatorio a los 7 días, último a los 14; sin respuesta,
+  queda la foto ilustrativa y la información pública existente.
+- Tarea local `che-hagamos-fotos-lugares` (9:07); contactos, registro y fotos solo en la carpeta privada
+  `~/.claude/scheduled-tasks/che-hagamos-pedido-fotos/`. Publicación con `scripts/fotos-cedidas.mjs` (commit 09cf3876).
+- Primer lote 15/12: 9 mails. Solo 9 de los primeros 50 lugares publican un mail (18 %).
+
 ## Redes: el comercial horizontal del 15/12 sale a las 12:30 (15/12/2026, dueño: «borrá esa nota antes de las 12:30… así sale con el título nuevo»)
 
 - No salió a las 08:00 por dos causas: le faltaba el sello medido (`content/youtube/<video>.calidad.json`) y su título era el mismo que el del Short vertical ya publicado (sin «#Shorts").
