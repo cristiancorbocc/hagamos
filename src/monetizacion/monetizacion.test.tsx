@@ -54,10 +54,11 @@ describe('patrocinio de /juegos', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('cupón visible, etiqueta Patrocinado y link sponsored con las 4 UTMs', () => {
+  it('cupón en el texto, sin ticket, etiqueta Patrocinado y link sponsored con las 4 UTMs', () => {
     render(<PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />);
     expect(screen.getByText(ETIQUETA_PATROCINADO)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /CHEHAGAMOS/ })).toBeInTheDocument();
+    expect(screen.getByText('CHEHAGAMOS')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).toBeNull();
     const a = screen.getByRole('link', { name: /Alquilá en Boardbuster/ });
     expect(a.getAttribute('rel')).toContain('sponsored');
     const u = new URL(a.getAttribute('href') ?? '');

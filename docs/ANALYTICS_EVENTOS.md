@@ -46,7 +46,6 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `cerca` | "Planes a menos de 2 km", en el Mapa desde el 15/12/2026 (nunca la ubicación) | label (permitido = tocó "Ver planes cerca", denegado, error, resultados), results | |
 | `albus` | Albus compañero | label (aparece, toque, festeja), item_id (escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar; `juego-…` en los juegos) | |
 | `affiliate_click` | Link de afiliado, Destacado o patrocinio (patrocinio de /juegos desde el 15/12/2026) | content_type (civitatis, destacado o patrocinio), item_id (marca) | |
-| `cupon_copy` | Copió el cupón de un patrocinio (botón del ticket) | content_type (patrocinio), item_id (marca) | |
 | `calendar_subscribe` | Se suscribió al calendario de la agenda | label (google o webcal) | |
 | `gallery_open` | Abrió una foto de la galería de un lugar | item_id (lugar) | |
 

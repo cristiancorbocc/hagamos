@@ -49,6 +49,7 @@ export interface PatrocinioJuegos {
   marca: string;
   rubro: string;
   titulo: string;
+  tituloAcento: string;
   cupon: string;
   descuento: string;
   texto: string;
@@ -79,9 +80,10 @@ export const PATROCINIO_JUEGOS: PatrocinioJuegos | null = {
   marca: 'Boardbuster',
   rubro: 'Alquiler y venta de juegos de mesa',
   cupon: 'CHEHAGAMOS',
-  titulo: 'Alquilá juegos de mesa',
+  titulo: 'Alquilá',
+  tituloAcento: 'juegos de mesa',
   descuento: '10% de descuento',
-  texto: 'en el alquiler de juegos de mesa en CABA. Usá el cupón al pagar.',
+  texto: 'en el alquiler de juegos de mesa en CABA.',
   cta: 'Alquilá en Boardbuster',
   url: 'https://boardbusterar.com/catalogo/',
 };

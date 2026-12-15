@@ -1808,83 +1808,57 @@ details.juego-anfitrion .juego-lista {
   }
 }
 
-/* Patrocinio de /juegos (dueño, 15/12/2026): tercera tarjeta con el look del sitio (negro, naranja y sol).
-   Lo principal es el cupón: un ticket amarillo con borde punteado que se copia con un toque. */
+/* Patrocinio de /juegos (dueño, 15/12/2026): versión A elegida por el dueño. Forma de las tarjetas del sitio con
+   los colores del anunciante (violeta y lima, a ojo de su banner); el título grande llena el ancho. */
 .juegos-caja--patrocinio {
+  --patro-violeta: #6a45b0;
+  --patro-lima: #b4f03c;
   height: auto;
+  gap: var(--s3);
   margin: calc(-1 * var(--s2)) 0 var(--s6);
-  background: #121212;
+  padding: var(--s4) var(--s4) var(--s5);
+  background: var(--patro-violeta);
   color: #fff;
 }
-.juegos-caja--patrocinio .juegos-caja-titulo {
-  color: var(--brand);
-}
+.juegos-patro-marca,
+.juegos-patro-acento,
 .juegos-caja--patrocinio .juegos-caja-texto strong {
-  color: var(--sun);
+  color: var(--patro-lima);
 }
-.juegos-patro-cuerpo {
+.juegos-patro-titulo {
+  font-size: clamp(1.75rem, 8.2vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.juegos-patro-acento {
+  display: block;
+}
+.juegos-patro-pie {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
 }
-.juegos-patro-texto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-}
-.juegos-cupon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-height: 44px;
-  padding: var(--s3) var(--s4);
-  border: 3px dashed #121212;
-  border-radius: 14px;
-  outline: 2px solid var(--sun);
-  outline-offset: -1px;
-  background: var(--sun);
-  color: #121212;
-  font: inherit;
-  cursor: pointer;
-}
-.juegos-cupon:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-}
-.juegos-cupon-etiqueta,
-.juegos-cupon-accion {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.juegos-cupon-codigo {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.75rem;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
+.juegos-caja--patrocinio .juegos-caja-texto {
+  font-size: 1.0625rem;
 }
 .juegos-caja--patrocinio .juegos-caja-cta {
-  background: var(--brand);
-  color: #121212;
+  background: #121212;
+  color: #fff;
   text-decoration: none;
 }
 @media (min-width: 48rem) {
-  .juegos-patro-cuerpo {
+  .juegos-patro-pie {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: var(--s5);
   }
-  .juegos-cupon {
-    flex: 0 0 auto;
-    padding: var(--s4) var(--s5);
+  .juegos-caja--patrocinio .juegos-caja-texto {
+    max-width: 26rem;
   }
-}
-@media (prefers-color-scheme: dark) {
-  .juegos-caja--patrocinio {
-    background: #1d1d20;
+  .juegos-caja--patrocinio .juegos-caja-cta {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-top: 0;
   }
 }
