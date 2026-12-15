@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-15T15:31:53.759Z",
+  "fetchedAt": "2026-12-15T15:44:10.179Z",
   "account": {
     "viewCount": "9034",
     "subscriberCount": "9",
     "hiddenSubscriberCount": false,
-    "videoCount": "74"
+    "videoCount": "75"
   },
   "videos": [
+    {
+      "id": "y1nDzbEGgek",
+      "title": "Qué hacer en Buenos Aires: planes, mapa y escapadas | Che, hagamos",
+      "publishedAt": "2026-12-15T15:32:05Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "9nB03sQJJOY",
       "title": "¿Mito o verdad? 3 datos de Buenos Aires #Shorts",
@@ -23,7 +34,7 @@
       "title": "Cine gratis en Buenos Aires: queda una sola función #Shorts",
       "publishedAt": "2026-12-15T11:00:51Z",
       "privacy": "public",
-      "viewCount": "4",
+      "viewCount": "2",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "Cómo ir a la Feria de San Telmo sin sufrir #Shorts",
       "publishedAt": "2026-12-14T18:30:08Z",
       "privacy": "public",
-      "viewCount": "145",
+      "viewCount": "146",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "3 pasos para conocer Barracas, Buenos Aires #Shorts",
       "publishedAt": "2026-12-14T00:59:29Z",
       "privacy": "public",
-      "viewCount": "45",
+      "viewCount": "46",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -122,7 +133,7 @@
       "title": "3 pasos para un domingo en Recoleta, Buenos Aires #Shorts",
       "publishedAt": "2026-12-13T18:29:54Z",
       "privacy": "public",
-      "viewCount": "24",
+      "viewCount": "23",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-12T15:30:58Z",
       "privacy": "public",
       "viewCount": "33",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "A4iWiNeCJAs",
-      "title": "5 paradas para un sábado en Palermo, Buenos Aires #Shorts",
-      "publishedAt": "2026-12-12T10:59:31Z",
-      "privacy": "public",
-      "viewCount": "48",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
