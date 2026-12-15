@@ -1,4 +1,4 @@
-# Albus 2.0 — propuesta de personaje (para aprobar)
+# Albus 2.0 — personaje (dirección aprobada por el dueño el 14/12/2026; falta aprobar el dibujo)
 
 Pedido del dueño (14/12/2026): «No un Albus tan tierno, quiero un Albus más canchero, más rebelde, más power, más
 motivador, más inspirador… que va hacia adelante, que lucha, que busca siempre algo nuevo». Modelo de uso: el pájaro de
@@ -26,26 +26,23 @@ Nada de «rock de los 90».
 Mismos colores de marca (tinta, papel, naranja de acento y amarillo solo en etiquetas), trazo grueso y limpio, sin
 sombras realistas. Sigue siendo dibujo vectorial propio en código (`albusDibujo.js`), nunca IA.
 
-## Cómo habla
+## No habla (dueño, 14/12/2026)
 
-Frases cortas, rioplatenses, que empujan para adelante. Nunca reta ni da culpa. Ejemplos:
+«No tiene que hablar. Igual que el pájaro de Duolingo. Quiero que tenga más actitud de la marca, un gato canchero como
+cuando ganás en Duolingo.» Albus no tiene frases, globos de diálogo ni voz: todo lo dice con el cuerpo y la cara.
+La referencia es el festejo de Duolingo cuando ganás: pose grande, exagerada, con energía, que se entiende sin texto.
+Su actitud es la de la marca: canchera, segura, para adelante.
 
-- «¿Otra vez el sillón? Yo ya estoy en San Telmo.»
-- «Dale. Hoy sí.»
-- «El plan no se arma solo. Bueno, sí: entrá a chehagamos.com.»
-- «¿Llueve? Mejor. Te conozco tres lugares bajo techo.»
-- «Lo de siempre, otro día. Hoy, algo nuevo.»
+## Poses del set nuevo (hoja: `docs/albus-2-hoja.png`, dibujo: `remotion/moldes/src/albusCanchero.js`)
 
-## Poses del set nuevo (reemplazan a las 8 actuales)
-
-1. **Adelante:** camina de frente hacia la cámara con el pañuelo al viento (la pose de marca).
-2. **Techo:** sentado en una cornisa mirando la ciudad.
-3. **Señala:** te marca el camino con la pata, media sonrisa.
-4. **Salto:** en el aire, entre dos techos.
-5. **Celular:** te muestra el plan en el celular (la del comercial).
-6. **Festeja:** puño arriba cuando encontraste el plan.
-7. **Ceja:** una ceja levantada para «¿todavía en casa?».
-8. **Mochila:** con mochila, para las escapadas.
+1. **Canchero:** brazos cruzados, mirada de costado, media sonrisa (la pose de marca).
+2. **Ganaste:** salto con los dos puños arriba y sonrisa grande, como el festejo de Duolingo.
+3. **Por acá:** te marca el camino con la pata.
+4. **El plan:** te muestra el plan en el celular.
+5. **¿Todavía en casa?:** una ceja levantada y un ojo bien abierto.
+6. **Vamos:** un puño arriba.
+7. **Escapada:** con mochila, señalando adelante.
+8. **Salto:** en el aire, los dos puños arriba.
 
 ## Dónde aparece
 
