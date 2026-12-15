@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-15T03:57:22.858Z",
+  "generatedAt": "2026-12-15T07:46:34.847Z",
   "goal": {
     "month": "2026-12",
     "target": 5000,
     "base": null,
     "regla": "5.000 en diciembre",
-    "sessions": 332,
+    "sessions": 333,
     "engagedSessions": 276,
-    "pct": 6.6,
+    "pct": 6.7,
     "daysElapsed": 14,
     "daysLeft": 17,
     "neededPerDay": 275,
     "pace7": 25,
-    "projection": 757,
+    "projection": 758,
     "onTrack": false,
     "byChannel": {
-      "Organic Search": 179,
+      "Organic Search": 180,
       "Direct": 131,
       "Organic Social": 17,
       "Unassigned": 5
@@ -75,31 +75,31 @@
       },
       {
         "date": "20261214",
-        "sessions": 7
+        "sessions": 8
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
-    "sessions": 791,
+    "sessions": 792,
     "engagedSessions": 645,
     "personasPct": 42
   },
   "last7": {
-    "activeUsers": 134,
-    "sessions": 172,
+    "activeUsers": 135,
+    "sessions": 173,
     "engagedSessions": 123,
-    "screenPageViews": 523,
-    "engagementRate": 0.7151162790697675,
-    "averageSessionDuration": 206.05579399418605
+    "screenPageViews": 524,
+    "engagementRate": 0.7109826589595376,
+    "averageSessionDuration": 204.90561185549132
   },
   "last28": {
-    "activeUsers": 241,
-    "sessions": 332,
+    "activeUsers": 242,
+    "sessions": 333,
     "engagedSessions": 276,
-    "screenPageViews": 1256,
-    "engagementRate": 0.8313253012048193,
-    "averageSessionDuration": 213.97061986144584
+    "screenPageViews": 1257,
+    "engagementRate": 0.8288288288288288,
+    "averageSessionDuration": 213.3493095435436
   },
   "daily": [
     {
@@ -169,8 +169,8 @@
     },
     {
       "date": "20261214",
-      "activeUsers": 7,
-      "screenPageViews": 7
+      "activeUsers": 8,
+      "screenPageViews": 8
     }
   ],
   "pages": [
@@ -504,6 +504,13 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/agenda/cur-divididos-teatro-flores-diciembre-2026",
+      "screenPageViews": 3,
+      "activeUsers": 2,
+      "userEngagementDuration": 6,
+      "engagementRate": 0.5
+    },
+    {
       "pagePath": "/agenda/cur-el-cascanueces-colon-2026",
       "screenPageViews": 3,
       "activeUsers": 2,
@@ -582,13 +589,6 @@
     },
     {
       "pagePath": "/agenda/cur-ciclo-shohei-imamura-malba-2026",
-      "screenPageViews": 2,
-      "activeUsers": 1,
-      "userEngagementDuration": 17,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/cur-concierto-de-navidad-floralis-2026",
       "screenPageViews": 2,
       "activeUsers": 1,
       "userEngagementDuration": 17,
@@ -693,6 +693,12 @@
       "bounceRate": 0.5
     },
     {
+      "landingPage": "/agenda/cur-divididos-teatro-flores-diciembre-2026",
+      "sessions": 2,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5
+    },
+    {
       "landingPage": "/agenda/cur-el-cascanueces-colon-2026",
       "sessions": 2,
       "engagementRate": 0.5,
@@ -769,29 +775,23 @@
       "sessions": 1,
       "engagementRate": 1,
       "bounceRate": 0
-    },
-    {
-      "landingPage": "/agenda/cur-concierto-de-navidad-floralis-2026",
-      "sessions": 1,
-      "engagementRate": 1,
-      "bounceRate": 0
     }
   ],
   "events": [
     {
       "eventName": "page_view",
-      "eventCount": 1256,
-      "totalUsers": 241
+      "eventCount": 1257,
+      "totalUsers": 242
     },
     {
       "eventName": "session_start",
-      "eventCount": 331,
-      "totalUsers": 241
+      "eventCount": 332,
+      "totalUsers": 242
     },
     {
       "eventName": "first_visit",
-      "eventCount": 241,
-      "totalUsers": 241
+      "eventCount": 242,
+      "totalUsers": 242
     },
     {
       "eventName": "scroll",
@@ -800,13 +800,13 @@
     },
     {
       "eventName": "user_engagement",
-      "eventCount": 175,
-      "totalUsers": 142
+      "eventCount": 176,
+      "totalUsers": 143
     },
     {
       "eventName": "albus",
-      "eventCount": 49,
-      "totalUsers": 27
+      "eventCount": 50,
+      "totalUsers": 28
     },
     {
       "eventName": "select_content",
@@ -942,8 +942,8 @@
   "devices": [
     {
       "deviceCategory": "mobile",
-      "activeUsers": 183,
-      "engagementRate": 0.8549019607843137
+      "activeUsers": 184,
+      "engagementRate": 0.8515625
     },
     {
       "deviceCategory": "desktop",
@@ -959,8 +959,8 @@
   "channels": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 179,
-      "engagementRate": 0.8268156424581006
+      "sessions": 180,
+      "engagementRate": 0.8222222222222222
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -981,40 +981,40 @@
   "channelsArgentina": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 173,
-      "engagementRate": 0.8265895953757225,
-      "averageSessionDuration": 108.11665793063585,
-      "screenPageViews": 504
+      "sessions": 174,
+      "engagementRate": 0.8218390804597702,
+      "averageSessionDuration": 107.53595463218389,
+      "screenPageViews": 505
     },
     {
       "sessionDefaultChannelGroup": "Direct",
       "sessions": 115,
       "engagementRate": 0.8782608695652174,
-      "averageSessionDuration": 385.8977309304348,
+      "averageSessionDuration": 385.89773093043476,
       "screenPageViews": 599
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 6,
       "engagementRate": 0.8333333333333334,
-      "averageSessionDuration": 378.9803513333334,
+      "averageSessionDuration": 378.9803513333333,
       "screenPageViews": 23
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
       "sessions": 5,
       "engagementRate": 0.2,
-      "averageSessionDuration": 65.314361,
+      "averageSessionDuration": 65.31436099999999,
       "screenPageViews": 26
     }
   ],
   "traffic": {
     "last7": {
       "google": {
-        "sessions": 102,
+        "sessions": 103,
         "engagedSessions": 71,
         "secondsPerSession": 53,
-        "bouncePct": 30
+        "bouncePct": 31
       },
       "bing": {
         "sessions": 0,
