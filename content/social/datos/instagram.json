@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-15T23:28:47.154Z",
+  "fetchedAt": "2026-12-15T23:43:47.442Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 26,
     "follows_count": 2,
-    "media_count": 88
+    "media_count": 89
   },
   "media": [
+    {
+      "id": "18102561251654078",
+      "caption": "Tres planes gratis este finde, del 18 al 20:\nla Banda Sinfónica en la Usina del Arte, concierto y El cascanueces en la Floralis Genérica, y la Feria de Matadero",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
+      "timestamp": "2026-12-15T23:29:24+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17982722163168277",
       "caption": "Parrilla con estrella o parrilla de barrio. Sin tibios: ¿Don Julio o El Mirasol de Boedo?\n\nComentá A o B. Las dos, en chehagamos.com\n\n#buenosaires #parrilla #as",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
-        "reach": 13,
+        "reach": 15,
         "views": 15,
         "saved": 0,
         "shares": 0,
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-rJT4huOl/",
       "timestamp": "2026-12-15T18:29:47+0000",
       "insights": {
-        "reach": 45,
-        "views": 54,
+        "reach": 48,
+        "views": 55,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 89,
-        "views": 110,
+        "reach": 91,
+        "views": 111,
         "saved": 0,
         "shares": 1,
         "total_interactions": 4
@@ -315,22 +331,6 @@
         "reach": 81,
         "views": 92,
         "saved": 1,
-        "shares": 0,
-        "total_interactions": 1
-      }
-    },
-    {
-      "id": "18019935050995161",
-      "caption": "Tres pizzerías clásicas para un sábado, de la tercera a la primera.\n\n3. El Cuartito (Retiro): sigue en el mismo local de Talcahuano, con mesas compartidas y bar",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg3RUTxhFRY/",
-      "timestamp": "2026-12-12T21:29:21+0000",
-      "insights": {
-        "reach": 79,
-        "views": 90,
-        "saved": 0,
         "shares": 0,
         "total_interactions": 1
       }
