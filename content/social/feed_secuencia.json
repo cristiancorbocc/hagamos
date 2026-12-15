@@ -896,7 +896,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-15T20:43:44.633Z"
+   "at": "2026-12-15T21:28:44.442Z"
   },
   {
    "stem": "2026-12-15-9",
@@ -924,7 +924,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-15T20:43:44.617Z"
+   "at": "2026-12-15T21:28:44.422Z"
   },
   {
    "stem": "2026-12-15-6",
@@ -938,7 +938,7 @@
    "barrio": "Caballito",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-15T20:43:44.772Z"
+   "at": "2026-12-15T21:28:44.611Z"
   },
   {
    "stem": "2026-12-15-7",
@@ -951,8 +951,8 @@
    "encuadre": "dividido",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-14T07:44:44.860Z"
+   "estado": "publicada",
+   "at": "2026-12-15T21:30:53.912Z"
   },
   {
    "stem": "2026-12-15-8",
