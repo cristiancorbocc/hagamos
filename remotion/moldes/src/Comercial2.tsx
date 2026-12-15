@@ -1,3 +1,4 @@
+import { FOTOS16 } from './fotos16';
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import {
@@ -38,7 +39,7 @@ export const Toma: React.FC<{ src: string; a: Encuadre; b: Encuadre; dur: number
   = ({ src, a, b, dur, curva = Easing.inOut(Easing.cubic), W = 1080, H = 1920, oscuro = 0.25 }) => {
   const f = useCurrentFrame();
   const p = curva(Math.max(0, Math.min(1, f / Math.max(1, dur))));
-  const [iw, ih] = FOTOS[src];
+  const [iw, ih] = FOTOS[src] ?? FOTOS16[src];
   const x = a.x + (b.x - a.x) * p, y = a.y + (b.y - a.y) * p;
   const maxW = (ih * W) / (iw * H);
   const w = Math.min(maxW, a.w + (b.w - a.w) * p);

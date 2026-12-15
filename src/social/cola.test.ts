@@ -5,7 +5,7 @@
 // el carril de redes: validate.mjs frena la pieza en el turno y reemplazo.mjs la cambia por una reserva en el mismo
 // horario. Acá queda como aviso: una anotación "warning" del test (abajo).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { POSTS } from '../blog/posts';
 import { PLACES } from '../places/places';
 import { matchRoute } from '../router';
@@ -342,8 +342,13 @@ describe('YouTube Shorts', () => {
     expect(goesToFacebook(largo)).toBe(false);
     expect(ytArchivo(largo, 'public/redes/v/x.mp4')).toBe('content/youtube/escapadas-5-menos-2h.mp4');
     expect(ytUrl(largo, 'abc')).toBe('https://www.youtube.com/watch?v=abc');
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-14T12:00:00Z'));
     expect(ytProgramada(largo)).toBe('2026-12-18T12:00:00.000Z');
+    // Turno atrasado: si la hora ya pasó, sale pública al subir (YouTube rechaza un publishAt en el pasado).
+    expect(ytProgramada(largo, Date.parse('2026-12-18T12:05:00Z'))).toBeNull();
     const m = ytMetadata(largo);
+    vi.useRealTimers();
     expect(m.snippet.title).toBe('5 escapadas a menos de 2 horas de Buenos Aires');
     expect(m.status).toMatchObject({ privacyStatus: 'private', publishAt: '2026-12-18T12:00:00.000Z' });
     // Sin hora válida no se programa: sale pública al subir, como siempre.

@@ -294,11 +294,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   useEffect(() => {
     const pressed = stripRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
     const strip = stripRef.current;
-    if (!strip || !pressed || typeof pressed.scrollIntoView !== 'function') return;
+    if (!strip || !pressed) return;
     // Solo se desplaza si el día elegido quedó fuera de la vista (no al abrir en “Hoy”).
+    // Solo de costado (scrollLeft): scrollIntoView también bajaba la página entera hasta la tira.
     const box = strip.getBoundingClientRect();
     const day = pressed.getBoundingClientRect();
-    if (day.left < box.left || day.right > box.right) pressed.scrollIntoView({ inline: 'center', block: 'nearest' });
+    if (day.left < box.left || day.right > box.right) strip.scrollLeft += day.left - box.left - (box.width - day.width) / 2;
   }, [when]);
 
   // Al cambiar de categoría se conserva el día elegido; el href queda limpio para buscadores.
@@ -466,7 +467,6 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       {(conResumen || !landing) && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
-          <Resumen landing={landing} events={events} today={today} parte="compartir" />
         </Suspense>
       )}
       {/* Una fecha que ya pasó deriva a lo que sigue, bien arriba (SEO-01: la del 8/12 manda a Navidad y Año Nuevo). */}
@@ -480,12 +480,20 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           <Fechas today={today} fila donde={landing ? 'agenda-atajo' : 'agenda'} />
         </Suspense>
       )}
-      <p className="map-cta">
-        <Link to={mapaHref} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
-          {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
-        </Link>
-      </p>
-      {conResumen && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
+      {/* Una sola fila: Mandar al grupo (si hay planes) + mapa + Compartir. Si hay "Mandar al grupo", sobra el otro WhatsApp. */}
+      <div className="acciones-fila">
+        {(conResumen || !landing) && (
+          <Suspense fallback={null}>
+            <Resumen landing={landing} events={events} today={today} parte="compartir" />
+          </Suspense>
+        )}
+        <p className="map-cta">
+          <Link to={mapaHref} className="btn btn--secondary btn--small" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
+            {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
+          </Link>
+        </p>
+        {conResumen && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
+      </div>
       {conResumen && landing?.when === 'weekend' && <CalendarSubscribe />}
 
       {scoped.length === 0 ? (

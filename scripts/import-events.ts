@@ -75,7 +75,7 @@ import {
   type Falla,
   type ResultadoGate,
 } from '../src/events/qualityGate.ts';
-import { archivoDeTerminadas } from '../src/events/terminadas.ts';
+import { archivoDeTerminadas, impresionesPorFicha } from '../src/events/terminadas.ts';
 import { ESCAPADAS, type Escapada } from '../src/escapadas/escapadas.ts';
 import { esFallaGraveRuta, OBELISCO, quitarEscapada, revisarRuta } from '../src/escapadas/qualityGate.ts';
 
@@ -512,10 +512,11 @@ async function main(): Promise<void> {
   const fichasLeidas = leerJson(fichasFile);
   const { alias, nuevos: aliasNuevos } = aliasDelDia(aliasDeArchivo(aliasLeido), fichasDeArchivo(fichasLeidas), conPagina, today);
   // Lo que terminó hoy y salió de los datos (fuentes abiertas y curaduría) pasa al archivo de fichas terminadas, que
-  // suma lo de ayer, suelta lo que pasó los 45 días y tiene tope de 40. Lo que sigue vigente con el mismo id no entra.
+  // suma lo de ayer, suelta lo que pasó los 45 días y tiene tope de 40 (primero lo que Google ya muestra). Lo que sigue vigente con el mismo id no entra.
   const terminadasLeidas = leerJson(terminadasFile);
   const terminadasNuevas = Array.isArray(terminadasLeidas) || terminadasLeidas === undefined
-    ? archivoDeTerminadas(terminadasLeidas ?? [], [...existing, ...cur.descartados.map((d) => d.event)], today, [...events, ...cur.aprobados])
+    ? archivoDeTerminadas(terminadasLeidas ?? [], [...existing, ...cur.descartados.map((d) => d.event)], today, [...events, ...cur.aprobados],
+      impresionesPorFicha(leerJson(join(root, 'content', 'analytics', 'latest.json')) ?? null))
     : null;
   // Con un archivo roto no se escribe nada de esto: ni se pisa la lista ni se pierde la foto con la que se compara.
   const aliasSano = aliasLeido !== null && fichasLeidas !== null;

@@ -29,6 +29,8 @@ describe('Mandar al grupo en las fechas especiales', () => {
     expect(a.getAttribute('data-ev')).toBe('share');
     expect(a.getAttribute('data-ev-type')).toBe('fecha');
     expect(a.getAttribute('rel')).toContain('noopener');
+    // La clase que usa el CSS para esconder el otro WhatsApp (Mandar por WhatsApp) de la misma fila.
+    expect(a.closest('p')?.className).toContain('share-grupo');
   });
 
   it('sin planes ese día no hay botón', () => {

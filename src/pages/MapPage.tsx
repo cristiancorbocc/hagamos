@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import type { CircleMarker, LatLngBounds, Map as LeafletMap, Marker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './MapPage.css';
+import '../components/Cerca.css';
+import { trackEvent } from '../analytics/analytics';
+import type { LatLng } from '../places/nearby';
 import { AbiertoAhora } from '../components/AbiertoAhora';
 import { BookmarkToggle } from '../components/BookmarkToggle';
 import { PageHeading } from '../components/PageHeading';
@@ -25,6 +28,10 @@ import { Link, escribirDireccion, useDireccionLeida, useEstadoDeLaDireccion } fr
 import { useAnnounce } from '../state/AppState';
 import { ESCAPADAS, escapadaPath, tiempoLabel, type Escapada } from '../escapadas/escapadas';
 import { fotoEscapada, gancho } from '../escapadas/foto';
+
+// "Planes a menos de 2 km" (dueño 11/12/2026) vive acá desde el 15/12/2026 ("donde hace más sentido que esté"): la
+// lista y su código viajan aparte y se arman recién cuando la persona toca "Cerca mío" o "Ver planes cerca".
+const LazyCercaLista = lazy(() => import('../components/CercaLista').then((m) => ({ default: m.CercaLista })));
 
 // Mapa interactivo (dueño, 03/12/2026: "la UX del mapa es malísima"; 07/12/2026: "avanzá con todo"). Una fila de
 // capas que es también la leyenda, filtros plegados, puntos agrupados que se abren al acercarse, "Cerca mío" (la
@@ -536,10 +543,19 @@ export function MapPage({ now }: { now?: Date }) {
   }, [full]);
 
   // "Cerca mío": pide la ubicación una vez, solo al tocar el botón. No se guarda ni se manda a ningún lado.
+  // Además arma, debajo del mapa, la lista de planes a menos de 2 km.
+  const [cercaPos, setCercaPos] = useState<LatLng | null>(null);
+  const [cercaEstado, setCercaEstado] = useState<'idle' | 'buscando' | 'error'>('idle');
   const cercaMio = () => {
-    if (!('geolocation' in navigator)) return announce('Este navegador no comparte la ubicación. Elegí una zona.');
+    if (!('geolocation' in navigator)) {
+      setCercaEstado('error');
+      return announce('Este navegador no comparte la ubicación. Elegí una zona.');
+    }
+    setCercaEstado('buscando');
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
+        setCercaPos([coords.latitude, coords.longitude]);
+        setCercaEstado('idle');
         const m = map.current;
         if (!m) return;
         void import('leaflet').then((L) => {
@@ -548,7 +564,11 @@ export function MapPage({ now }: { now?: Date }) {
           m.flyTo([coords.latitude, coords.longitude], 15, { duration: 0.6 });
         });
       },
-      () => announce('No pudimos ver dónde estás. Revisá el permiso de ubicación o elegí una zona.'),
+      (err) => {
+        setCercaEstado('error');
+        trackEvent('cerca', { label: err.code === err.PERMISSION_DENIED ? 'denegado' : 'error' });
+        announce('No pudimos ver dónde estás. Revisá el permiso de ubicación o elegí una zona.');
+      },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
     );
   };
@@ -693,6 +713,47 @@ export function MapPage({ now }: { now?: Date }) {
           Compartir este mapa<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
         </a>
       </p>
+
+      {/* Planes a menos de 2 km (dueño 11/12; en el Mapa desde el 15/12/2026). El navegador pide permiso recién al tocar. */}
+      <section className="cerca" aria-labelledby="cerca-title">
+        <h2 id="cerca-title" className="section-title">
+          Planes a menos de 2 km
+        </h2>
+        {cercaPos ? (
+          <Suspense fallback={<p className="cerca-lead">Buscando planes cerca…</p>}>
+            <LazyCercaLista pos={cercaPos} />
+          </Suspense>
+        ) : (
+          <>
+            <p className="cerca-lead">
+              ¿Querés ver qué hay para hacer cerca de donde estás? Usamos tu ubicación solo para ordenar la lista: no la guardamos ni la mandamos a ningún lado.
+            </p>
+            <div className="card-actions">
+              <button
+                type="button"
+                className="btn btn--primary"
+                disabled={cercaEstado === 'buscando'}
+                onClick={() => {
+                  trackEvent('cerca', { label: 'permitido' });
+                  cercaMio();
+                }}
+              >
+                Ver planes cerca
+              </button>
+            </div>
+            {cercaEstado === 'buscando' && (
+              <p className="cerca-lead" role="status">
+                Buscando planes cerca…
+              </p>
+            )}
+            {cercaEstado === 'error' && (
+              <p className="cerca-lead" role="status">
+                No pudimos ver dónde estás. Revisá el permiso de ubicación del navegador o elegí una zona en los filtros.
+              </p>
+            )}
+          </>
+        )}
+      </section>
 
       {/* Lo que se ve en el mapa, como lista: se toca y el mapa lo marca. También sirve sin mapa (teclado y lectores). */}
       <section className="map-list" aria-labelledby="map-list-title">

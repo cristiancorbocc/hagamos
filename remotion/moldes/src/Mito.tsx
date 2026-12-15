@@ -6,6 +6,7 @@
  * y barrido circular del color, y después la PRUEBA animada (no se cuenta: se muestra).
  * Música propia afro groove a 100 bpm (golpe = 0,6 s); todo cae en la grilla.
  */
+import { FOTOS16 } from './fotos16';
 import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
@@ -21,7 +22,7 @@ const fr = (s: number) => Math.round(s * FPS);
 const GRADO = 'contrast(1.1) saturate(1.15) brightness(1.02)';
 const CELESTE = '#74ACDF';
 
-export const FOTOS_M: Record<string, [number, number]> = {
+export const FOTOS_M: Record<string, [number, number]> = { 'p16/torre1.jpg': [3840, 5120],
   'rosada1.jpg': [3840, 5120], 'rosada2.jpg': [3000, 4000], 'barolo.jpg': [2934, 3912], 'barolo2.jpg': [3840, 2880], 'barolo3.jpg': [3840, 2880],
   'puente.jpg': [3840, 2830], 'puente2.jpg': [3840, 2880],
   'abasto1.jpg': [3840, 2880], 'abasto2.jpg': [3840, 2880], 'abasto45.jpg': [2601, 2850], 'libertad1.jpg': [3840, 2553], 'libertad2.jpg': [3840, 2560], 'ingles5.jpg': [3264, 1836], 'ingles2.jpg': [3264, 1836], 'ingles7.jpg': [3264, 1836],
@@ -43,7 +44,7 @@ export const COLOR: Record<Veredicto, string> = { MITO: NAR, VERDAD: SOL, 'NI UN
 /* ---------- Foto con punch de entrada, deriva, desenfoque opcional ---------- */
 export const Foto: React.FC<{ p: Plano; dur: number; oscuro?: number; blur?: number; empuje?: number }> = ({ p, dur, oscuro = 0, blur = 0, empuje = 0 }) => {
   const f = useCurrentFrame();
-  const [iw, ih] = FOTOS_M[p.src];
+  const [iw, ih] = FOTOS_M[p.src] ?? FOTOS16[p.src];
   const W = 1080, H = 1920;
   const q = interpolate(f, [0, Math.max(1, dur)], [0, 1], clamp);
   const x = p.a.x + (p.b.x - p.a.x) * q, y = p.a.y + (p.b.y - p.a.y) * q;

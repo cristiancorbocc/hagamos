@@ -23,6 +23,7 @@
 //     uso: X_LINK = perfil (por defecto, sin link) o post; X_TOPE_USD = tope de gasto del mes (por defecto 5).
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { problemasDeVideo } from './huella-video.mjs';
 import { esFormatoViejo, queueStems, soloReels, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
@@ -484,6 +485,12 @@ export function fbText(post) {
   return [medirLinks(baseExacta, 'facebook'), plan, music ?? ''].filter(Boolean).join('\n\n');
 }
 
+/** Modo de Threads de la pieza (dueño, 15/12/2026: «subí el vídeo a Threads también horizontal… lo voy a fijar»): una
+ * pieza del dueño con "threads": { "video": true } sube su video (public/redes/v/<stem>.mp4) aunque el modo general
+ * sea texto. El resto sigue con THREADS_MODE.
+ * @param {any} post
+ */
+export const thModoDe = (post) => (post?.piezaDelDueno && post.threads?.video === true ? 'video' : thMode());
 /** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }.
  * @param {Post} post
  */
@@ -724,8 +731,14 @@ export const YT_NORMAL_VIDEO = /^(public\/redes\/v|content\/youtube)\/[a-z0-9-]+
  * pieza sube antes como privada con "youtube": { "programar": "HH:MM" } y YouTube la hace pública a esa hora (Buenos
  * Aires, UTC−3) del día de la pieza. Sin "programar", sale pública al subir.
  * @param {Post} post
+ * @param {number} [ahora]
  */
-export const ytProgramada = (post) => (/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') && /^([01]\d|2[0-3]):[0-5]\d$/.test(post?.youtube?.programar ?? '') ? new Date(`${post.date}T${post.youtube.programar}:00-03:00`).toISOString() : null);
+export const ytProgramada = (post, ahora = Date.now()) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') || !/^([01]\d|2[0-3]):[0-5]\d$/.test(post?.youtube?.programar ?? '')) return null;
+  const iso = new Date(`${post.date}T${post.youtube.programar}:00-03:00`).toISOString();
+  // Si el turno corrió tarde y la hora ya pasó, sale pública al subir (YouTube rechaza un publishAt en el pasado).
+  return Date.parse(iso) > ahora + 60_000 ? iso : null;
+};
 /**
  * @param {Post} post
  * @param {any} videoFile
@@ -1161,6 +1174,12 @@ export async function main() {
       report.push(`${stem}: no sale (formato viejo; desde el 16/12 solo moldes)`);
       continue;
     }
+    // Video aprobado (dueño, 14/12/2026): una pieza del dueño sale solo con el video exacto que se aprobó.
+    const videoMal = problemasDeVideo(stem, queued);
+    if (videoMal.length) {
+      failures.push(`${stem} no sale: ${videoMal.join('; ')}`);
+      continue;
+    }
     const problems = controlDelTurno(queued, published, now, { stem });
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);
@@ -1377,7 +1396,7 @@ export async function main() {
     // payload aunque no haya credenciales; en serio, sin credenciales se saltea y las otras redes siguen igual.
     if (goesToThreads(post) && (soloRed === 'threads' ? !cerrada(published.threads) : !soloRed && isDue(post, published.threads, now) && threadsATiempo(post, now)) && (DRY || thReady())) {
       const nowMs = Date.now();
-      const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thMode(), hayVideo: existsSync(videoFile), videoUrl });
+      const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thModoDe(post), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
       else if (!prep.sale) {
         anotar('threads', { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() });

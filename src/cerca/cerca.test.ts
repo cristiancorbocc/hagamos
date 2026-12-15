@@ -1,35 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PLACE_COORDS } from '../places/coords';
 import { distanciaLabel, planesCerca } from './cerca';
-import { contarVisita, decirAhoraNo, ofrecerCerca } from './visitas';
 
-const memoria = () => {
-  const m = new Map<string, string>();
-  return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) };
-};
-
-describe('Planes cerca tuyo: visitas', () => {
-  it('nunca en la primera visita, sí desde la segunda', () => {
-    const local = memoria();
-    const s1 = { local, session: memoria() };
-    expect(contarVisita(s1)).toBe(1);
-    expect(contarVisita(s1)).toBe(1); // misma sesión: no suma
-    expect(ofrecerCerca(1, Date.now(), s1)).toBe(false);
-    const s2 = { local, session: memoria() };
-    expect(contarVisita(s2)).toBe(2);
-    expect(ofrecerCerca(2, Date.now(), s2)).toBe(true);
-  });
-
-  it('"Ahora no" lo esconde 14 días', () => {
-    const s = { local: memoria(), session: memoria() };
-    const hoy = Date.UTC(2026, 11, 11);
-    decirAhoraNo(hoy, s);
-    expect(ofrecerCerca(3, hoy + 86_400_000, s)).toBe(false);
-    expect(ofrecerCerca(3, hoy + 15 * 86_400_000, s)).toBe(true);
-  });
-});
-
-describe('Planes cerca tuyo: distancias', () => {
+describe('Planes a menos de 2 km (Mapa): distancias', () => {
   it('desde el Obelisco trae lugares a menos de 2 km, del más cerca al más lejos', () => {
     const { lugares } = planesCerca([-34.6037, -58.3816], '2026-12-11', { events: [] });
     expect(lugares.length).toBeGreaterThan(0);

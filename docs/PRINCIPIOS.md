@@ -4,7 +4,10 @@
 documento, manda este, y después `CLAUDE.md`. Acá van solo principios: el detalle vive en el doc dueño de cada tema
 (tabla "Dónde vive cada regla" de `CLAUDE.md`), y qué corre, cuándo y cuántas veces está en `ESTADO.md` y
 `docs/AGENTES.md`. Cada decisión nueva del dueño se suma acá con su fecha; si reemplaza una vieja, la vieja pasa a
-"Derogado" (última sección). Última revisión: 11/12/2026.
+"Derogado" (última sección). Última revisión: 14/12/2026.
+
+**Cupo compartido (dueño, 14/12/2026):** cada rutina de la nube y cada subagente cumplen `docs/AHORRO_RUTINAS.md`
+(no releer, cortar temprano, salidas cortas, un solo check). Misma calidad o mejor, con menos cupo.
 
 ## Quiénes somos
 - **La guía de entretenimiento número 1 del mundo para Buenos Aires**, para personas de 18 a 65 años, locales y

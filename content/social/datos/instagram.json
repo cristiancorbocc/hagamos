@@ -1,26 +1,106 @@
 {
-  "fetchedAt": "2026-12-14T20:43:30.692Z",
+  "fetchedAt": "2026-12-15T15:43:55.790Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 22,
+    "followers_count": 25,
     "follows_count": 2,
-    "media_count": 81
+    "media_count": 86
   },
   "media": [
+    {
+      "id": "18382165333241850",
+      "caption": "Tres datos porteños: ¿mito o verdad? La Casa Rosada, el Puente de la Mujer y el Barolo. Contá cuántas acertás.\n\nMás para jugar en la mesa: chehagamos.com\n\n#buen",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
+      "timestamp": "2026-12-15T15:29:40+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "18112862042457526",
+      "caption": "Queda una sola función, y es gratis:\ncine en el Centro Cultural Recoleta. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
+      "timestamp": "2026-12-15T10:59:52+0000",
+      "insights": {
+        "reach": 39,
+        "views": 51,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
+    {
+      "id": "18424754521087775",
+      "caption": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\n\nCasi mil planes, todo en un mapa, esca",
+      "comments_count": 0,
+      "like_count": 2,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
+      "timestamp": "2026-12-15T02:06:29+0000",
+      "insights": {
+        "reach": 88,
+        "views": 111,
+        "saved": 1,
+        "shares": 0,
+        "total_interactions": 3
+      }
+    },
+    {
+      "id": "18119609588183070",
+      "caption": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos.\n\nGuardalo para cuando pases por Plaza de Mayo. Un día en el centro hist",
+      "comments_count": 0,
+      "like_count": 2,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
+      "timestamp": "2026-12-14T23:29:35+0000",
+      "insights": {
+        "reach": 79,
+        "views": 85,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 2
+      }
+    },
+    {
+      "id": "18125096438064089",
+      "caption": "¿Sabías que desde Retiro llegás en tren a un pueblo de 1615? Es Baradero.\n\nEstá a 150 km y tiene tres planes: la reserva Parque del Este, el río con paradores y",
+      "comments_count": 0,
+      "like_count": 1,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
+      "timestamp": "2026-12-14T21:29:38+0000",
+      "insights": {
+        "reach": 103,
+        "views": 119,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 1
+      }
+    },
     {
       "id": "17919287619483494",
       "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehaga",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 5,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
-        "reach": 57,
-        "views": 91,
-        "saved": 0,
+        "reach": 129,
+        "views": 150,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 6
       }
     },
     {
@@ -32,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7xwfUB6yQ/",
       "timestamp": "2026-12-14T15:29:47+0000",
       "insights": {
-        "reach": 10,
-        "views": 11,
+        "reach": 29,
+        "views": 32,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,11 +128,11 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 34,
-        "views": 45,
-        "saved": 1,
+        "reach": 138,
+        "views": 157,
+        "saved": 2,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 4
       }
     },
     {
@@ -64,8 +144,8 @@
       "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
       "timestamp": "2026-12-14T00:58:34+0000",
       "insights": {
-        "reach": 124,
-        "views": 150,
+        "reach": 126,
+        "views": 152,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -80,8 +160,8 @@
       "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
-        "reach": 98,
-        "views": 115,
+        "reach": 100,
+        "views": 117,
         "saved": 2,
         "shares": 0,
         "total_interactions": 2
@@ -96,8 +176,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
       "timestamp": "2026-12-13T18:29:04+0000",
       "insights": {
-        "reach": 81,
-        "views": 102,
+        "reach": 83,
+        "views": 104,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -112,8 +192,8 @@
       "permalink": "https://www.instagram.com/reel/Dg5M6dNCPzG/",
       "timestamp": "2026-12-13T15:29:18+0000",
       "insights": {
-        "reach": 71,
-        "views": 87,
+        "reach": 73,
+        "views": 89,
         "saved": 0,
         "shares": 1,
         "total_interactions": 1
@@ -128,8 +208,8 @@
       "permalink": "https://www.instagram.com/reel/Dg4t-NAz_QS/",
       "timestamp": "2026-12-13T10:59:03+0000",
       "insights": {
-        "reach": 110,
-        "views": 127,
+        "reach": 112,
+        "views": 129,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -144,8 +224,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
       "timestamp": "2026-12-13T00:58:46+0000",
       "insights": {
-        "reach": 106,
-        "views": 115,
+        "reach": 107,
+        "views": 118,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -160,8 +240,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3fXZ4MUc4/",
       "timestamp": "2026-12-12T23:32:10+0000",
       "insights": {
-        "reach": 60,
-        "views": 74,
+        "reach": 61,
+        "views": 75,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -192,8 +272,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 77,
-        "views": 86,
+        "reach": 80,
+        "views": 91,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -224,8 +304,8 @@
       "permalink": "https://www.instagram.com/reel/Dg28zS4KM1F/",
       "timestamp": "2026-12-12T18:30:10+0000",
       "insights": {
-        "reach": 104,
-        "views": 111,
+        "reach": 106,
+        "views": 112,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -240,91 +320,11 @@
       "permalink": "https://www.instagram.com/reel/Dg2oNikq0_2/",
       "timestamp": "2026-12-12T15:30:06+0000",
       "insights": {
-        "reach": 62,
-        "views": 77,
+        "reach": 63,
+        "views": 78,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "18152282416606032",
-      "caption": "Un sábado en Palermo: cinco paradas entre parques y museos.\n\nJardín Japonés: estanque con carpas, puentes y cascadas\nRosedal: miles de rosales junto al lago; te",
-      "comments_count": 0,
-      "like_count": 3,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg2JI_gK96Q/",
-      "timestamp": "2026-12-12T10:58:38+0000",
-      "insights": {
-        "reach": 137,
-        "views": 160,
-        "saved": 2,
-        "shares": 0,
-        "total_interactions": 5
-      }
-    },
-    {
-      "id": "18398000464229856",
-      "caption": "Tres lugares con historia para un finde: de Retiro a Constitución, pasando por Béccar.\n\nMuseo de la Inmigración (Retiro): funciona en el edificio donde se aloja",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg1EePROH3b/",
-      "timestamp": "2026-12-12T00:58:38+0000",
-      "insights": {
-        "reach": 105,
-        "views": 121,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 2
-      }
-    },
-    {
-      "id": "18082455458755597",
-      "caption": "Tres heladerías con historia para cerrar un viernes, de la tercera a la primera.\n\n3. La Veneziana (Caballito): heladería de barrio, conocida por sus cubanitos\n2",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "CAROUSEL_ALBUM",
-      "permalink": "https://www.instagram.com/p/Dg06ZGDjjhR/",
-      "timestamp": "2026-12-11T23:30:17+0000",
-      "insights": {
-        "reach": 5,
-        "views": 14,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18084392861460599",
-      "caption": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg002ueBd0-/",
-      "timestamp": "2026-12-11T22:42:12+0000",
-      "insights": {
-        "reach": 41,
-        "views": 48,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18003565154823254",
-      "caption": "Dos museos para el finde: uno sobre los diques de Puerto Madero y otro en una casa-taller de Caballito.\n\nA) Colección Fortabat (Puerto Madero): arte argentino, ",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg0shvnitJM/",
-      "timestamp": "2026-12-11T21:29:21+0000",
-      "insights": {
-        "reach": 72,
-        "views": 93,
-        "saved": 2,
-        "shares": 0,
-        "total_interactions": 6
       }
     }
   ]

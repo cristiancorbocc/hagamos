@@ -3,6 +3,24 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (15/12/2026 11:30) · corrida completa (martes: UX/UI)
+
+**Estado: 🔴 → 🟡** (el informe de redes queda en verde con este push; el "resumen semanal 169 min tarde" es el relanzado a mano de ayer, que sí guardó).
+
+- **Verificado de ayer:** alarmas abiertas: ninguna. Resumen semanal relanzado guardado. `visual.json` con fecha de hoy (09:57 UTC). Threads: desde el reintento (14/12 11:51), 4 de 5 turnos en hora; el 15:30 del 14/12 siguió +14 → sigue la lectura del M-1412 (21/12).
+- **🔴 Informe de datos de redes sin correr hace 53 h** → `social-media-manager`: informe del 15/12 y LEARNINGS al día (ganaron Devoto "según con quién" y Barracas "cómo hacer"; el 08:00 sigue con más alcance en IG). Causa: "llamar a redes-datos" era una línea suelta de `social-8x4.md` sin control → ahora es el PASO 0 y la corrida no termina sin el informe de hoy.
+- **🟡 Reservas de feriado (Navidad y Año Nuevo, 0 de 2)** → `social-media-manager`: 4 reservas nuevas de plazas y parques; `cobertura.mjs` 4 ok en cada feriado. A mirar: no se dibujaron placas todavía (verlas antes del 24/12).
+- **🟡 Cobertura de la agenda (boleterías sin barrer)** → `curador-agenda`: barridas Livepass (39), Ticketek, Fever (37), Tuentrada, Alpogo y Plateanet; casi todo ya estaba. +3: Feliz Domingo (Paseo La Plaza), Club de Humoristas (Terraza Teatro Bar) y Sara Hebe (Niceto, 19/12). EntradaUno sin leer (WebFetch vacío) y AllAccess 403. Hueco: fiestas de Año Nuevo 2026 sin ficha todavía → repetir el 22/12. `test:agenda` 518/518; Gate `--dry-run` sin errores.
+- **Control del martes (UX):** `qa:flujos` 15/15. Mirando con ojos de cliente `/agenda/nochebuena` en el celular: 4 botones apilados (dos de WhatsApp) y la página abría ya bajada → `guardian-ux`: un solo WhatsApp ("Mandar al grupo", aprobado por el dueño), acciones en fila, y la tira de días ya no baja la página (`scrollIntoView` → `scrollLeft`). Recorrido nuevo en `qa-flujos` (16/16). Verificado con capturas claro y oscuro: `scrollY` 0.
+- **Hallazgo propio (SEO):** la final del Abierto de Polo (`/agenda/tba-qw6co2`, 1435 impr., la página con más impresiones) había quedado fuera del tope de 40 fichas terminadas el 13/12 e iba a 404 con el próximo deploy. Dentro del mismo tope ahora van primero las que Google ya muestra (`src/events/terminadas.ts` + test); recuperadas del historial 4 fichas (polo, La Mágica, La Porteña, una más). Build: salen con "ya terminó, mirá qué sigue", fuera del sitemap. Nota en `DECISIONS.md`.
+- **Experimento M-0812 (redes → sitio por pieza):** a la lectura solo 3 sesiones desde redes: sin muestra, se extiende al 22/12.
+
+**Mejora del día:** fichas terminadas con Google (M-1512): ≥ 3 clics en polo y La Mágica al 22/12.
+
+**Chequeos:** `npm run check` en verde (2152 tests).
+
+**A verificar (23:30 y mañana):** parte con el informe de redes en verde; `/agenda/tba-qw6co2` responde con "ya terminó" en producción; placas de las 4 reservas de feriado; Threads de hoy en hora.
+
 ## Orquestador (14/12/2026 11:30) · corrida completa (lunes: redes y marca)
 
 **Estado: 🔴 → 🟡** (los dos rojos arreglados en el código; se ven en verde con las próximas corridas).
@@ -225,3 +243,9 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 **Redes 🟢:** los 5 turnos vencidos de hoy salieron en las 5 redes (solo Threads con 14 min de atraso en 08:00 y 22:00, el patrón de siempre); cola de las próximas 24 h completa y válida (`cobertura.mjs --horas 24`). Agenda de mañana: 0 ítems vencidos en `curated-events.json`. Sin despachos.
 
 **Abierto:** 🟡 faltan 2 reservas que validen para los feriados del 25/12 y el 01/01 (al aire libre o con `abreFeriado`; a tiempo, se despacha a `social-media-manager` el 20/12). 🟡 Atrasos de cron de GitHub de ~15 h el 13/12 (agenda, analytics, guardián, pistas): el parte los marca 🔴 pero las corridas guardaron; mirar mañana 11:30 que las de hoy lleguen a horario.
+
+## Orquestador (14/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso en 08:00 y 15:30, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-15` en verde). Agenda de mañana: nada vencido. Sin despachos.
+
+**Abierto (a verificar mañana 11:30):** 🔴 "Revisión visual y flujos" (50 h), "Informe de datos de redes" (41 h) y "Pinterest" (32 h) sin correr: ver si llegan tras la corrida de las 06:00 y, si no, despachar a `guardian-ux` / `social-media-manager`. 🟡 faltan 2 reservas que validen para los feriados del 25/12 y el 01/01 (se despacha a `social-media-manager` el 20/12). Sin avisos `alarma` abiertos.

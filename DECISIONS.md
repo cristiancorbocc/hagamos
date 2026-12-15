@@ -1,6 +1,79 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Teatro independiente: 10 salas con web propia en lugar de Teatrina (14/12/2026, dueño: "Buscar otra cartelera" y "Sumar las salas")
+## Redes: el comercial horizontal del 15/12 sale a las 12:30 (15/12/2026, dueño: «borrá esa nota antes de las 12:30… así sale con el título nuevo»)
+
+- No salió a las 08:00 por dos causas: le faltaba el sello medido (`content/youtube/<video>.calidad.json`) y su título era el mismo que el del Short vertical ya publicado (sin «#Shorts").
+- El turno de las 10:29 corrió antes de que llegara el título nuevo (10:41) y anotó `omitido` en `content/social/publicado/2026-12-15-9.json`. El robot no reintenta un video anotado así, así que se borró la nota a mano para que lo suba el turno de las 12:30.
+- La ventana de la pieza vence a las 14:00 (6 h desde las 08:00): después ya no sale hoy.
+- Threads (dueño, 15/12: «También subilo a Threads horizontal que lo voy a fijar»): pieza aparte `2026-12-15-5`, solo Threads, 12:30, con el mismo video (`public/redes/v/2026-12-15-5.mp4`, huella en su sello). Nuevo: `"threads": { "video": true }` en una pieza del dueño sube el video aunque el modo general sea texto (`thModoDe`), no pide placas y queda fuera de la grilla del perfil (`fueraDelPerfil`), para no re-estilizar las portadas ya programadas. El dueño la fija a mano.
+- Controles nuevos: `huella-video.mjs` exige el sello del horizontal y `validate.mjs` (`tituloYoutubeRepetido`) frena títulos de YouTube ya usados.
+
+## Mapa: "Planes a menos de 2 km" se muda de la portada al Mapa (15/12/2026, dueño)
+- Dueño: "la funcionalidad que dice planes a menos de 2 kilómetros, mandala a la sección de mapas, que es donde hace
+  más sentido que esté". Sale de la portada (`CercaTuyo` borrado) y queda como sección debajo del mapa en `/mapa`
+  (`MapPage.tsx` + `CercaLista`, que se baja aparte). "Ver planes cerca" y "Cerca mío" piden la ubicación una sola vez:
+  el mapa vuela a la zona y abajo aparece la lista (actividades de la semana + lugares, a menos de 2 km).
+- Ya no se espera a la segunda visita ni hay "Ahora no": en el Mapa la persona vino a buscar por zona y el navegador
+  pide permiso recién al tocar, así que la regla del 11/12 (no pedir ubicación en la primera visita) se sigue cumpliendo.
+  Se borró `src/cerca/visitas.ts`. La ubicación sigue sin guardarse ni ir a GA4.
+
+## Mejora diaria (15/12/2026)
+- Revisión rotativa: 10 ítems al día de hoy (7 planes: familia-020 y carta-025 a 030, sin cambios de contenido, `updatedAt`; 3 guías (chicos, lluvia, pareja): sin cambios; al poner `updated` el test best-in-class exige 600 palabras y no llegan (529 y 413), quedan para ampliar).
+- Lugares: +5 verificados con 2+ fuentes (Club S.A.B.E.R., Bodegón del Club Kimberley, Los Campeones, Chichilo, La Ochavita; Parque Chas, Villa Devoto, Barracas, Mataderos, Villa General Mitre, con intro nueva). Total 676 de 750 (meta 10x). Quedaron 5 de los 10 a 15: sin fuente reciente para experiencias ni speakeasy fuera de Palermo. Fotos: referencia de rubro (`photo: false`), sin hallazgo en Commons (API saturada).
+- Analista: tarea #13 hecha (títulos de Margarita en vivo y Floralis, se miden el 29/12). Sin propuesta aprobada pendiente y sin mejora de UX chica hoy.
+- Blog: ningún artículo nuevo (las prioridades no pedían guías; menos y mejor).
+- Propuestas nuevas: #35 "Esta semana si llueve" en la portada, #36 títulos con fecha y lugar en fichas de agenda, #37 "Los 3 gratis de hoy" por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Redes: todos los videos nuevos con la potencia del manifiesto; Albus documentado (15/12/2026, dueño)
+- «Me gustaría que los videos salgan con la potencia del video comercial que subimos hoy. Los videos que ya están creados y programados que queden. Los nuevos me gustaría que tuvieran esa vibra y ese nivel de edición.»
+- Hecho: `conPotencia` (`remotion/moldes/src/Potencia.tsx`) envuelve los 10 moldes con el desenfoque de movimiento y el grano del comercial (probado: mismo audio, subtítulos nítidos); lista «Vara manifiesto» de 9 puntos en `docs/REDES_MOLDES.md`. Lo ya sellado no se toca.
+- «Dejar documentado el uso de Albus»: guía de uso completa en `docs/ALBUS_PERSONAJE.md` (reglas, videos, sitio, redes), enlazada desde CLAUDE.md y las skills.
+
+## Marca: Albus 2.0 reemplaza al Albus tierno en videos y sitio (15/12/2026, dueño: «Está muy bien. Me gustaría que lo animarás con esa actitud. Reemplazalo»)
+- El 14/12 el dueño pidió un Albus «más canchero, más rebelde, más power» y corrigió: «No tiene que hablar. Igual que el pájaro de Duolingo… un gato canchero como cuando ganás en Duolingo». Aprobó la hoja de 8 poses.
+- Mismo gato atigrado, con pañuelo naranja, mirada de costado, media sonrisa, muesca en la oreja y cola en alto. Sin frases ni globos.
+- Videos: todas las acciones usan el dibujo nuevo; se suman `gana` y `llega`. Sitio: las 8 poses con los mismos nombres. Los videos ya sellados de la cola no se tocan (huella sha256).
+
+## Marca: el manifiesto es la vibra de la marca; versión horizontal en YouTube (14/12/2026, dueño)
+
+- «Ese vídeo me encanta. Todos los comerciales tienen que tener esa vibra.» Pidió la versión horizontal para YouTube el
+  15/12 a las 08:00 y la aprobó: «El vídeo quedó perfecto. Esta es la mood que quiero de la marca».
+- Hecho: `remotion/moldes/src/MarcaH.tsx` (16:9), pieza `content/social/cola/2026-12-15-9.json` (solo YouTube, programada
+  08:00, con huella). `ytProgramada` ahora sale pública al subir si el turno corrió después de la hora.
+- Albus: el dueño quiere un Albus nuevo con esa misma vibra (canchero, rebelde, explorador, motivador; modelo de mascota
+  tipo Duolingo). Va como propuesta para aprobar.
+
+## Redes: nada sale sin el video exacto que se aprobó (14/12/2026, dueño: «necesito que valides absolutamente todo… un relojito»)
+
+- Qué pasó: el 14/12 a las 22:00 salió el comercial de marca (pieza 1, manifiesto) con el video viejo del puchero
+  (El Tropezón, El Tokio, Salón Marabú; formato viejo retirado, voz y placas desfasadas, foto de pasta negra como «puchero»).
+  El paso «Adelantar» del robot lo había rearmado a la 01:47 del 14/12 y, al juntar los cambios, quedó encima del comercial;
+  el arreglo de la tarde restauró otros 5 videos pero no éste. El sello seguía diciendo «26,3 s, aprobado» con un video de 19,3 s.
+- Pedido del dueño: bajarlo de donde quede (él lo borró de Instagram y TikTok; YouTube lo borra él), no descartarlo,
+  corregirlo y usarlo más adelante, y validar todo antes de que salga.
+- Hecho: bajas en `content/social/borrar.json` (Facebook, Threads, la historia de Instagram y YouTube en privado; corren en el
+  próximo turno del robot). Control nuevo `scripts/social/huella-video.mjs` (sha256 del video aprobado en el sello, en
+  validate.mjs y en publish.mjs; test `src/social/huella-video.test.ts`). Huella puesta a todas las piezas del 14 al 18/12.
+  El comercial original quedó restaurado (`public/redes/v/2026-12-14-4.mp4`, copia en HAGAMOS_fuentes/video-comercial/finales).
+- Dueño, 14/12 noche: «¿El puchero es contenido viejo? No lo quiero más. Todo tiene que ser nuevo». El puchero queda
+  descartado (no se rehace) y no se re-saca el manifiesto: cada pieza que sale es nueva. Nada de `content/social/retiradas/`
+  ni reservas de formato viejo vuelve a la cola.
+
+## Ahorro de cupo en las rutinas, con la misma calidad o mejor (14/12/2026, dueño: «bajar el consumo pero subir la calidad»)
+- Hacer los videos (ffmpeg, Remotion, voz, música) corre en GitHub Actions y no gasta cupo de Claude. Lo que gasta es
+  pensar y escribir: las rutinas de la nube, las revisiones con imágenes y las charlas largas.
+- Auditoría de las 10 rutinas: 9 en Sonnet y el orquestador de las 11:30 en Opus (unas 69 vueltas y 18 min por día).
+- Regla común `docs/AHORRO_RUTINAS.md`, enlazada desde `docs/PRINCIPIOS.md` (la leen todas las rutinas): no releer
+  `CLAUDE.md`, leer solo lo último de bitácoras y ESTADO, cortar temprano si no hay trabajo, salidas cortas, un solo
+  `npm run check`, una hoja de cuadros por pieza, subagentes con el modelo justo y sin esperas activas.
+- El orquestador sigue en Opus para decidir y verificar, pero lo mecánico va a los responsables en Sonnet. El 14/12 se
+  había puesto a curar a mano mientras el curador hacía lo mismo.
+- El curador de Escapadas pasa de las 01:00 a las 02:00 para no chocar con el de agenda: el 09/12 los dos se quedaron
+  sin cupo a la misma hora.
+- Próximo paso: medir el 21/12 cuánto duran las corridas (`list_runs`) contra esta semana.
+
+## Teatro independiente: 10 salas con web propia en lugar de Teatrina (14/12/2026, dueño: "Buscar otra cartelera" y "Sumar las salas"; sumado a main el 15/12 (dueño: "Sumar a main")
 
 - Teatrina bloquea al robot a propósito. El dueño pidió leerla desde su compu ("No, avanza igual"); no se hizo: sería
   esquivar un bloqueo que puso Teatrina y esa decisión es de ellos. Tampoco se arma ningún otro camino (otra IP, copias).
@@ -27,6 +100,12 @@
 - Arreglo encontrado de paso: el paso «Adelantar» del robot rearmó el 14/12 a las 08:00 cinco moldes (el Cabildo del
   14/12 a las 20:30 y los del 15/12 de las 12:30, 15:30, 18:30 y 22:00) con videos de 4 a 5 s porque cambió la huella
   del guion. Se restauraron los originales y `needsVideo` (`video.mjs`) ya no rearma nunca una pieza del dueño.
+- Cómo quedó el 16/12 (los 6 turnos en moldes): 08:00 ¿De qué barrio es? (la ronda 3 pasa a la Torre de los Ingleses para no
+  repetir el Barrio Inglés del 15/12), 12:30 La ciudad en números (44 teatros de la guía, 20 en San Nicolás), 15:30 Cómo
+  hacer X sin sufrir (La Noche de las Librerías, sáb 19/12), 18:30 A o B (Peñón del Águila o Untertürkheim), 20:30 Gratis
+  y bueno (3 planes de Navidad del finde, distintos de los del 15/12) y 22:00 comercial 3, la Agenda
+  (`remotion/moldes/piezas/marca-03-agenda.md`). «Se termina» no salió: su plantilla está atada al piloto del CCR y hay que
+  generalizarla antes de volver a usarla.
 
 ## YouTube: videos horizontales semanales, piloto de guía (14/12/2026, dueño: «Sí, armalo»)
 
@@ -500,6 +579,10 @@
   búsqueda de Pinterest). Métrica principal: alcance a no seguidores y visitas al sitio, no likes de seguidores.
 
 ## Fichas de agenda vencidas: abiertas 45 días, con aviso y "Lo que sigue de este tipo" (11/12/2026, propuesta #14)
+
+- **15/12/2026 (orquestador):** el tope de 40 se llenaba con lo último que terminó y sacaba fichas que Google ya mostraba
+  (final de polo, 1435 impr.). Mismo tope y mismos 45 días; dentro del tope, primero las que tienen impresiones en
+  `searchConsole.pages` de `latest.json` y después las más nuevas.
 
 - **Diagnóstico:** una actividad vencida sale de los datos (`mergeEvents`, Quality Gate) y su ficha no se generaba: 404
   (o 301 si estaba en `AGENDA_TERMINADAS`). `/agenda/tba-1t1ckhb` (Comic-Con terminada) tenía 124 impresiones en pos. 10,6

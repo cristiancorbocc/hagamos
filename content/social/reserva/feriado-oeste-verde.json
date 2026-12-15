@@ -1,0 +1,105 @@
+{
+  "reserva": "Reserva apta para feriados: Tres plazas, tres barrios. Plazas y parques al aire libre, sin fechas ni eventos.",
+  "pillar": "Salir",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/parque-rivadavia",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Caballito",
+  "sources": [
+    "src/places/details.ts#parque-rivadavia",
+    "src/places/details.ts#parque-los-andes",
+    "src/places/details.ts#plaza-clemente",
+    "src/places/places.ts#parque-rivadavia",
+    "src/places/places.ts#parque-los-andes",
+    "src/places/places.ts#plaza-clemente"
+  ],
+  "experimento": {
+    "hipotesis": "Una reserva con tres barrios distintos da más razones para guardarla en un feriado que una de un solo barrio.",
+    "cambio": "Reserva de feriado: tres barrios, tres plazas, un solo día."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Tres plazas del oeste y el norte para un feriado",
+      "subtitle": "Parque Rivadavia, Parque Los Andes y Plaza Clemente"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Rivadavia",
+      "lines": [
+        "Parque de 1928 diseñado por Thays.",
+        "Lago artificial y anfiteatro."
+      ],
+      "grafico": true,
+      "lugar": "parque-rivadavia",
+      "barrio": "Caballito"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Los Andes",
+      "lines": [
+        "Jacarandás y tipas centenarias.",
+        "Frente al Barrio Parque Los Andes."
+      ],
+      "grafico": true,
+      "lugar": "parque-los-andes",
+      "barrio": "Chacarita"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza Clemente",
+      "lines": [
+        "Nació de un pedido vecinal.",
+        "Observatorio de mariposas y anfiteatro."
+      ],
+      "grafico": true,
+      "lugar": "plaza-clemente",
+      "barrio": "Colegiales",
+      "evitar": "Irse sin cruzar a la Plaza Mafalda"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para un día libre",
+      "subtitle": "Más lugares al aire libre en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres plazas del oeste y el norte para un feriado.\n\n1. Parque Rivadavia: parque de 1928 de Thays, con lago artificial y anfiteatro\n2. Parque Los Andes: jacarandás, tipas y una escultura de Perlotti\n3. Plaza Clemente: nació de un pedido vecinal, con observatorio de mariposas y anfiteatro\n\nGuardalo para un día libre. Más en chehagamos.com (link en la bio).\n\n#buenosaires #caballito #chacarita #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Tres plazas del oeste y el norte para un feriado.",
+      "Parque Rivadavia.",
+      "Parque Los Andes.",
+      "Plaza Clemente.",
+      "Cierre: más lugares al aire libre en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 plazas, 3 barrios para un feriado",
+    "caption": "Parque Rivadavia, Parque Los Andes y Plaza Clemente. Guardalo. Más en chehagamos.com #buenosaires #buenosaires"
+  },
+  "youtube": {
+    "title": "3 parques de Caballito, Chacarita y Colegiales para un feriado #Shorts",
+    "description": "Parque Rivadavia, Parque Los Andes y Plaza Clemente. Más: https://www.chehagamos.com/lugares/parque-rivadavia\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Tres plazas del oeste y el norte para un feriado: Parque Rivadavia, Parque Los Andes y Plaza Clemente. Más: https://www.chehagamos.com/lugares/parque-rivadavia"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Feriado sin apuro? Tres plazas, tres barrios, cero techos.",
+      "El *Parque Rivadavia*, de 1928, con lago y anfiteatro.",
+      "El *Parque Los Andes*, en Chacarita, con jacarandás y tipas.",
+      "Y la *Plaza Clemente*, en Colegiales, con observatorio de mariposas."
+    ]
+  }
+}

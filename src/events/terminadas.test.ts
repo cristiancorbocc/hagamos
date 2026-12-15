@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loQueSigue, cuandoFue, descripcionTerminada } from './siguen';
-import { archivoDeTerminadas, terminada, terminadasConPagina, TERMINADAS_DIAS, TERMINADAS_MAX } from './terminadas';
+import { archivoDeTerminadas, impresionesPorFicha, terminada, terminadasConPagina, TERMINADAS_DIAS, TERMINADAS_MAX } from './terminadas';
 import { addDays, type AgendaEvent } from './importer';
 
 const TODAY = '2026-12-11';
@@ -92,5 +92,29 @@ describe('textos de la ficha terminada', () => {
     const d = descripcionTerminada(vencida('x', '2026-12-09', { title: 'Obra con un nombre muy largo '.repeat(6) }));
     expect(d).toMatch(/^Ya terminó/);
     expect(d.length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe('tope de fichas terminadas: primero lo que Google ya muestra (orquestador, 15/12/2026)', () => {
+  it('una ficha con impresiones no la saca una tanda más nueva que llena el tope', () => {
+    const polo = vencida('tba-polo', '2026-12-05');
+    const nuevas = Array.from({ length: TERMINADAS_MAX }, (_, i) => vencida(`nueva-${String(i).padStart(2, '0')}`, '2026-12-10'));
+    const imp = impresionesPorFicha({ searchConsole: { pages: [{ page: 'https://www.chehagamos.com/agenda/tba-polo', impressions: 1435 }] } });
+    const archivo = archivoDeTerminadas([polo], nuevas, TODAY, [], imp);
+    expect(archivo).toHaveLength(TERMINADAS_MAX);
+    expect(archivo[0]?.id).toBe('tba-polo');
+    // Sin datos de Google sigue la regla de siempre: las más nuevas.
+    expect(archivoDeTerminadas([polo], nuevas, TODAY).map((e) => e.id)).not.toContain('tba-polo');
+  });
+
+  it('lee solo fichas de agenda con impresiones y tolera un latest.json raro', () => {
+    const imp = impresionesPorFicha({ searchConsole: { pages: [
+      { page: 'https://www.chehagamos.com/agenda/tba-x', impressions: 10 },
+      { page: 'https://www.chehagamos.com/lugares/y', impressions: 50 },
+      { page: 'https://www.chehagamos.com/agenda/tba-z', impressions: 0 },
+    ] } });
+    expect([...imp]).toEqual([['tba-x', 10]]);
+    expect(impresionesPorFicha(null).size).toBe(0);
+    expect(impresionesPorFicha({ searchConsole: { pages: 'x' } }).size).toBe(0);
   });
 });

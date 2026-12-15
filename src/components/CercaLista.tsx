@@ -1,3 +1,4 @@
+import './Cerca.css';
 import { useEffect, useMemo } from 'react';
 import { trackEvent } from '../analytics/analytics';
 import { CERCA_KM, distanciaLabel, planesCerca, variados, type Cercano } from '../cerca/cerca';
@@ -36,7 +37,7 @@ export function CercaLista({ pos }: { pos: LatLng }) {
   if (total === 0)
     return (
       <p className="cerca-lead" role="status">
-        No encontramos planes a menos de {CERCA_KM} km de donde estás. Mirá el <Link to="/mapa">mapa</Link> o las <Link to="/escapadas">escapadas</Link>.
+        No encontramos planes a menos de {CERCA_KM} km de donde estás. Mové el mapa para ver otras zonas o mirá las <Link to="/escapadas">escapadas</Link>.
       </p>
     );
   return (
@@ -64,11 +65,6 @@ export function CercaLista({ pos }: { pos: LatLng }) {
           </ul>
         </>
       )}
-      <p>
-        <Link to="/mapa" className="section-link">
-          Ver todo en el mapa
-        </Link>
-      </p>
     </div>
   );
 }

@@ -1,10 +1,55 @@
 {
-  "fetchedAt": "2026-12-14T20:43:33.177Z",
+  "fetchedAt": "2026-12-15T15:44:09.672Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110244403566504",
+      "createdAt": "2026-12-15T15:30:30+0000",
+      "url": "https://www.facebook.com/reel/1848290513164912/",
+      "text": "¿Mito o verdad? Tres datos porteños: la Casa Rosada, el Puente de la Mujer y el Palacio Barolo. ¿Cuántas sacaste?\nMás juegos de Buenos Aires: https://www.chehag",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122110161669566504",
+      "createdAt": "2026-12-15T11:00:28+0000",
+      "url": "https://www.facebook.com/reel/1176118438677514/",
+      "text": "Queda una sola función, y es gratis: cine en el Centro Cultural Recoleta, el jueves 17.\nUna superheroína retirada de 75 años y el documental sobre la abuela de ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122110035123566504",
+      "createdAt": "2026-12-15T02:07:08+0000",
+      "url": "https://www.facebook.com/reel/2652442598600500/",
+      "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\nCasi mil planes, un mapa, escapadas y j",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122110007457566504",
+      "createdAt": "2026-12-14T23:30:20+0000",
+      "url": "https://www.facebook.com/reel/1142614598610308/",
+      "text": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos. Un día en el centro histórico:\nhttps://www.chehagamos.com/fb/recorridos",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
+    {
+      "id": "1483709388158492_122109987843566504",
+      "createdAt": "2026-12-14T21:30:22+0000",
+      "url": "https://www.facebook.com/reel/1635028651184874/",
+      "text": "Desde Retiro llegás en tren a Baradero, un pueblo de 1615 a 150 km, con tres planes:\nla reserva Parque del Este, el río y el centro de las familias suizas. Mirá",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122109942207566504",
       "createdAt": "2026-12-14T18:29:54+0000",
@@ -136,51 +181,6 @@
       "createdAt": "2026-12-12T10:59:29+0000",
       "url": "https://www.facebook.com/reel/1146577587967596/",
       "text": "Un sábado en Palermo: Jardín Japonés, Rosedal, Planetario, Jardín Botánico y MALBA.\nLas funciones del Planetario suelen agotarse los fines de semana; confirmá d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108863341566504",
-      "createdAt": "2026-12-12T00:59:22+0000",
-      "url": "https://www.facebook.com/reel/1830316488239861/",
-      "text": "Tres lugares con historia para un finde:\nel Museo de la Inmigración (Retiro), Villa Ocampo (Béccar) y la Estación Constitución (Constitución). Confirmá días y h",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108840595566504",
-      "createdAt": "2026-12-11T23:30:54+0000",
-      "url": "https://www.facebook.com/reel/2218247199103436/",
-      "text": "Tres heladerías con historia para cerrar un viernes:\nLa Veneziana (Caballito), Cadore (San Nicolás) y Saverio (San Cristóbal), que se considera la más antigua d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108829783566504",
-      "createdAt": "2026-12-11T22:42:56+0000",
-      "url": "https://www.facebook.com/reel/996635226499579/",
-      "text": "Che, hagamos: qué hacer en Buenos Aires hoy. Gratis, en https://www.chehagamos.com\nMúsica: “Happy Alley”, Kevin MacLeod, CC BY 4.0",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108810433566504",
-      "createdAt": "2026-12-11T21:29:59+0000",
-      "url": "https://www.facebook.com/reel/2673364009830753/",
-      "text": "Dos museos para el finde.\n\nA) Colección Fortabat (Puerto Madero): arte argentino en un edificio de vidrio sobre el dique\nB) Museo Perlotti (Caballito): la casa ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108727069566504",
-      "createdAt": "2026-12-11T18:29:49+0000",
-      "url": "https://www.facebook.com/reel/1663746595232060/",
-      "text": "Un viernes en San Telmo, de la tarde a la noche:\nel Museo Histórico Nacional, la Pulpería Argentina, El Desnivel y Torquato Tasso. Confirmá días y horarios en l",
       "reactions": 0,
       "comments": 0,
       "shares": 0

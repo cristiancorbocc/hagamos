@@ -1,35 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-14",
+ "actualizado": "2026-12-15",
  "entradas": [
-  {
-   "stem": "2026-12-06-6",
-   "date": "2026-12-06",
-   "publishAt": "15:30",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T02:33:17.281Z"
-  },
-  {
-   "stem": "2026-12-06-2",
-   "date": "2026-12-06",
-   "publishAt": "17:30",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T02:33:17.265Z"
-  },
   {
    "stem": "2026-12-06-7",
    "date": "2026-12-06",
@@ -826,7 +798,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-14T20:43:30.817Z"
+   "at": "2026-12-15T02:05:53.261Z"
   },
   {
    "stem": "2026-12-14",
@@ -840,7 +812,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-14T20:43:30.813Z"
+   "at": "2026-12-15T02:05:53.247Z"
   },
   {
    "stem": "2026-12-14-6",
@@ -854,7 +826,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-14T20:43:30.910Z"
+   "at": "2026-12-15T02:05:53.298Z"
   },
   {
    "stem": "2026-12-14-7",
@@ -867,8 +839,8 @@
    "encuadre": "tipografico",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-14T05:03:07.718Z"
+   "estado": "publicada",
+   "at": "2026-12-15T02:05:53.321Z"
   },
   {
    "stem": "2026-12-14-8",
@@ -881,8 +853,8 @@
    "encuadre": "tipografico",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-14T04:43:15.316Z"
+   "estado": "publicada",
+   "at": "2026-12-15T02:05:53.336Z"
   },
   {
    "stem": "2026-12-14-4",
@@ -895,8 +867,22 @@
    "encuadre": "dividido",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-14T04:26:35.944Z"
+   "estado": "publicada",
+   "at": "2026-12-15T02:05:53.280Z"
+  },
+  {
+   "stem": "2026-12-14-9",
+   "date": "2026-12-14",
+   "publishAt": "23:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-15T02:07:42.481Z"
   },
   {
    "stem": "2026-12-15-3",
@@ -909,8 +895,22 @@
    "encuadre": "tipografico",
    "barrio": null,
    "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-15T15:44:07.901Z"
+  },
+  {
+   "stem": "2026-12-15-9",
+   "date": "2026-12-15",
+   "publishAt": "08:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-14T07:19:39.174Z"
+   "at": "2026-12-15T08:49:28.772Z"
   },
   {
    "stem": "2026-12-15",
@@ -923,8 +923,8 @@
    "encuadre": "dividido",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-14T07:19:46.302Z"
+   "estado": "publicada",
+   "at": "2026-12-15T15:44:07.879Z"
   },
   {
    "stem": "2026-12-15-6",

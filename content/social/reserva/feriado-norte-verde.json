@@ -1,0 +1,105 @@
+{
+  "reserva": "Reserva apta para feriados: El norte porteño al aire libre. Plazas y parques al aire libre, sin fechas ni eventos.",
+  "pillar": "Salir",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/parque-de-innovacion",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Núñez",
+  "sources": [
+    "src/places/details.ts#parque-de-innovacion",
+    "src/places/details.ts#parque-del-vega",
+    "src/places/details.ts#avenida-melian-belgrano-r",
+    "src/places/places.ts#parque-de-innovacion",
+    "src/places/places.ts#parque-del-vega",
+    "src/places/places.ts#avenida-melian-belgrano-r"
+  ],
+  "experimento": {
+    "hipotesis": "Una reserva del norte al aire libre sostiene el horario en feriados, cuando casi todo lo demás cierra.",
+    "cambio": "Reserva de feriado: tres paseos del norte, sin depender de que algo abra."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Núñez y Belgrano al aire libre",
+      "subtitle": "Parque de la Innovación, Parque del Vega y Melián"
+    },
+    {
+      "kind": "item",
+      "title": "Parque de la Innovación",
+      "lines": [
+        "Abierto de día y de noche.",
+        "Arbórea Magna: 34 metros con luces LED."
+      ],
+      "grafico": true,
+      "lugar": "parque-de-innovacion",
+      "barrio": "Núñez"
+    },
+    {
+      "kind": "item",
+      "title": "Parque del Vega",
+      "lines": [
+        "9 hectáreas ganadas al río.",
+        "Una colina para ver el atardecer."
+      ],
+      "grafico": true,
+      "lugar": "parque-del-vega",
+      "barrio": "Belgrano"
+    },
+    {
+      "kind": "item",
+      "title": "Avenida Melián",
+      "lines": [
+        "Tipas altas y mansiones inglesas.",
+        "Para caminar sin apuro."
+      ],
+      "grafico": true,
+      "lugar": "avenida-melian-belgrano-r",
+      "barrio": "Belgrano",
+      "evitar": "Ir con apuro"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para un día libre",
+      "subtitle": "Más lugares al aire libre en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Núñez y Belgrano al aire libre.\n\n1. Parque de la Innovación: abierto de día y de noche, con la escultura Arbórea Magna de 34 metros\n2. Parque del Vega: 9 hectáreas con una colina para ver el río y los aviones\n3. Avenida Melián: tipas altas y mansiones inglesas, para caminar sin apuro\n\nGuardalo para un día libre. Más en chehagamos.com (link en la bio).\n\n#buenosaires #nunez #belgrano #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Núñez y Belgrano al aire libre.",
+      "Parque de la Innovación.",
+      "Parque del Vega.",
+      "Avenida Melián.",
+      "Cierre: más lugares al aire libre en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Feriado en el norte: 3 paseos al aire libre",
+    "caption": "Parque de la Innovación, Parque del Vega y Avenida Melián. Guardalo. Más en chehagamos.com #buenosaires"
+  },
+  "youtube": {
+    "title": "Núñez y Belgrano: 3 paseos al aire libre para un feriado #Shorts",
+    "description": "Parque de la Innovación, Parque del Vega y Avenida Melián. Más: https://www.chehagamos.com/lugares/parque-de-innovacion\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Núñez y Belgrano al aire libre: Parque de la Innovación, Parque del Vega y Avenida Melián. Más: https://www.chehagamos.com/lugares/parque-de-innovacion"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Feriado y sin plan? Hay un norte verde que no cierra.",
+      "El *Parque de la Innovación* tiene una escultura de 34 metros.",
+      "El *Parque del Vega*, una colina para ver el río.",
+      "Y la *Avenida Melián*, con tipas y mansiones inglesas."
+    ]
+  }
+}

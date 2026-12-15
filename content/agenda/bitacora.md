@@ -5,9 +5,33 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 14/12/2026:
+Desde el 15/12/2026:
 
-- Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
+- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `tba-1a36w6l` (hasta el 20/12/2026).
+- Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `tba-182vmgv` (hasta el 20/12/2026).
+- Historias secretas del Teatro Colón: se ve `tba-awylj` (hasta el 19/12/2026); queda oculta `cur-historias-secretas-colon` (hasta el 19/12/2026).
+- Concierto de Navidad en la Floralis: se ve `tba-16g6w8m` (hasta el 19/12/2026); queda oculta `cur-concierto-de-navidad-floralis-2026` (hasta el 19/12/2026).
+- La Noche de las Librerías: se ve `tba-wjjpoh` (hasta el 19/12/2026); queda oculta `cur-noche-de-las-librerias-2026` (hasta el 19/12/2026).
+- Margarita: se ve `allaccess-cwtu8b` (hasta el 19/12/2026); queda oculta `cur-margarita-en-vivo-campo-de-polo` (hasta el 19/12/2026).
+- K4os: "Nothing Lasts 4ever": se ve `tba-1ehvya8` (hasta el 16/12/2026); queda oculta `cur-k4os-nothing-lasts-4ever-movistar-arena` (hasta el 16/12/2026).
+- Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `tba-gbzf5n` (hasta el 20/12/2026).
+- Los Cafres: se ve `tba-ejqwdi` (hasta el 19/12/2026); queda oculta `cur-los-cafres-despiden-el-ano-trastienda` (hasta el 19/12/2026).
+- CATUPECU MACHU DESPIDE EL AÑO: se ve `allaccess-1ph532a` (hasta el 17/12/2026); queda oculta `cur-catupecu-machu-despide-el-anio-vorterix` (hasta el 17/12/2026).
+- CABALLEROS DE LA QUEMA: se ve `allaccess-1babtt4` (hasta el 19/12/2026); queda oculta `cur-caballeros-de-la-quema-vorterix-diciembre` (hasta el 19/12/2026).
+- LA FRANELA: se ve `allaccess-1qk09ar` (hasta el 19/12/2026); queda oculta `cur-la-franela-roxy-live-diciembre` (hasta el 19/12/2026).
+- Desfile Mágico Alparamis: se ve `tba-1mq2rvx` (hasta el 20/12/2026); queda oculta `cur-desfile-magico-alparamis-rosedal-2026` (hasta el 20/12/2026).
+- La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-1fmxf24` (hasta el 20/12/2026).
+- Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 20/12/2026).
+- Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 20/12/2026).
+- Los Totora en el Konex: se ve `cur-los-totora-konex-2026` (hasta el 18/12/2026); queda oculta `tba-mcy3qa` (hasta el 18/12/2026).
+- Feria de Mataderos: se ve `tba-1c9n07h` (hasta el 20/12/2026); queda oculta `cur-feria-de-mataderos-20-dic-2026` (hasta el 20/12/2026).
+- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 20/12/2026).
+- Él Mató a un Policía Motorizado: se ve `tba-dg3rlr` (hasta el 16/12/2026); queda oculta `cur-el-mato-c-art-media-2026` (hasta el 16/12/2026).
+- Emmanuel Horvilleur: se ve `tba-1fn66ki` (hasta el 17/12/2026); queda oculta `cur-emmanuel-horvilleur-c-art-media-2026` (hasta el 17/12/2026).
+- Buenos Aires Cumbia: se ve `tba-1fsvdgx` (hasta el 19/12/2026); queda oculta `cur-buenos-aires-cumbia-club-ciudad-2026` (hasta el 19/12/2026).
+- Bestia Bebé: se ve `tba-e7ac1k` (hasta el 20/12/2026); queda oculta `cur-bestia-bebe-c-art-media-2026` (hasta el 20/12/2026).
+- 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
+- Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `tba-4nvsl8` (hasta el 20/12/2026).
 - The End en Cafe Berlin: se ve `livepass-1gre0w1` (hasta el 20/12/2026); queda oculta `cur-the-end-cafe-berlin` (hasta el 19/12/2026).
 - JAF en Café Berlín: se ve `cur-jaf-cafe-berlin` (hasta el 20/12/2026); queda oculta `livepass-94zzpu` (hasta el 20/12/2026).
 - Miguel Botafogo en Café Berlín: se ve `cur-miguel-botafogo-cafe-berlin` (hasta el 22/12/2026); queda oculta `livepass-fhrz9p` (hasta el 22/12/2026).
@@ -15,7 +39,9 @@ Desde el 14/12/2026:
 - Santiago Molina en Café Berlín: se ve `cur-santiago-molina-cafe-berlin` (hasta el 26/12/2026); queda oculta `livepass-s25bcp` (hasta el 26/12/2026).
 - Cosmic Funk en Cafe Berlin: se ve `livepass-1lvtik9` (hasta el 27/12/2026); queda oculta `cur-cosmic-funk-cafe-berlin` (hasta el 26/12/2026).
 - Las Hermanas Vera en Café Berlín: se ve `cur-las-hermanas-vera-cafe-berlin` (hasta el 27/12/2026); queda oculta `livepass-bdsf3p` (hasta el 27/12/2026).
-- Las Lobas y Astroarmonía en Café Berlín: se ve `cur-las-lobas-astroarmonia-cafe-berlin` (hasta el 14/12/2026); queda oculta `livepass-e58w8b` (hasta el 14/12/2026).
+- FIESTA SWEAT NAVIBRAT: se ve `allaccess-bvgv2o` (hasta el 19/12/2026); queda oculta `cur-fiesta-sweat-navibrat-vorterix-2026` (hasta el 18/12/2026).
+- Fiesta Forever 90s - Edición CAMINO AL 2000: se ve `allaccess-xug6gn` (hasta el 20/12/2026); queda oculta `cur-fiesta-forever-90s-camino-al-2000-vorterix-2026` (hasta el 19/12/2026).
+- Cabra da Peste: cierre de año en Teatro Vorterix: se ve `cur-cabra-da-peste-cierre-anio-vorterix-2026` (hasta el 26/12/2026); queda oculta `allaccess-1krhvma` (hasta el 26/12/2026).
 - Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2: se ve `cur-sobredosis-de-soda-cafe-berlin` (hasta el 17/12/2026); queda oculta `livepass-uoshuk` (hasta el 17/12/2026).
 - Gabriel Carambula en Cafe Berlin: se ve `livepass-1teb48x` (hasta el 18/12/2026); queda oculta `cur-gabriel-carambula-cafe-berlin` (hasta el 17/12/2026).
 - Johnny Tedesco en Café Berlín: se ve `cur-johnny-tedesco-cafe-berlin` (hasta el 18/12/2026); queda oculta `livepass-4gl1xp` (hasta el 18/12/2026).
@@ -23,6 +49,7 @@ Desde el 14/12/2026:
 - Nicolás Bonillo en Café Berlín: se ve `cur-nicolas-bonillo-cafe-berlin` (hasta el 21/12/2026); queda oculta `livepass-109tglu` (hasta el 21/12/2026).
 - Oscar Kreimer en Café Berlín: se ve `cur-oscar-kreimer-cafe-berlin` (hasta el 29/12/2026); queda oculta `livepass-1c6ddm9` (hasta el 29/12/2026).
 - Mario Parmisano en Café Berlín: se ve `cur-mario-parmisano-cafe-berlin` (hasta el 30/12/2026); queda oculta `livepass-1f63kfc` (hasta el 30/12/2026).
+- Mazel Toc: mi vida con Tourette: se ve `cur-mazel-toc-picadero-2026` (hasta el 17/12/2026); queda oculta `tba-18f960w` (hasta el 17/12/2026).
 <!-- /repetidos -->
 
 
@@ -275,3 +302,17 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Livepass:** home leída directo (sin Firecrawl): de ~100 eventos hasta marzo, solo faltaba Las Chékere dentro de enero; el resto ya estaba. Fuera de ventana (feb-may) sin cargar: Madonna tributo, Manigot, Narvaja, Marcelo San Juan.
 - **Vetado:** Hiedrah Navidad y La Raxxet (Niceto los marca Concierto, no fiesta); Crobar (web suspendida hoy); AllAccess Vorterix (403).
 - **Livepass "sin leer":** la línea sale de `fetchedAt` de los 55 planes de events.json (13/12); lo refresca el robot de las 03:30, no la curaduría.
+
+## 2026-12-15 — despacho del orquestador (barrido de boleterías, 15 al 31/12)
+- **Sumadas: 3** (Teatro 2: Feliz Domingo y Club de Humoristas, ambos Paseo La Plaza, fichas de Atrápalo; Música 1: Sara Hebe en Niceto Club, 19/12, ficha de Venti con la hora de Indie Hoy). Re-verificadas: 0. Sacadas: 0.
+- **Boleterías barridas hoy (ticketeras):** Livepass: 39 vistas del 15 al 31/12, 0 faltaban (CCNU y Café Berlín ya estaban; Club Re Quilmes, San Miguel y el Hipódromo de La Plata son fuera de la Ciudad). Ticketek: home, teatro y 12 fichas con Firecrawl, 0 faltaban (casi todo es de febrero a mayo de 2027; Ballet Hispania del 16/12 ya estaba; los stand-up de Radio City Roxy Melany son de Mar del Plata). Fever: 37 vistas, 0 faltaban con fecha (Tortoni, Xul Solar y Barolo no dan días y ya son lugares fijos del sitio; Temaikèn y VR Arena fuera de ventana o fuera de la Ciudad). Tuentrada: 6 vistas, 0 faltaban (Escobar y Béccar son provincia). Alpogo: 3 vistas, 0 (Katana, Zen Disco y Navidad en Chilli son de Córdoba). EntradaUno: WebFetch vuelve vacío, sin Firecrawl esta vez. Plateanet: Firecrawl abre pero es de Mar del Plata y sin fechas. AllAccess: 403, sin leer. Atrápalo: 2 fichas, 2 sumadas.
+- **Vetado:** Fiestas de Año Nuevo en clubes: las búsquedas solo traen la edición 2025 (Under, Vita), sin ficha 2026. Feria gastronómica del Hipódromo "sábado 20 y domingo 21" es de 2025 (el 20/12/2026 cae domingo). Cenas de fin de año de hoteles y restaurantes: no son agenda. Tortoni, Xul Solar y Barolo: ya son lugares del sitio.
+- **Firecrawl:** ticketek.com.ar (home, teatro, fichas) y plateanet.com; atrapalo.com y atrapalo.com.ar se leyeron directo sin gasto. Quedan unos 434 créditos.
+- **Cuota 40/40/20:** 2/1/0. Descubrimiento: 6 búsquedas (fiestas 31/12, fiestas 19/12, stand-up, gratis del finde, ferias navideñas, chicos). Desfile Mágico (20/12) y Navidad en la Ciudad ya estaban.
+- **Hueco más grande:** fiestas de Año Nuevo 2026 (ninguna ficha oficial publicada aún) y teatro independiente (Teatrina y AllAccess bloqueadas).
+- **Idea:** repetir el barrido el 22/12 buscando fiestas del 31/12 en Venti, Alpogo y Passline cuando salgan.
+
+## 2026-12-15 — corrida diaria de la nube
+- **Sumadas: 0, re-verificadas: 1 (Fernández Fierro en el CAFF, 19/12: la página oficial confirma el día), sacadas: 0.** Colón (calendario) y MALBA (agenda) abren y sus planes ya estaban cargados.
+- **No abren desde la nube:** linda.buenosaires.gob.ar, planetario.buenosaires.gob.ar, cckonex.org, teatrosanmartin.com.ar, ccrojas.uba.ar, teatrocolegiales.com.ar (sin respuesta); bellasartes.gob.ar (403). Konex (entradas.cckonex.org) abre pero la ficha no muestra la fecha. Quedan 23 planes con `fetchedAt` de 10 días o más sin re-verificar (LINDA, buenosaires.gob.ar/descubrir, Multiteatro, Astral, Konex). Sin WebSearch ni Firecrawl esta corrida: no se publicó nada que no se pudiera abrir.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de la Ciudad y las salas (docs/AGENTES.md).

@@ -64,5 +64,36 @@
     "motivo": "Música de videojuego (dueño, 08/12: «bajá el video»). Pendiente desde el 08/12 porque el permiso viejo no dejaba.",
     "at": "2026-12-10T15:44:01.769Z",
     "noBorrado": "The video that you are trying to update cannot be found. Check the value of the <code>id</code> field in the request body to ensure that it is correct."
+  },
+  {
+    "network": "facebook",
+    "id": "1515745930450652",
+    "stem": "2026-12-14-4",
+    "motivo": "Dueño 14/12 22:20: la voz no va en sintonía con las tres opciones (el video se corrige y vuelve más adelante)",
+    "at": "2026-12-15T02:07:42.496Z"
+  },
+  {
+    "network": "threads",
+    "id": "18113506205221204",
+    "stem": "2026-12-14-4",
+    "motivo": "Dueño 14/12: bajar el comercial de donde quede",
+    "at": "2026-12-15T11:01:14.308Z",
+    "noBorrado": "Application does not have permission for this action"
+  },
+  {
+    "network": "instagram",
+    "id": "17980406106168529",
+    "stem": "2026-12-14-4",
+    "motivo": "Dueño 14/12: historia del reel borrado",
+    "at": "2026-12-15T11:01:14.437Z",
+    "noBorrado": "Unsupported delete request. Object with ID '17980406106168529' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation "
+  },
+  {
+    "network": "youtube",
+    "id": "BWQUEQJvEyw",
+    "stem": "2026-12-14-4",
+    "motivo": "Dueño 14/12: queda privado hasta que el dueño lo borre",
+    "at": "2026-12-15T11:01:14.699Z",
+    "noBorrado": "The video that you are trying to update cannot be found. Check the value of the <code>id</code> field in the request body to ensure that it is correct."
   }
 ]

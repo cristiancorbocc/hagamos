@@ -14,10 +14,10 @@
       "hipotesis": "Con utm_source, utm_medium=social y utm_content=<pieza> en todos los links, se sabe qué pieza trae a cada persona.",
       "metrica": { "tipo": "social_pieza_pct", "op": ">=", "valor": 80 },
       "fuente": "content/analytics/latest.json → social.rows (sesiones con content / sesiones desde redes); scripts/social/por-pieza.mjs",
-      "linea_base": { "valor": 0, "nota": "Orquestador 08/12: UTM solo en Facebook y en las historias de IG, sin la pieza; 3 de 166 sesiones desde Argentina eran de redes y no se sabía cuál" },
+      "linea_base": { "valor": 0, "nota": "Orquestador 08/12: UTM solo en Facebook y en las historias de IG, sin la pieza; 3 de 166 sesiones desde Argentina eran de redes y no se sabía cuál. Orquestador 15/12: a la lectura había solo 3 sesiones desde redes (33 %), sin muestra para decidir: se extiende una semana" },
       "umbral": { "texto": "La pieza figura en 80 % o más de las sesiones desde redes" },
       "inicio": "2026-12-08",
-      "lectura": "2026-12-15",
+      "lectura": "2026-12-22",
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (08/12)"
@@ -342,6 +342,24 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (14/12/2026)"
+    },
+    {
+      "id": "M-1512-terminadas-con-google",
+      "area": "seo",
+      "titulo": "Fichas terminadas que Google ya muestra no se caen por el tope",
+      "hipotesis": "Si dentro del tope de 40 fichas terminadas van primero las que tienen impresiones en Search Console, las URLs que Google conoce (final de polo, 1435 impr.) llevan a lo que sigue en vez de dar 404.",
+      "metrica": { "tipo": "gsc_checks", "checks": [
+        { "tipo": "pagina", "match": "/agenda/tba-qw6co2", "campo": "clicks", "op": ">=", "valor": 3, "nota": "final del Abierto de Polo, recuperada el 15/12" },
+        { "tipo": "pagina", "match": "/agenda/tba-1amf7xu", "campo": "clicks", "op": ">=", "valor": 3, "nota": "Fiesta La Mágica, recuperada el 15/12" }
+      ] },
+      "fuente": "content/analytics/latest.json → searchConsole.pages",
+      "linea_base": { "valor": 2, "nota": "2 clics cada una en 28 días (CTR 0,1 % y 0,5 %); desde el 13/12 fuera del build por el tope (iban a 404 con el próximo deploy)" },
+      "umbral": { "texto": "3 clics o más en cada una de las dos fichas recuperadas" },
+      "inicio": "2026-12-15",
+      "lectura": "2026-12-22",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (15/12/2026)"
     }
   ]
 }

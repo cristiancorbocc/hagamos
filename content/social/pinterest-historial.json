@@ -118,5 +118,29 @@
     "url": "https://www.pinterest.com/pin/222787512813755316/",
     "sandbox": true,
     "at": "2026-12-13T18:31:02.766Z"
+  },
+  {
+    "clave": "/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires#a",
+    "path": "/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires",
+    "tipo": "guia",
+    "origen": null,
+    "temporada": "navidad",
+    "tablero": "guias",
+    "id": "222787512813810156",
+    "url": "https://www.pinterest.com/pin/222787512813810156/",
+    "sandbox": true,
+    "at": "2026-12-15T13:30:01.016Z"
+  },
+  {
+    "clave": "/barrios/palermo#a",
+    "path": "/barrios/palermo",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512813812293",
+    "url": "https://www.pinterest.com/pin/222787512813812293/",
+    "sandbox": true,
+    "at": "2026-12-15T15:32:55.447Z"
   }
 ]

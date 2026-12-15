@@ -1756,6 +1756,31 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Queda sobre el dique, así que sirve para combinar con una caminata por Puerto Madero. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante',
   },
+  'club-saber-vermuteria': {
+    about: 'Funciona en el buffet de la Sociedad de Fomento Agronomía y Biblioteca El Resplandor, un club fundado en 1926. Después de la pandemia, dos vecinos que lo frecuentaban lo convirtieron en vermutería, con vermut de la casa servido con hielo y pomelo, tortilla de papas y picadas para compartir.',
+    tip: 'Cuando el clima acompaña, las mesas se extienden a la vereda. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/general/una-vermuteria-escondida-en-buenos-aires-es-furor-por-su-tortilla-tapeos-y-picadas-donde-queda-y-cual-es-su-origen--414160',
+  },
+  'bodegon-club-kimberley': {
+    about: 'Ocupa el viejo buffet del Kimberley Atlético Club y abrió en 2016. Tiene cocina porteña casera con foco en la parrilla a carbón (chorizo, morcilla, provoleta, achuras y cortes), además de milanesas con varias guarniciones, pastas caseras y entradas para compartir. El patio es amplio.',
+    tip: 'El patio admite mascotas, así que sirve para ir con perro. Confirmá días y horarios en la fuente.',
+    source: 'https://www.c5n.com/lifestyle/el-bodegon-club-villa-devoto-que-sorprende-parrilla-carbon-y-platos-abundantes-n230726',
+  },
+  'los-campeones-barracas': {
+    about: 'La fundaron en 1954 cuatro amigos hinchas de fútbol que eligieron un nombre con el que todos coincidieran, y hoy es un emblema de Barracas. Prepara pizza artesanal en horno a leña, a la piedra o al molde, y la de provolone es de las más pedidas.',
+    tip: 'Queda a pocas cuadras de La Bombonera, así que muchos hinchas paran antes o después de los partidos. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/los-campeones',
+  },
+  'chichilo-cantina': {
+    about: 'La abrieron en 1956 Francesco Russo y María Rosa, inmigrantes calabreses, y sigue en manos de la familia. Su cocina es de cantina italiana: pastas caseras como los fusillis al fierrito, entradas de la casa y dos platos raros en un bodegón, los caracoles a la bordalesa y las ranas a la provenzal.',
+    tip: 'No toman reservas, así que conviene llegar temprano. Varias notas la ubican en La Paternal, pero queda en el límite con Villa General Mitre. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/sabado/de-1956-la-tradicional-cantina-de-barrio-que-cautivo-a-maradona-nid01082026/',
+  },
+  'la-ochavita-mataderos': {
+    about: 'Funciona desde hace unos diez años en la esquina de Pieres y Bragado, en un edificio de 1938 que antes fue un bar del mercado Demarchi. Es famoso por los sándwiches y las milanesas enormes, y también sirve empanadas fritas, guisos, parrilla y pastas caseras con varias salsas.',
+    tip: 'Las porciones están pensadas para compartir: pedí de a poco y sumá después. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/01/15/bueno-bonito-y-barato-el-bodegon-de-mataderos-con-milanesas-gigantes-y-precios-accesibles-para-toda-la-familia/',
+  },
   tancat: {
     about: 'Es una tasca española en pleno centro, con la barra y las paredes rojas como sello, que ayudó a instalar la cultura de las tapas en Buenos Aires. La idea nació en 1968, cuando su fundador, Jorge Cavaliere, volvió inspirado de Madrid. La Ciudad la distinguió como Restaurante Icónico y una nota de abril de 2026 la sigue contando entre los clásicos.',
     tip: 'Queda a pocas cuadras de la Plaza San Martín: sirve para picar algo antes de una función o después de caminar el centro. Confirmá días y horarios en la fuente.',
@@ -3436,4 +3461,6 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Constitución es el portal del sur: la estación y la Plaza Constitución, terminal del tren Roca, y el bodegón El Nuevo Castel\'s sobre la avenida Entre Ríos, con porciones para compartir.',
   Agronomía:
     'Agronomía es un barrio tranquilo del oeste con dos planes muy distintos: el Barrio Rawson, el rincón de Cortázar, con sus casitas de los años treinta y calles curvas, y el parque acuático del Club Comunicaciones.',
+  'Villa General Mitre':
+    'Villa General Mitre es un barrio de pizzerías y cantinas de toda la vida: Gino, con su torta de ricota desde 1943, Chichilo, la cantina italiana de 1956 sobre la calle Camarones, y el Centro Cultural La Paternal, sobre Caracas.',
 };

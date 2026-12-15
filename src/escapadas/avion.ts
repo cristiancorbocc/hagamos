@@ -143,7 +143,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-28.5372, -57.1712],
     fuentes: ['https://www.argentina.travel/actividades/colonia-carlos-pellegrini', 'https://www.argentina.gob.ar/parquesnacionales/iberá', VUELOS_AEROLINEAS],
-    verified: '2026-12-11',
+    verified: '2026-12-15',
   },
   {
     slug: 'posadas',

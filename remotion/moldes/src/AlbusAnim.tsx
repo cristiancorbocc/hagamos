@@ -1,20 +1,32 @@
 /**
- * Albus animado para las placas finales: una acción tierna distinta por video (dueño, 13/12).
- * El dibujo es el mismo SVG paramétrico de la presentación aprobada; acá solo se animan sus parámetros
- * (ojos, mirada, cola, cabeza, orejas, pata, aplastado) cuadro por cuadro.
+ * Albus animado para las placas finales: una acción distinta por video, que sale del tema (dueño, 13/12).
+ * Desde el 15/12/2026 es Albus 2.0 (dueño: «Me gustaría que lo animarás con esa actitud. Reemplazalo»): canchero,
+ * pañuelo naranja al viento, no habla. Las acciones siguen escribiendo los parámetros de siempre (ojos, boca, pata…)
+ * y `aDos` los traduce al dibujo nuevo: sonrisa → media sonrisa canchera, boca abierta → festejo, ojos grandes → ceja.
+ * `gana` (festejo tipo Duolingo) y `llega` (entrada canchera) son las de actitud de marca.
  */
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
-import { albus } from './albusDibujo';
+import { albus2 } from './albusCanchero';
 
-export type Accion = 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco' | 'baila' | 'moneda' | 'paraguas' | 'despertador' | 'estrella' | 'tren' | 'celular' | 'valija';
+export type Accion = 'gana' | 'llega' | 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco' | 'baila' | 'moneda' | 'paraguas' | 'despertador' | 'estrella' | 'tren' | 'celular' | 'valija';
 const SOMBRA = /<ellipse cx="200" cy="384" rx="125" ry="16"[^>]*\/>/;
 const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const SOL = '#FFC21A', NAR = '#FF4A1C', TIN = '#121212';
 
-const Gato: React.FC<{ p: Record<string, unknown>; S: number }> = ({ p, S }) => (
+/** Traduce los parámetros de las acciones al Albus 2.0. */
+function aDos(p: Record<string, unknown>, f: number): Record<string, unknown> {
+  if (p.dos) return { viento: 0.55 + 0.4 * Math.sin(f / 4), ...p };
+  const ojos = p.ojos as string | undefined, boca = p.boca as string | undefined;
+  const cara = boca === 'abierta' ? 'gana' : ojos === 'grande' ? 'ceja' : ojos === 'cerrado' ? 'duerme' : 'canchero';
+  const pata = p.pata as string | null | undefined;
+  const brazos = pata === 'senala' ? 'senala' : pata === 'saluda' ? 'puno' : cara === 'gana' ? 'dosPunos' : 'cruzados';
+  return { cara, brazos, brazoAng: pata === 'senala' ? (p.pataAng as number) ?? 0 : 0, squash: p.squash, cola: p.cola,
+    cabeza: p.cabeza ?? -4, mirar: p.mirar, viento: 0.55 + 0.4 * Math.sin(f / 4) };
+}
+const Gato: React.FC<{ p: Record<string, unknown>; S: number; f: number }> = ({ p, S, f }) => (
   <svg viewBox="0 0 400 400" width={S} height={S} style={{ overflow: 'visible', display: 'block' }}
-    dangerouslySetInnerHTML={{ __html: albus(p).replace(SOMBRA, '') }} />
+    dangerouslySetInnerHTML={{ __html: albus2(aDos(p, f)).replace(SOMBRA, '') }} />
 );
 const Sombra: React.FC<{ x: number; y: number; w: number; alto: number }> = ({ x, y, w, alto }) => {
   const k = Math.max(0.45, 1 - alto / 260);
@@ -61,7 +73,33 @@ export const AlbusAccion: React.FC<{ accion: Accion; W: number; H: number; S?: n
   const p: Record<string, unknown> = { ojos: 'feliz', boca: 'sonrisa', cola: 14 * Math.sin(f / 5) };
   const extra: React.ReactNode[] = [];
 
-  if (accion === 'senala') {
+  if (accion === 'gana') {
+    // festejo tipo Duolingo: se agacha, salta con los dos puños arriba, cae aplastado y se cruza de brazos canchero
+    const C = 60, q = f % C;
+    const carga = interpolate(q, [0, 8, 12], [0, 0.16, 0], cl);
+    const aire = q >= 12 && q < 34 ? Math.sin(((q - 12) / 22) * Math.PI) : 0;
+    const cae = q >= 34 && q < 42 ? 0.14 * Math.sin(((q - 34) / 8) * Math.PI) : 0;
+    alto = aire * 150;
+    const arriba = q >= 10 && q < 44;
+    Object.assign(p, { dos: true, cara: arriba ? 'gana' : 'canchero', brazos: arriba ? 'dosPunos' : 'cruzados', squash: carga + cae - 0.06 * aire,
+      inclina: aire * 6 * Math.sin(f / 3), cola: 20 * Math.sin(f / 3), cabeza: arriba ? 4 * Math.sin(f / 2) : -4, viento: 0.6 + 0.4 * aire });
+    if (arriba) for (let k2 = 0; k2 < 6; k2++) {
+      const a = (k2 / 6) * Math.PI * 2 + 0.3, r0 = interpolate(q, [12, 30], [0.3, 1], cl), o = interpolate(q, [12, 18, 34, 44], [0, 1, 1, 0], cl);
+      extra.push(<div key={'r' + k2} style={{ position: 'absolute', left: x + S / 2 + Math.cos(a) * S * 0.62 * r0 - 8, top: piso - S * 0.62 - alto + Math.sin(a) * S * 0.55 * r0 - 22,
+        width: 16, height: 44, borderRadius: 8, background: k2 % 2 ? SOL : NAR, border: `3px solid ${TIN}`, opacity: o, transform: `rotate(${(a * 180) / Math.PI + 90}deg)` }} />);
+    }
+  } else if (accion === 'llega') {
+    // entrada canchera: entra caminando con el pañuelo al viento, frena, se cruza de brazos, levanta la ceja y guiña
+    const camina = interpolate(f, [0, 24], [0, 1], { ...cl, easing: Easing.out(Easing.cubic) });
+    x = -S + camina * (W * 0.3 + S);
+    const paso = f < 24 ? Math.abs(Math.sin(f * 0.6)) : 0;
+    alto = paso * 14;
+    const frena = f >= 24 && f < 30 ? 0.08 * Math.sin(((f - 24) / 6) * Math.PI) : 0;
+    const fase = (f - 30) % 60;
+    const cara = f < 30 ? 'canchero' : fase < 22 ? 'ceja' : fase < 30 ? 'guino' : 'canchero';
+    Object.assign(p, { dos: true, cara, brazos: f < 30 ? 'senala' : 'cruzados', brazoAng: f < 30 ? -30 + 20 * Math.sin(f / 2) : 0,
+      squash: frena, inclina: f < 24 ? -6 : 0, cola: 16 * Math.sin(f / 4), cabeza: f < 30 ? -2 : -8, mirar: [6, 2], viento: f < 24 ? 1 : 0.5 + 0.3 * Math.sin(f / 5) });
+  } else if (accion === 'senala') {
     Object.assign(p, { pata: 'senala', cola: 20 + 8 * Math.sin(f / 6) });
   } else if (accion === 'salta') {
     // saltitos de alegría cada 24 cuadros: se agacha, se estira en el aire, aterriza aplastado
@@ -341,7 +379,7 @@ export const AlbusAccion: React.FC<{ accion: Accion; W: number; H: number; S?: n
     <div style={{ position: 'relative', width: W, height: H }}>
       <Sombra x={x + S / 2} y={piso} w={S * 0.62} alto={alto} />
       <div style={{ position: 'absolute', left: x, top: piso - S - alto, transform: `scale(${entra})`, transformOrigin: '50% 100%' }}>
-        <Gato p={p} S={S} />
+        <Gato p={p} S={S} f={f} />
       </div>
       {extra}
     </div>

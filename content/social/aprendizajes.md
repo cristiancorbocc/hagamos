@@ -51,3 +51,8 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - "Salí sin ir a un bar: 4 planes" (06/12 22:00): TikTok 304 y YouTube 427 vistas, el Short más visto de la cuenta (promedio 180).
 - 08:00 en TikTok: 86, 35 y 125 vistas (n=3, promedio 82, -36 % contra 129).
 - Paseo del centro (10:30) y oeste porteño (12:30) del 07/12: TikTok 146 y 200, IG 102 y 101; "con chicos" (08:00) 35 y 62.
+
+## 2026-12-15 (redes-datos, exploración, n chico; vara IG 90, TikTok 125, YouTube 43)
+- Piezas del 13/12: Devoto "según con quién" 18:30 ganó (IG 100, 2 guardados; YouTube 61, +42 %); Barracas "cómo hacer" 22:00 ganó en IG (126, +40 %, 0 guardados: la hipótesis de guardar no se cumplió); mito o verdad 12:30 perdió (IG 73, YouTube 35); Recoleta cómo hacer 15:30 perdió (83 y 24); ranking de parques 08:00 mixto (112 y 27).
+- 08:00 sigue alto en IG (137, 112, 138); 12:30 el más flojo (53, 73, 28). Michelin 14/12: IG 138 y TikTok 292; Feria de San Telmo: YouTube 144, el máximo.
+- Threads: con el reintento a los 30 y 60 s (14/12 11:51), 4 de 5 turnos salieron en hora; el 15:30 del 14/12 siguió +14. Pendiente de confirmar con los turnos del 15/12.

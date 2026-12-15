@@ -12,6 +12,15 @@ tiene que ser top mundial. Es el contenido comercial»). Vende la marca, el prod
 Pieza de referencia: el manifiesto (v3, sale el 14/12 a las 22:00; ficha completa en `remotion/moldes/piezas/marca-01-manifiesto.md`, una ficha por pieza en esa carpeta) → molde `remotion/moldes/src/Marca.tsx`, armador `armarM14` en
 `remotion/moldes/src/Root.tsx`. Partí siempre de ahí.
 
+**Desde el 15/12/2026 también es la vara de TODOS los videos nuevos de redes** (dueño: «los nuevos me gustaría que
+tuvieran esa vibra y ese nivel de edición»): lista en `docs/REDES_MOLDES.md` («Vara manifiesto»).
+
+**El manifiesto es LA vibra de la marca (dueño, 14/12/2026 noche):** «Ese vídeo me encanta. Todos los comerciales tienen
+que tener esa vibra» y, sobre su versión horizontal, «El vídeo quedó perfecto. Esta es la mood que quiero de la marca».
+Todo comercial (y de a poco todo lo de redes) se mide contra él: grilla al beat, golpes de texto, celular real, fotos al
+golpe, voz corrida que nombra Buenos Aires, cierre con la web que se escribe. Versión horizontal 16:9 para YouTube:
+`remotion/moldes/src/MarcaH.tsx` (texto a la izquierda, celular a la derecha, mismo audio), salió el 15/12 a las 08:00.
+
 ## Lo que el dueño rechazó (no repetir)
 
 - **v1 (13/12): «Le falta ritmo, no parece entretenido. La edición y los efectos siguen siendo muy básicos».** Celular que
@@ -68,7 +77,7 @@ Pieza de referencia: el manifiesto (v3, sale el 14/12 a las 22:00; ficha complet
 - Cortina **fija** (nunca sube ni baja con la voz), en el comercial a **−30 LUFS** (unos 10 dB debajo de la voz) porque
   el ritmo es el protagonista; en los moldes de los 12 formatos sigue a −39. TikTok también con música.
 
-**Albus**: aparece en el cierre con la acción `celular` (toca el celular y saltan tarjetitas de planes): la acción sale del tema.
+**Albus 2.0** (guía de uso: `docs/ALBUS_PERSONAJE.md`; no habla; acciones de actitud `gana` y `llega`): aparece en el cierre con la acción `celular` (toca el celular y saltan tarjetitas de planes): la acción sale del tema.
 
 ## Piezas largas horizontales (YouTube 16:9, formato 15; dueño 14/12/2026)
 

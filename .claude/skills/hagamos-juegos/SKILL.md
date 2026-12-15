@@ -19,7 +19,7 @@ Para lo visual, sumar `hagamos-ux-ui` e `impeccable`; para el código, `web-dev`
 - Música propia lo-fi + funk suave (`src/juegos/musica.ts`); nunca 8-bit ni retro. Video explicativo antes de jugar,
   corto: ~1,5 min con solo el título de cada ronda (dueño, 13/12/2026: "muy largo, tedioso"); el detalle de cada ronda
   ya se explica en pantalla antes de jugarla.
-- Albus, la mascota (dueño, 11/12/2026), acompaña los juegos: festeja al acertar, se sorprende con el error y guiña
+- Albus 2.0, la mascota (dueño, 11/12/2026; guía de uso en `docs/ALBUS_PERSONAJE.md`), acompaña los juegos: festeja al acertar, se sorprende con el error y guiña
   en la portada. Componente `Albus` (`src/components/Albus.tsx`), siempre decorativo y sin tapar nada. Nunca pisa
   texto (dueño, 13/12/2026): el lugar se busca contra **todo** texto visible y el aire del saltito; se controla en el
   navegador recorriendo todas las pantallas del juego.

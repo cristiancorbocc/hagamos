@@ -200,6 +200,11 @@ function colaCompleta(dir = COLA) {
  */
 const clave = (e) => `${e.date} ${e.publishAt} ${e.stem}`;
 
+/** Pieza que no entra en la grilla del perfil: la del dueño que va solo a Threads con su video (15/12/2026, el
+ * comercial horizontal para fijar). No cuenta en la secuencia ni pide portada: si contara, re-estilizaría las portadas
+ * de las piezas ya programadas del día. */
+export const fueraDelPerfil = (/** @type {any} */ post) => Boolean(post?.piezaDelDueno && post.threads?.video === true && !post.instagram && !post.tiktok);
+
 /**
  * La secuencia del perfil: lo publicado (tal cual salió, del archivo) + lo planificado en la cola, sin lo borrado,
  * en orden de salida. Cada entrada: { stem, date, publishAt, familia, variante, dominante, densidad, encuadre, estado }.
@@ -208,7 +213,7 @@ const clave = (e) => `${e.date} ${e.publishAt} ${e.stem}`;
 export function secuenciaFeed({ file = SECUENCIA, cola = colaCompleta(), root = 'public' } = {}) {
   const borrados = new Set(cola.filter((/** @type {any} */ x) => x.post.borrado).map((/** @type {any} */ x) => x.stem));
   const m = new Map();
-  for (const { stem, post } of cola) if (!post.borrado && post.date && post.publishAt) m.set(stem, { stem, date: post.date, publishAt: post.publishAt, ...perfilVisual(post, root), barrio: post.barrio ?? null, estado: 'planificada' });
+  for (const { stem, post } of cola) if (!post.borrado && !fueraDelPerfil(post) && post.date && post.publishAt) m.set(stem, { stem, date: post.date, publishAt: post.publishAt, ...perfilVisual(post, root), barrio: post.barrio ?? null, estado: 'planificada' });
   for (const e of leerSecuencia(file).entradas ?? []) if (!borrados.has(e.stem) && (e.estado === 'publicada' || !m.has(e.stem))) m.set(e.stem, e);
   return [...m.values()].sort((a, b) => clave(a).localeCompare(clave(b)));
 }
@@ -506,7 +511,7 @@ export function portadasPendientes(dia, { root = 'public', dir = COLA, publicado
   for (const stem of stems) {
     if (existsSync(`${publicados}/${stem}.json`) || podada(stem)) continue;
     const post = JSON.parse(readFileSync(`${dir}/${stem}.json`, 'utf8'));
-    if (post.borrado || (post.date ?? '') < FEED_DESDE) continue;
+    if (post.borrado || fueraDelPerfil(post) || (post.date ?? '') < FEED_DESDE) continue;
     // El hilo no cuenta: publish.mjs lo recalcula al publicar. Solo portada y estilo de placas cambian lo que se ve.
     const cambios = guardiaArmonia(post, stem, { root, ...(secuencia ? { secuencia } : {}), ...(cola ? { cola } : {}) }).cambios.filter((c) => /^(portada|estilo de placas)/.test(c));
     const falta = !existsSync(`${root}/redes/p/${stem}/portada.jpg`);

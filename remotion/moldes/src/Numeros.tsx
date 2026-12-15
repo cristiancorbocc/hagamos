@@ -23,7 +23,7 @@ export type Parte = { n: number; label: string; en: number; color: string; estre
 export type CorteN = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; beat: number;
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
-  fuente: string;
+  fuente: string; icono?: 'estrella' | 'entrada'; pieFoto?: string;
   gancho: { numero: number; arriba: string; tFin: number; abajo: { t: string; en: number }; chip: { t: string; en: number }; planos: Plano[] };
   desg: { t: number; total: number; partes: Parte[] };
   dato: { t: number; lineas: { t: string; en: number }[]; sello: { t: string; en: number }; nombre: { t: string; en: number }; planos: Plano[] };
@@ -35,10 +35,19 @@ export type CorteN = {
 const Pie: React.FC<{ c: CorteN; planos?: Plano[] }> = ({ c, planos }) => (
   <div style={{ position: 'absolute', left: M, right: M, bottom: c.zonaAbajo + 12, fontFamily: F, fontWeight: 700, fontSize: 18, color: '#fff', opacity: 0.6, lineHeight: 1.3 }}>
     <div>{'Fuente: ' + c.fuente}</div>
-    {planos && <div>{'Foto ilustrativa: ' + Array.from(new Set(planos.map((x) => x.credito))).join(' · ')}</div>}
+    {planos && <div>{(c.pieFoto ?? 'Foto ilustrativa: ') + Array.from(new Set(planos.map((x) => x.credito))).join(' · ')}</div>}
   </div>
 );
 
+/* Entrada de teatro (16/12/2026, los teatros de la guía): el icono de la pieza cuando no es de estrellas */
+const Entrada: React.FC<{ r: number; color?: string }> = ({ r, color = NAR }) => {
+  const w = r * 2, h = r * 1.15, n = r * 0.2;
+  const d = `M${-w / 2} ${-h / 2} H${w / 2} V${-n} A${n} ${n} 0 0 0 ${w / 2} ${n} V${h / 2} H${-w / 2} V${n} A${n} ${n} 0 0 0 ${-w / 2} ${-n} Z`;
+  return <svg width={w} height={r * 2} viewBox={`${-w / 2 - 8} ${-r - 6} ${w + 16} ${2 * r + 12}`} style={{ display: 'inline-block', overflow: 'visible' }}>
+    <g transform="rotate(-8)"><path d={d} fill={color} stroke={TIN} strokeWidth={Math.max(3, r * 0.07)} strokeLinejoin="round" />
+    <line x1={w * 0.2} y1={-h / 2 + h * 0.12} x2={w * 0.2} y2={h / 2 - h * 0.12} stroke="#fff" strokeWidth={Math.max(2.5, r * 0.06)} strokeDasharray={`${r * 0.1} ${r * 0.09}`} strokeLinecap="round" /></g></svg>;
+};
+const Icono: React.FC<{ c: CorteN; r: number }> = ({ c, r }) => (c.icono === 'entrada' ? <Entrada r={r} /> : <Estrella r={r} />);
 const Estrella: React.FC<{ r: number; color?: string }> = ({ r, color = NAR }) => {
   const pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.45 : r; return (q * Math.cos(a)).toFixed(1) + ' ' + (q * Math.sin(a)).toFixed(1); }).join(' ');
   return <svg width={r * 2} height={r * 2} viewBox={`${-r - 6} ${-r - 6} ${2 * r + 12} ${2 * r + 12}`} style={{ display: 'inline-block', overflow: 'visible' }}><polygon points={pts} fill={color} stroke={TIN} strokeWidth={r * 0.12} strokeLinejoin="round" /></svg>;
@@ -98,7 +107,7 @@ const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
         {d.partes.map((p, i) => {
           const e = fr(p.en - d.t);
           const a = interpolate(f, [e - 2, e + 5], [0, 1], { ...clamp, easing: EXPO });
-          return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 26, opacity: a, transform: `translateX(${(1 - a) * -140}px)` }}>
+          return <div key={i} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 26, opacity: a, transform: `translateX(${(1 - a) * -140}px)` }}>
             <span style={{ fontFamily: F, fontWeight: 900, fontSize: 150, lineHeight: 0.9, letterSpacing: -6, color: p.color, minWidth: 210, fontVariantNumeric: 'tabular-nums', textShadow: '0 6px 24px rgba(0,0,0,0.5)' }}>{p.n}</span>
             <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(70, Math.round(820 / p.label.length)), color: '#fff', whiteSpace: 'nowrap', letterSpacing: -1 }}>{p.label}</span>
             {p.estrella && <Estrella r={36} />}
@@ -126,7 +135,7 @@ const Dato: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       </div>
       {f >= es - 1 && <Sacudir en={es} fuerza={30}>
         <div style={{ position: 'absolute', top: 640, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, transform: `scale(${s})` }}>
-          <Estrella r={130} /><Estrella r={130} />
+          {c.icono === 'entrada' ? <Entrada r={130} /> : <><Estrella r={130} /><Estrella r={130} /></>}
           <span style={{ fontFamily: F, fontWeight: 900, fontSize: 90, color: '#fff', whiteSpace: 'nowrap', marginLeft: 18, textShadow: '0 6px 24px rgba(0,0,0,0.6)' }}>{d.sello.t}</span>
         </div>
       </Sacudir>}
@@ -148,7 +157,7 @@ const Lista: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
     <AbsoluteFill>
       <Golpes planos={l.planos} dur={dur} paso={c.beat * FPS} oscuro={0.6} />
       <div style={{ position: 'absolute', top: 210, left: M, display: 'flex', alignItems: 'center', gap: 22 }}>
-        <Linea desde={0}><div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><span style={{ fontFamily: F, fontWeight: 900, fontSize: 110, letterSpacing: -4, color: '#fff', whiteSpace: 'nowrap' }}>{l.titulo}</span><Estrella r={50} /></div></Linea>
+        <Linea desde={0}><div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><span style={{ fontFamily: F, fontWeight: 900, fontSize: 110, letterSpacing: -4, color: '#fff', whiteSpace: 'nowrap' }}>{l.titulo}</span><Icono c={c} r={50} /></div></Linea>
       </div>
       <div style={{ position: 'absolute', top: 420, left: M, right: M, display: 'flex', flexDirection: 'column', gap: 34 }}>
         {l.nombres.map((x, i) => {
@@ -158,7 +167,7 @@ const Lista: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
           const ce = x.chip ? fr(x.chip.en - l.t) : 0;
           const ca = x.chip ? interpolate(f, [ce - 2, ce + 5], [0, 1], { ...clamp, easing: POP }) : 0;
           return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 26, opacity: a, transform: `translateX(${(1 - a) * 160}px)` }}>
-            <div style={{ transform: `scale(${st}) rotate(${(1 - st) * -120}deg)` }}><Estrella r={46} /></div>
+            <div style={{ transform: `scale(${st}) rotate(${(1 - st) * -120}deg)` }}><Icono c={c} r={46} /></div>
             <span style={{ fontFamily: F, fontWeight: 900, fontSize: 120, lineHeight: 1, letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>{x.t}</span>
             {x.chip && <span style={{ fontFamily: F, fontWeight: 900, fontSize: 52, color: TIN, background: SOL, padding: '6px 22px 10px', borderRadius: 12, whiteSpace: 'nowrap', transform: `scale(${ca}) rotate(-4deg)`, opacity: ca }}>{x.chip.t}</span>}
           </div>;

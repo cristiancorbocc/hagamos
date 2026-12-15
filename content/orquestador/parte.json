@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-14T14:42:44.084Z",
-  "fecha": "2026-12-14",
-  "hora": "11:42",
+  "generadoEn": "2026-12-15T14:51:46.650Z",
+  "fecha": "2026-12-15",
+  "hora": "11:51",
   "general": "🔴",
   "senales": [
     {
@@ -65,8 +65,8 @@
       "area": "UX/UI",
       "nombre": "Revisión visual y flujos del robot (06:00)",
       "arregla": "guardian-ux (qa:visual y qa:flujos en guardian.yml)",
-      "estado": "🔴",
-      "nota": "sin correr hace 38 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "guardian-ux",
@@ -118,72 +118,61 @@
     }
   ],
   "turnos": {
-    "estado": "🟡",
+    "estado": "🟢",
     "vencidos": 1,
-    "problemas": [
-      {
-        "fecha": "2026-12-14",
-        "hora": "08:00",
-        "stem": "2026-12-14-3",
-        "grave": false,
-        "falta": "salió 14 min tarde (threads)"
-      }
-    ]
+    "problemas": []
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "10/12 al 13/12: 90 % en hora (115 de 128; Instagram 92 %, Facebook 96 %, TikTok (bandeja) 93 %, YouTube 92 %, Threads 76 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "10/12 al 14/12: 90 % en hora (147 de 163; Instagram 94 %, Facebook 97 %, TikTok (bandeja) 94 %, YouTube 94 %, Threads 72 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
-    "estado": "🟡",
+    "estado": "🟢",
     "nota": "todos los turnos tienen pieza y validan."
   },
-  "feriados": [
-    "🟡 feriado 2026-12-25 (Navidad): 0 reservas validan, hacen falta 2",
-    "🟡 feriado 2027-01-01 (Año Nuevo): 0 reservas validan, hacen falta 2"
-  ],
+  "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1181 páginas sin problemas"
+    "nota": "1534 páginas sin problemas"
   },
   "produccion": {
-    "estado": "🟡",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 469 ms) · 1052 planes en la guía (piso 1000, colchón 1100): sumar lugares o agenda"
+    "estado": "🟢",
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 365 ms) · 1119 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "227 (▼ 49 %)"
+        "173 (▼ 68 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "183"
+        "123"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "81 %"
+        "71 %"
       ],
       [
         "Permanencia promedio",
-        "188 s (▲ 103 %)"
+        "205 s (▲ 129 %)"
       ],
       [
         "Meta del mes",
-        "327 de 5000 (6.5 %) · ritmo 7 d 33/día · hace falta 260/día"
+        "333 de 5000 (6.7 %) · ritmo 7 d 25/día · hace falta 275/día"
       ],
       [
         "↳ Google",
-        "139 sesiones (▲ 309 %) · 50 s · rebote 19 %"
+        "103 sesiones (▲ 34 %) · 53 s · rebote 31 %"
       ],
       [
         "↳ Redes sociales",
-        "11 sesiones (▲ 120 %) · 198 s · rebote 9 %"
+        "12 sesiones (▲ 140 %) · 206 s · rebote 8 %"
       ],
       [
         "↳ Directo",
-        "75 sesiones (▲ 27 %) · 52 s · rebote 21 %"
+        "54 sesiones (▼ 31 %) · 32 s · rebote 26 %"
       ],
       [
         "↳ Otros sitios",
@@ -191,33 +180,32 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 921 contra 5000."
+      "Meta del mes fuera de ritmo: proyección 758 contra 5000.",
+      "Directo cayó 31 % contra la semana anterior."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "339 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-13, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 451 de 1000 hasta el 06/01 (19 por día)",
+    "nota": "426 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-14, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 434 de 1000 hasta el 06/01 (19 por día)",
     "cuenta": {
-      "total": 339,
-      "stand-up": 13,
-      "Exposición": 29,
-      "Teatro": 33,
-      "Música": 181,
-      "Danza": 4,
-      "Infantil": 11,
-      "Paseo": 11,
+      "total": 426,
+      "stand-up": 14,
+      "Teatro": 39,
+      "Otros": 17,
+      "Infantil": 18,
+      "Paseo": 27,
+      "Música": 215,
+      "Deporte": 5,
+      "Danza": 9,
+      "Exposición": 34,
+      "Feria": 19,
+      "Gastronomía": 19,
       "Cine": 7,
-      "Otros": 5,
-      "Deporte": 4,
-      "Fiesta": 18,
-      "Gastronomía": 18,
-      "Feria": 18
+      "Fiesta": 17
     }
   },
   "pedidos": [
-    "👤 Para el dueño: habilitar en la red de la nube los dominios de salas que no resuelven (docs/AGENTES.md) y revisar el crédito de Firecrawl (un 429 hoy). _(content/agenda/bitacora.md)_",
-    "👤 Para el dueño: la ortografía frenaba los dominios `corrientesya` y `eldia` de las fuentes; los sumé a `.cspell/palabras.txt` (fuera de mi lista de archivos, cambio mínimo). _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño: nada urgente. _(content/gastronomia/bitacora.md)_"
+    "👤 Para el dueño: el test de conteo pedía subir `ESCAPADAS_COUNT` a 67 en `src/places/count.ts` (fuera de mi lista de archivos, cambio mínimo). _(content/escapadas/bitacora.md)_"
   ],
   "avisos": [],
   "relojes": [
@@ -225,36 +213,36 @@
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 9,
-      "nota": "tocaba 12-14 03:30 ART; guardó 12-14 03:51, atraso 9 min"
+      "atrasoMin": 11,
+      "nota": "tocaba 12-15 03:30 ART; guardó 12-15 03:52, atraso 11 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
       "atrasoMin": 14,
-      "nota": "tocaba 12-14 04:30 ART; guardó 12-14 04:47, atraso 14 min"
+      "nota": "tocaba 12-15 04:30 ART; guardó 12-15 04:47, atraso 14 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟡",
-      "atrasoMin": 45,
-      "nota": "tocaba 12-14 06:00 ART; guardó 12-14 06:56, atraso 45 min"
+      "atrasoMin": 48,
+      "nota": "tocaba 12-15 06:00 ART; guardó 12-15 06:59, atraso 48 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 25,
-      "nota": "tocaba 12-14 00:20 ART; guardó 12-14 00:46, atraso 25 min"
+      "atrasoMin": 26,
+      "nota": "tocaba 12-15 00:20 ART; guardó 12-15 00:46, atraso 26 min"
     },
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
       "estado": "🔴",
-      "atrasoMin": 159,
-      "nota": "tocaba 12-14 09:00 ART y no llegó (van 159 min); lo último fue 12-07 10:05"
+      "atrasoMin": 169,
+      "nota": "tocaba 12-14 09:00 ART; guardó 12-14 11:52, atraso 169 min"
     }
   ]
 }

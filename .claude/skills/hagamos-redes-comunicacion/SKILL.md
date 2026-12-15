@@ -41,7 +41,10 @@ contenido, no el molde. Un molde nuevo entra a `MOLDES` de `scripts/social/pieza
 - **Subtítulos** abajo y siempre prendidos; nada se superpone (subtítulos, textos, mapas): un diseño por escena.
 - **Música**: Pixabay Music sin Content ID, acorde al tema, como **cortina fija a −39 LUFS** (nunca sube ni baja con la
   voz) más efectos suaves. **TikTok también se sube con música.**
-- **Albus** (nunca Bondi): aparece de vez en cuando y solo si suma; su acción sale del tema del video (en el tren para
+- **Vara manifiesto (dueño, 15/12/2026):** todos los videos nuevos con la potencia y el nivel de edición del
+  comercial-manifiesto; lo ya programado queda como está. Lista de 9 puntos en `docs/REDES_MOLDES.md` («Vara
+  manifiesto»); el acabado (desenfoque + grano) lo pone solo `conPotencia` en `Root.tsx`.
+- **Albus 2.0** (guía de uso: `docs/ALBUS_PERSONAJE.md`; no habla; nunca Bondi): aparece de vez en cuando y solo si suma; su acción sale del tema del video (en el tren para
   una escapada en tren, con paraguas si llueve).
 - **Fotos**: Commons con crédito, nunca IA, Google Maps ni Unsplash; sin caras reconocibles ni marcas legibles.
 - **Paleta**: la del brandbook (`DESIGN.md`).

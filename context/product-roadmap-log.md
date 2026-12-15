@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-15 (martes, 28 °C, lluvia 4 %; el jueves 28 % y el viernes 78 %)
+
+### #35 · Plan para el viernes de lluvia: "Esta semana si llueve" en la portada
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** cuando el pronóstico de los próximos 3 días trae lluvia de 60 % o más, la portada muestra un bloque con 4 planes bajo techo de la agenda y de Lugares, con el día de la lluvia.
+- **Por qué mueve la aguja:** foto del día: el viernes 18 llueve 78 % y la portada concentra 102 de 333 sesiones del mes; hoy el aviso "Si llueve" solo aparece el mismo día.
+- **Qué archivos toca:** `src/pages/Home.tsx` (carga aparte), `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics a fichas desde la portada los días de lluvia; evento `filtro` con `bajo_techo_portada`, a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial en 145,8 de 150 kB: el bloque se carga aparte.
+- **Plan técnico:** 1. Usar el pronóstico que ya trae el aviso de Lugares. 2. Elegir 4 planes con `INDOOR_KINDS`. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #36 · SEO/GEO: títulos con fecha y lugar en las fichas de agenda de la semana que viene
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento en buscadores
+- **Qué es:** para toda ficha de agenda que empieza en los próximos 14 días, el título lleva lugar y días ("X en Sala: 17 al 19 de diciembre"), como se hizo hoy con Margarita y la Floralis.
+- **Por qué mueve la aguja:** foto del día: la ficha `/agenda/tba-qw6co2` suma 1.435 impresiones en pos. 9,3 y `/agenda/tba-1amf7xu` 425 en pos. 9,4; las dos con muy pocos clics.
+- **Qué archivos toca:** `src/seo/meta.ts` (`eventSeoTitles`), test.
+- **Impacto esperado:** CTR de las fichas en pos. 8 a 10; se mide en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** títulos largos: se recortan con `seoTitle`.
+- **Plan técnico:** 1. Generalizar el mapa de excepciones a una regla por fecha. 2. Test con 3 casos. 3. Auditoría `check-seo`.
+- **Estado:** Propuesta
+
+### #37 · Marketing: tarjeta "Los 3 gratis de hoy" para mandar por WhatsApp
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir y volver
+- **Qué es:** un botón en `/agenda/gratis` que arma un mensaje con las 3 actividades gratis confirmadas de hoy, con link y UTM, listo para mandar al grupo.
+- **Por qué mueve la aguja:** foto del día: 22 actividades gratis confirmadas en los próximos 3 días y `/agenda/gratis` entre las 5 entradas principales (11 sesiones); el botón de "Mi finde" ya existe y reutiliza `mensajeFinde.ts`.
+- **Qué archivos toca:** `src/events/`, `src/pages/` de agenda, test.
+- **Impacto esperado:** evento `share` con `type=gratis`; se mide a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** ninguno en JS inicial.
+- **Plan técnico:** 1. Variante de `mensajeFinde.ts` con filtro gratis. 2. Botón. 3. Test y QA.
+- **Estado:** Propuesta
+
 ## 2026-12-14 (lunes)
 
 ### #32 · Búsqueda sin resultado: sugerencias y atajos en vez de pantalla vacía
