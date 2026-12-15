@@ -42,4 +42,14 @@ describe('huella del video aprobado', () => {
   it('no toca las piezas que no son del dueño', () => {
     expect(problemasDeVideo('2026-12-16-4', { date: '2026-12-16' }, { root: '/no/existe' })).toEqual([]);
   });
+
+  it('YouTube horizontal: frena sin el sello medido (el manifiesto 16:9 que no salió a las 08:00, 15/12)', () => {
+    const root = mkdtempSync(join(tmpdir(), 'huella-yt-'));
+    const video = join(root, 'horizontal.mp4');
+    writeFileSync(video, 'video 16:9');
+    const yt = { ...pieza, youtube: { formato: 'normal', video, sha256: sha256(video) } };
+    expect(problemasDeVideo('2026-12-15-9', yt, { root })[0]).toMatch(/falta el sello/);
+    writeFileSync(join(root, 'horizontal.calidad.json'), JSON.stringify({ width: 1920, height: 1080 }));
+    expect(problemasDeVideo('2026-12-15-9', yt, { root })).toEqual([]);
+  });
 });

@@ -39,6 +39,10 @@ export function problemasDeVideo(stem, post, { root = 'public', medir = medirDur
   if (yt?.formato === 'normal' && yt.video) {
     if (!existsSync(yt.video)) return [`falta el video ${yt.video}`];
     if (!yt.sha256) return [`falta la huella (youtube.sha256) del video ${yt.video}`];
+    // 15/12/2026: el horizontal del manifiesto no salió a las 08:00 porque le faltaba el sello medido que pide
+    // calidad.mjs y la validación del día no lo miraba. Ahora lo mira acá (validate.mjs y publish.mjs).
+    const selloYt = yt.video.replace(/\.mp4$/, '.calidad.json');
+    if (!existsSync(selloYt)) return [`falta el sello ${selloYt} (medilo con ffprobe: 1920×1080, bitrate y duración)`];
     return sha256(yt.video) === yt.sha256 ? [] : ['el video de YouTube no es el aprobado (cambió el archivo después de aprobarlo)'];
   }
   const video = `${root}/redes/v/${stem}.mp4`;
