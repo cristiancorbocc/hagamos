@@ -1,0 +1,105 @@
+{
+  "reserva": "Reserva apta para feriados: Recoleta al aire libre. Plazas y parques al aire libre, sin fechas ni eventos.",
+  "pillar": "Salir",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/parque-carlos-thays",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Recoleta",
+  "sources": [
+    "src/places/details.ts#parque-carlos-thays",
+    "src/places/details.ts#parque-naciones-unidas",
+    "src/places/details.ts#plaza-lavalle",
+    "src/places/places.ts#parque-carlos-thays",
+    "src/places/places.ts#parque-naciones-unidas",
+    "src/places/places.ts#plaza-lavalle"
+  ],
+  "experimento": {
+    "hipotesis": "Un recorrido con esculturas gana guardados en feriado contra una lista de plazas sin personaje.",
+    "cambio": "Reserva de feriado: Thays, Floralis y Lavalle, al aire libre."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Recoleta con el cielo de techo",
+      "subtitle": "Parque Carlos Thays, Floralis y Plaza Lavalle"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Carlos Thays",
+      "lines": [
+        "Donde estuvo el Italpark.",
+        "Esculturas de Minujín y Botero."
+      ],
+      "grafico": true,
+      "lugar": "parque-carlos-thays",
+      "barrio": "Recoleta"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Naciones Unidas",
+      "lines": [
+        "Frente a la Floralis Genérica.",
+        "Ideal al atardecer, con mate."
+      ],
+      "grafico": true,
+      "lugar": "parque-naciones-unidas",
+      "barrio": "Recoleta"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza Lavalle",
+      "lines": [
+        "Frente al Palacio de Tribunales.",
+        "Calistenia y mesas de teqball."
+      ],
+      "grafico": true,
+      "lugar": "plaza-lavalle",
+      "barrio": "San Nicolás",
+      "evitar": "Irse sin ver el Colón"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para un día libre",
+      "subtitle": "Más lugares al aire libre en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Recoleta con el cielo de techo.\n\n1. Parque Carlos Thays: donde estuvo el Italpark, con esculturas de Minujín, Botero y Basterretxea\n2. Parque Naciones Unidas: frente a la Floralis Genérica, ideal al atardecer\n3. Plaza Lavalle: frente a Tribunales, con calistenia y mesas de teqball\n\nGuardalo para un día libre. Más en chehagamos.com (link en la bio).\n\n#buenosaires #recoleta #parques #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Recoleta con el cielo de techo.",
+      "Parque Carlos Thays.",
+      "Parque Naciones Unidas.",
+      "Plaza Lavalle.",
+      "Cierre: más lugares al aire libre en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Recoleta al aire libre: tres paradas",
+    "caption": "Parque Carlos Thays, Parque Naciones Unidas y Plaza Lavalle. Guardalo. Más en chehagamos.com #buenosaires"
+  },
+  "youtube": {
+    "title": "Recoleta al aire libre: 3 paradas para un feriado #Shorts",
+    "description": "Parque Carlos Thays, Parque Naciones Unidas y Plaza Lavalle. Más: https://www.chehagamos.com/lugares/parque-carlos-thays\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Recoleta con el cielo de techo: Parque Carlos Thays, Parque Naciones Unidas y Plaza Lavalle. Más: https://www.chehagamos.com/lugares/parque-carlos-thays"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Feriado sin plan? Tres parques y ni un techo.",
+      "El *Parque Carlos Thays*, donde estuvo el Italpark.",
+      "El *Parque Naciones Unidas*, frente a la Floralis.",
+      "Y la *Plaza Lavalle*, frente a Tribunales."
+    ]
+  }
+}

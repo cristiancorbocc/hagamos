@@ -59,6 +59,19 @@ async function open(page, origin, path) {
 
 const FLUJOS = [
   {
+    id: 'fecha-especial-acciones',
+    nombre: 'Fecha especial: entra arriba y las acciones van en una fila sin WhatsApp repetido',
+    async run(page, origin) {
+      await open(page, origin, '/agenda/nochebuena');
+      const y = await page.evaluate(() => window.scrollY);
+      check(y < 40, `/agenda/nochebuena abre ya bajada (scrollY ${y})`);
+      const visibles = await page.locator('.acciones-fila a:visible, .acciones-fila summary:visible').count();
+      check(visibles <= 3, `la fila de acciones tiene ${visibles} botones (máximo 3)`);
+      const wa = await page.locator('.acciones-fila a[href^="https://wa.me"]:visible').count();
+      check(wa <= 1, `hay ${wa} botones de WhatsApp a la vista (debe haber uno)`);
+    },
+  },
+  {
     id: 'volver-con-filtros',
     nombre: 'Volver de una ficha trae los filtros y el lugar de la lista',
     async run(page, origin) {

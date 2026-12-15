@@ -564,6 +564,10 @@
 
 ## Fichas de agenda vencidas: abiertas 45 días, con aviso y "Lo que sigue de este tipo" (11/12/2026, propuesta #14)
 
+- **15/12/2026 (orquestador):** el tope de 40 se llenaba con lo último que terminó y sacaba fichas que Google ya mostraba
+  (final de polo, 1435 impr.). Mismo tope y mismos 45 días; dentro del tope, primero las que tienen impresiones en
+  `searchConsole.pages` de `latest.json` y después las más nuevas.
+
 - **Diagnóstico:** una actividad vencida sale de los datos (`mergeEvents`, Quality Gate) y su ficha no se generaba: 404
   (o 301 si estaba en `AGENDA_TERMINADAS`). `/agenda/tba-1t1ckhb` (Comic-Con terminada) tenía 124 impresiones en pos. 10,6
   y 0 clics; la visita que llegaba no veía nada. Los datos de esa ficha ya no están en el repo: no se recupera.

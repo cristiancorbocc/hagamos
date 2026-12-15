@@ -12,7 +12,7 @@ export function ShareGuide({ path, title, en = false }: { path: string; title: s
   return (
     <div className="share-guide card-actions">
       <a
-        className="btn btn--secondary btn--small"
+        className="btn btn--secondary btn--small share-wa"
         href={`https://wa.me/?text=${encodeURIComponent(text)}`}
         target="_blank"
         rel="noopener noreferrer"

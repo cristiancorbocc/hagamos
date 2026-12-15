@@ -1,0 +1,105 @@
+{
+  "reserva": "Reserva apta para feriados: Palermo verde. Plazas y parques al aire libre, sin fechas ni eventos.",
+  "pillar": "Salir",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/parque-las-heras",
+  "formatoEditorial": "como-hacer",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "barrio": "Palermo",
+  "sources": [
+    "src/places/details.ts#parque-las-heras",
+    "src/places/details.ts#plaza-armenia",
+    "src/places/details.ts#plaza-las-canitas",
+    "src/places/places.ts#parque-las-heras",
+    "src/places/places.ts#plaza-armenia",
+    "src/places/places.ts#plaza-las-canitas"
+  ],
+  "experimento": {
+    "hipotesis": "Una reserva de Palermo al aire libre se manda al grupo en feriado, cuando casi todo lo demás cierra.",
+    "cambio": "Reserva de feriado: Palermo verde en tres plazas y parques."
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Palermo verde para un feriado",
+      "subtitle": "Parque Las Heras, Plaza Armenia y Las Cañitas"
+    },
+    {
+      "kind": "item",
+      "title": "Parque Las Heras",
+      "lines": [
+        "Entre Las Heras y Coronel Díaz.",
+        "Césped, ping pong y un banco enorme."
+      ],
+      "grafico": true,
+      "lugar": "parque-las-heras",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza Armenia",
+      "lines": [
+        "Calles adoquinadas y una fuente.",
+        "Patio de juegos con temática de mar."
+      ],
+      "grafico": true,
+      "lugar": "plaza-armenia",
+      "barrio": "Palermo"
+    },
+    {
+      "kind": "item",
+      "title": "Plaza Las Cañitas",
+      "lines": [
+        "Montañitas, túneles y toboganes.",
+        "Espacio para bici, patines y pelota."
+      ],
+      "grafico": true,
+      "lugar": "plaza-las-canitas",
+      "barrio": "Palermo",
+      "evitar": "Ir sin pelota ni bici"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para un día libre",
+      "subtitle": "Más lugares al aire libre en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Palermo verde para un feriado.\n\n1. Parque Las Heras: césped, mesas de ping pong y un banco de respaldo altísimo\n2. Plaza Armenia: calles adoquinadas, una fuente y patio de juegos de mar y tierra\n3. Plaza Las Cañitas: montañitas, túneles y mucho verde para bici o pelota\n\nGuardalo para un día libre. Más en chehagamos.com (link en la bio).\n\n#buenosaires #palermo #parques #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Palermo verde para un feriado.",
+      "Parque Las Heras.",
+      "Plaza Armenia.",
+      "Plaza Las Cañitas.",
+      "Cierre: más lugares al aire libre en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Palermo verde: 3 plazas para un feriado",
+    "caption": "Parque Las Heras, Plaza Armenia y Plaza Las Cañitas. Guardalo. Más en chehagamos.com #buenosaires #buenosaires"
+  },
+  "youtube": {
+    "title": "Palermo verde: 3 plazas y parques para un feriado #Shorts",
+    "description": "Parque Las Heras, Plaza Armenia y Plaza Las Cañitas. Más: https://www.chehagamos.com/lugares/parque-las-heras\n\n#buenosaires"
+  },
+  "facebook": {
+    "text": "Palermo verde para un feriado: Parque Las Heras, Plaza Armenia y Plaza Las Cañitas. Más: https://www.chehagamos.com/lugares/parque-las-heras"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Feriado sin bares? Tres plazas de Palermo te esperan.",
+      "En el *Parque Las Heras*, césped y mesas de ping pong.",
+      "La *Plaza Armenia* tiene calles adoquinadas y una fuente.",
+      "Y en *Las Cañitas*, montañitas y espacio para la pelota."
+    ]
+  }
+}

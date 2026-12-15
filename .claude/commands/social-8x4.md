@@ -46,6 +46,10 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
 - **Primero lo que falta en las próximas 24 h:** `node scripts/social/cobertura.mjs` (también lo corre el robot en cada
   turno y lo deja en `content/social/cobertura.md`). Si marca turnos de hoy o de mañana sin pieza o que no validan,
   esos van antes que nada.
+- **PASO 0, antes de cualquier otra cosa, también los días de «solo moldes»** (orquestador, 15/12/2026: el informe quedó 53 h sin
+  correr porque este paso era una línea suelta y la rutina del 14/12 fue directo a escribir piezas): `head -1
+  content/social/datos/informe.md`; si la fecha no es la de hoy, llamá a `redes-datos` y esperá su informe antes de tocar
+  la cola. Sin informe de hoy la corrida no termina. Si el agente falla, hacelo vos con sus mismas instrucciones.
 - **Datos primero, en la corrida de las 06:00** (orquestador, 08/12/2026: desde el cambio a 24 h el informe dejó de
   escribirse): antes de escribir la primera pieza, llamá a `redes-datos` (herramienta Agent) para que deje
   `content/social/datos/informe.md` con fecha de hoy; las piezas de mañana se deciden con ese informe. El parte del

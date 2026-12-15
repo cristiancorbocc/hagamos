@@ -485,15 +485,23 @@
   }
 }
 
-/* Mapa y WhatsApp en la agenda del día: lado a lado y del mismo tamaño (antes, apilados y de dos anchos). */
-.map-cta:has(+ .share-guide),
-.map-cta + .share-guide {
-  display: inline-block;
-  margin: 0 var(--s2) var(--s3) 0;
+/* Acciones de la agenda en una fila compacta: Mandar al grupo, mapa y Compartir (antes 4 botones apilados). */
+.acciones-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0;
 }
-.map-cta + .share-guide .btn {
+.acciones-fila > * {
+  margin: 0;
+}
+.acciones-fila .btn {
+  min-height: 44px;
   padding: var(--s2) var(--s4);
   font-size: 0.9375rem;
+}
+.acciones-fila .share-grupo ~ .share-guide .share-wa {
+  display: none;
 }
 
 /* Lugares por zona, de a tres: sin tarjetas sueltas en la última fila mientras haya "Ver los N" (dueño, 08/12/2026). */

@@ -6007,5 +6007,70 @@
     "sourceUrl": "https://livepass.com.ar/events/las-chekere-grupo-vocal-ecos-de-otras-voces-en-ccnu",
     "sourceName": "Centro Cultural Nueva Uriarte (venta en Livepass)",
     "ticketUrl": "https://livepass.com.ar/events/las-chekere-grupo-vocal-ecos-de-otras-voces-en-ccnu"
+  },
+  {
+    "id": "cur-feliz-domingo-comedia-paseo-la-plaza",
+    "title": "Feliz Domingo: comedia para estirar el fin de semana",
+    "description": "Show de comedia de una hora con comediantes del circuito, los domingos a la noche en The Cavern Club de Paseo La Plaza. Apto para todo público.",
+    "category": "Teatro",
+    "venue": "The Cavern Club (Paseo La Plaza)",
+    "address": "Av. Corrientes 1660",
+    "barrio": "San Nicolás",
+    "lat": -34.60439,
+    "lng": -58.39017,
+    "free": null,
+    "start": "2026-12-20",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-20",
+      "2026-12-27"
+    ],
+    "schedule": "Domingos 20 y 27 de diciembre, a las 21 h.",
+    "sourceUrl": "https://www.atrapalo.com/entradas/feliz-domingo-una-comedia-para-estirar-el-fin-de-semana-un-poco-mas_e4940573/",
+    "sourceName": "Atrápalo · Paseo La Plaza",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-15"
+  },
+  {
+    "id": "cur-club-de-humoristas-stand-up-paseo-la-plaza",
+    "title": "Club de Humoristas: stand up en la Terraza Teatro Bar",
+    "description": "Varios comediantes por noche con monólogos e improvisación en la Terraza Teatro Bar de Paseo La Plaza. Para mayores de 14 años.",
+    "category": "Teatro",
+    "venue": "Terraza Teatro Bar (Paseo La Plaza)",
+    "address": "Av. Corrientes 1660",
+    "barrio": "San Nicolás",
+    "lat": -34.60441,
+    "lng": -58.39021,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-27",
+    "schedule": "Del 17 al 27 de diciembre, a las 21.30 h y a las 23.45 h. Elegí fecha en la ficha.",
+    "sourceUrl": "https://www.atrapalo.com.ar/entradas/club-de-humoristas-stand-up-show_e4873784/",
+    "sourceName": "Atrápalo · Paseo La Plaza",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-15"
+  },
+  {
+    "id": "cur-sara-hebe-negocionismo-niceto",
+    "title": "Sara Hebe presenta Negocionismo en Niceto Club",
+    "description": "Show de Sara Hebe con su banda para presentar Negocionismo, su séptimo disco, con Sylvia Pop y DJs invitados en la apertura. Entrada para mayores de 18.",
+    "category": "Música",
+    "venue": "Niceto Club",
+    "address": "Niceto Vega 5510",
+    "barrio": "Palermo",
+    "lat": -34.58741,
+    "lng": -58.43891,
+    "free": null,
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "days": [
+      "2026-12-19"
+    ],
+    "schedule": "Sábado 19 de diciembre, a las 20 h.",
+    "sourceUrl": "https://venti.live/evento/sara-hebe-presenta-negocionismo-en-bs-as-en-niceto-club",
+    "sourceName": "Niceto Club (venta en Venti)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://venti.live/evento/sara-hebe-presenta-negocionismo-en-bs-as-en-niceto-club"
   }
 ]

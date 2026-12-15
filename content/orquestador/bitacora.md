@@ -3,6 +3,24 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (15/12/2026 11:30) · corrida completa (martes: UX/UI)
+
+**Estado: 🔴 → 🟡** (el informe de redes queda en verde con este push; el "resumen semanal 169 min tarde" es el relanzado a mano de ayer, que sí guardó).
+
+- **Verificado de ayer:** alarmas abiertas: ninguna. Resumen semanal relanzado guardado. `visual.json` con fecha de hoy (09:57 UTC). Threads: desde el reintento (14/12 11:51), 4 de 5 turnos en hora; el 15:30 del 14/12 siguió +14 → sigue la lectura del M-1412 (21/12).
+- **🔴 Informe de datos de redes sin correr hace 53 h** → `social-media-manager`: informe del 15/12 y LEARNINGS al día (ganaron Devoto "según con quién" y Barracas "cómo hacer"; el 08:00 sigue con más alcance en IG). Causa: "llamar a redes-datos" era una línea suelta de `social-8x4.md` sin control → ahora es el PASO 0 y la corrida no termina sin el informe de hoy.
+- **🟡 Reservas de feriado (Navidad y Año Nuevo, 0 de 2)** → `social-media-manager`: 4 reservas nuevas de plazas y parques; `cobertura.mjs` 4 ok en cada feriado. A mirar: no se dibujaron placas todavía (verlas antes del 24/12).
+- **🟡 Cobertura de la agenda (boleterías sin barrer)** → `curador-agenda`: barridas Livepass (39), Ticketek, Fever (37), Tuentrada, Alpogo y Plateanet; casi todo ya estaba. +3: Feliz Domingo (Paseo La Plaza), Club de Humoristas (Terraza Teatro Bar) y Sara Hebe (Niceto, 19/12). EntradaUno sin leer (WebFetch vacío) y AllAccess 403. Hueco: fiestas de Año Nuevo 2026 sin ficha todavía → repetir el 22/12. `test:agenda` 518/518; Gate `--dry-run` sin errores.
+- **Control del martes (UX):** `qa:flujos` 15/15. Mirando con ojos de cliente `/agenda/nochebuena` en el celular: 4 botones apilados (dos de WhatsApp) y la página abría ya bajada → `guardian-ux`: un solo WhatsApp ("Mandar al grupo", aprobado por el dueño), acciones en fila, y la tira de días ya no baja la página (`scrollIntoView` → `scrollLeft`). Recorrido nuevo en `qa-flujos` (16/16). Verificado con capturas claro y oscuro: `scrollY` 0.
+- **Hallazgo propio (SEO):** la final del Abierto de Polo (`/agenda/tba-qw6co2`, 1435 impr., la página con más impresiones) había quedado fuera del tope de 40 fichas terminadas el 13/12 e iba a 404 con el próximo deploy. Dentro del mismo tope ahora van primero las que Google ya muestra (`src/events/terminadas.ts` + test); recuperadas del historial 4 fichas (polo, La Mágica, La Porteña, una más). Build: salen con "ya terminó, mirá qué sigue", fuera del sitemap. Nota en `DECISIONS.md`.
+- **Experimento M-0812 (redes → sitio por pieza):** a la lectura solo 3 sesiones desde redes: sin muestra, se extiende al 22/12.
+
+**Mejora del día:** fichas terminadas con Google (M-1512): ≥ 3 clics en polo y La Mágica al 22/12.
+
+**Chequeos:** `npm run check` en verde (2152 tests).
+
+**A verificar (23:30 y mañana):** parte con el informe de redes en verde; `/agenda/tba-qw6co2` responde con "ya terminó" en producción; placas de las 4 reservas de feriado; Threads de hoy en hora.
+
 ## Orquestador (14/12/2026 11:30) · corrida completa (lunes: redes y marca)
 
 **Estado: 🔴 → 🟡** (los dos rojos arreglados en el código; se ven en verde con las próximas corridas).
