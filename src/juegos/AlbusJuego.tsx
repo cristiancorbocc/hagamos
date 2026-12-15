@@ -169,7 +169,6 @@ export function AlbusJuego({ reaccion, final }: { reaccion: { tipo: ReaccionAlbu
             <i />
             <i />
           </span>
-          <span className="ap-cola" />
         </span>
       </div>
       {(estado === 'bien' || estado === 'racha' || mimos > 0) && (

@@ -71,11 +71,6 @@
   top: 21px;
   bottom: auto;
 }
-.aj--racha .ap-cola {
-  top: 16px;
-  bottom: auto;
-  transform-origin: 50% 0;
-}
 @keyframes aj-cuelga {
   from { transform: translate(0, -70px); }
   to { transform: translate(0, 0); }
