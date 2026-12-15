@@ -7,6 +7,15 @@
 - La ventana de la pieza vence a las 14:00 (6 h desde las 08:00): después ya no sale hoy.
 - Controles nuevos: `huella-video.mjs` exige el sello del horizontal y `validate.mjs` (`tituloYoutubeRepetido`) frena títulos de YouTube ya usados.
 
+## Mapa: "Planes a menos de 2 km" se muda de la portada al Mapa (15/12/2026, dueño)
+- Dueño: "la funcionalidad que dice planes a menos de 2 kilómetros, mandala a la sección de mapas, que es donde hace
+  más sentido que esté". Sale de la portada (`CercaTuyo` borrado) y queda como sección debajo del mapa en `/mapa`
+  (`MapPage.tsx` + `CercaLista`, que se baja aparte). "Ver planes cerca" y "Cerca mío" piden la ubicación una sola vez:
+  el mapa vuela a la zona y abajo aparece la lista (actividades de la semana + lugares, a menos de 2 km).
+- Ya no se espera a la segunda visita ni hay "Ahora no": en el Mapa la persona vino a buscar por zona y el navegador
+  pide permiso recién al tocar, así que la regla del 11/12 (no pedir ubicación en la primera visita) se sigue cumpliendo.
+  Se borró `src/cerca/visitas.ts`. La ubicación sigue sin guardarse ni ir a GA4.
+
 ## Mejora diaria (15/12/2026)
 - Revisión rotativa: 10 ítems al día de hoy (7 planes: familia-020 y carta-025 a 030, sin cambios de contenido, `updatedAt`; 3 guías (chicos, lluvia, pareja): sin cambios; al poner `updated` el test best-in-class exige 600 palabras y no llegan (529 y 413), quedan para ampliar).
 - Lugares: +5 verificados con 2+ fuentes (Club S.A.B.E.R., Bodegón del Club Kimberley, Los Campeones, Chichilo, La Ochavita; Parque Chas, Villa Devoto, Barracas, Mataderos, Villa General Mitre, con intro nueva). Total 676 de 750 (meta 10x). Quedaron 5 de los 10 a 15: sin fuente reciente para experiencias ni speakeasy fuera de Palermo. Fotos: referencia de rubro (`photo: false`), sin hallazgo en Commons (API saturada).

@@ -43,7 +43,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `decisor`, `decisor_sumar`, `decisor_otra` | "Elegí por mí": pidió, sumó las dos, pidió otra | label (barrio o cualquiera) | |
 | `load_more` | "Mostrar más lugares" | label (lugares) | |
 | `site_search` | Buscó en el buscador general y hubo resultados (nunca el texto) | content_type (search), results | |
-| `cerca` | "Planes cerca tuyo" (nunca la ubicación) | label (ofrecido, permitido, denegado, ahora_no, error, resultados), results | |
+| `cerca` | "Planes a menos de 2 km", en el Mapa desde el 15/12/2026 (nunca la ubicación) | label (permitido = tocó "Ver planes cerca", denegado, error, resultados), results | |
 | `albus` | Albus compañero | label (aparece, toque, festeja), item_id (escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar; `juego-…` en los juegos) | |
 | `affiliate_click` | Link de afiliado o Destacado (hoy apagado) | content_type (civitatis o destacado), item_id | |
 | `calendar_subscribe` | Se suscribió al calendario de la agenda | label (google o webcal) | |

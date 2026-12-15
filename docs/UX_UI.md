@@ -163,6 +163,8 @@ mismo cambio.
   de una pantalla que se comparte van en el link con valores de lista cerrada; preguntas frecuentes: dos a la vista.
  los textos largos de fuentes van plegados en `<details>`; las sugerencias de
   búsqueda son chips que completan el campo (nunca navegan solas); un mismo plan no aparece dos veces en una pantalla.
+- 15/12/2026 (dueño): "Planes a menos de 2 km" vive en el Mapa (sale de la portada): sección debajo del mapa con
+  "Ver planes cerca"; "Cerca mío" y ese botón piden la ubicación una sola vez y arman la misma lista (`CercaLista`).
 - 07/12/2026 (dueño, 6.ª tanda): el mapa es un solo patrón: puntos agrupados, hoja abajo al tocar (React, nunca
   HTML crudo de Leaflet), lista "En esta parte del mapa" sincronizada y filtros plegados detrás de "Filtros · n". La
   ubicación ("Cerca mío") se pide solo al tocar y nunca se guarda. Movimiento solo con `prefers-reduced-motion:
