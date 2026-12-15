@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-15T11:14:03.108Z",
+  "fetchedAt": "2026-12-15T13:29:18.993Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 24,
+    "followers_count": 25,
     "follows_count": 2,
     "media_count": 85
   },
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 23,
+        "views": 32,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
-        "reach": 78,
-        "views": 93,
+        "reach": 84,
+        "views": 102,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
-        "reach": 67,
-        "views": 78,
+        "reach": 79,
+        "views": 85,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
       "timestamp": "2026-12-14T21:29:38+0000",
       "insights": {
-        "reach": 100,
-        "views": 116,
+        "reach": 101,
+        "views": 117,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -75,16 +75,16 @@
       "id": "17919287619483494",
       "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehaga",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
-        "reach": 121,
-        "views": 138,
+        "reach": 123,
+        "views": 143,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 4
       }
     },
     {
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7xwfUB6yQ/",
       "timestamp": "2026-12-14T15:29:47+0000",
       "insights": {
-        "reach": 25,
-        "views": 28,
+        "reach": 27,
+        "views": 31,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 136,
-        "views": 156,
+        "reach": 138,
+        "views": 157,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4
@@ -192,8 +192,8 @@
       "permalink": "https://www.instagram.com/reel/Dg4t-NAz_QS/",
       "timestamp": "2026-12-13T10:59:03+0000",
       "insights": {
-        "reach": 111,
-        "views": 128,
+        "reach": 112,
+        "views": 129,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
