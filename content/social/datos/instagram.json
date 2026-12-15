@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-15T15:43:55.790Z",
+  "fetchedAt": "2026-12-15T18:29:07.878Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 25,
+    "followers_count": 26,
     "follows_count": 2,
     "media_count": 86
   },
@@ -11,32 +11,32 @@
       "id": "18382165333241850",
       "caption": "Tres datos porteños: ¿mito o verdad? La Casa Rosada, el Puente de la Mujer y el Barolo. Contá cuántas acertás.\n\nMás para jugar en la mesa: chehagamos.com\n\n#buen",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
       "timestamp": "2026-12-15T15:29:40+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 118,
+        "views": 139,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
       "id": "18112862042457526",
       "caption": "Queda una sola función, y es gratis:\ncine en el Centro Cultural Recoleta. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. ",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 39,
-        "views": 51,
+        "reach": 62,
+        "views": 78,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
-        "reach": 88,
-        "views": 111,
+        "reach": 90,
+        "views": 114,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
-        "reach": 79,
-        "views": 85,
+        "reach": 82,
+        "views": 89,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -96,11 +96,11 @@
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
-        "reach": 129,
-        "views": 150,
-        "saved": 1,
+        "reach": 142,
+        "views": 170,
+        "saved": 2,
         "shares": 0,
-        "total_interactions": 6
+        "total_interactions": 7
       }
     },
     {
@@ -272,8 +272,8 @@
       "permalink": "https://www.instagram.com/reel/Dg3TCiDtBkP/",
       "timestamp": "2026-12-12T21:44:16+0000",
       "insights": {
-        "reach": 80,
-        "views": 91,
+        "reach": 81,
+        "views": 92,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1

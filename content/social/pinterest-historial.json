@@ -142,5 +142,17 @@
     "url": "https://www.pinterest.com/pin/222787512813812293/",
     "sandbox": true,
     "at": "2026-12-15T15:32:55.447Z"
+  },
+  {
+    "clave": "/lugares/plaza-las-canitas#b",
+    "path": "/lugares/plaza-las-canitas",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "paseos",
+    "id": "222787512813816557",
+    "url": "https://www.pinterest.com/pin/222787512813816557/",
+    "sandbox": true,
+    "at": "2026-12-15T18:32:34.403Z"
   }
 ]
