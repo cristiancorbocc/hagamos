@@ -1862,3 +1862,23 @@ details.juego-anfitrion .juego-lista {
     margin-top: 0;
   }
 }
+/* Toda la tarjeta lleva a Boardbuster (dueño, 15/12/2026): el link del botón se estira sobre la tarjeta entera.
+   Sigue siendo un solo link (lectores de pantalla y teclado), y el toque en cualquier parte cuenta en affiliate_click. */
+.juegos-caja--patrocinio {
+  position: relative;
+  cursor: pointer;
+}
+.juegos-caja--patrocinio .juegos-caja-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-dialog);
+}
+.juegos-caja--patrocinio .juegos-caja-cta:focus-visible {
+  outline: 3px solid var(--patro-lima);
+  outline-offset: 2px;
+}
+.juegos-caja--patrocinio:has(.juegos-caja-cta:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
