@@ -166,5 +166,17 @@
     "url": "https://www.pinterest.com/pin/222787512813818783/",
     "sandbox": true,
     "at": "2026-12-15T20:29:31.023Z"
+  },
+  {
+    "clave": "/escapadas/baradero#b",
+    "path": "/escapadas/baradero",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813821987",
+    "url": "https://www.pinterest.com/pin/222787512813821987/",
+    "sandbox": true,
+    "at": "2026-12-15T23:31:42.889Z"
   }
 ]

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-15T21:43:46.582Z",
+  "fetchedAt": "2026-12-15T23:31:01.731Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110355733566504",
+      "createdAt": "2026-12-15T23:30:04+0000",
+      "url": "https://www.facebook.com/reel/2781950498944792/",
+      "text": "Este finde, del 18 al 20, gratis:\nla Banda Sinfónica en la Usina del Arte, El cascanueces en la Floralis Genérica y la Feria de Mataderos. Todos los planes grat",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110330923566504",
       "createdAt": "2026-12-15T21:30:02+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-12T21:29:57+0000",
       "url": "https://www.facebook.com/reel/2582164068974701/",
       "text": "Tres pizzerías clásicas para un sábado: El Cuartito (Retiro), Las Cuartetas y Güerrín (San Nicolás). Es un orden editorial.\nConfirmá días y horarios en la fuent",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109169071566504",
-      "createdAt": "2026-12-12T18:30:47+0000",
-      "url": "https://www.facebook.com/reel/1694823559057708/",
-      "text": "Cómo hacer una tarde en San Telmo sin cansarte: el Mercado de San Telmo, Bar El Federal y Parque Lezama.\nEl error típico es querer verlo todo. Confirmá días y h",
       "reactions": 0,
       "comments": 0,
       "shares": 0

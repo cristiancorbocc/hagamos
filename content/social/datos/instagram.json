@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T21:43:44.034Z",
+  "fetchedAt": "2026-12-15T23:28:47.154Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 26,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 13,
+        "views": 15,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-rJT4huOl/",
       "timestamp": "2026-12-15T18:29:47+0000",
       "insights": {
-        "reach": 39,
-        "views": 44,
+        "reach": 45,
+        "views": 54,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 78,
-        "views": 95,
+        "reach": 89,
+        "views": 110,
         "saved": 0,
         "shares": 1,
         "total_interactions": 4
@@ -88,7 +88,7 @@
       "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
-        "reach": 92,
+        "reach": 93,
         "views": 118,
         "saved": 1,
         "shares": 0,
@@ -104,8 +104,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
-        "reach": 89,
-        "views": 94,
+        "reach": 93,
+        "views": 99,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -120,8 +120,8 @@
       "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
       "timestamp": "2026-12-14T21:29:38+0000",
       "insights": {
-        "reach": 105,
-        "views": 122,
+        "reach": 106,
+        "views": 123,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -131,16 +131,16 @@
       "id": "17919287619483494",
       "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehaga",
       "comments_count": 0,
-      "like_count": 5,
+      "like_count": 6,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
         "reach": 148,
-        "views": 176,
-        "saved": 3,
+        "views": 178,
+        "saved": 4,
         "shares": 0,
-        "total_interactions": 8
+        "total_interactions": 10
       }
     },
     {
@@ -201,7 +201,7 @@
       "timestamp": "2026-12-13T21:29:18+0000",
       "insights": {
         "reach": 101,
-        "views": 120,
+        "views": 121,
         "saved": 2,
         "shares": 0,
         "total_interactions": 2
