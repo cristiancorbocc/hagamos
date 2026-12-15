@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: todos los videos nuevos con la potencia del manifiesto; Albus documentado (15/12/2026, dueño)
+- «Me gustaría que los videos salgan con la potencia del video comercial que subimos hoy. Los videos que ya están creados y programados que queden. Los nuevos me gustaría que tuvieran esa vibra y ese nivel de edición.»
+- Hecho: `conPotencia` (`remotion/moldes/src/Potencia.tsx`) envuelve los 10 moldes con el desenfoque de movimiento y el grano del comercial (probado: mismo audio, subtítulos nítidos); lista «Vara manifiesto» de 9 puntos en `docs/REDES_MOLDES.md`. Lo ya sellado no se toca.
+- «Dejar documentado el uso de Albus»: guía de uso completa en `docs/ALBUS_PERSONAJE.md` (reglas, videos, sitio, redes), enlazada desde CLAUDE.md y las skills.
+
 ## Marca: Albus 2.0 reemplaza al Albus tierno en videos y sitio (15/12/2026, dueño: «Está muy bien. Me gustaría que lo animarás con esa actitud. Reemplazalo»)
 - El 14/12 el dueño pidió un Albus «más canchero, más rebelde, más power» y corrigió: «No tiene que hablar. Igual que el pájaro de Duolingo… un gato canchero como cuando ganás en Duolingo». Aprobó la hoja de 8 poses.
 - Mismo gato atigrado, con pañuelo naranja, mirada de costado, media sonrisa, muesca en la oreja y cola en alto. Sin frases ni globos.

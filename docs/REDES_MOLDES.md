@@ -7,6 +7,29 @@ apruebe.
 
 ## Reglas que valen para todos los moldes
 
+### Vara manifiesto: todos los videos nuevos (dueño, 15/12/2026)
+
+«Me gustaría que los videos salgan con la potencia del video comercial que subimos hoy. Los videos que ya están creados y
+programados que queden. Los nuevos me gustaría que tuvieran esa vibra y ese nivel de edición.» La referencia es el
+manifiesto (`remotion/moldes/piezas/marca-01-manifiesto.md`). Lo ya renderizado y sellado no se toca; desde la próxima
+pieza que se arme, cada molde tiene que pasar esta lista antes de ir a la cola:
+
+1. **Acabado automático:** todos los moldes se registran con `conPotencia` (`remotion/moldes/src/Potencia.tsx`):
+   desenfoque de movimiento real y grano con viñeta, como el comercial. No hace falta hacer nada; no sacarlo.
+2. **Todo al golpe:** pulso medido de la música; cada corte, palabra en pantalla y entrada cae en un golpe (helpers
+   `T`, `ent`, `slam`, `temblor`, `rgb` de `Marca.tsx`). Nada flota fuera del tiempo.
+3. **Drop:** hacia el 35–45 % la música se corta medio golpe y vuelve con el momento fuerte (el plan, el dato, la foto
+   principal) con sacudón y destello.
+4. **Tipografía cinética:** titulares gráficos de 1 a 3 palabras que golpean (escala desde grande, separación RGB,
+   temblor corto), nunca un texto que solo aparece con fundido.
+5. **Látigos entre escenas:** las dos tomas en pantalla a la vez (sale una mientras entra la otra), nunca un fundido a
+   negro ni un cuadro vacío en el golpe.
+6. **Colores de marca:** tinta y papel alternados, naranja solo de acento y amarillo en etiquetas (dueño, 13/12: nada
+   de naranja chillón de fondo).
+7. **Algo nuevo cada 2–3 s:** foto, número, captura real del sitio o mapa real; nada de planos quietos largos.
+8. **Cierre de marca:** logo al golpe, Albus 2.0 con la acción del tema (guía en `docs/ALBUS_PERSONAJE.md`) y la web.
+9. **Revisión:** hoja de cuadros cada 0,5 s + tira de cada transición; si algún punto no está, no sale.
+
 ### Edición senior (la vara)
 
 Es el piso de cualquier molde; "básica" fue rechazada el 13/12.

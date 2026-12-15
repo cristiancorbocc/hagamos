@@ -63,6 +63,9 @@ const base = (p: Palabra[], fin: number) => ({
   mapa: en(p, 'Jueves') - 0.12, cierre: en(p, 'Reservá') - 0.1, fin,
 });
 const MUSICA = { musica: 'groove-house-tiktok-122.mp3', musicaDesde: 1.0384 };
+// Potencia del manifiesto en todos los moldes (dueño, 15/12/2026): desenfoque de movimiento + grano (Potencia.tsx).
+const POT = { Barrio: conPotencia(Barrio as any), Cielo: conPotencia(Cielo as any), CieloV2: conPotencia(CieloV2 as any), CiudadNumeros: conPotencia(CiudadNumeros as any), DueloAB: conPotencia(DueloAB as any), EscapadaSinAuto: conPotencia(EscapadaSinAuto as any), GuiaSinSufrir: conPotencia(GuiaSinSufrir as any), Mito: conPotencia(Mito as any), RinconNo: conPotencia(RinconNo as any), Salida: conPotencia(Salida as any) };
+
 const armar = (red: string, voz: string, v: Palabra[], cierre: string, cv: Palabra[], lineas: [string, string], extra: (p: Palabra[]) => any, resto: any): Corte2 => {
   const u = unir(v, cv);
   const ult = u.palabras[u.palabras.length - 1];
@@ -797,6 +800,7 @@ const armarM14 = (red: string, zonaAbajo: number, cola: number): CorteM => {
 };
 import { MarcaManifiestoH } from './MarcaH';
 import { AlbusHoja } from './AlbusHoja';
+import { conPotencia } from './Potencia';
 const marcaH = armarM14('marca-youtube-h', 30, 1.2);
 const marca14: CorteM[] = [
   armarM14('marca-instagram', 260, 1.4),
@@ -856,35 +860,35 @@ export const Root: React.FC = () => (
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {escapada.map((c) => (
-      <Composition key={c.red} id={c.red} component={EscapadaSinAuto as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.EscapadaSinAuto as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {numeros.map((c) => (
-      <Composition key={c.red} id={c.red} component={CiudadNumeros as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.CiudadNumeros as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {guia.map((c) => (
-      <Composition key={c.red} id={c.red} component={GuiaSinSufrir as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.GuiaSinSufrir as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {rincon.map((c) => (
-      <Composition key={c.red} id={c.red} component={RinconNo as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.RinconNo as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {duelo.map((c) => (
-      <Composition key={c.red} id={c.red} component={DueloAB as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.DueloAB as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {salida.map((c) => (
-      <Composition key={c.red} id={c.red} component={Salida as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.Salida as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c, m: mapaVC as unknown as MapaA }} />
     ))}
     {cielo2.map((c) => (
-      <Composition key={c.red} id={c.red} component={CieloV2 as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.CieloV2 as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {cielo.map((c) => (
-      <Composition key={c.red} id={c.red} component={Cielo as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.Cielo as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {cortes.map((c) => (
@@ -892,11 +896,11 @@ export const Root: React.FC = () => (
         width={1080} height={1920} defaultProps={{ c, mapa }} />
     ))}
     {barrio.map((c) => (
-      <Composition key={c.red} id={c.red} component={Barrio as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.Barrio as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {mito.map((c) => (
-      <Composition key={c.red} id={c.red} component={Mito as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
+      <Composition key={c.red} id={c.red} component={POT.Mito as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
     {historia.map((c) => (

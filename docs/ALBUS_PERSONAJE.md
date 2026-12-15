@@ -48,11 +48,58 @@ Su actitud es la de la marca: canchera, segura, para adelante.
 7. **Escapada:** con mochila, señalando adelante.
 8. **Salto:** en el aire, los dos puños arriba.
 
-## Dónde aparece
+## Guía de uso (dueño, 15/12/2026: «dejar documentado el uso de Albus»)
 
-Cierre de los videos (como hoy, con la acción del tema), el sitio (estados vacíos, 404, juegos), las bios y, más
-adelante, avisos tipo Duolingo («Albus te encontró 3 planes para hoy»), solo cuando el dueño apruebe sumar avisos.
+Este documento manda sobre cualquier otra mención de Albus. Las skills y los playbooks remiten acá.
 
-## Próximo paso
+### Reglas que no se negocian
 
-Con el visto bueno del dueño: hoja de modelo con las 8 poses y las expresiones, para aprobar antes de animarlo.
+- **No habla.** Sin frases, globos, voz ni texto atribuido («Albus dice…»). Todo con la cara y el cuerpo.
+- **Siempre Albus 2.0:** gato atigrado, pañuelo naranja (#ff4a1c), mirada de costado y media sonrisa. Nunca el Albus
+  tierno ni Bondi (rechazado). Nunca IA, nunca otro estilo de dibujo, nunca deformarlo ni cambiarle los colores.
+- **Solo se dibuja con `remotion/moldes/src/albusCanchero.js`** (función `albus2`). Una pose nueva se agrega ahí, se
+  mira en la hoja (`albus-hoja`) y recién después se usa.
+- **Decorativo y de detalle:** nunca es el protagonista de una pieza de agenda ni tapa contenido, botones, subtítulos o
+  la web del cierre. Si no suma, no va.
+- **Actitud de marca:** canchero, seguro, para adelante, motivador. Nunca reta, nunca da culpa, nunca triste ni
+  llorando. La sorpresa es una ceja levantada, no miedo.
+- **Sin ropa ni accesorios de «rock de los 90»** (campera de cuero, guitarra, cadenas). Accesorios permitidos: pañuelo
+  (siempre), mochila (escapadas), celular (el plan) y los objetos del tema del video.
+
+### En los videos (`AlbusAnim.tsx`, componente `AlbusAccion`)
+
+- **Dónde:** en la placa final o el cierre, de vez en cuando y solo si suma (dueño, 13/12). En los comerciales, al
+  lado del logo.
+- **Qué hace:** la acción sale del tema de la pieza (dueño, 13/12): tren → maneja la locomotora; escapada → valija;
+  Michelin → ataja estrellas; llegá temprano → despertador; el plan → celular; música → baila.
+- **Acciones de actitud (15/12):** `gana` (festejo tipo Duolingo: se agacha, salta con los dos puños, cae y se cruza
+  de brazos) para cierres de logro o «encontraste el plan»; `llega` (entra caminando, frena, se cruza de brazos,
+  levanta la ceja y guiña) para cierres de marca o cuando no hay acción del tema.
+- **Tamaño:** alrededor de un tercio del ancho; dentro de la zona segura (`scripts/social/zonas-seguras.json`), sin
+  tocar los subtítulos ni la web.
+- **Sonido:** ninguno propio (no maúlla ni habla); a lo sumo un efecto corto de la acción, debajo de la voz.
+
+### En el sitio (`src/components/Albus.tsx`)
+
+- Siempre decorativo: `aria-hidden`, alt vacío, `pointer-events: none`, se apaga con `prefers-reduced-motion`.
+- Chico (56 a 96 px) y solo en momentos sin contenido o de juego. Usos de hoy:
+
+  | Pose | Dónde | Por qué |
+  |---|---|---|
+  | `festeja` | Juegos y Desafío diario, al acertar; resultado alto | El festejo tipo Duolingo |
+  | `sorpresa` | Juegos al errar; página 404 | Ceja levantada, sin drama |
+  | `guino` | Portada de Juegos; resultado bajo del Desafío | Complicidad |
+  | `feliz` | Resultado medio del Desafío | Canchero, brazos cruzados |
+  | `aburrido` | Agenda sin resultados | «¿Todavía en casa?» |
+  | `duerme` | Guardadas vacía | Todavía no guardaste nada |
+  | `saluda`, `senala` | Libres para estados vacíos o bienvenidas | Puño arriba / marca el camino |
+
+- Huellitas (`Huellitas`): las de los estados vacíos de la Agenda; no son Albus dibujado.
+- **Cambiar una pose:** se regenera con la composición `albus-pose` (400 px, fondo transparente) y se baja a WebP de
+  200 px con el mismo nombre en `public/marca/albus/`. Mirarla con fondo claro y oscuro antes de subir.
+
+### En redes, perfil y bios
+
+- Puede ir en portadas o destacadas solo como detalle, nunca reemplazando al logo.
+- Avisos tipo Duolingo («Albus te encontró 3 planes para hoy»): todavía no; necesitan aprobación del dueño.
+
