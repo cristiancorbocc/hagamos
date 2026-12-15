@@ -21,7 +21,9 @@ const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
 const GALERIA = process.argv.includes('--galeria');
 const SOLO = process.argv.find((a) => a.startsWith('--solo='))?.slice(7).split(',').filter(Boolean);
 const args = process.argv.slice(2).filter((a) => a !== '--galeria' && !a.startsWith('--solo='));
-const list = JSON.parse(fs.readFileSync(args[0], 'utf8'));
+// Los lugares con foto cedida (src/places/fotosCedidas.ts) no se tocan: la cedida gana sobre la de Commons.
+const CEDIDAS = new Set(fs.existsSync('src/places/fotosCedidas.ts') ? [...fs.readFileSync('src/places/fotosCedidas.ts', 'utf8').matchAll(/^ {2}"([^"]+)": \{/gm)].map((m) => m[1]) : []);
+const list = JSON.parse(fs.readFileSync(args[0], 'utf8')).filter((c) => !CEDIDAS.has(c.id));
 const OUT = args[1] ?? 'public/lugares';
 const TS = args[2] ?? 'src/places/photos.ts';
 const NAME = args[3] ?? 'PLACE_PHOTOS';

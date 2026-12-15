@@ -12,6 +12,7 @@ import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
 import { PHOTO_CREDITS_ID, PLACES, groupOf, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
+import { FOTOS_CEDIDAS } from '../places/fotosCedidas';
 import { PLACE_GALLERY } from '../places/gallery';
 import { POOL_CREDITS } from '../photos/poolCredits';
 import { postBySlug, postLang } from '../blog/posts';
@@ -86,7 +87,7 @@ export const PAGE_SIZE = 24;
 
 /** Primero los que tienen foto propia del lugar (la grilla que se ve al abrir es la más linda); después, en el orden curado. */
 export const prioritized = (list: readonly Place[]) => [...list.filter((p) => hasOwnPhoto(p)), ...list.filter((p) => !hasOwnPhoto(p))];
-const hasOwnPhoto = (p: Place) => Boolean(PLACE_PHOTOS[p.id]) && p.photo !== false && !p.photoIllustrative;
+const hasOwnPhoto = (p: Place) => Boolean(PLACE_PHOTOS[p.id] ?? FOTOS_CEDIDAS[p.id]) && p.photo !== false && !p.photoIllustrative;
 
 /**
  * Cuántas tarjetas mostrar de cada zona con un presupuesto total: reparte parejo y lo que una zona chica no usa pasa
@@ -561,6 +562,7 @@ export function PhotoCreditsPage() {
         <p>Todas las fotos son de Wikimedia Commons, con licencias libres. Gracias a sus autores.</p>
         <ul>
           {PLACES.map((p) => {
+            if (FOTOS_CEDIDAS[p.id]) return <li key={p.id}>{p.name}: Foto cedida por {p.name}.</li>;
             const ph = PLACE_PHOTOS[p.id];
             if (!ph) return null;
             return (
@@ -574,7 +576,7 @@ export function PhotoCreditsPage() {
         <h3>Más fotos de los lugares (galería de cada ficha)</h3>
         <ul>
           {PLACES.flatMap((p) =>
-            (PLACE_GALLERY[p.id] ?? []).map((ph, i) => (
+            (FOTOS_CEDIDAS[p.id] ? [] : PLACE_GALLERY[p.id] ?? []).map((ph, i) => (
               <li key={ph.src}>
                 {p.name} (foto {i + 2}): <a href={ph.page} translate="no">{ph.author}</a>,{' '}
                 {ph.licenseUrl ? <a href={ph.licenseUrl}>{ph.license}</a> : ph.license}

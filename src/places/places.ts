@@ -3,6 +3,7 @@
 // Nunca horarios ni precios: cambian seguido. “gratis” solo para espacios públicos abiertos (plazas, parques, calles).
 // Escrito por Claude el 2026-11-30 a partir de conocimiento general; ver DECISIONS.md.
 import type { Zone } from '../events/zones';
+import { FOTOS_CEDIDAS } from './fotosCedidas';
 import { GASTRO_KINDS } from './gastronomia';
 
 export * from './paths';
@@ -135,7 +136,7 @@ export interface Place {
 }
 
 
-export const PLACES: readonly Place[] = [
+const PLACES_BASE: readonly Place[] = [
   // ---------- Centro ----------
   { id: 'plaza-de-mayo', name: 'Plaza de Mayo y Casa Rosada', barrio: 'Monserrat', zone: 'Centro', kind: 'Paseo', why: 'El corazón histórico del país: el Cabildo, la Catedral y la Casa Rosada alrededor de una misma plaza.', free: true, verified: '2026-12-09' },
   { id: 'teatro-colon', name: 'Teatro Colón', barrio: 'San Nicolás', zone: 'Centro', kind: 'Teatro', why: 'Una de las grandes salas líricas del mundo. Además de las funciones, tiene visitas guiadas.', verified: '2026-12-09' },
@@ -838,6 +839,18 @@ export const PLACES: readonly Place[] = [
   { id: 'plaza-sucre-parques-nacionales', name: 'Plaza Parques Nacionales Argentinos (Plaza Sucre)', barrio: 'Belgrano', zone: 'Norte', kind: 'Parque', why: 'Plaza mediana de Belgrano, buena para ir con chicos, con una escultura inconclusa llamada El sueño del lector en el centro.', free: true, kids: true, mapQuery: 'Plaza Sucre, Sucre y Av. Figueroa Alcorta, Belgrano, Buenos Aires', photo: false, verified: '2026-12-14' },
   { id: 'plaza-primero-de-mayo', name: 'Plaza Primero de Mayo', barrio: 'Balvanera', zone: 'Centro', kind: 'Parque', why: 'Plaza de Balvanera con playón deportivo, postas aeróbicas y clases gratuitas de gimnasia para mayores de 50.', free: true, mapQuery: 'Plaza Primero de Mayo, Av. Hipólito Yrigoyen y Pasco, Balvanera, Buenos Aires', photo: false, verified: '2026-12-14' },
 ];
+
+/**
+ * Con foto cedida por el lugar (autorización escrita, `fotosCedidas.ts`) la foto es EXACTA: se ignoran
+ * `photoIllustrative` y `photo: false` (sin pastilla "Foto ilustrativa", sin pedido de foto, va en el JSON-LD).
+ */
+export const PLACES: readonly Place[] = PLACES_BASE.map((p) => {
+  if (!FOTOS_CEDIDAS[p.id]) return p;
+  const exacta: Place = { ...p };
+  delete exacta.photoIllustrative;
+  delete exacta.photo;
+  return exacta;
+});
 
 
 export function placesIn(where: { zone?: PlaceZone; barrio?: string }): Place[] {

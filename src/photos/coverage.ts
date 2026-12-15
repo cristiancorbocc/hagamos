@@ -2,6 +2,7 @@
 // crédito (CC BY, CC BY-SA). Lo usa scripts/fotos-cobertura.mjs (skill zero-attribution-image-pipeline).
 import type { AgendaEvent } from '../events/importer';
 import { PLACES } from '../places/places';
+import { FOTOS_CEDIDAS } from '../places/fotosCedidas';
 import { PLACE_PHOTOS } from '../places/photos';
 import { eventPhoto } from './eventPhoto';
 import { POOL_CREDITS } from './poolCredits';
@@ -29,6 +30,11 @@ export function photoCoverage(events: ReadonlyArray<AgendaEvent>): PhotoCoverage
   const needsCredit: string[] = [];
   const withoutPhoto: string[] = [];
   for (const p of PLACES) {
+    if (FOTOS_CEDIDAS[p.id]) {
+      // Cedida por el lugar: foto propia con crédito escrito en /creditos-fotos ("Foto cedida por …").
+      count(byLicense, 'cedida');
+      continue;
+    }
     const ph = PLACE_PHOTOS[p.id];
     if (p.photo === false || !ph) {
       withoutPhoto.push(p.id);
