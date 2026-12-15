@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "12:30",
+  "pillar": "Marca",
+  "molde": "marca",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-15",
+    "que": "Comercial manifiesto 16:9 (el mismo video que va a YouTube en 2026-12-15-9) subido a Threads para fijarlo. Dueño, 15/12: «También subilo a Threads horizontal que lo voy a fijar». Va solo a Threads, con su video.",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://www.chehagamos.com/",
+    "https://www.chehagamos.com/arma-tu-salida",
+    "https://www.chehagamos.com/agenda",
+    "https://www.chehagamos.com/mapa",
+    "https://www.chehagamos.com/escapadas",
+    "https://www.chehagamos.com/juegos"
+  ],
+  "slides": [],
+  "threads": {
+    "video": true,
+    "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque. Casi mil planes, un mapa, escapadas y juegos: https://www.chehagamos.com/\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+  },
+  "youtube": {
+    "skip": true
+  },
+  "facebook": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "creditos": "Fotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay).",
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 8,
+    "rol": "sigue"
+  }
+}

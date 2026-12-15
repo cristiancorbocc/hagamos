@@ -485,6 +485,12 @@ export function fbText(post) {
   return [medirLinks(baseExacta, 'facebook'), plan, music ?? ''].filter(Boolean).join('\n\n');
 }
 
+/** Modo de Threads de la pieza (dueño, 15/12/2026: «subí el vídeo a Threads también horizontal… lo voy a fijar»): una
+ * pieza del dueño con "threads": { "video": true } sube su video (public/redes/v/<stem>.mp4) aunque el modo general
+ * sea texto. El resto sigue con THREADS_MODE.
+ * @param {any} post
+ */
+export const thModoDe = (post) => (post?.piezaDelDueno && post.threads?.video === true ? 'video' : thMode());
 /** ¿Va a Facebook? Todo lo que va a Instagram, salvo "facebook": { "skip": true }.
  * @param {Post} post
  */
@@ -1390,7 +1396,7 @@ export async function main() {
     // payload aunque no haya credenciales; en serio, sin credenciales se saltea y las otras redes siguen igual.
     if (goesToThreads(post) && (soloRed === 'threads' ? !cerrada(published.threads) : !soloRed && isDue(post, published.threads, now) && threadsATiempo(post, now)) && (DRY || thReady())) {
       const nowMs = Date.now();
-      const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thMode(), hayVideo: existsSync(videoFile), videoUrl });
+      const prep = prepararThreads(post, { stem, nowMs, hoy: now.date, agenda: (thAgenda ??= leerAgenda()), historial: leerHistorial(), mode: thModoDe(post), hayVideo: existsSync(videoFile), videoUrl });
       if (DRY) log(`[prueba] ${mostrarPrueba(prep, now)}`);
       else if (!prep.sale) {
         anotar('threads', { omitido: prep.motivos.join(' · ').slice(0, 400), at: new Date().toISOString() });

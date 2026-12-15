@@ -5,6 +5,7 @@
 - No salió a las 08:00 por dos causas: le faltaba el sello medido (`content/youtube/<video>.calidad.json`) y su título era el mismo que el del Short vertical ya publicado (sin «#Shorts").
 - El turno de las 10:29 corrió antes de que llegara el título nuevo (10:41) y anotó `omitido` en `content/social/publicado/2026-12-15-9.json`. El robot no reintenta un video anotado así, así que se borró la nota a mano para que lo suba el turno de las 12:30.
 - La ventana de la pieza vence a las 14:00 (6 h desde las 08:00): después ya no sale hoy.
+- Threads (dueño, 15/12: «También subilo a Threads horizontal que lo voy a fijar»): pieza aparte `2026-12-15-5`, solo Threads, 12:30, con el mismo video (`public/redes/v/2026-12-15-5.mp4`, huella en su sello). Nuevo: `"threads": { "video": true }` en una pieza del dueño sube el video aunque el modo general sea texto (`thModoDe`), no pide placas y queda fuera de la grilla del perfil (`fueraDelPerfil`), para no re-estilizar las portadas ya programadas. El dueño la fija a mano.
 - Controles nuevos: `huella-video.mjs` exige el sello del horizontal y `validate.mjs` (`tituloYoutubeRepetido`) frena títulos de YouTube ya usados.
 
 ## Mapa: "Planes a menos de 2 km" se muda de la portada al Mapa (15/12/2026, dueño)

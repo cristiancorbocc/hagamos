@@ -103,7 +103,8 @@ export function qualityProblems(stem, post, root = 'public') {
   const stamps = [];
   const placas = read(`${root}/redes/p/${stem}/calidad.json`);
   // El largo horizontal del dueño (formato 15, 14/12/2026) va solo a YouTube y no tiene placas: no se le piden.
-  const sinPlacas = Boolean(post.piezaDelDueno && post.youtube?.formato === 'normal' && !post.slides?.length && !post.instagram && !post.tiktok);
+  // Igual una pieza del dueño solo de video para Threads (15/12/2026): sin placas, sin Instagram ni TikTok.
+  const sinPlacas = Boolean(post.piezaDelDueno && (post.youtube?.formato === 'normal' || post.threads?.video === true) && !post.slides?.length && !post.instagram && !post.tiktok);
   if (!placas && !sinPlacas) out.push('las placas no tienen sello de calidad (dibujadas antes del control): volver a correr render.mjs');
   else if (placas) stamps.push(placas);
   if (placas && !placasAlDia(stem, post, root)) out.push('las placas no coinciden con el guion actual: volver a correr render.mjs');
