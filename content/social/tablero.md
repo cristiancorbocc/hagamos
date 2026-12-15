@@ -1,19 +1,19 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-15 20:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-15 20:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 26 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 29 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
 | 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 128 | 0 / 0 / 0 | 1.6 % | – | – | – |
-| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 70 | 0 / 0 / 1 | 4.3 % | – | – | – |
+| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 74 | 0 / 1 / 1 | 5.4 % | – | – | – |
 | 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 91 | 1 / 0 / 0 | 3.3 % | – | – | – |
+| 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 92 | 1 / 0 / 0 | 3.3 % | – | – | – |
 | 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
 | 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 88 | 0 / 0 / 0 | 2.3 % | – | – | – |
 | 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 104 | 0 / 0 / 0 | 1.0 % | – | – | – |
-| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 147 | 3 / 0 / 0 | 5.4 % | – | – | – |
+| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 148 | 3 / 0 / 0 | 5.4 % | – | – | – |
 | 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | 29 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 138 | 2 / 0 / 0 | 2.9 % | – | – | – |
 | 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | 126 | 0 / 0 / 0 | 0.8 % | – | – | – |
