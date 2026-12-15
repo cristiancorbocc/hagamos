@@ -480,6 +480,22 @@ export function validateReply(r) {
   return e;
 }
 
+/**
+ * Título de YouTube ya usado por otra pieza (15/12/2026: el comercial horizontal tenía el mismo título que el Short
+ * vertical de la noche anterior, sin "#Shorts"; publish.mjs no sube dos videos con el mismo título y lo iba a omitir).
+ * `publicados`: { stem: registro } de content/social/publicado. Compara sin "#Shorts", mayúsculas ni signos.
+ * @param {any} p
+ * @param {string} stem
+ * @param {Record<string, any>} publicados
+ */
+export function tituloYoutubeRepetido(p, stem, publicados) {
+  const n = (/** @type {any} */ t = '') => String(t).replace(/#shorts/gi, '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim();
+  const t = n(p?.youtube?.title);
+  if (!t || p.youtube?.skip) return [];
+  const otro = Object.entries(publicados).find(([s, r]) => s !== stem && n(r?.youtube?.titulo) === t);
+  return otro ? [`YouTube: el título ya lo usó ${otro[0]} y el robot no sube dos videos con el mismo título: cambialo`] : [];
+}
+
 // node scripts/social/validate.mjs <AAAA-MM-DD> [--armonizar]
 //   valida la cola del día; con --armonizar, antes pasa la guardia de armonía de feed y guarda lo que re-estilizó
 //   (después hay que volver a correr render.mjs de esa pieza para redibujar placas y portada).
@@ -491,6 +507,16 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '')) throw new Error('Uso: node scripts/social/validate.mjs <AAAA-MM-DD> [--armonizar]');
   const dir = 'content/social/cola';
   const stems = queueStems(readdirSync(dir), fecha).sort((/** @type {any} */ a, /** @type {any} */ b) => (JSON.parse(readFileSync(`${dir}/${a}.json`, 'utf8')).publishAt ?? '').localeCompare(JSON.parse(readFileSync(`${dir}/${b}.json`, 'utf8')).publishAt ?? ''));
+  // Lo que ya salió (para no repetir un título de YouTube): las piezas ya publicadas no se comparan contra sí mismas.
+  const pubDir = 'content/social/publicado';
+  /** @type {Record<string, any>} */ const publicados = {};
+  for (const f of existsSync(pubDir) ? readdirSync(pubDir).filter((x) => x.endsWith('.json')) : []) {
+    try {
+      publicados[f.slice(0, -5)] = JSON.parse(readFileSync(`${pubDir}/${f}`, 'utf8'));
+    } catch {
+      /* registro ilegible: lo repara registro.mjs */
+    }
+  }
   let mal = 0;
   for (const stem of stems) {
     let post = JSON.parse(readFileSync(`${dir}/${stem}.json`, 'utf8'));
@@ -503,7 +529,7 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
       }
       post = g.post;
     }
-    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : [...validatePost(post, { stem }), ...problemasDeVideo(stem, post)];
+    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : [...validatePost(post, { stem }), ...problemasDeVideo(stem, post), ...tituloYoutubeRepetido(post, stem, publicados)];
     if (e.length) mal++;
     console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
     // Buenas prácticas de cada red (08/12/2026): avisos para corregir al producir; no frenan la publicación.
