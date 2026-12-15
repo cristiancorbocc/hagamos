@@ -300,3 +300,8 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Livepass:** home leída directo (sin Firecrawl): de ~100 eventos hasta marzo, solo faltaba Las Chékere dentro de enero; el resto ya estaba. Fuera de ventana (feb-may) sin cargar: Madonna tributo, Manigot, Narvaja, Marcelo San Juan.
 - **Vetado:** Hiedrah Navidad y La Raxxet (Niceto los marca Concierto, no fiesta); Crobar (web suspendida hoy); AllAccess Vorterix (403).
 - **Livepass "sin leer":** la línea sale de `fetchedAt` de los 55 planes de events.json (13/12); lo refresca el robot de las 03:30, no la curaduría.
+
+## 2026-12-15 — corrida diaria de la nube
+- **Sumadas: 0, re-verificadas: 1 (Fernández Fierro en el CAFF, 19/12: la página oficial confirma el día), sacadas: 0.** Colón (calendario) y MALBA (agenda) abren y sus planes ya estaban cargados.
+- **No abren desde la nube:** linda.buenosaires.gob.ar, planetario.buenosaires.gob.ar, cckonex.org, teatrosanmartin.com.ar, ccrojas.uba.ar, teatrocolegiales.com.ar (sin respuesta); bellasartes.gob.ar (403). Konex (entradas.cckonex.org) abre pero la ficha no muestra la fecha. Quedan 23 planes con `fetchedAt` de 10 días o más sin re-verificar (LINDA, buenosaires.gob.ar/descubrir, Multiteatro, Astral, Konex). Sin WebSearch ni Firecrawl esta corrida: no se publicó nada que no se pudiera abrir.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de la Ciudad y las salas (docs/AGENTES.md).
