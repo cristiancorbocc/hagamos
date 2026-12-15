@@ -506,6 +506,7 @@
 
 ## Monetización: las 3 decisiones (11/12/2026, dueño: "Sí, las 3")
 
+- **Primer patrocinio, Boardbuster en /juegos (15/12/2026, dueño):** tarjeta nativa con el look del sitio en lugar del banner del anunciante; el cupón CHEHAGAMOS es lo principal; botón con UTMs `chehagamos / banner / cupon_chehagamos / juegos_tarjeta` para que el anunciante vea el tráfico en su GA4 (canal Display). Siempre marcado "Patrocinado" y `rel="sponsored"`.
 - **Orden confirmado:** afiliados ahora → Destacados para salas y lugares (con 5.000 personas por mes) → licencia para hoteles y anfitriones (con Destacados andando y la marca registrada). Sin publicidad de terceros ni cobros a la gente; todo lo pago marcado y sin cambiar el orden de las recomendaciones.
 - **Civitatis primero:** el dueño se da de alta y pasa solo el código de afiliado; Claude pone los links marcados, actualiza la privacidad y mide `affiliate_click`. Si un programa no da un clic en 60 días, sale.
 - **INPI antes de cobrar:** buscar "Che, hagamos" y "Hagamos" en el buscador de marcas y presentar en clases 41 y 35 (a confirmar). Documento: https://claude.ai/artifact/XQbjCuEFMjYkfhV8mAH2f1 (privado).

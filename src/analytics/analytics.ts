@@ -187,7 +187,8 @@ export type EventName =
   | 'blog_related' // fue a otra guía desde “Seguí leyendo”
   | 'site_search' // buscó en el buscador general y hubo resultados (nunca el texto)
   | 'install_app' // agregó el acceso directo a la pantalla de inicio
-  | 'affiliate_click' // tocó un link de afiliado o un Destacado (type = civitatis o destacado; hoy apagado)
+  | 'affiliate_click' // tocó un link de afiliado, un Destacado o un patrocinio (type = civitatis, destacado o patrocinio)
+  | 'cupon_copy' // copió el cupón de un patrocinio (type = patrocinio; item_id = marca)
   | 'contact_click' // tocó un link de contacto
   | 'juego' // juegos en grupo (item_id = juego; label = inicio, ronda_N o fin; equipos, preguntas, tiempo; nunca nombres de equipo)
   | 'desafio_inicio' // empezó el Desafío del día (item_id = desafio-del-dia; fecha)

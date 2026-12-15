@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { seoPages } from '../seo/meta';
 import { matchRoute } from '../router';
 import { ALL_MISSIONS } from '../content/catalog';
-import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_DESTACADO } from './Afiliado';
-import { CIVITATIS_AFILIADO, civitatisUrl } from './config';
+import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_DESTACADO, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
+import { CIVITATIS_AFILIADO, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, urlConUtm } from './config';
 
 const URL_OK = 'https://www.civitatis.com/es/buenos-aires/';
 
@@ -45,5 +45,24 @@ describe('monetización (apagada por defecto)', () => {
     expect(p?.title).toMatch(/financia/i);
     expect(p?.description?.length).toBeGreaterThan(50);
     expect(`${p?.title} ${p?.description}`).not.toMatch(/\bapp\b/i);
+  });
+});
+
+describe('patrocinio de /juegos', () => {
+  it('sin patrocinio no dibuja nada', () => {
+    const { container } = render(<PatrocinioJuegosCard p={null} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('cupón visible, etiqueta Patrocinado y link sponsored con las 4 UTMs', () => {
+    render(<PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />);
+    expect(screen.getByText(ETIQUETA_PATROCINADO)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /CHEHAGAMOS/ })).toBeInTheDocument();
+    const a = screen.getByRole('link', { name: /Alquilá en Boardbuster/ });
+    expect(a.getAttribute('rel')).toContain('sponsored');
+    const u = new URL(a.getAttribute('href') ?? '');
+    expect(u.hostname).toBe('boardbusterar.com');
+    expect(Object.fromEntries(u.searchParams)).toEqual({ ...UTM_PATROCINIO });
+    expect(urlConUtm('http://boardbusterar.com/')).toBeNull();
   });
 });

@@ -38,3 +38,50 @@ export interface Destacado {
   url: string;
 }
 export const DESTACADOS: readonly Destacado[] = [];
+
+/**
+ * Patrocinio de /juegos (dueño, 15/12/2026): tercera tarjeta debajo de los dos juegos, con el look del sitio.
+ * El cupón CHEHAGAMOS es lo principal. UTMs para que el anunciante vea en su Analytics lo que le mandamos:
+ * source = nosotros, medium = banner (GA4 lo cuenta en "Display"), campaign = el cupón, content = dónde estaba.
+ * null = no se ve nada.
+ */
+export interface PatrocinioJuegos {
+  marca: string;
+  rubro: string;
+  titulo: string;
+  cupon: string;
+  descuento: string;
+  texto: string;
+  cta: string;
+  url: string;
+}
+export const UTM_PATROCINIO = {
+  utm_source: 'chehagamos',
+  utm_medium: 'banner',
+  utm_campaign: 'cupon_chehagamos',
+  utm_content: 'juegos_tarjeta',
+} as const;
+
+/** Link del patrocinio con sus UTMs (solo https). */
+export function urlConUtm(url: string, utm: Record<string, string> = UTM_PATROCINIO): string | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:') return null;
+  for (const [k, v] of Object.entries(utm)) u.searchParams.set(k, v);
+  return u.toString();
+}
+
+export const PATROCINIO_JUEGOS: PatrocinioJuegos | null = {
+  marca: 'Boardbuster',
+  rubro: 'Alquiler y venta de juegos de mesa',
+  cupon: 'CHEHAGAMOS',
+  titulo: 'Alquilá juegos de mesa',
+  descuento: '10% de descuento',
+  texto: 'en el alquiler de juegos de mesa en CABA. Usá el cupón al pagar.',
+  cta: 'Alquilá en Boardbuster',
+  url: 'https://boardbusterar.com/catalogo/',
+};
