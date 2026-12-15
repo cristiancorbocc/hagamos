@@ -1,0 +1,46 @@
+# Retención del video largo de YouTube: los viernes a las 10:00 de Buenos Aires (13:00 UTC) baja la curva
+# "Retención de público" del video horizontal de la semana anterior a content/youtube/retencion/ (dueño, 14/12/2026).
+# Necesita que YT_REFRESH_TOKEN tenga el permiso yt-analytics.readonly; si no lo tiene, avisa y sale sin error.
+# Para apagarlo: GitHub → Actions → "Retención de YouTube" → "Disable workflow".
+name: Retención de YouTube
+
+on:
+  schedule:
+    - cron: '0 13 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-retencion
+  cancel-in-progress: false
+
+jobs:
+  retencion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Bajar la retención
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node scripts/social/yt-retencion.mjs
+      - name: Guardar
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "hagamos-yt-retencion-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d content/youtube/retencion ] || exit 0
+          git add content/youtube/retencion
+          git diff --cached --quiet && exit 0
+          git commit -m "YouTube: retención del video largo $(date -u +%F) [skip ci]"
+          node scripts/lib/git-token.mjs empujar
