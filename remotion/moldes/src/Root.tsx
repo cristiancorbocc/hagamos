@@ -795,6 +795,8 @@ const armarM14 = (red: string, zonaAbajo: number, cola: number): CorteM => {
   const fin = poner('c', TM(47) - 0.1, ['sin', 'cuenta', 'y4', 'sin2', 'vueltas', 'che2', 'hagamos', 'entra', 'a', 'chehagamos', 'punto', 'com']);
   return { red, zonaAbajo, musica: 'pix-stylish-504589-c30.mp3', musicaDesde: 0.395, segs, palabras, w, fin2: fin + cola };
 };
+import { MarcaManifiestoH } from './MarcaH';
+const marcaH = armarM14('marca-youtube-h', 30, 1.2);
 const marca14: CorteM[] = [
   armarM14('marca-instagram', 260, 1.4),
   armarM14('marca-tiktok', 300, 1.0),
@@ -846,6 +848,7 @@ export const Root: React.FC = () => (
       <Composition key={c.red} id={c.red} component={MarcaEscapadas as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
+    <Composition id="marca-youtube-h" component={MarcaManifiestoH as any} durationInFrames={Math.round(marcaH.fin2 * 30)} fps={30} width={1920} height={1080} defaultProps={{ c: marcaH }} />
     {marca14.map((c) => (
       <Composition key={c.red} id={c.red} component={MarcaManifiesto as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />

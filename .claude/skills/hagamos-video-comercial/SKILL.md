@@ -12,6 +12,12 @@ tiene que ser top mundial. Es el contenido comercial»). Vende la marca, el prod
 Pieza de referencia: el manifiesto (v3, sale el 14/12 a las 22:00; ficha completa en `remotion/moldes/piezas/marca-01-manifiesto.md`, una ficha por pieza en esa carpeta) → molde `remotion/moldes/src/Marca.tsx`, armador `armarM14` en
 `remotion/moldes/src/Root.tsx`. Partí siempre de ahí.
 
+**El manifiesto es LA vibra de la marca (dueño, 14/12/2026 noche):** «Ese vídeo me encanta. Todos los comerciales tienen
+que tener esa vibra» y, sobre su versión horizontal, «El vídeo quedó perfecto. Esta es la mood que quiero de la marca».
+Todo comercial (y de a poco todo lo de redes) se mide contra él: grilla al beat, golpes de texto, celular real, fotos al
+golpe, voz corrida que nombra Buenos Aires, cierre con la web que se escribe. Versión horizontal 16:9 para YouTube:
+`remotion/moldes/src/MarcaH.tsx` (texto a la izquierda, celular a la derecha, mismo audio), salió el 15/12 a las 08:00.
+
 ## Lo que el dueño rechazó (no repetir)
 
 - **v1 (13/12): «Le falta ritmo, no parece entretenido. La edición y los efectos siguen siendo muy básicos».** Celular que

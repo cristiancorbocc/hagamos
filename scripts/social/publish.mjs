@@ -725,8 +725,14 @@ export const YT_NORMAL_VIDEO = /^(public\/redes\/v|content\/youtube)\/[a-z0-9-]+
  * pieza sube antes como privada con "youtube": { "programar": "HH:MM" } y YouTube la hace pública a esa hora (Buenos
  * Aires, UTC−3) del día de la pieza. Sin "programar", sale pública al subir.
  * @param {Post} post
+ * @param {number} [ahora]
  */
-export const ytProgramada = (post) => (/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') && /^([01]\d|2[0-3]):[0-5]\d$/.test(post?.youtube?.programar ?? '') ? new Date(`${post.date}T${post.youtube.programar}:00-03:00`).toISOString() : null);
+export const ytProgramada = (post, ahora = Date.now()) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(post?.date ?? '') || !/^([01]\d|2[0-3]):[0-5]\d$/.test(post?.youtube?.programar ?? '')) return null;
+  const iso = new Date(`${post.date}T${post.youtube.programar}:00-03:00`).toISOString();
+  // Si el turno corrió tarde y la hora ya pasó, sale pública al subir (YouTube rechaza un publishAt en el pasado).
+  return Date.parse(iso) > ahora + 60_000 ? iso : null;
+};
 /**
  * @param {Post} post
  * @param {any} videoFile

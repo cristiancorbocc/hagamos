@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "08:00",
+  "pillar": "Marca",
+  "molde": "marca",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-14",
+    "que": "Formato 14, pieza 1 (manifiesto) en versión horizontal 16:9 para YouTube. Dueño, 14/12: «Ese vídeo me encanta… Arma uno para subir en YouTube horizontal. Necesito que salga mañana a las 8:00». Mismo audio y edición que el vertical. Va solo a YouTube: sube en el turno de las 08:00 y sale pública a las 08:00.",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://www.chehagamos.com/",
+    "https://www.chehagamos.com/arma-tu-salida",
+    "https://www.chehagamos.com/agenda",
+    "https://www.chehagamos.com/mapa",
+    "https://www.chehagamos.com/escapadas",
+    "https://www.chehagamos.com/juegos"
+  ],
+  "slides": [],
+  "youtube": {
+    "formato": "normal",
+    "video": "content/youtube/comercial-manifiesto-horizontal.mp4",
+    "miniatura": "content/youtube/comercial-manifiesto-horizontal.jpg",
+    "programar": "08:00",
+    "title": "¿Qué hacemos hoy en Buenos Aires? Che, hagamos",
+    "description": "Decí con quién salís y en un toque tenés tres planes en Buenos Aires: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacerenbuenosaires #planes",
+    "sha256": "41f7725861e15a24f68343521b3a4437e20dc1bea1346f9d32f3603f7679820a"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "creditos": "Fotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+}

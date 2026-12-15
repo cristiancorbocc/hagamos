@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Marca: el manifiesto es la vibra de la marca; versión horizontal en YouTube (14/12/2026, dueño)
+
+- «Ese vídeo me encanta. Todos los comerciales tienen que tener esa vibra.» Pidió la versión horizontal para YouTube el
+  15/12 a las 08:00 y la aprobó: «El vídeo quedó perfecto. Esta es la mood que quiero de la marca».
+- Hecho: `remotion/moldes/src/MarcaH.tsx` (16:9), pieza `content/social/cola/2026-12-15-9.json` (solo YouTube, programada
+  08:00, con huella). `ytProgramada` ahora sale pública al subir si el turno corrió después de la hora.
+- Albus: el dueño quiere un Albus nuevo con esa misma vibra (canchero, rebelde, explorador, motivador; modelo de mascota
+  tipo Duolingo). Va como propuesta para aprobar.
+
 ## Redes: nada sale sin el video exacto que se aprobó (14/12/2026, dueño: «necesito que valides absolutamente todo… un relojito»)
 
 - Qué pasó: el 14/12 a las 22:00 salió el comercial de marca (pieza 1, manifiesto) con el video viejo del puchero
