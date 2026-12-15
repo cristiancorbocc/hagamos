@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-15 (martes): ronda diaria
+
+**Meta:** 333 sesiones en diciembre al 14/12 (180 de Google, 131 directas, 17 de redes, 5 sin asignar). Ritmo de 7 días: 25 por día; proyección 758 contra la meta de 5.000; faltan unas 275 por día. No está en camino. Search Console: sin datos nuevos de clics; lo que más muestra (la final de polo, 1.435 impr., 2 clics; Escalandrum; streamers) son eventos ya terminados que redirigen o dicen "ya terminó", así que no hay título para tocar.
+
+**GEO (WebSearch, 15/12):** para "qué hacer en Navidad 24 y 25 en Buenos Aires" salen Time Out (cenas de Nochebuena, Parque de la Navidad), Forbes Argentina, la guía oficial "Navidad en la Ciudad" y Meteored. Las guías son casi todas de 2025: nuestra página `/agenda/navidad` con fuente y fecha de 2026 es la ventaja; tarea 11 sigue con el curador.
+
+**Cerré hoy:** técnica: las 2 descripciones repetidas (Almagna y Felisberto, Almagro; El Método Kairós y El Grito, Palermo) ahora llevan nombre y dirección propios (`PLACE_SEO_DESCRIPTIONS`). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas. Datos: ritmo y GEO medidos; nada que cambiar por números.
+
 ## 2026-12-14 (lunes): ronda diaria
 
 **Meta:** 327 sesiones en diciembre al 13/12 (173 de Google, 131 directas, 16 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección 921 contra la meta de 5.000; faltan unas 260 por día. No está en camino. Search Console (hasta el 12/12): `/agenda/feriado-8-de-diciembre` 1.242 impr., 70 clics; `/agenda/fin-de-ano` 82 impr., 10 clics (12,2 %, pos. 5,7); `/agenda/gratis` 167 impr., 10 clics (pos. 8,6); `/agenda/este-finde` 159 impr., 4 clics (pos. 9,5; ya lleva fecha en el título). Sin datos de Search Console, no se tocó ningún título que ya esté midiendo.
@@ -83,3 +91,4 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - 12/12: probar la sala sola y la fecha sin año rescató 29 descripciones más sin perder datos; quedan 224, casi todas de títulos muy largos.
 - 13/12: los eventos que empiezan después del mes siguiente quedaban huérfanos (solo estaban en el sitemap); una sección "Más adelante" en la página del mes los enlaza y la auditoría baja a 0 huérfanas. Google ya trae 158 de 306 sesiones (52 %).
 - 14/12: una función suelta lejana (13/12 y 14/02) dejaba la ficha sin ningún link entrante: la auditoría ya está en 0 avisos. Google trae 173 de 327 sesiones (53 %); el ritmo sigue en 33 por día contra 260 necesarios.
+- 15/12: las fichas de lugar nuevas con la misma frase base ("Sala independiente en X que Time Out…") se repiten; cada una necesita nombre y dirección en la descripción. Las impresiones más altas de la semana (final de polo, 1.435) son de eventos terminados: lo que rinde son las fechas que vienen. Google trae 180 de 333 sesiones (54 %); ritmo 25 por día contra 275 necesarios.

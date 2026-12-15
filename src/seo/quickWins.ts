@@ -51,6 +51,10 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
  * precios. Propuesta del 11/12/2026 para las fichas con apariciones y cero clics.
  */
 export const PLACE_SEO_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  'almagna-teatro': 'Almagna Teatro: sala independiente de Almagro (Guardia Vieja 3783) que Time Out incluye entre los teatros alternativos. Cómo llegar y qué hay cerca.',
+  'felisberto-teatro': 'Felisberto Teatro: sala independiente de Almagro (Yatay 112) que Time Out incluye entre los teatros alternativos. Cómo llegar y qué hay cerca.',
+  'el-metodo-kairos': 'El Método Kairós: sala independiente de Palermo (El Salvador 4530) que Time Out menciona entre los teatros alternativos. Cómo llegar y qué hay cerca.',
+  'teatro-el-grito-palermo': 'Teatro El Grito: sala independiente de Palermo (Costa Rica 5459) que Time Out menciona entre los teatros alternativos. Cómo llegar y qué hay cerca.',
   lacade: 'Lacadé es el bodegón de la sede de Racing en Villa del Parque: platos que homenajean al club y lugar para 150. Suele llenarse: reservá. Cómo llegar.',
   'bien-etre-cafe': 'Café de especialidad en Villa del Parque: patio con plantas, mesas al aire libre y pastelería con opciones sin TACC. Cómo llegar y qué hay cerca.',
   albamonte: 'Bodegón ítalo-porteño frente al cementerio de Chacarita: pastas caseras y uno de los flanes más elogiados de la ciudad. Cómo llegar y qué hay cerca.',
