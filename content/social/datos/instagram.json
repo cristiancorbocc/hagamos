@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T13:29:18.993Z",
+  "fetchedAt": "2026-12-15T13:44:13.099Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 25,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 23,
-        "views": 32,
+        "reach": 26,
+        "views": 38,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -75,16 +75,16 @@
       "id": "17919287619483494",
       "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehaga",
       "comments_count": 0,
-      "like_count": 4,
+      "like_count": 5,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
-        "reach": 123,
-        "views": 143,
-        "saved": 0,
+        "reach": 124,
+        "views": 145,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 4
+        "total_interactions": 6
       }
     },
     {
@@ -96,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/Dg7xwfUB6yQ/",
       "timestamp": "2026-12-14T15:29:47+0000",
       "insights": {
-        "reach": 27,
+        "reach": 28,
         "views": 31,
         "saved": 0,
         "shares": 0,
