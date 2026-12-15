@@ -73,7 +73,7 @@
   sin cupo a la misma hora.
 - Próximo paso: medir el 21/12 cuánto duran las corridas (`list_runs`) contra esta semana.
 
-## Teatro independiente: 10 salas con web propia en lugar de Teatrina (14/12/2026, dueño: "Buscar otra cartelera" y "Sumar las salas"; sumado a main el 15/12 (dueño: "Sumar a main")
+## Teatro independiente: 10 salas con web propia en lugar de Teatrina (14/12/2026, dueño: "Buscar otra cartelera" y "Sumar las salas"; sumado a main el 15/12, dueño: "Sumar a main")
 
 - Teatrina bloquea al robot a propósito. El dueño pidió leerla desde su compu ("No, avanza igual"); no se hizo: sería
   esquivar un bloqueo que puso Teatrina y esa decisión es de ellos. Tampoco se arma ningún otro camino (otra IP, copias).
