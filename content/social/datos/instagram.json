@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-15T10:58:34.600Z",
+  "fetchedAt": "2026-12-15T11:03:20.918Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 24,
     "follows_count": 2,
-    "media_count": 84
+    "media_count": 85
   },
   "media": [
+    {
+      "id": "18112862042457526",
+      "caption": "Queda una sola función, y es gratis:\ncine en el Centro Cultural Recoleta. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
+      "timestamp": "2026-12-15T10:59:52+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18424754521087775",
       "caption": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\n\nCasi mil planes, todo en un mapa, esca",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
-        "reach": 77,
+        "reach": 78,
         "views": 93,
         "saved": 1,
         "shares": 0,
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
         "reach": 67,
-        "views": 76,
+        "views": 77,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
       "timestamp": "2026-12-14T21:29:38+0000",
       "insights": {
-        "reach": 99,
+        "reach": 100,
         "views": 116,
         "saved": 0,
         "shares": 0,
@@ -309,22 +325,6 @@
         "saved": 2,
         "shares": 0,
         "total_interactions": 5
-      }
-    },
-    {
-      "id": "18398000464229856",
-      "caption": "Tres lugares con historia para un finde: de Retiro a Constitución, pasando por Béccar.\n\nMuseo de la Inmigración (Retiro): funciona en el edificio donde se aloja",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg1EePROH3b/",
-      "timestamp": "2026-12-12T00:58:38+0000",
-      "insights": {
-        "reach": 105,
-        "views": 121,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]
