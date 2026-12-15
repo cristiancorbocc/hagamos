@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7719346072011245576",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-15T02:06:41.597Z"
+    "at": "2026-12-15T02:06:41.597Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2652442598600500",
@@ -30,6 +31,12 @@
     "titulo": "¿Qué hacemos hoy en Buenos Aires? Che, hagamos #Shorts",
     "huella": "chehagamos-2026-12-14-9",
     "texto_final": "Decí con quién salís y en un toque tenés tres planes en Buenos Aires: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacerenbuenosaires #planes",
-    "link_final": "https://www.chehagamos.com/"
+    "link_final": "https://www.chehagamos.com/",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-14-4 (2026-12-15)",
+    "at": "2026-12-15T02:07:01.002Z"
   }
 }
