@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: el comercial horizontal del 15/12 sale a las 12:30 (15/12/2026, dueño: «borrá esa nota antes de las 12:30… así sale con el título nuevo»)
+
+- No salió a las 08:00 por dos causas: le faltaba el sello medido (`content/youtube/<video>.calidad.json`) y su título era el mismo que el del Short vertical ya publicado (sin «#Shorts").
+- El turno de las 10:29 corrió antes de que llegara el título nuevo (10:41) y anotó `omitido` en `content/social/publicado/2026-12-15-9.json`. El robot no reintenta un video anotado así, así que se borró la nota a mano para que lo suba el turno de las 12:30.
+- La ventana de la pieza vence a las 14:00 (6 h desde las 08:00): después ya no sale hoy.
+- Controles nuevos: `huella-video.mjs` exige el sello del horizontal y `validate.mjs` (`tituloYoutubeRepetido`) frena títulos de YouTube ya usados.
+
 ## Mejora diaria (15/12/2026)
 - Revisión rotativa: 10 ítems al día de hoy (7 planes: familia-020 y carta-025 a 030, sin cambios de contenido, `updatedAt`; 3 guías (chicos, lluvia, pareja): sin cambios; al poner `updated` el test best-in-class exige 600 palabras y no llegan (529 y 413), quedan para ampliar).
 - Lugares: +5 verificados con 2+ fuentes (Club S.A.B.E.R., Bodegón del Club Kimberley, Los Campeones, Chichilo, La Ochavita; Parque Chas, Villa Devoto, Barracas, Mataderos, Villa General Mitre, con intro nueva). Total 676 de 750 (meta 10x). Quedaron 5 de los 10 a 15: sin fuente reciente para experiencias ni speakeasy fuera de Palermo. Fotos: referencia de rubro (`photo: false`), sin hallazgo en Commons (API saturada).
