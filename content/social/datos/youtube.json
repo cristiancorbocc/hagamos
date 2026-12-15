@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-15T13:44:16.648Z",
+  "fetchedAt": "2026-12-15T15:31:53.759Z",
   "account": {
     "viewCount": "9034",
     "subscriberCount": "9",
     "hiddenSubscriberCount": false,
-    "videoCount": "73"
+    "videoCount": "74"
   },
   "videos": [
+    {
+      "id": "9nB03sQJJOY",
+      "title": "¿Mito o verdad? 3 datos de Buenos Aires #Shorts",
+      "publishedAt": "2026-12-15T15:30:51Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "U3EGSmw-dpY",
       "title": "Cine gratis en Buenos Aires: queda una sola función #Shorts",
       "publishedAt": "2026-12-15T11:00:51Z",
       "privacy": "public",
-      "viewCount": "2",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "Cómo ir a la Feria de San Telmo sin sufrir #Shorts",
       "publishedAt": "2026-12-14T18:30:08Z",
       "privacy": "public",
-      "viewCount": "144",
+      "viewCount": "145",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "48",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "ow1phjzMYH8",
-      "title": "Che, hagamos: qué hacer en Buenos Aires hoy",
-      "publishedAt": "2026-12-11T23:31:45Z",
-      "privacy": "public",
-      "viewCount": "6",
-      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

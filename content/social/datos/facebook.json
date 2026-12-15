@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-15T13:44:16.205Z",
+  "fetchedAt": "2026-12-15T15:31:53.472Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110244403566504",
+      "createdAt": "2026-12-15T15:30:30+0000",
+      "url": "https://www.facebook.com/reel/1848290513164912/",
+      "text": "¿Mito o verdad? Tres datos porteños: la Casa Rosada, el Puente de la Mujer y el Palacio Barolo. ¿Cuántas sacaste?\nMás juegos de Buenos Aires: https://www.chehag",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110161669566504",
       "createdAt": "2026-12-15T11:00:28+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-12T10:59:29+0000",
       "url": "https://www.facebook.com/reel/1146577587967596/",
       "text": "Un sábado en Palermo: Jardín Japonés, Rosedal, Planetario, Jardín Botánico y MALBA.\nLas funciones del Planetario suelen agotarse los fines de semana; confirmá d",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108863341566504",
-      "createdAt": "2026-12-12T00:59:22+0000",
-      "url": "https://www.facebook.com/reel/1830316488239861/",
-      "text": "Tres lugares con historia para un finde:\nel Museo de la Inmigración (Retiro), Villa Ocampo (Béccar) y la Estación Constitución (Constitución). Confirmá días y h",
       "reactions": 0,
       "comments": 0,
       "shares": 0
