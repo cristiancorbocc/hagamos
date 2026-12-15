@@ -13,6 +13,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY } from './calidad.mjs';
 import { ZONAS_VERSION } from './zonas-seguras.mjs';
 import { guionDe, probe } from './video.mjs';
+import { sha256 } from './huella-video.mjs';
 
 /** Los moldes aprobados por el dueño (13/12/2026). Un molde nuevo entra acá cuando el dueño lo aprueba. */
 export const MOLDES = ['se-termina', 'gratis-y-bueno', 'historia-detras', 'mito-o-verdad', 'de-que-barrio', 'plan-segun-el-cielo', 'arma-tu-salida', 'a-o-b', 'barrio-que-no','sin-sufrir','ciudad-numeros','escapada-sin-auto','marca'];
@@ -57,7 +58,7 @@ if (process.argv[1]?.endsWith('pieza-molde.mjs')) {
   // Placas primero: el sello del video tiene que ser posterior (si no, video.mjs lo rearma por "redibujado después").
   execFileSync(process.execPath, ['scripts/social/render.mjs', stem], { stdio: 'inherit' });
   const medida = probe(`public/redes/v/${stem}.mp4`);
-  const sello = selloDeMolde(post, medida, { musica: post.piezaDelDueno.musica });
+  const sello = { ...selloDeMolde(post, medida, { musica: post.piezaDelDueno.musica }), sha256: sha256(`public/redes/v/${stem}.mp4`) };
   writeFileSync(`public/redes/v/${stem}.calidad.json`, `${JSON.stringify(sello, null, 2)}\n`);
   console.log(`${stem}: molde ${post.molde}, ${medida.seconds} s, ${Math.round(medida.bitrate / 1000)} kb/s, ${medida.width}×${medida.height}`);
 }

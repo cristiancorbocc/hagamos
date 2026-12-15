@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: nada sale sin el video exacto que se aprobó (14/12/2026, dueño: «necesito que valides absolutamente todo… un relojito»)
+
+- Qué pasó: el 14/12 a las 22:00 salió el comercial de marca (pieza 1, manifiesto) con el video viejo del puchero
+  (El Tropezón, El Tokio, Salón Marabú; formato viejo retirado, voz y placas desfasadas, foto de pasta negra como «puchero»).
+  El paso «Adelantar» del robot lo había rearmado a la 01:47 del 14/12 y, al juntar los cambios, quedó encima del comercial;
+  el arreglo de la tarde restauró otros 5 videos pero no éste. El sello seguía diciendo «26,3 s, aprobado» con un video de 19,3 s.
+- Pedido del dueño: bajarlo de donde quede (él lo borró de Instagram y TikTok; YouTube lo borra él), no descartarlo,
+  corregirlo y usarlo más adelante, y validar todo antes de que salga.
+- Hecho: bajas en `content/social/borrar.json` (Facebook, Threads, la historia de Instagram y YouTube en privado; corren en el
+  próximo turno del robot). Control nuevo `scripts/social/huella-video.mjs` (sha256 del video aprobado en el sello, en
+  validate.mjs y en publish.mjs; test `src/social/huella-video.test.ts`). Huella puesta a todas las piezas del 14 al 18/12.
+  El comercial original quedó restaurado (`public/redes/v/2026-12-14-4.mp4`, copia en HAGAMOS_fuentes/video-comercial/finales).
+- Pendiente: rehacer el puchero en molde (voz y placa sincronizadas, foto real de puchero o del lugar) para una fecha próxima,
+  y volver a sacar el manifiesto (se puede repetir una vez).
+
 ## Ahorro de cupo en las rutinas, con la misma calidad o mejor (14/12/2026, dueño: «bajar el consumo pero subir la calidad»)
 - Hacer los videos (ffmpeg, Remotion, voz, música) corre en GitHub Actions y no gasta cupo de Claude. Lo que gasta es
   pensar y escribir: las rutinas de la nube, las revisiones con imágenes y las charlas largas.

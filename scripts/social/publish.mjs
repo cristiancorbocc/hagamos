@@ -23,6 +23,7 @@
 //     uso: X_LINK = perfil (por defecto, sin link) o post; X_TOPE_USD = tope de gasto del mes (por defecto 5).
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { problemasDeVideo } from './huella-video.mjs';
 import { esFormatoViejo, queueStems, soloReels, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
@@ -1159,6 +1160,12 @@ export async function main() {
     // queda anotado en el parte y la corrida no se pone en rojo.
     if (esFormatoViejo(queued)) {
       report.push(`${stem}: no sale (formato viejo; desde el 16/12 solo moldes)`);
+      continue;
+    }
+    // Video aprobado (dueño, 14/12/2026): una pieza del dueño sale solo con el video exacto que se aprobó.
+    const videoMal = problemasDeVideo(stem, queued);
+    if (videoMal.length) {
+      failures.push(`${stem} no sale: ${videoMal.join('; ')}`);
       continue;
     }
     const problems = controlDelTurno(queued, published, now, { stem });

@@ -485,6 +485,8 @@ export function validateReply(r) {
 //   (después hay que volver a correr render.mjs de esa pieza para redibujar placas y portada).
 if (process.argv[1]?.endsWith('validate.mjs')) {
   const { readdirSync, writeFileSync } = await import('node:fs');
+  // Video aprobado (dueño, 14/12/2026): la validación del día también mira que cada pieza del dueño tenga su video exacto.
+  const { problemasDeVideo } = await import('./huella-video.mjs');
   const fecha = process.argv[2];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '')) throw new Error('Uso: node scripts/social/validate.mjs <AAAA-MM-DD> [--armonizar]');
   const dir = 'content/social/cola';
@@ -501,7 +503,7 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
       }
       post = g.post;
     }
-    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : validatePost(post, { stem });
+    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : [...validatePost(post, { stem }), ...problemasDeVideo(stem, post)];
     if (e.length) mal++;
     console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
     // Buenas prácticas de cada red (08/12/2026): avisos para corregir al producir; no frenan la publicación.

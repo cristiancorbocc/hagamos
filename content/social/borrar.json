@@ -1,1 +1,6 @@
-[]
+[
+  { "red": "facebook", "id": "1515745930450652", "stem": "2026-12-14-4", "motivo": "Dueño 14/12 22:20: la voz no va en sintonía con las tres opciones (el video se corrige y vuelve más adelante)" },
+  { "red": "threads", "id": "18113506205221204", "stem": "2026-12-14-4", "motivo": "Dueño 14/12: bajar el comercial de donde quede" },
+  { "red": "instagram", "id": "17980406106168529", "stem": "2026-12-14-4", "motivo": "Dueño 14/12: historia del reel borrado" },
+  { "red": "youtube", "id": "BWQUEQJvEyw", "stem": "2026-12-14-4", "motivo": "Dueño 14/12: queda privado hasta que el dueño lo borre" }
+]
