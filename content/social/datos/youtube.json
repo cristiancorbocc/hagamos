@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-15T08:50:12.435Z",
+  "fetchedAt": "2026-12-15T11:01:16.418Z",
   "account": {
-    "viewCount": "8830",
+    "viewCount": "9034",
     "subscriberCount": "9",
     "hiddenSubscriberCount": false,
-    "videoCount": "72"
+    "videoCount": "73"
   },
   "videos": [
+    {
+      "id": "U3EGSmw-dpY",
+      "title": "Cine gratis en Buenos Aires: queda una sola función #Shorts",
+      "publishedAt": "2026-12-15T11:00:51Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "ReO6sbNbQIE",
       "title": "¿Qué hacemos hoy en Buenos Aires? Che, hagamos #Shorts",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "6",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "T1IvBC9SOHA",
-      "title": "3 heladerías con historia en Buenos Aires #Shorts",
-      "publishedAt": "2026-12-11T23:31:09Z",
-      "privacy": "public",
-      "viewCount": "101",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

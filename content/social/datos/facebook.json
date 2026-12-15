@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-15T08:50:12.071Z",
+  "fetchedAt": "2026-12-15T11:01:16.086Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110161669566504",
+      "createdAt": "2026-12-15T11:00:28+0000",
+      "url": "https://www.facebook.com/reel/1176118438677514/",
+      "text": "Queda una sola función, y es gratis: cine en el Centro Cultural Recoleta, el jueves 17.\nUna superheroína retirada de 75 años y el documental sobre la abuela de ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110035123566504",
       "createdAt": "2026-12-15T02:07:08+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-12T00:59:22+0000",
       "url": "https://www.facebook.com/reel/1830316488239861/",
       "text": "Tres lugares con historia para un finde:\nel Museo de la Inmigración (Retiro), Villa Ocampo (Béccar) y la Estación Constitución (Constitución). Confirmá días y h",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122108840595566504",
-      "createdAt": "2026-12-11T23:30:54+0000",
-      "url": "https://www.facebook.com/reel/2218247199103436/",
-      "text": "Tres heladerías con historia para cerrar un viernes:\nLa Veneziana (Caballito), Cadore (San Nicolás) y Saverio (San Cristóbal), que se considera la más antigua d",
       "reactions": 0,
       "comments": 0,
       "shares": 0
