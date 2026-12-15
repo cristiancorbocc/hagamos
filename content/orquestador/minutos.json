@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-14T07:46:19.295Z",
+  "generadoEn": "2026-12-15T03:57:22.906Z",
   "mes": "2026-12",
-  "total": 7540,
-  "corridas": 1679,
-  "proyeccionMes": 16696,
+  "total": 8094,
+  "corridas": 1794,
+  "proyeccionMes": 16728,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 3929,
-      "corridas": 636
-    },
-    {
-      "nombre": "Redes",
-      "minutos": 1074,
-      "corridas": 306
+      "minutos": 4205,
+      "corridas": 664
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 1064,
-      "corridas": 326
+      "minutos": 1213,
+      "corridas": 373
+    },
+    {
+      "nombre": "Redes",
+      "minutos": 1130,
+      "corridas": 323
     },
     {
       "nombre": "Avisar a buscadores",
@@ -28,33 +28,33 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 182,
-      "corridas": 65
+      "minutos": 210,
+      "corridas": 75
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 103,
-      "corridas": 14
-    },
-    {
-      "nombre": "Prueba de video",
-      "minutos": 53,
-      "corridas": 10
+      "minutos": 115,
+      "corridas": 15
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 52,
+      "minutos": 65,
+      "corridas": 13
+    },
+    {
+      "nombre": "Prueba de video",
+      "minutos": 60,
       "corridas": 11
     },
     {
-      "nombre": "Alarma de robots",
-      "minutos": 20,
-      "corridas": 20
+      "nombre": "Analytics diario",
+      "minutos": 22,
+      "corridas": 18
     },
     {
-      "nombre": "Analytics diario",
-      "minutos": 20,
-      "corridas": 17
+      "nombre": "Alarma de robots",
+      "minutos": 21,
+      "corridas": 21
     },
     {
       "nombre": "Fotos de escena (temporal)",
@@ -67,6 +67,11 @@
       "corridas": 9
     },
     {
+      "nombre": "Banco sin créditos",
+      "minutos": 7,
+      "corridas": 3
+    },
+    {
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
       "minutos": 6,
       "corridas": 1
@@ -77,19 +82,24 @@
       "corridas": 2
     },
     {
-      "nombre": "Banco sin créditos",
+      "nombre": "Pistas de redes",
       "minutos": 5,
-      "corridas": 2
+      "corridas": 5
     },
     {
-      "nombre": "Pistas de redes",
-      "minutos": 3,
+      "nombre": "Resumen semanal",
+      "minutos": 5,
       "corridas": 3
     },
     {
       "nombre": "Remotion prueba",
       "minutos": 3,
       "corridas": 1
+    },
+    {
+      "nombre": "Reporte semanal",
+      "minutos": 3,
+      "corridas": 3
     },
     {
       "nombre": "Banco de videos",
@@ -117,12 +127,7 @@
       "corridas": 1
     },
     {
-      "nombre": "Reporte semanal",
-      "minutos": 2,
-      "corridas": 2
-    },
-    {
-      "nombre": "Resumen semanal",
+      "nombre": "Retención de YouTube",
       "minutos": 2,
       "corridas": 1
     },
