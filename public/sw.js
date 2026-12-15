@@ -5,7 +5,8 @@
 // - /assets/* (archivos con hash, inmutables): caché primero.
 // - Resto del mismo origen (íconos, og.png, manifest): caché y actualización en segundo plano.
 // No toca pedidos a otros sitios. Al cambiar VERSION se borran las cachés anteriores.
-const VERSION = 'v1';
+// v2 (15/12/2026): Albus 2.0 reemplazó las poses con el mismo nombre; se borran las cachés viejas para que nadie vea el Albus anterior.
+const VERSION = 'v2';
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const STATIC = `static-${VERSION}`;

@@ -81,6 +81,8 @@ Este documento manda sobre cualquier otra mención de Albus. Las skills y los pl
 
 ### En el sitio (`src/components/Albus.tsx`)
 
+Dos fuentes, las dos con Albus 2.0 (15/12/2026): las **poses en imagen** (`public/marca/albus/*.webp`, `src/components/Albus.tsx`) y el **dibujo animado en código** (`src/albus/AlbusDibujo.tsx`), que usan el compañero que se asoma en el sitio (`Companero.tsx`) y el que reacciona en los juegos (`src/juegos/AlbusJuego.tsx`, Famoso por barrio). Si cambia el dibujo, se cambian las dos y se sube `VERSION` en `public/sw.js` para que nadie vea el viejo guardado.
+
 - Siempre decorativo: `aria-hidden`, alt vacío, `pointer-events: none`, se apaga con `prefers-reduced-motion`.
 - Chico (56 a 96 px) y solo en momentos sin contenido o de juego. Usos de hoy:
 
