@@ -9,8 +9,17 @@ import { createServer } from 'node:http';
 import { createInterface } from 'node:readline/promises';
 
 // force-ssl: leer y responder comentarios del canal (03/12/2026). yt-analytics.readonly: retención del video largo
-// (yt-retencion.mjs, 14/12/2026).
-const SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly';
+// (yt-retencion.mjs, 14/12/2026). Dueño 14/12: "todos los permisos necesarios para que luego no me vuelvas a hacer
+// modificaciones" → también youtube (gestión completa del canal: listas, secciones, portada) e ingresos en solo lectura
+// (yt-analytics-monetary, para cuando el canal monetice). No hay otro permiso de YouTube útil para un canal propio.
+const SCOPES = [
+  'https://www.googleapis.com/auth/youtube',
+  'https://www.googleapis.com/auth/youtube.upload',
+  'https://www.googleapis.com/auth/youtube.readonly',
+  'https://www.googleapis.com/auth/youtube.force-ssl',
+  'https://www.googleapis.com/auth/yt-analytics.readonly',
+  'https://www.googleapis.com/auth/yt-analytics-monetary.readonly',
+].join(' ');
 const rl = createInterface({ input: process.stdin, output: process.stdout });
 const id = (process.env.YT_CLIENT_ID || (await rl.question('Pegá el ID de cliente de Google y Enter: '))).trim();
 const secret = (process.env.YT_CLIENT_SECRET || (await rl.question('Pegá el Secreto del cliente y Enter: '))).trim();
