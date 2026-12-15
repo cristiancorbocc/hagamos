@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7719551725702989845",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-15T15:29:52.034Z"
+    "at": "2026-12-15T15:29:52.034Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1848290513164912",
@@ -30,6 +31,8 @@
     "titulo": "¿Mito o verdad? 3 datos de Buenos Aires #Shorts",
     "huella": "chehagamos-2026-12-15",
     "texto_final": "La Casa Rosada, el Puente de la Mujer y el Palacio Barolo: ¿cuántas sacás? Más juegos de Buenos Aires: https://www.chehagamos.com/juegos\n\n#buenosaires #mitooverdad",
-    "link_final": "https://www.chehagamos.com/juegos"
+    "link_final": "https://www.chehagamos.com/juegos",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
