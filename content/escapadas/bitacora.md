@@ -150,3 +150,16 @@ Candidatas en auto: Vicente Casares (Cañuelas), Villa Lía, Altamirano (Canal 2
 Re-verificada y corregida: Bariloche (barilocheturismo.gob.ar y Parques Nacionales no mencionan Isla Victoria con "bosque de arrayanes": el bosque está en Quetrihué; ahora "Isla Victoria" solo, con Wikipedia como apoyo). verified 14/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
 
 👤 Para el dueño: la ortografía frenaba los dominios `corrientesya` y `eldia` de las fuentes; los sumé a `.cspell/palabras.txt` (fuera de mi lista de archivos, cambio mínimo).
+
+## 2026-12-15
+
+Sumada (en auto): Chacabuco y sus lagunas (228 km, 160 min por OSRM; Nominatim -34.6297, -60.47019; banda `finde`). Fuente abierta hoy (WebFetch): C5N 05/03/2026 (Laguna de Rocha, Las Toscas, Los Patos, casco histórico, Parque Municipal, ruta 7 km 205, micro y tren). La nota dice "dos a tres horas" y "a media hora de Junín" (dudoso): no lo usé. Sin foto propia: Commons respondió con límite de pedidos todo el rato (reintentar mañana espaciado: Plaza San Martín, Laguna de Rocha); mientras tanto sale con la foto de referencia de categoría. Sin precios ni horarios.
+
+Re-verificadas y corregidas: Parque Nacional Ciervo de los Pantanos (argentina.gob.ar confirma 2.500 ha, ciervo y acceso gratuito; Canal 26 06/07/2026 confirma Camino Islas Malvinas de 5 km, +300 aves, picnic, prohibido el fuego, ecoferia algunos fines de semana y registro al llegar; ajusté "tren hasta Otamendi" a "combinar tren y bici o transporte local", como dice la nota) y Gualeguaychú (Elonce 03/12/2026: Carnaval del País del 9/1 al 27/2/2027, diez noches, sábados y fin de semana largo del 6 al 8/2, entradas en Ticketek con tarifa residentes y menores; municipio: termas, Camino del Vino y reservas). Ambas verified 15/12.
+
+Candidatas en auto: Vicente Casares (Cañuelas), Villa Lía, Altamirano, Chivilcoy (171 km, 136 min; falta nota de 2026 abierta), Pergamino.
+
+### En avión
+Re-verificada: Esteros del Iberá (argentina.travel: pueblo junto a laguna, safaris, cabalgatas, senderos, 362 km desde Corrientes por RN 12 y RP 40, 1 a 4 días; Parques Nacionales: más de 195 mil ha). verified 15/12. No sumé destino nuevo hoy: sin fuente por cada top ni foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: el test de conteo pedía subir `ESCAPADAS_COUNT` a 67 en `src/places/count.ts` (fuera de mi lista de archivos, cambio mínimo).

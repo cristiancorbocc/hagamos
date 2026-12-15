@@ -4,4 +4,4 @@ export const PLACES_COUNT = 671;
 
 // Escapadas en auto (src/escapadas/escapadas.ts) más las de avión (avion.ts), para el mismo contador "en la guía"
 // (dueño, 14/12/2026: piso de 1000 planes). places.test.tsx falla si no coincide.
-export const ESCAPADAS_COUNT = 66;
+export const ESCAPADAS_COUNT = 67;
