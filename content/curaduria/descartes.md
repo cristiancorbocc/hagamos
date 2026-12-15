@@ -2,6 +2,13 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-15
+
+- Agenda `cur-slayer-reign-in-blood-movistar-arena` (Slayer: 40 años de Reign in Blood): [fecha] ya terminó
+- Agenda `cur-fiesta-fa-c-art-media-2026` (Fiesta ¡FA!): [fecha] ya terminó
+- Agenda `cur-las-lobas-astroarmonia-cafe-berlin` (Las Lobas y Astroarmonía en Café Berlín): [fecha] ya terminó
+- Agenda `cur-forever-young-picadero-2026` (Forever Young): [fecha] ya terminó
+
 ## 2026-12-14
 
 - Agenda `cur-concierto-entre-almohadones-colon` (Concierto entre almohadones: Cartas que cantan): [fecha] ya terminó

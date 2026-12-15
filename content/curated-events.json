@@ -425,25 +425,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-slayer-reign-in-blood-movistar-arena",
-    "title": "Slayer: 40 años de Reign in Blood",
-    "description": "El grupo de thrash metal toca completo su disco Reign in Blood por los 40 años, en su única fecha argentina de este formato. Para fans del metal.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "schedule": "Lunes 14 de diciembre a las 21.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/slayer",
-    "sourceName": "Ciudad de Buenos Aires · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
     "id": "cur-k4os-nothing-lasts-4ever-movistar-arena",
     "title": "K4OS: Nothing Lasts 4Ever",
     "description": "Dos noches del artista de trap K4OS con su show Nothing Lasts 4Ever en el Movistar Arena.",
@@ -3713,28 +3694,6 @@
     "fetchedAt": "2026-12-12"
   },
   {
-    "id": "cur-fiesta-fa-c-art-media-2026",
-    "title": "Fiesta ¡FA!",
-    "description": "Noche de la Fiesta ¡FA! en C Art Media, en Chacarita: un plan para salir un lunes de diciembre.",
-    "category": "Fiesta",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "days": [
-      "2026-12-14"
-    ],
-    "schedule": "Lunes 14 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
     "id": "cur-el-mato-c-art-media-2026",
     "title": "El Mató a un Policía Motorizado",
     "description": "La banda de rock de La Plata hace dos noches seguidas en C Art Media, en Chacarita.",
@@ -5090,29 +5049,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-12",
-    "id": "cur-las-lobas-astroarmonia-cafe-berlin",
-    "title": "Las Lobas y Astroarmonía en Café Berlín",
-    "description": "Show compartido de Las Lobas y Astroarmonía en Café Berlín, Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "days": [
-      "2026-12-14"
-    ],
-    "schedule": "Lunes 14 de diciembre, a las 20.30 h.",
-    "sourceUrl": "https://livepass.com.ar/events/las-lobas-astroarmonia-en-cafe-berlin",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/las-lobas-astroarmonia-en-cafe-berlin"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
     "id": "cur-sobredosis-de-soda-cafe-berlin",
     "title": "Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2",
     "description": "Segunda entrega del formato íntimo de Sobredosis de Soda, con repertorio de Soda Stereo en Villa Devoto.",
@@ -5868,29 +5804,6 @@
     "sourceName": "Feria de emprendedores del bodegón (ficha en EZ Ferias)",
     "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
     "fetchedAt": "2026-12-12"
-  },
-  {
-    "category": "Teatro",
-    "venue": "Teatro Picadero",
-    "address": "Enrique Santos Discépolo 1857",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceName": "Teatro Picadero",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "id": "cur-forever-young-picadero-2026",
-    "title": "Forever Young",
-    "description": "Musical con himnos de los 70, 80 y 90 sobre siete ancianos de un geriátrico en 2050 que deciden resistir con rock. Elenco de comedia musical.",
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "days": [
-      "2026-12-14"
-    ],
-    "schedule": "Lunes 14 de diciembre a las 20 h.",
-    "sourceUrl": "https://www.teatropicadero.com.ar/obra/forever-young/",
-    "ticketUrl": "https://www.plateanet.com/obra/23646?obra=FOREVER-YOUNG&paso=inicio"
   },
   {
     "category": "Teatro",

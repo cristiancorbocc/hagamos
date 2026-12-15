@@ -5,27 +5,27 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 14/12/2026:
+Desde el 15/12/2026:
 
 - El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `tba-1a36w6l` (hasta el 20/12/2026).
 - Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `tba-182vmgv` (hasta el 20/12/2026).
 - Historias secretas del Teatro Colón: se ve `tba-awylj` (hasta el 19/12/2026); queda oculta `cur-historias-secretas-colon` (hasta el 19/12/2026).
 - Concierto de Navidad en la Floralis: se ve `tba-16g6w8m` (hasta el 19/12/2026); queda oculta `cur-concierto-de-navidad-floralis-2026` (hasta el 19/12/2026).
 - La Noche de las Librerías: se ve `tba-wjjpoh` (hasta el 19/12/2026); queda oculta `cur-noche-de-las-librerias-2026` (hasta el 19/12/2026).
-- Margarita: se ve `tba-1yjyodi` (hasta el 19/12/2026); queda oculta `cur-margarita-en-vivo-campo-de-polo` (hasta el 19/12/2026).
-- Slayer: se ve `tba-yc4eka` (hasta el 14/12/2026); queda oculta `cur-slayer-reign-in-blood-movistar-arena` (hasta el 14/12/2026).
+- Margarita: se ve `allaccess-cwtu8b` (hasta el 19/12/2026); queda oculta `cur-margarita-en-vivo-campo-de-polo` (hasta el 19/12/2026).
 - K4os: "Nothing Lasts 4ever": se ve `tba-1ehvya8` (hasta el 16/12/2026); queda oculta `cur-k4os-nothing-lasts-4ever-movistar-arena` (hasta el 16/12/2026).
 - Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `tba-gbzf5n` (hasta el 20/12/2026).
 - Los Cafres: se ve `tba-ejqwdi` (hasta el 19/12/2026); queda oculta `cur-los-cafres-despiden-el-ano-trastienda` (hasta el 19/12/2026).
+- CATUPECU MACHU DESPIDE EL AÑO: se ve `allaccess-1ph532a` (hasta el 17/12/2026); queda oculta `cur-catupecu-machu-despide-el-anio-vorterix` (hasta el 17/12/2026).
+- CABALLEROS DE LA QUEMA: se ve `allaccess-1babtt4` (hasta el 19/12/2026); queda oculta `cur-caballeros-de-la-quema-vorterix-diciembre` (hasta el 19/12/2026).
+- LA FRANELA: se ve `allaccess-1qk09ar` (hasta el 19/12/2026); queda oculta `cur-la-franela-roxy-live-diciembre` (hasta el 19/12/2026).
 - Desfile Mágico Alparamis: se ve `tba-1mq2rvx` (hasta el 20/12/2026); queda oculta `cur-desfile-magico-alparamis-rosedal-2026` (hasta el 20/12/2026).
 - La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-1fmxf24` (hasta el 20/12/2026).
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 20/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 20/12/2026).
 - Los Totora en el Konex: se ve `cur-los-totora-konex-2026` (hasta el 18/12/2026); queda oculta `tba-mcy3qa` (hasta el 18/12/2026).
-- La Bomba de Tiempo: los lunes en el Konex: se ve `cur-la-bomba-de-tiempo-konex-2026` (hasta el 28/12/2026); queda oculta `tba-brjr4g` (hasta el 20/12/2026).
 - Feria de Mataderos: se ve `tba-1c9n07h` (hasta el 20/12/2026); queda oculta `cur-feria-de-mataderos-20-dic-2026` (hasta el 20/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 20/12/2026).
-- Fiesta Fa!: se ve `tba-16a1db3` (hasta el 14/12/2026); queda oculta `cur-fiesta-fa-c-art-media-2026` (hasta el 14/12/2026).
 - Él Mató a un Policía Motorizado: se ve `tba-dg3rlr` (hasta el 16/12/2026); queda oculta `cur-el-mato-c-art-media-2026` (hasta el 16/12/2026).
 - Emmanuel Horvilleur: se ve `tba-1fn66ki` (hasta el 17/12/2026); queda oculta `cur-emmanuel-horvilleur-c-art-media-2026` (hasta el 17/12/2026).
 - Buenos Aires Cumbia: se ve `tba-1fsvdgx` (hasta el 19/12/2026); queda oculta `cur-buenos-aires-cumbia-club-ciudad-2026` (hasta el 19/12/2026).
@@ -39,7 +39,9 @@ Desde el 14/12/2026:
 - Santiago Molina en Café Berlín: se ve `cur-santiago-molina-cafe-berlin` (hasta el 26/12/2026); queda oculta `livepass-s25bcp` (hasta el 26/12/2026).
 - Cosmic Funk en Cafe Berlin: se ve `livepass-1lvtik9` (hasta el 27/12/2026); queda oculta `cur-cosmic-funk-cafe-berlin` (hasta el 26/12/2026).
 - Las Hermanas Vera en Café Berlín: se ve `cur-las-hermanas-vera-cafe-berlin` (hasta el 27/12/2026); queda oculta `livepass-bdsf3p` (hasta el 27/12/2026).
-- Las Lobas y Astroarmonía en Café Berlín: se ve `cur-las-lobas-astroarmonia-cafe-berlin` (hasta el 14/12/2026); queda oculta `livepass-e58w8b` (hasta el 14/12/2026).
+- FIESTA SWEAT NAVIBRAT: se ve `allaccess-bvgv2o` (hasta el 19/12/2026); queda oculta `cur-fiesta-sweat-navibrat-vorterix-2026` (hasta el 18/12/2026).
+- Fiesta Forever 90s - Edición CAMINO AL 2000: se ve `allaccess-xug6gn` (hasta el 20/12/2026); queda oculta `cur-fiesta-forever-90s-camino-al-2000-vorterix-2026` (hasta el 19/12/2026).
+- Cabra da Peste: cierre de año en Teatro Vorterix: se ve `cur-cabra-da-peste-cierre-anio-vorterix-2026` (hasta el 26/12/2026); queda oculta `allaccess-1krhvma` (hasta el 26/12/2026).
 - Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2: se ve `cur-sobredosis-de-soda-cafe-berlin` (hasta el 17/12/2026); queda oculta `livepass-uoshuk` (hasta el 17/12/2026).
 - Gabriel Carambula en Cafe Berlin: se ve `livepass-1teb48x` (hasta el 18/12/2026); queda oculta `cur-gabriel-carambula-cafe-berlin` (hasta el 17/12/2026).
 - Johnny Tedesco en Café Berlín: se ve `cur-johnny-tedesco-cafe-berlin` (hasta el 18/12/2026); queda oculta `livepass-4gl1xp` (hasta el 18/12/2026).

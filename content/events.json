@@ -28,26 +28,6 @@
     "ticketUrl": "https://www.ticketek.com.ar/esperando-godot/teatro-presidente-alvear"
   },
   {
-    "id": "livepass-87cs9k",
-    "title": "Leo Simavorian en Cafe Berlin",
-    "description": "",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Avenida San Martín",
-    "barrio": "",
-    "lat": -34.5929407,
-    "lng": -58.5082133,
-    "free": null,
-    "start": "2026-12-13",
-    "end": "2026-12-14",
-    "schedule": "Del 13/12 al 14/12. Días y horarios en Livepass.",
-    "sourceUrl": "https://livepass.com.ar/events/leo-simavorian-en-cafe-berlin-2026-12-13-22-30-00-0300",
-    "sourceName": "Livepass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-13",
-    "ticketUrl": "https://livepass.com.ar/events/leo-simavorian-en-cafe-berlin-2026-12-13-22-30-00-0300"
-  },
-  {
     "id": "tba-60p67f",
     "title": "A ciegas gourmet",
     "description": "A Ciegas Gourmet es el único espectáculo que combina un show sensorial con música en vivo y una cena gourmet especialmente diseñada para ser degustada en la más absoluta oscuridad. Es una propuestas que te invita a una cena diferente; un menú sorpresa de 7 pasos, un viaje a distintos sabores con postre incluido.",
@@ -64,7 +44,7 @@
     "sourceUrl": "https://teatrociego.org/a-ciegas-gourmet/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -90,7 +70,7 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/blowup-reloaded",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -118,7 +98,7 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/boomplay",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -143,7 +123,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/descubr%C3%AD-buenos-aires-desde-el-bus-tur%C3%ADstico?dsd=QHS?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -172,7 +152,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/candlelight?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       4,
@@ -197,7 +177,7 @@
     "sourceUrl": "https://centroanafrank.com.ar/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -223,7 +203,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/colon-fabrica?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -252,7 +232,7 @@
     "sourceUrl": "https://www.instagram.com/p/C1KuzZnv0ux/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -280,7 +260,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/33544?obra=EL%20BROTE&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       3
@@ -303,39 +283,11 @@
     "sourceUrl": "https://teatrocolon.org.ar/produccion/el-cascanueces-2/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
       4,
-      6
-    ]
-  },
-  {
-    "id": "ct-1uu8tj",
-    "title": "EL SAN MARTÍN EN LOS ‘80: REFUGIO, RESISTENCIA Y LIBERTAD",
-    "description": "",
-    "category": "Exposición",
-    "venue": "Primer Piso Hall Alfredo Alcón / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-20",
-    "schedule": "Martes a viernes, 14 a 19 horas. Sábados y domingos, 13 a 19 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/el-san-martin-en-los-80-refugio-resistencia-y-libertad/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-14",
-    "recurring": true,
-    "weekdays": [
-      0,
-      2,
-      3,
-      4,
-      5,
       6
     ]
   },
@@ -356,7 +308,7 @@
     "sourceUrl": "https://museomoderno.org/exposiciones/bosques-umbral/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       1,
@@ -382,7 +334,7 @@
     "sourceUrl": "https://museomoderno.org/exposiciones/luis-camnitzer-todo-por-aprender/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       1,
@@ -408,30 +360,11 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0
     ]
-  },
-  {
-    "id": "tba-16a1db3",
-    "title": "Fiesta Fa!",
-    "description": "Con Mex Urtizberea como anfitrión y una banda de excelencia capaz de recorrer géneros, épocas y estilos con la misma naturalidad, cada Gran Fiesta ¡FA! propone una experiencia irrepetible: artistas invitados que aparecen sin previo aviso, canciones que cambian de voz, cruces inesperados y momentos que sólo existen esa noche.",
-    "category": "Otros",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.5906829,
-    "lng": -58.4478454,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "schedule": "Lunes 14, 19 h.",
-    "sourceUrl": "https://www.ccomplejoartmedia.com.ar/events",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
   },
   {
     "id": "tba-43ahb",
@@ -450,7 +383,7 @@
     "sourceUrl": "https://www.derecho.uba.ar/extension/conciertos.php",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       6
@@ -473,7 +406,7 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/hotwheels",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -484,34 +417,6 @@
       5,
       6
     ]
-  },
-  {
-    "id": "ct-12d2ma0",
-    "title": "INVASIONES I",
-    "description": "",
-    "category": "Música",
-    "venue": "Sala Martín Coronado / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-20",
-    "schedule": "Miércoles a sábados, 20.30 horas. Domingos, 19.30 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/invasiones-1/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-14",
-    "recurring": true,
-    "weekdays": [
-      0,
-      3,
-      4,
-      5,
-      6
-    ],
-    "ticketUrl": "https://www.ticketek.com.ar/invasiones-i/teatro-san-martin"
   },
   {
     "id": "tba-1thf661",
@@ -530,7 +435,7 @@
     "sourceUrl": "https://www.instagram.com/visitcaminito",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -559,7 +464,7 @@
     "sourceUrl": "https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       1
@@ -582,39 +487,11 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/lacasadebluey",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
       1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ]
-  },
-  {
-    "id": "ct-18655vd",
-    "title": "LA POESÍA DE LO COTIDIANO",
-    "description": "",
-    "category": "Exposición",
-    "venue": "FotoGalería Sara Facio / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-20",
-    "schedule": "Martes a viernes, 14 a 21 horas. Sábados y domingos, 13 a 20 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-14",
-    "recurring": true,
-    "weekdays": [
-      0,
       2,
       3,
       4,
@@ -639,7 +516,7 @@
     "sourceUrl": "https://larutadelasjugueterias.com/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -696,33 +573,13 @@
     "sourceUrl": "https://www.plateanet.com/obra/35131?obra=LAS%20GRATITUDES&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       4,
       5,
       6
     ]
-  },
-  {
-    "id": "livepass-e58w8b",
-    "title": "Las Lobas & Astroarmonia en Cafe Berlin",
-    "description": "",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Avenida San Martín",
-    "barrio": "",
-    "lat": -34.5929407,
-    "lng": -58.5082133,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "schedule": "lun 14/12, 20:30 h. Entradas en Livepass.",
-    "sourceUrl": "https://livepass.com.ar/events/las-lobas-astroarmonia-en-cafe-berlin",
-    "sourceName": "Livepass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-13",
-    "ticketUrl": "https://livepass.com.ar/events/las-lobas-astroarmonia-en-cafe-berlin"
   },
   {
     "id": "tba-10yghgv",
@@ -741,7 +598,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/mafalda-inmersiva?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -767,7 +624,7 @@
     "sourceUrl": "https://www.microteatro.com.ar/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -795,7 +652,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -822,7 +679,7 @@
     "sourceUrl": "https://casadelaculturaba.org/actividad/milonga-de-campeones/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       1
@@ -845,7 +702,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -874,7 +731,7 @@
     "sourceUrl": "https://www.mundogea.com.ar/sitio2023/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -902,7 +759,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-participativo-de-ciencias?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -930,7 +787,7 @@
     "sourceUrl": "https://sturlaviajes.tur.ar/es/exp/PostalesdeBuenosAires",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -959,7 +816,7 @@
     "sourceUrl": "https://planetario.buenosaires.gob.ar/telescopios",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -983,30 +840,11 @@
     "sourceUrl": "https://casadelaculturaba.org/actividad/pena-en-la-casa-de-la-cultura-el-nuevo-encuentro-con-nuestra-raiz/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       3
     ]
-  },
-  {
-    "id": "tba-yc4eka",
-    "title": "Slayer",
-    "description": "Los pioneros del thrash metal, Slayer, sacudirán la Argentina con una única e imperdible presentación en el Movistar Arena este lunes 14 de diciembre. La banda celebra el 40° aniversario de su álbum definitivo y pilar del género, Reign in Blood. Preparate para disfrutar del disco en vivo y en su totalidad.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Sarmiento 3632",
-    "barrio": "Balvanera",
-    "lat": -34.6058545,
-    "lng": -58.4165778,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "schedule": "Lunes 14, 21 h.",
-    "sourceUrl": "https://www.movistararena.com.ar/show/bed6943f-6662-4aa2-a507-781a8d6a643c",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
   },
   {
     "id": "tba-gce70f",
@@ -1025,7 +863,7 @@
     "sourceUrl": "https://www.entradauno.com/landing/la-caverna---?idEspectaculoCartel=15898&cHashValidacion=c83cead0f91a8818b3ca55901313a8da21f0e71c",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -1049,7 +887,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/tita-merello-una-diva-plebeya/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -1076,7 +914,7 @@
     "sourceUrl": "https://planetario.buenosaires.gob.ar/top-5-lo-mejor-del-universo",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -1100,7 +938,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -1124,7 +962,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/van-gogh-inmersivo?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -1153,7 +991,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-la-boca-barrio-de-inmigrantes?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       3
@@ -1176,7 +1014,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-plaza-de-mayo-0?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       1
@@ -1199,7 +1037,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-recoleta-de-los-or%C3%ADgenes-la-aristocracia?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       2
@@ -1222,7 +1060,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-san-telmo-bohemio-hist%C3%B3rico-y-cultural?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       4
@@ -1245,7 +1083,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       3
@@ -1268,7 +1106,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-colon?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -1297,7 +1135,7 @@
     "sourceUrl": "https://malba.org.ar/evento/viva-frida/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "recurring": true,
     "weekdays": [
       0,
@@ -1325,10 +1163,38 @@
     "sourceUrl": "https://www.passline.com/passlink/YLe-p9fy8cf9ERGIbgTXoA",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-15",
       "2026-12-16"
+    ]
+  },
+  {
+    "id": "ct-1uu8tj",
+    "title": "EL SAN MARTÍN EN LOS ‘80: REFUGIO, RESISTENCIA Y LIBERTAD",
+    "description": "",
+    "category": "Exposición",
+    "venue": "Primer Piso Hall Alfredo Alcón / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-15",
+    "end": "2026-12-21",
+    "schedule": "Martes a viernes, 14 a 19 horas. Sábados y domingos, 13 a 19 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/el-san-martin-en-los-80-refugio-resistencia-y-libertad/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-15",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
     ]
   },
   {
@@ -1352,6 +1218,34 @@
     "ticketUrl": "https://livepass.com.ar/events/ensambles-de-jazz-dirigidos-por-sebastian-stecher-en-ccnu-2026-12-15-22-00-00-0300"
   },
   {
+    "id": "ct-12d2ma0",
+    "title": "INVASIONES I",
+    "description": "",
+    "category": "Música",
+    "venue": "Sala Martín Coronado / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-15",
+    "end": "2026-12-21",
+    "schedule": "Miércoles a sábados, 20.30 horas. Domingos, 19.30 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/invasiones-1/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-15",
+    "recurring": true,
+    "weekdays": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ticketUrl": "https://www.ticketek.com.ar/invasiones-i/teatro-san-martin"
+  },
+  {
     "id": "tba-1ehvya8",
     "title": "K4os: \"Nothing Lasts 4ever\"",
     "description": "La banda argentina de K-pop se presenta por primera vez en el Movistar Arena con dos fechas. \"Nothing Lasts 4ever\" será un concierto pensado como despedida de la etapa 4Ever y presentación de la siguiente, con una estética más nocturna y oscura que muestra nuevas facetas del grupo sin abandonar su raíz pop.",
@@ -1368,10 +1262,38 @@
     "sourceUrl": "https://www.movistararena.com.ar/show/48a4362e-0a04-4d67-a19b-d6298f7dd79c",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-15",
       "2026-12-16"
+    ]
+  },
+  {
+    "id": "ct-18655vd",
+    "title": "LA POESÍA DE LO COTIDIANO",
+    "description": "",
+    "category": "Exposición",
+    "venue": "FotoGalería Sara Facio / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-15",
+    "end": "2026-12-21",
+    "schedule": "Martes a viernes, 14 a 21 horas. Sábados y domingos, 13 a 20 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-15",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
     ]
   },
   {
@@ -1391,7 +1313,7 @@
     "sourceUrl": "https://www.plateanet.com/obra/35634?obra=MAZEL-TOC---MI-VIDA-CON-TOURETTE&paso=inicio",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-15",
       "2026-12-17"
@@ -1414,7 +1336,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-tesoros-de-la-calle-florida-historia-y-arquitectura-de-galer%C3%ADas-pac%C3%ADfico?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-5q07fj",
@@ -1473,7 +1395,7 @@
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/villancicos-en-la-ciudad",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-16",
       "2026-12-17",
@@ -1497,7 +1419,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-circuito-papal-en-flores?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "tba-7t51vs",
@@ -1516,7 +1438,27 @@
     "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
+  },
+  {
+    "id": "allaccess-1ph532a",
+    "title": "CATUPECU MACHU DESPIDE EL AÑO",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "schedule": "jue 17/12, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio"
   },
   {
     "id": "tba-1fn66ki",
@@ -1535,7 +1477,7 @@
     "sourceUrl": "https://www.emmanuelhorvilleur.com/event/c-art-media-buenos-aires/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-1teb48x",
@@ -1574,30 +1516,7 @@
     "sourceUrl": "https://teatrocolon.org.ar/produccion/historias-secretas-del-teatro-colon/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
-    "days": [
-      "2026-12-17",
-      "2026-12-19"
-    ]
-  },
-  {
-    "id": "tba-1yjyodi",
-    "title": "Margarita",
-    "description": "Margarita, la exitosa tira de Cris Morena, en un show totalmente nuevo y a cielo abierto que promete la producción más imponente e impactante en la historia de Cris Morena: una puesta monumental pensada para verse perfecto desde cualquier lugar, con dos escenarios para tener a los artistas bien de cerca y una noche repleta de sorpresas.",
-    "category": "Música",
-    "venue": "Campo Argentino de Polo",
-    "address": "Av. del Libertador y Dorrego",
-    "barrio": "Palermo",
-    "lat": -34.5701747,
-    "lng": -58.4276011,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-19",
-    "schedule": "Jueves 17 a sábado 19, 20 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/margarita",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-17",
       "2026-12-19"
@@ -1660,7 +1579,47 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-el-puente-de-la-mujer-25-a%C3%B1os-de-un-%C3%ADcono?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
+  },
+  {
+    "id": "allaccess-15b2kd9",
+    "title": "ARMYFEST 18/12 - ARIRANG",
+    "description": "",
+    "category": "Música",
+    "venue": "The Roxy Live",
+    "address": "Cnel. Niceto Vega 5542",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "schedule": "Del 18/12 al 19/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/armyfest-18-12-arirang",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/armyfest-18-12-arirang"
+  },
+  {
+    "id": "allaccess-1babtt4",
+    "title": "CABALLEROS DE LA QUEMA",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "schedule": "Del 18/12 al 19/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/caballeros-de-la-quema",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/caballeros-de-la-quema"
   },
   {
     "id": "tba-19lwbn3",
@@ -1679,7 +1638,7 @@
     "sourceUrl": "https://www.passline.com/eventos-ficha-dvm/hielo-azul-tierra-roja",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "tba-16g6w8m",
@@ -1698,7 +1657,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-18",
       "2026-12-19"
@@ -1721,11 +1680,51 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-18",
       "2026-12-20"
     ]
+  },
+  {
+    "id": "allaccess-1juhp1k",
+    "title": "Dante Gebel",
+    "description": "",
+    "category": "Música",
+    "venue": "Estadio Vélez Sarsfield",
+    "address": "Av. Juan B. Justo 9200",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "schedule": "vie 18/12, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/dante-gebel",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/dante-gebel"
+  },
+  {
+    "id": "allaccess-bvgv2o",
+    "title": "FIESTA SWEAT NAVIBRAT",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "schedule": "Del 18/12 al 19/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/fiesta-sweat-navibrat",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/fiesta-sweat-navibrat"
   },
   {
     "id": "tba-1lz4nwa",
@@ -1744,7 +1743,7 @@
     "sourceUrl": "https://casadelaculturaba.org/actividad/historias-de-tango/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-4gl1xp",
@@ -1787,29 +1786,6 @@
     "ticketUrl": "https://livepass.com.ar/events/klan-en-cafe-berlin"
   },
   {
-    "id": "tba-1k7bw6n",
-    "title": "Los Caballeros de la Quema",
-    "description": "Una oportunidad para reencontrarse con una de las bandas fundamentales del rock argentino y disfrutar de cerca de esas canciones que siguen atravesando generaciones. Con un repertorio cargado de clásicos como Avanti Morocha, Fulanos de Nadie, Sapo de otro pozo, la banda propone una noche para cantar de principio a fin.",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.5801682,
-    "lng": -58.4509113,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-19",
-    "schedule": "Viernes 18 y sábado 19, 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/caballeros-de-la-quema?utm_source=perfit&utm_medium=email",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
-    "days": [
-      "2026-12-18",
-      "2026-12-19"
-    ]
-  },
-  {
     "id": "tba-mcy3qa",
     "title": "Los Totora",
     "description": "Los Totora despiden el año en el Konex. La banda de cumbia pop, formada en La Plata a fines de 2002 por varios amigos del secundario, ya trascendió todo lo esperado y promete que esta será una gran noche con los temas de su autoría y los infaltables éxitos para bailar y cantar. En caso de lluvia se realizará en la Sala de las Columnas.",
@@ -1826,7 +1802,27 @@
     "sourceUrl": "https://entradas.cckonex.org/event/los-totora",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
+  },
+  {
+    "id": "allaccess-cwtu8b",
+    "title": "Margarita",
+    "description": "",
+    "category": "Música",
+    "venue": "Campo Argentino de Polo",
+    "address": "Av. del Libertador 4096",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "schedule": "Del 18/12 al 19/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/margarita",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/margarita"
   },
   {
     "id": "livepass-qs4o62",
@@ -1865,7 +1861,7 @@
     "sourceUrl": "https://www.instagram.com/p/DcwXkeJKk2s/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-18",
       "2026-12-19",
@@ -1889,7 +1885,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-casa-de-la-ciudad-0?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "tba-gbzf5n",
@@ -1908,7 +1904,7 @@
     "sourceUrl": "https://feverup.com/m/456236",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-19",
       "2026-12-20"
@@ -1931,7 +1927,47 @@
     "sourceUrl": "https://www.instagram.com/p/DdrpdiCz7bG/?hl=es",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
+  },
+  {
+    "id": "allaccess-xug6gn",
+    "title": "Fiesta Forever 90s - Edición CAMINO AL 2000",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-19",
+    "end": "2026-12-20",
+    "schedule": "Del 19/12 al 20/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/fiesta-forever-90s-edicion-camino-al-2000",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/fiesta-forever-90s-edicion-camino-al-2000"
+  },
+  {
+    "id": "allaccess-1qk09ar",
+    "title": "LA FRANELA",
+    "description": "",
+    "category": "Música",
+    "venue": "The Roxy Live",
+    "address": "Cnel. Niceto Vega 5542",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "schedule": "sáb 19/12, 19:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/la-franela",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/la-franela"
   },
   {
     "id": "tba-wjjpoh",
@@ -1950,7 +1986,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/la-noche-de-las-librer%C3%ADas?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-ep13l2",
@@ -1989,7 +2025,7 @@
     "sourceUrl": "https://www.passline.com/eventos-ficha-dvm/los-cafres-despiden-el-ano",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-vktlag",
@@ -2068,7 +2104,7 @@
     "sourceUrl": "https://teatrocolon.org.ar/produccion/un-sueno-navideno/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-15",
     "days": [
       "2026-12-19",
       "2026-12-20"
@@ -2091,7 +2127,7 @@
     "sourceUrl": "https://www.passline.com/sitio-evento/bestia-bebe-presenta-yendo-rapido-a-ningun-lugar-569793?srsltid=AY6E963IOdMGWxRVeXsbyRjnAlr22SHkrGu8xG6fFVSF1GubZ0SWmTfT",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "tba-1mq2rvx",
@@ -2110,7 +2146,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-stlyqk",
@@ -2313,6 +2349,46 @@
     "ticketUrl": "https://livepass.com.ar/events/the-music-of-tadd-dameron-en-ccnu"
   },
   {
+    "id": "allaccess-1kc8meb",
+    "title": "FIESTA CLIMAX NAVIDAD",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "schedule": "Del 24/12 al 25/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/fiesta-climax-navidad",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/fiesta-climax-navidad"
+  },
+  {
+    "id": "allaccess-1krhvma",
+    "title": "CIERRE AÑO CABRA DA PESTE",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "sáb 26/12, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/cierre-anio-cabra-da-peste-",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/cierre-anio-cabra-da-peste-"
+  },
+  {
     "id": "livepass-1lvtik9",
     "title": "Cosmic Funk en Cafe Berlin",
     "description": "",
@@ -2351,6 +2427,46 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-13",
     "ticketUrl": "https://livepass.com.ar/events/cuarteto-vega-cimino-lucero-ponsard-en-ccnu"
+  },
+  {
+    "id": "allaccess-wkyf7f",
+    "title": "LUCHO AL ATTAQUE & CORVEX",
+    "description": "",
+    "category": "Música",
+    "venue": "The Roxy Live",
+    "address": "Cnel. Niceto Vega 5542",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "sáb 26/12, 20:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/lucho-al-attaque-corvex",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/lucho-al-attaque-corvex"
+  },
+  {
+    "id": "allaccess-1fqtirb",
+    "title": "MARITO BARACUS y NPV FEST: Edición Multiverso con Trukini, Alejo y Valentina y más",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-27",
+    "schedule": "Del 26/12 al 27/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/marito-baracus-y-npv-fest-edicin-multiverso-con-trukini-alejo-y-valentina-y-ms",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/marito-baracus-y-npv-fest-edicin-multiverso-con-trukini-alejo-y-valentina-y-ms"
   },
   {
     "id": "livepass-s25bcp",
@@ -2451,6 +2567,26 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-13",
     "ticketUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin"
+  },
+  {
+    "id": "allaccess-130ihz8",
+    "title": "GEOFF TATE – OPERATION: MINDCRIME – THE FINAL CHAPTER TOUR",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-14",
+    "end": "2027-01-14",
+    "schedule": "jue 14/01, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour"
   },
   {
     "id": "livepass-5sqvtd",
@@ -2653,6 +2789,26 @@
     "ticketUrl": "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-22-20-45-00-0300"
   },
   {
+    "id": "allaccess-pyidgb",
+    "title": "LADRONES EN BUENOS AIRES",
+    "description": "",
+    "category": "Música",
+    "venue": "The Roxy Live",
+    "address": "Cnel. Niceto Vega 5542",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "schedule": "vie 22/01, 19:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/ladrones-en-buenos-aires",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/ladrones-en-buenos-aires"
+  },
+  {
     "id": "pl-fok2p9",
     "title": "113.º Salon Nacional de Artes Visuales",
     "description": "",
@@ -2669,7 +2825,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/113-o-salon-nacional-de-artes-visuales/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-4mrbpo",
@@ -2692,7 +2848,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/argentinismos-de-cecilia-ivanchevich/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-1vi6hg2",
@@ -2715,7 +2871,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/geometria-de-la-voz-josefina-oliver-1875-1956-julie-mendez-ezcurra-1949-1991/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-16fa8oj",
@@ -2738,7 +2894,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/hacer-un-paisaje-de-magdalena-molinari/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-1q6kxph",
@@ -2761,7 +2917,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/las-canciones-de-amor-que-valian-la-pena-siempre-fueron-canciones-tristes/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-7d3zh1",
@@ -2784,7 +2940,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/las-formas-que-repito-en-mi-corazon-de-dana-ferrari/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-izxf0a",
@@ -2827,7 +2983,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/mercedes-sosa-fotografa/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-odf7ic",
@@ -2850,7 +3006,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/no-me-quedan-mas-lagrimas-de-mariela-yeregui/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-5caguk",
@@ -2873,7 +3029,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/pulsacion-de-iara-freiberg/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-1p2791d",
@@ -2896,7 +3052,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/re-parar/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-14afqi3",
@@ -2919,7 +3075,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/tita-merello-una-diva-plebeya/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-gctxn8",
@@ -2942,7 +3098,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/trae-tu-dedo-aqui-mira-mis-manos-extiende-tu-mano-y-colocala-a-mi-lado-de-nino-cais/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "pl-1qsexgo",
@@ -2965,7 +3121,7 @@
     "sourceUrl": "https://palaciolibertad.gob.ar/events/un-edificio-entre-dos-mundos-la-historia-del-antiguo-palacio-de-correos/",
     "sourceName": "Palacio Libertad",
     "sourceLicense": "información pública, Ley 27.275",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-15"
   },
   {
     "id": "livepass-1dmpn6b",
@@ -3088,6 +3244,26 @@
     "ticketUrl": "https://livepass.com.ar/events/nadia-larcher-marcelo-dellamea-en-cafe-berlin"
   },
   {
+    "id": "allaccess-fge7as",
+    "title": "CHELSEA WOLFE en Buenos Aires: The Dark - Latin America Tour 2027",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-02-19",
+    "end": "2027-02-19",
+    "schedule": "vie 19/02, 20:30 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/chelsea-wolfe-en-buenos-aires-the-dark--latin-america-tour-2027",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/chelsea-wolfe-en-buenos-aires-the-dark--latin-america-tour-2027"
+  },
+  {
     "id": "livepass-19k5qae",
     "title": "Ella Es Tan Cargosa en Cafe Berlin",
     "description": "",
@@ -3148,6 +3324,26 @@
     "ticketUrl": "https://livepass.com.ar/events/sandro-bressi-noche-gitana-en-cafe-berlin"
   },
   {
+    "id": "allaccess-gs4dny",
+    "title": "Foo Fighters",
+    "description": "",
+    "category": "Música",
+    "venue": "Estadio River Plate",
+    "address": "Av. Pres. Figueroa Alcorta 7597",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-02-25",
+    "end": "2027-02-25",
+    "schedule": "jue 25/02, 20:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/foo-fighters",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/foo-fighters"
+  },
+  {
     "id": "livepass-1d9yxqj",
     "title": "The Harrisongs en Cafe Berlin",
     "description": "",
@@ -3186,6 +3382,26 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-13",
     "ticketUrl": "https://livepass.com.ar/events/ludovico-einaudi-solo-piano-en-el-teatro-colon"
+  },
+  {
+    "id": "allaccess-u3232r",
+    "title": "Placebo",
+    "description": "",
+    "category": "Música",
+    "venue": "Malvinas Argentinas",
+    "address": "Gutenberg",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-03-03",
+    "end": "2027-03-03",
+    "schedule": "mié 03/03, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/placebo",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/placebo"
   },
   {
     "id": "livepass-1t119bg",
@@ -3228,6 +3444,46 @@
     "ticketUrl": "https://livepass.com.ar/events/daniel-melero-en-cafe-berlin-2027-02-06-20-30-00-0300"
   },
   {
+    "id": "allaccess-pzg91m",
+    "title": "Midnight Generation",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-03-10",
+    "end": "2027-03-10",
+    "schedule": "mié 10/03, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/midnight-generation",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/midnight-generation"
+  },
+  {
+    "id": "allaccess-12eygqa",
+    "title": "Geese",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-03-11",
+    "end": "2027-03-11",
+    "schedule": "jue 11/03, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/geese",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/geese"
+  },
+  {
     "id": "livepass-aanzlc",
     "title": "Soledad Presas en Cafe Berlin",
     "description": "",
@@ -3246,5 +3502,45 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-13",
     "ticketUrl": "https://livepass.com.ar/events/soledad-presas-en-cafe-berlin"
+  },
+  {
+    "id": "allaccess-b2hgfc",
+    "title": "Pablo Chill-E",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-03-12",
+    "end": "2027-03-12",
+    "schedule": "vie 12/03, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/pablo-chill-e",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/pablo-chill-e"
+  },
+  {
+    "id": "allaccess-16vo6t0",
+    "title": "The Avalanches",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-03-15",
+    "end": "2027-03-15",
+    "schedule": "lun 15/03, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/the-avalanches",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/the-avalanches"
   }
 ]
