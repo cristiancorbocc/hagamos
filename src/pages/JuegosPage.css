@@ -727,6 +727,95 @@ a.juegos-tarjeta:focus-visible .juegos-tarjeta-cta {
 .desafio .juego-grande {
   margin-bottom: var(--s5);
 }
+/* Desafío creativo (15/12/2026): la pregunta va en una placa como en Famoso por barrio, con la clase arriba. */
+.desafio-cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.desafio-albus-hola {
+  margin-bottom: var(--s2);
+}
+.desafio-placa {
+  gap: var(--s2);
+}
+/* Aire arriba de la placa: ahí se asoma Albus (AlbusJuego) sin pisar el avance. */
+.desafio .juego-pantalla .desafio-avance {
+  margin-bottom: 72px;
+}
+.desafio-clase {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.desafio-placa .juego-pregunta {
+  margin: 0;
+}
+.desafio-placa .desafio-pistas {
+  margin: var(--s1) 0 0;
+}
+.desafio-placa .desafio-pistas li {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: transparent;
+}
+.desafio-pistas--hitos {
+  flex-direction: column;
+  counter-reset: pista;
+}
+.desafio-pistas--hitos li {
+  border-radius: var(--r-card);
+}
+.desafio-pistas--hitos li::before {
+  counter-increment: pista;
+  content: counter(pista) '. ';
+  font-weight: 800;
+}
+.desafio .desafio-grilla--larga {
+  grid-template-columns: minmax(0, 1fr);
+}
+.desafio-grilla--larga .juego-opcion {
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 1rem;
+}
+.desafio-clases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s3);
+}
+.desafio-clases li {
+  padding: var(--s1) var(--s3);
+  border-radius: 999px;
+  background: var(--brand-tint);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.desafio-compartir-titulo {
+  font-size: 1.125rem;
+  margin: var(--s5) 0 var(--s2);
+}
+.desafio-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: var(--s3) 0 0;
+}
+.desafio-redes .btn {
+  min-height: 44px;
+}
+/* Aire arriba del primer botón: ahí se para Albus con el cartel "¡Compartilo!" (AlbusJuego). */
+.desafio-final .juego-compartir {
+  margin-top: 76px;
+}
 
 /* ───────── Mesa de juego (dueño, 10/12/2026): "más diseño", con espíritu de caja de juego de mesa ─────────
    Bordes de tinta, sombras duras de cartón, fichas y cartas numeradas. Solo colores de marca (naranja, sol, tinta,

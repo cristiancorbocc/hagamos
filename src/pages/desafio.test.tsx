@@ -77,6 +77,16 @@ describe('Desafío del día (página)', () => {
     const wa = decodeURIComponent(screen.getByRole('link', { name: /Mandar por WhatsApp/ }).getAttribute('href')!);
     expect(wa).toContain('🟧⬜🟧🟧🟧 4 de 5');
     for (const p of preguntas) expect(wa).not.toContain(p.famoso.nombre);
+    // Redes (dueño, 15/12/2026): Facebook, Threads, Telegram y X con su UTM, y la imagen para historias con Albus.
+    for (const red of ['Facebook', 'Threads', 'Telegram', 'X']) {
+      const href = decodeURIComponent(screen.getByRole('link', { name: new RegExp(`^${red}\\s?\\(`) }).getAttribute('href')!);
+      expect(href).toContain(`utm_source=${red.toLowerCase()}`);
+      expect(href).toContain('utm_campaign=desafio-del-dia');
+      for (const p of preguntas) expect(href).not.toContain(p.famoso.nombre);
+    }
+    expect(screen.getByRole('button', { name: 'Imagen para historias' })).toBeTruthy();
+    expect(document.querySelector('.juego-compartir > :first-child')?.textContent).toBe('Imagen para historias');
+    expect(document.querySelector('.desafio-final [hidden] svg')).toBeTruthy();
 
     // Medición: inicio y fin, con números cerrados y sin ninguna respuesta.
     expect(eventos.filter(([n]) => n.startsWith('desafio'))).toEqual([

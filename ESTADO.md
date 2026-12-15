@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **14/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **15/12/2026**.
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
@@ -37,6 +37,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Desafío del día más creativo (15/12, dueño: "es monótono, siempre preguntás por el barrio"; "compartir por redes"; "más Albus"):** 7 clases de pregunta al estilo de Famoso por barrio (¿Quién soy? con hitos, Momento de película, Línea de tiempo, El intruso del barrio, Vecinos famosos, ¿De qué barrio es?, ¿En qué década?); cada día 5 distintas, en otro orden, todas con una sola respuesta verdadera (tests). Compartir: imagen 1080×1920 para historias con Albus (se dibuja en el navegador, sin respuestas), WhatsApp, Facebook, Threads, Telegram, X y copiar. Albus se asoma en la placa de cada pregunta, reacciona y al final levanta "¡Compartilo!" sobre la imagen.
 - **"Planes a menos de 2 km" pasó al Mapa (15/12, dueño: "donde hace más sentido que esté"):** salió de la portada y vive debajo del mapa en `/mapa`, con "Ver planes cerca"; el botón "Cerca mío" del mapa también arma la lista. Se ve para todos desde la primera visita (el navegador pide permiso recién al tocar); se borró el conteo de visitas y el "Ahora no".
 - **Patrocinio en /juegos (15/12, dueño):** tercera tarjeta debajo de los dos juegos, ancho de las dos, con la forma de las tarjetas del sitio y los colores de Boardbuster (versión A elegida por el dueño: violeta y lima), título grande a todo el ancho, cupón CHEHAGAMOS en el texto (sin ticket para copiar, dueño), etiqueta "Patrocinado" y botón a boardbusterar.com/catalogo/ con UTMs (`utm_source=chehagamos&utm_medium=banner&utm_campaign=cupon_chehagamos&utm_content=juegos_tarjeta`). Datos en `PATROCINIO_JUEGOS` (`src/monetizacion/config.ts`; `null` la apaga). Toda la tarjeta lleva al sitio, no solo el botón (dueño, 15/12; link estirado, sigue siendo un solo link). Mide `affiliate_click` (type patrocinio). Publicado el 15/12 con el OK del dueño ("Quedó hermoso. Aplicalo").
 - **Firecrawl con presupuesto (14/12, dueño: "no quedarnos sin créditos pero tener la agenda más que completa"):** el plan trae 1000 créditos por período (06/12 al 06/01) y quedaban 454 tras gastar 546 en 8 días. Ahora `firecrawl-scrape.mjs` prueba gratis primero (caché del día y lectura directa) y respeta un ritmo parejo (~19 por día; código 3 = sin presupuesto hoy); el robot de agenda tiene prioridad. Pistas de Instagram: las 24 cuentas cada noche por Meta (gratis). El parte muestra el saldo.

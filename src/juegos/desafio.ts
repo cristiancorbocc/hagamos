@@ -1,5 +1,5 @@
 /**
- * Desafío del día (/juegos/desafio): 5 preguntas de famosos porteños, las mismas para todos según la fecha de Buenos
+ * Desafío del día (/juegos/desafio): 5 preguntas de famosos porteños, de 5 clases distintas cada día, las mismas para todos según la fecha de Buenos
  * Aires, para jugar de a uno en 2 minutos o menos (dueño, 09/12/2026; auditoría total P2-1). Sin backend ni cuentas:
  * la fecha es la semilla y la racha vive en el navegador.
  */
@@ -8,7 +8,21 @@ import { todayInBuenosAires } from '../events/importer';
 import { barrioSlug } from '../events/zones';
 import { barrioPath } from '../places/paths';
 import { FAMOSOS, type Famoso } from './famosos';
-import { BARRIOS, DESAFIO_PATH, MESES, anio, barrioTexto, mezclar, preguntaBarrio, rng, verbo } from './famosoPorBarrio';
+import {
+  BARRIOS,
+  BARRIOS_DE_TRES,
+  CON_BARRIO,
+  DESAFIO_PATH,
+  MESES,
+  anio,
+  barrioTexto,
+  hitosDe,
+  mezclar,
+  pistaOrigen,
+  preguntaBarrio,
+  rng,
+  verbo,
+} from './famosoPorBarrio';
 
 export { DESAFIO_PATH };
 export const DESAFIO_KEY = 'hagamos:juego:desafio';
@@ -61,10 +75,26 @@ export function famososDelDia(fecha: string, orden: readonly Famoso[] = ORDEN): 
   return Array.from({ length: PREGUNTAS_DESAFIO }, (_, k) => orden[(((base + k) % n) + n) % n]!);
 }
 
-export type TipoDesafio = 'barrio' | 'decada' | 'quien';
+/**
+ * Siete clases de pregunta, al estilo de Famoso por barrio (dueño, 15/12/2026: "siempre preguntás por el barrio… que
+ * sean más creativas"). Cada día salen 5 clases distintas, en otro orden: el barrio es una más, no la regla.
+ */
+export type TipoDesafio = 'quien' | 'momento' | 'primero' | 'intruso' | 'vecino' | 'barrio' | 'decada';
+export const TIPOS_DESAFIO: readonly TipoDesafio[] = ['quien', 'momento', 'primero', 'intruso', 'vecino', 'barrio', 'decada'];
+/** Nombre corto de cada clase, para la tarjeta de la pregunta. */
+export const NOMBRE_TIPO: Record<TipoDesafio, string> = {
+  quien: '¿Quién soy?',
+  momento: 'Momento de película',
+  primero: 'Línea de tiempo',
+  intruso: 'El intruso del barrio',
+  vecino: 'Vecinos famosos',
+  barrio: '¿De qué barrio es?',
+  decada: '¿En qué década?',
+};
 
 export interface PreguntaDesafio {
   tipo: TipoDesafio;
+  /** El protagonista del día (la rotación de 29 días cuida que no se repita). */
   famoso: Famoso;
   texto: string;
   pistas: string[];
@@ -77,6 +107,11 @@ export interface PreguntaDesafio {
 const decada = (f: Famoso) => Math.floor(anio(f) / 10) * 10;
 const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const etiquetaDecada = (d: number) => `Década de ${d}`;
+const conBarrio = (f: Famoso) => CON_BARRIO.includes(f);
+const PORTENOS_POR_BARRIO = new Map(BARRIOS.map((b) => [b, CON_BARRIO.filter((f) => f.barrio === b)]));
+const vecinos = (f: Famoso) => (f.barrio ? (PORTENOS_POR_BARRIO.get(f.barrio) ?? []).filter((o) => o.id !== f.id) : []);
+/** "A, B y C". */
+const lista = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`);
 
 function conOpciones(
   base: Omit<PreguntaDesafio, 'opciones' | 'correcta'>,
@@ -88,32 +123,122 @@ function conOpciones(
   return { ...base, opciones, correcta: opciones.indexOf(correcta) };
 }
 
-/** Con barrio: ¿en qué barrio? Sin barrio: ¿en qué década nació? o ¿quién es? (se alternan por posición). */
-export function preguntaDe(f: Famoso, k: number, r: () => number): PreguntaDesafio {
-  const disciplina = mayuscula(f.disciplina);
-  if (f.barrio) {
-    const otras = mezclar(BARRIOS.filter((b) => b !== f.barrio), r).slice(0, 3);
-    const dato = `${f.nombre} ${verbo(f)} en ${barrioTexto(f)}.`;
-    return conOpciones({ tipo: 'barrio', famoso: f, texto: preguntaBarrio(f), pistas: [disciplina], dato }, f.barrio, otras, r);
-  }
-  if (k % 2 === 0) {
-    const d = decada(f);
-    // Cuatro décadas seguidas que incluyen la correcta en un lugar sorteado, sin pasar de la de 2020.
-    const desde = Math.min(d - Math.floor(r() * 4) * 10, 1990);
-    const otras = [0, 1, 2, 3].map((i) => desde + i * 10).filter((x) => x !== d).map(etiquetaDecada);
-    const texto = `¿En qué década nació ${f.nombre}?`;
-    return conOpciones({ tipo: 'decada', famoso: f, texto, pistas: [disciplina], dato: `${f.nombre} nació en ${anio(f)}.` }, etiquetaDecada(d), otras, r);
-  }
-  const otras = mezclar(FAMOSOS.filter((o) => o.categoria === f.categoria && o.id !== f.id), r)
-    .slice(0, 3)
-    .map((o) => o.nombre);
-  const pistas = [disciplina, `Nació en ${anio(f)}`];
-  return conOpciones({ tipo: 'quien', famoso: f, texto: '¿Quién es?', pistas, dato: `Es ${f.nombre}.` }, f.nombre, otras, r);
+/** Qué clases de pregunta admite cada famoso (todas salen de datos verificados: famosos.ts y hitos.ts). */
+export function tiposPosibles(f: Famoso): TipoDesafio[] {
+  return TIPOS_DESAFIO.filter((t) => {
+    if (t === 'quien' || t === 'momento') return hitosDe(f).length >= 4;
+    if (t === 'intruso' || t === 'barrio') return conBarrio(f);
+    if (t === 'vecino') return conBarrio(f) && vecinos(f).length > 0;
+    return true;
+  });
 }
 
+/** Palabras del nombre que delatarían al famoso en un hito ajeno ("Pedro Aznar" → aznar, pedro). */
+const palabrasDe = (f: Famoso) => f.nombre.toLowerCase().split(/[\s.]+/).filter((w) => w.length >= 4);
+
+/**
+ * Arma la pregunta de una clase para un famoso. Reglas para que haya una sola respuesta verdadera:
+ * - "¿Quién soy?": las otras tres opciones nacieron en otro año (la primera pista dice el año).
+ * - "Momento": los momentos de las otras opciones son de famosos de otra disciplina y no lo nombran.
+ * - "Línea de tiempo": el protagonista le saca al menos 2 años a los otros tres.
+ * - "Intruso" y "Vecinos": solo famosos con barrio verificado.
+ */
+export function preguntaDe(f: Famoso, tipo: TipoDesafio, r: () => number): PreguntaDesafio {
+  const disciplina = mayuscula(f.disciplina);
+  const y = anio(f);
+  switch (tipo) {
+    case 'quien': {
+      const h = hitosDe(f);
+      const corte = Math.ceil(h.length / 2);
+      // Una pista difícil y una del medio: la más obvia (la última) queda para la respuesta.
+      const dificil = h[Math.floor(r() * corte)]!;
+      const media = h[corte + Math.floor(r() * (h.length - 1 - corte))]!;
+      const origen = conBarrio(f) ? pistaOrigen(f) : `Nací en ${y}.`;
+      const otras = mezclar(FAMOSOS.filter((o) => o.categoria === f.categoria && o.id !== f.id && anio(o) !== y), r)
+        .slice(0, 3)
+        .map((o) => o.nombre);
+      return conOpciones({ tipo, famoso: f, texto: '¿Quién soy?', pistas: [origen, dificil, media], dato: `Es ${f.nombre}. ${h.at(-1)}` }, f.nombre, otras, r);
+    }
+    case 'momento': {
+      const h = hitosDe(f);
+      const propio = h[Math.ceil(h.length / 2) - 1 + Math.floor(r() * 2)]!;
+      const prohibidas = palabrasDe(f);
+      const ajenos = mezclar(FAMOSOS.filter((o) => o.categoria !== f.categoria && hitosDe(o).length >= 4), r)
+        .map((o) => mezclar(hitosDe(o), r).find((t) => !prohibidas.some((w) => t.toLowerCase().includes(w))))
+        .filter((t): t is string => t !== undefined && t !== propio)
+        .slice(0, 3);
+      const texto = `¿Cuál de estos momentos es de ${f.nombre}?`;
+      // Sin la disciplina como pista: con el nombre alcanza y si no, sería regalada.
+      return conOpciones({ tipo, famoso: f, texto, pistas: [], dato: `${f.nombre}: «${propio}»` }, propio, ajenos, r);
+    }
+    case 'primero': {
+      // Si es de los más grandes, se pregunta quién nació primero; si es de los más jóvenes, quién es el más joven.
+      const viejo = y <= 1960;
+      const otros = mezclar(FAMOSOS.filter((o) => (viejo ? anio(o) >= y + 2 : anio(o) <= y - 2)), r).slice(0, 3);
+      const todos = [f, ...otros].sort((a, b) => anio(a) - anio(b));
+      const texto = viejo ? '¿Quién nació primero?' : '¿Quién es el más joven de los cuatro?';
+      const dato = `${f.nombre} nació en ${y}. Orden: ${todos.map((o) => `${o.nombre} (${anio(o)})`).join(', ')}.`;
+      return conOpciones({ tipo, famoso: f, texto, pistas: [], dato }, f.nombre, otros.map((o) => o.nombre), r);
+    }
+    case 'intruso': {
+      const barrio = mezclar(BARRIOS_DE_TRES.filter((b) => b !== f.barrio), r)[0]!;
+      const tres = mezclar(PORTENOS_POR_BARRIO.get(barrio)!, r).slice(0, 3);
+      const dato = `${lista(tres.map((o) => o.nombre))} son de ${barrio}. ${f.nombre} ${verbo(f)} en ${barrioTexto(f)}.`;
+      const texto = 'Tres son del mismo barrio. ¿Quién es el intruso?';
+      return conOpciones({ tipo, famoso: f, texto, pistas: [], dato }, f.nombre, tres.map((o) => o.nombre), r);
+    }
+    case 'vecino': {
+      const vecino = mezclar(vecinos(f), r)[0]!;
+      const otras = mezclar(CON_BARRIO.filter((o) => o.barrio !== f.barrio), r)
+        .slice(0, 3)
+        .map((o) => o.nombre);
+      const texto = `¿Quién es del mismo barrio que ${f.nombre}?`;
+      const dato = `${f.nombre} y ${vecino.nombre} son de ${f.barrio}.`;
+      return conOpciones({ tipo, famoso: f, texto, pistas: [disciplina], dato }, vecino.nombre, otras, r);
+    }
+    case 'barrio': {
+      const otras = mezclar(BARRIOS.filter((b) => b !== f.barrio), r).slice(0, 3);
+      const dato = `${f.nombre} ${verbo(f)} en ${barrioTexto(f)}.`;
+      return conOpciones({ tipo, famoso: f, texto: preguntaBarrio(f), pistas: [disciplina], dato }, f.barrio!, otras, r);
+    }
+    case 'decada': {
+      const d = decada(f);
+      // Cuatro décadas seguidas que incluyen la correcta en un lugar sorteado, sin pasar de la de 2020.
+      const desde = Math.min(d - Math.floor(r() * 4) * 10, 1990);
+      const otras = [0, 1, 2, 3].map((i) => desde + i * 10).filter((x) => x !== d).map(etiquetaDecada);
+      const texto = `¿En qué década nació ${f.nombre}?`;
+      return conOpciones({ tipo, famoso: f, texto, pistas: [disciplina], dato: `${f.nombre} nació en ${y}.` }, etiquetaDecada(d), otras, r);
+    }
+  }
+}
+
+/**
+ * Clase de pregunta de cada famoso del día: todas distintas, respetando el orden sorteado para ese día (búsqueda
+ * chica, 7 clases × 5 famosos). Si no hay forma (5 famosos sin barrio), se repite la que menos molesta.
+ */
+export function clasesDelDia(famosos: readonly Famoso[], orden: readonly TipoDesafio[]): TipoDesafio[] {
+  const posibles = famosos.map(tiposPosibles);
+  const elegidas: TipoDesafio[] = [];
+  const probar = (k: number): boolean => {
+    if (k === famosos.length) return true;
+    for (const t of orden) {
+      if (elegidas.includes(t) || !posibles[k]!.includes(t)) continue;
+      elegidas.push(t);
+      if (probar(k + 1)) return true;
+      elegidas.pop();
+    }
+    return false;
+  };
+  if (probar(0)) return elegidas;
+  return posibles.map((ps, k) => orden.find((t) => ps.includes(t) && !elegidas.slice(0, k).includes(t)) ?? orden.find((t) => ps.includes(t))!);
+}
+
+/** Las 5 del día: 5 clases distintas de pregunta, en otro orden cada día; el barrio sale a lo sumo una vez. */
 export function preguntasDelDia(fecha: string): PreguntaDesafio[] {
   const r = rng(hash(`desafio:${fecha}`));
-  return famososDelDia(fecha).map((f, k) => preguntaDe(f, k, r));
+  const famosos = famososDelDia(fecha);
+  const tipos = clasesDelDia(famosos, mezclar(TIPOS_DESAFIO, r));
+  return famosos.map((f, k) => preguntaDe(f, tipos[k]!, r));
 }
 
 // ───────────────────────── "Hoy en <barrio>" ─────────────────────────
@@ -220,7 +345,7 @@ export function terminar(e: EstadoDesafio, fecha: string, aciertos: boolean[], s
 
 // ───────────────────────── Compartir (sin las respuestas) ─────────────────────────
 
-export type CanalCompartir = 'whatsapp' | 'compartir';
+export type CanalCompartir = 'whatsapp' | 'compartir' | 'historia';
 
 export function urlDesafio(canal: CanalCompartir): string {
   const u = new URL(`${SITE_URL}${DESAFIO_PATH}`);
@@ -244,6 +369,12 @@ export function textoCompartir(r: ResultadoDesafio, racha: number, canal: CanalC
   ].join('\n');
 }
 
+/** Texto corto para Facebook, Threads, Telegram y X: el link (con la red en el UTM) lo suma cada red. */
+export function textoRedes(r: ResultadoDesafio, racha: number): string {
+  const rachaTexto = racha > 1 ? `, racha de ${racha} días` : '';
+  return `Hice ${aciertosDe(r)} de ${PREGUNTAS_DESAFIO} en el Desafío del día de Che, hagamos ${cuadros(r.aciertos)}${rachaTexto}. ¿Me ganás?`;
+}
+
 /** "48 s" o "1:12 min". */
 export const tiempoTexto = (s: number) => (s < 60 ? `${s} s` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} min`);
 
@@ -255,7 +386,7 @@ export const DESAFIO_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: '¿De dónde salen los famosos?',
-    a: `De la lista de Famoso por barrio: ${FAMOSOS.length} personas nacidas en la Ciudad, con la fecha y el lugar de nacimiento cruzados en Wikidata y Wikipedia. El barrio se pregunta solo cuando las fuentes no se contradicen, y ningún famoso se repite antes de los ${DIAS_SIN_REPETIR} días.`,
+    a: `De la lista de Famoso por barrio: ${FAMOSOS.length} personas nacidas en la Ciudad, con la fecha y el lugar de nacimiento cruzados en Wikidata y Wikipedia, y los hitos de su vida y su obra sacados de Wikipedia. El barrio se pregunta solo cuando las fuentes no se contradicen, y ningún famoso se repite antes de los ${DIAS_SIN_REPETIR} días.`,
   },
   {
     q: '¿Dónde queda guardada la racha?',

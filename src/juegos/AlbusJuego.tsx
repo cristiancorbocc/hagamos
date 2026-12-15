@@ -16,8 +16,8 @@ export type ReaccionAlbus = 'bien' | 'racha' | 'mal';
 
 /** La tarjeta de la pregunta: la placa grande, la primera pista o las placas chicas del intruso. */
 const ANCLAS = ['.juego-placa:not(.juego-placa--chica)', '.juego-pistas > li', '.juego-placa--chica'];
-/** Al final, sobre el botón de compartir el resultado. */
-const ANCLA_FINAL = '.juego-compartir > a';
+/** Al final, sobre el primer botón de compartir el resultado (WhatsApp en Famoso por barrio, la placa en el Desafío). */
+const ANCLA_FINAL = '.juego-compartir > :first-child';
 /** Lo que nunca tapa, además de todo texto visible (las cajas enteras: botones, campos, reloj, chips y carteles). */
 const OBSTACULOS = 'button, a, input, select, label, img, svg, [role="timer"], .juego-reloj, .juego-turno, .juego-cartel, .juego-chip, .juego-papel, .juego-placa--chica';
 /** Lo que sube al festejar (saltito y corazones): la caja reserva ese aire arriba para no pisar nada al saltar. */
@@ -31,9 +31,9 @@ const POSE: Record<string, { ojos: OjosAlbus; boca: BocaAlbus; pata?: PataAlbus 
   final: { ojos: 'feliz', boca: 'abierta', pata: 'saluda' },
 };
 
-/** Tocar a Albus o su cartel hace lo mismo que el botón de abajo: manda el resultado por WhatsApp. */
+/** Tocar a Albus o su cartel hace lo mismo que el botón de abajo (el primero de compartir). */
 function abrirCompartir() {
-  document.querySelector<HTMLAnchorElement>('.juego-compartir > a')?.click();
+  document.querySelector<HTMLElement>(ANCLA_FINAL)?.click();
   trackEvent('albus', { label: 'toque', item_id: 'juego-compartir' });
 }
 
