@@ -1,0 +1,19 @@
+/* Resumen al pasar el mouse por una tarjeta (dueño, 15/12/2026): solo en la compu, dos oraciones como mucho.
+   Se baja recién con el primer resumen (no pesa en la primera carga del celular). */
+.card-resumen {
+  position: absolute;
+  inset: var(--s2) var(--s2) auto;
+  z-index: 5;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-control);
+  background: var(--toast-bg);
+  color: #f5f5f7;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+:has(> .card-resumen) {
+  position: relative;
+}

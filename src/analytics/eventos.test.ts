@@ -45,7 +45,7 @@ describe('eventos de GA4 (MED-06)', () => {
     for (const f of archivos('src')) {
       if (f === 'src/events/agenda.ts') continue; // eventWhatsappUrl queda sin marca: la interfaz usa whatsappHref(eventWhatsappText(e), 'agenda')
       const t = leer(f);
-      if (/wa\.me\/\?text=\$\{encodeURIComponent\(/.test(t) && !/utm_source=whatsapp|whatsappHref|withShareUtm|guideShareUrl|[sS]hareUrl\(|linkCartel|urlDesafio|fechaShareUrl|findeShareUrl|salidaWhatsappText|mensajeFinde|mensajeFecha|textoCompartir/.test(t)) sueltos.push(f);
+      if (/wa\.me\/\?text=\$\{encodeURIComponent\(/.test(t) && !/utm_source=whatsapp|whatsappHref|withShareUtm|guideShareUrl|[sS]hareUrl\(|linkCartel|urlDesafio|fechaShareUrl|findeShareUrl|salidaWhatsappText|listaWhatsappText|mensajeFinde|mensajeFecha|textoCompartir/.test(t)) sueltos.push(f);
     }
     expect(sueltos).toEqual([]);
   });

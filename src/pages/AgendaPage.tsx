@@ -47,6 +47,7 @@ import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { FechaCal } from '../components/FechaCal';
+import { ResumenAlPasar } from '../components/ResumenAlPasar';
 import { empiezanPronto, faltanLabel, type Pronto } from '../events/pronto';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
@@ -151,6 +152,8 @@ function EventCard({
       {(e.venue || e.barrio) && <p className="event-where">{[e.venue, e.barrio].filter(Boolean).join(' · ')}</p>}
       {needsReconfirm(e, today) && <p className="event-reconfirm">Confirmá fecha y horario en la fuente antes de ir.</p>}
       <EventActions event={e} compact />
+      {/* Al final: algunas grillas de tarjeta ubican la foto por ser el primer hijo. */}
+      <ResumenAlPasar obtener={() => e.description} />
     </article>
   );
 }

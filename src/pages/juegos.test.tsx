@@ -331,7 +331,7 @@ describe('Juegos en el menú (dueño, 08/12/2026: "tiene que ser una sección y 
     const tabs = within(nav).getAllByRole('link', { name: /Inicio|Ideas|Agenda|Escapadas|Juegos|Mapa/ }).filter((a) => a.classList.contains('nav-link'));
     expect(tabs.map((a) => a.textContent)).toEqual(['Inicio', 'Ideas', 'Agenda', 'Escapadas', 'Juegos', 'Mapa']);
     expect(IDEAS_SECCIONES.some((s) => s.to === '/juegos')).toBe(false);
-    expect(screen.getByRole('link', { name: 'Guardadas' }).getAttribute('href')).toBe('/guardadas');
+    expect(screen.getByRole('link', { name: 'Mi lista' }).getAttribute('href')).toBe('/guardadas');
     // El pie, en tres columnas con todos los links de antes.
     for (const t of ['Planes', 'Explorá', 'Che, hagamos']) expect(screen.getByRole('navigation', { name: t })).toBeTruthy();
     expect(within(screen.getByRole('navigation', { name: 'Explorá' })).getByRole('link', { name: 'Juegos' }).getAttribute('href')).toBe('/juegos');

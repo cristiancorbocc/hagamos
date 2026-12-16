@@ -307,7 +307,7 @@
 }
 
 /* "+ Sumar a mi salida" arriba del link que cubre toda la tarjeta. */
-.escapada-card .sumar-salida {
+.escapada-card .lista-btn--ficha {
   position: relative;
   z-index: 1;
   align-self: flex-start;

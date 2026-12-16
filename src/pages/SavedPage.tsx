@@ -75,7 +75,7 @@ export function SavedPage() {
 
   return (
     <div className="saved">
-      <PageHeading title="Guardadas" />
+      <PageHeading title="Mi lista" />
       <p className="lead lead--small">Se guardan solo en este dispositivo; no se sincronizan.</p>
 
       <section aria-labelledby="mi-finde-title">

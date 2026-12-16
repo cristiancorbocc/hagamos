@@ -185,7 +185,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link
               to="/guardadas"
               className="header-search header-saved"
-              aria-label={`Guardadas${count > 0 ? `, ${count} en este dispositivo` : ''}`}
+              aria-label={`Mi lista${count > 0 ? `, ${count} en este dispositivo` : ''}`}
               aria-current={path === '/guardadas' ? 'page' : undefined}
               data-ev="nav"
               data-ev-id="guardadas"

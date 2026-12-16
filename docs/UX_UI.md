@@ -196,3 +196,5 @@ mismo cambio.
   (`share` con `label=whatsapp_barra`, `directions_click` con `label=barra`).
 - 06/12/2026: auditoría inicial 16/20; volver con filtros y scroll, estados vacíos con alternativas, orden de acciones
   de la ficha, `--surface-muted` en oscuro. Pendiente del dueño: la etiqueta chica arriba del título de la portada.
+
+- 15/12/2026: "Mi lista" (dueño). Sumar un plan es siempre "+ Mi lista" (con texto, nunca solo un ícono) en tarjeta y ficha; la lista se explica la primera vez y en el panel, y se manda entera por WhatsApp agrupada por fecha con el link de cada ficha. Resumen al pasar el mouse: solo con mouse, 2 oraciones como mucho, nunca en el HTML prerenderizado.

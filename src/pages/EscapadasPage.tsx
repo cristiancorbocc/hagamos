@@ -30,6 +30,7 @@ import { BackLink, Link, escribirDireccion, useEstadoDeLaDireccion } from '../ro
 import { NotFoundPage } from './NotFoundPage';
 import { useCardImage } from '../components/PhotoScope';
 import { SumarASalida } from '../components/SumarASalida';
+import { ResumenAlPasar } from '../components/ResumenAlPasar';
 import { CardIconActions } from '../components/CardIconActions';
 import { AgendarEscapada } from '../components/AgendarEscapada';
 import { PLACA_NOTA } from '../components/BrandPlaca';
@@ -139,6 +140,7 @@ function Tarjeta({ e, titulo = 'h2' }: { e: Escapada; titulo?: 'h2' | 'h3' }) {
           <SumarASalida kind="escapada" id={e.slug} title={e.nombre} icon />
         </CardIconActions>
       </div>
+      <ResumenAlPasar obtener={() => e.lead} />
     </li>
   );
 }

@@ -1,5 +1,17 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Sitio: "Mi lista", una lista para compartir por WhatsApp (15/12/2026, dueño)
+
+- Pedido: «Es como un carrito pero es una lista para compartir»; «hay que explicar bien cómo funciona»; el mensaje
+  «debería decir qué viernes o qué sábado, es decir la fecha»; «cada plan tiene que tener el link a la ficha»; botón en la
+  tarjeta y dentro de la ficha; al pasar el mouse, «un pop up chico» con el plan «en dos oraciones como mucho».
+- Hecho: botón único "+ Mi lista" (`ListaBotonContenido.tsx`, lo usan `BookmarkToggle` y `SumarASalida`), aviso de primera
+  vez (`primeraVezEnLista`), panel "Mi lista" con 3 pasos, `listaWhatsappText` (`src/salida/compartir.ts`, tope 12) y
+  `ResumenAlPasar` (solo mouse, estilo que se baja aparte para no pasar el límite de 11 kB de CSS).
+- Links del mensaje sin UTM (regla de links limpios, 09/12): esas visitas llegan como directas en GA4. Lo que se mide es
+  el envío (`share`, label `lista_whatsapp`).
+- Por ahora no tienen botón: Escapadas en avión, guías del blog e Ideas (no son paradas de la lista).
+
 ## Fotos de gastronomía: pedido por mail a cada lugar, nunca Google Maps (15/12/2026, dueño)
 
 - Google Maps (Places API) descartado como solución principal: no se pueden guardar las fotos, cada vista se cobra

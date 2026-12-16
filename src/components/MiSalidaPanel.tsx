@@ -5,7 +5,7 @@ import { legLabel, legs, resolveStop, routeUrl, WALK_LIMIT_MIN, type ResolvedSto
 import { useMiSalida } from '../salida/useMiSalida';
 import { Link } from '../router';
 import { SITE_URL } from '../config/site';
-import { salidaWhatsappText } from '../salida/compartir';
+import { LISTA_WHATSAPP_MAX, listaWhatsappText } from '../salida/compartir';
 
 const Chevron = ({ up }: { up?: boolean }) => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -57,20 +57,28 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
     <dialog ref={ref} className="salida-panel" aria-labelledby="salida-titulo" onClick={(ev) => ev.target === ref.current && onClose()}>
       <div className="salida-panel__hoja">
         <div className="salida-panel__head">
-          <h2 id="salida-titulo">Tus guardadas</h2>
+          <h2 id="salida-titulo">Mi lista</h2>
           <button type="button" className="btn btn--quiet btn--small" onClick={onClose}>
             Cerrar
           </button>
         </div>
+        {/* Cómo funciona, siempre a la vista (dueño, 15/12/2026): es como un carrito, pero es una lista para compartir. */}
+        <ol className="lista-pasos" aria-label="Cómo funciona Mi lista">
+          <li>
+            Tocá <strong>+ Mi lista</strong> en cualquier plan de la guía.
+          </li>
+          <li>Ordenalos con las flechas, como quieras que se lean.</li>
+          <li>Mandá la lista por WhatsApp: le llega a tu grupo ordenada por fecha, con el link de cada plan.</li>
+        </ol>
         <p className="salida-panel__meta">
-          {resolved.length} {resolved.length === 1 ? 'guardada' : 'guardadas'} · quedan en este navegador, sin registrarte.{' '}
+          {resolved.length} {resolved.length === 1 ? 'plan' : 'planes'} · queda en este navegador, sin registrarte.{' '}
           <Link to="/guardadas" onClick={onClose}>
-            Ver todas, con tus ideas guardadas
+            Ver todo, con tus ideas guardadas
           </Link>
         </p>
         {resolved.length === 0 ? (
           <p>
-            Todavía no guardaste nada. Tocá “Guardar” en un lugar, una actividad o una escapada, o dejá que{' '}
+            Todavía no sumaste nada. Tocá “+ Mi lista” en un lugar, una actividad o una escapada, o dejá que{' '}
             <Link to="/arma-tu-salida" onClick={onClose}>
               Armá tu salida
             </Link>{' '}
@@ -111,16 +119,29 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
             ))}
           </ol>
         )}
-        {resolved.length > SALIDA_MAX && <p className="salida-panel__hint">La salida armada usa las primeras {SALIDA_MAX}: ordenalas con las flechas.</p>}
+        {resolved.length > LISTA_WHATSAPP_MAX && <p className="salida-panel__hint">Por WhatsApp van los primeros {LISTA_WHATSAPP_MAX}: ordenalos con las flechas.</p>}
         {caminable && (
           <p className="salida-total">
             En total, unos {totalMin} minutos a pie entre paradas. Es un cálculo aproximado: confirmá horarios en la fuente de cada una.
           </p>
         )}
         <div className="salida-panel__acciones">
-          {votar ? (
+          {resolved.length > 0 && (
             <a
               className="btn btn--primary"
+              href={`https://wa.me/?text=${encodeURIComponent(listaWhatsappText(resolved, SITE_URL))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ev="share"
+              data-ev-type="salida"
+              data-ev-label="lista_whatsapp"
+            >
+              Mandar mi lista por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
+            </a>
+          )}
+          {votar ? (
+            <a
+              className="btn btn--secondary"
               href={`https://wa.me/?text=${encodeURIComponent(votoWhatsappText(plan))}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -128,23 +149,10 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
               data-ev-type="salida"
               data-ev-label="votar_whatsapp"
             >
-              Mandar a votar al grupo por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
+              Mandar a votar al grupo<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
             </a>
           ) : (
-            <p className="salida-panel__hint">Guardá al menos dos opciones para mandarlas a votar al grupo.</p>
-          )}
-          {resolved.length > 0 && (
-            <a
-              className="btn btn--secondary"
-              href={`https://wa.me/?text=${encodeURIComponent(salidaWhatsappText(plan, SITE_URL))}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ev="share"
-              data-ev-type="salida"
-              data-ev-label="salida_whatsapp"
-            >
-              Pasar la salida armada por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
-            </a>
+            resolved.length > 0 && <p className="salida-panel__hint">Con dos planes o más, también podés mandarlos a votar al grupo.</p>
           )}
           {plan.length > VOTO_MAX && <p className="salida-panel__hint">A votar van las primeras {VOTO_MAX}: ordenalas con las flechas.</p>}
           {ruta && (

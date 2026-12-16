@@ -142,9 +142,9 @@ describe('flujo invitado completo', () => {
     expect(screen.getByRole('button', { name: /^Guardada/ })).toHaveAttribute('aria-pressed', 'true');
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"status":"saved"');
 
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     // Guardadas se carga aparte (lazy): con toda la suite corriendo, 1 s no alcanza.
-    expect(await screen.findByRole('heading', { level: 1, name: 'Guardadas' }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Mi lista' }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /Para después/ })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('link', { name: title })).toBeInTheDocument();
 
@@ -228,7 +228,7 @@ describe('menú medido', () => {
     const ideas = within(menu).getByRole('link', { name: 'Ideas' });
     expect(eventFromElement(ideas)).toEqual({ name: 'nav', params: { content_type: undefined, item_id: 'ideas', label: 'menu' } });
     expect(screen.getByRole('link', { name: 'Buscar en el sitio' })).toHaveAttribute('data-ev-id', 'buscar');
-    expect(screen.getByRole('link', { name: /^Guardadas/ })).toHaveAttribute('data-ev-id', 'guardadas');
+    expect(screen.getByRole('link', { name: /^Mi lista/ })).toHaveAttribute('data-ev-id', 'guardadas');
     const pie = screen.getByRole('navigation', { name: 'Planes' });
     for (const a of within(pie).getAllByRole('link')) expect(a).toHaveAttribute('data-ev-label', 'pie');
     expect(within(pie).getByRole('link', { name: 'Planes en casa' })).toHaveAttribute('data-ev-id', 'ideas/en-casa');
@@ -293,7 +293,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
   it('quitar se puede deshacer', async () => {
     const { user } = setup({ path: '/idea/casa-arte' });
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     await user.click(screen.getByRole('button', { name: /Quitar “Arte en casa”/ }));
     expect(screen.queryByRole('link', { name: 'Arte en casa' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Deshacer' }));
@@ -303,7 +303,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
   it('borrar datos pide confirmación, se puede cancelar y luego borra todo', async () => {
     const { user, local } = setup({ path: '/idea/casa-arte' });
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
 
     await user.click(screen.getByRole('button', { name: 'Borrar mis datos de este dispositivo' }));
     expect(screen.getByText(/No se puede deshacer/)).toHaveFocus();
@@ -381,7 +381,7 @@ describe('accesibilidad básica', () => {
     expect(screen.getByRole('link', { name: 'Saltar al contenido' })).toHaveAttribute('href', '#contenido');
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Guardadas/ })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: /Mi lista/ })).toHaveAttribute('aria-current', 'page');
   });
 
   it('las opciones del selector son radios agrupados con leyenda', () => {
@@ -401,7 +401,7 @@ describe('bugs corregidos (iteración 5)', () => {
   it('“← Volver” en el detalle vuelve a la pantalla de origen', async () => {
     const { user } = setup({ path: '/idea/casa-arte' });
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     await user.click(screen.getByRole('link', { name: 'Arte en casa' }));
     expect(screen.getByRole('link', { name: '← Volver' })).toHaveAttribute('href', '/guardadas');
   });

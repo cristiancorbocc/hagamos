@@ -1155,7 +1155,7 @@ export function seoPages(
     {
       path: '/guardadas',
       file: 'guardadas.html',
-      title: seoTitle(`Guardadas`, SITE_NAME),
+      title: seoTitle(`Mi lista`, SITE_NAME),
       description: 'Tus planes guardados y hechos, solo en este dispositivo.',
       type: 'website',
       jsonLd: [],

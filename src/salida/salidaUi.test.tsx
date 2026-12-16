@@ -17,7 +17,7 @@ const [a, b] = PLACES.filter((p) => p.zone !== 'Escapadas' && PLACE_COORDS[p.id]
 describe('Mi salida en pantalla', () => {
   beforeEach(() => window.localStorage.clear());
 
-  it('"Guardar" muestra el acceso flotante con la cuenta', async () => {
+  it('"+ Mi lista" muestra el acceso flotante con la cuenta y la primera vez explica cómo funciona', async () => {
     const user = userEvent.setup();
     render(
       <RouterProvider>
@@ -25,10 +25,11 @@ describe('Mi salida en pantalla', () => {
         <MiSalidaAcceso />
       </RouterProvider>,
     );
-    expect(screen.queryByRole('button', { name: /Guardadas/ })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Guardar/ }));
-    expect(screen.getByRole('button', { name: /Guardado/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: /Guardadas/ })).toHaveTextContent('1');
+    expect(screen.queryByRole('button', { name: /^Mi lista\s*\d/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
+    expect(screen.getByRole('button', { name: /^Está en tu lista/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^Mi lista\s*\d/ })).toHaveTextContent('1');
+    expect(window.localStorage.getItem('hagamos:lista-explicada')).toBe('1');
   });
 
   it('en /guardadas no flota el acceso (la página ya es esa lista)', () => {
@@ -38,7 +39,7 @@ describe('Mi salida en pantalla', () => {
         <MiSalidaAcceso />
       </RouterProvider>,
     );
-    expect(screen.queryByRole('button', { name: /Guardadas/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Mi lista\s*\d/ })).not.toBeInTheDocument();
   });
 
   it('el panel muestra el itinerario, la caminata y el botón para votar', () => {
@@ -51,10 +52,13 @@ describe('Mi salida en pantalla', () => {
         <MiSalidaPanel onClose={() => undefined} />
       </RouterProvider>,
     );
-    const lista = screen.getByRole('list');
+    expect(screen.getByRole('list', { name: 'Cómo funciona Mi lista' })).toBeInTheDocument();
+    const lista = document.querySelector('ol.salida-lista') as HTMLElement;
     expect(within(lista).getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getByText(/min a pie|bondi/)).toBeInTheDocument();
-    const votar = screen.getByRole('link', { name: /Mandar a votar al grupo por WhatsApp/ });
+    const mandar = screen.getByRole('link', { name: /Mandar mi lista por WhatsApp/ });
+    expect(decodeURIComponent(mandar.getAttribute('href')!)).toContain(`https://www.chehagamos.com/lugares/${a!.id}`);
+    const votar = screen.getByRole('link', { name: /Mandar a votar al grupo/ });
     expect(decodeURIComponent(votar.getAttribute('href')!)).toContain(`/votar?p=l-${a!.id},l-${b!.id}&utm_source=whatsapp`);
     expect(screen.getByRole('button', { name: `Subir “${a!.name}”` })).toBeDisabled();
   });

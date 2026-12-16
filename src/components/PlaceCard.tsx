@@ -7,6 +7,7 @@ import { BookmarkToggle } from './BookmarkToggle';
 import { BrandPlaca } from './BrandPlaca';
 import { CardPhoto } from './CardPhoto';
 import { useCardImage } from './PhotoScope';
+import { ResumenAlPasar } from './ResumenAlPasar';
 
 /**
  * Foto de un lugar: la suya; si no tiene, una de referencia de su tipo que no esté usada en la misma pantalla, con
@@ -100,6 +101,8 @@ export function PlaceCard({
           <BookmarkToggle kind="lugar" id={p.id} title={p.name} icon />
         </div>
       )}
+      {/* La ficha completa (details.ts) es pesada: se baja recién al pasar el mouse, y solo en la compu. */}
+      {!en && <ResumenAlPasar obtener={() => import('../places/details').then((m) => m.PLACE_DETAILS[p.id]?.about ?? p.why)} />}
     </article>
   );
 }
