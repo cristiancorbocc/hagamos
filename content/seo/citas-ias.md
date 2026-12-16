@@ -40,3 +40,4 @@ Lo que tienen y no tenemos en las búsquedas medidas: lista con nombre propio y 
 ## Historial
 - 11/12/2026: línea base. 0 sesiones de IAs; 0 de 5 en búsqueda web; IAs sin medir por falta de acceso.
 - 11/12/2026 (tarde): cambios de GEO 5 a 6 publicados (ver 'Cambios del 11/12'); a comparar el lunes contra esta línea base.
+- 16/12/2026: la medición del lunes 14/12 no se hizo (hueco). Lectura de hoy en GA4 (25/11 al 15/12): 0 sesiones de ChatGPT, Perplexity, Gemini, Copilot, Bing o DuckDuckGo. Search Console (28 días): clics 0 → 73 → 187 e impresiones 31 → 2.649 → 7.366 (al 02/12, 08/12 y 14/12); 71 búsquedas en la primera página. El dueño no quiso por ahora una lista de preguntas para medir a las IAs desde su cuenta ("ahora no", 16/12).
