@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-16T06:50:30.196Z",
+  "fetchedAt": "2026-12-16T11:00:15.898Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110513995566504",
+      "createdAt": "2026-12-16T10:59:40+0000",
+      "url": "https://www.facebook.com/reel/1702061927985497/",
+      "text": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\nMandáselo a quien va a errar en todas. Más jueg",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110371411566504",
       "createdAt": "2026-12-16T00:59:30+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-12T23:32:46+0000",
       "url": "https://www.facebook.com/reel/2692677297820079/",
       "text": "Un sábado de noche en Chacarita, según con quién vayas:\nvermut en La Fuerza, pastas en Albamonte o un bar histórico, el Bar de Rodney. Confirmá días y horarios ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109232023566504",
-      "createdAt": "2026-12-12T21:44:51+0000",
-      "url": "https://www.facebook.com/reel/2368176657312686/",
-      "text": "¿Jugar El juego del calamar de verdad? Llega a Buenos Aires como experiencia en vivo.\nLa experiencia inmersiva llega a BA Ferial (ex Costa Salguero, Palermo) en",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-16T06:50:28.399Z",
+  "fetchedAt": "2026-12-16T10:58:20.018Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 33,
+    "followers_count": 34,
     "follows_count": 2,
     "media_count": 90
   },
@@ -11,32 +11,32 @@
       "id": "18001364328054236",
       "caption": "¿Finde largo y no sabés adónde ir?\nEscapate de Buenos Aires: pueblos, lagunas, ríos y campo a menos de 4 horas en auto. Y si tenés más días, en avión: montañas,",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
-        "reach": 13,
-        "views": 18,
+        "reach": 21,
+        "views": 28,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
       "id": "18102561251654078",
       "caption": "Tres planes gratis este finde, del 18 al 20:\nla Banda Sinfónica en la Usina del Arte, concierto y El cascanueces en la Floralis Genérica, y la Feria de Matadero",
       "comments_count": 0,
-      "like_count": 36,
+      "like_count": 50,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 702,
-        "views": 867,
-        "saved": 9,
-        "shares": 17,
-        "total_interactions": 65
+        "reach": 1180,
+        "views": 1409,
+        "saved": 16,
+        "shares": 18,
+        "total_interactions": 88
       }
     },
     {
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
-        "reach": 44,
-        "views": 46,
+        "reach": 48,
+        "views": 52,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-rJT4huOl/",
       "timestamp": "2026-12-15T18:29:47+0000",
       "insights": {
-        "reach": 64,
-        "views": 72,
+        "reach": 69,
+        "views": 76,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
       "timestamp": "2026-12-15T15:29:40+0000",
       "insights": {
-        "reach": 131,
-        "views": 152,
+        "reach": 133,
+        "views": 154,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 123,
-        "views": 147,
+        "reach": 128,
+        "views": 152,
         "saved": 0,
         "shares": 1,
         "total_interactions": 6
@@ -120,8 +120,8 @@
       "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
-        "reach": 94,
-        "views": 118,
+        "reach": 95,
+        "views": 120,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3

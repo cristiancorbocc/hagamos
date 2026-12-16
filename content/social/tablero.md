@@ -1,18 +1,19 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 06:50 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 10:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 13 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 702 | 9 / 17 / 0 | 8.8 % | – | – | – |
-| 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 44 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 64 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | – | – | – | – | – | – |
+| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 21 | 0 / 0 / 0 | 4.8 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1180 | 16 / 18 / 0 | 7.1 % | – | – | – |
+| 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 48 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 69 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
-| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 131 | 0 / 0 / 0 | 1.5 % | – | – | – |
-| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 123 | 0 / 1 / 1 | 4.9 % | – | – | – |
+| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 133 | 0 / 0 / 0 | 1.5 % | – | – | – |
+| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 128 | 0 / 1 / 1 | 4.7 % | – | – | – |
 | 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 94 | 1 / 0 / 0 | 3.2 % | – | – | – |
+| 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 95 | 1 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
 | 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 94 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 106 | 0 / 0 / 0 | 0.9 % | – | – | – |
@@ -29,7 +30,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-12 19:00 | Qué hacer en Buenos Aires hoy | – | 25 | 0 / 0 / 0 | 4.0 % | – | – | – |
 | 2026-12-12 18:45 | ¿Jugar El juego del calamar de verdad? Llega a Buenos Aires | Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45 | – | – | – | – | – | – |
 | 2026-12-12 18:30 | 3 pizzerías clásicas para el sábado | Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre "mandáselo", a las 18:30 | – | – | – | – | – | – |
-| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | – | – | – | 154 | 3 / 0 / 0 | 1.9 % |
+| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | – | – | – | – | – | – |
 | 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | – | – | – | – | – | – |
 | 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | – | – | – | – | – | – |
 | 2026-12-11 22:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
