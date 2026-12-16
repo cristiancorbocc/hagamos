@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-16 — curador gastronómico (tanda pedida por el coordinador, sin commit)
+
+- **Sumados (3):** El Trébol 1969 (Villa Crespo, pizzería), Torino Norte (Villa Crespo según OSM; las notas dicen La Paternal, pizzería) y Cantina Pierino (Almagro, bodegón). Total: 680. Los tres con foto de referencia (`photo: false`). Sin sello en `SELLOS_DE`: las "pizzerías emblemáticas" de APYCE no son un sello del plan.
+- **Fuentes abiertas hoy:** El Trébol: Turismo BA (1969, Ángel Gallardo 3) + La Nación (26/05/2026), Infobae (29/05/2026) y Canal26 (27/05/2026) sobre las 10 emblemáticas 2026; coordenadas Nominatim por nombre. Torino Norte: Cronista (05/12/2024 y 06/01/2025) + La Nación y Canal26 de mayo 2026 (Juan B. Justo 3995, 1968). Pierino: Turismo BA + Cronista (21/03/2023) + Canal26 (30/05/2026), 1909 en las tres.
+- **Re-verificados (0):** no tocados en esta tanda.
+- **Salió:** nadie.
+- **No entraron:** Los Maestros (emblemática 2026, pero una nota dice que una sede cerró; quedó en candidatos), El Mazacote y Petit Colón (solo notas de 2022-2023 y Turismo; sin fuente de 2026), London City (Turismo + patrimonio de la Ciudad, sin medio reciente), El Gato Negro (es una tienda de especias). Ya estaban publicados: El Fortín, Bodegón de Villa Luro, Pirilo, El Cedrón, San Carlos, Gran Pizzería José.
+- **Fuentes que fallaron:** Nominatim con la dirección de Torino Norte (solo ubicó la calle; salió por nombre), guía de Time Out por barrios del oeste (no hay para Saavedra, Constitución, Villa Soldati).
+- **Candidatos para mañana (31):** Los Maestros, Sorrento, Gardiner, los Michelin sin barrio y los barrios sin nada: Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati.
+
 ## 2026-12-15 — curador gastronómico (corrida diaria)
 
 - **Sumados (1):** Estilo Campo (Puerto Madero, parrilla, Restaurante Icónico). Total: 677. Foto de referencia (`photo: false`). Mejor 1 perfecto que 10 dudosos.

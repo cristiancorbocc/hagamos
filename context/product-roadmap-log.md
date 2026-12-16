@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-16 (miércoles, 29 °C, lluvia 0 %; el jueves 66 % y el viernes 84 %)
+
+### #38 · Aviso de lluvia en la agenda: "Mañana llueve, estos planes siguen"
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** en `/agenda` y `/agenda/este-finde`, cuando el pronóstico de mañana o pasado tiene 60 % o más de lluvia, una franja arriba ofrece el filtro "bajo techo" ya aplicado con un toque.
+- **Por qué mueve la aguja:** foto del día: el jueves 17 llueve 66 % y el viernes 18 84 %; hay 91 actividades en los próximos 3 días y `/agenda/este-finde` suma 237 impresiones en Google.
+- **Qué archivos toca:** `src/pages/` de agenda, `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** uso del filtro "bajo techo" desde la franja (evento `filtro`), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial en 145,8 de 150 kB: se carga aparte.
+- **Plan técnico:** 1. Reusar el pronóstico del aviso de Lugares. 2. Franja con enlace al filtro. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #39 · SEO/GEO: ficha de agenda `/agenda/tba-qw6co2` con la respuesta directa arriba
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento en buscadores
+- **Qué es:** las 2 fichas con más impresiones (`tba-qw6co2`: 1.517 y `tba-1amf7xu`: 488, pos. 9,2) llevan arriba una frase con qué es, dónde y qué días, y su FAQ con la fuente.
+- **Por qué mueve la aguja:** foto del día: son las dos páginas con más impresiones del sitio y están en el borde de la primera página.
+- **Qué archivos toca:** `src/seo/meta.ts`, `src/pages/` de agenda, test.
+- **Impacto esperado:** CTR y posición en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** no inventar datos: solo lo que dice la fuente.
+- **Plan técnico:** 1. Ver qué son esas fichas. 2. Respuesta directa y FAQ. 3. Auditoría `check-seo`.
+- **Estado:** Propuesta
+
+### #40 · Marketing: "Mandar este plan por WhatsApp" en cada ficha de lugar
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir y volver
+- **Qué es:** botón en las fichas de lugar que arma un mensaje corto con nombre, barrio y link con UTM, sin horarios ni precios.
+- **Por qué mueve la aguja:** foto del día: 138 sesiones directas de 374 (señal de que se pasan links) y solo 27 de redes; el botón de "Mi finde" ya existe.
+- **Qué archivos toca:** `src/pages/` de lugares, `src/events/mensajeFinde.ts` (reuso), test.
+- **Impacto esperado:** evento `share` con `type=lugar`, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** ninguno en JS inicial.
+- **Plan técnico:** 1. Reusar el armado del mensaje. 2. Botón táctil de 44 px. 3. Test y QA.
+- **Estado:** Propuesta
+
 ## 2026-12-15 (martes, 28 °C, lluvia 4 %; el jueves 28 % y el viernes 78 %)
 
 ### #35 · Plan para el viernes de lluvia: "Esta semana si llueve" en la portada

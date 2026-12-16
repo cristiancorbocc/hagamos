@@ -212,16 +212,6 @@
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
     },
     {
-      "id": "el-trebol",
-      "nombre": "El Trébol",
-      "rubro": "pizzerias",
-      "barrio": "Villa Crespo",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-    },
-    {
       "id": "el-mazacote",
       "nombre": "El Mazacote",
       "rubro": "pizzerias",
@@ -282,16 +272,6 @@
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
     },
     {
-      "id": "cantina-pierino",
-      "nombre": "Cantina Pierino",
-      "rubro": "restaurantes",
-      "barrio": "Almagro",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/pierino"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-    },
-    {
       "id": "el-sanjuanino",
       "nombre": "El Sanjuanino",
       "rubro": "restaurantes",
@@ -347,6 +327,17 @@
         "https://www.gardiner.com.ar"
       ],
       "falta": "14/12: Turismo BA lo lista como Icónico (categoría, pág. 2) y restaurantesdebuenosaires.ar coincide en Av. Costanera Rafael Obligado 6311; gardiner.com.ar pide verificación anti-robot. Falta: el barrio por OSM (Nominatim no ubica el número ni 'Gardiner'; Tripadvisor dice Palermo, otras fuentes Núñez) y foto de referencia."
+    },
+    {
+      "id": "los-maestros",
+      "nombre": "Los Maestros",
+      "rubro": "pizzerias",
+      "barrio": "Recoleta",
+      "fuentes": [
+        "https://www.lanacion.com.ar/sabado/cuales-son-las-10-que-se-suman-a-la-lista-de-pizzerias-emblematicas-de-buenos-aires-nid26052026/",
+        "https://www.canal26.com/turismo/2026/05/27/las-10-pizzerias-que-entraron-al-salon-de-la-fama-porteno-historia-barrio-por-barrio-direcciones-y-precios-guia-para-ir-ya/"
+      ],
+      "falta": "Pizzería emblemática 2026 (1941). Falta: confirmar cuál de las sedes sigue abierta (Paraná 1249 o Uriburu 1305; una nota dice que una cerró) y una fuente que confirme que sigue abierta."
     }
   ],
   "sellosPorConfirmar": [

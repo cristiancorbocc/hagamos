@@ -2311,6 +2311,21 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Va bien con un paseo por los Diques de Puerto Madero, ya en la guía. Confirmá días y horarios en la fuente.',
     source: 'https://www.lanacion.com.ar/sociedad/5-lugares-para-comer-un-buen-asado-nid16102026/',
   },
+  'el-trebol-1969': {
+    about: 'Nació en septiembre de 1969 en la esquina de Corrientes y Ángel Gallardo, donde la familia fundadora trabajaba desde principios del siglo XX con una lotería: de ahí el trébol del nombre. Es una pizzería de barrio con horno a la vista, y en 2026 figuró entre las diez pizzerías emblemáticas que sumó la lista de la asociación del rubro.',
+    tip: 'Queda justo en el límite entre Villa Crespo y Almagro, cerca de Corrientes; sirve para una pizza antes o después de una función. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol',
+  },
+  'torino-norte': {
+    about: 'Funciona desde 1968 en la esquina de Juan B. Justo y San Martín y es punto de encuentro del barrio. Hace pizza al molde y a la piedra, con muzzarella abundante, fugazzetas rellenas y variedades gourmet. En 2026 la asociación de pizzerías la incluyó entre las diez emblemáticas de la Ciudad.',
+    tip: 'Las notas la ubican en La Paternal, pero OpenStreetMap la pone del lado de Villa Crespo: es la esquina de los dos barrios. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/sabado/cuales-son-las-10-que-se-suman-a-la-lista-de-pizzerias-emblematicas-de-buenos-aires-nid26052026/',
+  },
+  'cantina-pierino': {
+    about: 'Se inauguró en 1909 en Lavalle 3499, a pocas cuadras del Abasto, y fue de la familia Capalbo. La Legislatura porteña la declaró Sitio de Interés Histórico y sus dueños la describen como la última cantina italiana de Buenos Aires. Las pastas, como sorrentinos y ravioles, son lo más pedido.',
+    tip: 'Queda a pocas cuadras del Abasto Shopping, así que sirve para una cena de barrio antes de una función. Los horarios varían según la fuente: confirmalos antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pierino',
+  },
   'pizzeria-san-antonio': {
     about: 'San Antonio está en Avenida Juan de Garay 3602, en Boedo. Time Out cuenta que su pizza tiene casi 5 centímetros de altura y que la de jamón y morrones lleva aceitunas bajo el queso. Es una pizzería de barrio, de masa alta.',
     tip: 'Boedo tiene muchos cafés notables cerca: podés combinar la pizza con una vuelta por el barrio. Confirmá días y horarios en la fuente.',

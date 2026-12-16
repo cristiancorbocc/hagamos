@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-15. 794 ítems: 84 planes, 676 lugares y 34 guías. Con 10 por día, el ciclo completo es de 80 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-16. 798 ítems: 84 planes, 680 lugares y 34 guías. Con 10 por día, el ciclo completo es de 80 días.
 
 Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -56,6 +56,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - guia · What to do in Buenos Aires when it rains (2026-12-02)
 - lugar · Acuario Bar (2026-12-03)
 - lugar · El Ateneo Grand Splendid (2026-12-03)
-- lugar · Bar Oviedo (2026-12-03)
-- lugar · Bar Portuario (2026-12-03)
-- lugar · Bar Vía 71 (2026-12-03)
+- lugar · Bebop Club (2026-12-03)
+- lugar · Biblioteca Nacional Mariano Moreno (2026-12-03)
+- lugar · Boca a Boca (2026-12-03)

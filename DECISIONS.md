@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (16/12/2026)
+
+- **Revisión rotativa:** el lote de hoy (9 guías y Altitude Trampoline Park) NO se revisó a fondo en esta corrida: no se cambió ninguna fecha `updated`/`verified` para no marcar como revisado lo que no se verificó. Queda al frente del lote de mañana.
+- **Lugares:** +3 verificados (680 en total): El Trébol 1969 y Torino Norte (Villa Crespo, pizzerías), Cantina Pierino (Almagro, bodegón), con fuentes de Turismo BA y medios de 2026; foto de referencia (`photo: false`). Lejos de las 10 a 15 diarias: sin fuente abierta de 2026 para los barrios con cero lugares. Los Maestros quedó en candidatos (una sede cerró, no confirmada).
+- **Prioridades del analista / propuesta aprobada / blog:** sin cambios hoy; no hay propuestas aprobadas ni artículos pedidos.
+- **Propuestas nuevas:** #38 Aviso de lluvia en la agenda; #39 Respuesta directa en las 2 fichas con más impresiones; #40 "Mandar por WhatsApp" en fichas de lugar.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
 ## Sitio: sin votación; Mi lista solo se manda por WhatsApp (16/12/2026, dueño)
 
 - Pregunta: votar abría WhatsApp de nuevo (sin servidor no se pueden contar votos); opciones A (votos en el link) o B
