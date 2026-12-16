@@ -2326,6 +2326,21 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Queda a pocas cuadras del Abasto Shopping, así que sirve para una cena de barrio antes de una función. Los horarios varían según la fuente: confirmalos antes de ir.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pierino',
   },
+  'narda-comedor': {
+    about: 'Comedor de la chef Narda Lepes en Belgrano, sobre la calle Mariscal Antonio José de Sucre. Su propuesta pone los vegetales y los productos de estación en el centro, con platos inspirados en viajes y pan de masa madre horneado en el local, aunque no es exclusivamente vegetariano. Figura entre los recomendados de la Guía Michelin 2026.',
+    tip: 'Sirve desayuno, almuerzo y cena, así que sirve para un brunch largo o para una cena tranquila en Belgrano. Los horarios varían según la fuente: confirmalos antes de ir.',
+    source: 'https://vidrierabuenosaires.com/gastronomia/narda-comedor',
+  },
+  'nino-gordo': {
+    about: 'Parrilla asiática de Palermo Soho que abrió a fines de 2017 en la calle Thames. Cocina con fuego y ingredientes argentinos, con sabores y técnicas de Japón, Corea, Vietnam y Tailandia, a cargo de los chefs Pedro Peña y Germán Sitz. Figura entre los recomendados de la Guía Michelin 2026.',
+    tip: 'Es un lugar de moda en Palermo Soho y suele llenarse de noche: reservá con tiempo. Los horarios cambian según la fuente: confirmalos antes de ir.',
+    source: 'https://www.c5n.com/lifestyle/el-espectacular-restaurante-buenos-aires-que-ofrece-un-menu-exquisito-n113441',
+  },
+  'mishiguene': {
+    about: 'Restaurante de cocina argentino-judía e israelí en Lafinur, en Palermo Botánico. Combina tradiciones sefardíes, israelíes y de Medio Oriente en una carta de platos para compartir. Figura entre los recomendados de la Guía Michelin 2026 y venía con el mismo reconocimiento en ediciones anteriores.',
+    tip: 'Queda a pocas cuadras de los Bosques de Palermo, ideal para una cena después de caminar por el parque. Confirmá horarios y reservas en la fuente antes de ir.',
+    source: 'https://joinpearl.co/restaurants/buenos-aires/mishiguene',
+  },
   'pizzeria-san-antonio': {
     about: 'San Antonio está en Avenida Juan de Garay 3602, en Boedo. Time Out cuenta que su pizza tiene casi 5 centímetros de altura y que la de jamón y morrones lleva aceitunas bajo el queso. Es una pizzería de barrio, de masa alta.',
     tip: 'Boedo tiene muchos cafés notables cerca: podés combinar la pizza con una vuelta por el barrio. Confirmá días y horarios en la fuente.',

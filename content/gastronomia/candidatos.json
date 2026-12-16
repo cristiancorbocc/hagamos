@@ -69,36 +69,6 @@
       "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
     },
     {
-      "id": "mishiguene",
-      "nombre": "Mishiguene",
-      "rubro": "restaurantes",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "narda-comedor",
-      "nombre": "Narda Comedor",
-      "rubro": "restaurantes",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "nino-gordo",
-      "nombre": "Niño Gordo",
-      "rubro": "restaurantes",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
       "id": "osaka-buenos-aires",
       "nombre": "Osaka Buenos Aires",
       "rubro": "restaurantes",

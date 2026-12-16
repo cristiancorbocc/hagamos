@@ -3,6 +3,17 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-16 — curador gastronómico (corrida diaria)
+
+- **Sumados (3):** Narda Comedor (Belgrano, restaurante, Michelin recomendado), Niño Gordo (Palermo, parrilla asiática, Michelin recomendado) y Mishiguene (Palermo, restaurante, Michelin recomendado). Total: 683. Los tres con foto de referencia (`photo: false`). Mejor 3 perfectos que 10 dudosos.
+- **Fuentes abiertas hoy:** la lista Michelin 2026 del Cronista (31/07/2026) para los tres. Narda: Vidriera BA y the50.com (Mariscal Antonio José de Sucre 664, Belgrano). Niño Gordo: C5N (02/06/2023: Thames 1810, abrió en 2017) y La Tercera (31/05/2023). Mishiguene: joinpearl.co (Lafinur 3368, Michelin Plate 2024 y 2025). Coordenadas de Nominatim (Belgrano, Palermo Soho y Palermo Botánico, todos Palermo/Belgrano según OSM). Sin año de apertura de Narda ni de Mishiguene: no se afirma.
+- **Re-verificados (3):** Josephina's Café (Infobae 05/08/2026 + Canal26 03/08/2026: Bar Notable nuevo, Guido 1532), Plaza Café, nuestro "Café Plaza" (Infobae 05/08/2026 + Canal26: Rivadavia 4732, ex Bar Lezica) y Florería Atlántico (floreriaatlantico.com.ar con reservas, BarMagazine con nota de septiembre de 2026 y Godiamo; el sello de 50 Best sigue por confirmar).
+- **Salió:** nadie.
+- **No entraron:** Osaka (Michelin lista "Osaka Concepción", Concepción Arenal 2913; la nota del Cronista dice "Osaka Buenos Aires": no se sabe si es la misma sede), Uni Omakase (solo agregadores), Los Maestros (La Nación del 27/05/2026 no dice que una sede cerrara; falta fuente que confirme cuál sigue abierta), El Palacio de la Pizza ya estaba publicado.
+- **Fuentes que fallaron:** guide.michelin.com (vacío), quecomemosba.com (402), strega.com.ar (403).
+- **Ojo:** el barrio de los recomendados Michelin sale casi todo en Palermo y Belgrano; los barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati) siguen sin fuente abierta reciente.
+- **Candidatos para mañana (29):** Casa Veltri, Casa Palanti, Nika Club Omakase, Ness, Presencia, José El Carnicero, Osaka, Uni Omakase, Sorrento, Gardiner, Los Maestros y los barrios sin nada.
+
 ## 2026-12-16 — curador gastronómico (tanda pedida por el coordinador, sin commit)
 
 - **Sumados (3):** El Trébol 1969 (Villa Crespo, pizzería), Torino Norte (Villa Crespo según OSM; las notas dicen La Paternal, pizzería) y Cantina Pierino (Almagro, bodegón). Total: 680. Los tres con foto de referencia (`photo: false`). Sin sello en `SELLOS_DE`: las "pizzerías emblemáticas" de APYCE no son un sello del plan.

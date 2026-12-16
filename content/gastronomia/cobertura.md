@@ -2,21 +2,21 @@
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**276 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**282 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 31 |
-| Parrillas | 23 |
-| Bodegones | 41 |
-| Pizzerías | 23 |
+| Restaurantes | 33 |
+| Parrillas | 24 |
+| Bodegones | 42 |
+| Pizzerías | 25 |
 | Cafés | 74 |
 | Bares | 110 |
 | Heladerías | 20 |
 
 | Sello | Lugares |
 |---|---|
-| Guía Michelin | 18 |
+| Guía Michelin | 21 |
 | Ranking internacional | 2 |
 | Restaurante Icónico | 22 |
 | Bar Notable | 41 |
@@ -68,18 +68,18 @@ los barrios de arriba y los rubros en 0.
 | Villa Devoto | Oeste | 9 | 0 | 0 | 3 | 1 | 4 | 2 | 0 | 1 |
 | Caballito | Oeste | 11 | 1 | 1 | 0 | 1 | 6 | 3 | 1 | 0 |
 | San Telmo | Sur | 11 | 0 | 2 | 0 | 1 | 4 | 8 | 0 | 0 |
-| Almagro | Oeste | 12 | 0 | 1 | 2 | 1 | 4 | 6 | 2 | 1 |
-| Belgrano | Norte | 12 | 1 | 3 | 0 | 1 | 2 | 4 | 1 | 0 |
 | Chacarita | Palermo y Chacarita | 12 | 3 | 0 | 1 | 1 | 3 | 5 | 1 | 0 |
-| Recoleta | Norte | 12 | 3 | 0 | 1 | 0 | 2 | 7 | 1 | 2 |
-| Villa Crespo | Palermo y Chacarita | 13 | 2 | 2 | 1 | 1 | 4 | 3 | 1 | 4 |
+| Recoleta | Norte | 12 | 3 | 0 | 1 | 0 | 2 | 7 | 1 | 3 |
+| Almagro | Oeste | 13 | 0 | 1 | 3 | 1 | 4 | 6 | 2 | 0 |
+| Belgrano | Norte | 13 | 2 | 3 | 0 | 1 | 2 | 4 | 1 | 0 |
 | Retiro | Centro | 14 | 3 | 0 | 0 | 1 | 2 | 8 | 0 | 0 |
+| Villa Crespo | Palermo y Chacarita | 15 | 2 | 2 | 1 | 3 | 4 | 3 | 1 | 3 |
 | San Nicolás | Centro | 21 | 0 | 1 | 3 | 5 | 8 | 10 | 1 | 3 |
-| Palermo | Palermo y Chacarita | 48 | 5 | 4 | 2 | 2 | 8 | 25 | 4 | 4 |
+| Palermo | Palermo y Chacarita | 50 | 6 | 5 | 2 | 2 | 8 | 25 | 4 | 4 |
 
 ## Candidatos
 
-33 en `content/gastronomia/candidatos.json` (15 con sello, 7 sin barrio todavía: lo da OpenStreetMap).
+29 en `content/gastronomia/candidatos.json` (12 con sello, 4 sin barrio todavía: lo da OpenStreetMap).
 
 ## Sellos por confirmar
 
