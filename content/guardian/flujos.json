@@ -1,7 +1,12 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-15T09:59:28.022Z",
+  "fecha": "2026-12-16T04:16:32.381Z",
   "results": [
+    {
+      "id": "fecha-especial-acciones",
+      "nombre": "Fecha especial: entra arriba y las acciones van en una fila sin WhatsApp repetido",
+      "ok": true
+    },
     {
       "id": "volver-con-filtros",
       "nombre": "Volver de una ficha trae los filtros y el lugar de la lista",
@@ -55,7 +60,8 @@
     {
       "id": "mi-salida",
       "nombre": "Guardadas (antes Mi salida): guardar lugares, el acceso no tapa pestañas ni barra fija, panel y link para votar",
-      "ok": true
+      "ok": false,
+      "error": "locator.getAttribute: Timeout 30000ms exceeded."
     },
     {
       "id": "hidratacion",
@@ -65,7 +71,8 @@
     {
       "id": "hoy-y-salida-armada",
       "nombre": "Qué hacer hoy en un barrio: franjas, sumar a mi salida y la salida armada que llega por WhatsApp",
-      "ok": true
+      "ok": false,
+      "error": "la portada no ofrece armar la salida con las guardadas"
     },
     {
       "id": "buscar-ideas-guardadas-juegos",

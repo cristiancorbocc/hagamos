@@ -1,107 +1,73 @@
 {
- "generatedAt": "2026-12-15T09:52:36.879Z",
+ "generatedAt": "2026-12-16T04:09:04.924Z",
  "base": "https://www.chehagamos.com",
- "pages": 1534,
- "seconds": 368,
+ "pages": 1546,
+ "seconds": 394,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
- "deadSources": [],
- "unreachableSources": [
-  {
-   "url": "https://gridxkart.com.ar/",
-   "what": "lugar gridx-kart-lanus",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://aracingsimuladores.com.ar/",
-   "what": "lugar a-racing-palermo",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://www.theargentineexperience.com/",
-   "what": "lugar the-argentine-experience",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://www.bebopclub.com.ar/",
-   "what": "agenda cur-bourbon-sweethearts-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://standupclubarg.com/donde-ver-standup-buenos-aires-recoleta",
-   "what": "lugar stand-up-club",
-   "status": "error: ETIMEDOUT"
-  },
+ "deadSources": [
   {
    "url": "https://hacoaj.org.ar/ponete-en-modo-verano-hacoaj/",
    "what": "lugar hacoaj-tigre-maliar",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "status": 404
+  }
+ ],
+ "unreachableSources": [
+  {
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-gran-rex",
+   "what": "lugar gran-rex",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
-   "what": "agenda cur-bebop-rb-collective-miercoles-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/multiteatro",
+   "what": "lugar multiteatro",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/a30cb231-d7e3-489e-81bc-04d0a1bc813e",
-   "what": "agenda cur-grito-sagrado-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/asociacion-amigos-de-la-astronomia",
+   "what": "lugar observatorio-amigos-astronomia",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/a0f47330-cab5-46cd-987e-a99ab1336304",
-   "what": "agenda cur-leo-garcia-mar-25-anos-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/gastronomico/puerto-cristal",
+   "what": "lugar puerto-cristal",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/6a8444cb-0f1b-4a36-827c-f84e6b9a91a1",
-   "what": "agenda cur-getz-y-gilberto-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-estancia-asador-criollo",
+   "what": "lugar la-estancia-asador-criollo",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/b5c4c63a-f2b1-413e-8fac-a061db13fce6",
-   "what": "agenda cur-homenaje-chucho-valdes-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/caf%C3%A9-de-la-u?page=1",
+   "what": "lugar cafe-de-la-u",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750",
-   "what": "agenda cur-gingersoul-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-borges",
+   "what": "lugar centro-cultural-borges",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21",
-   "what": "agenda cur-trio-sin-tiempo-new-york-sessions-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-luzuriaga",
+   "what": "lugar centro-cultural-luzuriaga",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20",
-   "what": "agenda cur-back-to-black-20-anos-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-camar%C3%ADn-de-las-musas",
+   "what": "lugar el-camarin-de-las-musas",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/0650eb7b-a21c-4f79-897a-20ce19820ca5",
-   "what": "agenda cur-marta-te-amo-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/chacarerean-teatre",
+   "what": "lugar chacarerean-teatre",
+   "status": "error: TimeoutError"
   },
   {
-   "url": "https://ticketera.bebopclub.com.ar/evento/d30b6ee5-a835-4073-bb15-cafba87f7c67",
-   "what": "agenda cur-coltrane-sound-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24",
-   "what": "agenda cur-burin-de-urquiza-giunta-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71",
-   "what": "agenda cur-brazil-buraschi-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
-   "what": "agenda cur-blues-brothers-choco-mike-bebop-2027",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-regio",
+   "what": "lugar teatro-regio",
+   "status": "error: TimeoutError"
   },
   {
    "url": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
