@@ -56,3 +56,8 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - Piezas del 13/12: Devoto "según con quién" 18:30 ganó (IG 100, 2 guardados; YouTube 61, +42 %); Barracas "cómo hacer" 22:00 ganó en IG (126, +40 %, 0 guardados: la hipótesis de guardar no se cumplió); mito o verdad 12:30 perdió (IG 73, YouTube 35); Recoleta cómo hacer 15:30 perdió (83 y 24); ranking de parques 08:00 mixto (112 y 27).
 - 08:00 sigue alto en IG (137, 112, 138); 12:30 el más flojo (53, 73, 28). Michelin 14/12: IG 138 y TikTok 292; Feria de San Telmo: YouTube 144, el máximo.
 - Threads: con el reintento a los 30 y 60 s (14/12 11:51), 4 de 5 turnos salieron en hora; el 15:30 del 14/12 siguió +14. Pendiente de confirmar con los turnos del 15/12.
+
+## 2026-12-16 (redes-datos, exploración, n=1 por tema; vara IG 119, TikTok 137, YouTube 40)
+- Feria con dato de uso (San Telmo, 14/12 15:30) ganó en las tres redes: IG 148 con 4 guardados, TikTok 310, YouTube 151.
+- Guía Michelin a las 08:00: TikTok 442, 3,2x la vara. Clima a las 12:30 ("¿Hoy llueve?"): IG 29, -76 %.
+- Sitio: Organic Social 27 de 374 sesiones del mes; las visitas desde redes casi no se quedan.

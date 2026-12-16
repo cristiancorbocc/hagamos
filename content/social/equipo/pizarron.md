@@ -188,3 +188,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - Placas: índice 0,7 (n=6) contra 0 del resto; YouTube placas 225 vistas (n=5) contra lista 122 (n=2).
 - 08:00 en TikTok promedia 82 vistas (n=3), -36 % contra 129 de la cuenta. Decidir anti-plan a las 48 h.
 - Sitio: 2 de 166 sesiones argentinas vienen de redes (1 %); proyección 2.420 contra 100.000. Sin datos del 08/12 y sin utm en IG, TikTok y YouTube.
+
+## 2026-12-16
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico).
+1. San Telmo 14/12 15:30: IG 148 (4 guardados), TikTok 310, YouTube 151; sobre la vara en las tres (119 / 137 / 40).
+2. Michelin 08:00: TikTok 442 (3,2x la vara), IG 138. "¿Hoy llueve?" 12:30: IG 29 (-76 %).
+3. Sitio: 374 sesiones en 15 días (7,5 % de 5.000; proyección 726); Organic Social 27 y casi nada se queda.
