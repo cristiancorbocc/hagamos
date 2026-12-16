@@ -2,13 +2,13 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **41 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **42 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (52 vistas, n=7); menos **15 a 25 s** (40, n=5).
-- Cómo arranca el título: más **otro** (54 vistas, n=5); menos **pregunta** (35, n=3).
-- Momento en el título: más **sin momento** (43 vistas, n=10); menos **con momento** (36, n=4).
-- Voz en off: más **sin voz** (42 vistas, n=9); menos **con voz** (40, n=5).
+- Duración: más **26 a 40 s** (50 vistas, n=8); menos **15 a 25 s** (43, n=4).
+- Cómo arranca el título: más **otro** (55 vistas, n=5); menos **pregunta** (35, n=4).
+- Momento en el título: más **sin momento** (43 vistas, n=11); menos **con momento** (39, n=3).
+- Voz en off: más **con voz** (43 vistas, n=4); menos **sin voz** (42, n=10).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -22,32 +22,32 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 41 | 0.4 |
+| placas | 14 | 42 | 0.4 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 7 | 52 | 0.7 |
-| 15 a 25 s | 5 | 40 | 0.2 |
+| 26 a 40 s | 8 | 50 | 0.6 |
+| 15 a 25 s | 4 | 43 | 0.3 |
 | más de 40 s | 1 (poco) | 11 | 0 |
 | sin dato | 1 (poco) | 5 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 5 | 54 | 0.8 |
-| número + categoría ("3 mercados…") | 5 | 40 | 0.2 |
-| pregunta | 3 | 35 | 0.3 |
+| otro | 5 | 55 | 0.8 |
+| número + categoría ("3 mercados…") | 4 | 43 | 0.3 |
+| pregunta | 4 | 35 | 0.3 |
 | "Qué hacer…" | 1 (poco) | 5 | 0 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 10 | 43 | 0.5 |
-| con momento | 4 | 36 | 0.3 |
+| sin momento | 11 | 43 | 0.5 |
+| con momento | 3 | 39 | 0.3 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 9 | 42 | 0.6 |
-| con voz | 5 | 40 | 0.2 |
+| con voz | 4 | 43 | 0.3 |
+| sin voz | 10 | 42 | 0.5 |
