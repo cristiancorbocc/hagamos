@@ -45,21 +45,21 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. Si sos porteño, las sacás las tres.\n\nMandáselo al que se cree más porteño. Más juegos en chehagamos.com\n\n#buenosaires #barriosporteños #retiro #abasto"
+    "caption": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\n\nMandáselo a quien va a errar en todas. Más juegos en chehagamos.com\n\n#buenosaires #barriosporteños #retiro #abasto"
   },
   "facebook": {
-    "text": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Cuántas sacaste? Más juegos porteños: https://www.chehagamos.com/juegos"
+    "text": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés? Mandáselo a quien va a errar en todas. Más juegos porteños: https://www.chehagamos.com/juegos"
   },
   "tiktok": {
     "format": "video",
     "title": "¿De qué barrio es?",
-    "caption": "Si sos porteño, las sacás en 3 segundos. ¿Cuántas sacaste? #buenosaires #barriosporteños #porteños"
+    "caption": "¿Qué tanta cultura porteña tenés? Mandáselo a quien va a errar en todas. #buenosaires #barriosporteños #porteños"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 1,
-    "total": 1,
+    "total": 6,
     "rol": "abre"
   }
 }

@@ -148,6 +148,8 @@ inscripción»).
 **5. ¿De qué barrio es?**
 - Barrios oficiales de CABA (los 48).
 - La trampa vale: «Abasto» no es barrio, es una zona de Balvanera.
+- Gancho de desafío, nunca de examen (dueño, 15/12/2026): «¿Qué tanta cultura porteña tenés?»; nunca «Si sos porteño, las sacás».
+- Cierre para mandar (dueño, 15/12/2026): «Mandáselo a quien va a errar en todas»; nunca «¿Cuántas sacaste?» ni «Mandáselo al que se cree más porteño». Vale para la voz, la pantalla y los textos de las 5 redes.
 
 **7. Armá tu salida** (aprobado por el dueño el 13/12/2026, primera pieza: un viernes en Villa Crespo)
 - Las 3 paradas abren el día de la salida (verificado en la fuente) y quedan a pie (recorrido real con `herramientas/mapa5.mjs`: calles de OpenStreetMap y ruta de routing.openstreetmap.de).
@@ -156,6 +158,8 @@ inscripción»).
 
 **11. La ciudad en números** (aprobado por el dueño el 13/12/2026, primera pieza: los 58 restaurantes de la Guía Michelin Buenos Aires 2026: 5 con estrella, 11 Bib Gourmand, 42 recomendados; fuente El Cronista, 31/07/2026)
 - El número sale de una fuente firme y se muestra en pantalla («Fuente: …»); fotos de referencia marcadas «Foto ilustrativa».
+- **El número del gancho es siempre el oficial, nunca el conteo de nuestra guía** (dueño, 15/12/2026: «puede que nuestra guía no tenga todos. Para no generar hate, datos oficiales»). Ej.: teatros → «más de 300 salas, según la Ciudad» (turismo.buenosaires.gob.ar), no «44 teatros». Lo de la guía puede ir después, dicho como «en nuestra guía elegimos 44». Si no hay número oficial, el tema no va en este molde.
+- **Nada cortado ni fuera de cuadro** (dueño, 15/12/2026: la etiqueta amarilla «NACIONAL» al costado de «CERVANTES» se salía): en la lista, la etiqueta va debajo del nombre, y nombres, número y cierre se achican solos para entrar (`Numeros.tsx`, `Puntaje` en `Mito.tsx`). Antes de subir, mirar la hoja de cuadros buscando texto cortado en los bordes.
 - Nada de pedidos que no suman: «Contalo en los comentarios» no pasó (dueño). El cierre es la pregunta sola.
 - La música acompaña el tema: alta gastronomía → clásica, no reggaetón (dueño, 13/12).
 - Métrica: compartidos a 7 días.

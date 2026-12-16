@@ -200,6 +200,8 @@ export const esPiezaDelDueno = (p) => /^\d{4}-\d{2}-\d{2}$/.test(p?.piezaDelDuen
  * @param {Record<string, any>} opts
  */
 function validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }) {
+  // Dueño 15/12/2026 (juego ¿De qué barrio es?): estas frases no vuelven; las reemplazan «¿Qué tanta cultura porteña
+  // tenés?» y «Mandáselo a quien va a errar en todas» (docs/REDES_MOLDES.md, formato 5).
   const e = [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '')) e.push('date con formato AAAA-MM-DD');
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(p.publishAt ?? '')) e.push('publishAt con formato HH:MM');
@@ -208,6 +210,7 @@ function validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }) {
   if (p.music !== undefined && p.music !== 'ninguna' && !trackById(p.music)) e.push(`music "${p.music}" no está en content/social/musica/catalogo.json`);
   const textos = [p.instagram?.caption, p.facebook?.text, p.tiktok?.caption, p.tiktok?.title, p.youtube?.title, p.youtube?.description, p.threads?.text];
   for (const t of textos) if (t && APP.test(t)) e.push(`dice “app”: “${t.slice(0, 50)}”`);
+  if ((p.date ?? '') >= hoy && (p.date ?? '') >= '2026-12-16') for (const t of textos) for (const x of frasesVedadas(t)) e.push(`frase vedada por el dueño: “${x}”`);
   if (!sinAgenda && (p.date ?? '') >= hoy) e.push(...agendaFaltanteProblems(p, agendaDelDia()));
   if (!sinAgenda && (p.date ?? '') >= hoy && /^\d{2}:\d{2}$/.test(p.publishAt ?? '') && /^https:\/\//.test(p.link ?? '')) {
     const vig = vigencia(p, agendaDelDia(), baEpoch(p.date, p.publishAt), p.date);
@@ -216,6 +219,10 @@ function validarPiezaDelDueno(p, { sinAgenda, agendaDelDia, hoy }) {
   if (p.threads && !p.threads.skip && /^https:\/\/www\.chehagamos\.com\//.test(p.link ?? '')) e.push(...threadsProblems(threadsText(p)).map((x) => `threads: ${x}`));
   return e;
 }
+
+const FRASES_VEDADAS = [/si sos porteñ[oa],? (las|la) sac[aá]s/i, /¿?cu[aá]ntas sacaste\??/i, /al que se cree m[aá]s porteñ[oa]/i];
+/** Frases que el dueño sacó de las piezas (15/12/2026). @param {string} t */
+export const frasesVedadas = (t) => FRASES_VEDADAS.map((r) => String(t ?? '').match(r)?.[0]).filter(Boolean);
 
 /**
  * La misma pieza no sale dos veces a la vista en Instagram (puntualidad.mjs lo marca en rojo; 13/12/2026: el reel de

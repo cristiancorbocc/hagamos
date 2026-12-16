@@ -986,29 +986,29 @@
    "stem": "2026-12-16-3",
    "date": "2026-12-16",
    "publishAt": "08:00",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "Palermo",
-   "serie": "sin-auto",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-14T17:14:03.372Z"
+   "at": "2026-12-16T01:37:18.844Z"
   },
   {
    "stem": "2026-12-16",
    "date": "2026-12-16",
    "publishAt": "12:30",
    "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
+   "variante": "tipo-papel",
+   "dominante": "papel",
    "densidad": "alta",
    "encuadre": "tipografico",
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "planificada",
-   "at": "2026-12-14T17:14:01.872Z"
+   "at": "2026-12-16T01:47:21.518Z"
   }
  ]
 }

@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2552642,
-  "seconds": 42.9,
+  "bitrate": 2513136,
+  "seconds": 41.7,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "de-que-barrio",
     "musica": "Música propia (afro groove 100), cortina fija"
   },
-  "at": "2026-12-14T20:38:17.929Z",
+  "at": "2026-12-16T01:37:21.039Z",
   "ok": true,
   "problems": [],
-  "sha256": "60b49c699e9139c3fd9beabbb5a3a331898c0b981fe439f8197d399ce0636daf"
+  "sha256": "31ea5e55b4c1818283a6eaae87fc653635c0a565f803d7042dec65f6221ac9cf"
 }

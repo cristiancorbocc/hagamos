@@ -1,11 +1,11 @@
 {
-  "guion": "074be220574021ca",
+  "guion": "8a9ad0299fadc21c",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2937484,
-  "seconds": 28.1,
+  "bitrate": 2506385,
+  "seconds": 31.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "«Elegant Music» (Pixabay Music, sin Content ID), cortina fija"
   },
-  "at": "2026-12-14T20:50:07.968Z",
+  "at": "2026-12-16T01:47:22.539Z",
   "ok": true,
   "problems": [],
-  "sha256": "00cf201a16357b17ef09855dd12f52f06bfccaf036d9e65d9be2b8836da054ba"
+  "sha256": "710399cfed65bfdfd0c86a12472fda928daf2f7845cb48d4fbb3301c095b75f0"
 }

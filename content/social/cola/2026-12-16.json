@@ -6,8 +6,8 @@
   "estilo": "noche",
   "music": "ninguna",
   "youtube": {
-    "title": "44 teatros de Buenos Aires: 20 en un solo barrio #Shorts",
-    "description": "En la guía de Che, hagamos hay 44 teatros de Buenos Aires: 25 en el centro, 11 en Palermo y Chacarita y 8 en el resto de la ciudad. Veinte están en San Nicolás, el barrio de la calle Corrientes. Todos: https://www.chehagamos.com/lugares/tipo/teatros\n\nFotos: Roberto Fiadone (CC BY-SA 3.0), ProtoplasmaKid (CC BY-SA 4.0), FLfotos (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #teatro #corrientes"
+    "title": "Más de 300 salas de teatro en Buenos Aires #Shorts",
+    "description": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad (turismo.buenosaires.gob.ar). En la guía de Che, hagamos elegimos 44: 25 en el centro, 11 en Palermo y Chacarita y 8 en el resto de la ciudad. Veinte están en San Nicolás, el barrio de la calle Corrientes. Todos: https://www.chehagamos.com/lugares/tipo/teatros\n\nFotos: Roberto Fiadone (CC BY-SA 3.0), ProtoplasmaKid (CC BY-SA 4.0), FLfotos (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #teatro #corrientes"
   },
   "pinterest": {
     "skip": true
@@ -22,16 +22,17 @@
   "link": "https://www.chehagamos.com/lugares/tipo/teatros",
   "piezaDelDueno": {
     "aprobada": "2026-12-13",
-    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026 (piloto: los 58 restaurantes Michelin). Esta pieza: los 44 teatros de la guía (conteo de src/places/places.ts al 14/12/2026), 20 en San Nicolás.",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026 (piloto: los 58 restaurantes Michelin). Esta pieza (cambio del dueño 15/12: gancho con el dato oficial, más de 300 salas según turismo.buenosaires.gob.ar): los 44 teatros de la guía (conteo de src/places/places.ts al 14/12/2026), 20 en San Nicolás.",
     "musica": "«Elegant Music» (Pixabay Music, sin Content ID), cortina fija"
   },
   "sources": [
+    "https://turismo.buenosaires.gob.ar/es/article/teatros",
     "https://www.chehagamos.com/lugares/tipo/teatros"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "44 teatros, 20 en un solo barrio",
+      "title": "Más de 300 salas de teatro",
       "subtitle": ""
     },
     {
@@ -42,21 +43,21 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "44 teatros de Buenos Aires en nuestra guía, y 20 están en un solo barrio: San Nicolás, el de la calle Corrientes.\n\n¿Cuántos pisaste? Contalo en los comentarios. Todos en chehagamos.com\n\nFotos: Roberto Fiadone, ProtoplasmaKid y FLfotos (Wikimedia Commons, CC BY-SA)\n\n#buenosaires #teatro #corrientes #teatroporteño"
+    "caption": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad.\n\nEn nuestra guía elegimos 44, y 20 están en un solo barrio: San Nicolás, el de la calle Corrientes.\n\n¿Cuántos pisaste? Contalo en los comentarios. Todos en chehagamos.com\n\nFotos: Roberto Fiadone, ProtoplasmaKid y FLfotos (Wikimedia Commons, CC BY-SA)\n\n#buenosaires #teatro #corrientes #teatroporteño"
   },
   "facebook": {
-    "text": "44 teatros de Buenos Aires en nuestra guía: 25 en el centro, 11 en Palermo y Chacarita y 8 en el resto de la ciudad. Y 20 están en un solo barrio, San Nicolás. ¿Cuántos pisaste? Todos acá: https://www.chehagamos.com/lugares/tipo/teatros"
+    "text": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad. En nuestra guía elegimos 44: 25 en el centro, 11 en Palermo y Chacarita y 8 en el resto de la ciudad. Y 20 están en un solo barrio, San Nicolás. ¿Cuántos pisaste? Todos acá: https://www.chehagamos.com/lugares/tipo/teatros"
   },
   "tiktok": {
     "format": "video",
-    "title": "44 teatros, 20 en un barrio",
-    "caption": "20 teatros en un solo barrio de Buenos Aires. ¿Cuántos pisaste? #buenosaires #teatro #corrientes"
+    "title": "Más de 300 salas de teatro",
+    "caption": "Más de 300 salas de teatro en Buenos Aires, según la Ciudad. ¿Cuántos pisaste? #buenosaires #teatro #corrientes"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 2,
-    "total": 2,
-    "rol": "cierra"
+    "total": 6,
+    "rol": "sigue"
   }
 }

@@ -24,8 +24,8 @@ export type CorteN = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; beat: number;
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
   fuente: string; icono?: 'estrella' | 'entrada'; pieFoto?: string;
-  gancho: { numero: number; arriba: string; tFin: number; abajo: { t: string; en: number }; chip: { t: string; en: number }; planos: Plano[] };
-  desg: { t: number; total: number; partes: Parte[] };
+  gancho: { numero: number; mas?: boolean; arriba: string; tFin: number; abajo: { t: string; en: number }; chip: { t: string; en: number }; planos: Plano[] };
+  desg: { t: number; total: number; titulo?: string; partes: Parte[] };
   dato: { t: number; lineas: { t: string; en: number }[]; sello: { t: string; en: number }; nombre: { t: string; en: number }; planos: Plano[] };
   lista: { t: number; titulo: string; nombres: { t: string; en: number; chip?: { t: string; en: number } }[]; planos: Plano[] };
   fin: { t: number; lineas: string[]; chip: { t: string; en: number } | null };
@@ -71,7 +71,8 @@ const Gancho: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       <div style={{ position: 'absolute', top: 230, left: M, fontFamily: F, fontWeight: 900, fontSize: 120, lineHeight: 0.95, letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 8px 34px rgba(0,0,0,0.65)' }}>{g.arriba}</div>
       <Sacudir en={fe} fuerza={34}>
         <div style={{ position: 'absolute', top: 330, left: 0, right: 0, textAlign: 'center', transform: `scale(${golpe})` }}>
-          <span style={{ fontFamily: F, fontWeight: 900, fontSize: 600, lineHeight: 1, letterSpacing: -30, color: SOL, textShadow: '0 14px 50px rgba(0,0,0,0.6)', fontVariantNumeric: 'tabular-nums' }}>{cuenta}</span>
+          {/* El número entra siempre en el ancho: 2 cifras a 600 px; «+300» se achica solo, contando con el golpe de 1,35 mientras cuenta (dueño 15/12/2026: nada cortado). */}
+          <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(600, Math.round(1300 / ((g.mas ? 1 : 0) + String(g.numero).length))), lineHeight: 1, letterSpacing: -30, color: SOL, textShadow: '0 14px 50px rgba(0,0,0,0.6)', fontVariantNumeric: 'tabular-nums' }}>{(g.mas ? '+' : '') + cuenta}</span>
         </div>
       </Sacudir>
       <div style={{ position: 'absolute', top: 960, left: M, right: M, textAlign: 'center', opacity: ab, transform: `translateY(${(1 - ab) * 60}px)` }}>
@@ -94,7 +95,7 @@ const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
   const ancho = COL * P + (COL - 1) * G;
   return (
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 30%, #2a1d12 0%, #0f1115 70%)' }}>
-      <div style={{ position: 'absolute', top: 190, left: M, fontFamily: F, fontWeight: 900, fontSize: 64, color: '#fff', opacity: 0.85, whiteSpace: 'nowrap' }}>{'DE LOS ' + d.total + ':'}</div>
+      <div style={{ position: 'absolute', top: 190, left: M, fontFamily: F, fontWeight: 900, fontSize: 64, color: '#fff', opacity: 0.85, whiteSpace: 'nowrap' }}>{d.titulo ?? 'DE LOS ' + d.total + ':'}</div>
       <div style={{ position: 'absolute', top: 300, left: (1080 - ancho) / 2, width: ancho, display: 'flex', flexWrap: 'wrap', gap: G }}>
         {color.map((col, i) => {
           const a = col ? interpolate(f, [desde[i], desde[i] + 5], [0, 1], { ...clamp, easing: POP }) : 0;
@@ -168,8 +169,11 @@ const Lista: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
           const ca = x.chip ? interpolate(f, [ce - 2, ce + 5], [0, 1], { ...clamp, easing: POP }) : 0;
           return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 26, opacity: a, transform: `translateX(${(1 - a) * 160}px)` }}>
             <div style={{ transform: `scale(${st}) rotate(${(1 - st) * -120}deg)` }}><Icono c={c} r={46} /></div>
-            <span style={{ fontFamily: F, fontWeight: 900, fontSize: 120, lineHeight: 1, letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>{x.t}</span>
-            {x.chip && <span style={{ fontFamily: F, fontWeight: 900, fontSize: 52, color: TIN, background: SOL, padding: '6px 22px 10px', borderRadius: 12, whiteSpace: 'nowrap', transform: `scale(${ca}) rotate(-4deg)`, opacity: ca }}>{x.chip.t}</span>}
+            {/* El chip va DEBAJO del nombre, nunca al costado: al costado de «CERVANTES» se salía del cuadro (dueño 15/12/2026). */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
+              <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(120, Math.round(1250 / x.t.length)), lineHeight: 1, letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>{x.t}</span>
+              {x.chip && <span style={{ fontFamily: F, fontWeight: 900, fontSize: 52, color: TIN, background: SOL, padding: '6px 22px 10px', borderRadius: 12, whiteSpace: 'nowrap', transform: `scale(${ca}) rotate(-4deg)`, transformOrigin: 'left center', opacity: ca }}>{x.chip.t}</span>}
+            </div>
           </div>;
         })}
       </div>

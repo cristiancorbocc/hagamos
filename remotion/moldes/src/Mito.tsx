@@ -281,7 +281,7 @@ export const Puntaje: React.FC<{ c: CorteM; dur: number }> = ({ c, dur }) => {
     <AbsoluteFill style={{ background: TIN }}>
       <div style={{ position: 'absolute', top: 260, left: M, right: M }}>
         {c.fin.lineas.map((l, i) => (
-          <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: 126, lineHeight: 0.95, letterSpacing: -5, color: i ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
+          <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(126, Math.round(1450 / Math.max(...c.fin.lineas.map((x) => x.length)))) /* entra siempre (dueño 15/12/2026) */, lineHeight: 0.95, letterSpacing: -5, color: i ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
         ))}
       </div>
       <div style={{ position: 'absolute', top: 600, left: M, right: M, display: 'flex', gap: 26, perspective: 900 }}>

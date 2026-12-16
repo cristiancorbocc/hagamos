@@ -48,6 +48,13 @@ contenido, no el molde. Un molde nuevo entra a `MOLDES` de `scripts/social/pieza
   una escapada en tren, con paraguas si llueve).
 - **Fotos**: Commons con crédito, nunca IA, Google Maps ni Unsplash; sin caras reconocibles ni marcas legibles.
 - **Paleta**: la del brandbook (`DESIGN.md`).
+- **Cifras oficiales** (dueño, 15/12/2026): un número que habla de «Buenos Aires» (cuántos teatros, bares, museos…) sale de
+  la fuente oficial (Ciudad, Nación, organismo del sello), nunca del conteo de nuestra guía; la guía se nombra aparte
+  («en nuestra guía elegimos 44»). Para no generar hate.
+- **Nada cortado** (dueño, 15/12/2026): ningún texto ni etiqueta sale del cuadro; las etiquetas van debajo del texto
+  largo, no al costado. Se revisa en la hoja de cuadros antes de subir.
+- **Copys de juego** (dueño, 15/12/2026): desafío («¿Qué tanta cultura porteña tenés?») y envío («Mandáselo a quien
+  va a errar en todas»); nunca «Si sos porteño, las sacás», «¿Cuántas sacaste?» ni «al que se cree más porteño».
 
 ## Pasos para sacar una pieza
 

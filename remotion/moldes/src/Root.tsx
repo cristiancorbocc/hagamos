@@ -317,7 +317,8 @@ const barrio: CorteB[] = [
   armarB('barrio-instagram', 'ig', ['¿DE QUÉ BARRIO ES?', 'SI SOS PORTEÑO, LAS SACÁS'], ['De', 'Si'], ['¿Cuántas', 'sacaste?'], ['Más juegos', 'porteños'], 260, 1.4),
   armarB('barrio-tiktok', 'tt', ['SI SOS PORTEÑO', 'LA SACÁS EN 3 SEGUNDOS'], ['Si', 'sacás'], ['Comentá', 'tu puntaje'], ['Seguí', 'jugando'], 300, 0.9),
   armarB('barrio-youtube', 'yt', ['¿DE QUÉ BARRIO ES?', '3 LUGARES DE BA'], ['De', 'Tres'], ['¿Cuántas', 'sacaste?'], ['Más juegos', 'porteños'], 220, 1.1),
-  armarB('barrio16-instagram', 'ig', ['¿DE QUÉ BARRIO ES?', 'SI SOS PORTEÑO, LAS SACÁS'], ['De', 'Si'], ['¿Cuántas', 'sacaste?'], ['Más juegos', 'porteños'], 260, 1.4, RONDAS16),
+  // Dueño 15/12/2026: nunca «si sos porteño, las sacás» ni «¿cuántas sacaste?»; gancho de desafío y envío a quien va a errar.
+  armarB('barrio16-instagram', 'ig16', ['¿DE QUÉ BARRIO ES?', '¿QUÉ TANTA', 'CULTURA PORTEÑA', 'TENÉS?'], ['De', 'Qué', 'cultura', 'tenés'], ['Mandáselo', 'a quien va a', 'errar en todas'], ['Más juegos', 'porteños'], 260, 1.4, RONDAS16),
 ];
 
 import { Cielo, BEAT_S, type CorteS, type PlanS } from './Cielo';
@@ -698,12 +699,14 @@ const armarN16 = (red: string, zonaAbajo: number, cola: number, mus = MUS_N): Co
     return { at, fin: at + e.t + e.d, w: (n: string) => { const x = v.find((p) => limpia(p.w) === limpia(n)); if (!x) throw new Error('falta ' + n + ' en ' + k); return at + x.t; } }; };
   const P = (src: string, x: number, credito: string, w = 0.42, y = 0.5) => ({ src: 'p16/' + src, a: { x, y, w }, b: { x: x + 0.03, y, w: w * 0.86 }, credito });
   const PK = 'ProtoplasmaKid, CC BY-SA 4.0', FL = 'FLfotos, CC BY-SA 4.0', RF = 'Roberto Fiadone, CC BY-SA 3.0', SC = 'Secretaría de Cultura de la Nación, CC BY-SA 2.0', JR = 'Jrivell, CC BY-SA 3.0';
-  const i0 = poner('16-intro', 0.02);
-  const gancho = { numero: 44, arriba: 'BUENOS AIRES', tFin: i0.w('cuatro'), abajo: { t: 'TEATROS', en: i0.w('teatros') }, chip: { t: 'EN NUESTRA GUÍA', en: i0.w('guía') },
+  // Dueño 15/12/2026: el número del gancho es el oficial (más de 300 salas, turismo.buenosaires.gob.ar), nunca el conteo
+  // de nuestra guía; lo de la guía va después y dicho como «en nuestra guía elegimos 44».
+  const i0 = poner('16-intro2', 0.02);
+  const gancho = { numero: 300, mas: true, arriba: 'BUENOS AIRES', tFin: i0.w('trescientas'), abajo: { t: 'SALAS DE TEATRO', en: i0.w('teatro') }, chip: { t: 'SEGÚN LA CIUDAD', en: i0.w('Ciudad') },
     planos: [P('cerv2.jpg', 0.5, RF, 0.4), P('cor3.jpg', 0.5, PK, 0.9, 0.55), P('rex2.jpg', 0.45, FL, 0.42)] };
   let t = arriba(i0.fin + 0.25);
-  const t1 = t; const v1 = poner('16-desg', t1 + 0.1);
-  const desg = { t: t1, total: 44, partes: [
+  const t1 = t; const v1 = poner('16-desg2', t1 + 0.1);
+  const desg = { t: t1, total: 44, titulo: 'EN NUESTRA GUÍA, 44:', partes: [
     { n: 25, label: 'EN EL CENTRO', en: v1.w('Veinticinco'), color: '#ff4a1c' },
     { n: 11, label: 'PALERMO Y CHACARITA', en: v1.w('once'), color: '#ffc21a' },
     { n: 8, label: 'EL RESTO', en: v1.w('ocho'), color: '#ffffff' } ] };
@@ -725,7 +728,7 @@ const armarN16 = (red: string, zonaAbajo: number, cola: number, mus = MUS_N): Co
     if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
     else pal.push({ ...x, t: x.t + desde }); }
   const e = cv[cv.length - 1];
-  return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'guía de Che, hagamos (44 teatros al 14/12/2026)', icono: 'entrada', pieFoto: 'Fotos: ', gancho, desg, dato, lista, fin,
+  return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'turismo.buenosaires.gob.ar (más de 300 salas) y guía de Che, hagamos (44)', icono: 'entrada', pieFoto: 'Fotos: ', gancho, desg, dato, lista, fin,
     web: { voz: '', desde, lineas: ['Más datos así,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
 };
 const numeros: CorteN[] = [
