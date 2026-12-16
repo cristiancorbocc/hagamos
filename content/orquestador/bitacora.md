@@ -3,6 +3,24 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (16/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
+
+**Estado: 🔴** (redes de mañana sin piezas: necesita al dueño; lo demás, en verde o anotado).
+
+- **Verificado de ayer:** informe de redes en verde (16/12 09:10). Sitio responde (526 ms la más lenta), guardián 1547 páginas sin problemas, 427 planes vigentes. Las placas de las reservas de feriado no se ven más: con «solo moldes desde el 16/12» las reservas no se usan.
+- **🔴 Cola del 17/12 vacía (6 turnos)** → `social-media-manager`: no la arma y tiene razón. Desde el 16/12 la rutina solo acepta moldes (`social-8x4.md` §1, dueño 14/12), y un molde sale de una sesión con Remotion: no hay Remotion ni voz de Elena en la nube. No es una falla de la rutina: el criterio deja ese hueco. **Aviso al dueño por notificación** y 👤 nuevo. **Arreglo del control:** el parte la daba «al día» porque la carpeta se tocó a las 00:29 → `evaluarColaManana` (desde las 10:00, sin archivos de mañana, va a rojo). Test en `orquestador.test.ts`, 30/30, y el parte ya la marca en rojo.
+- **🔴 Pistas de redes «673 min tarde» era falso:** el Worker las pidió a las 00:45 y guardaron a las 00:46. La cron de GitHub largó 11 h tarde y su commit tapaba al primero. El parte mide ahora el **primer** guardado desde la hora programada (`corridaAMedir` en `horarios.mjs`, test nuevo): 🟢 25 min. Con esto queda verificado que el dueño **ya pegó el reloj de Cloudflare** (pide las pistas desde el 14/12), así que sale ese pendiente.
+- **Alarma #37 (CI) abierta, con CI en verde desde las 07:29:** falló `qa:flujos` 5 veces hasta las 06:53 y después volvió a verde. La alarma no se cerró porque `alarma.yml` (cron cada 15 min) la largó GitHub 2 veces por día. `workflow_run` lo frena el control de seguridad (bien). **Arreglo:** el Worker pide `alarma.yml` en cada turno de redes, unas 16 veces por día (`turno()` en `worker.mjs`; si ese pedido falla, el de redes sale igual; test en `reloj.test.ts`, 7/7). Para que corra hay que pegar el Worker → 👤.
+- **Resumen semanal 🔴 (169 min el lunes):** ya se sabía: es el relanzado a mano del 14/12. Queda en rojo hasta el lunes 21, que es su próxima corrida.
+- **🟡 Livepass y AllAccess sin leer (1 d):** AllAccess es el 403 de siempre. Livepass se mira en la corrida de las 23:30.
+- **Control del miércoles (SEO/GEO)** → `analista-seo-geo`. Google cae porque cae la demanda, no la posición (8 a 10). Lo que traía eran el feriado del 8 (70 clics) y la final de polo. Navidad y 31/12 suben desde el 20/12. Top 5 por impresiones: albamonte (251, pos. 10,5), al fondo bar (101, pos. 8,8) y tres de «a qué hora es la final de polo» (evento terminado). En las 3 búsquedas tipo IA (qué hacer hoy, este finde, Navidad 2026) **no aparecemos**: salen Time Out, turismo.buenosaires.gob.ar, Forbes, Meteored e iProfesional. Tareas 14 a 17 en `content/seo/prioridades.md` (commit fda32c48). La 16 (Navidad en la Ciudad, Banda Sinfónica en la Usina 18/12) es para `curador-agenda`.
+
+**Mejora del día:** `/agenda/hoy` para «qué hacer hoy en Buenos Aires» (M-1612): ≥ 30 impresiones al 23/12; la línea base es 1.
+
+**A verificar (23:30 y mañana):** cola del 17/12 con moldes antes de las 08:00 (si no hay, ese día no sale nada: decisión del dueño); alarma #37 cerrada; Livepass leída; tarea 16 en la curaduría.
+
+👤 Nuevos: moldes del 17/12 en adelante y volver a pegar el Worker (alarma). Sacado: reloj de Cloudflare (hecho).
+
 ## Orquestador (15/12/2026 11:30) · corrida completa (martes: UX/UI)
 
 **Estado: 🔴 → 🟡** (el informe de redes queda en verde con este push; el "resumen semanal 169 min tarde" es el relanzado a mano de ayer, que sí guardó).

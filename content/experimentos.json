@@ -360,6 +360,38 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (15/12/2026)"
+    },
+    {
+      "id": "M-1612-que-hacer-hoy",
+      "area": "seo",
+      "titulo": "/agenda/hoy responde «qué hacer hoy en Buenos Aires»",
+      "hipotesis": "Si /agenda/hoy lleva la búsqueda exacta y el día en título, H1 y descripción (tarea 15 de prioridades SEO), entra en las búsquedas de «qué hacer hoy» donde hoy salen Time Out y turismo.buenosaires.gob.ar y no aparecemos.",
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          {
+            "tipo": "consultas",
+            "match": ["que hacer hoy", "qué hacer hoy", "planes hoy", "agenda buenos aires hoy", "que hacer en buenos aires hoy"],
+            "campo": "impressions",
+            "op": ">=",
+            "valor": 30,
+            "nota": "búsquedas de «qué hacer hoy» en Buenos Aires"
+          }
+        ]
+      },
+      "fuente": "content/analytics/latest.json → searchConsole.queries",
+      "linea_base": {
+        "valor": 1,
+        "nota": "1 impresión en 28 días (16/11 a 14/12, «agenda buenos aires hoy», pos. 35); WebSearch del 16/12: no aparecemos en «qué hacer hoy en Buenos Aires»"
+      },
+      "umbral": {
+        "texto": "30 impresiones o más en búsquedas de «qué hacer hoy» al 23/12"
+      },
+      "inicio": "2026-12-16",
+      "lectura": "2026-12-23",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (16/12/2026)"
     }
   ]
 }

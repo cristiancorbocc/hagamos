@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, crones, evaluarReloj, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
+import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, corridaAMedir, crones, evaluarReloj, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { empujarConReintentos } from '../../scripts/lib/git-token.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -46,6 +46,18 @@ describe('horarios de los robots', () => {
     expect(no.nota).toContain('no llegó');
     expect(ev(null, prog + 4 * 3600e3).estado).toBe(ROJO);
     expect(peorReloj([{ estado: VERDE }, { estado: AMARILLO }])).toBe(AMARILLO);
+  });
+
+  it('mide el primer guardado desde la hora programada: una cron atrasada no tapa al reloj de Cloudflare', () => {
+    const p = utc('2026-12-16T03:20:00');
+    const reloj = utc('2026-12-16T03:46:00'); // lo pidió el Worker a las 00:45 ART
+    const cronTarde = utc('2026-12-16T14:34:00'); // GitHub largó la cron 11 h después
+    const ayer = utc('2026-12-15T23:23:00');
+    expect(corridaAMedir([cronTarde, reloj, ayer], p)).toBe(reloj);
+    expect(evaluarReloj(robot, { ahoraMs: cronTarde, programadaMs: p, corridaMs: corridaAMedir([cronTarde, reloj, ayer], p) }).estado).toBe(VERDE);
+    // sin guardado desde la hora programada: el último, para que se vea "no llegó"
+    expect(corridaAMedir([ayer, utc('2026-12-15T03:46:00')], p)).toBe(ayer);
+    expect(corridaAMedir([], p)).toBeNull();
   });
 
   it('el parte muestra la tabla de puntualidad y suma al estado general', () => {

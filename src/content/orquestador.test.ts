@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarGuardian, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarGuardian, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -272,4 +272,18 @@ describe('piso de 1000 planes (dueño, 14/12/2026)', () => {
     expect(evaluarPisoPlanes(portada('1.120'))).toMatchObject({ estado: VERDE, total: 1120 });
   });
   it('sin contador en la portada avisa en amarillo', () => expect(evaluarPisoPlanes('<html></html>').estado).toBe(AMARILLO));
+});
+
+describe('cola de mañana', () => {
+  const al = { id: 'redes-cola', area: 'Redes', nombre: 'Rutina de redes', arregla: 'social-media-manager', estado: VERDE, nota: 'al día' };
+  it('desde las 10:00, sin archivos de mañana, la rutina de redes va a rojo aunque la carpeta se haya tocado', () => {
+    const r = evaluarColaManana(al, { archivosManana: 0, hora: 11, manana: '2026-12-17' });
+    expect(r.estado).toBe(ROJO);
+    expect(r.nota).toContain('2026-12-17');
+  });
+  it('antes de las 10:00, o con la cola armada, no cambia; y solo mira la señal de la cola', () => {
+    expect(evaluarColaManana(al, { archivosManana: 0, hora: 8, manana: 'x' }).estado).toBe(VERDE);
+    expect(evaluarColaManana(al, { archivosManana: 6, hora: 11, manana: 'x' }).estado).toBe(VERDE);
+    expect(evaluarColaManana({ ...al, id: 'pinterest' }, { archivosManana: 0, hora: 11, manana: 'x' }).estado).toBe(VERDE);
+  });
 });

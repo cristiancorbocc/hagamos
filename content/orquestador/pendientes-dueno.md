@@ -7,14 +7,25 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- 👤 **Che, falta volver a pegar el reloj de Cloudflare** (13/12/2026). Las pistas de redes (posts de Instagram para
-  que el curador encuentre planes) no corrieron solas la primera noche: GitHub no largó la cron de las 00:20 y hoy las
-  pedí a mano (verde). El Worker nuevo las pide a las 00:45 si GitHub no las largó (sumado a main hoy con tu OK).
-  Paso a paso: 1) entrá a dash.cloudflare.com → **Workers & Pages** → `reloj-redes`; 2) tocá **Edit code**, borrá todo,
-  abrí en GitHub `infra/reloj-redes/worker.mjs` (botón **Raw**), copiá todo, pegalo y tocá **Deploy**; 3) en
-  **Settings** → **Trigger Events**, buscá la cron `45 6,7,9 * * *`, tocá editar, cambiala por `45 3,6,7,9 * * *` y
-  guardá. Sale bien si en **Trigger Events** ves `45 3,6,7,9 * * *` y mañana en GitHub → Actions → "Pistas de redes"
-  hay una corrida a la madrugada. Si ya lo hiciste, ignoralo: lo saco en la próxima corrida.
+- 👤 **Che, faltan los moldes de redes del 17/12 en adelante** (16/12/2026). Mañana jueves no sale nada en las 5
+  redes: la cola del 17/12 está vacía. Desde el 16/12 solo valen moldes (tu orden del 14/12), y un molde sale de una
+  sesión con Remotion que la nube no tiene, así que la rutina de las 06:00 no puede armarlos. Te propongo dos cosas:
+  (a) hoy, una sesión en tu compu que arme los 6 moldes del 17/12; (b) que decidas qué sale un día sin moldes. Mi
+  propuesta: placas aprobadas solo para cubrir el hueco, con el mismo control de calidad. Si no decidís nada, ese día
+  queda en silencio. Paso a paso de (a): 1) en tu compu abrí Claude Code en la carpeta `hagamos` (la del proyecto);
+  2) pegá este pedido: «Armá los 6 moldes del 17/12 según docs/REDES_MOLDES.md, sección Cómo sale un molde hoy, y
+  cargalos con scripts/social/pieza-molde.mjs en los stems 2026-12-17-3 (08:00, el primero), 2026-12-17, -6, -7, -8
+  y -4 (22:00, comercial de Agenda)»; 3) cuando termine, en PowerShell, dentro de la carpeta, corré
+  `& "C:\Users\ACER\.local\node\node.exe" scripts/social/validate.mjs 2026-12-17`. Salió bien si no muestra
+  errores y en GitHub → `content/social/cola` aparecen los archivos `2026-12-17…`. Para (b), respondeme «placas sí» o
+  «silencio» en tu próxima charla.
+- 👤 **Che, falta volver a pegar el código del reloj de Cloudflare** (16/12/2026; el pegado del 13/12 ya funciona,
+  gracias). La alarma de robots caídos tiene que correr cada 15 min, pero GitHub la larga unas 2 veces por día: hoy el
+  aviso #37 del CI te llegó 3 h tarde y siguió abierto horas después de volver a verde. El Worker nuevo pide la alarma
+  en cada turno de redes (unas 16 veces por día). Esta vez no hay que tocar la cron. Paso a paso: 1) entrá a
+  dash.cloudflare.com → **Workers & Pages** → `reloj-redes`; 2) tocá **Edit code** y borrá todo; 3) en GitHub abrí
+  `infra/reloj-redes/worker.mjs`, tocá **Raw**, copiá todo, pegalo en Cloudflare y tocá **Deploy**. Salió bien si en
+  GitHub → **Actions** → «Alarma de robots» aparecen corridas «workflow_dispatch» a los :57, :12, :27 o :42.
 - 👤 **Che, faltan las destacadas de Instagram con Albus** (11/12/2026). Son la vidriera del perfil para quien llega
   por un reel. Instagram no deja crearlas por la API y vos elegiste armarlas desde la app (DECISIONS 11/12). Tapas:
   `content/social/presentacion/albus/destacadas/` (Qué es, Hoy, Gratis, Barrios, Historias, Escapadas). Paso a paso:

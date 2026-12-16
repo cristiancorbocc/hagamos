@@ -64,8 +64,24 @@ export async function robotDiario(env, scheduledTime, fetchImpl = globalThis.fet
   return `pedido ${robot.workflow}`;
 }
 
+// Alarma de robots (16/12/2026): su cron de cada 15 min la larga GitHub unas 2 veces por día, así un robot caído
+// avisaba horas tarde y el aviso seguía abierto horas después de volver a verde (#37). Con cada pedido de redes
+// (~16 por día) el Worker pide también la alarma; si ese pedido falla, el de redes no se entera.
+export const ALARMA = 'alarma.yml';
+
+/** Turno de redes y, después, la alarma de robots. Devuelve qué pidió. */
+export async function turno(env, fetchImpl = globalThis.fetch) {
+  await dispatch(env, fetchImpl);
+  try {
+    await dispatch(env, fetchImpl, ALARMA);
+    return `pedido ${WORKFLOW} y ${ALARMA}`;
+  } catch {
+    return `pedido ${WORKFLOW}`;
+  }
+}
+
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(event?.cron === CRON_DIARIOS ? robotDiario(env, event.scheduledTime) : dispatch(env));
+    ctx.waitUntil(event?.cron === CRON_DIARIOS ? robotDiario(env, event.scheduledTime) : turno(env));
   },
 };

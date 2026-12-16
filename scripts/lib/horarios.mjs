@@ -84,5 +84,18 @@ export function evaluarReloj(robot, { ahoraMs, programadaMs, corridaMs }) {
   return { ...base, estado, atrasoMin: espera, nota: `tocaba ${horario} y no llegó (van ${espera} min)${corridaMs == null ? '' : `; lo último fue ${hhmm(corridaMs)}`}` };
 }
 
+/**
+ * Hora que se mide: el PRIMER guardado desde la hora programada (no el último). Si GitHub larga tarde la cron después
+ * de que el reloj de Cloudflare ya la pidió a tiempo, el segundo commit no tiene que tapar al primero (16/12/2026: las
+ * pistas guardaron 00:46 y la cron atrasada 11:34 las marcaba 673 min tarde). Sin guardado desde entonces, el último.
+ * `tiemposMs`: horas de los commits del robot, en cualquier orden.
+ */
+export function corridaAMedir(tiemposMs, programadaMs) {
+  const ts = tiemposMs.filter((t) => Number.isFinite(t) && t > 0);
+  if (!ts.length) return null;
+  const desde = programadaMs == null ? [] : ts.filter((t) => t >= programadaMs);
+  return desde.length ? Math.min(...desde) : Math.max(...ts);
+}
+
 /** Peor estado de la lista. */
 export const peorReloj = (rs) => (rs.some((r) => r.estado === ROJO) ? ROJO : rs.some((r) => r.estado === AMARILLO) ? AMARILLO : VERDE);

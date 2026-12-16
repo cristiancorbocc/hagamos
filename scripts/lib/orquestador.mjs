@@ -67,6 +67,17 @@ const diasEntre = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.pars
  * Semáforo de una señal. `edadHoras`: horas desde el último commit en sus rutas (null = nunca o sin rutas).
  * `fechaBit`: fecha de su bitácora; `hoy`: fecha de Buenos Aires.
  */
+/**
+ * La rutina de redes (06:00) arma la cola de MAÑANA. Que la carpeta se haya tocado no alcanza (16/12/2026: un arreglo
+ * de los videos de hoy a las 00:29 la dejaba "al día" y la cola del 17/12 no existía). Desde las 10:00 de Buenos Aires,
+ * sin ningún archivo de mañana en la cola, la señal va a rojo.
+ */
+export function evaluarColaManana(senal, { archivosManana, hora, manana }) {
+  if (senal.id !== 'redes-cola' || hora < 10 || archivosManana > 0) return senal;
+  const nota = `la cola de mañana (${manana}) no existe`;
+  return { ...senal, estado: ROJO, nota: senal.nota === 'al día' ? nota : `${senal.nota} · ${nota}` };
+}
+
 export function evaluarSenal(senal, { edadHoras = null, fechaBit = null, hoy }) {
   const notas = [];
   let estado = VERDE;

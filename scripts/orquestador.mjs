@@ -8,11 +8,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
-import { ROBOTS_RELOJ, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
+import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
@@ -60,16 +60,27 @@ const edadDe = (s) => {
   const edades = s.rutas.map((r) => edadHoras([r]));
   return edades.some((e) => e == null) ? null : Math.max(...edades);
 };
+const manana = fechaBA(now + 864e5);
+const archivosManana = (() => {
+  try {
+    return readdirSync('content/social/cola').filter((f) => f.startsWith(manana)).length;
+  } catch {
+    return 0;
+  }
+})();
 const senales = SENALES.map((s) =>
-  evaluarSenal(s, { edadHoras: edadDe(s), fechaBit: s.bitacora ? fechaBitacora(leerTexto(s.bitacora)) : null, hoy }),
+  evaluarColaManana(
+    evaluarSenal(s, { edadHoras: edadDe(s), fechaBit: s.bitacora ? fechaBitacora(leerTexto(s.bitacora)) : null, hoy }),
+    { archivosManana, hora: Number(hora.slice(0, 2)), manana },
+  ),
 );
 
 // 1b) Puntualidad de los robots de Actions: el cron (del propio flujo) contra la hora de su último commit en main.
 const relojes = ROBOTS_RELOJ.map((r) => {
   try {
     const prog = ultimaProgramada(now, crones(leerTexto(`.github/workflows/${r.flujo}`)));
-    const ts = Number(git('log', '-1', `--author=${r.autor}`, '--format=%ct'));
-    return evaluarReloj(r, { ahoraMs: now, programadaMs: prog, corridaMs: ts ? ts * 1000 : null });
+    const ts = git('log', '-20', `--author=${r.autor}`, '--format=%ct').split(/\s+/).map((t) => Number(t) * 1000);
+    return evaluarReloj(r, { ahoraMs: now, programadaMs: prog, corridaMs: corridaAMedir(ts, prog) });
   } catch (e) {
     return { id: r.id, nombre: r.nombre, estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` };
   }
