@@ -1,25 +1,26 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-15 23:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 00:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 15 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 48 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 22:00 | Che, hagamos: escapadas | – | – | – | – | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 108 | 1 / 3 / 0 | 6.5 % | – | – | – |
+| 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 18 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 54 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
-| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 128 | 0 / 0 / 0 | 1.6 % | – | – | – |
-| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 91 | 0 / 1 / 1 | 4.4 % | – | – | – |
+| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 130 | 0 / 0 / 0 | 1.5 % | – | – | – |
+| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 98 | 0 / 1 / 1 | 5.1 % | – | – | – |
 | 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 93 | 1 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
-| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 93 | 0 / 0 / 0 | 2.2 % | – | – | – |
+| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 94 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 106 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 148 | 4 / 0 / 0 | 6.8 % | – | – | – |
 | 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | 29 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | 138 | 2 / 0 / 0 | 2.9 % | – | – | – |
 | 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | 126 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 101 | 2 / 0 / 0 | 2.0 % | 15 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | 102 | 2 / 0 / 0 | 2.0 % | 15 | 0 / 0 / 0 | 0.0 % |
 | 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 83 | 0 / 0 / 0 | 1.2 % | 136 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-13 12:30 | Tres lugares de historia: ¿mito o verdad? | Mito o verdad con tres lugares de historia, gancho de pregunta y cierre "guardalo", a las 12:30 | 73 | 0 / 1 / 0 | 1.4 % | – | – | – |
 | 2026-12-13 08:00 | 3 parques para un domingo a la mañana | Ranking 3, 2, 1 de parques del norte porteño con cierre "mandáselo", a las 08:00 | 112 | 0 / 0 / 0 | 1.8 % | – | – | – |

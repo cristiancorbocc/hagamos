@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-15T23:43:50.747Z",
+  "fetchedAt": "2026-12-16T01:00:46.970Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110371411566504",
+      "createdAt": "2026-12-16T00:59:30+0000",
+      "url": "https://www.facebook.com/reel/2278673846198421/",
+      "text": "¿Finde largo y no sabés adónde ir?\nEscapadas a menos de 4 horas en auto y destinos en avión de 2 a 4 días, cada una con cuánto tardás y qué hacer. Sin cuenta y ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110355733566504",
       "createdAt": "2026-12-15T23:30:04+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-12T21:44:51+0000",
       "url": "https://www.facebook.com/reel/2368176657312686/",
       "text": "¿Jugar El juego del calamar de verdad? Llega a Buenos Aires como experiencia en vivo.\nLa experiencia inmersiva llega a BA Ferial (ex Costa Salguero, Palermo) en",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109228117566504",
-      "createdAt": "2026-12-12T21:29:57+0000",
-      "url": "https://www.facebook.com/reel/2582164068974701/",
-      "text": "Tres pizzerías clásicas para un sábado: El Cuartito (Retiro), Las Cuartetas y Güerrín (San Nicolás). Es un orden editorial.\nConfirmá días y horarios en la fuent",
       "reactions": 0,
       "comments": 0,
       "shares": 0
