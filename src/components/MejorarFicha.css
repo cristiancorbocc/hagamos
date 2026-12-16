@@ -1,0 +1,182 @@
+/* ¿Es tu lugar? Mejorar mi ficha (16/12/2026): caja sobria y formulario con fotos en las fichas de comer y beber. */
+.mejorar-ficha {
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.mejorar-ficha > h2 {
+  margin-top: 0;
+}
+
+.mejorar-ficha__form {
+  display: grid;
+  gap: var(--s4);
+}
+
+.mejorar-ficha__fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--s4);
+}
+
+.mejorar-ficha__campo {
+  display: grid;
+  gap: var(--s1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mejorar-ficha__campo > label,
+.mejorar-ficha__campo > legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.mejorar-ficha__campo input:not([type='checkbox']):not([type='file']),
+.mejorar-ficha__campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16 px: iOS no hace zoom al enfocar */
+}
+
+.mejorar-ficha__campo textarea {
+  resize: vertical;
+}
+
+.mejorar-ficha__campo input:focus-visible,
+.mejorar-ficha__campo textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.mejorar-ficha__campo input[aria-invalid='true']:not([type='checkbox']) {
+  border-color: var(--error-text);
+}
+
+.mejorar-ficha__ayuda,
+.mejorar-ficha__nota,
+.mejorar-ficha__opcional,
+.mejorar-ficha__cuenta {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.mejorar-ficha__error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--error-text);
+}
+
+.mejorar-ficha__miniaturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--s2);
+  margin: var(--s1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mejorar-ficha__miniaturas li {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.mejorar-ficha__miniaturas img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.mejorar-ficha__quitar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.72);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mejorar-ficha__quitar:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.mejorar-ficha__sumar {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 12px;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mejorar-ficha__sumar:hover,
+.mejorar-ficha__sumar:focus-within {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mejorar-ficha__sumar:focus-within {
+  box-shadow: var(--focus);
+}
+
+.mejorar-ficha__mas {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.mejorar-ficha__campo > .mejorar-ficha__permiso {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s2);
+  align-items: start;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.mejorar-ficha__permiso input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--brand);
+}
+
+.mejorar-ficha__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.mejorar-ficha__listo h3 {
+  margin-top: 0;
+}
+
+.mejorar-ficha__listo h3:focus {
+  outline: none;
+}

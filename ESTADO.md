@@ -5,7 +5,7 @@ Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
-- **Pedido de fotos a lugares (desde 15/12):** tarea local `che-hagamos-fotos-lugares` todos los días 9:07: procesa respuestas (fotos cedidas → `scripts/fotos-cedidas.mjs` → ficha), recordatorios día 7 y 14, 30+ pedidos nuevos por mail. Datos privados fuera del repo. Desde el 15/12 también atiende primero los pedidos del botón "Mejorá tu ficha gratis" (`/para-lugares`; se escribe desde Gmail, Outlook, el programa de mail o copiando el texto, porque sin programa de mail el mailto no abre nada): valida que el mail sea del dominio del lugar o esté publicado en su web/redes y responde en 48 h.
+- **Pedido de fotos a lugares (desde 15/12):** tarea local `che-hagamos-fotos-lugares` todos los días 9:07: procesa respuestas (fotos cedidas → `scripts/fotos-cedidas.mjs` → ficha), recordatorios día 7 y 14, 30+ pedidos nuevos por mail. Datos privados fuera del repo. Desde el 16/12 atiende primero los pedidos del formulario "¿Es tu lugar? Mejorar mi ficha" (`/para-lugares`): valida el mail del lugar, le pide "Confirmo" a esa casilla y solo con la respuesta publica (48 h).
 Horas de Buenos Aires (UTC−3).
 
 | Hora | Qué | Dónde | Deja rastro en |
@@ -86,6 +86,7 @@ Horas de Buenos Aires (UTC−3).
   Metropolitan (interpolado).
 - **Barrios sin planes (11/12):** de 22 quedaron 17: sumadas 5 Colonias Deportivas de Verano 2027 (Parque Patricios, Parque Chacabuco, Saavedra, Parque Avellaneda, Villa Soldati). Las muestras de centros culturales ya terminaron; falta fuente con fechas para el resto (Flores, Lugano, Villa Luro, etc.).
 ## Pendiente (responsable: Claude salvo 👤)
+- **👤 Formulario «Mejorar mi ficha» (16/12):** listo y probado en local, apagado hasta que el dueño active Email Routing en chehagamos.com, verifique chehagamos@gmail.com como destino y sume al token de GitHub «Workers Scripts: Edit» y «Workers Routes: Edit» (pasos en `infra/fichas/README.md`). Después: Actions → Worker de fichas → Run workflow, prender `FORMULARIO_FICHA_ACTIVO` y probar con un envío real.
 
 - 👤 **Votar en /votar (16/12, dueño: "cuando quiero votar me vuelve a enviar el WhatsApp"; quiere que otro del grupo pueda sumar opciones):** sin servidor, votar solo puede pasar por WhatsApp. Opciones planteadas: A) votación en cadena dentro del link + "Sumar otra opción" (gratis, sin servidor, igual pasa por WhatsApp); B) votación de verdad con una base chica de Cloudflare (D1, plan gratis): votar con un toque, resultados en vivo y sumar opciones ahí mismo, pero rompe la regla "sin backend" y necesita su OK para conectar el servicio. Recomendada: B. Después: bloque "Cerca mío, ahora" + buscador de frases en Ideas y "Cómo llego" en transporte público.
 - **Pedido de fotos (15/12):** 30 mails el 15/12. Tras la búsqueda a fondo, 55 de 276 lugares publican mail (20 %): quedan 21 para el 16/12 y después solo los lugares nuevos del curador y las re-búsquedas a 30 días. El dueño eligió seguir solo con gastronomía; avisarle cuando el ritmo caiga debajo de 30.

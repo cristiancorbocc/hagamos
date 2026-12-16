@@ -1,0 +1,44 @@
+# Sube el Worker del formulario "Mejorar mi ficha" (infra/fichas) a Cloudflare (dueño, 16/12/2026).
+# Usa las mismas llaves que la subida del sitio (CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID). El token necesita,
+# además de Pages, "Workers Scripts: Edit" (cuenta) y "Workers Routes: Edit" (zona chehagamos.com): ver
+# infra/fichas/README.md. Sin las llaves no hace nada.
+name: Worker de fichas
+
+# Por ahora solo a mano (Actions → Worker de fichas → Run workflow): el primer envío necesita que el dueño active Email
+# Routing y amplíe el token. Cuando ande, se suma la subida automática con cada cambio en infra/fichas.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fichas-worker
+  cancel-in-progress: false
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .nvmrc
+            infra/fichas/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Subir el Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: infra/fichas
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Sin llaves de Cloudflare: no subo nada."
+            exit 0
+          fi
+          npx --yes wrangler@4.172.1 deploy

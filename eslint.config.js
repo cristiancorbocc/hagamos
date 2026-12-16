@@ -27,6 +27,11 @@ export default tseslint.config(
     },
   },
   {
+    // Workers de Cloudflare (infra/fichas, infra/reloj-redes): mismo entorno que un service worker.
+    files: ['infra/**/*.mjs'],
+    languageOptions: { globals: globals.serviceworker },
+  },
+  {
     files: ['public/sw.js'],
     languageOptions: { globals: globals.serviceworker },
   },

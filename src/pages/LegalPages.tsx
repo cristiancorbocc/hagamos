@@ -4,7 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
-import { AVISO_VALIDACION, PERMISO_FICHA } from '../places/mejorarFicha';
+import { PERMISO_FICHA } from '../places/mejorarFicha';
 import { PLACES_PATH } from '../places/paths';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
@@ -493,32 +493,31 @@ function ParaLugares() {
           Buscá tu lugar en <Link to={`${PLACES_PATH}?tipo=comer`}>Lugares para comer y beber</Link> y entrá a su ficha.
         </li>
         <li>
-          En la caja <strong>¿Es tu lugar? Mejorá tu ficha gratis</strong> elegí desde dónde escribir (Gmail, Outlook,
-          tu programa de mail o copiar el texto): el mail sale ya armado, con el link de tu ficha.
+          En la caja <strong>¿Es tu lugar?</strong> completá tu nombre, tu apellido y el mail del lugar, sumá entre 3 y 5
+          fotos (lo ideal son 5) y contanos si hay algo para corregir. También podés escribirnos a <Mail /> con el link
+          de la ficha y las fotos adjuntas.
         </li>
-        <li>Completá tu nombre, tu apellido y tu email, y los datos que quieras corregir o sumar.</li>
-        <li>Adjuntá entre 3 y 5 fotos (lo ideal son 5) y envialo.</li>
+        <li>Te escribimos al mail del lugar para confirmar que sos vos. Respondé ese mail y listo.</li>
       </ol>
+      <h2>Cómo cuidamos tu ficha</h2>
       <p>
-        Si no se abre el mail, escribinos a <Mail /> con el link de la ficha, tu nombre, tu apellido, tu email, las fotos
-        y el permiso de abajo.
+        Cualquiera puede copiar el mail que figura en una web. Por eso nada se publica solo porque alguien lo pide:
       </p>
-      <h2>Cómo validamos que sos del lugar</h2>
-      <p>Solo publicamos lo que llega desde un mail del lugar. Lo validamos de una de estas dos formas:</p>
       <ul>
         <li>
-          <strong>El mail termina con el dominio del lugar</strong>: por ejemplo, hola@tulugar.com.ar si la web es
-          tulugar.com.ar.
+          <strong>El mail tiene que ser del lugar:</strong> uno con el dominio de su web (hola@tulugar.com.ar si la web
+          es tulugar.com.ar) o uno que figure en su web o en sus redes (Instagram, Facebook o la página de links).
         </li>
         <li>
-          <strong>El mail está publicado</strong> en la web del lugar o en sus redes (Instagram, Facebook o la página de
-          links).
+          <strong>Le escribimos a esa casilla</strong> para que confirmes que el pedido es tuyo. Solo quien usa ese mail
+          puede responder. Si nadie confirma en 7 días, el pedido se borra y la ficha no cambia.
+        </li>
+        <li>
+          <strong>Con tu respuesta</strong>, actualizamos la ficha dentro de las 48 horas y te avisamos con el link.
         </li>
       </ul>
-      <p>{AVISO_VALIDACION}</p>
       <p>
-        Si el mail no aparece publicado en ningún lado, te vamos a pedir que nos escribas desde el mail que figura en tu
-        web o en tus redes. Hasta entonces la ficha no cambia.
+        Si te llega un mail nuestro por un pedido que no hiciste, no respondas: la ficha queda como está.
       </p>
       <h2>Qué fotos sirven</h2>
       <ul>
@@ -537,7 +536,7 @@ function ParaLugares() {
         tu web o en tus redes, porque cambian seguido.
       </p>
       <h2>El permiso</h2>
-      <p>El mail armado ya trae esta frase. Con ella nos das permiso para usar las fotos y los datos:</p>
+      <p>Al mandar el pedido marcás esta frase. Con ella nos das permiso para usar las fotos y los datos:</p>
       <blockquote>
         <p>{PERMISO_FICHA}</p>
       </blockquote>
@@ -547,7 +546,7 @@ function ParaLugares() {
       </p>
       <h2>Tus datos</h2>
       <p>
-        Tu nombre, tu apellido y tu email los usamos solo para validar el pedido y responderte. No los publicamos ni los
+        Tu nombre, tu apellido y el mail los usamos solo para confirmar el pedido y responderte. No los publicamos ni los
         compartimos. Más detalle en la <Link to="/privacidad">política de privacidad</Link>.
       </p>
       <p>

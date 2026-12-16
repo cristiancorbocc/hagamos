@@ -44,3 +44,6 @@ banco-visual-ba/_revision/
 scripts/visual/__pycache__/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Wrangler local (infra/*)
+.wrangler/
