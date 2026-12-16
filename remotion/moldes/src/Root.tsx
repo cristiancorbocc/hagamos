@@ -1052,6 +1052,18 @@ const marca14b: CorteM[] = [
   armarM14b('marca2-youtube', 220, 1.2),
 ];
 
+// Versiones 16:9 para YouTube de los comerciales 2, 3 y 4 (16/12/2026). La cortina arranca en el golpe 26 del tema:
+// así el corte de bajo del tema (sus golpes 32 a 35) cae en la subida del video y su drop (golpe 36), en el drop del
+// video (golpe 10 en Escapadas; 12 en Agenda y Mapa, donde la música entra en el golpe 2)
+import { MarcaEscapadasH } from './MarcaH2';
+import { MarcaAgendaH } from './MarcaH3';
+import { MarcaMapaH } from './MarcaH4';
+import { MiniaturaH } from './MiniaturasH';
+const DESDE_H = 0.395 + TM(26);
+const marcaH2: CorteM = { ...armarM14b('marca2-youtube-h', 30, 1.2), musicaDesde: DESDE_H };
+const marcaH3: CorteM = { ...armarM16('marca3-youtube-h', 30, 1.2), musicaDesde: DESDE_H };
+const marcaH4: CorteM = { ...armarM17('marca4-youtube-h', 30, 1.2), musicaDesde: DESDE_H };
+
 export const Root: React.FC = () => (
   <>
       <Composition id="doc-miniatura" component={DocMiniatura} durationInFrames={1} fps={30} width={1280} height={720} />
@@ -1067,6 +1079,10 @@ export const Root: React.FC = () => (
       <Composition key={c.red} id={c.red} component={MarcaEscapadas as any} durationInFrames={Math.round(c.fin2 * 30)} fps={30}
         width={1080} height={1920} defaultProps={{ c }} />
     ))}
+    {[[marcaH2, MarcaEscapadasH], [marcaH3, MarcaAgendaH], [marcaH4, MarcaMapaH]].map(([c, C]: any) => (
+      <Composition key={c.red} id={c.red} component={C} durationInFrames={Math.round(c.fin2 * 30)} fps={30} width={1920} height={1080} defaultProps={{ c }} />
+    ))}
+    {['escapadas', 'agenda', 'mapa'].map((k) => <Composition key={k} id={'mini-h-' + k} component={MiniaturaH as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ cual: k }} />)}
     <Composition id="albus-hoja" component={AlbusHoja} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="marca-youtube-h" component={MarcaManifiestoH as any} durationInFrames={Math.round(marcaH.fin2 * 30)} fps={30} width={1920} height={1080} defaultProps={{ c: marcaH }} />
     {marca14.map((c) => (

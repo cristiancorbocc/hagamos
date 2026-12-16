@@ -78,3 +78,15 @@ si se repite después, cambiar la toma A.
 - **En git**: `remotion/moldes/src/Marca2.tsx`, `Marca.tsx`, `Root.tsx` (`armarM14b`), `AlbusAnim.tsx` (acción `valija`).
 - **Fuera de git**: respaldo en `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\` (fotos `e2-*`, voces `k-*`, capturas
   `k-*`, finales en `finales/`).
+
+## Versión horizontal 16:9 para YouTube (16/12/2026)
+
+- Pedido del dueño (16/12): todos los comerciales también en horizontal para YouTube, como videos normales (no Shorts).
+- Componente `src/MarcaH2.tsx` (`MarcaEscapadasH`), mismas voces, golpes y efectos que el vertical; nada importante debajo de y=880 (subtítulos abajo, `zonaAbajo` 30).
+- Cambios de layout: texto a la izquierda, celular de /escapadas a la derecha con las tarjetas al costado; la ruta del drop cruza los 1920 px; «DE 2 A 4 DÍAS» en una línea; almanaque a la derecha; pared 3×3; Albus con la valija a la derecha del logo.
+- Foto del pueblo: en 16:9 va la original `e2-pueblo.jpg` (misma foto de Commons, Fernando Archuby) encuadrada arriba, con la iglesia y el cielo: las personas quedan fuera del cuadro.
+- Render: composición `marca2-youtube-h` (1920×1080, 30 fps), `node node_modules/@remotion/cli/remotion-cli.js render src/index.ts marca2-youtube-h out/x.mp4 --codec=h264 --crf=16`; después `ffmpeg -c:v libx264 -crf 19 -preset slow -maxrate 12M -bufsize 24M -c:a aac -b:a 192k -movflags +faststart` → `content/youtube/comercial-escapadas-horizontal.mp4` (no entra en `public/`: pasa los 25 MiB).
+- Miniatura 1280×720: composición `mini-h-escapadas` (`src/MiniaturasH.tsx`) → `content/youtube/comercial-escapadas-horizontal.jpg`.
+- **Cortina re-sincronizada** (pedido del dueño, 16/12: «prestá atención a la cortina… para que haga sentido con los recursos y movimiento dentro del video»): análisis del tema (148 bpm exactos, primer golpe en 0,40 s) → su corte de bajo está en los golpes 32 a 35 del tema y su drop en el 36. El vertical arrancaba el tema desde 0, así que el drop del video caía en un compás sin nada. En el 16:9 la cortina arranca en el golpe 26 del tema (`DESDE_H` en `Root.tsx`): el bajo se va durante la subida y vuelve justo en el drop del video. Medido en el render.
+- Mezcla: voz −20,5 LUFS, cortina −34,5 LUFS (~14 dB abajo, el nivel del manifiesto aprobado; la v1 con música «casi muda» se rechazó).
+- Estado: render listo el 16/12/2026, **esperando el OK del dueño** antes de programarlo en YouTube (huella sha256 en la pieza).
