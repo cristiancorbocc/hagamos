@@ -1,17 +1,17 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 11:13 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 13:29 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 21 | 0 / 0 / 0 | 4.8 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1207 | 17 / 18 / 0 | 7.1 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | 24 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 27 | 0 / 0 / 0 | 7.4 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1290 | 18 / 19 / 0 | 7.0 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 48 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 69 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 71 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
-| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 133 | 0 / 0 / 0 | 1.5 % | – | – | – |
-| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 128 | 0 / 1 / 1 | 4.7 % | – | – | – |
+| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 134 | 0 / 0 / 0 | 1.5 % | – | – | – |
+| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 130 | 0 / 1 / 1 | 5.4 % | – | – | – |
 | 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 95 | 1 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
