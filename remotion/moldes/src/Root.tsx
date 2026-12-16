@@ -1045,7 +1045,8 @@ const armarM17 = (red: string, zonaAbajo: number, cola: number): CorteM => {
   const fin = poner('j-c', TM(47) - mkk('j-c')[0].t, ['sin', 'cuenta', 'y5', 'sin2', 'vueltas', 'che2', 'hagamos', 'entra', 'a3', 'chehagamos', 'punto2', 'com']);
   return { red, zonaAbajo, musica: 'pix-stylish-504589-c30.mp3', musicaDesde: 0.395, segs, palabras, w, fin2: fin + cola };
 };
-const marca17: CorteM[] = [armarM17('marca4-instagram', 260, 1.4)];
+// 16/12 (dueño: «Sí, corregilo»): la cortina arranca en el golpe 26 del tema para que su drop caiga en «mapa» (golpe 12)
+const marca17: CorteM[] = [{ ...armarM17('marca4-instagram', 260, 1.4), musicaDesde: 0.395 + TM(26) }];
 const marca14b: CorteM[] = [
   armarM14b('marca2-instagram', 260, 1.4),
   armarM14b('marca2-tiktok', 300, 1.0),

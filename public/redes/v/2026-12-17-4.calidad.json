@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3625468,
+  "bitrate": 5034349,
   "seconds": 26.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "marca",
     "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
   },
-  "at": "2026-12-16T14:09:26.614Z",
+  "at": "2026-12-16T21:52:16.025Z",
   "ok": true,
   "problems": [],
-  "sha256": "c43ee337c7ee4cae89e937a9d1ecf0dabf643e5ad5f81fbb20b514510a160cdc"
+  "sha256": "5eeb1d88e9d6418bc35dbe8a25e2e55fba92aca33fb4b3255bf2883e72b1db4f"
 }

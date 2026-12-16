@@ -58,6 +58,12 @@ Miguel CC BY-SA 2.0 · `floralis` Deensel CC BY 2.0. Mapa de las capturas: © co
 
 Fuentes, voces, capturas y videos: `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\2026-12-17\`.
 
+## Cortina corregida en el vertical (16/12/2026, dueño: «Sí, corregilo»)
+
+- El vertical arrancaba el tema desde 0 y su drop no caía en «mapa». Ahora `marca17` usa `musicaDesde: 0,395 + TM(26)`
+  (la música sigue entrando en el golpe 2): el bajo se va en los golpes 9 a 11 y vuelve en el 12. Medido en el render.
+- Video nuevo en `public/redes/v/2026-12-17-4.mp4` (26,3 s, 17,2 MB), sello y huella sha256 `5eeb1d88…b1db4f`. Imagen igual.
+
 ## Versión horizontal 16:9 para YouTube (16/12/2026)
 
 - Pedido del dueño (16/12): todos los comerciales también en horizontal para YouTube, como videos normales (no Shorts).
