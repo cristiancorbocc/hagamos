@@ -5,7 +5,9 @@ import type { Place } from '../places/places';
 import { SalidaPage, salidaWhatsapp } from '../pages/SalidaPage';
 import { RouterProvider } from '../router';
 import type { AgendaEvent } from './importer';
-import { buildSalidas, salidaFromQuery, salidaQuery, salidaRange } from './salida';
+import { AGENDA_CRUDA } from './agendaData';
+import { addDays, armarAgenda, occursBetween } from './importer';
+import { buildSalidas, salidaFromQuery, salidaQuery, salidaRange, type SalidaWhen } from './salida';
 
 const ev = (id: string, category: string, barrio: string, start: string, end: string, free: boolean | null = null, recurring = false): AgendaEvent =>
   ({ id, title: `Actividad ${id}`, venue: `Sala ${id}`, barrio, category, free, start, end, schedule: '', recurring, sourceUrl: 'https://x', sourceName: 'Fuente', sourceLicense: 'CC' }) as unknown as AgendaEvent;
@@ -98,5 +100,51 @@ describe('Armá tu salida', () => {
     expect(url).toContain('Primero: Actividad teatro-sur');
     expect(url).toContain('Después: Lugar bar-sur');
     expect(url).toContain('https://www.chehagamos.com/arma-tu-salida?zona=sur');
+  });
+});
+
+describe('Armá tu salida: nada vencido ni fechas engañosas (capturas del 13/12/2026)', () => {
+  // Domingo 13/12/2026: «3 salidas para este finde» mostró «Hasta el dom 12 dic» (una muestra que sigue hasta el
+  // 12/12/2027, sin el año) y «Del mié 5 ago al dom 13 dic» (su último día): parecían vencidas.
+  const domingo = '2026-12-13';
+  const delDia = [
+    { ...ev('argentinismos', 'Exposición', 'San Nicolás', '2026-02-11', '2027-12-12'), weekdays: [0, 3, 4, 5, 6] },
+    { ...ev('safari', 'Paseo', 'San Nicolás', '2026-08-05', '2026-12-13'), weekdays: [0, 5] },
+    ev('ayer', 'Teatro', 'San Telmo', '2026-12-12', '2026-12-12'),
+    ev('viernes', 'Cine', 'Palermo', '2026-12-04', '2026-12-11'),
+  ] as AgendaEvent[];
+
+  it('lo que terminó no entra y las fechas se leen bien', () => {
+    const s = buildSalidas({ when: 'finde', who: 'friends', zone: null, free: false }, delDia, domingo, places);
+    const ids = s.flatMap((x) => (x.first.kind === 'event' ? [x.first.event.id] : []));
+    expect(ids).toEqual(['argentinismos', 'safari']);
+    render(
+      <RouterProvider initialPath="/arma-tu-salida">
+        <SalidaPage events={delDia} now={new Date('2026-12-13T15:00:00Z')} />
+      </RouterProvider>,
+    );
+    const texto = document.body.textContent ?? '';
+    expect(texto).toContain('Hasta el dom, 12 dic 2027');
+    expect(texto).toContain('Termina hoy');
+    expect(texto).not.toMatch(/12 dic(?! 2027)/);
+    expect(texto).not.toContain('5 ago');
+  });
+
+  it('con la agenda real, ningún día de diciembre y enero propone algo vencido o fuera del día elegido', () => {
+    const whens: SalidaWhen[] = ['hoy', 'manana', 'finde'];
+    for (let hoy = '2026-12-01'; hoy <= '2027-01-31'; hoy = addDays(hoy, 3)) {
+      const agenda = armarAgenda(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated, hoy).kept;
+      for (const when of whens) {
+        const [from, to] = salidaRange(when, hoy);
+        for (const who of ['couple', 'family'] as const) {
+          for (const s of buildSalidas({ when, who, zone: null, free: false }, agenda, hoy)) {
+            if (s.first.kind !== 'event') continue;
+            const e = s.first.event;
+            expect(e.end >= hoy, `${hoy} ${when}: ${e.id} terminó el ${e.end}`).toBe(true);
+            expect(occursBetween(e, from, to), `${hoy} ${when}: ${e.id} no ocurre entre ${from} y ${to}`).toBe(true);
+          }
+        }
+      }
+    }
   });
 });

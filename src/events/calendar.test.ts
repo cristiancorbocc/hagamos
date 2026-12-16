@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { displayTitle, formatDates, formatWeekdays, highlights, eventWhatsappUrl, occursBetween } from './agenda';
+import { displayTitle, formatDates, formatDayFrom, formatDayList, formatWeekdays, highlights, eventWhatsappUrl, occursBetween } from './agenda';
 import { buildIcs, calendarSlots, canAddToCalendar, googleCalendarUrl, icsEscape, icsFileName } from './calendar';
 import { parseWeekdays, type AgendaEvent } from './importer';
 
@@ -134,6 +134,21 @@ describe('títulos y fechas para mostrar', () => {
   it('lo que ya empezó se muestra como “Hasta el…”', () => {
     expect(formatDates({ start: '2026-09-15', end: '2026-11-28' }, '2026-11-11')).toMatch(/^Hasta el sáb.*28.*nov/);
     expect(formatDates({ start: '2026-11-26', end: '2026-12-10' }, '2026-11-11')).toMatch(/^Del jue/);
+  });
+
+  it('el último día dice «Termina hoy» y una fecha lejana lleva el año (bug de Armá tu salida, 13/12/2026)', () => {
+    // Muestra del Palacio Libertad que sigue hasta el 12/12/2027: sin el año se leía «Hasta el dom 12 dic» el 13/12/2026,
+    // como si hubiera terminado el día anterior y con el día de la semana cambiado (el 12/12/2026 fue sábado).
+    expect(formatDates({ start: '2026-02-11', end: '2027-12-12' }, '2026-12-13')).toBe('Hasta el dom, 12 dic 2027');
+    // Su último día ya no dice «Del mié 5 ago al dom 13 dic», que parece un plan viejo.
+    expect(formatDates({ start: '2026-08-05', end: '2026-12-13' }, '2026-12-13')).toBe('Termina hoy');
+    // Cerca de hoy, sin año aunque cambie el año.
+    expect(formatDates({ start: '2026-12-20', end: '2027-01-03' }, '2026-12-16')).toBe('Del dom, 20 dic al dom, 3 ene');
+    expect(formatDates({ start: '2027-07-10', end: '2027-07-10' }, '2026-12-16')).toBe('sáb, 10 jul 2027');
+    // Sin hoy: el año va si el plan dura más de medio año.
+    expect(formatDates({ start: '2026-02-11', end: '2027-12-12' })).toBe('Del mié, 11 feb 2026 al dom, 12 dic 2027');
+    expect(formatDayList(['2027-12-11', '2027-12-12'], '2026-12-13')).toBe('sáb, 11 dic 2027 y dom, 12 dic 2027');
+    expect(formatDayFrom('2026-12-19', '2026-12-16')).toBe('sáb, 19 dic');
   });
 
   it('destacados: lo que tiene fecha por venir antes que lo que ya está en curso', () => {

@@ -20,6 +20,7 @@ import {
   nextDayWithEvents,
   formatDates,
   formatDay,
+  formatDayFrom,
   ultimosDias,
   formatLongDay,
   isPreset,
@@ -725,7 +726,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                   <li key={e.id}>
                     <Link to={agendaPath(e.id)} className="city-item" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="ultimos_dias">
                       <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
-                      <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDay(e.end)}`}</span>
+                      <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDayFrom(e.end, today)}`}</span>
                       <span className="city-title">{displayTitle(e.title)}</span>
                       <span className="city-where">
                         {e.category}
