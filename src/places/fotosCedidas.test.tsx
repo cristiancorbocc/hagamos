@@ -29,14 +29,15 @@ describe('fotos cedidas por el lugar', () => {
     renderAt('/lugares/las-violetas');
         expect(screen.queryByText(/Foto ilustrativa/)).toBeNull();
     expect(screen.queryByText(/Mandala y sale con tu nombre/)).toBeNull();
-    const galeria = (await screen.findByRole('heading', { name: /^Más fotos de / })).closest('section')!;
+    // La ficha y su galería se cargan aparte (lazy): con toda la suite corriendo, 1 s no alcanza (igual que app.test.tsx).
+    const galeria = (await screen.findByRole('heading', { name: /^Más fotos de / }, { timeout: 5000 })).closest('section')!;
     const srcs = within(galeria).getAllByRole('img').map((i) => i.getAttribute('src'));
     expect(srcs).toEqual(expect.arrayContaining(['/lugares/galeria/las-violetas-1.webp', '/lugares/galeria/las-violetas-2.webp', '/lugares/galeria/las-violetas-3.webp']));
   });
 
   it('el crédito dice "Foto cedida por" el lugar', async () => {
     renderAt('/creditos-fotos');
-    expect(await screen.findByText('Confitería Las Violetas: Foto cedida por Confitería Las Violetas.')).toBeTruthy();
+    expect(await screen.findByText('Confitería Las Violetas: Foto cedida por Confitería Las Violetas.', {}, { timeout: 5000 })).toBeTruthy();
   });
 });
 
