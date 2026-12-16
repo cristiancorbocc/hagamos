@@ -60,6 +60,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `.agents/` | Contexto de marca para skills externas (`brand-profile.md`, `product-marketing.md`) |
 | `docs/` | Principios, playbooks y planes (tabla abajo) |
 | `infra/reloj-redes/` | Worker de Cloudflare que dispara el robot de redes a horario |
+| `infra/fichas/` | Worker del formulario "Mejorar mi ficha" (`/api/ficha` → mail con fotos por Email Routing) |
 
 ## Scripts principales
 

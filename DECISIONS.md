@@ -79,8 +79,8 @@
 - Primer lote 15/12: 9 mails. Solo 9 de los primeros 50 lugares publican un mail (18 %).
 - "¿Es tu lugar? Mejorar mi ficha" (dueño, 15 y 16/12): formulario propio en cada ficha de comer y beber (nombre,
   apellido, mail del lugar, datos, 3 a 5 fotos achicadas en el navegador, permiso), sin salir del sitio. Lo recibe el
-  Worker `infra/fichas` en `/api/ficha` y lo manda con las fotos a chehagamos@gmail.com por Email Routing (gratis; el
-  dueño lo activa). Descartados: mailto con 4 botones (Gmail daba error, «muy de junior») y un panel con usuarios
+  Worker `infra/fichas` en `/api/ficha` y lo manda con las fotos a chehagamos@gmail.com por Email Routing (gratis; activo
+  desde el 16/12). Descartados: mailto con 4 botones (Gmail daba error, «muy de junior») y un panel con usuarios
   (se revisa con ~5.000 visitas/mes). Identidad (dueño 16/12: «cualquiera puede tomar el email de la web»): nada se
   publica por el pedido; el mail tiene que ser del dominio del lugar o figurar en su web/redes, le escribimos a ESA
   casilla y solo con su "Confirmo" se publica (48 h). Sin respuesta en 7 días, el pedido se borra.

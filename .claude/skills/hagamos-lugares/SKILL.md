@@ -38,3 +38,11 @@ Icónico, Bar Notable) o 2 años o más abierto. Nada de Google Maps: el umbral 
 CUR-07). El sello va en `SELLOS_DE` (`src/places/gastronomia.ts`) y sale solo en filtros, tarjeta y ficha. Tanda diaria
 con `node scripts/gastronomia-cobertura.mjs` (10 por día, 2 por barrio, 1 por zona) y candidatos en
 `content/gastronomia/candidatos.json`. Proceso completo: `docs/PLAN_GASTRONOMIA.md`.
+
+## Pedidos de los lugares ("¿Es tu lugar? Mejorar mi ficha", dueño 16/12/2026)
+Cada ficha de comer y beber tiene un formulario (`src/components/MejorarFicha.tsx`, apagable con
+`FORMULARIO_FICHA_ACTIVO`) que manda nombre, apellido, mail del lugar, datos y 3 a 5 fotos al Worker `infra/fichas`
+(`/api/ficha`), que los reenvía a chehagamos@gmail.com. Nada se publica por el pedido: la tarea local de las 9:07 valida
+que el mail sea del dominio del lugar o figure en su web/redes, le pide "Confirmo" a esa casilla y solo con esa
+respuesta actualiza la ficha (48 h); sin respuesta en 7 días se borra. Las fotos cedidas entran con
+`scripts/fotos-cedidas.mjs`. Explicado al público en `/para-lugares`.

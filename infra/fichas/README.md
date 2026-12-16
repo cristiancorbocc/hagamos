@@ -14,6 +14,15 @@ esa casilla. El Worker solo puede escribirle a chehagamos@gmail.com (binding `se
 
 ## Instalación (la hace el dueño una sola vez, unos 10 minutos)
 
+**Hecha el 16/12/2026.** Lo que apareció distinto en el panel nuevo de Cloudflare:
+- Email Routing está en la cuenta (Compute → Email Service → Email Routing → **Onboard Domain**), no dentro del dominio.
+- Al activar dijo "Existing non-Cloudflare MX records conflict": había un MX nulo (`0 .`) y una TXT `v=spf1 -all` de
+  cuando el dominio no usaba mail. Se borraron las dos en DNS → Records (las TXT de Google y TikTok y `_dmarc` quedan).
+- Los permisos del token van por políticas: Workers Scripts → Edit en la política de la cuenta (Developer Platform) y
+  una política nueva de zona (chehagamos.com) con Workers Routes → Edit.
+- Prueba real del 16/12: el pedido llegó a la bandeja de entrada (no a spam) con las 3 fotos. Desde ahí el Worker se
+  sube solo con cada push que toque `infra/fichas`.
+
 1. **Email Routing** (dash.cloudflare.com → chehagamos.com → Email → Email Routing):
    - Tocá **Get started / Enable Email Routing** y aceptá los registros DNS que propone (hoy el dominio no recibe mails,
      así que no se rompe nada).

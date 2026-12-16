@@ -148,7 +148,7 @@ que sirve a los demás.
 
 ## Cómo apagar o pausar un agente
 
-- Tareas locales (contactos comerciales, propuestas de difusión): app de escritorio de Claude → **Programadas** → la
+- Tareas locales (contactos comerciales, propuestas de difusión, pedido de fotos a lugares y pedidos del formulario "Mejorar mi ficha" a las 9:07): app de escritorio de Claude → **Programadas** → la
   tarea → apagar. Corren solo con la compu prendida y la app abierta; si la app estaba cerrada a la hora, corren al
   abrirla. Para que no se frenen a pedir permisos: abrir la tarea y apretar **Ejecutar ahora** una vez para aprobar
   Gmail, la búsqueda web y git.
