@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-16T07:46:33.036Z",
+  "generadoEn": "2026-12-16T18:12:56.462Z",
   "mes": "2026-12",
-  "total": 8804,
-  "corridas": 1917,
-  "proyeccionMes": 17058,
+  "total": 9076,
+  "corridas": 1959,
+  "proyeccionMes": 17585,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 4526,
-      "corridas": 692
+      "minutos": 4665,
+      "corridas": 702
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 1447,
-      "corridas": 426
+      "minutos": 1524,
+      "corridas": 443
     },
     {
       "nombre": "Redes",
-      "minutos": 1189,
-      "corridas": 343
+      "minutos": 1210,
+      "corridas": 349
     },
     {
       "nombre": "Avisar a buscadores",
@@ -28,18 +28,18 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 227,
-      "corridas": 81
+      "minutos": 230,
+      "corridas": 82
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 159,
-      "corridas": 18
+      "minutos": 174,
+      "corridas": 19
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 85,
-      "corridas": 16
+      "minutos": 93,
+      "corridas": 17
     },
     {
       "nombre": "Prueba de video",
@@ -48,13 +48,13 @@
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 28,
-      "corridas": 21
+      "minutos": 30,
+      "corridas": 22
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 22,
-      "corridas": 22
+      "minutos": 23,
+      "corridas": 23
     },
     {
       "nombre": "Reporte diario",
@@ -67,14 +67,14 @@
       "corridas": 3
     },
     {
+      "nombre": "Pistas de redes",
+      "minutos": 9,
+      "corridas": 8
+    },
+    {
       "nombre": "Banco sin créditos",
       "minutos": 7,
       "corridas": 3
-    },
-    {
-      "nombre": "Pistas de redes",
-      "minutos": 7,
-      "corridas": 7
     },
     {
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
@@ -122,6 +122,11 @@
       "corridas": 1
     },
     {
+      "nombre": "npm_and_yarn in /remotion for semver - Update #1795058355",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
       "nombre": "npm_and_yarn in /remotion for ws - Update #1774875240",
       "minutos": 2,
       "corridas": 1
@@ -140,6 +145,11 @@
       "nombre": "Retención de YouTube",
       "minutos": 2,
       "corridas": 1
+    },
+    {
+      "nombre": "Worker de fichas",
+      "minutos": 2,
+      "corridas": 2
     },
     {
       "nombre": "Prueba de audio de Instagram",
