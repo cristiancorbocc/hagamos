@@ -34,6 +34,22 @@ describe('reporte diario', () => {
     expect(md).toContain('"rosedal": 1 aparición, posición 7,0, 1 clic');
     expect(md).not.toMatch(/\bapp\b/i);
   });
+
+  it('muestra los clicks del patrocinio de /juegos solo si hay patrocinio', () => {
+    expect(armarReporte(base)).not.toContain('Patrocinio');
+    const x = (a: number, p: number) => ({ actual: a, previo: p });
+    const md = armarReporte({
+      ...base,
+      patrocinio: {
+        marca: 'Boardbuster',
+        dia: { clicks: x(3, 0), personas: x(2, 0), vistas: x(40, 5) },
+        semana: { clicks: x(3, 0), personas: x(2, 0), vistas: x(45, 0) },
+      },
+    });
+    expect(md).toContain('## Patrocinio en /juegos (Boardbuster)');
+    expect(md).toContain('| Clicks en la tarjeta | nuevo (3 vs 0) |');
+    expect(md).toContain('| Clicks cada 100 vistas | 7,5 % | 6,7 % |');
+  });
 });
 
 describe('reporte semanal', () => {
