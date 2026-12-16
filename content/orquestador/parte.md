@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-15 11:51 (Buenos Aires)
+# Parte del orquestador · 2026-12-15 23:34 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,7 +7,8 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
+- 🟡 Turnos de hoy ya vencidos: 6.
+  - 12:30 (`publicado/2026-12-15.json`): salió 14 min tarde (threads)
 - 🟡 Puntualidad de la semana: 10/12 al 14/12: 90 % en hora (147 de 163; Instagram 94 %, Facebook 97 %, TikTok (bandeja) 94 %, YouTube 94 %, Threads 72 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 18 publicados, 2 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
@@ -40,7 +41,7 @@
 | 🟢 | Agenda + Quality Gate | tocaba 12-15 03:30 ART; guardó 12-15 03:52, atraso 11 min |
 | 🟢 | Analytics diario | tocaba 12-15 04:30 ART; guardó 12-15 04:47, atraso 14 min |
 | 🟡 | Robot guardián | tocaba 12-15 06:00 ART; guardó 12-15 06:59, atraso 48 min |
-| 🟢 | Pistas de redes | tocaba 12-15 00:20 ART; guardó 12-15 00:46, atraso 26 min |
+| 🔴 | Pistas de redes | tocaba 12-15 00:20 ART; guardó 12-15 20:23, atraso 1202 min |
 | 🔴 | Resumen semanal (lunes) | tocaba 12-14 09:00 ART; guardó 12-14 11:52, atraso 169 min |
 
 - Actions: 8171 min en 2026-12 en 1803 corridas (top 3: CI 4237 min, Subida a Cloudflare 1232 min, Redes 1130 min)
@@ -51,9 +52,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 365 ms) · 1119 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 487 ms) · 1123 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 1534 páginas sin problemas
-- 🟡 Cobertura de la agenda: 426 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-14, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 434 de 1000 hasta el 06/01 (19 por día)
+- 🟡 Cobertura de la agenda: 426 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-14, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 429 de 1000 hasta el 06/01 (19 por día)
 
 ## Números (medición)
 

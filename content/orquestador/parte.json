@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-15T14:51:46.650Z",
+  "generadoEn": "2026-12-16T02:34:37.429Z",
   "fecha": "2026-12-15",
-  "hora": "11:51",
+  "hora": "23:34",
   "general": "🔴",
   "senales": [
     {
@@ -118,9 +118,17 @@
     }
   ],
   "turnos": {
-    "estado": "🟢",
-    "vencidos": 1,
-    "problemas": []
+    "estado": "🟡",
+    "vencidos": 6,
+    "problemas": [
+      {
+        "fecha": "2026-12-15",
+        "hora": "12:30",
+        "stem": "2026-12-15",
+        "grave": false,
+        "falta": "salió 14 min tarde (threads)"
+      }
+    ]
   },
   "puntualidad": {
     "estado": "🟡",
@@ -137,7 +145,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 365 ms) · 1119 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 487 ms) · 1123 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -186,7 +194,7 @@
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "426 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-14, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 434 de 1000 hasta el 06/01 (19 por día)",
+    "nota": "426 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-14, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 429 de 1000 hasta el 06/01 (19 por día)",
     "cuenta": {
       "total": 426,
       "stand-up": 14,
@@ -233,9 +241,9 @@
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
-      "estado": "🟢",
-      "atrasoMin": 26,
-      "nota": "tocaba 12-15 00:20 ART; guardó 12-15 00:46, atraso 26 min"
+      "estado": "🔴",
+      "atrasoMin": 1202,
+      "nota": "tocaba 12-15 00:20 ART; guardó 12-15 20:23, atraso 1202 min"
     },
     {
       "id": "semanal",

@@ -249,3 +249,9 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 **Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso en 08:00 y 15:30, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-15` en verde). Agenda de mañana: nada vencido. Sin despachos.
 
 **Abierto (a verificar mañana 11:30):** 🔴 "Revisión visual y flujos" (50 h), "Informe de datos de redes" (41 h) y "Pinterest" (32 h) sin correr: ver si llegan tras la corrida de las 06:00 y, si no, despachar a `guardian-ux` / `social-media-manager`. 🟡 faltan 2 reservas que validen para los feriados del 25/12 y el 01/01 (se despacha a `social-media-manager` el 20/12). Sin avisos `alarma` abiertos.
+
+## Orquestador (15/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso en 12:30, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-16` en verde). Agenda de mañana: 0 ítems vencidos en `curated-events.json`. Sin despachos.
+
+**Abierto:** 🔴 en el parte solo por atrasos de cron de GitHub ya pasados (Pistas de redes 1202 min y Resumen semanal 169 min el 14-15/12; las corridas guardaron). 🟡 Meta del mes fuera de ritmo (758 contra 5000), Directo -31 %. Sin pendientes nuevos para el dueño.
