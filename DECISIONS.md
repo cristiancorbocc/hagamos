@@ -128,6 +128,10 @@
   notas de la tarea; noavestruz.com.ar muestra un sitio de apuestas (dominio tomado): no enlazar.
 - No gasta créditos de Firecrawl si la página se lee directo; si alguna vuelve vacía, aplica el presupuesto de
   `firecrawl-scrape.mjs`.
+- 16/12: las corridas del 15 y el 16/12 duraron un par de minutos y no leyeron ninguna sala (0 obras). El curador
+  tomaba el "cortar temprano" de `docs/AHORRO_RUTINAS.md` como permiso para saltear el barrido. Se aclaró en ese
+  archivo y en `.claude/agents/curador-agenda.md` que el barrido de ticketeras y salas es obligatorio en cada corrida;
+  si hay que ahorrar, se acorta la re-verificación.
 
 ## Redes: solo moldes desde el 16/12, nunca más formatos viejos (14/12/2026, dueño: «no quiere más formatos viejos»)
 

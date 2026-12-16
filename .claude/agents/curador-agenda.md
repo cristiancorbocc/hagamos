@@ -28,6 +28,13 @@ para sumar o sacar actividades.
    1. **Modo barrido:** las fuentes de `content/fuentes-curaduria.json` por vertical (todas menos `escapadas`).
       **Ticketeras y salas, enteras en cada corrida** (dueño, 08/12: "no me siento cómodo viendo actividades que no están
       en nuestra guía"): lo que venden para los próximos 14 días se cruza con las dos agendas y entra todo lo que falte.
+      **Salas de teatro independiente con web propia** (dueño, 14/12/2026: "Sumar las salas", en lugar de Teatrina):
+      las 10 de `tipo: "sala"` con `alta` desde el 14/12 se leen enteras en cada corrida, después de las ticketeras y
+      antes de la re-verificación. Lista: `node -e "for (const f of require('./content/fuentes-curaduria.json').fuentes)
+      if (f.tipo==='sala' && f.alta>='2026-12-14') console.log(f.id, f.url)"`. Seguí la `nota` de cada una (Hasta
+      Trilce: solo `/programacion/`, una vez por corrida). Bitácora: "salas: <sala> N obras, N faltaban, N sumadas" o
+      por qué no abrió. **Una corrida sin barrido de ticketeras y salas no está terminada:** si hay que ahorrar cupo,
+      se acorta la re-verificación, nunca el barrido (16/12/2026: el 15 y el 16/12 el curador lo salteó).
       WebFetch primero; si vuelve vacío o sin fechas, `node scripts/firecrawl-scrape.mjs <url>` sin preguntar. Respetá
       el campo `acceso`: `libre`, `fichas` (se llega a cada ficha desde WebSearch) o `solo-busqueda` (verificás en el
       organizador o la sala). Bitácora: "ticketeras: N vistas, N faltaban, N sumadas" por fuente;
