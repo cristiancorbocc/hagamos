@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-16 (miércoles): ronda diaria
+
+**Meta:** 374 sesiones en diciembre al 15/12 (200 de Google, 138 directas, 27 de redes, 9 sin asignar). Ritmo de 7 días: 22 por día; proyección 726 contra la meta de 5.000; faltan unas 290 por día. No está en camino. Search Console (hasta el 14/12): `/agenda/fin-de-ano` 121 impr., 12 clics (9,9 %, pos. 6,1); `/agenda/gratis` 213 impr., 10 clics (pos. 8,3); `/agenda/este-finde` 237 impr., 6 clics (2,5 %, pos. 9,4); `/agenda/diciembre-2026` 150 impr., 3 clics (2 %, pos. 8,6). Las mayores impresiones siguen siendo eventos terminados (polo, Malika Ayane, Escalandrum): no hay título que tocar. Albamonte (251 impr., pos. 10,5) y los quick wins se miden desde el 28/12.
+
+**GEO (WebSearch, 16/12):** para "qué hacer el 31 de diciembre 2026 en Buenos Aires" salen Time Out, allevents y agendas navideñas (El Enviador, Turismo de Bolsillo, Buenos Aires 123); ninguna confirma fuegos ni cuenta regresiva oficial para 2026. Ventaja nuestra: `/agenda/fin-de-ano` solo lista lo que su fuente confirma, con fecha de verificación. Tareas 9 y 11 siguen con el curador.
+
+**Cerré hoy:** técnica: auditoría con 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas (sin avisos pendientes). Datos: títulos nuevos con artista, lugar y día para dos fichas que vienen y estaban en pos. 8,4 con 0 y 1 clic (Buenos Aires Cumbia, sábado 19; Desfile Mágico Alparamis gratis, domingo 20) en `EVENT_SEO_TITLE_OVERRIDES`; se miden el 30/12. `npm run check` en verde.
+
 ## 2026-12-15 (martes): ronda diaria
 
 **Meta:** 333 sesiones en diciembre al 14/12 (180 de Google, 131 directas, 17 de redes, 5 sin asignar). Ritmo de 7 días: 25 por día; proyección 758 contra la meta de 5.000; faltan unas 275 por día. No está en camino. Search Console: sin datos nuevos de clics; lo que más muestra (la final de polo, 1.435 impr., 2 clics; Escalandrum; streamers) son eventos ya terminados que redirigen o dicen "ya terminó", así que no hay título para tocar.
@@ -92,3 +100,4 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - 13/12: los eventos que empiezan después del mes siguiente quedaban huérfanos (solo estaban en el sitemap); una sección "Más adelante" en la página del mes los enlaza y la auditoría baja a 0 huérfanas. Google ya trae 158 de 306 sesiones (52 %).
 - 14/12: una función suelta lejana (13/12 y 14/02) dejaba la ficha sin ningún link entrante: la auditoría ya está en 0 avisos. Google trae 173 de 327 sesiones (53 %); el ritmo sigue en 33 por día contra 260 necesarios.
 - 15/12: las fichas de lugar nuevas con la misma frase base ("Sala independiente en X que Time Out…") se repiten; cada una necesita nombre y dirección en la descripción. Las impresiones más altas de la semana (final de polo, 1.435) son de eventos terminados: lo que rinde son las fechas que vienen. Google trae 180 de 333 sesiones (54 %); ritmo 25 por día contra 275 necesarios.
+- 16/12: lo que aparece en pos. 7 a 9 con 0 clics suele ser un evento ya terminado (Malika Ayane, polo, Escalandrum): solo vale tocar el título de fichas con fecha futura (Cumbia el 19, Alparamis el 20). Google trae 200 de 374 sesiones (53 %); ritmo 22 por día contra 290 necesarios.

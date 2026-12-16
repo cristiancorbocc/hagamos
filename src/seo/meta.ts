@@ -483,6 +483,9 @@ function terminadasSinCopias(terminadas: readonly AgendaEvent[], vigentes: reado
 const EVENT_SEO_TITLE_OVERRIDES: Readonly<Record<string, string[]>> = {
   'cur-margarita-en-vivo-campo-de-polo': ['Margarita en vivo en el Campo Argentino de Polo: 17, 18 y 19 de diciembre', 'Margarita en vivo, Campo de Polo: 17 al 19 de diciembre'],
   'cur-concierto-de-navidad-floralis-2026': ['Concierto de Navidad gratis en la Floralis: 18 y 19 de diciembre', 'Concierto de Navidad en la Floralis: 18 y 19 de diciembre'],
+  // 16/12/2026: 75 y 59 impr. en pos. 8,4 y 8,4 con 0-1 clics; se miden el 30/12.
+  'cur-buenos-aires-cumbia-club-ciudad-2026': ['Buenos Aires Cumbia en Club Ciudad: sábado 19 de diciembre', 'Buenos Aires Cumbia, Club Ciudad: 19 de diciembre'],
+  'cur-desfile-magico-alparamis-rosedal-2026': ['Desfile Mágico Alparamis gratis en el Rosedal: domingo 20 de diciembre', 'Desfile Alparamis en el Rosedal: 20 de diciembre'],
 };
 
 export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
