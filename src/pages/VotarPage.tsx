@@ -111,7 +111,7 @@ export function VotarPage() {
             ))}
           </ul>
           <p className="agenda-source">
-            ¿Querés armar la tuya? Tocá “+ Sumar a mi salida” en los{" "}
+            ¿Querés armar la tuya? Tocá “+ Mi lista” en los{" "}
             <Link to="/lugares">lugares</Link>, la{" "}
             <Link to="/agenda">agenda</Link> o las{" "}
             <Link to="/escapadas">escapadas</Link> y mandala a votar.

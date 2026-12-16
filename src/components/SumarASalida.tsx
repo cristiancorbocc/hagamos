@@ -15,7 +15,7 @@ export function SumarASalida({ kind, id, title, small = false, icon = false }: {
   return (
     <button
       type="button"
-      className={listaClase(icon, small, inside)}
+      className={listaClase(icon, small)}
       title={LISTA_AYUDA}
       aria-pressed={inside}
       data-ev="salida_toggle"

@@ -9,7 +9,7 @@ export function BookmarkToggle({ kind, id, title, small = false, icon = false }:
   const { guest, toggleBookmark } = ctx;
   const saved = isBookmarked(guest, kind, id);
   return (
-    <button type="button" className={listaClase(icon, small, saved)} aria-pressed={saved} title={LISTA_AYUDA} onClick={() => toggleBookmark(kind, id)}>
+    <button type="button" className={listaClase(icon, small)} aria-pressed={saved} title={LISTA_AYUDA} onClick={() => toggleBookmark(kind, id)}>
       <ListaBotonContenido inside={saved} icon={icon} title={title} />
     </button>
   );
