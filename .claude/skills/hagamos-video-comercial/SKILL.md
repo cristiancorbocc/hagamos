@@ -20,6 +20,12 @@ que tener esa vibra» y, sobre su versión horizontal, «El vídeo quedó perfec
 Todo comercial (y de a poco todo lo de redes) se mide contra él: grilla al beat, golpes de texto, celular real, fotos al
 golpe, voz corrida que nombra Buenos Aires, cierre con la web que se escribe. Versión horizontal 16:9 para YouTube:
 `remotion/moldes/src/MarcaH.tsx` (texto a la izquierda, celular a la derecha, mismo audio), salió el 15/12 a las 08:00.
+**Todo comercial sale también en 16:9 para YouTube (dueño, 16/12/2026: «Aprobados todos»)**, rearmado de verdad
+(`MarcaH2/3/4.tsx`: nada importante debajo de y=880, subtítulos abajo) y con miniatura propia (`MiniaturasH.tsx`).
+**La cortina acompaña el movimiento (dueño, 16/12: «prestá atención a la cortina… para que haga sentido con los recursos y
+movimiento»):** Stylish Beat tiene su corte de bajo en sus golpes 32–35 y el drop en el 36; arrancala de modo que ese
+drop caiga en el drop del video (`DESDE_H` = golpe 26 del tema con drop en el golpe 10; si la música entra en el golpe 2,
+el drop cae en el 12). Medilo en el render (bajo por golpe), no a ojo.
 
 ## Lo que el dueño rechazó (no repetir)
 

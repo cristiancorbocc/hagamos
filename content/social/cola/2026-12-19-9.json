@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "08:00",
+  "pillar": "Marca",
+  "molde": "marca",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/agenda",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-16",
+    "que": "Formato 14, pieza 3 (la Agenda) en versión horizontal 16:9 para YouTube como video normal (no Short). Dueño, 16/12: «Aprobados todos». Mismas voces y escenas que el vertical; cortina re-sincronizada al drop del tema. Va solo a YouTube: sube en el turno de las 08:00 y sale pública a las 08:00.",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://www.chehagamos.com/agenda"
+  ],
+  "slides": [],
+  "youtube": {
+    "formato": "normal",
+    "video": "content/youtube/comercial-agenda-horizontal.mp4",
+    "miniatura": "content/youtube/comercial-agenda-horizontal.jpg",
+    "programar": "08:00",
+    "title": "¿Qué hay para hacer hoy en Buenos Aires? La agenda | Che, hagamos",
+    "description": "Abrí la agenda de Buenos Aires: teatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis. Cada plan te dice dónde es y de dónde sale el dato, y se actualiza todos los días. Sin cuenta y sin vueltas: https://www.chehagamos.com/agenda\n\nFotos (Wikimedia Commons): Roberto Fiadone CC BY-SA 3.0 y 4.0; ProtoplasmaKid, FLfotos, Sally V, Hersims y Green Mostaza (CC BY-SA 4.0 / CC BY 4.0); Liam Quinn CC BY-SA 2.0; Jorge Láscar CC BY-SA 3.0; Deensel CC BY 2.0. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacerenbuenosaires #agenda",
+    "sha256": "60c5499a93057189baf635543b4c6cbbc1db73947e428ab1e3a966ea929c0699"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "creditos": "Fotos (Wikimedia Commons): Roberto Fiadone CC BY-SA 3.0 y 4.0; ProtoplasmaKid, FLfotos, Sally V, Hersims y Green Mostaza (CC BY-SA 4.0 / CC BY 4.0); Liam Quinn CC BY-SA 2.0; Jorge Láscar CC BY-SA 3.0; Deensel CC BY 2.0. Música: Stylish Beat, prettyjohn1 (Pixabay).",
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  }
+}
