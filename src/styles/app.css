@@ -2901,6 +2901,13 @@ h3,
   background: var(--surface);
 }
 
+.mejorar-ficha__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-block: var(--s3);
+}
+
 .mejorar-ficha__aviso {
   font-size: 0.875rem;
   color: var(--ink-muted);

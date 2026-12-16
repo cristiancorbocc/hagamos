@@ -48,3 +48,15 @@ export function cuerpoMejorarFicha(lugar: { id: string; name: string }): string 
 export function mejorarFichaMailto(lugar: { id: string; name: string }): string {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(asuntoMejorarFicha(lugar.name))}&body=${encodeURIComponent(cuerpoMejorarFicha(lugar))}`;
 }
+
+/**
+ * Sin programa de mail en la compu, el mailto no abre nada (dueño, 15/12/2026: Windows pregunta con qué abrirlo y con
+ * Chrome queda vacío). Por eso también se ofrece escribir desde Gmail u Outlook en la web, con todo ya cargado.
+ */
+export function mejorarFichaGmail(lugar: { id: string; name: string }): string {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(asuntoMejorarFicha(lugar.name))}&body=${encodeURIComponent(cuerpoMejorarFicha(lugar))}`;
+}
+
+export function mejorarFichaOutlook(lugar: { id: string; name: string }): string {
+  return `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(CONTACT_EMAIL)}&subject=${encodeURIComponent(asuntoMejorarFicha(lugar.name))}&body=${encodeURIComponent(cuerpoMejorarFicha(lugar))}`;
+}

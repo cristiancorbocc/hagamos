@@ -493,8 +493,8 @@ function ParaLugares() {
           Buscá tu lugar en <Link to={`${PLACES_PATH}?tipo=comer`}>Lugares para comer y beber</Link> y entrá a su ficha.
         </li>
         <li>
-          Al pie de la ficha tocá <strong>Mejorá tu ficha gratis</strong>: se abre un mail ya armado, con el link de tu
-          ficha.
+          En la caja <strong>¿Es tu lugar? Mejorá tu ficha gratis</strong> elegí desde dónde escribir (Gmail, Outlook,
+          tu programa de mail o copiar el texto): el mail sale ya armado, con el link de tu ficha.
         </li>
         <li>Completá tu nombre, tu apellido y tu email, y los datos que quieras corregir o sumar.</li>
         <li>Adjuntá entre 3 y 5 fotos (lo ideal son 5) y envialo.</li>
