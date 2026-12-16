@@ -1,12 +1,12 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 20:23 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 20:29 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 30 | 0 / 2 / 0 | 13.3 % | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 36 | 0 / 2 / 0 | 11.1 % | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 90 | 0 / 0 / 0 | 3.3 % | – | – | – |
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 83 | 0 / 0 / 0 | 2.4 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | 85 | 0 / 0 / 0 | 2.4 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 54 | 0 / 0 / 0 | 5.6 % | – | – | – |
 | 2026-12-15 20:30 | 3 planes gratis este finde | – | 1335 | 18 / 19 / 0 | 6.9 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 51 | 0 / 0 / 0 | 0.0 % | – | – | – |
