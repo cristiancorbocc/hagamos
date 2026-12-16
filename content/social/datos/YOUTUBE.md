@@ -2,13 +2,13 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 12 Shorts; promedio de la cuenta **50 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 13 Shorts; promedio de la cuenta **48 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (58 vistas, n=6); menos **15 a 25 s** (43, n=6).
-- Cómo arranca el título: más **otro** (63 vistas, n=4); menos **número + categoría ("3 mercados…")** (43, n=6).
-- Momento en el título: más **sin momento** (57 vistas, n=7); menos **con momento** (41, n=5).
-- Voz en off: más **sin voz** (58 vistas, n=6); menos **con voz** (43, n=6).
+- Duración: más **26 a 40 s** (52 vistas, n=7); menos **15 a 25 s** (43, n=6).
+- Cómo arranca el título: más **otro** (54 vistas, n=5); menos **número + categoría ("3 mercados…")** (43, n=6).
+- Momento en el título: más **sin momento** (52 vistas, n=8); menos **con momento** (41, n=5).
+- Voz en off: más **sin voz** (52 vistas, n=7); menos **con voz** (43, n=6).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -22,29 +22,29 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 12 | 50 | 0.4 |
+| placas | 13 | 48 | 0.5 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 6 | 58 | 0.7 |
+| 26 a 40 s | 7 | 52 | 0.7 |
 | 15 a 25 s | 6 | 43 | 0.2 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 4 | 63 | 0.8 |
+| otro | 5 | 54 | 0.8 |
 | pregunta | 2 (poco) | 47 | 0.5 |
 | número + categoría ("3 mercados…") | 6 | 43 | 0.2 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 7 | 57 | 0.6 |
+| sin momento | 8 | 52 | 0.6 |
 | con momento | 5 | 41 | 0.2 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 6 | 58 | 0.7 |
+| sin voz | 7 | 52 | 0.7 |
 | con voz | 6 | 43 | 0.2 |
