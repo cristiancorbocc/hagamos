@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7719699328135481365",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-16T00:58:49.613Z"
+    "at": "2026-12-16T00:58:49.613Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2278673846198421",
@@ -30,6 +31,8 @@
     "titulo": "Escapadas desde Buenos Aires: en auto o en avión #Shorts",
     "huella": "chehagamos-2026-12-15-4",
     "texto_final": "Pueblos, lagunas, ríos y campo a menos de 4 horas en auto; montañas, glaciares, cataratas y quebradas en avión, de 2 a 4 días. Todas las escapadas: https://www.chehagamos.com/escapadas\n\n#buenosaires #escapadas\n\nFotos (Wikimedia Commons): Fernando Archuby, Rodrigob876, Bernard Gagnon, MIKEMDP, Analía Fiocca Solimei, Vlasta x y Fernando CC BY-SA 4.0; Roberto Fiadone, yamiljm, Almonroth y Diego Delso CC BY-SA 3.0. Música: Stylish Beat, prettyjohn1 (Pixabay).",
-    "link_final": "https://www.chehagamos.com/escapadas"
+    "link_final": "https://www.chehagamos.com/escapadas",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
