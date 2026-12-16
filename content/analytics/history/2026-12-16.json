@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-16T03:03:51.400Z",
+  "generatedAt": "2026-12-16T07:46:32.987Z",
   "goal": {
     "month": "2026-12",
     "target": 5000,
     "base": null,
     "regla": "5.000 en diciembre",
-    "sessions": 372,
-    "engagedSessions": 302,
-    "pct": 7.4,
+    "sessions": 374,
+    "engagedSessions": 304,
+    "pct": 7.5,
     "daysElapsed": 15,
     "daysLeft": 16,
     "neededPerDay": 290,
-    "pace7": 21,
-    "projection": 708,
+    "pace7": 22,
+    "projection": 726,
     "onTrack": false,
     "byChannel": {
-      "Organic Search": 198,
+      "Organic Search": 200,
       "Direct": 138,
       "Organic Social": 27,
       "Unassigned": 9
@@ -79,31 +79,31 @@
       },
       {
         "date": "20261215",
-        "sessions": 39
+        "sessions": 41
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
-    "sessions": 833,
-    "engagedSessions": 671,
+    "sessions": 837,
+    "engagedSessions": 673,
     "personasPct": 44
   },
   "last7": {
-    "activeUsers": 116,
-    "sessions": 146,
-    "engagedSessions": 99,
-    "screenPageViews": 334,
-    "engagementRate": 0.678082191780822,
-    "averageSessionDuration": 202.3504099657534
+    "activeUsers": 118,
+    "sessions": 148,
+    "engagedSessions": 101,
+    "screenPageViews": 342,
+    "engagementRate": 0.6824324324324325,
+    "averageSessionDuration": 200.50994530405404
   },
   "last28": {
-    "activeUsers": 269,
-    "sessions": 369,
-    "engagedSessions": 302,
-    "screenPageViews": 1327,
-    "engagementRate": 0.8184281842818428,
-    "averageSessionDuration": 204.99425990514902
+    "activeUsers": 271,
+    "sessions": 371,
+    "engagedSessions": 304,
+    "screenPageViews": 1335,
+    "engagementRate": 0.8194070080862533,
+    "averageSessionDuration": 204.24580580862533
   },
   "daily": [
     {
@@ -178,8 +178,8 @@
     },
     {
       "date": "20261215",
-      "activeUsers": 30,
-      "screenPageViews": 70
+      "activeUsers": 32,
+      "screenPageViews": 78
     }
   ],
   "pages": [
@@ -268,6 +268,13 @@
       "engagementRate": 0.8333333333333334
     },
     {
+      "pagePath": "/agenda/diciembre-2026",
+      "screenPageViews": 15,
+      "activeUsers": 4,
+      "userEngagementDuration": 351,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/agenda/gratis",
       "screenPageViews": 15,
       "activeUsers": 12,
@@ -303,13 +310,6 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/diciembre-2026",
-      "screenPageViews": 11,
-      "activeUsers": 3,
-      "userEngagementDuration": 321,
-      "engagementRate": 1
-    },
-    {
       "pagePath": "/buscar",
       "screenPageViews": 11,
       "activeUsers": 4,
@@ -321,6 +321,13 @@
       "screenPageViews": 11,
       "activeUsers": 4,
       "userEngagementDuration": 98,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/cur-planetario-agujeros-negros-2026",
+      "screenPageViews": 9,
+      "activeUsers": 5,
+      "userEngagementDuration": 75,
       "engagementRate": 1
     },
     {
@@ -336,13 +343,6 @@
       "activeUsers": 4,
       "userEngagementDuration": 8,
       "engagementRate": 0.5714285714285714
-    },
-    {
-      "pagePath": "/agenda/cur-planetario-agujeros-negros-2026",
-      "screenPageViews": 8,
-      "activeUsers": 4,
-      "userEngagementDuration": 50,
-      "engagementRate": 1
     },
     {
       "pagePath": "/familia",
@@ -408,10 +408,24 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/agenda/tba-1thay0d",
+      "screenPageViews": 5,
+      "activeUsers": 2,
+      "userEngagementDuration": 77,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/lugares/cerveceria-lopez",
       "screenPageViews": 5,
       "activeUsers": 2,
       "userEngagementDuration": 53,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/planes/recoleta-de-noche",
+      "screenPageViews": 5,
+      "activeUsers": 4,
+      "userEngagementDuration": 120,
       "engagementRate": 1
     },
     {
@@ -440,13 +454,6 @@
       "screenPageViews": 4,
       "activeUsers": 1,
       "userEngagementDuration": 104,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/tba-1thay0d",
-      "screenPageViews": 4,
-      "activeUsers": 1,
-      "userEngagementDuration": 32,
       "engagementRate": 1
     },
     {
@@ -496,13 +503,6 @@
       "screenPageViews": 4,
       "activeUsers": 1,
       "userEngagementDuration": 0,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/planes/recoleta-de-noche",
-      "screenPageViews": 4,
-      "activeUsers": 3,
-      "userEngagementDuration": 109,
       "engagementRate": 1
     },
     {
@@ -597,10 +597,10 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/cur-baptiste-herbin-minino-garay-bebop-2026",
+      "pagePath": "/agenda/cur-arte-mutante-cooperacion-2026",
       "screenPageViews": 2,
-      "activeUsers": 1,
-      "userEngagementDuration": 0,
+      "activeUsers": 2,
+      "userEngagementDuration": 3,
       "engagementRate": 1
     }
   ],
@@ -648,6 +648,12 @@
       "bounceRate": 0.8
     },
     {
+      "landingPage": "/agenda/diciembre-2026",
+      "sessions": 5,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "landingPage": "/lugares",
       "sessions": 5,
       "engagementRate": 0.4,
@@ -655,12 +661,6 @@
     },
     {
       "landingPage": "/agenda",
-      "sessions": 4,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "landingPage": "/agenda/diciembre-2026",
       "sessions": 4,
       "engagementRate": 1,
       "bounceRate": 0
@@ -684,6 +684,12 @@
       "bounceRate": 0
     },
     {
+      "landingPage": "/planes/recoleta-de-noche",
+      "sessions": 4,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
       "landingPage": "(not set)",
       "sessions": 3,
       "engagementRate": 0,
@@ -697,12 +703,6 @@
     },
     {
       "landingPage": "/lugares/cerveceria-lopez",
-      "sessions": 3,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "landingPage": "/planes/recoleta-de-noche",
       "sessions": 3,
       "engagementRate": 1,
       "bounceRate": 0
@@ -789,33 +789,33 @@
   "events": [
     {
       "eventName": "page_view",
-      "eventCount": 1327,
-      "totalUsers": 269
+      "eventCount": 1335,
+      "totalUsers": 271
     },
     {
       "eventName": "session_start",
-      "eventCount": 367,
-      "totalUsers": 269
+      "eventCount": 369,
+      "totalUsers": 271
     },
     {
       "eventName": "first_visit",
-      "eventCount": 269,
-      "totalUsers": 269
+      "eventCount": 271,
+      "totalUsers": 271
     },
     {
       "eventName": "user_engagement",
-      "eventCount": 197,
-      "totalUsers": 159
+      "eventCount": 199,
+      "totalUsers": 161
     },
     {
       "eventName": "scroll",
-      "eventCount": 194,
-      "totalUsers": 120
+      "eventCount": 195,
+      "totalUsers": 121
     },
     {
       "eventName": "albus",
-      "eventCount": 128,
-      "totalUsers": 50
+      "eventCount": 133,
+      "totalUsers": 51
     },
     {
       "eventName": "filtro",
@@ -966,13 +966,13 @@
   "devices": [
     {
       "deviceCategory": "mobile",
-      "activeUsers": 203,
-      "engagementRate": 0.8409893992932862
+      "activeUsers": 204,
+      "engagementRate": 0.8415492957746479
     },
     {
       "deviceCategory": "desktop",
-      "activeUsers": 71,
-      "engagementRate": 0.7835051546391752
+      "activeUsers": 72,
+      "engagementRate": 0.7857142857142857
     },
     {
       "deviceCategory": "tablet",
@@ -983,8 +983,8 @@
   "channels": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 198,
-      "engagementRate": 0.8131313131313131
+      "sessions": 200,
+      "engagementRate": 0.815
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -1005,10 +1005,10 @@
   "channelsArgentina": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 188,
-      "engagementRate": 0.8138297872340425,
-      "averageSessionDuration": 103.61183875531914,
-      "screenPageViews": 528
+      "sessions": 190,
+      "engagementRate": 0.8157894736842105,
+      "averageSessionDuration": 103.21756703157894,
+      "screenPageViews": 536
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -1021,7 +1021,7 @@
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 16,
       "engagementRate": 0.8125,
-      "averageSessionDuration": 202.98445518749998,
+      "averageSessionDuration": 202.9844551875,
       "screenPageViews": 44
     },
     {
@@ -1035,10 +1035,10 @@
   "traffic": {
     "last7": {
       "google": {
-        "sessions": 77,
-        "engagedSessions": 47,
-        "secondsPerSession": 41,
-        "bouncePct": 39
+        "sessions": 79,
+        "engagedSessions": 49,
+        "secondsPerSession": 42,
+        "bouncePct": 38
       },
       "bing": {
         "sessions": 0,
