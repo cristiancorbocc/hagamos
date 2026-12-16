@@ -17,7 +17,7 @@ export const FICHA_API = '/api/ficha';
  * El formulario se prende cuando el Worker está en el aire (Email Routing activado por el dueño, infra/fichas/README.md).
  * Apagado, la caja ofrece escribir por mail.
  */
-export const FORMULARIO_FICHA_ACTIVO = false;
+export const FORMULARIO_FICHA_ACTIVO = true;
 
 export const MIN_FOTOS = 3;
 export const MAX_FOTOS = 5;

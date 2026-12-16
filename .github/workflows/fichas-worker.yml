@@ -4,9 +4,13 @@
 # infra/fichas/README.md. Sin las llaves no hace nada.
 name: Worker de fichas
 
-# Por ahora solo a mano (Actions → Worker de fichas → Run workflow): el primer envío necesita que el dueño active Email
-# Routing y amplíe el token. Cuando ande, se suma la subida automática con cada cambio en infra/fichas.
+# Se sube sola con cada cambio en infra/fichas (Email Routing activo y token ampliado el 16/12) o a mano.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'infra/fichas/**'
+      - '.github/workflows/fichas-worker.yml'
   workflow_dispatch:
 
 permissions:
