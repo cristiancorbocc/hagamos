@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-16T21:29:44.033Z",
+  "fetchedAt": "2026-12-16T21:44:15.123Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 35,
     "follows_count": 2,
-    "media_count": 93
+    "media_count": 94
   },
   "media": [
+    {
+      "id": "18136383563503930",
+      "caption": "¿Birra con vista al Puente de la Mujer o birra alemana en San Telmo? Sin tibios.\n\nA: Peñón del Águila, nacida en La Cumbrecita, sobre el agua en Puerto Madero. ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
+      "timestamp": "2026-12-16T21:31:22+0000",
+      "insights": {
+        "reach": 0,
+        "views": 2,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17943270222122195",
       "caption": "La Noche de las Librerías, sin sufrir: Corrientes sin autos el sábado 19.\n\nEs peatonal entre Callao y Cerrito, desde las 18 y gratis.\n\nMirá el mapa oficial ante",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 84,
-        "views": 102,
+        "reach": 93,
+        "views": 103,
         "saved": 0,
         "shares": 2,
         "total_interactions": 4
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
         "reach": 95,
-        "views": 110,
+        "views": 111,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 90,
-        "views": 105,
+        "reach": 92,
+        "views": 107,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -65,7 +81,7 @@
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
         "reach": 54,
-        "views": 67,
+        "views": 68,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -144,7 +160,7 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 142,
+        "reach": 143,
         "views": 171,
         "saved": 0,
         "shares": 1,
@@ -317,22 +333,6 @@
         "saved": 0,
         "shares": 1,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18113930798189875",
-      "caption": "Tres parques para un domingo a la mañana, del tercero al primero.\n\n3. Barrancas de Belgrano (Belgrano): parque en desnivel con glorieta, a metros del Barrio Chi",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg4t-NAz_QS/",
-      "timestamp": "2026-12-13T10:59:03+0000",
-      "insights": {
-        "reach": 112,
-        "views": 129,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]
