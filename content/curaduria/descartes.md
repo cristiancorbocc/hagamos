@@ -2,6 +2,13 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-16
+
+- Agenda `cur-conciertos-barrocos-navidad-colon` (Conciertos barrocos para la Navidad, con el Ensamble Tempo Barroco): [fecha] ya terminó
+- Agenda `cur-visita-villa-devoto-plaza-arenales-2026` (Espacios emblemáticos de Villa Devoto): [fecha] ya terminó
+- Agenda `cur-leo-garcia-mar-25-anos-bebop-2026` (Leo García celebra los 25 años de Mar): [fecha] ya terminó
+- Agenda `cur-corazon-serrano-gran-rex-2026` (Corazón Serrano en el Gran Rex): [fecha] ya terminó
+
 ## 2026-12-15
 
 - Agenda `cur-slayer-reign-in-blood-movistar-arena` (Slayer: 40 años de Reign in Blood): [fecha] ya terminó

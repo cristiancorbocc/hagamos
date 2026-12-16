@@ -73,25 +73,6 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "cur-conciertos-barrocos-navidad-colon",
-    "title": "Conciertos barrocos para la Navidad, con el Ensamble Tempo Barroco",
-    "description": "Concerti grossi de Corelli, Vivaldi y Torelli escritos para la Navidad, con Pablo Saraví y Fabrizio Zanella en violín, en el salón más chico y elegante del Colón.",
-    "category": "Música",
-    "venue": "Teatro Colón · Salón Dorado",
-    "address": "Tucumán 1171",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-15",
-    "schedule": "Martes 15 de diciembre a las 19. Salón Dorado.",
-    "sourceUrl": "https://teatrocolon.org.ar/produccion/conciertos-barrocos-para-la-navidad-ensamble-tempo-barroco/",
-    "sourceName": "Teatro Colón",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
     "id": "cur-historias-secretas-colon",
     "title": "Historias secretas del Teatro Colón",
     "description": "Recorrido teatral por el Colón con sus fantasmas y leyendas: anécdotas de la casa y apariciones de cantantes que interpretan fragmentos de ópera. Se arranca en Plaza Vaticano.",
@@ -467,28 +448,6 @@
     "schedule": "Martes 22 a las 15 y a las 20; miércoles 23 a las 20.",
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/disney-celebra-una-navidad-inolvidable",
     "sourceName": "Ciudad de Buenos Aires · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-visita-villa-devoto-plaza-arenales-2026",
-    "title": "Espacios emblemáticos de Villa Devoto",
-    "description": "Caminata guiada de unos 90 minutos por las casas bajas y calles arboladas del barrio, desde Plaza Arenales hasta Habana y Segurola. Requiere inscripción previa.",
-    "category": "Paseo",
-    "venue": "Plaza Arenales",
-    "address": "Salvador María del Carril y Chivilcoy",
-    "barrio": "Villa Devoto",
-    "lat": -34.599,
-    "lng": -58.5135,
-    "free": true,
-    "start": "2026-12-15",
-    "end": "2026-12-15",
-    "days": [
-      "2026-12-15"
-    ],
-    "schedule": "Martes 15 de diciembre a las 11 h. Gratis, con inscripción previa; se suspende por lluvia.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/espacios-emblematicos-barrio-de-villa-devoto",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
   },
@@ -1220,26 +1179,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a30cb231-d7e3-489e-81bc-04d0a1bc813e"
-  },
-  {
-    "id": "cur-leo-garcia-mar-25-anos-bebop-2026",
-    "title": "Leo García celebra los 25 años de Mar",
-    "description": "Leo García toca por primera vez completo en vivo su disco Mar (2001, producido por Gustavo Cerati), con Fernando Samalea e invitados.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-15",
-    "schedule": "Martes 15 de diciembre a las 20 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a0f47330-cab5-46cd-987e-a99ab1336304",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a0f47330-cab5-46cd-987e-a99ab1336304"
   },
   {
     "id": "cur-getz-y-gilberto-bebop-2026",
@@ -4654,29 +4593,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-11",
     "ticketUrl": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14"
-  },
-  {
-    "id": "cur-corazon-serrano-gran-rex-2026",
-    "title": "Corazón Serrano en el Gran Rex",
-    "description": "La orquesta peruana de cumbia norteña presenta su show en el Teatro Gran Rex, en pleno Corrientes.",
-    "category": "Música",
-    "venue": "Teatro Gran Rex",
-    "address": "Av. Corrientes 857",
-    "barrio": "San Nicolás",
-    "lat": -34.60337,
-    "lng": -58.37877,
-    "sourceName": "TuEntrada · Teatro Gran Rex",
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-15",
-    "days": [
-      "2026-12-15"
-    ],
-    "schedule": "Martes 15 de diciembre, a las 20 h.",
-    "sourceUrl": "https://www.tuentrada.com/corazon-serrano-tgr",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "ticketUrl": "https://www.tuentrada.com/corazon-serrano-tgr"
   },
   {
     "id": "cur-dm-experience-gran-rex-2026",
