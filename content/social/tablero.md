@@ -1,19 +1,19 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 18:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 20:23 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 82 | 0 / 0 / 0 | 1.2 % | – | – | – |
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 76 | 0 / 0 / 0 | 1.3 % | – | – | – |
-| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 51 | 0 / 0 / 0 | 3.9 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1331 | 18 / 19 / 0 | 6.8 % | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 30 | 0 / 2 / 0 | 13.3 % | – | – | – |
+| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 90 | 0 / 0 / 0 | 3.3 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | 83 | 0 / 0 / 0 | 2.4 % | – | – | – |
+| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 54 | 0 / 0 / 0 | 5.6 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1335 | 18 / 19 / 0 | 6.9 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 51 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 75 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
 | 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 135 | 0 / 0 / 0 | 1.5 % | – | – | – |
-| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 140 | 0 / 1 / 1 | 5.0 % | – | – | – |
+| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 142 | 0 / 1 / 1 | 4.9 % | – | – | – |
 | 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 95 | 1 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |

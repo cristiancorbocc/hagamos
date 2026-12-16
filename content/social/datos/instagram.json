@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T18:44:25.997Z",
+  "fetchedAt": "2026-12-16T20:23:55.887Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 35,
@@ -11,80 +11,80 @@
       "id": "17943270222122195",
       "caption": "La Noche de las Librerías, sin sufrir: Corrientes sin autos el sábado 19.\n\nEs peatonal entre Callao y Cerrito, desde las 18 y gratis.\n\nMirá el mapa oficial ante",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 0,
-        "views": 3,
+        "reach": 30,
+        "views": 47,
         "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
+        "shares": 2,
+        "total_interactions": 4
       }
     },
     {
       "id": "18133458892862015",
       "caption": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad.\n\nY casi la mitad está en solo 4 barrios: San Nicolás (42, el de la calle Corrientes), Almagro (3",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
-        "reach": 82,
-        "views": 93,
+        "reach": 90,
+        "views": 106,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 3
       }
     },
     {
       "id": "18114568169253506",
       "caption": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\n\nMandáselo a quien va a errar en todas. Más jue",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 76,
-        "views": 84,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
-      }
-    },
-    {
-      "id": "18001364328054236",
-      "caption": "¿Finde largo y no sabés adónde ir?\nEscapate de Buenos Aires: pueblos, lagunas, ríos y campo a menos de 4 horas en auto. Y si tenés más días, en avión: montañas,",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
-      "timestamp": "2026-12-16T00:58:40+0000",
-      "insights": {
-        "reach": 51,
-        "views": 64,
+        "reach": 83,
+        "views": 95,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
       }
     },
     {
+      "id": "18001364328054236",
+      "caption": "¿Finde largo y no sabés adónde ir?\nEscapate de Buenos Aires: pueblos, lagunas, ríos y campo a menos de 4 horas en auto. Y si tenés más días, en avión: montañas,",
+      "comments_count": 0,
+      "like_count": 3,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
+      "timestamp": "2026-12-16T00:58:40+0000",
+      "insights": {
+        "reach": 54,
+        "views": 67,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 3
+      }
+    },
+    {
       "id": "18102561251654078",
       "caption": "Tres planes gratis este finde, del 18 al 20:\nla Banda Sinfónica en la Usina del Arte, concierto y El cascanueces en la Floralis Genérica, y la Feria de Matadero",
       "comments_count": 0,
-      "like_count": 54,
+      "like_count": 55,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1331,
-        "views": 1555,
+        "reach": 1335,
+        "views": 1560,
         "saved": 18,
         "shares": 19,
-        "total_interactions": 95
+        "total_interactions": 96
       }
     },
     {
@@ -144,7 +144,7 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 140,
+        "reach": 142,
         "views": 170,
         "saved": 0,
         "shares": 1,
