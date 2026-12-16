@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-16T21:59:32.536Z",
+  "fetchedAt": "2026-12-16T23:30:55.552Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110702263566504",
+      "createdAt": "2026-12-16T23:29:58+0000",
+      "url": "https://www.facebook.com/reel/2708166292974754/",
+      "text": "Tres planes de Navidad gratis este finde:\nviernes 18, concierto en la Casa de la Cultura; sábado 19, villancicos a la luz de las velas en Belgrano; domingo 20, ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110677489566504",
       "createdAt": "2026-12-16T21:31:59+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-13T18:29:39+0000",
       "url": "https://www.facebook.com/reel/1849037656300698/",
       "text": "Recoleta sin la foto de siempre: Centro Cultural Recoleta, Museo Xul Solar y Biblioteca Nacional.\nEl error típico es saltearte la visita guiada. Confirmá días y",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109510207566504",
-      "createdAt": "2026-12-13T15:29:59+0000",
-      "url": "https://www.facebook.com/reel/2065652957457916/",
-      "text": "Tres lugares de historia de Buenos Aires, ¿mito o verdad?\nManzana de las Luces (Monserrat), Museo Histórico Nacional (San Telmo) y Cementerio de la Chacarita. C",
       "reactions": 0,
       "comments": 0,
       "shares": 0

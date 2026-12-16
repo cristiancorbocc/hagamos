@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-16T21:59:33.034Z",
+  "fetchedAt": "2026-12-16T23:30:55.921Z",
   "account": {
     "viewCount": "9481",
     "subscriberCount": "11",
     "hiddenSubscriberCount": false,
-    "videoCount": "83"
+    "videoCount": "84"
   },
   "videos": [
+    {
+      "id": "9i2ZA4s_KuA",
+      "title": "3 planes de Navidad gratis en Buenos Aires este finde #Shorts",
+      "publishedAt": "2026-12-16T23:30:14Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "A1KahC4gd_I",
       "title": "Peñón del Águila o Untertürkheim: ¿A o B? #Shorts",
@@ -23,7 +34,7 @@
       "title": "La Noche de las Librerías sin sufrir: sábado 19/12 en Corrientes #Shorts",
       "publishedAt": "2026-12-16T18:31:13Z",
       "privacy": "public",
-      "viewCount": "8",
+      "viewCount": "6",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "Escapadas desde Buenos Aires: en auto o en avión #Shorts",
       "publishedAt": "2026-12-16T00:59:26Z",
       "privacy": "public",
-      "viewCount": "24",
+      "viewCount": "25",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,8 +89,8 @@
       "title": "Don Julio o El Mirasol de Boedo: ¿A o B? #Shorts",
       "publishedAt": "2026-12-15T21:30:26Z",
       "privacy": "public",
-      "viewCount": "95",
-      "likeCount": "1",
+      "viewCount": "97",
+      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -111,7 +122,7 @@
       "title": "¿Mito o verdad? 3 datos de Buenos Aires #Shorts",
       "publishedAt": "2026-12-15T15:30:51Z",
       "privacy": "public",
-      "viewCount": "11",
+      "viewCount": "12",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -133,7 +144,7 @@
       "title": "¿Qué hacemos hoy en Buenos Aires? Che, hagamos #Shorts",
       "publishedAt": "2026-12-15T02:07:18Z",
       "privacy": "public",
-      "viewCount": "19",
+      "viewCount": "20",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "62",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "F8u7u3QhPww",
-      "title": "3 pasos para un domingo en Recoleta, Buenos Aires #Shorts",
-      "publishedAt": "2026-12-13T18:29:54Z",
-      "privacy": "public",
-      "viewCount": "24",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

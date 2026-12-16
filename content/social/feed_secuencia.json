@@ -3,20 +3,6 @@
  "actualizado": "2026-12-16",
  "entradas": [
   {
-   "stem": "2026-12-06-9",
-   "date": "2026-12-06",
-   "publishAt": "21:45",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T02:33:17.286Z"
-  },
-  {
    "stem": "2026-12-06-4",
    "date": "2026-12-06",
    "publishAt": "22:00",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T21:59:31.036Z"
+   "at": "2026-12-16T23:28:41.488Z"
   },
   {
    "stem": "2026-12-16",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T21:59:31.016Z"
+   "at": "2026-12-16T23:28:41.463Z"
   },
   {
    "stem": "2026-12-16-6",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T21:59:31.182Z"
+   "at": "2026-12-16T23:28:41.682Z"
   },
   {
    "stem": "2026-12-16-7",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T21:59:31.209Z"
+   "at": "2026-12-16T23:28:41.713Z"
+  },
+  {
+   "stem": "2026-12-16-8",
+   "date": "2026-12-16",
+   "publishAt": "20:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-16T23:30:54.162Z"
   }
  ]
 }

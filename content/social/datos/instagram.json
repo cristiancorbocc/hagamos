@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T21:59:30.883Z",
+  "fetchedAt": "2026-12-16T23:28:41.286Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 35,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 1,
-        "views": 2,
+        "reach": 2,
+        "views": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 94,
-        "views": 107,
+        "reach": 102,
+        "views": 113,
         "saved": 0,
         "shares": 2,
         "total_interactions": 4
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
-        "reach": 95,
-        "views": 113,
+        "reach": 103,
+        "views": 119,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 95,
-        "views": 113,
+        "reach": 103,
+        "views": 121,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
-        "reach": 55,
-        "views": 69,
+        "reach": 58,
+        "views": 71,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1337,
-        "views": 1570,
+        "reach": 1343,
+        "views": 1579,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
-        "reach": 51,
-        "views": 56,
+        "reach": 52,
+        "views": 57,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
