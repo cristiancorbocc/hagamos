@@ -163,3 +163,16 @@ Candidatas en auto: Vicente Casares (Cañuelas), Villa Lía, Altamirano, Chivilc
 Re-verificada: Esteros del Iberá (argentina.travel: pueblo junto a laguna, safaris, cabalgatas, senderos, 362 km desde Corrientes por RN 12 y RP 40, 1 a 4 días; Parques Nacionales: más de 195 mil ha). verified 15/12. No sumé destino nuevo hoy: sin fuente por cada top ni foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
 
 👤 Para el dueño: el test de conteo pedía subir `ESCAPADAS_COUNT` a 67 en `src/places/count.ts` (fuera de mi lista de archivos, cambio mínimo).
+
+## 2026-12-16
+
+Sumada (en auto): Vicente Casares (Cañuelas, 55 km, 46 min por OSRM; Nominatim -34.96226, -58.64797; banda `dia`). Fuentes abiertas hoy (WebFetch): El Destape 14/09/2026 (estancia San Martín sin acceso libre, Bosque de la Virgen, capilla, estación, cómo llegar en auto y tren) e Infocañuelas (La Martona, capilla de 1902, confitería). Sin foto propia: sale con la de referencia de categoría. Sin precios ni horarios.
+
+Re-verificadas: Rosario (rosario.tur.ar confirma mirador, Galería y Cripta gratis, cierres 24/25/31/12 y 1/1; verified 16/12) y Colón (corregida: las fuentes abiertas no confirman "playas de arena y palmares" ni la Fiesta Nacional de la Artesanía; los saqué. Canal 26 sí confirma toboganes en primavera, verano y julio y tarifas especiales). verified 16/12.
+
+Candidatas en auto: Villa Lía, Altamirano, Chivilcoy (171 km, 136 min), Pergamino.
+
+### En avión
+Re-verificada: Merlo (Wikipedia confirma atractivos; Agencia San Luis 23/09/2026 confirma vuelo regular Aeroparque–Valle del Conlara jueves y domingos en octubre; no hallé cronograma de diciembre, lo dejé dicho en `llegar`). verified 16/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 68) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que pedían los tests.

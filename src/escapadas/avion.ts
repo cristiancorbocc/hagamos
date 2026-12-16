@@ -192,15 +192,15 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
       { titulo: 'Fiestas del pueblo', texto: 'La Fiesta de la Dulzura reúne productores de dulces y pastelería artesanal, y también hay una Fiesta Nacional del Microclima y otra del Valle del Sol. Si coinciden con tus fechas, sumalas.' },
     ],
     comer: 'Dulces y pastelería artesanal: el pueblo celebra la Fiesta de la Dulzura desde 1980. Preguntá en tu alojamiento por la cocina serrana.',
-    llegar: 'El aeropuerto Valle del Conlara está en Santa Rosa del Conlara, a unos 20 km de Merlo: reservá el traslado. Por tierra, Merlo está a unos 751 km de Buenos Aires por la ruta nacional 8 y la provincial 1.',
+    llegar: 'El aeropuerto Valle del Conlara está en Santa Rosa del Conlara, a unos 20 km de Merlo: reservá el traslado. Hay vuelo regular de Aerolíneas desde Aeroparque, con pocas frecuencias por semana (jueves y domingos en octubre de 2026): confirmalo antes de reservar. Por tierra, Merlo está a unos 751 km de Buenos Aires por la ruta nacional 8 y la provincial 1.',
     tips: [
       'Es una escapada de ritmo lento: 3 días alcanzan para el mirador, el algarrobo y las sierras.',
       'Si coincidís con una fiesta nacional, reservá alojamiento con tiempo.',
       'Llevá calzado de trekking si vas a los senderos.',
     ],
     coords: [-32.3426, -65.0137],
-    fuentes: ['https://es.wikipedia.org/wiki/Villa_de_Merlo', VUELOS_AEROLINEAS],
-    verified: '2026-12-11',
+    fuentes: ['https://es.wikipedia.org/wiki/Villa_de_Merlo', 'https://agenciasanluis.com/2026/09/23/1212876-el-valle-del-conlara-continua-con-vuelos-regulares-hacia-buenos-aires/'],
+    verified: '2026-12-16',
   },
   {
     slug: 'termas-de-rio-hondo',
