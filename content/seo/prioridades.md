@@ -12,6 +12,34 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 
 **Cerré hoy:** técnica: auditoría con 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas (sin avisos pendientes). Datos: títulos nuevos con artista, lugar y día para dos fichas que vienen y estaban en pos. 8,4 con 0 y 1 clic (Buenos Aires Cumbia, sábado 19; Desfile Mágico Alparamis gratis, domingo 20) en `EVENT_SEO_TITLE_OVERRIDES`; se miden el 30/12. `npm run check` en verde.
 
+## 2026-12-16 (control de calidad del orquestador)
+
+**Las 5 búsquedas con más impresiones (Search Console 16/11 a 14/12).** Search Console no da la página por búsqueda: la asigno por la página que rankea en `pages`.
+
+| Búsqueda | Impr. | Pos. | CTR | Página (inferida) | ¿Responde? |
+|---|---|---|---|---|---|
+| albamonte | 251 | 10,5 | 0 % | ficha del lugar/evento (se mide desde el 28/12) | Es de marca: la ficha existe, falta autoridad interna |
+| al fondo bar | 101 | 8,8 | 0 % | ficha Al Fondo Bar (título nuevo en `quickWins.ts` el 11/12) | Sí, medir el 18/12 |
+| a que hora es la final de polo | 63 | 9,7 | 0 % | `/agenda/tba-qw6co2` (1.517 impr., 2 clics, pos. 9,2) | No sirve: el evento terminó |
+| a que hora se juega la final de polo en palermo | 37 | 9,4 | 0 % | idem | Idem |
+| a que hora es la final del abierto de polo | 32 | 9,2 | 0 % | idem | Idem |
+
+**Causa de la caída de Google.** Cae demanda, no posición: las posiciones se mantienen en 8 a 10 y lo que traía tráfico era puntual. El feriado del 8/12 (`/agenda/feriado-8-de-diciembre`: 70 clics de 1.242 impr.) y la final del polo (4 de las 5 búsquedas top) ya pasaron; las sesiones diarias fueron 62 el 7 y el 8 y desde el 9 oscilan entre 8 y 28. Falta la demanda siguiente (Navidad, 31/12), que recién sube del 20/12.
+
+**GEO/AEO (WebSearch, 16/12): chehagamos.com no aparece en ninguna.**
+- "qué hacer hoy en Buenos Aires": Time Out (`/es/buenos-aires/que-hacer-hoy-en-buenos-aires`) y turismo.buenosaires.gob.ar ("Qué hacer esta semana").
+- "planes para este finde en Buenos Aires": Time Out (`agenda-fin-de-semana`), Meteored (listas por fecha, "12 al 14 de diciembre"), iProfesional, Forbes Argentina. La oficial dice "actualizada el 20/11".
+- "qué hacer en Navidad en Buenos Aires 2026": Forbes Argentina, Time Out (Parque de la Navidad, cenas), turismo.buenosaires.gob.ar ("Navidad en la Ciudad", 12 al 20/12), iProfesional (eventos gratuitos), Fever.
+Qué tienen y nos falta: títulos con la fecha exacta del finde ("del 19 al 21 de diciembre") y la oficial, el programa "Navidad en la Ciudad".
+
+**Tareas nuevas**
+| # | Tarea | Consulta exacta y página | Meta |
+|---|---|---|---|
+| 14 | Título de `/agenda/este-finde` con las fechas del finde (ej. "Planes para este finde en Buenos Aires: 19 al 21 de diciembre") y el primer párrafo con la fecha de verificación | "planes para este finde en buenos aires" / `/agenda/este-finde` (237 impr., pos. 9,4, CTR 2,5 %) | Pos. 5 o mejor y CTR 5 % para el 10/01 |
+| 15 | Que `/agenda/hoy` responda "qué hacer hoy en Buenos Aires" con la fecha del día y el conteo de planes en el título | "qué hacer hoy en buenos aires" / `/agenda/hoy` (sin impresiones aún) | Entrar al top 20 antes del 31/12 |
+| 16 | Sumar "Navidad en la Ciudad" y el concierto gratis de la Banda Sinfónica (Usina del Arte, 18/12) a la curaduría si la fuente oficial lo confirma | "qué hacer en navidad en buenos aires 2026" / `/agenda/navidad` | Pos. 10 o mejor antes del 24/12 |
+| 17 | Redirigir o aclarar las páginas del polo terminado (1.517 impr., 2 clics): ofrecer "qué hacer este finde" como salida | `/agenda/tba-qw6co2` | Recuperar clics de 100 impr. al finde |
+
 ## 2026-12-15 (martes): ronda diaria
 
 **Meta:** 333 sesiones en diciembre al 14/12 (180 de Google, 131 directas, 17 de redes, 5 sin asignar). Ritmo de 7 días: 25 por día; proyección 758 contra la meta de 5.000; faltan unas 275 por día. No está en camino. Search Console: sin datos nuevos de clics; lo que más muestra (la final de polo, 1.435 impr., 2 clics; Escalandrum; streamers) son eventos ya terminados que redirigen o dicen "ya terminó", así que no hay título para tocar.
