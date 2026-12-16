@@ -9,6 +9,9 @@ menos cupo: el cupo de 5 h lo comparten las 10 rutinas y las charlas con el due�
    entero. Para buscar en archivos grandes: `grep -n` y después el tramo justo.
 2. **Cortar temprano:** primero se mira si hay trabajo (parte, bitácora de ayer, `git log --oneline -8`). Si no hay
    nada, se anota una línea en la bitácora y se termina. No se inventa trabajo para llenar la corrida.
+   Excepción: para el curador de la agenda, el barrido de salas y ticketeras es trabajo de todos los días y nunca
+   cuenta como "no hay nada" (dueño, 08/12: "Ticketeras y salas, enteras en cada corrida"). Si hay que ahorrar,
+   se acorta la re-verificación, no el barrido (16/12/2026).
 3. **Salidas cortas:** `npm run check > /tmp/check.log 2>&1; echo $?; grep -E "error|FAIL|×" /tmp/check.log | head -20`.
    Tests sueltos con `--reporter=dot 2>&1 | tail -5`. JSON grandes con `node -e` y los campos justos, nunca `cat`.
 4. **Un solo `npm run check`, al final** (y un reintento si falla). Mientras se trabaja, solo los tests del área tocada.
