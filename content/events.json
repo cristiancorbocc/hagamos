@@ -7,8 +7,8 @@
     "venue": "Teatro Ciego",
     "address": "Borges 1975",
     "barrio": "Palermo",
-    "lat": -34.586387,
-    "lng": -58.4262198,
+    "lat": -34.5861357,
+    "lng": -58.4264011,
     "free": null,
     "start": "2026-12-14",
     "end": "2026-12-20",
@@ -260,6 +260,31 @@
     "weekdays": [
       0,
       4,
+      6
+    ]
+  },
+  {
+    "id": "tba-fvkeff",
+    "title": "Entre el sonido y el tiempo",
+    "description": "Recorré la Usina del Arte, un edificio que aún guarda ecos de su pasado fabril. A través de un viaje guiado por sus espacios emblemáticos, vas a descubrir cómo se cruzan la historia, la restauración arquitectónica y las huellas del sonido en cada sala. Una visita para ver, escuchar y sentir la Usina de otra manera. Gratuito",
+    "category": "Paseo",
+    "venue": "Usina del Arte",
+    "address": "Av. Caffarena 1",
+    "barrio": "La Boca",
+    "lat": -34.6285618,
+    "lng": -58.3569582,
+    "free": true,
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "schedule": "Viernes y sábado, 14, 15, 16, 18 y 19 h. Domingo, 12:45 y 17:30 h.",
+    "sourceUrl": "https://usinadelarte.ar/actividad/entre-el-sonido-y-el-tiempo-eng/",
+    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-16",
+    "recurring": true,
+    "weekdays": [
+      0,
+      5,
       6
     ]
   },
@@ -2129,6 +2154,25 @@
       "2026-12-19",
       "2026-12-20"
     ]
+  },
+  {
+    "id": "tba-17pfbhc",
+    "title": "Abierto Argentino de Pato: la gran final",
+    "description": "La temporada de alto rendimiento del Pato llega a su cierre con un evento imperdible. El próximo 20 de diciembre, el Campo Argentino de Polo en Palermo se convierte en el escenario de la 84° Gran Final del Abierto Argentino de Pato, una cita que reúne adrenalina, destreza y pasión por los caballos en su máxima expresión.",
+    "category": "Deporte",
+    "venue": "Campo Argentino de Polo",
+    "address": "Av. del Libertador y Dorrego",
+    "barrio": "Palermo",
+    "lat": -34.5701747,
+    "lng": -58.4276011,
+    "free": null,
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "schedule": "Domingo 20, 16 h.",
+    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/abierto-argentino-de-pato-la-gran-final?QHS2026",
+    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-16"
   },
   {
     "id": "tba-e7ac1k",
