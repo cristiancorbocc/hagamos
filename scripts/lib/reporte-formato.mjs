@@ -32,6 +32,7 @@ export const EVENTOS = [
  * @param {object} d.seo   { organicas: {dia, semana}, gsc: null | {rango, actual, previo, consultas} }
  * @param {object} d.geo   { ia: {actual, previo, fuentes}, bing: {actual, previo} }
  * @param {{mes: number, objetivo: number, diasRestantes: number} | null} d.meta
+ * @param {{total: number, agenda: number, lugares: number, escapadas: number} | null} [d.planesNuevos]  del día del reporte
  */
 export function armarReporte(d) {
   const l = [];
@@ -48,6 +49,12 @@ export function armarReporte(d) {
     const porDia = d.meta.diasRestantes > 0 ? Math.ceil(falta / d.meta.diasRestantes) : falta;
     l.push('');
     l.push(`**Meta del mes:** ${num(d.meta.mes)} de ${num(d.meta.objetivo)} sesiones (${pct1((d.meta.mes / d.meta.objetivo) * 100)} %). Para llegar hacen falta ${num(porDia)} por día.`);
+  }
+  // Planes nuevos del día del reporte (dueño, 15/12/2026), de lib/planes-nuevos.mjs.
+  if (d.planesNuevos) {
+    const p = d.planesNuevos;
+    l.push('');
+    l.push(`**Planes nuevos en la guía:** ${num(p.total)} (agenda ${num(p.agenda)} · lugares ${num(p.lugares)} · escapadas ${num(p.escapadas)}).`);
   }
   l.push('');
   l.push('## Acciones clave');
