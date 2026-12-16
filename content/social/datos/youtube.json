@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-16T20:44:22.902Z",
+  "fetchedAt": "2026-12-16T21:32:47.405Z",
   "account": {
     "viewCount": "9481",
     "subscriberCount": "10",
     "hiddenSubscriberCount": false,
-    "videoCount": "82"
+    "videoCount": "83"
   },
   "videos": [
+    {
+      "id": "A1KahC4gd_I",
+      "title": "Peñón del Águila o Untertürkheim: ¿A o B? #Shorts",
+      "publishedAt": "2026-12-16T21:32:06Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "_RDo8VTbLAg",
       "title": "La Noche de las Librerías sin sufrir: sábado 19/12 en Corrientes #Shorts",
       "publishedAt": "2026-12-16T18:31:13Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "5",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -111,7 +122,7 @@
       "title": "Cine gratis en Buenos Aires: queda una sola función #Shorts",
       "publishedAt": "2026-12-15T11:00:51Z",
       "privacy": "public",
-      "viewCount": "21",
+      "viewCount": "24",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-13T18:29:54Z",
       "privacy": "public",
       "viewCount": "24",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "hocSGOh4s58",
-      "title": "3 lugares de historia de Buenos Aires: ¿mito o verdad? #Shorts",
-      "publishedAt": "2026-12-13T15:30:05Z",
-      "privacy": "public",
-      "viewCount": "36",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",

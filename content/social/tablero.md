@@ -1,14 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 20:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 21:29 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 49 | 0 / 2 / 0 | 8.2 % | – | – | – |
-| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 91 | 0 / 0 / 0 | 3.3 % | – | – | – |
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 87 | 0 / 0 / 0 | 2.3 % | – | – | – |
+| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | – | – | – | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 84 | 0 / 2 / 0 | 4.8 % | – | – | – |
+| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 95 | 0 / 0 / 0 | 3.2 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | 90 | 0 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 54 | 0 / 0 / 0 | 5.6 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1335 | 18 / 19 / 0 | 6.9 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1337 | 18 / 19 / 0 | 6.9 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 51 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 75 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |

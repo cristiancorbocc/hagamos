@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-16T20:44:16.853Z",
+  "fetchedAt": "2026-12-16T21:32:47.079Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110677489566504",
+      "createdAt": "2026-12-16T21:31:59+0000",
+      "url": "https://www.facebook.com/reel/1227482359855464/",
+      "text": "¿Birra con vista al Puente de la Mujer o birra alemana en San Telmo? A: Peñón del Águila, en Puerto Madero. B:\nUntertürkheim, en San Telmo desde 2004. Comentá A",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110637481566504",
       "createdAt": "2026-12-16T18:30:43+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-13T15:29:59+0000",
       "url": "https://www.facebook.com/reel/2065652957457916/",
       "text": "Tres lugares de historia de Buenos Aires, ¿mito o verdad?\nManzana de las Luces (Monserrat), Museo Histórico Nacional (San Telmo) y Cementerio de la Chacarita. C",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109421569566504",
-      "createdAt": "2026-12-13T10:59:37+0000",
-      "url": "https://www.facebook.com/reel/1563921458897747/",
-      "text": "Tres parques para un domingo a la mañana: Barrancas de Belgrano, Parque Saavedra y Rosedal. Es un orden editorial.\nConfirmá días y horarios en la fuente. La guí",
       "reactions": 0,
       "comments": 0,
       "shares": 0
