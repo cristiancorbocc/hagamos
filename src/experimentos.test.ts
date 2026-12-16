@@ -75,6 +75,18 @@ describe('leer', () => {
     expect(sin.propuesta).toBe('sin_datos');
     expect(sin.falta).toContain('/agenda/navidad');
   });
+  it('Search Console: si una comprobación con dato ya falla, pierde aunque otra página no figure (no queda "sin datos")', () => {
+    const checks = [
+      { tipo: 'pagina', match: '/agenda/fin-de-ano', campo: 'position', op: '<=', valor: 5 },
+      { tipo: 'pagina', match: '/agenda/navidad', campo: 'position', op: '<=', valor: 10 },
+    ];
+    const r = leer(base({ tipo: 'gsc_checks', checks }), { analytics });
+    expect(r.propuesta).toBe('perdio');
+    expect(r.falta).toContain('/agenda/navidad');
+    // si lo que tiene dato pasa y falta otra página, sigue sin datos
+    checks[0]!.valor = 10;
+    expect(leer(base({ tipo: 'gsc_checks', checks }), { analytics }).propuesta).toBe('sin_datos');
+  });
   it('junta las consultas de una marca (clics sumados, posición ponderada)', () => {
     const m = { tipo: 'gsc_checks', checks: [{ tipo: 'consultas', match: 'hormiga negra', campo: 'clicks', op: '>=', valor: 3 }, { tipo: 'consultas', match: 'hormiga negra', campo: 'position', op: '<=', valor: 9.9 }] };
     const r = leer(base(m), { analytics });

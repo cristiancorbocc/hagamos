@@ -92,7 +92,7 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
   también `"portada"` (familia A/B/C y variante) en cada pieza; el hilo del día (serie, retomas) lo completa la guardia.
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
   (**obligatorio**, también en piezas escritas a mano o de apuro: el 08/12/2026 cinco piezas subidas sin placas dejaron
-  el turno de las 15:30 sin salir; antes de commitear, `node scripts/social/cobertura.mjs --sin-placas` tiene que salir vacío; los avisos "⚠" de `validate.mjs` (buenas prácticas de cada red: gancho, hashtags, título de Shorts) se corrigen antes de commitear, y render.mjs no tiene que avisar "fuera de la zona segura" ni "sin mapa real" (si avisa: `node scripts/social/mapa-real.mjs --cola` y redibujar): `docs/REDES_BUENAS_PRACTICAS.md`)
+  el turno de las 15:30 sin salir; antes de commitear, `node scripts/social/cobertura.mjs --sin-placas` tiene que salir vacío y la rutina cierra con `node scripts/social/cobertura.mjs --horas 48 --estricto` (sale con error si falta un turno de las próximas 48 h: RED-06, 16/12); los avisos "⚠" de `validate.mjs` (buenas prácticas de cada red: gancho, hashtags, título de Shorts) se corrigen antes de commitear, y render.mjs no tiene que avisar "fuera de la zona segura" ni "sin mapa real" (si avisa: `node scripts/social/mapa-real.mjs --cola` y redibujar): `docs/REDES_BUENAS_PRACTICAS.md`)
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
 - **Lo que funciona (análisis del 07/12 noche, revisar el lunes 14/12 con `analyze-learnings.mjs` y `redes-datos`):**

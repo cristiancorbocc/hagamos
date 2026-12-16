@@ -7,7 +7,7 @@ name: Resumen semanal
 
 on:
   schedule:
-    - cron: '0 12 * * 1'
+    - cron: '47 11 * * 1' # lunes 08:47 ART, después de los datos de redes (08:23); a la hora en punto se atrasaba ~3 h (16/12)
   workflow_dispatch:
 
 permissions:

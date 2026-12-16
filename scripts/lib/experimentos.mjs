@@ -142,6 +142,9 @@ export function leer(e, { analytics = {}, tablero = null, maxRepeticiones = 1, p
       if (v == null || !pasa(c.op, v, c.valor)) fallan += 1;
       partes.push(`${etiqueta}: ${c.campo} ${fmt(v)} (meta ${c.op} ${fmt(c.valor)})`);
     }
+    // Todas las comprobaciones tienen que pasar: si una con dato ya falla, el experimento no puede ganar aunque otra
+    // página todavía no figure en Search Console (antes quedaba "sin datos" y se contaba como pendiente de leer).
+    if (faltan.length && fallan > 0) return { propuesta: 'perdio', dato: partes.join('; '), falta: `ya no puede ganar; además ${faltan.join('; ')}` };
     if (faltan.length) return { propuesta: 'sin_datos', dato: partes.join('; ') || null, falta: faltan.join('; ') };
     if (m.impresionesMin && impr < m.impresionesMin) return { propuesta: 'sin_datos', dato: partes.join('; '), falta: `faltan impresiones: ${impr} de ${m.impresionesMin}` };
     return { propuesta: fallan ? 'perdio' : 'gano', dato: partes.join('; '), falta: null };

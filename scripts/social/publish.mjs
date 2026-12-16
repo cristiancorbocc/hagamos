@@ -252,6 +252,21 @@ export function historiasDeLaPieza({ reel, videoUrl, archivos = [], base }) {
   return primera ? [`${base}/${primera}`] : [];
 }
 
+/**
+ * ¿Falta subir la historia de la pieza? (RED-25, 16/12/2026). Antes, un error pasajero de Instagram (el 12/12: "Object
+ * with ID … does not exist") dejaba `stories` escrito y nunca se reintentaba. Ahora una historia con error se reintenta
+ * en la corrida siguiente: hasta 3 intentos en total y dentro de las 3 h del último error (después ya no es del día).
+ * @param {any} stories lo anotado en publicado/ (`{ ids, at }` o `{ error, at, intentos? }`)
+ * @param {Date} now
+ */
+export function historiaPendiente(stories, now) {
+  if (!stories) return true;
+  if (!stories.error) return false;
+  const intentos = stories.intentos ?? 1;
+  const desde = now.getTime() - new Date(stories.at).getTime();
+  return intentos < 3 && Number.isFinite(desde) && desde < 3 * 3600_000;
+}
+
 /** Sube las historias que le pasan, en orden (hoy, una por pieza: ver historiasDeLaPieza).
  * @param {any} urls
  * @param {any} isVideo
@@ -1438,7 +1453,7 @@ export async function main() {
     // Historias: al final de la pieza, después de todas las redes (un video tarda hasta 6 min en procesarse y antes
     // demoraba a TikTok, Facebook y YouTube): una sola, la primera placa vertical o el video del reel.
     // El reel de prueba no va a historias: lo verían los seguidores y se ensucia la comparación.
-    if (post.instagram && published.instagram?.id && !published.instagram.prueba && !published.stories && igReady()) {
+    if (post.instagram && published.instagram?.id && !published.instagram.prueba && historiaPendiente(published.stories, new Date()) && igReady()) {
       const reel = post.instagram.format === 'reel';
       const dir = `public/redes/p/${stem}/historia`;
       const urls = historiasDeLaPieza({ reel, videoUrl, archivos: existsSync(dir) ? readdirSync(dir) : [], base: `${SITE}/redes/p/${stem}/historia` });
@@ -1450,7 +1465,7 @@ export async function main() {
           anotar('stories', await igStories(urls, reel));
           report.push(`Instagram: ${urls.length} historia(s) publicadas`);
         } catch (e) {
-          anotar('stories', { error: String(e.message).slice(0, 160), at: new Date().toISOString() });
+          anotar('stories', { error: String(e.message).slice(0, 160), at: new Date().toISOString(), intentos: (published.stories?.intentos ?? (published.stories?.error ? 1 : 0)) + 1 });
           failures.push(`Historias de Instagram: ${e.message}`);
         }
       }

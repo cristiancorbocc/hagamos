@@ -3498,4 +3498,12 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Agronomía es un barrio tranquilo del oeste con dos planes muy distintos: el Barrio Rawson, el rincón de Cortázar, con sus casitas de los años treinta y calles curvas, y el parque acuático del Club Comunicaciones.',
   'Villa General Mitre':
     'Villa General Mitre es un barrio de pizzerías y cantinas de toda la vida: Gino, con su torta de ricota desde 1943, Chichilo, la cantina italiana de 1956 sobre la calle Camarones, y el Centro Cultural La Paternal, sobre Caracas.',
+  'Monte Castro':
+    'Monte Castro es un barrio de casas bajas del oeste porteño con dos planes de cercanía: El Fortín, la pizzería familiar de 1962 en Álvarez Jonte y Lope de Vega, famosa por su torta de ricota al horno de leña, y el Centro Cultural El Taller, de la red de centros culturales de la Ciudad, sobre Elpidio González.',
+  'Vélez Sarsfield':
+    'Vélez Sarsfield es un barrio del oeste con una sala de teatro de las grandes y un centro cultural de barrio: el Teatro Gran Rivadavia, cine teatro de 1949 reabierto en 2015 sobre la avenida Rivadavia, y el Centro Cultural La Casita de la Selva, sobre la calle La Selva.',
+  'Villa Lugano':
+    'Villa Lugano es un barrio del sur porteño de plazas y centros culturales: la Plaza Mundialista, con estrellas gigantes y calesita, la Plaza Nicolás Granada, el skatepark del Barrio Lugano I y II y tres centros culturales de la Ciudad, CEPNA, Castagnino y Saladiyo.',
+  'Villa Real':
+    'Villa Real es un barrio tranquilo del oeste con dos planes muy distintos: el Museo del Automóvil, en Irigoyen 2265, con coches de época y los de Fangio y Oscar Gálvez, y la Plaza Las Toscaneras, sede de Plazas Activas con clases gratuitas al aire libre.',
 };

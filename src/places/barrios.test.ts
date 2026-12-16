@@ -20,7 +20,7 @@ describe('páginas de barrio sin planes con fecha', () => {
       const n = PLACES.filter((p) => p.barrio === b && p.zone !== 'Escapadas').length;
       if (barrioIndexable(b)) expect(n, b).toBeGreaterThanOrEqual(2);
     }
-    expect(barrioIndexable('Villa Lugano')).toBe(false);
+    expect(barrioIndexable('Villa Lugano')).toBe(true); // intro escrita + 6 lugares (16/12/2026)
     expect(barrioIndexable('Palermo')).toBe(true);
   });
   it('escribe la distancia', () => {
