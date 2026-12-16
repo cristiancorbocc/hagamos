@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-17",
+  "publishAt": "18:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Buenos Aires tiene más de 19 mil jacarandás #Shorts",
+    "description": "Según el Gobierno de la Ciudad, en Buenos Aires hay más de 19 mil jacarandás: más de 14 mil en veredas y más de 5 mil en plazas y parques. Es el cuarto árbol que más hay en la calle y, desde 2015, el árbol distintivo de la Ciudad. Donde más hay: Belgrano y Núñez, el centro, Palermo y Villa Urquiza. ¿En qué calle los viste? Más planes en https://www.chehagamos.com\n\nFotos: Raul Antonio Alvarez (CC BY-SA 2.0), tercerojista (CC BY 2.0), Roberto Fiadone (CC BY-SA 3.0), Banfield (CC BY-SA 2.5 AR) y Beatrice Murch (CC BY 2.0), Wikimedia Commons.\n\n#buenosaires #jacarandas #primavera"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026. Esta pieza, todo sobre el dato oficial (Gobierno de la Ciudad, nota de floración de los jacarandás): más de 19 mil jacarandás, más de 14 mil en veredas y más de 5 mil en plazas y parques; cuarto árbol más presente en la calle; árbol distintivo de la Ciudad desde 2015; comunas con más: 13, 1, 14 y 12.",
+    "musica": "«Afro House» (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/noticias/florecen-los-jacarandas-los-principales-corredores-donde-deslumbra-en-la-ciudad"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Más de 19 mil jacarandás",
+      "subtitle": "Según la Ciudad"
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto árbol que más hay en la calle y, desde 2015, el árbol distintivo de la Ciudad. Donde más hay: Belgrano y Núñez, el centro, Palermo y Villa Urquiza.\n\n¿Y vos, en qué calle los viste?\n\nFotos: Raul Antonio Alvarez (CC BY-SA 2.0), tercerojista (CC BY 2.0), Roberto Fiadone (CC BY-SA 3.0), Banfield (CC BY-SA 2.5 AR) y Beatrice Murch (CC BY 2.0), Wikimedia Commons.\n\n#buenosaires #jacarandas #jacaranda #arbolado"
+  },
+  "facebook": {
+    "text": "En Buenos Aires hay más de 19 mil jacarandás, según la Ciudad: más de 14 mil en veredas y más de 5 mil en plazas y parques. ¿En qué calle los viste? Más planes: https://www.chehagamos.com"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "19 mil jacarandás en Buenos Aires",
+    "caption": "Más de 19 mil, según la Ciudad. ¿En qué calle los viste? #buenosaires #jacarandas #arbolado"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

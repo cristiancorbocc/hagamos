@@ -1,0 +1,25 @@
+{
+  "guion": "ea289b6d3ead2cea",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3645213,
+  "seconds": 45.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "a-o-b",
+    "musica": "«Reggaeton» (Pixabay Music, sin Content ID), cortina fija bajo la voz"
+  },
+  "at": "2026-12-16T14:09:22.246Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "22da8d315f37234ed15422351715e3a5d12c1b37ef8565299e6ed9f6af3f7a73"
+}

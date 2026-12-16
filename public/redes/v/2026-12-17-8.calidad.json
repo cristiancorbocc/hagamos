@@ -1,0 +1,25 @@
+{
+  "guion": "e567c74cf345b078",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3156775,
+  "seconds": 30.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "barrio-que-no",
+    "musica": "«Elegant» (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "at": "2026-12-16T15:00:59.891Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "b4d6b1cf85afa742047b228b03c5e4729339ce3b46ea8a887589e20c648a88bc"
+}

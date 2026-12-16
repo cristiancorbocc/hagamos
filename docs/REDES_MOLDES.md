@@ -74,7 +74,7 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
   tipo Duolingo) y `llega` (entrada canchera); las de siempre se traducen solas al dibujo nuevo (`aDos` en `AlbusAnim.tsx`).
 - Solo en la placa final (nunca Bondi).
 - Hace una acción distinta en cada molde: pelotita, señala, mariposa, salta, lupa, charco, baila, moneda, paraguas,
-  despertador, estrella, tren.
+  despertador, estrella, tren; `flor` (jacarandá) para árboles y flores (16/12).
 - **La acción sale del tema del video (dueño, 13/12/2026: "El contexto del video debe considerar la animación de Albus.
   En este caso, hablaba del tren"):** Albus hace algo del mismo mundo que cuenta la pieza (escapada en tren → maneja la
   locomotora; Guía Michelin → ataja estrellas; llegá temprano → apaga el despertador). Nunca una acción suelta que no

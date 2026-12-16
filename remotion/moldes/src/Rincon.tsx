@@ -12,7 +12,7 @@ import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
 import { type Plano } from './Cielo';
 import { Golpes, Sacudir, RGB } from './CieloV2';
-import { AlbusAccion } from './AlbusAnim';
+import { AlbusAccion, type Accion } from './AlbusAnim';
 
 const M = 72, FPS = 30;
 const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
@@ -30,6 +30,7 @@ export type CorteI = {
   prot: { t: number; tAnio: number; anio: string; tSello: number; sello: string[]; planos: Plano[] };
   cerca: { t: number; tChip: number; chip: string; tTitulo: number; titulo: [string, string]; planos: Plano[] };
   fin: { t: number; lineas: string[] }; web: { voz: string; desde: number; lineas: [string, string]; marca: number }; fin2: number;
+  albus?: Accion;
 };
 
 const Credito: React.FC<{ c: CorteI; texto: string }> = ({ c, texto }) => (
@@ -200,7 +201,7 @@ const Guarda: React.FC<{ c: CorteI; dur: number }> = ({ c, dur }) => (
         <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(150, Math.round(1150 / l.length)), lineHeight: 0.98, letterSpacing: -5, color: i ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
       ))}
     </div>
-    <div style={{ position: 'absolute', left: 0, top: 620 }}><AlbusAccion accion="paraguas" W={1080} H={900} S={460} desde={2} /></div>
+    <div style={{ position: 'absolute', left: 0, top: 620 }}><AlbusAccion accion={c.albus ?? 'paraguas'} W={1080} H={900} S={460} desde={2} /></div>
   </AbsoluteFill>
 );
 

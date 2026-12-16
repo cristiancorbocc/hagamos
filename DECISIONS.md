@@ -1,5 +1,20 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: los 6 moldes del jueves 17/12 (16/12/2026, dueño: «Pedírselo»)
+
+- **Grilla:** 08:00 escapada sin auto (La Plata en tren desde Constitución), 12:30 A o B (La Flor de Almagro o Tino),
+  15:30 sin sufrir (Mirador del Obelisco), 18:30 la ciudad en números (más de 19 mil jacarandás, dato de la Ciudad),
+  20:30 el barrio que no te contaron (Pasaje Rivarola, San Nicolás), 22:00 comercial 4 (el Mapa).
+- **Obelisco a las 15:30 y Rivarola a las 20:30:** a las 20:30 el mirador no tenía 4 h de horario abierto
+  (`validate.mjs`, regla de 4 h). Al cambiar una pieza de turno se cambia también su `publishAt`.
+- **Capilla del Señor descartada:** el diagrama oficial de Trenes Argentinos por obras corta el ramal en Los Cardales;
+  decir «llegás en tren» sería falso. Se cambió por La Plata (Roca directo).
+- **Albus:** acción nueva `flor` (sostiene una flor de jacarandá) para piezas de árboles y flores; «sin sufrir»
+  (`Guia.tsx`) y «el barrio que no» (`Rincon.tsx`) aceptan `albus` para que la acción salga del tema.
+- **Escapada sin auto:** el origen (Retiro, Constitución…) sale de `gancho.desde` en el boleto y el recorrido.
+- **Sitio:** La Flor de Almagro la fundó Salvador Di Lieto en 1933 y hoy la lleva su nieto (antes decía «familia Palazzo»).
+- **Comercial 4:** el celular se achicó para que los subtítulos no tapen el botón «Cómo llegar» (revisión de la hoja).
+
 ## Mejora diaria (16/12/2026)
 
 - **Revisión rotativa:** el lote de hoy (9 guías y Altitude Trampoline Park) NO se revisó a fondo en esta corrida: no se cambió ninguna fecha `updated`/`verified` para no marcar como revisado lo que no se verificó. Queda al frente del lote de mañana.

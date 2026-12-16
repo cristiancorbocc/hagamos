@@ -71,7 +71,7 @@ Este documento manda sobre cualquier otra mención de Albus. Las skills y los pl
 - **Dónde:** en la placa final o el cierre, de vez en cuando y solo si suma (dueño, 13/12). En los comerciales, al
   lado del logo.
 - **Qué hace:** la acción sale del tema de la pieza (dueño, 13/12): tren → maneja la locomotora; escapada → valija;
-  Michelin → ataja estrellas; llegá temprano → despertador; el plan → celular; música → baila.
+  Michelin → ataja estrellas; llegá temprano → despertador; el plan → celular; música → baila; árboles o flores → sostiene una flor de jacarandá (`flor`, 16/12).
 - **Acciones de actitud (15/12):** `gana` (festejo tipo Duolingo: se agacha, salta con los dos puños, cae y se cruza
   de brazos) para cierres de logro o «encontraste el plan»; `llega` (entra caminando, frena, se cruza de brazos,
   levanta la ceja y guiña) para cierres de marca o cuando no hay acción del tema.

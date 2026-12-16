@@ -2112,7 +2112,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
   },
   'la-flor-de-almagro': {
-    about: 'La Flor de Almagro está en Estado de Israel 4727, en el límite de Almagro con Villa Crespo. Time Out cuenta que abrió en 1933 por la familia Palazzo y la suma entre las heladerías artesanales de la ciudad. Es una heladería con casi un siglo de historia, de las que atraviesan generaciones.',
+    about: 'La Flor de Almagro está en Estado de Israel 4727, en el límite de Almagro con Villa Crespo. Abrió en 1933, la fundó Salvador Di Lieto y hoy la lleva su nieto, Salvador Palazzo, según el proyecto de la Legislatura porteña que la declaró de interés cultural; Time Out la suma entre las heladerías artesanales de la ciudad. Es una heladería con casi un siglo de historia, de las que atraviesan generaciones.',
     tip: 'Queda cerca del Mercado de Pulgas y del Abasto, así que se puede sumar a una tarde por el barrio. Confirmá días y horarios en la fuente.',
     source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
   },

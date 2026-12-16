@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-17",
+  "publishAt": "15:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Cómo subir al Mirador del Obelisco sin sufrir #Shorts",
+    "description": "El Obelisco tiene un mirador a 67,5 metros. Uno: entrada online en la web oficial (desde los 4 años). Dos: un ascensor para 4 personas, con un lado de vidrio, te sube en un minuto. Tres: una escalera caracol de 35 escalones y llegás a las 4 ventanas; son unos 20 minutos. Antes de 2025 había que subir 206 escalones. Datos de Turismo de la Ciudad; confirmá días y horarios en la fuente. Más en https://www.chehagamos.com/agenda/tba-pf0un\n\nFotos: HGranger18 (CC BY-SA 4.0), Roberto Fiadone (CC BY 4.0), BugWarp (CC BY-SA 4.0) y Horacio Cambeiro (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #obelisco #mirador"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/tba-pf0un",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026 (piloto: la Feria de San Telmo). Esta pieza: el Mirador del Obelisco para el finde 18 al 20/12, datos de turismo.buenosaires.gob.ar (leída el 16/12/2026): entrada online, desde 4 años, ascensor para 4 con un lado de vidrio, caracol de 35 escalones, 4 ventanas, unos 20 minutos; antes de 2025, 206 escalones. Sin precios ni horarios en pantalla.",
+    "musica": "«Afro House feria» (música propia), cortina fija"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco",
+    "https://www.chehagamos.com/agenda/tba-pf0un"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Obelisco tiene mirador",
+      "subtitle": "Cómo subir sin sufrir"
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Subir al Obelisco este finde? Se puede: tiene un mirador a 67,5 metros.\n\n1. Entrada online, en la web oficial. Desde los 4 años.\n2. Ascensor para 4 personas, con un lado de vidrio: un minuto.\n3. Caracol de 35 escalones y llegás a las 4 ventanas. Son unos 20 minutos.\nDe yapa: antes de 2025 había que subir 206 escalones.\n\nConfirmá días y horarios en la fuente oficial. Mandáselo a tu amigo que hace todo al revés.\n\nFotos: HGranger18 (CC BY-SA 4.0), Roberto Fiadone (CC BY 4.0), BugWarp (CC BY-SA 4.0) y Horacio Cambeiro (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #obelisco #mirador #findeenbuenosaires"
+  },
+  "facebook": {
+    "text": "¿Subir al Obelisco este finde? Tiene mirador a 67,5 metros: entrada online, ascensor de un minuto y 35 escalones hasta las 4 ventanas. Confirmá días y horarios en la fuente. Todo acá: https://www.chehagamos.com/agenda/tba-pf0un"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Mirador del Obelisco sin sufrir",
+    "caption": "Ascensor, 35 escalones y 4 ventanas a 67,5 metros. Mandáselo a quien hace todo al revés. #buenosaires #obelisco #mirador"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

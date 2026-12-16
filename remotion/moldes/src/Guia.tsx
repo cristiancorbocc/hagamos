@@ -12,7 +12,7 @@ import { NAR, TIN, SOL, F, clamp } from './Comercial2';
 import { Linea, Subs, Web } from './Ritmo';
 import { type Plano } from './Cielo';
 import { Golpes, Sacudir, RGB } from './CieloV2';
-import { AlbusAccion } from './AlbusAnim';
+import { AlbusAccion, type Accion } from './AlbusAnim';
 
 const M = 72, FPS = 30;
 const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
@@ -25,6 +25,7 @@ export type CorteG = {
   gancho: { tema: string; lineas: { t: string; en: number }[]; tError: number; sello: string[]; planos: Plano[] };
   pasos: Paso[]; yapa: Paso;
   fin: { t: number; lineas: string[] }; web: { voz: string; desde: number; lineas: [string, string]; marca: number }; fin2: number;
+  albus?: Accion;
 };
 
 const Credito: React.FC<{ c: CorteG; planos: Plano[] }> = ({ c, planos }) => (
@@ -132,7 +133,7 @@ const Guarda: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
           </div>;
         })}
       </div>
-      <div style={{ position: 'absolute', left: 0, top: 1000 }}><AlbusAccion accion="despertador" W={1080} H={520} S={360} desde={2} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 1000 }}><AlbusAccion accion={c.albus ?? 'despertador'} W={1080} H={520} S={360} desde={2} /></div>
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-17",
+  "publishAt": "12:30",
+  "pillar": "Comer y beber",
+  "molde": "a-o-b",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "La Flor de Almagro o Tino: ¿A o B? #Shorts",
+    "description": "A: La Flor de Almagro, desde 1933, declarada de interés cultural por la Legislatura porteña y con más de cincuenta sabores. B: Tino, desde 1965 en el mismo local de Díaz Vélez, con placa por sus 60 años. Las dos en https://www.chehagamos.com/lugares/tipo/heladerias\n\nFotos ilustrativas: Hannah Clover (CC BY 4.0), Ruth Hartnup (CC BY 2.0), EquipmentAndConcepts (CC BY-SA 4.0) y rawpixel (CC0), Wikimedia Commons.\n\n#buenosaires #helado #heladeria"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/heladerias",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde «A o B» aprobado por el dueño el 13/12/2026 (piloto: Don Julio o El Mirasol de Boedo). Esta pieza, para un jueves de 34 °C: La Flor de Almagro (desde 1933, interés cultural de la Legislatura, más de 50 sabores) o Tino (desde 1965, mismo local de Díaz Vélez, placa de AFADHYA por sus 60).",
+    "musica": "«Reggaeton» (Pixabay Music, sin Content ID), cortina fija bajo la voz"
+  },
+  "sources": [
+    "https://laflordealmagro.com.ar",
+    "https://www.instagram.com/laflordealmagro/",
+    "https://tinohelados.com",
+    "https://www.andigital.com.ar",
+    "https://www.chehagamos.com/lugares/la-flor-de-almagro",
+    "https://www.chehagamos.com/lugares/tino-helados"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La Flor de Almagro o Tino",
+      "subtitle": "Heladerías de barrio"
+    },
+    {
+      "kind": "closing",
+      "title": "Las heladerías",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Helado de 1933 o de 1965? Con 34 grados, sin tibios.\n\nA: La Flor de Almagro, desde 1933, de interés cultural y con más de cincuenta sabores. B: Tino, desde 1965 en el mismo local de Díaz Vélez, con placa por sus 60 años. Comentá A o B. Las dos en chehagamos.com\n\nFotos ilustrativas: Hannah Clover, Ruth Hartnup, EquipmentAndConcepts y rawpixel, Wikimedia Commons.\n\n#buenosaires #helado #heladeria #almagro"
+  },
+  "facebook": {
+    "text": "¿Helado de 1933 o de 1965? A: La Flor de Almagro, de interés cultural. B: Tino, en el mismo local de Díaz Vélez desde 1965. Comentá A o B. Las dos acá: https://www.chehagamos.com/lugares/tipo/heladerias"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿La Flor de Almagro o Tino?",
+    "caption": "Helado de 1933 o de 1965. Sin tibios: comentá A o B. #buenosaires #helado #heladeria"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

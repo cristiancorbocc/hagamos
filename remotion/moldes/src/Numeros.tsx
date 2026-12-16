@@ -23,7 +23,7 @@ export type Parte = { n: number; label: string; en: number; color: string; estre
 export type CorteN = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; beat: number;
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
-  fuente: string; icono?: 'estrella' | 'entrada'; pieFoto?: string;
+  fuente: string; icono?: 'estrella' | 'entrada' | 'flor'; pieFoto?: string;
   gancho: { numero: number; mas?: boolean; arriba: string; tFin: number; abajo: { t: string; en: number }; chip: { t: string; en: number }; planos: Plano[] };
   desg: { t: number; total: number; titulo?: string; col?: number; p?: number; g?: number; partes: Parte[] };
   dato: { t: number; lineas: { t: string; en: number }[]; sello: { t: string; en: number }; nombre: { t: string; en: number }; planos: Plano[] };
@@ -47,7 +47,15 @@ const Entrada: React.FC<{ r: number; color?: string }> = ({ r, color = NAR }) =>
     <g transform="rotate(-8)"><path d={d} fill={color} stroke={TIN} strokeWidth={Math.max(3, r * 0.07)} strokeLinejoin="round" />
     <line x1={w * 0.2} y1={-h / 2 + h * 0.12} x2={w * 0.2} y2={h / 2 - h * 0.12} stroke="#fff" strokeWidth={Math.max(2.5, r * 0.06)} strokeDasharray={`${r * 0.1} ${r * 0.09}`} strokeLinecap="round" /></g></svg>;
 };
-const Icono: React.FC<{ c: CorteN; r: number }> = ({ c, r }) => (c.icono === 'entrada' ? <Entrada r={r} /> : <Estrella r={r} />);
+const Icono: React.FC<{ c: CorteN; r: number }> = ({ c, r }) => (c.icono === 'entrada' ? <Entrada r={r} /> : c.icono === 'flor' ? <Flor r={r} /> : <Estrella r={r} />);
+/* Flor de jacarandá (17/12/2026, los jacarandás de la Ciudad): cinco pétalos violeta con centro claro */
+export const JACARANDA = '#8f6fd6';
+const Flor: React.FC<{ r: number }> = ({ r }) => (
+  <svg width={r * 2} height={r * 2} viewBox={`${-r - 6} ${-r - 6} ${2 * r + 12} ${2 * r + 12}`} style={{ display: 'inline-block', overflow: 'visible' }}>
+    {[0, 1, 2, 3, 4].map((i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; return <ellipse key={i} cx={Math.cos(a) * r * 0.5} cy={Math.sin(a) * r * 0.5} rx={r * 0.46} ry={r * 0.36} transform={`rotate(${(a * 180) / Math.PI} ${Math.cos(a) * r * 0.5} ${Math.sin(a) * r * 0.5})`} fill={JACARANDA} stroke={TIN} strokeWidth={r * 0.09} />; })}
+    <circle r={r * 0.22} fill="#f3e9ff" stroke={TIN} strokeWidth={r * 0.08} />
+  </svg>
+);
 const Estrella: React.FC<{ r: number; color?: string }> = ({ r, color = NAR }) => {
   const pts = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.45 : r; return (q * Math.cos(a)).toFixed(1) + ' ' + (q * Math.sin(a)).toFixed(1); }).join(' ');
   return <svg width={r * 2} height={r * 2} viewBox={`${-r - 6} ${-r - 6} ${2 * r + 12} ${2 * r + 12}`} style={{ display: 'inline-block', overflow: 'visible' }}><polygon points={pts} fill={color} stroke={TIN} strokeWidth={r * 0.12} strokeLinejoin="round" /></svg>;
@@ -138,8 +146,8 @@ const Dato: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       </div>
       {f >= es - 1 && <Sacudir en={es} fuerza={30}>
         <div style={{ position: 'absolute', top: 640, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, transform: `scale(${s})` }}>
-          {c.icono === 'entrada' ? <Entrada r={130} /> : <><Estrella r={130} /><Estrella r={130} /></>}
-          <span style={{ fontFamily: F, fontWeight: 900, fontSize: 90, color: '#fff', whiteSpace: 'nowrap', marginLeft: 18, textShadow: '0 6px 24px rgba(0,0,0,0.6)' }}>{d.sello.t}</span>
+          {c.icono === 'entrada' ? <Entrada r={130} /> : c.icono === 'flor' ? <Flor r={120} /> : <><Estrella r={130} /><Estrella r={130} /></>}
+          <span style={{ fontFamily: F, fontWeight: 900, fontSize: d.sello.t.length > 9 ? 80 : 90, color: '#fff', whiteSpace: 'nowrap', marginLeft: 18, textShadow: '0 6px 24px rgba(0,0,0,0.6)' }}>{d.sello.t}</span>
         </div>
       </Sacudir>}
       {f >= en - 1 && <Sacudir en={en} fuerza={36}>
@@ -197,7 +205,7 @@ const Pregunta: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       {c.fin.chip && <div style={{ position: 'absolute', top: 640, left: M }}>
         <span style={{ display: 'inline-block', fontFamily: F, fontWeight: 900, fontSize: Math.min(60, Math.round(1150 / c.fin.chip.t.length)), color: '#fff', background: NAR, padding: '10px 30px 16px', borderRadius: 16, whiteSpace: 'nowrap', transform: `scale(${ca}) rotate(-3deg)`, transformOrigin: 'left center', opacity: ca }}>{c.fin.chip.t}</span>
       </div>}
-      <div style={{ position: 'absolute', left: 0, top: 960 }}><AlbusAccion accion="estrella" W={1080} H={560} S={360} desde={2} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 960 }}><AlbusAccion accion={c.icono === 'flor' ? 'flor' : 'estrella'} W={1080} H={560} S={360} desde={2} /></div>
     </AbsoluteFill>
   );
 };

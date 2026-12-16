@@ -9,7 +9,7 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { albus2 } from './albusCanchero';
 
-export type Accion = 'gana' | 'llega' | 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco' | 'baila' | 'moneda' | 'paraguas' | 'despertador' | 'estrella' | 'tren' | 'celular' | 'valija';
+export type Accion = 'gana' | 'llega' | 'senala' | 'salta' | 'pelotita' | 'mariposa' | 'lupa' | 'charco' | 'baila' | 'moneda' | 'paraguas' | 'despertador' | 'estrella' | 'tren' | 'celular' | 'valija' | 'flor';
 const SOMBRA = /<ellipse cx="200" cy="384" rx="125" ry="16"[^>]*\/>/;
 const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const SOL = '#FFC21A', NAR = '#FF4A1C', TIN = '#121212';
@@ -254,7 +254,8 @@ export const AlbusAccion: React.FC<{ accion: Accion; W: number; H: number; S?: n
         <line x1={0} y1={0} x2={R * 0.42} y2={0} stroke={TIN} strokeWidth={6} strokeLinecap="round" />
         {suena && [-1, 1].map((k) => <path key={k} d={`M${k * R * 1.25} ${-R * 0.5} q${k * R * 0.3} ${R * 0.5} 0 ${R}`} fill="none" stroke={NAR} strokeWidth={6} strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(f)} />)}
       </g></svg>);
-  } else if (accion === 'estrella') {
+  } else if (accion === 'estrella' || accion === 'flor') {
+    // flor: la misma jugada con una flor de jacarandá que cae girando (17/12/2026)
     // cae una estrella Michelin, Albus la sigue con la mirada, la ataja con la pata y brilla; cae otra
     const C = 46, q = (f % C) / C, n = Math.floor(f / C);
     const cx = W * 0.3 + S * 0.86, ataja = 0.62;
@@ -269,7 +270,9 @@ export const AlbusAccion: React.FC<{ accion: Accion; W: number; H: number; S?: n
     extra.push(<svg key="es" width={R * 4} height={R * 4} style={{ position: 'absolute', left: cx - R * 2, top: sy - R * 2, overflow: 'visible', transform: `rotate(${giro}deg) scale(${1 + brillo * 0.35})` }}>
       <g transform={`translate(${R * 2} ${R * 2})`}>
         {brillo > 0 && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i * Math.PI) / 4; return <line key={i} x1={Math.cos(a) * R * 1.2} y1={Math.sin(a) * R * 1.2} x2={Math.cos(a) * R * (1.2 + brillo)} y2={Math.sin(a) * R * (1.2 + brillo)} stroke={SOL} strokeWidth={7} strokeLinecap="round" opacity={brillo} />; })}
-        <polygon points={pts} fill={NAR} stroke={TIN} strokeWidth={7} strokeLinejoin="round" />
+        {accion === 'flor'
+          ? <>{[0, 1, 2, 3, 4].map((i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5, x = Math.cos(a) * R * 0.5, y = Math.sin(a) * R * 0.5; return <ellipse key={i} cx={x} cy={y} rx={R * 0.46} ry={R * 0.36} transform={`rotate(${(a * 180) / Math.PI} ${x} ${y})`} fill="#8f6fd6" stroke={TIN} strokeWidth={6} />; })}<circle r={R * 0.22} fill="#f3e9ff" stroke={TIN} strokeWidth={5} /></>
+          : <polygon points={pts} fill={NAR} stroke={TIN} strokeWidth={7} strokeLinejoin="round" />}
       </g></svg>);
   } else if (accion === 'tren') {
     // Albus maneja la locomotora de un tren: cabina con techo, chimenea con humo, vagón atrás, ruedas y vías que corren

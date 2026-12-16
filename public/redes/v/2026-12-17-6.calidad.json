@@ -1,0 +1,25 @@
+{
+  "guion": "06352f839111e0c5",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3612242,
+  "seconds": 40.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "sin-sufrir",
+    "musica": "«Afro House feria» (música propia), cortina fija"
+  },
+  "at": "2026-12-16T15:00:57.157Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "116a61e340c380b226f8d7504da6ebac2f482059845255a716433b4eb93df543"
+}

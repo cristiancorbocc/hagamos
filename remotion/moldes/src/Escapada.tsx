@@ -1,7 +1,7 @@
 /**
  * Formato 12, "Escapada sin auto alquilado": un pueblo a menos de 4 h que se alcanza en tren o micro.
  * - Gancho desde el cuadro 0: «DESDE RETIRO / SALE UN TREN» y un boleto que se sella «PUEBLO DE 1615».
- * - Reveal con el recorrido Retiro → destino (un trencito que avanza) y los km.
+ * - Reveal con el recorrido origen (gancho.desde) → destino (un trencito que avanza) y los km.
  * - Tres paradas con el recorrido arriba (cada parada se enciende), fotos reales y datos que entran con la voz.
  * - Consejo (la vuelta) y cierre para guardar con Albus saludando desde la ventanilla.
  * Música de Pixabay (sin Content ID) como cortina fija, también en TikTok (dueño 13/12).
@@ -54,7 +54,7 @@ const Boleto: React.FC<{ desde: string; hasta: string; sello?: string[]; tSello?
       <div style={{ position: 'absolute', left: 660, top: 18, bottom: 18, borderLeft: `6px dashed ${TIN}`, opacity: 0.35 }} />
       {[-1, 1].map((k) => <div key={k} style={{ position: 'absolute', left: 638, top: k < 0 ? -24 : 276, width: 48, height: 48, borderRadius: 24, background: TIN }} />)}
       <div style={{ position: 'absolute', left: 44, top: 34, fontFamily: F, fontWeight: 800, fontSize: 30, color: TIN, opacity: 0.6, letterSpacing: 4 }}>{'BOLETO · ' + tipo}</div>
-      <div style={{ position: 'absolute', left: 44, top: 86, fontFamily: F, fontWeight: 900, fontSize: 88, color: TIN, letterSpacing: -3 }}>{desde}</div>
+      <div style={{ position: 'absolute', left: 44, top: 86 + (88 - Math.min(88, Math.floor(596 / (desde.length * 0.66)))) / 2, fontFamily: F, fontWeight: 900, fontSize: Math.min(88, Math.floor(596 / (desde.length * 0.66))), color: TIN, letterSpacing: -3, whiteSpace: 'nowrap' }}>{desde}</div>
       <div style={{ position: 'absolute', left: 44, top: 190, fontFamily: F, fontWeight: 900, fontSize: 64, color: NAR, letterSpacing: -2 }}>→ {hasta}</div>
       <div style={{ position: 'absolute', left: 712, top: 90 }}><Tren w={180} /></div>
       {sello && f >= tSello - 1 && (
@@ -116,7 +116,7 @@ const Reveal: React.FC<{ c: CorteE; dur: number }> = ({ c, dur }) => {
         <circle cx={x1} cy={y} r={26} fill={avance > 0.98 ? NAR : '#fff'} stroke={TIN} strokeWidth={7} />
       </svg>
       <div style={{ position: 'absolute', left: x0 + (x1 - x0) * avance - 80, top: y - 130 }}><Tren w={160} /></div>
-      <div style={{ position: 'absolute', left: x0 - 40, top: y + 50, fontFamily: F, fontWeight: 900, fontSize: 46, color: '#fff' }}>RETIRO</div>
+      <div style={{ position: 'absolute', left: x0 - 40, top: y + 50, fontFamily: F, fontWeight: 900, fontSize: 46, color: '#fff' }}>{c.gancho.desde}</div>
       <div style={{ position: 'absolute', right: M - 10, top: y + 50, fontFamily: F, fontWeight: 900, fontSize: 46, color: avance > 0.98 ? SOL : '#fff' }}>{r.nombre}</div>
       {f >= fk - 2 && <div style={{ position: 'absolute', top: 1200, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
         <span style={{ fontFamily: F, fontWeight: 900, fontSize: 96, color: TIN, background: SOL, padding: '10px 40px 18px', borderRadius: 20, transform: `scale(${km}) rotate(-3deg)`, whiteSpace: 'nowrap' }}>{r.km.t}</span>
@@ -196,7 +196,7 @@ const Tip: React.FC<{ c: CorteE; dur: number }> = ({ c, dur }) => {
         })}
       </div>
       {f >= fv - 3 && <div style={{ position: 'absolute', top: 820, left: 72, transform: `translateX(${bol}px)` }}>
-        <Boleto desde="BARADERO" hasta="RETIRO" tipo="VUELTA" f={f} />
+        <Boleto desde={c.reveal.nombre} hasta={c.gancho.desde} tipo="VUELTA" f={f} />
       </div>}
       <Credito c={c} planos={tp.planos} />
     </AbsoluteFill>
