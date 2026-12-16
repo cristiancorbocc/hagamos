@@ -129,7 +129,7 @@ ahora las redes son **pista en todos los rubros** (teatro, música, ferias, gast
 fiestas), no solo en fiestas y recitales importantes. La regla de prueba no cambia: **un plan entra solo si una web
 oficial confirma nombre, fecha y lugar**, y esa URL va en `sourceUrl`.
 - **El robot de pistas** (`scripts/redes-pistas.mjs`, GitHub Actions `pistas-redes.yml`, 00:20) lee cada noche los
-  últimos posts públicos de 6 cuentas de `content/curaduria/cuentas-pistas.json` (rotan: cada cuenta cada pocos días) y
+  últimos posts públicos de todas las cuentas de `content/curaduria/cuentas-pistas.json` (27 al 16/12/2026; `porNoche` = total, gratis por Meta; si Meta falla, Firecrawl lee como mucho `porNocheFirecrawl`) y
   deja lo nuevo en `content/curaduria/pistas-redes.md`. Primero intenta la vía oficial de Meta (gratis); si Meta no lo
   permite, usa Firecrawl con tope de 80 créditos por mes. Nunca con la cuenta personal del dueño.
 - **El curador** lee `pistas-redes.md` cada noche, en el modo descubrimiento: por cada post que anuncia un plan de la

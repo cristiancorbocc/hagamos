@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Pistas de Instagram: 27 cuentas (15 y 16/12/2026, dueño: "agrega @recorre.ba @todomundosantelmo @adri.descubre @paseando.en.ba" y "Agrega a comemos.ba también. Documenta todo")
+
+- Se suman a `content/curaduria/cuentas-pistas.json`: **recorre.ba** y **adri.descubre** (15/12) y **comemos.ba**
+  (16/12, gastronomía; perfil visto sin iniciar sesión: existe, "Comiendo en Buenos Aires"). **todomundosantelmo** y
+  **paseando.en.ba** ya estaban (14/12 y 12/12): no se duplicaron.
+- `porNoche` pasa de 24 a 27 para que se lean todas cada noche (por Meta es gratis). El tope de Firecrawl si Meta falla
+  no cambia (`porNocheFirecrawl` 6, 80 créditos por mes).
+- Siguen siendo solo pistas: cada plan se confirma en una web oficial antes de publicarse.
+- Regla para la próxima: cada cuenta nueva que pida el dueño se suma a esa lista con `alta` y `origen: "dueño (dd/mm)"`
+  y se sube `porNoche` al total.
+
 ## Redes: los 6 moldes del jueves 17/12 (16/12/2026, dueño: «Pedírselo»)
 
 - **Grilla:** 08:00 escapada sin auto (La Plata en tren desde Constitución), 12:30 A o B (La Flor de Almagro o Tino),

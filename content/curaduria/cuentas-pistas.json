@@ -1,6 +1,6 @@
 {
   "nota": "Cuentas públicas de Instagram que el robot scripts/redes-pistas.mjs lee como PISTAS de planes (dueño, 12/12/2026). Nunca son fuente: cada plan se confirma en una web oficial. Se pueden sumar cuentas de cualquier rubro (recitales, teatro, ferias, gastronomía, chicos, aire libre); el radar de los lunes propone nuevas acá. porNoche = cuentas por noche por Meta (gratis: todas); porNocheFirecrawl = tope si Meta falla (14/12/2026).",
-  "porNoche": 26,
+  "porNoche": 27,
   "porNocheFirecrawl": 6,
   "dias": 10,
   "topeMensualFirecrawl": 80,
@@ -30,6 +30,7 @@
     {"handle": "amantesdelmorfi", "red": "instagram", "que": "gastronomía y salidas", "alta": "2026-12-14", "origen": "dueño (14/12, usuario exacto)"},
     {"handle": "visitandopaisajes", "red": "instagram", "que": "paseos y escapadas", "alta": "2026-12-14", "origen": "dueño (14/12, usuario exacto)"},
     {"handle": "recorre.ba", "red": "instagram", "que": "paseos y planes en Buenos Aires", "alta": "2026-12-15", "origen": "dueño (15/12)"},
-    {"handle": "adri.descubre", "red": "instagram", "que": "paseos y planes en Buenos Aires", "alta": "2026-12-15", "origen": "dueño (15/12)"}
+    {"handle": "adri.descubre", "red": "instagram", "que": "paseos y planes en Buenos Aires", "alta": "2026-12-15", "origen": "dueño (15/12)"},
+    {"handle": "comemos.ba", "red": "instagram", "que": "gastronomía: dónde comer en Buenos Aires", "alta": "2026-12-16", "origen": "dueño (16/12)"}
   ]
 }

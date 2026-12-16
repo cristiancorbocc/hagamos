@@ -10,7 +10,7 @@ Horas de Buenos Aires (UTC−3).
 
 | Hora | Qué | Dónde | Deja rastro en |
 |---|---|---|---|
-| 00:20 | Pistas de redes: posts públicos de 6 cuentas de Instagram de planes por noche (26 en total, rotan; +recorre.ba y adri.descubre el 15/12) (Meta si lo permite; si no, Firecrawl, tope 80 créditos/mes) para que el curador los confirme en la web | Actions `pistas-redes.yml` | `content/curaduria/pistas-redes.md`, `pistas-estado.json` |
+| 00:20 | Pistas de redes: posts públicos de todas las cuentas de Instagram de planes cada noche (27 en total; +recorre.ba y adri.descubre el 15/12, +comemos.ba el 16/12) (Meta si lo permite; si no, Firecrawl, tope 80 créditos/mes) para que el curador los confirme en la web | Actions `pistas-redes.yml` | `content/curaduria/pistas-redes.md`, `pistas-estado.json` |
 | 01:00 | Curador de la agenda (publica solo si pasa el Quality Gate) | Rutina nube `trig_019HZoSK6NDm3bzkRHkDRW5t` | `content/curated-events.json`, `content/agenda/bitacora.md` |
 | 02:00 | Curador de escapadas (desde 15/12, para no chocar con el de agenda) | Rutina nube `trig_012wybdKFjxkCaNN2uPhX1Mu` | `src/escapadas/escapadas.ts` |
 | 03:30 | Agenda + Quality Gate: importa fuentes abiertas, descarta solo lo terminado, con fuente caída o >4 h (lo repetido se ve una vez, sin borrarse; lo demás sale con aviso), corre solo `npm run test:agenda` + build, deploy e IndexNow; una fuente que le rechaza el acceso (403) y figura `bloquea` en `content/fuentes-curaduria.json` es aviso, no rojo (11/12) | Actions `agenda-diaria.yml` | `content/events.json`, `content/curaduria/descartes.md`, bloque "Planes repetidos" de `content/agenda/bitacora.md` |
