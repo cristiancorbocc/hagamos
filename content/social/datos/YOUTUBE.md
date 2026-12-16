@@ -6,7 +6,7 @@
 
 ## Reglas para el próximo guion (lo que YouTube premia)
 - Duración: más **26 a 40 s** (50 vistas, n=8); menos **15 a 25 s** (43, n=4).
-- Cómo arranca el título: más **otro** (55 vistas, n=5); menos **pregunta** (35, n=4).
+- Cómo arranca el título: más **otro** (54 vistas, n=5); menos **pregunta** (35, n=4).
 - Momento en el título: más **sin momento** (43 vistas, n=11); menos **con momento** (39, n=3).
 - Voz en off: más **con voz** (43 vistas, n=4); menos **sin voz** (42, n=10).
 
@@ -35,7 +35,7 @@
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 5 | 55 | 0.8 |
+| otro | 5 | 54 | 0.8 |
 | número + categoría ("3 mercados…") | 4 | 43 | 0.3 |
 | pregunta | 4 | 35 | 0.3 |
 | "Qué hacer…" | 1 (poco) | 5 | 0 |

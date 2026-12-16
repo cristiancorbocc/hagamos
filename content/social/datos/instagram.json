@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-16T18:29:19.275Z",
+  "fetchedAt": "2026-12-16T18:44:25.997Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 35,
     "follows_count": 2,
-    "media_count": 92
+    "media_count": 93
   },
   "media": [
+    {
+      "id": "17943270222122195",
+      "caption": "La Noche de las Librerías, sin sufrir: Corrientes sin autos el sábado 19.\n\nEs peatonal entre Callao y Cerrito, desde las 18 y gratis.\n\nMirá el mapa oficial ante",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
+      "timestamp": "2026-12-16T18:29:58+0000",
+      "insights": {
+        "reach": 0,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18133458892862015",
       "caption": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad.\n\nY casi la mitad está en solo 4 barrios: San Nicolás (42, el de la calle Corrientes), Almagro (3",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
-        "reach": 81,
-        "views": 92,
+        "reach": 82,
+        "views": 93,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 74,
+        "reach": 76,
         "views": 84,
         "saved": 0,
         "shares": 0,
@@ -64,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1330,
-        "views": 1554,
+        "reach": 1331,
+        "views": 1555,
         "saved": 18,
         "shares": 19,
         "total_interactions": 95
@@ -129,7 +145,7 @@
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
         "reach": 140,
-        "views": 168,
+        "views": 170,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7
@@ -317,22 +333,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "17973579696207763",
-      "caption": "Un sábado de noche en Balvanera: cinco paradas entre tango, cebiche y juegos.\n\nCafé de los Angelitos: café histórico ligado a Gardel, con espectáculos de tango\n",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg3pR3Os_wB/",
-      "timestamp": "2026-12-13T00:58:46+0000",
-      "insights": {
-        "reach": 107,
-        "views": 118,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]

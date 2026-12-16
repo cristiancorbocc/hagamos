@@ -1,14 +1,14 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 18:29 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 18:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 81 | 0 / 0 / 0 | 1.2 % | – | – | – |
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 74 | 0 / 0 / 0 | 1.4 % | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 82 | 0 / 0 / 0 | 1.2 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | 76 | 0 / 0 / 0 | 1.3 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 51 | 0 / 0 / 0 | 3.9 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1330 | 18 / 19 / 0 | 6.8 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1331 | 18 / 19 / 0 | 6.8 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 51 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 75 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
@@ -27,7 +27,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | 83 | 0 / 0 / 0 | 1.2 % | 136 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-13 12:30 | Tres lugares de historia: ¿mito o verdad? | Mito o verdad con tres lugares de historia, gancho de pregunta y cierre "guardalo", a las 12:30 | 73 | 0 / 1 / 0 | 1.4 % | – | – | – |
 | 2026-12-13 08:00 | 3 parques para un domingo a la mañana | Ranking 3, 2, 1 de parques del norte porteño con cierre "mandáselo", a las 08:00 | 112 | 0 / 0 / 0 | 1.8 % | – | – | – |
-| 2026-12-12 22:00 | Un sábado de noche en Balvanera | Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00 | 107 | 0 / 0 / 0 | 0.9 % | 147 | 1 / 0 / 0 | 0.7 % |
+| 2026-12-12 22:00 | Un sábado de noche en Balvanera | Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00 | – | – | – | 147 | 1 / 0 / 0 | 0.7 % |
 | 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | – | – | – | – | – | – |
 | 2026-12-12 19:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
 | 2026-12-12 18:45 | ¿Jugar El juego del calamar de verdad? Llega a Buenos Aires | Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45 | – | – | – | – | – | – |
