@@ -83,6 +83,10 @@
     "leida": "2026-12-13",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://livepass.com.ar/events/fernanda-vega-en-cafe-berlin-2027-03-07-20-30-00-0300": {
+    "leida": "2026-12-15",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/fernando-sanjiao-en-cafe-berlin-2027-01-15-20-45-00-0300": {
     "leida": "2026-12-13",
     "resultado": "ok"
@@ -171,9 +175,17 @@
     "leida": "2026-12-13",
     "resultado": "ok"
   },
+  "https://livepass.com.ar/events/manuel-valcarce-presenta-el-reencuentro-en-ccnu": {
+    "leida": "2026-12-15",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/marcelo-san-juan-55-anos-de-musica-en-cafe-berlin": {
     "leida": "2026-12-13",
     "resultado": "fuera de los próximos 90 días"
+  },
+  "https://livepass.com.ar/events/mariano-babour-organ-trio-en-ccnu": {
+    "leida": "2026-12-15",
+    "resultado": "ok"
   },
   "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin": {
     "leida": "2026-12-13",
@@ -231,12 +243,20 @@
     "leida": "2026-12-13",
     "resultado": "ok"
   },
+  "https://livepass.com.ar/events/oqui-irazu-en-ccnu": {
+    "leida": "2026-12-15",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/orozco-barrientos-en-cafe-berlin-2027-01-27-20-45-00-0300": {
     "leida": "2026-12-13",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/oscar-kreimer-en-cafe-berlin": {
     "leida": "2026-12-13",
+    "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/pablo-cordonet-en-cafe-berlin-2027-01-23-23-00-00-0300": {
+    "leida": "2026-12-15",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/pablo-renom-cuarteto-en-ccnu-2026-12-16-22-30-00-0300": {
@@ -253,6 +273,10 @@
   },
   "https://livepass.com.ar/events/plan-vereda-en-ccnu": {
     "leida": "2026-12-13",
+    "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/reina-madre-en-cafe-berlin-2027-02-05-23-00-00-0300": {
+    "leida": "2026-12-15",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/rodrigo-manigot-en-cafe-berlin": {
@@ -330,6 +354,10 @@
   "https://livepass.com.ar/events/valeria-lynch-en-la-sala-ginastera-teatro-argentino-lp": {
     "leida": "2026-12-13",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://livepass.com.ar/events/wadu-wadu-en-cafe-berlin-2027-02-06-23-00-00-0300": {
+    "leida": "2026-12-15",
+    "resultado": "ok"
   },
   "https://livepass.com.ar/events/walter-colonna-en-cafe-berlin": {
     "leida": "2026-12-13",
