@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (16/12/2026) · lugares, barrios y ficha (miércoles)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- **Arreglo:** 2 recorridos de `qa-flujos` fallaban (también en el reporte de producción de las 6:00) porque seguían buscando "Mandar a votar" y "Armar la salida", que el dueño sacó el 16/12 (Mi lista sin votación). No era un bug del sitio: se actualizaron `mi-salida` (WhatsApp de la lista con links, sin votar) y `hoy-y-salida-armada` (portada: "Mandarla por WhatsApp"). 16 de 16 en verde.
+- Local: `npm ci`, `build`, `qa:visual` (120 vistas, sin problemas), `qa:flujos` y `npm run check` en verde.
+- Mirado en celular oscuro: /lugares, /lugares/malba y /barrios/palermo. Fotos de referencia en todas las tarjetas, "Mi lista" y barrio/GRATIS a la vista, sin textos cortados. Las capturas de página entera salen muy chicas: no se vio compu ni claro al detalle.
+
 ## Guardián UX (15/12/2026) · control del orquestador: fechas especiales (/agenda/nochebuena)
 
 - **Redundancia confirmada:** "Mandar al grupo" (pedido y aprobado por el dueño, DECISIONS 09/12 #18 y 11/12) y "Mandar por WhatsApp" (de `ShareGuide`) mandaban a WhatsApp. Se queda "Mandar al grupo" (no se saca); el otro WhatsApp se esconde por CSS solo cuando "Mandar al grupo" está (si no hay planes o la fecha pasó, vuelve). Los eventos de GA4 no cambian: `share` con `data-ev-label="whatsapp"` en "Mandar al grupo" y `share` del menú Compartir.

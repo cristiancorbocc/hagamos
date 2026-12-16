@@ -262,12 +262,11 @@ const FLUJOS = [
       const panel = page.locator('dialog.salida-panel');
       await panel.waitFor({ timeout: 5_000 });
       check((await panel.locator('.salida-lista > li').count()) === 2, 'el panel no muestra las 2 guardadas');
-      const votar = await panel.getByRole('link', { name: /Mandar a votar/ }).getAttribute('href');
-      check(decodeURIComponent(votar ?? '').includes('/votar?p=l-'), `el link para votar no trae las opciones (${votar})`);
-      await panel.getByRole('link', { name: 'Ver cómo le llega al grupo' }).click();
-      await page.waitForURL(/\/votar\?p=/, { timeout: 10_000 });
-      await wait(400);
-      check((await page.getByRole('link', { name: /Voto por esta/ }).count()) === 2, '/votar no muestra las 2 opciones');
+      // Desde el 16/12 no hay votación: la lista se manda por WhatsApp, con el link de cada plan.
+      const wa = await panel.getByRole('link', { name: /Mandar mi lista por WhatsApp/ }).getAttribute('href');
+      check(decodeURIComponent(wa ?? '').includes('chehagamos.com'), `el WhatsApp de la lista no trae los links de los planes (${wa})`);
+      check((await panel.getByRole('link', { name: /Mandar a votar|Ver cómo le llega/ }).count()) === 0, 'el panel volvió a ofrecer votar');
+      await panel.getByRole('button', { name: 'Cerrar' }).click();
       // En una ficha con la barra fija a la vista, el acceso queda arriba de ella.
       await open(page, origin, '/lugares/teatro-colon');
       await scrollTo(page, await page.evaluate(() => document.body.scrollHeight - 1200));
@@ -328,8 +327,8 @@ const FLUJOS = [
       await open(page, origin, link[1]);
       check((await page.locator('.salida-armada .salida-lista > li').count()) === 2, 'la salida armada no muestra las 2 paradas');
       await open(page, origin, '/');
-      // Desde el 11/12 (PRO-03) la portada dice "Tenés N guardadas" con "Armar la salida" y "Ver guardadas".
-      check((await page.getByRole('button', { name: 'Armar la salida' }).count()) === 1, 'la portada no ofrece armar la salida con las guardadas');
+      // Desde el 16/12 la portada dice "Tenés N planes en tu lista" con "Mandarla por WhatsApp".
+      check((await page.getByRole('button', { name: 'Mandarla por WhatsApp' }).count()) === 1, 'la portada no ofrece mandar la lista por WhatsApp');
     },
   },
   {
