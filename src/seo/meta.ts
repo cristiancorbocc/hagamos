@@ -1234,10 +1234,10 @@ export function seoPages(
     {
       path: '/votar',
       file: 'votar.html',
-      title: seoTitle('¿Cuál hacemos?', SITE_NAME),
-      description: 'Las opciones que te mandaron para salir en Buenos Aires: mirá cuál te tienta y votá en el chat del grupo.',
+      title: seoTitle('Te pasaron estos planes', SITE_NAME),
+      description: 'Los planes que te mandaron para salir en Buenos Aires, con foto y el link a cada ficha.',
       type: 'website',
-      image: { path: VOTAR_OG, alt: '¿Cuál hacemos? Opciones para votar en el chat del grupo' },
+      image: { path: VOTAR_OG, alt: 'Te pasaron estos planes para salir en Buenos Aires' },
       jsonLd: [],
       listed: false,
       noindex: true,

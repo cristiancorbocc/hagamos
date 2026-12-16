@@ -33,11 +33,11 @@ export function hoyOgFiles(events: readonly AgendaEvent[], today: string): Array
     [
       VOTAR_OG,
       {
-        top: '¿Cuál hacemos?',
-        label: 'Te mandaron opciones para votar',
+        top: 'Te pasaron estos planes',
+        label: 'Planes para salir en Buenos Aires',
         picks: [
           { title: 'Mirá las opciones con foto', venue: 'Lugares, agenda y escapadas de Buenos Aires' },
-          { title: 'Tocá “Voto por esta”', venue: 'El voto vuelve al chat del grupo' },
+          { title: 'Sumalos a tu lista', venue: 'Y mandala al grupo por WhatsApp' },
         ],
       },
     ],

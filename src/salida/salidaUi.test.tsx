@@ -5,11 +5,10 @@ import userEvent from '@testing-library/user-event';
 import { RouterProvider, matchRoute } from '../router';
 import { SumarASalida } from '../components/SumarASalida';
 import { MiSalidaAcceso } from '../components/MiSalidaAcceso';
-import { MiSalidaPanel, votoWhatsappText } from '../components/MiSalidaPanel';
+import { MiSalidaPanel } from '../components/MiSalidaPanel';
 import { VotarPage } from '../pages/VotarPage';
 import { PLACES } from '../places/places';
 import { PLACE_COORDS } from '../places/coords';
-import { resolveStop } from './resolve';
 import { writeSalida } from './miSalida';
 
 const [a, b] = PLACES.filter((p) => p.zone !== 'Escapadas' && PLACE_COORDS[p.id]);
@@ -42,7 +41,7 @@ describe('Mi salida en pantalla', () => {
     expect(screen.queryByRole('button', { name: /^Mi lista\s*\d/ })).not.toBeInTheDocument();
   });
 
-  it('el panel muestra el itinerario, la caminata y el botón para votar', () => {
+  it('el panel muestra la lista, la caminata y el botón de WhatsApp (sin votar, dueño 16/12)', () => {
     writeSalida([
       { k: 'lugar', id: a!.id },
       { k: 'lugar', id: b!.id },
@@ -58,20 +57,14 @@ describe('Mi salida en pantalla', () => {
     expect(screen.getByText(/min a pie|bondi/)).toBeInTheDocument();
     const mandar = screen.getByRole('link', { name: /Mandar mi lista por WhatsApp/ });
     expect(decodeURIComponent(mandar.getAttribute('href')!)).toContain(`https://www.chehagamos.com/lugares/${a!.id}`);
-    const votar = screen.getByRole('link', { name: /Mandar a votar al grupo/ });
-    expect(decodeURIComponent(votar.getAttribute('href')!)).toContain(`/votar?p=l-${a!.id},l-${b!.id}&utm_source=whatsapp`);
+    expect(screen.queryByRole('link', { name: /votar/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: `Subir “${a!.name}”` })).toBeDisabled();
   });
 
-  it('el texto para el grupo trae las opciones numeradas y el link', () => {
-    const t = votoWhatsappText([resolveStop({ k: 'lugar', id: a!.id })!, resolveStop({ k: 'lugar', id: b!.id })!]);
-    expect(t).toContain(`1. ${a!.name}`);
-    expect(t).toContain('https://www.chehagamos.com/votar?p=');
-  });
 });
 
 describe('/votar', () => {
-  it('ruta propia; muestra las opciones del link y "Voto por esta"', () => {
+  it('ruta propia; muestra los planes del link, sin votar', () => {
     expect(matchRoute('/votar')).toEqual({ name: 'votar' });
     window.history.replaceState({}, '', `/votar?p=l-${a!.id},l-${b!.id},l-no-existe`);
     render(
@@ -79,8 +72,9 @@ describe('/votar', () => {
         <VotarPage />
       </RouterProvider>,
     );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('¿Cuál hacemos?');
-    expect(screen.getAllByRole('link', { name: /Voto por esta/ })).toHaveLength(2);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Te pasaron estos planes');
+    expect(screen.queryByRole('link', { name: /Voto por esta/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /^Agregar a mi lista/ })).toHaveLength(2);
     expect(screen.getByRole('heading', { level: 2, name: a!.name })).toBeInTheDocument();
   });
 
@@ -91,6 +85,6 @@ describe('/votar', () => {
         <VotarPage />
       </RouterProvider>,
     );
-    expect(screen.getByText(/no trae opciones/)).toBeInTheDocument();
+    expect(screen.getByText(/no trae planes/)).toBeInTheDocument();
   });
 });

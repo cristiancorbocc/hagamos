@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import './MiSalida.css';
-import { SALIDA_MAX, VOTO_MAX, VOTO_MIN, moveStop, votarPath, votarShareUrl, writeSalida } from '../salida/miSalida';
+import { SALIDA_MAX, moveStop, writeSalida } from '../salida/miSalida';
 import { legLabel, legs, resolveStop, routeUrl, WALK_LIMIT_MIN, type ResolvedStop } from '../salida/resolve';
 import { useMiSalida } from '../salida/useMiSalida';
 import { Link } from '../router';
@@ -13,21 +13,12 @@ const Chevron = ({ up }: { up?: boolean }) => (
   </svg>
 );
 
-/** Texto para el grupo: la pregunta y el link de la votación (sin backend: cada uno elige y contesta en el chat). */
-export function votoWhatsappText(stops: readonly ResolvedStop[]): string {
-  const opciones = stops
-    .slice(0, VOTO_MAX)
-    .map((s, i) => `${i + 1}. ${s.title}`)
-    .join('\n');
-  return `Che, ¿cuál hacemos?\n${opciones}\nMirá las opciones y votá acá: ${votarShareUrl(stops.map((s) => s.stop), SITE_URL)}`;
-}
-
 /** Panel de "Mi salida": el itinerario en orden, cuánto se camina entre paradas y las acciones para el grupo. */
 export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const stops = useMiSalida();
   const resolved = stops.map((s) => resolveStop(s)).filter((r): r is ResolvedStop => r !== null);
-  // La salida armada (recorrido, WhatsApp, votación) son las primeras 5 de las guardadas, en el orden de la lista.
+  // El recorrido en el mapa usa las primeras 5 de las guardadas, en el orden de la lista.
   const plan = resolved.slice(0, SALIDA_MAX);
   const tramos = legs(plan);
   const caminable = tramos.length > 0 && tramos.every((l) => l.minutes !== null && l.minutes <= WALK_LIMIT_MIN);
@@ -50,7 +41,6 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
     return () => d.removeEventListener('cancel', onCancel);
   }, [onClose]);
 
-  const votar = plan.length >= VOTO_MIN;
   return (
     // El fondo oscuro cierra el panel con un toque (el clic en el propio dialog, fuera de la hoja).
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
@@ -139,31 +129,10 @@ export function MiSalidaPanel({ onClose }: { onClose: () => void }) {
               Mandar mi lista por WhatsApp<span className="visually-hidden"> (se abre en otra pestaña)</span>
             </a>
           )}
-          {votar ? (
-            <a
-              className="btn btn--secondary"
-              href={`https://wa.me/?text=${encodeURIComponent(votoWhatsappText(plan))}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ev="share"
-              data-ev-type="salida"
-              data-ev-label="votar_whatsapp"
-            >
-              Mandar a votar al grupo<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
-            </a>
-          ) : (
-            resolved.length > 0 && <p className="salida-panel__hint">Con dos planes o más, también podés mandarlos a votar al grupo.</p>
-          )}
-          {plan.length > VOTO_MAX && <p className="salida-panel__hint">A votar van las primeras {VOTO_MAX}: ordenalas con las flechas.</p>}
           {ruta && (
             <a className="btn btn--secondary" href={ruta} target="_blank" rel="noopener noreferrer" data-ev="directions_click" data-ev-type="salida">
               Ver el recorrido en el mapa<span className="visually-hidden"> (Google Maps, se abre en otra pestaña)</span>
             </a>
-          )}
-          {votar && (
-            <Link to={votarPath(plan.map((r) => r.stop))} className="btn btn--quiet" onClick={onClose}>
-              Ver cómo le llega al grupo
-            </Link>
           )}
         </div>
       </div>

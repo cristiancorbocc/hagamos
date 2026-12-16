@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Sitio: sin votación; Mi lista solo se manda por WhatsApp (16/12/2026, dueño)
+
+- Pregunta: votar abría WhatsApp de nuevo (sin servidor no se pueden contar votos); opciones A (votos en el link) o B
+  (base D1 de Cloudflare). Respuesta del dueño: «No los hagas votar. Sólo que quede la funcionalidad en mandar la lista
+  por WhatsApp. Cada plan un link y listo».
+- Hecho: fuera "Mandar a votar al grupo", "Ver cómo le llega al grupo" y "Mejor votar una sola". /votar sigue andando
+  para los links que ya circulan, como "Te pasaron estos planes" (cada uno con su ficha y "+ Mi lista", sin votos).
+
 ## Sitio: "Mi lista", una lista para compartir por WhatsApp (15/12/2026, dueño)
 
 - Pedido: «Es como un carrito pero es una lista para compartir»; «hay que explicar bien cómo funciona»; el mensaje
