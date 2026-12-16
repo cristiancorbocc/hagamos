@@ -15,6 +15,7 @@ import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto
 import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
+import { lineaFallos } from './social/turnos.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
 import { evaluarRepo } from './experimentos.mjs';
 import { fechaBA, horaBA } from '../src/lib/fechaBA.ts';
@@ -256,12 +257,18 @@ try {
   experimentos = `no se pudo evaluar el registro (${e.message.slice(0, 100)})`;
 }
 
-const { general, md } = armarParte({ minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
+let fallosRedes = null;
+try {
+  fallosRedes = lineaFallos({ hoy, ayer: sumarDias(hoy, -1) });
+} catch (e) {
+  fallosRedes = { estado: AMARILLO, nota: `no se pudo leer (${e.message.slice(0, 100)})` };
+}
+const { general, md } = armarParte({ fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes }, null, 2)}\n`,
 );
 const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);

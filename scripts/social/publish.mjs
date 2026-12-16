@@ -40,6 +40,7 @@ import { SEGUIDORES_MINIMOS, TRIAL_PARAMS, esPrueba, idsDePrueba, rechazoDePrueb
 import { motivoMeta } from './meta-errores.mjs';
 import { cuerpoDePrueba, empresaToken, modoTikTok, publicarEmpresa } from './tiktok-empresa.mjs';
 import { guardarEnMain, salio } from './registro.mjs';
+import { registrarTurno } from './turnos.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
 import { aplicar, aplicarInstagram, conDestino, motivoDe } from './motivo-link.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
@@ -1080,7 +1081,7 @@ export async function main() {
   const statePath = 'content/social/estado.json';
   const state = readJson(statePath, {});
   const report = [];
-  const failures = [];
+  /** @type {string[]} */ const failures = [];
   // Estado de los envíos a la bandeja de TikTok: se consulta en paralelo y se espera al final, sin atrasar a las otras redes.
   const estadosTT = [];
   // Avisos en amarillo: se ven en la corrida pero no la ponen en rojo (el tope de subidas del canal de YouTube).
@@ -1166,7 +1167,9 @@ export async function main() {
     report.push(`Aviso: reintento sin revisar (${String(e.message).slice(0, 120)})`);
   }
   let inicioReintento = 0;
+  /** @type {{ stem: string, ini: number }[]} */ const rangosTurno = [];
   for (const { stem, soloRed } of trabajos) {
+    rangosTurno.push({ stem, ini: failures.length });
     if (soloRed) inicioReintento = failures.length;
     // En el reintento solo cuenta la red que faltó: las demás ya salieron o se omitieron a propósito.
     const dueRed = (/** @type {Post} */ p, /** @type {string} */ red, /** @type {any} */ pub) => (soloRed ? red === soloRed && !cerrada(pub) : isDue(p, pub, now));
@@ -1486,6 +1489,26 @@ export async function main() {
       } catch (err) {
         report.push(`Historial visual sin actualizar: ${err.message}`);
       }
+    }
+  }
+
+  // Registro por turno (RED-04): estado y motivo por pieza y red en content/social/turnos/<fecha>.json. Nunca frena nada.
+  if (!DRY) {
+    try {
+      const piezas = rangosTurno.map((r, i) => ({
+        stem: r.stem,
+        pub: (() => {
+          try {
+            return readJson(`content/social/publicado/${r.stem}.json`, {});
+          } catch {
+            return {};
+          }
+        })(),
+        fallos: failures.slice(r.ini, rangosTurno[i + 1]?.ini ?? failures.length),
+      }));
+      registrarTurno({ fecha: now.date, hora: now.time, piezas });
+    } catch (e) {
+      report.push(`Registro de turnos sin actualizar: ${String(e.message).slice(0, 120)}`);
     }
   }
 

@@ -346,8 +346,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, ...relojes.map((r) => r.estado));
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, fallosRedes?.estado ?? VERDE, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -360,6 +360,7 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     '',
     `- ${turnos.estado} Turnos de hoy ya vencidos: ${turnos.vencidos}${turnos.problemas.length ? '' : ', todos salieron en las 5 redes del robot (TikTok, a la bandeja)'}.`,
     ...turnos.problemas.map((p) => `  - ${p.hora} (\`publicado/${p.stem}.json\`): ${p.falta}`),
+    ...(fallosRedes ? [`- ${fallosRedes.estado} Fallos de ayer y hoy (\`content/social/turnos/\`): ${fallosRedes.nota}`] : []),
     ...(puntualidad ? [`- ${puntualidad.estado} Puntualidad de la semana: ${puntualidad.nota}`] : []),
     ...(tiktok ? [`- ${tiktok.estado} TikTok (lo publica el dueño desde la bandeja): ${tiktok.nota}`] : []),
     `- ${cobertura.estado} Cola de las próximas 24 h: ${cobertura.nota}`,

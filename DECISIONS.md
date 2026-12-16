@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Scorecard: Redes, GEO, seguridad y earshot (16/12/2026, dueño: «Redes: OK. Avancemos. GEO: Medilo vos una vez por semana. Seguridad: Resolvé. Avanza con tu propuesta de earshot»)
+
+- Redes: sigue la tanda de RED-04 (registro por turno con motivo) y las demás abiertas.
+- GEO: las citas en IAs las mide Claude todos los lunes 11:30 (tarea local `che-hagamos-citas-ias`, `docs/SEO_GEO.md` §7). Responde la pregunta abierta «quién mide las citas en IAs».
+- Seguridad: la alerta de Dependabot era `semver` 7.5.3 (ReDoS) dentro de Remotion; se fuerza 7.8.6 solo para la rama 7 (`remotion/package.json`, `overrides`).
+- earshot (Leonxlnx/earshot): prueba solo local y manual, con el código leído antes de instalar; nada en el repo ni en los robots hasta ver si suma.
+
 ## Pistas de Instagram: 27 cuentas (15 y 16/12/2026, dueño: "agrega @recorre.ba @todomundosantelmo @adri.descubre @paseando.en.ba" y "Agrega a comemos.ba también. Documenta todo")
 
 - Se suman a `content/curaduria/cuentas-pistas.json`: **recorre.ba** y **adri.descubre** (15/12) y **comemos.ba**
