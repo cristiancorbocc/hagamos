@@ -9,7 +9,7 @@ import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, formatDay, highlights, ultimosDias } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, formatDayFrom, highlights, ultimosDias } from '../events/agenda';
 import { ESCAPADAS_COUNT, PLACES_COUNT } from '../places/count';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { MONTHS, monthPath } from '../events/month';
@@ -209,7 +209,7 @@ export function HomePage() {
               <li key={e.id}>
                 <Link to={agendaPath(e.id)} className="city-item">
                   <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
-                  <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDay(e.end)}`}</span>
+                  <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDayFrom(e.end, today)}`}</span>
                   <span className="city-title">{displayTitle(e.title)}</span>
                   <span className="city-where">
                     {e.category}

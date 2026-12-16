@@ -148,6 +148,20 @@ const DAY_FMT = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numer
 
 export const formatDay = (iso: string) => DAY_FMT.format(fromIso(iso)).replace(/\./g, '');
 
+/** A partir de cuántos días de distancia con hoy la fecha lleva el año. */
+const DIAS_CON_ANIO = 180;
+
+/**
+ * Como `formatDay`, pero con el año cuando la fecha queda lejos de hoy (dueño, 16/12/2026). Sin el año, una muestra que
+ * sigue hasta el 12/12/2027 se leía «Hasta el dom 12 dic» el 13/12/2026: parecía vencida y con el día de la semana
+ * cambiado (el 12/12/2026 fue sábado). Sin `today`, el año va si el plan dura más que eso (`hasta`: la otra punta).
+ */
+export function formatDayFrom(iso: string, today?: string, otraPunta?: string): string {
+  const ref = today ?? otraPunta;
+  const lejos = ref !== undefined && Math.abs(fromIso(iso).getTime() - fromIso(ref).getTime()) > DIAS_CON_ANIO * 86400000;
+  return lejos ? `${formatDay(iso)} ${fromIso(iso).getUTCFullYear()}` : formatDay(iso);
+}
+
 const WEEKDAY_SHORT = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
 const LONG_DAY_FMT = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -225,7 +239,7 @@ export function formatDayList(all: readonly string[], today?: string): string {
   const days = ahead.length ? ahead : [all[all.length - 1]!];
   const first = days[0]!;
   const last = days[days.length - 1]!;
-  if (days.length === 1) return formatDay(first);
+  if (days.length === 1) return formatDayFrom(first, today);
   const step = (k: number) => days.every((d, i) => i === 0 || d === addDays(days[i - 1]!, k));
   if (days.length >= 3 && step(7)) {
     const wd = WEEKDAY_PLURAL[fromIso(first).getUTCDay()]!;
@@ -234,14 +248,14 @@ export function formatDayList(all: readonly string[], today?: string): string {
     const prev = addDays(first, -7);
     const fromStart = fromIso(prev).getUTCMonth() !== m || (today !== undefined && prev < today);
     const wholeMonth = fromIso(first).getUTCMonth() === m && fromIso(addDays(last, 7)).getUTCMonth() !== m && fromStart;
-    return wholeMonth ? `Todos los ${wd} de ${MONTH_LONG[m]}` : `Todos los ${wd} hasta el ${formatDay(last)}`;
+    return wholeMonth ? `Todos los ${wd} de ${MONTH_LONG[m]}` : `Todos los ${wd} hasta el ${formatDayFrom(last, today)}`;
   }
   if (days.length >= 3 && step(1)) {
     const started = all[0]! < first || (today !== undefined && first <= today);
-    return started ? `Hasta el ${formatDay(last)}` : `Del ${formatDay(first)} al ${formatDay(last)}`;
+    return started ? `Hasta el ${formatDayFrom(last, today)}` : `Del ${formatDayFrom(first, today)} al ${formatDayFrom(last, today)}`;
   }
-  if (days.length === 2) return `${formatDay(first)} y ${formatDay(last)}`;
-  return `${formatDay(first)}, ${formatDay(days[1]!)} y ${days.length - 2} ${days.length - 2 === 1 ? 'fecha' : 'fechas'} más`;
+  if (days.length === 2) return `${formatDayFrom(first, today)} y ${formatDayFrom(last, today)}`;
+  return `${formatDayFrom(first, today)}, ${formatDayFrom(days[1]!, today)} y ${days.length - 2} ${days.length - 2 === 1 ? 'fecha' : 'fechas'} más`;
 }
 
 /**
@@ -254,9 +268,11 @@ export function formatDates(
 ): string {
   if (e.recurring) return e.weekdays ? `En cartelera · ${formatWeekdays(e.weekdays)}` : 'En cartelera';
   if (e.days && e.days.length > 1) return formatDayList(e.days, today);
-  if (e.start === e.end) return formatDay(e.start);
-  if (today && e.start < today && e.end > today) return `Hasta el ${formatDay(e.end)}`;
-  return `Del ${formatDay(e.start)} al ${formatDay(e.end)}`;
+  if (e.start === e.end) return formatDayFrom(e.start, today);
+  // Ya empezó: lo que importa es hasta cuándo (y si es hoy, que es el último día, no «Del 5 ago al 13 dic»).
+  if (today && e.start < today && e.end === today) return 'Termina hoy';
+  if (today && e.start < today && e.end > today) return `Hasta el ${formatDayFrom(e.end, today)}`;
+  return `Del ${formatDayFrom(e.start, today, e.end)} al ${formatDayFrom(e.end, today, e.start)}`;
 }
 
 const SMALL_WORDS = new Set(['a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'lo', 'los', 'o', 'para', 'por', 'un', 'una', 'y']);

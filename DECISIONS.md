@@ -8,6 +8,17 @@
 - **Propuestas nuevas:** #38 Aviso de lluvia en la agenda; #39 Respuesta directa en las 2 fichas con más impresiones; #40 "Mandar por WhatsApp" en fichas de lugar.
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 
+## Fechas de la agenda: el año cuando la fecha queda lejos y «Termina hoy» el último día (16/12/2026, tarea del dueño «Arreglar las salidas vencidas en Armá tu salida»)
+
+- **Causa:** Armá tu salida no mostraba planes vencidos; los mostraba con fechas que lo parecían. El 13/12 la muestra
+  «Argentinismos» (Palacio Libertad, hasta el 12/12/2027) salía «Hasta el dom 12 dic», sin el año, y el Safari nocturno
+  en su último día salía «Del mié 5 ago al dom 13 dic».
+- **Criterio:** toda fecha que queda a más de 180 días de hoy lleva el año («Hasta el dom, 12 dic 2027»); sin hoy, el
+  año va si el plan dura más de medio año. Un plan que ya empezó y termina hoy dice «Termina hoy», como ya hacían la
+  Agenda y la portada. Vale para todo `formatDates`/`formatDayList` (agenda, fichas, salida, WhatsApp).
+- **Control:** `salida.test.tsx` recorre la agenda real del 1/12 al 31/1 y frena cualquier salida con un plan vencido o
+  fuera del día elegido.
+
 ## Sitio: sin votación; Mi lista solo se manda por WhatsApp (16/12/2026, dueño)
 
 - Pregunta: votar abría WhatsApp de nuevo (sin servidor no se pueden contar votos); opciones A (votos en el link) o B
