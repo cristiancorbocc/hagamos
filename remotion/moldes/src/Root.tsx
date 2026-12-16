@@ -705,18 +705,20 @@ const armarN16 = (red: string, zonaAbajo: number, cola: number, mus = MUS_N): Co
   const gancho = { numero: 300, mas: true, arriba: 'BUENOS AIRES', tFin: i0.w('trescientas'), abajo: { t: 'SALAS DE TEATRO', en: i0.w('teatro') }, chip: { t: 'SEGÚN LA CIUDAD', en: i0.w('Ciudad') },
     planos: [P('cerv2.jpg', 0.5, RF, 0.4), P('cor3.jpg', 0.5, PK, 0.9, 0.55), P('rex2.jpg', 0.45, FL, 0.42)] };
   let t = arriba(i0.fin + 0.25);
-  const t1 = t; const v1 = poner('16-desg2', t1 + 0.1);
-  const desg = { t: t1, total: 44, titulo: 'EN NUESTRA GUÍA, 44:', partes: [
-    { n: 25, label: 'EN EL CENTRO', en: v1.w('Veinticinco'), color: '#ff4a1c' },
-    { n: 11, label: 'PALERMO Y CHACARITA', en: v1.w('once'), color: '#ffc21a' },
-    { n: 8, label: 'EL RESTO', en: v1.w('ocho'), color: '#ffffff' } ] };
+  // Dueño 15/12/2026 (noche): todo sobre el dato oficial, nada de la guía. BA Data, «Espacios culturales» (archivo del
+  // 04/10/2023): 311 salas de teatro; San Nicolás 42, Almagro 39, Balvanera 36, Palermo 33 (150 = 48 %), Villa Crespo 29.
+  const t1 = t; const v1 = poner('16-desg3', t1 + 0.1);
+  const desg = { t: t1, total: 311, titulo: 'DE LAS 311:', col: 20, p: 34, g: 10, partes: [
+    { n: 150, label: 'EN 4 BARRIOS: 48 %', en: v1.w('ciento'), color: '#ff4a1c' },
+    { n: 161, label: 'EN EL RESTO', en: v1.w('mitad'), color: '#ffffff' } ] };
   t = arriba(v1.fin + 0.3);
-  const t2 = t; const v2 = poner('16-dato', t2 + 0.1);
-  const dato = { t: t2, lineas: [{ t: '20 EN UN', en: v2.w('veinte') }, { t: 'BARRIO', en: v2.w('barrio') }], sello: { t: 'CORRIENTES', en: v2.w('calle') }, nombre: { t: 'SAN NICOLÁS', en: v2.w('San') },
+  const t2 = t; const v2 = poner('16-dato3', t2 + 0.1);
+  const dato = { t: t2, lineas: [{ t: '42 EN UN', en: v2.w('cuarenta') }, { t: 'BARRIO', en: v2.w('barrio') }], sello: { t: 'CORRIENTES', en: v2.w('calle') }, nombre: { t: 'SAN NICOLÁS', en: v2.w('San') },
     planos: [P('cor3.jpg', 0.5, PK, 0.9, 0.55), P('cor5.jpg', 0.5, PK, 0.9, 0.5)] };
   t = arriba(Math.max(v2.fin + 0.35, t2 + 6 * B));
-  const t3 = t; const v3 = poner('16-otras', t3 + 0.1);
-  const lista = { t: t3, titulo: 'DE SIEMPRE', nombres: [{ t: 'GRAN REX', en: v3.w('Gran') }, { t: 'ÓPERA', en: v3.w('Ópera') }, { t: 'MAIPO', en: v3.w('Maipo') }, { t: 'CERVANTES', en: v3.w('Cervantes'), chip: { t: 'NACIONAL', en: v3.w('Nacional') } }],
+  const t3 = t; const v3 = poner('16-otras3', t3 + 0.1);
+  const lista = { t: t3, titulo: 'LE SIGUEN', nombres: [{ t: 'ALMAGRO', en: v3.w('Almagro'), chip: { t: '39 SALAS', en: v3.w('nueve') } }, { t: 'BALVANERA', en: v3.w('Balvanera'), chip: { t: '36 SALAS', en: v3.w('seis') } },
+    { t: 'PALERMO', en: v3.w('Palermo'), chip: { t: '33 SALAS', en: v3.w('tres') } }, { t: 'VILLA CRESPO', en: v3.w('Villa'), chip: { t: '29 SALAS', en: v3.w('veintinueve') } }],
     planos: [P('cerv2.jpg', 0.5, RF, 0.4), P('rex2.jpg', 0.5, FL, 0.42), P('cor3.jpg', 0.5, PK, 0.9, 0.55)] };
   t = arriba(v3.fin + 0.3);
   const fT = t; const v4 = poner('16-fin', fT + 0.1);
@@ -728,7 +730,7 @@ const armarN16 = (red: string, zonaAbajo: number, cola: number, mus = MUS_N): Co
     if (x.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = x.t + desde; pal.push({ w: 'chehagamos.com', t: x.t + desde, d: e.t + e.d - x.t }); i += 2; }
     else pal.push({ ...x, t: x.t + desde }); }
   const e = cv[cv.length - 1];
-  return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'turismo.buenosaires.gob.ar (más de 300 salas) y guía de Che, hagamos (44)', icono: 'entrada', pieFoto: 'Fotos: ', gancho, desg, dato, lista, fin,
+  return { red, zonaAbajo, ...mus, segs, palabras: pal, fuente: 'BA Data, Espacios culturales (311 salas de teatro, 04/10/2023) y turismo.buenosaires.gob.ar', icono: 'entrada', pieFoto: 'Fotos: ', gancho, desg, dato, lista, fin,
     web: { voz: '', desde, lineas: ['Más datos así,', 'en un toque'], marca }, fin2: desde + e.t + e.d + cola };
 };
 const numeros: CorteN[] = [

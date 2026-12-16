@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2506385,
-  "seconds": 31.3,
+  "bitrate": 2706335,
+  "seconds": 30.2,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "«Elegant Music» (Pixabay Music, sin Content ID), cortina fija"
   },
-  "at": "2026-12-16T01:47:22.539Z",
+  "at": "2026-12-16T03:14:34.892Z",
   "ok": true,
   "problems": [],
-  "sha256": "710399cfed65bfdfd0c86a12472fda928daf2f7845cb48d4fbb3301c095b75f0"
+  "sha256": "e3b3291add9ae27c369ec9fa9a5ecf9acc791061ec6954790ac5bfc7b0c87058"
 }

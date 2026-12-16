@@ -25,7 +25,7 @@ export type CorteN = {
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
   fuente: string; icono?: 'estrella' | 'entrada'; pieFoto?: string;
   gancho: { numero: number; mas?: boolean; arriba: string; tFin: number; abajo: { t: string; en: number }; chip: { t: string; en: number }; planos: Plano[] };
-  desg: { t: number; total: number; titulo?: string; partes: Parte[] };
+  desg: { t: number; total: number; titulo?: string; col?: number; p?: number; g?: number; partes: Parte[] };
   dato: { t: number; lineas: { t: string; en: number }[]; sello: { t: string; en: number }; nombre: { t: string; en: number }; planos: Plano[] };
   lista: { t: number; titulo: string; nombres: { t: string; en: number; chip?: { t: string; en: number } }[]; planos: Plano[] };
   fin: { t: number; lineas: string[]; chip: { t: string; en: number } | null };
@@ -72,7 +72,7 @@ const Gancho: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       <Sacudir en={fe} fuerza={34}>
         <div style={{ position: 'absolute', top: 330, left: 0, right: 0, textAlign: 'center', transform: `scale(${golpe})` }}>
           {/* El número entra siempre en el ancho: 2 cifras a 600 px; «+300» se achica solo, contando con el golpe de 1,35 mientras cuenta (dueño 15/12/2026: nada cortado). */}
-          <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(600, Math.round(1300 / ((g.mas ? 1 : 0) + String(g.numero).length))), lineHeight: 1, letterSpacing: -30, color: SOL, textShadow: '0 14px 50px rgba(0,0,0,0.6)', fontVariantNumeric: 'tabular-nums' }}>{(g.mas ? '+' : '') + cuenta}</span>
+          <span style={{ fontFamily: F, fontWeight: 900, fontSize: (((g.mas ? 1 : 0) + String(g.numero).length) <= 2 ? 600 : Math.round(1050 / ((g.mas ? 1 : 0) + String(g.numero).length))), lineHeight: 1, letterSpacing: -30, color: SOL, textShadow: '0 14px 50px rgba(0,0,0,0.6)', fontVariantNumeric: 'tabular-nums' }}>{(g.mas ? '+' : '') + cuenta}</span>
         </div>
       </Sacudir>
       <div style={{ position: 'absolute', top: 960, left: M, right: M, textAlign: 'center', opacity: ab, transform: `translateY(${(1 - ab) * 60}px)` }}>
@@ -88,7 +88,9 @@ const Gancho: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
 /* ---------- Desglose: un punto por unidad, pintado por grupo ---------- */
 const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
   const f = useCurrentFrame();
-  const d = c.desg; const COL = 10, P = 70, G = 18;
+  // Grilla configurable: con 300 y pico de puntos (uno por sala oficial) va más chica y las etiquetas bajan solas.
+  const d = c.desg; const COL = d.col ?? 10, P = d.p ?? 70, G = d.g ?? 18;
+  const topEtiquetas = Math.max(880, 300 + Math.ceil(d.total / COL) * (P + G) + 40);
   let base = 0;
   const color: (string | null)[] = Array(d.total).fill(null); const desde: number[] = Array(d.total).fill(0);
   d.partes.forEach((p) => { const e = fr(p.en - d.t); for (let i = 0; i < p.n; i++) { color[base + i] = p.color; desde[base + i] = e + Math.round((i / Math.max(1, p.n)) * 10); } base += p.n; });
@@ -99,12 +101,12 @@ const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
       <div style={{ position: 'absolute', top: 300, left: (1080 - ancho) / 2, width: ancho, display: 'flex', flexWrap: 'wrap', gap: G }}>
         {color.map((col, i) => {
           const a = col ? interpolate(f, [desde[i], desde[i] + 5], [0, 1], { ...clamp, easing: POP }) : 0;
-          return <div key={i} style={{ width: P, height: P, borderRadius: P / 2, border: '4px solid rgba(255,255,255,0.22)', boxSizing: 'border-box', position: 'relative' }}>
+          return <div key={i} style={{ width: P, height: P, borderRadius: P / 2, border: (P < 50 ? 3 : 4) + 'px solid rgba(255,255,255,0.22)', boxSizing: 'border-box', position: 'relative' }}>
             {a > 0 && <div style={{ position: 'absolute', inset: -4, borderRadius: P / 2, background: col!, transform: `scale(${a})` }} />}
           </div>;
         })}
       </div>
-      <div style={{ position: 'absolute', top: 880, left: M, right: M, display: 'flex', flexDirection: 'column', gap: 26 }}>
+      <div style={{ position: 'absolute', top: topEtiquetas, left: M, right: M, display: 'flex', flexDirection: 'column', gap: 26 }}>
         {d.partes.map((p, i) => {
           const e = fr(p.en - d.t);
           const a = interpolate(f, [e - 2, e + 5], [0, 1], { ...clamp, easing: EXPO });
