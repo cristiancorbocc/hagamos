@@ -3,6 +3,7 @@ import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { BookmarkToggle } from '../components/BookmarkToggle';
 import { PedirFoto } from '../components/PedirFoto';
+import { MejorarFicha } from '../components/MejorarFicha';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { PlanThumb } from '../components/PlanThumb';
@@ -15,7 +16,7 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sor
 import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
-import { selloDeTarjeta, selloInfo, sellosDe } from '../places/gastronomia';
+import { esGastronomia, selloDeTarjeta, selloInfo, sellosDe } from '../places/gastronomia';
 import { barriosVecinos, barrioCentro, barrioIntroDe, barrioPaginaDeSlug, km, kmTexto } from '../places/barrios';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
 import { EN_PLACE_SLUGS } from '../places/enIds';
@@ -378,6 +379,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
       )}
       {/* Galería de 2 o 3 fotos (dueño, 07/12/2026): exactas de Commons; si faltan, de referencia con "Foto ilustrativa". */}
       <PlaceGallery place={p} />
+      {/* ¿Es tu lugar? (dueño, 15/12/2026): fotos y datos por mail, validados por el mail publicado del lugar. */}
+      {esGastronomia(p) && <MejorarFicha lugar={p} />}
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
       <p className="agenda-source">
         {p.verified && d?.source && (

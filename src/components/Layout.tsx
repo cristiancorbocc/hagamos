@@ -111,6 +111,7 @@ const FOOTER: ReadonlyArray<readonly [string, ReadonlyArray<readonly [string, st
       ['/quienes-somos', 'Quiénes somos'],
       ['/como-funciona', 'Cómo funciona y qué se guarda'],
       ['/fotosbuenosaires', 'Mandanos tus fotos'],
+      ['/para-lugares', '¿Tenés un bar o restaurante?'],
       ['/como-nos-financiamos', 'Cómo nos financiamos'],
       ['/contacto', 'Contacto'],
       ['/en', 'In English'],

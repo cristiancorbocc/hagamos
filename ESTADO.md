@@ -5,7 +5,7 @@ Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
-- **Pedido de fotos a lugares (desde 15/12):** tarea local `che-hagamos-fotos-lugares` todos los días 9:07: procesa respuestas (fotos cedidas → `scripts/fotos-cedidas.mjs` → ficha), recordatorios día 7 y 14, 30+ pedidos nuevos por mail. Datos privados fuera del repo.
+- **Pedido de fotos a lugares (desde 15/12):** tarea local `che-hagamos-fotos-lugares` todos los días 9:07: procesa respuestas (fotos cedidas → `scripts/fotos-cedidas.mjs` → ficha), recordatorios día 7 y 14, 30+ pedidos nuevos por mail. Datos privados fuera del repo. Desde el 15/12 también atiende primero los pedidos del botón "Mejorá tu ficha gratis" (`/para-lugares`): valida que el mail sea del dominio del lugar o esté publicado en su web/redes y responde en 48 h.
 Horas de Buenos Aires (UTC−3).
 
 | Hora | Qué | Dónde | Deja rastro en |

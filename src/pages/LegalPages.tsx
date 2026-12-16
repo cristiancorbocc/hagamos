@@ -4,6 +4,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
+import { AVISO_VALIDACION, PERMISO_FICHA } from '../places/mejorarFicha';
+import { PLACES_PATH } from '../places/paths';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
 // Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
@@ -33,6 +35,10 @@ export const LEGAL_PAGES = {
   fotosbuenosaires: {
     title: 'Mandanos tus fotos de Buenos Aires',
     description: 'Si sacás fotos de Buenos Aires, mandanos las tuyas: no hace falta que sean artísticas. Qué fotos buscamos, cómo mandarlas, el crédito con tu Instagram y tu portfolio, y los términos, en lenguaje claro.',
+  },
+  'para-lugares': {
+    title: 'Para bares, restaurantes y cafés',
+    description: 'Si tu bar, restaurante o café está en Che, hagamos, mejorá su ficha gratis: mandanos fotos y corregí los datos por mail. Cómo validamos que sos del lugar y en cuánto tiempo se publica.',
   },
 } as const;
 
@@ -205,6 +211,11 @@ function Privacy() {
           <strong>Si nos mandás fotos</strong> (ver <Link to="/fotosbuenosaires">Mandanos tus fotos</Link>): guardamos tu
           nombre, tu Instagram y tu portfolio para el crédito, junto a la foto. Tu mail lo usamos solo para hablar de
           tus fotos y no lo publicamos.
+        </li>
+        <li>
+          <strong>Si mejorás la ficha de tu lugar</strong> (ver <Link to="/para-lugares">Para bares, restaurantes y
+          cafés</Link>): tu nombre, tu apellido y tu email los usamos solo para validar el pedido y responderte. No los
+          publicamos.
         </li>
         <li>
           <strong>Alojamiento</strong>: el sitio está alojado en Cloudflare, que procesa datos técnicos mínimos para
@@ -468,6 +479,85 @@ function Contact() {
   );
 }
 
+/** /para-lugares (dueño, 15/12/2026): cómo un bar, restaurante o café mejora su ficha por mail. */
+function ParaLugares() {
+  return (
+    <>
+      <p className="lead">
+        Si tu bar, restaurante, café, pizzería o heladería está en Che, hagamos, podés mejorar su ficha con tus fotos y
+        tus datos. La ficha es absolutamente gratuita y queda pública. No cobramos por estar ni por mejorarla.
+      </p>
+      <h2>Cómo hacerlo</h2>
+      <ol>
+        <li>
+          Buscá tu lugar en <Link to={`${PLACES_PATH}?tipo=comer`}>Lugares para comer y beber</Link> y entrá a su ficha.
+        </li>
+        <li>
+          Al pie de la ficha tocá <strong>Mejorá tu ficha gratis</strong>: se abre un mail ya armado, con el link de tu
+          ficha.
+        </li>
+        <li>Completá tu nombre, tu apellido y tu email, y los datos que quieras corregir o sumar.</li>
+        <li>Adjuntá entre 3 y 5 fotos (lo ideal son 5) y envialo.</li>
+      </ol>
+      <p>
+        Si no se abre el mail, escribinos a <Mail /> con el link de la ficha, tu nombre, tu apellido, tu email, las fotos
+        y el permiso de abajo.
+      </p>
+      <h2>Cómo validamos que sos del lugar</h2>
+      <p>Solo publicamos lo que llega desde un mail del lugar. Lo validamos de una de estas dos formas:</p>
+      <ul>
+        <li>
+          <strong>El mail termina con el dominio del lugar</strong>: por ejemplo, hola@tulugar.com.ar si la web es
+          tulugar.com.ar.
+        </li>
+        <li>
+          <strong>El mail está publicado</strong> en la web del lugar o en sus redes (Instagram, Facebook o la página de
+          links).
+        </li>
+      </ul>
+      <p>{AVISO_VALIDACION}</p>
+      <p>
+        Si el mail no aparece publicado en ningún lado, te vamos a pedir que nos escribas desde el mail que figura en tu
+        web o en tus redes. Hasta entonces la ficha no cambia.
+      </p>
+      <h2>Qué fotos sirven</h2>
+      <ul>
+        <li>Fotos reales del lugar: fachada, salón, barra, platos o tragos. Nada hecho con inteligencia artificial.</li>
+        <li>Horizontales, con buena luz y sin texto, logos ni marcos encima.</li>
+        <li>Que sean tuyas o que tengas permiso de quien las sacó.</li>
+        <li>Si aparecen personas, que estén de acuerdo en salir.</li>
+      </ul>
+      <p>
+        Miramos cada foto antes de publicarla. Si una no muestra el lugar o no se ve bien, no sale y te avisamos.
+      </p>
+      <h2>Qué datos podés corregir</h2>
+      <p>
+        La dirección, la web, el Instagram y qué hace distinto a tu lugar. Cada dato se chequea contra una fuente
+        pública antes de publicarlo. Los días, horarios y precios no van en la ficha: siempre mandamos a confirmarlos en
+        tu web o en tus redes, porque cambian seguido.
+      </p>
+      <h2>El permiso</h2>
+      <p>El mail armado ya trae esta frase. Con ella nos das permiso para usar las fotos y los datos:</p>
+      <blockquote>
+        <p>{PERMISO_FICHA}</p>
+      </blockquote>
+      <p>
+        Las fotos salen con el crédito del lugar. Si más adelante querés que las bajemos, escribinos a <Mail /> y las
+        sacamos dentro de las 24 horas.
+      </p>
+      <h2>Tus datos</h2>
+      <p>
+        Tu nombre, tu apellido y tu email los usamos solo para validar el pedido y responderte. No los publicamos ni los
+        compartimos. Más detalle en la <Link to="/privacidad">política de privacidad</Link>.
+      </p>
+      <p>
+        ¿Tu lugar todavía no está en la guía? Escribinos a <Mail /> con su web o sus redes: lo revisamos con el mismo
+        criterio que a todos.
+      </p>
+    </>
+  );
+}
+
 const BODY: Record<LegalSlug, () => ReactNode> = {
   'quienes-somos': AboutUs,
   privacidad: Privacy,
@@ -475,6 +565,7 @@ const BODY: Record<LegalSlug, () => ReactNode> = {
   contacto: Contact,
   'como-nos-financiamos': Financiacion,
   fotosbuenosaires: Photographers,
+  'para-lugares': ParaLugares,
 };
 
 /** /quienes-somos, /privacidad, /terminos, /contacto y /fotosbuenosaires. Se cargan aparte. */

@@ -2893,6 +2893,19 @@ h3,
   color: inherit;
 }
 
+/* ¿Es tu lugar? (15/12/2026): caja sobria en las fichas de comer y beber. */
+.mejorar-ficha {
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.mejorar-ficha__aviso {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
 /* En “Esta semana”: miniatura a la izquierda, texto a la derecha. */
 .city-item {
   grid-template-columns: 5.5rem minmax(0, 1fr);

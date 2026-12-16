@@ -12,6 +12,11 @@
 - Tarea local `che-hagamos-fotos-lugares` (9:07); contactos, registro y fotos solo en la carpeta privada
   `~/.claude/scheduled-tasks/che-hagamos-pedido-fotos/`. Publicación con `scripts/fotos-cedidas.mjs` (commit 09cf3876).
 - Primer lote 15/12: 9 mails. Solo 9 de los primeros 50 lugares publican un mail (18 %).
+- Botón "¿Es tu lugar? Mejorá tu ficha gratis" (dueño, 15/12, misma noche) en cada ficha de comer y beber + página
+  `/para-lugares`: mail ya armado (link de la ficha, nombre, apellido, email, datos, 3 a 5 fotos, permiso). Panel propio
+  con usuarios descartado por ahora (se revisa con ~5.000 visitas/mes, junto con Destacados). Validación SOLO por el
+  mail remitente: (1) dominio de la web del lugar o (2) publicado en su web o redes; la palabra clave en el Instagram se
+  descartó ("nadie lo va a hacer"). Respuesta y ficha actualizada dentro de 48 h, con mail de confirmación.
 
 ## Redes: el comercial horizontal del 15/12 sale a las 12:30 (15/12/2026, dueño: «borrá esa nota antes de las 12:30… así sale con el título nuevo»)
 
