@@ -1932,9 +1932,9 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.ferrocarriloeste.org.ar/natacion/disfruta-la-pileta-en-ferro-ya-esta-en-marcha-la-temporada-2026-27/',
   },
   'hacoaj-tigre-maliar': {
-    about: 'El Club Náutico Hacoaj vende en su sitio el carnet diario de pileta con una categoría "no socios", además del carnet de temporada, para el verano que va del 15 de noviembre de 2026 al 28 de marzo de 2027. Su propuesta de verano con amigos no socios es en la sede de Tigre Maliar, en el partido de Tigre.',
-    tip: 'La página del carnet no aclara la sede: confirmá en Hacoaj que el carnet diario vale en Tigre Maliar antes de ir. Queda en Tigre, así que se combina con un día de Delta.',
-    source: 'https://hacoaj.org.ar/ponete-en-modo-verano-hacoaj/',
+    about: 'El Club Náutico Hacoaj tiene su sede de Tigre Maliar, en el partido de Tigre, con pileta para la temporada de verano 2026/27. Quien no es socio entra a la pileta como invitado de un socio con carnet de pileta vigente, con la promoción "Amigos a la pile" para jóvenes de 12 a 17 y de 18 a 30 años.',
+    tip: 'Para ir sin ser socio hace falta un socio anfitrión con carnet de pileta de Tigre Maliar; los menores necesitan autorización de un adulto responsable. Queda en Tigre, así que se combina con un día de Delta. Confirmá condiciones en la fuente.',
+    source: 'https://hacoaj.org.ar/amigos-a-la-pile/',
   },
   'club-lanus-pileta': {
     about: 'El polideportivo del Club Atlético Lanús, en Ramón Cabrero 2007 y Héctor Guidi, abrió su temporada de pileta 2026/27 el 5 de diciembre. El club publicó tarifa para invitados no socios todos los días de la semana, más la entrada general al complejo, y alquila sombrillas y sillas dentro del predio.',
