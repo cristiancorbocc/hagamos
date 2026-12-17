@@ -204,7 +204,7 @@ describe('regla de 4 h: día del plan y horario de apertura', () => {
 
 import { vi } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { publicarThreads, esLinkInvalido, ESPERAS_LINK_MS } from '../../scripts/social/threads.mjs';
+import { publicarThreads, esLinkInvalido, ESPERAS_LINK_MS, esContenedorPerdido } from '../../scripts/social/threads.mjs';
 
 describe('Threads: reintento por "Invalid Link Attachment" (orquestador, 14/12/2026)', () => {
   const prep = { payload: { media_type: 'TEXT', text: 'hola', link_attachment: 'https://www.chehagamos.com/hoy' }, clave: 'url:/hoy' };
@@ -256,5 +256,45 @@ describe('Threads: reintento por "Invalid Link Attachment" (orquestador, 14/12/2
     vi.stubGlobal('fetch', async () => resp(linkInvalido, false));
     await expect(publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async () => {} })).rejects.toThrow();
     vi.unstubAllGlobals();
+  });
+});
+
+describe('Threads: contenedor perdido (RED-02, turno 12:30 del 17/12/2026)', () => {
+  const prep = { payload: { media_type: 'TEXT', text: 'hola', link_attachment: 'https://www.chehagamos.com/hoy' }, clave: 'url:/hoy' };
+  const resp = (data: unknown, ok = true) => ({ ok, status: ok ? 200 : 400, json: async () => data });
+  const perdido = { error: { message: 'The requested resource does not exist', error_user_title: 'Media Not Found', error_user_msg: 'The media with id c1 cannot be found.', code: 24, error_subcode: 4279009 } };
+
+  it('reconoce el error', () => {
+    expect(esContenedorPerdido('Threads: The requested resource does not exist (Media Not Found: The media with id 1 cannot be found.) [24/4279009]')).toBe(true);
+    expect(esContenedorPerdido('Invalid OAuth access token')).toBe(false);
+  });
+
+  it('si Threads pierde el contenedor al publicar, arma otro en la misma corrida y sale', async () => {
+    let contenedores = 0;
+    let publicaciones = 0;
+    vi.stubGlobal('fetch', async (u: URL | string, init?: { method?: string }) => {
+      const url = String(u);
+      if (url.endsWith('/threads') && init?.method === 'POST') return resp({ id: `c${++contenedores}` });
+      if (/\/c\d/.test(url)) return resp({ status: 'FINISHED' });
+      if (url.endsWith('/threads_publish')) return ++publicaciones === 1 ? resp(perdido, false) : resp({ id: 'p1' });
+      return resp({ permalink: 'https://www.threads.com/@chehagamos/post/x' });
+    });
+    const r = await publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async () => {} });
+    vi.unstubAllGlobals();
+    expect(r.id).toBe('p1');
+    expect(contenedores).toBe(2);
+  });
+
+  it('si se pierde siempre, después de 2 contenedores nuevos el error sale', async () => {
+    let contenedores = 0;
+    vi.stubGlobal('fetch', async (u: URL | string, init?: { method?: string }) => {
+      const url = String(u);
+      if (url.endsWith('/threads') && init?.method === 'POST') return resp({ id: `c${++contenedores}` });
+      if (/\/c\d/.test(url)) return resp({ status: 'FINISHED' });
+      return resp(perdido, false);
+    });
+    await expect(publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async () => {} })).rejects.toThrow(/Media Not Found/);
+    vi.unstubAllGlobals();
+    expect(contenedores).toBe(3);
   });
 });

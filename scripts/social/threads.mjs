@@ -437,13 +437,16 @@ async function crearContenedor(uid, payload, token, sleep) {
   }
 }
 
-/** Publica: contenedor → espera a que termine (texto: segundos; video: hasta ~5 min) → threads_publish → permalink.
- * @param {any} prep
- * @param {Record<string, any>} opts
- */
-export async function publicarThreads(prep, { env = process.env, sleep = (/** @type {any} */ ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
-  const token = env.THREADS_ACCESS_TOKEN;
-  const uid = TH_CUENTA;
+// RED-02 (17/12/2026, turno de las 12:30): el contenedor se creó tras las esperas del link, pero al publicarlo Threads
+// respondió "Media Not Found" (subcódigo 4279009) y la pieza salió recién en la corrida de T+12 (+14 min). Si el
+// contenedor se pierde o vence, se arma uno nuevo en la misma corrida (hasta 2 veces). Con ese error no se publicó
+// nada, así que no hay riesgo de duplicar.
+export const CONTENEDORES_NUEVOS = 2;
+/** @param {string} msg */
+export const esContenedorPerdido = (msg) => /Media Not Found|4279009|cannot be found|EXPIRED/i.test(msg);
+
+/** @param {string} uid @param {any} prep @param {string | undefined} token @param {(ms: number) => Promise<any>} sleep */
+async function armarYPublicar(uid, prep, token, sleep) {
   const creation = await crearContenedor(uid, prep.payload, token, sleep);
   for (let i = 0; ; i++) {
     const { status, error_message } = await th(`/${creation}`, { form: { fields: 'status,error_message' }, token });
@@ -453,6 +456,26 @@ export async function publicarThreads(prep, { env = process.env, sleep = (/** @t
     await sleep(prep.payload.media_type === 'VIDEO' ? 10000 : 3000);
   }
   const { id } = await th(`/${uid}/threads_publish`, { method: 'POST', form: { creation_id: creation }, token });
+  return id;
+}
+
+/** Publica: contenedor → espera a que termine (texto: segundos; video: hasta ~5 min) → threads_publish → permalink.
+ * @param {any} prep
+ * @param {Record<string, any>} opts
+ */
+export async function publicarThreads(prep, { env = process.env, sleep = (/** @type {any} */ ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const token = env.THREADS_ACCESS_TOKEN;
+  const uid = TH_CUENTA;
+  let id;
+  for (let vuelta = 0; ; vuelta++) {
+    try {
+      id = await armarYPublicar(uid, prep, token, sleep);
+      break;
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      if (!esContenedorPerdido(msg) || vuelta >= CONTENEDORES_NUEVOS) throw e;
+    }
+  }
   const { permalink } = await th(`/${id}`, { form: { fields: 'permalink' }, token }).catch(() => ({}));
   return conTextoFinal({ id, permalink: permalink ?? null, mode: prep.payload.media_type === 'VIDEO' ? 'video' : 'text', clave: prep.clave, at: new Date().toISOString() }, prep.payload.text, prep.payload.link_attachment);
 }
