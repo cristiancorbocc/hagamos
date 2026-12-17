@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Meta de diciembre: 2.000 sesiones (17/12/2026, dueño: «2000 como objetivo»)
+
+- Al 16/12 había 400 sesiones y la proyección daba 715 contra 5.000 (21 por día; hacían falta 307). Claude propuso 1.000 y el dueño eligió 2.000.
+- `META_DICIEMBRE` en `scripts/lib/goal.mjs` pasa a 2.000. Desde enero 2027 sigue la regla del mes anterior + 20 %.
+- El parte y los reportes la toman desde el reporte de GA de las 04:30 del 18/12. Para llegar hacen falta ~107 sesiones por día del 18 al 31/12.
+
 ## Tanda de Redes sin esperar el «seguimos» (17/12/2026, dueño: «Arranca a las 9 sin que te diga seguimos»)
 
 - Se corrió a las 9 del 17/12: RED-01 cerrado, RED-02 a medias (Threads), RED-09 y RED-10 en código (`229b6415`).
