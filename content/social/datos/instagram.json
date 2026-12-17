@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-17T23:29:18.360Z",
+  "fetchedAt": "2026-12-17T23:45:05.855Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 62,
     "follows_count": 2,
-    "media_count": 100
+    "media_count": 101
   },
   "media": [
+    {
+      "id": "18113403983626306",
+      "caption": "¿Esto es París? No. Es San Nicolás, en pleno centro.\n\nEl Pasaje Rivarola es una sola cuadra con fachadas espejadas: un lado igual al otro. Une Bartolomé Mitre c",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
+      "timestamp": "2026-12-17T23:29:54+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18122436431108222",
       "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto ár",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 59,
-        "views": 65,
+        "reach": 60,
+        "views": 68,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 102,
+        "reach": 103,
         "views": 114,
         "saved": 1,
         "shares": 0,
@@ -80,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 480,
-        "views": 593,
+        "reach": 489,
+        "views": 598,
         "saved": 4,
         "shares": 2,
         "total_interactions": 18
@@ -96,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1351,
-        "views": 1518,
+        "reach": 1352,
+        "views": 1519,
         "saved": 24,
         "shares": 24,
         "total_interactions": 73
@@ -208,7 +224,7 @@
       "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
-        "reach": 53,
+        "reach": 54,
         "views": 60,
         "saved": 0,
         "shares": 0,
@@ -317,22 +333,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "17919287619483494",
-      "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehaga",
-      "comments_count": 0,
-      "like_count": 6,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg8GTJ0hiiD/",
-      "timestamp": "2026-12-14T18:29:17+0000",
-      "insights": {
-        "reach": 151,
-        "views": 181,
-        "saved": 4,
-        "shares": 0,
-        "total_interactions": 10
       }
     }
   ]
