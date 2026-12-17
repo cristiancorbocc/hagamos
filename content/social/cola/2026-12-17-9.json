@@ -41,5 +41,12 @@
   "portada": {
     "familia": "C",
     "variante": "contraste-noche"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 7,
+    "rol": "sigue"
   }
 }
