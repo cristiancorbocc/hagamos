@@ -1,26 +1,42 @@
 {
-  "fetchedAt": "2026-12-17T00:58:46.520Z",
+  "fetchedAt": "2026-12-17T01:14:00.555Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 35,
     "follows_count": 2,
-    "media_count": 95
+    "media_count": 96
   },
   "media": [
+    {
+      "id": "18139881358798323",
+      "caption": "¿Qué hay para hacer hoy en Buenos Aires? Abrí la agenda.\n\nTeatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis: cada plan ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
+      "timestamp": "2026-12-17T00:59:23+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18161900077591247",
       "caption": "Tres planes de Navidad este finde, y no pagás ni una entrada.\n\nViernes: concierto en la Casa de la Cultura. Sábado: villancicos a la luz de las velas en Belgran",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 65,
-        "views": 109,
+        "reach": 95,
+        "views": 120,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
@@ -81,7 +97,7 @@
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
         "reach": 105,
-        "views": 123,
+        "views": 124,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -317,22 +333,6 @@
         "saved": 2,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "18092844395730446",
-      "caption": "Cómo hacer Recoleta sin la foto de siempre, en tres pasos.\n\n1. Centro Cultural Recoleta: un ex convento con muestras, música y talleres\n2. Museo Xul Solar: la c",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg5hf64TnJT/",
-      "timestamp": "2026-12-13T18:29:04+0000",
-      "insights": {
-        "reach": 83,
-        "views": 104,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
