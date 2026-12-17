@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7720226108867659783",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-17T11:00:20.490Z"
+    "at": "2026-12-17T11:00:20.490Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1728340972142029",
@@ -30,6 +31,8 @@
     "titulo": "La Plata en tren desde Constitución: 3 planes #Shorts",
     "huella": "chehagamos-2026-12-17-3",
     "texto_final": "Desde Constitución llegás en tren (línea Roca) a La Plata, la ciudad planificada fundada en 1882: una hora y pico de viaje. Tres planes: la Catedral neogótica, con torres de 112 metros; el Museo de La Plata, de 1884, en el Paseo del Bosque, con esqueletos de dinosaurios; y la Casa Curutchet, la obra de Le Corbusier que es Patrimonio Mundial desde 2016. Antes de salir, mirá el horario de la vuelta en Trenes Argentinos. Más en https://www.chehagamos.com/escapadas/la-plata\n\nFotos: Falk2 (CC BY-SA 4.0 y 3.0), BugWarp (CC BY 3.0), Wmtribe2015, Pequeño mar, Nicocuervo95, Graybarra y Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #laplata #escapadas",
-    "link_final": "https://www.chehagamos.com/escapadas/la-plata"
+    "link_final": "https://www.chehagamos.com/escapadas/la-plata",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
