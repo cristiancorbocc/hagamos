@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7720070788698851346",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-17T00:59:33.595Z"
+    "at": "2026-12-17T00:59:33.595Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1544320207559066",
