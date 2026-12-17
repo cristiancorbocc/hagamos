@@ -893,3 +893,8 @@ night
 scena
 mostralo
 churrería
+pastificio
+mercato
+sodería
+agnolotti
+plin

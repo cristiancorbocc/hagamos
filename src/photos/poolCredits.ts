@@ -3737,5 +3737,75 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Embajada_del_Reino_Unido_de_Gran_Breta%C3%B1a_e_Irlanda_del_Norte_Palacio_Madero_Unzu%C3%A9.JPG"
+ },
+ "ref-gastronomia-22": {
+  "file": "Red wine in an Italian restaurant.jpg",
+  "author": "Jon Sullivan",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_wine_in_an_Italian_restaurant.jpg"
+ },
+ "ref-gastronomia-27": {
+  "file": "Making of Latte art of cappuccino on Coffee Right in Brno, Brno-City District.jpg",
+  "author": "Frettie",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Making_of_Latte_art_of_cappuccino_on_Coffee_Right_in_Brno,_Brno-City_District.jpg"
+ },
+ "ref-gastronomia-29": {
+  "file": "Bodegón de las Abuelas, Pasaje Cantina.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bodeg%C3%B3n_de_las_Abuelas,_Pasaje_Cantina.jpg"
+ },
+ "ref-gastronomia-30": {
+  "file": "Casa Classic Cocktail Bar & Jazz Club by Roland Barrera.jpg",
+  "author": "Autor desconocido",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Casa_Classic_Cocktail_Bar_%26_Jazz_Club_by_Roland_Barrera.jpg"
+ },
+ "ref-gastronomia-33": {
+  "file": "Art Deco Cocktail Set.jpg",
+  "author": "Artdecodude",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Art_Deco_Cocktail_Set.jpg"
+ },
+ "ref-gastronomia-37": {
+  "file": "Fried Argentine beef empanadas served on a tray.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_Argentine_beef_empanadas_served_on_a_tray.jpg"
+ },
+ "ref-gastronomia-38": {
+  "file": "Steel Toad Saison Sauvignon (17290699222).jpg",
+  "author": "Ruth Hartnup from Vancouver, Canada",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Steel_Toad_Saison_Sauvignon_(17290699222).jpg"
+ },
+ "ref-gastronomia-39": {
+  "file": "Bife de chorizo (3).jpg",
+  "author": "Marcelo Teson from Los Angeles, CA, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bife_de_chorizo_(3).jpg"
+ },
+ "ref-gastronomia-40": {
+  "file": "Wine and lights (3250236214).jpg",
+  "author": "Geoff Peters from Vancouver, BC, Canada",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wine_and_lights_(3250236214).jpg"
+ },
+ "ref-gastronomia-41": {
+  "file": "Wine bottle shelf at Iberostar Selection Bávaro Suites.jpg",
+  "author": "This picture has been taken by Oleg Yunakov. Contact e-mail: yunakovgmail.com. I",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wine_bottle_shelf_at_Iberostar_Selection_B%C3%A1varo_Suites.jpg"
  }
 };

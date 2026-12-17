@@ -67,42 +67,8 @@
       "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
     },
     {
-      "id": "casa-palanti",
-      "nombre": "Casa Palanti",
-      "rubro": "restaurantes",
-      "barrio": "Palermo",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "casa-veltri",
-      "nombre": "Casa Veltri",
-      "rubro": "restaurantes",
-      "barrio": "Recoleta",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Barrio corregido: no sería Villa Devoto sino Recoleta (confirmar con OpenStreetMap o sitio oficial). Falta una fuente independiente abierta hoy y foto.",
-      "direccion": "Juncal 1642 (según una nota de búsqueda; confirmar con fuente abierta)"
-    },
-    {
       "id": "jose-el-carnicero",
       "nombre": "José El Carnicero",
-      "rubro": "restaurantes",
-      "barrio": "Villa Crespo",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "ness",
-      "nombre": "Ness",
       "rubro": "restaurantes",
       "barrio": "Villa Crespo",
       "sello": "michelin",
@@ -116,17 +82,6 @@
       "nombre": "Nika Club Omakase",
       "rubro": "restaurantes",
       "barrio": "Palermo",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "presencia",
-      "nombre": "Presencia",
-      "rubro": "restaurantes",
-      "barrio": "Villa Crespo",
       "sello": "michelin",
       "fuentes": [
         "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
@@ -152,19 +107,6 @@
         "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
       ],
       "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "sorrento",
-      "nombre": "Sorrento",
-      "rubro": "restaurantes",
-      "barrio": "Puerto Madero",
-      "direccion": "Av. Alicia Moreau de Justo 420",
-      "sello": "iconico",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/sorrento-0",
-        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-      ],
-      "falta": "12/12: Turismo BA dice Av. Alicia Moreau de Justo 420 y el sitio oficial (sorrentorestaurante.com.ar) dice 410: no afirmar número hasta resolverlo. Falta coordenadas de OSM y un medio con fecha."
     },
     {
       "id": "kalis-pizza",

@@ -3,6 +3,15 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-18 — curador gastronómico (corrida diaria, 15:00)
+
+- **Sumados (5):** Casa Veltri (Recoleta, restaurante, Michelin recomendado), Casa Palanti (Palermo, restaurante, Michelin recomendado), Ness (Núñez, restaurante, Michelin recomendado), Presencia (Retiro, restaurante, Michelin recomendado) y Sorrento (Puerto Madero, restaurante, Restaurante Icónico). Son los de la rama `gastronomia/2026-12-17` (fuentes abiertas ese día, detalle en la entrada del 17/12), pasados a main hoy. Total: 747. Hoy no se buscaron lugares nuevos: no hubo tiempo de abrir dos fuentes por cada uno.
+- **Re-verificados (3):** Cadore, Burgio y Buller (fecha del 17/12, fuentes de la entrada del 17/12). Hoy no se re-abrieron las fuentes.
+- **Salió:** nadie.
+- **Banco de referencia ampliado:** `ref-gastronomia` pasa de 31 a 41 fotos de Commons (miradas en la hoja; se descartaron una con gente, un hidrómetro y un menú con precios). Con eso `referencia.test.ts` deja de frenar el check y los cinco candidatos con texto armado del 18/12 (El Símbolo, Paulín, Café Roma Balvanera, El Viejo Buzón, Café Ocho Esquinas) ya pueden entrar mañana con `photo: false`.
+- **Ortografía:** se sumaron pastificio, mercato, sodería, agnolotti y plin a `.cspell/palabras.txt`.
+- **Candidatos para mañana (28):** los cinco de arriba, Nika, José El Carnicero, Osaka, Uni Omakase, Gardiner, Los Maestros, Kalis Pizza, Nuvola y los barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati).
+
 ## 2026-12-18 — curador gastronómico (tanda pedida por el coordinador, sin commit)
 
 - **Sumados (3):** London City (Monserrat), La Giralda (San Nicolás) y Café Roma (La Boca), los tres Bar Notable con foto exacta de Commons (CC BY-SA). Total: 742. Sin commit, en el working tree.
