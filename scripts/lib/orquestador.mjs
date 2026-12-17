@@ -315,12 +315,18 @@ export function evaluarPisoPlanes(htmlPortada) {
  * salía igual). Cada actividad lleva `fetchedAt`: si la lectura más nueva de una fuente es anterior a hoy, no se leyó.
  * Amarillo desde 1 día; rojo desde 3 (ya no entran actividades nuevas de esa fuente).
  */
-export function evaluarFuentesAgenda(eventos, hoy) {
+export function evaluarFuentesAgenda(eventos, hoy, lecturas = {}) {
+  // `lecturas` (content/curaduria/lectura-fuentes.json, 17/12/2026): el día en que el robot leyó bien cada fuente. Las
+  // boleterías (Livepass, AllAccess) solo estampan `fetchedAt` cuando leen una ficha NUEVA (una vez cada 7 días): sin
+  // esto, con todas las fichas ya leídas el parte las marcaba "sin leer" aunque se abrieran todos los días.
   const ultima = {};
   for (const e of eventos) {
     const f = e.sourceName;
     const d = String(e.fetchedAt ?? '').slice(0, 10);
     if (f && d && (!ultima[f] || d > ultima[f])) ultima[f] = d;
+  }
+  for (const [f, d] of Object.entries(lecturas ?? {})) {
+    if (f in ultima && typeof d === 'string' && d > ultima[f]) ultima[f] = d;
   }
   const dias = (d) => Math.round((Date.parse(`${hoy}T12:00:00Z`) - Date.parse(`${d}T12:00:00Z`)) / 864e5);
   const viejas = Object.entries(ultima)

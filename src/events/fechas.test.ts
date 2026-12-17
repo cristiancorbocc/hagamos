@@ -110,7 +110,7 @@ describe('fechas que pasan y fechas que vienen', () => {
 
   it('la del 8/12 que ya pasó: título sin año, deriva a Navidad y Año Nuevo y muestra la semana', () => {
     const l = landingFromPath('/agenda/feriado-8-de-diciembre', '2026-12-09')!;
-    expect(l.title).toBe('Qué hacer el 8 de diciembre en Buenos Aires');
+    expect(l.title).toBe('8 de diciembre en Buenos Aires: qué se hizo y qué viene');
     expect(l.pasada).toBe('2026-12-08');
     expect(l.when).toBe('week');
     expect(fechasQueSiguen('2026-12-09', 'feriado-8-de-diciembre').map((x) => x.fecha.slug)).toEqual(['nochebuena', 'navidad', 'fin-de-ano', 'ano-nuevo', 'dia-de-reyes']);
@@ -127,7 +127,7 @@ describe('fechas que pasan y fechas que vienen', () => {
     const p8 = pages.find((p) => p.path === '/agenda/feriado-8-de-diciembre')!;
     expect(p8.listed).toBe(true);
     expect(p8.noindex).toBeFalsy();
-    expect(p8.title).toMatch(/^Qué hacer el 8 de diciembre en Buenos Aires/);
+    expect(p8.title).toMatch(/^8 de diciembre en Buenos Aires: qué se hizo/);
     expect(JSON.stringify(p8.jsonLd)).toContain('https://www.chehagamos.com/agenda/navidad');
     const p24 = pages.find((p) => p.path === '/agenda/feriado-24-de-marzo')!;
     expect(p24.noindex).toBe(true);

@@ -121,8 +121,9 @@ export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
   const file = `agenda/${f.slug}.html`;
   const ultima = ultimaFecha(f, today);
   if (ultima && estadoFecha(f, today) === 'pasada') {
-    // Ya pasó: título sin año (la búsqueda de siempre), la agenda de los próximos 7 días y lo que sigue.
-    const title = `Qué hacer ${enFecha(f)} en Buenos Aires`;
+    // Ya pasó (17/12/2026): el título no promete algo vencido ("Qué hacer el 8 de diciembre" seguía trayendo clics con
+    // el feriado ya pasado); dice qué se hizo y qué viene. Misma URL, 200 e indexada.
+    const title = `${fechaChip(f)} en Buenos Aires: qué se hizo y qué viene`;
     return {
       path,
       file,

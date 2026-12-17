@@ -96,6 +96,8 @@ const fichasFile = join(root, 'content', 'curaduria', 'fichas-agenda.json');
 const terminadasFile = join(root, 'content', 'curaduria', 'terminadas.json');
 // Fichas de boleterías ya leídas (12/12/2026): cuándo y qué dio cada una, para leer primero lo nuevo (src/events/boleterias.ts).
 const leidasFile = join(root, 'content', 'curaduria', 'boleterias-leidas.json');
+// Último día en que cada fuente abierta se leyó bien (17/12/2026): lo usa el parte del orquestador (evaluarFuentesAgenda).
+const lecturaFuentesFile = join(root, 'content', 'curaduria', 'lectura-fuentes.json');
 
 /** Un JSON del repo: undefined si no existe; null si está roto (avisa y el robot sigue). */
 function leerJson(file: string): unknown {
@@ -542,6 +544,12 @@ async function main(): Promise<void> {
       writeFileSync(eventsFile, `${JSON.stringify(events, null, 2)}\n`);
       // Con el anotador roto no se pisa: mañana se vuelve a intentar leerlo (leerJson ya avisó).
       if (leidasArchivo !== null && !SIN_RED) writeFileSync(leidasFile, `${JSON.stringify(podarLeidas(leidas, today), null, 2)}\n`);
+      if (!SIN_RED) {
+        const previas = leerJson(lecturaFuentesFile);
+        const lecturas: Record<string, string> = previas && typeof previas === 'object' && !Array.isArray(previas) ? { ...(previas as Record<string, string>) } : {};
+        for (const r of reports) if (r.ok) lecturas[r.name] = today;
+        writeFileSync(lecturaFuentesFile, `${JSON.stringify(lecturas, null, 2)}\n`);
+      }
       writeFileSync(reportFile, `${JSON.stringify({ fetchedAt: today, total: events.length, sources: reports }, null, 2)}\n`);
     }
     if (cur.descartados.length > 0 || cur.volvieron.length > 0) writeFileSync(curatedFile, `${JSON.stringify(cur.aprobados, null, 2)}\n`);

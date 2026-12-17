@@ -685,4 +685,9 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'los-campeones-barracas': [-34.63828, -58.37451],
   'chichilo-cantina': [-34.60605, -58.46828],
   'la-ochavita-mataderos': [-34.65291, -58.50241],
+  'estadio-islas-malvinas': [-34.61651, -58.49775],
+  'plaza-don-bosco': [-34.62600, -58.50841],
+  'iglesia-transparente': [-34.62169, -58.52609],
+  'plaza-juan-b-teran': [-34.62183, -58.52020],
+  'plaza-de-la-bandera-velez': [-34.62923, -58.49408],
 };

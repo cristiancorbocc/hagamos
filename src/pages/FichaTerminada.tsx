@@ -8,8 +8,37 @@ import { CATEGORY_INFO, categoryPath } from '../events/categories';
 import type { AgendaEvent, Category } from '../events/importer';
 import { cuandoFue, loQueSigue } from '../events/siguen';
 import { eventTimeLine } from '../events/times';
+import { useCardImage } from '../components/PhotoScope';
+import { eventPhoto } from '../photos/eventPhoto';
 import { barrioOf } from '../events/zones';
 import type { CardImage } from '../photos/referencia';
+
+const TOP = 3;
+
+/** Plan vigente relacionado, con su foto (la de la sala o una de referencia de su tipo, sin repetir en la pantalla). */
+function PlanRelacionado({ x, agenda, today }: { x: AgendaEvent; agenda: readonly AgendaEvent[]; today: string }) {
+  const img = useCardImage(x.id, x.category, eventPhoto(x, agenda));
+  const time = eventTimeLine(x, nextDate(x, today), today);
+  return (
+    <article className="card event-card" data-cat={x.category} aria-labelledby={`rel-${x.id}`}>
+      {img && <CardPhoto src={img.src} illustrative={img.illustrative} alt="" credito={img.credito} />}
+      <div className="card-top">
+        <span className="badge badge--category">{x.category}</span>
+        {x.free === true && <span className="badge badge--free">Gratis</span>}
+      </div>
+      <h3 id={`rel-${x.id}`} className="card-title">
+        <Link to={agendaPath(x.id)} className="card-link" data-ev="select_content" data-ev-type="event" data-ev-id={x.id} data-ev-label="terminada_arriba">
+          {displayTitle(x.title)}
+        </Link>
+      </h3>
+      <p className="event-when">
+        <strong>{formatDates(x, today)}</strong>
+        {time && <span className="event-time"> · {time}</span>}
+      </p>
+      {(x.venue || x.barrio) && <p className="event-where">{[x.venue, x.barrio].filter(Boolean).join(' · ')}</p>}
+    </article>
+  );
+}
 
 /**
  * Una actividad que ya terminó (propuesta #14, 11/12/2026): dice "Ya terminó" arriba y, abajo, "Lo que sigue de este tipo"
@@ -29,6 +58,8 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
     );
   }
   const siguen = loQueSigue(e, agenda, today);
+  const arriba = siguen.slice(0, TOP);
+  const resto = siguen.slice(TOP);
   const barrio = barrioOf(e);
   const tipo = (CATEGORY_INFO[e.category as Category] ?? CATEGORY_INFO.Otros).label;
   const datos: Dato[] = [{ icono: 'tipo', texto: e.category }, ...(barrio ? [{ icono: 'lugar' as const, texto: barrio }] : [])];
@@ -40,8 +71,25 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
         </BackLink>
       </p>
       <p className="notice notice--warn" role="note">
-        <strong>Ya terminó.</strong> {cuandoFue(e)}. Mirá abajo lo que sigue de este tipo.
+        <strong>Ya terminó.</strong> {cuandoFue(e)}. Mirá arriba lo que sigue de este tipo.
       </p>
+      {arriba.length > 0 && (
+        <section className="detail-section ficha-vigentes" aria-labelledby="vigentes-titulo">
+          <h2 id="vigentes-titulo">Planes vigentes parecidos</h2>
+          <ul className="card-list">
+            {arriba.map((x) => (
+              <li key={x.id}>
+                <PlanRelacionado x={x} agenda={agenda} today={today} />
+              </li>
+            ))}
+          </ul>
+          <p>
+            <Link to={categoryPath((e.category as Category) in CATEGORY_INFO ? (e.category as Category) : 'Otros')} className="btn btn--chip" data-ev="explore" data-ev-id="categoria" data-ev-label="terminada_arriba">
+              Más de {tipo.toLowerCase()} en la agenda
+            </Link>
+          </p>
+        </section>
+      )}
       <div className="card-top" data-cat={e.category}>
         <span className="badge badge--category">{e.category}</span>
       </div>
@@ -55,12 +103,12 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
         {e.venue ? ` · ${e.venue}` : ''}
       </p>
       <section className="detail-section" aria-labelledby="sigue-titulo">
-        <h2 id="sigue-titulo">Lo que sigue de este tipo</h2>
-        {siguen.length > 0 ? (
+        <h2 id="sigue-titulo">{arriba.length > 0 ? 'Más de este tipo' : 'Lo que sigue de este tipo'}</h2>
+        {resto.length > 0 ? (
           <>
             <p>Actividades de {tipo.toLowerCase()} que siguen en la agenda{siguen.some((x) => barrio && barrioOf(x) === barrio) ? `, primero las de ${barrio}` : ''}.</p>
             <ul className="card-list">
-              {siguen.map((x) => {
+              {resto.map((x) => {
                 const time = eventTimeLine(x, nextDate(x, today), today);
                 return (
                   <li key={x.id}>
@@ -85,13 +133,13 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
               })}
             </ul>
           </>
-        ) : (
+        ) : arriba.length === 0 ? (
           <p>
             Por ahora no hay otra actividad de {tipo.toLowerCase()} en la agenda.{' '}
             <Link to={categoryPath((e.category as Category) in CATEGORY_INFO ? (e.category as Category) : 'Otros')}>Mirá {tipo.toLowerCase()} en la agenda</Link> o la{' '}
             <Link to="/agenda">agenda completa</Link>.
           </p>
-        )}
+        ) : null}
         <p className="map-cta">
           <Link to="/agenda" className="btn btn--primary" data-ev="explore" data-ev-id="agenda" data-ev-label="ficha_terminada">
             Ver la agenda

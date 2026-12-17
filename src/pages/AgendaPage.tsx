@@ -468,15 +468,25 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </button>
         )}
       </div>
+      {/* Una fecha que ya pasó deriva a lo que viene, bien arriba (SEO-01; 17/12/2026: la del 8/12 seguía trayendo clics). */}
+      {landing?.pasada && (
+        <>
+          <p className="notice notice--warn" role="note">
+            <strong>Ya pasó.</strong> Lo que viene:
+          </p>
+          <Suspense fallback={null}>
+            <Fechas today={today} excluir={landing.fecha?.slug} titulo="Las próximas fechas" donde="fecha-pasada" />
+          </Suspense>
+          <p>
+            <Link to="/agenda/este-finde" className="btn btn--primary" data-ev="explore" data-ev-id="este-finde" data-ev-label="fecha-pasada">
+              Planes para este finde
+            </Link>
+          </p>
+        </>
+      )}
       {(conResumen || !landing) && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
-        </Suspense>
-      )}
-      {/* Una fecha que ya pasó deriva a lo que sigue, bien arriba (SEO-01: la del 8/12 manda a Navidad y Año Nuevo). */}
-      {landing?.pasada && (
-        <Suspense fallback={null}>
-          <Fechas today={today} excluir={landing.fecha?.slug} titulo="Lo que sigue" donde="fecha-pasada" />
         </Suspense>
       )}
       {fechasFila && (

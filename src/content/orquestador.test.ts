@@ -231,6 +231,15 @@ describe('fuentes abiertas de la agenda (09/12/2026: dos fuentes con 403 y el pa
     expect(r.nota).toContain('B (desde 2026-12-08, 1 d)');
     expect(r.nota).not.toContain('A (');
   });
+  it('boletería abierta hoy pero sin fichas nuevas: verde con lectura-fuentes.json (17/12/2026)', () => {
+    const viejos = [ev('Livepass', '2026-12-15'), ev('AllAccess', '2026-12-15')];
+    expect(evaluarFuentesAgenda(viejos, '2026-12-17').estado).toBe(AMARILLO);
+    const lecturas = { Livepass: '2026-12-17', AllAccess: '2026-12-17', Inventada: '2026-12-17' };
+    const r = evaluarFuentesAgenda(viejos, '2026-12-17', lecturas);
+    expect(r.estado).toBe(VERDE);
+    // una fuente que falló no figura en lecturas: sigue marcada
+    expect(evaluarFuentesAgenda(viejos, '2026-12-17', { Livepass: '2026-12-17' }).nota).toContain('AllAccess (desde 2026-12-15, 2 d)');
+  });
   it('rojo desde 3 días sin leer', () => {
     expect(evaluarFuentesAgenda([ev('B', '2026-12-06')], '2026-12-09').estado).toBe(ROJO);
   });

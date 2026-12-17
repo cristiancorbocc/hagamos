@@ -3356,6 +3356,31 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Mirá antes si hay entrenamiento de combate medieval, que se ve de afuera. Confirmá días y horarios en la fuente.',
     source: 'https://www.timeout.com/es/buenos-aires/que-hacer-plazas-actividades-combate-medieval-voguing-talleres-slackline',
   },
+  'estadio-islas-malvinas': {
+    about: 'Es el estadio de Club Atlético All Boys, en Monte Castro: el club recibió el terreno en 1959 entre Mercedes, Miranda, Chivilcoy y Álvarez Jonte, y lo inauguró el 28 de septiembre de 1963. Desde 1982 lleva el nombre Islas Malvinas. Además de partidos, es escenario recurrente de recitales.',
+    tip: 'Mirá el fixture de All Boys o la cartelera de recitales antes de ir; fuera de esos días es una cancha de barrio para ver desde afuera. Confirmá fechas en la fuente.',
+    source: 'https://es.wikipedia.org/wiki/Estadio_Islas_Malvinas',
+  },
+  'plaza-don-bosco': {
+    about: 'Es una plaza de Monte Castro que Billiken cita entre los puntos más representativos del barrio, y como uno de sus espacios verdes más antiguos y renovados. Queda cerca de la zona de Elpidio González, donde también está el Centro Cultural El Taller.',
+    tip: 'Combinala con el Centro Cultural El Taller y una pizza de El Fortín para armar una tarde de barrio en Monte Castro.',
+    source: 'https://billiken.lat/historia/por-que-el-barrio-de-monte-castro-se-llama-asi/',
+  },
+  'iglesia-transparente': {
+    about: 'Es un templo de la Iglesia Cristiana Evangélica en Tinogasta 5850, Villa Real, obra del arquitecto Murillo Luque, construida entre 1969 y 1970. Tiene arquitectura moderna con hormigón a la vista y recibe su nombre porque sus ventanales de acrílico de colores dejan ver el interior desde la calle.',
+    tip: 'Se disfruta desde la vereda, sobre todo con luz natural; es un templo en funcionamiento, así que respetá los cultos y consultá en la fuente.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/historias-de-mi-comuna-la-iglesia-transparente',
+  },
+  'plaza-juan-b-teran': {
+    about: 'Es la plaza más grande de Villa Real: ocupa más de 21.000 m² entre las calles Nogoyá, Gordillo, Melincué y Juan E. Martínez. Lleva el nombre de Juan B. Terán, fundador y primer rector de la Universidad de Tucumán.',
+    tip: 'Es un buen punto de partida para caminar el barrio: de ahí se llega a pie al Museo del Automóvil y a la Plaza Las Toscaneras.',
+    source: 'https://es.wikipedia.org/wiki/Villa_Real_(Buenos_Aires)',
+  },
+  'plaza-de-la-bandera-velez': {
+    about: 'Es una plaza de Vélez Sarsfield ubicada entre las avenidas Juan B. Justo y Gaona y la calle Belén, según la lista de lugares de interés del barrio. Es un espacio verde de escala barrial, ideal para una pausa en una zona de casas bajas.',
+    tip: 'Sumala a una vuelta por Vélez Sarsfield junto al Teatro Gran Rivadavia o al Centro Cultural La Casita de la Selva.',
+    source: 'https://es.wikipedia.org/wiki/V%C3%A9lez_S%C3%A1rsfield_(Buenos_Aires)',
+  },
   'plaza-lavalle': {
     about: 'Está entre Talcahuano y Viamonte, frente al Palacio de Tribunales. Según la lista oficial de la Ciudad tiene calistenia, cancha de fútbol tenis y mesas de teqball, y el patio de juegos incluye hamacas con forma de bailarinas. Es una plaza céntrica donde se mezclan empleados, estudiantes y chicos.',
     tip: 'Va bien después de ver el Teatro Colón, que queda a una cuadra. Confirmá días y horarios en la fuente.',
@@ -3499,11 +3524,11 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   'Villa General Mitre':
     'Villa General Mitre es un barrio de pizzerías y cantinas de toda la vida: Gino, con su torta de ricota desde 1943, Chichilo, la cantina italiana de 1956 sobre la calle Camarones, y el Centro Cultural La Paternal, sobre Caracas.',
   'Monte Castro':
-    'Monte Castro es un barrio de casas bajas del oeste porteño con dos planes de cercanía: El Fortín, la pizzería familiar de 1962 en Álvarez Jonte y Lope de Vega, famosa por su torta de ricota al horno de leña, y el Centro Cultural El Taller, de la red de centros culturales de la Ciudad, sobre Elpidio González.',
+    'Monte Castro es un barrio de casas bajas del oeste porteño con varios planes de cercanía: El Fortín, la pizzería familiar de 1962 en Álvarez Jonte y Lope de Vega, famosa por su torta de ricota al horno de leña, el Centro Cultural El Taller, de la red de centros culturales de la Ciudad, sobre Elpidio González, la Plaza Don Bosco y el Estadio Islas Malvinas de All Boys, inaugurado en 1963.',
   'Vélez Sarsfield':
-    'Vélez Sarsfield es un barrio del oeste con una sala de teatro de las grandes y un centro cultural de barrio: el Teatro Gran Rivadavia, cine teatro de 1949 reabierto en 2015 sobre la avenida Rivadavia, y el Centro Cultural La Casita de la Selva, sobre la calle La Selva.',
+    'Vélez Sarsfield es un barrio del oeste con una sala de teatro de las grandes, un centro cultural y una plaza de barrio: el Teatro Gran Rivadavia, cine teatro de 1949 reabierto en 2015 sobre la avenida Rivadavia, el Centro Cultural La Casita de la Selva, sobre la calle La Selva y la Plaza de la Bandera.',
   'Villa Lugano':
     'Villa Lugano es un barrio del sur porteño de plazas y centros culturales: la Plaza Mundialista, con estrellas gigantes y calesita, la Plaza Nicolás Granada, el skatepark del Barrio Lugano I y II y tres centros culturales de la Ciudad, CEPNA, Castagnino y Saladiyo.',
   'Villa Real':
-    'Villa Real es un barrio tranquilo del oeste con dos planes muy distintos: el Museo del Automóvil, en Irigoyen 2265, con coches de época y los de Fangio y Oscar Gálvez, y la Plaza Las Toscaneras, sede de Plazas Activas con clases gratuitas al aire libre.',
+    'Villa Real es un barrio tranquilo del oeste con planes muy distintos: el Museo del Automóvil, en Irigoyen 2265, con coches de época y los de Fangio y Oscar Gálvez, la Plaza Las Toscaneras, sede de Plazas Activas con clases gratuitas al aire libre, la Plaza Juan B. Terán, la más grande del barrio, y la Iglesia Transparente, de hormigón a la vista y ventanales de colores, en Tinogasta 5850.',
 };

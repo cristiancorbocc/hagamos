@@ -211,7 +211,7 @@ const agenda = evaluarAgenda(
 );
 {
   const ev = leerJson('content/events.json');
-  const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy);
+  const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy, leerJson('content/curaduria/lectura-fuentes.json') ?? {});
   if (fuentes.nota) {
     agenda.estado = peor(agenda.estado, fuentes.estado);
     agenda.nota += ` · ${fuentes.nota}`;
