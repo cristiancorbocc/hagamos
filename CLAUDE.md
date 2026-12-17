@@ -187,6 +187,7 @@ Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
 | Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |
+| Instructivo para otro LLM / replicar en otra provincia (dueño, 17/12/2026) | `INSTRUCTIVO_LLM.md` (mantenerlo al día si cambia la arquitectura) |
 
 ## Al terminar una tarea
 
