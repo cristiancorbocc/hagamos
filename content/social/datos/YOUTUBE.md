@@ -25,7 +25,7 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 10 | 58 | 0.6 |
+| 26 a 40 s | 10 | 59 | 0.6 |
 | más de 40 s | 2 (poco) | 9 | 0 |
 | sin dato | 1 (poco) | 5 | 0 |
 
@@ -33,7 +33,7 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | otro | 6 | 70 | 0.8 |
-| número + categoría ("3 mercados…") | 1 (poco) | 31 | 0 |
+| número + categoría ("3 mercados…") | 1 (poco) | 32 | 0 |
 | pregunta | 5 | 30 | 0.2 |
 | "Qué hacer…" | 1 (poco) | 5 | 0 |
 
