@@ -24,7 +24,8 @@ function Escribir($t) { $l = "{0:dd/MM/yyyy HH:mm}  {1}" -f (Get-Date), $t; Add-
 # 1) Dónde está el Drive
 if (-not $Destino -and (Test-Path $config)) {
   $lineas = Get-Content $config -Encoding utf8
-  if ($lineas.Count -gt 0 -and $lineas[0].Trim()) { $Destino = $lineas[0].Trim() }
+  $ruta = $lineas | Where-Object { $_.Trim() -and $_ -notmatch '^secretos=' } | Select-Object -First 1
+  if ($ruta) { $Destino = $ruta.Trim() }
   if ($lineas -match '^secretos=si') { $ConSecretos = $true }
 }
 if (-not $Destino) {
