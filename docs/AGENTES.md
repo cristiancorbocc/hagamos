@@ -143,6 +143,9 @@ que sirve a los demás.
    Full y elegirlo en cada rutina (https://claude.ai/code/routines → la rutina → editar → Cloud environment).
    Vale desde la próxima corrida. No tiene costo extra. ("Limited" con una lista de dominios no alcanza: el curador
    visita decenas de sitios distintos de salas y boleterías.)
+   **17/12/2026:** si un sitio argentino "no abre desde la nube", NO es este paso (ya está en Completo): el sitio bloquea
+   a los servidores de afuera. Se lee con `scripts/firecrawl-scrape.mjs`, que entra desde Argentina por 1 crédito.
+   No anotar "👤 habilitar internet" en las bitácoras por eso.
 2. **Contraseña de aplicación de Gmail** (`GMAIL_APP_PASSWORD` en GitHub → Settings → Secrets → Actions) para que
    llegue el email de los lunes. Ver `docs/REPORTE_SEMANAL.md`.
 

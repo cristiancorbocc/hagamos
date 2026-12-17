@@ -70,7 +70,7 @@ describe('plan B de los curadores con Firecrawl', () => {
   });
 
   it('pide solo el Markdown del contenido principal, fresco y sin caché', () => {
-    expect(scrapeBody('https://a.com')).toEqual({ url: 'https://a.com', formats: ['markdown'], onlyMainContent: true, maxAge: 0 });
+    expect(scrapeBody('https://a.com')).toEqual({ url: 'https://a.com', formats: ['markdown'], onlyMainContent: true, maxAge: 0, location: { country: 'AR', languages: ['es-AR'] }, proxy: 'basic' });
     expect(scrapeBody('https://a.com', 3000).waitFor).toBe(3000);
   });
 
@@ -94,6 +94,8 @@ describe('plan B del robot de agenda (HTML crudo)', () => {
     expect(await fetchRawHtml('https://palaciolibertad.gob.ar/agenda/', 'fc-x', fake)).toBe('<html>ok</html>');
     expect(JSON.parse(body)).toMatchObject({ formats: ['rawHtml'], maxAge: 0 });
     expect(rawHtmlBody('https://a.com').onlyMainContent).toBe(false);
+    // Desde Argentina y nunca con el proxy reforzado (cobra hasta 5 créditos): dueño, 17/12/2026.
+    expect(rawHtmlBody('https://a.com')).toMatchObject({ location: { country: 'AR' }, proxy: 'basic' });
   });
 
   it('explica por qué falla: sin créditos, página caída o vacía', async () => {

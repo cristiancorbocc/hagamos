@@ -13,7 +13,8 @@
 //   2. Intento directo con navegador común: si la página ya trae el texto o datos de eventos (JSON-LD), 0 créditos.
 //   3. Presupuesto: si el gasto del período va adelantado al ritmo parejo (scripts/lib/firecrawl-presupuesto.mjs),
 //      sale con código 3 y no gasta: el curador sigue sin esa fuente, la anota en la bitácora y la mira otro día.
-//   4. Recién ahí, Firecrawl (1 crédito por página). Al final informa el saldo que queda.
+//   4. Recién ahí, Firecrawl (1 crédito por página, desde Argentina y nunca con el proxy caro: DESDE_ARGENTINA).
+//      Al final informa el saldo que queda.
 //
 // Clave: FIRECRAWL_API_KEY en el entorno (GitHub Secrets o el entorno de la rutina) o en .env.local / .env (nunca
 // en git). Sin clave sale con código 2 y no hace nada: el curador sigue como siempre ("si no abre, no se publica").
@@ -72,8 +73,16 @@ export function urlProblem(raw) {
   return '';
 }
 
-/** Arma el pedido a Firecrawl: solo Markdown del contenido principal, leído hoy (sin caché). */
-export const scrapeBody = (url, waitFor = 0) => ({ url, formats: ['markdown'], onlyMainContent: true, maxAge: 0, ...(waitFor ? { waitFor } : {}) });
+/**
+ * Entrar desde Argentina al menor costo (dueño, 17/12/2026: "optimizar a full los créditos, gratis hasta tener sponsors").
+ * Muchos sitios argentinos (Ciudad, Colón, Konex, Bellas Artes, Niceto) bloquean a los servidores de afuera, que es
+ * donde corren la nube y GitHub. Con location AR Firecrawl los abre por 1 crédito (probado con el Planetario el 17/12).
+ * proxy basic: nunca el proxy reforzado, que cobra hasta 5 créditos por página; si basic no alcanza, no se publica.
+ */
+export const DESDE_ARGENTINA = { location: { country: 'AR', languages: ['es-AR'] }, proxy: 'basic' };
+
+/** Arma el pedido a Firecrawl: solo Markdown del contenido principal, leído hoy (sin caché), desde Argentina. */
+export const scrapeBody = (url, waitFor = 0) => ({ url, formats: ['markdown'], onlyMainContent: true, maxAge: 0, ...DESDE_ARGENTINA, ...(waitFor ? { waitFor } : {}) });
 
 /** Saca el Markdown de la respuesta o explica por qué no hay. */
 export function pickMarkdown(json) {
@@ -89,7 +98,7 @@ export function pickMarkdown(json) {
  * Plan B del robot de agenda (dueño, 12/12/2026): Palacio Libertad y el Complejo Teatral le responden 403 a las IPs de
  * GitHub Actions desde el 09/12. Sus lectores parsean HTML, así que acá se pide el HTML crudo (no Markdown).
  */
-export const rawHtmlBody = (url) => ({ url, formats: ['rawHtml'], onlyMainContent: false, maxAge: 0 });
+export const rawHtmlBody = (url) => ({ url, formats: ['rawHtml'], onlyMainContent: false, maxAge: 0, ...DESDE_ARGENTINA });
 
 /** Saca el HTML crudo de la respuesta o explica por qué no hay. */
 export function pickRawHtml(json) {

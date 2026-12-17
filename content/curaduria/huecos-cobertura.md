@@ -34,10 +34,13 @@ Mundo Gourmet, Abierto Argentino de Polo (noviembre y diciembre, Palermo), Fuerz
 1. **La rutina de la nube no puede abrir los sitios** (bitácora de agenda, 15 al 17/12: sumó 0, 0, 0). El entorno de la
    nube YA tiene acceso a internet Completo (lo mostró el dueño el 17/12): son los sitios argentinos los que bloquean a
    los servidores de afuera. Prueba del 17/12 desde la PC del dueño: abren la agenda LINDA, el Planetario, Konex, el
-   Colón, Bellas Artes y Niceto (los seis fallan desde la nube). Solución: curaduría diaria desde la PC (tarea local).
+   Colón, Bellas Artes y Niceto (los seis fallan desde la nube). Solución (17/12, sin depender de la PC del dueño):
+   `scripts/firecrawl-scrape.mjs` entra desde Argentina con el proxy común, 1 crédito por página (probado con el
+   Planetario). Bonus: Entradas BA, la boletería oficial de la Ciudad, lista todos los eventos de cada espacio en una
+   sola página (`entradasba.buenosaires.gob.ar/espacios/<id>`).
 2. **Portales que bloquean a robots** (Alternativa Teatral, Passline, Teatrina, Ticketek): no se fuerzan. Se usan
    para enterarse y se verifica en la web de la sala o del organizador.
 3. **Lo que vive solo en Instagram** (milongas, ferias, fiestas, stand-up): pistas por la API de Meta (gratis) y
    ampliar `content/curaduria/cuentas-pistas.json`.
-4. **Presupuesto de Firecrawl** (1000 créditos por período): alcanza para las carteleras con JavaScript si se lee el
-   listado y no ficha por ficha.
+4. **Presupuesto de Firecrawl** (1000 créditos por período, plan gratis; dueño 17/12: gratis hasta tener sponsors):
+   primero el intento directo gratis, después un listado por sitio por día, nunca ficha por ficha ni el proxy caro.

@@ -1417,6 +1417,18 @@
       "alta": "2026-12-14",
       "origen": "dueño (14/12: sumar salas independientes en lugar de Teatrina)",
       "nota": "Teatro independiente con cartelera en su propia web (robots.txt la deja leer, revisado 14/12). Solo hechos: obra, día, hora y link a la sala. Si la entrada se vende por Alternativa Teatral, el plan se verifica igual en la web de la sala: Alternativa no se lee (bloquea al robot). 14/12: 5 obras con fecha y hora en la home (fechas sin año: confirmar el año antes de publicar). Vende en su propia web."
+    },
+    {
+      "id": "entradas-ba",
+      "nombre": "Entradas BA (boletería oficial de la Ciudad: Planetario, Usina, San Martín y demás espacios)",
+      "categoria": "ticketeras",
+      "url": "https://entradasba.buenosaires.gob.ar/espacios/89",
+      "barrio": "Varios",
+      "tipo": "boleteria",
+      "estado": "ok",
+      "nota": "Fuente oficial de la Ciudad: una página por espacio (/espacios/<id>; 89 = Planetario) con todos sus eventos. Bloquea a los servidores de afuera: desde la nube leerla con scripts/firecrawl-scrape.mjs, que entra desde Argentina por 1 crédito (probado 17/12/2026). Leer el listado del espacio, nunca ficha por ficha. Solo hechos: qué, cuándo, dónde.",
+      "vertical": "ticketeras",
+      "acceso": "js"
     }
   ]
 }
