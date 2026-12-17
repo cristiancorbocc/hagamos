@@ -1,21 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-16",
+ "actualizado": "2026-12-17",
  "entradas": [
-  {
-   "stem": "2026-12-06-4",
-   "date": "2026-12-06",
-   "publishAt": "22:00",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": null,
-   "serie": null,
-   "estado": "publicada",
-   "at": "2026-12-07T02:33:17.269Z"
-  },
   {
    "stem": "2026-12-07-3",
    "date": "2026-12-07",
@@ -952,7 +938,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T23:45:02.289Z"
+   "at": "2026-12-17T00:58:46.740Z"
   },
   {
    "stem": "2026-12-16",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T23:45:02.266Z"
+   "at": "2026-12-17T00:58:46.712Z"
   },
   {
    "stem": "2026-12-16-6",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T23:45:02.422Z"
+   "at": "2026-12-17T01:00:53.733Z"
   },
   {
    "stem": "2026-12-16-7",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T23:45:02.445Z"
+   "at": "2026-12-17T01:00:53.765Z"
   },
   {
    "stem": "2026-12-16-8",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-16T23:45:02.458Z"
+   "at": "2026-12-17T01:00:53.786Z"
+  },
+  {
+   "stem": "2026-12-16-4",
+   "date": "2026-12-16",
+   "publishAt": "22:00",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-17T01:00:53.706Z"
   }
  ]
 }

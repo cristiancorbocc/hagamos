@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-16T23:45:03.871Z",
+  "fetchedAt": "2026-12-17T01:00:54.619Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110716291566504",
+      "createdAt": "2026-12-17T01:00:07+0000",
+      "url": "https://www.facebook.com/reel/1544320207559066/",
+      "text": "¿Qué hay para hacer hoy en Buenos Aires?\nTeatro, música en vivo, cine, ferias y planes gratis, con dónde es y de dónde sale cada dato. Se actualiza todos los dí",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110702263566504",
       "createdAt": "2026-12-16T23:29:58+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-13T21:29:58+0000",
       "url": "https://www.facebook.com/reel/1549403160393793/",
       "text": "Devoto un domingo. Plaza Arenales en pareja, Café de García con amigos y Bar Alemán con hambre.\nConfirmá días y horarios en la fuente. Los 3 lugares de Villa De",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109561099566504",
-      "createdAt": "2026-12-13T18:29:39+0000",
-      "url": "https://www.facebook.com/reel/1849037656300698/",
-      "text": "Recoleta sin la foto de siempre: Centro Cultural Recoleta, Museo Xul Solar y Biblioteca Nacional.\nEl error típico es saltearte la visita guiada. Confirmá días y",
       "reactions": 0,
       "comments": 0,
       "shares": 0

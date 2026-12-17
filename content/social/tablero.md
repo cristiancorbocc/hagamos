@@ -1,20 +1,21 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-16 23:45 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 00:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 2 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 102 | 0 / 2 / 0 | 3.9 % | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | – | – | – | – | – | – |
+| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 65 | 0 / 0 / 0 | 3.1 % | – | – | – |
+| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 6 | 1 / 0 / 0 | 16.7 % | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 103 | 0 / 2 / 0 | 3.9 % | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 103 | 0 / 0 / 0 | 2.9 % | – | – | – |
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 104 | 0 / 0 / 0 | 1.9 % | – | – | – |
-| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 59 | 0 / 0 / 0 | 5.1 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1343 | 18 / 19 / 0 | 6.9 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | 105 | 0 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-15 22:00 | Che, hagamos: escapadas | – | 62 | 0 / 0 / 0 | 4.8 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1347 | 18 / 19 / 0 | 6.8 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 52 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 75 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
-| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 135 | 0 / 0 / 0 | 1.5 % | – | – | – |
+| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | 136 | 0 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-15 08:00 | Queda una sola función, y es gratis | – | 143 | 0 / 1 / 1 | 4.9 % | – | – | – |
 | 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 95 | 1 / 0 / 0 | 3.2 % | – | – | – |

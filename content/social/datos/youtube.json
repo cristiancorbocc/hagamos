@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-16T23:45:04.190Z",
+  "fetchedAt": "2026-12-17T01:00:55.031Z",
   "account": {
     "viewCount": "9481",
     "subscriberCount": "11",
     "hiddenSubscriberCount": false,
-    "videoCount": "84"
+    "videoCount": "85"
   },
   "videos": [
+    {
+      "id": "I0FoHWWB-Q8",
+      "title": "¿Qué hay para hacer hoy en Buenos Aires? La agenda de Che, hagamos #Shorts",
+      "publishedAt": "2026-12-17T01:00:08Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "9i2ZA4s_KuA",
       "title": "3 planes de Navidad gratis en Buenos Aires este finde #Shorts",
@@ -45,7 +56,7 @@
       "title": "Más de 300 salas de teatro en Buenos Aires #Shorts",
       "publishedAt": "2026-12-16T15:32:09Z",
       "privacy": "public",
-      "viewCount": "12",
+      "viewCount": "13",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "48",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "epT8H8H7rJY",
-      "title": "3 planes en Villa Devoto según con quién vayas, Buenos Aires #Shorts",
-      "publishedAt": "2026-12-13T21:30:06Z",
-      "privacy": "public",
-      "viewCount": "62",
-      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

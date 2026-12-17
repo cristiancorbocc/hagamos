@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T23:45:02.144Z",
+  "fetchedAt": "2026-12-17T00:58:46.520Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 35,
@@ -11,16 +11,16 @@
       "id": "18161900077591247",
       "caption": "Tres planes de Navidad este finde, y no pagás ni una entrada.\n\nViernes: concierto en la Casa de la Cultura. Sábado: villancicos a la luz de las velas en Belgran",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 65,
+        "views": 109,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,11 +32,11 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 2,
-        "views": 5,
-        "saved": 0,
+        "reach": 6,
+        "views": 9,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -48,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 102,
+        "reach": 103,
         "views": 116,
         "saved": 0,
         "shares": 2,
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 104,
-        "views": 121,
+        "reach": 105,
+        "views": 123,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
-        "reach": 59,
-        "views": 72,
+        "reach": 62,
+        "views": 79,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1343,
-        "views": 1579,
+        "reach": 1347,
+        "views": 1582,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -160,7 +160,7 @@
       "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
       "timestamp": "2026-12-15T15:29:40+0000",
       "insights": {
-        "reach": 135,
+        "reach": 136,
         "views": 157,
         "saved": 0,
         "shares": 0,
