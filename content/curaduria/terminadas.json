@@ -125,6 +125,28 @@
     "fetchedAt": "2026-12-10"
   },
   {
+    "id": "cur-fiesta-fa-c-art-media-2026",
+    "title": "Fiesta ¡FA!",
+    "description": "Noche de la Fiesta ¡FA! en C Art Media, en Chacarita: un plan para salir un lunes de diciembre.",
+    "category": "Fiesta",
+    "venue": "C Art Media",
+    "address": "Av. Corrientes 6271",
+    "barrio": "Chacarita",
+    "lat": -34.59061,
+    "lng": -58.44794,
+    "free": null,
+    "start": "2026-12-14",
+    "end": "2026-12-14",
+    "days": [
+      "2026-12-14"
+    ],
+    "schedule": "Lunes 14 de diciembre. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
+    "sourceName": "Agenda anual de la Ciudad · Linda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-10"
+  },
+  {
     "id": "cur-cerounno-vinyltracker-trastienda",
     "title": "Cerounno: cierre de año en La Trastienda",
     "description": "Show de cierre de año de Cerounno en La Trastienda, que comparte la noche con otro artista (el nombre figura en el sitio de la sala).",
@@ -192,6 +214,29 @@
     "fetchedAt": "2026-12-10"
   },
   {
+    "id": "tba-1ehvya8",
+    "title": "K4os: \"Nothing Lasts 4ever\"",
+    "description": "La banda argentina de K-pop se presenta por primera vez en el Movistar Arena con dos fechas. \"Nothing Lasts 4ever\" será un concierto pensado como despedida de la etapa 4Ever y presentación de la siguiente, con una estética más nocturna y oscura que muestra nuevas facetas del grupo sin abandonar su raíz pop.",
+    "category": "Música",
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": -34.5945093,
+    "lng": -58.4480012,
+    "free": null,
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "schedule": "Martes 15 y miércoles 16, 21 h.",
+    "sourceUrl": "https://www.movistararena.com.ar/show/48a4362e-0a04-4d67-a19b-d6298f7dd79c",
+    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-16",
+    "days": [
+      "2026-12-15",
+      "2026-12-16"
+    ]
+  },
+  {
     "lat": null,
     "lng": null,
     "free": null,
@@ -215,29 +260,6 @@
     "fetchedAt": "2026-12-06"
   },
   {
-    "id": "cur-alejo-igoa-rescatando-la-navidad-movistar-arena",
-    "title": "Alejo Igoa: Rescatando la Navidad",
-    "description": "Espectáculo navideño de Alejo Igoa pensado para ir con chicos, con tres funciones en el Movistar Arena.",
-    "category": "Infantil",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-12",
-      "2026-12-13"
-    ],
-    "schedule": "Sábado 12 a las 16 y a las 21; domingo 13 a las 16.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/alejo-igoa-rescatando-la-navidad",
-    "sourceName": "Ciudad de Buenos Aires · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-corazon-serrano-gran-rex-2026",
     "title": "Corazón Serrano en el Gran Rex",
     "description": "La orquesta peruana de cumbia norteña presenta su show en el Teatro Gran Rex, en pleno Corrientes.",
@@ -259,6 +281,29 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-11",
     "ticketUrl": "https://www.tuentrada.com/corazon-serrano-tgr"
+  },
+  {
+    "id": "cur-alejo-igoa-rescatando-la-navidad-movistar-arena",
+    "title": "Alejo Igoa: Rescatando la Navidad",
+    "description": "Espectáculo navideño de Alejo Igoa pensado para ir con chicos, con tres funciones en el Movistar Arena.",
+    "category": "Infantil",
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-12",
+      "2026-12-13"
+    ],
+    "schedule": "Sábado 12 a las 16 y a las 21; domingo 13 a las 16.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/alejo-igoa-rescatando-la-navidad",
+    "sourceName": "Ciudad de Buenos Aires · Linda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
   },
   {
     "id": "cur-candlelight-coldplay-imagine-dragons-aca",
@@ -285,29 +330,6 @@
     "ticketUrl": "https://feverup.com/m/740232"
   },
   {
-    "id": "cur-festival-plasma-niceto-2026",
-    "title": "Festival Plasma, 4ª edición",
-    "description": "Cuarta edición del festival de Niceto Club, que arranca a la tarde.",
-    "category": "Fiesta",
-    "venue": "Niceto Club",
-    "address": "Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.58741,
-    "lng": -58.43891,
-    "free": null,
-    "start": "2026-12-13",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-13"
-    ],
-    "schedule": "Domingo 13 de diciembre a las 19.30 h.",
-    "sourceUrl": "https://www.nicetoclub.com/agenda",
-    "sourceName": "Niceto Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03",
-    "ticketUrl": "https://venti.live/evento/festival-plasma-4ta-edici-n-en-niceto-club"
-  },
-  {
     "id": "cur-candlelight-calamaro-aca",
     "title": "Candlelight: tributo a Andrés Calamaro",
     "description": "Concierto de una hora a la luz de las velas con canciones de Andrés Calamaro, en el Auditorio Carman del Automóvil Club Argentino.",
@@ -329,25 +351,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08",
     "ticketUrl": "https://feverup.com/m/748340"
-  },
-  {
-    "id": "cur-conciertos-barrocos-navidad-colon",
-    "title": "Conciertos barrocos para la Navidad, con el Ensamble Tempo Barroco",
-    "description": "Concerti grossi de Corelli, Vivaldi y Torelli escritos para la Navidad, con Pablo Saraví y Fabrizio Zanella en violín, en el salón más chico y elegante del Colón.",
-    "category": "Música",
-    "venue": "Teatro Colón · Salón Dorado",
-    "address": "Tucumán 1171",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-15",
-    "schedule": "Martes 15 de diciembre a las 19. Salón Dorado.",
-    "sourceUrl": "https://teatrocolon.org.ar/produccion/conciertos-barrocos-para-la-navidad-ensamble-tempo-barroco/",
-    "sourceName": "Teatro Colón",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
   },
   {
     "id": "cur-ballet-hispania-teatro-santa-maria",
@@ -372,26 +375,23 @@
     "fetchedAt": "2026-12-09"
   },
   {
+    "id": "cur-conciertos-barrocos-navidad-colon",
+    "title": "Conciertos barrocos para la Navidad, con el Ensamble Tempo Barroco",
+    "description": "Concerti grossi de Corelli, Vivaldi y Torelli escritos para la Navidad, con Pablo Saraví y Fabrizio Zanella en violín, en el salón más chico y elegante del Colón.",
+    "category": "Música",
+    "venue": "Teatro Colón · Salón Dorado",
+    "address": "Tucumán 1171",
+    "barrio": "San Nicolás",
     "lat": null,
     "lng": null,
     "free": null,
+    "start": "2026-12-15",
+    "end": "2026-12-15",
+    "schedule": "Martes 15 de diciembre a las 19. Salón Dorado.",
+    "sourceUrl": "https://teatrocolon.org.ar/produccion/conciertos-barrocos-para-la-navidad-ensamble-tempo-barroco/",
+    "sourceName": "Teatro Colón",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-festival-morango-27-cultural-moran-2026",
-    "title": "Festival Morango N.º 27 en Cultural Morán",
-    "description": "Muestra de fin de año de su escuela de teatro, que termina con karaoke.",
-    "category": "Teatro",
-    "venue": "Cultural Morán",
-    "address": "Pedro Morán 2147",
-    "barrio": "Agronomía",
-    "start": "2026-12-16",
-    "end": "2026-12-16",
-    "days": [
-      "2026-12-16"
-    ],
-    "schedule": "Miércoles 16 de diciembre a las 20 h. Entradas por Passline.",
-    "sourceUrl": "https://teatrina.com/obras/festival-morango-no-27",
-    "sourceName": "Teatrina"
+    "fetchedAt": "2026-12-14"
   },
   {
     "lat": null,
@@ -480,27 +480,26 @@
     "sourceUrl": "https://www.teatrocervantes.gob.ar/obra/el-misterio-de-irma-vap/"
   },
   {
-    "id": "cur-festival-cartografias-sonoras-vinilo",
-    "title": "Festival Cartografías Sonoras",
-    "description": "Segunda edición de un festival de música instrumental que cruza el jazz moderno con ritmos latinoamericanos y del mundo. El sábado toca el dúo Dómine-González y el domingo el grupo de Lucas Trosman.",
-    "category": "Música",
-    "venue": "Café Vinilo",
-    "address": "Estados Unidos 2483",
-    "barrio": "San Cristóbal",
     "lat": null,
     "lng": null,
     "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-12",
-      "2026-12-13"
-    ],
-    "schedule": "Sábado 12 y domingo 13 de diciembre a las 21.",
-    "sourceUrl": "https://cafevinilo.com.ar/event/domine-gonzalez-festival-cartografias-sonoras/",
-    "sourceName": "Café Vinilo",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
+    "fetchedAt": "2026-12-12",
+    "id": "cur-festival-morango-27-cultural-moran-2026",
+    "title": "Festival Morango N.º 27 en Cultural Morán",
+    "description": "Muestra de fin de año de su escuela de teatro, que termina con karaoke.",
+    "category": "Teatro",
+    "venue": "Cultural Morán",
+    "address": "Pedro Morán 2147",
+    "barrio": "Agronomía",
+    "start": "2026-12-16",
+    "end": "2026-12-16",
+    "days": [
+      "2026-12-16"
+    ],
+    "schedule": "Miércoles 16 de diciembre a las 20 h. Entradas por Passline.",
+    "sourceUrl": "https://teatrina.com/obras/festival-morango-no-27",
+    "sourceName": "Teatrina"
   },
   {
     "id": "cur-k4os-nothing-lasts-4ever-movistar-arena",
@@ -610,29 +609,6 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-13",
     "ticketUrl": "https://livepass.com.ar/events/concierto-de-fin-de-ano-ensambles-de-jazz-en-ccnu"
-  },
-  {
-    "id": "tba-1ehvya8",
-    "title": "K4os: \"Nothing Lasts 4ever\"",
-    "description": "La banda argentina de K-pop se presenta por primera vez en el Movistar Arena con dos fechas. \"Nothing Lasts 4ever\" será un concierto pensado como despedida de la etapa 4Ever y presentación de la siguiente, con una estética más nocturna y oscura que muestra nuevas facetas del grupo sin abandonar su raíz pop.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": -34.5945093,
-    "lng": -58.4480012,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-16",
-    "schedule": "Martes 15 y miércoles 16, 21 h.",
-    "sourceUrl": "https://www.movistararena.com.ar/show/48a4362e-0a04-4d67-a19b-d6298f7dd79c",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-16",
-    "days": [
-      "2026-12-15",
-      "2026-12-16"
-    ]
   },
   {
     "id": "tba-dg3rlr",
@@ -758,28 +734,6 @@
     "fetchedAt": "2026-12-15"
   },
   {
-    "id": "cur-fiesta-fa-c-art-media-2026",
-    "title": "Fiesta ¡FA!",
-    "description": "Noche de la Fiesta ¡FA! en C Art Media, en Chacarita: un plan para salir un lunes de diciembre.",
-    "category": "Fiesta",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-14",
-    "end": "2026-12-14",
-    "days": [
-      "2026-12-14"
-    ],
-    "schedule": "Lunes 14 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
     "category": "Teatro",
     "venue": "Teatro Picadero",
     "address": "Enrique Santos Discépolo 1857",
@@ -863,5 +817,51 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-13",
     "ticketUrl": "https://livepass.com.ar/events/leo-simavorian-en-cafe-berlin-2026-12-13-22-30-00-0300"
+  },
+  {
+    "id": "cur-festival-cartografias-sonoras-vinilo",
+    "title": "Festival Cartografías Sonoras",
+    "description": "Segunda edición de un festival de música instrumental que cruza el jazz moderno con ritmos latinoamericanos y del mundo. El sábado toca el dúo Dómine-González y el domingo el grupo de Lucas Trosman.",
+    "category": "Música",
+    "venue": "Café Vinilo",
+    "address": "Estados Unidos 2483",
+    "barrio": "San Cristóbal",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-12",
+      "2026-12-13"
+    ],
+    "schedule": "Sábado 12 y domingo 13 de diciembre a las 21.",
+    "sourceUrl": "https://cafevinilo.com.ar/event/domine-gonzalez-festival-cartografias-sonoras/",
+    "sourceName": "Café Vinilo",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
+  },
+  {
+    "id": "cur-festival-plasma-niceto-2026",
+    "title": "Festival Plasma, 4ª edición",
+    "description": "Cuarta edición del festival de Niceto Club, que arranca a la tarde.",
+    "category": "Fiesta",
+    "venue": "Niceto Club",
+    "address": "Niceto Vega 5510",
+    "barrio": "Palermo",
+    "lat": -34.58741,
+    "lng": -58.43891,
+    "free": null,
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-13"
+    ],
+    "schedule": "Domingo 13 de diciembre a las 19.30 h.",
+    "sourceUrl": "https://www.nicetoclub.com/agenda",
+    "sourceName": "Niceto Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03",
+    "ticketUrl": "https://venti.live/evento/festival-plasma-4ta-edici-n-en-niceto-club"
   }
 ]
