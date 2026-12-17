@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-17T07:47:23.911Z",
+  "generatedAt": "2026-12-17T14:32:02.657Z",
   "goal": {
     "month": "2026-12",
-    "target": 5000,
+    "target": 2000,
     "base": null,
-    "regla": "5.000 en diciembre",
-    "sessions": 400,
-    "engagedSessions": 320,
-    "pct": 8,
+    "regla": "2.000 en diciembre",
+    "sessions": 397,
+    "engagedSessions": 321,
+    "pct": 19.9,
     "daysElapsed": 16,
     "daysLeft": 15,
-    "neededPerDay": 307,
+    "neededPerDay": 107,
     "pace7": 21,
-    "projection": 715,
+    "projection": 712,
     "onTrack": false,
     "byChannel": {
       "Organic Search": 218,
       "Direct": 141,
       "Organic Social": 33,
-      "Unassigned": 8
+      "Unassigned": 5
     },
     "daily": [
       {
@@ -83,31 +83,31 @@
       },
       {
         "date": "20261216",
-        "sessions": 30
+        "sessions": 27
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
     "sessions": 869,
-    "engagedSessions": 689,
+    "engagedSessions": 690,
     "personasPct": 46
   },
   "last7": {
     "activeUsers": 120,
     "sessions": 147,
-    "engagedSessions": 98,
+    "engagedSessions": 99,
     "screenPageViews": 349,
-    "engagementRate": 0.6666666666666666,
-    "averageSessionDuration": 300.7176384217687
+    "engagementRate": 0.673469387755102,
+    "averageSessionDuration": 301.0026311632653
   },
   "last28": {
     "activeUsers": 290,
     "sessions": 398,
-    "engagedSessions": 320,
+    "engagedSessions": 321,
     "screenPageViews": 1392,
-    "engagementRate": 0.8040201005025126,
-    "averageSessionDuration": 234.73642422361806
+    "engagementRate": 0.8065326633165829,
+    "averageSessionDuration": 234.84168536180906
   },
   "daily": [
     {
@@ -274,7 +274,7 @@
       "screenPageViews": 18,
       "activeUsers": 5,
       "userEngagementDuration": 375,
-      "engagementRate": 0.75
+      "engagementRate": 0.875
     },
     {
       "pagePath": "/agenda/fin-de-ano",
@@ -449,7 +449,7 @@
       "screenPageViews": 4,
       "activeUsers": 4,
       "userEngagementDuration": 87,
-      "engagementRate": 0.75
+      "engagementRate": 1
     },
     {
       "pagePath": "/agenda/cur-baraka-multiteatro-2026",
@@ -647,14 +647,20 @@
     {
       "landingPage": "/agenda/diciembre-2026",
       "sessions": 8,
-      "engagementRate": 0.75,
-      "bounceRate": 0.25
+      "engagementRate": 0.875,
+      "bounceRate": 0.125
     },
     {
       "landingPage": "/agenda/este-finde",
       "sessions": 7,
       "engagementRate": 1,
       "bounceRate": 0
+    },
+    {
+      "landingPage": "(not set)",
+      "sessions": 5,
+      "engagementRate": 0.4,
+      "bounceRate": 0.6
     },
     {
       "landingPage": "/agenda",
@@ -667,12 +673,6 @@
       "sessions": 5,
       "engagementRate": 0.2,
       "bounceRate": 0.8
-    },
-    {
-      "landingPage": "",
-      "sessions": 4,
-      "engagementRate": 0.5,
-      "bounceRate": 0.5
     },
     {
       "landingPage": "/arma-tu-salida",
@@ -709,12 +709,6 @@
       "sessions": 4,
       "engagementRate": 1,
       "bounceRate": 0
-    },
-    {
-      "landingPage": "(not set)",
-      "sessions": 3,
-      "engagementRate": 0,
-      "bounceRate": 1
     },
     {
       "landingPage": "/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
@@ -793,6 +787,12 @@
       "sessions": 1,
       "engagementRate": 1,
       "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda/cur-ale-sergi-crobar-2026-12-26",
+      "sessions": 1,
+      "engagementRate": 0,
+      "bounceRate": 1
     }
   ],
   "events": [
@@ -976,7 +976,7 @@
     {
       "deviceCategory": "mobile",
       "activeUsers": 219,
-      "engagementRate": 0.826797385620915
+      "engagementRate": 0.8300653594771242
     },
     {
       "deviceCategory": "desktop",
@@ -993,7 +993,7 @@
     {
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 218,
-      "engagementRate": 0.7981651376146789
+      "engagementRate": 0.8027522935779816
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -1007,17 +1007,17 @@
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 8,
-      "engagementRate": 0.125
+      "sessions": 5,
+      "engagementRate": 0.2
     }
   ],
   "channelsArgentina": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 208,
-      "engagementRate": 0.7980769230769231,
-      "averageSessionDuration": 105.12613109615383,
-      "screenPageViews": 558
+      "engagementRate": 0.8028846153846154,
+      "averageSessionDuration": 125.42259974038458,
+      "screenPageViews": 559
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -1030,24 +1030,24 @@
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 22,
       "engagementRate": 0.7727272727272727,
-      "averageSessionDuration": 211.7804327272728,
+      "averageSessionDuration": 211.78043272727274,
       "screenPageViews": 78
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 8,
-      "engagementRate": 0.125,
-      "averageSessionDuration": 563.29291875,
-      "screenPageViews": 27
+      "sessions": 5,
+      "engagementRate": 0.2,
+      "averageSessionDuration": 65.31436099999999,
+      "screenPageViews": 26
     }
   ],
   "traffic": {
     "last7": {
       "google": {
         "sessions": 83,
-        "engagedSessions": 50,
-        "secondsPerSession": 44,
-        "bouncePct": 40
+        "engagedSessions": 51,
+        "secondsPerSession": 45,
+        "bouncePct": 39
       },
       "bing": {
         "sessions": 0,
@@ -1074,10 +1074,10 @@
         "bouncePct": 19
       },
       "directo": {
-        "sessions": 40,
+        "sessions": 37,
         "engagedSessions": 26,
-        "secondsPerSession": 38,
-        "bouncePct": 35
+        "secondsPerSession": 39,
+        "bouncePct": 30
       },
       "otros": {
         "sessions": 0,
