@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 03:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 07:26 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 115 | 2 / 2 / 0 | 7.0 % | – | – | – |
-| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 123 | 1 / 0 / 0 | 4.1 % | – | – | – |
-| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 11 | 1 / 0 / 0 | 9.1 % | – | – | – |
-| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 104 | 0 / 2 / 0 | 3.8 % | – | – | – |
-| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 107 | 0 / 0 / 0 | 2.8 % | – | – | – |
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 109 | 0 / 0 / 0 | 1.8 % | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 135 | 2 / 2 / 0 | 7.4 % | – | – | – |
+| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 135 | 1 / 0 / 0 | 3.7 % | – | – | – |
+| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 31 | 2 / 1 / 0 | 9.7 % | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 105 | 0 / 2 / 0 | 3.8 % | – | – | – |
+| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 109 | 1 / 0 / 0 | 3.7 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | 113 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 63 | 0 / 0 / 0 | 4.8 % | – | – | – |
 | 2026-12-15 20:30 | 3 planes gratis este finde | – | 1347 | 18 / 19 / 0 | 6.8 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 52 | 0 / 0 / 0 | 0.0 % | – | – | – |

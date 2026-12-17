@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-17T03:43:21.439Z",
+  "fetchedAt": "2026-12-17T07:26:54.485Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 37,
+    "followers_count": 39,
     "follows_count": 2,
     "media_count": 96
   },
@@ -11,16 +11,16 @@
       "id": "18139881358798323",
       "caption": "¿Qué hay para hacer hoy en Buenos Aires? Abrí la agenda.\n\nTeatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis: cada plan ",
       "comments_count": 0,
-      "like_count": 4,
+      "like_count": 6,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 115,
-        "views": 126,
+        "reach": 135,
+        "views": 155,
         "saved": 2,
         "shares": 2,
-        "total_interactions": 8
+        "total_interactions": 10
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 123,
-        "views": 146,
+        "reach": 135,
+        "views": 158,
         "saved": 1,
         "shares": 0,
         "total_interactions": 5
@@ -48,11 +48,11 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 11,
-        "views": 13,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 1
+        "reach": 31,
+        "views": 36,
+        "saved": 2,
+        "shares": 1,
+        "total_interactions": 3
       }
     },
     {
@@ -64,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 104,
+        "reach": 105,
         "views": 117,
         "saved": 0,
         "shares": 2,
@@ -80,11 +80,11 @@
       "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
-        "reach": 107,
-        "views": 124,
-        "saved": 0,
+        "reach": 109,
+        "views": 127,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 4
       }
     },
     {
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 109,
-        "views": 129,
+        "reach": 113,
+        "views": 132,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -129,7 +129,7 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1347,
-        "views": 1586,
+        "views": 1590,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -297,7 +297,7 @@
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
         "reach": 138,
-        "views": 158,
+        "views": 159,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4

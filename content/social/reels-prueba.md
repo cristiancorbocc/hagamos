@@ -5,8 +5,8 @@ Lo escribe el robot (scripts/social/reels-prueba.mjs); datos al 2026-12-17. Prue
 | Grupo | Reels | Alcance prom. | Vistas prom. | Guardados prom. | Compartidos prom. |
 |---|---|---|---|---|---|
 | De prueba | 0 | – | – | – | – |
-| Normales | 20 | 161 | 189 | 1,6 | 1,2 |
+| Normales | 20 | 164 | 192 | 1,6 | 1,3 |
 
 **Veredicto:** Todavía no alcanza: hacen falta 5 reels de cada lado (hay 0 de prueba y 20 normales).
 
-**En espera:** Instagram pide 200 seguidores para reels de prueba y la cuenta tiene 37. Hasta entonces salen todos normales; la prueba arranca sola al llegar.
+**En espera:** Instagram pide 200 seguidores para reels de prueba y la cuenta tiene 39. Hasta entonces salen todos normales; la prueba arranca sola al llegar.
