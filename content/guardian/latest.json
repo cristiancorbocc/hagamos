@@ -1,18 +1,13 @@
 {
- "generatedAt": "2026-12-16T19:20:59.146Z",
+ "generatedAt": "2026-12-17T09:52:22.920Z",
  "base": "https://www.chehagamos.com",
- "pages": 1555,
- "seconds": 346,
+ "pages": 1547,
+ "seconds": 329,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
-  {
-   "url": "https://www.argentina.travel/novedades/el-circuito-de-mafalda-en-buenos-aires",
-   "what": "lugar paseo-de-la-historieta",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
   {
    "url": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
    "what": "agenda cur-bom-lali-miranda-movistar-arena",
