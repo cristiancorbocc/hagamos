@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
-import { SLOT_STEM, faltantesEnAgenda, queueStems, slotsFor, validatePost } from './validate.mjs';
+import { SLOT_STEM, esPiezaDelDueno, faltantesEnAgenda, queueStems, slotsFor, validatePost } from './validate.mjs';
 import { soloWebProblems } from './vigencia7.mjs';
 import { sinRepetirProblems } from './sin-repetir.mjs';
 import { colaOrdenada } from './formatos-editoriales.mjs';
@@ -57,7 +57,10 @@ export function motivoReemplazo(post, agenda, { stem, cola } = {}) {
     motivos.push(...vig.chequeos.filter((c) => !c.ok && !c.faltante).map((c) => c.motivo));
   }
   motivos.push(...soloWebProblems(post, { agenda }));
-  if (stem) motivos.push(...sinRepetirProblems(post, stem, cola));
+  // La pieza del dueño (molde aprobado) ya pasó su revisión de lugares y temas: validatePost no le aplica sin-repetir y
+  // acá tampoco (17/12/2026: el molde A o B de heladerías daba «no llega» en cada turno por el tema del 11/12 y, con una
+  // reserva válida, lo habría pisado). La agenda y la regla de 4 h sí le valen.
+  if (stem && !esPiezaDelDueno(post)) motivos.push(...sinRepetirProblems(post, stem, cola));
   return motivos.length ? motivos.join(' · ') : null;
 }
 

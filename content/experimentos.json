@@ -392,6 +392,38 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (16/12/2026)"
+    },
+    {
+      "id": "M-1712-navidad",
+      "area": "seo",
+      "titulo": "/agenda/navidad entra en Google antes del 25/12",
+      "hipotesis": "Si /agenda/navidad recibe enlaces internos desde la portada, /agenda, /agenda/nochebuena y /agenda/fin-de-ano (que ya tiene 121 impresiones, pos. 6,1) y responde «qué hacer en Navidad en Buenos Aires» con los planes del 25/12 arriba, Google la muestra en la semana de mayor demanda del año para esa búsqueda.",
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          {
+            "tipo": "pagina",
+            "match": "/agenda/navidad",
+            "campo": "impressions",
+            "op": ">=",
+            "valor": 50,
+            "nota": "impresiones de /agenda/navidad en Search Console (28 días)"
+          }
+        ]
+      },
+      "fuente": "content/analytics/latest.json → searchConsole.pages",
+      "linea_base": {
+        "valor": 0,
+        "nota": "0 impresiones del 17/11 al 15/12 (no figura en searchConsole.pages), contra 121 de /agenda/fin-de-ano y 28 de /agenda/nochebuena"
+      },
+      "umbral": {
+        "texto": "50 impresiones o más de /agenda/navidad al 27/12"
+      },
+      "inicio": "2026-12-17",
+      "lectura": "2026-12-27",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (17/12/2026)"
     }
   ]
 }

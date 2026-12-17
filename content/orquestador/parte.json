@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-17T02:35:28.328Z",
-  "fecha": "2026-12-16",
-  "hora": "23:35",
+  "generadoEn": "2026-12-17T14:36:44.333Z",
+  "fecha": "2026-12-17",
+  "hora": "11:36",
   "general": "🔴",
   "senales": [
     {
@@ -105,8 +105,8 @@
       "area": "Redes",
       "nombre": "Robot de Pinterest (5 pines por día, 10:27 a 20:27)",
       "arregla": "social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest)",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 39 h"
     },
     {
       "id": "redes-cola",
@@ -118,86 +118,94 @@
     }
   ],
   "turnos": {
-    "estado": "🟢",
-    "vencidos": 6,
-    "problemas": []
+    "estado": "🟡",
+    "vencidos": 1,
+    "problemas": [
+      {
+        "fecha": "2026-12-17",
+        "hora": "08:00",
+        "stem": "2026-12-17-3",
+        "grave": false,
+        "falta": "salió 15 min tarde (threads)"
+      }
+    ]
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "10/12 al 15/12: 91 % en hora (177 de 195; Instagram 95 %, Facebook 97 %, TikTok (bandeja) 95 %, YouTube 92 %, Threads 74 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "10/12 al 16/12: 92 % en hora (206 de 225; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 76 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
-    "estado": "🟢",
-    "nota": "todos los turnos tienen pieza y validan."
+    "estado": "🟡",
+    "nota": "faltan 1: 2026-12-18 08:00 (sin pieza)"
   },
   "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1555 páginas sin problemas"
+    "nota": "1547 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 508 ms) · 1132 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 456 ms) · 1125 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "148 (▼ 31 %)"
+        "147 (▼ 36 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "101 (▼ 49 %)"
+        "99 (▼ 52 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "68 %"
+        "67 %"
       ],
       [
         "Permanencia promedio",
-        "280 s (▲ 34 %)"
+        "301 s (▲ 51 %)"
       ],
       [
         "Meta del mes",
-        "370 de 5000 (7.4 %) · ritmo 7 d 21/día · hace falta 290/día"
+        "397 de 2000 (19.9 %) · ritmo 7 d 21/día · hace falta 107/día"
       ],
       [
         "↳ Google",
-        "79 sesiones (▼ 35 %) · 49 s · rebote 38 %"
+        "83 sesiones (▼ 39 %) · 45 s · rebote 39 %"
       ],
       [
         "↳ Redes sociales",
-        "22 sesiones (▲ 340 %) · 127 s · rebote 14 %"
+        "27 sesiones (▲ 350 %) · 123 s · rebote 19 %"
       ],
       [
         "↳ Directo",
-        "46 sesiones (▼ 47 %) · 33 s · rebote 30 %"
+        "37 sesiones (▼ 57 %) · 39 s · rebote 30 %"
       ],
       [
         "↳ Otros sitios",
-        "1 sesiones (▼ 67 %) · 20 s · rebote 0 %"
+        "0 sesiones (▼ 100 %) · 0 s · rebote — %"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 706 contra 5000.",
-      "Google cayó 35 % contra la semana anterior.",
-      "Directo cayó 47 % contra la semana anterior."
+      "Meta del mes fuera de ritmo: proyección 712 contra 2000.",
+      "Google cayó 39 % contra la semana anterior.",
+      "Directo cayó 57 % contra la semana anterior."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "429 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-15, 1 d), AllAccess (desde 2026-12-15, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 413 de 1000 hasta el 06/01 (19 por día)",
+    "nota": "418 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · fuentes abiertas sin leer: AllAccess (desde 2026-12-15, 2 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 409 de 1000 hasta el 06/01 (20 por día)",
     "cuenta": {
-      "total": 429,
+      "total": 418,
       "stand-up": 14,
       "Otros": 17,
       "Infantil": 18,
-      "Paseo": 26,
-      "Música": 218,
+      "Paseo": 25,
+      "Música": 209,
       "Deporte": 6,
       "Teatro": 39,
-      "Danza": 9,
+      "Danza": 8,
       "Exposición": 34,
       "Feria": 19,
       "Gastronomía": 19,
@@ -206,7 +214,8 @@
     }
   },
   "pedidos": [
-    "👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 68) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que pedían los tests. _(content/escapadas/bitacora.md)_"
+    "👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de salas y de la Ciudad (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
+    "👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests. _(content/escapadas/bitacora.md)_"
   ],
   "avisos": [],
   "relojes": [
@@ -214,29 +223,29 @@
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 10,
-      "nota": "tocaba 12-16 03:30 ART; guardó 12-16 03:51, atraso 10 min"
+      "atrasoMin": 11,
+      "nota": "tocaba 12-17 03:30 ART; guardó 12-17 03:52, atraso 11 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
-      "atrasoMin": 15,
-      "nota": "tocaba 12-16 04:30 ART; guardó 12-16 04:47, atraso 15 min"
+      "atrasoMin": 16,
+      "nota": "tocaba 12-17 04:30 ART; guardó 12-17 04:48, atraso 16 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟡",
-      "atrasoMin": 48,
-      "nota": "tocaba 12-16 06:00 ART; guardó 12-16 07:00, atraso 48 min"
+      "atrasoMin": 47,
+      "nota": "tocaba 12-17 06:00 ART; guardó 12-17 06:59, atraso 47 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 25,
-      "nota": "tocaba 12-16 00:20 ART; guardó 12-16 00:46, atraso 25 min"
+      "atrasoMin": 27,
+      "nota": "tocaba 12-17 00:20 ART; guardó 12-17 00:47, atraso 27 min"
     },
     {
       "id": "semanal",

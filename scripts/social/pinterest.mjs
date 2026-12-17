@@ -65,7 +65,9 @@ export const TABLEROS = {
   cafes: { name: 'Cafés notables y bares clásicos de Buenos Aires', description: 'Cafés notables, bares de siempre, cafés de especialidad y heladerías de Buenos Aires, barrio por barrio.' },
   bares: { name: 'Bares, cervecerías y terrazas en Buenos Aires', description: 'Coctelerías, bares escondidos, cervecerías y terrazas de Buenos Aires para salir de noche.' },
   musica: { name: 'Tango y música en vivo en Buenos Aires', description: 'Milongas, peñas y lugares con música en vivo en Buenos Aires, para escuchar o bailar.' },
-  comer: { name: 'Dónde comer en Buenos Aires: bodegones, pizzerías y parrillas', description: 'Bodegones, pizzerías, parrillas y restaurantes de Buenos Aires que vale la pena conocer.' },
+  // Pinterest rechaza nombres de 50 caracteres o más (400 «Name should be less than 50 characters», 16 y 17/12/2026:
+  // 39 h sin pines). El test de pinterest.test.ts mide todos.
+  comer: { name: 'Dónde comer en Buenos Aires: bodegones', description: 'Bodegones, pizzerías, parrillas y restaurantes de Buenos Aires que vale la pena conocer.' },
   planes: { name: 'Planes distintos en Buenos Aires', description: 'Experiencias, juegos y planes fuera de lo común en Buenos Aires, para hacer con amigos, en pareja o con chicos.' },
   barrios: { name: 'Qué hacer en Buenos Aires, barrio por barrio', description: 'Guías de los barrios de Buenos Aires: Palermo, San Telmo, La Boca, Recoleta y más, con lugares para conocer en cada uno.' },
   escapadas: { name: 'Escapadas cerca de Buenos Aires', description: 'Pueblos, lagunas, ríos y paseos a menos de 4 horas en auto de Buenos Aires, para un día o un fin de semana.' },

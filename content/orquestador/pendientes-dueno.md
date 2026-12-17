@@ -7,18 +7,18 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- 👤 **Che, faltan los moldes de redes del 17/12 en adelante** (16/12/2026). Mañana jueves no sale nada en las 5
-  redes: la cola del 17/12 está vacía. Desde el 16/12 solo valen moldes (tu orden del 14/12), y un molde sale de una
-  sesión con Remotion que la nube no tiene, así que la rutina de las 06:00 no puede armarlos. Te propongo dos cosas:
-  (a) hoy, una sesión en tu compu que arme los 6 moldes del 17/12; (b) que decidas qué sale un día sin moldes. Mi
-  propuesta: placas aprobadas solo para cubrir el hueco, con el mismo control de calidad. Si no decidís nada, ese día
-  queda en silencio. Paso a paso de (a): 1) en tu compu abrí Claude Code en la carpeta `hagamos` (la del proyecto);
-  2) pegá este pedido: «Armá los 6 moldes del 17/12 según docs/REDES_MOLDES.md, sección Cómo sale un molde hoy, y
-  cargalos con scripts/social/pieza-molde.mjs en los stems 2026-12-17-3 (08:00, el primero), 2026-12-17, -6, -7, -8
-  y -4 (22:00, comercial de Agenda)»; 3) cuando termine, en PowerShell, dentro de la carpeta, corré
-  `& "C:\Users\ACER\.local\node\node.exe" scripts/social/validate.mjs 2026-12-17`. Salió bien si no muestra
-  errores y en GitHub → `content/social/cola` aparecen los archivos `2026-12-17…`. Para (b), respondeme «placas sí» o
-  «silencio» en tu próxima charla.
+- 👤 **Che, faltan los moldes de redes del viernes 18/12** (pedido el 16/12/2026; el 17/12 salió con tus 6
+  moldes, gracias). Mañana a las 08:00 no hay pieza y el resto del viernes tampoco: la cola del 18/12 solo tiene el
+  largo de YouTube de las 09:00 (`2026-12-18-9`). Sin molde, el turno queda vacío (tu regla del 14/12) y la nube no
+  puede armarlos (no tiene Remotion ni la voz de Elena). El viernes es el día que más se buscan planes del finde. Lo
+  que propongo: hoy, la misma sesión en tu compu que armó los del 17/12, con «Armá tu salida» adentro (quedó para el
+  18/12 en ESTADO). Paso a paso: 1) en tu compu abrí Claude Code en la carpeta `hagamos`; 2) pegá este pedido: «Armá
+  los 6 moldes del 18/12 según docs/REDES_MOLDES.md, sección Cómo sale un molde hoy, con Armá tu salida en uno de
+  ellos, y cargalos con scripts/social/pieza-molde.mjs en los stems 2026-12-18-3 (08:00), 2026-12-18 (12:30),
+  2026-12-18-6, -7, -8 y -4 (22:00, comercial de marca)»; 3) cuando termine, en PowerShell, dentro de la carpeta,
+  corré `& "C:\Users\ACER\.local\node\node.exe" scripts/social/validate.mjs 2026-12-18`. Salió bien si no
+  muestra errores y en GitHub → `content/social/cola` aparecen los archivos `2026-12-18…`. Sigue abierta la pregunta
+  de qué sale un día sin moldes: respondeme «placas sí» o «silencio».
 - 👤 **Che, falta volver a pegar el código del reloj de Cloudflare** (16/12/2026; el pegado del 13/12 ya funciona,
   gracias). La alarma de robots caídos tiene que correr cada 15 min, pero GitHub la larga unas 2 veces por día: hoy el
   aviso #37 del CI te llegó 3 h tarde y siguió abierto horas después de volver a verde. El Worker nuevo pide la alarma

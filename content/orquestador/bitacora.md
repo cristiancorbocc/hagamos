@@ -3,6 +3,26 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (17/12/2026 11:30) · corrida completa (jueves: medición)
+
+**Estado: 🔴 → 🟡** (Pinterest arreglado con este push; la cola del viernes 18/12 sigue sin moldes: necesita al dueño).
+
+- **Verificado de ayer:** la cola del 17/12 salió con los 6 moldes del dueño (08:00 en las 5 redes; Threads 15 min tarde, sigue la lectura del M-1412 al 21/12). Sitio responde (456 ms la más lenta), guardián 1547 páginas sin problemas, 418 planes vigentes. Alarmas abiertas: ninguna. La alarma #37 se cerró sola.
+- **🔴 Pinterest 39 h sin pines** → resuelto por mí (ingeniería de redes). Causa, en las anotaciones de la corrida de Redes de las 10:42: `POST /boards → 400 Name should be less than 50 characters`. El tablero «Dónde comer en Buenos Aires: bodegones, pizzerías y parrillas» tenía 62 caracteres y cada turno elegía un pin de ese tablero. Ahora se llama «Dónde comer en Buenos Aires: bodegones» y hay un test nuevo que mide todos los tableros (`pinterest.test.ts`). El paso tenía `continue-on-error`, así que la corrida quedaba en verde: el parte fue el que lo vio.
+- **Hallazgo: «no llega» falso en cada turno de hoy** → resuelto por mí. `reemplazo.mjs` marcaba el molde de las 12:30 (A o B de heladerías, aprobado por el dueño) como repetido por el tema del 11/12. `validate.mjs` ya exime a las piezas del dueño de sin-repetir; el reemplazo no las eximía, así que con una reserva válida **habría pisado un molde aprobado**. Ahora las exime (la agenda y la regla de 4 h siguen valiendo) y hay test en `sin-repetir.test.ts`. Verificado: `reemplazo.mjs hoy --prueba` sin errores y `validate.mjs 2026-12-17` 7/7 ✓.
+- **🔴 Cola del 18/12 sin moldes** (08:00 en el parte; en realidad, todo el viernes menos el largo de YouTube de las 09:00). Es el mismo hueco de ayer: el dueño armó los del 17/12 en su compu. 👤 actualizado al 18/12, con «Armá tu salida».
+- **🟡 Cobertura de la agenda (boleterías sin barrer)** → `curador-agenda`, junto con la tarea 16 (Navidad en la Ciudad, Banda Sinfónica 18/12) y las fiestas de Año Nuevo, que seguían sin ficha. Resultado: +4 de Navidad (mercados navideños de Parque Patricios, Parque Centenario y Plaza Echeverría, del 18 al 30/12, y el concierto de Cantori del 19/12 en Belgrano). La tarea 16 ya estaba hecha. Año Nuevo: 0, porque no hay ficha oficial 2026 que se pueda verificar; se repite el 22/12 en Venti, Alpogo y Passline. Leídas: Fever (72), AllAccess (200 directo), Ticketek (Firecrawl, 5 créditos) y Alpogo, sin faltantes. Sin leer: Tuentrada, EntradaUno y Plateanet. `test:agenda` 527/527 y Gate `--dry-run` sin errores (259 publicadas).
+- **Resumen semanal 🔴 (182 min el lunes):** es el relanzado a mano del 14/12. Su próxima corrida es el lunes 21.
+- **Control del jueves (medición):** GA4 recibe los eventos clave en 28 días: `select_content` 41, `compartir_whatsapp` 6, `blog_cta` 2 y `directions_click` 1. `latest.json` trae `traffic`. Los links de redes llevan UTM con la pieza (`utm_content=2026-12-17-3` en Threads). Lo flojo: con UTM llegaron 13 sesiones en 28 días, pero el canal «Redes sociales» marca 27 solo en 7 días, así que la mayoría entra sin etiqueta (bio, navegador de la red). Es una cuestión de muestra, no una falla: lo mide el M-0812 al 22/12.
+
+**Mejora del día:** `/agenda/navidad` (M-1712). Tiene 0 impresiones en 28 días, contra 121 de `/agenda/fin-de-ano`. Meta: ≥ 50 impresiones al 27/12. Tarea 18 en Alta en las prioridades SEO.
+
+**Chequeos:** `npm run check` en verde.
+
+**A verificar (23:30 y mañana):** parte con Pinterest en verde (un pin en `pinterest-historial.json`); moldes del 18/12 en la cola antes de las 08:00; informe del curador (boleterías, Navidad y Año Nuevo).
+
+👤 Actualizado: moldes del 18/12. Sigue: volver a pegar el Worker (la alarma todavía corre solo por cron: 3 veces el 17/12).
+
 ## Orquestador (16/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
 
 **Estado: 🔴** (redes de mañana sin piezas: necesita al dueño; lo demás, en verde o anotado).

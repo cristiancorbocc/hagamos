@@ -94,6 +94,12 @@ describe('nada repetido en el mes (sin-repetir.mjs)', () => {
     const p = pieza('2026-12-14', '08:00', ['rosedal'], { link: 'https://www.chehagamos.com/lugares/rosedal' });
     expect(motivoReemplazo(p, [], { stem: '2026-12-14-3', cola: c })).toMatch(/rosedal/);
   });
+
+  it('al molde del dueño no lo reemplaza por repetir: ya lo aprobó (17/12/2026, A o B de heladerías)', () => {
+    const c = cola(['2026-12-13-3', pieza('2026-12-13', '08:00', ['barrancas-belgrano', 'parque-saavedra', 'rosedal'])]);
+    const p = pieza('2026-12-14', '08:00', ['rosedal'], { link: 'https://www.chehagamos.com/lugares/rosedal', piezaDelDueno: { aprobada: '2026-12-13', que: 'molde' } });
+    expect(motivoReemplazo(p, [], { stem: '2026-12-14-3', cola: c })).toBeNull();
+  });
 });
 
 describe('Instagram solo reels desde el 14/12/2026 (dueño, 13/12)', () => {

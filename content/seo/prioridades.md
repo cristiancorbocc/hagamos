@@ -47,6 +47,7 @@ Qué tienen y nos falta: títulos con la fecha exacta del finde ("del 19 al 21 d
 | 15 | Que `/agenda/hoy` responda "qué hacer hoy en Buenos Aires" con la fecha del día y el conteo de planes en el título | "qué hacer hoy en buenos aires" / `/agenda/hoy` (sin impresiones aún) | Entrar al top 20 antes del 31/12 | **Hecha 17/12: ya llevaba la fecha del día en título y h1; sin conteo para no pasar el largo.**
 | 16 | Sumar "Navidad en la Ciudad" y el concierto gratis de la Banda Sinfónica (Usina del Arte, 18/12) a la curaduría si la fuente oficial lo confirma | "qué hacer en navidad en buenos aires 2026" / `/agenda/navidad` | Pos. 10 o mejor antes del 24/12 |
 | 17 | Redirigir o aclarar las páginas del polo terminado (1.517 impr., 2 clics): ofrecer "qué hacer este finde" como salida | `/agenda/tba-qw6co2` | Recuperar clics de 100 impr. al finde |
+| 18 | **Alta (orquestador, 17/12).** `/agenda/navidad` con 0 impresiones en 28 días: enlaces internos desde la portada, `/agenda`, `/agenda/nochebuena` y `/agenda/fin-de-ano` (que ya rankea, pos. 6,1) y los planes del 25/12 arriba de todo; Navidad es feriado y la demanda sube desde el 20/12 | "qué hacer en navidad en buenos aires" / `/agenda/navidad` | ≥ 50 impresiones al 27/12 (M-1712) |
 
 ## 2026-12-15 (martes): ronda diaria
 

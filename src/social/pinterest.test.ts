@@ -3,6 +3,7 @@ import {
   DIAS_MISMO_DISENO,
   DIAS_MISMO_LINK,
   ORDEN_DEL_DIA,
+  TABLEROS,
   avisoSinClaves,
   clavesFaltantes,
   creditos,
@@ -137,6 +138,12 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
   it('lee los créditos del archivo de fotos del sitio', () => {
     const src = `export const PLACE_PHOTOS = {\n  "quinquela": {"file":"Q.jpg","author":"A","license":"CC0","licenseUrl":"","page":"p"},\n};`;
     expect(creditos(src).quinquela.author).toBe('A');
+  });
+});
+
+describe('Pinterest: tableros', () => {
+  it('todos los nombres tienen menos de 50 caracteres (si no, POST /boards da 400 y no sale ningún pin)', () => {
+    for (const t of Object.values(TABLEROS) as Array<{ name: string }>) expect(t.name.length, t.name).toBeLessThan(50);
   });
 });
 
