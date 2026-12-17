@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-16. 798 ítems: 84 planes, 680 lugares y 34 guías. Con 10 por día, el ciclo completo es de 80 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-17. 801 ítems: 84 planes, 683 lugares y 34 guías. Con 10 por día, el ciclo completo es de 81 días.
 
 Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -34,7 +34,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Ecoparque de Buenos Aires (2026-12-02)
 - lugar · Escape Games (2026-12-02)
 - lugar · Eureka, desafío de escape (2026-12-02)
-- lugar · Florería Atlántico (2026-12-02)
 - lugar · Kartódromo de Villa Riachuelo (2026-12-02)
 - lugar · Kayak en el Delta de Tigre (2026-12-02)
 - lugar · La Catedral Club (2026-12-02)
@@ -59,3 +58,4 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Bebop Club (2026-12-03)
 - lugar · Biblioteca Nacional Mariano Moreno (2026-12-03)
 - lugar · Boca a Boca (2026-12-03)
+- lugar · Bocanada (2026-12-03)

@@ -35,8 +35,8 @@ Qué tienen y nos falta: títulos con la fecha exacta del finde ("del 19 al 21 d
 **Tareas nuevas**
 | # | Tarea | Consulta exacta y página | Meta |
 |---|---|---|---|
-| 14 | Título de `/agenda/este-finde` con las fechas del finde (ej. "Planes para este finde en Buenos Aires: 19 al 21 de diciembre") y el primer párrafo con la fecha de verificación | "planes para este finde en buenos aires" / `/agenda/este-finde` (237 impr., pos. 9,4, CTR 2,5 %) | Pos. 5 o mejor y CTR 5 % para el 10/01 |
-| 15 | Que `/agenda/hoy` responda "qué hacer hoy en Buenos Aires" con la fecha del día y el conteo de planes en el título | "qué hacer hoy en buenos aires" / `/agenda/hoy` (sin impresiones aún) | Entrar al top 20 antes del 31/12 |
+| 14 | Título de `/agenda/este-finde` con las fechas del finde (ej. "Planes para este finde en Buenos Aires: 19 al 21 de diciembre") y el primer párrafo con la fecha de verificación | "planes para este finde en buenos aires" / `/agenda/este-finde` (237 impr., pos. 9,4, CTR 2,5 %) | Pos. 5 o mejor y CTR 5 % para el 10/01 | **Hecha 17/12: título SEO "Planes para este finde en Buenos Aires: <fechas>".**
+| 15 | Que `/agenda/hoy` responda "qué hacer hoy en Buenos Aires" con la fecha del día y el conteo de planes en el título | "qué hacer hoy en buenos aires" / `/agenda/hoy` (sin impresiones aún) | Entrar al top 20 antes del 31/12 | **Hecha 17/12: ya llevaba la fecha del día en título y h1; sin conteo para no pasar el largo.**
 | 16 | Sumar "Navidad en la Ciudad" y el concierto gratis de la Banda Sinfónica (Usina del Arte, 18/12) a la curaduría si la fuente oficial lo confirma | "qué hacer en navidad en buenos aires 2026" / `/agenda/navidad` | Pos. 10 o mejor antes del 24/12 |
 | 17 | Redirigir o aclarar las páginas del polo terminado (1.517 impr., 2 clics): ofrecer "qué hacer este finde" como salida | `/agenda/tba-qw6co2` | Recuperar clics de 100 impr. al finde |
 

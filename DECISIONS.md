@@ -2974,3 +2974,8 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **Blog:** `jazz-en-vivo-en-buenos-aires` (portada de calle nocturna, sin foto de clubes: Commons no tiene libres). Solo una guía: menos y mejor.
 - **Prioridades del analista:** #12 Hormiga Negra a medias: Almagro la nombra en su intro; falta enlazarla desde guías y fichas vecinas.
 - **Propuestas nuevas:** #29 "Gratis hoy" en portada, #30 guía "este finde" que se renueva sola, #31 resultado de Armá tu salida por WhatsApp. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Mejora diaria (17/12/2026)
+- **Corrida acotada:** `npm run check` en verde y el sitio responde. Solo hice las prioridades #14 y #15 del analista: el título SEO de `/agenda/este-finde` ahora es "Planes para este finde en Buenos Aires: <fechas>" (la búsqueda exacta); `/agenda/hoy` ya tenía la fecha del día. Se mide el 10/01.
+- **No hecho hoy:** revisión del lote (9 guías y 1 lugar, sin marcar fechas: no se verificaron en la fuente), lugares nuevos, fotos, blog y propuestas del motor. Sin cambios en esos puntos para no publicar nada sin verificar. Ver nota de ESTADO.md.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N) entre las pendientes del 13/12 (#29, #30, #31).
