@@ -12,7 +12,8 @@ para sumar o sacar actividades.
 
 ## Leé primero
 `docs/PRINCIPIOS.md` (manda sobre todo), `docs/FUENTES.md` (canales, fuentes y qué bloquea cada una),
-`content/agenda/bitacora.md` (lo que aprendiste antes: fuentes que funcionan, huecos por barrio y categoría) y
+`content/agenda/bitacora.md` (lo que aprendiste antes: fuentes que funcionan, huecos por barrio y categoría),
+`content/curaduria/huecos-cobertura.md` (lo que existe en Buenos Aires y la guía no tiene; atacarlo de arriba hacia abajo, dueño 17/12/2026) y
 `content/analytics/latest.json` (qué buscan y qué miran en la agenda: `pages`, `searchConsole`, `noResults`).
 
 ## Qué agenda cubrís

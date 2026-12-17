@@ -1,0 +1,42 @@
+# Huecos de cobertura: lo que existe en Buenos Aires y la guía todavía no tiene
+
+Revisión del 17/12/2026 (pedido del dueño: "¿hay algo espectacular que no estemos levantando?"). Lo leen los curadores
+antes de su corrida: atacar de arriba hacia abajo, siempre con fuente abierta y verificada (nada inventado).
+Al cerrar un hueco, tacharlo acá con la fecha.
+
+## Foto del 17/12/2026
+
+Lugares 688 · Escapadas 69 · Agenda curada 259 · Agenda del importador 163.
+
+| Rubro | En la guía | Universo real (fuente) | Hueco |
+|---|---|---|---|
+| Teatro con fecha (obras en cartel) | 31 curadas + importador | ~220 salas: 8 oficiales, 28 comerciales, ~170 independientes (Universidad de Palermo); 5 o 6 estrenos off por semana (Ciudad) | **El más grande.** Alternativa Teatral, Teatrina y AllAccess bloquean al robot: ir sala por sala con web propia |
+| Milongas | 10 lugares | ~30 por noche, todos los días (Mapa Milonguero 2026 de la Ciudad, PDF en buenosaires.gob.ar) | ~60 milongas semanales fijas, cada una con día y sala |
+| Bares Notables | 38 | 90 en el catálogo oficial (12 nuevos en agosto de 2026) | 52, con fuente oficial única y foto de Commons |
+| Museos | 62 | 11 o 12 de la Ciudad + nacionales, privados y universitarios (Turismo BA lista varias páginas) | ~50 a 80 |
+| Cines y ciclos | casi nada (Lugones bloqueado) | complejos comerciales, Gaumont, Cosmos, MALBA Cine, Cine Lorca, ciclos gratis | Cines como lugar + ciclos con fecha |
+| Stand-up | 3 lugares | decenas de salas y bares con show fijo semanal | ~20 salas |
+| Boliches y fiestas | 2 lugares, 17 fiestas | Passline bloquea; la mayoría vive en Instagram | Usar pistas de IG (Meta, gratis) + web del organizador |
+| Deporte para ver | 4 planes | fútbol (fixture oficial), turf (Palermo y San Isidro), polo, rugby, básquet | Fixtures de la temporada 2027 cuando salgan |
+
+## Íconos que faltan (buscados uno por uno el 17/12/2026)
+
+Lugares o experiencias estables: Hipódromo de San Isidro, Temaikén (Escobar), Esquina Carlos Gardel y Rojo Tango
+(cena show), Cine Gaumont, free tours y bike tours a pie o en bici (con operador de web propia), trampolines,
+paintball, cabalgatas, vuelo de bautismo en helicóptero o avioneta, Distrito Arcos (outlet).
+
+Grandes eventos anuales (cargar en cuanto haya fecha oficial): Lollapalooza Argentina (marzo), Cosquín Rock,
+Primavera Sound si vuelve, Feria del Libro (La Rural, abril y mayo), arteBA, Gallery Nights, Casa FOA, BA Food Week,
+Mundo Gourmet, Abierto Argentino de Polo (noviembre y diciembre, Palermo), Fuerza Bruta (si tiene temporada).
+
+## Qué frena y qué lo destraba
+
+1. **La rutina de la nube no puede abrir los sitios** (bitácora de agenda, 15 al 17/12: sumó 0, 0, 0). Lo destraba
+   el dueño: acceso a internet **Full** en el entorno de la nube (paso a paso en `docs/AGENTES.md`). Es lo que más
+   rinde.
+2. **Portales que bloquean a robots** (Alternativa Teatral, Passline, Teatrina, Ticketek): no se fuerzan. Se usan
+   para enterarse y se verifica en la web de la sala o del organizador.
+3. **Lo que vive solo en Instagram** (milongas, ferias, fiestas, stand-up): pistas por la API de Meta (gratis) y
+   ampliar `content/curaduria/cuentas-pistas.json`.
+4. **Presupuesto de Firecrawl** (1000 créditos por período): alcanza para las carteleras con JavaScript si se lee el
+   listado y no ficha por ficha.

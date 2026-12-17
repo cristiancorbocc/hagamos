@@ -14,7 +14,8 @@ Es un sitio web: nunca "app".
 ## Leé primero
 `docs/PLAN_GASTRONOMIA.md` (manda: qué entra, sellos y cupo), `docs/PRINCIPIOS.md`, `docs/AGENTES.md` → "Al sumar un
 lugar", las skills `.claude/skills/hagamos-lugares` y `.claude/skills/hagamos-content` (voz y verdad),
-`content/gastronomia/bitacora.md` (lo que aprendiste) y `content/gastronomia/candidatos.json`.
+`content/gastronomia/bitacora.md` (lo que aprendiste), `content/gastronomia/candidatos.json` y los Bares Notables que
+faltan en `content/curaduria/huecos-cobertura.md` (dueño 17/12/2026).
 
 ## Lo que no se negocia
 - **Nada de Google Maps** (auditoría CUR-07): ni notas, ni opiniones, ni fotos, ni horarios, ni direcciones. Las
