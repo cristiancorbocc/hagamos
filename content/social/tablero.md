@@ -1,21 +1,21 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 20:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 20:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-17 15:30 | El Obelisco tiene mirador | – | 33 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-17 15:30 | El Obelisco tiene mirador | – | 39 | 0 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 110 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-17 08:00 | La Plata en tren | – | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 371 | 3 / 2 / 0 | 4.3 % | – | – | – |
-| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1342 | 24 / 24 / 0 | 5.4 % | – | – | – |
-| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 106 | 2 / 3 / 0 | 4.7 % | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 380 | 3 / 2 / 0 | 4.2 % | – | – | – |
+| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1344 | 24 / 24 / 0 | 5.4 % | – | – | – |
+| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 108 | 2 / 1 / 0 | 2.8 % | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 108 | 0 / 2 / 0 | 3.7 % | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 119 | 1 / 0 / 0 | 3.4 % | – | – | – |
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 63 | 0 / 0 / 0 | 4.8 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1349 | 18 / 19 / 0 | 6.8 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1351 | 18 / 19 / 0 | 6.8 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 53 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 76 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |

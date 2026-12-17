@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T20:28:56.404Z",
+  "fetchedAt": "2026-12-17T20:43:42.131Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 58,
@@ -11,16 +11,16 @@
       "id": "17968773879255132",
       "caption": "¿Subir al Obelisco este finde? Se puede: tiene un mirador a 67,5 metros.\n\n1. Entrada online, en la web oficial. Desde los 4 años.\n2. Ascensor para 4 personas, c",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 33,
-        "views": 45,
+        "reach": 39,
+        "views": 60,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 371,
-        "views": 465,
+        "reach": 380,
+        "views": 477,
         "saved": 3,
         "shares": 2,
         "total_interactions": 16
@@ -80,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1342,
+        "reach": 1344,
         "views": 1508,
         "saved": 24,
         "shares": 24,
@@ -96,11 +96,11 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 106,
-        "views": 126,
+        "reach": 108,
+        "views": 127,
         "saved": 2,
-        "shares": 3,
-        "total_interactions": 5
+        "shares": 1,
+        "total_interactions": 3
       }
     },
     {
@@ -176,7 +176,7 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1349,
+        "reach": 1351,
         "views": 1601,
         "saved": 18,
         "shares": 19,
@@ -313,7 +313,7 @@
       "timestamp": "2026-12-14T18:29:17+0000",
       "insights": {
         "reach": 150,
-        "views": 180,
+        "views": 181,
         "saved": 4,
         "shares": 0,
         "total_interactions": 10
