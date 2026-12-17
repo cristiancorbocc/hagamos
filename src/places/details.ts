@@ -2341,31 +2341,6 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Queda a pocas cuadras de los Bosques de Palermo, ideal para una cena después de caminar por el parque. Confirmá horarios y reservas en la fuente antes de ir.',
     source: 'https://joinpearl.co/restaurants/buenos-aires/mishiguene',
   },
-  'casa-veltri': {
-    about: 'Casa Veltri funciona en una mansión de Juncal 1642, en Recoleta. Reúne restaurante, café, pastificio y mercato, con una carta ítalo-porteña pensada por el chef boloñés Sebastián Raggiante, que abre durante todo el día. Figura entre los recomendados de la Guía Michelin 2026.',
-    tip: 'Sirve todo el día y tiene pastas frescas: Time Out destaca los agnolotti del plin y el risotto. Confirmá horarios y reservas en la fuente antes de ir.',
-    source: 'https://www.timeout.com/buenos-aires/best-restaurants-to-eat-pasta-evelia-raggio-osteria-hierro-bodegon',
-  },
-  'casa-palanti': {
-    about: 'Casa Palanti funciona en la Casa Redonda, una residencia de 1922 que diseñó el arquitecto Mario Palanti, el del Palacio Barolo, en Ortiz de Ocampo 2901, Barrio Parque. Cocina argentina con toques italianos, a cargo del chef Juan Ventureyra. Recomendado por la Guía Michelin 2026.',
-    tip: 'Es un buen plan para ver por dentro una casa de autor de Barrio Parque. Parte del menú es sin gluten y hay opciones veganas; confirmá horarios y reservas en la fuente.',
-    source: 'https://www.forbesargentina.com/lifestyle/el-chef-argentino-estrella-michelin-transformo-una-mansion-culto-italiana-nuevo-iman-barrio-parque-n92174',
-  },
-  'ness': {
-    about: 'Ness está en Grecia 3691, Núñez, en un antiguo taller de reparación de una sodería con salón de varias alturas. El chef Leo Lanussol y Esteban Cigliutti lo abrieron en octubre de 2024. Figura entre los recomendados de la Guía Michelin 2026.',
-    tip: 'Tiene una barra al frente donde, según la guía 50 Best, se puede pasar a tomar algo y comer rápido sin reserva. Confirmá días y horarios en la fuente.',
-    source: 'https://www.the50.com/discovery/Establishments/Argentina/Buenos-Aires/Ness.html',
-  },
-  'presencia': {
-    about: 'Presencia queda en Montevideo 1789, sobre la esquina con Avenida Alvear. Lo abrió en 2025 una familia holandesa con el chef Rodrigo Da Costa: cocina francesa clásica con toques actuales, en un salón arriba y un café abajo. Recomendado por la Guía Michelin 2026.',
-    tip: 'Es una salida de ocasión: el salón principal está en el primer piso y la planta baja funciona como café. Confirmá horarios y reservas en la fuente antes de ir.',
-    source: 'https://caras.perfil.com/noticias/gourmet/mesa-caras-presencia-salon-parisino.phtml',
-  },
-  'sorrento': {
-    about: 'Sorrento es un restaurante de cocina mediterránea, con pescados, mariscos y pastas frescas, frente a la dársena de Puerto Madero, sobre Alicia Moreau de Justo. Figura entre los Restaurantes Icónicos de la Ciudad. Las fuentes no coinciden en el número de la puerta ni en el año de apertura.',
-    tip: 'Tiene terraza sobre el dique y salones; el sitio oficial permite reservar. La numeración difiere entre fuentes: confirmá la dirección antes de ir.',
-    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/sorrento-0',
-  },
   'pizzeria-san-antonio': {
     about: 'San Antonio está en Avenida Juan de Garay 3602, en Boedo. Time Out cuenta que su pizza tiene casi 5 centímetros de altura y que la de jamón y morrones lleva aceitunas bajo el queso. Es una pizzería de barrio, de masa alta.',
     tip: 'Boedo tiene muchos cafés notables cerca: podés combinar la pizza con una vuelta por el barrio. Confirmá días y horarios en la fuente.',
