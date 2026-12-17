@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-17T17:16:45.736Z",
+  "fetchedAt": "2026-12-17T18:33:03.575Z",
   "account": {
     "viewCount": "9740",
     "subscriberCount": "11",
     "hiddenSubscriberCount": false,
-    "videoCount": "88"
+    "videoCount": "89"
   },
   "videos": [
+    {
+      "id": "OFzsr5YFaDs",
+      "title": "Cómo subir al Mirador del Obelisco sin sufrir #Shorts",
+      "publishedAt": "2026-12-17T18:31:38Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "pET79i7oVcA",
       "title": "La Flor de Almagro o Tino: ¿A o B? #Shorts",
@@ -34,7 +45,7 @@
       "title": "La Plata en tren desde Constitución: 3 planes #Shorts",
       "publishedAt": "2026-12-17T11:01:10Z",
       "privacy": "public",
-      "viewCount": "5",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "Peñón del Águila o Untertürkheim: ¿A o B? #Shorts",
       "publishedAt": "2026-12-16T21:32:06Z",
       "privacy": "public",
-      "viewCount": "15",
+      "viewCount": "14",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "¿De qué barrio es? 3 lugares de Buenos Aires #Shorts",
       "publishedAt": "2026-12-16T10:59:56Z",
       "privacy": "public",
-      "viewCount": "3",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "26",
       "likeCount": "2",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "UnYtIuBbHtE",
-      "title": "Cómo ir a la Feria de San Telmo sin sufrir #Shorts",
-      "publishedAt": "2026-12-14T18:30:08Z",
-      "privacy": "public",
-      "viewCount": "153",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-17T17:16:45.247Z",
+  "fetchedAt": "2026-12-17T18:33:03.207Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110997145566504",
+      "createdAt": "2026-12-17T18:31:37+0000",
+      "url": "https://www.facebook.com/reel/1798461881233304/",
+      "text": "¿Subir al Obelisco este finde? Tiene mirador a 67,5 metros:\nentrada online, ascensor de un minuto y 35 escalones hasta las 4 ventanas. Confirmá días y horarios ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110954959566504",
       "createdAt": "2026-12-17T15:30:51+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-14T15:30:30+0000",
       "url": "https://www.facebook.com/reel/1347235760848030/",
       "text": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo para este lunes de tormenta:\nbowling en Paloko, boulder en V_ONCE y escape room en Game House. Más planes con lluvia: h",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109801843566504",
-      "createdAt": "2026-12-14T10:59:28+0000",
-      "url": "https://www.facebook.com/reel/1200123869727380/",
-      "text": "Buenos Aires tiene 58 restaurantes en la Guía Michelin: 5 con estrella, 11 Bib Gourmand y 42 recomendados.\nY uno solo tiene dos estrellas. ¿Cuántos probaste? Lo",
       "reactions": 0,
       "comments": 0,
       "shares": 0
