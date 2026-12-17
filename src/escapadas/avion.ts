@@ -618,11 +618,11 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
       { titulo: 'Navegación por el lago Argentino', texto: 'Un paseo en barco te lleva cerca de las paredes de hielo. Es otra forma de ver el glaciar.' },
       { titulo: 'Minitrekking sobre el hielo', texto: 'Caminata guiada con crampones sobre el glaciar. Se reserva con anticipación y hay requisitos físicos.' },
       { titulo: 'Upsala y glaciares del norte', texto: 'Navegación de día completo hacia glaciares a los que solo se llega por agua.' },
-      { titulo: 'El Chaltén y Fitz Roy', texto: 'A unas tres horas por ruta, el pueblo de los senderos al cerro Fitz Roy. Un día largo o una noche.' },
+      { titulo: 'El Chaltén y Fitz Roy', texto: 'En el norte del parque, el pueblo de los senderos al cerro Fitz Roy. Un día largo o una noche.' },
       { titulo: 'Laguna Nimez', texto: 'Una reserva a minutos del pueblo para caminar y ver aves, con el lago y la estepa de fondo.' },
     ],
     comer: 'Cordero patagónico al asador, trucha y centolla, chocolate y helado de calafate: dicen que quien come calafate, vuelve.',
-    llegar: 'El aeropuerto queda a unos 20 km del pueblo; hay remises y traslados. El Perito Moreno está a unos 80 km: se llega con excursión o auto alquilado.',
+    llegar: 'El aeropuerto queda a unos 23 km del pueblo; hay remises y traslados. El Perito Moreno está a unos 80 km: se llega con excursión o auto alquilado.',
     tips: [
       'El viento es fuerte: llevá abrigo, cortaviento, gorro y guantes, incluso en verano.',
       'Reservá el glaciar, el minitrekking y las navegaciones con tiempo en temporada alta.',
@@ -630,7 +630,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-50.3379, -72.2648],
     fuentes: ['https://www.argentina.gob.ar/parquesnacionales/losglaciares', 'https://www.elcalafate.tur.ar', VUELOS_AEROLINEAS, FRECUENCIAS_VERANO],
-    verified: '2026-12-11',
+    verified: '2026-12-17',
   },
   {
     slug: 'el-chalten',

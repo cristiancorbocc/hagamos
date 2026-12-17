@@ -176,3 +176,16 @@ Candidatas en auto: Villa Lía, Altamirano, Chivilcoy (171 km, 136 min), Pergami
 Re-verificada: Merlo (Wikipedia confirma atractivos; Agencia San Luis 23/09/2026 confirma vuelo regular Aeroparque–Valle del Conlara jueves y domingos en octubre; no hallé cronograma de diciembre, lo dejé dicho en `llegar`). verified 16/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
 
 👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 68) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que pedían los tests.
+
+## 2026-12-17
+
+Sumada (en auto): Chivilcoy (171 km, 136 min por OSRM; Nominatim -34.89696, -60.01905; banda `finde`). Fuentes abiertas hoy (WebFetch): blog iúnigo 17/10/2025 (ruta 5, ~160 km, micros y tren desde Once, parque lacunario, museos, plaza) y Revista Infotigre (Almacén El Recreo, Parque Lacunario Martija, Cielos del Sur, Museo Histórico, Catedral). Ninguna fuente confirma fechas de fiestas 2026: no las puse. Sin foto propia: sale con la de referencia de categoría. Sin precios ni horarios.
+
+Re-verificadas: Escobar (temaiken.org.ar/bioparque confirma ruta 25 a 1 km de la Panamericana, acuario, aviario, La Chacra; verified 17/12) y La Plata (turismo.laplata.gob.ar confirma Catedral, Casa Curutchet, República de los Niños, Planetario y visitas guiadas gratuitas; saqué "Baxar" del texto de comer porque no lo confirmé).
+
+Candidatas en auto: Villa Lía, Altamirano, Pergamino.
+
+### En avión
+Re-verificada y corregida: El Calafate (Wikipedia: aeropuerto a 23 km del pueblo, Laguna Nimez, minitrekking, pasarelas del Perito Moreno, Upsala, navegación por Punta Bandera, Fitz Roy; Parques Nacionales: Patrimonio Mundial 1981). Corregí 20 → 23 km y saqué "tres horas" de El Chaltén en el tope (no confirmado). argentina.travel, elcalafate.tur.ar y aerolineas.com.ar no dieron contenido abierto hoy (JavaScript/404). verified 17/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests.
