@@ -17,6 +17,7 @@ $origen  = "C:\HAGAMOS_Paquete_Claude_v1.4"
 $extras  = @{
   "memoria-claude"          = "C:\Users\ACER\.claude\projects\C--HAGAMOS-Paquete-Claude-v1-4\memory"
   "fuentes-video-comercial" = "C:\Users\ACER\HAGAMOS_fuentes"
+  "tareas-programadas-claude" = "C:\Users\ACER\.claude\scheduled-tasks"
 }
 
 function Escribir($t) { $l = "{0:dd/MM/yyyy HH:mm}  {1}" -f (Get-Date), $t; Add-Content -Path $log -Value $l -Encoding utf8; Write-Output $l }
