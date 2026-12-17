@@ -26,9 +26,12 @@ try {
     if (process.argv.includes('--png')) {
       const dir = join(process.argv[process.argv.indexOf('--png') + 1] ?? join(raiz, 'reports', 'media-kit'), html.replace('.html', ''));
       mkdirSync(dir, { recursive: true });
-      await page.setViewportSize({ width: 794, height: 1123 });
-      const n = await page.locator('section.page').count();
-      for (let i = 0; i < n; i++) await page.locator('section.page').nth(i).screenshot({ path: join(dir, `pagina-${i + 1}.png`) });
+      // El media kit es una presentación 16:9 (láminas section.s, 17/12/2026); la ficha técnica sigue en A4.
+      const laminas = page.locator('section.page, section.s');
+      const apaisado = (await page.locator('section.s').count()) > 0;
+      await page.setViewportSize(apaisado ? { width: 1600, height: 900 } : { width: 794, height: 1123 });
+      const n = await laminas.count();
+      for (let i = 0; i < n; i++) await laminas.nth(i).screenshot({ path: join(dir, `pagina-${i + 1}.png`) });
     }
     await page.close();
     console.log(`Listo: ${salida}`);

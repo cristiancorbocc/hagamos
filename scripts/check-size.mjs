@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const BUDGET_KB = { js: 150, css: 11, html: 40, fuente: 20 };
+// CSS 11 → 12 kB (17/12/2026): estilos de los espacios de publicidad directa (≈1,1 kB gzip), pedido del dueño.
+const BUDGET_KB = { js: 150, css: 12, html: 40, fuente: 20 };
 
 const gz = (file) => gzipSync(readFileSync(file)).length / 1024;
 const index = readFileSync(join(dist, 'index.html'), 'utf8');
