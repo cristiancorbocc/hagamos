@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-17T18:29:53.193Z",
+  "fetchedAt": "2026-12-17T18:43:40.825Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 53,
+    "followers_count": 54,
     "follows_count": 2,
-    "media_count": 98
+    "media_count": 99
   },
   "media": [
+    {
+      "id": "17968773879255132",
+      "caption": "¿Subir al Obelisco este finde? Se puede: tiene un mirador a 67,5 metros.\n\n1. Entrada online, en la web oficial. Desde los 4 años.\n2. Ascensor para 4 personas, c",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
+      "timestamp": "2026-12-17T18:30:51+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17948595141367505",
       "caption": "¿Helado de 1933 o de 1965? Con 34 grados, sin tibios.\n\nA: La Flor de Almagro, desde 1933, de interés cultural y con más de cincuenta sabores. B: Tino, desde 196",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhDgKlTiT5V/",
       "timestamp": "2026-12-17T15:30:04+0000",
       "insights": {
-        "reach": 106,
-        "views": 117,
+        "reach": 107,
+        "views": 118,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 306,
-        "views": 376,
+        "reach": 309,
+        "views": 381,
         "saved": 3,
         "shares": 2,
         "total_interactions": 15
@@ -64,11 +80,11 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1283,
-        "views": 1448,
-        "saved": 23,
+        "reach": 1291,
+        "views": 1458,
+        "saved": 24,
         "shares": 21,
-        "total_interactions": 69
+        "total_interactions": 70
       }
     },
     {
@@ -80,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 77,
+        "reach": 79,
         "views": 91,
         "saved": 2,
         "shares": 1,
@@ -177,7 +193,7 @@
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
         "reach": 52,
-        "views": 57,
+        "views": 58,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -317,22 +333,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "17924870949244320",
-      "caption": "Buenos Aires tiene 58 restaurantes en la Guía Michelin. Uno solo tiene dos estrellas.\n\n5 con estrella, 11 Bib Gourmand y 42 recomendados.\n\n¿Cuántos probaste? Co",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
-      "timestamp": "2026-12-14T10:58:50+0000",
-      "insights": {
-        "reach": 140,
-        "views": 161,
-        "saved": 2,
-        "shares": 0,
-        "total_interactions": 4
       }
     }
   ]
