@@ -2,29 +2,6 @@
   "proceso": "docs/PLAN_GASTRONOMIA.md. Nada leído de Google Maps: fuentes abiertas, sellos con lista pública y coordenadas de OpenStreetMap. Lo publicado sale de esta lista.",
   "candidatos": [
     {
-      "id": "casa-palanti",
-      "nombre": "Casa Palanti",
-      "rubro": "restaurantes",
-      "barrio": "Palermo",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "casa-veltri",
-      "nombre": "Casa Veltri",
-      "rubro": "restaurantes",
-      "barrio": "Recoleta",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Barrio corregido: no sería Villa Devoto sino Recoleta (confirmar con OpenStreetMap o sitio oficial). Falta una fuente independiente abierta hoy y foto.",
-      "direccion": "Juncal 1642 (según una nota de búsqueda; confirmar con fuente abierta)"
-    },
-    {
       "id": "jose-el-carnicero",
       "nombre": "José El Carnicero",
       "rubro": "restaurantes",
@@ -33,18 +10,7 @@
       "fuentes": [
         "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
       ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "ness",
-      "nombre": "Ness",
-      "rubro": "restaurantes",
-      "barrio": "Villa Crespo",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+      "falta": "17/12: Forbes lo ubica en Villa Crespo; Pearl y un spotlight en Palermo (grupo de Thames); sin dirección confirmada. Recomendado, Guía Michelin 2026. Falta dirección en dos fuentes y una nota de 2026."
     },
     {
       "id": "nika-club-omakase",
@@ -53,20 +19,11 @@
       "barrio": "Palermo",
       "sello": "michelin",
       "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
+        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727",
+        "https://www.timeout.com/buenos-aires/nika-club-omakase-sushi-fabian-masuda-anniversary-october-federico-ceretto-sol-tony"
       ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "presencia",
-      "nombre": "Presencia",
-      "rubro": "restaurantes",
-      "barrio": "Villa Crespo",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
+      "falta": "17/12: Time Out (02/10/2024) confirma Nicaragua 5952, Palermo, y que abrió en octubre de 2023; Recomendado, Guía Michelin 2026. Falta una fuente de 2026 que confirme que sigue abierto y coordenadas de OSM (Nominatim no lo ubicó por nombre).",
+      "direccion": "Nicaragua 5952"
     },
     {
       "id": "osaka-buenos-aires",
@@ -87,19 +44,6 @@
         "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
       ],
       "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "sorrento",
-      "nombre": "Sorrento",
-      "rubro": "restaurantes",
-      "barrio": "Puerto Madero",
-      "direccion": "Av. Alicia Moreau de Justo 420",
-      "sello": "iconico",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/sorrento-0",
-        "https://turismo.buenosaires.gob.ar/es/categoria-general/restaurante-ic%C3%B3nico"
-      ],
-      "falta": "12/12: Turismo BA dice Av. Alicia Moreau de Justo 420 y el sitio oficial (sorrentorestaurante.com.ar) dice 410: no afirmar número hasta resolverlo. Falta coordenadas de OSM y un medio con fecha."
     },
     {
       "id": "kalis-pizza",
@@ -296,7 +240,7 @@
         "https://turismo.buenosaires.gob.ar/es/gastronomico/gardiner",
         "https://www.gardiner.com.ar"
       ],
-      "falta": "14/12: Turismo BA lo lista como Icónico (categoría, pág. 2) y restaurantesdebuenosaires.ar coincide en Av. Costanera Rafael Obligado 6311; gardiner.com.ar pide verificación anti-robot. Falta: el barrio por OSM (Nominatim no ubica el número ni 'Gardiner'; Tripadvisor dice Palermo, otras fuentes Núñez) y foto de referencia."
+      "falta": "17/12: Turismo BA lo lista como Icónico (Costanera Rafael Obligado 6311) pero no hay fuente de 2026 que confirme que sigue abierto; gardiner.com.ar pide verificación anti-robot. Falta: fuente reciente y barrio por OSM."
     },
     {
       "id": "los-maestros",
