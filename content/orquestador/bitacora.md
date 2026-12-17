@@ -273,3 +273,9 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 **Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso en 12:30, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-16` en verde). Agenda de mañana: 0 ítems vencidos en `curated-events.json`. Sin despachos.
 
 **Abierto:** 🔴 en el parte solo por atrasos de cron de GitHub ya pasados (Pistas de redes 1202 min y Resumen semanal 169 min el 14-15/12; las corridas guardaron). 🟡 Meta del mes fuera de ritmo (758 contra 5000), Directo -31 %. Sin pendientes nuevos para el dueño.
+
+## Orquestador (16/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`). Agenda: Quality Gate al día (robot 03:30 verde).
+
+**Abierto:** 🔴 del parte solo por el atraso de cron del Resumen semanal (182 min el 14/12, ya guardó). 🟡 Puntualidad Threads 74 %, Livepass/AllAccess sin leer 1 d, meta del mes fuera de ritmo, Google -35 %. Nada para el dueño hoy.

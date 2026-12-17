@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-16T14:41:41.289Z",
+  "generadoEn": "2026-12-17T02:35:28.328Z",
   "fecha": "2026-12-16",
-  "hora": "11:41",
+  "hora": "23:35",
   "general": "🔴",
   "senales": [
     {
@@ -113,13 +113,13 @@
       "area": "Redes",
       "nombre": "Rutina de redes (cola del día siguiente)",
       "arregla": "social-media-manager",
-      "estado": "🔴",
-      "nota": "la cola de mañana (2026-12-17) no existe"
+      "estado": "🟢",
+      "nota": "al día"
     }
   ],
   "turnos": {
     "estado": "🟢",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": []
   },
   "puntualidad": {
@@ -127,17 +127,17 @@
     "nota": "10/12 al 15/12: 91 % en hora (177 de 195; Instagram 95 %, Facebook 97 %, TikTok (bandeja) 95 %, YouTube 92 %, Threads 74 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
-    "estado": "🟡",
-    "nota": "faltan 1: 2026-12-17 08:00 (sin pieza)"
+    "estado": "🟢",
+    "nota": "todos los turnos tienen pieza y validan."
   },
   "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1547 páginas sin problemas"
+    "nota": "1555 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 320 ms) · 1127 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 508 ms) · 1132 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -156,15 +156,15 @@
       ],
       [
         "Permanencia promedio",
-        "201 s (▼ 4 %)"
+        "280 s (▲ 34 %)"
       ],
       [
         "Meta del mes",
-        "374 de 5000 (7.5 %) · ritmo 7 d 22/día · hace falta 290/día"
+        "370 de 5000 (7.4 %) · ritmo 7 d 21/día · hace falta 290/día"
       ],
       [
         "↳ Google",
-        "79 sesiones (▼ 35 %) · 42 s · rebote 38 %"
+        "79 sesiones (▼ 35 %) · 49 s · rebote 38 %"
       ],
       [
         "↳ Redes sociales",
@@ -172,7 +172,7 @@
       ],
       [
         "↳ Directo",
-        "50 sesiones (▼ 42 %) · 42 s · rebote 36 %"
+        "46 sesiones (▼ 47 %) · 33 s · rebote 30 %"
       ],
       [
         "↳ Otros sitios",
@@ -180,22 +180,22 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 726 contra 5000.",
+      "Meta del mes fuera de ritmo: proyección 706 contra 5000.",
       "Google cayó 35 % contra la semana anterior.",
-      "Directo cayó 42 % contra la semana anterior."
+      "Directo cayó 47 % contra la semana anterior."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "427 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-15, 1 d), AllAccess (desde 2026-12-15, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 415 de 1000 hasta el 06/01 (19 por día)",
+    "nota": "429 planes vigentes · fuentes abiertas sin leer: Livepass (desde 2026-12-15, 1 d), AllAccess (desde 2026-12-15, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 413 de 1000 hasta el 06/01 (19 por día)",
     "cuenta": {
-      "total": 427,
+      "total": 429,
       "stand-up": 14,
       "Otros": 17,
       "Infantil": 18,
-      "Paseo": 25,
+      "Paseo": 26,
       "Música": 218,
-      "Deporte": 5,
+      "Deporte": 6,
       "Teatro": 39,
       "Danza": 9,
       "Exposición": 34,
@@ -242,8 +242,12 @@
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
       "estado": "🔴",
-      "atrasoMin": 169,
-      "nota": "tocaba 12-14 09:00 ART; guardó 12-14 11:52, atraso 169 min"
+      "atrasoMin": 182,
+      "nota": "tocaba 12-14 08:47 ART; guardó 12-14 11:52, atraso 182 min"
     }
-  ]
+  ],
+  "fallosRedes": {
+    "estado": "🟢",
+    "nota": "sin fallos sin recuperar (ayer y hoy)"
+  }
 }
