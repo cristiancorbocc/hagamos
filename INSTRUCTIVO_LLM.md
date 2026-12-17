@@ -57,7 +57,7 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 | Capa | Dónde está | Qué hace |
 |---|---|---|
 | GitHub Actions | `.github/workflows/*.yml` | Agenda diaria 03:30, CI, subida a producción, publicación en redes, guardián, reportes, alarma por mail |
-| Rutinas de Claude en la nube | IDs `trig_…` en `ESTADO.md` (son de la cuenta de Claude del dueño) | Curadores (agenda, escapadas, gastronomía), SEO/GEO, mejora diaria, orquestador 11:30 y 23:30, redes |
+| Rutinas de Claude en la nube | IDs `trig_…` en `ESTADO.md` (son de la cuenta de Claude del dueño) | Curadores (agenda, escapadas, gastronomía), SEO/GEO, mejora diaria, orquestador 11:30 y 23:30, redes. **Prompts completos: `docs/RUTINAS_NUBE.md`** |
 | Agentes | `.claude/agents/*.md` | Roles con instrucciones: curador-agenda, curador-escapadas, curador-gastronomico, analista-seo-geo, guardian-sitio, guardian-ux, orquestador (COO), social-media-manager y su equipo de redes |
 | Skills | `.claude/skills/*/SKILL.md` | Criterios de cada tema (marca, contenido, lugares, UX, SEO, redes, video, seguridad) |
 | Worker de Cloudflare | `infra/reloj-redes/`, `infra/fichas/` | Reloj que dispara las redes a horario; formulario "Mejorar mi ficha" |
@@ -102,8 +102,8 @@ Cada paso termina con `npm run check` en verde antes de seguir.
    **solo** en GitHub → Settings → Secrets y en `.env.local` (nunca en el código). Cómo conectar cada red:
    `docs/REDES_CONEXION.md`.
 7. **Robots.** Revisar en cada workflow de `.github/workflows/` los horarios (están en hora de Argentina convertida a
-   UTC) y que apunten a las cuentas nuevas. Recrear las rutinas de Claude en la nube con los prompts de
-   `.claude/commands/` y `docs/AGENTES.md` (los IDs `trig_…` de `ESTADO.md` no sirven en otra cuenta).
+   UTC) y que apunten a las cuentas nuevas. Recrear las rutinas de Claude en la nube con los prompts textuales de
+   `docs/RUTINAS_NUBE.md` (horario, modelo e instrucciones de cada una), `.claude/commands/` y `docs/AGENTES.md` (los IDs `trig_…` de `ESTADO.md` no sirven en otra cuenta).
 8. **Primer contenido.** Correr los curadores hasta tener una base creíble (lugares con foto real y fuente) antes de
    prender la indexación (`INDEXING_ENABLED` en `src/config/site.ts`) y las redes.
 9. **Redes al final.** Probar con `dry-run` (`scripts/social/*.mjs`), validar con `scripts/social/validate.mjs`, y
