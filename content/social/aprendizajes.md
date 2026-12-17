@@ -61,3 +61,10 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 - Feria con dato de uso (San Telmo, 14/12 15:30) ganó en las tres redes: IG 148 con 4 guardados, TikTok 310, YouTube 151.
 - Guía Michelin a las 08:00: TikTok 442, 3,2x la vara. Clima a las 12:30 ("¿Hoy llueve?"): IG 29, -76 %.
 - Sitio: Organic Social 27 de 374 sesiones del mes; las visitas desde redes casi no se quedan.
+
+## 2026-12-17 (redes-datos, exploración; vara IG 119, TikTok 137, YouTube 40)
+- 15/12 20:30 "3 planes gratis este finde": IG 1347 de alcance (1590 vistas, 18 guardados, 19 compartidos) con 39 seguidores; TikTok 95, YouTube 31. Sin confirmar impulso pagado: no se cuenta como orgánico hasta confirmarlo. El 16/12 "Tres planes de Navidad este finde" dio 135 de alcance (normal).
+- 15/12 15:30 "¿Esto es Londres? No, es Caballito": TikTok 407 (14 likes, +143 %) y IG 75 de alcance (-60 %). La misma pieza rinde distinto por red.
+- 15/12 18:30 "Don Julio o El Mirasol de Boedo": YouTube 138 (+203 %); IG 52 (-72 %).
+- Estilo 15/12: papel +45 % (n=4), naranja -25 % (n=3), noche -34 % (n=3). Pista.
+- Sitio: 400 sesiones hasta el 16/12 (8 % de 5.000; ritmo 21/día, hacen falta 307). Visitas de redes que se quedan: 0 a 1 por publicación; sin `utm_content` no se atribuye ninguna sesión a una pieza.
