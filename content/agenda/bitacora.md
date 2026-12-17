@@ -321,3 +321,8 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Sumadas: 0. Re-verificadas: 4** (Mel Muñiz, Sade e Impertinente Señorita Orquesta en Bebop, con la grilla oficial; Voces cruzadas en el Colón). **Sacadas: 0.** El calendario del Colón confirma Cascanueces (17 al 29/12) y Un sueño navideño; los shows de Bebop de la semana (James Carter, Getz & Gilberto, Gingersoul, Big Band, Back to Black) ya estaban cargados.
 - **No se pudo:** malba.org.ar/agenda no trae fechas; proa.org devolvió 404 en la ficha de la muestra (Industria sigue con su URL anterior, sin re-verificar). Bourbon Sweethearts (25/12, Bebop) no figura en la grilla de hoy: revisar. Quedan ~25 planes de 10+ días sin re-verificar (LINDA, buenosaires.gob.ar/descubrir, Multiteatro, Astral, Konex), sin abrir en esta corrida.
 - Descubrimiento y barrido de boleterías: no se hicieron hoy (corrida acotada). Cuota 40/40/20: 0/0/0.
+
+## 2026-12-17 — corrida diaria de la nube
+- **Sumadas: 0. Re-verificadas: 0. Sacadas: 0.** Solo se pudo abrir Livepass: 46 funciones del 17 al 30/12, 0 faltaban (CCNU y Café Berlín ya estaban cargados; Club Re Quilmes, San Miguel y el Hipódromo de La Plata son fuera de la Ciudad).
+- **No abren desde la nube:** teatrocolon.org.ar y nicetoclub.com (verificación anti-robot), atrapalo.com.ar (no carga), turismo.buenosaires.gob.ar/es/agenda (404), bebop.com.ar (dominio sin resolver). Sin fuente oficial abierta no se publicó nada. Quedan ~25 planes de 10+ días sin re-verificar (LINDA, buenosaires.gob.ar/descubrir, Multiteatro, Astral, Konex). Descubrimiento y salas: no se hicieron.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de salas y de la Ciudad (docs/AGENTES.md).
