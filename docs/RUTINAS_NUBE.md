@@ -1,10 +1,10 @@
 # Rutinas de Claude en la nube: instrucciones completas
 
 > Copia textual de las instrucciones (prompts) de las rutinas que corren en la nube de Claude (claude.ai → Code →
-> Rutinas / tareas programadas), tomada el 17/12/2026 (dueño: "copialas"). Las rutinas viven en la cuenta de Claude del
-> dueño: si se cambian allá, este archivo queda viejo; actualizalo. Para replicar el proyecto en otra cuenta o ciudad
-> (ver `INSTRUCTIVO_LLM.md`), creá una rutina por sección con el mismo horario, el repo propio conectado y el prompt de
-> abajo, cambiando lo que sea de Buenos Aires.
+> Rutinas / tareas programadas). Última actualización: 17/12/2026. La rearma sola cada lunes la tarea de la compu
+> "che-hagamos-rutinas-nube" con `scripts/respaldo/rutinas-nube.mjs` (dueño, 17/12/2026). Para replicar el proyecto
+> en otra cuenta o ciudad (ver `INSTRUCTIVO_LLM.md`), creá una rutina por sección con el mismo horario, el repo propio
+> conectado y el prompt de abajo, cambiando lo que sea de Buenos Aires.
 >
 > Horarios: el cron está en UTC; la hora de Argentina (UTC−3) va al lado. Los IDs `trig_…` son de la cuenta original y
 > no sirven en otra.
