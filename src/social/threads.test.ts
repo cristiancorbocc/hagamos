@@ -232,7 +232,24 @@ describe('Threads: reintento por "Invalid Link Attachment" (orquestador, 14/12/2
     vi.unstubAllGlobals();
     expect(r.id).toBe('p1');
     expect(intentos).toBe(3);
-    expect(esperas.slice(0, 2)).toEqual(ESPERAS_LINK_MS);
+    expect(esperas.slice(0, 2)).toEqual((ESPERAS_LINK_MS as number[]).slice(0, 2));
+  });
+
+  it('RED-02: la tarjeta tarda más de 90 s en leerse y igual sale en la misma corrida, dentro de ±10 min', async () => {
+    let intentos = 0;
+    vi.stubGlobal('fetch', async (u: URL | string, init?: { method?: string }) => {
+      const url = String(u);
+      if (url.endsWith('/threads') && init?.method === 'POST') return ++intentos < 5 ? resp(linkInvalido, false) : resp({ id: 'c1' });
+      if (url.includes('/c1')) return resp({ status: 'FINISHED' });
+      if (url.endsWith('/threads_publish')) return resp({ id: 'p1' });
+      return resp({ permalink: 'https://www.threads.com/@chehagamos/post/x' });
+    });
+    let esperado = 0;
+    const r = await publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async (ms: number) => { esperado += ms; } });
+    vi.unstubAllGlobals();
+    expect(r.id).toBe('p1');
+    expect((ESPERAS_LINK_MS as number[]).reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(9 * 60000);
+    expect(esperado).toBeGreaterThan(90000);
   });
 
   it('después de los reintentos, el error sigue saliendo', async () => {

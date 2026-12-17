@@ -38,12 +38,19 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: redes
-  cancel-in-progress: false
+# Dos carriles (auditoría RED-09, 17/12/2026). Antes el grupo era del flujo entero: el turno de publicar esperaba detrás
+# de "Adelantar videos" de la corrida anterior (hasta 16 min, con apt, pip, npm ci y Remotion). Ahora el grupo es de cada
+# trabajo: "turno" (publicar) y "producir" (adelantar) no se esperan entre sí.
+#   redes           -> turno: UNA sola corrida de publicar a la vez y sin cancelar la que está andando (protección del 09/12
+#                      contra publicar dos veces: la segunda arranca con el main de ahora y ve lo ya publicado).
+#   redes-producir  -> producir: adelanta videos, placas y mapas de los turnos que vienen; nunca publica.
+# NO volver a poner "concurrency" a nivel del flujo ni sumar un paso que publique en "producir".
 
 jobs:
   turno:
+    concurrency:
+      group: redes
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     # Remotion tarda 1 o 2 minutos por video; video.mjs corta a los 14 minutos y deja el resto para la próxima corrida.
     # 45 minutos: video del turno + publicar + adelantar los videos de los próximos turnos (16 como máximo).
@@ -262,46 +269,6 @@ jobs:
           if [ "$toca" != "si" ]; then exit 0; fi
           if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
           node scripts/social/pinterest.mjs run
-      # Adelantar videos (después de publicar, sin apuro): los de los próximos turnos de hoy y, si sobra tiempo, los de
-      # mañana. Así cada turno encuentra su video listo y sale en hora. Una pieza que falle acá avisa con ::error:: y se
-      # reintenta en la corrida siguiente, horas antes de su turno.
-      - name: Adelantar videos de los próximos turnos
-        id: adelantar
-        if: ${{ !cancelled() && github.event_name != 'push' }}
-        continue-on-error: true
-        timeout-minutes: 16
-        run: |
-          # Mapas reales de OpenStreetMap que falten (mini-mapa de placas y videos; tope de 4 min, nunca antes de publicar).
-          node scripts/social/mapa-real.mjs --cola --tope 240 || true
-          # Placas que faltan y, sin apuro, las dibujadas con el diseño anterior o sin mapa real (solo lo no publicado).
-          pl="$(node scripts/social/cobertura.mjs --sin-placas) $(node scripts/social/cobertura.mjs --zonas-viejas)"
-          if [ -n "$(echo $pl)" ]; then
-            if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
-            for s in $pl; do node scripts/social/render.mjs "$s" || true; done
-          fi
-          hoy=$(node scripts/social/video.mjs hoy --check)
-          man=$(node scripts/social/video.mjs manana --check)
-          if [ "$hoy" = "si" ] || [ "$man" = "si" ]; then
-            if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
-            if [ "$(node scripts/social/video.mjs hoy --remotion)$(node scripts/social/video.mjs manana --remotion)" != "nono" ] && [ ! -d remotion/node_modules ]; then npm ci --prefix remotion --no-audit --no-fund; fi
-            command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
-            pip install -q --require-hashes -r scripts/social/requirements-tts.txt || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
-            if [ "$hoy" = "si" ]; then node scripts/social/video.mjs hoy; fi
-            if [ "$man" = "si" ]; then node scripts/social/video.mjs manana; fi
-          fi
-      # Solo si adelantar terminó bien (outcome, antes de continue-on-error): un render cortado a mitad no se sube.
-      - name: Guardar los videos adelantados
-        if: ${{ !cancelled() && github.event_name != 'push' && steps.adelantar.outcome == 'success' }}
-        env:
-          GIT_PUSH_TOKEN: ${{ github.token }}
-          SUBIDA_TOKEN: ${{ github.token }}
-          # Medios vivos (fase A, 12/12/2026): el Release medios-vivos recibe también los binarios (scripts/social/medios-vivos.mjs).
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ -z "$(git status --porcelain -- public/redes content/social/mapas)" ]; then echo "Videos, placas y mapas al día."; exit 0; fi
-          git config user.name "hagamos-redes-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          node scripts/social/guardar.mjs -m "Redes: videos adelantados de los próximos turnos" public/redes content/social/mapas || echo "::warning::Los videos adelantados quedan para el guardado del final del turno."
       - name: Tablero de resultados
         if: always() && github.event_name != 'push'
         run: |
@@ -373,3 +340,74 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             node scripts/social/guardar.mjs -m "Redes: poda de medios publicados hace más de 3 días" public/redes content/social/podado.json
           ) || echo "::warning::La poda de medios falló; no afecta la publicación y se reintenta en la próxima corrida de las 22:00."
+
+  # Producción pesada fuera del carril de publicar (RED-09). Corre cuando el turno terminó (needs; always() para que
+  # también corra si el turno falló: antes "Adelantar" corría igual con continue-on-error). Si falla, el turno ya
+  # publicó y guardó; lo que no se adelantó se reintenta en la corrida siguiente, horas antes de su turno.
+  producir:
+    needs: turno
+    if: ${{ always() && github.event_name != 'push' }}
+    concurrency:
+      group: redes-producir
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # El main de AHORA (trae el registro y los videos que guardó el turno).
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            remotion/package-lock.json
+      - name: Voces de Chatterbox (caché)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/voz-cb
+          key: voz-cb-turno-${{ github.run_id }}
+          restore-keys: voz-cb-
+      # Adelantar videos (después de publicar, sin apuro): los de los próximos turnos de hoy y, si sobra tiempo, los de
+      # mañana. Así cada turno encuentra su video listo y sale en hora. Una pieza que falle acá avisa con ::error:: y se
+      # reintenta en la corrida siguiente, horas antes de su turno.
+      - name: Adelantar videos de los próximos turnos
+        id: adelantar
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 16
+        run: |
+          # Mapas reales de OpenStreetMap que falten (mini-mapa de placas y videos; tope de 4 min, nunca antes de publicar).
+          node scripts/social/mapa-real.mjs --cola --tope 240 || true
+          # Placas que faltan y, sin apuro, las dibujadas con el diseño anterior o sin mapa real (solo lo no publicado).
+          pl="$(node scripts/social/cobertura.mjs --sin-placas) $(node scripts/social/cobertura.mjs --zonas-viejas)"
+          if [ -n "$(echo $pl)" ]; then
+            if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
+            for s in $pl; do node scripts/social/render.mjs "$s" || true; done
+          fi
+          hoy=$(node scripts/social/video.mjs hoy --check)
+          man=$(node scripts/social/video.mjs manana --check)
+          if [ "$hoy" = "si" ] || [ "$man" = "si" ]; then
+            if [ ! -d node_modules ]; then npm ci --no-audit --no-fund; fi
+            if [ "$(node scripts/social/video.mjs hoy --remotion)$(node scripts/social/video.mjs manana --remotion)" != "nono" ] && [ ! -d remotion/node_modules ]; then npm ci --prefix remotion --no-audit --no-fund; fi
+            command -v ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+            pip install -q --require-hashes -r scripts/social/requirements-tts.txt || echo "::warning::sin edge-tts: los videos con voz salen con música sola"
+            if [ "$hoy" = "si" ]; then node scripts/social/video.mjs hoy; fi
+            if [ "$man" = "si" ]; then node scripts/social/video.mjs manana; fi
+          fi
+      # Solo si adelantar terminó bien (outcome, antes de continue-on-error): un render cortado a mitad no se sube.
+      - name: Guardar los videos adelantados
+        if: ${{ !cancelled() && steps.adelantar.outcome == 'success' }}
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+          # Medios vivos (fase A, 12/12/2026): el Release medios-vivos recibe también los binarios (scripts/social/medios-vivos.mjs).
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- public/redes content/social/mapas)" ]; then echo "Videos, placas y mapas al día."; exit 0; fi
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/social/guardar.mjs -m "Redes: videos adelantados de los próximos turnos" public/redes content/social/mapas || echo "::warning::Los videos adelantados quedan para el guardado del final del turno."

@@ -4,7 +4,7 @@
 // el mismo aviso (editar no manda mail). Con la próxima corrida verde, lo cierra solo. El orquestador lee los avisos
 // abiertos en cada parte y despacha el arreglo.
 // Uso: GITHUB_TOKEN=… GITHUB_REPOSITORY=dueño/repo node scripts/alarma.mjs [--prueba]  (--prueba no escribe nada)
-import { ETIQUETA, ROBOTS, cuerpo, decidir, marca, pasosFallidos } from './lib/alarma.mjs';
+import { ETIQUETA, RELOJ, ROBOTS, cuerpo, cuerpoReloj, decidir, decidirReloj, marca, pasosFallidos } from './lib/alarma.mjs';
 
 const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo, GITHUB_REPOSITORY_OWNER: dueno } = process.env;
 const prueba = process.argv.includes('--prueba');
@@ -66,5 +66,33 @@ for (const robot of ROBOTS) {
     problemas++;
     console.log(`::warning::${robot.nombre}: ${String(e.message).slice(0, 160)}`);
   }
+}
+// Latido del reloj de redes (RED-10): el Worker tiene que haber disparado (workflow_dispatch) cada turno.
+try {
+  const datos = await api('/actions/workflows/redes.yml/runs?event=workflow_dispatch&per_page=30');
+  if (datos) {
+    const aviso = abiertos.find((i) => (i.body ?? '').includes(marca(RELOJ.archivo)));
+    const d = decidirReloj(Date.now(), datos.workflow_runs ?? [], Boolean(aviso));
+    if (d.accion !== 'nada') {
+      console.log(`${RELOJ.nombre}: ${d.accion} (turno ${d.turno.hora})`);
+      if (!prueba && token) {
+        if (d.accion === 'cerrar') {
+          await api(`/issues/${aviso.number}/comments`, { method: 'POST', body: { body: 'El Worker volvió a disparar los turnos.' } });
+          await api(`/issues/${aviso.number}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'completed' } });
+        } else if (d.accion === 'actualizar') {
+          const texto = cuerpoReloj(d.turno);
+          if (aviso.body !== texto) await api(`/issues/${aviso.number}`, { method: 'PATCH', body: { body: texto } });
+        } else {
+          await api('/issues', {
+            method: 'POST',
+            body: { title: `🚨 Robot caído: ${RELOJ.nombre}`, labels: [ETIQUETA], body: `${cuerpoReloj(d.turno)}\n\n@${dueno ?? repo.split('/')[0]}` },
+          });
+        }
+      }
+    }
+  }
+} catch (e) {
+  problemas++;
+  console.log(`::warning::${RELOJ.nombre}: ${String(e.message).slice(0, 160)}`);
 }
 console.log(`Alarma revisada: ${ROBOTS.length} robots, ${abiertos.length} avisos abiertos antes de revisar, ${problemas} sin dato.`);

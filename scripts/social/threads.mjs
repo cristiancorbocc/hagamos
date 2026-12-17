@@ -415,7 +415,11 @@ async function th(path, { method = 'GET', form = {}, token }) {
  * tarjeta del link; el reintento de 15 min después siempre sale. Era la causa de casi todo el atraso de Threads (9 de 9
  * corridas en rojo del 11 al 14/12/2026, orquestador): ahora se reintenta en la misma corrida, a los 30 y a los 60 s.
  */
-export const ESPERAS_LINK_MS = [30000, 60000];
+// RED-02 (17/12/2026): con 30 y 60 s no alcanzaba. El turno de las 08:00 (content/social/turnos/2026-12-17.json) intentó a
+// las 07:59, falló con 4279047 tras los dos reintentos (~90 s) y salió recién en la corrida de T+12, cuando la tarjeta del
+// link (URL única por pieza con utm_content, nunca vista) ya estaba leída. Se espera hasta ~7,5 min en total (30+60+90+120+150 s):
+// Threads sale entre T y T+9, dentro de los ±10 min, en la misma corrida que las otras redes.
+export const ESPERAS_LINK_MS = [30000, 60000, 90000, 120000, 150000];
 /** @param {string} msg */
 export const esLinkInvalido = (msg) => /Invalid Link Attachment|4279047/i.test(msg);
 

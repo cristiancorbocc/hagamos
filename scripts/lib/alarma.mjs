@@ -85,3 +85,65 @@ export function pasosFallidos(jobs) {
       return pasos.length ? `${j.name}: ${pasos.join(', ')}` : j.name;
     });
 }
+
+// Latido del reloj de redes (RED-10, 17/12/2026): el Worker de Cloudflare (infra/reloj-redes/worker.mjs) pide redes.yml
+// con workflow_dispatch a T−3 y T+12 de CADA turno de TURNOS_UTC, haya pieza o no, feriado o no (la cadencia de 6 u 4 por
+// día la decide el robot, no el Worker). Si pasaron más de 10 minutos del turno y GitHub no registra ningún
+// workflow_dispatch de redes.yml creado desde 10 minutos antes del turno, el Worker no disparó.
+import { TURNOS_UTC } from '../../infra/reloj-redes/worker.mjs';
+
+export const RELOJ = { archivo: 'reloj-redes', nombre: 'Reloj de redes (Worker)' };
+/** Minutos después del turno que se espera antes de dar la alarma (el Worker pide a T−3). */
+export const RELOJ_GRACIA_MIN = 10;
+/** Cuánto hacia atrás se mira el último turno (más viejo que esto ya no se alarma). */
+export const RELOJ_VENTANA_MIN = 180;
+
+/** Último turno vencido (epoch ms y "HH:MM" de Buenos Aires) cuyo plazo de gracia ya pasó, dentro de la ventana; o null. */
+export function turnoVencido(ahora, turnosUtc = TURNOS_UTC) {
+  const dia = Math.floor(ahora / 86400e3) * 86400e3;
+  let mejor = null;
+  for (const delta of [-1, 0]) {
+    for (const hhmm of turnosUtc) {
+      const [h, m] = hhmm.split(':').map(Number);
+      const t = dia + delta * 86400e3 + (h * 60 + m) * 60e3;
+      const pasaron = (ahora - t) / 60e3;
+      if (pasaron > RELOJ_GRACIA_MIN && pasaron <= RELOJ_VENTANA_MIN && (!mejor || t > mejor.t)) mejor = { t, hora: horaBAdeEpoch(t) };
+    }
+  }
+  return mejor;
+}
+
+const horaBAdeEpoch = (t) => new Date(t - 3 * 3600e3).toISOString().slice(11, 16);
+
+/**
+ * ¿El Worker disparó ese turno? `runs` = corridas de redes.yml (cualquier estado). Cuenta un workflow_dispatch creado
+ * desde 10 minutos antes del turno. Devuelve { turno, disparo } o null si no hay turno vencido que evaluar.
+ */
+export function evaluarReloj(ahora, runs, turnosUtc = TURNOS_UTC) {
+  const turno = turnoVencido(ahora, turnosUtc);
+  if (!turno) return null;
+  const desde = turno.t - 10 * 60e3;
+  const disparo = (runs ?? []).some((r) => r.event === 'workflow_dispatch' && Date.parse(r.created_at) >= desde);
+  return { turno, disparo };
+}
+
+/** Misma convención que decidir(): 'abrir', 'cerrar' o 'nada' (si falta la lista de corridas no se alarma). */
+export function decidirReloj(ahora, runs, abierto, turnosUtc = TURNOS_UTC) {
+  const ev = evaluarReloj(ahora, runs, turnosUtc);
+  if (!ev) return { accion: 'nada' };
+  if (ev.disparo) return { accion: abierto ? 'cerrar' : 'nada', turno: ev.turno };
+  return { accion: abierto ? 'actualizar' : 'abrir', turno: ev.turno };
+}
+
+export function cuerpoReloj(turno) {
+  return [
+    marca(RELOJ.archivo),
+    `**${RELOJ.nombre}**: el reloj de redes (Worker) no disparó el turno de las ${turno.hora} (hora de Buenos Aires). ` +
+      'Pasaron más de 10 minutos y GitHub no registra ninguna corrida de redes.yml pedida por el Worker para ese turno.',
+    '',
+    'Qué mirar: Cloudflare → Workers → reloj-redes → Logs / Triggers (crons) y que el secreto GITHUB_TOKEN del Worker no haya vencido.',
+    'Mientras tanto, el cron de respaldo de GitHub (T+23) publica con atraso.',
+    '',
+    'Este aviso se cierra solo cuando el Worker vuelve a disparar un turno.',
+  ].join('\n');
+}
