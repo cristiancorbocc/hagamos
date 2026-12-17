@@ -3171,6 +3171,76 @@ h3,
   margin-top: var(--s2);
 }
 
+/* Tabla de formatos de /publicidad (17/12/2026): se desliza de costado en el celular, sin romper la página. */
+.legal-tabla {
+  overflow-x: auto;
+  margin-block: var(--s4);
+}
+
+.legal-tabla table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.legal-tabla th,
+.legal-tabla td {
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-tabla thead th {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* En el celular cada formato es una ficha apilada: nada se desliza de costado. */
+@media (max-width: 40rem) {
+  .legal-tabla table {
+    min-width: 0;
+  }
+
+  .legal-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .legal-tabla tr,
+  .legal-tabla th,
+  .legal-tabla td {
+    display: block;
+    padding-inline: 0;
+  }
+
+  .legal-tabla tr {
+    padding-block: var(--s3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .legal-tabla th,
+  .legal-tabla td {
+    border-bottom: 0;
+    padding-block: var(--s1);
+  }
+
+  .legal-tabla td + td {
+    color: var(--ink-muted);
+  }
+}
+
+.legal-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+}
+
 /* Selector de idioma (ES / EN), al lado de la lupa. */
 .header-lang {
   display: inline-flex;

@@ -12,6 +12,21 @@ const renderAt = (path: string) => {
 };
 
 describe('páginas de confianza', () => {
+  it('/publicidad: media kit, botón de mail con asunto fijo, sin precios ni formulario; se llega desde el pie', async () => {
+    const { container } = renderAt('/publicidad');
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Publicitá en Che, hagamos');
+    for (const name of ['Formatos', 'Qué medimos y te mandamos', 'Cómo empezar'])
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Escribinos para anunciar' }).getAttribute('href')).toMatch(
+      /^mailto:chehagamos@gmail\.com\?subject=Publicidad%20en%20Che%2C%20hagamos&body=/,
+    );
+    expect(screen.getByRole('link', { name: /media kit/ })).toHaveAttribute('href', '/publicidad/media-kit-che-hagamos.pdf');
+    const main = container.querySelector('article.legal')?.textContent ?? '';
+    expect(main).not.toMatch(/\$\s?\d|\bapp\b/i);
+    expect(container.querySelector('article.legal form')).toBeNull();
+    expect(container.querySelector('footer a[href="/publicidad"]')).not.toBeNull();
+  });
+
   it('rutas propias', () => {
     expect(matchRoute('/privacidad')).toEqual({ name: 'legal', page: 'privacidad' });
     expect(matchRoute('/quienes-somos')).toEqual({ name: 'legal', page: 'quienes-somos' });

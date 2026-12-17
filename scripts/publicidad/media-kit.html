@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Che, hagamos · Media kit de publicidad</title>
+<!-- Media kit (dueño, 17/12/2026): sin precios ni números de tráfico por ahora. Se convierte a PDF con
+     scripts/publicidad/media-kit.mjs → public/publicidad/media-kit-che-hagamos.pdf. Mismos formatos que /publicidad. -->
+<style>
+  @font-face { font-family: 'Archivo'; src: url('../../src/assets/fonts/archivo-latin-800.woff2') format('woff2'); font-weight: 700 900; }
+  @page { size: A4; margin: 0; }
+  :root { --brand: #ff4a1c; --ink: #121212; --muted: #5b5b5f; --paper: #f6f5f2; --border: #e4e2dd; --sun: #ffc21a; --tint: #ffe6de; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Inter, Roboto, system-ui, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 17mm; page-break-after: always; position: relative; background: #fff; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: 'Archivo', 'Segoe UI', sans-serif; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-size: 22pt; margin-bottom: 6mm; }
+  h3 { font-size: 12pt; margin-bottom: 2mm; }
+  p { margin: 0 0 3mm; }
+  .kicker { font-weight: 700; color: #c42b0e; text-transform: uppercase; letter-spacing: 0.08em; font-size: 8.5pt; margin-bottom: 2mm; }
+  .pie { position: absolute; bottom: 10mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); border-top: 1px solid var(--border); padding-top: 3mm; }
+
+  /* Portada */
+  .portada { background: var(--brand); padding: 0; }
+  .portada img { width: 100%; display: block; }
+  .portada .texto { padding: 12mm 17mm; }
+  .portada h1 { font-size: 40pt; line-height: 1; color: var(--ink); }
+  .portada .sub { font-size: 15pt; margin-top: 5mm; max-width: 150mm; }
+  .portada .web { margin-top: 12mm; font-weight: 700; font-size: 12pt; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .caja { background: var(--paper); border-radius: 4mm; padding: 5mm; }
+  .caja p { margin: 0; color: #2b2b2e; }
+  .lead { font-size: 13pt; margin-bottom: 7mm; max-width: 165mm; }
+
+  /* Maquetas de celular */
+  .tel { border: 2.2mm solid var(--ink); border-radius: 7mm; padding: 3mm 2.5mm; height: 120mm; background: var(--paper); display: flex; flex-direction: column; gap: 2mm; overflow: hidden; }
+  .tel > * { flex-shrink: 0; }
+  .tel .barra { height: 5mm; border-radius: 1.5mm; background: #fff; border: 1px solid var(--border); display: flex; align-items: center; padding-left: 2mm; font-family: 'Archivo', sans-serif; font-size: 6.5pt; }
+  .tel .titulo { font-family: 'Archivo', sans-serif; font-size: 9pt; margin: 1mm 0 0; }
+  .org { background: #fff; border: 1px solid var(--border); border-radius: 2mm; display: flex; gap: 2mm; padding: 1.5mm; }
+  .org .foto { width: 13mm; height: 10mm; border-radius: 1mm; background: #d9d6cf; flex: none; }
+  .org .l { flex: 1; }
+  .org .l i { display: block; height: 1.6mm; background: #d9d6cf; border-radius: 1mm; margin: 1mm 0; }
+  .org .l i + i { width: 60%; }
+  .txt i { display: block; height: 1.5mm; background: #d9d6cf; border-radius: 1mm; margin: 1.2mm 0; }
+  .txt i:nth-child(3n) { width: 75%; }
+  .ad { border: 0.6mm solid var(--brand); background: var(--tint); border-radius: 2mm; padding: 1.5mm 2mm; font-size: 7pt; font-weight: 700; display: flex; flex-direction: column; justify-content: center; gap: 0.6mm; }
+  .ad small { font-weight: 600; color: #c42b0e; text-transform: uppercase; font-size: 5.8pt; letter-spacing: 0.06em; }
+  .ad.alto { min-height: 22mm; }
+  .ad.vertical { min-height: 26mm; }
+  .ad.fina { min-height: 7mm; }
+  .tel-pie { text-align: center; margin-top: 3mm; font-weight: 700; font-size: 9.5pt; }
+  .tel-pie span { display: block; font-weight: 400; color: var(--muted); font-size: 8.5pt; }
+
+  .compu { margin-top: 5mm; border: 1.6mm solid var(--ink); border-radius: 3mm; padding: 3mm; background: var(--paper); display: flex; flex-direction: column; gap: 2.5mm; }
+  .compu .barra { height: 6mm; border-radius: 1.5mm; background: #fff; border: 1px solid var(--border); display: flex; align-items: center; padding-left: 2mm; font-family: 'Archivo', sans-serif; font-size: 7pt; }
+  .compu .fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .org.v { flex-direction: column; }
+  .org.v .foto { width: 100%; height: 14mm; }
+  .ad.ancho { min-height: 13mm; align-items: center; }
+  .portada h1 { font-size: 48pt; }
+  .portada .lista { margin-top: 8mm; display: flex; gap: 4mm; flex-wrap: wrap; }
+  .portada .lista span { background: var(--ink); color: #fff; border-radius: 20mm; padding: 2mm 5mm; font-weight: 700; font-size: 10.5pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 2.4mm 2mm; border-bottom: 1px solid var(--border); }
+  thead th { color: var(--muted); font-weight: 600; font-size: 8.5pt; }
+  tbody th { font-family: 'Archivo', sans-serif; font-weight: 800; width: 34mm; }
+  ul.check { padding: 0; margin: 0; list-style: none; }
+  ul.check li { padding-left: 6mm; position: relative; margin-bottom: 2.2mm; }
+  ul.check li::before { content: ''; position: absolute; left: 0; top: 1.6mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--brand); }
+  .pasos { counter-reset: p; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 6mm 0 9mm; }
+  .pasos div { counter-increment: p; background: var(--paper); border-radius: 4mm; padding: 5mm 4mm; }
+  .pasos div::before { content: counter(p); display: inline-flex; width: 8mm; height: 8mm; border-radius: 50%; background: var(--brand); align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; margin-bottom: 3mm; }
+  .contacto { background: var(--ink); color: #fff; border-radius: 5mm; padding: 9mm; }
+  .contacto h3 { font-size: 18pt; color: #fff; }
+  .contacto .mail { font-family: 'Archivo', sans-serif; font-size: 20pt; color: var(--brand); margin: 3mm 0; }
+  .contacto p { color: #e7e7ea; }
+  .albus { position: absolute; right: 17mm; bottom: 22mm; width: 42mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="page portada">
+  <img src="../../public/marca/hero-ancho.webp" alt="">
+  <div class="texto">
+    <div class="kicker" style="color:#121212">Media kit · Publicidad</div>
+    <h1>Che, hagamos</h1>
+    <p class="sub">La guía para encontrar qué hacer en Buenos Aires. Tu marca, en el momento en que la gente decide a dónde ir.</p>
+    <div class="lista"><span>Tarjetas destacadas</span><span>Banners</span><span>Video</span><span>Carrusel</span><span>Guías patrocinadas</span><span>Web + redes</span></div>
+    <p class="web">www.chehagamos.com/publicidad</p>
+  </div>
+</section>
+
+<!-- 2. Quiénes somos -->
+<section class="page">
+  <div class="kicker">Quiénes somos</div>
+  <h2>Qué hacer en Buenos Aires, verificado y en un solo lugar</h2>
+  <p class="lead">Che, hagamos reúne la agenda de la Ciudad, lugares para comer, beber y pasear, escapadas cerca, guías y juegos. Cada plan se verifica en su fuente oficial. Para usarlo no hace falta registrarse ni descargar nada.</p>
+  <div class="grid3" style="margin-bottom:8mm">
+    <div class="caja"><h3>Agenda</h3><p>Recitales, teatro, stand-up, ferias, fiestas y planes gratis, día por día y por barrio.</p></div>
+    <div class="caja"><h3>Lugares</h3><p>Bares, restaurantes, cafés, pizzerías, museos y parques, con su ficha y su foto real.</p></div>
+    <div class="caja"><h3>Escapadas</h3><p>Pueblos, lagunas y ríos a pocas horas en auto, y destinos en avión para 2 a 4 días.</p></div>
+    <div class="caja"><h3>Guías</h3><p>Notas para elegir: piletas para pasar el día, bodegones, qué hacer con lluvia o de noche.</p></div>
+    <div class="caja"><h3>Armá tu salida</h3><p>Un plan armado en segundos según el momento, la compañía y el barrio.</p></div>
+    <div class="caja"><h3>Redes</h3><p>Videos diarios en Instagram, TikTok, YouTube, Facebook, Threads y Pinterest.</p></div>
+  </div>
+  <div class="kicker">Por qué anunciar acá</div>
+  <div class="grid2">
+    <div><h3>Gente con ganas de salir</h3><p>Quien entra está eligiendo un plan para hoy, el finde o las vacaciones: el mejor momento para conocer tu propuesta.</p></div>
+    <div><h3>Público amplio</h3><p>De 18 a 65 años, de la Ciudad y el conurbano, y turistas que buscan qué hacer. La mayoría entra desde el celular.</p></div>
+    <div><h3>Pocos anuncios, bien puestos</h3><p>Como mucho 3 por página. Cada anuncio se ve y nadie lo confunde con ruido.</p></div>
+    <div><h3>Un entorno confiable</h3><p>Tu marca aparece al lado de información verificada, cuidada y actual.</p></div>
+  </div>
+  <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
+</section>
+
+<!-- 3. Dónde aparecen -->
+<section class="page">
+  <div class="kicker">Dónde aparecen</div>
+  <h2>El anuncio acompaña al contenido, no lo tapa</h2>
+  <p class="lead" style="margin-bottom:6mm">Así se ven los espacios en el celular. En la compu el diseño es el mismo, con más aire y el banner ancho de 970×250.</p>
+  <div class="grid3">
+    <div>
+      <div class="tel">
+        <div class="barra">Che, hagamos</div>
+        <p class="titulo">Agenda de hoy</p>
+        <div class="org"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
+        <div class="org"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
+        <div class="org"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
+        <div class="ad alto"><small>Publicidad</small>Tarjeta destacada o video vertical</div>
+        <div class="ad"><small>Publicidad</small>Banner 320×100</div>
+      </div>
+      <p class="tel-pie">Listados<span>Agenda, lugares, escapadas y gastronomía</span></p>
+    </div>
+    <div>
+      <div class="tel">
+        <div class="barra">Che, hagamos</div>
+        <div style="height:26mm;border-radius:2mm;background:#d9d6cf"></div>
+        <p class="titulo">Ficha de un lugar</p>
+        <div class="txt"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ad alto"><small>Publicidad</small>Banner medio 300×250</div>
+        <div class="txt"><i></i><i></i><i></i></div>
+        <div class="ad"><small>Patrocinado</small>También te puede interesar</div>
+      </div>
+      <p class="tel-pie">Fichas<span>Lugares, planes y escapadas</span></p>
+    </div>
+    <div>
+      <div class="tel">
+        <div class="barra">Che, hagamos</div>
+        <p class="titulo">Guía: piletas para pasar el día</p>
+        <div class="ad fina"><small>Presentada por</small>Tu marca</div>
+        <div class="txt"><i></i><i></i><i></i><i></i></div>
+        <div class="ad vertical"><small>Publicidad</small>Caja a mitad de la guía: imagen, video o carrusel</div>
+        <div class="txt"><i></i><i></i><i></i></div>
+        <div class="ad"><small>Publicidad</small>Caja al cierre</div>
+      </div>
+      <p class="tel-pie">Guías<span>Hasta 3 espacios, todos de la misma marca</span></p>
+    </div>
+  </div>
+  <div class="compu">
+    <div class="barra">Che, hagamos &nbsp;·&nbsp; Agenda &nbsp; Lugares &nbsp; Escapadas &nbsp; Mapa &nbsp; Juegos &nbsp; Blog</div>
+    <div class="fila">
+      <div class="org v"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
+      <div class="org v"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
+      <div class="org v"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
+      <div class="ad"><small>Publicidad</small>Tarjeta destacada</div>
+    </div>
+    <div class="ad ancho"><small>Publicidad</small>Banner ancho 970×250</div>
+  </div>
+  <p class="tel-pie">En la compu<span>Las tarjetas van en grilla y el banner pasa al formato ancho</span></p>
+  <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
+</section>
+
+<!-- 4. Formatos -->
+<section class="page">
+  <div class="kicker">Formatos y especificaciones</div>
+  <h2>Tamaños estándar y las piezas que ya usás en Instagram</h2>
+  <p class="lead" style="margin-bottom:5mm">No hace falta diseñar nada nuevo. El armado final lo hacemos nosotros y te mostramos cómo queda en el celular y en la compu antes de publicarlo.</p>
+  <table>
+    <thead><tr><th>Formato</th><th>Dónde aparece</th><th>Qué nos mandás</th></tr></thead>
+    <tbody>
+      <tr><th>Tarjeta destacada</th><td>Entre los planes de la home, la agenda, lugares, escapadas y gastronomía</td><td>Foto 1080×1080 o 1200×900 · título de hasta 50 caracteres · texto de hasta 110 · botón de hasta 18 · logo 400×400</td></tr>
+      <tr><th>Banner medio 300×250</th><td>A mitad de los listados y debajo de los datos de cada ficha</td><td>Imagen de 600×500 (300×250 al doble) · JPG, PNG o WebP · hasta 150 KB</td></tr>
+      <tr><th>Banner celular y compu</th><td>Misma ubicación, adaptado a cada pantalla</td><td>640×200 para celular (320×100) · 1940×500 para compu (970×250) · hasta 200 KB</td></tr>
+      <tr><th>Video vertical</th><td>Entre los planes, como una tarjeta más</td><td>El mismo reel que ya usás · 1080×1920 o 1080×1350 · de 6 a 15 segundos · MP4 (H.264) de hasta 10 MB</td></tr>
+      <tr><th>Video horizontal</th><td>Dentro de las guías</td><td>1920×1080 · hasta 30 segundos · MP4 de hasta 20 MB</td></tr>
+      <tr><th>Carrusel</th><td>Entre los planes</td><td>De 3 a 5 fotos de 1080×1080 o 1080×1350 · hasta 300 KB cada una · un solo link</td></tr>
+      <tr><th>Guía presentada por</th><td>Arriba, en el medio y al cierre de una guía del blog</td><td>Logo en SVG o PNG transparente · frase de hasta 60 caracteres · imagen o video para la caja del medio</td></tr>
+      <tr><th>Nota patrocinada</th><td>En el blog, marcada como nota patrocinada</td><td>Datos, link y al menos 4 fotos reales. La escribimos nosotros, con nuestra voz</td></tr>
+      <tr><th>Web + redes</th><td>Un espacio en el sitio más una pieza patrocinada en nuestras redes</td><td>Lo mismo que el formato elegido; el video para redes lo producimos nosotros</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:5mm;color:#5b5b5f;font-size:9pt">Los videos arrancan sin sonido y solo cuando se ven en pantalla, con subtítulos. Las piezas llegan 5 días hábiles antes de salir. Un cambio de pieza por mes sin cargo. Las fotos tienen que ser reales: nada hecho con inteligencia artificial.</p>
+  <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
+</section>
+
+<!-- 5. Cuidado y medición -->
+<section class="page">
+  <div class="kicker">Cómo cuidamos a quien lee (y a tu marca)</div>
+  <h2>Publicidad que suma, nunca que molesta</h2>
+  <div class="grid2" style="margin-bottom:9mm">
+    <ul class="check">
+      <li>Como mucho 3 anuncios por página, guías incluidas.</li>
+      <li>Nunca antes del contenido: en los listados, después de los primeros resultados.</li>
+      <li>Siempre con la etiqueta “Publicidad” o “Patrocinado”.</li>
+      <li>Pagar no cambia el orden de la agenda ni las recomendaciones.</li>
+    </ul>
+    <ul class="check">
+      <li>Sin ventanas emergentes, pantallas que tapan, sonido automático ni anuncios que te siguen mientras bajás.</li>
+      <li>Los anuncios los servimos nosotros: sin scripts de terceros ni seguimiento de personas.</li>
+      <li>No aceptamos apuestas, política, tabaco, cigarrillos electrónicos, inversiones de riesgo, préstamos ni salud milagrosa.</li>
+      <li>Bebidas con alcohol, con su leyenda legal.</li>
+    </ul>
+  </div>
+  <div class="kicker">Qué medimos y te mandamos cada mes</div>
+  <h2 style="font-size:18pt">Un reporte claro, separado por celular y compu</h2>
+  <table>
+    <thead><tr><th>Medida</th><th>Qué es</th></tr></thead>
+    <tbody>
+      <tr><th>Impresiones</th><td>Cuántas veces se cargó tu anuncio en una página.</td></tr>
+      <tr><th>Impresiones visibles</th><td>Cuántas veces estuvo al menos a la mitad en pantalla durante 1 segundo (2 segundos en video), el estándar del mercado.</td></tr>
+      <tr><th>Visibilidad</th><td>El porcentaje de impresiones que fueron visibles.</td></tr>
+      <tr><th>Clics y tasa de clics</th><td>Cuántas personas tocaron tu anuncio, sobre el total y sobre las visibles.</td></tr>
+      <tr><th>Costo por mil y por clic</th><td>Lo que te costó cada mil impresiones (totales y visibles) y cada clic.</td></tr>
+      <tr><th>Video</th><td>Cuántas veces arrancó y hasta dónde se vio: un cuarto, la mitad, tres cuartos y completo.</td></tr>
+      <tr><th>Tu Analytics y tu cupón</th><td>Tu link lleva parámetros UTM para que veas el tráfico en tu propio Analytics; con un cupón medís ventas reales.</td></tr>
+    </tbody>
+  </table>
+  <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
+</section>
+
+<!-- 6. Cómo empezar -->
+<section class="page">
+  <div class="kicker">Cómo empezar</div>
+  <h2>Cuatro pasos y salís publicado</h2>
+  <div class="pasos">
+    <div><h3>Escribinos</h3><p>Un mail con tu marca, tu rubro y lo que te interesa.</p></div>
+    <div><h3>Propuesta</h3><p>Te respondemos con el espacio y el formato que mejor te sirven.</p></div>
+    <div><h3>Piezas y prueba</h3><p>Nos mandás las piezas y te mostramos cómo quedan en celular y compu.</p></div>
+    <div><h3>Al aire</h3><p>Con tu OK, sale publicado y empezás a recibir el reporte.</p></div>
+  </div>
+  <div class="contacto">
+    <h3>Hablemos</h3>
+    <p class="mail">chehagamos@gmail.com</p>
+    <p>Asunto: “Publicidad en Che, hagamos”. El contacto es solo por mail: lo leemos todos los días.</p>
+    <p style="margin-top:4mm">Formatos y condiciones al día en www.chehagamos.com/publicidad</p>
+  </div>
+  <img class="albus" src="../../public/marca/albus/albus-saluda.webp" alt="">
+  <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
+</section>
+
+</body>
+</html>

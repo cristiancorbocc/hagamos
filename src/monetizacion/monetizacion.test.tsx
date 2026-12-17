@@ -5,6 +5,8 @@ import { seoPages } from '../seo/meta';
 import { matchRoute } from '../router';
 import { ALL_MISSIONS } from '../content/catalog';
 import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_DESTACADO, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
+import { CONTACT_EMAIL, PUBLICIDAD_ASUNTO, publicidadLink } from '../config/site';
+import { FORMATOS_PUBLICIDAD } from '../pages/LegalPages';
 import { CIVITATIS_AFILIADO, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, urlConUtm } from './config';
 
 const URL_OK = 'https://www.civitatis.com/es/buenos-aires/';
@@ -45,6 +47,15 @@ describe('monetización (apagada por defecto)', () => {
     expect(p?.title).toMatch(/financia/i);
     expect(p?.description?.length).toBeGreaterThan(50);
     expect(`${p?.title} ${p?.description}`).not.toMatch(/\bapp\b/i);
+  });
+
+  it('/publicidad (17/12/2026): contacto solo por mail con el asunto que lee el robot, media kit y sin precios', () => {
+    expect(matchRoute('/publicidad')).toEqual({ name: 'legal', page: 'publicidad' });
+    const p = seoPages(ALL_MISSIONS).find((x) => x.path === '/publicidad');
+    expect(p?.title).toMatch(/Publicit/);
+    expect(publicidadLink()).toContain(`subject=${encodeURIComponent(PUBLICIDAD_ASUNTO)}`);
+    expect(publicidadLink().startsWith(`mailto:${CONTACT_EMAIL}?`)).toBe(true);
+    expect(FORMATOS_PUBLICIDAD.length).toBeGreaterThanOrEqual(6);
   });
 });
 

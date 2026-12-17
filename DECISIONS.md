@@ -617,6 +617,13 @@
 - El reel del 11/12 ya estaba en el feed de Instagram: el dueño lo fija desde el perfil ("Eso desestima").
 - Threads del 11/12 no salió: rechazó la tarjeta del link a la portada ("Invalid Link Attachment"). Arreglo pendiente de OK del dueño.
 
+## Publicidad directa: media kit y /publicidad (17/12/2026, dueño)
+
+- Venta directa, sin redes de anuncios ni scripts de terceros; como mucho 3 anuncios por página, guías incluidas; siempre marcados; un espacio sin vender no se ve (dueño: «no tiene que quedar nada como consecuencia negativa»).
+- Media kit y página `/publicidad` **sin números por ahora** (ni precios ni tráfico). Único contacto: mail con asunto «Publicidad en Che, hagamos»; el robot de mails avisa al dueño.
+- Video más caro (+50 % sobre la imagen). Medición sobre lo visible (IAB/MRC): impresiones, visibles, visibilidad, clics, CTR, CPM, vCPM y CPC, en celular y compu.
+- Reemplaza el umbral de «Destacados a partir de 5.000 personas por mes» (11/12): se empieza a ofrecer ya. Plan completo: doc privado https://claude.ai/artifact/YKSqq2CyqVbd67wpUj5QxY.
+
 ## Monetización: las 3 decisiones (11/12/2026, dueño: "Sí, las 3")
 
 - **Primer patrocinio, Boardbuster en /juegos (15/12/2026, dueño):** tarjeta nativa con la forma del sitio y los colores del anunciante (versión A de 3 propuestas: violeta y lima) en lugar de su banner; el cupón CHEHAGAMOS va en el texto, sin ticket para copiar (dueño); botón con UTMs `chehagamos / banner / cupon_chehagamos / juegos_tarjeta` para que el anunciante vea el tráfico en su GA4 (canal Display). Siempre marcado "Patrocinado" y `rel="sponsored"`.

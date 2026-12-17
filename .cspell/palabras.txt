@@ -852,3 +852,8 @@ tercerojista
 iunigo
 revistainfotigre
 respetá
+banner
+banners
+reel
+reels
+scripts

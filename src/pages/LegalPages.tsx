@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CONTACT_EMAIL, contactLink } from '../config/site';
+import { CONTACT_EMAIL, MEDIA_KIT_PDF, contactLink, publicidadLink } from '../config/site';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
@@ -30,7 +30,11 @@ export const LEGAL_PAGES = {
   },
   'como-nos-financiamos': {
     title: 'Cómo se financia Che, hagamos',
-    description: 'Che, hagamos es gratis. Cómo pensamos financiarlo: sin publicidad de terceros, con links de afiliado y destacados siempre marcados, y una selección de planes que no se vende.',
+    description: 'Che, hagamos es gratis. Cómo se financia: publicidad vendida en forma directa, pocos anuncios y siempre marcados, links de afiliado identificados y una selección de planes que no se vende.',
+  },
+  publicidad: {
+    title: 'Publicitá en Che, hagamos',
+    description: 'Anunciá tu marca o tu lugar en la guía para encontrar qué hacer en Buenos Aires: pocos espacios, formatos estándar (tarjeta, banner, video, carrusel, guía patrocinada), medición clara y contacto por mail.',
   },
   fotosbuenosaires: {
     title: 'Mandanos tus fotos de Buenos Aires',
@@ -58,12 +62,17 @@ function Financiacion() {
       </p>
       <h2>Lo que no vamos a hacer</h2>
       <ul>
-        <li>No vamos a poner publicidad de terceros (avisos de otras marcas).</li>
+        <li>No usamos redes de anuncios automáticas (como AdSense) ni scripts de seguimiento de otras empresas.</li>
         <li>No te vamos a cobrar por usar el sitio.</li>
         <li>No vamos a vender lugares en la selección: que un plan esté en la guía no depende de que alguien pague.</li>
       </ul>
-      <h2>Lo que podría haber, siempre marcado</h2>
+      <h2>Lo que hay o puede haber, siempre marcado</h2>
       <ul>
+        <li>
+          <strong>Publicidad directa.</strong> Marcas y lugares de Buenos Aires que contratan un espacio con nosotros.
+          Pocos anuncios por página, siempre con la etiqueta “Publicidad” o “Patrocinado”, sin ventanas que tapen ni
+          sonido automático. Si querés anunciar, mirá <Link to="/publicidad">Publicitá en Che, hagamos</Link>.
+        </li>
         <li>
           <strong>Links de afiliado.</strong> Cuando un link lleve a una actividad de un socio y nosotros podamos recibir
           una comisión si comprás, lo vas a ver con la etiqueta “Enlace de afiliado”. A vos no te cuesta más.
@@ -441,7 +450,8 @@ export const CONTACT_TOPICS = [
   { asunto: 'Dato para corregir', titulo: 'Viste un dato mal', texto: 'Un horario, una dirección o una actividad que ya terminó. Mandanos el link y lo corregimos rápido.' },
   { asunto: 'Quiero sumar mi evento', titulo: 'Organizás algo', texto: 'Recitales, obras, ferias, fiestas o talleres. Contanos qué es, cuándo y dónde, con el link a la fuente oficial.' },
   { asunto: 'Quiero sumar mi lugar', titulo: 'Tenés un lugar', texto: 'Un bar, una sala, un espacio o una escapada cerca de la Ciudad. Lo revisamos con fuentes abiertas antes de sumarlo.' },
-  { asunto: 'Propuesta comercial', titulo: 'Propuestas comerciales', texto: 'Patrocinios, alianzas o programas de afiliados. Todo lo pago se marca como tal y no cambia lo que recomendamos.' },
+  { asunto: 'Publicidad en Che, hagamos', titulo: 'Querés anunciar', texto: 'Tarjetas destacadas, banners, video o guías patrocinadas. Formatos y condiciones en Publicitá en Che, hagamos.' },
+  { asunto: 'Propuesta comercial', titulo: 'Propuestas comerciales', texto: 'Alianzas o programas de afiliados. Todo lo pago se marca como tal y no cambia lo que recomendamos.' },
   { asunto: 'Prensa', titulo: 'Prensa', texto: 'Notas, entrevistas o datos sobre qué se hace en Buenos Aires.' },
 ] as const;
 
@@ -557,6 +567,137 @@ function ParaLugares() {
   );
 }
 
+/**
+ * /publicidad (dueño, 17/12/2026): media kit en la web, sin precios ni números de tráfico por ahora. El único contacto
+ * es el mail con asunto fijo (`PUBLICIDAD_ASUNTO`), que lee el robot de mails para avisarle al dueño.
+ * Formatos estándar del mercado (IAB) y las piezas que el anunciante ya usa en Instagram, para no adaptar nada.
+ */
+export const FORMATOS_PUBLICIDAD = [
+  { formato: 'Tarjeta destacada', donde: 'Entre los planes de la home, la agenda, lugares, escapadas y gastronomía', piezas: 'Foto 1080×1080 o 1200×900, título de hasta 50 caracteres, texto de hasta 110 y logo' },
+  { formato: 'Banner medio (300×250)', donde: 'A mitad de los listados y debajo de los datos de cada ficha', piezas: 'Imagen de 600×500 (300×250 al doble), JPG, PNG o WebP de hasta 150 KB' },
+  { formato: 'Banner para celular y compu', donde: 'Misma ubicación, adaptado a cada pantalla', piezas: '640×200 para celular (320×100) y 1940×500 para compu (970×250)' },
+  { formato: 'Video vertical', donde: 'Entre los planes, como una tarjeta más', piezas: 'El mismo reel que ya usás: 1080×1920 o 1080×1350, de 6 a 15 segundos, MP4' },
+  { formato: 'Video horizontal', donde: 'Dentro de las guías', piezas: '1920×1080, hasta 30 segundos, MP4' },
+  { formato: 'Carrusel', donde: 'Entre los planes', piezas: 'De 3 a 5 fotos de 1080×1080 o 1080×1350 y un solo link' },
+  { formato: 'Guía presentada por', donde: 'Arriba, en el medio y al cierre de una guía del blog', piezas: 'Logo en SVG o PNG transparente y una frase de hasta 60 caracteres' },
+  { formato: 'Nota patrocinada', donde: 'En el blog, marcada como nota patrocinada', piezas: 'Datos, link y al menos 4 fotos reales; la escribimos nosotros, con nuestra voz' },
+] as const;
+
+function Publicidad() {
+  return (
+    <>
+      <p className="lead">
+        Che, hagamos es la guía para encontrar qué hacer en Buenos Aires: agenda, lugares, escapadas, gastronomía y
+        guías, todo verificado en su fuente. La gente entra cuando está decidiendo a dónde ir. Si tu marca o tu lugar
+        quiere estar ahí en ese momento, hablemos.
+      </p>
+      <p className="legal-acciones">
+        <a className="btn btn--primary" href={publicidadLink()} data-ev="contact_click" data-ev-label="Publicidad">
+          Escribinos para anunciar
+        </a>
+        <a href={MEDIA_KIT_PDF} data-ev="contact_click" data-ev-label="Media kit" download>
+          Bajá el media kit (PDF)
+        </a>
+      </p>
+
+      <h2>Por qué anunciar acá</h2>
+      <ul>
+        <li>
+          <strong>Gente con ganas de salir.</strong> Quien entra está eligiendo un plan para hoy, el finde o las
+          vacaciones: es el mejor momento para conocer tu propuesta.
+        </li>
+        <li>
+          <strong>Público amplio.</strong> De 18 a 65 años, de la Ciudad y el conurbano, y turistas que buscan qué hacer
+          en Buenos Aires. La mayoría entra desde el celular.
+        </li>
+        <li>
+          <strong>Pocos anuncios, bien puestos.</strong> Como hay pocos espacios, cada anuncio se ve y nadie lo confunde
+          con ruido.
+        </li>
+        <li>
+          <strong>Contenido en el que se confía.</strong> Cada plan está verificado en su fuente oficial. Tu marca
+          aparece al lado de información cuidada.
+        </li>
+        <li>
+          <strong>Web y redes.</strong> Además del sitio, se puede sumar una pieza patrocinada en nuestras redes
+          (Instagram, TikTok, YouTube, Facebook y Threads), siempre marcada.
+        </li>
+      </ul>
+
+      <h2>Formatos</h2>
+      <p>
+        Usamos los tamaños estándar del mercado y aceptamos las mismas piezas que ya usás en Instagram: no hace falta
+        diseñar nada nuevo. El armado final lo hacemos nosotros y te mostramos cómo queda en el celular y en la compu
+        antes de publicarlo.
+      </p>
+      <div className="legal-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Formato</th>
+              <th scope="col">Dónde aparece</th>
+              <th scope="col">Qué nos mandás</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FORMATOS_PUBLICIDAD.map((f) => (
+              <tr key={f.formato}>
+                <th scope="row">{f.formato}</th>
+                <td>{f.donde}</td>
+                <td>{f.piezas}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Los videos arrancan sin sonido y solo cuando se ven en pantalla, con subtítulos. Las fotos tienen que ser
+        reales: nada hecho con inteligencia artificial, como en todo el sitio.
+      </p>
+
+      <h2>Cómo cuidamos a quien lee (y a tu marca)</h2>
+      <ul>
+        <li>Como mucho 3 anuncios por página, guías incluidas, y nunca antes del contenido.</li>
+        <li>Siempre con la etiqueta “Publicidad” o “Patrocinado”.</li>
+        <li>Pagar no cambia el orden de la agenda ni las recomendaciones.</li>
+        <li>Sin ventanas emergentes, pantallas que tapan, sonido automático ni anuncios que te siguen mientras bajás.</li>
+        <li>
+          Los anuncios los servimos nosotros: sin scripts de otras empresas ni seguimiento de personas. El sitio sigue
+          siendo rápido.
+        </li>
+        <li>
+          No aceptamos apuestas, política, tabaco, cigarrillos electrónicos, inversiones de riesgo, préstamos ni productos de salud
+          milagrosos. Las bebidas con alcohol van con su leyenda legal.
+        </li>
+      </ul>
+
+      <h2>Qué medimos y te mandamos</h2>
+      <p>
+        Cada mes te llega un reporte con impresiones, impresiones visibles (el anuncio estuvo al menos a la mitad en
+        pantalla durante un segundo, como pide el estándar del mercado), porcentaje de visibilidad, clics y tasa de
+        clics, separados por celular y compu. Para video, además, cuántas veces arrancó y hasta dónde se vio. Tu link
+        lleva parámetros UTM para que veas en tu propio Analytics lo que te mandamos, y podés sumar un cupón para medir
+        ventas en tu local.
+      </p>
+
+      <h2>Cómo empezar</h2>
+      <ol>
+        <li>
+          Escribinos a <a href={publicidadLink()}>{CONTACT_EMAIL}</a> con el asunto “Publicidad en Che, hagamos”: el
+          botón de arriba lo deja listo.
+        </li>
+        <li>Te respondemos con una propuesta según tu rubro y lo que buscás.</li>
+        <li>Nos mandás las piezas y te mostramos cómo quedan en el celular y en la compu.</li>
+        <li>Con tu OK, sale publicado y empezás a recibir el reporte.</li>
+      </ol>
+      <p>
+        El contacto es solo por mail: no hay formulario ni llamadas. Usamos tus datos para responderte y los borramos si
+        lo pedís (ver <Link to="/privacidad">Privacidad</Link>). Cómo se sostiene el sitio, en{' '}
+        <Link to="/como-nos-financiamos">Cómo nos financiamos</Link>.
+      </p>
+    </>
+  );
+}
 const BODY: Record<LegalSlug, () => ReactNode> = {
   'quienes-somos': AboutUs,
   privacidad: Privacy,
@@ -565,6 +706,7 @@ const BODY: Record<LegalSlug, () => ReactNode> = {
   'como-nos-financiamos': Financiacion,
   fotosbuenosaires: Photographers,
   'para-lugares': ParaLugares,
+  publicidad: Publicidad,
 };
 
 /** /quienes-somos, /privacidad, /terminos, /contacto y /fotosbuenosaires. Se cargan aparte. */
