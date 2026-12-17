@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-17T20:43:45.056Z",
+  "fetchedAt": "2026-12-17T21:30:48.412Z",
   "account": {
     "viewCount": "9740",
     "subscriberCount": "12",
     "hiddenSubscriberCount": false,
-    "videoCount": "89"
+    "videoCount": "90"
   },
   "videos": [
+    {
+      "id": "zTqD-zcFtiU",
+      "title": "Buenos Aires tiene más de 19 mil jacarandás #Shorts",
+      "publishedAt": "2026-12-17T21:30:17Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "OFzsr5YFaDs",
       "title": "Cómo subir al Mirador del Obelisco sin sufrir #Shorts",
       "publishedAt": "2026-12-17T18:31:38Z",
       "privacy": "public",
-      "viewCount": "695",
+      "viewCount": "774",
       "likeCount": "4",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -23,7 +34,7 @@
       "title": "La Flor de Almagro o Tino: ¿A o B? #Shorts",
       "publishedAt": "2026-12-17T15:30:50Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "2",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "¿Qué hay para hacer hoy en Buenos Aires? La agenda de Che, hagamos #Shorts",
       "publishedAt": "2026-12-17T01:00:08Z",
       "privacy": "public",
-      "viewCount": "23",
+      "viewCount": "21",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "Peñón del Águila o Untertürkheim: ¿A o B? #Shorts",
       "publishedAt": "2026-12-16T21:32:06Z",
       "privacy": "public",
-      "viewCount": "15",
+      "viewCount": "16",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "39",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "dYZ3Go0ogRQ",
-      "title": "Escapada sin auto: Baradero en tren desde Retiro #Shorts",
-      "publishedAt": "2026-12-14T21:30:32Z",
-      "privacy": "public",
-      "viewCount": "26",
-      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

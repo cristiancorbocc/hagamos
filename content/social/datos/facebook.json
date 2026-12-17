@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-17T20:43:44.594Z",
+  "fetchedAt": "2026-12-17T21:30:47.600Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111047647566504",
+      "createdAt": "2026-12-17T21:29:58+0000",
+      "url": "https://www.facebook.com/reel/2813892192340414/",
+      "text": "En Buenos Aires hay más de 19 mil jacarandás, según la Ciudad: más de 14 mil en veredas y más de 5 mil en plazas y parques.\n¿En qué calle los viste? Más planes:",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110997145566504",
       "createdAt": "2026-12-17T18:31:37+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-14T18:29:54+0000",
       "url": "https://www.facebook.com/reel/1945752103077008/",
       "text": "La Feria de San Telmo abre un solo día por semana. Cómo ir sin sufrir, en 3 pasos y una yapa. Guardalo para el domingo:\nhttps://www.chehagamos.com/fb/lugares/fe",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109892479566504",
-      "createdAt": "2026-12-14T15:30:30+0000",
-      "url": "https://www.facebook.com/reel/1347235760848030/",
-      "text": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo para este lunes de tormenta:\nbowling en Paloko, boulder en V_ONCE y escape room en Game House. Más planes con lluvia: h",
       "reactions": 0,
       "comments": 0,
       "shares": 0
