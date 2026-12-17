@@ -577,7 +577,7 @@ export const FORMATOS_PUBLICIDAD = [
   { formato: 'Banner medio (300×250)', donde: 'A mitad de los listados y debajo de los datos de cada ficha', piezas: 'Imagen de 600×500 (300×250 al doble), JPG, PNG o WebP de hasta 150 KB' },
   { formato: 'Banner para celular y compu', donde: 'Misma ubicación, adaptado a cada pantalla', piezas: '640×200 para celular (320×100) y 1940×500 para compu (970×250)' },
   { formato: 'Video vertical', donde: 'Entre los planes, como una tarjeta más', piezas: 'El mismo reel que ya usás: 1080×1920 o 1080×1350, de 6 a 15 segundos, MP4' },
-  { formato: 'Video horizontal', donde: 'Dentro de las guías', piezas: '1920×1080, hasta 30 segundos, MP4' },
+  { formato: 'Video horizontal', donde: 'Dentro de las guías', piezas: '1920×1080, de 6 a 15 segundos, MP4' },
   { formato: 'Carrusel', donde: 'Entre los planes', piezas: 'De 3 a 5 fotos de 1080×1080 o 1080×1350 y un solo link' },
   { formato: 'Guía presentada por', donde: 'Arriba, en el medio y al cierre de una guía del blog', piezas: 'Logo en SVG o PNG transparente y una frase de hasta 60 caracteres' },
   { formato: 'Nota patrocinada', donde: 'En el blog, marcada como nota patrocinada', piezas: 'Datos, link y al menos 4 fotos reales; la escribimos nosotros, con nuestra voz' },

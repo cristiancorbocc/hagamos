@@ -13,6 +13,7 @@ import { eventTimeLine, sinHora, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { ENDED_EVENTS, terminada } from '../events/terminadas';
+import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { BackLink } from '../router';
 import { whatsappHref } from '../domain/shareLinks';
 import { DatosRapidos, type Dato } from '../components/DatosRapidos';
@@ -147,6 +148,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
 
       <div className="ficha-resto">
       <QuickActions watch={actionsRef} whatsappHref={whatsappHref(eventWhatsappText(e), 'agenda')} mapsHref={mapsUrl(e)} title={displayTitle(e.title)} type="event" id={e.id} />
+      <EspacioPublicitario espacio="ficha-banner" seccion="agenda" />
 
       <p className="event-summary">{summary.text}</p>
       {e.description && <p>{e.description}</p>}
@@ -167,6 +169,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
         </dl>
       </section>
 
+      <EspacioPublicitario espacio="ficha-final" seccion="agenda" />
       <p className="agenda-source">
         Fuente: <a href={e.sourceUrl}>{e.sourceName}</a> ({e.sourceLicense}). Antes de ir, confirmá días, horarios y
         precios en la fuente.

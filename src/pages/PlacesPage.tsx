@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { Fragment, useEffect, useMemo, useState, useTransition } from 'react';
 import { classify, loadClima } from '../weather/clima';
 import { abiertoAhora, ahoraEnBA, conHorarioConocido, esFeriado, PASEO_CALLEJERO } from '../places/horarios';
 import { PHOTO_CREDITS_PATH, barrioPath, placePath } from '../places/paths';
@@ -10,6 +10,7 @@ import { PageHeading } from '../components/PageHeading';
 import { useChipALaVista } from '../components/useChipALaVista';
 import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { PlaceCard } from '../components/PlaceCard';
+import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { PHOTO_CREDITS_ID, PLACES, groupOf, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, matchesFilter, placesIn, type Place, type PlaceFilter, type PlaceZone } from '../places/places';
 import { PLACE_PHOTOS } from '../places/photos';
 import { FOTOS_CEDIDAS } from '../places/fotosCedidas';
@@ -427,13 +428,30 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
         </div>
       )}
 
-      {zones.map((z, zi) => {
+      {(() => {
+        // Anuncios entre zonas (después del 3.er resultado, después del 12 y al final de la lista); sin anuncio no dibujan nada.
+        const seccionAnuncio = comer ? 'gastronomia' : 'lugares';
+        const cuantos = zones.map((_, zi) => (lists[zi]!.length ? Math.min(shown[zi]!, lists[zi]!.length) : 0));
+        const total12 = cuantos.reduce((a, b) => a + b, 0);
+        let acum = 0;
+        let tarjetaEn = -1;
+        let bannerEn = -1;
+        let ultima = -1;
+        cuantos.forEach((c, zi) => {
+          if (!c) return;
+          ultima = zi;
+          acum += c;
+          if (tarjetaEn < 0 && acum >= 3) tarjetaEn = zi;
+          else if (bannerEn < 0 && tarjetaEn >= 0 && acum > 12 && total12 > 12) bannerEn = zi;
+        });
+        return zones.map((z, zi) => {
         const list = lists[zi]!;
         const n = shown[zi]!;
         if (!list.length) return null;
         const id = `lugares-${slug(z)}`;
         return (
-          <section key={z} className="agenda-section" aria-labelledby={id}>
+          <Fragment key={z}>
+          <section className="agenda-section" aria-labelledby={id}>
             <div className="section-head">
               <h2 id={id} className="section-title">
                 {ZONE_TITLE[z]} <span className="section-count">{list.length}</span>
@@ -454,8 +472,13 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
               ))}
             </ul>
           </section>
+          {zi === tarjetaEn && <EspacioPublicitario espacio="listado-tarjeta" seccion={seccionAnuncio} />}
+          {zi === bannerEn && <EspacioPublicitario espacio="listado-banner" seccion={seccionAnuncio} />}
+          {zi === ultima && <EspacioPublicitario espacio="listado-final" seccion={seccionAnuncio} />}
+          </Fragment>
         );
-      })}
+      });
+      })()}
       {shownTotal < total && (
         <div className="load-more">
           <p className="results-summary">

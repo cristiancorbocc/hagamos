@@ -209,7 +209,12 @@ export type EventName =
   | 'decisor_otra' // pidió otra opción en "Elegí por mí"
   | 'load_more' // "Mostrar más lugares" (label = lugares)
   | 'gallery_open' // abrió una foto de la galería de un lugar (item_id = lugar)
-  | 'calendar_subscribe'; // se suscribió al calendario de la agenda (label = google o webcal)
+  | 'calendar_subscribe' // se suscribió al calendario de la agenda (label = google o webcal)
+  // Publicidad directa (17/12/2026; item_id = anuncio, content_type = formato, label = espacio, where = sección):
+  | 'anuncio_impresion' // el anuncio se dibujó en la página
+  | 'anuncio_visible' // ≥ 50 % en pantalla 1 s seguido (video 2 s; anuncios grandes 30 %), estándar IAB/MRC
+  | 'anuncio_clic' // tocó el anuncio
+  | 'anuncio_video'; // video: tipo = inicio, 25, 50, 75 o 100
 
 export type EventParams = Record<string, string | number | boolean | undefined>;
 

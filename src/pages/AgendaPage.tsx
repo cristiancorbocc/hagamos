@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useSyncExternalStore, type MouseEvent } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useRef, useSyncExternalStore, type MouseEvent } from 'react';
 import { Albus, Huellitas } from '../components/Albus';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
@@ -43,6 +43,7 @@ import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
+import { EspacioEnLista, EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link, escribirDireccion, useEstadoDeLaDireccion, useRouter } from '../router';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
@@ -784,20 +785,40 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               )}
             </div>
           ) : fixedCategory || searching ? (
-            <ul className="card-list">
-              {visible.map((e) => (
-                <li key={e.id}>
-                  <EventCard event={e} today={today} day={cardDay(e)} headingLevel={2} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="card-list">
+                {visible.map((e, i) => (
+                  <Fragment key={e.id}>
+                    <li>
+                      <EventCard event={e} today={today} day={cardDay(e)} headingLevel={2} />
+                    </li>
+                    {i === 2 && <EspacioEnLista espacio="listado-tarjeta" seccion="agenda" />}
+                    {i === 11 && visible.length > 12 && <EspacioEnLista espacio="listado-banner" seccion="agenda" />}
+                  </Fragment>
+                ))}
+              </ul>
+              <EspacioPublicitario espacio="listado-final" seccion="agenda" />
+            </>
           ) : (
             // Agenda general: separada en secciones por categoría.
             // El destacado ya está arriba: no se repite en su categoría.
-            groupByCategory(visible.filter((e) => e.id !== destacado?.id && !terminan.some((u) => u.id === e.id))).map(({ category, events: list }) => {
+            // Anuncios entre secciones (la fila se desliza en el celular): después del 3.er resultado, después del 12 y al final.
+            (() => {
+              const grupos = groupByCategory(visible.filter((e) => e.id !== destacado?.id && !terminan.some((u) => u.id === e.id)));
+              let acum = 0;
+              let tarjetaEn = -1;
+              let bannerEn = -1;
+              const total = grupos.reduce((n, g) => n + Math.min(g.events.length, SECTION_PREVIEW), 0);
+              grupos.forEach((g, gi) => {
+                acum += Math.min(g.events.length, SECTION_PREVIEW);
+                if (tarjetaEn < 0 && acum >= 3) tarjetaEn = gi;
+                else if (bannerEn < 0 && tarjetaEn >= 0 && acum > 12 && total > 12) bannerEn = gi;
+              });
+              return grupos.map(({ category, events: list }, gi) => {
               const headingId = `cat-${CATEGORY_INFO[category].slug}`;
               return (
-                <section key={category} className="agenda-section" aria-labelledby={headingId}>
+                <Fragment key={category}>
+                <section className="agenda-section" aria-labelledby={headingId}>
                   <div className="section-head">
                     <h2 id={headingId} className="section-title">
                       {CATEGORY_INFO[category].label} <span className="section-count">{list.length}</span>
@@ -825,8 +846,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                     )}
                   </ul>
                 </section>
+                {gi === tarjetaEn && <EspacioPublicitario espacio="listado-tarjeta" seccion="agenda" />}
+                {gi === bannerEn && <EspacioPublicitario espacio="listado-banner" seccion="agenda" />}
+                {gi === grupos.length - 1 && <EspacioPublicitario espacio="listado-final" seccion="agenda" />}
+                </Fragment>
               );
-            })
+              });
+            })()
           )}
           </div>
           </PhotoScope>

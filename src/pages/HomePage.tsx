@@ -16,6 +16,7 @@ import { MONTHS, monthPath } from '../events/month';
 import { fechaChip, fechasCercanas } from '../events/fechas';
 import { WHO_SLUG, salidaConPath } from '../events/salidaUrl';
 import type { Audience } from '../domain/types';
+import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
@@ -197,6 +198,8 @@ export function HomePage() {
           </ul>
         </section>
       )}
+
+      <EspacioPublicitario espacio="home-medio" seccion="home" />
 
       {/* Últimos días (07/12/2026): lo que termina esta semana, lo que más apura. */}
       {ultimos.length > 0 && (

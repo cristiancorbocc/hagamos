@@ -34,6 +34,7 @@ import { postCover } from '../photos/covers';
 import { CardPhoto } from '../components/CardPhoto';
 import { ShareGuide } from '../components/ShareGuide';
 import { CardIconActions } from '../components/CardIconActions';
+import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link } from '../router';
 import { withGlance } from '../blog/glance';
 import { useAppState } from '../state/AppState';
@@ -308,6 +309,13 @@ function PostCard({ post: p, headingLevel = 2, ev }: { post: Post; headingLevel?
   );
 }
 
+/** Dónde va el anuncio del medio: justo antes del 3.er subtítulo (cierra la 2.ª sección); si no hay, antes de las preguntas; si no, ninguno. */
+function lugarMedio(blocks: readonly Block[]): number {
+  const h2 = blocks.map((b, i) => (b.type === 'h2' ? i : -1)).filter((i) => i >= 0);
+  if (h2.length >= 3) return h2[2]!;
+  return blocks.findIndex((b) => b.type === 'faq');
+}
+
 function PostView({ post: raw }: { post: Post }) {
   const post = withGlance(raw);
   const { half, end } = useReadTracking(post);
@@ -315,6 +323,7 @@ function PostView({ post: raw }: { post: Post }) {
   // El primer párrafo responde la pregunta: va arriba, antes del índice.
   const answerFirst = post.blocks[0]?.type === 'p';
   const related = relatedPosts(post);
+  const medio = lugarMedio(post.blocks);
   const en = post.lang === 'en';
   const t = UI[en ? 'en' : 'es'];
   return (
@@ -346,6 +355,7 @@ function PostView({ post: raw }: { post: Post }) {
       )}
       <ShareGuide path={postPath(post.slug)} title={post.title} en={en} />
       {answerFirst && <BlockView block={post.blocks[0]!} index={0} en={en} />}
+      {answerFirst && <EspacioPublicitario espacio="guia-arriba" seccion="blog" />}
       {/* Llamado temprano (dueño, 08/12/2026: "queda muy abajo"): justo después de la respuesta directa, antes del índice,
           entre la primera y la segunda pantalla del celular. El de abajo ("¿Y ahora qué hacemos?") sigue igual. */}
       <p className="blog-top-cta">
@@ -357,6 +367,7 @@ function PostView({ post: raw }: { post: Post }) {
       {post.blocks.map((b, i) =>
         answerFirst && i === 0 ? null : (
           <Fragment key={i}>
+            {i === medio && medio > 1 && <EspacioPublicitario espacio="guia-medio" seccion="blog" />}
             {i === middle && <div ref={half} data-read="50" aria-hidden="true" />}
             <BlockView block={b} index={i} en={en} />
           </Fragment>
@@ -388,6 +399,7 @@ function PostView({ post: raw }: { post: Post }) {
           ? `Escrito y revisado por ClaudiA, la inteligencia artificial que hace Che, hagamos. Precios y horarios verificados el ${formatDate(post.verified)} con las fuentes de arriba; pueden cambiar, así que confirmalos antes de ir.`
           : 'Escrito y revisado por ClaudiA, la inteligencia artificial que hace Che, hagamos. Los lugares, planes y actividades salen de nuestra guía y de fuentes oficiales; no publicamos horarios ni precios porque cambian: confirmalos antes de ir.'}
       </p>
+      <EspacioPublicitario espacio="guia-cierre" seccion="blog" />
       {related.length > 0 && (
         <section className="blog-related" aria-labelledby="related-title">
           <h2 id="related-title">{t.related}</h2>

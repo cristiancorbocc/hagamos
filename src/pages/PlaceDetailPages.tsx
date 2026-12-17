@@ -26,6 +26,7 @@ import { TYPE_PAGES, placesOfType, typeGroup, typePageBySlug, typePageOf, typePa
 import { CombineNearby } from '../components/CombineNearby';
 import { nearbyCombos, placeCoords } from '../places/nearby';
 import { INTENCIONES, PLANES_PATH, planPath, planSets } from '../planes/planes';
+import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link } from '../router';
 import { hoyPath, tieneHoy } from '../hoy/paths';
 import { NotFoundPage } from './NotFoundPage';
@@ -382,6 +383,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
       {/* ¿Es tu lugar? (dueño, 15/12/2026): fotos y datos por mail, validados por el mail publicado del lugar. */}
       {esGastronomia(p) && <MejorarFicha lugar={p} />}
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
+      <EspacioPublicitario espacio="ficha-banner" seccion="lugares" />
       <p className="agenda-source">
         {p.verified && d?.source && (
           <>
@@ -417,6 +419,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
       )}
       <GuidesList posts={guides} />
       <Faq items={placeFaq(p)} />
+      <EspacioPublicitario espacio="ficha-final" seccion="lugares" />
       </div>
       </div>
     </article>

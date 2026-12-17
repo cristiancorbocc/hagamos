@@ -3,6 +3,9 @@
 /** Definido en vite.config.ts: true en dev, `--mode drafts` y tests; false en `npm run build`. */
 declare const __INCLUDE_DRAFTS__: boolean;
 
+/** Definido en vite.config.ts: el día del armado en Buenos Aires (AAAA-MM-DD). Elige los anuncios del día. */
+declare const __FECHA_ARMADO__: string;
+
 /** Catálogo filtrado en tiempo de build (vite.config.ts → catalogPlugin). */
 declare module 'virtual:hagamos-catalog' {
   const data: unknown[];

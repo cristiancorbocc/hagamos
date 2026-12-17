@@ -47,6 +47,10 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `cerca` | "Planes a menos de 2 km", en el Mapa desde el 15/12/2026 (nunca la ubicación) | label (permitido = tocó "Ver planes cerca", denegado, error, resultados), results | |
 | `albus` | Albus compañero | label (aparece, toque, festeja), item_id (escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar; `juego-…` en los juegos) | |
 | `affiliate_click` | Link de afiliado, Destacado o patrocinio (patrocinio de /juegos desde el 15/12/2026) | content_type (civitatis, destacado o patrocinio), item_id (marca) | |
+| `anuncio_impresion` | Publicidad directa (17/12/2026): un anuncio se dibujó en la página | item_id (anuncio), content_type (formato), label (espacio), where (sección) | |
+| `anuncio_visible` | El anuncio estuvo ≥ 50 % en pantalla 1 s seguido (video 2 s; grandes 30 %), estándar IAB/MRC | ídem | |
+| `anuncio_clic` | Tocó el anuncio | ídem | |
+| `anuncio_video` | Video del anuncio: tipo = inicio, 25, 50, 75 o 100 | ídem + tipo | |
 | `calendar_subscribe` | Se suscribió al calendario de la agenda | label (google o webcal) | |
 | `gallery_open` | Abrió una foto de la galería de un lugar | item_id (lugar) | |
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import './EscapadasPage.css';
 import { DataTable } from '../components/DataTable';
@@ -26,6 +26,7 @@ import { fotoEscapada, fotoIlustrativa, gancho } from '../escapadas/foto';
 import { PHOTO_CREDITS_HREF } from '../photos/eventPhoto';
 import { PLACES } from '../places/places';
 import { placePath } from '../places/paths';
+import { EspacioEnLista, EspacioPublicitario } from '../monetizacion/Anuncio';
 import { BackLink, Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { useCardImage } from '../components/PhotoScope';
@@ -214,6 +215,7 @@ function Detail({ e }: { e: Escapada }) {
         <AgendarEscapada e={e} />
       </div>
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(escapadaWhatsapp(e))}`} mapsHref={comoLlegarUrl(e)} title={e.nombre} type="escapada" id={e.slug} />
+      <EspacioPublicitario espacio="ficha-banner" seccion="escapadas" />
       <h2 className="section-title">Qué hacer en {e.nombre}</h2>
       <ol className="escapada-actividades">
         {e.actividades.map((a) => (
@@ -262,6 +264,7 @@ function Detail({ e }: { e: Escapada }) {
           <p>{f.a}</p>
         </section>
       ))}
+      <EspacioPublicitario espacio="ficha-final" seccion="escapadas" />
       <p className="agenda-source">
         Verificado el {fecha(e.verified)} en{' '}
         {e.fuentes.map((u, i) => (
@@ -327,10 +330,15 @@ export function EscapadasPage({ slug, avion = false }: { slug?: string; avion?: 
         </p>
       )}
       <ul className="escapada-grid">
-        {lista.map((e) => (
-          <Tarjeta key={e.slug} e={e} />
+        {lista.map((e, i) => (
+          <Fragment key={e.slug}>
+            <Tarjeta e={e} />
+            {i === 2 && <EspacioEnLista espacio="listado-tarjeta" seccion="escapadas" />}
+            {i === 11 && lista.length > 12 && <EspacioEnLista espacio="listado-banner" seccion="escapadas" />}
+          </Fragment>
         ))}
       </ul>
+      <EspacioPublicitario espacio="listado-final" seccion="escapadas" />
       <h2 className="section-title">Preguntas frecuentes</h2>
       {ESCAPADAS_FAQ.map((f) => (
         <section key={f.q} className="escapada-faq">
