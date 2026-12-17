@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Tanda de Redes sin esperar el «seguimos» (17/12/2026, dueño: «Arranca a las 9 sin que te diga seguimos»)
+
+- Se corrió a las 9 del 17/12: RED-01 cerrado, RED-02 a medias (Threads), RED-09 y RED-10 en código (`229b6415`).
+- Threads: hasta ~7,5 min de reintento en la misma corrida para la tarjeta del link (antes 90 s).
+
 ## Volumen de los moldes a -14 LUFS, solo los nuevos (16/12/2026, dueño: «Sí, solo los nuevos»)
 
 - Los moldes salían a -20/-21 LUFS, unos 6 dB más bajo que el resto del feed (RED-46, hallado al probar earshot).
