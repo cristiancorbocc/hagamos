@@ -3,20 +3,6 @@
  "actualizado": "2026-12-17",
  "entradas": [
   {
-   "stem": "2026-12-07",
-   "date": "2026-12-07",
-   "publishAt": "12:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": null,
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-08T02:33:29.062Z"
-  },
-  {
    "stem": "2026-12-07-6",
    "date": "2026-12-07",
    "publishAt": "15:30",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T13:44:10.474Z"
+   "at": "2026-12-17T15:31:22.932Z"
   },
   {
    "stem": "2026-12-17-9",
@@ -1009,6 +995,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-17T03:42:46.766Z"
+  },
+  {
+   "stem": "2026-12-17",
+   "date": "2026-12-17",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-17T15:31:22.901Z"
   }
  ]
 }

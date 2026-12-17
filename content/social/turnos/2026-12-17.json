@@ -1,19 +1,32 @@
 {
   "fecha": "2026-12-17",
-  "actualizado": "10:44",
+  "actualizado": "12:28",
   "piezas": {
     "2026-12-17": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "00:43"
+        "estado": "publicado",
+        "hora": "12:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "00:43"
+        "estado": "publicado",
+        "hora": "12:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "00:43"
+        "estado": "bandeja",
+        "hora": "12:30"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "12:31"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "12:30"
+      },
+      "threads": {
+        "estado": "fallo",
+        "motivo": "The requested resource does not exist (Media Not Found: The media with id 17923961379263223 cannot be found.) [24/4279009]",
+        "hora": "12:28"
       }
     },
     "2026-12-17-3": {

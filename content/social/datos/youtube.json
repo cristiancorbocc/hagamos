@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-17T13:44:12.550Z",
+  "fetchedAt": "2026-12-17T15:31:24.413Z",
   "account": {
-    "viewCount": "9582",
+    "viewCount": "9740",
     "subscriberCount": "11",
     "hiddenSubscriberCount": false,
-    "videoCount": "87"
+    "videoCount": "88"
   },
   "videos": [
+    {
+      "id": "pET79i7oVcA",
+      "title": "La Flor de Almagro o Tino: ¿A o B? #Shorts",
+      "publishedAt": "2026-12-17T15:30:50Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "_TZdE25qHbs",
       "title": "Escapadas desde Buenos Aires: en auto o en avión | Che, hagamos",
@@ -23,7 +34,7 @@
       "title": "La Plata en tren desde Constitución: 3 planes #Shorts",
       "publishedAt": "2026-12-17T11:01:10Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "1",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "Peñón del Águila o Untertürkheim: ¿A o B? #Shorts",
       "publishedAt": "2026-12-16T21:32:06Z",
       "privacy": "public",
-      "viewCount": "15",
+      "viewCount": "14",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "153",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "P6Hwdm2Ae0c",
-      "title": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo en Buenos Aires #Shorts",
-      "publishedAt": "2026-12-14T15:30:38Z",
-      "privacy": "public",
-      "viewCount": "75",
-      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

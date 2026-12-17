@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-17T13:44:12.048Z",
+  "fetchedAt": "2026-12-17T15:31:23.878Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122110954959566504",
+      "createdAt": "2026-12-17T15:30:51+0000",
+      "url": "https://www.facebook.com/reel/1180623851186746/",
+      "text": "¿Helado de 1933 o de 1965? A: La Flor de Almagro, de interés cultural. B: Tino, en el mismo local de Díaz Vélez desde 1965.\nComentá A o B. Las dos acá: https://",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122110877895566504",
       "createdAt": "2026-12-17T11:00:50+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-14T10:59:28+0000",
       "url": "https://www.facebook.com/reel/1200123869727380/",
       "text": "Buenos Aires tiene 58 restaurantes en la Guía Michelin: 5 con estrella, 11 Bib Gourmand y 42 recomendados.\nY uno solo tiene dos estrellas. ¿Cuántos probaste? Lo",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109638253566504",
-      "createdAt": "2026-12-14T00:59:07+0000",
-      "url": "https://www.facebook.com/reel/1866592684482700/",
-      "text": "Cómo hacer Barracas en tres pasos: Pasaje Lanín, Circuito Cultural Barracas y El Puentecito.\nEl error típico es querer verlo todo en una tarde. Confirmá días y ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
