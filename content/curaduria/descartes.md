@@ -2,6 +2,16 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-17
+
+- Agenda `cur-k4os-nothing-lasts-4ever-movistar-arena` (K4OS: Nothing Lasts 4Ever): [fecha] ya terminó
+- Agenda `cur-mel-muniz-deluxe-bebop-2026` (Mel Muñiz, edición Deluxe): [fecha] ya terminó
+- Agenda `cur-voces-cruzadas-debussy-martinu-colon-2026` (Voces cruzadas: tríos de Debussy y Martinů): [fecha] ya terminó
+- Agenda `cur-ballet-hispania-teatro-santa-maria` (Ballet Hispania en Teatro Santa María): [fecha] ya terminó
+- Agenda `cur-el-mato-c-art-media-2026` (El Mató a un Policía Motorizado): [fecha] ya terminó
+- Agenda `cur-pablo-renom-cuarteto-ccnu` (Pablo Renom Cuarteto en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-festival-morango-27-cultural-moran-2026` (Festival Morango N.º 27 en Cultural Morán): [fecha] ya terminó
+
 ## 2026-12-16
 
 - Agenda `cur-conciertos-barrocos-navidad-colon` (Conciertos barrocos para la Navidad, con el Ensamble Tempo Barroco): [fecha] ya terminó

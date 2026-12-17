@@ -5,7 +5,7 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 15/12/2026:
+Desde el 17/12/2026:
 
 - El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `tba-1a36w6l` (hasta el 20/12/2026).
 - Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `tba-182vmgv` (hasta el 20/12/2026).
@@ -13,7 +13,6 @@ Desde el 15/12/2026:
 - Concierto de Navidad en la Floralis: se ve `tba-16g6w8m` (hasta el 19/12/2026); queda oculta `cur-concierto-de-navidad-floralis-2026` (hasta el 19/12/2026).
 - La Noche de las Librerías: se ve `tba-wjjpoh` (hasta el 19/12/2026); queda oculta `cur-noche-de-las-librerias-2026` (hasta el 19/12/2026).
 - Margarita: se ve `allaccess-cwtu8b` (hasta el 19/12/2026); queda oculta `cur-margarita-en-vivo-campo-de-polo` (hasta el 19/12/2026).
-- K4os: "Nothing Lasts 4ever": se ve `tba-1ehvya8` (hasta el 16/12/2026); queda oculta `cur-k4os-nothing-lasts-4ever-movistar-arena` (hasta el 16/12/2026).
 - Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `tba-gbzf5n` (hasta el 20/12/2026).
 - Los Cafres: se ve `tba-ejqwdi` (hasta el 19/12/2026); queda oculta `cur-los-cafres-despiden-el-ano-trastienda` (hasta el 19/12/2026).
 - CATUPECU MACHU DESPIDE EL AÑO: se ve `allaccess-1ph532a` (hasta el 17/12/2026); queda oculta `cur-catupecu-machu-despide-el-anio-vorterix` (hasta el 17/12/2026).
@@ -26,7 +25,6 @@ Desde el 15/12/2026:
 - Los Totora en el Konex: se ve `cur-los-totora-konex-2026` (hasta el 18/12/2026); queda oculta `tba-mcy3qa` (hasta el 18/12/2026).
 - Feria de Mataderos: se ve `tba-1c9n07h` (hasta el 20/12/2026); queda oculta `cur-feria-de-mataderos-20-dic-2026` (hasta el 20/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 20/12/2026).
-- Él Mató a un Policía Motorizado: se ve `tba-dg3rlr` (hasta el 16/12/2026); queda oculta `cur-el-mato-c-art-media-2026` (hasta el 16/12/2026).
 - Emmanuel Horvilleur: se ve `tba-1fn66ki` (hasta el 17/12/2026); queda oculta `cur-emmanuel-horvilleur-c-art-media-2026` (hasta el 17/12/2026).
 - Buenos Aires Cumbia: se ve `tba-1fsvdgx` (hasta el 19/12/2026); queda oculta `cur-buenos-aires-cumbia-club-ciudad-2026` (hasta el 19/12/2026).
 - Bestia Bebé: se ve `tba-e7ac1k` (hasta el 20/12/2026); queda oculta `cur-bestia-bebe-c-art-media-2026` (hasta el 20/12/2026).

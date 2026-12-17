@@ -406,29 +406,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-k4os-nothing-lasts-4ever-movistar-arena",
-    "title": "K4OS: Nothing Lasts 4Ever",
-    "description": "Dos noches del artista de trap K4OS con su show Nothing Lasts 4Ever en el Movistar Arena.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-16",
-    "days": [
-      "2026-12-15",
-      "2026-12-16"
-    ],
-    "schedule": "Martes 15 y miércoles 16 de diciembre a las 21.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/k4os",
-    "sourceName": "Ciudad de Buenos Aires · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-disney-celebra-navidad-movistar-arena",
     "title": "Disney Celebra: una Navidad inolvidable",
     "description": "Show navideño con personajes de Disney en el Movistar Arena, para ir en familia.",
@@ -1329,29 +1306,6 @@
     "lng": null,
     "free": null,
     "days": [
-      "2026-12-16"
-    ],
-    "end": "2026-12-16",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "category": "Música",
-    "id": "cur-mel-muniz-deluxe-bebop-2026",
-    "title": "Mel Muñiz, edición Deluxe",
-    "description": "Mel Muñiz presenta su show en versión Deluxe en Bebop, un miércoles de diciembre.",
-    "start": "2026-12-16",
-    "schedule": "Miércoles 16 de diciembre a las 20 h.",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/cd2849c0-4c48-4d23-8659-63d65f19e088",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-16"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "days": [
       "2026-12-19"
     ],
     "end": "2026-12-19",
@@ -1415,28 +1369,6 @@
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/d9dc7a93-aaef-4143-8387-560f27998003",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-06"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "days": [
-      "2026-12-16"
-    ],
-    "end": "2026-12-16",
-    "venue": "Teatro Colón",
-    "address": "Tucumán 1171",
-    "barrio": "San Nicolás",
-    "sourceName": "Teatro Colón",
-    "id": "cur-voces-cruzadas-debussy-martinu-colon-2026",
-    "title": "Voces cruzadas: tríos de Debussy y Martinů",
-    "description": "Flauta, violonchelo y piano (Raúl Becerra, Ayelén Espíndola y Santiago Torricelli) tocan los tríos de Debussy y Martinů en el Salón Dorado.",
-    "category": "Música",
-    "start": "2026-12-16",
-    "schedule": "Miércoles 16 de diciembre a las 17.30 h. Salón Dorado.",
-    "sourceUrl": "https://teatrocolon.org.ar/produccion/voces-cruzadas-trios-de-debussy-y-martinu/",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-16"
   },
   {
     "id": "cur-industria-proa-2026",
@@ -2914,28 +2846,6 @@
     "fetchedAt": "2026-12-09"
   },
   {
-    "id": "cur-ballet-hispania-teatro-santa-maria",
-    "title": "Ballet Hispania en Teatro Santa María",
-    "description": "Función de la compañía de danza española Ballet Hispania en el Teatro Santa María.",
-    "category": "Danza",
-    "venue": "Teatro Santa María",
-    "address": "Montevideo 842",
-    "barrio": "Recoleta",
-    "lat": -34.59891,
-    "lng": -58.38983,
-    "free": null,
-    "start": "2026-12-16",
-    "end": "2026-12-16",
-    "days": [
-      "2026-12-16"
-    ],
-    "schedule": "Miércoles 16 de diciembre, a las 19 h.",
-    "sourceUrl": "https://www.ticketek.com.ar/ballet-hispania/teatro-santa-maria",
-    "sourceName": "Ticketek · Teatro Santa María",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
     "id": "cur-virus-auditorio-de-belgrano",
     "title": "Virus en el Auditorio de Belgrano",
     "description": "Recital de la banda Virus en el Auditorio de Belgrano.",
@@ -3631,29 +3541,6 @@
     "sourceName": "Teatro Flores",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-12"
-  },
-  {
-    "id": "cur-el-mato-c-art-media-2026",
-    "title": "El Mató a un Policía Motorizado",
-    "description": "La banda de rock de La Plata hace dos noches seguidas en C Art Media, en Chacarita.",
-    "category": "Música",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-16",
-    "days": [
-      "2026-12-15",
-      "2026-12-16"
-    ],
-    "schedule": "Martes 15 y miércoles 16 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
   },
   {
     "id": "cur-kevin-johansen-liniers-gran-rex-2026",
@@ -5126,29 +5013,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-12",
-    "id": "cur-pablo-renom-cuarteto-ccnu",
-    "title": "Pablo Renom Cuarteto en el Centro Cultural Nueva Uriarte",
-    "description": "Cuarteto de jazz de Pablo Renom en la sala de Uriarte, Palermo.",
-    "category": "Música",
-    "venue": "Centro Cultural Nueva Uriarte",
-    "address": "Uriarte 1289",
-    "barrio": "Palermo",
-    "start": "2026-12-16",
-    "end": "2026-12-16",
-    "days": [
-      "2026-12-16"
-    ],
-    "schedule": "Miércoles 16 de diciembre, a las 22.30 h.",
-    "sourceUrl": "https://livepass.com.ar/events/pablo-renom-cuarteto-en-ccnu-2026-12-16-22-30-00-0300",
-    "sourceName": "Centro Cultural Nueva Uriarte (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/pablo-renom-cuarteto-en-ccnu-2026-12-16-22-30-00-0300"
-  },
-  {
-    "lat": -34.589729,
-    "lng": -58.435387,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
     "id": "cur-tangology-ccnu",
     "title": "Tangology en el Centro Cultural Nueva Uriarte",
     "description": "Noche de tango en la sala de Uriarte, en Palermo.",
@@ -5482,28 +5346,6 @@
     "sourceUrl": "https://teatrina.com/obras/kito-replay",
     "sourceName": "Teatrina",
     "pago": true
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-festival-morango-27-cultural-moran-2026",
-    "title": "Festival Morango N.º 27 en Cultural Morán",
-    "description": "Muestra de fin de año de su escuela de teatro, que termina con karaoke.",
-    "category": "Teatro",
-    "venue": "Cultural Morán",
-    "address": "Pedro Morán 2147",
-    "barrio": "Agronomía",
-    "start": "2026-12-16",
-    "end": "2026-12-16",
-    "days": [
-      "2026-12-16"
-    ],
-    "schedule": "Miércoles 16 de diciembre a las 20 h. Entradas por Passline.",
-    "sourceUrl": "https://teatrina.com/obras/festival-morango-no-27",
-    "sourceName": "Teatrina"
   },
   {
     "lat": null,
