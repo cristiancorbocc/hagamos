@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-17T11:01:37.277Z",
+  "fetchedAt": "2026-12-17T11:14:45.197Z",
   "account": {
     "viewCount": "9582",
     "subscriberCount": "11",
     "hiddenSubscriberCount": false,
-    "videoCount": "86"
+    "videoCount": "87"
   },
   "videos": [
+    {
+      "id": "_TZdE25qHbs",
+      "title": "Escapadas desde Buenos Aires: en auto o en avión | Che, hagamos",
+      "publishedAt": "2026-12-17T11:01:50Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "RzcDT_vrjyM",
       "title": "La Plata en tren desde Constitución: 3 planes #Shorts",
       "publishedAt": "2026-12-17T11:01:10Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "1",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "3 planes gratis en Buenos Aires este finde #Shorts",
       "publishedAt": "2026-12-15T23:30:13Z",
       "privacy": "public",
-      "viewCount": "32",
+      "viewCount": "31",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -211,17 +222,6 @@
       "publishedAt": "2026-12-14T15:30:38Z",
       "privacy": "public",
       "viewCount": "75",
-      "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "07XsAckW9UA",
-      "title": "Buenos Aires en la Guía Michelin: 58 restaurantes #Shorts",
-      "publishedAt": "2026-12-14T10:59:48Z",
-      "privacy": "public",
-      "viewCount": "41",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",

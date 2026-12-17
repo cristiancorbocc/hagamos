@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-17T10:59:13.011Z",
+  "fetchedAt": "2026-12-17T11:14:29.739Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 41,
+    "followers_count": 43,
     "follows_count": 2,
-    "media_count": 96
+    "media_count": 97
   },
   "media": [
+    {
+      "id": "18655524733041117",
+      "caption": "¿Sabías que desde Constitución llegás en tren a una ciudad planificada de 1882? Es La Plata: una hora y pico en el Roca.\n\n1. La Catedral, neogótica, con torres ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhDBP7rIpt9/",
+      "timestamp": "2026-12-17T11:00:10+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18139881358798323",
       "caption": "¿Qué hay para hacer hoy en Buenos Aires? Abrí la agenda.\n\nTeatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis: cada plan ",
@@ -16,11 +32,11 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 162,
+        "reach": 163,
         "views": 191,
         "saved": 2,
         "shares": 2,
-        "total_interactions": 11
+        "total_interactions": 12
       }
     },
     {
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 224,
-        "views": 284,
+        "reach": 246,
+        "views": 308,
         "saved": 6,
         "shares": 1,
         "total_interactions": 11
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 50,
-        "views": 57,
+        "reach": 52,
+        "views": 59,
         "saved": 2,
         "shares": 1,
         "total_interactions": 3
@@ -317,22 +333,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
-      }
-    },
-    {
-      "id": "18488053597113940",
-      "caption": "Devoto un domingo, según con quién vayas:\n\nEn pareja: Plaza Arenales, el centro del barrio, con casonas alrededor\nCon amigos: Café de García, bar notable abiert",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg52Gk_AoqV/",
-      "timestamp": "2026-12-13T21:29:18+0000",
-      "insights": {
-        "reach": 102,
-        "views": 122,
-        "saved": 2,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]
