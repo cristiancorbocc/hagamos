@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-16T18:12:56.462Z",
+  "generadoEn": "2026-12-17T07:47:23.985Z",
   "mes": "2026-12",
-  "total": 9076,
-  "corridas": 1959,
-  "proyeccionMes": 17585,
+  "total": 9368,
+  "corridas": 2016,
+  "proyeccionMes": 17083,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 4665,
-      "corridas": 702
+      "minutos": 4778,
+      "corridas": 710
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 1524,
-      "corridas": 443
+      "minutos": 1611,
+      "corridas": 465
     },
     {
       "nombre": "Redes",
-      "minutos": 1210,
-      "corridas": 349
+      "minutos": 1257,
+      "corridas": 363
     },
     {
       "nombre": "Avisar a buscadores",
@@ -28,48 +28,48 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 230,
-      "corridas": 82
+      "minutos": 239,
+      "corridas": 85
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 174,
-      "corridas": 19
+      "minutos": 189,
+      "corridas": 20
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 93,
-      "corridas": 17
+      "minutos": 101,
+      "corridas": 18
     },
     {
       "nombre": "Prueba de video",
-      "minutos": 60,
-      "corridas": 11
+      "minutos": 63,
+      "corridas": 12
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 30,
-      "corridas": 22
-    },
-    {
-      "nombre": "Alarma de robots",
-      "minutos": 23,
+      "minutos": 33,
       "corridas": 23
     },
     {
+      "nombre": "Alarma de robots",
+      "minutos": 26,
+      "corridas": 26
+    },
+    {
       "nombre": "Reporte diario",
+      "minutos": 12,
+      "corridas": 12
+    },
+    {
+      "nombre": "Pistas de redes",
       "minutos": 11,
-      "corridas": 11
+      "corridas": 9
     },
     {
       "nombre": "Fotos de escena (temporal)",
       "minutos": 10,
       "corridas": 3
-    },
-    {
-      "nombre": "Pistas de redes",
-      "minutos": 9,
-      "corridas": 8
     },
     {
       "nombre": "Banco sin créditos",
@@ -98,6 +98,11 @@
     },
     {
       "nombre": "Reporte semanal",
+      "minutos": 3,
+      "corridas": 3
+    },
+    {
+      "nombre": "Worker de fichas",
       "minutos": 3,
       "corridas": 3
     },
@@ -145,11 +150,6 @@
       "nombre": "Retención de YouTube",
       "minutos": 2,
       "corridas": 1
-    },
-    {
-      "nombre": "Worker de fichas",
-      "minutos": 2,
-      "corridas": 2
     },
     {
       "nombre": "Prueba de audio de Instagram",
