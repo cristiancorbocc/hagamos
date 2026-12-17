@@ -233,7 +233,9 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
    - los textos de cada red (`instagram`, `facebook`, `tiktok`, `youtube`; Pinterest y X en `skip`).
 3. **Dejar el video listo para el turno:**
    `node scripts/social/pieza-molde.mjs <stem> <video.mp4>` copia el video, dibuja la portada y escribe el sello con
-   `hechoAfuera`. El robot no lo rearma y lo publica en hora.
+   `hechoAfuera`. El robot no lo rearma y lo publica en hora. Al copiarlo lo lleva a **-14 LUFS** (loudnorm en dos
+   pasadas, lineal: la cortina queda igual de abajo que la voz), salvo los comerciales (`marca`), que entran tal cual
+   (RED-46, dueño 16/12/2026: «Sí, solo los nuevos»).
 4. **Controlar:** `node scripts/social/validate.mjs <fecha>` tiene que dar ✓.
 
 ## Próximo paso

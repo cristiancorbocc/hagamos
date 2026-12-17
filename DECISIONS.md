@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Volumen de los moldes a -14 LUFS, solo los nuevos (16/12/2026, dueño: «Sí, solo los nuevos»)
+
+- Los moldes salían a -20/-21 LUFS, unos 6 dB más bajo que el resto del feed (RED-46, hallado al probar earshot).
+- `pieza-molde.mjs` lleva cada video nuevo de molde a -14 con loudnorm en dos pasadas, el mismo método que el resto de los videos. La cortina queda igual de abajo que la voz.
+- Los comerciales (`marca`) y los videos ya cargados no se tocan: su huella sha256 sigue siendo la del video aprobado.
+
 ## Scorecard: Redes, GEO, seguridad y earshot (16/12/2026, dueño: «Redes: OK. Avancemos. GEO: Medilo vos una vez por semana. Seguridad: Resolvé. Avanza con tu propuesta de earshot»)
 
 - Redes: sigue la tanda de RED-04 (registro por turno con motivo) y las demás abiertas.
