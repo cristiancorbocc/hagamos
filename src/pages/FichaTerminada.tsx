@@ -71,7 +71,7 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
         </BackLink>
       </p>
       <p className="notice notice--warn" role="note">
-        <strong>Ya terminó.</strong> {cuandoFue(e)}. Mirá arriba lo que sigue de este tipo.
+        <strong>Ya terminó.</strong> {cuandoFue(e)}. Abajo tenés lo que sigue de este tipo.
       </p>
       {arriba.length > 0 && (
         <section className="detail-section ficha-vigentes" aria-labelledby="vigentes-titulo">
