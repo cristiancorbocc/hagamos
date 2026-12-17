@@ -3,6 +3,16 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (17/12/2026) · escapadas y mapa (jueves)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (reportes de las 6:00): `visual.json` sin problemas y `flujos.json` 16 de 16 en verde. Local: `build`, `qa:flujos` (16 recorridos) en verde.
+- `qa:visual` local (120 vistas) marcó 3 a 5 errores de consola "429 Too Many Requests" distintos en cada corrida (/, /lugares, /lugares?tipo=comer). No se reproducen al abrir las páginas a mano y no salen en producción: es un límite de pedidos de un recurso externo desde el entorno de la nube, no un bug del sitio. Sin cambios.
+- Mirado en celular oscuro: /escapadas (pestañas En auto/En avión, filtros, tarjetas con "X minutos en auto" sobre la foto, foto de referencia rotulada, Mi lista y compartir) y /mapa (clusters, Filtros/Gratis/Lugares, Pantalla completa, "Cerca mío", lista debajo con barrio y tipo). Todo claro, sin textos cortados. La barra inferior encimada en las capturas de página entera es un artefacto de la captura, no del sitio.
+- Sin arreglos hoy: nada visible que justifique un cambio (mejor menos y bien). No se vio compu ni claro al detalle.
+- Pendiente: si el 429 aparece también en `qa:visual` de CI, identificar qué recurso externo lo causa.
+
 ## Guardián UX (16/12/2026) · lugares, barrios y ficha (miércoles)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
