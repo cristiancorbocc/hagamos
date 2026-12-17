@@ -3,20 +3,6 @@
  "actualizado": "2026-12-17",
  "entradas": [
   {
-   "stem": "2026-12-07-8",
-   "date": "2026-12-07",
-   "publishAt": "20:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "sin-auto",
-   "estado": "planificada",
-   "at": "2026-12-07T13:46:07.127Z"
-  },
-  {
    "stem": "2026-12-07-4",
    "date": "2026-12-07",
    "publishAt": "22:00",
@@ -952,7 +938,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T22:38:11.194Z"
+   "at": "2026-12-17T23:29:18.557Z"
   },
   {
    "stem": "2026-12-17-9",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T22:38:11.164Z"
+   "at": "2026-12-17T23:29:18.519Z"
   },
   {
    "stem": "2026-12-17-6",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T22:38:11.337Z"
+   "at": "2026-12-17T23:29:18.728Z"
   },
   {
    "stem": "2026-12-17-7",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T22:38:11.355Z"
+   "at": "2026-12-17T23:29:18.761Z"
+  },
+  {
+   "stem": "2026-12-17-8",
+   "date": "2026-12-17",
+   "publishAt": "20:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-17T23:31:18.329Z"
   }
  ]
 }

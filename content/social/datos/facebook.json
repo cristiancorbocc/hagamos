@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-17T22:38:13.110Z",
+  "fetchedAt": "2026-12-17T23:31:19.191Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111072601566504",
+      "createdAt": "2026-12-17T23:30:32+0000",
+      "url": "https://www.facebook.com/reel/29770110365976994/",
+      "text": "¿Esto es París? No: es el Pasaje Rivarola, en San Nicolás. Una cuadra con fachadas espejadas, protegida por ley desde 2001.\nMás rincones así: https://www.chehag",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111047647566504",
       "createdAt": "2026-12-17T21:29:58+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-14T21:30:22+0000",
       "url": "https://www.facebook.com/reel/1635028651184874/",
       "text": "Desde Retiro llegás en tren a Baradero, un pueblo de 1615 a 150 km, con tres planes:\nla reserva Parque del Este, el río y el centro de las familias suizas. Mirá",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122109942207566504",
-      "createdAt": "2026-12-14T18:29:54+0000",
-      "url": "https://www.facebook.com/reel/1945752103077008/",
-      "text": "La Feria de San Telmo abre un solo día por semana. Cómo ir sin sufrir, en 3 pasos y una yapa. Guardalo para el domingo:\nhttps://www.chehagamos.com/fb/lugares/fe",
       "reactions": 0,
       "comments": 0,
       "shares": 0
