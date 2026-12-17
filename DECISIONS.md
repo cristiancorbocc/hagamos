@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: la skill Lemo-Opuscar no va (17/12/2026, dueño: «No»)
+
+- Se evaluó Lemo-Opuscar (cortos animados por código, github.com/lemomo-ai/lemo-opuscar) para redes. Repite lo que ya hacen Remotion y `motion-reel`, trae voz y música propias (no Elena ni la cama de Pixabay) y renderiza lento (~15 min cada 40 s).
+- El dueño no quiere ni una pieza de prueba: no se instala ni se vuelve a proponer, salvo que la pida él.
+
 ## Meta de diciembre: 2.000 sesiones (17/12/2026, dueño: «2000 como objetivo»)
 
 - Al 16/12 había 400 sesiones y la proyección daba 715 contra 5.000 (21 por día; hacían falta 307). Claude propuso 1.000 y el dueño eligió 2.000.
