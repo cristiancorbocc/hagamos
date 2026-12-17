@@ -3,6 +3,17 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-17 — curador gastronómico (corrida diaria)
+
+- **Sumados (5):** Casa Veltri (Recoleta, restaurante, Michelin recomendado), Casa Palanti (Palermo, restaurante, Michelin recomendado), Ness (Núñez, restaurante, Michelin recomendado), Presencia (Retiro según OSM, restaurante, Michelin recomendado) y Sorrento (Puerto Madero, restaurante, Restaurante Icónico). Total: 693. Los cinco con foto de referencia (`photo: false`). Mejor 5 perfectos que 10 dudosos.
+- **Fuentes abiertas hoy:** Veltri: Forbes (lista Michelin 2026), Time Out (22/10/2026) e Infogastronómica (04/09/2025), Juncal 1642; OSM la ubica en Recoleta (Forbes la pone en Villa Devoto: no se afirma). Palanti: Forbes (10/06/2026: Ortiz de Ocampo 2901, Casa Redonda de 1922) y Time Out (13/10/2026). Ness: the50.com (Grecia 3691, Núñez) y Perfil (03/12/2026: abrió en octubre de 2024). Presencia: Cronista (09/10/2025: Montevideo 1789) y Caras (23/09/2026: abrió en 2025). Sorrento: Turismo BA (Icónico) y el sitio oficial (con firecrawl; reservas activas). Coordenadas de Nominatim.
+- **Discrepancias sin afirmar:** Sorrento (Turismo BA dice 420 y 1995; el sitio, "más de 50 años"; OSM tiene el nodo en 410): sin número ni año en los textos. Presencia: las notas dicen Recoleta, OSM dice Retiro (se usa OSM).
+- **Re-verificados (3):** Cadore (Cronista 18/11/2026 + Canal26 12/04/2026), Burgio (Turismo BA + Canal26 22/02/2026) y Buller (Time Out 19/05/2026 + BuenosTours 27/02/2026).
+- **Salió:** nadie.
+- **No entraron:** Nika Club Omakase (Time Out 2024 confirma Nicaragua 5952, pero falta fuente de 2026 y Nominatim no la ubica), José El Carnicero (barrio en conflicto: Villa Crespo según Forbes, Palermo según Pearl; sin dirección), Gardiner (sin fuente de 2026; gardiner.com.ar anti-robot), Los Maestros (sin fuente nueva sobre qué sede sigue), Osaka y Uni Omakase (sin dirección). Barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati): no se buscó nada nuevo hoy.
+- **Fuentes que fallaron:** infogastronomica.com.ar y sorrentorestaurante.com.ar con WebFetch (anti-robot; el segundo abrió con firecrawl-scrape), bairessecreta.com (vacío), Nominatim por nombre en la mayoría de los casos (devolvió vacío o error; anduvo con la dirección más "Ciudad Autónoma de Buenos Aires").
+- **Candidatos para mañana (24):** Nika, José El Carnicero, Osaka, Uni Omakase, Gardiner, Los Maestros, Kalis Pizza, Nuvola, La Miralla, Di Berni y los barrios sin nada.
+
 ## 2026-12-16 — curador gastronómico (corrida diaria)
 
 - **Sumados (3):** Narda Comedor (Belgrano, restaurante, Michelin recomendado), Niño Gordo (Palermo, parrilla asiática, Michelin recomendado) y Mishiguene (Palermo, restaurante, Michelin recomendado). Total: 683. Los tres con foto de referencia (`photo: false`). Mejor 3 perfectos que 10 dudosos.
