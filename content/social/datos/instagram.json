@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T21:43:37.940Z",
+  "fetchedAt": "2026-12-17T22:38:11.033Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 59,
@@ -11,16 +11,16 @@
       "id": "18122436431108222",
       "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto ár",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 44,
+        "views": 54,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 82,
-        "views": 94,
+        "reach": 97,
+        "views": 108,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -80,11 +80,11 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 406,
-        "views": 509,
-        "saved": 3,
+        "reach": 420,
+        "views": 536,
+        "saved": 4,
         "shares": 2,
-        "total_interactions": 16
+        "total_interactions": 17
       }
     },
     {
@@ -96,8 +96,8 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1345,
-        "views": 1510,
+        "reach": 1350,
+        "views": 1514,
         "saved": 24,
         "shares": 24,
         "total_interactions": 73
@@ -113,7 +113,7 @@
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
         "reach": 109,
-        "views": 127,
+        "views": 128,
         "saved": 2,
         "shares": 3,
         "total_interactions": 5
@@ -177,7 +177,7 @@
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
         "reach": 63,
-        "views": 79,
+        "views": 81,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -209,7 +209,7 @@
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
         "reach": 53,
-        "views": 58,
+        "views": 59,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
