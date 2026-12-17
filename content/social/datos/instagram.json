@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-17T15:44:14.229Z",
+  "fetchedAt": "2026-12-17T17:16:41.666Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 52,
+    "followers_count": 53,
     "follows_count": 2,
     "media_count": 98
   },
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DhDgKlTiT5V/",
       "timestamp": "2026-12-17T15:30:04+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 95,
+        "views": 112,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -33,7 +33,7 @@
       "timestamp": "2026-12-17T11:00:10+0000",
       "insights": {
         "reach": 115,
-        "views": 129,
+        "views": 130,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 277,
-        "views": 344,
+        "reach": 280,
+        "views": 350,
         "saved": 2,
         "shares": 2,
         "total_interactions": 13
@@ -59,16 +59,16 @@
       "id": "18161900077591247",
       "caption": "Tres planes de Navidad este finde, y no pagás ni una entrada.\n\nViernes: concierto en la Casa de la Cultura. Sábado: villancicos a la luz de las velas en Belgran",
       "comments_count": 0,
-      "like_count": 17,
+      "like_count": 22,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1091,
-        "views": 1245,
-        "saved": 19,
-        "shares": 18,
-        "total_interactions": 54
+        "reach": 1187,
+        "views": 1356,
+        "saved": 22,
+        "shares": 20,
+        "total_interactions": 64
       }
     },
     {
@@ -80,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 65,
-        "views": 75,
+        "reach": 72,
+        "views": 83,
         "saved": 2,
         "shares": 1,
         "total_interactions": 3
@@ -160,8 +160,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1347,
-        "views": 1595,
+        "reach": 1349,
+        "views": 1596,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -224,8 +224,8 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 143,
-        "views": 171,
+        "reach": 144,
+        "views": 172,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7
@@ -265,7 +265,7 @@
       "timestamp": "2026-12-14T23:29:35+0000",
       "insights": {
         "reach": 94,
-        "views": 99,
+        "views": 101,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -328,8 +328,8 @@
       "permalink": "https://www.instagram.com/reel/Dg7SwBGtJuj/",
       "timestamp": "2026-12-14T10:58:50+0000",
       "insights": {
-        "reach": 139,
-        "views": 160,
+        "reach": 140,
+        "views": 161,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4
