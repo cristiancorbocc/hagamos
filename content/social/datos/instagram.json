@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-17T15:28:47.708Z",
+  "fetchedAt": "2026-12-17T15:44:14.229Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 52,
     "follows_count": 2,
-    "media_count": 97
+    "media_count": 98
   },
   "media": [
+    {
+      "id": "17948595141367505",
+      "caption": "¿Helado de 1933 o de 1965? Con 34 grados, sin tibios.\n\nA: La Flor de Almagro, desde 1933, de interés cultural y con más de cincuenta sabores. B: Tino, desde 196",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhDgKlTiT5V/",
+      "timestamp": "2026-12-17T15:30:04+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18655524733041117",
       "caption": "¿Sabías que desde Constitución llegás en tren a una ciudad planificada de 1882? Es La Plata: una hora y pico en el Roca.\n\n1. La Catedral, neogótica, con torres ",
@@ -32,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 267,
-        "views": 336,
+        "reach": 277,
+        "views": 344,
         "saved": 2,
         "shares": 2,
         "total_interactions": 13
@@ -48,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1078,
-        "views": 1228,
+        "reach": 1091,
+        "views": 1245,
         "saved": 19,
         "shares": 18,
         "total_interactions": 54
@@ -65,7 +81,7 @@
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
         "reach": 65,
-        "views": 74,
+        "views": 75,
         "saved": 2,
         "shares": 1,
         "total_interactions": 3
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
-        "reach": 117,
+        "reach": 118,
         "views": 134,
         "saved": 1,
         "shares": 0,
@@ -317,22 +333,6 @@
         "saved": 2,
         "shares": 0,
         "total_interactions": 4
-      }
-    },
-    {
-      "id": "18145167103618495",
-      "caption": "Cómo hacer Barracas sin perderte lo bueno, en tres pasos.\n\n1. Pasaje Lanín: una cuadra con las fachadas cubiertas de mosaicos\n2. Circuito Cultural Barracas: tea",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg6ODajhM2D/",
-      "timestamp": "2026-12-14T00:58:34+0000",
-      "insights": {
-        "reach": 126,
-        "views": 152,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]

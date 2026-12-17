@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-17",
-  "actualizado": "12:28",
+  "actualizado": "12:44",
   "piezas": {
     "2026-12-17": {
       "instagram": {
@@ -24,9 +24,8 @@
         "hora": "12:30"
       },
       "threads": {
-        "estado": "fallo",
-        "motivo": "The requested resource does not exist (Media Not Found: The media with id 17923961379263223 cannot be found.) [24/4279009]",
-        "hora": "12:28"
+        "estado": "publicado",
+        "hora": "12:44"
       }
     },
     "2026-12-17-3": {
