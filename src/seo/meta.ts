@@ -488,6 +488,14 @@ const EVENT_SEO_TITLE_OVERRIDES: Readonly<Record<string, string[]>> = {
   'cur-desfile-magico-alparamis-rosedal-2026': ['Desfile Mágico Alparamis gratis en el Rosedal: domingo 20 de diciembre', 'Desfile Alparamis en el Rosedal: 20 de diciembre'],
 };
 
+/** Descripción de la ficha; si el título se repite (varias funciones), suma la fecha de inicio para que no haya dos iguales (17/12/2026). */
+function descripcionFicha(e: AgendaEvent, today: string, repetido: boolean): string {
+  if (!repetido) return eventMetaDescription(e, today) ?? clip(eventSummary(e, today).text);
+  const fecha = ` Función del ${fechaCorta(e.start)}.`;
+  const base = eventMetaDescription(e, today, 160 - fecha.length);
+  return base ? base.replace(/ Datos y fuente oficial en Che, hagamos\.$/, '') + fecha : clip(eventSummary(e, today).text);
+}
+
 export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
   const over = EVENT_SEO_TITLE_OVERRIDES[e.id];
   if (over) return over;
@@ -1111,7 +1119,7 @@ export function seoPages(
       file: `agenda/${e.id}.html`,
       // Las búsquedas que llegan a una actividad piden sala y horario ("la ratonera teatro liceo horarios").
       title: seoTitle(eventSeoTitles(e, repetidos.has(displayTitle(e.title).toLowerCase())), SITE_NAME),
-      description: eventMetaDescription(e, today) ?? clip(eventSummary(e, today).text),
+      description: descripcionFicha(e, today, repetidos.has(displayTitle(e.title).toLowerCase())),
       type: 'article',
       jsonLd: [
         eventLd(e),

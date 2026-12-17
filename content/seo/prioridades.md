@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-17 (jueves): segunda ronda diaria
+
+**Meta:** 400 sesiones en diciembre al 16/12 (218 de Google, 141 directas, 33 de redes, 8 sin asignar). Ritmo de 7 días: 21 por día; proyección 715 contra la meta de 5.000; faltan unas 307 por día. No está en camino. Search Console sin clics nuevos: las más vistas siguen siendo eventos terminados (polo 1.525 impr., 2 clics) y fichas de lugar en pos. 8 a 11 con 0 clics (Albamonte 251, Al Fondo Bar 115, Bien être café 83, Bounce Park 50); ya tienen título nuevo y se miden en su fecha (18/12 y 28/12).
+
+**GEO (WebSearch, 17/12):** para "qué hacer este finde en Buenos Aires 19 al 21 de diciembre" salen Revista Gente (LINDA), Time Out, Meteored, El Destape y quehacemos.com.ar; chehagamos.com no aparece. Lo que citan y nuestra agenda no tiene: Historietas Interplanetarias (Planetario, 19 y 20), Sergio Pángaro & Baccarat (Bencich, 20), Mercados Navideños (Parque de los Patricios, 19 y 20) y Feria de la Chinita (Parque Los Andes, 20). Pasan al curador (tarea 2 y 11), solo con fuente oficial.
+
+**Cerré hoy:** técnica: la última descripción repetida (dos funciones de "Esperando a Godot", `ct-12y1eqm` y `ct-1x11g2d`) ahora suma "Función del <fecha>" cuando el título se repite (`descripcionFicha` en `src/seo/meta.ts`). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas. Datos: ritmo y GEO medidos; las fichas de agenda con fecha futura ya tenían título nuevo en la ronda de la mañana, no hay números nuevos para otro cambio. `npm run check` en verde.
+
 ## 2026-12-16 (miércoles): ronda diaria
 
 **Meta:** 374 sesiones en diciembre al 15/12 (200 de Google, 138 directas, 27 de redes, 9 sin asignar). Ritmo de 7 días: 22 por día; proyección 726 contra la meta de 5.000; faltan unas 290 por día. No está en camino. Search Console (hasta el 14/12): `/agenda/fin-de-ano` 121 impr., 12 clics (9,9 %, pos. 6,1); `/agenda/gratis` 213 impr., 10 clics (pos. 8,3); `/agenda/este-finde` 237 impr., 6 clics (2,5 %, pos. 9,4); `/agenda/diciembre-2026` 150 impr., 3 clics (2 %, pos. 8,6). Las mayores impresiones siguen siendo eventos terminados (polo, Malika Ayane, Escalandrum): no hay título que tocar. Albamonte (251 impr., pos. 10,5) y los quick wins se miden desde el 28/12.
@@ -129,3 +137,4 @@ Qué tienen y nos falta: títulos con la fecha exacta del finde ("del 19 al 21 d
 - 14/12: una función suelta lejana (13/12 y 14/02) dejaba la ficha sin ningún link entrante: la auditoría ya está en 0 avisos. Google trae 173 de 327 sesiones (53 %); el ritmo sigue en 33 por día contra 260 necesarios.
 - 15/12: las fichas de lugar nuevas con la misma frase base ("Sala independiente en X que Time Out…") se repiten; cada una necesita nombre y dirección en la descripción. Las impresiones más altas de la semana (final de polo, 1.435) son de eventos terminados: lo que rinde son las fechas que vienen. Google trae 180 de 333 sesiones (54 %); ritmo 25 por día contra 275 necesarios.
 - 16/12: lo que aparece en pos. 7 a 9 con 0 clics suele ser un evento ya terminado (Malika Ayane, polo, Escalandrum): solo vale tocar el título de fichas con fecha futura (Cumbia el 19, Alparamis el 20). Google trae 200 de 374 sesiones (53 %); ritmo 22 por día contra 290 necesarios.
+- 17/12: dos funciones del mismo título compartían la descripción ("en cartelera" sin fecha); sumar la fecha de inicio solo cuando el título se repite deja la auditoría en 0 repetidas sin tocar las demás. Google trae 218 de 400 sesiones (55 %); ritmo 21 por día contra 307 necesarios. Las guías de agenda del finde de otros medios llevan la fecha exacta; nosotros aún no aparecemos en esa búsqueda.
