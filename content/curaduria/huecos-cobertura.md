@@ -31,9 +31,10 @@ Mundo Gourmet, Abierto Argentino de Polo (noviembre y diciembre, Palermo), Fuerz
 
 ## Qué frena y qué lo destraba
 
-1. **La rutina de la nube no puede abrir los sitios** (bitácora de agenda, 15 al 17/12: sumó 0, 0, 0). Lo destraba
-   el dueño: acceso a internet **Full** en el entorno de la nube (paso a paso en `docs/AGENTES.md`). Es lo que más
-   rinde.
+1. **La rutina de la nube no puede abrir los sitios** (bitácora de agenda, 15 al 17/12: sumó 0, 0, 0). El entorno de la
+   nube YA tiene acceso a internet Completo (lo mostró el dueño el 17/12): son los sitios argentinos los que bloquean a
+   los servidores de afuera. Prueba del 17/12 desde la PC del dueño: abren la agenda LINDA, el Planetario, Konex, el
+   Colón, Bellas Artes y Niceto (los seis fallan desde la nube). Solución: curaduría diaria desde la PC (tarea local).
 2. **Portales que bloquean a robots** (Alternativa Teatral, Passline, Teatrina, Ticketek): no se fuerzan. Se usan
    para enterarse y se verifica en la web de la sala o del organizador.
 3. **Lo que vive solo en Instagram** (milongas, ferias, fiestas, stand-up): pistas por la API de Meta (gratis) y
