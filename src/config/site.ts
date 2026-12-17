@@ -16,7 +16,7 @@ export const contactLink = (subject: string) => `mailto:${CONTACT_EMAIL}?subject
 
 /**
  * Publicidad (dueño, 17/12/2026): el único contacto es por mail. El asunto fijo es lo que busca el robot de mails
- * (`che-hagamos-contactos-comerciales` y la alerta de publicidad) para avisarle al dueño. No cambiarlo sin cambiar
+ * (`che-hagamos-contactos-comerciales`, diario 08:30) para avisarle al dueño. No cambiarlo sin cambiar
  * también esas tareas.
  */
 export const PUBLICIDAD_ASUNTO = 'Publicidad en Che, hagamos';

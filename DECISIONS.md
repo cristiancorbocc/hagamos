@@ -620,7 +620,7 @@
 ## Publicidad directa: media kit y /publicidad (17/12/2026, dueño)
 
 - Venta directa, sin redes de anuncios ni scripts de terceros; como mucho 3 anuncios por página, guías incluidas; siempre marcados; un espacio sin vender no se ve (dueño: «no tiene que quedar nada como consecuencia negativa»).
-- Media kit y página `/publicidad` **sin números por ahora** (ni precios ni tráfico). Único contacto: mail con asunto «Publicidad en Che, hagamos»; el robot de mails avisa al dueño.
+- Media kit y página `/publicidad` **sin números por ahora** (ni precios ni tráfico). Único contacto: mail con asunto «Publicidad en Che, hagamos»; el robot de mails diario (08:30, `che-hagamos-contactos-comerciales`) avisa al dueño primero en su informe; cada 24 h alcanza (dueño).
 - Video más caro (+50 % sobre la imagen). Medición sobre lo visible (IAB/MRC): impresiones, visibles, visibilidad, clics, CTR, CPM, vCPM y CPC, en celular y compu.
 - Reemplaza el umbral de «Destacados a partir de 5.000 personas por mes» (11/12): se empieza a ofrecer ya. Plan completo: doc privado https://claude.ai/artifact/YKSqq2CyqVbd67wpUj5QxY.
 
