@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-17T21:28:46.457Z",
+  "fetchedAt": "2026-12-17T21:43:37.940Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 59,
     "follows_count": 2,
-    "media_count": 99
+    "media_count": 100
   },
   "media": [
+    {
+      "id": "18122436431108222",
+      "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto ár",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
+      "timestamp": "2026-12-17T21:29:22+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17968773879255132",
       "caption": "¿Subir al Obelisco este finde? Se puede: tiene un mirador a 67,5 metros.\n\n1. Entrada online, en la web oficial. Desde los 4 años.\n2. Ascensor para 4 personas, c",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 77,
-        "views": 88,
+        "reach": 82,
+        "views": 94,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-17T15:30:04+0000",
       "insights": {
         "reach": 111,
-        "views": 123,
+        "views": 124,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -64,8 +80,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 396,
-        "views": 504,
+        "reach": 406,
+        "views": 509,
         "saved": 3,
         "shares": 2,
         "total_interactions": 16
@@ -81,7 +97,7 @@
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
         "reach": 1345,
-        "views": 1509,
+        "views": 1510,
         "saved": 24,
         "shares": 24,
         "total_interactions": 73
@@ -176,7 +192,7 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1353,
+        "reach": 1355,
         "views": 1603,
         "saved": 18,
         "shares": 19,
@@ -317,22 +333,6 @@
         "saved": 4,
         "shares": 0,
         "total_interactions": 10
-      }
-    },
-    {
-      "id": "18142656766648803",
-      "caption": "¿Hoy llueve? ¡Mejor! 3 planes bajo techo para este lunes de tormenta en Buenos Aires ⛈️\n\n01 Bowling en Paloko\n02 Boulder en V_ONCE\n03 Escape room en Game House\n",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg7xwfUB6yQ/",
-      "timestamp": "2026-12-14T15:29:47+0000",
-      "insights": {
-        "reach": 29,
-        "views": 32,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]

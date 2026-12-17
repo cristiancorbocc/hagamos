@@ -1,22 +1,22 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 21:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 21:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | – | – | – | – | – | – |
-| 2026-12-17 15:30 | El Obelisco tiene mirador | – | 77 | 0 / 0 / 0 | 1.3 % | – | – | – |
+| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-17 15:30 | El Obelisco tiene mirador | – | 82 | 0 / 0 / 0 | 1.2 % | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 111 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-17 08:00 | La Plata en tren | – | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 396 | 3 / 2 / 0 | 4.0 % | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 406 | 3 / 2 / 0 | 3.9 % | – | – | – |
 | 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1345 | 24 / 24 / 0 | 5.4 % | – | – | – |
 | 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 109 | 2 / 3 / 0 | 4.6 % | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 108 | 0 / 2 / 0 | 3.7 % | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 119 | 1 / 0 / 0 | 3.4 % | – | – | – |
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 63 | 0 / 0 / 0 | 4.8 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1353 | 18 / 19 / 0 | 6.8 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1355 | 18 / 19 / 0 | 6.8 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 53 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 76 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
@@ -28,7 +28,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 95 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-14 18:30 | De Retiro a Baradero en tren | – | 107 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | 151 | 4 / 0 / 0 | 6.6 % | – | – | – |
-| 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | 29 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | – | – | – | – | – | – |
 | 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | – | – | – | – | – | – |
 | 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | – | – | – | – | – | – |
 | 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | – | – | – | – | – | – |
