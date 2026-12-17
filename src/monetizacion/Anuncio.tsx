@@ -159,7 +159,7 @@ function VideoAnuncio({ a, base }: { a: Anuncio; base: EventParams }) {
   return (
     <video
       ref={ref}
-      className="anuncio-media"
+      className={v.alto > v.ancho ? 'anuncio-media anuncio-media--vertical' : 'anuncio-media'}
       src={v.src}
       poster={v.poster.src}
       width={v.ancho}

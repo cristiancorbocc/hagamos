@@ -78,6 +78,23 @@
   .contacto .mail { font-family: 'Archivo', sans-serif; font-size: 20pt; color: var(--brand); margin: 3mm 0; }
   .contacto p { color: #e7e7ea; }
   .albus { position: absolute; right: 17mm; bottom: 22mm; width: 42mm; }
+  /* Capturas reales (17/12/2026) */
+  .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 9mm; padding: 0 6mm; }
+  .caps figure, .caps-pc figure { margin: 0; }
+  .cap-tel { border: 1.6mm solid var(--ink); border-radius: 5mm; overflow: hidden; height: 94mm; background: var(--paper); }
+  .cap-tel img { width: 100%; display: block; }
+  .caps figcaption { text-align: center; margin-top: 1.5mm; font-weight: 700; font-size: 9pt; }
+  .caps figcaption span, .caps-pc figcaption { display: block; font-weight: 400; color: var(--muted); font-size: 8pt; }
+  .caps-pc { display: grid; grid-template-columns: 1fr; gap: 3mm; padding: 0 21mm; }
+  .caps-pc img { width: 100%; display: block; border: 1.2mm solid var(--ink); border-radius: 2.5mm; }
+  .caps-pc figcaption { text-align: center; margin-top: 1.5mm; color: var(--ink); font-weight: 700; font-size: 9pt; }
+  .cuadros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 2mm; }
+  .cuadros img { width: 100%; display: block; border-radius: 2mm; }
+  .cuadros.v { padding: 0 22mm; }
+  .cuadros.v img { aspect-ratio: 9 / 16; object-fit: cover; }
+  .ver-video { margin-top: 5mm; background: var(--paper); border-radius: 4mm; padding: 4mm 5mm; }
+  .ver-video p { margin: 0 0 1mm; }
+  .ver-video a { color: #c42b0e; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -119,58 +136,50 @@
 
 <!-- 3. Dónde aparecen -->
 <section class="page">
-  <div class="kicker">Dónde aparecen</div>
+  <div class="kicker">Dónde aparecen · en el celular</div>
   <h2>El anuncio acompaña al contenido, no lo tapa</h2>
-  <p class="lead" style="margin-bottom:6mm">Así se ven los espacios en el celular. En la compu el diseño es el mismo, con más aire y el banner ancho de 970×250.</p>
-  <div class="grid3">
-    <div>
-      <div class="tel">
-        <div class="barra">Che, hagamos</div>
-        <p class="titulo">Agenda de hoy</p>
-        <div class="org"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
-        <div class="org"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
-        <div class="org"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
-        <div class="ad alto"><small>Publicidad</small>Tarjeta destacada o video vertical</div>
-        <div class="ad"><small>Publicidad</small>Banner 320×100</div>
-      </div>
-      <p class="tel-pie">Listados<span>Agenda, lugares, escapadas y gastronomía</span></p>
-    </div>
-    <div>
-      <div class="tel">
-        <div class="barra">Che, hagamos</div>
-        <div style="height:26mm;border-radius:2mm;background:#d9d6cf"></div>
-        <p class="titulo">Ficha de un lugar</p>
-        <div class="txt"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="ad alto"><small>Publicidad</small>Banner medio 300×250</div>
-        <div class="txt"><i></i><i></i><i></i></div>
-        <div class="ad"><small>Patrocinado</small>También te puede interesar</div>
-      </div>
-      <p class="tel-pie">Fichas<span>Lugares, planes y escapadas</span></p>
-    </div>
-    <div>
-      <div class="tel">
-        <div class="barra">Che, hagamos</div>
-        <p class="titulo">Guía: piletas para pasar el día</p>
-        <div class="ad fina"><small>Presentada por</small>Tu marca</div>
-        <div class="txt"><i></i><i></i><i></i><i></i></div>
-        <div class="ad vertical"><small>Publicidad</small>Caja a mitad de la guía: imagen, video o carrusel</div>
-        <div class="txt"><i></i><i></i><i></i></div>
-        <div class="ad"><small>Publicidad</small>Caja al cierre</div>
-      </div>
-      <p class="tel-pie">Guías<span>Hasta 3 espacios, todos de la misma marca</span></p>
-    </div>
+  <p class="lead" style="margin-bottom:5mm">Capturas reales del sitio con una marca de ejemplo. Como mucho 3 espacios por página, siempre después del contenido y con la etiqueta “Publicidad”.</p>
+  <div class="caps">
+    <figure><div class="cap-tel"><img src="capturas/cel-home.jpg" alt=""></div><figcaption>Tarjeta destacada<span>Home, a mitad de página</span></figcaption></figure>
+    <figure><div class="cap-tel"><img src="capturas/cel-video.jpg" alt=""></div><figcaption>Video vertical<span>Agenda, entre los planes</span></figcaption></figure>
+    <figure><div class="cap-tel"><img src="capturas/cel-presentado.jpg" alt=""></div><figcaption>Guía presentada por<span>Debajo de la respuesta de la guía</span></figcaption></figure>
+    <figure><div class="cap-tel"><img src="capturas/cel-banner.jpg" alt=""></div><figcaption>Banner<span>Listados, más abajo</span></figcaption></figure>
+    <figure><div class="cap-tel"><img src="capturas/cel-carrusel.jpg" alt=""></div><figcaption>Carrusel<span>Al final de un listado</span></figcaption></figure>
+    <figure><div class="cap-tel"><img src="capturas/cel-ficha.jpg" alt=""></div><figcaption>Banner en una ficha<span>Debajo de los datos del lugar</span></figcaption></figure>
   </div>
-  <div class="compu">
-    <div class="barra">Che, hagamos &nbsp;·&nbsp; Agenda &nbsp; Lugares &nbsp; Escapadas &nbsp; Mapa &nbsp; Juegos &nbsp; Blog</div>
-    <div class="fila">
-      <div class="org v"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
-      <div class="org v"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
-      <div class="org v"><div class="foto"></div><div class="l"><i></i><i></i></div></div>
-      <div class="ad"><small>Publicidad</small>Tarjeta destacada</div>
-    </div>
-    <div class="ad ancho"><small>Publicidad</small>Banner ancho 970×250</div>
+  <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Dónde aparecen · en la compu</div>
+  <h2>Con más aire y el banner en formato ancho</h2>
+  <p class="lead" style="margin-bottom:5mm">Las tarjetas van en grilla, el carrusel muestra todas las fotos enteras y el banner pasa a 970×250.</p>
+  <div class="caps-pc">
+    <figure><img src="capturas/pc-carrusel.jpg" alt=""><figcaption>Carrusel · al final de la agenda</figcaption></figure>
+    <figure><img src="capturas/pc-video.jpg" alt=""><figcaption>Video horizontal · dentro de una guía del blog</figcaption></figure>
+    <figure><img src="capturas/pc-banner.jpg" alt=""><figcaption>Banner ancho · debajo de los datos de un lugar</figcaption></figure>
   </div>
-  <p class="tel-pie">En la compu<span>Las tarjetas van en grilla y el banner pasa al formato ancho</span></p>
+  <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Video</div>
+  <h2>Tu video, hasta 15 segundos y sin frenar la página</h2>
+  <p class="lead" style="margin-bottom:5mm">Arranca solo cuando está en pantalla, sin sonido y con subtítulos. No se descarga hasta que la persona llega a ese lugar, así la página sigue siendo rápida.</p>
+  <h3>Vertical · 9:16 o 4:5 · entre los planes</h3>
+  <div class="cuadros v">
+    <img src="capturas/video-vertical-1.jpg" alt=""><img src="capturas/video-vertical-2.jpg" alt=""><img src="capturas/video-vertical-3.jpg" alt="">
+  </div>
+  <h3 style="margin-top:5mm">Horizontal · 16:9 · dentro de las guías</h3>
+  <div class="cuadros h">
+    <img src="capturas/video-horizontal-1.jpg" alt=""><img src="capturas/video-horizontal-2.jpg" alt=""><img src="capturas/video-horizontal-3.jpg" alt="">
+  </div>
+  <div class="ver-video">
+    <p><strong>Mirá los ejemplos en movimiento</strong> (10 segundos cada uno):</p>
+    <p><a href="https://www.chehagamos.com/publicidad/ejemplo-video-vertical.mp4">www.chehagamos.com/publicidad/ejemplo-video-vertical.mp4</a></p>
+    <p><a href="https://www.chehagamos.com/publicidad/ejemplo-video-horizontal.mp4">www.chehagamos.com/publicidad/ejemplo-video-horizontal.mp4</a></p>
+    <p style="margin-top:2mm;color:#5b5b5f;font-size:8.5pt">En la página, el video vertical se muestra en 4:5 (recortado al centro): dejá lo importante en el centro. Es el mismo reel que ya usás en Instagram.</p>
+  </div>
   <div class="pie"><span>Che, hagamos · Media kit</span><span>www.chehagamos.com</span></div>
 </section>
 
@@ -178,19 +187,18 @@
 <section class="page">
   <div class="kicker">Formatos y especificaciones</div>
   <h2>Tamaños estándar y las piezas que ya usás en Instagram</h2>
-  <p class="lead" style="margin-bottom:5mm">No hace falta diseñar nada nuevo. El armado final lo hacemos nosotros y te mostramos cómo queda en el celular y en la compu antes de publicarlo.</p>
+  <p class="lead" style="margin-bottom:5mm">No hace falta diseñar nada nuevo: la ficha de especificaciones completa está en www.chehagamos.com/publicidad. El armado final lo hacemos nosotros y te mostramos cómo queda en el celular y en la compu antes de publicarlo.</p>
   <table>
     <thead><tr><th>Formato</th><th>Dónde aparece</th><th>Qué nos mandás</th></tr></thead>
     <tbody>
-      <tr><th>Tarjeta destacada</th><td>Entre los planes de la home, la agenda, lugares, escapadas y gastronomía</td><td>Foto 1080×1080 o 1200×900 · título de hasta 50 caracteres · texto de hasta 110 · botón de hasta 18 · logo 400×400</td></tr>
-      <tr><th>Banner medio 300×250</th><td>A mitad de los listados y debajo de los datos de cada ficha</td><td>Imagen de 600×500 (300×250 al doble) · JPG, PNG o WebP · hasta 150 KB</td></tr>
-      <tr><th>Banner celular y compu</th><td>Misma ubicación, adaptado a cada pantalla</td><td>640×200 para celular (320×100) · 1940×500 para compu (970×250) · hasta 200 KB</td></tr>
-      <tr><th>Video vertical</th><td>Entre los planes, como una tarjeta más</td><td>El mismo reel que ya usás · 1080×1920 o 1080×1350 · de 6 a 15 segundos · MP4 (H.264) de hasta 10 MB</td></tr>
-      <tr><th>Video horizontal</th><td>Dentro de las guías</td><td>1920×1080 · de 6 a 15 segundos · MP4 de hasta 10 MB</td></tr>
-      <tr><th>Carrusel</th><td>Entre los planes</td><td>De 3 a 5 fotos de 1080×1080 o 1080×1350 · hasta 300 KB cada una · un solo link</td></tr>
-      <tr><th>Guía presentada por</th><td>Arriba, en el medio y al cierre de una guía del blog</td><td>Logo en SVG o PNG transparente · frase de hasta 60 caracteres · imagen o video para la caja del medio</td></tr>
+      <tr><th>Tarjeta destacada</th><td>Entre los planes de la home, la agenda, lugares, escapadas y gastronomía, y al final de cada ficha</td><td>Foto 1200×900 (4:3) o 1080×1080 · título de hasta 50 caracteres · texto de hasta 110 · botón de hasta 18</td></tr>
+      <tr><th>Banner</th><td>En los listados y debajo de los datos de cada ficha</td><td>640×200 para celular (320×100) y 1940×500 para compu (970×250) · JPG, PNG o WebP</td></tr>
+      <tr><th>Video vertical</th><td>Entre los planes, como una tarjeta más</td><td>El mismo reel que ya usás · 1080×1920 o 1080×1350 · de 6 a 15 segundos · MP4 (H.264) de hasta 10 MB · en la página se ve 4:5</td></tr>
+      <tr><th>Video horizontal</th><td>Dentro de las guías</td><td>1920×1080 · de 6 a 15 segundos · MP4 (H.264) de hasta 10 MB</td></tr>
+      <tr><th>Carrusel</th><td>Al final de los listados y dentro de las guías</td><td>De 3 a 5 fotos de 1200×900 o 1080×1080 · un solo link</td></tr>
+      <tr><th>Guía presentada por</th><td>Arriba, en el medio y al cierre de una guía del blog</td><td>Logo horizontal en SVG o PNG transparente · frase de hasta 50 caracteres · imagen o video para la caja del medio</td></tr>
       <tr><th>Nota patrocinada</th><td>En el blog, marcada como nota patrocinada</td><td>Datos, link y al menos 4 fotos reales. La escribimos nosotros, con nuestra voz</td></tr>
-      <tr><th>Web + redes</th><td>Un espacio en el sitio más una pieza patrocinada en nuestras redes</td><td>Lo mismo que el formato elegido; el video para redes lo producimos nosotros</td></tr>
+      <tr><th>Web + redes</th><td>Un espacio en el sitio más una pieza patrocinada en nuestras 5 redes</td><td>Lo mismo que el formato elegido; el video para redes lo producimos nosotros</td></tr>
     </tbody>
   </table>
   <p style="margin-top:5mm;color:#5b5b5f;font-size:9pt">Los videos arrancan sin sonido y solo cuando se ven en pantalla, con subtítulos. Las piezas llegan 5 días hábiles antes de salir. Un cambio de pieza por mes sin cargo. Las fotos tienen que ser reales: nada hecho con inteligencia artificial.</p>

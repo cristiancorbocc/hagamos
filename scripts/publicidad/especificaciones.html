@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Che, hagamos · Especificaciones de publicidad</title>
+<!-- Ficha de especificaciones para anunciantes (dueño, 17/12/2026). Sin precios. Las medidas salen de lo que hace el
+     sitio (src/monetizacion/anuncios.ts y Anuncio.tsx): si cambia el código, cambiar esta ficha y regenerar con
+     node scripts/publicidad/media-kit.mjs → public/publicidad/especificaciones-che-hagamos.pdf -->
+<style>
+  @font-face { font-family: 'Archivo'; src: url('../../src/assets/fonts/archivo-latin-800.woff2') format('woff2'); font-weight: 700 900; }
+  @page { size: A4; margin: 0; }
+  :root { --brand: #ff4a1c; --ink: #121212; --muted: #5b5b5f; --paper: #f6f5f2; --border: #e4e2dd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Inter, Roboto, system-ui, sans-serif; color: var(--ink); font-size: 9.5pt; line-height: 1.42; }
+  .page { width: 210mm; height: 297mm; padding: 16mm 16mm 20mm; page-break-after: always; position: relative; background: #fff; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: 'Archivo', 'Segoe UI', sans-serif; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: 26pt; line-height: 1.05; margin-bottom: 3mm; }
+  h2 { font-size: 15pt; margin: 6mm 0 2.5mm; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 11pt; margin: 0 0 1.5mm; }
+  p { margin: 0 0 2mm; }
+  .kicker { font-weight: 700; color: #c42b0e; text-transform: uppercase; letter-spacing: 0.08em; font-size: 8pt; margin-bottom: 2mm; }
+  .lead { font-size: 11pt; color: #2b2b2e; margin-bottom: 4mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-bottom: 2mm; }
+  th, td { text-align: left; vertical-align: top; padding: 1.8mm 2mm; border-bottom: 1px solid var(--border); }
+  thead th { color: var(--muted); font-weight: 600; font-size: 8pt; background: var(--paper); }
+  tbody th { font-family: 'Archivo', sans-serif; font-weight: 800; width: 31mm; }
+  .formato { border: 1px solid var(--border); border-radius: 3mm; padding: 3.5mm 4mm; margin-bottom: 3.5mm; break-inside: avoid; }
+  .formato table { margin: 0; }
+  .formato tbody th { width: 34mm; font-family: inherit; font-weight: 600; color: var(--muted); }
+  .formato .titulo { display: flex; justify-content: space-between; align-items: baseline; }
+  .formato .titulo span { color: var(--muted); font-size: 8.5pt; }
+  ul { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  .nota { background: var(--paper); border-radius: 3mm; padding: 3mm 4mm; color: #2b2b2e; }
+  .pie { position: absolute; bottom: 9mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--border); padding-top: 2mm; }
+  code { font-family: Consolas, monospace; font-size: 8pt; background: var(--paper); padding: 0 1mm; border-radius: 1mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="kicker">Publicidad · ficha técnica</div>
+  <h1>Especificaciones para anunciar en Che, hagamos</h1>
+  <p class="lead">Qué mandar para cada espacio, en celular y en compu. Son los tamaños estándar del mercado y las piezas que ya usás en Instagram: no hace falta diseñar nada nuevo.</p>
+
+  <h2>Espacios por página</h2>
+  <p>Como mucho 3 espacios por página, nunca antes del contenido. El ancho es el que ocupa el anuncio en pantalla; las imágenes se mandan al doble para que se vean nítidas en celulares y pantallas de alta definición.</p>
+  <table>
+    <thead><tr><th>Página</th><th>Espacio y ubicación</th><th>Formatos recomendados</th><th>Ancho en pantalla</th></tr></thead>
+    <tbody>
+      <tr><th>Home</th><td>A mitad de página, después del primer bloque de planes (1 espacio)</td><td>Tarjeta, video vertical o carrusel</td><td>Celular 358 px · compu 1088 px</td></tr>
+      <tr><th rowspan="3">Listados<br><span style="font-weight:400;font-family:inherit;color:#5b5b5f">Agenda, lugares, gastronomía, escapadas, ideas</span></th><td>Después del 3.er resultado</td><td>Tarjeta o video vertical</td><td rowspan="3">Celular 358 px · compu 1088 px</td></tr>
+      <tr><td>Después del resultado 12 (si la lista es más larga)</td><td>Banner</td></tr>
+      <tr><td>Al final de la lista</td><td>Carrusel o tarjeta</td></tr>
+      <tr><th rowspan="2">Fichas<br><span style="font-weight:400;font-family:inherit;color:#5b5b5f">Lugares, planes y escapadas</span></th><td>Debajo de los datos principales</td><td>Banner</td><td rowspan="2">Celular 358 px · compu 704 px</td></tr>
+      <tr><td>Al final de la ficha</td><td>Tarjeta</td></tr>
+      <tr><th rowspan="3">Guías del blog</th><td>Debajo de la respuesta, arriba de todo</td><td>Guía presentada por (logo)</td><td rowspan="3">Celular 358 px · compu 832 px</td></tr>
+      <tr><td>A mitad de la guía</td><td>Video horizontal, tarjeta o carrusel</td></tr>
+      <tr><td>Al cierre de la guía</td><td>Banner o tarjeta</td></tr>
+    </tbody>
+  </table>
+  <p style="color:#5b5b5f;font-size:8.4pt">La etiqueta “Publicidad” (o “Patrocinado”) la agregamos nosotros, afuera de tu imagen: no hace falta incluirla. El sitio tiene modo claro y oscuro; tus piezas se ven siempre igual, con su propio fondo.</p>
+
+  <h2>Reglas para todas las piezas</h2>
+  <ul>
+    <li><strong>Fotos reales:</strong> nada hecho con inteligencia artificial que se haga pasar por real. Sin botones falsos ni imitaciones del diseño del sitio.</li>
+    <li><strong>Color sRGB</strong>, sin bordes ni marcos propios: la caja del anuncio ya tiene sus bordes redondeados.</li>
+    <li><strong>Textos en la imagen, pocos y grandes:</strong> que se lean en un celular sin hacer zoom. Margen de seguridad del 5 % en cada borde.</li>
+    <li><strong>Link https</strong> que funcione bien en el celular. Le sumamos parámetros UTM para que veas el tráfico en tu Analytics: <code>utm_source=chehagamos</code>, <code>utm_medium=display</code>, <code>utm_campaign</code> = tu campaña y <code>utm_content</code> = el espacio.</li>
+    <li><strong>Lo comprimimos nosotros:</strong> mandá la mejor calidad que tengas; publicamos versiones livianas para que la página siga siendo rápida.</li>
+  </ul>
+  <div class="pie"><span>Che, hagamos · Especificaciones de publicidad</span><span>www.chehagamos.com/publicidad</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Formatos de imagen</div>
+
+  <div class="formato">
+    <div class="titulo"><h3>Tarjeta destacada</h3><span>home, listados y fichas</span></div>
+    <table><tbody>
+      <tr><th>Imagen</th><td>1200×900 px (4:3), recomendada · también 1080×1080 (1:1)</td></tr>
+      <tr><th>Archivo</th><td>JPG, PNG o WebP · hasta 5 MB · publicada como WebP de hasta 150 KB</td></tr>
+      <tr><th>Cómo se ve</th><td>Celular: foto a todo el ancho (358 px) y el texto abajo · compu: foto a la izquierda (434 px) y texto a la derecha</td></tr>
+      <tr><th>Textos</th><td>Título hasta 50 caracteres · texto hasta 110 · botón hasta 18 (si no mandás, dice “Ver más”)</td></tr>
+      <tr><th>Zona segura</th><td>Lo importante a 60 px de cada borde</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="formato">
+    <div class="titulo"><h3>Banner</h3><span>listados, fichas y cierre de guías</span></div>
+    <table><tbody>
+      <tr><th>Celular</th><td>640×200 px (se ve a 320×100) · publicado hasta 150 KB</td></tr>
+      <tr><th>Compu</th><td>1940×500 px (se ve a 970×250) · publicado hasta 200 KB</td></tr>
+      <tr><th>Archivo</th><td>JPG, PNG o WebP · conviene mandar las dos medidas: si falta la de compu, se usa la de celular centrada</td></tr>
+      <tr><th>Textos</th><td>Todo el mensaje va en la imagen · letra de al menos 24 px en la versión de 640×200</td></tr>
+      <tr><th>Zona segura</th><td>20 px de cada borde en celular y 50 px en compu</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="formato">
+    <div class="titulo"><h3>Carrusel</h3><span>final de listados y guías</span></div>
+    <table><tbody>
+      <tr><th>Imágenes</th><td>De 3 a 5, todas de la misma medida: 1200×900 (4:3) o 1080×1080 (1:1)</td></tr>
+      <tr><th>Archivo</th><td>JPG, PNG o WebP · publicadas hasta 300 KB cada una</td></tr>
+      <tr><th>Cómo se ve</th><td>Celular: una foto y se desliza a la siguiente · compu: todas enteras, una al lado de la otra</td></tr>
+      <tr><th>Textos y link</th><td>Un título, un texto y un botón para todo el carrusel (mismos límites que la tarjeta) · un solo link</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="formato">
+    <div class="titulo"><h3>Guía presentada por</h3><span>arriba de una guía del blog</span></div>
+    <table><tbody>
+      <tr><th>Logo</th><td>Horizontal, en SVG (preferido) o PNG transparente de al menos 400×120 px · se ve a 28 px de alto</td></tr>
+      <tr><th>Fondos</th><td>El sitio tiene modo claro y oscuro: el logo tiene que leerse sobre los dos. Si es negro o blanco, mandalo con su propio fondo de color</td></tr>
+      <tr><th>Frase</th><td>Hasta 50 caracteres, al lado del logo</td></tr>
+      <tr><th>Combinado</th><td>Se suma una pieza para el medio de la guía (video, tarjeta o carrusel) y una para el cierre (banner o tarjeta), de la misma marca</td></tr>
+    </tbody></table>
+  </div>
+  <div class="pie"><span>Che, hagamos · Especificaciones de publicidad</span><span>www.chehagamos.com/publicidad</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Formatos de video</div>
+  <p class="lead">Los videos arrancan solos cuando están en pantalla, sin sonido y una sola vez. No se descargan hasta que la persona llega a ese lugar, así la página sigue siendo rápida. Si el celular tiene activado el ahorro de datos o “reducir movimiento”, se muestra la imagen de portada.</p>
+
+  <div class="formato">
+    <div class="titulo"><h3>Video vertical</h3><span>home y listados, como una tarjeta más</span></div>
+    <table><tbody>
+      <tr><th>Medida</th><td>1080×1920 (9:16), el mismo reel que ya usás · o 1080×1350 (4:5)</td></tr>
+      <tr><th>Cómo se ve</th><td>En la página se muestra en 4:5, recortado al centro: con 9:16 se cortan 285 px arriba y abajo. Lo importante (marca, producto, texto) dentro de los 1080×1350 del centro</td></tr>
+      <tr><th>Duración</th><td>De 6 a 15 segundos, como máximo 15</td></tr>
+      <tr><th>Archivo</th><td>MP4 con video H.264, 30 cuadros por segundo · hasta 10 MB · publicado hasta 2,5 MB</td></tr>
+      <tr><th>Sonido</th><td>Se reproduce sin sonido: subtítulos o textos en pantalla grabados en el video</td></tr>
+      <tr><th>Portada</th><td>Un cuadro representativo en 1080×1350 (JPG). Si no la mandás, la elegimos nosotros</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="formato">
+    <div class="titulo"><h3>Video horizontal</h3><span>a mitad de una guía del blog</span></div>
+    <table><tbody>
+      <tr><th>Medida</th><td>1920×1080 (16:9)</td></tr>
+      <tr><th>Cómo se ve</th><td>Celular: a todo el ancho, con el texto abajo · compu: a la izquierda (unos 330 px) con el texto a la derecha</td></tr>
+      <tr><th>Duración y archivo</th><td>De 6 a 15 segundos · MP4 H.264, 30 cuadros por segundo · hasta 10 MB · publicado hasta 2,5 MB</td></tr>
+      <tr><th>Sonido y portada</th><td>Sin sonido, con subtítulos · portada 1920×1080 (JPG)</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="nota">
+    <h3>Para todos los videos</h3>
+    <ul style="margin:0">
+      <li>La marca tiene que aparecer en los primeros 3 segundos: mucha gente no lo mira entero.</li>
+      <li>Sin destellos ni parpadeos rápidos (más de 3 por segundo): pueden afectar a personas con fotosensibilidad.</li>
+      <li>Junto al video van un título, un texto y un botón con los mismos límites que la tarjeta.</li>
+      <li>Ejemplos en movimiento: www.chehagamos.com/publicidad/ejemplo-video-vertical.mp4 y ejemplo-video-horizontal.mp4</li>
+    </ul>
+  </div>
+  <div class="pie"><span>Che, hagamos · Especificaciones de publicidad</span><span>www.chehagamos.com/publicidad</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Otros formatos, entrega y medición</div>
+
+  <h2>Nota patrocinada</h2>
+  <p>La escribimos nosotros, con nuestra voz y marcada como nota patrocinada. Mandanos los datos, el link y al menos 4 fotos reales (1600 px de ancho o más, horizontales). Antes de publicarla te la mostramos para que revises los datos.</p>
+
+  <h2>Web + redes</h2>
+  <p>Un espacio en el sitio más una publicación patrocinada en nuestras 5 redes (Instagram, TikTok, YouTube, Facebook y Threads). Mandás lo mismo que para el formato elegido; el video para redes lo producimos nosotros, con nuestro estilo, y lleva la marca de publicidad que pide cada red.</p>
+
+  <h2>Cómo mandar las piezas</h2>
+  <ul>
+    <li>Por mail a <strong>chehagamos@gmail.com</strong>, con el asunto “Publicidad en Che, hagamos”. Archivos pesados, con un link de descarga.</li>
+    <li>Al menos <strong>5 días hábiles</strong> antes de salir. Te mandamos cómo queda en celular y en compu y sale con tu OK.</li>
+    <li>Nombre de cada archivo: <code>marca_formato_medida</code>, por ejemplo <code>mimarca_banner_640x200.png</code>.</li>
+    <li>Junto con las piezas: el link, los textos (título, texto y botón) y las fechas.</li>
+    <li>Un cambio de pieza por mes sin cargo.</li>
+  </ul>
+
+  <h2>Qué no publicamos</h2>
+  <p>Apuestas, política, tabaco, cigarrillos electrónicos, inversiones de riesgo, préstamos ni salud milagrosa. Bebidas con alcohol, solo con su leyenda legal. Pagar no cambia el orden de la agenda ni las recomendaciones.</p>
+
+  <h2>Qué medimos y te mandamos</h2>
+  <p>Impresiones, impresiones visibles (al menos la mitad del anuncio en pantalla 1 segundo seguido; 2 segundos en video), visibilidad, clics, tasa de clics, costo por mil y por clic y, en video, hasta dónde se vio (un cuarto, la mitad, tres cuartos y completo). Todo separado por celular y compu. Quien bloquea anuncios o no acepta la medición no se cuenta, así que los números son un piso.</p>
+  <div class="pie"><span>Che, hagamos · Especificaciones de publicidad</span><span>www.chehagamos.com/publicidad</span></div>
+</section>
+
+</body>
+</html>

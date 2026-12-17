@@ -4291,6 +4291,12 @@ html:has(.quick-actions:not([hidden])) .to-top {
   background: var(--surface-muted);
 }
 
+/* Video vertical (9:16): en la página se ve 4:5, recortado al centro, para no ocupar toda la pantalla del celular. */
+.anuncio-media--vertical {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
 .anuncio-link {
   display: block;
   color: inherit;

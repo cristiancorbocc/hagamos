@@ -21,6 +21,7 @@ describe('páginas de confianza', () => {
       /^mailto:chehagamos@gmail\.com\?subject=Publicidad%20en%20Che%2C%20hagamos&body=/,
     );
     expect(screen.getByRole('link', { name: /media kit/ })).toHaveAttribute('href', '/publicidad/media-kit-che-hagamos.pdf');
+    expect(screen.getByRole('link', { name: /Especificaciones/ })).toHaveAttribute('href', '/publicidad/especificaciones-che-hagamos.pdf');
     const main = container.querySelector('article.legal')?.textContent ?? '';
     expect(main).not.toMatch(/\$\s?\d|\bapp\b/i);
     expect(container.querySelector('article.legal form')).toBeNull();

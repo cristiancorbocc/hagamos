@@ -34,6 +34,8 @@ export const publicidadLink = () =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(PUBLICIDAD_ASUNTO)}&body=${encodeURIComponent(PUBLICIDAD_CUERPO)}`;
 /** Media kit en PDF (sin precios ni números de tráfico por ahora, dueño 17/12/2026). Lo arma scripts/publicidad/media-kit.mjs. */
 export const MEDIA_KIT_PDF = '/publicidad/media-kit-che-hagamos.pdf';
+/** Ficha técnica para anunciantes: qué mandar para cada espacio, imagen o video (17/12/2026). */
+export const ESPECIFICACIONES_PDF = '/publicidad/especificaciones-che-hagamos.pdf';
 
 /** Redes oficiales (las maneja el Social Media Manager). Van en el pie y en los datos estructurados (sameAs). */
 export const SOCIAL_PROFILES = [

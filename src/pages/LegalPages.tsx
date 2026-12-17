@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CONTACT_EMAIL, MEDIA_KIT_PDF, contactLink, publicidadLink } from '../config/site';
+import { CONTACT_EMAIL, ESPECIFICACIONES_PDF, MEDIA_KIT_PDF, contactLink, publicidadLink } from '../config/site';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
 import { Link } from '../router';
@@ -573,13 +573,12 @@ function ParaLugares() {
  * Formatos estándar del mercado (IAB) y las piezas que el anunciante ya usa en Instagram, para no adaptar nada.
  */
 export const FORMATOS_PUBLICIDAD = [
-  { formato: 'Tarjeta destacada', donde: 'Entre los planes de la home, la agenda, lugares, escapadas y gastronomía', piezas: 'Foto 1080×1080 o 1200×900, título de hasta 50 caracteres, texto de hasta 110 y logo' },
-  { formato: 'Banner medio (300×250)', donde: 'A mitad de los listados y debajo de los datos de cada ficha', piezas: 'Imagen de 600×500 (300×250 al doble), JPG, PNG o WebP de hasta 150 KB' },
-  { formato: 'Banner para celular y compu', donde: 'Misma ubicación, adaptado a cada pantalla', piezas: '640×200 para celular (320×100) y 1940×500 para compu (970×250)' },
-  { formato: 'Video vertical', donde: 'Entre los planes, como una tarjeta más', piezas: 'El mismo reel que ya usás: 1080×1920 o 1080×1350, de 6 a 15 segundos, MP4' },
+  { formato: 'Tarjeta destacada', donde: 'Entre los planes de la home, la agenda, lugares, escapadas y gastronomía, y al final de cada ficha', piezas: 'Foto 1200×900 (4:3) o 1080×1080, título de hasta 50 caracteres, texto de hasta 110 y botón de hasta 18' },
+  { formato: 'Banner', donde: 'En los listados y debajo de los datos de cada ficha', piezas: '640×200 para celular (320×100) y 1940×500 para compu (970×250), JPG, PNG o WebP' },
+  { formato: 'Video vertical', donde: 'Entre los planes, como una tarjeta más', piezas: 'El mismo reel que ya usás: 1080×1920 o 1080×1350, de 6 a 15 segundos, MP4; en la página se ve 4:5' },
   { formato: 'Video horizontal', donde: 'Dentro de las guías', piezas: '1920×1080, de 6 a 15 segundos, MP4' },
-  { formato: 'Carrusel', donde: 'Entre los planes', piezas: 'De 3 a 5 fotos de 1080×1080 o 1080×1350 y un solo link' },
-  { formato: 'Guía presentada por', donde: 'Arriba, en el medio y al cierre de una guía del blog', piezas: 'Logo en SVG o PNG transparente y una frase de hasta 60 caracteres' },
+  { formato: 'Carrusel', donde: 'Al final de los listados y dentro de las guías', piezas: 'De 3 a 5 fotos de 1200×900 o 1080×1080 y un solo link' },
+  { formato: 'Guía presentada por', donde: 'Arriba, en el medio y al cierre de una guía del blog', piezas: 'Logo horizontal en SVG o PNG transparente y una frase de hasta 50 caracteres' },
   { formato: 'Nota patrocinada', donde: 'En el blog, marcada como nota patrocinada', piezas: 'Datos, link y al menos 4 fotos reales; la escribimos nosotros, con nuestra voz' },
 ] as const;
 
@@ -597,6 +596,9 @@ function Publicidad() {
         </a>
         <a href={MEDIA_KIT_PDF} data-ev="contact_click" data-ev-label="Media kit" download>
           Bajá el media kit (PDF)
+        </a>
+        <a href={ESPECIFICACIONES_PDF} data-ev="contact_click" data-ev-label="Especificaciones" download>
+          Especificaciones de cada formato (PDF)
         </a>
       </p>
 
