@@ -1,14 +1,14 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 13:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-17 13:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-17 08:00 | La Plata en tren | – | 112 | 0 / 0 / 0 | 1.8 % | – | – | – |
+| 2026-12-17 08:00 | La Plata en tren | – | 113 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 219 | 2 / 2 / 0 | 5.9 % | – | – | – |
-| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 738 | 13 / 3 / 0 | 3.9 % | – | – | – |
-| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 60 | 2 / 1 / 0 | 5.0 % | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 231 | 2 / 2 / 0 | 5.6 % | – | – | – |
+| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 738 | 14 / 14 / 0 | 5.8 % | – | – | – |
+| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 61 | 2 / 1 / 0 | 4.9 % | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 107 | 0 / 2 / 0 | 3.7 % | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 115 | 1 / 0 / 0 | 3.5 % | – | – | – |
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | 115 | 0 / 0 / 0 | 1.7 % | – | – | – |

@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-17T13:30:17.831Z",
+  "fetchedAt": "2026-12-17T13:44:10.261Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 49,
+    "followers_count": 51,
     "follows_count": 2,
     "media_count": 97
   },
@@ -16,7 +16,7 @@
       "permalink": "https://www.instagram.com/reel/DhDBP7rIpt9/",
       "timestamp": "2026-12-17T11:00:10+0000",
       "insights": {
-        "reach": 112,
+        "reach": 113,
         "views": 126,
         "saved": 0,
         "shares": 0,
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 219,
-        "views": 276,
+        "reach": 231,
+        "views": 287,
         "saved": 2,
         "shares": 2,
         "total_interactions": 13
@@ -43,16 +43,16 @@
       "id": "18161900077591247",
       "caption": "Tres planes de Navidad este finde, y no pagás ni una entrada.\n\nViernes: concierto en la Casa de la Cultura. Sábado: villancicos a la luz de las velas en Belgran",
       "comments_count": 0,
-      "like_count": 13,
+      "like_count": 15,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
         "reach": 738,
-        "views": 907,
-        "saved": 13,
-        "shares": 3,
-        "total_interactions": 29
+        "views": 979,
+        "saved": 14,
+        "shares": 14,
+        "total_interactions": 43
       }
     },
     {
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 60,
-        "views": 68,
+        "reach": 61,
+        "views": 69,
         "saved": 2,
         "shares": 1,
         "total_interactions": 3
@@ -145,7 +145,7 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1347,
-        "views": 1590,
+        "views": 1594,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
