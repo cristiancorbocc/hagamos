@@ -4349,6 +4349,10 @@ html:has(.quick-actions:not([hidden])) .to-top {
   min-height: 44px;
 }
 
+.anuncio--presentado .anuncio-etiqueta {
+  white-space: nowrap;
+}
+
 .anuncio-logo {
   height: 28px;
   width: auto;
@@ -4382,8 +4386,15 @@ html:has(.quick-actions:not([hidden])) .to-top {
     object-fit: cover;
   }
 
+  /* En la compu entran las 3 a 5 fotos enteras, sin cortar la última. */
   .anuncio-carrusel {
-    grid-auto-columns: 40%;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .anuncio-carrusel > a {
+    grid-row: 1;
   }
 }
 

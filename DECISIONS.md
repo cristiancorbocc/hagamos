@@ -625,6 +625,7 @@
 ## Publicidad directa, fase 1 y cobro por día (17/12/2026, dueño)
 
 - Dueño: «vídeo 3x más caro que la imagen. No tiene que bajar el rendimiento del sitio web, hasta 15'». Cobro por día en dólares, un valor de lunes a miércoles y otro de jueves a domingo, más un precio por publicación en las 5 redes (montos solo en el plan privado).
+- Pregunta respondida (17/12): las «1500 sesiones» que espera el dueño son por mes, no por día.
 - Precios fuera del repo (público): `HAGAMOS_privado/publicidad/contratos.json`; el reporte privado calcula CPM, vCPM, CPC y CTR por dispositivo.
 - Espacios construidos y apagados: un espacio sin vender no se dibuja. Video: sin sonido, póster, se baja recién en pantalla, quieto con ahorro de datos o reducir movimiento, ≤15 s y ≤2,5 MB (el test lo frena).
 

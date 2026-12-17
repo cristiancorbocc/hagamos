@@ -284,7 +284,8 @@ export default function Companero() {
       document.querySelectorAll(`${OBJETIVOS}, ${OBJETIVOS_EXTRA}`).forEach((o) => {
         if (revisados.has(o)) return;
         revisados.add(o);
-        if (sirve(o)) io.observe(o);
+        // Nunca en un anuncio (17/12/2026): que la mascota no parezca recomendar una marca.
+        if (!o.closest('.anuncio') && sirve(o)) io.observe(o);
       });
     }
     vigilar();

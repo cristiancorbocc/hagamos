@@ -80,7 +80,7 @@ export const OBJETIVOS_EXTRA =
 
 /** Lo que Albus nunca puede tapar: botones, links, campos, fotos, créditos y la cabecera (los textos se miden aparte, línea por línea). */
 export const INTOCABLES =
-  'a,button,input,select,textarea,summary,label,[role="button"],[tabindex]:not([tabindex="-1"]),.photo-credit,.ilustrativa,.badge,.to-top,.toast--visible,img,picture,video,iframe,svg,canvas,header,nav';
+  'a,button,input,select,textarea,summary,label,[role="button"],[tabindex]:not([tabindex="-1"]),.photo-credit,.ilustrativa,.badge,.to-top,.toast--visible,.anuncio,img,picture,video,iframe,svg,canvas,header,nav';
 
 /** Link para el cartel: la página actual por WhatsApp, con UTM propia para medir cuánto comparte Albus. */
 export function linkCartel(origen: string, path: string, titulo: string): string {
