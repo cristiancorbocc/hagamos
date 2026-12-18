@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-18T00:58:40.522Z",
+  "fetchedAt": "2026-12-18T01:13:42.494Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 63,
     "follows_count": 2,
-    "media_count": 101
+    "media_count": 102
   },
   "media": [
+    {
+      "id": "18499539661129813",
+      "caption": "¿Qué hay para hacer cerca tuyo?\n\nAbrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío», filtrá por comer, salir o aire libre,",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
+      "timestamp": "2026-12-18T00:59:37+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18113403983626306",
       "caption": "¿Esto es París? No. Es San Nicolás, en pleno centro.\n\nEl Pasaje Rivarola es una sola cuadra con fachadas espejadas: un lado igual al otro. Une Bartolomé Mitre c",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
       "timestamp": "2026-12-17T23:29:54+0000",
       "insights": {
-        "reach": 45,
+        "reach": 51,
         "views": 30,
         "saved": 0,
         "shares": 0,
@@ -32,7 +48,7 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 77,
+        "reach": 80,
         "views": 73,
         "saved": 0,
         "shares": 0,
@@ -96,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 508,
+        "reach": 517,
         "views": 609,
         "saved": 4,
         "shares": 2,
@@ -317,22 +333,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
-      }
-    },
-    {
-      "id": "18125096438064089",
-      "caption": "¿Sabías que desde Retiro llegás en tren a un pueblo de 1615? Es Baradero.\n\nEstá a 150 km y tiene tres planes: la reserva Parque del Este, el río con paradores y",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg8a8DjPGjx/",
-      "timestamp": "2026-12-14T21:29:38+0000",
-      "insights": {
-        "reach": 107,
-        "views": 125,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1
       }
     }
   ]
