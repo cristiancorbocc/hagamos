@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-17T23:45:05.855Z",
+  "fetchedAt": "2026-12-18T00:58:40.522Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 62,
+    "followers_count": 63,
     "follows_count": 2,
     "media_count": 101
   },
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
       "timestamp": "2026-12-17T23:29:54+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 45,
+        "views": 30,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -27,16 +27,16 @@
       "id": "18122436431108222",
       "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto ár",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 60,
-        "views": 68,
+        "reach": 77,
+        "views": 73,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
@@ -91,16 +91,16 @@
       "id": "18139881358798323",
       "caption": "¿Qué hay para hacer hoy en Buenos Aires? Abrí la agenda.\n\nTeatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis: cada plan ",
       "comments_count": 0,
-      "like_count": 12,
+      "like_count": 13,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 489,
-        "views": 598,
+        "reach": 508,
+        "views": 609,
         "saved": 4,
         "shares": 2,
-        "total_interactions": 18
+        "total_interactions": 19
       }
     },
     {
@@ -112,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1352,
+        "reach": 1354,
         "views": 1519,
         "saved": 24,
         "shares": 24,
@@ -128,7 +128,7 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 109,
+        "reach": 110,
         "views": 129,
         "saved": 2,
         "shares": 3,
@@ -192,8 +192,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
-        "reach": 65,
-        "views": 81,
+        "reach": 66,
+        "views": 82,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -296,8 +296,8 @@
       "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
-        "reach": 95,
-        "views": 120,
+        "reach": 96,
+        "views": 121,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3

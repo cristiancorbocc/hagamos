@@ -1,21 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-17",
+ "actualizado": "2026-12-18",
  "entradas": [
-  {
-   "stem": "2026-12-07-4",
-   "date": "2026-12-07",
-   "publishAt": "22:00",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": null,
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-08T02:33:29.076Z"
-  },
   {
    "stem": "2026-12-08-3",
    "date": "2026-12-08",
@@ -938,7 +924,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T23:45:06.013Z"
+   "at": "2026-12-18T00:58:40.694Z"
   },
   {
    "stem": "2026-12-17-9",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T23:45:05.984Z"
+   "at": "2026-12-18T00:58:40.667Z"
   },
   {
    "stem": "2026-12-17-6",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T23:45:06.144Z"
+   "at": "2026-12-18T01:01:05.650Z"
   },
   {
    "stem": "2026-12-17-7",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T23:45:06.167Z"
+   "at": "2026-12-18T01:01:05.667Z"
   },
   {
    "stem": "2026-12-17-8",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-17T23:45:06.186Z"
+   "at": "2026-12-18T01:01:05.686Z"
+  },
+  {
+   "stem": "2026-12-17-4",
+   "date": "2026-12-17",
+   "publishAt": "22:00",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-18T01:01:05.622Z"
   }
  ]
 }

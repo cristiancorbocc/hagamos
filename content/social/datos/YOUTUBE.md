@@ -1,4 +1,4 @@
-# YOUTUBE — qué funciona en Shorts (2026-12-17)
+# YOUTUBE — qué funciona en Shorts (2026-12-18)
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
@@ -6,7 +6,7 @@
 
 ## Reglas para el próximo guion (lo que YouTube premia)
 - Cómo arranca el título: más **otro** (43 vistas, n=6); menos **pregunta** (20, n=4).
-- Momento en el título: más **sin momento** (33 vistas, n=9); menos **con momento** (28, n=4).
+- Momento en el título: más **sin momento** (33 vistas, n=9); menos **con momento** (29, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -41,7 +41,7 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | sin momento | 9 | 33 | 0.3 |
-| con momento | 4 | 28 | 0 |
+| con momento | 4 | 29 | 0 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
