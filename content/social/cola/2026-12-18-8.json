@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-18",
+  "publishAt": "20:30",
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Bombonera o Monumental? Sin tibios #Shorts",
+    "description": "La Bombonera (La Boca, 1940) o el Monumental (Núñez, 1938, el más grande de Sudamérica). Los dos se pueden visitar por su museo. https://www.chehagamos.com/lugares\n\nMúsica: «Motivator», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #futbol\nFotos: Sangianense (CC BY-SA 4.0), Ministerio de Cultura de la Nación (CC BY-SA 2.0), Stefano Vigorelli (CC BY-SA 4.0), Danirepe (CC BY-SA 3.0), Matt Kieffer from London, United Kingdom (CC BY-SA 2.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 8 «A o B» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: Bombonera o Monumental.",
+    "musica": "Música: «Motivator», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/estadio-boca-juniors",
+    "https://turismo.buenosaires.gob.ar/atractivo/estadio-de-boca-juniors",
+    "https://www.argentina.travel/novedades/visita-la-bombonera-simbolo-de-la-pasion-por-el-futbol-en-argentina",
+    "https://www.elobservador.com.uy/futbol-internacional/river-plate-argentina-hizo-oficial-el-proyecto-ampliacion-y-el-techado-del-estadio-monumental-mira-el-video-n6032658",
+    "https://viapais.com.ar/deportes/cuanto-cuesta-visitar-el-museo-de-river-y-hacer-la-visita-guiada-por-el-monumental/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Bombonera o Monumental?",
+      "subtitle": "La Boca · Núñez"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde 1938, el estadio más grande de Sudamérica.\n\nComentá A o B. Y bancate los comentarios. Más en chehagamos.com\n\nMúsica: «Motivator», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Sangianense (CC BY-SA 4.0), Ministerio de Cultura de la Nación (CC BY-SA 2.0), Stefano Vigorelli (CC BY-SA 4.0), Danirepe (CC BY-SA 3.0), Matt Kieffer from London, United Kingdom (CC BY-SA 2.0), Wikimedia Commons.\n\n#buenosaires #futbol #aob"
+  },
+  "facebook": {
+    "text": "¿Bombonera o Monumental? A: La Bombonera, desde 1940 en La Boca, con museo. B: El Monumental, desde 1938 en Núñez, el estadio más grande de Sudamérica. Comentá A o B. https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Bombonera o Monumental?",
+    "caption": "Bombonera o Monumental. Comentá A o B. #buenosaires #futbol"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
