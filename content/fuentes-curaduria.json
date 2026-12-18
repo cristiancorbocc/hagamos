@@ -1707,6 +1707,34 @@
       "vertical": "ticketeras",
       "acceso": "libre",
       "importador": "venti"
+    },
+    {
+      "id": "auditorio-belgrano",
+      "nombre": "Auditorio de Belgrano",
+      "categoria": "musica",
+      "url": "https://www.auditoriobelgrano.com.ar/cartelera",
+      "barrio": "Belgrano",
+      "tipo": "sala",
+      "estado": "ok",
+      "nota": "Cartelera propia con fechas (18/12: Virus, 19/12 Navidad Sinfonica, 26/12 Baglietto-Vitale, hasta 12/02); robots.txt permite todo salvo ?lightbox=. Direccion Virrey Loreto 2348 (segun ficha de turismo de la Ciudad; la web no la muestra). Tapa 27 eventos que vendia Ticketek (18/12/2026).",
+      "vertical": "salas",
+      "acceso": "libre",
+      "origen": "radar",
+      "alta": "2026-12-18"
+    },
+    {
+      "id": "uniclub",
+      "nombre": "Uniclub",
+      "categoria": "musica",
+      "url": "https://uniclub.com.ar/",
+      "barrio": "Almagro",
+      "tipo": "sala",
+      "estado": "ok",
+      "nota": "Agenda propia en la home (#Agenda, Proximos Shows) con fechas hasta 18/12; las entradas van por alpogo.com. robots.txt vacio (sin prohibiciones). Sin calle en la web: Almagro segun la propia pagina. Tapa 6 eventos que vendia Ticketek (18/12/2026).",
+      "vertical": "salas",
+      "acceso": "libre",
+      "origen": "radar",
+      "alta": "2026-12-18"
     }
   ]
 }

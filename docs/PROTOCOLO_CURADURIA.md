@@ -76,9 +76,23 @@ El plan trae 1000 créditos por período mensual (1 por página leída; 2 por b�
 - Ritmo parejo (`scripts/lib/firecrawl-presupuesto.mjs`, base en `content/curaduria/firecrawl-presupuesto.json`): si el
   gasto del período va adelantado, el script sale con código 3 y no gasta. El robot de agenda (Palacio Libertad y
   Complejo Teatral, 2 páginas por día) tiene prioridad y solo frena con 5 créditos.
-- Pistas de redes: por Meta se leen las 24 cuentas cada noche (gratis); si Meta falla, Firecrawl lee 6 como mucho.
+- Pistas de redes: por Meta se leen las 91 cuentas cada noche (gratis); si Meta falla, Firecrawl lee 6 como mucho.
 - El parte del orquestador muestra el saldo y el ritmo por día; rojo con menos de 50 créditos.
 - Más créditos cuestan plata: solo con aprobación del dueño.
+
+## Barrido de las ticketeras grandes: miércoles (18/12/2026)
+La medición del 18/12 dio que de 27 shows que Ticketek destacaba en Capital faltaban 20 (Teatro Ópera, Coliseo,
+San Martín, Alvear, Auditorio de Belgrano). Las salas comerciales grandes casi no tienen cartelera propia y el robot no
+puede leer las ticketeras (`permission: 'none'` en `src/events/sources.ts`). Por eso, **cada miércoles** el curador:
+1. abre las portadas por rubro de Ticketek (`/teatro`, `/musica`, `/familia`, `/especiales`, solo las tiras "En
+   Capital Federal" / "En Buenos Aires") y de Plateanet (teatro, música, humor, infantiles; solo salas de la Ciudad);
+   son páginas con JavaScript: `node scripts/firecrawl-scrape.mjs <url>` (unas 8 páginas, ~32 créditos por mes); si
+   el ritmo de Firecrawl no lo permite (sale con código 3), ese miércoles se saltea y se anota: el 18/12 quedaban
+   132 créditos hasta el 06/01 y la primera tanda se hizo a mano desde el navegador de la compu;
+2. cruza cada show contra la agenda y, para lo que falta, confirma nombre, fecha y sala en su ficha de venta (o en la
+   web de la sala o del artista, primero) y lo carga como siempre, sin precios;
+3. anota en la bitácora cuántos vio y cuántos faltaban: es el número a bajar semana a semana.
+Passline bloquea su cartelera (robots.txt): solo se usa para enterarse por WebSearch.
 
 ## Radar semanal de fuentes: el sitio busca fuentes solo (dueño, 12/12/2026)
 El dueño (12/12/2026): "Que pueda encontrarlos sólo, no esperar a que yo tenga que venir con el input. Proactividad
@@ -129,7 +143,7 @@ ahora las redes son **pista en todos los rubros** (teatro, música, ferias, gast
 fiestas), no solo en fiestas y recitales importantes. La regla de prueba no cambia: **un plan entra solo si una web
 oficial confirma nombre, fecha y lugar**, y esa URL va en `sourceUrl`.
 - **El robot de pistas** (`scripts/redes-pistas.mjs`, GitHub Actions `pistas-redes.yml`, 00:20) lee cada noche los
-  últimos posts públicos de todas las cuentas de `content/curaduria/cuentas-pistas.json` (27 al 16/12/2026; `porNoche` = total, gratis por Meta; si Meta falla, Firecrawl lee como mucho `porNocheFirecrawl`) y
+  últimos posts públicos de todas las cuentas de `content/curaduria/cuentas-pistas.json` (91 al 18/12/2026, sumadas por rubro: milongas, ferias, stand-up, jazz, electrónica, teatro, centros culturales, museos, chicos y cine; `porNoche` = total, gratis por Meta; si Meta falla, Firecrawl lee como mucho `porNocheFirecrawl`) y
   deja lo nuevo en `content/curaduria/pistas-redes.md`. Primero intenta la vía oficial de Meta (gratis); si Meta no lo
   permite, usa Firecrawl con tope de 80 créditos por mes. Nunca con la cuenta personal del dueño.
 - **El curador** lee `pistas-redes.md` cada noche, en el modo descubrimiento: por cada post que anuncia un plan de la

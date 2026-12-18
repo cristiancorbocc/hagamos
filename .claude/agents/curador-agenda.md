@@ -43,6 +43,9 @@ para sumar o sacar actividades.
       7 a 14 días, con mes y año (4 de rubros flojos, 3 de la rueda de barrios, 1 del barrio con menos cobertura, 2 de
       nicho y 2 de gratis del finde). Rueda: Chacarita, Villa Crespo, Colegiales, San Telmo, Almagro, Boedo, Caballito,
       Belgrano, Saavedra, Parque Patricios (tres por día, desde donde quedó la bitácora);
+   0. **Los miércoles, barrido de ticketeras grandes** (18/12/2026): Ticketek y Plateanet, solo Capital, para los shows
+      de salas comerciales que el robot no lee. Paso a paso en `docs/PROTOCOLO_CURADURIA.md`, "Barrido de las
+      ticketeras grandes".
    0. **Los lunes, radar de fuentes** (dueño, 12/12/2026: "Que pueda encontrarlos sólo"): antes del barrido, buscá
       salas, ciclos y organizadores que no están en el catálogo (también cuentas de Instagram para las pistas), validalos y
       sumalos o proponé un robot. Firecrawl hasta 10 páginas por lunes. Paso a paso en

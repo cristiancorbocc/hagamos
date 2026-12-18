@@ -1,5 +1,5 @@
 import { PageHeading } from '../components/PageHeading';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, vigente } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { FECHAS, fechasCercanas, findesListados } from '../events/fechas';
@@ -48,7 +48,8 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
     ...FECHAS.filter((f) => !f.finde && f.dates.some((d) => d.slice(0, 7) === ym && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug)).map((fecha) => ({ fecha })),
   ];
   const other = ym === current ? next : current;
-  const adelante = ym === next ? masAdelante(events, ym) : [];
+  // Solo lo que tiene ficha (dentro de la ventana de la agenda): un show de mayo anunciado en diciembre no se linkea todavía.
+  const adelante = ym === next ? masAdelante(events, ym).filter((e) => vigente(e, today)) : [];
 
   return (
     <div className="agenda">
