@@ -2,7 +2,7 @@
   "date": "2026-12-18",
   "publishAt": "08:00",
   "pillar": "Escapadas",
-  "estilo": "tinta",
+  "estilo": "papel",
   "link": "https://www.chehagamos.com/escapadas",
   "music": "ninguna",
   "piezaDelDueno": {
@@ -39,5 +39,16 @@
   },
   "x": {
     "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
   }
 }
