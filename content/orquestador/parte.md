@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-17 11:36 (Buenos Aires)
+# Parte del orquestador · 2026-12-17 23:35 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,12 +7,13 @@
 
 ## Redes (relojito)
 
-- 🟡 Turnos de hoy ya vencidos: 1.
+- 🟡 Turnos de hoy ya vencidos: 6.
   - 08:00 (`publicado/2026-12-17-3.json`): salió 15 min tarde (threads)
+  - 12:30 (`publicado/2026-12-17.json`): salió 14 min tarde (threads)
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
 - 🟡 Puntualidad de la semana: 10/12 al 16/12: 92 % en hora (206 de 225; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 76 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 2 en bandeja, 0 perdidos (más de 24 h sin publicar) de 21 enviados. Se publican desde la notificación de TikTok.
-- 🟡 Cola de las próximas 24 h: faltan 1: 2026-12-18 08:00 (sin pieza)
+- 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
+- 🟡 Cola de las próximas 24 h: faltan 6: 2026-12-18 08:00 (sin pieza); 2026-12-18 12:30 (sin pieza); 2026-12-18 15:30 (sin pieza); 2026-12-18 18:30 (sin pieza); 2026-12-18 20:30 (sin pieza); 2026-12-18 22:00 (sin pieza)
 
 ## Robots y agentes
 
@@ -30,7 +31,7 @@
 | 🟢 | Analista SEO/GEO (10:00) | SEO/GEO | al día | analista-seo-geo |
 | 🟢 | Reporte de GA4 y Search Console (04:30) | Medición | al día | workflow analytics-diario.yml (secretos GA_*) |
 | 🟢 | Informe de datos de redes (06:00) | Redes | al día | social-media-manager → redes-datos |
-| 🔴 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | sin correr hace 39 h | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
+| 🔴 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | sin correr hace 51 h | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
 | 🟢 | Rutina de redes (cola del día siguiente) | Redes | al día | social-media-manager |
 
 ## Puntualidad de los robots de Actions
@@ -53,9 +54,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 456 ms) · 1125 planes en la guía (piso 1000)
-- 🟢 Recorrido del robot guardián: 1547 páginas sin problemas
-- 🟡 Cobertura de la agenda: 418 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · fuentes abiertas sin leer: AllAccess (desde 2026-12-15, 2 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 409 de 1000 hasta el 06/01 (20 por día)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 388 ms) · 1180 planes en la guía (piso 1000)
+- 🟢 Recorrido del robot guardián: 1557 páginas sin problemas
+- 🟡 Cobertura de la agenda: 422 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · Firecrawl: quedan 403 de 1000 hasta el 06/01 (20 por día)
 
 ## Números (medición)
 
@@ -81,3 +82,4 @@
 
 - 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de salas y de la Ciudad (docs/AGENTES.md). _(content/agenda/bitacora.md)_
 - 👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests. _(content/escapadas/bitacora.md)_
+- 👤 Alguien tiene que bajar el CSS a 11 kB o subir el límite en `scripts/check-size.mjs`; mientras tanto el check de main está en rojo y esta tanda espera en la rama. _(content/gastronomia/bitacora.md)_

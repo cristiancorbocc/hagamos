@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-17T14:36:44.333Z",
+  "generadoEn": "2026-12-18T02:35:06.406Z",
   "fecha": "2026-12-17",
-  "hora": "11:36",
+  "hora": "23:35",
   "general": "🔴",
   "senales": [
     {
@@ -106,7 +106,7 @@
       "nombre": "Robot de Pinterest (5 pines por día, 10:27 a 20:27)",
       "arregla": "social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest)",
       "estado": "🔴",
-      "nota": "sin correr hace 39 h"
+      "nota": "sin correr hace 51 h"
     },
     {
       "id": "redes-cola",
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟡",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": [
       {
         "fecha": "2026-12-17",
@@ -127,6 +127,13 @@
         "stem": "2026-12-17-3",
         "grave": false,
         "falta": "salió 15 min tarde (threads)"
+      },
+      {
+        "fecha": "2026-12-17",
+        "hora": "12:30",
+        "stem": "2026-12-17",
+        "grave": false,
+        "falta": "salió 14 min tarde (threads)"
       }
     ]
   },
@@ -136,16 +143,16 @@
   },
   "cobertura": {
     "estado": "🟡",
-    "nota": "faltan 1: 2026-12-18 08:00 (sin pieza)"
+    "nota": "faltan 6: 2026-12-18 08:00 (sin pieza); 2026-12-18 12:30 (sin pieza); 2026-12-18 15:30 (sin pieza); 2026-12-18 18:30 (sin pieza); 2026-12-18 20:30 (sin pieza); 2026-12-18 22:00 (sin pieza)"
   },
   "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1547 páginas sin problemas"
+    "nota": "1557 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 456 ms) · 1125 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 388 ms) · 1180 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -195,19 +202,19 @@
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "418 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · fuentes abiertas sin leer: AllAccess (desde 2026-12-15, 2 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 409 de 1000 hasta el 06/01 (20 por día)",
+    "nota": "422 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · Firecrawl: quedan 403 de 1000 hasta el 06/01 (20 por día)",
     "cuenta": {
-      "total": 418,
+      "total": 422,
       "stand-up": 14,
       "Otros": 17,
       "Infantil": 18,
       "Paseo": 25,
-      "Música": 209,
+      "Música": 210,
       "Deporte": 6,
       "Teatro": 39,
       "Danza": 8,
       "Exposición": 34,
-      "Feria": 19,
+      "Feria": 22,
       "Gastronomía": 19,
       "Cine": 7,
       "Fiesta": 17
@@ -215,7 +222,8 @@
   },
   "pedidos": [
     "👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de salas y de la Ciudad (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
-    "👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests. _(content/escapadas/bitacora.md)_"
+    "👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests. _(content/escapadas/bitacora.md)_",
+    "👤 Alguien tiene que bajar el CSS a 11 kB o subir el límite en `scripts/check-size.mjs`; mientras tanto el check de main está en rojo y esta tanda espera en la rama. _(content/gastronomia/bitacora.md)_"
   ],
   "avisos": [],
   "relojes": [

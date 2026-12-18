@@ -32,3 +32,6 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   1) subí una historia (para "Qué es", el video de presentación vertical) y tocá **Destacar**, después **Nueva**, y
   ponele el nombre; 2) mantené apretada la destacada y tocá **Editar destacada**; 3) tocá **Editar portada** y elegí
   la tapa. Sale bien si en el perfil se ven las seis con Albus.
+
+- (18/12) Cola de mañana con 6 turnos vacíos: hace falta una sesión con Remotion que arme los moldes (`docs/REDES_MOLDES.md`) o que decidas habilitar reservas sin molde por hoy. Propuesta: habilitar reservas solo como respaldo.
+- (18/12) Pinterest sin correr hace 51 h: revisar credenciales/OAuth (`docs/REDES_CONEXION.md`).

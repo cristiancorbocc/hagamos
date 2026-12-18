@@ -299,3 +299,9 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 **Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`). Agenda: Quality Gate al día (robot 03:30 verde).
 
 **Abierto:** 🔴 del parte solo por el atraso de cron del Resumen semanal (182 min el 14/12, ya guardó). 🟡 Puntualidad Threads 74 %, Livepass/AllAccess sin leer 1 d, meta del mes fuera de ritmo, Google -35 %. Nada para el dueño hoy.
+
+## Orquestador (17/12/2026 23:30)
+- Redes hoy: turnos salieron; Threads 2 turnos con 14-15 min de atraso (🟡). Puntualidad semana 92 %.
+- Pinterest sin correr hace 51 h (🔴, credenciales: docs/REDES_CONEXION.md § Pinterest).
+- Cola 18/12: faltan 6 de 8 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00). Social-media-manager no pudo: regla vigente solo molde + piezaDelDueno (dueño 14/12) y las 12 reservas no validan. Solo está `2026-12-18-9` (YouTube del dueño).
+- Agenda de mañana: nada vencido. Sin avisos `alarma` abiertos.
