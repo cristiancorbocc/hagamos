@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T13:44:14.714Z",
+  "fetchedAt": "2026-12-18T14:45:49.871Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 65,
@@ -11,16 +11,16 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 5,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1,
-        "views": 2,
-        "saved": 0,
+        "reach": 99,
+        "views": 146,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 6
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 92,
-        "views": 61,
+        "reach": 94,
+        "views": 64,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -64,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 109,
+        "reach": 110,
         "views": 83,
         "saved": 0,
         "shares": 0,
