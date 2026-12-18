@@ -13,6 +13,8 @@ import {
   esIngles,
   elegir,
   libre,
+  nombreTablero,
+  tableroId,
   lineas,
   listas,
   pinBase,
@@ -151,6 +153,33 @@ describe('Pinterest: tableros', () => {
     const conf = JSON.parse(readFileSync('content/social/pinterest-temporadas.json', 'utf8')) as { temporadas: Array<{ id: string; tablero?: { name: string } }> };
     expect(conf.temporadas.length).toBeGreaterThan(0);
     for (const t of conf.temporadas) if (t.tablero) expect(t.tablero.name.length, `${t.id}: ${t.tablero.name}`).toBeLessThan(50);
+  });
+});
+
+describe('Pinterest: nombre de tablero recortado', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('recorta a menos de 50 en palabra entera, sin «…» ni conectores colgados', () => {
+    const r = nombreTablero('Verano en Buenos Aires: piletas, aire libre y noches');
+    expect(r).toBe('Verano en Buenos Aires: piletas, aire libre');
+    expect(r.length).toBeLessThan(50);
+    expect(r).not.toMatch(/…/);
+    expect(nombreTablero('Qué hacer en Buenos Aires con chicos en las vacaciones de invierno')).toBe('Qué hacer en Buenos Aires con chicos');
+    expect(nombreTablero('Escapadas cerca de Buenos Aires')).toBe('Escapadas cerca de Buenos Aires');
+  });
+  it('POST /boards va con el nombre recortado, y si ya existe recortado lo reusa', async () => {
+    const llamadas: Array<{ body?: any }> = [];
+    let existentes: Array<{ id: string; name: string }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: any) => {
+      llamadas.push({ body: init?.body ? JSON.parse(init.body) : undefined });
+      return { ok: true, json: async () => (init?.method === 'POST' ? { id: 'nuevo' } : { items: existentes }) };
+    }));
+    const t = { name: 'Verano en Buenos Aires: piletas, aire libre y noches', description: 'x' };
+    expect(await tableroId(t, 'tok', {})).toBe('nuevo');
+    expect(llamadas.find((l) => l.body)?.body.name).toBe('Verano en Buenos Aires: piletas, aire libre');
+    llamadas.length = 0;
+    existentes = [{ id: 'ya', name: 'Verano en Buenos Aires: piletas, aire libre' }];
+    expect(await tableroId(t, 'tok', {})).toBe('ya');
+    expect(llamadas.some((l) => l.body)).toBe(false);
   });
 });
 

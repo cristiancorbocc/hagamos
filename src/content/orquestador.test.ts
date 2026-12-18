@@ -240,6 +240,15 @@ describe('fuentes abiertas de la agenda (09/12/2026: dos fuentes con 403 y el pa
     // una fuente que falló no figura en lecturas: sigue marcada
     expect(evaluarFuentesAgenda(viejos, '2026-12-17', { Livepass: '2026-12-17' }).nota).toContain('AllAccess (desde 2026-12-15, 2 d)');
   });
+  it('fuente bloqueada conocida (403 al robot): no pinta el parte pero queda en la nota (18/12/2026)', () => {
+    const viejos = [ev('AllAccess', '2026-12-17'), ev('Teatrina', '2026-12-15')];
+    expect(evaluarFuentesAgenda(viejos, '2026-12-18').estado).toBe(ROJO);
+    const r = evaluarFuentesAgenda(viejos, '2026-12-18', {}, ['AllAccess', 'Teatrina (cartelera de teatro independiente)']);
+    expect(r.estado).toBe(VERDE);
+    expect(r.nota).toContain('bloqueadas conocidas');
+    // otra fuente que no es la bloqueada sigue marcando
+    expect(evaluarFuentesAgenda([viejos[0], ev('Eventbrite', '2026-12-17')], '2026-12-18', {}, ['AllAccess']).estado).toBe(AMARILLO);
+  });
   it('rojo desde 3 días sin leer', () => {
     expect(evaluarFuentesAgenda([ev('B', '2026-12-06')], '2026-12-09').estado).toBe(ROJO);
   });

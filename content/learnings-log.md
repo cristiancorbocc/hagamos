@@ -103,3 +103,5 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 - 18/12 'que-hacer-en-san-telmo' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
 - 18/12 'que-hacer-en-verano-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
 - 18/12 'que-hacer-gratis-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12/2026 · ciclo semanal (P2, N5): SE REPITE una semana más: 6 compartir_whatsapp (28 días) contra umbral ≥ 10; cierre 25/12.
+- 18/12/2026 · ciclo semanal (P4, N3): SE REPITE una semana más: 11 personas desde redes por semana contra línea base 10 y umbral ≥ 25; cierre 25/12.

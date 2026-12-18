@@ -315,7 +315,10 @@ export function evaluarPisoPlanes(htmlPortada) {
  * salía igual). Cada actividad lleva `fetchedAt`: si la lectura más nueva de una fuente es anterior a hoy, no se leyó.
  * Amarillo desde 1 día; rojo desde 3 (ya no entran actividades nuevas de esa fuente).
  */
-export function evaluarFuentesAgenda(eventos, hoy, lecturas = {}) {
+export function evaluarFuentesAgenda(eventos, hoy, lecturas = {}, bloqueadas = []) {
+  // `bloqueadas` (estado "bloquea" en content/fuentes-curaduria.json): fuentes que le dan 403 al robot de GitHub y ya
+  // están documentadas como aviso (AllAccess, Teatrina: el curador trae sus funciones desde las fichas). Siguen en la
+  // nota como informativas pero no pintan el parte: marcarlas todos los días era ruido, no una novedad.
   // `lecturas` (content/curaduria/lectura-fuentes.json, 17/12/2026): el día en que el robot leyó bien cada fuente. Las
   // boleterías (Livepass, AllAccess) solo estampan `fetchedAt` cuando leen una ficha NUEVA (una vez cada 7 días): sin
   // esto, con todas las fichas ya leídas el parte las marcaba "sin leer" aunque se abrieran todos los días.
@@ -329,13 +332,17 @@ export function evaluarFuentesAgenda(eventos, hoy, lecturas = {}) {
     if (f in ultima && typeof d === 'string' && d > ultima[f]) ultima[f] = d;
   }
   const dias = (d) => Math.round((Date.parse(`${hoy}T12:00:00Z`) - Date.parse(`${d}T12:00:00Z`)) / 864e5);
-  const viejas = Object.entries(ultima)
+  const conocida = (f) => bloqueadas.some((b) => b === f || b.startsWith(f) || f.startsWith(b));
+  const todas = Object.entries(ultima)
     .map(([fuente, d]) => ({ fuente, desde: d, dias: dias(d) }))
     .filter((x) => x.dias >= 1)
     .sort((a, b) => b.dias - a.dias);
-  if (!viejas.length) return { estado: VERDE, nota: '', viejas };
+  const viejas = todas.filter((x) => !conocida(x.fuente));
+  const bloq = todas.filter((x) => conocida(x.fuente));
+  const infoBloq = bloq.length ? `bloqueadas conocidas (403 al robot, las cubre el curador): ${bloq.map((x) => x.fuente).join(', ')}` : '';
+  if (!viejas.length) return { estado: VERDE, nota: infoBloq, viejas };
   const estado = viejas.some((x) => x.dias >= 3) ? ROJO : AMARILLO;
-  const nota = `fuentes abiertas sin leer: ${viejas.map((x) => `${x.fuente} (desde ${x.desde}, ${x.dias} d)`).join(', ')}; ver el resumen de agenda-diaria.yml`;
+  const nota = `fuentes abiertas sin leer: ${viejas.map((x) => `${x.fuente} (desde ${x.desde}, ${x.dias} d)`).join(', ')}; ver el resumen de agenda-diaria.yml${infoBloq ? `; ${infoBloq}` : ''}`;
   return { estado, nota, viejas };
 }
 

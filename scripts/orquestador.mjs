@@ -81,7 +81,9 @@ const relojes = ROBOTS_RELOJ.map((r) => {
   try {
     const prog = ultimaProgramada(now, crones(leerTexto(`.github/workflows/${r.flujo}`)));
     const ts = git('log', '-20', `--author=${r.autor}`, '--format=%ct').split(/\s+/).map((t) => Number(t) * 1000);
-    return evaluarReloj(r, { ahoraMs: now, programadaMs: prog, corridaMs: corridaAMedir(ts, prog) });
+    // Cuándo se tocó por última vez una línea `cron:` del flujo (para no medir una corrida vieja contra el cron nuevo).
+    const cambio = git('log', '-1', '-G', 'cron:', '--format=%ct', '--', `.github/workflows/${r.flujo}`).trim();
+    return evaluarReloj(r, { ahoraMs: now, programadaMs: prog, corridaMs: corridaAMedir(ts, prog), cronCambioMs: cambio ? Number(cambio) * 1000 : null });
   } catch (e) {
     return { id: r.id, nombre: r.nombre, estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` };
   }
@@ -219,7 +221,7 @@ const agenda = evaluarAgenda(
 );
 {
   const ev = leerJson('content/events.json');
-  const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy, leerJson('content/curaduria/lectura-fuentes.json') ?? {});
+  const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy, leerJson('content/curaduria/lectura-fuentes.json') ?? {}, (leerJson('content/fuentes-curaduria.json')?.fuentes ?? []).filter((f) => f.estado === 'bloquea').map((f) => f.nombre));
   if (fuentes.nota) {
     agenda.estado = peor(agenda.estado, fuentes.estado);
     agenda.nota += ` · ${fuentes.nota}`;

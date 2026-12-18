@@ -1,9 +1,9 @@
-# Experimentos (2026-12-16)
+# Experimentos (2026-12-18)
 
 > Lo escribe `node scripts/experimentos.mjs --reporte` desde `content/experimentos.json` (registro único). La propuesta es del evaluador:
 > la decisión escrita la deja quien cierra el experimento. Reglas: `.claude/agents/orquestador.md` y `daily-product-growth-engine`.
 
-**13 experimentos para leer esta semana, 8 sin datos (detalle en content/experimentos.md).** Abiertos: 20 de 27.
+**16 experimentos para leer esta semana, 8 sin datos (2 con la fecha ya vencida; detalle en content/experimentos.md).** Abiertos: 22 de 29.
 
 ## Para leer esta semana (o vencidos)
 
@@ -11,27 +11,29 @@
 |---|---|---|---|---|---|
 | M-1010-ingles-navidad | seo | Versión en inglés de Navidad, 31/12 y Año Nuevo | 17/12 | sin datos | Search Console no trae christmas / new year / nochevieja / new years |
 | M-1111-cero-clics | seo | Título y descripción para la búsqueda exacta en Lacadé, Al Fondo y el festival de streamer | 18/12 | sin datos | Search Console no trae /lugares/lacade / /lugares/al-fondo-bar / /agenda/cur-generacion-festival-de-streamers-ba-ferial |
-| P2 | producto | El botón "Mandar al grupo" genera compartidos por WhatsApp. | 18/12 | se repite (adelanto, aún no vence) | 6 |
-| P4 | redes | Un cierre con motivo concreto y link a la página exacta trae más gente desde las redes. | 18/12 | se repite (adelanto, aún no vence) | 11 |
 | M-1212-hormiga-negra | seo | Hormiga Negra (Almagro) a la primera página: enlaces internos y ficha más completa | 19/12 | sin datos | Search Console no trae hormiga negra; Search Console no trae hormiga negra |
 | M-1312-fichas-agenda-ctr | seo | Título y descripción de 2 fichas de agenda en posición 8 a 10 con CTR bajo (Margarita en v | 20/12 | perdió (adelanto, aún no vence) | /agenda/cur-margarita-en-vivo-campo-de-polo / /agenda/cur-concierto-de-navidad-floralis-2026: clicks 1 (meta >= 4) |
 | S-0612-guia-pareja | seo | Otra variante de título en la guía de pareja | 20/12 | sin datos | Search Console no trae /blog/que-hacer-en-pareja-en-buenos-aires |
 | M-1412-threads-a-horario | redes | Threads a horario: reintento en la misma corrida cuando rechaza la tarjeta del link | 21/12 | sin datos | sin cálculo automático: node scripts/social/puntualidad.mjs (Threads en hora, 15 al 21/12) |
-| M-0812-redes-por-pieza | medicion | Redes al sitio con la pieza en la URL (utm_content en todas las redes) | 22/12 | perdió (adelanto, aún no vence) | 14,3 % de 7 sesiones traen la pieza |
-| M-1512-terminadas-con-google | seo | Fichas terminadas que Google ya muestra no se caen por el tope | 22/12 | sin datos | el rango de Search Console (2026-11-16 a 2026-12-14) termina antes del cambio (2026-12-15) |
+| M-0812-redes-por-pieza | medicion | Redes al sitio con la pieza en la URL (utm_content en todas las redes) | 22/12 | perdió (adelanto, aún no vence) | 11,1 % de 9 sesiones traen la pieza |
+| M-1512-terminadas-con-google | seo | Fichas terminadas que Google ya muestra no se caen por el tope | 22/12 | perdió (adelanto, aún no vence) | /agenda/tba-qw6co2: clicks 2 (meta >= 3); /agenda/tba-1amf7xu: clicks 2 (meta >= 3) |
 | S-0612-penon-aguila | seo | Quick win del 08/12 en el Peñón del Águila | 22/12 | sin datos | Search Console no trae peñón del águila / penon del aguila |
-| M-1612-que-hacer-hoy | seo | /agenda/hoy responde «qué hacer hoy en Buenos Aires» | 23/12 | sin datos | el dato de GA4 (2026-12-16) es anterior o igual al cambio (2026-12-16) |
+| M-1612-que-hacer-hoy | seo | /agenda/hoy responde «qué hacer hoy en Buenos Aires» | 23/12 | sin datos | el rango de Search Console (2026-11-18 a 2026-12-16) termina antes del cambio (2026-12-16) |
 | S-0912-cafe-plaza-acuario | seo | Títulos de Café Plaza y Acuario Bar (pos. 6 a 10) | 23/12 | perdió (adelanto, aún no vence) | /lugares/cafe-plaza-caballito: position 9,3 (meta <= 8); /lugares/cafe-plaza-caballito: clicks 1 (meta >= 2) |
+| G-0412-bib-gourmand | seo | Guía "Restaurantes con Bib Gourmand en Buenos Aires" (11 fichas, mapa, FAQ) | 24/12 | ganó (adelanto, aún no vence) | /blog/bib-gourmand-buenos-aires: position 7,3 (meta <= 15) |
+| G-1112-findes-de-enero | producto | Páginas de los findes de enero con planes confirmados por su fuente | 25/12 | sin datos | sin cálculo automático: GA4: sesiones de Google a las páginas de findes de enero (latest.json no trae el cruce por página y canal) |
+| G-1112-nos-vemos-el-31 | producto | "Nos vemos el 31": invitación por WhatsApp desde la página de fin de año | 25/12 | perdió (adelanto, aún no vence) | 6 share (28 días) |
+| P2 | producto | El botón "Mandar al grupo" genera compartidos por WhatsApp. | 25/12 | perdió (adelanto, aún no vence) | 6 |
+| P4 | redes | Un cierre con motivo concreto y link a la página exacta trae más gente desde las redes. | 25/12 | perdió (adelanto, aún no vence) | 11 |
 
 ## Abiertos más adelante
 
 | Id | Área | Qué se prueba | Lectura | Propuesta | Dato o qué falta |
 |---|---|---|---|---|---|
-| G-0412-bib-gourmand | seo | Guía "Restaurantes con Bib Gourmand en Buenos Aires" (11 fichas, mapa, FAQ) | 24/12 | sin datos | /blog/bib-gourmand-buenos-aires: position 7,9 (meta <= 15) |
-| G-1112-findes-de-enero | producto | Páginas de los findes de enero con planes confirmados por su fuente | 25/12 | sin datos | sin cálculo automático: GA4: sesiones de Google a las páginas de findes de enero (latest.json no trae el cruce por página y canal) |
-| G-1112-nos-vemos-el-31 | producto | "Nos vemos el 31": invitación por WhatsApp desde la página de fin de año | 25/12 | perdió (adelanto, aún no vence) | 6 share (28 días) |
+| M-1812-piletas | seo | La guía de piletas llega al verano con el doble de clics | 26/12 | sin datos | el dato de GA4 (2026-12-18) es anterior o igual al cambio (2026-12-18) |
 | P3 | redes | Los lenguajes de edición collage y giro 3D enganchan más que la clásica. | 26/12 | sin datos | retención media y vistas por edición en content/social/aprendizajes.md y personas por pieza en por-pieza.mjs (todavía no hay cálcu |
 | S-0912-paginas-fechas | seo | Páginas de fechas (Nochebuena, Navidad, 31/12, Año Nuevo, Reyes): sesiones de Google en su | 26/12 | sin datos | sin cálculo automático: GA4: sessionSource = google y landingPage = cada página, por fecha (el 26/12 las del 24 y 25; el 02/01 las |
+| M-1712-navidad | seo | /agenda/navidad entra en Google antes del 25/12 | 27/12 | sin datos | el rango de Search Console (2026-11-18 a 2026-12-16) termina antes del cambio (2026-12-17) |
 | G-1412-citas-ia | medicion | Citas en IAs: % de 20 preguntas fijas donde ChatGPT, Copilot, Perplexity, Gemini o Google  | 01/01 | sin datos | sin cálculo automático: content/geo/citas.json (node scripts/geo/citas.mjs --sumar) → meses → pct_preguntas_citadas; preguntas en  |
 | P5 | redes | Un corte de 12 a 16 s en loop retiene más y llega a más no seguidores que el video de 21 a | – | sin datos | cuando video.mjs arme el corte corto; el cierre es 2 semanas después |
 

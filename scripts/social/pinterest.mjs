@@ -633,12 +633,28 @@ async function pinApi(path, { method = 'GET', json, token, env = process.env }) 
   return data;
 }
 
-/** Id del tablero (lo crea público si no existe). */
+/** Pinterest rechaza nombres de tablero de 50 caracteres o más (400 «Name should be less than 50 characters»). */
+export const MAX_NOMBRE_TABLERO = 49;
+const COLA_SUELTA = /\s+(?:de|del|en|y|e|o|u|a|con|para|por|la|el|las|los|un|una)$/i;
+const PUNTA = /[\s:,;.\-–—]+$/;
+/** Nombre de tablero que entra en Pinterest: corta en palabra entera, sin «…» ni conectores colgados. */
+export function nombreTablero(name = '') {
+  const n = name.trim().replace(/\s+/g, ' ');
+  if (n.length <= MAX_NOMBRE_TABLERO) return n;
+  // La palabra que se pasa de largo no entra: se vuelve al último espacio.
+  const corte = n.slice(0, MAX_NOMBRE_TABLERO + 1).replace(/\s+\S*$/, '');
+  let out = corte.replace(PUNTA, '');
+  while (COLA_SUELTA.test(out)) out = out.replace(COLA_SUELTA, '').replace(PUNTA, '');
+  return out || n.slice(0, MAX_NOMBRE_TABLERO).trim();
+}
+
+/** Id del tablero (lo crea público si no existe; si ya existe con el nombre recortado, lo reusa). */
 export async function tableroId(t, token, env = process.env) {
+  const name = nombreTablero(t.name);
   const { items = [] } = await pinApi('/boards?page_size=250', { token, env });
-  const hay = items.find((b) => b.name === t.name);
+  const hay = items.find((b) => b.name === name || b.name === t.name);
   if (hay) return hay.id;
-  return (await pinApi('/boards', { method: 'POST', json: { name: t.name, description: t.description, privacy: 'PUBLIC' }, token, env })).id;
+  return (await pinApi('/boards', { method: 'POST', json: { name, description: t.description, privacy: 'PUBLIC' }, token, env })).id;
 }
 
 export async function publicarPin(p, jpg, token, env = process.env) {

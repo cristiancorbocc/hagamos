@@ -43,12 +43,14 @@
         "valor": 10,
         "descarteBajo": 3
       },
-      "cierre": "2026-12-18",
+      "cierre": "2026-12-25",
       "estado": "abierta",
       "reglaSiSeQueda": {
         "archivo": ".claude/skills/whatsapp-share-optimizer/SKILL.md",
         "texto": "El botón \"Mandar al grupo\" queda como estándar en cada ficha y guía que se comparte (prueba P2: llegó a 10 compartidos por WhatsApp en 7 días)."
-      }
+      },
+      "ultimoResultado": "SE REPITE una semana más (18/12/2026): dato 6 contra línea base sin dato y umbral ≥ 10; fuente: GA4 compartir_whatsapp, últimos 28 días",
+      "repeticiones": 1
     },
     {
       "id": "P3",
@@ -87,12 +89,14 @@
         "valor": 25,
         "nota": "además, 3 piezas con personas: se mira a mano con por-pieza.mjs"
       },
-      "cierre": "2026-12-18",
+      "cierre": "2026-12-25",
       "estado": "abierta",
       "reglaSiSeQueda": {
         "archivo": "docs/REDES_PLAYBOOK.md",
         "texto": "Cada pieza cierra con un motivo concreto para entrar y su link lleva a la página exacta de lo que promete (scripts/social/motivo-link.mjs); prueba P4: personas desde redes llegó a 25 por semana."
-      }
+      },
+      "ultimoResultado": "SE REPITE una semana más (18/12/2026): dato 11 contra línea base 10 y umbral ≥ 25; fuente: N3 (Personas desde redes)",
+      "repeticiones": 1
     },
     {
       "id": "P5",
