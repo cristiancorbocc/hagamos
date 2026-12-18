@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 8350742,
+  "bitrate": 3353297,
   "seconds": 42.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "sin-sufrir",
     "musica": "Música: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-18T14:44:22.147Z",
+  "at": "2026-12-18T15:12:14.951Z",
   "ok": true,
   "problems": [],
-  "sha256": "40e4b9d90846679fee0077b4313d4e3586e0983811d6038d71248e8663381f4d"
+  "sha256": "3792ab22734d01eb30c8af683360381900df54df23192ccfeecbb40acfcd47db"
 }

@@ -3,7 +3,7 @@
   "publishAt": "15:30",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "naranja",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Buenos Aires tiene 90 Bares Notables: ¿cuántos te faltan? #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
   "piezaDelDueno": {
@@ -59,8 +59,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 3,
-    "total": 3,
+    "posicion": 4,
+    "total": 4,
     "rol": "cierra"
   }
 }

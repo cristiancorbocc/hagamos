@@ -1,0 +1,25 @@
+{
+  "guion": "bb6aab16c6dc3045",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3676844,
+  "seconds": 35.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Power Music», 331music (Pixabay)"
+  },
+  "at": "2026-12-18T15:10:37.469Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "b7f632298ea473c0442f98f9b1a412246d3ba25993f1b444e096f8df4cb236e1"
+}

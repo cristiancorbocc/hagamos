@@ -58,10 +58,10 @@
     "caption": "140 metros de avenida. ¿En cuántos semáforos la cruzás? #buenosaires"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
-    "posicion": 6,
-    "total": 6,
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 3,
     "rol": "cierra"
   }
 }

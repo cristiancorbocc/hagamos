@@ -1,0 +1,25 @@
+{
+  "guion": "72f314e128f959d4",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3050565,
+  "seconds": 44.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "a-o-b",
+    "musica": "Música: «Motivator», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T15:13:08.542Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "40906c50192af530ef95b6c3810d201f00821c8b99fef40cd07324e2b872143a"
+}
