@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T22:33:33.332Z",
+  "fetchedAt": "2026-12-18T23:30:44.931Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 75,
@@ -11,16 +11,16 @@
       "id": "17918762169592622",
       "caption": "En plena Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito.\n\n1. Entrá por Florida o por San Martín.\n2. Piso 14 y escale",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 24,
-        "views": 39,
+        "reach": 51,
+        "views": 59,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
-        "reach": 100,
-        "views": 117,
+        "reach": 101,
+        "views": 120,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 64,
-        "views": 81,
+        "reach": 67,
+        "views": 83,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -67,16 +67,16 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 42,
+      "like_count": 43,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1203,
-        "views": 1390,
+        "reach": 1225,
+        "views": 1413,
         "saved": 15,
         "shares": 9,
-        "total_interactions": 67
+        "total_interactions": 68
       }
     },
     {
@@ -89,7 +89,7 @@
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
         "reach": 95,
-        "views": 66,
+        "views": 68,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -120,7 +120,7 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 125,
+        "reach": 126,
         "views": 102,
         "saved": 0,
         "shares": 0,
@@ -297,7 +297,7 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1368,
-        "views": 1627,
+        "views": 1628,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96

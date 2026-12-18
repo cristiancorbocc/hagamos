@@ -1,17 +1,18 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 22:33 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 23:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 24 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-18 15:30 | 90 Bares Notables | – | 100 | 0 / 0 / 0 | 3.0 % | – | – | – |
-| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 64 | 0 / 0 / 1 | 1.6 % | – | – | – |
-| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1203 | 15 / 9 / 0 | 5.5 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | – | – | – | – | – | – |
+| 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 51 | 0 / 0 / 0 | 2.0 % | – | – | – |
+| 2026-12-18 15:30 | 90 Bares Notables | – | 101 | 0 / 0 / 0 | 3.0 % | – | – | – |
+| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 67 | 0 / 0 / 1 | 1.5 % | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1225 | 15 / 9 / 0 | 5.5 % | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-17 22:00 | El mapa de Buenos Aires | – | 95 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 105 | 1 / 0 / 0 | 1.0 % | – | – | – |
-| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 125 | 0 / 0 / 0 | 4.0 % | – | – | – |
+| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 126 | 0 / 0 / 0 | 4.0 % | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | 111 | 1 / 0 / 0 | 2.7 % | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 113 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-17 08:00 | La Plata en tren | – | 120 | 0 / 0 / 0 | 2.5 % | – | – | – |

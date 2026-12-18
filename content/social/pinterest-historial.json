@@ -226,5 +226,17 @@
     "url": "https://www.pinterest.com/pin/222787512813873597/",
     "sandbox": true,
     "at": "2026-12-18T20:45:32.668Z"
+  },
+  {
+    "clave": "/escapadas/canuelas#a",
+    "path": "/escapadas/canuelas",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813875722",
+    "url": "https://www.pinterest.com/pin/222787512813875722/",
+    "sandbox": true,
+    "at": "2026-12-18T23:33:36.891Z"
   }
 ]
