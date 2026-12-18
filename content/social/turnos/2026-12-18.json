@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-18",
-  "actualizado": "11:55",
+  "actualizado": "12:16",
   "piezas": {
     "2026-12-18-9": {
       "instagram": {
@@ -72,6 +72,48 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "11:55"
+      }
+    },
+    "2026-12-18": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      }
+    },
+    "2026-12-18-4": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      }
+    },
+    "2026-12-18-8": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "12:16"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "12:16"
       }
     }
   }
