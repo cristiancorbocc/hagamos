@@ -163,7 +163,12 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Moldes automáticos: a la cola ($APROBADAS)"
           git checkout -- . && git clean -fdq
-          node scripts/lib/git-token.mjs empujar
+          # El robot de redes puede dibujar las placas del mismo día mientras tanto: en un choque gana lo de esta pieza
+          # (rebase -X theirs = se queda con lo nuestro). Cuatro intentos.
+          for i in 1 2 3 4; do
+            if node scripts/lib/git-token.mjs pull --rebase -X theirs origin main && node scripts/lib/git-token.mjs push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i*5))
+          done; exit 1
       - name: Avisar al robot de redes
         # Una pieza atrasada (su turno ya pasó, dentro de las 6 h) sale en la corrida que se larga ahora.
         env:
