@@ -118,7 +118,8 @@ function cierre(cv, desde) {
   return { palabras: out, marca };
 }
 const buscar = (pal, w, desde = 0, n = 1) => {
-  const xs = pal.filter((p) => p.t >= desde && limpia(p.w) === limpia(w));
+  let xs = pal.filter((p) => p.t >= desde && limpia(p.w) === limpia(w));
+  if (!xs[n - 1]) xs = pal.filter((p) => p.t >= desde && limpia(p.w).includes(limpia(w)));
   if (!xs[n - 1]) throw new Error(`la voz no dice «${w}»${n > 1 ? ` (${n}.ª vez)` : ''}${desde ? ` después de ${desde.toFixed(2)} s` : ''}`);
   return xs[n - 1];
 };
@@ -156,8 +157,8 @@ function armarSegmentos(s, m, fotos) {
     let t = prop === 'voz' ? p.at : prop === 'fin' ? p.fin : p.T;
     if (palabra) {
       let x = p.w.filter((q) => limpia(q.w) === limpia(palabra))[(Number(nth) || 1) - 1];
-      // Un año puede salir partido o pegado a otra palabra en la voz: se busca la palabra que lo contiene.
-      if (!x && /^\d+$/.test(palabra)) x = p.w.find((q) => limpia(q.w).includes(palabra));
+      // La voz a veces pega dos palabras en una («calle Florida») o parte un año: se busca la que la contiene.
+      if (!x) x = p.w.filter((q) => limpia(q.w).includes(limpia(palabra)))[(Number(nth) || 1) - 1];
       if (!x) throw new Error(`la parte «${k}» no dice «${palabra}» (dice: ${p.w.map((q) => q.w).join(' ')})`);
       t = p.at + x.t;
     }

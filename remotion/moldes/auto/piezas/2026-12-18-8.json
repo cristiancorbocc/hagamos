@@ -43,7 +43,7 @@
       { "src": "@foto:b2", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.46, "y": 0.5, "w": 0.36 }, "credito": "@credito:b2" }
      ] },
    { "letra": "B", "nombre": ["EL", "MONUMENTAL"], "tNombre": "@b:Monumental", "ilustrativa": false, "t": "@b", "fin": "@duelo",
-     "chips": [ { "t": "DESDE 1938", "en": "@b:1938" }, { "t": "EL MÁS GRANDE DE SUDAMÉRICA", "en": "@b:grande" }, { "t": "85 MIL PERSONAS", "en": "@b:ochenta" } ],
+     "chips": [ { "t": "DESDE 1938", "en": "@b:1938" }, { "t": "EL MÁS GRANDE", "en": "@b:grande" }, { "t": "85 MIL PERSONAS", "en": "@b:ochenta" } ],
      "planos": [
       { "src": "@foto:r1", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:r1" },
       { "src": "@foto:r2", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:r2" },

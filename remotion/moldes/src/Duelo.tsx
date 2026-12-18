@@ -108,7 +108,7 @@ const LadoV: React.FC<{ c: CorteD; l: Lado; dur: number }> = ({ c, l, dur }) => 
   const f = useCurrentFrame();
   const B = c.beat * FPS;
   const fn = fr(l.tNombre - l.t);
-  const tamN = Math.min(150, Math.round(1250 / Math.max(...l.nombre.map((x) => x.length))));
+  const tamN = Math.min(150, Math.round(1080 / Math.max(...l.nombre.map((x) => x.length))));
   return (
     <AbsoluteFill>
       <Golpes planos={l.planos} dur={dur} paso={B} oscuro={0.3} />
