@@ -1,0 +1,64 @@
+{
+ "fotos": {
+  "pm": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Leandro Kibisz",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "CABA - Monserrat - Estación Plaza de Mayo - Línea A - Subte de Buenos Aires 02.JPG"
+  },
+  "pe": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Banfield",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Entrada a Estación Perú - Línea A - Subte de Buenos Aires.jpg"
+  },
+  "lo": {
+   "medida": [
+    2400,
+    1607
+   ],
+   "autor": "Cristian O. Arone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Línea A, Tren \"Le Brugeoise\" en la estación Loria (Buenos Aires, diciembre 2008).jpg"
+  },
+  "pj": {
+   "medida": [
+    2400,
+    1607
+   ],
+   "autor": "Cristian O. Arone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Línea A, tren \"Le Brugeoise\" en la estación Primera Junta.(buenos Aires, diciembre 2008).jpg"
+  },
+  "in": {
+   "medida": [
+    1798,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Interior vagón La Brugeoise subte Línea A.jpg"
+  },
+  "mi": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Gastón Cuello",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Est Plaza Miserere 06.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rocket",
+  "bpm": 116,
+  "credito": "Música: «Rocket», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
