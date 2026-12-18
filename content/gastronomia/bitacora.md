@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-18 — curador gastronómico (tanda pedida por el coordinador, sin commit)
+
+- **Sumados (3):** London City (Monserrat), La Giralda (San Nicolás) y Café Roma (La Boca), los tres Bar Notable con foto exacta de Commons (CC BY-SA). Total: 742. Sin commit, en el working tree.
+- **Fuentes abiertas hoy:** London City: ficha de Turismo BA y Canal26 (01/08/2026). La Giralda: ficha de Turismo BA y Canal26 (21/09/2026). Café Roma (La Boca): ficha de Turismo BA y Canal26 (06/05/2026). Coordenadas de Nominatim.
+- **Re-verificados (0):** no tocados en esta tanda.
+- **Salió:** nadie.
+- **Quedaron como candidatos (5, verificados con dos fuentes, texto armado):** El Símbolo (Almagro), Paulín (San Nicolás), Café Roma (Balvanera), El Viejo Buzón (Caballito) y Café Ocho Esquinas (Chacarita). No entraron porque no hay foto exacta (Commons con límite de uso) y el banco de referencia de comer está lleno: `referencia.test.ts` frena el check.
+- **No entraron:** Di Berni (sin año de apertura), La Miralla (una sola fuente), Boulder CABA y Escalada Rustik (solo una nota de 2023), Argot (solo Time Out).
+- 👤 El banco de fotos de referencia de gastronomía (`ref-gastronomia`) está al límite: para sumar más lugares de comer sin foto propia hay que ampliarlo.
+
 ## 2026-12-17 — curador gastronómico (corrida diaria)
 
 - **Sumados (0):** `npm run check` falló 3 veces por el peso del CSS (11.4 kB, límite 11 kB: `app.css` viene de los commits de Publicidad, no de gastronomía), así que no se publicó nada. Quedaron preparados en la rama `gastronomia/2026-12-17` (aún no sumados en main): Casa Veltri (Recoleta, restaurante, Michelin recomendado), Casa Palanti (Palermo, restaurante, Michelin recomendado), Ness (Núñez, restaurante, Michelin recomendado), Presencia (Retiro según OSM, restaurante, Michelin recomendado) y Sorrento (Puerto Madero, restaurante, Restaurante Icónico). Total con ellos: 693. Los cinco con foto de referencia (`photo: false`). Mejor 5 perfectos que 10 dudosos.

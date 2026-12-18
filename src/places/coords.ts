@@ -742,4 +742,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'parque-de-flora-nativa-benito-quinquela-martin': [-34.63163, -58.36750],
   'parque-eva-duarte-de-peron': [-34.61898, -58.35865],
   'parque-padre-carlos-mugica': [-34.56264, -58.50400],
+  'london-city': [-34.60846, -58.37483],
+  'cafe-roma-la-boca': [-34.63617, -58.35876],
+  'la-giralda': [-34.60394, -58.38743],
 };

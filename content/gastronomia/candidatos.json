@@ -2,6 +2,71 @@
   "proceso": "docs/PLAN_GASTRONOMIA.md. Nada leído de Google Maps: fuentes abiertas, sellos con lista pública y coordenadas de OpenStreetMap. Lo publicado sale de esta lista.",
   "candidatos": [
     {
+      "id": "cafe-ocho-esquinas",
+      "nombre": "Café Ocho Esquinas",
+      "rubro": "cafes",
+      "barrio": "Chacarita",
+      "direccion": "Av. Forest 1186",
+      "sello": "notable",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/caf%C3%A9-ocho-esquinas",
+        "https://www.c5n.com/lifestyle/el-bodegon-buenos-aires-que-tiene-especialidades-alemanas-y-cerveza-tirada-n120417"
+      ],
+      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
+    },
+    {
+      "id": "el-viejo-buzon",
+      "nombre": "El Viejo Buzón",
+      "rubro": "cafes",
+      "barrio": "Caballito",
+      "direccion": "Neuquén 1100",
+      "sello": "notable",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-viejo-buzon",
+        "https://www.canal26.com/general/2025/08/22/el-bodegon-porteno-que-ofrece-un-menu-increible-a-un-bajo-precio-empanada-milanesa-papas-fritas-y-bebida-por-9000/"
+      ],
+      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
+    },
+    {
+      "id": "cafe-roma-balvanera",
+      "nombre": "Café Roma (Balvanera)",
+      "rubro": "pizzerias",
+      "barrio": "Balvanera",
+      "direccion": "Tomás Manuel de Anchorena 806",
+      "sello": "notable",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-balvanera",
+        "https://www.interpatagonia.com/buenosaires/cafe-roma-balvanera_i.html"
+      ],
+      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
+    },
+    {
+      "id": "paulin",
+      "nombre": "Paulín",
+      "rubro": "cafes",
+      "barrio": "San Nicolás",
+      "direccion": "Sarmiento 635",
+      "sello": "notable",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/paul%C3%ADn",
+        "https://www.canal26.com/turismo/2026/08/01/sandwiches-y-cafes-en-buenos-aires-un-recorrido-por-los-bares-historicos-donde-todavia-se-sirve-la-memoria-portena/"
+      ],
+      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
+    },
+    {
+      "id": "el-simbolo",
+      "nombre": "El Símbolo",
+      "rubro": "cafes",
+      "barrio": "Almagro",
+      "direccion": "Av. Corrientes 3787",
+      "sello": "notable",
+      "fuentes": [
+        "https://turismo.buenosaires.gob.ar/es/gastronomico/el-s%C3%ADmbolo",
+        "https://www.canal26.com/historia/2026/05/06/mesa-de-madera-mozo-serio-y-diario-en-papel-los-bares-de-caba-que-desafian-el-paso-del-tiempo/"
+      ],
+      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
+    },
+    {
       "id": "casa-palanti",
       "nombre": "Casa Palanti",
       "rubro": "restaurantes",
@@ -198,16 +263,6 @@
       "barrio": "San Nicolás",
       "fuentes": [
         "https://turismo.buenosaires.gob.ar/es/gastronomico/el-gato-negro-don-victoriano"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-    },
-    {
-      "id": "london-city",
-      "nombre": "London City",
-      "rubro": "cafes",
-      "barrio": "Monserrat",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/london-city"
       ],
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
     },

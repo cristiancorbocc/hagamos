@@ -330,7 +330,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.cronista.com/clase/trendy/escapes-room-las-mejores-salas-de-escape-para-disfrutar-con-amigos-este-fin-de-semana',
   },
   'altitude-trampoline': {
-    about: 'Un parque de trampolines junto a la Costanera, con camas elásticas conectadas, pared de escalada, pileta de goma espuma y zona de parkour. Está pensado para chicos y también para adultos que quieran moverse de una forma distinta.',
+    about: 'Un parque de trampolines en Belgrano, con camas elásticas conectadas, pared de escalada, pileta de goma espuma y zona de parkour. Está pensado para chicos y también para adultos que quieran moverse de una forma distinta.',
     tip: 'Se usan medias antideslizantes; confirmá en el sitio oficial los turnos y la edad mínima.',
     source: 'https://bairessecreta.com/en/trampoline-parks-for-kids-buenos-aires/',
   },
@@ -3686,7 +3686,23 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'Parque Padre Carlos Mugica es un parque de 4,4 hectáreas en Saavedra, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
     tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
     source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
-  },};
+  },
+  'london-city': {
+    about: 'El edificio se levantó en 1890 para una sastrería y en 1910 lo reformaron con una fachada de hierro y vidrio y una gran cúpula. Funciona como café desde 1954 y fue punto de encuentro de poetas, artistas, políticos y periodistas. Según la ficha de la Ciudad, Julio Cortázar escribió acá la novela Los Premios.',
+    tip: 'Queda en la esquina de Avenida de Mayo y Perú, a pocos pasos de Plaza de Mayo: sirve de parada en un paseo por el Centro histórico. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/london-city',
+  },
+  'cafe-roma-la-boca': {
+    about: 'Abrió a principios del siglo XX (la ficha de la Ciudad lo fecha en 1905) como anexo de un almacén de ramos generales, y desde los años 50 funciona solo como bar. Estuvo cerrado entre 1998 y 2000. Conserva barra y vitrinas de madera, piso damero y ladrillo a la vista, y sus ventanales dan al barrio.',
+    tip: 'Es lugar de desayunos y meriendas, con medialunas y tostados: sirve para una pausa en un paseo por La Boca. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-la-boca',
+  },
+  'la-giralda': {
+    about: 'Abrió en 1930 como una pequeña lechería en el edificio Nordmann y su nombre homenajea a la torre de Sevilla. Cerró a fines de 2018 y, tras una restauración, volvió a abrir el 25 de agosto de 2021. Su producto emblemático es el chocolate caliente con churros, y la carta suma opciones para almorzar y cenar.',
+    tip: 'Fue punto de encuentro de artistas y de gente de teatro: sirve para un chocolate antes o después de una función sobre Corrientes. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/09/21/abrio-en-1930-marco-las-noches-de-corrientes-y-hoy-es-una-institucion-el-bar-notable-famoso-por-sus-churros/',
+  },
+};
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
 export const BARRIO_INTROS: Readonly<Record<string, string>> = {

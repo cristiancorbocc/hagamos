@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-17. 801 ítems: 84 planes, 683 lugares y 34 guías. Con 10 por día, el ciclo completo es de 81 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-18. 860 ítems: 84 planes, 742 lugares y 34 guías. Con 10 por día, el ciclo completo es de 86 días.
 
 Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -17,7 +17,7 @@ Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al f
 | 7 | guia | [Planes con amigos sin gastar plata en Buenos Aires](https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires) (`planes-con-amigos-sin-gastar-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
 | 8 | guia | [Qué hacer en Navidad y Año Nuevo en Buenos Aires](https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires) (`que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
 | 9 | guia | [Qué hacer en Palermo: parques, museos y calles para caminar](https://www.chehagamos.com/blog/que-hacer-en-palermo) (`que-hacer-en-palermo`) | 2026-12-01 | src/blog/articulos/ |
-| 10 | lugar | [Altitude Trampoline Park](https://www.chehagamos.com/lugares/altitude-trampoline) (`altitude-trampoline`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 10 | lugar | [Borges 1975](https://www.chehagamos.com/lugares/borges-1975) (`borges-1975`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,7 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · Borges 1975 (2026-12-02)
 - lugar · Club del Escape (2026-12-02)
 - lugar · Ecoparque de Buenos Aires (2026-12-02)
 - lugar · Escape Games (2026-12-02)
@@ -59,3 +58,4 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Biblioteca Nacional Mariano Moreno (2026-12-03)
 - lugar · Boca a Boca (2026-12-03)
 - lugar · Bocanada (2026-12-03)
+- lugar · Buller (2026-12-03)

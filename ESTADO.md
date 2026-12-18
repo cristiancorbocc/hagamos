@@ -169,3 +169,5 @@ Material en `content/social/presentacion/albus/` (qué es cada archivo: su `READ
    (`explore`, `salida-*`) a una ficha o a Cómo llegar (PRO-01, PRO-02).
 
 - **12/12 — Mejora diaria:** +6 lugares (398), 2 guías (bodegones y planes distintos), 10 planes revisados; propuestas #26 a #28 esperan "Aprobado". Pendiente: fotos propias de los 7 lugares nuevos.
+
+- 18/12/2026 mejora diaria: 3 lugares nuevos (742), 10 ítems revisados, propuestas #41-#43 esperan aprobación; 5 bares candidatos esperan foto (`content/gastronomia/candidatos.json`).

@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-18 (jueves, 27 °C, lluvia 94 %; el viernes 3 % y el sábado 41 %)
+
+### #41 · Finde con lluvia partida: "Sábado seco, domingo con lluvia" en `/agenda/este-finde`
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** la página del finde muestra el pronóstico de cada día (viernes a domingo) y, en el día con 60 % o más de lluvia, reemplaza la lista por "Bajo techo" y deja al aire libre en el día seco.
+- **Por qué mueve la aguja:** foto del día: lluvia 94 % hoy, 3 % el viernes y 41 % el sábado; `/agenda/este-finde` tiene 238 impresiones y es la 5.ª página en Google; 141 actividades en 3 días.
+- **Qué archivos toca:** `src/pages/` de agenda, `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más pasos de la página del finde a una ficha (evento `explore`), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: se carga aparte.
+- **Plan técnico:** 1. Reusar el pronóstico de Open-Meteo ya cargado. 2. Agrupar por día. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #42 · SEO/GEO: guía "Qué hacer este finde" para lo que Google ya muestra de Time Out y Meteored
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento
+- **Qué es:** subir la página `/agenda/este-finde` a respuesta directa en las primeras 50 palabras ("este finde hay N planes, X gratis") con la fecha de verificación y FAQ de 3 preguntas.
+- **Por qué mueve la aguja:** foto del día: 238 impresiones en posición 9,4 y Organic Search trae 240 de 431 sesiones; para "qué hacer este finde" el analista no nos encuentra entre los resultados.
+- **Qué archivos toca:** `src/seo/meta.ts`, página del finde, `src/blog/quality.test.ts` si aplica.
+- **Impacto esperado:** posición media de la página (Search Console), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Párrafo con cifras reales del día. 2. FAQ y JSON-LD. 3. Check de SEO.
+- **Estado:** Propuesta
+
+### #43 · Marketing: "Mandar la salida del finde" con link medible desde `/agenda/gratis`
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir
+- **Qué es:** botón que arma un mensaje de WhatsApp con los 3 planes gratis más cercanos y el link con `utm_source=whatsapp`.
+- **Por qué mueve la aguja:** foto del día: 24 actividades gratis confirmadas; `/agenda/gratis` tiene 12 sesiones de entrada y Direct pesa 145 de 431 sesiones (el boca a boca ya funciona).
+- **Qué archivos toca:** `src/events/` (mensajes de compartir ya existentes), página gratis, test.
+- **Impacto esperado:** sesiones con `utm_source=whatsapp` a `/agenda/gratis`, a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo; sin datos personales.
+- **Plan técnico:** 1. Reusar `mensajeFinde.ts`. 2. Botón y evento `share`. 3. Test.
+- **Estado:** Propuesta
+
 ## 2026-12-16 (miércoles, 29 °C, lluvia 0 %; el jueves 66 % y el viernes 84 %)
 
 ### #38 · Aviso de lluvia en la agenda: "Mañana llueve, estos planes siguen"

@@ -2242,5 +2242,20 @@
  {
   "id": "reserva-ciudad-universitaria-costanera-norte",
   "file": "ReservaNaturalCostaneraNorte-0066.jpg"
+ },
+ {
+  "id": "cafe-roma-la-boca",
+  "name": "Café Roma (La Boca)",
+  "file": "DefPuebloCABA - Cafe Roma Bar Notable.jpg"
+ },
+ {
+  "id": "london-city",
+  "name": "London City",
+  "file": "Buenos Aires - Confitería London City - 20061207a.jpg"
+ },
+ {
+  "id": "la-giralda",
+  "name": "La Giralda",
+  "file": "Buenos Aires - Avenida Corrientes - La Giralda - 20071215a.jpg"
  }
 ]

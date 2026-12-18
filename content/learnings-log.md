@@ -93,3 +93,13 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 - 15/12/2026 · redes-datos: el informe de datos pasó 53 h sin correr porque 'llamar a redes-datos' era una línea suelta en social-8x4.md; ahora es PASO 0 con control de fecha. Con 333 sesiones al 14/12 (25/día) y 3 personas argentinas desde redes en 28 días, la vara 'visitas que se quedan' sigue sin medirse.
 
 - 17/12/2026 · redes-datos: sin `utm_content` en los links de redes no se atribuye ninguna visita a una publicación (IG 15/12: 1347 de alcance, 0 sesiones atribuibles; sitio 400 sesiones hasta el 16/12, 8 % de la meta). Fuente: content/analytics/latest.json y content/social/datos/informe.md.
+- 18/12 revisión: 9 guías y Altitude Trampoline revisados; en Altitude se sacó 'junto a la Costanera' (la búsqueda no lo confirma; sí Belgrano). Resto sin precios ni datos puntuales; fecha actualizada.
+- 18/12 'planes-con-amigos-sin-gastar' (452 palabras) revisada pero sin fecha nueva: para marcarla actualizada hay que ampliarla a 600+ palabras (quality.test.ts). Pendiente de ampliar con datos del sitio.
+- 18/12 'que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-palermo' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-con-chicos-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-buenos-aires-con-lluvia' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-pareja-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-san-telmo' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-verano-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-gratis-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
