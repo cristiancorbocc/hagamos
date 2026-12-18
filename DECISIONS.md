@@ -1,5 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: moldes automáticos y lo que el dueño corrigió el 18/12 (18/12/2026, dueño: «Es un proceso que tiene que estar automatizado. No debe depender de mí» y «Documentá todo… para no cometer los mismos errores»)
+
+- Los moldes se arman solos en GitHub (`moldes-auto.yml`) desde un archivo de contenido; el dueño aprueba cada video
+  y recién ahí entra en la cola.
+- Contenido listo 48 h antes, en los horarios pactados.
+- Correcciones del día, todas convertidas en regla (detalle en `docs/REDES_MOLDES.md`, «Lista de control»): no repetir
+  en 14 días; tono rockero y con rebeldía; música rock distinta por pieza; Gratis y bueno con el estilo del de Navidad;
+  ningún texto cortado; subtítulos chicos, en zona segura y siempre presentes (Albus sube en el cierre); «¿Qué porteño
+  sos?» a la personalidad; fotos reales, nunca ilustrativas.
+
 ## Más planes, solo CABA (17/12/2026, dueño: «Quiero todos. Recordá que es dentro de Ciudad de Buenos Aires» y «optimizá a full los créditos de Firecrawl, gratis hasta conseguir sponsors»)
 
 - Huecos reales en `content/curaduria/huecos-cobertura.md` (teatro independiente, milongas, Bares Notables, museos, cines, stand-up). Solo CABA: el conurbano queda fuera (las escapadas siguen aparte).

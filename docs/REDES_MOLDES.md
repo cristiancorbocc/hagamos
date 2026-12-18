@@ -238,6 +238,42 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
   («te va la gala», «cazador de tesoros»), nunca al material del lugar («sos de hormigón»).
 - Nada entra a la cola sin el ok del dueño sobre ese video.
 
+## Lista de control antes de mandarle un video al dueño (18/12/2026, dueño: «Documentá todo… para no tener yo que corregir otra vez los mismos puntos»)
+
+Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no se le manda**: se arregla primero.
+
+**Tiempos**
+1. Contenido listo y aprobado **48 h antes** de publicarse, en los horarios pactados (08:00, 12:30, 15:30, 18:30, 20:30 y
+   22:00 hasta el 31/12; desde el 01/01/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
+2. Proceso automático: no depende de la compu del dueño ni de que él haga algo a mano.
+
+**Contenido**
+3. Nada repetido: ni planes ni lugares que salieron en los últimos 14 días (la Noche de las Librerías se repitió el 18/12).
+4. Datos verificados en fuente abierta y reciente; si las fuentes no coinciden, se usa la oficial y se atribuye
+   («según la Ciudad»), o el dato se saca. Sin precios ni horarios.
+5. Fotos **reales** del lugar (Commons o las ya verificadas del sitio en `src/places/photos.ts` y `gallery.ts`). Si solo
+   hay fotos ilustrativas o movidas, se cambia el tema (la milonga del 20/12 salió por eso).
+6. Créditos limpios: nombre del autor, sin fechas, sin «I'm the author of this work» ni «(photo)…».
+
+**Tono**
+7. Power, ritmo, energía rockera, algo de rebeldía, motivador, como los comerciales («che, hagamos, tenemos esto…»).
+   Nada naif.
+8. A o B: «¿Qué porteño sos?» va a la personalidad o al gusto, nunca al material del lugar.
+
+**Diseño (vara senior: misma línea estética de los moldes aprobados)**
+9. Cada formato con su componente aprobado: Gratis y bueno = `Gratis` (el de Navidad: días y títulos con ese estilo),
+   no `Senior`.
+10. Ningún texto cortado ni pegado al borde, tampoco durante las animaciones (mirar la hoja **y** cuadros sueltos de
+   las escenas con números, nombres largos y sellos).
+11. Subtítulos de punta a punta, chicos (44 px) y dentro de la zona segura. Nada los pisa: si algo choca (Albus), se
+   mueve eso, nunca se sacan.
+12. Música rock distinta en cada pieza del día, sin Content ID, con crédito si es CC BY.
+
+**Salida**
+13. Peso del video menor a 25 MiB (el robot recomprime solo).
+14. Con el ok del dueño, el archivo de la cola y el video entran juntos; si se rearma un video ya aprobado, se borra
+   también `public/redes/v/<stem>.mp4` para que entre la versión nueva.
+
 ## Cómo sale un molde hoy (hasta que el robot lo arme solo)
 
 1. **Armar el video:** el contenido nuevo se arma con las plantillas de Remotion de `remotion/moldes/`. Es el fuente de los

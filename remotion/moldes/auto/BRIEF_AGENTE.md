@@ -41,4 +41,6 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 **Zona segura (dueño 18/12):** el armador ya deja libre la franja de abajo; no pongas `zonaAbajo` menor a 420.
 **Ya usados (no repetir música):** Hotrock, Cool Rock, Sax Rock and Roll, Motivator, Power Music, Volatile Reaction, Movement Proposition, Raving Energy, Rocket, Big Rock, Hitman.
 
+**Antes de terminar:** pasá la «Lista de control» de `docs/REDES_MOLDES.md` (fotos reales, créditos limpios, nada repetido, textos cortos).
+
 Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos elegidas, música, y cualquier duda.
