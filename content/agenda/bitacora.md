@@ -10,10 +10,19 @@ Desde el 18/12/2026:
 - El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `tba-1a36w6l` (hasta el 20/12/2026).
 - Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `tba-182vmgv` (hasta el 20/12/2026).
 - Historias secretas del Teatro Colón: se ve `tba-awylj` (hasta el 19/12/2026); queda oculta `cur-historias-secretas-colon` (hasta el 19/12/2026).
+- Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-1lmmoq2` (hasta el 21/12/2026).
+- James Carter Quintet: se ve `cur-james-carter-quintet-bebop` (hasta el 18/12/2026); queda oculta `bebop-club-ps26jv` (hasta el 18/12/2026).
 - Concierto de Navidad en la Floralis: se ve `tba-16g6w8m` (hasta el 19/12/2026); queda oculta `cur-concierto-de-navidad-floralis-2026` (hasta el 19/12/2026).
 - La Noche de las Librerías: se ve `tba-wjjpoh` (hasta el 19/12/2026); queda oculta `cur-noche-de-las-librerias-2026` (hasta el 19/12/2026).
 - Margarita: se ve `allaccess-cwtu8b` (hasta el 19/12/2026); queda oculta `cur-margarita-en-vivo-campo-de-polo` (hasta el 19/12/2026).
+- Bailaromorir Party: Lalifest Aftershow: se ve `cur-bailaromorir-aftershow-humboldt-2026` (hasta el 19/12/2026); queda oculta `venti-15ufd1b` (hasta el 19/12/2026).
+- Homenaje a Chucho Valdés con Iré Latin Jazz: se ve `cur-homenaje-chucho-valdes-bebop-2026` (hasta el 20/12/2026); queda oculta `bebop-club-1v884ll` (hasta el 20/12/2026).
+- Gingersoul: del soul clásico al funk contemporáneo: se ve `cur-gingersoul-bebop-2026` (hasta el 22/12/2026); queda oculta `bebop-club-ku86k9` (hasta el 22/12/2026).
+- Trío Sin Tiempo: New York Sessions, Vol. 2: se ve `cur-trio-sin-tiempo-new-york-sessions-bebop-2026` (hasta el 27/12/2026); queda oculta `bebop-club-rq3x2l` (hasta el 27/12/2026).
+- Sade, con Sol Feige, Lolita Fiamma e invitados (Deluxe): se ve `cur-sade-deluxe-bebop-2026` (hasta el 19/12/2026); queda oculta `bebop-club-1hhegob` (hasta el 19/12/2026).
+- Marta Te Amo, jazz con ritmos latinoamericanos: se ve `cur-marta-te-amo-bebop` (hasta el 23/12/2026); queda oculta `bebop-club-gao1z8` (hasta el 23/12/2026).
 - Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `tba-gbzf5n` (hasta el 20/12/2026).
+- The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Los Cafres: se ve `tba-ejqwdi` (hasta el 19/12/2026); queda oculta `cur-los-cafres-despiden-el-ano-trastienda` (hasta el 19/12/2026).
 - CABALLEROS DE LA QUEMA: se ve `allaccess-1babtt4` (hasta el 19/12/2026); queda oculta `cur-caballeros-de-la-quema-vorterix-diciembre` (hasta el 19/12/2026).
 - LA FRANELA: se ve `allaccess-1qk09ar` (hasta el 19/12/2026); queda oculta `cur-la-franela-roxy-live-diciembre` (hasta el 19/12/2026).
@@ -43,6 +52,9 @@ Desde el 18/12/2026:
 - Nicolás Bonillo en Café Berlín: se ve `cur-nicolas-bonillo-cafe-berlin` (hasta el 21/12/2026); queda oculta `livepass-109tglu` (hasta el 21/12/2026).
 - Oscar Kreimer en Café Berlín: se ve `cur-oscar-kreimer-cafe-berlin` (hasta el 29/12/2026); queda oculta `livepass-1c6ddm9` (hasta el 29/12/2026).
 - Mario Parmisano en Café Berlín: se ve `cur-mario-parmisano-cafe-berlin` (hasta el 30/12/2026); queda oculta `livepass-1f63kfc` (hasta el 30/12/2026).
+- Fiesta Pixie, fin de año en Niceto Bar: se ve `cur-fiesta-pixie-fin-de-ano-niceto-bar-2026` (hasta el 26/12/2026); queda oculta `venti-19lgo58` (hasta el 26/12/2026).
+- Club 69, Año Nuevo en Niceto: se ve `cur-club-69-ano-nuevo-niceto-2026` (hasta el 31/12/2026); queda oculta `venti-1yi83yp` (hasta el 31/12/2026).
+- Sara Hebe presenta Negocionismo en Niceto Club: se ve `cur-sara-hebe-negocionismo-niceto` (hasta el 19/12/2026); queda oculta `venti-blxhj1` (hasta el 19/12/2026).
 <!-- /repetidos -->
 
 
