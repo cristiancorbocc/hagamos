@@ -37,6 +37,7 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    -4 = 22:00).
 9. Validá que el JSON parsea (`python3 -c "import json;json.load(open(...))"`).
 
+**A o B, «¿Qué porteño sos?» (dueño 18/12):** la pregunta va a la personalidad o al gusto de la persona, nunca repite el material del lugar («si te gusta descubrir lo nuevo, sos A»; no «si vas por el hormigón»).
 **Zona segura (dueño 18/12):** el armador ya deja libre la franja de abajo; no pongas `zonaAbajo` menor a 420.
 **Ya usados (no repetir música):** Hotrock, Cool Rock, Sax Rock and Roll, Motivator, Power Music, Volatile Reaction, Movement Proposition, Raving Energy, Rocket, Big Rock, Hitman.
 

@@ -68,7 +68,7 @@
    "k": "porteno",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Si querés Frida, sos A. Si querés Goya, sos B."
+   "texto": "¿Qué porteño sos? Si te gusta descubrir lo nuevo, sos A. Si sos de los clásicos de siempre, sos B."
   },
   {
    "k": "fin",
@@ -258,12 +258,12 @@
   "porteno": {
    "t": "@porteno",
    "a": [
-    "QUERÉS",
-    "FRIDA"
+    "DESCUBRÍS",
+    "LO NUEVO"
    ],
    "b": [
-    "QUERÉS",
-    "GOYA"
+    "SOS DE",
+    "CLÁSICOS"
    ],
    "enA": "@porteno:A",
    "enB": "@porteno:B"

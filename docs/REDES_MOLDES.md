@@ -234,6 +234,8 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
   y los subtítulos van a 44 px (antes 52) a 480 px del borde.
 - **Subtítulos siempre, de punta a punta (dueño 18/12):** nunca se sacan; si algo los pisa (Albus en el cierre), se
   mueve eso. Albus del cierre subió 260 px en duelo, guía y números.
+- **A o B, «¿Qué porteño sos?» (dueño 18/12: «si no, queda muy redundante»):** va a la personalidad o al gusto
+  («te va la gala», «cazador de tesoros»), nunca al material del lugar («sos de hormigón»).
 - Nada entra a la cola sin el ok del dueño sobre ese video.
 
 ## Cómo sale un molde hoy (hasta que el robot lo arme solo)
