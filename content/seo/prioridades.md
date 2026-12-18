@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-18 (viernes): ronda diaria
+
+**Meta:** 431 sesiones en diciembre al 17/12 (240 de Google, 145 directas, 37 de redes, 9 sin asignar). Ritmo de 7 días: 23 por día; proyección 753 contra la meta de 2.000; faltan unas 113 por día. No está en camino. Search Console (hasta el 16/12) sin cambios de fondo: `/agenda/fin-de-ano` 121 impr., 12 clics (pos. 6,1); `/agenda/gratis` 229 impr., 10 clics (pos. 8,6); `/agenda/este-finde` 238 impr., 6 clics (pos. 9,4, título con fechas desde el 17/12, se mide el 10/01). Fichas de lugar en pos. 8 a 11 con 0 clics (Albamonte, Al Fondo Bar, Bien être café): se miden el 18/12 y 28/12, sin números nuevos.
+
+**GEO (WebSearch, 18/12):** para "qué hacer en Navidad 25 de diciembre 2026 Buenos Aires" salen Forbes Argentina, Time Out (Parque de la Navidad, cenas), turismo.buenosaires.gob.ar ("Navidad en la Ciudad") e iProfesional (eventos gratuitos); chehagamos.com no aparece. Nadie detalla qué hacer el 25 mismo: nuestra `/agenda/navidad` (20 planes con función confirmada) es la ventaja. Tareas 11 y 16 siguen con el curador.
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos; la tarea 17 (páginas de eventos terminados, como la final de polo con 1.540 impr. y 2 clics) ahora ofrece el botón "Qué hacer este finde" junto a "Ver la agenda" en `FichaTerminada.tsx`, así la visita que llega por una búsqueda vieja pasa a la página que sí rankea. Datos: tarea 18 verificada en el build: `/agenda/navidad` ya recibe links de 22 páginas (portada, `/agenda`, Nochebuena, fin de año), queda por medir (≥ 50 impr. al 27/12). `npm run check` en verde.
+
 ## 2026-12-17 (jueves): segunda ronda diaria
 
 **Meta:** 400 sesiones en diciembre al 16/12 (218 de Google, 141 directas, 33 de redes, 8 sin asignar). Ritmo de 7 días: 21 por día; proyección 715 contra la meta de 5.000; faltan unas 307 por día. No está en camino. Search Console sin clics nuevos: las más vistas siguen siendo eventos terminados (polo 1.525 impr., 2 clics) y fichas de lugar en pos. 8 a 11 con 0 clics (Albamonte 251, Al Fondo Bar 115, Bien être café 83, Bounce Park 50); ya tienen título nuevo y se miden en su fecha (18/12 y 28/12).

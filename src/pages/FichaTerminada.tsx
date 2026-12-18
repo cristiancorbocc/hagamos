@@ -143,6 +143,9 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
         <p className="map-cta">
           <Link to="/agenda" className="btn btn--primary" data-ev="explore" data-ev-id="agenda" data-ev-label="ficha_terminada">
             Ver la agenda
+          </Link>{' '}
+          <Link to="/agenda/este-finde" className="btn btn--chip" data-ev="explore" data-ev-id="este-finde" data-ev-label="ficha_terminada">
+            Qué hacer este finde
           </Link>
         </p>
       </section>
