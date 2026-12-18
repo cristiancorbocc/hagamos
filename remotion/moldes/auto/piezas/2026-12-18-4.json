@@ -1,0 +1,65 @@
+{
+ "stem": "2026-12-18-4",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": { "fuente": "pixabay", "titulo": "Power Music", "url": "https://cdn.pixabay.com/download/audio/2026/11/18/audio_0abbb0fd6e.mp3", "credito": "Música: «Power Music», 331music (Pixabay, sin Content ID)" },
+ "rate": "+14%",
+ "zonaAbajo": 260,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/avenida-9-de-julio (leída 18/12/2026: 140 metros de ancho)",
+  "https://chequeado.com/?p=432 (110 metros de calzada central; con Carlos Pellegrini y Cerrito, unos 140)",
+  "https://www.perfil.com/noticias/sociedad/la-avenida-9-de-julio-cumplio-89-anos-como-nacio-un-icono-de-buenos-aires.phtml (primer tramo, 12 de octubre de 1937)",
+  "https://ar.vlex.com/vid/9-julio-historia-20-947502127 (las cinco cuadras de la inauguración)",
+  "https://www.ecured.cu/Avenida_9_de_Julio (Metrobus de la 9 de Julio desde 2013)"
+ ],
+ "fotos": {
+  "n1": { "file": "Vista aérea nocturna de Avenida 9 de julio y Avenida Corrientes 01.jpg" },
+  "n4": { "file": "Vista aérea nocturna de Avenida 9 de julio y Avenida Corrientes 04.jpg" },
+  "n7": { "file": "Vista aérea nocturna de Avenida 9 de julio y Avenida Corrientes 07.jpg" },
+  "pan": { "file": "Třída Avenida 9 de Julio a obelisk - Buenos Aires - panoramio.jpg" },
+  "col": { "file": "Vista aérea del Teatro Colón 01.jpg" },
+  "obe": { "file": "20181210 OBELISCO VISTA IMG 6525.jpg" }
+ },
+ "segmentos": [
+  { "k": "intro", "at": 0, "pad": 0.02, "gap": 0.25, "texto": "La 9 de Julio mide ciento cuarenta metros de ancho, según la Ciudad. Ciento cuarenta. Y la cruzás corriendo igual." },
+  { "k": "desg", "gap": 0.3, "texto": "Ciento diez son la calzada central. Los otros treinta, las calles de costado." },
+  { "k": "dato", "gap": 0.35, "minBeats": 6, "texto": "¿Cómo arrancó? El doce de octubre de 1937, con apenas cinco cuadras." },
+  { "k": "otras", "gap": 0.3, "texto": "Sobre ella: el Obelisco, el Teatro Colón y el Metrobus, desde 2013." },
+  { "k": "fin", "pad": 0.1, "gap": 0.35, "minBeats": 6, "texto": "¿Y vos, en cuántos semáforos la cruzás? Che, hagamos la prueba." },
+  { "k": "cierre", "cierre": true, "pad": 0, "texto": "Más datos así, en un toque. chehagamos punto com" }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Gobierno de la Ciudad (turismo.buenosaires.gob.ar) y Chequeado",
+  "pieFoto": "Fotos: ",
+  "gancho": { "numero": 140, "arriba": "LA 9 DE JULIO", "tFin": "@intro:ciento", "abajo": { "t": "METROS DE ANCHO", "en": "@intro:ancho" }, "chip": { "t": "SEGÚN LA CIUDAD", "en": "@intro:Ciudad" },
+   "planos": [
+    { "src": "@foto:n1", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:n1" },
+    { "src": "@foto:pan", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:pan" },
+    { "src": "@foto:n4", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.53, "y": 0.5, "w": 0.36 }, "credito": "@credito:n4" }
+   ] },
+  "desg": { "t": "@desg", "total": 140, "titulo": "CADA PUNTO: UN METRO", "col": 14, "p": 44, "g": 10, "partes": [
+   { "n": 110, "label": "CALZADA CENTRAL", "en": "@desg:Ciento", "color": "#ffffff" },
+   { "n": 30, "label": "CALLES DE COSTADO", "en": "@desg:treinta", "color": "#ffc21a" }
+  ] },
+  "dato": { "t": "@dato", "lineas": [ { "t": "5 CUADRAS", "en": "@dato:cinco" }, { "t": "EN 1937", "en": "@dato:1937" } ], "sello": { "t": "EL PRIMER TRAMO", "en": "@dato:arrancó" }, "nombre": { "t": "12 DE OCTUBRE", "en": "@dato:octubre" },
+   "planos": [
+    { "src": "@foto:pan", "a": { "x": 0.45, "y": 0.5, "w": 0.4 }, "b": { "x": 0.48, "y": 0.5, "w": 0.34 }, "credito": "@credito:pan" },
+    { "src": "@foto:n7", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:n7" }
+   ] },
+  "lista": { "t": "@otras", "titulo": "SOBRE ELLA", "nombres": [
+   { "t": "EL OBELISCO", "en": "@otras:Obelisco" },
+   { "t": "EL TEATRO COLÓN", "en": "@otras:Colón" },
+   { "t": "EL METROBUS", "en": "@otras:Metrobus", "chip": { "t": "DESDE 2013", "en": "@otras:2013" } }
+  ],
+   "planos": [
+    { "src": "@foto:obe", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:obe" },
+    { "src": "@foto:col", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:col" },
+    { "src": "@foto:n7", "a": { "x": 0.4, "y": 0.5, "w": 0.4 }, "b": { "x": 0.43, "y": 0.5, "w": 0.34 }, "credito": "@credito:n7" }
+   ] },
+  "fin": { "t": "@fin", "lineas": ["¿EN CUÁNTOS", "SEMÁFOROS", "LA CRUZÁS?"], "chip": null },
+  "web": { "voz": "", "desde": "@desde", "lineas": ["Más datos así,", "en un toque"], "marca": "@marca" }
+ }
+}
