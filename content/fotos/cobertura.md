@@ -1,21 +1,21 @@
-# Cobertura de fotos (2026-12-14)
+# Cobertura de fotos (2026-12-18)
 
 Generado por `node scripts/fotos-cobertura.mjs` (skill `zero-attribution-image-pipeline`). No editar a mano.
 
 | | Total | Sin foto | Con licencia que pide crédito |
 |---|---|---|---|
-| Lugares | 407 | 137 (34 %) | 236 |
-| Actividades de la agenda | 317 | 285 (90 %) | ver banco |
+| Lugares | 739 | 395 (53 %) | 301 |
+| Actividades de la agenda | 484 | 446 (92 %) | ver banco |
 
 "Sin foto" = sin foto **propia** (del lugar o de la sala): esas tarjetas muestran una foto de referencia de su
 categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño 06/12/2026). Ninguna queda con placa.
-| Banco de fotos (`public/fotos/pool`) | 401 | — | 348 |
+| Banco de fotos (`public/fotos/pool`) | 534 | — | 470 |
 
-- Licencias de las fotos de lugares: CC BY-SA: 183 · CC BY: 53 · Sin atribución: 34.
-- Licencias del banco: CC BY-SA: 268 · CC BY: 80 · Sin atribución: 53.
-- Actividades con foto real de su sala: 32; con foto de referencia de su tipo: 285.
-- Fotos de referencia por familia: museos 48 · escena 116 · gastronomia 23 · aire-libre 45 · escapadas 14 · casa 55 · otros 16.
-- Fotos de más de 80 KB: 9 (public/lugares/barrancas-belgrano.webp (82 KB), public/lugares/museo-de-la-inmigracion.webp (91 KB), public/lugares/museo-fernandez-blanco.webp (93 KB), public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB), public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB), public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB), public/fotos/pool/feria-04.webp (97 KB), public/fotos/pool/paseo-06.webp (87 KB), public/fotos/pool/sala-teatro-colon-05.webp (103 KB)).
+- Licencias de las fotos de lugares: CC BY-SA: 234 · CC BY: 67 · Sin atribución: 43.
+- Licencias del banco: CC BY-SA: 354 · CC BY: 116 · Sin atribución: 64.
+- Actividades con foto real de su sala: 38; con foto de referencia de su tipo: 446.
+- Fotos de referencia por familia: museos 96 · escena 139 · gastronomia 38 · aire-libre 92 · escapadas 14 · casa 55 · otros 16.
+- Fotos de más de 80 KB: 10 (public/lugares/barrancas-belgrano.webp (82 KB), public/lugares/museo-de-la-inmigracion.webp (91 KB), public/lugares/museo-fernandez-blanco.webp (93 KB), public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB), public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB), public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB), public/fotos/pool/feria-04.webp (97 KB), public/fotos/pool/paseo-06.webp (87 KB), public/fotos/pool/ref-aire-libre-18.webp (94 KB), public/fotos/pool/sala-teatro-colon-05.webp (103 KB)).
 
 ## Lugares sin foto propia (llevan una de referencia)
 - aeropark
@@ -120,6 +120,13 @@ categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño
 - il-matterello
 - spiagge-di-napoli
 - pucara
+- piegari-ristorante
+- marcelo-restaurante
+- club-saber-vermuteria
+- bodegon-club-kimberley
+- los-campeones-barracas
+- chichilo-cantina
+- la-ochavita-mataderos
 - tancat
 - zum-edelweiss
 - puerto-cristal
@@ -155,3 +162,254 @@ categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño
 - la-pulperia-del-cotorro
 - il-ombu
 - ahora-buenos-aires
+- la-pipeta
+- restaurante-norte
+- el-aleman-devoto
+- montanese
+- mamuschka
+- tino-helados
+- el-ciervo-helados
+- podio-almagro
+- finde-helados
+- la-flor-de-almagro
+- gruta-helados
+- cadore-villa-del-parque
+- obrador-florida
+- cimino-r
+- don-antonio-helados
+- buffala
+- san-remo-helados
+- cochinchina
+- kona-corner
+- elepeve
+- sofa-bar
+- le-club-bacan
+- casa-cavia
+- milion
+- trade-sky-bar
+- secuaz
+- el-limon
+- rey-de-copas
+- mixtape
+- boticario
+- verne
+- brukbar
+- pony-line
+- gran-bar-danzon
+- punto-mona
+- napoles-bar
+- oak-bar
+- felicia
+- chabres
+- lo-de-jesus
+- cauce-de-los-fuegos
+- el-pobre-luis
+- corte-comedor
+- la-carniceria
+- la-glorieta-de-quique
+- el-secretito
+- don-zoilo
+- madre-rojas
+- cabana-las-lilas
+- estilo-campo
+- el-trebol-1969
+- torino-norte
+- cantina-pierino
+- narda-comedor
+- nino-gordo
+- mishiguene
+- pizzeria-san-antonio
+- imperial-beerhouse
+- jerome
+- blest-palermo
+- 70-30-bar
+- darsena-cerveceria
+- club-de-la-birra
+- somma
+- cielo-sky-bar
+- salon-1923
+- chill-garden
+- las-flores
+- ambrosia
+- casa-chillado-biaus
+- tamarisco
+- pal-que-guste
+- basilio-mataderos
+- museo-historico-de-cera
+- museo-historico-numismatico-janson
+- museo-jacobo-urso-san-lorenzo
+- museo-monte-de-piedad
+- arthaus-central
+- museo-nacional-del-cabildo
+- margen-del-mundo-museo-periodismo
+- centro-cultural-luzuriaga
+- museo-el-angel
+- miju-museo-imaginacion-y-juego
+- auditorio-de-belgrano
+- el-camarin-de-las-musas
+- nd-ateneo-teatro
+- teatro-gran-rivadavia
+- chacarerean-teatre
+- teatro-multiescena-cpm
+- teatro-multitabaris
+- teatro-regina
+- el-emergente-balvanera
+- humboldt-sala-palermo
+- galpon-b-san-cristobal
+- uniclub-balvanera
+- la-tangente-palermo
+- el-teatrito-san-nicolas
+- the-roxy-live-palermo
+- lucille-palermo
+- marquee-session-live-villa-crespo
+- teatro-flores-el-teatro
+- strummer-bar-palermo
+- makena-palermo
+- moscu-teatro-escuela
+- espacio-callejon-almagro
+- teatro-border-palermo
+- el-excentrico-de-la-18
+- almagna-teatro
+- el-porton-de-sanchez
+- area-623-teatro
+- el-metodo-kairos
+- felisberto-teatro
+- teatro-fandango
+- codigo-montesco-teatro
+- teatro-arriba-palermo
+- teatro-el-grito-palermo
+- cc-alberto-olmedo
+- cc-alfonsina-storni
+- cc-anibal-troilo
+- cc-artes-del-parque-chacabuco
+- cc-baldomero-f-moreno
+- cc-belgrano-r
+- cc-cepna
+- cc-colegiales
+- cc-del-bajo-flores
+- cc-villa-devoto
+- cc-discepolin
+- cc-el-eternauta
+- cc-el-taller
+- cc-eladia-blazquez
+- cc-elias-castelnuovo
+- cc-fortunato-lacamera
+- cc-homero-manzi
+- cc-juan-carlos-castagnino
+- cc-julio-cortazar
+- cc-la-casita-de-la-selva
+- cc-la-paternal
+- cc-la-usina
+- cc-lino-spilimbergo
+- cc-lola-mora
+- cc-macedonio-fernandez
+- cc-nicolas-olivari
+- cc-osvaldo-pugliese
+- cc-roberto-arlt
+- cc-roberto-santoro
+- cc-saladiyo
+- cc-sebastian-piana
+- cc-tato-bores
+- cc-versalles
+- plaza-clemente
+- parque-de-innovacion
+- parque-rabanal
+- plaza-nicolas-granada
+- parque-salguero
+- parque-carrasco
+- parque-del-vega
+- parque-norte
+- parque-manuel-belgrano-kdt
+- plaza-irlanda
+- parque-espana-plaza-portuaria
+- plaza-flor-de-loto
+- plaza-lunar
+- plaza-olivera
+- plaza-de-la-estacion-villa-pueyrredon
+- plaza-de-la-television
+- plaza-mundialista
+- plaza-del-castillo-onega
+- plaza-el-principito
+- plazoleta-ludica-villa-urquiza
+- feria-artesanal-plaza-manuel-belgrano
+- feria-plaza-julio-cortazar
+- feria-de-agronomia
+- feria-plaza-italia-libros
+- mercado-bonpland
+- mural-frida-kahlo-palermo
+- fileteado-porteno-abasto
+- experiencia-molino-confiteria
+- parque-deportivo-costanera-norte
+- polideportivo-colegiales
+- polideportivo-costa-rica
+- polideportivo-pomar
+- polideportivo-santojanni
+- polideportivo-dorrego
+- polideportivo-martin-fierro
+- polideportivo-pereyra
+- skatepark-plaza-haiti
+- circuito-ex-velodromo-bowl
+- skatepark-figueroa-alcorta-juramento
+- skatepark-villa-luro
+- skatepark-mataderos
+- skatepark-villa-devoto
+- skatepark-nunez-manuela-pedraza
+- skatepark-villa-lugano
+- jobs-bar-palermo
+- volteretas-circo
+- plaza-aristobulo-del-valle
+- plaza-las-toscaneras
+- estadio-islas-malvinas
+- plaza-don-bosco
+- iglesia-transparente
+- plaza-juan-b-teran
+- plaza-de-la-bandera-velez
+- parque-de-la-estacion-balvanera
+- plaza-rusia
+- casa-gerbera
+- plaza-unidad-latinoamericana
+- parque-naciones-unidas
+- plaza-sucre-parques-nacionales
+- plaza-primero-de-mayo
+- rojo-tango
+- gala-tango
+- casa-sofia
+- emergente-club-almagro
+- congo-club-cultural
+- chela-parque-patricios
+- centro-cultural-espana-buenos-aires
+- panda-rojo-espacio-cultural
+- sociedad-luz
+- calvaresi-contemporaneo
+- fundacion-beethoven
+- barro-arte-contemporaneo
+- cafe-vinilo
+- artexarte
+- galeria-jorge-mara-la-ruche
+- galeria-rolf-art
+- galeria-vasari
+- galeria-otto
+- galeria-praxis
+- galeria-ruth-benzacar
+- mcmc-galeria
+- galerias-witcomb
+- museo-barrio-de-flores
+- museo-casa-ricardo-rojas
+- museo-emigracion-gallega
+- museo-kosice
+- museo-malvinas
+- cinema-devoto
+- espacio-aguirre
+- teatro-el-alambique
+- hasta-trilce
+- tadron-teatro
+- microteatro-buenos-aires
+- teatro-picadero
+- casa-brandon
+- espacio-cultural-san-andres
+- archibrazo
+- la-galera-encantada
+- museo-notarial
+- parque-de-las-victorias
+- parque-pioneros-de-la-antartida-argentina
+- parque-eva-duarte-de-peron
