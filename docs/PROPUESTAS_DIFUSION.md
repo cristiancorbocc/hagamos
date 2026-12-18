@@ -20,7 +20,9 @@ aplica la rutina diaria de las 9 y cualquier sesión que atienda un mail a mano.
 
 ## 2. Quién y cuándo
 
-También llegan propuestas desde el formulario **Publicá tu evento gratis** (www.chehagamos.com/publica-tu-evento, 17/12/2026, solo CABA): el mail viene de fichas@chehagamos.com con asunto "Propuesta de evento: …", trae nombre, día y hora, lugar, dirección, barrio, link público, quien manda y, a veces, la imagen adjunta, y dice "NO PUBLICAR TODAVÍA". Se trata igual que cualquier otra propuesta (sección 3): se valida en el link o en la fuente oficial, se responde al mail de "Reply-To" y, si falta algo, modelo A.
+También llegan propuestas desde el formulario **Publicá tu evento gratis** (www.chehagamos.com/publica-tu-evento, 17/12/2026, solo CABA): el mail viene de fichas@chehagamos.com con asunto "Propuesta de evento: …", trae tipo, fecha y hora, lugar, dirección, barrio, convocatoria esperada, entrada, link público, una descripción de 300 caracteres o más, de 3 a 6 fotos adjuntas (con crédito, si lo dieron), quien manda y su rol, y dice "NO PUBLICAR TODAVÍA". Se trata igual que cualquier otra propuesta (sección 3): se valida en el link o en la fuente oficial, se responde al mail de "Reply-To" y, si falta algo, modelo A.
+
+**Filtro de movimiento (dueño, 17/12/2026: "no subas eventos chicos o de poco movimiento").** Antes de publicar cualquier propuesta (del formulario o de un mail), tiene que cumplir al menos una: sala o espacio con capacidad de 100 personas o más; festival, feria o ciclo con ediciones anteriores verificables; artista, elenco u organización con convocatoria pública visible (prensa, boletería con varias funciones o redes con comunidad activa). La convocatoria que declara el formulario es una pista, no una prueba: se contrasta con la sala y la fuente. No entran reuniones privadas, cumpleaños, talleres con pocos cupos ni eventos de convocatoria chica. Si no pasa, se responde con cortesía ("por ahora priorizamos eventos de mayor convocatoria") y se anota en la bitácora. Las fotos de un evento que se destaca se pueden usar en redes con el crédito que dieron (el formulario pide ese permiso).
 
 | Qué | Dónde |
 |---|---|

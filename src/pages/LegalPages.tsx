@@ -47,7 +47,7 @@ export const LEGAL_PAGES = {
   },
   'publica-tu-evento': {
     title: 'Publicá tu evento gratis',
-    description: 'Si tenés una sala, tocás o organizás un plan en la Ciudad de Buenos Aires, mandanos tu evento gratis. Lo confirmamos en una fuente pública y, si se puede, lo sumamos a la agenda.',
+    description: '¿Tenés una sala, tocás o producís un evento en la Ciudad de Buenos Aires? Mandanos tu evento gratis: lo confirmamos en una fuente pública y lo sumamos a la agenda de Che, hagamos.',
   },
 } as const;
 
@@ -705,26 +705,43 @@ function Publicidad() {
     </>
   );
 }
-/** /publica-tu-evento (dueño, 17/12/2026): salas, artistas y organizadores de CABA mandan sus planes; no se publica solo. */
+/**
+ * /publica-tu-evento (dueño, 17/12/2026): salas, artistas y organizadores de CABA mandan sus planes; no se publica solo.
+ * Dueño, 17/12 (noche): diseño tope de gama, descripción larga, mínimo 3 fotos y nada de eventos chicos.
+ */
 function PublicaTuEvento() {
   return (
     <>
       <p className="lead">
-        ¿Tenés una sala, tocás o organizás un plan en la Ciudad de Buenos Aires? Mandanoslo gratis y, si lo podemos confirmar,
-        lo sumamos a la <Link to="/agenda">agenda</Link>. No cobramos por publicar.
+        ¿Tenés una sala, tocás o producís un evento en la Ciudad de Buenos Aires? Contanoslo. Si lo podemos confirmar, lo sumamos a la{' '}
+        <Link to="/agenda">agenda</Link>, donde la gente busca qué hacer en la Ciudad. Es gratis y lo va a seguir siendo.
       </p>
-      <h2>Cómo funciona</h2>
-      <ol>
-        <li>Completá el formulario: nombre, día y hora, lugar con dirección y un link público.</li>
-        <li>Confirmamos el evento en una fuente pública (la web, la boletería o las redes oficiales del lugar o de quien organiza).</li>
-        <li>Si está todo, lo publicamos y te escribimos con el link. Si falta algo, te lo pedimos por mail.</li>
-      </ol>
-      <p>
-        Publicamos solo lo que se puede confirmar en una fuente pública. Por ahora, solo eventos de la Ciudad de Buenos Aires. Mandar
-        el formulario no garantiza la publicación. Si preferís, también podés escribirnos a <Mail />.
+      <ul className="pe-valor">
+        <li>
+          <strong>Gratis, siempre</strong>
+          <span>No cobramos por publicar ni por destacar un plan en la agenda.</span>
+        </li>
+        <li>
+          <strong>Al lado de los grandes</strong>
+          <span>Tu evento convive con el Colón, los festivales y las mejores salas de la Ciudad.</span>
+        </li>
+        <li>
+          <strong>Los mejores, también en redes</strong>
+          <span>Los que más se destacan pueden salir en nuestras redes, con tus fotos y su crédito.</span>
+        </li>
+      </ul>
+      <h2>Qué eventos elegimos</h2>
+      <ul className="pe-criterios">
+        <li>En la Ciudad de Buenos Aires, con fecha, hora y lugar confirmados en una página pública.</li>
+        <li>Con buena convocatoria: de 100 personas para arriba. Recitales, obras, stand-up, fiestas, ferias, festivales, muestras.</li>
+        <li>Con una descripción completa y al menos tres fotos buenas.</li>
+      </ul>
+      <p className="pe-aclaracion">
+        Por ahora no sumamos reuniones privadas, talleres con pocos cupos ni eventos de convocatoria chica: queremos que cada plan que
+        recomendamos valga la salida. Mandar el formulario no garantiza la publicación. Si tenés dudas, escribinos a <Mail />.
       </p>
       <PublicaEvento />
-      <p>
+      <p className="pe-aclaracion">
         Tu nombre y tu mail los usamos solo para responderte sobre este evento. No los publicamos ni los compartimos. Más detalle en la{' '}
         <Link to="/privacidad">política de privacidad</Link>.
       </p>

@@ -7,6 +7,7 @@
 - 51 lugares de datos abiertos de la Ciudad (verificados uno por uno en su web viva). El banco de fotos de referencia quedó sin margen: hace falta otra tanda limpia antes de sumar más lugares sin foto exacta.
 - Importador: Venti (API pública que su robots.txt permite), Alpogo y Eventbrite por sitemap con JSON-LD (40 fichas por corrida), Bebop por JSON-LD; lectores de The Events Calendar e ICS listos sin salas (ninguna los publica). Dry-run: ~115 eventos nuevos.
 - Formulario `/publica-tu-evento` (Worker de fichas, `/api/evento`): llega por mail, nada se publica sin verificar.
+- Mismo día, noche (dueño: «el diseño tiene que ser tope de gama… descripción un poco larga… mínimo 3 imágenes… no subas eventos chicos o de poco movimiento»): formulario en 3 pasos con vista previa de la tarjeta, descripción de 300 caracteres o más, de 3 a 6 fotos con permiso para redes y crédito, convocatoria de 100 personas para arriba y filtro de movimiento en `docs/PROPUESTAS_DIFUSION.md`.
 - 22 fuentes nuevas para los curadores (centros culturales extranjeros, universidades, visitas guiadas, deporte, colectividades, Resident Advisor, Catedral).
 
 ## Redes: la skill Lemo-Opuscar no va (17/12/2026, dueño: «No»)

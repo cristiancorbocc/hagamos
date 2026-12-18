@@ -46,18 +46,20 @@ La prueba es real: en una ficha de comer y beber, tocá
 # Formulario "Publicá tu evento gratis" (mismo Worker, ruta `/api/evento`)
 
 **Qué hace (dueño, 17/12/2026):** la página `www.chehagamos.com/publica-tu-evento` deja que salas, artistas y organizadores
-de la **Ciudad de Buenos Aires** (solo CABA) manden un plan: nombre, día y hora, sala, dirección, barrio, link público
-(web, boletería o Instagram), nombre y mail de quien manda, un comentario y una imagen opcional. El formulario va a
-`/api/evento`; el Worker lo valida del lado del servidor y manda **un mail a chehagamos@gmail.com** (asunto
-"Propuesta de evento: …", desde fichas@chehagamos.com, con la imagen adjunta si la hay). **No guarda ni publica nada**: la
-tarea diaria de propuestas de difusión (`docs/PROPUESTAS_DIFUSION.md`) lo verifica en una fuente pública antes de sumarlo
-a la agenda.
+de la **Ciudad de Buenos Aires** (solo CABA) manden un plan en tres pasos: el evento (nombre, tipo, fecha, hora, sala,
+dirección, barrio, convocatoria esperada, entrada y link público), contalo y mostralo (descripción de 300 caracteres o
+más y de 3 a 6 fotos; dueño, 17/12 noche: "no así nomás" y fotos por si va a redes) y vos (nombre, rol, mail y permiso,
+con vista previa de la tarjeta). El Worker lo valida del lado del servidor y manda **un mail a chehagamos@gmail.com**
+(asunto "Propuesta de evento: …", desde fichas@chehagamos.com, con las fotos adjuntas). **No guarda ni publica nada**: la
+tarea diaria de propuestas de difusión (`docs/PROPUESTAS_DIFUSION.md`) lo verifica y aplica el filtro de movimiento.
 
-**Qué valida el Worker (`evento.mjs`):** solo POST desde `https://www.chehagamos.com` (Origin), pedido de hasta ~4,3 MB, campo
-trampa `web` vacío y más de 3 segundos completando (si no, contesta "ok" sin mandar nada), nombre, día y hora, sala,
-dirección, barrio, casilla "es en CABA", link `http(s)` con dominio y sin usuario ni espacios (nunca `javascript:` ni
-`data:`), nombre y mail con formato válido, casilla de permiso, y a lo sumo una imagen JPEG, PNG o WebP de hasta 4 MB.
-Quita saltos de línea y caracteres de control (no se pueden inyectar cabeceras del mail) y recorta cada texto.
+**Qué valida el Worker (`evento.mjs`):** solo POST desde `https://www.chehagamos.com` (Origin), pedido de hasta ~12,3 MB,
+campo trampa `web` vacío y más de 3 segundos completando (si no, contesta "ok" sin mandar nada), tipo, convocatoria
+(100 personas o más), entrada y rol solo de sus listas cerradas, fecha de hoy a un año y hora HH:MM, sala, dirección,
+barrio, link `http(s)` con dominio y sin usuario ni espacios (nunca `javascript:` ni `data:`), descripción de 300 a
+2500 caracteres, de 3 a 6 fotos JPEG, PNG o WebP de hasta 4 MB cada una y 12 MB en total, nombre y mail con formato válido
+y casilla de permiso. Quita saltos de línea y caracteres de control (no se pueden inyectar cabeceras del mail) y recorta
+cada texto.
 
 **Costo:** cero. No hay servicios nuevos: es el mismo Worker, el mismo Email Routing y el mismo destino verificado.
 

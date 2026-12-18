@@ -3,11 +3,14 @@
 // publica nada: la tarea de las 9:07 valida el mail, pide "Confirmo" y recién ahí publica. Ver README.md.
 // Desde el 17/12/2026 también recibe "Publicá tu evento gratis" en /api/evento (mismo mail, misma regla: no publica).
 import { EmailMessage } from 'cloudflare:email';
-import { MAX_FOTO_EVENTO_BYTES, armarMimeEvento, validarEvento } from './evento.mjs';
+import { MAX_FOTOS_EVENTO, MAX_TOTAL_EVENTO_BYTES, armarMimeEvento, validarEvento } from './evento.mjs';
 import { MAX_TOTAL_BYTES, SITIO, armarMime, validarPedido } from './pedido.mjs';
 
 const CAMPOS = ['id', 'nombre', 'apellido', 'email', 'datos', 'autorizo', 'web', 't'];
-const CAMPOS_EVENTO = ['nombre', 'cuando', 'lugar', 'direccion', 'barrio', 'caba', 'link', 'quien', 'email', 'comentario', 'autorizo', 'web', 't'];
+const CAMPOS_EVENTO = [
+  'nombre', 'tipo', 'fecha', 'hora', 'otrasFechas', 'lugar', 'direccion', 'barrio', 'caba', 'convocatoria', 'entrada', 'link',
+  'descripcion', 'credito', 'quien', 'rol', 'email', 'autorizo', 'web', 't',
+];
 
 function respuesta(cuerpo, estado = 200, extra = {}) {
   return new Response(JSON.stringify(cuerpo), {
@@ -62,7 +65,7 @@ async function ficha(request, env) {
 }
 
 async function evento(request, env) {
-  const parar = frenar(request, MAX_FOTO_EVENTO_BYTES);
+  const parar = frenar(request, MAX_TOTAL_EVENTO_BYTES);
   if (parar) return parar;
   let form;
   try {
@@ -70,14 +73,14 @@ async function evento(request, env) {
   } catch {
     return respuesta({ ok: false, error: 'formulario' }, 400);
   }
-  const archivos = form.getAll('imagen').filter((f) => typeof f === 'object' && f !== null);
-  if (archivos.length > 1) return respuesta({ ok: false, error: 'foto' }, 400);
-  const r = validarEvento(leer(form, CAMPOS_EVENTO), archivos[0] ?? null);
+  const archivos = form.getAll('fotos').filter((f) => typeof f === 'object' && f !== null);
+  if (archivos.length > MAX_FOTOS_EVENTO) return respuesta({ ok: false, error: 'fotos' }, 400);
+  const r = validarEvento(leer(form, CAMPOS_EVENTO), archivos);
   if (r.robot) return respuesta({ ok: true });
   if (r.error) return respuesta({ ok: false, error: r.error }, 400);
 
-  const foto = archivos[0] ? { type: archivos[0].type, bytes: new Uint8Array(await archivos[0].arrayBuffer()) } : null;
-  const raw = armarMimeEvento({ evento: r.evento, foto, de: env.REMITENTE, para: env.DESTINO, fecha: new Date(), idMensaje: crypto.randomUUID() });
+  const fotos = await Promise.all(archivos.map(async (f) => ({ type: f.type, bytes: new Uint8Array(await f.arrayBuffer()) })));
+  const raw = armarMimeEvento({ evento: r.evento, fotos, de: env.REMITENTE, para: env.DESTINO, fecha: new Date(), idMensaje: crypto.randomUUID() });
   return enviar(env, raw, 'eventos');
 }
 
