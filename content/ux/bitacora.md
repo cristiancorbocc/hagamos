@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (18/12/2026) · Armá tu salida, Planes, test y Guardadas (viernes)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm ci`, `build`, `qa:visual` (120 vistas, sin problemas) y `qa:flujos` (16 de 16) en verde.
+- Mirado en celular oscuro: /arma-tu-salida (chips Cuándo/Con quién/Por dónde con estado activo claro, "Solo planes gratis", 3 salidas con "Primero/Después" y WhatsApp), /guardadas (Mi lista vacía: explica por qué, "Armá tu salida" e ideas como salida; borrar datos a la vista) y el test "¿Qué plan va con vos?" (progreso 1 de 4, opciones grandes, los 8 planes debajo como contenido). Sin textos cortados. La barra inferior encimada es artefacto de la captura de página entera.
+- Sin arreglos hoy: nada visible lo justifica (mejor menos y bien); no se corrió `npm run check` porque no hubo cambios de código. No se vio compu ni claro al detalle.
+
 ## Guardián UX (17/12/2026) · escapadas y mapa (jueves)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
