@@ -8,47 +8,47 @@
  "zonaAbajo": 260,
  "cola": 1.3,
  "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/atractivo/palacio-barolo (leída 18/12/2026: inaugurado en 1923, cien metros sobre Avenida de Mayo, faro giratorio en el piso 22 que en 1923 transmitió con luces la pelea Firpo-Dempsey; visitas guiadas con acceso al faro y vista a Avenida de Mayo y al Congreso)",
-  "https://buenosaires.gob.ar/gcaba_historico/cultura/casco-historico/palacio-barolo (tres partes: Infierno, Purgatorio y Cielo; los 100 metros por los cantos del poema)",
-  "https://palaciobarolo.com.ar/visitas-guiadas/ (operadores de las visitas guiadas)"
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/galería-güemes (leída 18/12/2026: inaugurada en 1915, pasaje de más de 100 metros entre Florida y San Martín, mítico mirador que reabrió en 2013, «la mejor foto de Buenos Aires»)",
+  "https://buenosaires.gob.ar/gcaba_historico/qr/patrimoniohistorico/galeria-general-guemes (inaugurada el 15 de diciembre de 1915; terraza del piso 14 con mirador)",
+  "https://turismo.buenosaires.gob.ar/es/gastronomico/boston-city (en un departamento del sexto piso vivió Saint-Exupéry entre 1929 y 1931 y escribió Vuelo nocturno)"
  ],
  "fotos": {
-  "bar1": { "file": "Palacio Barolo 27.jpg" },
-  "faro1": { "file": "Faro Palacio Barolo.jpg" },
-  "faro2": { "file": "Palacio Barolo. Faro 01.jpg" },
-  "cong": { "file": "Congreso desde Barolo GB.jpg" },
-  "pano": { "file": "Vista panorámica desde Palacio Barolo hacia Oeste (Plaza del Congreso), Buenos Aires.jpg" },
-  "avm": { "file": "J30 822 Avenida de Mayo, Palacio Barolo.jpg" }
+  "mir": { "file": "Mirador Galeria Güemes.jpg" },
+  "cup": { "file": "Dome and gallery of Galería Güemes.jpg" },
+  "int": { "file": "Interior Galería Guemes.jpg" },
+  "sm": { "file": "Galería Güemes San Martin Entrance.jpg" },
+  "tor": { "file": "Galería Güemes Cúpula torreta 01.jpg" },
+  "cupb": { "file": "Cúpula y boveda de Galería Güemes.jpg" }
  },
  "segmentos": [
-  { "k": "intro", "at": 0, "pad": 0.02, "gap": 0.3, "texto": "En plena Avenida de Mayo hay un faro a cien metros de altura. Y el edificio entero es el Infierno, el Purgatorio y el Cielo de Dante." },
-  { "k": "uno", "gap": 0.35, "minBeats": 7, "texto": "Uno: no subís por tu cuenta. Se entra con visita guiada, y se reserva antes, en la web oficial." },
-  { "k": "dos", "gap": 0.35, "minBeats": 7, "texto": "Dos: vas del Infierno al Cielo. Cien metros, uno por cada canto del poema." },
-  { "k": "tres", "gap": 0.35, "minBeats": 7, "texto": "Tres: arriba te espera el faro, con la Avenida de Mayo y el Congreso a tus pies." },
-  { "k": "yapa", "gap": 0.35, "minBeats": 6, "texto": "De yapa: en 1923, ese faro avisó con luces la pelea de Firpo contra Dempsey." },
-  { "k": "fin", "pad": 0.15, "gap": 0.35, "minBeats": 6, "texto": "Mandáselo al que dice que en el centro no hay nada para hacer." },
+  { "k": "intro", "at": 0, "pad": 0.02, "gap": 0.3, "texto": "En plena calle Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito." },
+  { "k": "uno", "gap": 0.35, "minBeats": 7, "texto": "Uno: entrá por Florida o por San Martín. Son más de cien metros de pasaje art nouveau." },
+  { "k": "dos", "gap": 0.35, "minBeats": 7, "texto": "Dos: el mirador reabrió en 2013. Ascensor hasta el piso catorce, y después una escalera caracol." },
+  { "k": "tres", "gap": 0.35, "minBeats": 7, "texto": "Tres: arriba tenés el centro entero a tus pies, y la mejor foto de Buenos Aires." },
+  { "k": "yapa", "gap": 0.35, "minBeats": 6, "texto": "De yapa: en el sexto piso vivió Saint-Exupéry entre 1929 y 1931, y ahí escribió Vuelo nocturno." },
+  { "k": "fin", "pad": 0.15, "gap": 0.35, "minBeats": 6, "texto": "Mandáselo al que cruza Florida sin mirar para arriba." },
   { "k": "cierre", "cierre": true, "pad": 0, "texto": "Más datos así, en un toque. chehagamos punto com" }
  ],
  "drop": "@dos",
  "corte": {
   "albus": "salta",
-  "gancho": { "tema": "PALACIO BAROLO", "lineas": [ { "t": "UN FARO", "en": 0 }, { "t": "A 100 METROS", "en": "@intro:metros" } ], "tError": "@intro:Infierno", "sello": ["LA DIVINA", "COMEDIA"],
+  "gancho": { "tema": "GALERÍA GÜEMES", "lineas": [ { "t": "UN MIRADOR", "en": 0 }, { "t": "EN FLORIDA", "en": "@intro:Florida" } ], "tError": "@intro:Principito", "sello": ["SAINT-", "EXUPÉRY"],
    "planos": [
-    { "src": "@foto:faro1", "a": { "x": 0.5, "y": 0.4, "w": 0.6 }, "b": { "x": 0.53, "y": 0.4, "w": 0.52 }, "credito": "@credito:faro1" },
-    { "src": "@foto:bar1", "a": { "x": 0.5, "y": 0.45, "w": 0.5 }, "b": { "x": 0.53, "y": 0.45, "w": 0.43 }, "credito": "@credito:bar1" },
-    { "src": "@foto:avm", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:avm" }
+    { "src": "@foto:mir", "a": { "x": 0.5, "y": 0.45, "w": 0.55 }, "b": { "x": 0.53, "y": 0.45, "w": 0.47 }, "credito": "@credito:mir" },
+    { "src": "@foto:cup", "a": { "x": 0.5, "y": 0.4, "w": 0.5 }, "b": { "x": 0.53, "y": 0.4, "w": 0.43 }, "credito": "@credito:cup" },
+    { "src": "@foto:tor", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:tor" }
    ] },
   "pasos": [
-   { "n": "1", "t": "@uno", "titulo": ["CON VISITA", "GUIADA"], "tTitulo": "@uno:guiada", "chips": [ { "t": "RESERVÁ ANTES", "en": "@uno:reserva" }, { "t": "WEB OFICIAL", "en": "@uno:web" } ],
-     "planos": [ { "src": "@foto:avm", "a": { "x": 0.45, "y": 0.5, "w": 0.4 }, "b": { "x": 0.48, "y": 0.5, "w": 0.34 }, "credito": "@credito:avm" }, { "src": "@foto:bar1", "a": { "x": 0.5, "y": 0.35, "w": 0.4 }, "b": { "x": 0.53, "y": 0.35, "w": 0.34 }, "credito": "@credito:bar1" } ], "resumen": "CON VISITA GUIADA" },
-   { "n": "2", "t": "@dos", "titulo": ["DEL INFIERNO", "AL CIELO"], "tTitulo": "@dos:Cielo", "chips": [ { "t": "100 METROS", "en": "@dos:metros" }, { "t": "100 CANTOS", "en": "@dos:canto" } ],
-     "planos": [ { "src": "@foto:faro2", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.53, "y": 0.5, "w": 0.43 }, "credito": "@credito:faro2" }, { "src": "@foto:bar1", "a": { "x": 0.5, "y": 0.25, "w": 0.35 }, "b": { "x": 0.53, "y": 0.25, "w": 0.3 }, "credito": "@credito:bar1" } ], "resumen": "DEL INFIERNO AL CIELO" },
-   { "n": "3", "t": "@tres", "titulo": ["ARRIBA,", "EL FARO"], "tTitulo": "@tres:faro", "chips": [ { "t": "AVENIDA DE MAYO", "en": "@tres:Mayo" }, { "t": "VISTA AL CONGRESO", "en": "@tres:Congreso" } ],
-     "planos": [ { "src": "@foto:cong", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.53, "y": 0.5, "w": 0.43 }, "credito": "@credito:cong" }, { "src": "@foto:pano", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:pano" } ], "resumen": "ARRIBA, EL FARO" }
+   { "n": "1", "t": "@uno", "titulo": ["ENTRÁ POR", "FLORIDA"], "tTitulo": "@uno:Florida", "chips": [ { "t": "O POR SAN MARTÍN", "en": "@uno:Martín" }, { "t": "ART NOUVEAU", "en": "@uno:nouveau" } ],
+     "planos": [ { "src": "@foto:int", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:int" }, { "src": "@foto:sm", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:sm" } ], "resumen": "ENTRÁ POR FLORIDA" },
+   { "n": "2", "t": "@dos", "titulo": ["PISO 14", "Y CARACOL"], "tTitulo": "@dos:catorce", "chips": [ { "t": "REABRIÓ EN 2013", "en": "@dos:2013" }, { "t": "ESCALERA CARACOL", "en": "@dos:caracol" } ],
+     "planos": [ { "src": "@foto:tor", "a": { "x": 0.5, "y": 0.4, "w": 0.4 }, "b": { "x": 0.53, "y": 0.4, "w": 0.34 }, "credito": "@credito:tor" }, { "src": "@foto:cupb", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:cupb" } ], "resumen": "PISO 14 Y CARACOL" },
+   { "n": "3", "t": "@tres", "titulo": ["ARRIBA,", "TODO EL CENTRO"], "tTitulo": "@tres:centro", "chips": [ { "t": "LA MEJOR FOTO", "en": "@tres:foto" } ],
+     "planos": [ { "src": "@foto:mir", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.53, "y": 0.5, "w": 0.43 }, "credito": "@credito:mir" }, { "src": "@foto:mir", "a": { "x": 0.35, "y": 0.45, "w": 0.35 }, "b": { "x": 0.38, "y": 0.45, "w": 0.3 }, "credito": "@credito:mir" } ], "resumen": "TODO EL CENTRO" }
   ],
-  "yapa": { "n": "DE YAPA", "t": "@yapa", "titulo": ["FIRPO VS.", "DEMPSEY"], "tTitulo": "@yapa:Firpo", "chips": [ { "t": "EN 1923", "en": "@yapa:1923" } ],
-    "planos": [ { "src": "@foto:faro1", "a": { "x": 0.5, "y": 0.35, "w": 0.4 }, "b": { "x": 0.53, "y": 0.35, "w": 0.34 }, "credito": "@credito:faro1" }, { "src": "@foto:faro2", "a": { "x": 0.45, "y": 0.5, "w": 0.4 }, "b": { "x": 0.48, "y": 0.5, "w": 0.34 }, "credito": "@credito:faro2" } ], "resumen": "EL FARO DE FIRPO" },
-  "fin": { "t": "@fin", "lineas": ["MANDÁSELO", "AL QUE DICE", "QUE NO HAY NADA"] },
+  "yapa": { "n": "DE YAPA", "t": "@yapa", "titulo": ["VUELO", "NOCTURNO"], "tTitulo": "@yapa:Vuelo", "chips": [ { "t": "SEXTO PISO", "en": "@yapa:sexto" }, { "t": "1929 A 1931", "en": "@yapa:1929" } ],
+    "planos": [ { "src": "@foto:cup", "a": { "x": 0.5, "y": 0.5, "w": 0.4 }, "b": { "x": 0.53, "y": 0.5, "w": 0.34 }, "credito": "@credito:cup" }, { "src": "@foto:int", "a": { "x": 0.45, "y": 0.4, "w": 0.4 }, "b": { "x": 0.48, "y": 0.4, "w": 0.34 }, "credito": "@credito:int" } ], "resumen": "EL HOGAR DE SAINT-EXUPÉRY" },
+  "fin": { "t": "@fin", "lineas": ["MANDÁSELO", "AL QUE NUNCA", "MIRA PARA ARRIBA"] },
   "web": { "voz": "", "desde": "@desde", "lineas": ["Más datos así,", "en un toque"], "marca": "@marca" }
  }
 }

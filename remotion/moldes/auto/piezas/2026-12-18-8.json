@@ -1,0 +1,61 @@
+{
+ "stem": "2026-12-18-8",
+ "molde": "a-o-b",
+ "tipo": "segmentos",
+ "componente": "duelo",
+ "musica": { "fuente": "incompetech", "titulo": "Motivator", "bpm": 126, "credito": "Música: «Motivator», Kevin MacLeod (incompetech.com), CC BY 4.0" },
+ "rate": "+14%",
+ "zonaAbajo": 260,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/estadio-boca-juniors (leída 18/12/2026: inaugurada el 25 de mayo de 1940; Museo de la Pasión Boquense debajo de una tribuna)",
+  "https://turismo.buenosaires.gob.ar/atractivo/estadio-de-boca-juniors (mural de Quinquela Martín en el hall de entrada)",
+  "https://www.argentina.travel/novedades/visita-la-bombonera-simbolo-de-la-pasion-por-el-futbol-en-argentina (visita al estadio por el Museo, todos los días)",
+  "https://www.elobservador.com.uy/futbol-internacional/river-plate-argentina-hizo-oficial-el-proyecto-ampliacion-y-el-techado-del-estadio-monumental-mira-el-video-n6032658 (85.018 espectadores, el de mayor capacidad de Sudamérica)",
+  "https://viapais.com.ar/deportes/cuanto-cuesta-visitar-el-museo-de-river-y-hacer-la-visita-guiada-por-el-monumental/ (inaugurado el 26 de mayo de 1938; museo y visita guiada al estadio)"
+ ],
+ "fotos": {
+  "b1": { "file": "Bombonera 01.jpg" },
+  "b2": { "file": "Bombonera 02.jpg" },
+  "b3": { "file": "Estadio Alberto J. Armando field view.jpg" },
+  "r1": { "file": "Estadio Monumental, Buenos Aires ARG.jpg" },
+  "r2": { "file": "River Avion.jpg" },
+  "r3": { "file": "Estadio Antonio Vespucio Liberti, Buenos Aires, Argentina (46511339261).jpg" }
+ },
+ "segmentos": [
+  { "k": "intro", "at": 0, "pad": 0.05, "gap": 0.3, "texto": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios." },
+  { "k": "a", "gap": 0.3, "minBeats": 8, "texto": "A: La Bombonera. En La Boca desde 1940, con un mural de Quinquela en la entrada y un museo abajo de la tribuna para conocerla por dentro." },
+  { "k": "b", "gap": 0.3, "minBeats": 8, "texto": "B: El Monumental. En Núñez desde 1938, el estadio más grande de Sudamérica, con lugar para ochenta y cinco mil personas. Y también tiene museo y visita." },
+  { "k": "duelo", "gap": 0.5, "minBeats": 6, "texto": "La Boca contra Núñez. La que late contra la más grande." },
+  { "k": "porteno", "gap": 0.35, "minBeats": 6, "texto": "Si vas por la mística, sos A. Si vas por el tamaño, sos B." },
+  { "k": "fin", "pad": 0.15, "gap": 0.35, "minBeats": 5, "texto": "Comentá A o B. Y bancate los comentarios." },
+  { "k": "cierre", "cierre": true, "pad": 0, "texto": "Los dos estadios, en un toque. chehagamos punto com" }
+ ],
+ "drop": "@b",
+ "corte": {
+  "gancho": { "a": ["¿BOMBONERA"], "b": ["¿O", "MONUMENTAL?"], "enB": "@intro:Monumental", "tTibios": "@intro:Sin", "sello": "SIN TIBIOS" },
+  "lados": [
+   { "letra": "A", "nombre": ["LA", "BOMBONERA"], "tNombre": "@a:Bombonera", "ilustrativa": false, "t": "@a", "fin": "@b",
+     "chips": [ { "t": "DESDE 1940", "en": "@a:1940" }, { "t": "MURAL DE QUINQUELA", "en": "@a:Quinquela" }, { "t": "MUSEO + TRIBUNA", "en": "@a:museo" } ],
+     "planos": [
+      { "src": "@foto:b1", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.46, "y": 0.5, "w": 0.43 }, "credito": "@credito:b1" },
+      { "src": "@foto:b3", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:b3" },
+      { "src": "@foto:b2", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.46, "y": 0.5, "w": 0.36 }, "credito": "@credito:b2" }
+     ] },
+   { "letra": "B", "nombre": ["EL", "MONUMENTAL"], "tNombre": "@b:Monumental", "ilustrativa": false, "t": "@b", "fin": "@duelo",
+     "chips": [ { "t": "DESDE 1938", "en": "@b:1938" }, { "t": "EL MÁS GRANDE DE SUDAMÉRICA", "en": "@b:grande" }, { "t": "85 MIL PERSONAS", "en": "@b:ochenta" } ],
+     "planos": [
+      { "src": "@foto:r1", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:r1" },
+      { "src": "@foto:r2", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:r2" },
+      { "src": "@foto:r3", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.46, "y": 0.5, "w": 0.36 }, "credito": "@credito:r3" }
+     ] }
+  ],
+  "duelo": { "t": "@duelo", "filas": [
+   { "a": "LA BOCA", "b": "NÚÑEZ", "enA": "@duelo:Boca", "enB": "@duelo:Núñez" },
+   { "a": "LA QUE LATE", "b": "LA MÁS GRANDE", "enA": "@duelo:late", "enB": "@duelo:grande" }
+  ] },
+  "porteno": { "t": "@porteno", "a": ["VAS POR", "LA MÍSTICA"], "b": ["VAS POR", "EL TAMAÑO"], "enA": "@porteno:A", "enB": "@porteno:B" },
+  "fin": { "t": "@fin", "lineas": ["COMENTÁ", "A O B"] },
+  "web": { "voz": "", "desde": "@desde", "lineas": ["Los dos estadios,", "en un toque"], "marca": "@marca" }
+ }
+}
