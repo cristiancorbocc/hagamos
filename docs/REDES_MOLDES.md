@@ -218,6 +218,19 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
 - Los moldes entran en esos turnos en lugar de las piezas del robot a medida que están listos. Mientras el robot no los arme
   solo, los turnos que no tienen molde los sigue cubriendo el robot.
 
+## Armado automático (18/12/2026, dueño: «No debe depender de mí»)
+
+- El contenido va en `remotion/moldes/auto/piezas/<stem>.json` (`componente`: gratis, duelo, guia, numeros…; fotos de
+  Commons por nombre de archivo; segmentos de voz con marcas ancladas a palabras). `moldes-auto.yml` lo arma solo en
+  GitHub (`herramientas/auto-pieza.mjs` + `src/AutoRoot.tsx`) y deja video y hoja en `auto/salida/`.
+- **No repetir:** el armador frena si una fuente salió en la cola de los últimos 14 días (dueño 18/12).
+- **Tono:** power, ritmo, energía rockera y algo de rebeldía; motivador, como los comerciales (dueño 18/12).
+- **Música:** rock distinto en cada pieza del día: Incompetech (CC BY, crédito en el texto de cada red) o Pixabay sin
+  Content ID, bajada al renderizar (nunca al repo público).
+- **Ningún texto cortado (dueño 18/12: «Que no vuelva a pasar»):** títulos, nombres y sellos se achican solos según el
+  largo; igual se mira la hoja antes de mandar el video al dueño.
+- Nada entra a la cola sin el ok del dueño sobre ese video.
+
 ## Cómo sale un molde hoy (hasta que el robot lo arme solo)
 
 1. **Armar el video:** el contenido nuevo se arma con las plantillas de Remotion de `remotion/moldes/`. Es el fuente de los
