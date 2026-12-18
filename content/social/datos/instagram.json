@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-18T21:30:50.602Z",
+  "fetchedAt": "2026-12-18T21:44:56.990Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 75,
     "follows_count": 2,
-    "media_count": 105
+    "media_count": 106
   },
   "media": [
+    {
+      "id": "17918762169592622",
+      "caption": "En plena Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito.\n\n1. Entrá por Florida o por San Martín.\n2. Piso 14 y escale",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
+      "timestamp": "2026-12-18T21:31:47+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18000724497024838",
       "caption": "Buenos Aires tiene 90 Bares Notables, según la Ciudad. Noventa. Y vos siempre vas al mismo.\n\n78 ya estaban y este año entraron 12 más, del Café Rivas en San Tel",
@@ -56,8 +72,8 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1175,
-        "views": 1354,
+        "reach": 1184,
+        "views": 1370,
         "saved": 15,
         "shares": 9,
         "total_interactions": 67
@@ -317,22 +333,6 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
-      }
-    },
-    {
-      "id": "18382165333241850",
-      "caption": "Tres datos porteños: ¿mito o verdad? La Casa Rosada, el Puente de la Mujer y el Barolo. Contá cuántas acertás.\n\nMás para jugar en la mesa: chehagamos.com\n\n#buen",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
-      "timestamp": "2026-12-15T15:29:40+0000",
-      "insights": {
-        "reach": 139,
-        "views": 160,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]
