@@ -32,6 +32,8 @@ async function fotoCommons(archivo, destino) {
   writeFileSync(destino, buf);
   const w = info.thumbwidth ?? info.width, h = info.thumbheight ?? info.height;
   const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '');
+  // Sin autor no hay crédito limpio (dueño: «© chico» con nombre): esa foto no entra.
+  if (!/^(CC0|Public domain)/i.test(lic) && (!autor || /unknown author|desconocido/i.test(autor))) throw new Error(`«${archivo}» no tiene autor para el crédito`);
   return { medida: [w, h], credito: `Foto: ${autor} / Wikimedia Commons, ${lic}`, archivo };
 }
 
