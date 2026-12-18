@@ -1,12 +1,12 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 20:36 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 20:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-18 15:30 | 90 Bares Notables | – | 89 | 0 / 0 / 0 | 3.4 % | – | – | – |
+| 2026-12-18 15:30 | 90 Bares Notables | – | 95 | 0 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 61 | 0 / 0 / 1 | 1.6 % | – | – | – |
-| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1142 | 14 / 9 / 0 | 5.6 % | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1150 | 14 / 9 / 0 | 5.6 % | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-17 22:00 | El mapa de Buenos Aires | – | 95 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 105 | 1 / 0 / 0 | 1.0 % | – | – | – |
