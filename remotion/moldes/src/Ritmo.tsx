@@ -339,7 +339,7 @@ export const Subs: React.FC<{ c: CorteG; naranja: [number, number] }> = ({ c, na
   const enNaranja = t >= naranja[0] && t < naranja[1];
   return (
     <div style={{ position: 'absolute', left: M, right: 140, bottom: c.zonaAbajo + 60, textAlign: 'center' }}>
-      <div style={{ display: 'inline-block', transform: `translateY(${e}px)`, fontFamily: F, fontWeight: 800, fontSize: 52, lineHeight: 1.1, color: '#fff',
+      <div style={{ display: 'inline-block', transform: `translateY(${e}px)`, fontFamily: F, fontWeight: 800, fontSize: 44, lineHeight: 1.1, color: '#fff',
         textShadow: '0 2px 0 rgba(0,0,0,0.55), 0 6px 22px rgba(0,0,0,0.6)' }}>
         {a.map((p, i) => {
           const on = t >= p.t - 0.03 && t < p.t + p.d + 0.12;

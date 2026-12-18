@@ -24,6 +24,8 @@ const PUB = join(RAIZ, 'public');
 const AUTO = join(PUB, 'auto');
 const DIAS_SIN_REPETIR = 14;
 
+// Franja de abajo que tapan Instagram y TikTok (scripts/social/zonas-seguras.json; dueño 18/12: los subtítulos quedaban fuera).
+const ZONA_ABAJO = 420;
 const limpia = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]/g, '').toLowerCase();
 const sinHtml = (s = '') => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const url = (s) => String(s).split(' ')[0].replace(/\/$/, '');
@@ -164,7 +166,7 @@ function armarSegmentos(s, m, fotos) {
     }
     return +(t + (off ? Number(off) : 0)).toFixed(3);
   };
-  const c = { red: s.stem, zonaAbajo: s.zonaAbajo ?? 260, musica: 'silencio.mp3', musicaDesde: 0, beat: B, segs, palabras, ...resolver(s.corte), fin2 };
+  const c = { red: s.stem, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO), musica: 'silencio.mp3', musicaDesde: 0, beat: B, segs, palabras, ...resolver(s.corte), fin2 };
   return { c, fin: fin2, drop: resolver(s.drop) };
 }
 
@@ -197,7 +199,7 @@ function armarDias(s, m, fotos) {
   }));
   const fin = ult.t + ult.d + 1.6;
   const c = {
-    red: s.stem, voz: 'auto/voz.mp3', palabras: pal, musica: 'silencio.mp3', musicaDesde: 0, zonaAbajo: s.zonaAbajo ?? 260,
+    red: s.stem, voz: 'auto/voz.mp3', palabras: pal, musica: 'silencio.mp3', musicaDesde: 0, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO),
     web: { voz: 'auto/cierre.mp3', desde, lineas: s.web.lineas, marca: cv.marca },
     gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello: buscar(v, g.enSello).t, fecha: g.fecha },
     a: { dias, tres, gratis, guarda, fin },

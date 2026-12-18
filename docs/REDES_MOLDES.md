@@ -229,6 +229,9 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
   Content ID, bajada al renderizar (nunca al repo público).
 - **Ningún texto cortado (dueño 18/12: «Que no vuelva a pasar»):** títulos, nombres y sellos se achican solos según el
   largo; igual se mira la hoja antes de mandar el video al dueño.
+- **Zona segura (dueño 18/12: «los subtítulos quedan fuera; achicalos»):** en el armado automático la franja de abajo
+  es de 420 px como mínimo (`ZONA_ABAJO` en `auto-pieza.mjs`, la de Instagram y TikTok en `scripts/social/zonas-seguras.json`)
+  y los subtítulos van a 44 px (antes 52) a 480 px del borde.
 - Nada entra a la cola sin el ok del dueño sobre ese video.
 
 ## Cómo sale un molde hoy (hasta que el robot lo arme solo)
