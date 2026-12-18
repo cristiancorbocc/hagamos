@@ -71,22 +71,27 @@ jobs:
           npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
           pip install -q --require-hashes -r scripts/social/requirements-tts.txt
       - name: Armar y renderizar
+        id: armar
         if: steps.faltan.outputs.faltan != ''
         env:
           FALTAN: ${{ steps.faltan.outputs.faltan }}
         run: |
-          set -e
+          fallaron=""
           for stem in $FALTAN; do
             echo "::group::$stem"
-            rm -rf remotion/moldes/public
-            node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$stem.json"
-            (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$stem.mp4" --public-dir moldes/public --concurrency 2 --log warn)
-            cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$stem.creditos.json"
-            # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
-            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$stem.mp4")
-            ffmpeg -v error -y -i "remotion/moldes/auto/salida/$stem.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$stem.hoja.jpg"
+            # Una pieza que falla no frena a las demás: se anota y se sigue (el paso queda en rojo al final).
+            if ( set -e
+              rm -rf remotion/moldes/public
+              node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$stem.json"
+              (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$stem.mp4" --public-dir moldes/public --concurrency 2 --log warn)
+              cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$stem.creditos.json"
+              # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$stem.mp4")
+              ffmpeg -v error -y -i "remotion/moldes/auto/salida/$stem.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$stem.hoja.jpg"
+            ); then echo "listo: $stem"; else echo "::error::no se pudo armar $stem"; rm -f "remotion/moldes/auto/salida/$stem".*; fallaron="$fallaron $stem"; fi
             echo "::endgroup::"
           done
+          echo "fallaron=$fallaron" >> "$GITHUB_OUTPUT"
       - name: Guardar el video para revisar
         if: steps.faltan.outputs.faltan != ''
         env:
@@ -126,3 +131,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run redes.yml --ref main
+      - name: Avisar si alguna pieza no salió
+        if: steps.armar.outputs.fallaron != ''
+        env:
+          FALLARON: ${{ steps.armar.outputs.fallaron }}
+        run: |
+          echo "::error::no se pudieron armar:$FALLARON (ver el grupo de cada una en «Armar y renderizar»)"
+          exit 1

@@ -80,9 +80,14 @@ async function musica(m) {
 
 /* ---------- 4. Fotos ---------- */
 async function fotoCommons(archivo, destino) {
-  const api = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent('File:' + archivo)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=2400&format=json`;
-  const r = await (await fetch(api, { headers: UA, signal: AbortSignal.timeout(60000) })).json();
-  const info = Object.values(r.query.pages)[0].imageinfo?.[0];
+  const pedir = async (ancho) => {
+    const api = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent('File:' + archivo)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=${ancho}&format=json`;
+    const r = await (await fetch(api, { headers: UA, signal: AbortSignal.timeout(60000) })).json();
+    return Object.values(r.query.pages)[0].imageinfo?.[0];
+  };
+  let info = await pedir(2400);
+  // Si el original no llega a 2400 px, Commons devuelve el original entero (puede pesar decenas de MB): se pide uno apenas más chico.
+  if (info && info.width <= 2400) info = await pedir(Math.max(800, info.width - 1));
   if (!info) throw new Error(`Commons no tiene «${archivo}»`);
   const md = info.extmetadata ?? {};
   const lic = sinHtml(md.LicenseShortName?.value);
