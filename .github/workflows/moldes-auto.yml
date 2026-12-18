@@ -98,6 +98,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet && exit 0
           git commit -m "Moldes automáticos: video para revisar ($FALTAN)"
+          git checkout -- . && git clean -fdq
           node scripts/lib/git-token.mjs empujar
       - name: Pasar a la cola las aprobadas
         if: steps.faltan.outputs.aprobadas != ''
@@ -116,6 +117,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet && exit 0
           git commit -m "Moldes automáticos: a la cola ($APROBADAS)"
+          # Lo demás que tocaron los controles (informes, cachés) no se sube: sin esto el pull del empuje se frena.
+          git checkout -- . && git clean -fdq
           node scripts/lib/git-token.mjs empujar
       - name: Avisar al robot de redes
         # Una pieza atrasada (su turno ya pasó, dentro de las 6 h) sale en la corrida que se larga ahora.
