@@ -1,0 +1,45 @@
+{
+ "fotos": {
+  "v1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Artigas Pessio",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Milonga - imf07854.jpg"
+  },
+  "v2": {
+   "medida": [
+    2400,
+    1594
+   ],
+   "autor": "Jorge Láscar from Australia",
+   "lic": "CC BY 2.0",
+   "archivo": "Couples dancing tango - Milonga at the Confiteria Ideal (4728933003).jpg"
+  },
+  "c1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Gianluca Miscione",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Tango blurred.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Artigas Pessio",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Milonga - imf07854.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Danger Storm",
+  "credito": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
