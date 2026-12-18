@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-18T15:44:46.107Z",
+  "fetchedAt": "2026-12-18T16:55:18.588Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 65,
+    "followers_count": 73,
     "follows_count": 2,
     "media_count": 104
   },
@@ -10,33 +10,41 @@
     {
       "id": "18255146881311432",
       "caption": "¿Güerrín o El Cuartito? La pelea más vieja de la pizza porteña. Sin tibios.\n\nA: Güerrín, en Corrientes desde 1932, con horno a leña.\nB: El Cuartito, en Talcahua",
-      "comments_count": 0,
+      "comments_count": 1,
       "like_count": 0,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 30,
+        "views": 42,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
-      }
+        "total_interactions": 1
+      },
+      "comments": [
+        {
+          "id": "18476272855189139",
+          "text": "B",
+          "timestamp": "2026-12-18T16:46:41+0000",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 13,
+      "like_count": 31,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 270,
-        "views": 369,
-        "saved": 2,
-        "shares": 4,
-        "total_interactions": 19
+        "reach": 829,
+        "views": 997,
+        "saved": 8,
+        "shares": 5,
+        "total_interactions": 45
       }
     },
     {
@@ -48,8 +56,8 @@
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 94,
-        "views": 64,
+        "reach": 95,
+        "views": 65,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -96,8 +104,8 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 110,
-        "views": 122,
+        "reach": 111,
+        "views": 123,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -128,8 +136,8 @@
       "permalink": "https://www.instagram.com/reel/DhDBP7rIpt9/",
       "timestamp": "2026-12-17T11:00:10+0000",
       "insights": {
-        "reach": 119,
-        "views": 133,
+        "reach": 120,
+        "views": 134,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -192,8 +200,8 @@
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 109,
-        "views": 122,
+        "reach": 111,
+        "views": 125,
         "saved": 0,
         "shares": 2,
         "total_interactions": 4
@@ -208,8 +216,8 @@
       "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
-        "reach": 120,
-        "views": 136,
+        "reach": 121,
+        "views": 137,
         "saved": 1,
         "shares": 0,
         "total_interactions": 4
@@ -224,8 +232,8 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 118,
-        "views": 137,
+        "reach": 119,
+        "views": 138,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -257,7 +265,7 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1358,
-        "views": 1606,
+        "views": 1609,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -272,8 +280,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
-        "reach": 55,
-        "views": 61,
+        "reach": 56,
+        "views": 62,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -288,8 +296,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-rJT4huOl/",
       "timestamp": "2026-12-15T18:29:47+0000",
       "insights": {
-        "reach": 77,
-        "views": 85,
+        "reach": 79,
+        "views": 87,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -304,8 +312,8 @@
       "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
       "timestamp": "2026-12-15T15:29:40+0000",
       "insights": {
-        "reach": 138,
-        "views": 159,
+        "reach": 139,
+        "views": 160,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -320,8 +328,8 @@
       "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
-        "reach": 146,
-        "views": 174,
+        "reach": 147,
+        "views": 175,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7

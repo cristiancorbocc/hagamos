@@ -190,5 +190,17 @@
     "url": "https://www.pinterest.com/pin/222787512813868330/",
     "sandbox": true,
     "at": "2026-12-18T14:56:30.293Z"
+  },
+  {
+    "clave": "/barrios/nunez#a",
+    "path": "/barrios/nunez",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512813870071",
+    "url": "https://www.pinterest.com/pin/222787512813870071/",
+    "sandbox": true,
+    "at": "2026-12-18T16:55:59.297Z"
   }
 ]
