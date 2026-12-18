@@ -1,23 +1,54 @@
 /**
  * Moldes automáticos (dueño, 18/12/2026: «Es un proceso que tiene que estar automatizado. No debe depender de mí»).
  * La pieza la arma remotion/moldes/herramientas/auto-pieza.mjs en GitHub Actions: baja las fotos de Commons, graba la voz
- * de Elena y deja public/auto/corte.json. Acá solo se monta el molde aprobado con ese contenido, sin tocar el diseño.
+ * de Elena por partes (cada parte arranca en un golpe de la música) y deja public/auto/corte.json.
+ * Acá se monta el molde aprobado con ese contenido y la vara manifiesto (dueño, 15/12 y 18/12: «todos los moldes deberían
+ * tener la personalidad de los videos comerciales sin repetir la música»): potencia del comercial (conPotencia), música
+ * al golpe y un drop hacia el 40 % (la música se corta medio golpe y vuelve con destello y sacudón).
  */
 import React from 'react';
-import { Composition } from 'remotion';
+import { AbsoluteFill, Audio, Composition, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FOTOS } from './Comercial2';
+import { cortinaDe } from './Cortina';
+import { conPotencia } from './Potencia';
 import { Senior } from './Senior';
 import { Gratis } from './Gratis';
 import mapa2 from '../datos/mapa2.json';
 import pieza from '../public/auto/corte.json';
 
 Object.assign(FOTOS, (pieza as any).medidas);
-const COMPONENTES: Record<string, React.FC<any>> = { senior: Senior as any, gratis: Gratis as any };
+const COMPONENTES: Record<string, React.ComponentType<any>> = { senior: conPotencia(Senior as any), gratis: conPotencia(Gratis as any) };
+
+/** Música, drop y sacudón por fuera del molde: el molde recibe una cortina muda y su diseño no se toca. */
+const ConDrop: React.FC<{ p: any }> = ({ p }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const M = COMPONENTES[p.componente];
+  const { drop, beat, musica, musicaDesde, fin } = p.audio;
+  const fd = Math.round(drop * fps), corte = Math.round((drop - beat / 2) * fps);
+  const flash = interpolate(f, [fd, fd + 2, fd + 7], [0, 0.85, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const sac = f >= fd && f < fd + 8 ? (1 - (f - fd) / 8) * 14 : 0;
+  return (
+    <AbsoluteFill style={{ background: '#121212' }}>
+      <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.7) * sac}px, ${Math.cos(f * 3.1) * sac}px) scale(${1 + sac / 400})` }}>
+        <M c={p.c} mapa={mapa2} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: '#fff', opacity: flash, pointerEvents: 'none' }} />
+      <Audio src={staticFile(cortinaDe(musica))} startFrom={Math.round(musicaDesde * fps)} loop
+        volume={(x) => {
+          if (x >= corte && x < fd) return 0; // el drop: medio golpe de silencio
+          const s = x / fps;
+          return Math.min(1, s / 0.4) * (s > fin - 1 ? Math.max(0, fin - s) : 1);
+        }} />
+      <Sequence from={fd}><Audio src={staticFile('golpe.wav')} volume={0.8} /></Sequence>
+    </AbsoluteFill>
+  );
+};
 
 export const AutoRoot: React.FC = () => {
   const p = pieza as any;
   return (
-    <Composition id="auto" component={COMPONENTES[p.componente]} durationInFrames={Math.round(p.c.a.fin * 30)} fps={30}
-      width={1080} height={1920} defaultProps={{ c: p.c, mapa: mapa2 }} />
+    <Composition id="auto" component={ConDrop as any} durationInFrames={Math.round(p.c.a.fin * 30)} fps={30}
+      width={1080} height={1920} defaultProps={{ p }} />
   );
 };

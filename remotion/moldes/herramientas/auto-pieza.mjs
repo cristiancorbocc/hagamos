@@ -4,7 +4,7 @@
 //   2. Baja las fotos de Commons (por scripts/lib/media-safety.mjs) y anota medidas y créditos.
 //   3. Graba la voz de Elena (edge-tts, herramientas/voz.py) con los tiempos de cada palabra.
 //   4. Calcula los tiempos del molde con los mismos armadores que usa el dueño y deja public/auto/corte.json.
-// Molde soportado: "gratis-y-bueno" en su edición Senior (la del 16/12/2026, 1.520 vistas en Instagram).
+// Molde soportado: "gratis-y-bueno" con el componente Gratis (el del 16/12/2026, 1.520 vistas en Instagram).
 import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -44,9 +44,7 @@ function voz(texto, salida, rate) {
 }
 
 /** Junta la voz y el cierre (el mismo `unir` de Root.tsx): «chehagamos punto com» queda chehagamos.com. */
-function unir(v, cierre) {
-  const ult = v[v.length - 1];
-  const desde = ult.t + ult.d + 0.45;
+function unir(v, cierre, desde) {
   const out = [];
   for (let i = 0; i < cierre.length; i++) {
     const w = cierre[i];
@@ -88,12 +86,28 @@ async function main() {
     console.log(`foto ${k}: ${f.file} ${r.medida.join('×')} · ${r.credito}`);
   }
 
-  // Voz
-  const v = voz(s.voz, join(AUTO, 'voz'), s.rate ?? '+12%');
-  const cv = voz(s.cierre, join(AUTO, 'cierre'), s.rate ?? '+12%');
+  // Voz por partes: cada parte arranca en un golpe de la música (vara manifiesto, punto 2: «todo al golpe»).
+  const B = 60 / s.bpm;
+  const arriba = (t) => Math.ceil(t / B - 1e-6) * B;
+  const rate = s.rate ?? '+12%';
+  const v = [], partes = [];
+  let t = 0.02;
+  for (const [i, seg] of s.segmentos.entries()) {
+    const w = voz(seg.texto, join(AUTO, 's-' + seg.k), rate);
+    const at = i === 0 ? 0.02 : arriba(t + 0.3);
+    w.forEach((x) => v.push({ ...x, t: x.t + at }));
+    partes.push({ archivo: join(AUTO, 's-' + seg.k + '.mp3'), at });
+    const e = w[w.length - 1]; t = at + e.t + e.d;
+  }
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...partes.flatMap((x) => ['-i', x.archivo]), '-filter_complex',
+    partes.map((x, i) => `[${i}]adelay=${Math.round(x.at * 1000)}:all=1[a${i}]`).join(';') + ';' + partes.map((_, i) => `[a${i}]`).join('') +
+    `amix=inputs=${partes.length}:normalize=0`, '-ar', '48000', join(AUTO, 'voz.mp3')]);
+  const cv = voz(s.cierre, join(AUTO, 'cierre'), rate);
   console.log('voz:', v.map((x) => x.w).join(' '));
-  const u = unir(v, cv);
+  const u = unir(v, cv, arriba(t + 0.35));
   const ult = u.palabras[u.palabras.length - 1];
+  // El molde recibe una cortina muda: la música, con su drop, la pone AutoRoot.tsx por fuera.
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', '1', join(PUB, 'silencio-cortina.mp3')]);
 
   // Tiempos (armarGr16 de Root.tsx)
   const g = s.gancho;
@@ -108,15 +122,17 @@ async function main() {
     planos: d.planos.map((p) => ({ src: `auto/${p.foto}.jpg`, a: p.a, b: p.b, credito: creditos[p.foto].credito })),
   }));
   const c = {
-    red: s.stem, voz: 'auto/voz.mp3', palabras: u.palabras, musica: s.musica, musicaDesde: s.musicaDesde ?? 0.023, zonaAbajo: s.zonaAbajo ?? 260,
+    red: s.stem, voz: 'auto/voz.mp3', palabras: u.palabras, musica: 'silencio.mp3', musicaDesde: 0, zonaAbajo: s.zonaAbajo ?? 260,
     web: { voz: 'auto/cierre.mp3', desde: u.desde, lineas: s.web.lineas, marca: u.marca },
     gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello: buscar(v, g.enSello).t, fecha: g.fecha },
     a: { dias, tres, gratis, guarda, fin: ult.t + ult.d + 1.6 },
     guarda: s.guarda, icono: s.icono ?? 'guardar', dias: DIAS,
   };
-  writeFileSync(join(AUTO, 'corte.json'), JSON.stringify({ componente: s.componente ?? 'senior', medidas, c }, null, 1));
+  // Drop hacia el 40 %: en el golpe en que entra el segundo día (vara manifiesto, punto 3).
+  const audio = { drop: dias[1] + 0.1, beat: B, musica: s.musica, musicaDesde: s.musicaDesde ?? 0, fin: c.a.fin };
+  writeFileSync(join(AUTO, 'corte.json'), JSON.stringify({ componente: s.componente ?? 'gratis', medidas, c, audio }, null, 1));
   writeFileSync(join(AUTO, 'creditos.json'), JSON.stringify(creditos, null, 1));
-  console.log(`listo: ${c.a.fin.toFixed(1)} s, gancho ${c.gancho.tiempos.map((t) => t.toFixed(2)).join('/')}, días ${dias.map((t) => t.toFixed(2)).join('/')}`);
+  console.log(`listo: ${c.a.fin.toFixed(1)} s, drop ${audio.drop.toFixed(2)} s (${Math.round((audio.drop / c.a.fin) * 100)} %), gancho ${c.gancho.tiempos.map((t) => t.toFixed(2)).join('/')}, días ${dias.map((t) => t.toFixed(2)).join('/')}`);
 }
 
 main().catch((e) => { console.error('auto-pieza:', e.message); process.exit(1); });
