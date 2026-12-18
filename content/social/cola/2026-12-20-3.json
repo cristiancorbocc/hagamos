@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-20",
+  "publishAt": "08:00",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "La feria de Plaza Francia, sin sufrir #Shorts",
+    "description": "La Feria Artesanal de Recoleta funciona sábados, domingos y feriados; confirmalo en la fuente. https://www.chehagamos.com/lugares/feria-plaza-francia\n\nMúsica: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires\nFotos: Liam Quinn from Canada (CC BY-SA 2.0), Rcidte (Public domain), Beatrice Murch (CC BY 2.0), Roberto Fiadone (CC BY-SA 3.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY-SA 3.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/feria-plaza-francia",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026): la feria de Plaza Francia.",
+    "musica": "Música: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-francia",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/plaza-francia",
+    "https://www.instagram.com/artesanosplazafrancia/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La feria de Plaza Francia, sin sufrir",
+      "subtitle": "Recoleta"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Domingo sin plan? En Recoleta hay una feria de artesanos que la Legislatura declaró Hito Cultural y Turístico.\n\n1. Andá en fin de semana: sábados, domingos y feriados.\n2. Caminala sin apuro y charlá con los artesanos.\n3. Alrededor: Bellas Artes, el Centro Cultural y el Cementerio.\nDe yapa: el monumento que le da nombre a la plaza es un regalo de 1910.\n\nConfirmalo en la fuente: chehagamos.com\n\nMúsica: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Liam Quinn from Canada (CC BY-SA 2.0), Rcidte (Public domain), Beatrice Murch (CC BY 2.0), Roberto Fiadone (CC BY-SA 3.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY-SA 3.0), Wikimedia Commons.\n\n#buenosaires #feria #recoleta"
+  },
+  "facebook": {
+    "text": "La Feria Artesanal de Plaza Francia, en Recoleta, funciona sábados, domingos y feriados. Vidrio, plata, telar, cuero y metal, con los artesanos para charlar. Más planes así: https://www.chehagamos.com/lugares/feria-plaza-francia\n\nMúsica: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "La feria de Plaza Francia, sin sufrir",
+    "caption": "Domingo en Recoleta: feria de artesanos, sin vueltas. Guardalo. #buenosaires #feria #recoleta #domingo\n\nMúsica: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
