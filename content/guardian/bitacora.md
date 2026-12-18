@@ -2,6 +2,11 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-18) — viernes (nube)
+- Reporte del robot (17/12): 1557 páginas, 0 problemas. 4 fuentes sin responder (virasoro-bar ETIMEDOUT; 3 de movistararena.com.ar TypeError): red, no 404; no se saca nada.
+- `npm run check` fallaba por dos cosas de la agenda importada hoy: (1) 13 palabras fuera del diccionario (nombres propios/inglés) → sumadas a `.cspell/palabras.txt`; (2) SEO: 6 títulos/descripciones cortados con "…" y 3 títulos repetidos (bebop-club, alpogo) → `src/seo/meta.ts` ahora quita el "…" de origen y suma un título corto con la fecha como último recurso. Check en verde.
+- Volátiles: lo más viejo es del 02/12 (16 días, tope 25). Viernes: fotos de lugares con `fotos-cobertura` corrido; coords en `coords.ts` sin cambios. `qa:visual` no corrido (sin Chromium/red).
+
 ## Guardián (2026-12-17) — jueves (nube)
 - Reporte del robot (16/12): 1555 páginas, 0 problemas. 4 fuentes sin responder (paseo-de-la-historieta timeout; 3 de movistararena.com.ar TypeError, repetidas varios días): errores de red del entorno, no 404; no se saca nada.
 - `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (15 días, tope 25); nada que re-verificar.

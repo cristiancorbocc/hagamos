@@ -499,9 +499,14 @@ function descripcionFicha(e: AgendaEvent, today: string, repetido: boolean): str
 export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
   const over = EVENT_SEO_TITLE_OVERRIDES[e.id];
   if (over) return over;
-  const t = conFecha ? `${displayTitle(e.title)} (${fechaCorta(e.start)})` : displayTitle(e.title);
+  const base = displayTitle(e.title).replace(/\s*(…|\.\.\.)$/, '');
+  const t = conFecha ? `${base} (${fechaCorta(e.start)})` : base;
   const venue = e.venue ? e.venue.split(' · ')[0]!.trim() : '';
-  return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t];
+  // Último recurso (18/12/2026): título largo cortado en una palabra, con la fecha, para que no se repita ni termine en "…".
+  const palabras = base.split(/\s+/);
+  while (palabras.length > 1 && palabras.join(' ').length > 40) palabras.pop();
+  const corto = `${palabras.join(' ').replace(/[\s,.:;·–|&+-]+$/, '')} (${fechaCorta(e.start)})`;
+  return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t, corto];
 }
 
 export function eventLd(e: AgendaEvent): JsonLd {
@@ -1119,7 +1124,7 @@ export function seoPages(
       file: `agenda/${e.id}.html`,
       // Las búsquedas que llegan a una actividad piden sala y horario ("la ratonera teatro liceo horarios").
       title: seoTitle(eventSeoTitles(e, repetidos.has(displayTitle(e.title).toLowerCase())), SITE_NAME),
-      description: descripcionFicha(e, today, repetidos.has(displayTitle(e.title).toLowerCase())),
+      description: descripcionFicha(e, today, repetidos.has(displayTitle(e.title).toLowerCase())).replace(/\s*(…|\.\.\.)$/, '.'),
       type: 'article',
       jsonLd: [
         eventLd(e),
