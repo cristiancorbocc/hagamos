@@ -142,12 +142,12 @@ const Dato: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       <Golpes planos={d.planos} dur={dur} paso={c.beat * FPS} oscuro={0.5} />
       {f >= en - 1 && <AbsoluteFill style={{ background: '#fff', opacity: interpolate(f, [en, en + 5], [0.5, 0], clamp) }} />}
       <div style={{ position: 'absolute', top: 250, left: M, right: M }}>
-        {d.lineas.map((l, j) => <Linea key={j} desde={fr(l.en - d.t)}><div style={{ fontFamily: F, fontWeight: 900, fontSize: 170, lineHeight: 0.95, letterSpacing: -7, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 8px 34px rgba(0,0,0,0.65)' }}>{l.t}</div></Linea>)}
+        {d.lineas.map((l, j) => <Linea key={j} desde={fr(l.en - d.t)}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(170, Math.round(1250 / l.t.length)), lineHeight: 0.95, letterSpacing: -7, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 8px 34px rgba(0,0,0,0.65)' }}>{l.t}</div></Linea>)}
       </div>
       {f >= es - 1 && <Sacudir en={es} fuerza={30}>
         <div style={{ position: 'absolute', top: 640, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, transform: `scale(${s})` }}>
           {c.icono === 'entrada' ? <Entrada r={130} /> : c.icono === 'flor' ? <Flor r={120} /> : <><Estrella r={130} /><Estrella r={130} /></>}
-          <span style={{ fontFamily: F, fontWeight: 900, fontSize: d.sello.t.length > 9 ? 80 : 90, color: '#fff', whiteSpace: 'nowrap', marginLeft: 18, textShadow: '0 6px 24px rgba(0,0,0,0.6)' }}>{d.sello.t}</span>
+          <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(d.sello.t.length > 9 ? 80 : 90, Math.round(950 / d.sello.t.length)), color: '#fff', whiteSpace: 'nowrap', marginLeft: 18, textShadow: '0 6px 24px rgba(0,0,0,0.6)' }}>{d.sello.t}</span>
         </div>
       </Sacudir>}
       {f >= en - 1 && <Sacudir en={en} fuerza={36}>
