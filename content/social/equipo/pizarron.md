@@ -207,3 +207,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - Repetir "planes gratis con fecha y finde" a las 20:30 del 18 o 19/12, cambiando solo la fecha en el gancho. Respalda: el caso del 15/12 (n=1, con impulso sin confirmar).
 - Probar papel en 15:30 y 22:00 y no repetir naranja ni noche esta semana (-25 % y -34 %, n=3 cada uno). Pista.
 - Poner `utm_content=<id de la pieza>` en el link de bio y en la próxima publicación con link. Respalda: 0 sesiones atribuibles a IG el 15/12 con 1347 de alcance. Pido OK a social-media-manager o a quien arme el link antes de tocar la cola.
+
+## 2026-12-18 (redes-datos, viernes)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico).
+1. IG: "3 planes gratis este finde" 1604 vistas (+416 %, 114 interacciones) y "3 planes de Navidad gratis" 1520 (+389 %); prom. 311. Impulso pagado sin confirmar.
+2. TikTok: estilo noche 130 vistas (n=5, -26 %), "Plan para hoy" 112 (n=3, -37 %); naranja 320 (n=2).
+3. Sitio: 431 sesiones en 17 días (21,6 % de 2.000; proyección 753). Organic Social 37; IG trajo 2 sesiones con ~1600 de alcance. Falta `utm_content`.
