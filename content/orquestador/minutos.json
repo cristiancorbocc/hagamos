@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-17T14:32:02.715Z",
+  "generadoEn": "2026-12-18T07:46:47.235Z",
   "mes": "2026-12",
-  "total": 9568,
-  "corridas": 2044,
-  "proyeccionMes": 17448,
+  "total": 9988,
+  "corridas": 2129,
+  "proyeccionMes": 17202,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 4863,
-      "corridas": 716
+      "minutos": 4997,
+      "corridas": 733
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 1682,
-      "corridas": 479
+      "minutos": 1839,
+      "corridas": 516
     },
     {
       "nombre": "Redes",
-      "minutos": 1274,
-      "corridas": 367
+      "minutos": 1355,
+      "corridas": 384
     },
     {
       "nombre": "Avisar a buscadores",
@@ -28,18 +28,18 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 239,
-      "corridas": 85
+      "minutos": 246,
+      "corridas": 87
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 203,
-      "corridas": 21
+      "minutos": 218,
+      "corridas": 22
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 110,
-      "corridas": 19
+      "minutos": 124,
+      "corridas": 20
     },
     {
       "nombre": "Prueba de video",
@@ -48,23 +48,23 @@
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 36,
-      "corridas": 24
+      "minutos": 38,
+      "corridas": 25
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 26,
-      "corridas": 26
-    },
-    {
-      "nombre": "Pistas de redes",
-      "minutos": 12,
-      "corridas": 10
+      "minutos": 30,
+      "corridas": 30
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 12,
-      "corridas": 12
+      "minutos": 14,
+      "corridas": 13
+    },
+    {
+      "nombre": "Pistas de redes",
+      "minutos": 13,
+      "corridas": 11
     },
     {
       "nombre": "Fotos de escena (temporal)",
@@ -80,6 +80,11 @@
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
       "minutos": 6,
       "corridas": 1
+    },
+    {
+      "nombre": "Worker de fichas",
+      "minutos": 6,
+      "corridas": 6
     },
     {
       "nombre": "Agenda (lun, mié, vie)",
@@ -98,11 +103,6 @@
     },
     {
       "nombre": "Reporte semanal",
-      "minutos": 3,
-      "corridas": 3
-    },
-    {
-      "nombre": "Worker de fichas",
       "minutos": 3,
       "corridas": 3
     },
