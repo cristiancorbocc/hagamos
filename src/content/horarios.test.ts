@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, corridaAMedir, crones, evaluarReloj, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
+import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { empujarConReintentos } from '../../scripts/lib/git-token.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -90,5 +90,15 @@ describe('guardar en main con reintentos', () => {
     const llamadas: string[] = [];
     expect(empujarConReintentos((a: string[]) => (llamadas.push(a[0] ?? ""), a[0] === 'pull' ? 1 : 0), { intentos: 1, esperaMs: 0 })).toBe(false);
     expect(llamadas).toEqual(['pull', 'rebase']);
+  });
+});
+
+describe('agenda desde la PC del dueño (18/12/2026)', () => {
+  const h = 3_600_000;
+  it('verde hasta 36 h, amarillo hasta 4 días, rojo después o si nunca subió', () => {
+    expect(evaluarAgendaPc({ ahoraMs: 100 * h, ultimaMs: 70 * h }).estado).toBe(VERDE);
+    expect(evaluarAgendaPc({ ahoraMs: 100 * h, ultimaMs: 40 * h }).estado).toBe(AMARILLO);
+    expect(evaluarAgendaPc({ ahoraMs: 200 * h, ultimaMs: 50 * h }).estado).toBe(ROJO);
+    expect(evaluarAgendaPc({ ahoraMs: 100 * h, ultimaMs: null }).estado).toBe(ROJO);
   });
 });

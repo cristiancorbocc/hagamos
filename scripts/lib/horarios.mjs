@@ -99,3 +99,17 @@ export function corridaAMedir(tiemposMs, programadaMs) {
 
 /** Peor estado de la lista. */
 export const peorReloj = (rs) => (rs.some((r) => r.estado === ROJO) ? ROJO : rs.some((r) => r.estado === AMARILLO) ? AMARILLO : VERDE);
+
+/**
+ * Agenda desde la PC del dueño (18/12/2026): tarea de Windows diaria, sin cron de Actions. Se mide por su último commit
+ * ("Agenda desde la PC: …"). Hasta 36 h, verde; hasta 4 días (PC apagada un finde largo), amarillo; después, rojo:
+ * Teatrina deja de sumar lo nuevo (lo ya importado sigue mientras esté vigente).
+ */
+export function evaluarAgendaPc({ ahoraMs, ultimaMs }) {
+  const base = { id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)' };
+  if (ultimaMs == null) return { ...base, estado: ROJO, atrasoMin: null, nota: 'nunca subió: revisar la tarea de Windows y agenda-pc.log' };
+  const horas = Math.round((ahoraMs - ultimaMs) / 3_600_000);
+  if (horas <= 36) return { ...base, estado: VERDE, atrasoMin: null, nota: `subió hace ${horas} h` };
+  const nota = `no sube hace ${horas} h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log`;
+  return { ...base, estado: horas <= 96 ? AMARILLO : ROJO, atrasoMin: (horas - 24) * 60, nota };
+}

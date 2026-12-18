@@ -12,7 +12,7 @@ import {
 } from './lib/orquestador.mjs';
 import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
-import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
+import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
 import { lineaFallos } from './social/turnos.mjs';
@@ -86,6 +86,14 @@ const relojes = ROBOTS_RELOJ.map((r) => {
     return { id: r.id, nombre: r.nombre, estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` };
   }
 });
+
+// 1c) Agenda desde la PC del dueño (tarea de Windows, sin cron de Actions): por su último commit.
+try {
+  const ultima = git('log', '-1', '--grep=^Agenda desde la PC:', '--format=%ct').trim();
+  relojes.push(evaluarAgendaPc({ ahoraMs: now, ultimaMs: ultima ? Number(ultima) * 1000 : null }));
+} catch (e) {
+  relojes.push({ id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)', estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` });
+}
 
 // 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h
 const turnosHoy = slotsFor(hoy).map((h) => ({ fecha: hoy, hora: h, stem: `${hoy}${SLOT_STEM[h] ?? ''}` }));
