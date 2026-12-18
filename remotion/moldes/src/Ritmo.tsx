@@ -324,6 +324,7 @@ export const Web: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
 export const Subs: React.FC<{ c: CorteG; naranja: [number, number] }> = ({ c, naranja }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
+  if (c.sinSubs?.some(([a, b]) => t >= a && t < b)) return null;
   const grupos: CorteG['palabras'][] = [];
   let g: CorteG['palabras'] = [];
   c.palabras.forEach((p, i) => {

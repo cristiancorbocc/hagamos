@@ -166,7 +166,10 @@ function armarSegmentos(s, m, fotos) {
     }
     return +(t + (off ? Number(off) : 0)).toFixed(3);
   };
-  const c = { red: s.stem, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO), musica: 'silencio.mp3', musicaDesde: 0, beat: B, segs, palabras, ...resolver(s.corte), fin2 };
+  // Sin subtítulos mientras Albus ocupa el pie del cierre (dueño 18/12: se pisaban).
+  const ks = s.segmentos.map((x) => x.k), sinSubs = [];
+  s.segmentos.forEach((x, i) => { if (x.k === 'fin' || x.sinSubs) sinSubs.push([partes[x.k].T - 0.05, partes[ks[i + 1]]?.T ?? fin2]); });
+  const c = { red: s.stem, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO), musica: 'silencio.mp3', musicaDesde: 0, beat: B, segs, palabras, sinSubs, ...resolver(s.corte), fin2 };
   return { c, fin: fin2, drop: resolver(s.drop) };
 }
 
@@ -200,6 +203,7 @@ function armarDias(s, m, fotos) {
   const fin = ult.t + ult.d + 1.6;
   const c = {
     red: s.stem, voz: 'auto/voz.mp3', palabras: pal, musica: 'silencio.mp3', musicaDesde: 0, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO),
+    sinSubs: [[guarda - 0.05, desde]],
     web: { voz: 'auto/cierre.mp3', desde, lineas: s.web.lineas, marca: cv.marca },
     gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello: buscar(v, g.enSello).t, fecha: g.fecha },
     a: { dias, tres, gratis, guarda, fin },

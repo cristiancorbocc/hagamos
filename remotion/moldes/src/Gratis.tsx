@@ -11,6 +11,8 @@ export type Dia = { dia: string; corto: string; num: string; lugar: string; barr
   planos: Plano[]; claves: string[] };
 export type CorteG = {
   red: string; voz: string; palabras: Palabra[]; musica: string; musicaDesde: number; zonaAbajo: number;
+  /** Tramos sin subtítulos (cuando Albus ocupa el pie; dueño 18/12). */
+  sinSubs?: [number, number][];
   web: { voz: string; desde: number; lineas: [string, string]; marca: number };
   gancho: { lineas: string[]; tiempos: number[]; sello: string; tSello: number; fecha?: string };
   a: { dias: [number, number, number]; tres: number; gratis: number; guarda: number; fin: number };
