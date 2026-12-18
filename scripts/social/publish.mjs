@@ -290,6 +290,14 @@ async function igSync() {
     try {
       const { data } = await ig(`/${m.id}/insights?metric=reach,views,saved,shares,total_interactions`);
       m.insights = Object.fromEntries(data.map((/** @type {any} */ x) => [x.name, x.values?.[0]?.value ?? x.total_value?.value ?? null]));
+      // Seguidores nuevos que trajo la pieza (dueño 18/12/2026, aprender-seguidores.mjs). Pedido aparte: si Meta no lo
+      // da para este tipo de pieza, falla solo este y no los números de arriba.
+      try {
+        const { data: seg = [] } = await ig(`/${m.id}/insights?metric=follows,profile_visits`);
+        for (const x of seg) m.insights[x.name] = x.values?.[0]?.value ?? x.total_value?.value ?? null;
+      } catch {
+        /* sin follows para esta pieza: el aprendizaje reparte el aumento del día */
+      }
     } catch (e) {
       m.insights = { error: String(e.message).slice(0, 120) };
     }

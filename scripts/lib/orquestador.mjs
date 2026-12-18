@@ -359,7 +359,7 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null }) {
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null, seguidores = null }) {
   const general = peor(...senales.map((s) => s.estado), turnos.estado, fallosRedes?.estado ?? VERDE, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
@@ -375,6 +375,7 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     ...turnos.problemas.map((p) => `  - ${p.hora} (\`publicado/${p.stem}.json\`): ${p.falta}`),
     ...(fallosRedes ? [`- ${fallosRedes.estado} Fallos de ayer y hoy (\`content/social/turnos/\`): ${fallosRedes.nota}`] : []),
     ...(puntualidad ? [`- ${puntualidad.estado} Puntualidad de la semana: ${puntualidad.nota}`] : []),
+    ...(seguidores ? [`- Seguidores (la meta de las redes): ${seguidores}`] : []),
     ...(tiktok ? [`- ${tiktok.estado} TikTok (lo publica el dueño desde la bandeja): ${tiktok.nota}`] : []),
     `- ${cobertura.estado} Cola de las próximas 24 h: ${cobertura.nota}`,
     ...(feriados.length ? feriados.map((f) => `  - ${f}`) : []),

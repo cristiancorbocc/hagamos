@@ -99,3 +99,5 @@ se proponen en `content/social/colaboraciones.md` con el lugar, su cuenta, la pi
 - [ ] Cierre con chehagamos.com y link medido (`docs/REDES_BUENAS_PRACTICAS.md`).
 - [ ] El cierre da un motivo concreto para entrar (lo que hay en la web y el video no muestra); cerca de una fecha
       especial, 2 piezas por día van a su página (sección 4).
+
+- **18/12/2026 (dueño):** el ciclo aprende solo y la meta es el seguidor nuevo en todas las redes: pesos de moldes por seguidores en `content/social/datos/moldes-pesos.json` (70 % explotar, 30 % explorar; `docs/REDES_MOLDES.md`).

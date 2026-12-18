@@ -563,7 +563,17 @@ export async function thSync({ historial = leerHistorial(), respondidos = new Se
       posts.push({ id: h.id, stem: h.stem, error: String(e.message).slice(0, 120) });
     }
   }
-  return { fetchedAt: new Date().toISOString(), posts };
+  // Seguidores de la cuenta (dueño 18/12/2026): mismo token; si falta el permiso de insights, queda sin dato.
+  /** @type {Record<string, any>} */ let account = {};
+  try {
+    const { data = [] } = await th(`/${TH_CUENTA}/threads_insights`, { form: { metric: 'followers_count' }, token });
+    const v = data.find((/** @type {any} */ x) => x.name === 'followers_count');
+    const f = v?.total_value?.value ?? v?.values?.[0]?.value;
+    if (Number.isFinite(f)) account = { followers_count: f };
+  } catch {
+    /* sin permiso o sin dato */
+  }
+  return { fetchedAt: new Date().toISOString(), account, posts };
 }
 
 /** Responde un comentario (permiso threads_manage_replies): contenedor de texto con reply_to_id → publicar.

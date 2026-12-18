@@ -16,6 +16,7 @@ import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
 import { medirPorPieza, renglones } from './por-pieza.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
+import { aprenderSeguidores } from './aprender-seguidores.mjs';
 
 export const SALIDA = 'content/social/datos/LEARNINGS.md';
 export const PESOS = { guardados: 3, compartidos: 4, comentarios: 2, retencion: 10 };
@@ -224,7 +225,14 @@ export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro 
     if (existsSync(registro)) guardarRegistro(reg, registro);
     if (existsSync(REGISTRO_VOZ)) guardarRegistroVoz(actualizarRegistroVoz(leerRegistroVoz(), obs, fecha));
     const pp = medirPorPieza();
-    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango })));
+    // Seguidores (dueño 18/12/2026): foto diaria, pesos de moldes y su resumen al pie. Si falla, LEARNINGS sale igual.
+    let seg = '';
+    try {
+      seg = `\n${aprenderSeguidores({ hoy: fecha }).md}`;
+    } catch (e) {
+      console.warn(`seguidores: no se pudo aprender (${String(e.message).slice(0, 120)})`);
+    }
+    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango })) + seg);
   }
   return obs;
 }
