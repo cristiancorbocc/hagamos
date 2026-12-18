@@ -76,7 +76,7 @@ const Gancho: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       <AbsoluteFill style={{ transform: `scale(${zoom})` }}><Golpes planos={g.planos} dur={dur} paso={(c.beat * FPS) / 2} oscuro={0.55} /></AbsoluteFill>
       <AbsoluteFill style={{ background: '#fff', opacity: interpolate(f, [0, 4], [0.45, 0], clamp) }} />
       {f >= fe - 1 && <AbsoluteFill style={{ background: NAR, mixBlendMode: 'multiply', opacity: interpolate(f, [fe, fe + 3, fe + 14], [0.8, 0.45, 0.35], clamp) }} />}
-      <div style={{ position: 'absolute', top: 230, left: M, fontFamily: F, fontWeight: 900, fontSize: 120, lineHeight: 0.95, letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 8px 34px rgba(0,0,0,0.65)' }}>{g.arriba}</div>
+      <div style={{ position: 'absolute', top: 230, left: M, fontFamily: F, fontWeight: 900, fontSize: Math.min(120, Math.round(1300 / String(g.arriba).length)), lineHeight: 0.95, letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 8px 34px rgba(0,0,0,0.65)' }}>{g.arriba}</div>
       <Sacudir en={fe} fuerza={34}>
         <div style={{ position: 'absolute', top: 330, left: 0, right: 0, textAlign: 'center', transform: `scale(${golpe})` }}>
           {/* El número entra siempre en el ancho: 2 cifras a 600 px; «+300» se achica solo, contando con el golpe de 1,35 mientras cuenta (dueño 15/12/2026: nada cortado). */}
