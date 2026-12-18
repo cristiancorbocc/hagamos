@@ -1,31 +1,31 @@
 {
- "generatedAt": "2026-12-18T09:52:40.079Z",
+ "generatedAt": "2026-12-18T15:42:01.245Z",
  "base": "https://www.chehagamos.com",
- "pages": 1724,
- "seconds": 370,
+ "pages": 2000,
+ "seconds": 475,
  "pageProblems": [
   {
-   "url": "https://www.chehagamos.com/agenda/bebop-club-1q3cg5z",
+   "url": "https://www.chehagamos.com/agenda/diciembre-2026",
    "problems": [
-    "<title> de 71 caracteres (más de 70)"
+    "dice “app” en el texto visible"
    ]
   },
   {
-   "url": "https://www.chehagamos.com/agenda/bebop-club-1r64815",
+   "url": "https://www.chehagamos.com/agenda/teatrina-km8h1w",
    "problems": [
-    "<title> de 71 caracteres (más de 70)"
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/planes/palermo-lluvia",
+   "problems": [
+    "dice “app” en el texto visible"
    ]
   }
  ],
  "brokenLinks": [],
  "brokenImages": [],
- "deadSources": [
-  {
-   "url": "https://guide.michelin.com/pl/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/la-carniceria",
-   "what": "lugar la-carniceria",
-   "status": 404
-  }
- ],
+ "deadSources": [],
  "unreachableSources": [
   {
    "url": "https://gridxkart.com.ar/",
@@ -63,11 +63,6 @@
    "status": "error: ETIMEDOUT"
   },
   {
-   "url": "https://pandarojo.com.ar/",
-   "what": "lugar panda-rojo-espacio-cultural",
-   "status": "error: TimeoutError"
-  },
-  {
    "url": "https://ruthbenzacar.com/",
    "what": "lugar galeria-ruth-benzacar",
    "status": "error: ETIMEDOUT"
@@ -76,6 +71,11 @@
    "url": "https://museobarriodeflores.com.ar/",
    "what": "lugar museo-barrio-de-flores",
    "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://www.teatrocoliseo.org.ar/zoe-gotusso-jueves-17-de-diciembre-21h-2026/",
+   "what": "agenda cur-zoe-gotusso-un-dia-de-verano-coliseo",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
@@ -153,8 +153,18 @@
    "status": "error: TypeError"
   },
   {
-   "url": "https://ferias.emprenzona.com.ar/feria/jigoku.eventos/random-navidad-edicion-gratuita/2026-12-20",
-   "what": "agenda cur-random-navidad-centro-galicia-2026",
+   "url": "https://ferias.emprenzona.com.ar/feria/feriakawaii.arg/feria-kawaii-edicion-navidena/2026-12-19",
+   "what": "agenda cur-feria-kawaii-navidena-colegio-san-jose-2026",
+   "status": "error: TimeoutError"
+  },
+  {
+   "url": "https://ferias.emprenzona.com.ar/feria/feriamakersok/makers-edicion-navidad/2026-12-13",
+   "what": "agenda cur-makers-navidad-villa-devoto-2026",
+   "status": "error: TimeoutError"
+  },
+  {
+   "url": "https://ferias.emprenzona.com.ar/feria/creativomercado/mercado-creativo-maraton-navidena-en-palermo/2026-12-12",
+   "what": "agenda cur-mercado-creativo-maraton-navidena-oveja-negra-2026",
    "status": "error: TimeoutError"
   }
  ],
