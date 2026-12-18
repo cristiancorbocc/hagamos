@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T18:38:17.372Z",
+  "fetchedAt": "2026-12-18T18:46:48.337Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 74,
@@ -17,7 +17,7 @@
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
         "reach": 0,
-        "views": 0,
+        "views": 1,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -57,10 +57,10 @@
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
         "reach": 1085,
-        "views": 1232,
+        "views": 1239,
         "saved": 12,
-        "shares": 9,
-        "total_interactions": 61
+        "shares": 7,
+        "total_interactions": 59
       }
     },
     {

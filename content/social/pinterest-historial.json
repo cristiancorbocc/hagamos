@@ -202,5 +202,17 @@
     "url": "https://www.pinterest.com/pin/222787512813870071/",
     "sandbox": true,
     "at": "2026-12-18T16:55:59.297Z"
+  },
+  {
+    "clave": "/lugares/teatro-vorterix#b",
+    "path": "/lugares/teatro-vorterix",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "musica",
+    "id": "222787512813871602",
+    "url": "https://www.pinterest.com/pin/222787512813871602/",
+    "sandbox": true,
+    "at": "2026-12-18T18:47:41.567Z"
   }
 ]
