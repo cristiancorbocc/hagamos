@@ -1,0 +1,55 @@
+{
+ "fotos": {
+  "g1": {
+   "medida": [
+    1796,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pizzería Güerrín de noche, Corrientes 1368.jpg"
+  },
+  "g2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Horacio Cambeiro",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fachada de la tradicional pizzería Pizzería Güerrín sobre la Avenida Corrientes, en la Ciudad de Buenos Aires.jpg"
+  },
+  "g3": {
+   "medida": [
+    2400,
+    1950
+   ],
+   "autor": "Aleposta",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Fugazzetta en Pizzería Guerrin, Buenos Aires.jpg"
+  },
+  "c1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pizzería El Cuartito 13.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fugazzetta pizza served at \"El Cuartito\" Pizzería (Buenos Aires, Argentina).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hotrock",
+  "bpm": 124,
+  "credito": "Música: «Hotrock», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
