@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7720442009697339444",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-18T00:59:48.775Z"
+    "at": "2026-12-18T00:59:48.775Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1886714802643640",
@@ -30,6 +31,8 @@
     "titulo": "¿Qué hay para hacer cerca tuyo? El mapa de Che, hagamos #Shorts",
     "huella": "chehagamos-2026-12-17-4",
     "texto_final": "Abrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío» y ves lo que tenés a unas cuadras; filtrá por comer, salir o aire libre, y cada punto te lleva a su ficha, con cómo llegar. Sin cuenta y sin vueltas: https://www.chehagamos.com/mapa\n\n#buenosaires #quehacerenbuenosaires #planes",
-    "link_final": "https://www.chehagamos.com/mapa"
+    "link_final": "https://www.chehagamos.com/mapa",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
