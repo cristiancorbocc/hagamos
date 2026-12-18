@@ -79,6 +79,29 @@
     "fetchedAt": "2026-12-03"
   },
   {
+    "id": "tba-1ehvya8",
+    "title": "K4os: \"Nothing Lasts 4ever\"",
+    "description": "La banda argentina de K-pop se presenta por primera vez en el Movistar Arena con dos fechas. \"Nothing Lasts 4ever\" será un concierto pensado como despedida de la etapa 4Ever y presentación de la siguiente, con una estética más nocturna y oscura que muestra nuevas facetas del grupo sin abandonar su raíz pop.",
+    "category": "Música",
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": -34.5945093,
+    "lng": -58.4480012,
+    "free": null,
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "schedule": "Martes 15 y miércoles 16, 21 h.",
+    "sourceUrl": "https://www.movistararena.com.ar/show/48a4362e-0a04-4d67-a19b-d6298f7dd79c",
+    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-16",
+    "days": [
+      "2026-12-15",
+      "2026-12-16"
+    ]
+  },
+  {
     "id": "cur-divididos-teatro-flores-diciembre-2026",
     "title": "Divididos",
     "description": "La banda de Ricardo Mollo y Diego Arnedo hace cuatro fechas de diciembre en el Teatro Flores, sobre Av. Rivadavia.",
@@ -125,29 +148,6 @@
       "2026-12-12",
       "2026-12-13"
     ]
-  },
-  {
-    "id": "cur-el-mato-c-art-media-2026",
-    "title": "El Mató a un Policía Motorizado",
-    "description": "La banda de rock de La Plata hace dos noches seguidas en C Art Media, en Chacarita.",
-    "category": "Música",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-16",
-    "days": [
-      "2026-12-15",
-      "2026-12-16"
-    ],
-    "schedule": "Martes 15 y miércoles 16 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
   },
   {
     "id": "cur-fiesta-fa-c-art-media-2026",
@@ -239,29 +239,6 @@
     "fetchedAt": "2026-12-10"
   },
   {
-    "id": "tba-1ehvya8",
-    "title": "K4os: \"Nothing Lasts 4ever\"",
-    "description": "La banda argentina de K-pop se presenta por primera vez en el Movistar Arena con dos fechas. \"Nothing Lasts 4ever\" será un concierto pensado como despedida de la etapa 4Ever y presentación de la siguiente, con una estética más nocturna y oscura que muestra nuevas facetas del grupo sin abandonar su raíz pop.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": -34.5945093,
-    "lng": -58.4480012,
-    "free": null,
-    "start": "2026-12-15",
-    "end": "2026-12-16",
-    "schedule": "Martes 15 y miércoles 16, 21 h.",
-    "sourceUrl": "https://www.movistararena.com.ar/show/48a4362e-0a04-4d67-a19b-d6298f7dd79c",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-16",
-    "days": [
-      "2026-12-15",
-      "2026-12-16"
-    ]
-  },
-  {
     "lat": null,
     "lng": null,
     "free": null,
@@ -331,29 +308,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-bom-lali-miranda-movistar-arena",
-    "title": "BOM: Lali + Miranda! en el Movistar Arena",
-    "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h (hora tomada de la cuenta regresiva de la ficha oficial; la ficha suma 2 fechas más; confirmá en la fuente).",
-    "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
-    "sourceName": "Movistar Arena",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
-  },
-  {
     "id": "cur-candlelight-coldplay-imagine-dragons-aca",
     "title": "Candlelight: Coldplay vs. Imagine Dragons",
     "description": "Concierto a la luz de las velas con canciones de Coldplay y de Imagine Dragons, en el Auditorio Carman del Automóvil Club Argentino.",
@@ -378,26 +332,27 @@
     "ticketUrl": "https://feverup.com/m/740232"
   },
   {
-    "id": "cur-emmanuel-horvilleur-c-art-media-2026",
-    "title": "Emmanuel Horvilleur",
-    "description": "El cantante, que fue parte de Illya Kuryaki and the Valderramas, toca con su repertorio solista en C Art Media, en Chacarita.",
+    "id": "cur-bom-lali-miranda-movistar-arena",
+    "title": "BOM: Lali + Miranda! en el Movistar Arena",
+    "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
     "category": "Música",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": null,
+    "lng": null,
     "free": null,
     "start": "2026-12-17",
     "end": "2026-12-17",
     "days": [
       "2026-12-17"
     ],
-    "schedule": "Jueves 17 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
+    "schedule": "Jueves 17 de diciembre, a las 21 h (hora tomada de la cuenta regresiva de la ficha oficial; la ficha suma 2 fechas más; confirmá en la fuente).",
+    "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
+    "sourceName": "Movistar Arena",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-09",
+    "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
   },
   {
     "id": "cur-candlelight-calamaro-aca",
@@ -445,6 +400,26 @@
     "fetchedAt": "2026-12-09"
   },
   {
+    "id": "allaccess-1ph532a",
+    "title": "CATUPECU MACHU DESPIDE EL AÑO",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "schedule": "jue 17/12, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio"
+  },
+  {
     "free": null,
     "lat": null,
     "lng": null,
@@ -463,51 +438,6 @@
     "schedule": "Jueves 17 de diciembre a las 20.30 h. Patio, al aire libre.",
     "sourceUrl": "https://entradas.cckonex.org/event/dancing-mood",
     "ticketUrl": "https://entradas.cckonex.org/event/dancing-mood"
-  },
-  {
-    "id": "cur-candlelight-hans-zimmer-xirgu",
-    "title": "Candlelight: lo mejor de Hans Zimmer",
-    "description": "Concierto a la luz de las velas con la música de Hans Zimmer, el compositor de bandas de sonido, en el Teatro Margarita Xirgu.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
-    "sourceUrl": "https://feverup.com/m/364329",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/364329"
-  },
-  {
-    "id": "cur-catupecu-machu-despide-el-anio-vorterix",
-    "title": "Catupecu Machu despide el año",
-    "description": "Catupecu Machu vuelve de su gira por España y cierra el año con un show en Teatro Vorterix.",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
-    "sourceName": "AllAccess · Teatro Vorterix",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
   },
   {
     "id": "cur-el-campo-en-mi-extraordinaria-ccr",
@@ -556,6 +486,51 @@
     "fetchedAt": "2026-12-09"
   },
   {
+    "id": "cur-candlelight-hans-zimmer-xirgu",
+    "title": "Candlelight: lo mejor de Hans Zimmer",
+    "description": "Concierto a la luz de las velas con la música de Hans Zimmer, el compositor de bandas de sonido, en el Teatro Margarita Xirgu.",
+    "category": "Música",
+    "venue": "Teatro Margarita Xirgu",
+    "address": "Chacabuco 875",
+    "barrio": "San Telmo",
+    "lat": -34.61823,
+    "lng": -58.37593,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
+    "sourceUrl": "https://feverup.com/m/364329",
+    "sourceName": "Fever",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08",
+    "ticketUrl": "https://feverup.com/m/364329"
+  },
+  {
+    "id": "cur-catupecu-machu-despide-el-anio-vorterix",
+    "title": "Catupecu Machu despide el año",
+    "description": "Catupecu Machu vuelve de su gira por España y cierra el año con un show en Teatro Vorterix.",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "Colegiales",
+    "lat": -34.58006,
+    "lng": -58.45101,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre, a las 21 h.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
+    "sourceName": "AllAccess · Teatro Vorterix",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-09"
+  },
+  {
     "id": "cur-conciertos-barrocos-navidad-colon",
     "title": "Conciertos barrocos para la Navidad, con el Ensamble Tempo Barroco",
     "description": "Concerti grossi de Corelli, Vivaldi y Torelli escritos para la Navidad, con Pablo Saraví y Fabrizio Zanella en violín, en el salón más chico y elegante del Colón.",
@@ -575,24 +550,27 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "allaccess-1ph532a",
-    "title": "CATUPECU MACHU DESPIDE EL AÑO",
-    "description": "",
+    "id": "cur-candlelight-queen-abba-xirgu",
+    "title": "Candlelight: Queen vs. ABBA",
+    "description": "Concierto a la luz de las velas con temas de Queen y de ABBA, en el Teatro Margarita Xirgu, dentro del Casal de Catalunya.",
     "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
+    "venue": "Teatro Margarita Xirgu",
+    "address": "Chacabuco 875",
+    "barrio": "San Telmo",
+    "lat": -34.61823,
+    "lng": -58.37593,
     "free": null,
     "start": "2026-12-17",
     "end": "2026-12-17",
-    "schedule": "jue 17/12, 21:00 h. Entradas en AllAccess.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
-    "sourceName": "AllAccess",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-15",
-    "ticketUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio"
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre a las 19 h en el Teatro Margarita Xirgu. Dura una hora. Hay funciones también en enero.",
+    "sourceUrl": "https://feverup.com/m/471527",
+    "sourceName": "Fever",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08",
+    "ticketUrl": "https://feverup.com/m/471527"
   },
   {
     "id": "cur-boite-siciliani-casella-trastienda",
@@ -679,54 +657,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "free": null,
-    "lat": null,
-    "lng": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10",
-    "id": "cur-el-misterio-de-irma-vap-cervantes-2026",
-    "title": "El misterio de Irma Vap en el Cervantes",
-    "description": "Comedia de Charles Ludlam con dos actores que hacen todos los personajes, en la sala Luisa Vehil del Cervantes. Últimas funciones.",
-    "category": "Teatro",
-    "venue": "Teatro Nacional Cervantes",
-    "address": "Libertad 815",
-    "barrio": "Retiro",
-    "sourceName": "Teatro Nacional Cervantes",
-    "start": "2026-12-10",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-10",
-      "2026-12-11",
-      "2026-12-12",
-      "2026-12-13"
-    ],
-    "schedule": "Jueves a domingo a las 17.30 h, hasta el 13 de diciembre (última función). Sala Luisa Vehil.",
-    "sourceUrl": "https://www.teatrocervantes.gob.ar/obra/el-misterio-de-irma-vap/"
-  },
-  {
-    "id": "cur-candlelight-queen-abba-xirgu",
-    "title": "Candlelight: Queen vs. ABBA",
-    "description": "Concierto a la luz de las velas con temas de Queen y de ABBA, en el Teatro Margarita Xirgu, dentro del Casal de Catalunya.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre a las 19 h en el Teatro Margarita Xirgu. Dura una hora. Hay funciones también en enero.",
-    "sourceUrl": "https://feverup.com/m/471527",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/471527"
-  },
-  {
     "id": "cur-ciclo-shohei-imamura-malba-2026",
     "title": "Ciclo Shōhei Imamura",
     "description": "Ciclo del cineasta japonés de la nueva ola, doble Palma de Oro en Cannes con La balada de Narayama y La anguila.",
@@ -744,6 +674,28 @@
     "sourceName": "MALBA",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14"
+  },
+  {
+    "id": "cur-emmanuel-horvilleur-c-art-media-2026",
+    "title": "Emmanuel Horvilleur",
+    "description": "El cantante, que fue parte de Illya Kuryaki and the Valderramas, toca con su repertorio solista en C Art Media, en Chacarita.",
+    "category": "Música",
+    "venue": "C Art Media",
+    "address": "Av. Corrientes 6271",
+    "barrio": "Chacarita",
+    "lat": -34.59061,
+    "lng": -58.44794,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
+    "sourceName": "Agenda anual de la Ciudad · Linda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-10"
   },
   {
     "lat": -34.59295,
@@ -881,5 +833,53 @@
     "schedule": "Martes 15 a las 20 h y jueves 17 a las 21.45 h.",
     "sourceUrl": "https://www.teatropicadero.com.ar/obra/mazel-toc/",
     "ticketUrl": "https://www.plateanet.com/obra/35634?obra=MAZEL-TOC---MI-VIDA-CON-TOURETTE&paso=inicio"
+  },
+  {
+    "id": "cur-el-mato-c-art-media-2026",
+    "title": "El Mató a un Policía Motorizado",
+    "description": "La banda de rock de La Plata hace dos noches seguidas en C Art Media, en Chacarita.",
+    "category": "Música",
+    "venue": "C Art Media",
+    "address": "Av. Corrientes 6271",
+    "barrio": "Chacarita",
+    "lat": -34.59061,
+    "lng": -58.44794,
+    "free": null,
+    "start": "2026-12-15",
+    "end": "2026-12-16",
+    "days": [
+      "2026-12-15",
+      "2026-12-16"
+    ],
+    "schedule": "Martes 15 y miércoles 16 de diciembre. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
+    "sourceName": "Agenda anual de la Ciudad · Linda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-10"
+  },
+  {
+    "free": null,
+    "lat": null,
+    "lng": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-10",
+    "id": "cur-el-misterio-de-irma-vap-cervantes-2026",
+    "title": "El misterio de Irma Vap en el Cervantes",
+    "description": "Comedia de Charles Ludlam con dos actores que hacen todos los personajes, en la sala Luisa Vehil del Cervantes. Últimas funciones.",
+    "category": "Teatro",
+    "venue": "Teatro Nacional Cervantes",
+    "address": "Libertad 815",
+    "barrio": "Retiro",
+    "sourceName": "Teatro Nacional Cervantes",
+    "start": "2026-12-10",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-13"
+    ],
+    "schedule": "Jueves a domingo a las 17.30 h, hasta el 13 de diciembre (última función). Sala Luisa Vehil.",
+    "sourceUrl": "https://www.teatrocervantes.gob.ar/obra/el-misterio-de-irma-vap/"
   }
 ]
