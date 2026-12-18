@@ -1,0 +1,25 @@
+{
+  "guion": "43fbbb4fd3bb7565",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2904604,
+  "seconds": 47,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "a-o-b",
+    "musica": "Música: «Hitman», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T20:20:15.635Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "e31490881fe214937525315299f0f6f184807bdcf3ff6322bdc59b1048c3e324"
+}

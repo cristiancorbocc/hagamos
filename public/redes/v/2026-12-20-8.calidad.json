@@ -1,0 +1,25 @@
+{
+  "guion": "ec9df5eb2a462a4e",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2999775,
+  "seconds": 46.4,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "a-o-b",
+    "musica": "Música: «Basic Implosion», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T20:21:02.357Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "0f92ed37042dbbc0c987f65e95922815e8ba14d9b5348f306fd832bedfa5ea87"
+}

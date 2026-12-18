@@ -3,7 +3,7 @@
   "publishAt": "12:30",
   "pillar": "Paseos",
   "molde": "a-o-b",
-  "estilo": "noche",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "¿Parque Centenario o Parque Rivadavia? #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/lugares",
   "piezaDelDueno": {
@@ -55,10 +55,10 @@
     "caption": "Caballito, dos parques, cero tibios. ¿A o B? Comentá. #buenosaires #caballito #parques"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 6,
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 7,
     "rol": "sigue"
   }
 }
