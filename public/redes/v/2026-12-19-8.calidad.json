@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2947649,
+  "bitrate": 2948460,
   "seconds": 46.2,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Big Rock», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-18T20:19:23.972Z",
+  "at": "2026-12-18T20:29:32.407Z",
   "ok": true,
   "problems": [],
-  "sha256": "02e2c4f3a169c8c800f80f41f80095aac996f8416ad1efc25c8e05d215f5c4b8"
+  "sha256": "67c3bcd9742ac3c52cdb344321f791c93057447501b1497be3ba75bd248554ef"
 }

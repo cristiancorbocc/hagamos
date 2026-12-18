@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2999775,
+  "bitrate": 2999699,
   "seconds": 46.4,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Basic Implosion», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-18T20:21:02.357Z",
+  "at": "2026-12-18T20:31:48.637Z",
   "ok": true,
   "problems": [],
-  "sha256": "0f92ed37042dbbc0c987f65e95922815e8ba14d9b5348f306fd832bedfa5ea87"
+  "sha256": "8ea979e2f1c474ef1ca4d0e201325876e8c5088f7016088ad294351b1c3b497c"
 }

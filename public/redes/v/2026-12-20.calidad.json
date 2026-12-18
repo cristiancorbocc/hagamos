@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2790944,
+  "bitrate": 2791630,
   "seconds": 49.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-18T20:21:55.114Z",
+  "at": "2026-12-18T20:33:01.814Z",
   "ok": true,
   "problems": [],
-  "sha256": "98a85a37e3b00441a66913aed9569ff31bb5a9705aee6b933f33c3deb00ecdfa"
+  "sha256": "ea6cb494c302db2d4b952dcfd952164e065c2414cf4535f0d7d38f00dcb0c5b6"
 }

@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2904604,
+  "bitrate": 2904019,
   "seconds": 47,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Hitman», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-18T20:20:15.635Z",
+  "at": "2026-12-18T20:30:44.425Z",
   "ok": true,
   "problems": [],
-  "sha256": "e31490881fe214937525315299f0f6f184807bdcf3ff6322bdc59b1048c3e324"
+  "sha256": "7a7b906ad04383093f3e609e556e266a48be403049a59227823c2c92a790321e"
 }
