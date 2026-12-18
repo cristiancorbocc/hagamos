@@ -1,0 +1,65 @@
+{
+ "fotos": {
+  "mir": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Natalia Lorena Elia",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Mirador Galeria Güemes.jpg"
+  },
+  "cup": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Tadeo GV",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Dome and gallery of Galería Güemes.jpg"
+  },
+  "int": {
+   "medida": [
+    2400,
+    1566
+   ],
+   "autor": "Gaboto2018",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Interior Galería Guemes.jpg"
+  },
+  "sm": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Tadeo GV",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Galería Güemes San Martin Entrance.jpg"
+  },
+  "tor": {
+   "medida": [
+    1732,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Galería Güemes Cúpula torreta 01.jpg"
+  },
+  "cupb": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Tadeo GV",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cúpula y boveda de Galería Güemes.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Sax, Rock, and Roll",
+  "bpm": 128,
+  "credito": "Música: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Sax Rock and Roll"
+ }
+}
