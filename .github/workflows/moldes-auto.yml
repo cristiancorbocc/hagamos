@@ -106,7 +106,7 @@ jobs:
           APROBADAS: ${{ steps.faltan.outputs.aprobadas }}
         run: |
           set -e
-          git pull -q --rebase origin main || true
+          node scripts/lib/git-token.mjs pull -q --rebase origin main || true
           for stem in $APROBADAS; do
             node scripts/social/pieza-molde.mjs "$stem" "remotion/moldes/auto/salida/$stem.mp4"
             node scripts/social/validate.mjs "${stem:0:10}"
