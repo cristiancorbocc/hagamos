@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "20:30",
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Teatro Colón o Teatro Cervantes? Sin tibios #Shorts",
+    "description": "El Colón (inaugurado en 1908, con visitas guiadas y una acústica de fama mundial) o el Cervantes (Teatro Nacional, de 1921, con fachada plateresca). Comentá A o B. https://www.chehagamos.com/lugares/tipo/teatros\n\nMúsica: «Big Rock», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #teatro\nFotos: EEJCC (CC0), Leandro Kibisz (CC BY-SA 4.0), Eduardo Martín Schweitzer Benegas (CC BY-SA 4.0), Secretaría de Cultura de la Nación (CC BY-SA 2.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/teatros",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 8 «A o B» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: Teatro Colón o Teatro Cervantes.",
+    "musica": "Música: «Big Rock», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://teatrocolon.org.ar/el-teatro/",
+    "https://teatrocolon.org.ar/visitas-guiadas/",
+    "https://turismo.buenosaires.gob.ar/atractivo/teatro-nacional-cervantes",
+    "https://www.teatrocervantes.gob.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Teatro Colón o Teatro Cervantes?",
+      "subtitle": "San Nicolás · Centro"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Teatro Colón o Teatro Cervantes? Sábado a la noche, elegí bando. Sin tibios.\n\nA: El Colón, inaugurado en 1908, con visitas guiadas y una acústica famosa en todo el mundo.\nB: El Cervantes, Teatro Nacional de 1921, con fachada plateresca.\n\nComentá A o B. Y bancate los comentarios. Más en chehagamos.com\n\nMúsica: «Big Rock», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: EEJCC (CC0), Leandro Kibisz (CC BY-SA 4.0), Eduardo Martín Schweitzer Benegas (CC BY-SA 4.0), Secretaría de Cultura de la Nación (CC BY-SA 2.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons.\n\n#buenosaires #teatro #aob"
+  },
+  "facebook": {
+    "text": "¿Teatro Colón o Teatro Cervantes? A: el Colón, de 1908, con visitas guiadas y acústica de fama mundial. B: el Cervantes, Teatro Nacional de 1921, con fachada plateresca. Comentá A o B. https://www.chehagamos.com/lugares/tipo/teatros"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Teatro Colón o Teatro Cervantes?",
+    "caption": "Colón o Cervantes: ¿qué porteño sos? Comentá A o B. #buenosaires #teatro #aob"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

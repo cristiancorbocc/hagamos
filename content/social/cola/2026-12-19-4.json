@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "22:00",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "El Rosedal un domingo, sin sufrir #Shorts",
+    "description": "Ocho mil rosales según la Ciudad, Jardín de los Poetas, puente blanco y el Patio Andaluz (regalo de Sevilla, 1929). https://www.chehagamos.com/lugares\n\nMúsica: «Movement Proposition», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires\nFotos: GCBA (CC BY 2.5 ar), Roberto Fiadone (CC BY 4.0/CC BY-SA 2.5/CC BY-SA 3.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY 3.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026): el Rosedal un domingo.",
+    "musica": "Música: «Movement Proposition», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://www.perfil.com/noticias/fotogaleria/fotos-el-rosedal-de-buenos-aires-un-tesoro-natural-con-mas-de-18-mil-rosas-cumplio-110-anos.phtml",
+    "https://www.clarin.com/ciudades/jardin-llego-espana-secreta-buenos-aires-parise-jardin-andaluz_0_rkqEvkYv7g.html"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Rosedal, un domingo sin sufrir",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¡Domingo a la mañana y sin plan! En Palermo hay ocho mil rosales. Y un patio que regaló Sevilla.\n\n1. Entrá al Rosedal, en el Parque Tres de Febrero.\n2. Caminá hasta el Jardín de los Poetas.\n3. Cruzá el puente blanco.\nDe yapa: el Patio Andaluz, regalo de Sevilla en 1929.\n\n¿Con quién vas? Guardalo y confirmalo en la fuente: chehagamos.com\n\nMúsica: «Movement Proposition», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: GCBA (CC BY 2.5 ar), Roberto Fiadone (CC BY 4.0/CC BY-SA 2.5/CC BY-SA 3.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY 3.0), Wikimedia Commons.\n\n#buenosaires #rosedal #palermo"
+  },
+  "facebook": {
+    "text": "El Rosedal un domingo, sin sufrir: ocho mil rosales según la Ciudad, Jardín de los Poetas, puente blanco y el Patio Andaluz (regalo de Sevilla, 1929). Más planes así: https://www.chehagamos.com/lugares\n\nMúsica: «Movement Proposition», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Rosedal un domingo, sin sufrir",
+    "caption": "Domingo a la mañana, Rosedal. ¿Con quién vas? Guardalo.\n\nMúsica: «Movement Proposition», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #rosedal #domingo"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  }
+}

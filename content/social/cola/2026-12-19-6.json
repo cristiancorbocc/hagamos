@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "15:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "El Jardín Japonés sin sufrir #Shorts",
+    "description": "El Jardín Japonés de Palermo se armó en 50 días para la visita de Akihito (1967): entrada por Av. Casares, no cierra por lluvias, puente rojo y carpas koi. https://www.chehagamos.com/lugares/jardin-japones\n\nMúsica: «Raving Energy», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires\nFotos: Roberto Fiadone (CC BY-SA 4.0), Phillip Capper from Wellington, New Zealand (CC BY 2.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/jardin-japones",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub con la vara del comercial: el Jardín Japonés de Palermo.",
+    "musica": "Música: «Raving Energy», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://jardinjapones.org.ar/el-jardin/",
+    "https://jardinjapones.org.ar/",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/jardin-japones"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Jardín Japonés sin sufrir",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Un jardín japonés en pleno Palermo? Lo armaron en 50 días, para la visita de Akihito.\n\n1. Entrá por la Av. Casares 3500 (subte D, Plaza Italia).\n2. Andá aunque llueva: no cierra por lluvias.\n3. Buscá el puente rojo y las carpas koi.\nDe yapa: abrió en 1967 y es el más grande fuera de Japón.\n\nGuardalo y mandáselo al que dice que Japón queda lejos. Confirmalo en la fuente: chehagamos.com\n\nMúsica: «Raving Energy», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Roberto Fiadone (CC BY-SA 4.0), Phillip Capper from Wellington, New Zealand (CC BY 2.0), Wikimedia Commons.\n\n#buenosaires #palermo #jardinjapones"
+  },
+  "facebook": {
+    "text": "El Jardín Japonés de Palermo se armó en 50 días para la visita de Akihito en 1967 y no cierra por lluvias. Confirmá en la fuente antes de ir. Más planes así: https://www.chehagamos.com/lugares/jardin-japones"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Jardín Japonés sin sufrir",
+    "caption": "Japón en Palermo, armado en 50 días. Guardalo. #buenosaires #palermo #jardinjapones"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

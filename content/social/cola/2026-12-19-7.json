@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "18:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "1913: el primer subte de Latinoamérica ya era porteño #Shorts",
+    "description": "La Línea A se inauguró el 1 de diciembre de 1913 entre Plaza de Mayo y Plaza Miserere, tras 26 meses de obra: fue el primer subte de Latinoamérica. https://www.chehagamos.com/lugares\n\nMúsica: «Rocket», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires\nFotos: Leandro Kibisz (CC BY-SA 3.0), Banfield (CC BY-SA 3.0), Cristian O. Arone (CC BY-SA 3.0/CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Gastón Cuello (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: 1913, el primer subte de Latinoamérica (Línea A).",
+    "musica": "Música: «Rocket», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/gcaba_historico/jefaturadegabinete/movilidad/subte/nuestra-historia/nuestra-historia/linea-a",
+    "https://radiomitre.cienradios.com/efemerides/a-113-anos-de-la-inauguracion-de-la-linea-a-el-dia-que-buenos-aires-estreno-el-primer-subte-de-america-latina/",
+    "https://www.lanacion.com.ar/sociedad/la-historia-del-primer-subte-porteno-y-la-decada-en-que-la-ciudad-fue-la-pionera-de-iberoamerica-nid28022025/",
+    "https://www.perfil.com/noticias/cultura/a-112-anos-de-la-inauguracion-del-subte-como-nacio-la-linea-a-el-primer-metro-de-america-latina-1-de-diciembre.phtml"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "1913: el primer subte de Latinoamérica",
+      "subtitle": "Línea A · Centro"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sabías que en 1913 Buenos Aires ya tenía subte? El primero de Latinoamérica. Y sigue andando.\n\nLa Línea A se inauguró el 1 de diciembre de 1913, de Plaza de Mayo a Plaza Miserere, después de 26 meses de obra. Los coches belgas de madera, Las Brujas, rodaron hasta 2013.\n\n¿Cuál es tu estación favorita de la A? Contanos y guardalo. Más datos en chehagamos.com\n\nMúsica: «Rocket», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Leandro Kibisz (CC BY-SA 3.0), Banfield (CC BY-SA 3.0), Cristian O. Arone (CC BY-SA 3.0/CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Gastón Cuello (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #subte #historia"
+  },
+  "facebook": {
+    "text": "La Línea A se inauguró el 1 de diciembre de 1913 entre Plaza de Mayo y Plaza Miserere: el primer subte de Latinoamérica. La obra llevó 26 meses y sus coches belgas de madera rodaron hasta 2013. https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "1913: el primer subte de Latinoamérica",
+    "caption": "1913 y Buenos Aires ya tenía subte. ¿Cuál es tu estación favorita de la A? #buenosaires #subte #historia"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

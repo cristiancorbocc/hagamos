@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-20",
+  "publishAt": "18:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "El Planetario sin sufrir: cómo ir y sacar entradas #Shorts",
+    "description": "Planetario Galileo Galilei, Palermo: inaugurado en 1966, con un meteorito del Chaco en la terraza de entrada. Cómo ir y cómo sacar la entrada, en 3 pasos. https://www.chehagamos.com/lugares/planetario\n\nMúsica: «Pump», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires\nFotos: Mariano Gilioli (CC BY-SA 4.0), Martín A. Aurand (CC BY-SA 4.0), Virlacal (CC BY-SA 4.0), Luis Argerich (CC BY 2.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/planetario",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026): el Planetario Galileo Galilei.",
+    "musica": "Música: «Pump», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/bienes/planetario",
+    "https://entradasba.buenosaires.gob.ar/espacios/89",
+    "https://turismo.buenosaires.gob.ar/en/atractivo/galileo-galilei-planetarium",
+    "https://en.wikipedia.org/wiki/Galileo_Galilei_Planetarium"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Planetario sin sufrir",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966.\n\n1. Andá al Parque Tres de Febrero, sobre Av. Sarmiento y Belisario Roldán.\n2. Entrá al sitio oficial y mirá las funciones.\n3. Sacá la entrada en Entradas BA.\nDe yapa: en la terraza de entrada hay un meteorito del Chaco.\n\nGuardalo y mandáselo al que nunca fue. Confirmalo en la fuente: chehagamos.com\n\nMúsica: «Pump», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Mariano Gilioli (CC BY-SA 4.0), Martín A. Aurand (CC BY-SA 4.0), Virlacal (CC BY-SA 4.0), Luis Argerich (CC BY 2.0), Wikimedia Commons.\n\n#buenosaires #planetario #palermo"
+  },
+  "facebook": {
+    "text": "El Planetario Galileo Galilei, inaugurado en 1966, está en el Parque Tres de Febrero (Palermo). Las funciones y las entradas se miran en el sitio oficial. De yapa: en la terraza de entrada hay un meteorito del Chaco. Más planes así: https://www.chehagamos.com/lugares/planetario"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Planetario sin sufrir",
+    "caption": "Cómo ir y sacar entradas al Planetario, en 3 pasos. Guardalo. #buenosaires #planetario #palermo #quehacer"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
