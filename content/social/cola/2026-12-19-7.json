@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "1913: el primer subte de Latinoamérica ya era porteño #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/lugares",
   "piezaDelDueno": {
@@ -57,10 +57,10 @@
     "caption": "1913 y Buenos Aires ya tenía subte. ¿Cuál es tu estación favorita de la A? #buenosaires #subte #historia"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
-    "posicion": 4,
-    "total": 6,
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 7,
     "rol": "sigue"
   }
 }

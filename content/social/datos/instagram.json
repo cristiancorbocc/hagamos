@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-18T16:55:18.588Z",
+  "fetchedAt": "2026-12-18T18:32:50.869Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 73,
+    "followers_count": 74,
     "follows_count": 2,
     "media_count": 104
   },
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 30,
-        "views": 42,
+        "reach": 56,
+        "views": 70,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -35,16 +35,16 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 31,
+      "like_count": 39,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 829,
-        "views": 997,
-        "saved": 8,
-        "shares": 5,
-        "total_interactions": 45
+        "reach": 1074,
+        "views": 1232,
+        "saved": 12,
+        "shares": 9,
+        "total_interactions": 61
       }
     },
     {
@@ -57,7 +57,7 @@
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
         "reach": 95,
-        "views": 65,
+        "views": 66,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -73,7 +73,7 @@
       "timestamp": "2026-12-17T23:29:54+0000",
       "insights": {
         "reach": 104,
-        "views": 65,
+        "views": 66,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -88,8 +88,8 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 110,
-        "views": 83,
+        "reach": 111,
+        "views": 86,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5
@@ -105,7 +105,7 @@
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
         "reach": 111,
-        "views": 123,
+        "views": 124,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -121,7 +121,7 @@
       "timestamp": "2026-12-17T15:30:04+0000",
       "insights": {
         "reach": 113,
-        "views": 125,
+        "views": 128,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -131,16 +131,16 @@
       "id": "18655524733041117",
       "caption": "¿Sabías que desde Constitución llegás en tren a una ciudad planificada de 1882? Es La Plata: una hora y pico en el Roca.\n\n1. La Catedral, neogótica, con torres ",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhDBP7rIpt9/",
       "timestamp": "2026-12-17T11:00:10+0000",
       "insights": {
         "reach": 120,
-        "views": 134,
+        "views": 135,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
@@ -153,7 +153,7 @@
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
         "reach": 525,
-        "views": 611,
+        "views": 612,
         "saved": 4,
         "shares": 2,
         "total_interactions": 19
@@ -169,7 +169,7 @@
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
         "reach": 1359,
-        "views": 1521,
+        "views": 1522,
         "saved": 24,
         "shares": 24,
         "total_interactions": 73
@@ -185,7 +185,7 @@
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
         "reach": 112,
-        "views": 132,
+        "views": 133,
         "saved": 2,
         "shares": 3,
         "total_interactions": 5
@@ -200,8 +200,8 @@
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 111,
-        "views": 125,
+        "reach": 112,
+        "views": 127,
         "saved": 0,
         "shares": 2,
         "total_interactions": 4
@@ -264,8 +264,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1358,
-        "views": 1609,
+        "reach": 1360,
+        "views": 1613,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -329,7 +329,7 @@
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
         "reach": 147,
-        "views": 175,
+        "views": 180,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7

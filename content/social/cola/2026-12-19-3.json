@@ -3,7 +3,7 @@
   "publishAt": "08:00",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/lugares",
   "piezaDelDueno": {
@@ -56,10 +56,10 @@
     "caption": "48 barrios. ¿En cuántos estuviste? #buenosaires #barrios #parquechas"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
     "posicion": 1,
-    "total": 6,
-    "rol": "sigue"
+    "total": 7,
+    "rol": "abre"
   }
 }

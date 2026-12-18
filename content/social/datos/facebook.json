@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-18T16:55:21.175Z",
+  "fetchedAt": "2026-12-18T18:34:59.060Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111366529566504",
+      "createdAt": "2026-12-18T18:34:09+0000",
+      "url": "https://www.facebook.com/reel/1784452549975450/",
+      "text": "Buenos Aires tiene 90 Bares Notables, según la Ciudad:\neste año se sumaron 12, del Café Rivas en San Telmo al Cortázar en Almagro. ¿Cuántos te faltan? https://w",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111322051566504",
       "createdAt": "2026-12-18T15:32:14+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-15T15:30:30+0000",
       "url": "https://www.facebook.com/reel/1848290513164912/",
       "text": "¿Mito o verdad? Tres datos porteños: la Casa Rosada, el Puente de la Mujer y el Palacio Barolo. ¿Cuántas sacaste?\nMás juegos de Buenos Aires: https://www.chehag",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110161669566504",
-      "createdAt": "2026-12-15T11:00:28+0000",
-      "url": "https://www.facebook.com/reel/1176118438677514/",
-      "text": "Queda una sola función, y es gratis: cine en el Centro Cultural Recoleta, el jueves 17.\nUna superheroína retirada de 75 años y el documental sobre la abuela de ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
