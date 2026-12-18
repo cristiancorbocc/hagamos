@@ -857,3 +857,10 @@ banners
 reel
 reels
 scripts
+clown
+curaduría
+concert
+confirmala
+arteba
+ponelas
+flyer

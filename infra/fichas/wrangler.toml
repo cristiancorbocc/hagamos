@@ -1,11 +1,14 @@
-# Worker del formulario "Mejorar mi ficha": ver worker.mjs y README.md. Lo sube .github/workflows/fichas-worker.yml.
+# Worker de los formularios "Mejorar mi ficha" y "Publicá tu evento gratis": ver worker.mjs y README.md. Lo sube .github/workflows/fichas-worker.yml.
 name = "fichas"
 main = "worker.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = false
 
 # Solo esta ruta: el resto del sitio lo sigue sirviendo Cloudflare Pages.
-routes = [{ pattern = "www.chehagamos.com/api/ficha", zone_name = "chehagamos.com" }]
+routes = [
+  { pattern = "www.chehagamos.com/api/ficha", zone_name = "chehagamos.com" },
+  { pattern = "www.chehagamos.com/api/evento", zone_name = "chehagamos.com" },
+]
 
 [vars]
 REMITENTE = "fichas@chehagamos.com"

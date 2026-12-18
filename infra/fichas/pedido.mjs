@@ -63,15 +63,15 @@ export function validarPedido(campos, fotos) {
   return { pedido: { id, nombre, apellido, email, datos: parrafo(campos.datos, 1500) } };
 }
 
-function base64(bytes) {
+export function base64(bytes) {
   let bin = '';
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(bin).replace(/.{1,76}/g, '$&\r\n');
 }
 
-const utf8 = (s) => new TextEncoder().encode(s);
+export const utf8 = (s) => new TextEncoder().encode(s);
 /** Asunto en UTF-8 codificado (RFC 2047): ni tildes ni nada del visitante puede romper la cabecera. */
-const cabecera = (s) => `=?UTF-8?B?${btoa(String.fromCharCode(...utf8(s)))}?=`;
+export const cabecera = (s) => `=?UTF-8?B?${btoa(String.fromCharCode(...utf8(s)))}?=`;
 
 /** Cuerpo de texto del mail que recibe chehagamos@gmail.com (lo lee la tarea de las 9:07). */
 export function textoPedido(p, cantidadFotos) {

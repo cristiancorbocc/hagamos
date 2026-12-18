@@ -18,13 +18,18 @@ import { zoneOfBarrio } from './zones.ts';
 type Json = Record<string, unknown>;
 
 export interface Boleteria {
-  id: 'livepass' | 'allaccess';
+  id: 'livepass' | 'allaccess' | 'alpogo' | 'eventbrite';
   nombre: string;
   base: string;
   /** Páginas con links a fichas y el rubro que se asume si la ficha no dice uno más preciso. */
   listados: Array<{ url: string; categoria: string }>;
   /** Camino de una ficha (sin dominio), para sacar los links de los listados. */
   ficha: RegExp;
+  /**
+   * Sitemaps con las URLs de las fichas (17/12/2026), para las boleterías que los declaran en su robots.txt. Se leen en
+   * lugar de los listados (el .gz se descomprime). Las fichas son los <loc> del dominio que cumplen `ficha`.
+   */
+  sitemaps?: string[];
   /** Fecha AAAA-MM-DD que trae el link de la ficha, si la trae (para no pedir lo que ya pasó). */
   fechaEnLink?: (camino: string) => string | null;
 }
@@ -56,6 +61,25 @@ export const BOLETERIAS: Record<Boleteria['id'], Boleteria> = {
     ],
     ficha: /^\/event\/[a-z0-9-]+$/,
   },
+  // Sitemap en lugar de listados (17/12/2026). Alpogo: su robots.txt deja todo a los robots comunes (bloquea solo a los
+  // de IA). Eventbrite Argentina: el propio robots.txt declara el sitemap de eventos y las fichas /e/ no están vedadas.
+  // El filtro de CABA lo hace cada ficha (localidad y coordenadas). Ambos publican schema.org Event en cada ficha.
+  alpogo: {
+    id: 'alpogo',
+    nombre: 'Alpogo',
+    base: 'https://alpogo.com',
+    listados: [],
+    sitemaps: ['https://alpogo.com/sitemap-dynamic.xml'],
+    ficha: /^\/evento\/[a-z0-9-]+$/,
+  },
+  eventbrite: {
+    id: 'eventbrite',
+    nombre: 'Eventbrite',
+    base: 'https://www.eventbrite.com.ar',
+    listados: [],
+    sitemaps: ['https://www.eventbrite.com.ar/sitemap_xml/event_pages00.xml.gz'],
+    ficha: /^\/e\/[a-z0-9-]+$/,
+  },
 };
 
 export const BOLETERIA_LICENSE = 'Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite';
@@ -75,6 +99,19 @@ export function linksAFichas(html: string, b: Boleteria): string[] {
       camino = abs[2]!;
     }
     camino = camino.replace(/\/$/, '');
+    if (b.ficha.test(camino) && !out.includes(camino)) out.push(camino);
+  }
+  return out;
+}
+
+/** Caminos de ficha de un sitemap (XML ya leído): los <loc> del dominio de la boletería que cumplen `ficha`. */
+export function linksDeSitemap(xml: string, b: Boleteria): string[] {
+  const host = new URL(b.base).host.replace(/^www\./, '');
+  const out: string[] = [];
+  for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+    const abs = /^https?:\/\/(?:www\.)?([^/?#]+)(\/[^?#]*)(?:[?#].*)?$/.exec(m[1]!);
+    if (!abs || abs[1] !== host) continue;
+    const camino = abs[2]!.replace(/\/$/, '');
     if (b.ficha.test(camino) && !out.includes(camino)) out.push(camino);
   }
   return out;

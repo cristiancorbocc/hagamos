@@ -179,6 +179,7 @@ export type EventName =
   | 'add_to_calendar' // agendó una actividad (clave)
   | 'directions_click' // tocó Cómo llegar (clave)
   | 'mejorar_ficha' // formulario "¿Es tu lugar? Mejorar mi ficha": abrir, enviado o error_<código> (item_id = lugar)
+  | 'publica_evento' // formulario "Publicá tu evento gratis": enviado o error_<código>
   | 'filtro' // cambió un filtro en agenda, lugares, mapa o escapadas (content_type = página; when, momento, where, tipo, free, abierto, results)
   | 'blog_cta' // desde un artículo, fue a otra parte del sitio
   | 'blog_read_50' // leyó la mitad de una guía (item_id = guía, label = temas)

@@ -20,6 +20,8 @@ aplica la rutina diaria de las 9 y cualquier sesión que atienda un mail a mano.
 
 ## 2. Quién y cuándo
 
+También llegan propuestas desde el formulario **Publicá tu evento gratis** (www.chehagamos.com/publica-tu-evento, 17/12/2026, solo CABA): el mail viene de fichas@chehagamos.com con asunto "Propuesta de evento: …", trae nombre, día y hora, lugar, dirección, barrio, link público, quien manda y, a veces, la imagen adjunta, y dice "NO PUBLICAR TODAVÍA". Se trata igual que cualquier otra propuesta (sección 3): se valida en el link o en la fuente oficial, se responde al mail de "Reply-To" y, si falta algo, modelo A.
+
 | Qué | Dónde |
 |---|---|
 | Rutina diaria, 09:00 ART | Tarea programada **local** de la app de escritorio, `che-hagamos-propuestas-difusion` (las rutinas de la nube no llegan a Gmail). Corre con la compu prendida y la app abierta; si estaba cerrada, corre al abrirla. |

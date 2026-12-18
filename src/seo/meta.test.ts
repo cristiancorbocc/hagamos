@@ -128,6 +128,7 @@ describe('páginas y metadatos', () => {
       ['/publicidad', 'publicidad.html'],
       ['/fotosbuenosaires', 'fotosbuenosaires.html'],
       ['/para-lugares', 'para-lugares.html'],
+      ['/publica-tu-evento', 'publica-tu-evento.html'],
       ['/en', 'en.html'],
       ['/en/whats-on', 'en/whats-on.html'],
       ['/arma-tu-salida', 'arma-tu-salida.html'],
@@ -197,8 +198,8 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + 1 + ESCAPADAS_AVION.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3 + 3 + 1 + 1 + 1 - BARRIOS_TODOS.filter((b) => !barrioIndexable(b)).length); // las páginas de barrio con menos de 2 lugares van noindex y fuera del sitemap (11/12/2026)
-    // (siguen: +1: /como-nos-financiamos (12/12/2026); +1: /para-lugares (15/12/2026); +1: /publicidad (17/12/2026); 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026); +3: /en/guides, /en/whats-on y /en/day-trips (PRO-04, 10/12/2026); 1 + ESCAPADAS_AVION: /escapadas/en-avion y cada destino (11/12/2026)
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + 1 + ESCAPADAS_AVION.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3 + 3 + 1 + 1 + 1 + 1 - BARRIOS_TODOS.filter((b) => !barrioIndexable(b)).length); // las páginas de barrio con menos de 2 lugares van noindex y fuera del sitemap (11/12/2026)
+    // (siguen: +1: /como-nos-financiamos (12/12/2026); +1: /para-lugares (15/12/2026); +1: /publicidad (17/12/2026); +1: /publica-tu-evento (17/12/2026); 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026); +3: /en/guides, /en/whats-on y /en/day-trips (PRO-04, 10/12/2026); 1 + ESCAPADAS_AVION: /escapadas/en-avion y cada destino (11/12/2026)
   });
 
   it('llms.txt enumera las ideas con enlace', () => {

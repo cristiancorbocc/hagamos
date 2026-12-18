@@ -3431,7 +3431,262 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Llevá ropa cómoda si querés sumarte a una clase; piden inscripción antes. Confirmá días y horarios en la fuente.',
     source: 'https://www.iprofesional.com/recreo/405798-en-que-lugares-de-la-ciudad-puedo-hacer-deportes-gratis',
   },
-};
+
+  'rojo-tango': {
+    about: 'Espectáculo de tango en Puerto Madero, con propuesta gastronómica propia en el mismo lugar. Queda en Martha Salotti 445, en Puerto Madero. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'Combinalo con una caminata por los diques de Puerto Madero, que ya está en la guía.',
+    source: 'https://www.rojotango.com/',
+  },
+  'gala-tango': {
+    about: 'Show de tango tradicional con cena y clases de tango, en pleno centro porteño. Queda en 5 de Julio 434, en Monserrat. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'Queda a unas cinco cuadras de Plaza de Mayo: sirve para armar una noche de tango después de caminar el centro histórico.',
+    source: 'https://galatango.com/',
+  },
+  'casa-sofia': {
+    about: 'Casa de cultura y política de Palermo, sobre la calle Fitz Roy. Queda en Fitz Roy 1327, en Palermo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Antes de ir, mirá en su sitio qué actividad hay ese día: el espacio funciona por propuestas.',
+    source: 'https://casasofia.org.ar/',
+  },
+  'centro-cultural-rojas': {
+    about: 'Centro cultural de la UBA sobre Corrientes, con espacio escénico, sala de cine y talleres. Queda en Av. Corrientes 2038, en Balvanera. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Es un plan para armar sobre Corrientes: después podés seguir por las librerías y teatros de la avenida.',
+    source: 'https://www.rojas.uba.ar/',
+  },
+  'emergente-club-almagro': {
+    about: 'Centro cultural con tres sedes: shows, fiestas, teatro y comunidad, con base en Almagro. Queda en Francisco Acuña de Figueroa 1030, en Almagro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Tiene más de una sede: confirmá en su sitio cuál es la de la actividad que te interesa.',
+    source: 'https://elemergente.com.ar/',
+  },
+  'congo-club-cultural': {
+    about: 'Club cultural con salón grande, jardín arbolado y patio techado: bar con música en vivo y espacio al aire libre. Queda en Honduras 5329, en Palermo. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'El jardín lo hace buen plan de noche templada; mirá la agenda de shows en su sitio antes de ir.',
+    source: 'https://congoclubcultural.com.ar/',
+  },
+  'chela-parque-patricios': {
+    about: 'Espacio de cultura, comunidad y tecnología en Parque Patricios, con música y propuestas colectivas. Queda en Iguazú 451, en Parque Patricios. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Parque Patricios es el barrio del Distrito Tecnológico: podés sumar una vuelta por el parque.',
+    source: 'https://chela.org.ar/',
+  },
+  'centro-cultural-espana-buenos-aires': {
+    about: 'Centro cultural con programación de cine, diversidad y géneros, y otras propuestas que se consultan por fecha. Queda en Paraná 1159, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Su agenda se filtra por fecha en el sitio oficial: elegí el día y mirá qué hay antes de ir.',
+    source: 'https://cceba.aecid.es/',
+  },
+  'panda-rojo-espacio-cultural': {
+    about: 'Espacio cultural cerca de la estación Once, con talleres, clases, seminarios y festivales. Queda en Sarmiento 3096, en Balvanera. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Está a metros de la línea Sarmiento: llegar en tren o subte es lo más fácil.',
+    source: 'https://pandarojo.com.ar/',
+  },
+  'sociedad-luz': {
+    about: 'Espacio de Barracas con biblioteca y sala escénica, que organiza ciclos de cine y encuentros. Queda en Suárez 1301, en Barracas. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá si hay ciclo de cine esa semana y combinalo con una vuelta por Barracas.',
+    source: 'https://sociedadluz.org.ar/',
+  },
+  'calvaresi-contemporaneo': {
+    about: 'Galería de arte contemporáneo en San Telmo: un espacio de encuentro entre distintos lenguajes artísticos. Queda en Defensa 1136, en San Telmo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda sobre Defensa: sumala a la vuelta por la feria y los anticuarios de San Telmo.',
+    source: 'https://www.calvaresicontemporaneo.com/',
+  },
+  'fundacion-beethoven': {
+    about: 'Fundación con auditorio que ofrece espectáculos, talleres, muestras y festivales. Queda en Av. Santa Fe 1452, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Revisá su cartelera: los conciertos y ciclos cambian cada semana.',
+    source: 'https://fundacionbeethoven.com.ar/',
+  },
+  'barro-arte-contemporaneo': {
+    about: 'Galería de arte contemporáneo en La Boca, con muestras con curaduría que cambian durante el año. Queda en Caboto 531, en La Boca. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Combinala con Caminito, la Fundación Proa y la Usina del Arte, que están cerca.',
+    source: 'https://www.barro.cc/',
+  },
+  'cafe-vinilo': {
+    about: 'Café concert de Palermo con shows de música en vivo de distintos géneros todas las noches. Queda en Gorriti 3780, en Palermo. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'Mirá la programación y comprá la entrada en su sitio oficial antes de ir.',
+    source: 'https://cafevinilo.com.ar/',
+  },
+  'fundacion-klemm': {
+    about: 'Fundación de arte en Retiro que organiza muestras y el Premio Klemm. Queda en Av. Marcelo T. de Alvear 626, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda a pasos de la Plaza San Martín: se combina bien con un paseo por Retiro.',
+    source: 'https://www.klemm.org.ar/',
+  },
+  'artexarte': {
+    about: 'Espacio de exposiciones de Villa Crespo, con muestras y el Premio ArtexArte. Queda en Lavalleja 1062, en Villa Crespo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá la muestra actual en su sitio y seguí la tarde por las calles de Villa Crespo.',
+    source: 'https://artexarte.com.ar/',
+  },
+  'galeria-jorge-mara-la-ruche': {
+    about: 'Galería de arte de Recoleta con exposición actual, artistas representados y ferias. Queda en Paraná 1133, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Sobre la calle Paraná hay otras galerías: Otto está en la misma cuadra.',
+    source: 'https://www.jorgemaralaruche.com.ar/',
+  },
+  'galeria-rolf-art': {
+    about: 'Galería de arte de Retiro con muestras individuales y presencia en ferias internacionales. Queda en Esmeralda 1353, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Esmeralda 1357 es la galería Vasari: dos galerías en una misma vereda.',
+    source: 'https://rolfart.com.ar/',
+  },
+  'galeria-vasari': {
+    about: 'Galería que exhibe artistas argentinos desde las vanguardias de 1960 hasta la actualidad. Queda en Esmeralda 1357, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda pegada a Rolf Art: se pueden recorrer las dos en la misma visita.',
+    source: 'https://www.galeriavasari.com.ar/',
+  },
+  'galeria-otto': {
+    about: 'Galería de arte de Recoleta sobre la calle Paraná, con muestras de artistas actuales. Queda en Paraná 1158, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda a pocos metros de Jorge Mara - La Ruche: podés ver las dos en la misma recorrida.',
+    source: 'https://ottogaleria.com/',
+  },
+  'galeria-praxis': {
+    about: 'Galería fundada en 1977 por Miguel Kehayoglu, con sede en Buenos Aires y Nueva York. Queda en Arenales 1311, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda cerca de la Plaza San Martín y de las galerías de Esmeralda.',
+    source: 'https://www.praxis-art.com/',
+  },
+  'galeria-ruth-benzacar': {
+    about: 'Galería fundada en 1965 por Ruth Benzacar, comprometida con el arte contemporáneo argentino. Queda en Juan Ramírez de Velasco 1287, en Villa Crespo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Revisá su sitio: muestra la exposición actual y las próximas.',
+    source: 'https://ruthbenzacar.com/',
+  },
+  'mcmc-galeria': {
+    about: 'Galería de Palermo, sobre Figueroa Alcorta, que participa en ferias de arte como arteba. Queda en Av. Figueroa Alcorta 3032, en Palermo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda sobre Figueroa Alcorta, cerca del MALBA, que está en la guía.',
+    source: 'https://mcmcgaleria.com/',
+  },
+  'galerias-witcomb': {
+    about: 'Galería de arte argentino y latinoamericano que además convoca el Premio Witcomb de las Artes Visuales. Queda en Rodríguez Peña 1050, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Está cerca de Santa Fe y Callao: podés sumarla a una tarde por Recoleta.',
+    source: 'https://galeriaswitcomb.com.ar/',
+  },
+  'museo-barrio-de-flores': {
+    about: 'El primer museo dedicado a un barrio de Buenos Aires: historia, objetos y patrimonio de San José de Flores. Queda en Coronel Ramón L. Falcón 1893, en Flores. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Combinalo con la Plaza Flores y la Basílica de San José de Flores, que están en la guía.',
+    source: 'https://museobarriodeflores.com.ar/',
+  },
+  'museo-casa-ricardo-rojas': {
+    about: 'Casa del escritor Ricardo Rojas convertida en museo, con ciclos de lectura y actividades. Queda en Charcas 2837, en Recoleta. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Fijate si hay ciclos de lectura o actividades especiales el día que querés ir.',
+    source: 'https://museorojas.cultura.gob.ar/',
+  },
+  'museo-emigracion-gallega': {
+    about: 'Museo de la Federación de Asociaciones Gallegas sobre la historia de la emigración gallega a la Argentina. Queda en Chacabuco 955, en San Telmo. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en San Telmo: sumalo a la vuelta por el barrio.',
+    source: 'https://www.fsgallegas.org.ar/',
+  },
+  'museo-del-holocausto': {
+    about: 'Museo que recuerda el Holocausto y trabaja la memoria y la educación, con visitas individuales y grupales. Queda en Montevideo 919, en Recoleta. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Mirá en su sitio cómo se coordinan las visitas antes de ir.',
+    source: 'https://www.museodelholocausto.org.ar/',
+  },
+  'museo-kosice': {
+    about: 'Taller del artista de vanguardia Gyula Kosice, con más de 200 obras originales de escultura cinética y arte con agua. Queda en Humahuaca 4662, en Almagro. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en Almagro: sumalo a una vuelta por el Abasto y Palermo.',
+    source: 'https://www.kosice.com.ar/',
+  },
+  'museo-malvinas': {
+    about: 'Museo sobre la historia y la causa de Malvinas, con actividades especiales en vacaciones de invierno. Queda en Núñez. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en el predio de la ex ESMA, donde también está el Espacio Memoria: hay más para ver en la misma zona.',
+    source: 'https://museomalvinas.cultura.gob.ar/',
+  },
+  'museo-mitre': {
+    about: 'Casona colonial de 1785 donde vivió Bartolomé Mitre, convertida en museo con su colección. Queda en San Martín 336, en San Nicolás. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en el microcentro: combinalo con la Manzana de las Luces y la Plaza de Mayo.',
+    source: 'https://museomitre.cultura.gob.ar/',
+  },
+  'cinema-devoto': {
+    about: 'Cine de barrio en Villa Devoto, con cartelera de estrenos y venta de entradas por internet. Queda en Pedro Varela 4866, en Villa Devoto. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Un plan fácil para completar una tarde por Villa Devoto y la Plaza Arenales.',
+    source: 'https://web.cinemadevoto.com.ar/',
+  },
+  'espacio-aguirre': {
+    about: 'Sala de teatro y escuela de clown en Villa Crespo, con bar, funciones y muestras. Queda en Aguirre 1270, en Villa Crespo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Mirá en su sitio la cartelera y las muestras antes de ir.',
+    source: 'https://www.espacioaguirre.com.ar/',
+  },
+  'teatro-el-alambique': {
+    about: 'Centro cultural con teatro y espacio de formación, en Villa Pueyrredón. Queda en Griveo 2350, en Villa Pueyrredón. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Está en el noroeste de la Ciudad: confirmá el cómo llegar con el mapa antes de ir.',
+    source: 'https://teatroelalambique.com/',
+  },
+  'hasta-trilce': {
+    about: 'Sala teatral de Almagro con bar, formación y radio, que también organiza ciclos de tango. Queda en Maza 177, en Almagro. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'El bar sirve para llegar antes de la función; mirá la programación en su sitio.',
+    source: 'https://hastatrilce.com.ar/',
+  },
+  'tadron-teatro': {
+    about: 'Sala de teatro de Palermo con cartelera de espectáculos, cursos y talleres. Queda en Coronel Niceto Vega 4802, en Palermo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Hay ciclos con entrada libre y gratuita: mirá en su sitio cuáles son.',
+    source: 'https://www.tadronteatro.com.ar/',
+  },
+  'microteatro-buenos-aires': {
+    about: 'Obras de 15 minutos para unas 20 personas en salas muy chicas, un formato teatral íntimo. Queda en Serrano 1139, en Villa Crespo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Como cada obra dura poco, se pueden ver varias en una misma noche.',
+    source: 'https://www.microteatro.com.ar/',
+  },
+  'teatro-picadero': {
+    about: 'Teatro de Balvanera con bar, en una calle que lleva el nombre del autor de tangos. Queda en Enrique Santos Discépolo 1857, en Balvanera. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Mirá la cartelera en su sitio: cambia de una temporada a otra.',
+    source: 'https://www.teatropicadero.com.ar/',
+  },
+  'casa-brandon': {
+    about: 'Espacio cultural de Villa Crespo con proyecciones y actividades por la igualdad de derechos. Queda en Luis María Drago 236, en Villa Crespo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá la programación del día en su sitio: algunas propuestas son a colaboración.',
+    source: 'https://brandon.org.ar/',
+  },
+  'espacio-cultural-san-andres': {
+    about: 'Espacio cultural de la Iglesia Presbiteriana San Andrés, en Monserrat, con calendario de eventos. Queda en Perú 352, en Monserrat. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda cerca de la Manzana de las Luces: se combina con una vuelta por Monserrat.',
+    source: 'https://sanandres.org.ar/',
+  },
+  'archibrazo': {
+    about: 'Centro cultural de Almagro que cuenta 60 años de imprenta, de 1966 a 2026. Queda en Mario Bravo 441, en Almagro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Revisá en su sitio la actividad del día antes de ir.',
+    source: 'https://www.archibrazo.org/',
+  },
+  'la-galera-encantada': {
+    about: 'Sala de teatro de Palermo con funciones para escuelas y cursos durante el año. Queda en Humboldt 1591, en Palermo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Mirá en su sitio qué funciones hay antes de ir; algunas son pensadas para chicos.',
+    source: 'https://www.lagaleraencantada.com.ar/',
+  },
+  'museo-notarial': {
+    about: 'Museo del notariado argentino en Recoleta, que participa de la Noche de los Museos. Queda en Av. Callao 1542, en Recoleta. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda sobre Callao, a pasos del Cementerio de la Recoleta.',
+    source: 'https://www.museonotarial.org.ar/',
+  },
+  'cine-gaumont': {
+    about: 'Sala de cine del INCAA, a pocas cuadras del Congreso, con ciclos de cine argentino. Queda en Av. Rivadavia 1635, en San Nicolás. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá los ciclos y funciones en el sitio del INCAA antes de ir.',
+    source: 'https://www.incaa.gob.ar/',
+  },
+  'plaza-canada': {
+    about: 'Plaza Canadá es una plaza de 1,0 hectáreas en Retiro, registrado en el catastro de espacios verdes públicos de la Ciudad. Queda junto a la estación Retiro, a pasos de las terminales de trenes.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-de-las-victorias': {
+    about: 'Parque de las Victorias es un parque de 74,9 hectáreas en Villa Lugano, registrado en el catastro de espacios verdes públicos de la Ciudad. Es uno de los espacios verdes más extensos del sur de la Ciudad.',
+    tip: 'Es grande: mirá el mapa para elegir por qué entrada ir y llevá agua y mate.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'plaza-republica-oriental-del-uruguay': {
+    about: 'Plaza República Oriental del Uruguay es una plaza de 3,0 hectáreas en Recoleta, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-pioneros-de-la-antartida-argentina': {
+    about: 'Parque Pioneros de la Antártida Argentina es un parque de 4,1 hectáreas en Saavedra, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-de-flora-nativa-benito-quinquela-martin': {
+    about: 'Parque de Flora Nativa Benito Quinquela Martín es un parque de 2,4 hectáreas en La Boca, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-eva-duarte-de-peron': {
+    about: 'Parque Eva Duarte de Perón es un parque de 2,3 hectáreas en Puerto Madero, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-padre-carlos-mugica': {
+    about: 'Parque Padre Carlos Mugica es un parque de 4,4 hectáreas en Saavedra, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },};
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
 export const BARRIO_INTROS: Readonly<Record<string, string>> = {

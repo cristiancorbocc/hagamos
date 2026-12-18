@@ -6,6 +6,7 @@ import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { PERMISO_FICHA } from '../places/mejorarFicha';
 import { PLACES_PATH } from '../places/paths';
+import { PublicaEvento } from '../components/PublicaEvento';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
 // Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
@@ -43,6 +44,10 @@ export const LEGAL_PAGES = {
   'para-lugares': {
     title: 'Para bares, restaurantes y cafés',
     description: 'Si tu bar, restaurante o café está en Che, hagamos, mejorá su ficha gratis: mandanos fotos y corregí los datos por mail. Cómo validamos que sos del lugar y en cuánto tiempo se publica.',
+  },
+  'publica-tu-evento': {
+    title: 'Publicá tu evento gratis',
+    description: 'Si tenés una sala, tocás o organizás un plan en la Ciudad de Buenos Aires, mandanos tu evento gratis. Lo confirmamos en una fuente pública y, si se puede, lo sumamos a la agenda.',
   },
 } as const;
 
@@ -700,6 +705,32 @@ function Publicidad() {
     </>
   );
 }
+/** /publica-tu-evento (dueño, 17/12/2026): salas, artistas y organizadores de CABA mandan sus planes; no se publica solo. */
+function PublicaTuEvento() {
+  return (
+    <>
+      <p className="lead">
+        ¿Tenés una sala, tocás o organizás un plan en la Ciudad de Buenos Aires? Mandanoslo gratis y, si lo podemos confirmar,
+        lo sumamos a la <Link to="/agenda">agenda</Link>. No cobramos por publicar.
+      </p>
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li>Completá el formulario: nombre, día y hora, lugar con dirección y un link público.</li>
+        <li>Confirmamos el evento en una fuente pública (la web, la boletería o las redes oficiales del lugar o de quien organiza).</li>
+        <li>Si está todo, lo publicamos y te escribimos con el link. Si falta algo, te lo pedimos por mail.</li>
+      </ol>
+      <p>
+        Publicamos solo lo que se puede confirmar en una fuente pública. Por ahora, solo eventos de la Ciudad de Buenos Aires. Mandar
+        el formulario no garantiza la publicación. Si preferís, también podés escribirnos a <Mail />.
+      </p>
+      <PublicaEvento />
+      <p>
+        Tu nombre y tu mail los usamos solo para responderte sobre este evento. No los publicamos ni los compartimos. Más detalle en la{' '}
+        <Link to="/privacidad">política de privacidad</Link>.
+      </p>
+    </>
+  );
+}
 const BODY: Record<LegalSlug, () => ReactNode> = {
   'quienes-somos': AboutUs,
   privacidad: Privacy,
@@ -708,6 +739,7 @@ const BODY: Record<LegalSlug, () => ReactNode> = {
   'como-nos-financiamos': Financiacion,
   fotosbuenosaires: Photographers,
   'para-lugares': ParaLugares,
+  'publica-tu-evento': PublicaTuEvento,
   publicidad: Publicidad,
 };
 

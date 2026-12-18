@@ -42,3 +42,42 @@ esa casilla. El Worker solo puede escribirle a chehagamos@gmail.com (binding `se
 La prueba es real: en una ficha de comer y beber, tocá
 "Mejorar mi ficha", completá con datos de prueba y 3 fotos, y mandalo. En chehagamos@gmail.com tiene que llegar
 "Pedido de ficha: <id>" de fichas@chehagamos.com con las fotos adjuntas.
+
+# Formulario "Publicá tu evento gratis" (mismo Worker, ruta `/api/evento`)
+
+**Qué hace (dueño, 17/12/2026):** la página `www.chehagamos.com/publica-tu-evento` deja que salas, artistas y organizadores
+de la **Ciudad de Buenos Aires** (solo CABA) manden un plan: nombre, día y hora, sala, dirección, barrio, link público
+(web, boletería o Instagram), nombre y mail de quien manda, un comentario y una imagen opcional. El formulario va a
+`/api/evento`; el Worker lo valida del lado del servidor y manda **un mail a chehagamos@gmail.com** (asunto
+"Propuesta de evento: …", desde fichas@chehagamos.com, con la imagen adjunta si la hay). **No guarda ni publica nada**: la
+tarea diaria de propuestas de difusión (`docs/PROPUESTAS_DIFUSION.md`) lo verifica en una fuente pública antes de sumarlo
+a la agenda.
+
+**Qué valida el Worker (`evento.mjs`):** solo POST desde `https://www.chehagamos.com` (Origin), pedido de hasta ~4,3 MB, campo
+trampa `web` vacío y más de 3 segundos completando (si no, contesta "ok" sin mandar nada), nombre, día y hora, sala,
+dirección, barrio, casilla "es en CABA", link `http(s)` con dominio y sin usuario ni espacios (nunca `javascript:` ni
+`data:`), nombre y mail con formato válido, casilla de permiso, y a lo sumo una imagen JPEG, PNG o WebP de hasta 4 MB.
+Quita saltos de línea y caracteres de control (no se pueden inyectar cabeceras del mail) y recorta cada texto.
+
+**Costo:** cero. No hay servicios nuevos: es el mismo Worker, el mismo Email Routing y el mismo destino verificado.
+
+## Cómo lo despliega el dueño (unos 5 minutos, una sola vez)
+
+El Email Routing, el destino verificado y los permisos del token ya están hechos desde el 16/12/2026 (no hay que repetirlos).
+Solo hay que volver a subir el Worker, que ahora tiene la ruta nueva:
+
+1. Esperá a que el cambio esté en `main` (lo sube Claude con el resto del trabajo).
+2. Entrá a **github.com/cristiancorbocc/hagamos** → pestaña **Actions** → en la lista de la izquierda, **Worker de fichas**.
+   Si el push de `main` ya la disparó sola (el workflow arranca con cada cambio en `infra/fichas`), vas a ver una corrida
+   nueva arriba: pasá al punto 4. Si no hay corrida, seguí con el 3.
+3. Tocá **Run workflow** (a la derecha) → rama **main** → botón verde **Run workflow**.
+4. Esperá a que la corrida termine con la tilde verde (1 o 2 minutos). Si queda en rojo, abrila y copiale el error a Claude.
+5. **Probalo:** abrí `https://www.chehagamos.com/publica-tu-evento`, completá con datos de prueba (por ejemplo "Prueba" como
+   nombre, un link real y tu mail), marcá las dos casillas y tocá **Enviar mi evento**. Tiene que salir "Recibimos tu evento".
+   En chehagamos@gmail.com tiene que llegar "Propuesta de evento: Prueba" de fichas@chehagamos.com. Si lo ves en Spam,
+   marcalo como "No es spam".
+6. Mientras el paso 4 no esté hecho, la página sigue funcionando: muestra "No se pudo enviar. Probá de nuevo en un rato" y pide
+   escribir a chehagamos@gmail.com. No se pierde nada de lo que la persona cargó.
+
+Alternativa si querés subirlo desde tu compu: en PowerShell, dentro de la carpeta del proyecto,
+`cd infra\fichas` y después `& "C:\Users\ACER\.local\node\npx.cmd" wrangler deploy` (te pide loguearte en Cloudflare la primera vez).

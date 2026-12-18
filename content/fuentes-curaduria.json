@@ -100,7 +100,8 @@
       "estado": "ok",
       "alta": "2026-12-08",
       "origen": "catalogo-08-12",
-      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. robots.txt: Allow / con uso de referencia (08/12)."
+      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. robots.txt: Allow / con uso de referencia (08/12).",
+      "importador": "alpogo"
     },
     {
       "id": "eventbrite",
@@ -114,7 +115,8 @@
       "estado": "ok",
       "alta": "2026-12-08",
       "origen": "catalogo-08-12",
-      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. El robots.txt deja leer fichas sueltas, no listados ni calendarios: llegar a cada ficha desde WebSearch."
+      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. El robots.txt deja leer fichas sueltas, no listados ni calendarios: llegar a cada ficha desde WebSearch.",
+      "importador": "eventbrite"
     },
     {
       "id": "passline",
@@ -380,9 +382,10 @@
       "barrio": "Palermo",
       "tipo": "sala",
       "estado": "ok",
-      "nota": "",
+      "nota": " Desde el 17/12/2026 el robot de las 03:30 lee el JSON-LD de su portada (src/events/salas.ts, fuente salas-abiertas: cuando se sumen más salas a SALAS_ABIERTAS, este vínculo cubre a todas).",
       "vertical": "salas",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "salas-abiertas"
     },
     {
       "id": "cafe-vinilo",
@@ -1429,6 +1432,283 @@
       "nota": "Fuente oficial de la Ciudad: una página por espacio (/espacios/<id>; 89 = Planetario) con todos sus eventos. Bloquea a los servidores de afuera: desde la nube leerla con scripts/firecrawl-scrape.mjs, que entra desde Argentina por 1 crédito (probado 17/12/2026). Leer el listado del espacio, nunca ficha por ficha. Solo hechos: qué, cuándo, dónde.",
       "vertical": "ticketeras",
       "acceso": "js"
+    },
+    {
+      "id": "cceba",
+      "nombre": "Centro Cultural de España en Buenos Aires (CCEBA)",
+      "categoria": "salas",
+      "url": "https://cceba.org.ar",
+      "barrio": "San Nicolás",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Cine, muestras y música, mucho gratis.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "goethe-ba",
+      "nombre": "Goethe-Institut Buenos Aires",
+      "categoria": "salas",
+      "url": "https://www.goethe.de/ins/ar/es/ver.cfm",
+      "barrio": "Recoleta",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Cine y charlas, mucho gratis.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "alianza-francesa",
+      "nombre": "Alliance Française de Buenos Aires",
+      "categoria": "salas",
+      "url": "https://www.alianzafrancesa.org.ar",
+      "barrio": "Retiro",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Muestras, cine y música.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "iic-ba",
+      "nombre": "Istituto Italiano di Cultura de Buenos Aires",
+      "categoria": "salas",
+      "url": "https://iicbuenosaires.esteri.it",
+      "barrio": "Recoleta",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "cc-borges",
+      "nombre": "Centro Cultural Borges",
+      "categoria": "salas",
+      "url": "https://www.ccborges.org.ar",
+      "barrio": "Retiro",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Muestras, danza y música.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "fundacion-osde",
+      "nombre": "Espacio de Arte Fundación OSDE",
+      "categoria": "salas",
+      "url": "https://www.fundacionosde.org.ar",
+      "barrio": "San Nicolás",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Muestras gratis.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "cc-rojas",
+      "nombre": "Centro Cultural Ricardo Rojas (UBA)",
+      "categoria": "salas",
+      "url": "https://www.rojas.uba.ar",
+      "barrio": "Balvanera",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Teatro, música y cursos; desde la nube no abre: firecrawl-scrape.mjs entra desde Argentina.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "derecho-uba",
+      "nombre": "Facultad de Derecho UBA: conciertos y actividades culturales",
+      "categoria": "salas",
+      "url": "https://www.derecho.uba.ar",
+      "barrio": "Recoleta",
+      "tipo": "sala",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Conciertos gratis los fines de semana.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "biblioteca-nacional",
+      "nombre": "Biblioteca Nacional Mariano Moreno",
+      "categoria": "cine-libros",
+      "url": "https://www.bn.gov.ar",
+      "barrio": "Recoleta",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Charlas, cine, muestras y visitas, gratis.",
+      "vertical": "cine-libros",
+      "acceso": "libre"
+    },
+    {
+      "id": "visitas-ciudad",
+      "nombre": "Visitas guiadas gratis de la Ciudad (Turismo BA)",
+      "categoria": "agenda-publica",
+      "url": "https://turismo.buenosaires.gob.ar/es/article/visitas-guiadas",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Planes que se repiten cada semana.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "casa-rosada-visitas",
+      "nombre": "Casa Rosada: visitas guiadas",
+      "categoria": "agenda-publica",
+      "url": "https://www.casarosada.gob.ar",
+      "barrio": "Monserrat",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Visitas gratis con reserva.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "congreso-visitas",
+      "nombre": "Congreso de la Nación: visitas guiadas",
+      "categoria": "agenda-publica",
+      "url": "https://www.congreso.gob.ar",
+      "barrio": "Balvanera",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Visitas gratis.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "legislatura-visitas",
+      "nombre": "Legislatura porteña: visitas guiadas",
+      "categoria": "agenda-publica",
+      "url": "https://www.legislatura.gob.ar",
+      "barrio": "Monserrat",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Visitas gratis.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "amigos-astronomia",
+      "nombre": "Asociación Argentina Amigos de la Astronomía (Parque Centenario)",
+      "categoria": "agenda-publica",
+      "url": "https://www.asaramas.com.ar",
+      "barrio": "Caballito",
+      "tipo": "organizador",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Observaciones del cielo abiertas al público.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "carreras-calles",
+      "nombre": "Calendario de carreras de calle en CABA (maratones y 10K)",
+      "categoria": "agenda-publica",
+      "url": "https://www.clubdecorredores.com",
+      "barrio": "Varios",
+      "tipo": "agregador",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Solo para enterarse: cada carrera se verifica en la web de su organizador.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "afa-fixture",
+      "nombre": "Fixture oficial de la Liga Profesional (AFA)",
+      "categoria": "agenda-publica",
+      "url": "https://www.afa.com.ar",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Solo partidos en estadios de CABA; fecha y hora oficiales.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "hipodromo-palermo",
+      "nombre": "Hipódromo Argentino de Palermo: reuniones de carreras",
+      "categoria": "agenda-publica",
+      "url": "https://www.palermo.com.ar",
+      "barrio": "Palermo",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Entrada gratis a las carreras.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "liga-basquet",
+      "nombre": "Liga Nacional de Básquet: partidos en CABA",
+      "categoria": "agenda-publica",
+      "url": "https://www.laliganacional.com.ar",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Solo equipos con cancha en CABA.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "urba",
+      "nombre": "Unión de Rugby de Buenos Aires: fixture",
+      "categoria": "agenda-publica",
+      "url": "https://www.urba.org.ar",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Solo clubes con cancha en CABA.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "ba-celebra",
+      "nombre": "Buenos Aires Celebra: fiestas de colectividades",
+      "categoria": "agenda-publica",
+      "url": "https://buenosaires.gob.ar/cultura",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Buscar la página del ciclo; fiestas gratis en la calle.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "resident-advisor",
+      "nombre": "Resident Advisor: fiestas electrónicas en Buenos Aires",
+      "categoria": "salas",
+      "url": "https://ra.co/events/ar/buenosaires",
+      "barrio": "Varios",
+      "tipo": "agregador",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Revisar robots.txt antes de leer; si bloquea, solo para enterarse y verificar en la sala o el organizador.",
+      "vertical": "salas",
+      "acceso": "libre"
+    },
+    {
+      "id": "catedral",
+      "nombre": "Catedral Metropolitana de Buenos Aires: conciertos",
+      "categoria": "agenda-publica",
+      "url": "https://catedralbuenosaires.org.ar",
+      "barrio": "Monserrat",
+      "tipo": "organizador",
+      "estado": "por-verificar",
+      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Conciertos de Navidad y música sacra.",
+      "vertical": "agenda-publica",
+      "acceso": "libre"
+    },
+    {
+      "id": "venti",
+      "nombre": "Venti (API pública de la portada)",
+      "categoria": "ticketeras",
+      "url": "https://venti.com.ar",
+      "barrio": "Varios",
+      "tipo": "boleteria",
+      "estado": "ok",
+      "nota": "Desde el 17/12/2026 la lee el robot de las 03:30 por /api/home/* (su robots.txt la permite; 10 s entre pedidos por su Crawl-delay). Solo hechos: qué, cuándo, dónde y link. Solo eventos con coordenadas en CABA.",
+      "vertical": "ticketeras",
+      "acceso": "libre",
+      "importador": "venti"
     }
   ]
 }

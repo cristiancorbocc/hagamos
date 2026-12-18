@@ -22,6 +22,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 import { importComplejoTeatral } from '../src/events/complejoTeatral.ts';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { archivosEnv, fetchRawHtml, loadKey } from './firecrawl-scrape.mjs';
@@ -43,6 +44,7 @@ import {
   elegirFichas,
   eventosDeFicha,
   linksAFichas,
+  linksDeSitemap,
   PAUSA_FICHAS_MS,
   podarLeidas,
   type FichasLeidas,
@@ -50,6 +52,7 @@ import {
 import { robotsPermite } from '../src/events/robots.ts';
 import { importTeatrina, TEATRINA_INDICES, TEATRINA_SALAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
+import { importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, VENTI_API, type InformeSala } from '../src/events/salas.ts';
 import { ENABLED_SOURCES, type SourceEntry } from '../src/events/sources.ts';
 import {
   aliasDeArchivo,
@@ -171,6 +174,86 @@ async function fetchPermitido(url: string): Promise<string> {
   return fetchHtml(url, { planB: false });
 }
 
+/** Pide una URL de un sitio privado solo si su robots.txt lo deja y devuelve el cuerpo en bytes (JSON, XML o .gz), sin plan B. */
+async function pedirBytes(url: string, accept: string): Promise<Buffer> {
+  const u = new URL(url);
+  if (!robotsPermite(await robotsDe(url), `${u.pathname}${u.search}`)) throw new Error('robots.txt no deja leerla');
+  const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: accept }, signal: AbortSignal.timeout(30_000) });
+  if (!r.ok) throw new Error(`respondió ${r.status}`);
+  return Buffer.from(await r.arrayBuffer());
+}
+
+/** Sitemap XML (o .xml.gz) de una boletería; con robots.txt. */
+async function fetchSitemap(url: string): Promise<string> {
+  const bytes = await pedirBytes(url, 'application/xml,text/xml');
+  return (bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes).toString('utf8');
+}
+
+/** Salas con datos propios (SALAS_ABIERTAS): The Events Calendar, .ics o JSON-LD de la cartelera; 3 s entre pedidos. */
+async function readSalas(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  const today = todayInBuenosAires(now);
+  const events: AgendaEvent[] = [];
+  const informe: InformeSala = { totalInSource: 0, accepted: 0, rejected: [] };
+  let falla: unknown = null;
+  let leidas = 0;
+  for (const sala of SALAS_ABIERTAS) {
+    try {
+      if (leidas++ > 0) await sleep(3000);
+      const partes: Array<{ events: AgendaEvent[]; report: InformeSala }> = [];
+      if (sala.formato === 'tribe') {
+        let url = urlTribe(sala, today);
+        for (let pagina = 0; pagina < 4 && url; pagina++) {
+          if (pagina > 0) await sleep(3000);
+          const r = importTribe(JSON.parse((await pedirBytes(url, 'application/json')).toString('utf8')), sala, today);
+          partes.push(r);
+          url = r.siguiente;
+        }
+      } else if (sala.formato === 'ics') {
+        partes.push(importIcs((await pedirBytes(sala.url, 'text/calendar')).toString('utf8'), sala, today));
+      } else {
+        partes.push(importCartelera(await fetchPermitido(sala.url), sala, today));
+      }
+      for (const p of partes) {
+        events.push(...p.events);
+        informe.totalInSource += p.report.totalInSource;
+        informe.accepted += p.report.accepted;
+        informe.rejected.push(...p.report.rejected);
+      }
+    } catch (error) {
+      falla ??= error;
+      console.log(`::warning::${sala.nombre}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  if (informe.totalInSource === 0 && falla) throw falla;
+  const vigentes = events.filter((e) => inWindow(e, today));
+  return { events: vigentes, report: { id: source.id, name: source.name, ok: true, stale: false, total: informe.totalInSource, accepted: informe.accepted, inWindow: vigentes.length, rejected: informe.rejected.length } };
+}
+
+/** Venti: la API pública de la portada, página por página (10 s entre pedidos, su Crawl-delay). */
+async function readVenti(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  const today = todayInBuenosAires(now);
+  const events: AgendaEvent[] = [];
+  let total = 0;
+  let rejected = 0;
+  let paginas = 1;
+  for (let pagina = 1; pagina <= paginas; pagina++) {
+    if (pagina > 1) await sleep(10_000);
+    try {
+      const r = importVenti(JSON.parse((await pedirBytes(`${VENTI_API}?page=${pagina}`, 'application/json')).toString('utf8')), today);
+      if (pagina === 1) paginas = r.paginas;
+      events.push(...r.events);
+      total += r.report.totalInSource;
+      rejected += r.report.rejected.length;
+    } catch (error) {
+      if (pagina === 1) throw error;
+      console.log(`::warning::Venti página ${pagina}: ${error instanceof Error ? error.message : String(error)}`);
+      break;
+    }
+  }
+  const vigentes = events.filter((e) => inWindow(e, today));
+  return { events: vigentes, report: { id: source.id, name: source.name, ok: true, stale: false, total, accepted: events.length, inWindow: vigentes.length, rejected } };
+}
+
 /** Teatrina: salas (barrio y dirección) y los cuatro índices de obras, con 3 s entre pedidos. */
 async function readTeatrina(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
   const today = todayInBuenosAires(now);
@@ -204,6 +287,14 @@ async function readBoleteria(source: SourceEntry, now: Date, leidas: FichasLeida
   const categoriaDe = new Map<string, string>();
   const caminos: string[] = [];
   let primeraFalla: unknown = null;
+  for (const sitemap of b.sitemaps ?? []) {
+    try {
+      for (const c of linksDeSitemap(await fetchSitemap(sitemap), b)) if (!caminos.includes(c)) caminos.push(c);
+    } catch (error) {
+      primeraFalla ??= error;
+      console.log(`::warning::${b.nombre}: ${sitemap}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
   for (const [i, listado] of b.listados.entries()) {
     if (i > 0) await sleep(PAUSA_FICHAS_MS);
     try {
@@ -217,6 +308,7 @@ async function readBoleteria(source: SourceEntry, now: Date, leidas: FichasLeida
     }
   }
   if (caminos.length === 0) throw primeraFalla ?? new Error('cambió el formato de la página: los listados no traen fichas');
+  if (b.sitemaps) console.log(`${b.nombre}: ${caminos.length} fichas en el sitemap`);
   const events: AgendaEvent[] = [];
   let rejected = 0;
   for (const url of elegirFichas(caminos, b, leidas, today)) {
@@ -241,6 +333,8 @@ async function readBoleteria(source: SourceEntry, now: Date, leidas: FichasLeida
 async function readSource(source: SourceEntry, now: Date, leidas: FichasLeidas): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
   if (source.reader === 'teatrina') return readTeatrina(source, now);
   if (source.reader === 'boleteria') return readBoleteria(source, now, leidas);
+  if (source.reader === 'salas') return readSalas(source, now);
+  if (source.reader === 'venti') return readVenti(source, now);
   const today = todayInBuenosAires(now);
   const html = await fetchHtml(source.url);
   const base = { id: source.id, name: source.name, ok: true };

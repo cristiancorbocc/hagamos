@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Más planes, solo CABA (17/12/2026, dueño: «Quiero todos. Recordá que es dentro de Ciudad de Buenos Aires» y «optimizá a full los créditos de Firecrawl, gratis hasta conseguir sponsors»)
+
+- Huecos reales en `content/curaduria/huecos-cobertura.md` (teatro independiente, milongas, Bares Notables, museos, cines, stand-up). Solo CABA: el conurbano queda fuera (las escapadas siguen aparte).
+- La nube ya tenía internet Completo: los sitios argentinos bloquean a servidores de afuera. `firecrawl-scrape.mjs` entra desde Argentina con proxy basic (1 crédito, nunca el reforzado). Entradas BA como fuente oficial.
+- 51 lugares de datos abiertos de la Ciudad (verificados uno por uno en su web viva). El banco de fotos de referencia quedó sin margen: hace falta otra tanda limpia antes de sumar más lugares sin foto exacta.
+- Importador: Venti (API pública que su robots.txt permite), Alpogo y Eventbrite por sitemap con JSON-LD (40 fichas por corrida), Bebop por JSON-LD; lectores de The Events Calendar e ICS listos sin salas (ninguna los publica). Dry-run: ~115 eventos nuevos.
+- Formulario `/publica-tu-evento` (Worker de fichas, `/api/evento`): llega por mail, nada se publica sin verificar.
+- 22 fuentes nuevas para los curadores (centros culturales extranjeros, universidades, visitas guiadas, deporte, colectividades, Resident Advisor, Catedral).
+
 ## Redes: la skill Lemo-Opuscar no va (17/12/2026, dueño: «No»)
 
 - Se evaluó Lemo-Opuscar (cortos animados por código, github.com/lemomo-ai/lemo-opuscar) para redes. Repite lo que ya hacen Remotion y `motion-reel`, trae voz y música propias (no Elena ni la cama de Pixabay) y renderiza lento (~15 min cada 40 s).

@@ -18,6 +18,8 @@ export function findJsonLdEvents(html: string): Json[] {
     const obj = node as Json;
     if (isType(obj, 'Event')) found.push(obj);
     if (obj['@graph']) visit(obj['@graph']);
+    // Salas (MusicVenue, TheaterVenue…) que listan sus funciones dentro de la ficha del lugar: { "@type": "MusicVenue", "event": [...] }.
+    if (obj.event) visit(obj.event);
   };
   for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {

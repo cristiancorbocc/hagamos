@@ -1,6 +1,7 @@
 # Huecos de cobertura: lo que existe en Buenos Aires y la guía todavía no tiene
 
-Revisión del 17/12/2026 (pedido del dueño: "¿hay algo espectacular que no estemos levantando?"). Lo leen los curadores
+Revisión del 17/12/2026 (pedido del dueño: "¿hay algo espectacular que no estemos levantando?"). **Solo Ciudad de
+Buenos Aires** (dueño, 17/12): el conurbano queda fuera de esta lista (las escapadas siguen aparte). Lo leen los curadores
 antes de su corrida: atacar de arriba hacia abajo, siempre con fuente abierta y verificada (nada inventado).
 Al cerrar un hueco, tacharlo acá con la fecha.
 
@@ -17,11 +18,11 @@ Lugares 688 · Escapadas 69 · Agenda curada 259 · Agenda del importador 163.
 | Cines y ciclos | casi nada (Lugones bloqueado) | complejos comerciales, Gaumont, Cosmos, MALBA Cine, Cine Lorca, ciclos gratis | Cines como lugar + ciclos con fecha |
 | Stand-up | 3 lugares | decenas de salas y bares con show fijo semanal | ~20 salas |
 | Boliches y fiestas | 2 lugares, 17 fiestas | Passline bloquea; la mayoría vive en Instagram | Usar pistas de IG (Meta, gratis) + web del organizador |
-| Deporte para ver | 4 planes | fútbol (fixture oficial), turf (Palermo y San Isidro), polo, rugby, básquet | Fixtures de la temporada 2027 cuando salgan |
+| Deporte para ver | 4 planes | fútbol (fixture oficial), turf (Palermo), polo, rugby, básquet, carreras de calle | Fixtures de la temporada 2027 cuando salgan |
 
 ## Íconos que faltan (buscados uno por uno el 17/12/2026)
 
-Lugares o experiencias estables: Hipódromo de San Isidro, Temaikén (Escobar), Esquina Carlos Gardel y Rojo Tango
+Lugares o experiencias estables: Esquina Carlos Gardel y Rojo Tango
 (cena show), Cine Gaumont, free tours y bike tours a pie o en bici (con operador de web propia), trampolines,
 paintball, cabalgatas, vuelo de bautismo en helicóptero o avioneta, Distrito Arcos (outlet).
 
@@ -44,3 +45,22 @@ Mundo Gourmet, Abierto Argentino de Polo (noviembre y diciembre, Palermo), Fuerz
    ampliar `content/curaduria/cuentas-pistas.json`.
 4. **Presupuesto de Firecrawl** (1000 créditos por período, plan gratis; dueño 17/12: gratis hasta tener sponsors):
    primero el intento directo gratis, después un listado por sitio por día, nunca ficha por ficha ni el proxy caro.
+
+## Fuentes nuevas sumadas el 17/12/2026 (estado por-verificar en fuentes-curaduria.json)
+
+Centros culturales extranjeros (CCEBA, Goethe, Alliance Française, Istituto Italiano), Borges, Fundación OSDE, Rojas,
+Derecho UBA, Biblioteca Nacional, visitas guiadas (Ciudad, Casa Rosada, Congreso, Legislatura), Amigos de la
+Astronomía, carreras de calle, AFA, Hipódromo de Palermo, Liga Nacional, URBA, Buenos Aires Celebra (colectividades),
+Resident Advisor y conciertos de la Catedral. Además: datos abiertos de la Ciudad para lugares, calendarios que
+publican las salas en el importador y el formulario "Publicá tu evento gratis" (llega por mail, se verifica antes).
+Pendiente: sumar cuentas de Instagram de milongas, ferias, stand-up y productoras a `cuentas-pistas.json`.
+
+## Avance del 17/12/2026 (noche)
+
+- Lugares: 688 → 739 (51 de datos abiertos de la Ciudad: centros culturales, galerías, museos, teatros, parques).
+  Los conjuntos de espacios culturales son de 2019: cada uno se confirmó en su web; los de buenosaires.gob.ar daban
+  403 (probar con firecrawl-scrape, que entra desde Argentina). Bibliotecas y clubes (marzo 2025) quedan pendientes.
+- **Freno nuevo: el banco de fotos de referencia está en cero.** Antes de sumar lugares sin foto exacta, ampliar los
+  bancos `ref-*` con fotos limpias (sin marcas ni caras reconocibles; nada de instrumentos de negocio) o priorizar
+  lugares con foto exacta de Commons.
+- Importador: Venti, Alpogo, Eventbrite y Bebop (~115 eventos nuevos en el dry-run).

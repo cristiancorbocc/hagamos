@@ -10,10 +10,10 @@
  *   y solo lo que el robots.txt del sitio deja (el importador lo mira antes de cada pedido, src/events/robots.ts).
  */
 export type Permission = 'open-license' | 'public-info' | 'public-facts' | 'written' | 'none';
-export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld' | 'teatrina' | 'boleteria';
+export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld' | 'teatrina' | 'boleteria' | 'salas' | 'venti';
 
 /** Lectores que toman solo hechos (sin descripción ni precio): los únicos que pueden leer una fuente 'public-facts'. */
-export const LECTORES_SOLO_HECHOS: readonly Reader[] = ['teatrina', 'boleteria'];
+export const LECTORES_SOLO_HECHOS: readonly Reader[] = ['teatrina', 'boleteria', 'salas', 'venti'];
 
 const SOLO_HECHOS_DUENO =
   'Dueño, 12/12/2026 ("Armalos", tarea "Duplicar los planes de la agenda"): leer sitios privados solo para hechos (qué, cuándo, dónde) con link a la ficha de la fuente, sin textos, fotos ni precios, a 1 pedido cada 2 s o más.';
@@ -107,6 +107,54 @@ export const SOURCES: SourceEntry[] = [
     license: 'Datos de hecho con link a la ficha de venta',
     defaultCategory: 'Música',
   },
+  {
+    id: 'alpogo',
+    name: 'Alpogo',
+    url: 'https://alpogo.com/',
+    kind: 'privada',
+    covers: 'Boletería: fiestas, recitales y eventos (fichas del sitemap, solo las de la Ciudad)',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de alpogo.com deja todo a los robots comunes y declara sus sitemaps; cada ficha trae schema.org Event (relevado el 17/12/2026). Pedido del dueño, 17/12/2026: salas y boleterías por datos propios, sin Firecrawl. A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Fiesta',
+  },
+  {
+    id: 'eventbrite',
+    name: 'Eventbrite Argentina',
+    url: 'https://www.eventbrite.com.ar/',
+    kind: 'privada',
+    covers: 'Plataforma de eventos: talleres, música, gastronomía (fichas del sitemap de eventos, solo las de la Ciudad)',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de eventbrite.com.ar declara el sitemap de eventos y no veda las fichas /e/ (relevado el 17/12/2026); no se leen listados ni calendarios. A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Otros',
+  },
+  {
+    id: 'venti',
+    name: 'Venti',
+    url: 'https://venti.live/',
+    kind: 'privada',
+    covers: 'Boletería de fiestas y shows (Niceto y otras salas): API pública de la portada',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de venti.live deja /api/home/*, /evento/* y /sitemap.xml, con 10 s entre pedidos (relevado el 17/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'venti',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Fiesta',
+  },
+  {
+    id: 'salas-abiertas',
+    name: 'Salas con datos propios',
+    url: 'https://bebopclub.com.ar/',
+    kind: 'privada',
+    covers: 'Salas de la Ciudad que publican su cartelera ordenada (JSON-LD, The Events Calendar o .ics); lista en SALAS_ABIERTAS',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} El robots.txt de cada sala deja leer su cartelera y el importador lo vuelve a mirar antes de cada pedido (relevado el 17/12/2026). Sala por sala en src/events/salas.ts.`,
+    reader: 'salas',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Música',
+  },
   // ---- Privadas: listas para importar apenas den permiso por escrito ----
   {
     id: 'alt',
@@ -191,18 +239,6 @@ export const SOURCES: SourceEntry[] = [
     reader: 'jsonld',
     license: '',
     defaultCategory: 'Teatro',
-  },
-  {
-    id: 'eventbrite',
-    name: 'Eventbrite',
-    url: 'https://www.eventbrite.com.ar',
-    kind: 'privada',
-    covers: 'Talleres, comedy, eventos sociales y corporativos',
-    permission: 'none',
-    evidence: '',
-    reader: 'jsonld',
-    license: '',
-    defaultCategory: 'Evento',
   },
 ];
 
