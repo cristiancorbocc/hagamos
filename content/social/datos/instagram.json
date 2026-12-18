@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T18:46:48.337Z",
+  "fetchedAt": "2026-12-18T19:10:04.686Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 74,
@@ -11,16 +11,16 @@
       "id": "18000724497024838",
       "caption": "Buenos Aires tiene 90 Bares Notables, según la Ciudad. Noventa. Y vos siempre vas al mismo.\n\n78 ya estaban y este año entraron 12 más, del Café Rivas en San Tel",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 2,
+        "views": 33,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 57,
-        "views": 70,
+        "reach": 58,
+        "views": 72,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -51,16 +51,16 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 39,
+      "like_count": 40,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1085,
-        "views": 1239,
+        "reach": 1097,
+        "views": 1259,
         "saved": 12,
-        "shares": 7,
-        "total_interactions": 59
+        "shares": 9,
+        "total_interactions": 62
       }
     },
     {
@@ -104,8 +104,8 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 111,
-        "views": 86,
+        "reach": 112,
+        "views": 88,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5
