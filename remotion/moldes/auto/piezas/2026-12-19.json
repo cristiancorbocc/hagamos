@@ -1,0 +1,288 @@
+{
+ "stem": "2026-12-19",
+ "molde": "a-o-b",
+ "tipo": "segmentos",
+ "componente": "duelo",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hitman",
+  "credito": "Música: «Hitman», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 260,
+ "cola": 1.3,
+ "fuentes": [
+  "https://malba.org.ar/museo/ (leída 18/12/2026: Malba fundado en 2001; colección con Frida Kahlo, Diego Rivera, Tarsila do Amaral, Xul Solar, Antonio Berni; arte latinoamericano)",
+  "https://malba.org.ar/coleccion/ (leída 18/12/2026: abrió sus puertas en septiembre de 2001)",
+  "https://www.bellasartes.gob.ar/paginas/museo/ (leída 18/12/2026: decreto de creación del 16 de julio de 1895; sede actual en la antigua Casa de Bombas de Recoleta; Goya, Monet, Picasso en la colección)",
+  "https://www.bellasartes.gob.ar/paginas/colaborar/ (leída 18/12/2026: contribución voluntaria, el visitante ajusta el monto según sus posibilidades)",
+  "https://www.bellasartes.gob.ar/ (leída 18/12/2026: planta baja arte europeo del siglo XII al XIX y arte argentino; abre de martes a domingo)"
+ ],
+ "fotos": {
+  "m1": {
+   "file": "MALBA facade.JPG"
+  },
+  "m2": {
+   "file": "Fachada del Museo de Arte Latinoamericano de Buenos Aires (MALBA).jpg"
+  },
+  "m3": {
+   "file": "Estructura superior del Malba.JPG"
+  },
+  "n1": {
+   "file": "Museo Nacional de Bellas Artes (12407).jpg"
+  },
+  "n2": {
+   "file": "Museo Nacional de Bellas Artes (Buenos Aires) 10209.jpg"
+  },
+  "n3": {
+   "file": "Museo Nacional de Bellas Artes (Buenos Aires, 2014).JPG"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿MALBA o Bellas Artes? Sábado de museo. Elegí sin vueltas."
+  },
+  {
+   "k": "a",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "A: MALBA. Abrió en 2001, en Palermo, con arte latinoamericano: Frida Kahlo, Diego Rivera, Tarsila, Xul Solar."
+  },
+  {
+   "k": "b",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "B: El Bellas Artes. En Recoleta desde 1895, con arte europeo y argentino, de Goya a Monet. Y se entra con aporte voluntario."
+  },
+  {
+   "k": "duelo",
+   "gap": 0.5,
+   "minBeats": 6,
+   "texto": "Palermo contra Recoleta. Lo latino contra los clásicos."
+  },
+  {
+   "k": "porteno",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Si querés Frida, sos A. Si querés Goya, sos B."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Comentá A o B. Y bancate los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Los dos museos, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@b",
+ "corte": {
+  "gancho": {
+   "a": [
+    "¿MALBA"
+   ],
+   "b": [
+    "¿O",
+    "BELLAS ARTES?"
+   ],
+   "enB": "@intro:Bellas",
+   "tTibios": "@intro:Elegí",
+   "sello": "SÁBADO DE MUSEO"
+  },
+  "lados": [
+   {
+    "letra": "A",
+    "nombre": [
+     "EL",
+     "MALBA"
+    ],
+    "tNombre": "@a:MALBA",
+    "ilustrativa": false,
+    "t": "@a",
+    "fin": "@b",
+    "chips": [
+     {
+      "t": "DESDE 2001",
+      "en": "@a:2001"
+     },
+     {
+      "t": "FRIDA KAHLO",
+      "en": "@a:Frida"
+     },
+     {
+      "t": "LATINOAMERICANO",
+      "en": "@a:latinoamericano"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:m1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.43
+      },
+      "credito": "@credito:m1"
+     },
+     {
+      "src": "@foto:m3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:m3"
+     },
+     {
+      "src": "@foto:m2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:m2"
+     }
+    ]
+   },
+   {
+    "letra": "B",
+    "nombre": [
+     "EL",
+     "BELLAS ARTES"
+    ],
+    "tNombre": "@b:Bellas",
+    "ilustrativa": false,
+    "t": "@b",
+    "fin": "@duelo",
+    "chips": [
+     {
+      "t": "DESDE 1895",
+      "en": "@b:1895"
+     },
+     {
+      "t": "GOYA Y MONET",
+      "en": "@b:Monet"
+     },
+     {
+      "t": "APORTE VOLUNTARIO",
+      "en": "@b:voluntario"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:n1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:n1"
+     },
+     {
+      "src": "@foto:n3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:n3"
+     },
+     {
+      "src": "@foto:n2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:n2"
+     }
+    ]
+   }
+  ],
+  "duelo": {
+   "t": "@duelo",
+   "filas": [
+    {
+     "a": "PALERMO",
+     "b": "RECOLETA",
+     "enA": "@duelo:Palermo",
+     "enB": "@duelo:Recoleta"
+    },
+    {
+     "a": "LO LATINO",
+     "b": "LOS CLÁSICOS",
+     "enA": "@duelo:latino",
+     "enB": "@duelo:clásicos"
+    }
+   ]
+  },
+  "porteno": {
+   "t": "@porteno",
+   "a": [
+    "QUERÉS",
+    "FRIDA"
+   ],
+   "b": [
+    "QUERÉS",
+    "GOYA"
+   ],
+   "enA": "@porteno:A",
+   "enB": "@porteno:B"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "COMENTÁ",
+    "A O B"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Los dos museos,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

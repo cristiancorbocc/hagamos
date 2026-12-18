@@ -1,0 +1,312 @@
+{
+ "stem": "2026-12-19-3",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Volatile Reaction",
+  "archivo": "Volatile Reaction",
+  "bpm": 155,
+  "credito": "Música: «Volatile Reaction», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 260,
+ "cola": 1.3,
+ "fuentes": [
+  "https://buenosaires.gob.ar/gobierno-y-vinculo-ciudadano/gestion-comunal/comunas (leída 18/12/2026: la Ciudad está organizada en 15 Comunas bajo la Ley 1.777, sancionada en 2005; Comuna 2 es solo Recoleta; Comuna 1 incluye San Telmo; Comuna 6 es Caballito; Comuna 15 incluye Parque Chas; la suma de barrios por comuna da 48)",
+  "https://www.canal26.com/general/2025/02/20/el-barrio-mas-joven-de-la-ciudad-de-buenos-aires-tiene-20-anos-y-no-es-puerto-madero/ (leída 18/12/2026: la Ciudad está dividida en 48 barrios; Parque Chas es el más joven, aprobado el 6 de diciembre de 2005 como barrio número 48)",
+  "https://es.wikipedia.org/wiki/Parque_Chas (leída 18/12/2026: último barrio en conformarse, aprobado por la Legislatura el 6/12/2005, ley 1907/06; en la Comuna 15 junto a Villa Ortúzar, La Paternal y Agronomía)"
+ ],
+ "fotos": {
+  "pc1": {
+   "file": "Parque Chas 01.JPG"
+  },
+  "cal": {
+   "file": "Calle de Parque Chas. Buenos Aires, Argentina.jpg"
+  },
+  "tel2": {
+   "file": "Calle Defensa y la Avenida Independencia, San Telmo, Buenos Aires (2).jpg"
+  },
+  "cen": {
+   "file": "Centro Parque Chas 02.JPG"
+  },
+  "pc5": {
+   "file": "Parque Chas 05.JPG"
+  },
+  "tel": {
+   "file": "Calle Defensa y la Avenida Independencia, San Telmo, Buenos Aires.jpg"
+  },
+  "cab": {
+   "file": "Parque Rivadavia - Monumento 02.JPG"
+  },
+  "rec": {
+   "file": "Basílica Nuestra Señora del Pilar (Buenos Aires).jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿En cuántos de los cuarenta y ocho barrios de Buenos Aires estuviste? Cuarenta y ocho, según la Ciudad. Y vos siempre vas a los mismos."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "Quince comunas los ordenan. Cuarenta y siete ya estaban. Y uno entró último."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿El último en sumarse? Parque Chas, en la Comuna quince. Se aprobó como barrio el seis de diciembre de 2005."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Para arrancar: San Telmo, en la Comuna uno. Caballito, en la seis. Y Recoleta, con la Comuna dos para ella sola."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿En cuántos estuviste? Contalo en los comentarios. Che, hagamos la vuelta."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Gobierno de la Ciudad, Ley 1.777 de Comunas (2005)",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 48,
+   "arriba": "BUENOS AIRES",
+   "tFin": "@intro:ocho",
+   "abajo": {
+    "t": "BARRIOS",
+    "en": "@intro:barrios"
+   },
+   "chip": {
+    "t": "SEGÚN LA CIUDAD",
+    "en": "@intro:Ciudad"
+   },
+   "planos": [
+    {
+     "src": "@foto:pc1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:pc1"
+    },
+    {
+     "src": "@foto:cal",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:cal"
+    },
+    {
+     "src": "@foto:tel2",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:tel2"
+    }
+   ]
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 48,
+   "titulo": "CADA PUNTO: UN BARRIO",
+   "col": 8,
+   "p": 64,
+   "g": 16,
+   "partes": [
+    {
+     "n": 47,
+     "label": "YA ESTABAN",
+     "en": "@desg:siete",
+     "color": "#ffffff"
+    },
+    {
+     "n": 1,
+     "label": "EL ÚLTIMO",
+     "en": "@desg:uno",
+     "color": "#ffc21a"
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "EL ÚLTIMO",
+     "en": "@dato:último"
+    },
+    {
+     "t": "EN 2005",
+     "en": "@dato:2005"
+    }
+   ],
+   "sello": {
+    "t": "PARQUE CHAS",
+    "en": "@dato:Chas"
+   },
+   "nombre": {
+    "t": "COMUNA 15",
+    "en": "@dato:quince"
+   },
+   "planos": [
+    {
+     "src": "@foto:cen",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:cen"
+    },
+    {
+     "src": "@foto:pc5",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:pc5"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "PARA ARRANCAR",
+   "nombres": [
+    {
+     "t": "SAN TELMO",
+     "en": "@otras:Telmo",
+     "chip": {
+      "t": "COMUNA 1",
+      "en": "@otras:uno"
+     }
+    },
+    {
+     "t": "CABALLITO",
+     "en": "@otras:Caballito",
+     "chip": {
+      "t": "COMUNA 6",
+      "en": "@otras:seis"
+     }
+    },
+    {
+     "t": "RECOLETA",
+     "en": "@otras:Recoleta",
+     "chip": {
+      "t": "COMUNA 2 · SOLA",
+      "en": "@otras:sola"
+     }
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:tel",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:tel"
+    },
+    {
+     "src": "@foto:cab",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:cab"
+    },
+    {
+     "src": "@foto:rec",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.58,
+      "y": 0.45,
+      "w": 0.34
+     },
+     "credito": "@credito:rec"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿EN CUÁNTOS",
+    "ESTUVISTE?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "entrada"
+ }
+}
