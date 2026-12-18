@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T02:56:49.352Z",
+  "fetchedAt": "2026-12-18T06:50:50.027Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 65,
@@ -11,16 +11,16 @@
       "id": "18499539661129813",
       "caption": "¿Qué hay para hacer cerca tuyo?\n\nAbrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío», filtrá por comer, salir o aire libre,",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 43,
-        "views": 4,
+        "reach": 77,
+        "views": 44,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -32,11 +32,11 @@
       "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
       "timestamp": "2026-12-17T23:29:54+0000",
       "insights": {
-        "reach": 71,
-        "views": 35,
-        "saved": 0,
+        "reach": 104,
+        "views": 65,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1
       }
     },
     {
@@ -48,8 +48,8 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 101,
-        "views": 73,
+        "reach": 103,
+        "views": 75,
         "saved": 0,
         "shares": 0,
         "total_interactions": 4
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 103,
-        "views": 114,
+        "reach": 104,
+        "views": 115,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -80,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/DhDgKlTiT5V/",
       "timestamp": "2026-12-17T15:30:04+0000",
       "insights": {
-        "reach": 111,
+        "reach": 112,
         "views": 124,
         "saved": 0,
         "shares": 0,
@@ -112,8 +112,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 522,
-        "views": 609,
+        "reach": 524,
+        "views": 610,
         "saved": 4,
         "shares": 2,
         "total_interactions": 19
@@ -128,8 +128,8 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1356,
-        "views": 1519,
+        "reach": 1357,
+        "views": 1520,
         "saved": 24,
         "shares": 24,
         "total_interactions": 73
@@ -144,8 +144,8 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 110,
-        "views": 129,
+        "reach": 111,
+        "views": 131,
         "saved": 2,
         "shares": 3,
         "total_interactions": 5
@@ -192,8 +192,8 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 116,
-        "views": 135,
+        "reach": 117,
+        "views": 136,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -208,8 +208,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
-        "reach": 66,
-        "views": 82,
+        "reach": 67,
+        "views": 84,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -225,7 +225,7 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1355,
-        "views": 1603,
+        "views": 1604,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96

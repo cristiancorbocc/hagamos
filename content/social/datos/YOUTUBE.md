@@ -5,13 +5,13 @@
 - Muestra: 13 Shorts; promedio de la cuenta **32 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Cómo arranca el título: más **otro** (43 vistas, n=6); menos **pregunta** (20, n=4).
+- Cómo arranca el título: más **otro** (44 vistas, n=6); menos **pregunta** (20, n=4).
 - Momento en el título: más **sin momento** (33 vistas, n=9); menos **con momento** (29, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 149 | 2 | placas | 26 a 40 s | Don Julio o El Mirasol de Boedo: ¿A o B? #Shorts |
+| 150 | 2 | placas | 26 a 40 s | Don Julio o El Mirasol de Boedo: ¿A o B? #Shorts |
 | 39 | 0 | placas | 26 a 40 s | ¿Esto es Londres? No, es Caballito #Shorts |
 | 38 | 0 | placas | 26 a 40 s | 3 planes de Navidad gratis en Buenos Aires este finde #Shorts |
 | 32 | 0 | placas | 26 a 40 s | 3 planes gratis en Buenos Aires este finde #Shorts |
@@ -32,7 +32,7 @@
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 6 | 43 | 0.5 |
+| otro | 6 | 44 | 0.5 |
 | número + categoría ("3 mercados…") | 2 (poco) | 35 | 0 |
 | pregunta | 4 | 20 | 0 |
 | "Qué hacer…" | 1 (poco) | 5 | 0 |
