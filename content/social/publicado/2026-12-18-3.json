@@ -39,5 +39,11 @@
     "omitido": "tarde: llegó más de 60 min después de su hora (08:00); lo retoma el reintento",
     "recuperable": true,
     "at": "2026-12-18T13:16:53.908Z"
+  },
+  "stories": {
+    "ids": [
+      "17920797504472372"
+    ],
+    "at": "2026-12-18T13:17:35.366Z"
   }
 }
