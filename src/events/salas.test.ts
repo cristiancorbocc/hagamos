@@ -182,8 +182,10 @@ describe('Sitemaps de boleterías (Alpogo y Eventbrite)', () => {
 });
 
 describe('Registro de fuentes', () => {
-  it('Alpogo, Eventbrite, Venti y las salas quedan habilitadas como solo hechos', () => {
+  it('Venti y las salas quedan habilitadas; Alpogo y Eventbrite, apagadas (17/12/2026: fuera de CABA y eventos chicos)', () => {
     const ids = ENABLED_SOURCES.map((s) => s.id);
-    expect(ids).toEqual(expect.arrayContaining(['alpogo', 'eventbrite', 'venti', 'salas-abiertas']));
+    expect(ids).toEqual(expect.arrayContaining(['venti', 'salas-abiertas']));
+    expect(ids).not.toContain('alpogo');
+    expect(ids).not.toContain('eventbrite');
   });
 });

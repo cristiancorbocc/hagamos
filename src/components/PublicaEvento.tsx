@@ -23,6 +23,8 @@ import {
   pareceEmailEvento,
   pareceLinkPublico,
 } from '../events/publicaEvento';
+import { CardPhoto } from './CardPhoto';
+import { FechaCal } from './FechaCal';
 import './PublicaEvento.css';
 
 /*
@@ -40,10 +42,10 @@ type Fase = 'abierto' | 'enviando' | 'listo';
 type Achicar = (archivo: File) => Promise<FotoLista>;
 
 const PASOS = [
-  { titulo: 'El evento', corto: 'Evento', campos: ['nombre', 'tipo', 'fecha', 'hora', 'lugar', 'direccion', 'barrio', 'convocatoria', 'entrada', 'link'] },
-  { titulo: 'Contalo y mostralo', corto: 'Texto y fotos', campos: ['descripcion', 'fotos'] },
-  { titulo: 'Vos y el envío', corto: 'Envío', campos: ['quien', 'rol', 'email', 'permiso'] },
-] as const satisfies readonly { titulo: string; corto: string; campos: readonly Campo[] }[];
+  { titulo: 'El evento', bajada: 'Lo básico para encontrarlo: qué es, cuándo y dónde.', campos: ['nombre', 'tipo', 'fecha', 'hora', 'lugar', 'direccion', 'barrio', 'convocatoria', 'entrada', 'link'] },
+  { titulo: 'Contalo y mostralo', bajada: 'Lo que hace que alguien tenga ganas de ir. Acá se gana la recomendación.', campos: ['descripcion', 'fotos'] },
+  { titulo: 'Vos y el envío', bajada: 'Para responderte. Antes de mandar, mirá cómo queda.', campos: ['quien', 'rol', 'email', 'permiso'] },
+] as const satisfies readonly { titulo: string; bajada: string; campos: readonly Campo[] }[];
 
 const VACIO: Record<Texto, string> = {
   nombre: '', tipo: '', fecha: '', hora: '', otrasFechas: '', lugar: '', direccion: '', barrio: '', convocatoria: '', entrada: '',
@@ -280,29 +282,65 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
     </fieldset>
   );
 
+  const portadaLista = fotos[0];
+  const vista = (
+    <article className="card event-card pe-tarjeta" aria-label="Vista previa de tu evento">
+      {d.fecha && <FechaCal iso={d.fecha} today={hoyBA()} />}
+      {portadaLista ? (
+        <CardPhoto src={portadaLista.vista} credito={d.credito.trim() || 'Foto del organizador'} />
+      ) : (
+        <div className="card-photo pe-tarjeta__vacia">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <circle cx="12" cy="12" r="3.2" />
+            <path d="M8 5l1.5-2h5L16 5" />
+          </svg>
+          <span>Acá va tu portada</span>
+        </div>
+      )}
+      <div className="card-top">
+        <span className="badge badge--category">{d.tipo || 'Tipo de evento'}</span>
+        {d.entrada === 'gratis' && <span className="badge badge--free">Gratis</span>}
+        {d.entrada === 'con-entrada' && <span className="badge badge--ticket">Con entrada</span>}
+      </div>
+      <h3 className="card-title">{d.nombre.trim() || 'Nombre del evento'}</h3>
+      <p className="event-when">
+        <strong>{d.fecha ? fechaLarga(d.fecha) : 'Fecha'}</strong>
+        {d.hora && <span className="event-time"> · {d.hora} h</span>}
+      </p>
+      <p className="event-where">{[d.lugar.trim() || 'Sala o lugar', d.barrio].filter(Boolean).join(' · ')}</p>
+    </article>
+  );
   const largo = largoDescripcion(d.descripcion);
   const faltanFotos = Math.max(0, MIN_FOTOS_EVENTO - fotos.length);
 
   return (
+    <div className="pe-grilla">
     <section ref={cajaRef} className="pe" aria-labelledby={`${uid}-titulo`}>
       <div className="pe__cabeza">
-        <p className="pe__pasos" aria-hidden="true">
-          Paso {paso + 1} de {PASOS.length}
-        </p>
+        <ol className="pe__progreso" aria-label="Progreso">
+          {PASOS.map((p, i) => (
+            <li key={p.titulo} className={i < paso ? 'is-hecho' : i === paso ? 'is-actual' : undefined} aria-current={i === paso ? 'step' : undefined}>
+              <span className="pe__num" aria-hidden="true">
+                {i < paso ? (
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <span className="pe__etiqueta">{p.titulo}</span>
+            </li>
+          ))}
+        </ol>
         <h2 id={`${uid}-titulo`} ref={pasoRef} tabIndex={-1}>
           <span className="visually-hidden">
             Paso {paso + 1} de {PASOS.length}:
           </span>{' '}
           {PASOS[paso]?.titulo}
         </h2>
-        <ol className="pe__progreso" aria-label="Progreso">
-          {PASOS.map((p, i) => (
-            <li key={p.titulo} className={i < paso ? 'is-hecho' : i === paso ? 'is-actual' : undefined} aria-current={i === paso ? 'step' : undefined}>
-              <span className="pe__barra" aria-hidden="true" />
-              <span className="pe__etiqueta">{p.corto}</span>
-            </li>
-          ))}
-        </ol>
+        <p className="pe__bajada">{PASOS[paso]?.bajada}</p>
       </div>
 
       <form className="pe__form" onSubmit={enviar} noValidate aria-busy={enviando}>
@@ -485,26 +523,9 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
               ayuda: 'Te escribimos solo por este evento. No lo publicamos ni lo compartimos.',
             })}
 
-            <div className="pe__vista">
+            <div className="pe__vista pe__vista--paso">
               <p className="pe__vista-titulo">Así lo vería la gente</p>
-              <article className="pe__tarjeta-evento">
-                <div className="pe__tarjeta-foto">
-                  {fotos[0] ? <img src={fotos[0].vista} alt="" /> : null}
-                  {d.entrada === 'gratis' && <span className="pe__gratis">GRATIS</span>}
-                </div>
-                <div className="pe__tarjeta-cuerpo">
-                  <p className="pe__tarjeta-tipo">{d.tipo || 'Evento'}</p>
-                  <h3>{d.nombre.trim() || 'Nombre del evento'}</h3>
-                  <p>
-                    {fechaLarga(d.fecha)}
-                    {d.hora && ` · ${d.hora} h`}
-                  </p>
-                  <p className="pe__tarjeta-lugar">
-                    {d.lugar.trim() || 'Sala o lugar'}
-                    {d.barrio && ` · ${d.barrio}`}
-                  </p>
-                </div>
-              </article>
+              {vista}
             </div>
 
             <div className="pe__campo">
@@ -549,5 +570,36 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
         </p>
       </form>
     </section>
+    <aside className="pe-costado" aria-label="Tu evento en la agenda">
+      <div className="pe__vista pe__vista--costado">
+        <p className="pe__vista-titulo">Así lo vería la gente</p>
+        {vista}
+      </div>
+      <Sigue />
+    </aside>
+    </div>
+  );
+}
+
+/** Lo que pasa después de mandar: los pasos tienen orden, por eso van numerados. */
+function Sigue() {
+  return (
+    <div className="pe-sigue">
+      <h2>Qué pasa después</h2>
+      <ol>
+        <li>
+          <strong>Lo lee una persona.</strong> Revisamos la descripción y las fotos con atención.
+        </li>
+        <li>
+          <strong>Lo confirmamos en la fuente.</strong> Miramos el link público que nos pasaste.
+        </li>
+        <li>
+          <strong>Te escribimos.</strong> Si entra, con el link a tu evento en la agenda. Si falta algo, te lo pedimos.
+        </li>
+        <li>
+          <strong>Los que se destacan, a redes.</strong> Con tus fotos y su crédito.
+        </li>
+      </ol>
+    </div>
   );
 }

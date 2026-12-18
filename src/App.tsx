@@ -26,6 +26,7 @@ const LazyVisit = lazy(() => import('./pages/VisitPage').then((m) => ({ default:
 const LazySaved = lazy(() => import('./pages/SavedPage').then((m) => ({ default: m.SavedPage })));
 const LazyHow = lazy(() => import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
 const LazySearch = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
+const LazyPublicaEvento = lazy(() => import('./pages/PublicaEventoPage').then((m) => ({ default: m.PublicaEventoPage })));
 const LazyLegal = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.LegalPage })));
 // Qué hacer en un mes (/agenda/<mes>-<año>): aparte desde el 08/12/2026, para dejar lugar en el presupuesto de 150 kB.
 const LazyMonth = lazy(() => import('./pages/MonthPage').then((m) => ({ default: m.MonthPage })));
@@ -226,6 +227,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
       return (
         <Suspense fallback={<p role="status">Cargando…</p>}>
           <Blog key={route.slug ?? route.tag ?? (route.en ? 'en' : 'index')} slug={route.slug} tag={route.tag} en={route.en} />
+        </Suspense>
+      );
+    }
+    case 'publica-evento': {
+      const P = ssrComponents.PublicaEvento ?? LazyPublicaEvento;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P />
         </Suspense>
       );
     }

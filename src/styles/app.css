@@ -4231,6 +4231,34 @@ html:has(.quick-actions:not([hidden])) .to-top {
   box-shadow: 0 0 0 1.5px var(--surface);
 }
 
+/* Publicá tu evento, al pie de la Agenda (dueño, 17/12/2026). */
+.agenda-publica {
+  display: grid;
+  gap: var(--s4);
+  margin-block: var(--s6) var(--s4);
+  padding: var(--s5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--brand-tint);
+}
+
+.agenda-publica h2 {
+  margin: 0 0 var(--s1);
+  font-size: 1.25rem;
+}
+
+.agenda-publica p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 720px) {
+  .agenda-publica {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
 .agenda-sources {
   margin-top: var(--s2);
   font-size: 0.875rem;

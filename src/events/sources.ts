@@ -113,7 +113,9 @@ export const SOURCES: SourceEntry[] = [
     url: 'https://alpogo.com/',
     kind: 'privada',
     covers: 'Boletería: fiestas, recitales y eventos (fichas del sitemap, solo las de la Ciudad)',
-    permission: 'public-facts',
+    // Apagada (17/12/2026, noche): sus fichas no traen dirección y se colaban eventos de Morón, La Plata, San Justo y
+    // Monte Grande (la agenda es solo CABA). Se vuelve a prender con un lector que confirme la dirección en la Ciudad.
+    permission: 'none',
     evidence: `${SOLO_HECHOS_DUENO} robots.txt de alpogo.com deja todo a los robots comunes y declara sus sitemaps; cada ficha trae schema.org Event (relevado el 17/12/2026). Pedido del dueño, 17/12/2026: salas y boleterías por datos propios, sin Firecrawl. A confirmar por abogado antes del lanzamiento comercial.`,
     reader: 'boleteria',
     license: 'Datos de hecho con link a la ficha de la fuente',
@@ -125,7 +127,9 @@ export const SOURCES: SourceEntry[] = [
     url: 'https://www.eventbrite.com.ar/',
     kind: 'privada',
     covers: 'Plataforma de eventos: talleres, música, gastronomía (fichas del sitemap de eventos, solo las de la Ciudad)',
-    permission: 'public-facts',
+    // Apagada (17/12/2026, noche): traía cursos (primeros auxilios) y catas para pocas personas; el dueño no quiere
+    // eventos chicos ni de poco movimiento. Se vuelve a prender solo con un filtro de convocatoria.
+    permission: 'none',
     evidence: `${SOLO_HECHOS_DUENO} robots.txt de eventbrite.com.ar declara el sitemap de eventos y no veda las fichas /e/ (relevado el 17/12/2026); no se leen listados ni calendarios. A confirmar por abogado antes del lanzamiento comercial.`,
     reader: 'boleteria',
     license: 'Datos de hecho con link a la ficha de la fuente',

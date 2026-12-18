@@ -47,9 +47,13 @@ function englishGuideTitles() {
 
 /** Nombres propios de la agenda (bandas, obras, festivales): van como se llaman, aunque sean en inglés. */
 function properNames() {
-  const events = JSON.parse(readFileSync('content/curated-events.json', 'utf8'));
-  const list = Array.isArray(events) ? events : (events.events ?? []);
-  return list.map((e) => e.title).filter(Boolean);
+  // También los de la agenda importada (17/12/2026): el título es el nombre oficial del show en su fuente; traducirlo
+  // sería inventar. El resto del texto de esas páginas (el nuestro) se sigue controlando igual.
+  return ['content/curated-events.json', 'content/events.json'].flatMap((file) => {
+    const events = JSON.parse(readFileSync(file, 'utf8'));
+    const list = Array.isArray(events) ? events : (events.events ?? []);
+    return list.map((e) => e.title).filter(Boolean);
+  });
 }
 
 if (process.argv[1]?.endsWith('check-idioma.mjs')) {

@@ -7,7 +7,13 @@
  * 3 fotos (por si el evento va a redes) y nada de eventos chicos o de poco movimiento.
  * Las listas y los mínimos tienen que ser los mismos que infra/fichas/evento.mjs (lo controla eventoWorker.test.ts).
  */
-export const PUBLICA_EVENTO_PATH = '/publica-tu-evento';
+/** Subsección de la Agenda (dueño, 17/12/2026 noche: "tiene que ser una subsección dentro de la agenda"). */
+export const PUBLICA_EVENTO_PATH = '/agenda/publica-tu-evento';
+/** Dirección del primer día: sigue abriendo la misma página, sin indexar. */
+export const PUBLICA_EVENTO_VIEJO = '/publica-tu-evento';
+export const PUBLICA_EVENTO_TITULO = 'Publicá tu evento gratis';
+export const PUBLICA_EVENTO_DESCRIPCION =
+  '¿Tenés una sala, tocás o producís un evento en la Ciudad de Buenos Aires? Sumalo gratis a la agenda de Che, hagamos: lo revisa una persona, lo confirmamos en una fuente pública y los mejores salen también en redes.';
 export const EVENTO_API = '/api/evento';
 
 /** Se prende cuando el dueño despliega el Worker (infra/fichas/README.md). Con el Worker caído igual muestra un error amable. */

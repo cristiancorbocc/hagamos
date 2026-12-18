@@ -113,8 +113,9 @@ describe('Publicá tu evento gratis (dueño, 17/12/2026)', () => {
     vi.stubGlobal('fetch', fetchMock);
     abrir();
     await hastaElFinal();
-    expect(screen.getByText('Así lo vería la gente')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Ciclo de jazz' })).toBeInTheDocument();
+    // La tarjeta va al costado (compu) y en el paso 3 (celular): el CSS muestra una sola.
+    expect(screen.getAllByText('Así lo vería la gente').length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('heading', { level: 3, name: 'Ciclo de jazz' }).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'Enviar mi evento' }));
     expect(await screen.findByRole('heading', { name: /Recibimos “Ciclo de jazz”/ })).toBeInTheDocument();
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];

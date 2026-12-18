@@ -26,9 +26,10 @@ import { PAGINAS_QUE_RESPONDEN } from './respuestas';
 import { landingSummary } from '../events/landingSummary';
 import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { FINDES_LARGOS_PATH, FINDES_LARGOS_TITLE, findesLargos } from '../events/findesLargos';
+import { PUBLICA_EVENTO_DESCRIPCION, PUBLICA_EVENTO_PATH, PUBLICA_EVENTO_TITULO, PUBLICA_EVENTO_VIEJO } from '../events/publicaEvento';
 import { findesLargosResumen } from '../events/findesLargosResumen';
 import { fechaSummary } from '../events/fechaSummary';
-import { eventMetaDescription, eventSummary } from '../events/eventSummary';
+import { eventMetaDescription, titulosCortos, eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
@@ -502,11 +503,13 @@ export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
   const base = displayTitle(e.title).replace(/\s*(…|\.\.\.)$/, '');
   const t = conFecha ? `${base} (${fechaCorta(e.start)})` : base;
   const venue = e.venue ? e.venue.split(' · ')[0]!.trim() : '';
+  // Títulos por tramos ("A | B | C", 17/12/2026): los primeros tramos que entren, siempre con la fecha.
+  const cortos = titulosCortos(base).map((c) => `${c} (${fechaCorta(e.start)})`);
   // Último recurso (18/12/2026): título largo cortado en una palabra, con la fecha, para que no se repita ni termine en "…".
   const palabras = base.split(/\s+/);
   while (palabras.length > 1 && palabras.join(' ').length > 40) palabras.pop();
   const corto = `${palabras.join(' ').replace(/[\s,.:;·–|&+-]+$/, '')} (${fechaCorta(e.start)})`;
-  return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t, corto];
+  return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t, ...cortos, corto];
 }
 
 export function eventLd(e: AgendaEvent): JsonLd {
@@ -1265,6 +1268,29 @@ export function seoPages(
       description: 'Una salida en Buenos Aires con las paradas en orden, los minutos a pie entre una y otra y el recorrido en el mapa. Sumala a la tuya o pasala.',
       type: 'website',
       image: { path: SALIDA_ARMADA_OG, alt: 'Te armaron una salida: paradas en orden con el recorrido a pie' },
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
+    // Publicá tu evento: subsección de la Agenda (dueño, 17/12/2026). La dirección del primer día sigue abriendo, sin indexar.
+    {
+      path: PUBLICA_EVENTO_PATH,
+      file: 'agenda/publica-tu-evento.html',
+      title: seoTitle([`${PUBLICA_EVENTO_TITULO} en la agenda de Buenos Aires`, PUBLICA_EVENTO_TITULO], SITE_NAME),
+      description: clip(PUBLICA_EVENTO_DESCRIPCION),
+      type: 'website' as const,
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'WebPage', name: PUBLICA_EVENTO_TITULO, url: absoluteUrl(PUBLICA_EVENTO_PATH), inLanguage: 'es-AR' },
+        crumbsLd([['Agenda', '/agenda'], [PUBLICA_EVENTO_TITULO, PUBLICA_EVENTO_PATH]]),
+      ],
+      listed: true,
+    },
+    {
+      path: PUBLICA_EVENTO_VIEJO,
+      file: 'publica-tu-evento.html',
+      title: seoTitle(PUBLICA_EVENTO_TITULO, SITE_NAME),
+      description: clip(PUBLICA_EVENTO_DESCRIPCION),
+      type: 'website' as const,
       jsonLd: [],
       listed: false,
       noindex: true,

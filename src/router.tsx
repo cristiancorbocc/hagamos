@@ -242,6 +242,7 @@ export type Route =
   | { name: 'en-whats-on' }
   | { name: 'en-day-trips' }
   | { name: 'legal'; page: string }
+  | { name: 'publica-evento' }
   | { name: 'not-found' };
 
 export function matchRoute(path: string): Route {
@@ -256,6 +257,8 @@ export function matchRoute(path: string): Route {
   if (clean === '/guardadas') return { name: 'saved' };
   if (clean === '/como-funciona') return { name: 'how' };
   if (clean === '/agenda') return { name: 'agenda' };
+  // Publicá tu evento: subsección de la Agenda (dueño, 17/12/2026); la dirección del primer día abre la misma página.
+  if (clean === '/agenda/publica-tu-evento' || clean === '/publica-tu-evento') return { name: 'publica-evento' };
   if (clean === '/redes') return { name: 'social' };
   if (clean === '/familia') return { name: 'family' };
   // /agenda/findes-largos (GEO, 11/12/2026) comparte el trozo de /de-visita; va antes que la página de una actividad.
@@ -299,7 +302,7 @@ export function matchRoute(path: string): Route {
   if (clean === '/en/whats-on') return { name: 'en-whats-on' };
   // Escapadas en inglés (PRO-04): salen solas de los datos de cada escapada.
   if (clean === '/en/day-trips') return { name: 'en-day-trips' };
-  if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos' || clean === '/contacto' || clean === '/fotosbuenosaires' || clean === '/para-lugares' || clean === '/publica-tu-evento' || clean === '/como-nos-financiamos' || clean === '/publicidad') return { name: 'legal', page: clean.slice(1) };
+  if (clean === '/quienes-somos' || clean === '/privacidad' || clean === '/terminos' || clean === '/contacto' || clean === '/fotosbuenosaires' || clean === '/para-lugares' || clean === '/como-nos-financiamos' || clean === '/publicidad') return { name: 'legal', page: clean.slice(1) };
   if (clean === '/lugares') return { name: 'places' };
   const tipo = /^\/lugares\/tipo\/([a-z0-9-]+)$/.exec(clean);
   if (tipo?.[1]) return { name: 'places', tipo: tipo[1] };

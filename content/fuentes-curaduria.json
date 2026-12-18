@@ -100,8 +100,7 @@
       "estado": "ok",
       "alta": "2026-12-08",
       "origen": "catalogo-08-12",
-      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. robots.txt: Allow / con uso de referencia (08/12).",
-      "importador": "alpogo"
+      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. robots.txt: Allow / con uso de referencia (08/12). Importador apagado el 17/12/2026 (Alpogo: sin dirección, se colaba el conurbano; Eventbrite: cursos y eventos chicos)."
     },
     {
       "id": "eventbrite",
@@ -115,8 +114,7 @@
       "estado": "ok",
       "alta": "2026-12-08",
       "origen": "catalogo-08-12",
-      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. El robots.txt deja leer fichas sueltas, no listados ni calendarios: llegar a cada ficha desde WebSearch.",
-      "importador": "eventbrite"
+      "nota": "Hechos verificados en la ficha (qué, cuándo, dónde); nunca textos, fotos ni precios. El robots.txt deja leer fichas sueltas, no listados ni calendarios: llegar a cada ficha desde WebSearch. Importador apagado el 17/12/2026 (Alpogo: sin dirección, se colaba el conurbano; Eventbrite: cursos y eventos chicos)."
     },
     {
       "id": "passline",

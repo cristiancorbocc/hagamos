@@ -45,7 +45,7 @@ La prueba es real: en una ficha de comer y beber, tocá
 
 # Formulario "Publicá tu evento gratis" (mismo Worker, ruta `/api/evento`)
 
-**Qué hace (dueño, 17/12/2026):** la página `www.chehagamos.com/publica-tu-evento` deja que salas, artistas y organizadores
+**Qué hace (dueño, 17/12/2026):** la página `www.chehagamos.com/agenda/publica-tu-evento` deja que salas, artistas y organizadores
 de la **Ciudad de Buenos Aires** (solo CABA) manden un plan en tres pasos: el evento (nombre, tipo, fecha, hora, sala,
 dirección, barrio, convocatoria esperada, entrada y link público), contalo y mostralo (descripción de 300 caracteres o
 más y de 3 a 6 fotos; dueño, 17/12 noche: "no así nomás" y fotos por si va a redes) y vos (nombre, rol, mail y permiso,
@@ -74,7 +74,7 @@ Solo hay que volver a subir el Worker, que ahora tiene la ruta nueva:
    nueva arriba: pasá al punto 4. Si no hay corrida, seguí con el 3.
 3. Tocá **Run workflow** (a la derecha) → rama **main** → botón verde **Run workflow**.
 4. Esperá a que la corrida termine con la tilde verde (1 o 2 minutos). Si queda en rojo, abrila y copiale el error a Claude.
-5. **Probalo:** abrí `https://www.chehagamos.com/publica-tu-evento`, completá con datos de prueba (por ejemplo "Prueba" como
+5. **Probalo:** abrí `https://www.chehagamos.com/agenda/publica-tu-evento`, completá con datos de prueba (por ejemplo "Prueba" como
    nombre, un link real y tu mail), marcá las dos casillas y tocá **Enviar mi evento**. Tiene que salir "Recibimos tu evento".
    En chehagamos@gmail.com tiene que llegar "Propuesta de evento: Prueba" de fichas@chehagamos.com. Si lo ves en Spam,
    marcalo como "No es spam".

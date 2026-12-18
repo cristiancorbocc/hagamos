@@ -730,7 +730,6 @@ performance
 preventa
 merch
 podcast
-autódromo
 sept
 chicanes
 briefing
@@ -867,6 +866,17 @@ flyer
 esperás
 distance
 peronística
+conversatorio
+yapas
+niversario
+fall
+asleep
+where
+indie
+alumnxs
+muito
+gostoso
+rockeada
 caba
 doppel
 gangs
@@ -878,3 +888,7 @@ experience
 chin
 ebru
 cafeteria
+plays
+night
+scena
+mostralo

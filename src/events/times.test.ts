@@ -54,16 +54,18 @@ describe('hora de inicio desde el texto de la fuente', () => {
 
   it('agenda real: ninguna hora imposible y buena cobertura', () => {
     let withTime = 0;
+    // Teatrina y Bebop publican solo el día en lo que leemos: salen igual con el día (dueño, 09/12/2026) y no cuentan acá.
+    const conHoraEnLaFuente = AGENDA_EVENTS.filter((e) => !/^(teatrina|bebop)-/.test(e.id));
     for (const e of AGENDA_EVENTS) {
       const segments = scheduleSegments(e.schedule);
-      if (segments.length > 0) withTime += 1;
+      if (segments.length > 0 && conHoraEnLaFuente.includes(e)) withTime += 1;
       for (const s of segments) {
         const all = s.info.kind === 'times' ? s.info.times : [s.info.from, s.info.to];
         for (const t of all) expect(t).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/);
       }
     }
     // Al menos la mitad de la agenda trae hora legible (hoy son bastantes más).
-    expect(withTime / Math.max(AGENDA_EVENTS.length, 1)).toBeGreaterThan(0.5);
+    expect(withTime / Math.max(conHoraEnLaFuente.length, 1)).toBeGreaterThan(0.5);
   });
 });
 

@@ -1,4 +1,5 @@
 import { Fragment, Suspense, lazy, useEffect, useRef, useSyncExternalStore, type MouseEvent } from 'react';
+import { PUBLICA_EVENTO_PATH } from '../events/publicaEvento';
 import { Albus, Huellitas } from '../components/Albus';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
@@ -41,7 +42,6 @@ import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type Agend
 import { ZONE_SLUG, matchesSearch, tieneResumen, zoneFromSlug, type Landing } from '../events/landings';
 import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
-import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
 import { EspacioEnLista, EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link, escribirDireccion, useEstadoDeLaDireccion, useRouter } from '../router';
@@ -904,9 +904,16 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           Fuente: <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE}).
         </p>
       )}
-      <p className="agenda-source">
-        ¿Organizás algo en la ciudad? <a href={contactLink('Quiero sumar mi evento')} data-ev="contact_click" data-ev-label="sumar_evento">Sumá tu evento</a>.
-      </p>
+      {/* Publicá tu evento: subsección de la Agenda (dueño, 17/12/2026). */}
+      <aside className="agenda-publica" aria-labelledby="agenda-publica-titulo">
+        <div>
+          <h2 id="agenda-publica-titulo">¿Organizás un evento en la Ciudad?</h2>
+          <p>Sumalo gratis a la agenda. Lo revisa una persona y los mejores salen también en redes.</p>
+        </div>
+        <Link to={PUBLICA_EVENTO_PATH} className="btn btn--primary" data-ev="select_content" data-ev-type="publica_evento" data-ev-label="agenda">
+          Publicá tu evento
+        </Link>
+      </aside>
     </div>
   );
 }
