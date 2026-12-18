@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T06:50:50.027Z",
+  "fetchedAt": "2026-12-18T10:58:17.948Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 65,
@@ -11,16 +11,16 @@
       "id": "18499539661129813",
       "caption": "¿Qué hay para hacer cerca tuyo?\n\nAbrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío», filtrá por comer, salir o aire libre,",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 77,
-        "views": 44,
+        "reach": 87,
+        "views": 59,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 2
       }
     },
     {
@@ -43,16 +43,16 @@
       "id": "18122436431108222",
       "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto ár",
       "comments_count": 0,
-      "like_count": 4,
+      "like_count": 5,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 103,
-        "views": 75,
+        "reach": 106,
+        "views": 80,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 4
+        "total_interactions": 5
       }
     },
     {
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 104,
-        "views": 115,
+        "reach": 107,
+        "views": 118,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
@@ -224,8 +224,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1355,
-        "views": 1604,
+        "reach": 1357,
+        "views": 1605,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
