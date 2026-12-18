@@ -56,10 +56,10 @@
     "caption": "Un mirador escondido en Florida. Guardalo. #buenosaires #miradores"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
-    "posicion": 4,
-    "total": 6,
-    "rol": "sigue"
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
   }
 }
