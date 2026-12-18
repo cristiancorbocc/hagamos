@@ -189,3 +189,14 @@ Candidatas en auto: Villa Lía, Altamirano, Pergamino.
 Re-verificada y corregida: El Calafate (Wikipedia: aeropuerto a 23 km del pueblo, Laguna Nimez, minitrekking, pasarelas del Perito Moreno, Upsala, navegación por Punta Bandera, Fitz Roy; Parques Nacionales: Patrimonio Mundial 1981). Corregí 20 → 23 km y saqué "tres horas" de El Chaltén en el tope (no confirmado). argentina.travel, elcalafate.tur.ar y aerolineas.com.ar no dieron contenido abierto hoy (JavaScript/404). verified 17/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
 
 👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests.
+
+## 2026-12-18
+
+No sumé escapada nueva en auto hoy. Pergamino (230 km, 158 min por OSRM; Nominatim -33.89749, -60.57505; banda `finde`) quedó pendiente: la única nota abierta es C5N del 22/10/2025 (Parque Municipal de 25 ha, Museo Ferroviario, Puente de Hierro, Plaza de la Merced, micros desde Retiro); el sitio del municipio no dio contenido (WebFetch y Firecrawl fallaron) y no hay nota de 2026 abierta. Mejor ninguna que una dudosa.
+
+Re-verificadas: Morea (Canal26 02/12/2026: 17.ª edición, segundo fin de semana de diciembre por Ley 15.012; la de 2026 ya pasó, dejé dicho que la próxima es en diciembre de 2027) y San Isidro (sanisidro.gob.ar confirma circuitos "Descubrí San Isidro" y "De cara al río", Catedral, Museo Pueyrredón, Villa Ocampo, Espigón Pacheco y Tren de la Costa; saqué la "visita guiada gratuita mensual" porque esa página no la confirma). Ambas verified 18/12.
+
+Candidatas en auto: Pergamino (falta fuente de 2026 o del municipio), Villa Lía, Altamirano.
+
+### En avión
+Re-verificada: Mar del Plata (Wikipedia confirma Casino y Hotel Provincial, rambla y lobos, Laguna de los Padres, puerto). verified 18/12. No sumé destino nuevo hoy: sin fuente por cada top ni foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.

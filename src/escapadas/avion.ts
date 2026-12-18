@@ -85,7 +85,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-37.9976, -57.5482],
     fuentes: ['https://es.wikipedia.org/wiki/Mar_del_Plata', VUELOS_AEROLINEAS, FRECUENCIAS_VERANO],
-    verified: '2026-12-12',
+    verified: '2026-12-18',
   },
   {
     slug: 'cordoba',
