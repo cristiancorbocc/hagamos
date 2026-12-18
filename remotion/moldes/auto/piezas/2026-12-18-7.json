@@ -3,7 +3,13 @@
  "molde": "sin-sufrir",
  "tipo": "segmentos",
  "componente": "guia",
- "musica": { "fuente": "incompetech", "titulo": "Sax, Rock, and Roll", "bpm": 128, "credito": "Música: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0" },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Sax, Rock, and Roll",
+  "bpm": 128,
+  "credito": "Música: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Sax Rock and Roll"
+ },
  "rate": "+14%",
  "zonaAbajo": 260,
  "cola": 1.3,
@@ -13,42 +19,350 @@
   "https://turismo.buenosaires.gob.ar/es/gastronomico/boston-city (en un departamento del sexto piso vivió Saint-Exupéry entre 1929 y 1931 y escribió Vuelo nocturno)"
  ],
  "fotos": {
-  "mir": { "file": "Mirador Galeria Güemes.jpg" },
-  "cup": { "file": "Dome and gallery of Galería Güemes.jpg" },
-  "int": { "file": "Interior Galería Guemes.jpg" },
-  "sm": { "file": "Galería Güemes San Martin Entrance.jpg" },
-  "tor": { "file": "Galería Güemes Cúpula torreta 01.jpg" },
-  "cupb": { "file": "Cúpula y boveda de Galería Güemes.jpg" }
+  "mir": {
+   "file": "Mirador Galeria Güemes.jpg"
+  },
+  "cup": {
+   "file": "Dome and gallery of Galería Güemes.jpg"
+  },
+  "int": {
+   "file": "Interior Galería Guemes.jpg"
+  },
+  "sm": {
+   "file": "Galería Güemes San Martin Entrance.jpg"
+  },
+  "tor": {
+   "file": "Galería Güemes Cúpula torreta 01.jpg"
+  },
+  "cupb": {
+   "file": "Cúpula y boveda de Galería Güemes.jpg"
+  }
  },
  "segmentos": [
-  { "k": "intro", "at": 0, "pad": 0.02, "gap": 0.3, "texto": "En plena calle Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito." },
-  { "k": "uno", "gap": 0.35, "minBeats": 7, "texto": "Uno: entrá por Florida o por San Martín. Son más de cien metros de pasaje art nouveau." },
-  { "k": "dos", "gap": 0.35, "minBeats": 7, "texto": "Dos: el mirador reabrió en 2013. Ascensor hasta el piso catorce, y después una escalera caracol." },
-  { "k": "tres", "gap": 0.35, "minBeats": 7, "texto": "Tres: arriba tenés el centro entero a tus pies, y la mejor foto de Buenos Aires." },
-  { "k": "yapa", "gap": 0.35, "minBeats": 6, "texto": "De yapa: en el sexto piso vivió Saint-Exupéry entre 1929 y 1931, y ahí escribió Vuelo nocturno." },
-  { "k": "fin", "pad": 0.15, "gap": 0.35, "minBeats": 6, "texto": "Mandáselo al que cruza Florida sin mirar para arriba." },
-  { "k": "cierre", "cierre": true, "pad": 0, "texto": "Más datos así, en un toque. chehagamos punto com" }
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "En plena calle Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: entrá por Florida o por San Martín. Son más de cien metros de pasaje art nouveau."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: el mirador reabrió en 2013. Ascensor hasta el piso catorce, y después una escalera caracol."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: arriba tenés el centro entero a tus pies, y la mejor foto de Buenos Aires."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "De yapa: en el sexto piso vivió Saint-Exupéry entre 1929 y 1931, y ahí escribió Vuelo nocturno."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Mandáselo al que cruza Florida sin mirar para arriba."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
  ],
  "drop": "@dos",
  "corte": {
   "albus": "salta",
-  "gancho": { "tema": "GALERÍA GÜEMES", "lineas": [ { "t": "UN MIRADOR", "en": 0 }, { "t": "EN FLORIDA", "en": "@intro:Florida" } ], "tError": "@intro:Principito", "sello": ["SAINT-", "EXUPÉRY"],
+  "gancho": {
+   "tema": "GALERÍA GÜEMES",
+   "lineas": [
+    {
+     "t": "UN MIRADOR",
+     "en": 0
+    },
+    {
+     "t": "EN FLORIDA",
+     "en": "@intro:Florida"
+    }
+   ],
+   "tError": "@intro:Principito",
+   "sello": [
+    "SAINT-",
+    "EXUPÉRY"
+   ],
    "planos": [
-    { "src": "@foto:mir", "a": { "x": 0.5, "y": 0.45, "w": 0.55 }, "b": { "x": 0.53, "y": 0.45, "w": 0.47 }, "credito": "@credito:mir" },
-    { "src": "@foto:cup", "a": { "x": 0.5, "y": 0.4, "w": 0.5 }, "b": { "x": 0.53, "y": 0.4, "w": 0.43 }, "credito": "@credito:cup" },
-    { "src": "@foto:tor", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:tor" }
-   ] },
+    {
+     "src": "@foto:mir",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.47
+     },
+     "credito": "@credito:mir"
+    },
+    {
+     "src": "@foto:cup",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.4,
+      "w": 0.43
+     },
+     "credito": "@credito:cup"
+    },
+    {
+     "src": "@foto:tor",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:tor"
+    }
+   ]
+  },
   "pasos": [
-   { "n": "1", "t": "@uno", "titulo": ["ENTRÁ POR", "FLORIDA"], "tTitulo": "@uno:Florida", "chips": [ { "t": "O POR SAN MARTÍN", "en": "@uno:Martín" }, { "t": "ART NOUVEAU", "en": "@uno:nouveau" } ],
-     "planos": [ { "src": "@foto:int", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:int" }, { "src": "@foto:sm", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:sm" } ], "resumen": "ENTRÁ POR FLORIDA" },
-   { "n": "2", "t": "@dos", "titulo": ["PISO 14", "Y CARACOL"], "tTitulo": "@dos:catorce", "chips": [ { "t": "REABRIÓ EN 2013", "en": "@dos:2013" }, { "t": "ESCALERA CARACOL", "en": "@dos:caracol" } ],
-     "planos": [ { "src": "@foto:tor", "a": { "x": 0.5, "y": 0.4, "w": 0.4 }, "b": { "x": 0.53, "y": 0.4, "w": 0.34 }, "credito": "@credito:tor" }, { "src": "@foto:cupb", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:cupb" } ], "resumen": "PISO 14 Y CARACOL" },
-   { "n": "3", "t": "@tres", "titulo": ["ARRIBA,", "TODO EL CENTRO"], "tTitulo": "@tres:centro", "chips": [ { "t": "LA MEJOR FOTO", "en": "@tres:foto" } ],
-     "planos": [ { "src": "@foto:mir", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.53, "y": 0.5, "w": 0.43 }, "credito": "@credito:mir" }, { "src": "@foto:mir", "a": { "x": 0.35, "y": 0.45, "w": 0.35 }, "b": { "x": 0.38, "y": 0.45, "w": 0.3 }, "credito": "@credito:mir" } ], "resumen": "TODO EL CENTRO" }
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ENTRÁ POR",
+     "FLORIDA"
+    ],
+    "tTitulo": "@uno:Florida",
+    "chips": [
+     {
+      "t": "O POR SAN MARTÍN",
+      "en": "@uno:Martín"
+     },
+     {
+      "t": "ART NOUVEAU",
+      "en": "@uno:nouveau"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:int",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:int"
+     },
+     {
+      "src": "@foto:sm",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:sm"
+     }
+    ],
+    "resumen": "ENTRÁ POR FLORIDA"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "PISO 14",
+     "Y CARACOL"
+    ],
+    "tTitulo": "@dos:catorce",
+    "chips": [
+     {
+      "t": "REABRIÓ EN 2013",
+      "en": "@dos:2013"
+     },
+     {
+      "t": "ESCALERA CARACOL",
+      "en": "@dos:caracol"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:tor",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.4,
+       "w": 0.34
+      },
+      "credito": "@credito:tor"
+     },
+     {
+      "src": "@foto:cupb",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:cupb"
+     }
+    ],
+    "resumen": "PISO 14 Y CARACOL"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "ARRIBA,",
+     "TODO EL CENTRO"
+    ],
+    "tTitulo": "@tres:centro",
+    "chips": [
+     {
+      "t": "LA MEJOR FOTO",
+      "en": "@tres:foto"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:mir",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.43
+      },
+      "credito": "@credito:mir"
+     },
+     {
+      "src": "@foto:mir",
+      "a": {
+       "x": 0.35,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.38,
+       "y": 0.45,
+       "w": 0.3
+      },
+      "credito": "@credito:mir"
+     }
+    ],
+    "resumen": "TODO EL CENTRO"
+   }
   ],
-  "yapa": { "n": "DE YAPA", "t": "@yapa", "titulo": ["VUELO", "NOCTURNO"], "tTitulo": "@yapa:Vuelo", "chips": [ { "t": "SEXTO PISO", "en": "@yapa:sexto" }, { "t": "1929 A 1931", "en": "@yapa:1929" } ],
-    "planos": [ { "src": "@foto:cup", "a": { "x": 0.5, "y": 0.5, "w": 0.4 }, "b": { "x": 0.53, "y": 0.5, "w": 0.34 }, "credito": "@credito:cup" }, { "src": "@foto:int", "a": { "x": 0.45, "y": 0.4, "w": 0.4 }, "b": { "x": 0.48, "y": 0.4, "w": 0.34 }, "credito": "@credito:int" } ], "resumen": "EL HOGAR DE SAINT-EXUPÉRY" },
-  "fin": { "t": "@fin", "lineas": ["MANDÁSELO", "AL QUE NUNCA", "MIRA PARA ARRIBA"] },
-  "web": { "voz": "", "desde": "@desde", "lineas": ["Más datos así,", "en un toque"], "marca": "@marca" }
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "VUELO",
+    "NOCTURNO"
+   ],
+   "tTitulo": "@yapa:Vuelo",
+   "chips": [
+    {
+     "t": "SEXTO PISO",
+     "en": "@yapa:sexto"
+    },
+    {
+     "t": "1929 A 1931",
+     "en": "@yapa:1929"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:cup",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:cup"
+    },
+    {
+     "src": "@foto:int",
+     "a": {
+      "x": 0.45,
+      "y": 0.4,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.4,
+      "w": 0.34
+     },
+     "credito": "@credito:int"
+    }
+   ],
+   "resumen": "EL HOGAR DE SAINT-EXUPÉRY"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO",
+    "AL QUE NUNCA",
+    "MIRA PARA ARRIBA"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
  }
 }

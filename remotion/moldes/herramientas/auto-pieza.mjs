@@ -69,7 +69,8 @@ function golpe(archivo, bpm) {
 }
 async function musica(m) {
   const nombre = 'auto/' + limpia(m.titulo) + '.mp3';
-  const u = m.fuente === 'incompetech' ? `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(m.titulo)}.mp3` : m.url;
+  // En Incompetech el archivo no siempre se llama como el tema («Sax, Rock, and Roll» → Sax Rock and Roll.mp3): va en «archivo» si difiere.
+  const u = m.fuente === 'incompetech' ? `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(m.archivo ?? m.titulo)}.mp3` : m.url;
   const { buf } = await safeDownload(u, { kind: 'audio', headers: UA });
   writeFileSync(join(PUB, nombre), buf);
   execFileSync('node', [join(RAIZ, 'herramientas/cortina.mjs'), AUTO, limpia(m.titulo) + '.mp3'], { stdio: 'inherit' });
@@ -153,7 +154,13 @@ function armarSegmentos(s, m, fotos) {
     const [, k, prop, palabra, nth, off] = r; const p = partes[k];
     if (!p) throw new Error(`no hay parte «${k}» (${v})`);
     let t = prop === 'voz' ? p.at : prop === 'fin' ? p.fin : p.T;
-    if (palabra) { const x = p.w.filter((q) => limpia(q.w) === limpia(palabra))[(Number(nth) || 1) - 1]; if (!x) throw new Error(`la parte «${k}» no dice «${palabra}»`); t = p.at + x.t; }
+    if (palabra) {
+      let x = p.w.filter((q) => limpia(q.w) === limpia(palabra))[(Number(nth) || 1) - 1];
+      // Un año puede salir partido o pegado a otra palabra en la voz: se busca la palabra que lo contiene.
+      if (!x && /^\d+$/.test(palabra)) x = p.w.find((q) => limpia(q.w).includes(palabra));
+      if (!x) throw new Error(`la parte «${k}» no dice «${palabra}» (dice: ${p.w.map((q) => q.w).join(' ')})`);
+      t = p.at + x.t;
+    }
     return +(t + (off ? Number(off) : 0)).toFixed(3);
   };
   const c = { red: s.stem, zonaAbajo: s.zonaAbajo ?? 260, musica: 'silencio.mp3', musicaDesde: 0, beat: B, segs, palabras, ...resolver(s.corte), fin2 };
