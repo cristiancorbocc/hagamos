@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   DIAS_MISMO_DISENO,
   DIAS_MISMO_LINK,
@@ -144,6 +145,12 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
 describe('Pinterest: tableros', () => {
   it('todos los nombres tienen menos de 50 caracteres (si no, POST /boards da 400 y no sale ningún pin)', () => {
     for (const t of Object.values(TABLEROS) as Array<{ name: string }>) expect(t.name.length, t.name).toBeLessThan(50);
+  });
+  // 18/12/2026: «Verano en Buenos Aires: piletas, aire libre y noches» (52) frenó Pinterest 63 h; el test solo medía los fijos.
+  it('los tableros de temporada también tienen menos de 50 caracteres', () => {
+    const conf = JSON.parse(readFileSync('content/social/pinterest-temporadas.json', 'utf8')) as { temporadas: Array<{ id: string; tablero?: { name: string } }> };
+    expect(conf.temporadas.length).toBeGreaterThan(0);
+    for (const t of conf.temporadas) if (t.tablero) expect(t.tablero.name.length, `${t.id}: ${t.tablero.name}`).toBeLessThan(50);
   });
 });
 

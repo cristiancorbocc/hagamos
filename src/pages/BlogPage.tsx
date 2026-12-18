@@ -28,6 +28,7 @@ import {
 import { budgetAllowed, audiencesOf } from '../domain/recommender';
 import { enLink } from '../i18n/enLinks';
 import { EN_KIND } from '../places/en';
+import { placesWhereList, resolveRelated } from '../blog/related';
 import { placePath } from '../places/paths';
 import { PLACES } from '../places/places';
 import { postCover } from '../photos/covers';
@@ -96,16 +97,11 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
       );
     case 'places':
     case 'placesWhere': {
+      // Los `placesWhere` ya vienen resueltos a `places` sin repetidos (resolveRelated); esta rama es solo respaldo.
       const list =
         b.type === 'places'
           ? b.ids.map((id) => PLACES.find((p) => p.id === id)).filter((p) => p !== undefined)
-          : PLACES.filter(
-              (p) =>
-                (!b.zone || p.zone === b.zone) &&
-                (!b.free || p.free) &&
-                (!b.kids || p.kids) &&
-                (!b.kinds || b.kinds.includes(p.kind)),
-            ).slice(0, b.limit ?? 6);
+          : placesWhereList(b, new Set());
       return (
         <ul className="card-list">
           {list.map((p) => {
@@ -317,7 +313,7 @@ function lugarMedio(blocks: readonly Block[]): number {
 }
 
 function PostView({ post: raw }: { post: Post }) {
-  const post = withGlance(raw);
+  const post = withGlance(resolveRelated(raw));
   const { half, end } = useReadTracking(post);
   const middle = Math.floor(post.blocks.length / 2);
   // El primer párrafo responde la pregunta: va arriba, antes del índice.

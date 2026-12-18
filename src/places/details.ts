@@ -2284,7 +2284,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'la-carniceria': {
     about: 'La Carnicería está en Thames 2317, en Palermo. Time Out cuenta que es muy chiquita, que suele tener fila para entrar y que sirve carne de animales criados por el chef Germán Sitz. Es una parrilla de propuesta de autor, con la carne como protagonista.',
     tip: 'Conviene llegar temprano o reservar si se puede, por la poca capacidad del salón. Confirmá días y horarios en la fuente.',
-    source: 'https://guide.michelin.com/pl/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/la-carniceria',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-carnicer%C3%ADa',
   },
   'la-glorieta-de-quique': {
     about: 'La Glorieta de Quique está en Brandsen 810, en La Boca, frente a la Bombonera. Así lo cuenta Time Out, que la incluye entre las parrillas de la ciudad. Es una parrilla de barrio futbolero, para comer cerca de la cancha.',

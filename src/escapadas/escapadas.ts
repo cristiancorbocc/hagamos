@@ -714,8 +714,8 @@ export const ESCAPADAS: readonly Escapada[] = [
     llegar: 'En auto por la Panamericana (ruta 9) hasta Rosario y después el puente Rosario-Victoria, unos 335 km desde el Obelisco.',
     tips: ['Es para dormir al menos una noche: el viaje de ida ya lleva más de tres horas.', 'Las islas se recorren con excursiones guiadas: consultá en la oficina de turismo de la ciudad.'],
     coords: [-32.87496, -60.33867],
-    fuentes: ['https://www.canal26.com/turismo/2026/01/14/la-ciudad-de-las-siete-colinas-el-encantador-destino-con-termas-casino-y-naturaleza-ideal-para-la-tercera-edad/'],
-    verified: '2026-12-06',
+    fuentes: ['https://victoria.tur.ar/', 'https://www.canal26.com/turismo/2026/01/14/la-ciudad-de-las-siete-colinas-el-encantador-destino-con-termas-casino-y-naturaleza-ideal-para-la-tercera-edad/'],
+    verified: '2026-12-18',
   },
   {
     slug: 'dolores',

@@ -3,6 +3,26 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (18/12/2026 11:30) · corrida completa (viernes: contenido)
+
+**Estado: 🔴 → 🟡** (Pinterest, títulos y fuente caída resueltos con este push; la cola del viernes depende del ok del dueño a los moldes automáticos).
+
+- **Verificado de ayer:** alarmas abiertas: ninguna. Sitio responde (439 ms la más lenta), 1762 planes en la guía, 1060 vigentes. Los moldes ya no dependen de la compu del dueño: `moldes-auto.yml` los arma solo desde hoy (sesión del dueño, 11:36).
+- **🔴 Pinterest 63 h sin pines** → resuelto por mí. Mi arreglo del 17/12 midió solo los tableros fijos: el de temporada «Verano en Buenos Aires: piletas, aire libre y noches» (52 caracteres, `pinterest-temporadas.json`) seguía dando `POST /boards → 400` (log del turno de las 10:42). Ahora es «Verano en Buenos Aires: piletas y aire libre» (44) y el test mide también las temporadas (`pinterest.test.ts`, 24/24). Lección: el control tiene que medir todas las fuentes del dato, no la que se rompió.
+- **🔴 Cola del viernes:** 08:00 salió 138 min tarde (10:16, con el ok del dueño); 12:30, 15:30, 20:30, 22:00 y el sábado 08:00 esperan el ok del dueño a los videos de `remotion/moldes/auto/salida/`. No se despacha a `social-media-manager`: la sesión del dueño está armándolos. 👤 actualizado.
+- **🔴 Guardián: 2 títulos de 71 caracteres (Bebop) y 1 fuente caída** → `guardian-sitio`. Los títulos ya estaban corregidos en `eventSeoTitles` (commit de las 09:48, el robot pasó a las 09:52 sobre el HTML viejo): ahora 58 caracteres y test nuevo en `meta.test.ts`. La Carnicería: Michelin da 404 → fuente nueva turismo.buenosaires.gob.ar (sin evidencia de cierre; re-verificar con fuente 2026).
+- **🟡 Threads 71 % en hora en la semana:** sigue la lectura del M-1412 el 21/12. **🟡 Teatrina y AllAccess sin leer (1 d):** Teatrina la trae la PC del dueño desde hoy (ESTADO).
+- **Control del viernes (contenido), 5 fichas al azar:** Museo Evita, Perfume en Malba Cine (Teatrina, 18/12), Escapada a Victoria, guía de Palermo y Planes en casa. Sin «app», sin vencidos, títulos ≤ 67. Dos fallas: (1) la guía de Palermo repetía 6 lugares con la misma foto en «Más lugares de la zona» → `guardian-ux`: los relacionados excluyen lo ya mostrado (`src/blog/related.ts` + test; prerender con 0 fotos repetidas en Palermo, San Telmo y Gratis) y `qa-flujos` ahora mira el blog; (2) Victoria tenía solo una nota de canal26 como fuente → `curador-escapadas`: primero victoria.tur.ar (oficial), verificada hoy.
+- **Hallazgo nuevo, anotado para el 19/12:** `/blog/que-hacer-con-chicos-en-buenos-aires` tiene 4 fotos de referencia repetidas entre 29 (`ref-casa-juegos-01/03`, `gastronomia-02`, `paseo-06`; `src/photos/referencia.ts`). Fuera del recorrido de `qa-flujos` hasta que `guardian-ux` lo arregle.
+
+**Mejora del día:** guía de piletas para el arranque del verano (M-1812, tarea 19 de `analista-seo-geo`): de 10 a ≥ 20 clics a 28 días al 26/12.
+
+**Chequeos:** `npm run check` en verde.
+
+**A verificar (23:30 y mañana):** un pin en `pinterest-historial.json` con fecha 18/12; turnos de la tarde en la cola; guardián sin títulos > 70 tras la subida; fotos repetidas de la guía con chicos → `guardian-ux`.
+
+👤 Actualizado: ok a los videos de hoy (reemplaza «moldes del 18/12»). Sacados: los dos sueltos del 18/12 (cola y Pinterest).
+
 ## Orquestador (17/12/2026 11:30) · corrida completa (jueves: medición)
 
 **Estado: 🔴 → 🟡** (Pinterest arreglado con este push; la cola del viernes 18/12 sigue sin moldes: necesita al dueño).

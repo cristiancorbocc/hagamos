@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-18T02:35:06.406Z",
-  "fecha": "2026-12-17",
-  "hora": "23:35",
+  "generadoEn": "2026-12-18T14:37:27.953Z",
+  "fecha": "2026-12-18",
+  "hora": "11:37",
   "general": "🔴",
   "senales": [
     {
@@ -106,7 +106,7 @@
       "nombre": "Robot de Pinterest (5 pines por día, 10:27 a 20:27)",
       "arregla": "social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest)",
       "estado": "🔴",
-      "nota": "sin correr hace 51 h"
+      "nota": "sin correr hace 63 h"
     },
     {
       "id": "redes-cola",
@@ -118,76 +118,73 @@
     }
   ],
   "turnos": {
-    "estado": "🟡",
-    "vencidos": 6,
+    "estado": "🔴",
+    "vencidos": 1,
     "problemas": [
       {
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-18",
         "hora": "08:00",
-        "stem": "2026-12-17-3",
-        "grave": false,
-        "falta": "salió 15 min tarde (threads)"
-      },
-      {
-        "fecha": "2026-12-17",
-        "hora": "12:30",
-        "stem": "2026-12-17",
-        "grave": false,
-        "falta": "salió 14 min tarde (threads)"
+        "stem": "2026-12-18-3",
+        "grave": true,
+        "falta": "salió 138 min tarde"
       }
     ]
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "10/12 al 16/12: 92 % en hora (206 de 225; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 76 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "11/12 al 17/12: 91 % en hora (205 de 226; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 71 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
-    "estado": "🟡",
-    "nota": "faltan 6: 2026-12-18 08:00 (sin pieza); 2026-12-18 12:30 (sin pieza); 2026-12-18 15:30 (sin pieza); 2026-12-18 18:30 (sin pieza); 2026-12-18 20:30 (sin pieza); 2026-12-18 22:00 (sin pieza)"
+    "estado": "🔴",
+    "nota": "faltan 5: 2026-12-18 12:30 (sin pieza); 2026-12-18 15:30 (sin pieza); 2026-12-18 20:30 (sin pieza); 2026-12-18 22:00 (sin pieza); 2026-12-19 08:00 (sin pieza)"
   },
   "feriados": [],
   "guardian": {
-    "estado": "🟢",
-    "nota": "1557 páginas sin problemas"
+    "estado": "🔴",
+    "nota": "2 páginas con problemas · 1 fuentes caídas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 388 ms) · 1180 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 439 ms) · 1762 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "147 (▼ 36 %)"
+        "158 (▼ 33 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "99 (▼ 52 %)"
+        "109 (▼ 47 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "67 %"
+        "69 %"
       ],
       [
         "Permanencia promedio",
-        "301 s (▲ 51 %)"
+        "302 s (▲ 57 %)"
       ],
       [
         "Meta del mes",
-        "397 de 2000 (19.9 %) · ritmo 7 d 21/día · hace falta 107/día"
+        "427 de 2000 (21.4 %) · ritmo 7 d 23/día · hace falta 113/día"
       ],
       [
         "↳ Google",
-        "83 sesiones (▼ 39 %) · 45 s · rebote 39 %"
+        "96 sesiones (▼ 32 %) · 50 s · rebote 32 %"
+      ],
+      [
+        "↳ Bing",
+        "2 sesiones · 5 s · rebote 100 %"
       ],
       [
         "↳ Redes sociales",
-        "27 sesiones (▲ 350 %) · 123 s · rebote 19 %"
+        "27 sesiones (▲ 170 %) · 124 s · rebote 19 %"
       ],
       [
         "↳ Directo",
-        "37 sesiones (▼ 57 %) · 39 s · rebote 30 %"
+        "33 sesiones (▼ 60 %) · 41 s · rebote 33 %"
       ],
       [
         "↳ Otros sitios",
@@ -195,35 +192,33 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 712 contra 2000.",
-      "Google cayó 39 % contra la semana anterior.",
-      "Directo cayó 57 % contra la semana anterior."
+      "Meta del mes fuera de ritmo: proyección 749 contra 2000.",
+      "Google cayó 32 % contra la semana anterior.",
+      "Directo cayó 60 % contra la semana anterior."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "422 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · Firecrawl: quedan 403 de 1000 hasta el 06/01 (20 por día)",
+    "nota": "1060 planes vigentes · fuentes abiertas sin leer: Teatrina (desde 2026-12-17, 1 d), AllAccess (desde 2026-12-17, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 132 de 1000 hasta el 06/01 (6 por día), curadores en pausa por ritmo",
     "cuenta": {
-      "total": 422,
-      "stand-up": 14,
-      "Otros": 17,
+      "total": 1060,
+      "stand-up": 20,
+      "Otros": 21,
       "Infantil": 18,
-      "Paseo": 25,
-      "Música": 210,
+      "Paseo": 24,
+      "Música": 592,
       "Deporte": 6,
-      "Teatro": 39,
+      "Teatro": 194,
       "Danza": 8,
       "Exposición": 34,
       "Feria": 22,
-      "Gastronomía": 19,
-      "Cine": 7,
-      "Fiesta": 17
+      "Cine": 26,
+      "Fiesta": 96,
+      "Gastronomía": 19
     }
   },
   "pedidos": [
-    "👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de salas y de la Ciudad (docs/AGENTES.md). _(content/agenda/bitacora.md)_",
-    "👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests. _(content/escapadas/bitacora.md)_",
-    "👤 Alguien tiene que bajar el CSS a 11 kB o subir el límite en `scripts/check-size.mjs`; mientras tanto el check de main está en rojo y esta tanda espera en la rama. _(content/gastronomia/bitacora.md)_"
+    "👤 El banco de fotos de referencia de gastronomía (`ref-gastronomia`) está al límite: para sumar más lugares de comer sin foto propia hay que ampliarlo. _(content/gastronomia/bitacora.md)_"
   ],
   "avisos": [],
   "relojes": [
@@ -231,29 +226,29 @@
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 11,
-      "nota": "tocaba 12-17 03:30 ART; guardó 12-17 03:52, atraso 11 min"
+      "atrasoMin": 17,
+      "nota": "tocaba 12-18 03:30 ART; guardó 12-18 03:59, atraso 17 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
-      "atrasoMin": 16,
-      "nota": "tocaba 12-17 04:30 ART; guardó 12-17 04:48, atraso 16 min"
+      "atrasoMin": 15,
+      "nota": "tocaba 12-18 04:30 ART; guardó 12-18 04:47, atraso 15 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟡",
-      "atrasoMin": 47,
-      "nota": "tocaba 12-17 06:00 ART; guardó 12-17 06:59, atraso 47 min"
+      "atrasoMin": 48,
+      "nota": "tocaba 12-18 06:00 ART; guardó 12-18 06:59, atraso 48 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 27,
-      "nota": "tocaba 12-17 00:20 ART; guardó 12-17 00:47, atraso 27 min"
+      "atrasoMin": 25,
+      "nota": "tocaba 12-18 00:20 ART; guardó 12-18 00:46, atraso 25 min"
     },
     {
       "id": "semanal",

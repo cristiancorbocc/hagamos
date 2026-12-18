@@ -200,3 +200,6 @@ Candidatas en auto: Pergamino (falta fuente de 2026 o del municipio), Villa Lía
 
 ### En avión
 Re-verificada: Mar del Plata (Wikipedia confirma Casino y Hotel Provincial, rambla y lobos, Laguna de los Padres, puerto). verified 18/12. No sumé destino nuevo hoy: sin fuente por cada top ni foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+### Despacho del orquestador 18/12 (sin commit)
+Victoria (Entre Ríos): fuente oficial primero, victoria.tur.ar (Municipalidad, EMVITUR), cuya portada lista termas, casino, Abadía del Niño Dios, casco histórico y paseos por islas. verified 18/12; canal26 queda segunda. Texto sin cambios. Pendiente: las subpáginas de victoria.tur.ar y victoria.gob.ar piden verificación anti-bot (no se saltea), entreriostur.com no resuelve en esta sesión y Firecrawl sin cupo hoy; leer las fichas de cada atractivo otro día.

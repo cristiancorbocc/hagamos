@@ -49,6 +49,7 @@ import {
   robotsTxt,
   seoPages,
   seoTitle,
+  eventSeoTitles,
   sitemapXml,
 } from './meta';
 
@@ -390,5 +391,13 @@ describe('textos que entran enteros (08/12/2026)', () => {
   it('ninguna página propia indexable tiene título cortado con "…"', () => {
     const cortados = seoPages(ALL_MISSIONS, AGENDA_EVENTS).filter((p) => !p.noindex && !p.path.startsWith('/agenda/') && p.title.endsWith('…'));
     expect(cortados.map((p) => p.path)).toEqual([]);
+  });
+  it('fichas de agenda con nombre largo y "&" (Bebop) nunca pasan de 70 en el HTML, con o sin fecha', () => {
+    const e = { id: 'bebop-club-x', title: 'Elis & Tom | BA Jazz Experience | x Josi Dias + Iván Buraschi 4tet', venue: 'Bebop Club', start: '2027-01-17', end: '2027-01-17', category: 'Música' } as unknown as AgendaEvent;
+    for (const conFecha of [false, true]) {
+      const t = seoTitle(eventSeoTitles(e, conFecha), 'Che, hagamos');
+      expect(t.replace(/&/g, '&amp;').length).toBeLessThanOrEqual(70);
+      expect(t.endsWith('…')).toBe(false);
+    }
   });
 });

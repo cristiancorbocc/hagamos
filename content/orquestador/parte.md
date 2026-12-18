@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-17 23:35 (Buenos Aires)
+# Parte del orquestador · 2026-12-18 11:37 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,13 +7,12 @@
 
 ## Redes (relojito)
 
-- 🟡 Turnos de hoy ya vencidos: 6.
-  - 08:00 (`publicado/2026-12-17-3.json`): salió 15 min tarde (threads)
-  - 12:30 (`publicado/2026-12-17.json`): salió 14 min tarde (threads)
+- 🔴 Turnos de hoy ya vencidos: 1.
+  - 08:00 (`publicado/2026-12-18-3.json`): salió 138 min tarde
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
-- 🟡 Puntualidad de la semana: 10/12 al 16/12: 92 % en hora (206 de 225; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 76 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟡 Puntualidad de la semana: 11/12 al 17/12: 91 % en hora (205 de 226; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 71 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
-- 🟡 Cola de las próximas 24 h: faltan 6: 2026-12-18 08:00 (sin pieza); 2026-12-18 12:30 (sin pieza); 2026-12-18 15:30 (sin pieza); 2026-12-18 18:30 (sin pieza); 2026-12-18 20:30 (sin pieza); 2026-12-18 22:00 (sin pieza)
+- 🔴 Cola de las próximas 24 h: faltan 5: 2026-12-18 12:30 (sin pieza); 2026-12-18 15:30 (sin pieza); 2026-12-18 20:30 (sin pieza); 2026-12-18 22:00 (sin pieza); 2026-12-19 08:00 (sin pieza)
 
 ## Robots y agentes
 
@@ -31,7 +30,7 @@
 | 🟢 | Analista SEO/GEO (10:00) | SEO/GEO | al día | analista-seo-geo |
 | 🟢 | Reporte de GA4 y Search Console (04:30) | Medición | al día | workflow analytics-diario.yml (secretos GA_*) |
 | 🟢 | Informe de datos de redes (06:00) | Redes | al día | social-media-manager → redes-datos |
-| 🔴 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | sin correr hace 51 h | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
+| 🔴 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | sin correr hace 63 h | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
 | 🟢 | Rutina de redes (cola del día siguiente) | Redes | al día | social-media-manager |
 
 ## Puntualidad de los robots de Actions
@@ -40,23 +39,23 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🟢 | Agenda + Quality Gate | tocaba 12-17 03:30 ART; guardó 12-17 03:52, atraso 11 min |
-| 🟢 | Analytics diario | tocaba 12-17 04:30 ART; guardó 12-17 04:48, atraso 16 min |
-| 🟡 | Robot guardián | tocaba 12-17 06:00 ART; guardó 12-17 06:59, atraso 47 min |
-| 🟢 | Pistas de redes | tocaba 12-17 00:20 ART; guardó 12-17 00:47, atraso 27 min |
+| 🟢 | Agenda + Quality Gate | tocaba 12-18 03:30 ART; guardó 12-18 03:59, atraso 17 min |
+| 🟢 | Analytics diario | tocaba 12-18 04:30 ART; guardó 12-18 04:47, atraso 15 min |
+| 🟡 | Robot guardián | tocaba 12-18 06:00 ART; guardó 12-18 06:59, atraso 48 min |
+| 🟢 | Pistas de redes | tocaba 12-18 00:20 ART; guardó 12-18 00:46, atraso 25 min |
 | 🔴 | Resumen semanal (lunes) | tocaba 12-14 08:47 ART; guardó 12-14 11:52, atraso 182 min |
 
-- Actions: 9568 min en 2026-12 en 2044 corridas (top 3: CI 4863 min, Subida a Cloudflare 1682 min, Redes 1274 min)
+- Actions: 10463 min en 2026-12 en 2216 corridas (top 3: CI 5135 min, Subida a Cloudflare 1996 min, Redes 1384 min)
 
 ## Experimentos (registro único)
 
-- 14 experimentos para leer esta semana, 9 sin datos (1 con la fecha ya vencida; detalle en content/experimentos.md)
+- 16 experimentos para leer esta semana, 8 sin datos (4 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 388 ms) · 1180 planes en la guía (piso 1000)
-- 🟢 Recorrido del robot guardián: 1557 páginas sin problemas
-- 🟡 Cobertura de la agenda: 422 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · Firecrawl: quedan 403 de 1000 hasta el 06/01 (20 por día)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 439 ms) · 1762 planes en la guía (piso 1000)
+- 🔴 Recorrido del robot guardián: 2 páginas con problemas · 1 fuentes caídas
+- 🟡 Cobertura de la agenda: 1060 planes vigentes · fuentes abiertas sin leer: Teatrina (desde 2026-12-17, 1 d), AllAccess (desde 2026-12-17, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 132 de 1000 hasta el 06/01 (6 por día), curadores en pausa por ritmo
 
 ## Números (medición)
 
@@ -64,22 +63,21 @@
 
 | Indicador | Valor |
 |---|---|
-| Sesiones (7 días) | 147 (▼ 36 %) |
-| Sesiones con interacción (7 días) | 99 (▼ 52 %) |
-| Tasa de interacción (1 − rebote) | 67 % |
-| Permanencia promedio | 301 s (▲ 51 %) |
-| Meta del mes | 397 de 2000 (19.9 %) · ritmo 7 d 21/día · hace falta 107/día |
-| ↳ Google | 83 sesiones (▼ 39 %) · 45 s · rebote 39 % |
-| ↳ Redes sociales | 27 sesiones (▲ 350 %) · 123 s · rebote 19 % |
-| ↳ Directo | 37 sesiones (▼ 57 %) · 39 s · rebote 30 % |
+| Sesiones (7 días) | 158 (▼ 33 %) |
+| Sesiones con interacción (7 días) | 109 (▼ 47 %) |
+| Tasa de interacción (1 − rebote) | 69 % |
+| Permanencia promedio | 302 s (▲ 57 %) |
+| Meta del mes | 427 de 2000 (21.4 %) · ritmo 7 d 23/día · hace falta 113/día |
+| ↳ Google | 96 sesiones (▼ 32 %) · 50 s · rebote 32 % |
+| ↳ Bing | 2 sesiones · 5 s · rebote 100 % |
+| ↳ Redes sociales | 27 sesiones (▲ 170 %) · 124 s · rebote 19 % |
+| ↳ Directo | 33 sesiones (▼ 60 %) · 41 s · rebote 33 % |
 | ↳ Otros sitios | 0 sesiones (▼ 100 %) · 0 s · rebote — % |
 
-- 🟡 Meta del mes fuera de ritmo: proyección 712 contra 2000.
-- 🟡 Google cayó 39 % contra la semana anterior.
-- 🟡 Directo cayó 57 % contra la semana anterior.
+- 🟡 Meta del mes fuera de ritmo: proyección 749 contra 2000.
+- 🟡 Google cayó 32 % contra la semana anterior.
+- 🟡 Directo cayó 60 % contra la semana anterior.
 
 ## 👤 Para charlar con el dueño
 
-- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para los dominios de salas y de la Ciudad (docs/AGENTES.md). _(content/agenda/bitacora.md)_
-- 👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests. _(content/escapadas/bitacora.md)_
-- 👤 Alguien tiene que bajar el CSS a 11 kB o subir el límite en `scripts/check-size.mjs`; mientras tanto el check de main está en rojo y esta tanda espera en la rama. _(content/gastronomia/bitacora.md)_
+- 👤 El banco de fotos de referencia de gastronomía (`ref-gastronomia`) está al límite: para sumar más lugares de comer sin foto propia hay que ampliarlo. _(content/gastronomia/bitacora.md)_

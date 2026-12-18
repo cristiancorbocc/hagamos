@@ -424,6 +424,38 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (17/12/2026)"
+    },
+    {
+      "id": "M-1812-piletas",
+      "area": "seo",
+      "titulo": "La guía de piletas llega al verano con el doble de clics",
+      "hipotesis": "Si /blog/piletas-en-buenos-aires-para-pasar-el-dia responde la búsqueda de temporada (piletas de la Ciudad y clubes con apertura 2026-2027 verificada, gratis primero, título y descripción con «verano 2026-2027») y recibe enlaces desde /agenda/gratis, /agenda/este-finde y la portada cuando hace calor, el CTR en pos. 8 sube y los clics se duplican con la demanda del arranque del verano (21/12).",
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          {
+            "tipo": "pagina",
+            "match": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 20,
+            "nota": "clics de la guía de piletas en Search Console (28 días)"
+          }
+        ]
+      },
+      "fuente": "content/analytics/latest.json → searchConsole.pages",
+      "linea_base": {
+        "valor": 10,
+        "nota": "10 clics, 394 impr., CTR 2,5 %, pos. 8,2 (28 días al 16/12); como landing de GA4: 17 sesiones, 94 % de interacción"
+      },
+      "umbral": {
+        "texto": "20 clics o más a 28 días al 26/12"
+      },
+      "inicio": "2026-12-18",
+      "lectura": "2026-12-26",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (18/12/2026)"
     }
   ]
 }
