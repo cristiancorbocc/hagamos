@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-18T18:32:50.869Z",
+  "fetchedAt": "2026-12-18T18:38:17.372Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 74,
     "follows_count": 2,
-    "media_count": 104
+    "media_count": 105
   },
   "media": [
+    {
+      "id": "18000724497024838",
+      "caption": "Buenos Aires tiene 90 Bares Notables, según la Ciudad. Noventa. Y vos siempre vas al mismo.\n\n78 ya estaban y este año entraron 12 más, del Café Rivas en San Tel",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
+      "timestamp": "2026-12-18T18:33:28+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18255146881311432",
       "caption": "¿Güerrín o El Cuartito? La pelea más vieja de la pizza porteña. Sin tibios.\n\nA: Güerrín, en Corrientes desde 1932, con horno a leña.\nB: El Cuartito, en Talcahua",
@@ -16,7 +32,7 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 56,
+        "reach": 57,
         "views": 70,
         "saved": 0,
         "shares": 0,
@@ -40,7 +56,7 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1074,
+        "reach": 1085,
         "views": 1232,
         "saved": 12,
         "shares": 9,
@@ -264,7 +280,7 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1360,
+        "reach": 1362,
         "views": 1613,
         "saved": 18,
         "shares": 19,
@@ -318,30 +334,6 @@
         "shares": 0,
         "total_interactions": 2
       }
-    },
-    {
-      "id": "18112862042457526",
-      "caption": "Queda una sola función, y es gratis:\ncine en el Centro Cultural Recoleta. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. ",
-      "comments_count": 1,
-      "like_count": 5,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg93rECTXhb/",
-      "timestamp": "2026-12-15T10:59:52+0000",
-      "insights": {
-        "reach": 147,
-        "views": 180,
-        "saved": 0,
-        "shares": 1,
-        "total_interactions": 7
-      },
-      "comments": [
-        {
-          "id": "18121447373042922",
-          "text": "Muchas gracias por la difusión! ❤️",
-          "timestamp": "2026-12-15T20:23:27+0000",
-          "answered": false
-        }
-      ]
     }
   ]
 }
