@@ -1,0 +1,59 @@
+{
+ "stem": "2026-12-18",
+ "molde": "a-o-b",
+ "tipo": "segmentos",
+ "componente": "duelo",
+ "musica": { "fuente": "incompetech", "titulo": "Hotrock", "bpm": 124, "credito": "Música: «Hotrock», Kevin MacLeod (incompetech.com), CC BY 4.0" },
+ "rate": "+14%",
+ "zonaAbajo": 260,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/gastronomico/pizzería-güerrín (leída 18/12/2026: nació en 1932, ícono de la Ciudad, masa a mano)",
+  "https://www.lanacion.com.ar/la-nacion-revista/el-fuego-sagrado-se-creo-antes-que-el-obelisco-y-su-horno-nunca-se-apago-en-90-anos-curiosidades-de-nid26052022/ (horno encendido desde 1932, hasta 1500 pizzas por día)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cuartito (leída 18/12/2026: abierta desde 1934, Talcahuano 937, tercera generación familiar, fugazzeta imperdible)"
+ ],
+ "fotos": {
+  "g1": { "file": "Pizzería Güerrín de noche, Corrientes 1368.jpg" },
+  "g2": { "file": "Fachada de la tradicional pizzería Pizzería Güerrín sobre la Avenida Corrientes, en la Ciudad de Buenos Aires.jpg" },
+  "g3": { "file": "Fugazzetta en Pizzería Guerrin, Buenos Aires.jpg" },
+  "c1": { "file": "Pizzería El Cuartito 13.jpg" },
+  "c2": { "file": "Fugazzetta pizza served at \"El Cuartito\" Pizzería (Buenos Aires, Argentina).jpg" },
+  "c3": { "file": "Pizzería El Cuartito 02.jpg" }
+ },
+ "segmentos": [
+  { "k": "intro", "at": 0, "pad": 0.05, "gap": 0.3, "texto": "¿Güerrín o El Cuartito? La pelea más vieja de la pizza porteña. Sin tibios." },
+  { "k": "a", "gap": 0.3, "minBeats": 8, "texto": "A: Güerrín. En Corrientes desde 1932, con un horno a leña que nunca se apagó, y hasta mil quinientas pizzas por día." },
+  { "k": "b", "gap": 0.3, "minBeats": 8, "texto": "B: El Cuartito. En Talcahuano desde 1934, tercera generación de la familia, paredes llenas de fútbol y una fugazzeta que no se discute." },
+  { "k": "duelo", "gap": 0.5, "minBeats": 6, "texto": "Noventa y cuatro años contra noventa y dos. Molde contra fugazzeta." },
+  { "k": "porteno", "gap": 0.35, "minBeats": 6, "texto": "Si vas por el horno de 1932, sos A. Si vas por la fugazzeta, sos B." },
+  { "k": "fin", "pad": 0.15, "gap": 0.35, "minBeats": 5, "texto": "Comentá A o B. Y que gane el mejor." },
+  { "k": "cierre", "cierre": true, "pad": 0, "texto": "Las dos pizzerías, en un toque. chehagamos punto com" }
+ ],
+ "drop": "@b",
+ "corte": {
+  "gancho": { "a": ["¿GÜERRÍN"], "b": ["¿O EL", "CUARTITO?"], "enB": "@intro:El", "tTibios": "@intro:Sin", "sello": "SIN TIBIOS" },
+  "lados": [
+   { "letra": "A", "nombre": ["GÜERRÍN"], "tNombre": "@a:Güerrín", "ilustrativa": false, "t": "@a", "fin": "@b",
+     "chips": [ { "t": "DESDE 1932", "en": "@a:1932" }, { "t": "HORNO A LEÑA", "en": "@a:horno" }, { "t": "1500 PIZZAS POR DÍA", "en": "@a:mil" } ],
+     "planos": [
+      { "src": "@foto:g1", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.46, "y": 0.5, "w": 0.43 }, "credito": "@credito:g1" },
+      { "src": "@foto:g3", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:g3" },
+      { "src": "@foto:g2", "a": { "x": 0.5, "y": 0.45, "w": 0.42 }, "b": { "x": 0.46, "y": 0.45, "w": 0.36 }, "credito": "@credito:g2" }
+     ] },
+   { "letra": "B", "nombre": ["EL CUARTITO"], "tNombre": "@b:Cuartito", "ilustrativa": false, "t": "@b", "fin": "@duelo",
+     "chips": [ { "t": "DESDE 1934", "en": "@b:1934" }, { "t": "TERCERA GENERACIÓN", "en": "@b:tercera" }, { "t": "LA FUGAZZETA", "en": "@b:fugazzeta" } ],
+     "planos": [
+      { "src": "@foto:c1", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:c1" },
+      { "src": "@foto:c3", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.46, "y": 0.5, "w": 0.39 }, "credito": "@credito:c3" },
+      { "src": "@foto:c2", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.46, "y": 0.5, "w": 0.36 }, "credito": "@credito:c2" }
+     ] }
+  ],
+  "duelo": { "t": "@duelo", "filas": [
+   { "a": "94 AÑOS", "b": "92 AÑOS", "enA": "@duelo:Noventa", "enB": "@duelo:noventa#2" },
+   { "a": "AL MOLDE", "b": "FUGAZZETA", "enA": "@duelo:Molde", "enB": "@duelo:fugazzeta" }
+  ] },
+  "porteno": { "t": "@porteno", "a": ["VAS POR", "EL HORNO"], "b": ["VAS POR LA", "FUGAZZETA"], "enA": "@porteno:A", "enB": "@porteno:B" },
+  "fin": { "t": "@fin", "lineas": ["COMENTÁ", "A O B"] },
+  "web": { "voz": "", "desde": "@desde", "lineas": ["Las dos pizzerías,", "en un toque"], "marca": "@marca" }
+ }
+}

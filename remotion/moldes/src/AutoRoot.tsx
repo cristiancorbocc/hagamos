@@ -13,11 +13,22 @@ import { cortinaDe } from './Cortina';
 import { conPotencia } from './Potencia';
 import { Senior } from './Senior';
 import { Gratis } from './Gratis';
+import { DueloAB } from './Duelo';
+import { GuiaSinSufrir } from './Guia';
+import { CiudadNumeros } from './Numeros';
+import { Mito, FOTOS_M } from './Mito';
+import { EscapadaSinAuto } from './Escapada';
+import { FOTOS16 } from './fotos16';
 import mapa2 from '../datos/mapa2.json';
 import pieza from '../public/auto/corte.json';
 
 Object.assign(FOTOS, (pieza as any).medidas);
-const COMPONENTES: Record<string, React.ComponentType<any>> = { senior: conPotencia(Senior as any), gratis: conPotencia(Gratis as any) };
+Object.assign(FOTOS_M, (pieza as any).medidas);
+Object.assign(FOTOS16, (pieza as any).medidas);
+const COMPONENTES: Record<string, React.ComponentType<any>> = {
+  senior: conPotencia(Senior as any), gratis: conPotencia(Gratis as any), duelo: conPotencia(DueloAB as any), guia: conPotencia(GuiaSinSufrir as any),
+  numeros: conPotencia(CiudadNumeros as any), mito: conPotencia(Mito as any), escapada: conPotencia(EscapadaSinAuto as any),
+};
 
 /** Música, drop y sacudón por fuera del molde: el molde recibe una cortina muda y su diseño no se toca. */
 const ConDrop: React.FC<{ p: any }> = ({ p }) => {
@@ -48,7 +59,7 @@ const ConDrop: React.FC<{ p: any }> = ({ p }) => {
 export const AutoRoot: React.FC = () => {
   const p = pieza as any;
   return (
-    <Composition id="auto" component={ConDrop as any} durationInFrames={Math.round(p.c.a.fin * 30)} fps={30}
+    <Composition id="auto" component={ConDrop as any} durationInFrames={Math.round(p.fin * 30)} fps={30}
       width={1080} height={1920} defaultProps={{ p }} />
   );
 };
