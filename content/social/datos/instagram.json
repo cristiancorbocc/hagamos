@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T20:44:38.639Z",
+  "fetchedAt": "2026-12-18T21:30:50.602Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 75,
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
-        "reach": 95,
-        "views": 115,
+        "reach": 100,
+        "views": 116,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 61,
-        "views": 75,
+        "reach": 63,
+        "views": 79,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -51,16 +51,16 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 41,
+      "like_count": 42,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1150,
-        "views": 1325,
-        "saved": 14,
+        "reach": 1175,
+        "views": 1354,
+        "saved": 15,
         "shares": 9,
-        "total_interactions": 65
+        "total_interactions": 67
       }
     },
     {
@@ -104,8 +104,8 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 123,
-        "views": 99,
+        "reach": 125,
+        "views": 101,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5
@@ -280,8 +280,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1364,
-        "views": 1618,
+        "reach": 1366,
+        "views": 1620,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96

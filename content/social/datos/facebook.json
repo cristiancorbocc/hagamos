@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-18T20:44:41.174Z",
+  "fetchedAt": "2026-12-18T21:33:27.161Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111413809566504",
+      "createdAt": "2026-12-18T21:32:27+0000",
+      "url": "https://www.facebook.com/reel/1157660120497316/",
+      "text": "La Galería Güemes (1915) une Florida y San Martín y tiene un mirador que reabrió en 2013.\nEn su sexto piso vivió Saint-Exupéry. Más planes así: https://www.cheh",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111366529566504",
       "createdAt": "2026-12-18T18:34:09+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-15T18:30:34+0000",
       "url": "https://www.facebook.com/reel/1426933986182807/",
       "text": "¿Esto es Londres? No: es el Barrio Inglés de Caballito, protegido por la Ciudad desde 2007.\nY a pocas cuadras, el tranvía histórico. Caballito en el sitio: http",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110244403566504",
-      "createdAt": "2026-12-15T15:30:30+0000",
-      "url": "https://www.facebook.com/reel/1848290513164912/",
-      "text": "¿Mito o verdad? Tres datos porteños: la Casa Rosada, el Puente de la Mujer y el Palacio Barolo. ¿Cuántas sacaste?\nMás juegos de Buenos Aires: https://www.chehag",
       "reactions": 0,
       "comments": 0,
       "shares": 0

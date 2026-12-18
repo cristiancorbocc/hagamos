@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-18T20:44:41.632Z",
+  "fetchedAt": "2026-12-18T21:33:27.588Z",
   "account": {
     "viewCount": "11819",
     "subscriberCount": "13",
     "hiddenSubscriberCount": false,
-    "videoCount": "96"
+    "videoCount": "97"
   },
   "videos": [
+    {
+      "id": "N6b5Nmk8g4Y",
+      "title": "El mirador escondido de la Galería Güemes #Shorts",
+      "publishedAt": "2026-12-18T21:32:39Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "InVbUJs1F4Q",
       "title": "Buenos Aires tiene 90 Bares Notables: ¿cuántos te faltan? #Shorts",
       "publishedAt": "2026-12-18T18:34:14Z",
       "privacy": "public",
-      "viewCount": "3",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "32",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "631hmz6UMSo",
-      "title": "Don Julio o El Mirasol de Boedo: ¿A o B? #Shorts",
-      "publishedAt": "2026-12-15T21:30:26Z",
-      "privacy": "public",
-      "viewCount": "150",
-      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
