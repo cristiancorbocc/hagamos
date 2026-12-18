@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-18T23:30:44.931Z",
+  "fetchedAt": "2026-12-18T23:45:27.215Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 75,
     "follows_count": 2,
-    "media_count": 106
+    "media_count": 107
   },
   "media": [
+    {
+      "id": "18130639192687547",
+      "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
+      "timestamp": "2026-12-18T23:31:22+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17918762169592622",
       "caption": "En plena Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito.\n\n1. Entrá por Florida o por San Martín.\n2. Piso 14 y escale",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 51,
-        "views": 59,
+        "reach": 53,
+        "views": 67,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -49,7 +65,7 @@
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
         "reach": 67,
-        "views": 83,
+        "views": 84,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -72,8 +88,8 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1225,
-        "views": 1413,
+        "reach": 1227,
+        "views": 1417,
         "saved": 15,
         "shares": 9,
         "total_interactions": 68
@@ -88,7 +104,7 @@
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 95,
+        "reach": 96,
         "views": 68,
         "saved": 0,
         "shares": 0,
@@ -296,8 +312,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1368,
-        "views": 1628,
+        "reach": 1370,
+        "views": 1630,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -314,22 +330,6 @@
       "insights": {
         "reach": 56,
         "views": 62,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
-      }
-    },
-    {
-      "id": "18019025792995732",
-      "caption": "¿Esto es Londres?\nNo. Es Caballito. Le dicen Barrio Inglés por sus casas grandes de estilo inglés, y desde 2007 la Ciudad lo protege como Área de Protección His",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg-rJT4huOl/",
-      "timestamp": "2026-12-15T18:29:47+0000",
-      "insights": {
-        "reach": 79,
-        "views": 87,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0

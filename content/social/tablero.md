@@ -1,16 +1,16 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 23:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 23:45 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | – | – | – | – | – | – |
-| 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 51 | 0 / 0 / 0 | 2.0 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 53 | 0 / 0 / 0 | 1.9 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 101 | 0 / 0 / 0 | 3.0 % | – | – | – |
 | 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 67 | 0 / 0 / 1 | 1.5 % | – | – | – |
-| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1225 | 15 / 9 / 0 | 5.5 % | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1227 | 15 / 9 / 0 | 5.5 % | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 95 | 0 / 0 / 0 | 2.1 % | – | – | – |
+| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 96 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 105 | 1 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 126 | 0 / 0 / 0 | 4.0 % | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | 111 | 1 / 0 / 0 | 2.7 % | – | – | – |
@@ -24,9 +24,9 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 121 | 1 / 0 / 0 | 3.3 % | – | – | – |
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | 119 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 68 | 0 / 0 / 0 | 4.4 % | – | – | – |
-| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1368 | 18 / 19 / 0 | 6.7 % | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | 1370 | 18 / 19 / 0 | 6.7 % | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 56 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | 79 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | – | – | – | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
 | 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | – | – | – | – | – | – |
 | 2026-12-15 08:00 | Queda una sola función, y es gratis | – | – | – | – | – | – | – |
