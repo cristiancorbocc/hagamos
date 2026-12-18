@@ -9,7 +9,28 @@ el 04/12/2026.
 ## 1. Turnos y archivos (hora de Buenos Aires)
 
 > Dueño, 13/12/2026 (tarde): del 14/12 al 31/12 vuelven los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00) y desde el 01/01/2027 quedan 4 (08:00, 15:30, 18:30, 22:00). Los 6 moldes de video aprobados ese día (`docs/REDES_MOLDES.md`) son la forma de trabajo: una pieza con `"molde"` y `"piezaDelDueno"` ya tiene su video hecho y **no se toca ni se reemplaza**; los turnos sin molde los sigue cubriendo esta rutina.
-> **Solo moldes desde el 16/12/2026** (dueño, 14/12/2026: «no quiero más formatos viejos»): esta rutina **ya no escribe piezas** de formato viejo en `content/social/cola/` para fechas desde el 16/12, ni reservas para esos días. Un turno sin molde queda vacío (`validate.mjs` y `publish.mjs` frenan cualquier pieza sin `molde` + `piezaDelDueno`: `esFormatoViejo`). Lo que sigue haciendo: Threads de texto, respuestas, métricas y el registro. Los moldes los arma una sesión con Remotion (`docs/REDES_MOLDES.md`, «Cómo sale un molde hoy»). **Desde el 18/12/2026 se arman solos** (`moldes-auto.yml`): el contenido de cada turno tiene que estar listo y aprobado por el dueño **48 h antes**, y antes de mandárselo se pasa la «Lista de control» de `docs/REDES_MOLDES.md`.
+> **Solo moldes desde el 16/12/2026** (dueño, 14/12/2026: «no quiero más formatos viejos»): esta rutina **ya no escribe piezas** de formato viejo en `content/social/cola/` para fechas desde el 16/12, ni reservas para esos días. Un turno sin molde queda vacío (`validate.mjs` y `publish.mjs` frenan cualquier pieza sin `molde` + `piezaDelDueno`: `esFormatoViejo`). Lo que sigue haciendo: Threads de texto, respuestas, métricas y el registro. Los moldes los arma una sesión con Remotion (`docs/REDES_MOLDES.md`, «Cómo sale un molde hoy»). **Desde el 18/12/2026 se arman solos** (`moldes-auto.yml`): el contenido de cada turno tiene que estar listo **48 h antes** y pasar la «Lista de control» de `docs/REDES_MOLDES.md`; desde el 21/12 sin ok del dueño (abajo).
+> **Moldes 100% autónomos desde el 21/12/2026** (dueño, 18/12/2026: «A partir de todo el contenido nuevo que se arme
+> debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad
+> es aumentar seguidores en todas las redes»). Lo aprobado por el dueño llega hasta el domingo 20/12; **desde el lunes
+> 21/12 esta rutina escribe y manda a la cola los moldes sola, sin pedir ok**. En cada corrida:
+> 1. **Revisar lo armado (primero):** para cada pieza de la cola de hoy, mañana y pasado con video en
+>    `remotion/moldes/auto/salida/<stem>.hoja.jpg`, mirá la hoja a tamaño real contra la «Lista de control» de
+>    `docs/REDES_MOLDES.md` (textos cortados, subtítulos pisados, fotos que no son el lugar, datos). Si algo falla,
+>    corregí `remotion/moldes/auto/piezas/<stem>.json` y borrá `remotion/moldes/auto/salida/<stem>.*` y
+>    `public/redes/v/<stem>.mp4` en el mismo commit: el robot la rearma sola. Si no tiene arreglo, cambiá el tema.
+> 2. **Escribir pasado mañana (48 h antes):** todos los turnos de `slotsFor(<pasado mañana>)` que no estén en la cola.
+>    Por cada uno, siguiendo `remotion/moldes/auto/BRIEF_AGENTE.md` al pie de la letra: `remotion/moldes/auto/piezas/<stem>.json`
+>    y, en el mismo commit, `content/social/cola/<stem>.json` (el «borrador de cola» del brief va directo acá, con
+>    `piezaDelDueno.aprobada` = fecha en que el dueño aprobó ese molde y `revision: { "por": "robot", "fecha": <hoy> }`
+>    en lugar de `aprobadaVideo`). `moldes-auto.yml` arma el video y lo pasa a la cola solo.
+> 3. **Qué molde y qué tema:** leé `content/social/datos/moldes-pesos.json` (aprende de los seguidores que trae cada
+>    pieza): ~70 % de los turnos a lo que más seguidores sumó y ~30 % a explorar, respetando ≤2 por molde por día y
+>    nada repetido en 14 días. La meta de cada pieza es que la vea y la siga gente que todavía no nos sigue
+>    (skill `hagamos-redes-alcance`).
+> 4. **Si un turno se queda sin pieza** a 24 h, escribilo antes que nada: ningún turno vacío.
+> 5. Las piezas del 19 y el 20/12 ya las aprobó el dueño: no se tocan salvo un error claro. El 19/12 ya se escribe el 21/12.
+
 > **Nada repetido en el mes** (dueño, 13/12/2026; `scripts/social/sin-repetir.mjs`, lo frena `validate.mjs`): un lugar no vuelve en 30 días, un tema (parques, pizzerías, bares notables, heladerías…) sale una vez por semana como mucho, historia o "ayer y hoy" hasta 2 por semana (lunes a domingo). Antes de elegir lugares: `node scripts/social/sin-repetir.mjs <fecha>` (lista lo bloqueado). **Instagram solo reels** desde el 14/12 (`instagram.format` "reel"; los carruseles tuvieron 5 a 8 de alcance).
 
 | Turno | Archivo en `content/social/cola/` | Carpeta de placas |

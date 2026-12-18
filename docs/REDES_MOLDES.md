@@ -236,14 +236,18 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
   mueve eso. Albus del cierre subió 260 px en duelo, guía y números.
 - **A o B, «¿Qué porteño sos?» (dueño 18/12: «si no, queda muy redundante»):** va a la personalidad o al gusto
   («te va la gala», «cazador de tesoros»), nunca al material del lugar («sos de hormigón»).
-- Nada entra a la cola sin el ok del dueño sobre ese video.
+- **Desde el 21/12/2026 sin ok del dueño** (dueño 18/12: «A partir de todo el contenido nuevo que se arme debería salir sin
+  mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad es aumentar
+  seguidores en todas las redes»). La rutina de redes (06:00 y 14:00) escribe pieza y cola 48 h antes, mira la hoja de
+  cada video armado contra la lista de control y corrige sola (`.claude/commands/social-8x4.md`). La cola lleva
+  `revision: { por: "robot", fecha }`. Hasta el 20/12 inclusive, lo aprobado por el dueño.
 
-## Lista de control antes de mandarle un video al dueño (18/12/2026, dueño: «Documentá todo… para no tener yo que corregir otra vez los mismos puntos»)
+## Lista de control de cada video (la pasa la rutina desde el 21/12; 18/12/2026, dueño: «Documentá todo… para no tener yo que corregir otra vez los mismos puntos»)
 
-Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no se le manda**: se arregla primero.
+Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sale**: se arregla primero.
 
 **Tiempos**
-1. Contenido listo y aprobado **48 h antes** de publicarse, en los horarios pactados (08:00, 12:30, 15:30, 18:30, 20:30 y
+1. Contenido listo y revisado **48 h antes** de publicarse, en los horarios pactados (08:00, 12:30, 15:30, 18:30, 20:30 y
    22:00 hasta el 31/12; desde el 01/01/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
 2. Proceso automático: no depende de la compu del dueño ni de que él haga algo a mano.
 
@@ -271,7 +275,7 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no se 
 
 **Salida**
 13. Peso del video menor a 25 MiB (el robot recomprime solo).
-14. Con el ok del dueño, el archivo de la cola y el video entran juntos; si se rearma un video ya aprobado, se borra
+14. El archivo de la cola y el video entran juntos (hasta el 20/12, con el ok del dueño); si se rearma un video ya aprobado, se borra
    también `public/redes/v/<stem>.mp4` para que entre la versión nueva.
 
 ## Cómo sale un molde hoy (hasta que el robot lo arme solo)

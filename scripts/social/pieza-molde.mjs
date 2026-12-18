@@ -74,7 +74,8 @@ export function selloDeMolde(post, medida, { musica, at = new Date().toISOString
     vozLocutor: 'elena',
     sfx: true,
     portada: 0,
-    hechoAfuera: { aprobadoPor: 'dueño', fecha: post.piezaDelDueno.aprobada, molde: post.molde, musica: musica ?? 'propia (MusicGen, banco-musical/)' },
+    // Desde el 21/12/2026 (dueño 18/12) el video lo revisa la rutina, no el dueño: el sello lo dice tal cual.
+    hechoAfuera: { aprobadoPor: post.revision?.por === 'robot' ? 'robot (molde aprobado por el dueño)' : 'dueño', fecha: post.revision?.fecha ?? post.piezaDelDueno.aprobada, molde: post.molde, musica: musica ?? 'propia (MusicGen, banco-musical/)' },
     at,
     ok: true,
     problems: [],
