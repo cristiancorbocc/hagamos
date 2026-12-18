@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T07:46:47.187Z",
+  "generatedAt": "2026-12-18T14:13:07.263Z",
   "goal": {
     "month": "2026-12",
     "target": 2000,
     "base": null,
     "regla": "2.000 en diciembre",
-    "sessions": 431,
-    "engagedSessions": 344,
-    "pct": 21.6,
+    "sessions": 427,
+    "engagedSessions": 345,
+    "pct": 21.4,
     "daysElapsed": 17,
     "daysLeft": 14,
     "neededPerDay": 113,
     "pace7": 23,
-    "projection": 753,
+    "projection": 749,
     "onTrack": false,
     "byChannel": {
       "Organic Search": 240,
       "Direct": 145,
       "Organic Social": 37,
-      "Unassigned": 9
+      "Unassigned": 5
     },
     "daily": [
       {
@@ -87,31 +87,31 @@
       },
       {
         "date": "20261217",
-        "sessions": 34
+        "sessions": 30
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
-    "sessions": 904,
-    "engagedSessions": 713,
+    "sessions": 903,
+    "engagedSessions": 714,
     "personasPct": 47
   },
   "last7": {
     "activeUsers": 131,
     "sessions": 158,
-    "engagedSessions": 108,
+    "engagedSessions": 109,
     "screenPageViews": 409,
-    "engagementRate": 0.6835443037974683,
-    "averageSessionDuration": 295.08518389240504
+    "engagementRate": 0.689873417721519,
+    "averageSessionDuration": 301.98050856962027
   },
   "last28": {
     "activeUsers": 314,
     "sessions": 428,
-    "engagedSessions": 344,
+    "engagedSessions": 345,
     "screenPageViews": 1516,
-    "engagementRate": 0.8037383177570093,
-    "averageSessionDuration": 234.46490599299062
+    "engagementRate": 0.8060747663551402,
+    "averageSessionDuration": 237.01037631775696
   },
   "daily": [
     {
@@ -685,9 +685,9 @@
     },
     {
       "landingPage": "/arma-tu-salida",
-      "sessions": 5,
-      "engagementRate": 0.8,
-      "bounceRate": 0.2
+      "sessions": 4,
+      "engagementRate": 1,
+      "bounceRate": 0
     },
     {
       "landingPage": "/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
@@ -730,12 +730,6 @@
       "sessions": 3,
       "engagementRate": 0.6666666666666666,
       "bounceRate": 0.3333333333333333
-    },
-    {
-      "landingPage": "",
-      "sessions": 2,
-      "engagementRate": 0,
-      "bounceRate": 1
     },
     {
       "landingPage": "/agenda/allaccess-cwtu8b",
@@ -799,6 +793,12 @@
     },
     {
       "landingPage": "/blog/que-hacer-en-buenos-aires-de-noche",
+      "sessions": 2,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/blog/things-to-do-in-buenos-aires-in-december",
       "sessions": 2,
       "engagementRate": 1,
       "bounceRate": 0
@@ -990,7 +990,7 @@
     {
       "deviceCategory": "mobile",
       "activeUsers": 230,
-      "engagementRate": 0.8328173374613003
+      "engagementRate": 0.8359133126934984
     },
     {
       "deviceCategory": "desktop",
@@ -1012,7 +1012,7 @@
     {
       "sessionDefaultChannelGroup": "Direct",
       "sessions": 145,
-      "engagementRate": 0.8275862068965517
+      "engagementRate": 0.8344827586206897
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
@@ -1021,8 +1021,8 @@
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 9,
-      "engagementRate": 0.1111111111111111
+      "sessions": 5,
+      "engagementRate": 0.2
     }
   ],
   "channelsArgentina": [
@@ -1030,29 +1030,29 @@
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 228,
       "engagementRate": 0.8026315789473685,
-      "averageSessionDuration": 127.70584750438593,
-      "screenPageViews": 603
+      "averageSessionDuration": 128.82173378070175,
+      "screenPageViews": 606
     },
     {
       "sessionDefaultChannelGroup": "Direct",
       "sessions": 128,
-      "engagementRate": 0.8515625,
-      "averageSessionDuration": 444.88136634374996,
+      "engagementRate": 0.859375,
+      "averageSessionDuration": 444.96029839062504,
       "screenPageViews": 643
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 26,
       "engagementRate": 0.8076923076923077,
-      "averageSessionDuration": 278.8149827307692,
-      "screenPageViews": 114
+      "averageSessionDuration": 316.0609585000001,
+      "screenPageViews": 116
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 9,
-      "engagementRate": 0.1111111111111111,
-      "averageSessionDuration": 52.22569433333334,
-      "screenPageViews": 31
+      "sessions": 5,
+      "engagementRate": 0.2,
+      "averageSessionDuration": 65.314361,
+      "screenPageViews": 26
     }
   ],
   "traffic": {
@@ -1060,7 +1060,7 @@
       "google": {
         "sessions": 96,
         "engagedSessions": 65,
-        "secondsPerSession": 49,
+        "secondsPerSession": 50,
         "bouncePct": 32
       },
       "bing": {
@@ -1084,14 +1084,14 @@
       "redes": {
         "sessions": 27,
         "engagedSessions": 22,
-        "secondsPerSession": 123,
+        "secondsPerSession": 124,
         "bouncePct": 19
       },
       "directo": {
-        "sessions": 37,
-        "engagedSessions": 21,
-        "secondsPerSession": 40,
-        "bouncePct": 43
+        "sessions": 33,
+        "engagedSessions": 22,
+        "secondsPerSession": 41,
+        "bouncePct": 33
       },
       "otros": {
         "sessions": 0,
