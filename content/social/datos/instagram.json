@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-18T19:10:04.686Z",
+  "fetchedAt": "2026-12-18T20:26:58.049Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 74,
+    "followers_count": 75,
     "follows_count": 2,
     "media_count": 105
   },
@@ -11,16 +11,16 @@
       "id": "18000724497024838",
       "caption": "Buenos Aires tiene 90 Bares Notables, según la Ciudad. Noventa. Y vos siempre vas al mismo.\n\n78 ya estaban y este año entraron 12 más, del Café Rivas en San Tel",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
-        "reach": 2,
-        "views": 33,
+        "reach": 82,
+        "views": 107,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 3
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 58,
-        "views": 72,
+        "reach": 60,
+        "views": 75,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -51,16 +51,16 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 40,
+      "like_count": 41,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1097,
-        "views": 1259,
-        "saved": 12,
+        "reach": 1137,
+        "views": 1309,
+        "saved": 14,
         "shares": 9,
-        "total_interactions": 62
+        "total_interactions": 65
       }
     },
     {
@@ -88,8 +88,8 @@
       "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
       "timestamp": "2026-12-17T23:29:54+0000",
       "insights": {
-        "reach": 104,
-        "views": 66,
+        "reach": 105,
+        "views": 67,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1
@@ -104,8 +104,8 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 112,
-        "views": 88,
+        "reach": 123,
+        "views": 99,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5
@@ -280,8 +280,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1362,
-        "views": 1613,
+        "reach": 1364,
+        "views": 1616,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
