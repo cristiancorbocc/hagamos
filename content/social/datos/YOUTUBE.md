@@ -5,7 +5,8 @@
 - Muestra: 13 Shorts; promedio de la cuenta **30 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Cómo arranca el título: más **otro** (35 vistas, n=7); menos **pregunta** (22, n=3).
+- Duración: más **26 a 40 s** (41 vistas, n=9); menos **más de 40 s** (6, n=3).
+- Cómo arranca el título: más **otro** (31 vistas, n=8); menos **pregunta** (22, n=3).
 - Momento en el título: más **sin momento** (30 vistas, n=9); menos **con momento** (29, n=4).
 
 ## Los 5 Shorts con más vistas
@@ -26,16 +27,15 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | 26 a 40 s | 9 | 41 | 0.2 |
-| más de 40 s | 2 (poco) | 8 | 0 |
-| sin dato | 2 (poco) | 3 | 0 |
+| más de 40 s | 3 | 6 | 0 |
+| sin dato | 1 (poco) | 1 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| otro | 7 | 35 | 0.3 |
 | número + categoría ("3 mercados…") | 2 (poco) | 35 | 0 |
+| otro | 8 | 31 | 0.3 |
 | pregunta | 3 | 22 | 0 |
-| "Qué hacer…" | 1 (poco) | 5 | 0 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |

@@ -3,20 +3,6 @@
  "actualizado": "2026-12-18",
  "entradas": [
   {
-   "stem": "2026-12-08",
-   "date": "2026-12-08",
-   "publishAt": "12:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "San Nicolás",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-09T02:34:09.255Z"
-  },
-  {
    "stem": "2026-12-08-6",
    "date": "2026-12-08",
    "publishAt": "15:30",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-18T15:16:28.444Z"
+   "at": "2026-12-18T15:33:10.004Z"
   },
   {
    "stem": "2026-12-18-9",
@@ -1009,6 +995,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-18T06:50:29.278Z"
+  },
+  {
+   "stem": "2026-12-18",
+   "date": "2026-12-18",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-18T15:33:09.974Z"
   }
  ]
 }

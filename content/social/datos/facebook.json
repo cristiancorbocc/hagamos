@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-18T15:16:30.478Z",
+  "fetchedAt": "2026-12-18T15:33:10.889Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111322051566504",
+      "createdAt": "2026-12-18T15:32:14+0000",
+      "url": "https://www.facebook.com/reel/2433370520738395/",
+      "text": "¿Güerrín o El Cuartito? A: Güerrín, en Corrientes desde 1932. B: El Cuartito, en Talcahuano desde 1934. Comentá A o B.\nLas dos pizzerías: https://www.chehagamos",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111289261566504",
       "createdAt": "2026-12-18T13:17:00+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-15T11:00:28+0000",
       "url": "https://www.facebook.com/reel/1176118438677514/",
       "text": "Queda una sola función, y es gratis: cine en el Centro Cultural Recoleta, el jueves 17.\nUna superheroína retirada de 75 años y el documental sobre la abuela de ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110035123566504",
-      "createdAt": "2026-12-15T02:07:08+0000",
-      "url": "https://www.facebook.com/reel/2652442598600500/",
-      "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\nCasi mil planes, un mapa, escapadas y j",
       "reactions": 0,
       "comments": 0,
       "shares": 0
