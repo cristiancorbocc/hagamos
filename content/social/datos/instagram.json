@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-18T13:07:35.566Z",
+  "fetchedAt": "2026-12-18T13:29:18.857Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 65,
     "follows_count": 2,
-    "media_count": 102
+    "media_count": 103
   },
   "media": [
+    {
+      "id": "17970273654248600",
+      "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
+      "timestamp": "2026-12-18T13:16:18+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18499539661129813",
       "caption": "¿Qué hay para hacer cerca tuyo?\n\nAbrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío», filtrá por comer, salir o aire libre,",
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 108,
+        "reach": 109,
         "views": 83,
         "saved": 0,
         "shares": 0,
@@ -64,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 108,
+        "reach": 109,
         "views": 122,
         "saved": 1,
         "shares": 0,
@@ -81,7 +97,7 @@
       "timestamp": "2026-12-17T15:30:04+0000",
       "insights": {
         "reach": 112,
-        "views": 124,
+        "views": 125,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -97,7 +113,7 @@
       "timestamp": "2026-12-17T11:00:10+0000",
       "insights": {
         "reach": 118,
-        "views": 131,
+        "views": 133,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -113,7 +129,7 @@
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
         "reach": 524,
-        "views": 610,
+        "views": 611,
         "saved": 4,
         "shares": 2,
         "total_interactions": 19
@@ -129,7 +145,7 @@
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
         "reach": 1357,
-        "views": 1520,
+        "views": 1521,
         "saved": 24,
         "shares": 24,
         "total_interactions": 73
@@ -145,7 +161,7 @@
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
         "reach": 111,
-        "views": 131,
+        "views": 132,
         "saved": 2,
         "shares": 3,
         "total_interactions": 5
@@ -161,7 +177,7 @@
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
         "reach": 108,
-        "views": 121,
+        "views": 122,
         "saved": 0,
         "shares": 2,
         "total_interactions": 4
@@ -177,7 +193,7 @@
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
         "reach": 119,
-        "views": 135,
+        "views": 136,
         "saved": 1,
         "shares": 0,
         "total_interactions": 4
@@ -193,7 +209,7 @@
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
         "reach": 117,
-        "views": 136,
+        "views": 137,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -209,7 +225,7 @@
       "timestamp": "2026-12-16T00:58:40+0000",
       "insights": {
         "reach": 67,
-        "views": 84,
+        "views": 85,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -225,7 +241,7 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1357,
-        "views": 1605,
+        "views": 1606,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
@@ -241,7 +257,7 @@
       "timestamp": "2026-12-15T21:29:20+0000",
       "insights": {
         "reach": 54,
-        "views": 60,
+        "views": 61,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -257,7 +273,7 @@
       "timestamp": "2026-12-15T18:29:47+0000",
       "insights": {
         "reach": 76,
-        "views": 84,
+        "views": 85,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -273,7 +289,7 @@
       "timestamp": "2026-12-15T15:29:40+0000",
       "insights": {
         "reach": 137,
-        "views": 158,
+        "views": 159,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -289,7 +305,7 @@
       "timestamp": "2026-12-15T10:59:52+0000",
       "insights": {
         "reach": 145,
-        "views": 173,
+        "views": 174,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7
@@ -313,26 +329,10 @@
       "timestamp": "2026-12-15T02:06:29+0000",
       "insights": {
         "reach": 96,
-        "views": 121,
+        "views": 122,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3
-      }
-    },
-    {
-      "id": "18119609588183070",
-      "caption": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos.\n\nGuardalo para cuando pases por Plaza de Mayo. Un día en el centro hist",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
-      "timestamp": "2026-12-14T23:29:35+0000",
-      "insights": {
-        "reach": 95,
-        "views": 101,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2
       }
     }
   ]

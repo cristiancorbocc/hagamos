@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 13:07 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 13:29 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-18 08:00 | 3 planes culturales gratis | – | – | – | – | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-17 22:00 | El mapa de Buenos Aires | – | 92 | 0 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 104 | 1 / 0 / 0 | 1.0 % | – | – | – |
-| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 108 | 0 / 0 / 0 | 4.6 % | – | – | – |
-| 2026-12-17 15:30 | El Obelisco tiene mirador | – | 108 | 1 / 0 / 0 | 2.8 % | – | – | – |
+| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 109 | 0 / 0 / 0 | 4.6 % | – | – | – |
+| 2026-12-17 15:30 | El Obelisco tiene mirador | – | 109 | 1 / 0 / 0 | 2.8 % | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 112 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-17 08:00 | La Plata en tren | – | 118 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
@@ -29,7 +29,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | 96 | 1 / 0 / 0 | 3.1 % | – | – | – |
 | 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
-| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | 95 | 0 / 0 / 0 | 2.1 % | – | – | – |
+| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | – | – | – | – | – | – |
 | 2026-12-14 18:30 | De Retiro a Baradero en tren | – | – | – | – | – | – | – |
 | 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | – | – | – | – | – | – |
