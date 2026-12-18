@@ -7,11 +7,12 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { FOTOS } from './Comercial2';
 import { Senior } from './Senior';
+import { Gratis } from './Gratis';
 import mapa2 from '../datos/mapa2.json';
 import pieza from '../public/auto/corte.json';
 
 Object.assign(FOTOS, (pieza as any).medidas);
-const COMPONENTES: Record<string, React.FC<any>> = { senior: Senior as any };
+const COMPONENTES: Record<string, React.FC<any>> = { senior: Senior as any, gratis: Gratis as any };
 
 export const AutoRoot: React.FC = () => {
   const p = pieza as any;

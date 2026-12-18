@@ -1,7 +1,7 @@
 {
  "stem": "2026-12-18-3",
  "molde": "gratis-y-bueno",
- "componente": "senior",
+ "componente": "gratis",
  "musica": "neosoul-urbano-reels-88.mp3",
  "musicaDesde": 0.023,
  "rate": "+12%",
@@ -11,18 +11,16 @@
   "https://linda.buenosaires.gob.ar/eventos/la-noche-de-las-librerias (leída 18/12/2026: sábado 19/12 de 18 a 1, Corrientes peatonal, más de 70 actividades)",
   "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0 (leída 18/12/2026: domingo 20/12, 11.30 h, Navidad Barroca en la Usina del Arte, entrada gratuita)"
  ],
- "voz": "Tres planes que parecen pagos este finde, y no pagás ni una entrada. Viernes: Bill Murray en pantalla grande, en el cine del Centro Cultural Recoleta. Sábado: Corrientes peatonal y más de setenta actividades en la Noche de las Librerías. Domingo: Navidad barroca, un concierto en la Usina del Arte, en La Boca. Las tres, gratis. Guardalo para el finde.",
+ "voz": "Tres planes culturales este finde, y no pagás ni una entrada. Viernes: Bill Murray en pantalla grande, en el cine del Centro Cultural Recoleta. Sábado: Corrientes peatonal y más de setenta actividades en la Noche de las Librerías. Domingo: Navidad barroca, un concierto en la Usina del Arte, en La Boca. Las tres, gratis. Guardalo para el finde.",
  "cierre": "Para que el finde no sea lo mismo. chehagamos punto com",
  "gancho": {
   "lineas": [
    "3 PLANES",
-   "QUE PARECEN",
-   "PAGOS"
+   "CULTURALES"
   ],
   "en": [
    "Tres",
-   "parecen",
-   "pagos"
+   "culturales"
   ],
   "sello": "SIN PAGAR ENTRADA",
   "enSello": "entrada",
