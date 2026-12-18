@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'remotion/moldes/auto/piezas/*.json'
+      - 'remotion/moldes/auto/salida/**'
       - 'content/social/cola/*.json'
       - 'remotion/moldes/herramientas/auto-pieza.mjs'
       - 'remotion/moldes/src/**'
