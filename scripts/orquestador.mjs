@@ -10,7 +10,9 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import {
   AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
+import { lineaSeguidores } from './lib/seguidores.mjs';
 import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
+import { gastoPorQuien, leerLibro } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
@@ -235,6 +237,8 @@ if (!SIN_RED) {
   if (saldo) {
     const p = decidir(saldo, leerConfig());
     agenda.nota += ` · Firecrawl: quedan ${saldo.restante} de ${saldo.plan} hasta el ${saldo.fin.slice(8, 10)}/${saldo.fin.slice(5, 7)} (${p.porDia} por día)${p.ok ? '' : ', curadores en pausa por ritmo'}`;
+    const porQuien = gastoPorQuien(leerLibro(), saldo.inicio);
+    agenda.nota += ` · gasto del período por quién: ${porQuien.length ? porQuien.map((g) => `${g.quien} ${g.creditos}`).join(', ') : 'sin registros todavía'}`;
     if (saldo.restante < 50) agenda.estado = peor(agenda.estado, ROJO);
     else if (!p.ok) agenda.estado = peor(agenda.estado, AMARILLO);
   }
@@ -273,7 +277,13 @@ try {
 } catch (e) {
   fallosRedes = { estado: AMARILLO, nota: `no se pudo leer (${e.message.slice(0, 100)})` };
 }
-const { general, md } = armarParte({ fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
+let seguidores = null;
+try {
+  seguidores = lineaSeguidores(leerJson('content/social/datos/seguidores.json'), hoy);
+} catch {
+  seguidores = null;
+}
+const { general, md } = armarParte({ seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(

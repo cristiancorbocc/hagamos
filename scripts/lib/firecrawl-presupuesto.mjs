@@ -7,7 +7,9 @@
 //     período). Cuando empieza un período nuevo, la base pasa a ser el plan completo al inicio del período.
 //   - Ritmo ideal ahora = base.saldo × (tiempo que falta / tiempo entre la base y el fin del período).
 //   - Curador (prioridad normal): lee si saldo − 1 ≥ ritmo ideal − holgura (la holgura deja gastar un día por adelantado).
-//   - Robot de agenda (prioridad alta, Palacio Libertad y Complejo Teatral): no mira el ritmo, solo frena con un piso.
+//   - Robot de agenda (prioridad alta, fuentes que dan 403): no mira el ritmo pero tiene su tope diario propio
+//     (altaPorcentaje del ritmo por día, mínimo altaMinimo; 18/12/2026: antes era ilimitado y ayudó a vaciar los 1000).
+//   - Sin saldo legible: como mucho `sinDatoPorDia` créditos por día, contados en el libro (firecrawl-gasto.mjs).
 import { existsSync, readFileSync } from 'node:fs';
 
 export const USO = 'https://api.firecrawl.dev/v2/team/credit-usage';
@@ -15,7 +17,7 @@ export const CONFIG = 'content/curaduria/firecrawl-presupuesto.json';
 export const PISO_PRIORIDAD = 5;
 
 export function leerConfig(file = CONFIG) {
-  const base = { holgura: 25, base: null };
+  const base = { holgura: 25, base: null, altaPorcentaje: 0.4, altaMinimo: 3, sinDatoPorDia: 3 };
   if (!existsSync(file)) return base;
   try {
     return { ...base, ...JSON.parse(readFileSync(file, 'utf8')) };
@@ -24,7 +26,7 @@ export function leerConfig(file = CONFIG) {
   }
 }
 
-/** Saldo del período (no gasta créditos). Devuelve null si la API no responde: en ese caso se sigue sin control. */
+/** Saldo del período (no gasta créditos). Devuelve null si la API no responde: en ese caso rige el cupo chico `sinDatoPorDia`. */
 export async function saldoFirecrawl(key, fetchImpl = fetch) {
   try {
     const res = await fetchImpl(USO, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15_000) });
@@ -50,17 +52,28 @@ export function ritmoIdeal(saldo, config, ahora = Date.now()) {
 }
 
 /**
- * ¿Se puede gastar un crédito ahora? `prioridad: 'alta'` (robot de agenda) solo frena con el piso.
+ * ¿Se puede gastar un crédito ahora? `gasto` = { alta, total }: créditos ya gastados HOY por la prioridad alta y por
+ * todos (del libro). `prioridad: 'alta'` (robot de agenda) tiene su tope diario; sin saldo legible hay un cupo fijo chico.
  * Devuelve { ok, motivo, restante, ideal, porDia }.
  */
-export function decidir(saldo, config, { prioridad = 'normal', ahora = Date.now() } = {}) {
-  if (!saldo) return { ok: true, motivo: 'sin dato de saldo: sigue sin control', restante: null, ideal: null, porDia: null };
+export function decidir(saldo, config, { prioridad = 'normal', ahora = Date.now(), gasto = {} } = {}) {
+  const alta = Number(gasto.alta ?? 0);
+  const total = Number(gasto.total ?? 0);
+  if (!saldo) {
+    const cupo = Number(config.sinDatoPorDia ?? 3);
+    const ok = total < cupo;
+    return { ok, motivo: ok ? `sin dato de saldo: cupo chico de ${cupo} por día` : `sin dato de saldo y ya se gastaron ${total} hoy (cupo ${cupo})`, restante: null, ideal: null, porDia: null };
+  }
   const ideal = ritmoIdeal(saldo, config, ahora);
   const dias = Math.max(1, (Date.parse(saldo.fin) - ahora) / 86_400_000);
   const porDia = Math.floor(saldo.restante / dias);
   const base = { restante: saldo.restante, ideal, porDia };
   if (saldo.restante <= PISO_PRIORIDAD) return { ok: false, motivo: `quedan ${saldo.restante} créditos: se guardan`, ...base };
-  if (prioridad === 'alta') return { ok: true, motivo: 'prioridad alta', ...base };
+  if (prioridad === 'alta') {
+    const tope = Math.max(Number(config.altaMinimo ?? 3), Math.floor(porDia * Number(config.altaPorcentaje ?? 0.4)));
+    const ok = alta < tope;
+    return { ok, motivo: ok ? `prioridad alta (${alta} de ${tope} hoy)` : `la prioridad alta ya gastó ${alta} hoy (tope ${tope})`, ...base };
+  }
   const ok = saldo.restante - 1 >= ideal - Number(config.holgura ?? 25);
   return {
     ok,

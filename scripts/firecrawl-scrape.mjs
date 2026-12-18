@@ -24,6 +24,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { gastoHoy, leerLibro, registrarGasto } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
@@ -212,7 +213,7 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
     process.exit(2);
   }
   const saldo = await saldoFirecrawl(key);
-  const permiso = decidir(saldo, leerConfig());
+  const permiso = decidir(saldo, leerConfig(), { gasto: { total: gastoHoy(leerLibro()) } });
   if (!permiso.ok) {
     console.error(`firecrawl: no se lee ${url}: ${permiso.motivo}. Seguí sin esta fuente, anotala en la bitácora como pendiente y probá otro día.`);
     process.exit(3);
@@ -227,7 +228,9 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
     if (res.status === 401 || res.status === 403) throw new Error('clave rechazada (revisá FIRECRAWL_API_KEY)');
     if (res.status === 402 || res.status === 429) throw new Error(`sin créditos o límite de uso (HTTP ${res.status})`);
     if (res.status === 410) throw new Error('Firecrawl apagó esta versión de la API (HTTP 410): actualizá ENDPOINT');
-    const out = pickMarkdown(await res.json().catch(() => null));
+    const json = await res.json().catch(() => null);
+    registrarGasto({ quien: process.env.FIRECRAWL_QUIEN || 'curador', url, creditos: Number(json?.creditsUsed ?? json?.data?.metadata?.creditsUsed ?? 1) || 1 });
+    const out = pickMarkdown(json);
     if (out.error) throw new Error(out.error);
     const quedan = permiso.restante === null ? '' : `, quedan unos ${permiso.restante - 1} créditos, ritmo ${permiso.porDia} por día`;
     console.error(`firecrawl: ok ${url} (${out.markdown.length} caracteres, ${fechaBA()}, 1 crédito${quedan})`);

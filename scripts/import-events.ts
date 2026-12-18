@@ -27,6 +27,8 @@ import { importComplejoTeatral } from '../src/events/complejoTeatral.ts';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { archivosEnv, fetchRawHtml, loadKey } from './firecrawl-scrape.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
+import { gastoHoy, leerLibro, registrarGasto, yaLeidaHoy } from './lib/firecrawl-gasto.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import {
   agendaConPagina,
@@ -141,10 +143,14 @@ async function fetchHtml(url: string, { planB = true }: { planB?: boolean } = {}
   // Los sitios privados de solo hechos no lo usan: si bloquean, no se insiste.
   const key = planB && response.status === 403 ? loadKey(process.env, archivosEnv()) : '';
   if (!key) throw new Error(`respondió ${response.status}`);
-  // Prioridad alta (dueño, 14/12/2026): el robot no mira el ritmo de los curadores, solo el piso del saldo.
-  const permiso = decidir(await saldoFirecrawl(key), leerConfig(), { prioridad: 'alta' });
+  // Prioridad alta (dueño, 14/12/2026): no mira el ritmo de los curadores, pero desde el 18/12 tiene tope diario propio
+  // (40 % del ritmo por día, ver firecrawl-presupuesto.mjs) y no relee la misma fuente dos veces en el día.
+  const libro = leerLibro();
+  if (yaLeidaHoy(libro, 'import-events', url)) throw new Error(`respondió ${response.status} y esa fuente ya se leyó hoy por Firecrawl`);
+  const permiso = decidir(await saldoFirecrawl(key), leerConfig(), { prioridad: 'alta', gasto: { alta: gastoHoy(libro, { quien: 'import-events' }), total: gastoHoy(libro) } });
   if (!permiso.ok) throw new Error(`respondió ${response.status} y Firecrawl no se usa: ${permiso.motivo}`);
   const html = await fetchRawHtml(url, key);
+  registrarGasto({ quien: 'import-events', url, creditos: 1 });
   console.log(`plan B: ${url} respondió 403 y se leyó por Firecrawl`);
   return html;
 }

@@ -19,6 +19,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 import { ENDPOINT, archivosEnv, loadKey } from './firecrawl-scrape.mjs';
+import { gastoHoy, leerLibro, registrarGasto } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 
 export const CUENTAS = 'content/curaduria/cuentas-pistas.json';
@@ -180,7 +181,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
     }
     if (!posts && key) {
       const gastado = Number(estado.creditos?.[mes] ?? 0);
-      if (permisoFirecrawl === undefined) permisoFirecrawl = decidir(await saldoFirecrawl(key, fetchImpl), leerConfig());
+      if (permisoFirecrawl === undefined) permisoFirecrawl = decidir(await saldoFirecrawl(key, fetchImpl), leerConfig(), { gasto: { total: gastoHoy(leerLibro()) } });
       if (gastado >= tope) errores.push(`tope mensual de Firecrawl (${tope}) alcanzado`);
       else if (lecturasFirecrawl >= porNocheFirecrawl) errores.push(`ya se leyeron ${porNocheFirecrawl} cuentas por Firecrawl esta noche`);
       else if (!permisoFirecrawl.ok) errores.push(`Firecrawl en pausa: ${permisoFirecrawl.motivo}`);
@@ -191,6 +192,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
           posts = r.posts;
           via = 'Firecrawl';
           estado.creditos = { ...estado.creditos, [mes]: gastado + r.creditos };
+          if (fetchImpl === fetch) registrarGasto({ quien: 'redes-pistas', url: `https://instagram.com/${c.handle}`, creditos: r.creditos });
         } catch (e) {
           errores.push(e instanceof Error ? e.message : String(e));
         }
