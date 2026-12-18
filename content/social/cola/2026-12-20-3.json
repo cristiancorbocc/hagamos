@@ -3,7 +3,7 @@
   "publishAt": "08:00",
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "La feria de Plaza Francia, sin sufrir #Shorts",
@@ -56,10 +56,10 @@
     "caption": "Domingo en Recoleta: feria de artesanos, sin vueltas. Guardalo. #buenosaires #feria #recoleta #domingo\n\nMúsica: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
     "posicion": 1,
-    "total": 6,
-    "rol": "sigue"
+    "total": 5,
+    "rol": "abre"
   }
 }

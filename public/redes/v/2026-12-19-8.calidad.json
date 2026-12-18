@@ -1,0 +1,25 @@
+{
+  "guion": "2320c9c859ef29c8",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3012035,
+  "seconds": 45.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "a-o-b",
+    "musica": "Música: «Big Rock», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:05:35.284Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "0580844968e36b32f9d58d931260a5b4004593506b7739aabe6f861a9f22bde8"
+}

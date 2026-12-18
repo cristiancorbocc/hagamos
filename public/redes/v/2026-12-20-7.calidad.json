@@ -1,0 +1,25 @@
+{
+  "guion": "48acdf69537196a7",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3791030,
+  "seconds": 37.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Pump», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:07:53.877Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "1367e4b4178d91630249fd63002a2384f875abb45f42b2beb49eb2feb2550c6b"
+}

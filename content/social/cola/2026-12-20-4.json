@@ -3,7 +3,7 @@
   "publishAt": "22:00",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts",
@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares",
   "piezaDelDueno": {
@@ -56,10 +56,10 @@
     "caption": "35 km y no es la más larga del mundo. ¿En qué barrio de Rivadavia vivís? #buenosaires #rivadavia #datos"
   },
   "hilo": {
-    "serie": "radar-de-barrio",
-    "nombre": "Radar de Barrio",
-    "posicion": 6,
-    "total": 6,
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 5,
     "rol": "cierra"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "guion": "0381e81fa547e913",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3183520,
+  "seconds": 43,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Volatile Reaction», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:03:25.991Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "a2d46c58f70dc12d6554cf73aa12a35aef0b441a1cfb31b44d02b2e3f4a2b048"
+}

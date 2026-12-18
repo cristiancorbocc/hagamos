@@ -1,0 +1,25 @@
+{
+  "guion": "39bddaca9001dfbc",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3444141,
+  "seconds": 40,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Raving Energy», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:04:48.844Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "ccbbd66c4369e77e0857773105ad8095cd678b01b35b4c678ff1d3b75820b26e"
+}
