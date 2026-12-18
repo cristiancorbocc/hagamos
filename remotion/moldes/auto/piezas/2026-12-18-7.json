@@ -1,0 +1,54 @@
+{
+ "stem": "2026-12-18-7",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": { "fuente": "incompetech", "titulo": "Sax, Rock, and Roll", "bpm": 128, "credito": "Música: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0" },
+ "rate": "+14%",
+ "zonaAbajo": 260,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/palacio-barolo (leída 18/12/2026: inaugurado en 1923, cien metros sobre Avenida de Mayo, faro giratorio en el piso 22 que en 1923 transmitió con luces la pelea Firpo-Dempsey; visitas guiadas con acceso al faro y vista a Avenida de Mayo y al Congreso)",
+  "https://buenosaires.gob.ar/gcaba_historico/cultura/casco-historico/palacio-barolo (tres partes: Infierno, Purgatorio y Cielo; los 100 metros por los cantos del poema)",
+  "https://palaciobarolo.com.ar/visitas-guiadas/ (operadores de las visitas guiadas)"
+ ],
+ "fotos": {
+  "bar1": { "file": "Palacio Barolo 27.jpg" },
+  "faro1": { "file": "Faro Palacio Barolo.jpg" },
+  "faro2": { "file": "Palacio Barolo. Faro 01.jpg" },
+  "cong": { "file": "Congreso desde Barolo GB.jpg" },
+  "pano": { "file": "Vista panorámica desde Palacio Barolo hacia Oeste (Plaza del Congreso), Buenos Aires.jpg" },
+  "avm": { "file": "J30 822 Avenida de Mayo, Palacio Barolo.jpg" }
+ },
+ "segmentos": [
+  { "k": "intro", "at": 0, "pad": 0.02, "gap": 0.3, "texto": "En plena Avenida de Mayo hay un faro a cien metros de altura. Y el edificio entero es el Infierno, el Purgatorio y el Cielo de Dante." },
+  { "k": "uno", "gap": 0.35, "minBeats": 7, "texto": "Uno: no subís por tu cuenta. Se entra con visita guiada, y se reserva antes, en la web oficial." },
+  { "k": "dos", "gap": 0.35, "minBeats": 7, "texto": "Dos: vas del Infierno al Cielo. Cien metros, uno por cada canto del poema." },
+  { "k": "tres", "gap": 0.35, "minBeats": 7, "texto": "Tres: arriba te espera el faro, con la Avenida de Mayo y el Congreso a tus pies." },
+  { "k": "yapa", "gap": 0.35, "minBeats": 6, "texto": "De yapa: en 1923, ese faro avisó con luces la pelea de Firpo contra Dempsey." },
+  { "k": "fin", "pad": 0.15, "gap": 0.35, "minBeats": 6, "texto": "Mandáselo al que dice que en el centro no hay nada para hacer." },
+  { "k": "cierre", "cierre": true, "pad": 0, "texto": "Más datos así, en un toque. chehagamos punto com" }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "salta",
+  "gancho": { "tema": "PALACIO BAROLO", "lineas": [ { "t": "UN FARO", "en": 0 }, { "t": "A 100 METROS", "en": "@intro:metros" } ], "tError": "@intro:Infierno", "sello": ["LA DIVINA", "COMEDIA"],
+   "planos": [
+    { "src": "@foto:faro1", "a": { "x": 0.5, "y": 0.4, "w": 0.6 }, "b": { "x": 0.53, "y": 0.4, "w": 0.52 }, "credito": "@credito:faro1" },
+    { "src": "@foto:bar1", "a": { "x": 0.5, "y": 0.45, "w": 0.5 }, "b": { "x": 0.53, "y": 0.45, "w": 0.43 }, "credito": "@credito:bar1" },
+    { "src": "@foto:avm", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:avm" }
+   ] },
+  "pasos": [
+   { "n": "1", "t": "@uno", "titulo": ["CON VISITA", "GUIADA"], "tTitulo": "@uno:guiada", "chips": [ { "t": "RESERVÁ ANTES", "en": "@uno:reserva" }, { "t": "WEB OFICIAL", "en": "@uno:web" } ],
+     "planos": [ { "src": "@foto:avm", "a": { "x": 0.45, "y": 0.5, "w": 0.4 }, "b": { "x": 0.48, "y": 0.5, "w": 0.34 }, "credito": "@credito:avm" }, { "src": "@foto:bar1", "a": { "x": 0.5, "y": 0.35, "w": 0.4 }, "b": { "x": 0.53, "y": 0.35, "w": 0.34 }, "credito": "@credito:bar1" } ], "resumen": "CON VISITA GUIADA" },
+   { "n": "2", "t": "@dos", "titulo": ["DEL INFIERNO", "AL CIELO"], "tTitulo": "@dos:Cielo", "chips": [ { "t": "100 METROS", "en": "@dos:metros" }, { "t": "100 CANTOS", "en": "@dos:canto" } ],
+     "planos": [ { "src": "@foto:faro2", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.53, "y": 0.5, "w": 0.43 }, "credito": "@credito:faro2" }, { "src": "@foto:bar1", "a": { "x": 0.5, "y": 0.25, "w": 0.35 }, "b": { "x": 0.53, "y": 0.25, "w": 0.3 }, "credito": "@credito:bar1" } ], "resumen": "DEL INFIERNO AL CIELO" },
+   { "n": "3", "t": "@tres", "titulo": ["ARRIBA,", "EL FARO"], "tTitulo": "@tres:faro", "chips": [ { "t": "AVENIDA DE MAYO", "en": "@tres:Mayo" }, { "t": "VISTA AL CONGRESO", "en": "@tres:Congreso" } ],
+     "planos": [ { "src": "@foto:cong", "a": { "x": 0.5, "y": 0.5, "w": 0.5 }, "b": { "x": 0.53, "y": 0.5, "w": 0.43 }, "credito": "@credito:cong" }, { "src": "@foto:pano", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.53, "y": 0.5, "w": 0.39 }, "credito": "@credito:pano" } ], "resumen": "ARRIBA, EL FARO" }
+  ],
+  "yapa": { "n": "DE YAPA", "t": "@yapa", "titulo": ["FIRPO VS.", "DEMPSEY"], "tTitulo": "@yapa:Firpo", "chips": [ { "t": "EN 1923", "en": "@yapa:1923" } ],
+    "planos": [ { "src": "@foto:faro1", "a": { "x": 0.5, "y": 0.35, "w": 0.4 }, "b": { "x": 0.53, "y": 0.35, "w": 0.34 }, "credito": "@credito:faro1" }, { "src": "@foto:faro2", "a": { "x": 0.45, "y": 0.5, "w": 0.4 }, "b": { "x": 0.48, "y": 0.5, "w": 0.34 }, "credito": "@credito:faro2" } ], "resumen": "EL FARO DE FIRPO" },
+  "fin": { "t": "@fin", "lineas": ["MANDÁSELO", "AL QUE DICE", "QUE NO HAY NADA"] },
+  "web": { "voz": "", "desde": "@desde", "lineas": ["Más datos así,", "en un toque"], "marca": "@marca" }
+ }
+}
