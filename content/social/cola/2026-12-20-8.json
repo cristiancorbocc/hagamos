@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-20",
+  "publishAt": "20:30",
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿El Ateneo o la Biblioteca Nacional? Sin tibios #Shorts",
+    "description": "El Ateneo Grand Splendid (teatro de 1919, librería desde 2000) o la Biblioteca Nacional (Clorindo Testa, 1992). Comentá A o B. https://www.chehagamos.com/lugares\n\nMúsica: «Basic Implosion», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires\nFotos: Andrzej Otrębski (CC BY-SA 4.0), Cjfrey (Wikivoyage) (Public domain), Evelyn Proimos (CC BY 2.0), Ignacio.castineyra (CC BY-SA 4.0), Eleonor mele (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 8 «A o B» aprobado por el dueño el 13/12/2026, armado solo en GitHub con la vara del comercial: El Ateneo o la Biblioteca Nacional.",
+    "musica": "Música: «Basic Implosion», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-ateneo-grand-splendid",
+    "https://www.lanacion.com.ar/cultura/la-libreria-mas-linda-del-mundo-cumple-25-anos-el-ateneo-grand-splendid-inaugura-un-nuevo-espacio-nid01122025/",
+    "https://buenosaires.gob.ar/areas/cultura/murales/fichas/avsantafe1860.htm",
+    "https://www.argentina.gob.ar/normativa/nacional/decreto-791-2019-332317/texto",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/biblioteca-nacional-mariano-moreno"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿El Ateneo o la Biblioteca Nacional?",
+      "subtitle": "Recoleta"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿El Ateneo o la Biblioteca Nacional? Domingo de libros. Sin tibios.\n\nA: El Ateneo Grand Splendid, un teatro de 1919 convertido en librería, con la cúpula de Nazareno Orlandi.\nB: La Biblioteca Nacional, el gigante de hormigón de Clorindo Testa, inaugurado en 1992.\n\nComentá A o B. Los dos en chehagamos.com\n\nMúsica: «Basic Implosion», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Andrzej Otrębski (CC BY-SA 4.0), Cjfrey (Wikivoyage) (Public domain), Evelyn Proimos (CC BY 2.0), Ignacio.castineyra (CC BY-SA 4.0), Eleonor mele (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #librerias #recoleta #aob"
+  },
+  "facebook": {
+    "text": "¿El Ateneo o la Biblioteca Nacional? A: El Ateneo Grand Splendid, teatro de 1919 convertido en librería. B: La Biblioteca Nacional de Clorindo Testa, inaugurada en 1992. Comentá A o B. https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿El Ateneo o la Biblioteca Nacional?",
+    "caption": "El Ateneo o la Biblioteca Nacional. Comentá A o B. #buenosaires #libros #recoleta #aob"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
