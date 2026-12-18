@@ -1,26 +1,42 @@
 {
-  "fetchedAt": "2026-12-18T15:30:17.692Z",
+  "fetchedAt": "2026-12-18T15:44:46.107Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 65,
     "follows_count": 2,
-    "media_count": 103
+    "media_count": 104
   },
   "media": [
+    {
+      "id": "18255146881311432",
+      "caption": "¿Güerrín o El Cuartito? La pelea más vieja de la pizza porteña. Sin tibios.\n\nA: Güerrín, en Corrientes desde 1932, con horno a leña.\nB: El Cuartito, en Talcahua",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
+      "timestamp": "2026-12-18T15:31:16+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 11,
+      "like_count": 13,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 229,
-        "views": 315,
+        "reach": 270,
+        "views": 369,
         "saved": 2,
         "shares": 4,
-        "total_interactions": 17
+        "total_interactions": 19
       }
     },
     {
@@ -318,22 +334,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "18424754521087775",
-      "caption": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\n\nCasi mil planes, todo en un mapa, esca",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg86nqChW2c/",
-      "timestamp": "2026-12-15T02:06:29+0000",
-      "insights": {
-        "reach": 97,
-        "views": 123,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 3
-      }
     }
   ]
 }
