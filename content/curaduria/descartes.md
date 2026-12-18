@@ -2,6 +2,31 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-18
+
+- Agenda `cur-villancicos-palermo-2026` (Villancicos en la Ciudad: coros de chicos en Palermo): [fecha] ya terminó
+- Agenda `cur-villancicos-pilar-recoleta-2026` (Villancicos en la Ciudad: coro de cien voces en el Pilar): [fecha] ya terminó
+- Agenda `cur-el-campo-en-mi-extraordinaria-ccr` (El campo en mí + Extraordinaria): [fecha] ya terminó
+- Agenda `cur-ciclo-shohei-imamura-malba-2026` (Ciclo Shōhei Imamura): [fecha] ya terminó
+- Agenda `cur-reset-timbre4-sala-mexico-2026` (RΞSΞT): [fecha] ya terminó
+- Agenda `cur-candlelight-queen-abba-xirgu` (Candlelight: Queen vs. ABBA): [fecha] ya terminó
+- Agenda `cur-candlelight-hans-zimmer-xirgu` (Candlelight: lo mejor de Hans Zimmer): [fecha] ya terminó
+- Agenda `cur-boite-siciliani-casella-trastienda` (Boite, con Griselda Siciliani y Carlos Casella): [fecha] ya terminó
+- Agenda `cur-catupecu-machu-despide-el-anio-vorterix` (Catupecu Machu despide el año): [fecha] ya terminó
+- Agenda `cur-202-musica-total-roxy-grill` (202 en vivo: Música Total): [fecha] ya terminó
+- Agenda `cur-bom-lali-miranda-movistar-arena` (BOM: Lali + Miranda! en el Movistar Arena): [fecha] ya terminó
+- Agenda `cur-dancing-mood-konex-2026` (Dancing Mood en el patio del Konex): [fecha] ya terminó
+- Agenda `cur-divididos-teatro-flores-diciembre-2026` (Divididos): [fecha] ya terminó
+- Agenda `cur-kevin-johansen-liniers-gran-rex-2026` (Kevin Johansen + Liniers): [fecha] ya terminó
+- Agenda `cur-emmanuel-horvilleur-c-art-media-2026` (Emmanuel Horvilleur): [fecha] ya terminó
+- Agenda `cur-sobredosis-de-soda-cafe-berlin` (Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2): [fecha] ya terminó
+- Agenda `cur-gabriel-carambula-cafe-berlin` (Gabriel Carámbula en Café Berlín): [fecha] ya terminó
+- Agenda `cur-tangology-ccnu` (Tangology en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-massacre-the-roxy-2026` (Massacre en The Roxy): [fecha] ya terminó
+- Agenda `cur-kito-replay-sala-lucida-2026` (Kito Replay: podcast en vivo en Sala Lúcida): [fecha] ya terminó
+- Agenda `cur-mazel-toc-picadero-2026` (Mazel Toc: mi vida con Tourette): [fecha] ya terminó
+- Agenda `cur-lenoise-incidiera-tus-delirios-humboldt-2026` (Lenoise, Incidiera y Tus Delirios en Humboldt): [fecha] ya terminó
+
 ## 2026-12-17
 
 - Agenda `cur-k4os-nothing-lasts-4ever-movistar-arena` (K4OS: Nothing Lasts 4Ever): [fecha] ya terminó

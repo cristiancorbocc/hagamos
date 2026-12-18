@@ -5,7 +5,7 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 17/12/2026:
+Desde el 18/12/2026:
 
 - El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `tba-1a36w6l` (hasta el 20/12/2026).
 - Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `tba-182vmgv` (hasta el 20/12/2026).
@@ -15,7 +15,6 @@ Desde el 17/12/2026:
 - Margarita: se ve `allaccess-cwtu8b` (hasta el 19/12/2026); queda oculta `cur-margarita-en-vivo-campo-de-polo` (hasta el 19/12/2026).
 - Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `tba-gbzf5n` (hasta el 20/12/2026).
 - Los Cafres: se ve `tba-ejqwdi` (hasta el 19/12/2026); queda oculta `cur-los-cafres-despiden-el-ano-trastienda` (hasta el 19/12/2026).
-- CATUPECU MACHU DESPIDE EL AÑO: se ve `allaccess-1ph532a` (hasta el 17/12/2026); queda oculta `cur-catupecu-machu-despide-el-anio-vorterix` (hasta el 17/12/2026).
 - CABALLEROS DE LA QUEMA: se ve `allaccess-1babtt4` (hasta el 19/12/2026); queda oculta `cur-caballeros-de-la-quema-vorterix-diciembre` (hasta el 19/12/2026).
 - LA FRANELA: se ve `allaccess-1qk09ar` (hasta el 19/12/2026); queda oculta `cur-la-franela-roxy-live-diciembre` (hasta el 19/12/2026).
 - Desfile Mágico Alparamis: se ve `tba-1mq2rvx` (hasta el 20/12/2026); queda oculta `cur-desfile-magico-alparamis-rosedal-2026` (hasta el 20/12/2026).
@@ -25,7 +24,6 @@ Desde el 17/12/2026:
 - Los Totora en el Konex: se ve `cur-los-totora-konex-2026` (hasta el 18/12/2026); queda oculta `tba-mcy3qa` (hasta el 18/12/2026).
 - Feria de Mataderos: se ve `tba-1c9n07h` (hasta el 20/12/2026); queda oculta `cur-feria-de-mataderos-20-dic-2026` (hasta el 20/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 20/12/2026).
-- Emmanuel Horvilleur: se ve `tba-1fn66ki` (hasta el 17/12/2026); queda oculta `cur-emmanuel-horvilleur-c-art-media-2026` (hasta el 17/12/2026).
 - Buenos Aires Cumbia: se ve `tba-1fsvdgx` (hasta el 19/12/2026); queda oculta `cur-buenos-aires-cumbia-club-ciudad-2026` (hasta el 19/12/2026).
 - Bestia Bebé: se ve `tba-e7ac1k` (hasta el 20/12/2026); queda oculta `cur-bestia-bebe-c-art-media-2026` (hasta el 20/12/2026).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
@@ -40,14 +38,11 @@ Desde el 17/12/2026:
 - FIESTA SWEAT NAVIBRAT: se ve `allaccess-bvgv2o` (hasta el 19/12/2026); queda oculta `cur-fiesta-sweat-navibrat-vorterix-2026` (hasta el 18/12/2026).
 - Fiesta Forever 90s - Edición CAMINO AL 2000: se ve `allaccess-xug6gn` (hasta el 20/12/2026); queda oculta `cur-fiesta-forever-90s-camino-al-2000-vorterix-2026` (hasta el 19/12/2026).
 - Cabra da Peste: cierre de año en Teatro Vorterix: se ve `cur-cabra-da-peste-cierre-anio-vorterix-2026` (hasta el 26/12/2026); queda oculta `allaccess-1krhvma` (hasta el 26/12/2026).
-- Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2: se ve `cur-sobredosis-de-soda-cafe-berlin` (hasta el 17/12/2026); queda oculta `livepass-uoshuk` (hasta el 17/12/2026).
-- Gabriel Carambula en Cafe Berlin: se ve `livepass-1teb48x` (hasta el 18/12/2026); queda oculta `cur-gabriel-carambula-cafe-berlin` (hasta el 17/12/2026).
 - Johnny Tedesco en Café Berlín: se ve `cur-johnny-tedesco-cafe-berlin` (hasta el 18/12/2026); queda oculta `livepass-4gl1xp` (hasta el 18/12/2026).
 - Klan en Cafe Berlin: se ve `livepass-8nq5p2` (hasta el 19/12/2026); queda oculta `cur-klan-cafe-berlin` (hasta el 18/12/2026).
 - Nicolás Bonillo en Café Berlín: se ve `cur-nicolas-bonillo-cafe-berlin` (hasta el 21/12/2026); queda oculta `livepass-109tglu` (hasta el 21/12/2026).
 - Oscar Kreimer en Café Berlín: se ve `cur-oscar-kreimer-cafe-berlin` (hasta el 29/12/2026); queda oculta `livepass-1c6ddm9` (hasta el 29/12/2026).
 - Mario Parmisano en Café Berlín: se ve `cur-mario-parmisano-cafe-berlin` (hasta el 30/12/2026); queda oculta `livepass-1f63kfc` (hasta el 30/12/2026).
-- Mazel Toc: mi vida con Tourette: se ve `cur-mazel-toc-picadero-2026` (hasta el 17/12/2026); queda oculta `tba-18f960w` (hasta el 17/12/2026).
 <!-- /repetidos -->
 
 
@@ -332,3 +327,10 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Descubrimiento:** 6 búsquedas (Navidad 24 y 25, fiestas 31/12 en clubes, Parque de la Navidad, 31/12 gratis, museos el 25): solo hay notas de 2025 o cenas de restaurantes sin web oficial abierta (Aire Libre, Mishiguene: solo medios, no entran). Parque de la Navidad 2026: sin anuncio oficial. RA de Under Club "Año Nuevo": 403.
 - **Hueco más grande:** fiestas del 31/12 con ficha oficial y plan gratis del 24 al 25. Repetir el 22/12 en Venti, Alpogo y Passline.
 - Nota: el pin del concierto de Cantori es aproximado (Belgrano); la fuente no da dirección de la parroquia.
+
+## 2026-12-18 — corrida diaria de la nube
+- **Sumadas: 4** (Almagro, Hasta Trilce, fichas oficiales en hastatrilce.com.ar: Tata Cedrón 21/12 Música, Piel de encaje 20/12 Teatro, Pavlovsky por Pavlovsky 20/12 Teatro, La Lija 20 años 19/12 Música). **Re-verificadas: 0. Sacadas: 0.**
+- **Salas (curl directo, sin Firecrawl):** Hasta Trilce: 13 fichas vistas, 4 vigentes y faltaban (el resto ya pasó). Chacarerean: solo shows de enero/febrero 2027, fuera de ventana. La Pausa Teatral: cartelera en JavaScript, solo se ve el ciclo Chispa del 17/12 (pasó). Picadero, Tadrón, El Camarín de las Musas y El Extranjero: la cartelera no trae fechas en el HTML (necesitan Firecrawl). Galpón de Guevara y Patio de Actores: 429; El Tinglado: 520.
+- **No hecho hoy:** descubrimiento (WebSearch) y ticketeras; re-verificación de los ~60 planes con `fetchedAt` de 8 días o más (LINDA, buenosaires.gob.ar/descubrir, Multiteatro, Fever, Bebop). Cuota 40/40/20: 4/0/0.
+- **Hueco más grande:** teatro independiente (carteleras con JavaScript) y re-verificación pendiente de LINDA y Fever.
+- **Idea:** pasar Picadero, Tadrón y El Extranjero por Firecrawl una vez por semana, y parsear la grilla de Hasta Trilce con un script.

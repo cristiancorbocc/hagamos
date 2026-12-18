@@ -252,48 +252,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-villancicos-palermo-2026",
-    "title": "Villancicos en la Ciudad: coros de chicos en Palermo",
-    "description": "Conciertos gratis de villancicos con coros de chicos en dos iglesias de Palermo: el 16 en la Basílica del Espíritu Santo y el 17 en Nuestra Señora de Loreto.",
-    "category": "Música",
-    "venue": "Basílica del Espíritu Santo y Nuestra Señora de Loreto",
-    "address": "",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-16",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-16",
-      "2026-12-17"
-    ],
-    "schedule": "Miércoles 16 a las 20 (Espíritu Santo) y jueves 17 a las 20 (Loreto).",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/villancicos-en-la-ciudad",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-villancicos-pilar-recoleta-2026",
-    "title": "Villancicos en la Ciudad: coro de cien voces en el Pilar",
-    "description": "Concierto gratis de villancicos con un ensamble de unas cien voces en la basílica del Pilar, al lado del Centro Cultural Recoleta.",
-    "category": "Música",
-    "venue": "Basílica Nuestra Señora del Pilar",
-    "address": "",
-    "barrio": "Recoleta",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "schedule": "Jueves 17 de diciembre a las 20.30.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/villancicos-en-la-ciudad",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-villancicos-belgrano-2026",
     "title": "Villancicos en la Ciudad: A la luz de una vela",
     "description": "El grupo vocal Cantori, dirigido por Daniel Mayer, canta villancicos a la luz de las velas. Gratis.",
@@ -309,30 +267,6 @@
     "schedule": "Sábado 19 de diciembre a las 20.30.",
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/villancicos-en-la-ciudad",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-el-campo-en-mi-extraordinaria-ccr",
-    "title": "El campo en mí + Extraordinaria",
-    "description": "Doble proyección de la directora Tamara Mesri: el cortometraje Extraordinaria, sobre una superheroína retirada de 75 años, y el documental El campo en mí, sobre la vida de su abuela.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-03",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-03",
-      "2026-12-10",
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 3, 10 y 17 de diciembre a las 18. Entrada libre y gratuita, sujeta a la capacidad de la sala; las reservas se hacen en Entradas BA.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-campo-en-mi-proyeccion-del-cortometraje-extraordinaria",
-    "sourceName": "Centro Cultural Recoleta (Gobierno de la Ciudad)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
   },
@@ -952,25 +886,6 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "cur-ciclo-shohei-imamura-malba-2026",
-    "title": "Ciclo Shōhei Imamura",
-    "description": "Ciclo del cineasta japonés de la nueva ola, doble Palma de Oro en Cannes con La balada de Narayama y La anguila.",
-    "category": "Cine",
-    "venue": "MALBA",
-    "address": "Av. Pres. Figueroa Alcorta 3415",
-    "barrio": "Palermo",
-    "lat": -34.57688,
-    "lng": -58.40339,
-    "free": null,
-    "start": "2026-12-03",
-    "end": "2026-12-17",
-    "schedule": "Del jueves 3 al jueves 17 de diciembre, en el auditorio.",
-    "sourceUrl": "https://malba.org.ar/evento/shohei-imamura/",
-    "sourceName": "MALBA",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
     "id": "cur-diciembre-negro-malba-2026",
     "title": "Diciembre negro: cinco policiales en fílmico",
     "description": "Dos de los cinco policiales noir en fílmico que cierran el ciclo: Los sobornados, de Fritz Lang, y Me despierto gritando, de H. Bruce Humberstone.",
@@ -1280,28 +1195,6 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "cur-reset-timbre4-sala-mexico-2026",
-    "title": "RΞSΞT",
-    "description": "Teatro físico con láseres, bruma y humor: tres intérpretes atrapados en conductas programadas hasta que una grieta los lleva a la conciencia. Visual y sin barrera de idioma.",
-    "category": "Teatro",
-    "venue": "Timbre 4 · Sala México",
-    "address": "México 3554",
-    "barrio": "Almagro",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre a las 15 h.",
-    "sourceUrl": "https://www.timbre4.com/teatro/1266-reset.html",
-    "sourceName": "Timbre 4",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
     "lat": null,
     "lng": null,
     "free": null,
@@ -1512,52 +1405,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71"
-  },
-  {
-    "id": "cur-candlelight-queen-abba-xirgu",
-    "title": "Candlelight: Queen vs. ABBA",
-    "description": "Concierto a la luz de las velas con temas de Queen y de ABBA, en el Teatro Margarita Xirgu, dentro del Casal de Catalunya.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre a las 19 h en el Teatro Margarita Xirgu. Dura una hora. Hay funciones también en enero.",
-    "sourceUrl": "https://feverup.com/m/471527",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/471527"
-  },
-  {
-    "id": "cur-candlelight-hans-zimmer-xirgu",
-    "title": "Candlelight: lo mejor de Hans Zimmer",
-    "description": "Concierto a la luz de las velas con la música de Hans Zimmer, el compositor de bandas de sonido, en el Teatro Margarita Xirgu.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
-    "sourceUrl": "https://feverup.com/m/364329",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/364329"
   },
   {
     "id": "cur-candlelight-clasicos-navidad-asturiano",
@@ -2602,29 +2449,6 @@
     "fetchedAt": "2026-12-08"
   },
   {
-    "id": "cur-boite-siciliani-casella-trastienda",
-    "title": "Boite, con Griselda Siciliani y Carlos Casella",
-    "description": "Griselda Siciliani y Carlos Casella presentan Boite, un espectáculo de música y escena en La Trastienda.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-16",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-16",
-      "2026-12-17"
-    ],
-    "schedule": "Miércoles 16 y jueves 17 de diciembre a las 20:30 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
     "id": "cur-chango-spasiuk-hielo-azul-trastienda",
     "title": "Chango Spasiuk, Per Einar Watle y Steinar Raknes: Hielo azul, tierra roja",
     "description": "El acordeonista Chango Spasiuk comparte escenario con Per Einar Watle y Steinar Raknes en el espectáculo Hielo azul, tierra roja, en La Trastienda.",
@@ -2711,50 +2535,6 @@
     "sourceName": "La Trastienda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-catupecu-machu-despide-el-anio-vorterix",
-    "title": "Catupecu Machu despide el año",
-    "description": "Catupecu Machu vuelve de su gira por España y cierra el año con un show en Teatro Vorterix.",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
-    "sourceName": "AllAccess · Teatro Vorterix",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-202-musica-total-roxy-grill",
-    "title": "202 en vivo: Música Total",
-    "description": "La banda 202 celebra los 10 años de \"El Álbum Santo\" y sigue presentando \"Música Total\".",
-    "category": "Música",
-    "venue": "The Roxy Bar & Grill",
-    "address": "Av. Federico Lacroze 3499",
-    "barrio": "Colegiales",
-    "lat": -34.58033,
-    "lng": -58.45097,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/202-en-vivo-musica-total-10-anos-de-el-album-santo",
-    "sourceName": "AllAccess · The Roxy Bar & Grill",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
   },
   {
     "id": "cur-caballeros-de-la-quema-vorterix-diciembre",
@@ -2890,29 +2670,6 @@
     "fetchedAt": "2026-12-09"
   },
   {
-    "id": "cur-bom-lali-miranda-movistar-arena",
-    "title": "BOM: Lali + Miranda! en el Movistar Arena",
-    "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h (hora tomada de la cuenta regresiva de la ficha oficial; la ficha suma 2 fechas más; confirmá en la fuente).",
-    "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
-    "sourceName": "Movistar Arena",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
-  },
-  {
     "id": "cur-desfile-magico-alparamis-rosedal-2026",
     "title": "Desfile Mágico Alparamis en el Rosedal",
     "description": "Desfile navideño por el sendero del lago de Palermo, con carrozas, música en vivo, cuerpos de baile y cierre con Papá Noel en su trineo. Plan gratis para ir con chicos.",
@@ -3020,26 +2777,6 @@
     "sourceName": "Centro Cultural Recoleta · Linda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-09"
-  },
-  {
-    "free": null,
-    "lat": null,
-    "lng": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10",
-    "id": "cur-dancing-mood-konex-2026",
-    "title": "Dancing Mood en el patio del Konex",
-    "description": "La banda de ska toca al aire libre en el patio del Konex, de pie y por orden de llegada. Plan de jueves para bailar.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "sourceName": "Ciudad Cultural Konex",
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "schedule": "Jueves 17 de diciembre a las 20.30 h. Patio, al aire libre.",
-    "sourceUrl": "https://entradas.cckonex.org/event/dancing-mood",
-    "ticketUrl": "https://entradas.cckonex.org/event/dancing-mood"
   },
   {
     "free": null,
@@ -3516,75 +3253,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-10",
     "ticketUrl": "https://www.laruralticket.com.ar/event/blowup-reloaded"
-  },
-  {
-    "id": "cur-divididos-teatro-flores-diciembre-2026",
-    "title": "Divididos",
-    "description": "La banda de Ricardo Mollo y Diego Arnedo hace cuatro fechas de diciembre en el Teatro Flores, sobre Av. Rivadavia.",
-    "category": "Música",
-    "venue": "Teatro Flores",
-    "address": "Av. Rivadavia 7806",
-    "barrio": "Floresta",
-    "lat": -34.63223,
-    "lng": -58.47476,
-    "free": null,
-    "start": "2026-12-09",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-09",
-      "2026-12-10",
-      "2026-12-16",
-      "2026-12-17"
-    ],
-    "schedule": "Miércoles 9, jueves 10, miércoles 16 y jueves 17 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://teatroflores.com/evento.php?id=421",
-    "sourceName": "Teatro Flores",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12"
-  },
-  {
-    "id": "cur-kevin-johansen-liniers-gran-rex-2026",
-    "title": "Kevin Johansen + Liniers",
-    "description": "Kevin Johansen canta y Liniers dibuja en vivo sobre el escenario, en el Teatro Gran Rex de la calle Corrientes.",
-    "category": "Música",
-    "venue": "Teatro Gran Rex",
-    "address": "Av. Corrientes 857",
-    "barrio": "San Nicolás",
-    "lat": -34.60337,
-    "lng": -58.37877,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
-    "id": "cur-emmanuel-horvilleur-c-art-media-2026",
-    "title": "Emmanuel Horvilleur",
-    "description": "El cantante, que fue parte de Illya Kuryaki and the Valderramas, toca con su repertorio solista en C Art Media, en Chacarita.",
-    "category": "Música",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
   },
   {
     "id": "cur-buenos-aires-cumbia-club-ciudad-2026",
@@ -4852,52 +4520,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-12",
-    "id": "cur-sobredosis-de-soda-cafe-berlin",
-    "title": "Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2",
-    "description": "Segunda entrega del formato íntimo de Sobredosis de Soda, con repertorio de Soda Stereo en Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 20.45 h.",
-    "sourceUrl": "https://livepass.com.ar/events/sobredosis-de-soda-intimo-y-a-la-carta-vol-2-en-cafe-berlin",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/sobredosis-de-soda-intimo-y-a-la-carta-vol-2-en-cafe-berlin"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-gabriel-carambula-cafe-berlin",
-    "title": "Gabriel Carámbula en Café Berlín",
-    "description": "Show en vivo de Gabriel Carámbula, función de las 23 h en Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 23 h.",
-    "sourceUrl": "https://livepass.com.ar/events/gabriel-carambula-en-cafe-berlin",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/gabriel-carambula-en-cafe-berlin"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
     "id": "cur-johnny-tedesco-cafe-berlin",
     "title": "Johnny Tedesco en Café Berlín",
     "description": "Show de Johnny Tedesco para arrancar el viernes en Villa Devoto.",
@@ -5006,29 +4628,6 @@
     "sourceUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin",
     "sourceName": "Café Berlín (venta en Livepass)",
     "ticketUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin"
-  },
-  {
-    "lat": -34.589729,
-    "lng": -58.435387,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-tangology-ccnu",
-    "title": "Tangology en el Centro Cultural Nueva Uriarte",
-    "description": "Noche de tango en la sala de Uriarte, en Palermo.",
-    "category": "Música",
-    "venue": "Centro Cultural Nueva Uriarte",
-    "address": "Uriarte 1289",
-    "barrio": "Palermo",
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 22.30 h.",
-    "sourceUrl": "https://livepass.com.ar/events/tangology-en-ccnu-2026-12-17-22-30-00-0300",
-    "sourceName": "Centro Cultural Nueva Uriarte (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/tangology-en-ccnu-2026-12-17-22-30-00-0300"
   },
   {
     "lat": -34.589729,
@@ -5192,29 +4791,6 @@
     "ticketUrl": "https://www.ticketek.com.ar/lago-porteno-tango/teatro-santa-maria"
   },
   {
-    "lat": -34.58714,
-    "lng": -58.43897,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-massacre-the-roxy-2026",
-    "title": "Massacre en The Roxy",
-    "description": "Cierre de año de Massacre en The Roxy Live, en Palermo.",
-    "category": "Música",
-    "venue": "The Roxy Live",
-    "address": "Cnel. Niceto Vega 5542",
-    "barrio": "Palermo",
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/massacre-en-the-roxy-",
-    "sourceName": "The Roxy Live (venta en AllAccess)",
-    "ticketUrl": "https://www.allaccess.com.ar/event/massacre-en-the-roxy-"
-  },
-  {
     "lat": -34.6285618,
     "lng": -58.3569582,
     "free": true,
@@ -5323,29 +4899,6 @@
     "schedule": "Sábado 19 de diciembre, a las 19 h, con entrada gratuita.",
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
     "sourceName": "Turismo de la Ciudad de Buenos Aires"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-kito-replay-sala-lucida-2026",
-    "title": "Kito Replay: podcast en vivo en Sala Lúcida",
-    "description": "Grabación en vivo del podcast, con público, en una sala de Núñez.",
-    "category": "Otros",
-    "venue": "Sala Lúcida",
-    "address": "Av. Cabildo 4740",
-    "barrio": "Núñez",
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre a las 20 h.",
-    "sourceUrl": "https://teatrina.com/obras/kito-replay",
-    "sourceName": "Teatrina",
-    "pago": true
   },
   {
     "lat": null,
@@ -5574,30 +5127,6 @@
     "sourceName": "Teatro Picadero",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14",
-    "id": "cur-mazel-toc-picadero-2026",
-    "title": "Mazel Toc: mi vida con Tourette",
-    "description": "Unipersonal autobiográfico de Nicolás Litman, con humor, sobre el síndrome de Tourette, el acoso escolar y su familia.",
-    "start": "2026-12-15",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-15",
-      "2026-12-17"
-    ],
-    "schedule": "Martes 15 a las 20 h y jueves 17 a las 21.45 h.",
-    "sourceUrl": "https://www.teatropicadero.com.ar/obra/mazel-toc/",
-    "ticketUrl": "https://www.plateanet.com/obra/35634?obra=MAZEL-TOC---MI-VIDA-CON-TOURETTE&paso=inicio"
-  },
-  {
-    "category": "Teatro",
-    "venue": "Teatro Picadero",
-    "address": "Enrique Santos Discépolo 1857",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceName": "Teatro Picadero",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
     "id": "cur-el-lobizon-picadero-2026",
     "title": "El Lobizón",
     "description": "Comedia disparatada en la que tres actores intentan recrear la leyenda de Nazareno Cruz y el lobo y nada sale como lo planearon.",
@@ -5694,28 +5223,6 @@
       "2026-12-26"
     ],
     "schedule": "Sábado 26 de diciembre, desde las 23.59 h (+18).",
-    "sourceUrl": "https://nicetoclub.com/agenda/",
-    "sourceName": "Niceto Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
-    "id": "cur-lenoise-incidiera-tus-delirios-humboldt-2026",
-    "title": "Lenoise, Incidiera y Tus Delirios en Humboldt",
-    "description": "Fiesta con tres propuestas en la sala Humboldt de Niceto, para mayores de 18.",
-    "category": "Fiesta",
-    "venue": "Humboldt | Niceto Club",
-    "address": "Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.58741,
-    "lng": -58.43891,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h (+18).",
     "sourceUrl": "https://nicetoclub.com/agenda/",
     "sourceName": "Niceto Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
@@ -6002,5 +5509,93 @@
     "schedule": "Sábado 19 de diciembre, a las 20.30 h.",
     "lat": -34.5619,
     "lng": -58.4573
+  },
+  {
+    "id": "cur-tata-cedron-repertorios-hasta-trilce",
+    "title": "Juan Tata Cedrón: Repertorios",
+    "description": "Tata Cedrón en formato solista, guitarra y voz, con un repertorio de canción criolla, temas lunfardos y folclóricos. Lo acompaña Miguel López en bandoneón. Para quien quiere tango y canción de raíz en una sala chica.",
+    "category": "Música",
+    "start": "2026-12-21",
+    "end": "2026-12-21",
+    "days": [
+      "2026-12-21"
+    ],
+    "schedule": "Lunes 21 de diciembre a las 20 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/juan-tata-cedron-repertorios/",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-18"
+  },
+  {
+    "id": "cur-piel-de-encaje-hasta-trilce",
+    "title": "Piel de encaje: musical drag de tango",
+    "description": "Unipersonal musical que cruza tango y estética drag para hablar de transformación y de los cuerpos que la cultura encasilla. Premiado en Mar del Plata en 2026 por dirección y obra musical.",
+    "category": "Teatro",
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "days": [
+      "2026-12-20"
+    ],
+    "schedule": "Domingo 20 de diciembre a las 13 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/piel-de-encaje/",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-18"
+  },
+  {
+    "id": "cur-pavlovsky-por-pavlovsky-hasta-trilce",
+    "title": "Pavlovsky por Pavlovsky",
+    "description": "Dos actores y un piano arman un relato fragmentado con textos de Eduardo Pavlovsky, audios y material de archivo. Alterna lo documental con escenas de drama, comedia y absurdo.",
+    "category": "Teatro",
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "days": [
+      "2026-12-20"
+    ],
+    "schedule": "Domingo 20 de diciembre a las 20 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/pavlovsky-por-pavlovsky-7/",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-18"
+  },
+  {
+    "id": "cur-la-lija-20-anos-hasta-trilce",
+    "title": "La Lija cumple 20 años",
+    "description": "La banda festeja sus 20 años sobre el escenario de Hasta Trilce, en el marco de la campaña Mecenas Reales a beneficio de la sala.",
+    "category": "Música",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "days": [
+      "2026-12-19"
+    ],
+    "schedule": "Sábado 19 de diciembre a las 21.30 h.",
+    "sourceUrl": "https://hastatrilce.com.ar/la-lija-20-anos/",
+    "venue": "Hasta Trilce",
+    "address": "Maza 177",
+    "barrio": "Almagro",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceName": "Hasta Trilce",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-18"
   }
 ]
