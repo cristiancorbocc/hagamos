@@ -140,11 +140,23 @@ jobs:
           APROBADAS: ${{ needs.ver.outputs.aprobadas }}
         run: |
           set -e
+          dias=""
           for stem in $APROBADAS; do
             case "$stem" in *[!0-9-]*) echo "nombre inválido"; exit 1;; esac
-            node scripts/social/pieza-molde.mjs "$stem" "remotion/moldes/auto/salida/$stem.mp4"
-            node scripts/social/validate.mjs "${stem:0:10}"
+            src="remotion/moldes/auto/salida/$stem.mp4"
+            # Tope de Cloudflare: 25 MiB por archivo. Si pasa de 23 MiB se recomprime (misma imagen, menos bits).
+            if [ "$(stat -c %s "$src")" -gt 24117248 ]; then
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$src")
+              kb=$(python3 -c "print(int(22*8*1024/$dur - 160))")
+              ffmpeg -v error -y -i "$src" -c:v libx264 -preset slow -b:v ${kb}k -maxrate $((kb*2))k -bufsize $((kb*2))k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "/tmp/$stem.mp4"
+              src="/tmp/$stem.mp4"
+              echo "$stem: recomprimido a $(($(stat -c %s "$src")/1048576)) MiB"
+            fi
+            node scripts/social/pieza-molde.mjs "$stem" "$src"
+            dias="$dias ${stem:0:10}"
           done
+          # Se valida al final: validar a mitad del lote frena por las piezas que todavía no se copiaron.
+          for d in $(echo $dias | tr ' ' '\n' | sort -u); do node scripts/social/validate.mjs "$d"; done
           git add -- content/social/cola public/redes
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
