@@ -20,15 +20,16 @@ $env:FIRECRAWL_API_KEY = ''
 $archivos = @('content/events.json', 'content/curated-events.json', 'src/escapadas/escapadas.ts', 'content/curaduria', 'content/agenda/bitacora.md')
 
 function Escribir([string]$m) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm') $m" | Add-Content -Encoding utf8 $log }
-function Git { & git -C $repo @args 2>&1 | Out-Null; return $LASTEXITCODE }
+# Nombre propio: una funcion llamada "Git" se llamaria a si misma en vez de git.exe.
+function Invoke-Git { & git.exe -C $repo @args 2>&1 | Out-Null; return $LASTEXITCODE }
 
 if (-not (Test-Path (Join-Path $repo '.git'))) { Escribir 'ERROR: falta la copia del repo; correr instalar.ps1'; exit 2 }
 Set-Location $repo
 
 for ($intento = 1; $intento -le 3; $intento++) {
-  if ((Git fetch -q origin main) -ne 0) { Escribir "intento ${intento}: sin conexion con GitHub"; Start-Sleep 60; continue }
-  Git checkout -q -f -B main origin/main | Out-Null
-  Git clean -q -fd -- content src | Out-Null
+  if ((Invoke-Git fetch -q origin main) -ne 0) { Escribir "intento ${intento}: sin conexion con GitHub"; Start-Sleep 60; continue }
+  Invoke-Git checkout -q -f -B main origin/main | Out-Null
+  Invoke-Git clean -q -fd -- content src | Out-Null
 
   # Dependencias solo si cambio el package-lock (las pruebas de la agenda las necesitan).
   $huella = (Get-FileHash package-lock.json).Hash
@@ -44,14 +45,20 @@ for ($intento = 1; $intento -le 3; $intento++) {
   & $npm run -s test:agenda 2>&1 | Out-Null
   if ($LASTEXITCODE -ne 0) { Escribir 'ERROR: las pruebas de la agenda fallaron; no se sube nada'; exit 5 }
 
-  Git add -A -- @archivos | Out-Null
-  & git diff --cached --quiet
+  Invoke-Git add -A -- @archivos | Out-Null
+  & git.exe diff --cached --quiet
   if ($LASTEXITCODE -eq 0) { Escribir 'ok: sin cambios'; exit 0 }
   $total = & $node -p "require('./content/events.json').length"
   $teatrina = & $node -p "require('./content/events.json').filter(e=>e.id.startsWith('teatrina-')).length"
-  Git commit -q -m "Agenda desde la PC: $total de fuentes abiertas, $teatrina de Teatrina ($(Get-Date -Format 'yyyy-MM-dd'))" | Out-Null
-  if ((Git push -q origin HEAD:main) -eq 0) { Escribir "ok: subido ($total planes, $teatrina de Teatrina)"; exit 0 }
-  Escribir "intento ${intento}: main cambio mientras corria; se repite"
+  Invoke-Git commit -q -m "Agenda desde la PC: $total de fuentes abiertas, $teatrina de Teatrina ($(Get-Date -Format 'yyyy-MM-dd'))" | Out-Null
+  # La importacion tarda ~15 minutos y los robots suben a main seguido: primero se suma lo propio sobre el main nuevo;
+  # solo si eso choca (otro robot toco la agenda) se vuelve a importar desde cero.
+  for ($empuje = 1; $empuje -le 4; $empuje++) {
+    if ((Invoke-Git push -q origin HEAD:main) -eq 0) { Escribir "ok: subido ($total planes, $teatrina de Teatrina)"; exit 0 }
+    Start-Sleep 5
+    if ((Invoke-Git pull -q --rebase origin main) -ne 0) { Invoke-Git rebase --abort | Out-Null; break }
+  }
+  Escribir "intento ${intento}: no se pudo subir (choque con otro robot o sin permiso); se repite"
   Start-Sleep 30
 }
 Escribir 'ERROR: no se pudo subir en 3 intentos'
