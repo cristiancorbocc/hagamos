@@ -53,5 +53,12 @@
     "format": "video",
     "title": "3 planes culturales gratis",
     "caption": "Cine, libros y un concierto barroco, sin pagar entrada. Guardalo para el finde. #buenosaires #planesgratis #finde"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
   }
 }
