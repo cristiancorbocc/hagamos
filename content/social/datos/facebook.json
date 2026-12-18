@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-18T11:14:28.338Z",
+  "fetchedAt": "2026-12-18T13:17:49.481Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111289261566504",
+      "createdAt": "2026-12-18T13:17:00+0000",
+      "url": "https://www.facebook.com/reel/2303640730553408/",
+      "text": "Tres planes culturales gratis este finde:\nviernes 18, Los fantasmas contraatacan en el cine del Centro Cultural Recoleta; sábado 19, la Noche de las Librerías c",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111089263566504",
       "createdAt": "2026-12-18T01:00:14+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-15T02:07:08+0000",
       "url": "https://www.facebook.com/reel/2652442598600500/",
       "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\nCasi mil planes, un mapa, escapadas y j",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110007457566504",
-      "createdAt": "2026-12-14T23:30:20+0000",
-      "url": "https://www.facebook.com/reel/1142614598610308/",
-      "text": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos. Un día en el centro histórico:\nhttps://www.chehagamos.com/fb/recorridos",
       "reactions": 0,
       "comments": 0,
       "shares": 0
