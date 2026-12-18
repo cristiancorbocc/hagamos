@@ -1,18 +1,18 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 01:13 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 02:56 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-17 20:30 | ¿Esto es París? | – | 51 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 80 | 0 / 0 / 0 | 3.8 % | – | – | – |
+| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 43 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-17 20:30 | ¿Esto es París? | – | 71 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 101 | 0 / 0 / 0 | 4.0 % | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | 103 | 1 / 0 / 0 | 2.9 % | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 111 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-17 08:00 | La Plata en tren | – | 116 | 0 / 0 / 0 | 1.7 % | – | – | – |
+| 2026-12-17 08:00 | La Plata en tren | – | 117 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 517 | 4 / 2 / 0 | 3.7 % | – | – | – |
-| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1354 | 24 / 24 / 0 | 5.4 % | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 522 | 4 / 2 / 0 | 3.6 % | – | – | – |
+| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1356 | 24 / 24 / 0 | 5.4 % | – | – | – |
 | 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 110 | 2 / 3 / 0 | 4.5 % | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 108 | 0 / 2 / 0 | 3.7 % | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 119 | 1 / 0 / 0 | 3.4 % | – | – | – |

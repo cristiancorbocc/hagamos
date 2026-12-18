@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-18T01:13:42.494Z",
+  "fetchedAt": "2026-12-18T02:56:49.352Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 63,
+    "followers_count": 65,
     "follows_count": 2,
     "media_count": 102
   },
@@ -16,8 +16,8 @@
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 43,
+        "views": 4,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
       "timestamp": "2026-12-17T23:29:54+0000",
       "insights": {
-        "reach": 51,
-        "views": 30,
+        "reach": 71,
+        "views": 35,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0
@@ -43,16 +43,16 @@
       "id": "18122436431108222",
       "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto ár",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 80,
+        "reach": 101,
         "views": 73,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 4
       }
     },
     {
@@ -96,7 +96,7 @@
       "permalink": "https://www.instagram.com/reel/DhDBP7rIpt9/",
       "timestamp": "2026-12-17T11:00:10+0000",
       "insights": {
-        "reach": 116,
+        "reach": 117,
         "views": 130,
         "saved": 0,
         "shares": 0,
@@ -112,7 +112,7 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 517,
+        "reach": 522,
         "views": 609,
         "saved": 4,
         "shares": 2,
@@ -128,7 +128,7 @@
       "permalink": "https://www.instagram.com/reel/DhByORKv763/",
       "timestamp": "2026-12-16T23:29:19+0000",
       "insights": {
-        "reach": 1354,
+        "reach": 1356,
         "views": 1519,
         "saved": 24,
         "shares": 24,
