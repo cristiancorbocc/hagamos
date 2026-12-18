@@ -133,7 +133,7 @@ const Guarda: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
           </div>;
         })}
       </div>
-      <div style={{ position: 'absolute', left: 0, top: 1000 }}><AlbusAccion accion={c.albus ?? 'despertador'} W={1080} H={520} S={360} desde={2} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 740 }}><AlbusAccion accion={c.albus ?? 'despertador'} W={1080} H={520} S={360} desde={2} /></div>
     </AbsoluteFill>
   );
 };

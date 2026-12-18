@@ -205,7 +205,7 @@ const Pregunta: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       {c.fin.chip && <div style={{ position: 'absolute', top: 640, left: M }}>
         <span style={{ display: 'inline-block', fontFamily: F, fontWeight: 900, fontSize: Math.min(60, Math.round(1150 / c.fin.chip.t.length)), color: '#fff', background: NAR, padding: '10px 30px 16px', borderRadius: 16, whiteSpace: 'nowrap', transform: `scale(${ca}) rotate(-3deg)`, transformOrigin: 'left center', opacity: ca }}>{c.fin.chip.t}</span>
       </div>}
-      <div style={{ position: 'absolute', left: 0, top: 960 }}><AlbusAccion accion={c.icono === 'flor' ? 'flor' : 'estrella'} W={1080} H={560} S={360} desde={2} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 700 }}><AlbusAccion accion={c.icono === 'flor' ? 'flor' : 'estrella'} W={1080} H={560} S={360} desde={2} /></div>
     </AbsoluteFill>
   );
 };

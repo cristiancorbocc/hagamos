@@ -200,7 +200,8 @@ const Guarda: React.FC<{ c: CorteD; dur: number }> = ({ c, dur }) => {
       <div style={{ position: 'absolute', top: 640, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 90 }}>
         {(['A', 'B'] as const).map((l, i) => <div key={l} style={{ transform: `scale(${k === i ? 1.12 : 0.92})`, transition: 'none' }}><Letra l={l} desde={4 + i * 3} tam={190} /></div>)}
       </div>
-      <div style={{ position: 'absolute', left: 0, top: 820 }}><AlbusAccion accion="moneda" W={1080} H={760} S={440} desde={2} /></div>
+      {/* Albus sube para no pisar los subtítulos (dueño 18/12: los subtítulos se mantienen siempre). */}
+      <div style={{ position: 'absolute', left: 0, top: 560 }}><AlbusAccion accion="moneda" W={1080} H={760} S={440} desde={2} /></div>
     </AbsoluteFill>
   );
 };

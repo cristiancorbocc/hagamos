@@ -232,6 +232,8 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
 - **Zona segura (dueño 18/12: «los subtítulos quedan fuera; achicalos»):** en el armado automático la franja de abajo
   es de 420 px como mínimo (`ZONA_ABAJO` en `auto-pieza.mjs`, la de Instagram y TikTok en `scripts/social/zonas-seguras.json`)
   y los subtítulos van a 44 px (antes 52) a 480 px del borde.
+- **Subtítulos siempre, de punta a punta (dueño 18/12):** nunca se sacan; si algo los pisa (Albus en el cierre), se
+  mueve eso. Albus del cierre subió 260 px en duelo, guía y números.
 - Nada entra a la cola sin el ok del dueño sobre ese video.
 
 ## Cómo sale un molde hoy (hasta que el robot lo arme solo)
