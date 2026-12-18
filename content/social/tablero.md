@@ -1,13 +1,13 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 10:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-18 11:14 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 87 | 0 / 0 / 0 | 2.3 % | – | – | – |
+| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 91 | 0 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 104 | 1 / 0 / 0 | 1.0 % | – | – | – |
-| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 106 | 0 / 0 / 0 | 4.7 % | – | – | – |
+| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 107 | 0 / 0 / 0 | 4.7 % | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | 107 | 1 / 0 / 0 | 2.8 % | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 112 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-17 08:00 | La Plata en tren | – | 117 | 0 / 0 / 0 | 1.7 % | – | – | – |

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T10:58:28.361Z",
+  "fetchedAt": "2026-12-18T11:14:28.712Z",
   "account": {
     "viewCount": "10642",
     "subscriberCount": "13",
@@ -7,6 +7,17 @@
     "videoCount": "92"
   },
   "videos": [
+    {
+      "id": "CEowklywDdA",
+      "title": "5 escapadas a menos de 2 horas de Buenos Aires (Tigre, Lobos, Areco y más)",
+      "publishedAt": "2026-12-18T10:58:19Z",
+      "privacy": "private",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "b8SO1Dqm41k",
       "title": "¿Qué hay para hacer cerca tuyo? El mapa de Che, hagamos #Shorts",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "14",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "U3EGSmw-dpY",
-      "title": "Cine gratis en Buenos Aires: queda una sola función #Shorts",
-      "publishedAt": "2026-12-15T11:00:51Z",
-      "privacy": "public",
-      "viewCount": "26",
-      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
