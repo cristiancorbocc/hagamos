@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'remotion/moldes/auto/piezas/*.json'
+      - 'content/social/cola/*.json'
       - 'remotion/moldes/herramientas/auto-pieza.mjs'
       - 'remotion/moldes/src/**'
       - '.github/workflows/moldes-auto.yml'
@@ -17,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: moldes-auto
@@ -49,8 +51,18 @@ jobs:
           done
           echo "faltan=$faltan" >> "$GITHUB_OUTPUT"
           echo "Faltan:$faltan"
+          # Aprobadas: el video ya está armado y su pieza ya está en la cola (se sube con el ok), pero todavía no se pasó.
+          aprobadas=""
+          for f in remotion/moldes/auto/salida/*.mp4; do
+            [ -f "$f" ] || continue
+            stem=$(basename "$f" .mp4)
+            case "$stem" in *[!0-9-]*) continue;; esac
+            [ -f "content/social/cola/$stem.json" ] && [ ! -f "public/redes/v/$stem.mp4" ] && aprobadas="$aprobadas $stem"
+          done
+          echo "aprobadas=$aprobadas" >> "$GITHUB_OUTPUT"
+          echo "Aprobadas:$aprobadas"
       - name: Instalar
-        if: steps.faltan.outputs.faltan != ''
+        if: steps.faltan.outputs.faltan != '' || steps.faltan.outputs.aprobadas != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm ci --no-audit --no-fund
@@ -86,3 +98,27 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Moldes automáticos: video para revisar ($FALTAN)"
           node scripts/lib/git-token.mjs empujar
+      - name: Pasar a la cola las aprobadas
+        if: steps.faltan.outputs.aprobadas != ''
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          APROBADAS: ${{ steps.faltan.outputs.aprobadas }}
+        run: |
+          set -e
+          git pull -q --rebase origin main || true
+          for stem in $APROBADAS; do
+            node scripts/social/pieza-molde.mjs "$stem" "remotion/moldes/auto/salida/$stem.mp4"
+            node scripts/social/validate.mjs "${stem:0:10}"
+          done
+          git add -- content/social/cola public/redes
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && exit 0
+          git commit -m "Moldes automáticos: a la cola ($APROBADAS)"
+          node scripts/lib/git-token.mjs empujar
+      - name: Avisar al robot de redes
+        # Una pieza atrasada (su turno ya pasó, dentro de las 6 h) sale en la corrida que se larga ahora.
+        if: steps.faltan.outputs.aprobadas != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run redes.yml --ref main
