@@ -94,7 +94,7 @@ const Gancho: React.FC<{ c: CorteD; dur: number }> = ({ c, dur }) => {
           <AbsoluteFill style={{ background: 'rgba(18,18,18,0.55)' }} />
           <div style={{ position: 'absolute', top: 820, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
             <div style={{ transform: `scale(${sello}) rotate(-9deg)`, border: `14px solid ${NAR}`, borderRadius: 26, padding: '18px 44px 30px', background: 'rgba(18,18,18,0.7)' }}>
-              <span style={{ fontFamily: F, fontWeight: 900, fontSize: 170, color: NAR, letterSpacing: -6, whiteSpace: 'nowrap' }}>{g.sello}</span>
+              <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(170, Math.round(1500 / g.sello.length)), color: NAR, letterSpacing: -6, whiteSpace: 'nowrap' }}>{g.sello}</span>
             </div>
           </div>
         </Sacudir>
