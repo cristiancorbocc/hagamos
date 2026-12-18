@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-18",
+  "publishAt": "15:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Buenos Aires tiene 90 Bares Notables: ¿cuántos te faltan? #Shorts",
+    "description": "La Ciudad sumó 12 Bares Notables en 2026 y el catálogo llegó a 90. Los nuevos, del Café Rivas (San Telmo) al Cortázar (Almagro). https://www.chehagamos.com/lugares/tipo/bares-notables\n\nMúsica: «Cool Rock», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #baresnotables\nFotos: ProtoplasmaKid (CC BY-SA 4.0), Defensoría del Pueblo de la Ciudad de Buenos Aires (CC BY-SA 4.0), Barcex (CC BY-SA 3.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/bares-notables",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: 90 Bares Notables.",
+    "musica": "Música: «Cool Rock», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/gcaba_historico/noticias/la-ciudad-suma-doce-nuevos-bares-notables-simbolos-de-los-barrios",
+    "https://www.lanacion.com.ar/sociedad/donde-quedan-y-su-historia-buenos-aires-sumo-12-nuevos-bares-notables-de-la-boca-a-nunez-nid06082026/",
+    "https://www.perfil.com/noticias/sociedad/el-tango-en-la-boca-paris-en-recoleta-y-cortazar-en-almagro-se-suman-12-bares-notables-y-este-es-el-mapa-para-conocerlos.phtml",
+    "https://www.forbesargentina.com/lifestyle/de-cafe-1858-bodegon-platos-casi-perdidos-cinco-bares-notables-recorrer-n98767"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "90 Bares Notables",
+      "subtitle": "Buenos Aires"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Buenos Aires tiene 90 Bares Notables, según la Ciudad. Noventa. Y vos siempre vas al mismo.\n\n78 ya estaban y este año entraron 12 más, del Café Rivas en San Telmo al Cortázar en Almagro. ¿Cuántos te faltan?\n\nTodos en chehagamos.com\n\nMúsica: «Cool Rock», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: ProtoplasmaKid (CC BY-SA 4.0), Defensoría del Pueblo de la Ciudad de Buenos Aires (CC BY-SA 4.0), Barcex (CC BY-SA 3.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #baresnotables #cafe"
+  },
+  "facebook": {
+    "text": "Buenos Aires tiene 90 Bares Notables, según la Ciudad: este año se sumaron 12, del Café Rivas en San Telmo al Cortázar en Almagro. ¿Cuántos te faltan? https://www.chehagamos.com/lugares/tipo/bares-notables"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "90 Bares Notables",
+    "caption": "90 Bares Notables. ¿Cuántos te faltan? #buenosaires #baresnotables"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
