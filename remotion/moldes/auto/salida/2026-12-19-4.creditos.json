@@ -1,0 +1,72 @@
+{
+ "fotos": {
+  "ros": {
+   "medida": [
+    2400,
+    1079
+   ],
+   "autor": "GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "8000 rosales en El Rosedal de Palermo.jpg"
+  },
+  "pue": {
+   "medida": [
+    2400,
+    1798
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 2.5",
+   "archivo": "Rosedal puente.jpg"
+  },
+  "pat": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Gelpgim22 (Sergio Panei Pitrau)",
+   "lic": "CC BY 3.0",
+   "archivo": "Paseo Andaluz VI - Vista frontal.JPG"
+  },
+  "poe": {
+   "medida": [
+    1517,
+    2275
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "José Martí busto El Rosedal.jpg"
+  },
+  "per": {
+   "medida": [
+    2400,
+    1798
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 2.5",
+   "archivo": "Rosedal pérgola y rosas.jpg"
+  },
+  "lag": {
+   "medida": [
+    2400,
+    1714
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Lago Parque Tres de Febrero Rosedal 02.jpg"
+  },
+  "flo": {
+   "medida": [
+    1349,
+    2400
+   ],
+   "autor": "GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Flores en El Rosedal de Palermo.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Movement Proposition",
+  "credito": "Música: «Movement Proposition», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
