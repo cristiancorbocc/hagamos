@@ -1,0 +1,45 @@
+{
+ "fotos": {
+  "aer": {
+   "medida": [
+    2400,
+    1425
+   ],
+   "autor": "Mariano Gilioli",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Planetario Galileo Galilei-capturemind.jpg"
+  },
+  "noc": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Martín A. Aurand",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Planetario \"Galileo Galilei\" 02.jpg"
+  },
+  "lag": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Virlacal",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Planetario y su alrededor.jpg"
+  },
+  "ir": {
+   "medida": [
+    2400,
+    1582
+   ],
+   "autor": "Luis Argerich",
+   "lic": "CC BY 2.0",
+   "archivo": "Planetario de Buenos Aires 3.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Pump",
+  "credito": "Música: «Pump», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
