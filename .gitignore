@@ -47,3 +47,6 @@ scripts/visual/__pycache__/
 
 # Wrangler local (infra/*)
 .wrangler/
+
+# Moldes automáticos: la carpeta pública se arma en cada corrida (remotion/moldes/herramientas/auto-pieza.mjs)
+remotion/moldes/public/

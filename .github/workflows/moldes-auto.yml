@@ -1,0 +1,88 @@
+# Moldes automáticos (dueño, 18/12/2026: «Es un proceso que tiene que estar automatizado. No debe depender de mí»).
+# Cada pieza es un archivo de contenido en remotion/moldes/auto/piezas/<stem>.json (textos, fotos de Commons, datos con
+# fuente). Este robot arma la voz de Elena, baja las fotos, renderiza el molde aprobado con el diseño Senior y deja el
+# video y su hoja de cuadros en remotion/moldes/auto/salida/ para revisarlo. Pasarlo a la cola es otro paso
+# (scripts/social/pieza-molde.mjs), así nada sale sin que alguien haya mirado el video.
+name: Moldes automáticos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'remotion/moldes/auto/piezas/*.json'
+      - 'remotion/moldes/herramientas/auto-pieza.mjs'
+      - 'remotion/moldes/src/**'
+      - '.github/workflows/moldes-auto.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moldes-auto
+  cancel-in-progress: false
+
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      # Sin el token en .git/config: npm ci, pip y la bajada de fotos no lo ven.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            remotion/package-lock.json
+      - name: Ver qué piezas faltan
+        id: faltan
+        run: |
+          faltan=""
+          for f in remotion/moldes/auto/piezas/*.json; do
+            stem=$(basename "$f" .json)
+            case "$stem" in *[!0-9-]*) echo "nombre inválido: $stem"; exit 1;; esac
+            [ -f "remotion/moldes/auto/salida/$stem.mp4" ] || faltan="$faltan $stem"
+          done
+          echo "faltan=$faltan" >> "$GITHUB_OUTPUT"
+          echo "Faltan:$faltan"
+      - name: Instalar
+        if: steps.faltan.outputs.faltan != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --no-audit --no-fund
+          npm ci --prefix remotion --no-audit --no-fund
+          npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
+          pip install -q --require-hashes -r scripts/social/requirements-tts.txt
+      - name: Armar y renderizar
+        if: steps.faltan.outputs.faltan != ''
+        env:
+          FALTAN: ${{ steps.faltan.outputs.faltan }}
+        run: |
+          set -e
+          for stem in $FALTAN; do
+            echo "::group::$stem"
+            rm -rf remotion/moldes/public
+            node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$stem.json"
+            (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$stem.mp4" --public-dir moldes/public --concurrency 2 --log warn)
+            cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$stem.creditos.json"
+            # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$stem.mp4")
+            ffmpeg -v error -y -i "remotion/moldes/auto/salida/$stem.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$stem.hoja.jpg"
+            echo "::endgroup::"
+          done
+      - name: Guardar el video para revisar
+        if: steps.faltan.outputs.faltan != ''
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          FALTAN: ${{ steps.faltan.outputs.faltan }}
+        run: |
+          git add -- remotion/moldes/auto/salida
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && exit 0
+          git commit -m "Moldes automáticos: video para revisar ($FALTAN)"
+          node scripts/lib/git-token.mjs empujar

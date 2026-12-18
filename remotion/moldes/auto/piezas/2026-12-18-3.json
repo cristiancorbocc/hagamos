@@ -1,0 +1,50 @@
+{
+ "stem": "2026-12-18-3",
+ "molde": "gratis-y-bueno",
+ "componente": "senior",
+ "musica": "neosoul-urbano-reels-88.mp3",
+ "musicaDesde": 0.023,
+ "rate": "+12%",
+ "zonaAbajo": 260,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/los-fantasmas-contraatacan-viernes-de-fiesta (leída 18/12/2026: viernes 18/12, 18 h, Recoleta, entrada sin cargo sujeta a capacidad)",
+  "https://linda.buenosaires.gob.ar/eventos/la-noche-de-las-librerias (leída 18/12/2026: sábado 19/12 de 18 a 1, Corrientes peatonal, más de 70 actividades)",
+  "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0 (leída 18/12/2026: domingo 20/12, 11.30 h, Navidad Barroca en la Usina del Arte, entrada gratuita)"
+ ],
+ "voz": "Tres planes que parecen pagos este finde, y no pagás ni una entrada. Viernes: Bill Murray en pantalla grande, en el cine del Centro Cultural Recoleta. Sábado: Corrientes peatonal y más de setenta actividades en la Noche de las Librerías. Domingo: Navidad barroca, un concierto en la Usina del Arte, en La Boca. Las tres, gratis. Guardalo para el finde.",
+ "cierre": "Para que el finde no sea lo mismo. chehagamos punto com",
+ "gancho": { "lineas": ["3 PLANES", "PARECEN PAGOS"], "en": ["Tres", "parecen"], "sello": "SIN PAGAR ENTRADA", "enSello": "entrada", "fecha": "FINDE · 18 AL 20 DE DICIEMBRE" },
+ "anclas": { "dias": ["Viernes", "Sábado", "Domingo"], "tres": "Las", "gratis": "gratis", "guarda": "Guardalo" },
+ "web": { "lineas": ["Para que el finde", "no sea lo mismo"] },
+ "guarda": ["GUARDALO", "para el / finde."],
+ "icono": "guardar",
+ "fotos": {
+  "ccr1": { "file": "Centro cultural recoleta 01.jpg" },
+  "ccr2": { "file": "CCRecoleta001.JPG" },
+  "cor3": { "file": "Avenida Corrientes por la noche - 2025 - 03.jpg" },
+  "cor7": { "file": "Avenida Corrientes por la noche - 2025 - 07.jpg" },
+  "gandhi": { "file": "Librería Gandhi Avenida Corrientes.jpg" },
+  "usina1": { "file": "Usina del Arte 02.JPG" },
+  "usina2": { "file": "Usina del Arte 08.JPG" }
+ },
+ "dias": [
+  { "dia": "VIERNES", "corto": "VIE", "num": "18", "lugar": "Cine del / Recoleta", "barrio": "Recoleta", "que": "Los fantasmas contraatacan · cine", "punto": [-34.5863, -58.39251], "claves": ["pantalla", "Recoleta"],
+    "planos": [
+     { "foto": "ccr1", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.5, "y": 0.45, "w": 0.34 } },
+     { "foto": "ccr2", "a": { "x": 0.45, "y": 0.5, "w": 0.4 }, "b": { "x": 0.52, "y": 0.48, "w": 0.32 } },
+     { "foto": "ccr1", "a": { "x": 0.6, "y": 0.4, "w": 0.26 }, "b": { "x": 0.55, "y": 0.42, "w": 0.22 } }
+    ] },
+  { "dia": "SÁBADO", "corto": "SÁB", "num": "19", "lugar": "Avenida / Corrientes", "barrio": "San Nicolás", "que": "La Noche de las Librerías", "punto": [-34.6037, -58.3877], "claves": ["setenta", "Librerías"],
+    "planos": [
+     { "foto": "cor7", "a": { "x": 0.5, "y": 0.45, "w": 0.8 }, "b": { "x": 0.5, "y": 0.5, "w": 0.7 } },
+     { "foto": "gandhi", "a": { "x": 0.3, "y": 0.5, "w": 0.42 }, "b": { "x": 0.34, "y": 0.5, "w": 0.36 } },
+     { "foto": "cor3", "a": { "x": 0.5, "y": 0.55, "w": 0.9 }, "b": { "x": 0.5, "y": 0.5, "w": 0.78 } }
+    ] },
+  { "dia": "DOMINGO", "corto": "DOM", "num": "20", "lugar": "Usina / del Arte", "barrio": "La Boca", "que": "Navidad Barroca · concierto", "punto": [-34.6285618, -58.3569582], "claves": ["concierto", "Boca"],
+    "planos": [
+     { "foto": "usina1", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.58, "y": 0.4, "w": 0.3 } },
+     { "foto": "usina2", "a": { "x": 0.45, "y": 0.55, "w": 0.4 }, "b": { "x": 0.5, "y": 0.5, "w": 0.32 } },
+     { "foto": "usina1", "a": { "x": 0.6, "y": 0.36, "w": 0.2 }, "b": { "x": 0.55, "y": 0.45, "w": 0.3 } }
+    ] }
+ ]
+}
