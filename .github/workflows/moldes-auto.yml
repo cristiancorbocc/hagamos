@@ -111,7 +111,11 @@ jobs:
           git commit -m "Moldes automáticos: video para revisar ($STEM)"
           # Lo demás que tocaron los controles (informes, cachés) no se sube: sin esto el pull del empuje se frena.
           git checkout -- . && git clean -fdq
-          node scripts/lib/git-token.mjs empujar
+          # Si otra corrida ya subió el mismo video, gana el más nuevo (este). Cuatro intentos.
+          for i in 1 2 3 4; do
+            if node scripts/lib/git-token.mjs pull --rebase -X theirs origin main && node scripts/lib/git-token.mjs push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((i*5))
+          done; exit 1
 
   cola:
     needs: ver
