@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-19T15:59:49.977Z",
+  "fetchedAt": "2026-12-19T17:58:51.314Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 78,
+    "followers_count": 79,
     "follows_count": 2,
     "media_count": 110
   },
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
-        "reach": 0,
-        "views": 9,
+        "reach": 80,
+        "views": 96,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "ig_reels_avg_watch_time": 4190,
+        "ig_reels_video_view_total_time": 343622
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 123,
-        "views": 135,
+        "reach": 127,
+        "views": 138,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 8954,
-        "ig_reels_video_view_total_time": 1119275
+        "ig_reels_avg_watch_time": 9097,
+        "ig_reels_video_view_total_time": 1173528
       }
     },
     {
@@ -64,21 +64,45 @@
     {
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
-      "comments_count": 2,
-      "like_count": 7,
+      "comments_count": 6,
+      "like_count": 11,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 397,
-        "views": 481,
+        "reach": 525,
+        "views": 596,
         "saved": 0,
         "shares": 2,
-        "total_interactions": 11,
-        "ig_reels_avg_watch_time": 10600,
-        "ig_reels_video_view_total_time": 4325198
+        "total_interactions": 19,
+        "ig_reels_avg_watch_time": 11035,
+        "ig_reels_video_view_total_time": 5826808
       },
       "comments": [
+        {
+          "id": "18117563098879851",
+          "text": "River y river lcdlgrr🤍❤️🤍🐓🐔",
+          "timestamp": "2026-12-19T17:57:26+0000",
+          "answered": false
+        },
+        {
+          "id": "18119939026845339",
+          "text": "Bombonera",
+          "timestamp": "2026-12-19T16:35:22+0000",
+          "answered": false
+        },
+        {
+          "id": "17999820738108026",
+          "text": "El estidio de river se creo en el 36 , y es mejor",
+          "timestamp": "2026-12-19T16:10:25+0000",
+          "answered": false
+        },
+        {
+          "id": "18655893778026716",
+          "text": "River",
+          "timestamp": "2026-12-19T16:04:24+0000",
+          "answered": false
+        },
         {
           "id": "17971561734081468",
           "text": "La bombonera",
@@ -102,13 +126,13 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 107,
-        "views": 125,
+        "reach": 109,
+        "views": 129,
         "saved": 2,
         "shares": 1,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 4700,
-        "ig_reels_video_view_total_time": 526407
+        "ig_reels_avg_watch_time": 5098,
+        "ig_reels_video_view_total_time": 581207
       }
     },
     {
@@ -120,13 +144,13 @@
       "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
-        "reach": 104,
-        "views": 127,
+        "reach": 106,
+        "views": 128,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4761,
-        "ig_reels_video_view_total_time": 542781
+        "ig_reels_avg_watch_time": 4863,
+        "ig_reels_video_view_total_time": 564204
       }
     },
     {
@@ -175,8 +199,8 @@
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6763,
-        "ig_reels_video_view_total_time": 9766852
+        "ig_reels_avg_watch_time": 6759,
+        "ig_reels_video_view_total_time": 9766869
       }
     },
     {
