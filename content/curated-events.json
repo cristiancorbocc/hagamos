@@ -142,30 +142,6 @@
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f"
   },
   {
-    "id": "cur-james-carter-quintet-bebop",
-    "title": "James Carter Quintet",
-    "description": "El saxofonista estadounidense James Carter toca con un quinteto de jazzistas argentinos, entre ellos Mariano Loiacono y Ernesto Jodos. Dos noches, dos funciones por noche.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-17",
-      "2026-12-18"
-    ],
-    "schedule": "Jueves 17 y viernes 18 de diciembre, a las 20 y a las 22.30.",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/09cd3b6f-d080-40dc-932c-373e456ad700"
-  },
-  {
     "id": "cur-beatles-para-chicos-bebop",
     "title": "Beatles para chicos, por Nube 9",
     "description": "Las canciones de los Beatles en versión para chicos, al mediodía de los sábados en un club de jazz. Plan de familia para cantar juntos.",
@@ -271,29 +247,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-zoe-gotusso-un-dia-de-verano-coliseo",
-    "title": "Zoe Gotusso: Un día de verano",
-    "description": "Cierre de su gira 2026 con canciones de su último álbum, Detalles, y de sus discos anteriores. La función del 17 agotó y se sumó otra el 18.",
-    "category": "Música",
-    "venue": "Teatro Coliseo",
-    "address": "Marcelo T. de Alvear 1125",
-    "barrio": "Retiro",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-17",
-      "2026-12-18"
-    ],
-    "schedule": "Jueves 17 y viernes 18 de diciembre a las 21.",
-    "sourceUrl": "https://www.teatrocoliseo.org.ar/zoe-gotusso-jueves-17-de-diciembre-21h-2026/",
-    "sourceName": "Teatro Coliseo",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
     "id": "cur-noche-de-las-librerias-2026",
     "title": "La Noche de las Librerías",
     "description": "Más de 45 librerías sobre la avenida Corrientes cortada al tránsito, con ilustración en vivo, historietas, talleres para chicos y espacios de poesía y escritura.",
@@ -363,28 +316,6 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-recorrido-rock-casco-historico-2026",
-    "title": "Rock en el Casco Histórico",
-    "description": "Recorrido a pie por los puntos del centro ligados al rock nacional, desde sus orígenes en los años 50. Sale de la puerta del Teatro Avenida.",
-    "category": "Paseo",
-    "venue": "Teatro Avenida",
-    "address": "Av. de Mayo 1222",
-    "barrio": "Monserrat",
-    "lat": -34.6093,
-    "lng": -58.38798,
-    "free": true,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 10 h. Gratis.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/recorrido-tematico-rock-en-el-casco-historico",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-ccr-ano-2000-carrera-mortal",
     "title": "Año 2000: carrera mortal (ciclo Rutas salvajes)",
     "description": "Película de culto sobre una carrera donde atropellar suma puntos, en el ciclo Rutas salvajes. Dos funciones en diciembre.",
@@ -403,28 +334,6 @@
     ],
     "schedule": "Domingo 6 y sábado 26 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/ano-2000-carrera-mortal-rutas-salvajes",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "id": "cur-ccr-los-fantasmas-contraatacan",
-    "title": "Los fantasmas contraatacan (ciclo Viernes de fiesta)",
-    "description": "Función del ciclo de diciembre del Recoleta dedicado a las fiestas en el cine.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/los-fantasmas-contraatacan-viernes-de-fiesta",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-03"
@@ -886,29 +795,6 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "cur-diciembre-negro-malba-2026",
-    "title": "Diciembre negro: cinco policiales en fílmico",
-    "description": "Dos de los cinco policiales noir en fílmico que cierran el ciclo: Los sobornados, de Fritz Lang, y Me despierto gritando, de H. Bruce Humberstone.",
-    "category": "Cine",
-    "venue": "MALBA",
-    "address": "Av. Pres. Figueroa Alcorta 3415",
-    "barrio": "Palermo",
-    "lat": -34.57688,
-    "lng": -58.40339,
-    "free": null,
-    "start": "2026-12-03",
-    "end": "2026-12-18",
-    "schedule": "Jueves 17 a las 22 h y viernes 18 a las 24 h, en el auditorio.",
-    "sourceUrl": "https://malba.org.ar/evento/diciembre-negro-cinco-grandes-policiales-en-filmico/",
-    "sourceName": "MALBA",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "days": [
-      "2026-12-17",
-      "2026-12-18"
-    ]
-  },
-  {
     "id": "cur-six-sex-c-art-media-2026",
     "title": "Six Sex presenta ULTRA",
     "description": "Presentación en vivo del primer álbum de Six Sex, con electrónica, reggaetón y neoperreo.",
@@ -975,29 +861,6 @@
     "sourceName": "Niceto Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14"
-  },
-  {
-    "id": "cur-final-de-fiesta-atca-niceto-2026",
-    "title": "Final de fiesta (del ATCA)",
-    "description": "Fiesta de cierre en Niceto Bar.",
-    "category": "Fiesta",
-    "venue": "Niceto Club",
-    "address": "Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.58741,
-    "lng": -58.43891,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, desde las 23.59 h.",
-    "sourceUrl": "https://www.nicetoclub.com/agenda",
-    "sourceName": "Niceto Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://venti.live/evento/final-de-fiesta-del-atca-en-niceto-bar"
   },
   {
     "id": "cur-bailaromorir-aftershow-humboldt-2026",
@@ -1155,25 +1018,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21"
-  },
-  {
-    "id": "cur-las-gipsy-swing-y-blues-vinilo-2026",
-    "title": "Las Gipsy: noche de swing y blues",
-    "description": "La banda de mujeres festeja diez años con temas de sus dos discos y versiones de rock clásico.",
-    "category": "Música",
-    "venue": "Café Vinilo",
-    "address": "Estados Unidos 2483",
-    "barrio": "San Cristóbal",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "schedule": "Viernes 18 de diciembre a las 21 h.",
-    "sourceUrl": "https://cafevinilo.com.ar/event/las-gipsy-noche-de-swing-y-blues/",
-    "sourceName": "Café Vinilo",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
   },
   {
     "id": "cur-black-tobacco-vinilo-2026",
@@ -2449,28 +2293,6 @@
     "fetchedAt": "2026-12-08"
   },
   {
-    "id": "cur-chango-spasiuk-hielo-azul-trastienda",
-    "title": "Chango Spasiuk, Per Einar Watle y Steinar Raknes: Hielo azul, tierra roja",
-    "description": "El acordeonista Chango Spasiuk comparte escenario con Per Einar Watle y Steinar Raknes en el espectáculo Hielo azul, tierra roja, en La Trastienda.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
     "id": "cur-los-cafres-despiden-el-ano-trastienda",
     "title": "Los Cafres despiden el año",
     "description": "La banda Los Cafres cierra su año con un show en La Trastienda.",
@@ -2560,28 +2382,6 @@
     "fetchedAt": "2026-12-09"
   },
   {
-    "id": "cur-javier-parisi-beatles-in-my-life-roxy-grill",
-    "title": "Javier Parisi: The Beatles in My Life",
-    "description": "Show tributo a los Beatles de un intérprete cercano al círculo íntimo de John Lennon, en Colegiales.",
-    "category": "Música",
-    "venue": "The Roxy Bar & Grill",
-    "address": "Av. Federico Lacroze 3499",
-    "barrio": "Colegiales",
-    "lat": -34.58033,
-    "lng": -58.45097,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 20 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/javier-parisi-the-beatles-in-my-life-",
-    "sourceName": "AllAccess · The Roxy Bar & Grill",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
     "id": "cur-la-franela-roxy-live-diciembre",
     "title": "La Franela en The Roxy Live",
     "description": "La banda de Piti Fernández toca para su público porteño con temas de \"Andamio\".",
@@ -2600,50 +2400,6 @@
     "schedule": "Sábado 19 de diciembre, a las 19 h.",
     "sourceUrl": "https://www.allaccess.com.ar/event/la-franela",
     "sourceName": "AllAccess · The Roxy Live",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-dante-gebel-superclasico-juventud-velez",
-    "title": "Dante Gebel: Superclásico de la Juventud",
-    "description": "Encuentro masivo de jóvenes que conduce Dante Gebel en el estadio de Vélez.",
-    "category": "Otros",
-    "venue": "Estadio José Amalfitani (Vélez Sarsfield)",
-    "address": "Av. Juan B. Justo 9200",
-    "barrio": "Liniers",
-    "lat": -34.60241,
-    "lng": -58.45557,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/dante-gebel",
-    "sourceName": "AllAccess · Estadio Vélez Sarsfield",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-virus-auditorio-de-belgrano",
-    "title": "Virus en el Auditorio de Belgrano",
-    "description": "Recital de la banda Virus en el Auditorio de Belgrano.",
-    "category": "Música",
-    "venue": "Auditorio de Belgrano",
-    "address": "Virrey Loreto 2348",
-    "barrio": "Belgrano",
-    "lat": -34.56705,
-    "lng": -58.44946,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.ticketek.com.ar/virus/auditorio-de-belgrano",
-    "sourceName": "Ticketek · Auditorio de Belgrano",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-09"
   },
@@ -2777,26 +2533,6 @@
     "sourceName": "Centro Cultural Recoleta · Linda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-09"
-  },
-  {
-    "free": null,
-    "lat": null,
-    "lng": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10",
-    "id": "cur-los-totora-konex-2026",
-    "title": "Los Totora en el Konex",
-    "description": "Banda platense de cumbia pop con más de veinte años de baile. Show en el patio del Konex, al aire libre.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "sourceName": "Ciudad Cultural Konex",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "schedule": "Viernes 18 de diciembre a las 19 h. Patio.",
-    "sourceUrl": "https://entradas.cckonex.org/event/los-totora",
-    "ticketUrl": "https://entradas.cckonex.org/event/los-totora"
   },
   {
     "free": null,
@@ -2961,25 +2697,6 @@
     "fetchedAt": "2026-12-10"
   },
   {
-    "id": "cur-colapsados-stand-up-paseo-la-plaza",
-    "title": "Colapsados: desconcierto de humor y stand up",
-    "description": "Show de humor y stand up de una hora en The Cavern Club, con tragos y menú en la sala. Mayores de 16.",
-    "category": "Teatro",
-    "venue": "The Cavern Club (Paseo La Plaza)",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60439,
-    "lng": -58.39017,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "schedule": "Viernes 18 de diciembre. Hora a confirmar en la fuente. +16.",
-    "sourceUrl": "https://www.atrapalo.com.ar/entradas/colapsados-stand-up_e4808884/",
-    "sourceName": "Atrápalo · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
     "id": "cur-explosivo-stand-up-paseo-la-plaza",
     "title": "Explosivo: stand up en Paseo La Plaza",
     "description": "Stand up de una hora para todo público en The Cavern Club de Paseo La Plaza.",
@@ -2994,25 +2711,6 @@
     "end": "2026-12-27",
     "schedule": "Del 13 al 27 de diciembre, a las 22.30 h. Elegí fecha en la ficha.",
     "sourceUrl": "https://www.atrapalo.com.ar/entradas/explosivo-stand-up_e4895472/",
-    "sourceName": "Atrápalo · Paseo La Plaza",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
-    "id": "cur-fede-simonetti-stand-up-paseo-la-plaza",
-    "title": "Fede Simonetti: stand up en la Terraza Teatro Bar",
-    "description": "Stand up del humorista Fede Simonetti en la Terraza Teatro Bar de Paseo La Plaza, para todo público.",
-    "category": "Teatro",
-    "venue": "Terraza Teatro Bar (Paseo La Plaza)",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "lat": -34.60441,
-    "lng": -58.39021,
-    "free": null,
-    "start": "2026-12-11",
-    "end": "2026-12-18",
-    "schedule": "Del 11 al 18 de diciembre, a las 22.30 h. Elegí fecha en la ficha.",
-    "sourceUrl": "https://www.atrapalo.com.ar/entradas/fede-simonetti-stand-up_e4955229/",
     "sourceName": "Atrápalo · Paseo La Plaza",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-10"
@@ -4150,29 +3848,6 @@
     "ticketUrl": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14"
   },
   {
-    "id": "cur-dm-experience-gran-rex-2026",
-    "title": "DM Experience: homenaje a Depeche Mode en el Gran Rex",
-    "description": "Show que repasa la historia y el sonido de Depeche Mode, de los años 80 a hoy, en el Teatro Gran Rex.",
-    "category": "Música",
-    "venue": "Teatro Gran Rex",
-    "address": "Av. Corrientes 857",
-    "barrio": "San Nicolás",
-    "lat": -34.60337,
-    "lng": -58.37877,
-    "sourceName": "TuEntrada · Teatro Gran Rex",
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 20 h.",
-    "sourceUrl": "https://www.tuentrada.com/dm-experience-tgr",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "ticketUrl": "https://www.tuentrada.com/dm-experience-tgr"
-  },
-  {
     "id": "cur-uriel-lozano-gran-rex-2026",
     "title": "Uriel Lozano en el Gran Rex",
     "description": "Uriel Lozano toca en el Teatro Gran Rex, sobre Corrientes.",
@@ -4194,29 +3869,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-11",
     "ticketUrl": "https://www.tuentrada.com/uriel-lozano-tgr"
-  },
-  {
-    "id": "cur-fiesta-sweat-navibrat-vorterix-2026",
-    "title": "Fiesta Sweat Navibrat en Teatro Vorterix",
-    "description": "Cierre del año de Sweat, la fiesta de pop alternativo (Charli XCX, Lorde, Gaga, Lali), con DJ sets de Kpuccina y Eva y dos shows sorpresa. Para mayores de 18.",
-    "category": "Fiesta",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "sourceName": "AllAccess · Teatro Vorterix",
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, de 23.59 a 6 h (+18).",
-    "sourceUrl": "https://www.allaccess.com.ar/event/fiesta-sweat-navibrat",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "ticketUrl": "https://www.allaccess.com.ar/event/fiesta-sweat-navibrat"
   },
   {
     "id": "cur-fiesta-forever-90s-camino-al-2000-vorterix-2026",
@@ -4520,52 +4172,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-12",
-    "id": "cur-johnny-tedesco-cafe-berlin",
-    "title": "Johnny Tedesco en Café Berlín",
-    "description": "Show de Johnny Tedesco para arrancar el viernes en Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 20.45 h.",
-    "sourceUrl": "https://livepass.com.ar/events/johnny-tedesco-en-cafe-berlin-18-12-26",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/johnny-tedesco-en-cafe-berlin-18-12-26"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-klan-cafe-berlin",
-    "title": "Klan en Café Berlín",
-    "description": "Show de Klan, función de las 23 h en Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 23 h.",
-    "sourceUrl": "https://livepass.com.ar/events/klan-en-cafe-berlin",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/klan-en-cafe-berlin"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
     "id": "cur-nicolas-bonillo-cafe-berlin",
     "title": "Nicolás Bonillo en Café Berlín",
     "description": "Show de Nicolás Bonillo, lunes a la noche en Villa Devoto.",
@@ -4628,29 +4234,6 @@
     "sourceUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin",
     "sourceName": "Café Berlín (venta en Livepass)",
     "ticketUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin"
-  },
-  {
-    "lat": -34.589729,
-    "lng": -58.435387,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-pesto-ccnu",
-    "title": "Pesto en el Centro Cultural Nueva Uriarte",
-    "description": "Show de Pesto en la sala de Uriarte, en Palermo.",
-    "category": "Música",
-    "venue": "Centro Cultural Nueva Uriarte",
-    "address": "Uriarte 1289",
-    "barrio": "Palermo",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 20 h.",
-    "sourceUrl": "https://livepass.com.ar/events/pesto-en-ccnu",
-    "sourceName": "Centro Cultural Nueva Uriarte (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/pesto-en-ccnu"
   },
   {
     "lat": -34.589729,
@@ -4796,28 +4379,6 @@
     "free": true,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-12",
-    "id": "cur-banda-sinfonica-navidad-usina-del-arte-2026",
-    "title": "Banda Sinfónica de Buenos Aires con repertorio navideño en la Usina del Arte",
-    "description": "Concierto de Navidad de la Banda Sinfónica en la Usina del Arte, La Boca.",
-    "category": "Música",
-    "venue": "Usina del Arte",
-    "address": "Av. Caffarena 1",
-    "barrio": "La Boca",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 18 h, con entrada gratuita.",
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
-    "sourceName": "Turismo de la Ciudad de Buenos Aires"
-  },
-  {
-    "lat": -34.6285618,
-    "lng": -58.3569582,
-    "free": true,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
     "id": "cur-navidad-barroca-tempo-barroco-usina-2026",
     "title": "Navidad Barroca con el Ensamble Tempo Barroco en la Usina del Arte",
     "description": "Pablo Saraví y Fabrizio Zanella con el ensamble, domingo a la mañana en La Boca.",
@@ -4831,28 +4392,6 @@
       "2026-12-20"
     ],
     "schedule": "Domingo 20 de diciembre, a las 11.30 h, con entrada gratuita.",
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
-    "sourceName": "Turismo de la Ciudad de Buenos Aires"
-  },
-  {
-    "lat": -34.6083333,
-    "lng": -58.3744444,
-    "free": true,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-navidad-en-el-dorado-casa-de-la-cultura-2026",
-    "title": "Navidad en el Dorado, en la Casa de la Cultura",
-    "description": "Concierto de Santiago Sirur y Laura Deleo en la Casa de la Cultura, en Monserrat.",
-    "category": "Música",
-    "venue": "Casa de la Cultura",
-    "address": "Av. de Mayo 575",
-    "barrio": "Monserrat",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 19 h, con entrada gratuita.",
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
     "sourceName": "Turismo de la Ciudad de Buenos Aires"
   },
@@ -4899,51 +4438,6 @@
     "schedule": "Sábado 19 de diciembre, a las 19 h, con entrada gratuita.",
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
     "sourceName": "Turismo de la Ciudad de Buenos Aires"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-un-inquilino-muy-particular-paseo-la-plaza-2026",
-    "title": "Un inquilino muy particular en Paseo La Plaza",
-    "description": "Comedia en la Sala Cortázar de Paseo La Plaza, sobre Corrientes.",
-    "category": "Teatro",
-    "venue": "Paseo La Plaza, Sala Cortázar",
-    "address": "Av. Corrientes 1660",
-    "barrio": "San Nicolás",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 22 h. Entradas por Plateanet.",
-    "sourceUrl": "https://teatrina.com/obras/un-inquilino-muy-particular",
-    "sourceName": "Teatrina"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-vino-al-teatro-ix-el-popular-2026",
-    "title": "Vino al teatro, edición IX: monólogos con degustación",
-    "description": "Monólogos con degustación de vinos, para mayores de edad.",
-    "category": "Teatro",
-    "venue": "Teatro El Popular",
-    "address": "Chile 2080",
-    "barrio": "Balvanera",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 20:30 h. Solo mayores de edad.",
-    "sourceUrl": "https://teatrina.com/obras/vino-al-teatro-edicion-ix-monologos",
-    "sourceName": "Teatrina",
-    "pago": true
   },
   {
     "id": "cur-juego-del-calamar-experience-ba-ferial",
@@ -5161,28 +4655,6 @@
     "schedule": "Domingo 20 de diciembre: ingreso a las 19.30 h, comienzo a las 20 h.",
     "sourceUrl": "https://www.teatropicadero.com.ar/obra/verte-reir-federal-10-anos/",
     "ticketUrl": "https://www.plateanet.com/obra/35854?obra=VERTE%20REIR%20FEDERAL%2010%20A%C3%91OS&paso=inicio"
-  },
-  {
-    "id": "cur-fiesta-mermelada-fin-de-ano-humboldt-2026",
-    "title": "Fiesta Mermelada, cierre de año en Humboldt",
-    "description": "Fiesta de fin de año en la sala Humboldt de Niceto, para mayores de 18.",
-    "category": "Fiesta",
-    "venue": "Humboldt | Niceto Club",
-    "address": "Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.58741,
-    "lng": -58.43891,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, desde las 23.59 h (+18).",
-    "sourceUrl": "https://nicetoclub.com/agenda/",
-    "sourceName": "Niceto Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
   },
   {
     "id": "cur-fiesta-pixie-fin-de-ano-niceto-bar-2026",
@@ -5883,5 +5355,28 @@
     "sourceName": "Ticketek (ficha de venta oficial)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-18"
+  },
+  {
+    "id": "cur-los-fuegos-artificiales-timbre4",
+    "title": "Los fuegos artificiales en Timbre 4",
+    "description": "Obra de un grupo de adolescentes que atraviesa solo el último día del año en La Boca bajo un régimen que controla palabras, estudio y ocio. Dos funciones en la Sala Boedo.",
+    "category": "Teatro",
+    "venue": "Timbre 4 (Sala Boedo)",
+    "address": "Boedo 640",
+    "barrio": "Boedo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-19",
+    "end": "2026-12-22",
+    "days": [
+      "2026-12-19",
+      "2026-12-22"
+    ],
+    "schedule": "Sábado 19/12 a las 19:30 h y martes 22/12 a las 19 h.",
+    "sourceUrl": "https://www.timbre4.com/teatro/1272-los-fuegos-artificiales.html",
+    "sourceName": "Timbre 4",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-19"
   }
 ]

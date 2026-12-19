@@ -2,6 +2,33 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-19
+
+- Agenda `cur-james-carter-quintet-bebop` (James Carter Quintet): [fecha] ya terminó
+- Agenda `cur-zoe-gotusso-un-dia-de-verano-coliseo` (Zoe Gotusso: Un día de verano): [fecha] ya terminó
+- Agenda `cur-recorrido-rock-casco-historico-2026` (Rock en el Casco Histórico): [fecha] ya terminó
+- Agenda `cur-ccr-los-fantasmas-contraatacan` (Los fantasmas contraatacan (ciclo Viernes de fiesta)): [fecha] ya terminó
+- Agenda `cur-diciembre-negro-malba-2026` (Diciembre negro: cinco policiales en fílmico): [fecha] ya terminó
+- Agenda `cur-final-de-fiesta-atca-niceto-2026` (Final de fiesta (del ATCA)): [fecha] ya terminó
+- Agenda `cur-las-gipsy-swing-y-blues-vinilo-2026` (Las Gipsy: noche de swing y blues): [fecha] ya terminó
+- Agenda `cur-chango-spasiuk-hielo-azul-trastienda` (Chango Spasiuk, Per Einar Watle y Steinar Raknes: Hielo azul, tierra roja): [fecha] ya terminó
+- Agenda `cur-javier-parisi-beatles-in-my-life-roxy-grill` (Javier Parisi: The Beatles in My Life): [fecha] ya terminó
+- Agenda `cur-dante-gebel-superclasico-juventud-velez` (Dante Gebel: Superclásico de la Juventud): [fecha] ya terminó
+- Agenda `cur-virus-auditorio-de-belgrano` (Virus en el Auditorio de Belgrano): [fecha] ya terminó
+- Agenda `cur-los-totora-konex-2026` (Los Totora en el Konex): [fecha] ya terminó
+- Agenda `cur-colapsados-stand-up-paseo-la-plaza` (Colapsados: desconcierto de humor y stand up): [fecha] ya terminó
+- Agenda `cur-fede-simonetti-stand-up-paseo-la-plaza` (Fede Simonetti: stand up en la Terraza Teatro Bar): [fecha] ya terminó
+- Agenda `cur-dm-experience-gran-rex-2026` (DM Experience: homenaje a Depeche Mode en el Gran Rex): [fecha] ya terminó
+- Agenda `cur-fiesta-sweat-navibrat-vorterix-2026` (Fiesta Sweat Navibrat en Teatro Vorterix): [fecha] ya terminó
+- Agenda `cur-johnny-tedesco-cafe-berlin` (Johnny Tedesco en Café Berlín): [fecha] ya terminó
+- Agenda `cur-klan-cafe-berlin` (Klan en Café Berlín): [fecha] ya terminó
+- Agenda `cur-pesto-ccnu` (Pesto en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-banda-sinfonica-navidad-usina-del-arte-2026` (Banda Sinfónica de Buenos Aires con repertorio navideño en la Usina del Arte): [fecha] ya terminó
+- Agenda `cur-navidad-en-el-dorado-casa-de-la-cultura-2026` (Navidad en el Dorado, en la Casa de la Cultura): [fecha] ya terminó
+- Agenda `cur-un-inquilino-muy-particular-paseo-la-plaza-2026` (Un inquilino muy particular en Paseo La Plaza): [fecha] ya terminó
+- Agenda `cur-vino-al-teatro-ix-el-popular-2026` (Vino al teatro, edición IX: monólogos con degustación): [fecha] ya terminó
+- Agenda `cur-fiesta-mermelada-fin-de-ano-humboldt-2026` (Fiesta Mermelada, cierre de año en Humboldt): [fecha] ya terminó
+
 ## 2026-12-18
 
 - Agenda `cur-villancicos-palermo-2026` (Villancicos en la Ciudad: coros de chicos en Palermo): [fecha] ya terminó
