@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-19T13:44:03.342Z",
+  "fetchedAt": "2026-12-19T15:32:30.922Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111704857566504",
+      "createdAt": "2026-12-19T15:32:00+0000",
+      "url": "https://www.facebook.com/reel/1495727425778764/",
+      "text": "¿MALBA o Bellas Artes? A: MALBA, Palermo, desde 2001. B: Bellas Artes, Recoleta, desde 1895. Comentá A o B.\nhttps://www.chehagamos.com/fb/lugares",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111630919566504",
       "createdAt": "2026-12-19T11:00:56+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-16T10:59:40+0000",
       "url": "https://www.facebook.com/reel/1702061927985497/",
       "text": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\nMandáselo a quien va a errar en todas. Más jueg",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110371411566504",
-      "createdAt": "2026-12-16T00:59:30+0000",
-      "url": "https://www.facebook.com/reel/2278673846198421/",
-      "text": "¿Finde largo y no sabés adónde ir?\nEscapadas a menos de 4 horas en auto y destinos en avión de 2 a 4 días, cada una con cuánto tardás y qué hacer. Sin cuenta y ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

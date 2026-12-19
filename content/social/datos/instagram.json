@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T13:43:59.066Z",
+  "fetchedAt": "2026-12-19T15:30:23.748Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 78,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 114,
-        "views": 125,
+        "reach": 118,
+        "views": 131,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9028,
-        "ig_reels_video_view_total_time": 1047261
+        "ig_reels_avg_watch_time": 9103,
+        "ig_reels_video_view_total_time": 1092430
       }
     },
     {
@@ -47,18 +47,18 @@
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
       "comments_count": 2,
-      "like_count": 6,
+      "like_count": 7,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 308,
-        "views": 369,
+        "reach": 383,
+        "views": 454,
         "saved": 0,
-        "shares": 0,
-        "total_interactions": 8,
-        "ig_reels_avg_watch_time": 10487,
-        "ig_reels_video_view_total_time": 3313919
+        "shares": 2,
+        "total_interactions": 11,
+        "ig_reels_avg_watch_time": 10641,
+        "ig_reels_video_view_total_time": 4182021
       },
       "comments": [
         {
@@ -84,13 +84,13 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 106,
-        "views": 120,
+        "reach": 107,
+        "views": 125,
         "saved": 2,
         "shares": 1,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 4662,
-        "ig_reels_video_view_total_time": 517586
+        "ig_reels_avg_watch_time": 4700,
+        "ig_reels_video_view_total_time": 526407
       }
     },
     {
@@ -152,13 +152,13 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1386,
-        "views": 1601,
+        "reach": 1394,
+        "views": 1613,
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6771,
-        "ig_reels_video_view_total_time": 9704064
+        "ig_reels_avg_watch_time": 6760,
+        "ig_reels_video_view_total_time": 9742428
       }
     },
     {
@@ -188,13 +188,13 @@
       "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
       "timestamp": "2026-12-17T23:29:54+0000",
       "insights": {
-        "reach": 105,
-        "views": 67,
+        "reach": 106,
+        "views": 68,
         "saved": 1,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3846,
-        "ig_reels_video_view_total_time": 253888
+        "ig_reels_avg_watch_time": 3803,
+        "ig_reels_video_view_total_time": 254838
       }
     },
     {

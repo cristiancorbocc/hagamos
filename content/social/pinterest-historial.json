@@ -250,5 +250,17 @@
     "url": "https://www.pinterest.com/pin/222787512813883441/",
     "sandbox": true,
     "at": "2026-12-19T13:30:45.578Z"
+  },
+  {
+    "clave": "/lugares/tipo/ferias-y-mercados#a",
+    "path": "/lugares/tipo/ferias-y-mercados",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "paseos",
+    "id": "222787512813884699",
+    "url": "https://www.pinterest.com/pin/222787512813884699/",
+    "sandbox": true,
+    "at": "2026-12-19T15:33:16.383Z"
   }
 ]
