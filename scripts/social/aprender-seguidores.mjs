@@ -27,10 +27,12 @@ const sumar = (d, n) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 864e5).toISO
 /** Piezas publicadas con su molde, tema y `follows` de Instagram (si la API lo dio). */
 export function piezasConDatos({ ig = leer(`${DATOS}/instagram.json`) } = {}) {
   const followsIg = new Map((ig?.media ?? []).filter((m) => m.insights?.follows != null).map((m) => [String(m.id), Number(m.insights.follows)]));
+  // Alcance por pieza (Meta sí lo da en reels): reparte el aumento del día en proporción a cuánta gente vio cada una.
+  const alcanceIg = new Map((ig?.media ?? []).filter((m) => Number(m.insights?.reach) > 0).map((m) => [String(m.id), Number(m.insights.reach)]));
   return piezasPublicadas().map((p) => {
     const post = leer(`content/social/cola/${p.stem}.json`, {}) ?? {};
     const reg = leer(`content/social/publicado/${p.stem}.json`, {}) ?? {};
-    const redes = Object.fromEntries(Object.entries(p.redes).map(([red, fecha]) => [red, { fecha, follows: red === 'instagram' ? (followsIg.get(String(reg.instagram?.id)) ?? null) : null }]));
+    const redes = Object.fromEntries(Object.entries(p.redes).map(([red, fecha]) => [red, { fecha, follows: red === 'instagram' ? (followsIg.get(String(reg.instagram?.id)) ?? null) : null, alcance: red === 'instagram' ? (alcanceIg.get(String(reg.instagram?.id)) ?? null) : null }]));
     return { stem: p.stem, molde: post.molde, tema: post.barrio ?? post.tema ?? post.pillar, publishAt: post.publishAt, redes };
   });
 }

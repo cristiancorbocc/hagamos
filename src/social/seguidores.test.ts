@@ -47,6 +47,11 @@ describe('atribución', () => {
     const o = observar(p, () => 5);
     expect(o.map((x: { red: string; ganancia: number }) => x.ganancia)).toEqual([3, 2]);
   });
+  it('sin follows propios reparte en proporción al alcance (sonda de Meta 18/12)', () => {
+    const p = [{ ...piezas[0], redes: { instagram: { fecha: '2026-12-17', follows: null, alcance: 300 } } }, { ...piezas[1], redes: { instagram: { fecha: '2026-12-17', follows: null, alcance: 100 } } }];
+    const o = observar(p, () => 8);
+    expect(o.map((x: { ganancia: number }) => x.ganancia)).toEqual([6, 2]);
+  });
   it('franjas de turno', () => {
     expect([franjaDe('08:00'), franjaDe('14:00'), franjaDe('21:00'), franjaDe('')]).toEqual(['mañana', 'tarde', 'noche', 'sin hora']);
   });

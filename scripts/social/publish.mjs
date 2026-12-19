@@ -288,15 +288,20 @@ async function igSync() {
   const { data: media = [] } = await ig(`/${env.IG_USER_ID}/media?fields=id,caption,media_type,timestamp,permalink,like_count,comments_count&limit=20`);
   for (const m of media) {
     try {
-      const { data } = await ig(`/${m.id}/insights?metric=reach,views,saved,shares,total_interactions`);
+      // Sonda real del 18/12/2026 (content/social/meta-sonda.json): en reels Meta NO da follows, profile_visits ni
+      // impressions (esta última ya no existe: la reemplazó views). Sí da vistas, alcance, interacciones y tiempo visto.
+      const reel = m.media_type === 'VIDEO';
+      const met = `reach,views,saved,shares,total_interactions${reel ? ',ig_reels_avg_watch_time,ig_reels_video_view_total_time' : ''}`;
+      const { data } = await ig(`/${m.id}/insights?metric=${met}`);
       m.insights = Object.fromEntries(data.map((/** @type {any} */ x) => [x.name, x.values?.[0]?.value ?? x.total_value?.value ?? null]));
-      // Seguidores nuevos que trajo la pieza (dueño 18/12/2026, aprender-seguidores.mjs). Pedido aparte: si Meta no lo
-      // da para este tipo de pieza, falla solo este y no los números de arriba.
-      try {
-        const { data: seg = [] } = await ig(`/${m.id}/insights?metric=follows,profile_visits`);
-        for (const x of seg) m.insights[x.name] = x.values?.[0]?.value ?? x.total_value?.value ?? null;
-      } catch {
-        /* sin follows para esta pieza: el aprendizaje reparte el aumento del día */
+      // Seguidores nuevos por pieza: Meta solo los da en posts de feed (no reels). Pedido aparte para que no tape lo de arriba.
+      if (!reel) {
+        try {
+          const { data: seg = [] } = await ig(`/${m.id}/insights?metric=follows,profile_visits`);
+          for (const x of seg) m.insights[x.name] = x.values?.[0]?.value ?? x.total_value?.value ?? null;
+        } catch {
+          /* sin follows para esta pieza: el aprendizaje reparte el aumento del día según el alcance */
+        }
       }
     } catch (e) {
       m.insights = { error: String(e.message).slice(0, 120) };

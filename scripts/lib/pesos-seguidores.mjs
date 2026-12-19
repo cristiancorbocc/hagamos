@@ -2,8 +2,8 @@
 // Puro y determinístico (sin red ni archivos): lo llama scripts/social/aprender-seguidores.mjs.
 //
 // Atribución, por red y por día D: si la API da `follows` de la pieza (Instagram), se usa tal cual. Si no, el aumento
-// del día (foto de D menos la anterior, nunca negativo) se reparte en partes iguales entre las piezas que salieron
-// ese día en esa red. Es una aproximación honesta: con pocas piezas y pocos días es ruido, por eso hay shrinkage.
+// del día (foto de D menos la anterior, nunca negativo) se reparte entre las piezas que salieron ese día en esa red: en
+// proporción a su alcance si todas lo tienen (Instagram, sonda de Meta del 18/12), si no en partes iguales. Es una aproximación honesta: con pocas piezas y pocos días es ruido, por eso hay shrinkage.
 export const K_SHRINKAGE = 3; // «piezas fantasma» con el promedio de la red: con n chico el índice se acerca a 1
 export const MIN_PIEZAS = 4; // por debajo, el valor queda en «explorar» (no se explota ni se mata)
 export const EXPLOTAR = 0.7;
@@ -19,7 +19,7 @@ export function franjaDe(publishAt = '') {
 
 /**
  * Observaciones: una por pieza y red, con sus seguidores atribuidos.
- * @param {{stem:string, molde?:string, tema?:string, publishAt?:string, redes:Record<string,{fecha:string, follows?:number|null}>}[]} piezas
+ * @param {{stem:string, molde?:string, tema?:string, publishAt?:string, redes:Record<string,{fecha:string, follows?:number|null, alcance?:number|null}>}[]} piezas
  * @param {(red:string, fecha:string)=>number|null} gananciaDia aumento de seguidores de la red ese día (null = sin dato)
  */
 export function observar(piezas, gananciaDia) {
@@ -35,9 +35,12 @@ export function observar(piezas, gananciaDia) {
     const sinPropio = g.filter((x) => x.r.follows == null);
     // Lo que no explican los `follows` propios de las piezas con dato se reparte entre las que no tienen.
     const explicado = g.reduce((s, x) => s + (x.r.follows ?? 0), 0);
-    const resto = dia == null ? null : Math.max(0, dia - explicado) / Math.max(1, sinPropio.length);
+    const libre = dia == null ? null : Math.max(0, dia - explicado);
+    const totalAlcance = sinPropio.reduce((s, x) => s + (x.r.alcance ?? 0), 0);
+    const porAlcance = sinPropio.length > 0 && sinPropio.every((x) => (x.r.alcance ?? 0) > 0);
     for (const x of g) {
-      const ganancia = x.r.follows ?? resto;
+      const parte = libre == null ? null : porAlcance ? (libre * (x.r.alcance ?? 0)) / totalAlcance : libre / Math.max(1, sinPropio.length);
+      const ganancia = x.r.follows ?? parte;
       if (ganancia == null) continue; // sin dato: no cuenta ni como cero
       obs.push({ stem: x.p.stem, red, fecha, molde: x.p.molde ?? 'sin-molde', tema: x.p.tema ?? '(sin tema)', turno: franjaDe(x.p.publishAt), ganancia, directo: x.r.follows != null });
     }

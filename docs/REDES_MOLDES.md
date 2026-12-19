@@ -322,6 +322,8 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 
 ## Aprendizaje por seguidores (dueño 18/12/2026)
 
+> 18/12/2026, sonda real de Meta: en reels de Instagram no hay seguidores por pieza; la suba del día se reparte según el alcance de cada pieza (`pesos-seguidores.mjs`). Detalle en `DECISIONS.md`.
+
 «El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad es aumentar seguidores en todas
 las redes.» La métrica que manda es el seguidor nuevo por pieza, no las vistas.
 
