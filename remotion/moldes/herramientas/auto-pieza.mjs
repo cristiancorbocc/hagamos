@@ -45,6 +45,31 @@ function controlarRepetidos(s) {
   if (choques.length) throw new Error(`plan repetido en los últimos ${DIAS_SIN_REPETIR} días:\n  ${choques.join('\n  ')}`);
 }
 
+/** Rotación de moldes (dueño 19/12: «Estás repitiendo el molde de A vs B mucho, trabajamos en 10 moldes diferentes»):
+ *  un molde no se repite en el mismo día y A o B sale como mucho 2 veces en cualquier semana. */
+const TOPE_SEMANA = { 'a-o-b': 2 };
+function controlarRotacion(s) {
+  const hoy = s.stem.slice(0, 10), dia = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+  const moldes = new Map(); // stem → molde (la cola y las piezas que se están armando)
+  for (const f of readdirSync('content/social/cola')) {
+    const stem = f.replace(/\.json$/, ''); if (!/^\d{4}-\d{2}-\d{2}/.test(stem)) continue;
+    try { const m = JSON.parse(readFileSync(join('content/social/cola', f), 'utf8')).molde; if (m && m !== 'marca') moldes.set(stem, m); } catch {}
+  }
+  for (const f of readdirSync(join(RAIZ, 'auto', 'piezas'))) {
+    const stem = f.replace(/\.json$/, '');
+    try { const m = JSON.parse(readFileSync(join(RAIZ, 'auto', 'piezas', f), 'utf8')).molde; if (m) moldes.set(stem, m); } catch {}
+  }
+  moldes.set(s.stem, s.molde);
+  const mismoDia = [...moldes].filter(([st, m]) => st !== s.stem && st.slice(0, 10) === hoy && m === s.molde).map(([st]) => st);
+  if (mismoDia.length) throw new Error(`el molde «${s.molde}» ya está el ${hoy} (${mismoDia.join(', ')}): un molde no se repite en el día`);
+  const tope = TOPE_SEMANA[s.molde];
+  if (tope) for (let k = 0; k < 7; k++) {
+    const a = dia(hoy, -k), b = dia(a, 6);
+    const n = [...moldes].filter(([st, m]) => m === s.molde && st.slice(0, 10) >= a && st.slice(0, 10) <= b).length;
+    if (n > tope) throw new Error(`«${s.molde}» saldría ${n} veces entre el ${a} y el ${b} (tope ${tope} por semana)`);
+  }
+}
+
 /* ---------- 3. Música ---------- */
 function pcm(archivo, desde, dur, sr) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(desde), '-t', String(dur), '-i', archivo, '-ac', '1', '-ar', String(sr), '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
@@ -213,6 +238,7 @@ async function main() {
   if (!archivo || !existsSync(archivo)) throw new Error('uso: auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json');
   const s = JSON.parse(readFileSync(archivo, 'utf8'));
   controlarRepetidos(s);
+  controlarRotacion(s);
 
   mkdirSync(AUTO, { recursive: true });
   cpSync(join(RAIZ, 'base'), PUB, { recursive: true });

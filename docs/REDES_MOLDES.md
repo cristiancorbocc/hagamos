@@ -247,6 +247,9 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
 Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sale**: se arregla primero.
 
 **Tiempos**
+0. **Rotación de moldes (dueño 19/12: «Estás repitiendo el molde de A vs B mucho, trabajamos en 10 moldes diferentes»):**
+   un molde no se repite en el mismo día y A o B sale como mucho 2 veces por semana; se reparten los 10+ moldes
+   (`controlarRotacion` en `auto-pieza.mjs` frena la pieza que lo rompa).
 1. Contenido listo y revisado **48 h antes** de publicarse, en los horarios pactados (08:00, 12:30, 15:30, 18:30, 20:30 y
    22:00 hasta el 31/12; desde el 01/01/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
 2. Proceso automático: no depende de la compu del dueño ni de que él haga algo a mano.
