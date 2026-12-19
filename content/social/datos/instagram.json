@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-19T18:30:15.577Z",
+  "fetchedAt": "2026-12-19T18:44:25.710Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 79,
     "follows_count": 2,
-    "media_count": 110
+    "media_count": 111
   },
   "media": [
+    {
+      "id": "18130624357903435",
+      "caption": "¿Un jardín japonés en pleno Palermo? Lo armaron en 50 días, para la visita de Akihito.\n\n1. Entrá por la Av. Casares 3500 (subte D, Plaza Italia).\n2. Andá aunque",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
+      "timestamp": "2026-12-19T18:30:51+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18122148755038414",
       "caption": "¿MALBA o Bellas Artes? Sábado de museo. Elegí sin vueltas.\n\nA: MALBA, en Palermo desde 2001, con arte latinoamericano.\nB: Bellas Artes, en Recoleta desde 1895, ",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
-        "reach": 83,
+        "reach": 85,
         "views": 99,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 4195,
-        "ig_reels_video_view_total_time": 356659
+        "ig_reels_avg_watch_time": 4246,
+        "ig_reels_video_view_total_time": 369431
       }
     },
     {
@@ -35,7 +53,7 @@
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
         "reach": 128,
-        "views": 141,
+        "views": 142,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
@@ -70,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 544,
-        "views": 623,
+        "reach": 555,
+        "views": 630,
         "saved": 0,
         "shares": 2,
         "total_interactions": 22,
-        "ig_reels_avg_watch_time": 10880,
-        "ig_reels_video_view_total_time": 5940958
+        "ig_reels_avg_watch_time": 11008,
+        "ig_reels_video_view_total_time": 6142951
       },
       "comments": [
         {
@@ -405,24 +423,6 @@
         "total_interactions": 4,
         "ig_reels_avg_watch_time": 5876,
         "ig_reels_video_view_total_time": 746307
-      }
-    },
-    {
-      "id": "18114568169253506",
-      "caption": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\n\nMandáselo a quien va a errar en todas. Más jue",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
-      "timestamp": "2026-12-16T10:58:57+0000",
-      "insights": {
-        "reach": 120,
-        "views": 140,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2,
-        "ig_reels_avg_watch_time": 7490,
-        "ig_reels_video_view_total_time": 951281
       }
     }
   ]

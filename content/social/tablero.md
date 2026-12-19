@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 18:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 18:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 83 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 85 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | 128 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 544 | 0 / 2 / 7 | 4.0 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 555 | 0 / 2 / 7 | 4.0 % | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 109 | 2 / 1 / 0 | 7.3 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 106 | 0 / 0 / 0 | 2.8 % | – | – | – |
 | 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 102 | 0 / 0 / 2 | 2.0 % | – | – | – |
@@ -27,7 +27,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 113 | 2 / 3 / 0 | 4.4 % | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 112 | 0 / 2 / 0 | 3.6 % | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | 122 | 1 / 0 / 0 | 3.3 % | – | – | – |
-| 2026-12-16 08:00 | ¿De qué barrio es? | – | 120 | 0 / 0 / 0 | 1.7 % | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | – | – | – | – | – | – |
 | 2026-12-15 20:30 | 3 planes gratis este finde | – | – | – | – | – | – | – |
 | 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | – | – | – | – | – | – |
