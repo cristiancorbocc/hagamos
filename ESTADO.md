@@ -176,3 +176,5 @@ Material en `content/social/presentacion/albus/` (qué es cada archivo: su `READ
 - 18/12/2026 mejora diaria: 3 lugares nuevos (742), 10 ítems revisados, propuestas #41-#43 esperan aprobación; 5 bares candidatos esperan foto (`content/gastronomia/candidatos.json`).
 
 - **19/12/2026 (mejora diaria):** +5 lugares (752), test de pistas hermético, piletas al 19/12, propuestas #44 a #46 esperan aprobación. Pendiente: ampliar 9 guías a 600 palabras para fecharlas, fotos de Commons de los 5 nuevos y 7 candidatos.
+
+- **19/12/2026 (agenda en verde):** la prueba de pistas roja ya la arregló la mejora diaria; la corrida de la agenda igual quedó roja en su último paso porque, con el navegador propio primero, el 403 de Palacio Libertad (anotada "bloquea") trae una cola de texto y no se reconocía como rechazo. Arreglado en `scripts/lib/resumen-fuentes.mjs` (PR, espera el sí del dueño). Pendiente: el Complejo Teatral volvió a leerse; pasarlo a "ok" si sigue así.

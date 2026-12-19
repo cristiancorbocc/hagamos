@@ -3102,3 +3102,8 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **UX del día:** sin propuesta aprobada, no se construyó mejora (sesión usada en el test y las revisiones).
 - **Propuestas nuevas:** #44 Calor: "Hoy hace calor, estas ideas refrescan"; #45 Ficha de Open Park Land con respuesta directa y FAQ; #46 "Mandar el plan de Navidad al grupo".
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Agenda: un 403 con cola del plan B sigue siendo rechazo (19/12/2026)
+- **Qué pasó:** la corrida de la agenda del 19/12 (12:39 UTC) importó, pasó pruebas y build y publicó, pero quedó en rojo en "Resumen de fuentes": Palacio Libertad devolvió "respondió 403 y el navegador propio ya no pudo leerla". Desde el navegador propio primero (commit del 19/12, 00:48) el mensaje del 403 trae esa cola, y `RECHAZO_AL_ROBOT` solo aceptaba "respondió 403" exacto, así que una fuente ya anotada como "bloquea" contaba como caída.
+- **Decisión:** `RECHAZO_AL_ROBOT` acepta "respondió 401/403/429" solo o seguido de " y …" (navegador propio, Firecrawl). Un 404 o 5xx con cola sigue en rojo, y una fuente sin anotar también. Test nuevo en `src/events/resumenFuentes.test.ts`.
+- **Lo otro rojo del día:** `redes-pistas.test.ts` (esperaba Firecrawl con `porNocheFirecrawl` 0 por la decisión del dueño de usar solo lo oficial de Meta) ya lo arregló la mejora diaria del 19/12.

@@ -17,8 +17,13 @@
 // Que no se lea no queda escondido: el parte del orquestador cuenta los días sin leer cada fuente y se pone amarillo desde
 // 1 día y rojo desde 3 (evaluarFuentesAgenda en scripts/lib/orquestador.mjs).
 
-/** Cómo contesta una fuente que rechaza al robot. Es el texto que arma `fetchHtml` en scripts/import-events.ts. */
-export const RECHAZO_AL_ROBOT = /^respondió (401|403|429)$/;
+/**
+ * Cómo contesta una fuente que rechaza al robot. Es el texto que arma `fetchHtml` en scripts/import-events.ts: "respondió 403"
+ * a secas o, desde el plan B (navegador propio primero, 19/12/2026), "respondió 403 y el navegador propio …" / "… y esa fuente
+ * ya se leyó hoy por Firecrawl". Sigue siendo un rechazo: el 19/12 Palacio Libertad, anotada como "bloquea", puso la corrida
+ * en rojo solo porque el texto traía esa cola.
+ */
+export const RECHAZO_AL_ROBOT = /^respondió (401|403|429)(?:$| y )/;
 
 /** Una sola línea: un salto dentro del mensaje cortaría el comando `::error::` de GitHub Actions. */
 const unaLinea = (texto) => String(texto ?? '').replace(/\s+/g, ' ').trim();

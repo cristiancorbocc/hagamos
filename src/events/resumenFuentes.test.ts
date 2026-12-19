@@ -113,4 +113,23 @@ describe('resumen de fuentes del robot de la agenda', () => {
     expect(RECHAZO_AL_ROBOT.test('Nominatim respondió 403')).toBe(false);
     expect(RECHAZO_AL_ROBOT.test('respondió 404')).toBe(false);
   });
+
+  it('la corrida del 19/12/2026: el 403 con la cola del plan B (navegador propio, Firecrawl) sigue siendo un rechazo', () => {
+    for (const cola of [
+      'y el navegador propio ya no pudo leerla',
+      'y el navegador propio tampoco pudo (timeout)',
+      'y esa fuente ya se leyó hoy por Firecrawl',
+    ]) {
+      expect(RECHAZO_AL_ROBOT.test(`respondió 403 ${cola}`)).toBe(true);
+    }
+    const pl = caida('pl', 'Palacio Libertad', 'respondió 403 y el navegador propio ya no pudo leerla');
+    const anotada = resumirFuentes([pl], anotadas);
+    expect(anotada.rojo).toBe(false);
+    expect(anotada.lineas[0]).toMatch(/^::warning::Palacio Libertad: respondió 403 y el navegador propio/);
+    // Sin anotar, la primera vez sigue siendo la alarma.
+    expect(resumirFuentes([pl], []).rojo).toBe(true);
+    // Un 404 o un 500 con cola no se disfrazan de rechazo.
+    expect(RECHAZO_AL_ROBOT.test('respondió 404 y el navegador propio tampoco pudo')).toBe(false);
+    expect(RECHAZO_AL_ROBOT.test('respondió 4030 y algo')).toBe(false);
+  });
 });
