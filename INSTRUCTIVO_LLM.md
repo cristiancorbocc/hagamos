@@ -65,6 +65,12 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 | Tareas de Windows (solo esta compu) | `scripts/respaldo/respaldo-drive.ps1` | Respaldo diario de toda la carpeta al Google Drive del proyecto (23:00) |
 | Tareas de Windows (solo esta compu) | `scripts/agenda-pc/importar-agenda-pc.ps1` | Importación diaria de la agenda desde una conexión argentina (10:00): Teatrina bloquea los servidores de GitHub. En otra provincia, hace falta si alguna fuente clave bloquea a GitHub; se instala con `scripts/agenda-pc/instalar.ps1` |
 
+**Lectura de páginas y métricas (19/12/2026):** los curadores leen las páginas con JavaScript con un navegador propio
+sin cabeza (Playwright, gratis) y Firecrawl queda solo para muros anti-robot. Instagram se lee únicamente por la API
+oficial de Meta, nunca con la sesión de la cuenta que publica. Meta no da seguidores ni impresiones por reel: el
+aprendizaje reparte la suba diaria de seguidores según el alcance de cada pieza, LEARNINGS se rehace en cada turno y los
+lunes la rutina de redes escribe los «Ajustes de la semana» del brief de moldes.
+
 ## 5. Qué es genérico y qué está atado a Buenos Aires
 
 | Genérico (sirve tal cual) | Atado a Buenos Aires (hay que rehacer) |

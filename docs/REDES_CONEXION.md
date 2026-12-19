@@ -308,15 +308,15 @@ Si el formulario pide capturas o un video del proceso, avisá a Claude y lo prep
 
 El robot de pistas (`scripts/redes-pistas.mjs`, `pistas-redes.yml`) lee los posts públicos de guías y organizadores de
 planes (lista en `content/curaduria/cuentas-pistas.json`). Primero prueba la vía oficial de Meta, **Business Discovery**,
-que es gratis y usa el mismo `IG_TOKEN` e `IG_USER_ID` del robot de redes. Si Meta no lo deja, usa Firecrawl (tope de 80
-créditos por mes) hasta que Meta lo apruebe. Solo lee cuentas profesionales públicas; nunca usa la cuenta personal del
+que es gratis y usa el mismo `IG_TOKEN` e `IG_USER_ID` del robot de redes. Desde el 19/12/2026 **solo Meta** (dueño: «sólo con lo
+oficial de Meta»; `porNocheFirecrawl` en 0): si Meta no deja leer una cuenta, se saltea. Solo lee cuentas profesionales públicas; nunca usa la cuenta personal del
 dueño ni escribe nada.
 
 **Qué hace falta:** que el token tenga `instagram_basic` y `pages_read_engagement`. El token de los 11 permisos (paso 3
 de "Todo Meta en el portfolio *Che, Hagamos.*") ya los trae, así que puede que ande sin hacer nada.
 
 **Cómo saber si anda:** después de cada corrida, `content/curaduria/pistas-estado.json` → `meta.resultado`:
-- `ok`: anda por Meta y Firecrawl no gasta nada;
+- `ok`: anda por Meta (el 19/12/2026 leyó las 91 cuentas);
 - `Meta 10` o `Meta 200` (falta de permiso): Meta pide la **revisión de la App** (paso de abajo);
 - `Meta 190` (token vencido o inválido): regenerar el token como en "Todo Meta en el portfolio *Che, Hagamos.*".
 

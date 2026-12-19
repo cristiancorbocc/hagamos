@@ -9,7 +9,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 
 | Hora | Quién | Dónde corre | Qué hace | Deja su rastro en |
 |---|---|---|---|---|
-| 00:20 | Robot de pistas de redes | GitHub Actions (`pistas-redes.yml`) | Lee los últimos posts públicos de todas las cuentas de Instagram de planes de `content/curaduria/cuentas-pistas.json` (91 al 18/12/2026): primero por la vía oficial de Meta, si no con Firecrawl (tope 80 créditos/mes). Deja lo nuevo como pistas para el curador, que las confirma en la web (dueño, 12/12/2026) | `content/curaduria/pistas-redes.md`, `content/curaduria/pistas-estado.json` |
+| 00:20 | Robot de pistas de redes | GitHub Actions (`pistas-redes.yml`) | Lee los últimos posts públicos de todas las cuentas de Instagram de planes de `content/curaduria/cuentas-pistas.json` (91 al 18/12/2026): solo por la vía oficial de Meta (Business Discovery; dueño 19/12/2026: nunca la sesión de chehagamos, respaldo de Firecrawl en 0; el 19/12 leyó las 91). Deja lo nuevo como pistas para el curador, que las confirma en la web (dueño, 12/12/2026) | `content/curaduria/pistas-redes.md`, `content/curaduria/pistas-estado.json` |
 | 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Barrido de las 6 verticales del catálogo (ticketeras y salas enteras) + descubrimiento (≥12 búsquedas barrio + rubro + fecha), suma las fuentes nuevas al catálogo y triangula; confirma en la web las pistas de redes de la noche; los lunes, radar de fuentes (busca salas, organizadores y cuentas de pistas que faltan, los valida y los suma o propone un robot; Firecrawl hasta 10 páginas); carga todo lo verificado (mínimo 20) y re-verifica las viejas; publica solo si pasa el Quality Gate | `content/curated-events.json`, `content/agenda/bitacora.md`, `content/curaduria/radar-fuentes.md` |
 | 02:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Barrido de la vertical escapadas + descubrimiento de fiestas y estancias con fecha; suma 1 a 3 escapadas en auto verificadas por día y 1 en avión (desde el 11/12/2026), y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `src/escapadas/avion.ts`, `content/escapadas/bitacora.md` |
 | 03:30 | Robot de agenda + Quality Gate | GitHub Actions (`agenda-diaria.yml`) | Importa fuentes abiertas, pasa la agenda curada y las Escapadas por las 6 validaciones; descarta solo lo terminado, con fuente caída o a más de 4 h y publica el resto con aviso (lo repetido se ve una vez, la copia que dura más, sin borrarse); corre solo las pruebas de la agenda (`npm run test:agenda`), build y pide la subida (que avisa a IndexNow lo que cambió) | `content/events.json`, `content/curaduria/descartes.md`, bloque "Planes repetidos" de `content/agenda/bitacora.md` |
@@ -40,10 +40,18 @@ antes de pushear (`node scripts/import-events.ts --solo-curaduria`). Rige comple
 07/12/2026; lo anterior se re-verifica en 14 días; si no, se sigue viendo con "confirmá en la fuente". Siguen pidiendo aprobación del dueño: las propuestas
 del motor de crecimiento (`context/`), gastos, permisos y credenciales.
 
-**Plan B de lectura (06/12/2026):** si WebFetch vuelve vacío porque la página se arma con JavaScript, los dos
-curadores usan `node scripts/firecrawl-scrape.mjs <url>` (Firecrawl por API REST, sin MCP). La clave
+**Plan B de lectura (06/12/2026; navegador primero desde el 19/12/2026):** si WebFetch vuelve vacío porque la página
+se arma con JavaScript, los curadores usan `node scripts/firecrawl-scrape.mjs <url>`: caché del día, lectura directa,
+navegador propio primero (`scripts/lib/navegador-lector.mjs`, Chromium sin cabeza, gratis) y Firecrawl solo si el navegador no puede (muros anti-robot; plan gratis de 1.000 créditos). Barrido del 19/12: el navegador lee 83 de las
+134 fuentes. Cada lectura queda en `content/curaduria/firecrawl-gasto.json` (`quien: navegador` = 0 créditos). La clave
 `FIRECRAWL_API_KEY` está en las variables del entorno de nube Default. Nunca para saltar bloqueos; anotan en la
 bitácora qué dominios lo necesitaron.
+
+**Seguimiento de redes (18–19/12/2026):** Pinterest tiene vigía (`scripts/lib/pinterest-semaforo.mjs` +
+`scripts/social/pinterest-vigia.mjs`, último paso de `redes.yml`): rojo con >8 h sin pin en horario o 2 errores seguidos
+(`content/social/pinterest-errores.json`), y con 2 corridas rojas la alarma manda mail. `analyze-learnings.mjs` corre en
+cada turno de Redes (LEARNINGS, foto de seguidores y `moldes-pesos.json`). `meta-sonda.yml` prueba a mano qué métricas
+de Meta responden (`content/social/meta-sonda.json`).
 
 ### Equipo de redes (desde el 03/12/2026)
 El social media manager es el jefe: decide el plan y aprueba. Llama a cinco especialistas dentro de su misma sesión de las 06:00, así que no suman rutinas ni costo fijo:

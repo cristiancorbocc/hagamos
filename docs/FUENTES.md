@@ -23,8 +23,8 @@ Reglas de validación (las controlan los tests):
 | Fuente | Tipo | Estado | Por qué |
 |---|---|---|---|
 | Turismo Buenos Aires | Oficial | ✅ Integrada | Agenda pública |
-| Complejo Teatral de Buenos Aires | Oficial | ⚠️ Integrada, pero el robot de GitHub recibe 403 (09/12/2026) | Agenda pública. La lee el curador con Firecrawl; figura `bloquea` en `content/fuentes-curaduria.json` |
-| Palacio Libertad | Oficial | ⚠️ Integrada (JSON-LD), pero el robot de GitHub recibe 403 (09/12/2026) | Publica datos estructurados. La lee el curador con Firecrawl; figura `bloquea` en `content/fuentes-curaduria.json` |
+| Complejo Teatral de Buenos Aires | Oficial | ⚠️ Integrada, pero el robot de GitHub recibe 403 (09/12/2026) | Agenda pública. La lee el curador con el navegador propio (o Firecrawl si no puede); figura `bloquea` en `content/fuentes-curaduria.json` |
+| Palacio Libertad | Oficial | ⚠️ Integrada (JSON-LD), pero el robot de GitHub recibe 403 (09/12/2026) | Publica datos estructurados. La lee el curador con el navegador propio (o Firecrawl si no puede); figura `bloquea` en `content/fuentes-curaduria.json` |
 | Teatro Colón, Teatro Cervantes, Cultura de la Nación, museos | Oficial | 🔜 Canal 2 | No publican datos estructurados; la rutina verifica sus funciones |
 | Alternativa Teatral | Privada (teatro independiente, ~3.000 obras) | ✅ Canal 2, solo fichas sueltas (08/12/2026) | Su robots.txt deja leer fichas de obra pero bloquea a quien recorre el listado. El curador llega a cada obra desde WebSearch y la verifica en la ficha o en la sala. El feed sigue siendo el acuerdo a pedir. |
 | Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park, Paseo La Plaza | Boleterías y experiencias | ✅ Canal 2, barrido en cada corrida (08/12/2026) | Su robots.txt deja leer las fichas. El curador las recorre enteras y carga lo que falta, verificado función por función, con sus palabras y sin precios. El importador lee Livepass y AllAccess desde el 12/12/2026 (fila de abajo); las otras siguen sin robot. |
@@ -38,7 +38,7 @@ Reglas de validación (las controlan los tests):
 | Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
 
 **Páginas armadas por JavaScript (06/12/2026):** si WebFetch vuelve vacío, los curadores usan
-`node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v2/scrape` sin caché, Markdown limpio; necesita `FIRECRAWL_API_KEY`). Antes de gastar prueba gratis (caché del día y lectura directa) y respeta el presupuesto del período: código 3 = sin presupuesto hoy (`docs/PROTOCOLO_CURADURIA.md`).
+`node scripts/firecrawl-scrape.mjs <url>` (Markdown limpio). Orden desde el 19/12/2026: caché del día, lectura directa, navegador propio primero (`scripts/lib/navegador-lector.mjs`, Chromium sin cabeza, gratis) y Firecrawl solo si el navegador no puede (`/v2/scrape`, `FIRECRAWL_API_KEY`). Antes de gastar prueba gratis y respeta el presupuesto del período: código 3 = sin presupuesto hoy (`docs/PROTOCOLO_CURADURIA.md`).
 Sirve para renderizar, no para saltar bloqueos: lo marcado ⛔ sigue afuera, y también robots.txt, login y captcha.
 
 **Catálogo y modos de búsqueda (08/12/2026):** el detalle de cada fuente (vertical, acceso y estado) vive en

@@ -101,3 +101,4 @@ se proponen en `content/social/colaboraciones.md` con el lugar, su cuenta, la pi
       especial, 2 piezas por día van a su página (sección 4).
 
 - **18/12/2026 (dueño):** el ciclo aprende solo y la meta es el seguidor nuevo en todas las redes: pesos de moldes por seguidores en `content/social/datos/moldes-pesos.json` (70 % explotar, 30 % explorar; `docs/REDES_MOLDES.md`).
+- **19/12/2026 (dueño):** mejora semanal con los aprendizajes. Meta no da seguidores ni impresiones por reel (sonda real, `content/social/meta-sonda.json`): la suba diaria de seguidores de Instagram se reparte según el alcance de cada pieza. LEARNINGS se rehace en cada turno con «Semana contra semana» y la tabla «Molde»; los lunes 06:00 la rutina escribe hasta 3 «Ajustes de la semana» medibles en `remotion/moldes/auto/BRIEF_AGENTE.md` y al lunes siguiente anota si se cumplieron.
