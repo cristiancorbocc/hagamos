@@ -3,6 +3,15 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (19/12/2026) · fichas de actividad y de plan, búsqueda del sitio (sábado)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm ci`, `build` y `qa:flujos` (17 de 17) en verde. `qa:visual` local repite los errores de consola "429 Too Many Requests" en vistas distintas (/lugares, /lugares?tipo=comer, /, /arma-tu-salida), que no salen en producción: límite de un recurso externo desde la nube, no un bug del sitio.
+- Mirado en celular oscuro: ficha de actividad (Geese: foto ilustrativa rotulada, chips, fecha, Mandar al grupo → Cómo llegar, preguntas frecuentes y fuente) y búsqueda "tango" (68 resultados, filtros de barrio y tipo con activo claro, secciones Lugares/Guías/Agenda con "Ver los 31 lugares"). Sin textos cortados. La barra inferior encimada es artefacto de la captura de página entera.
+- Sin arreglos hoy: nada visible lo justifica (mejor menos y bien). No se corrió `npm run check` porque no hubo cambios de código. No se vio compu ni claro al detalle.
+- Pendiente: identificar qué recurso externo da el 429 si aparece en `qa:visual` de CI.
+
 ## Guardián UX (18/12/2026) · Armá tu salida, Planes, test y Guardadas (viernes)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
