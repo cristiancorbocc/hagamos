@@ -203,3 +203,15 @@ Re-verificada: Mar del Plata (Wikipedia confirma Casino y Hotel Provincial, ramb
 
 ### Despacho del orquestador 18/12 (sin commit)
 Victoria (Entre Ríos): fuente oficial primero, victoria.tur.ar (Municipalidad, EMVITUR), cuya portada lista termas, casino, Abadía del Niño Dios, casco histórico y paseos por islas. verified 18/12; canal26 queda segunda. Texto sin cambios. Pendiente: las subpáginas de victoria.tur.ar y victoria.gob.ar piden verificación anti-bot (no se saltea), entreriostur.com no resuelve en esta sesión y Firecrawl sin cupo hoy; leer las fichas de cada atractivo otro día.
+
+## 2026-12-19
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato y foto verificadas. Mejor ninguna que una dudosa.
+
+Re-verificadas (en auto): Monte (monte.gob.ar/turismo confirma la laguna, el pejerrey, la carpa y la tararira) y Mercedes (nw.mercedes.gob.ar/turismo confirma la Pulpería de Cacho Dicatarina, salame quintero, quesos y vinos). Ambas verified 19/12, texto sin cambios.
+
+### En avión
+Re-verificada: Posadas (Wikipedia confirma San Ignacio Miní, misión jesuítica fundada a comienzos del siglo XVII, Patrimonio de la Humanidad). verified 19/12; no pude abrir aerolineas.com.ar para el vuelo, queda como estaba. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía, Altamirano.
+
+Nota: `npm run check` falló por una prueba ajena a Escapadas (`src/events/redes-pistas.test.ts`, "sigue con Firecrawl": esperaba 'Firecrawl' y dio 'sin leer'; probablemente el lector de navegador del entorno de la nube). Descarté las fechas `verified` y dejo solo la bitácora.
+👤 Para el dueño: revisar esa prueba (`redes-pistas.test.ts`) tras el lector propio del 19/12.
