@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-19T02:54:01.914Z",
+  "fetchedAt": "2026-12-19T06:34:37.964Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 75,
+    "followers_count": 77,
     "follows_count": 2,
     "media_count": 108
   },
@@ -16,32 +16,46 @@
       "permalink": "https://www.instagram.com/reel/DhHGT1kNrG9/",
       "timestamp": "2026-12-19T01:00:57+0000",
       "insights": {
-        "reach": 114,
-        "views": 135,
+        "reach": 123,
+        "views": 140,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4687,
-        "ig_reels_video_view_total_time": 553125
+        "ig_reels_avg_watch_time": 4996,
+        "ig_reels_video_view_total_time": 629514
       }
     },
     {
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
-      "comments_count": 0,
-      "like_count": 2,
+      "comments_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 176,
-        "views": 205,
+        "reach": 212,
+        "views": 242,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2,
-        "ig_reels_avg_watch_time": 8077,
-        "ig_reels_video_view_total_time": 1453958
-      }
+        "total_interactions": 5,
+        "ig_reels_avg_watch_time": 8749,
+        "ig_reels_video_view_total_time": 1898626
+      },
+      "comments": [
+        {
+          "id": "17971561734081468",
+          "text": "La bombonera",
+          "timestamp": "2026-12-19T04:58:49+0000",
+          "answered": false
+        },
+        {
+          "id": "18444615331194787",
+          "text": "A",
+          "timestamp": "2026-12-19T03:57:33+0000",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "17918762169592622",
@@ -52,13 +66,13 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 74,
-        "views": 85,
+        "reach": 81,
+        "views": 92,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3748,
-        "ig_reels_video_view_total_time": 288663
+        "ig_reels_avg_watch_time": 3642,
+        "ig_reels_video_view_total_time": 305975
       }
     },
     {
@@ -70,13 +84,13 @@
       "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
-        "reach": 102,
-        "views": 122,
+        "reach": 104,
+        "views": 125,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4861,
-        "ig_reels_video_view_total_time": 539644
+        "ig_reels_avg_watch_time": 4802,
+        "ig_reels_video_view_total_time": 542681
       }
     },
     {
@@ -88,13 +102,13 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 75,
-        "views": 93,
+        "reach": 87,
+        "views": 109,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5776,
-        "ig_reels_video_view_total_time": 479456
+        "ig_reels_avg_watch_time": 5806,
+        "ig_reels_video_view_total_time": 563267
       },
       "comments": [
         {
@@ -109,18 +123,18 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 44,
+      "like_count": 46,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1303,
-        "views": 1504,
-        "saved": 16,
+        "reach": 1347,
+        "views": 1551,
+        "saved": 17,
         "shares": 9,
-        "total_interactions": 70,
-        "ig_reels_avg_watch_time": 6696,
-        "ig_reels_video_view_total_time": 8980322
+        "total_interactions": 73,
+        "ig_reels_avg_watch_time": 6737,
+        "ig_reels_video_view_total_time": 9365500
       }
     },
     {
@@ -133,7 +147,7 @@
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
         "reach": 96,
-        "views": 68,
+        "views": 69,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
@@ -313,7 +327,7 @@
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
         "reach": 121,
-        "views": 137,
+        "views": 139,
         "saved": 1,
         "shares": 0,
         "total_interactions": 4,
@@ -330,13 +344,13 @@
       "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
       "timestamp": "2026-12-16T10:58:57+0000",
       "insights": {
-        "reach": 119,
-        "views": 138,
+        "reach": 120,
+        "views": 140,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 7527,
-        "ig_reels_video_view_total_time": 948496
+        "ig_reels_avg_watch_time": 7490,
+        "ig_reels_video_view_total_time": 951281
       }
     },
     {
@@ -366,13 +380,13 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1378,
-        "views": 1640,
+        "reach": 1380,
+        "views": 1641,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96,
-        "ig_reels_avg_watch_time": 8134,
-        "ig_reels_video_view_total_time": 11851734
+        "ig_reels_avg_watch_time": 8156,
+        "ig_reels_video_view_total_time": 11908033
       }
     }
   ]
