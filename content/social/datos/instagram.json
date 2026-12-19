@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T18:44:25.710Z",
+  "fetchedAt": "2026-12-19T20:30:25.014Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 79,
@@ -16,31 +16,31 @@
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 70,
+        "views": 81,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "ig_reels_avg_watch_time": 11637,
+        "ig_reels_video_view_total_time": 826261
       }
     },
     {
       "id": "18122148755038414",
       "caption": "¿MALBA o Bellas Artes? Sábado de museo. Elegí sin vueltas.\n\nA: MALBA, en Palermo desde 2001, con arte latinoamericano.\nB: Bellas Artes, en Recoleta desde 1895, ",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
-        "reach": 85,
-        "views": 99,
+        "reach": 95,
+        "views": 116,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 4246,
-        "ig_reels_video_view_total_time": 369431
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 4132,
+        "ig_reels_video_view_total_time": 409114
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 128,
-        "views": 142,
+        "reach": 133,
+        "views": 146,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9251,
-        "ig_reels_video_view_total_time": 1211917
+        "ig_reels_avg_watch_time": 9115,
+        "ig_reels_video_view_total_time": 1239767
       }
     },
     {
@@ -82,21 +82,27 @@
     {
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
-      "comments_count": 7,
-      "like_count": 13,
+      "comments_count": 8,
+      "like_count": 16,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 555,
-        "views": 630,
+        "reach": 608,
+        "views": 692,
         "saved": 0,
         "shares": 2,
-        "total_interactions": 22,
-        "ig_reels_avg_watch_time": 11008,
-        "ig_reels_video_view_total_time": 6142951
+        "total_interactions": 26,
+        "ig_reels_avg_watch_time": 11280,
+        "ig_reels_video_view_total_time": 6982503
       },
       "comments": [
+        {
+          "id": "17879586924637953",
+          "text": "C el \"coloso\" Marcelo bielsa",
+          "timestamp": "2026-12-19T19:48:49+0000",
+          "answered": false
+        },
         {
           "id": "18208373482379093",
           "text": "A A OBVIO LA BOMBONERA",
@@ -150,13 +156,13 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 109,
-        "views": 129,
+        "reach": 110,
+        "views": 130,
         "saved": 2,
         "shares": 1,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5098,
-        "ig_reels_video_view_total_time": 581207
+        "ig_reels_avg_watch_time": 5063,
+        "ig_reels_video_view_total_time": 582347
       }
     },
     {
