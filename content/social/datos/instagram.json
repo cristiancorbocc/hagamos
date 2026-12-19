@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-19T10:58:27.134Z",
+  "fetchedAt": "2026-12-19T11:15:01.131Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 78,
     "follows_count": 2,
-    "media_count": 108
+    "media_count": 109
   },
   "media": [
+    {
+      "id": "18110771585201032",
+      "caption": "¿En cuántos de los 48 barrios de Buenos Aires estuviste? Cuarenta y ocho, según la Ciudad. Y vos siempre vas a los mismos.\n\n47 ya estaban y el último en sumarse",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
+      "timestamp": "2026-12-19T11:00:14+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18112180052190654",
       "caption": "La 9 de Julio mide 140 metros de ancho, según la Ciudad. Y la cruzás corriendo igual.\n\n110 son la calzada central; los otros 30, las calles de costado. Arrancó ",
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 246,
-        "views": 280,
+        "reach": 249,
+        "views": 282,
         "saved": 0,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 8816,
-        "ig_reels_video_view_total_time": 2230514
+        "ig_reels_avg_watch_time": 8774,
+        "ig_reels_video_view_total_time": 2246396
       },
       "comments": [
         {
@@ -61,18 +79,18 @@
       "id": "17918762169592622",
       "caption": "En plena Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito.\n\n1. Entrá por Florida o por San Martín.\n2. Piso 14 y escale",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
         "reach": 93,
-        "views": 105,
+        "views": 108,
         "saved": 1,
-        "shares": 0,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 4293,
-        "ig_reels_video_view_total_time": 412180
+        "shares": 1,
+        "total_interactions": 6,
+        "ig_reels_avg_watch_time": 4570,
+        "ig_reels_video_view_total_time": 443328
       }
     },
     {
@@ -134,13 +152,13 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1372,
-        "views": 1587,
+        "reach": 1376,
+        "views": 1590,
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6710,
-        "ig_reels_video_view_total_time": 9548933
+        "ig_reels_avg_watch_time": 6708,
+        "ig_reels_video_view_total_time": 9559231
       }
     },
     {
@@ -375,24 +393,6 @@
         "total_interactions": 3,
         "ig_reels_avg_watch_time": 15545,
         "ig_reels_video_view_total_time": 1165891
-      }
-    },
-    {
-      "id": "18102561251654078",
-      "caption": "Tres planes gratis este finde, del 18 al 20:\nla Banda Sinfónica en la Usina del Arte, concierto y El cascanueces en la Floralis Genérica, y la Feria de Matadero",
-      "comments_count": 0,
-      "like_count": 55,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
-      "timestamp": "2026-12-15T23:29:24+0000",
-      "insights": {
-        "reach": 1380,
-        "views": 1642,
-        "saved": 18,
-        "shares": 19,
-        "total_interactions": 96,
-        "ig_reels_avg_watch_time": 8151,
-        "ig_reels_video_view_total_time": 11908709
       }
     }
   ]

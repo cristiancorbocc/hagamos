@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-19T11:01:45.663Z",
+  "fetchedAt": "2026-12-19T11:15:04.195Z",
   "account": {
     "viewCount": "11843",
     "subscriberCount": "14",
     "hiddenSubscriberCount": false,
-    "videoCount": "100"
+    "videoCount": "101"
   },
   "videos": [
+    {
+      "id": "h1fWIYpxNTQ",
+      "title": "¿Qué hay para hacer hoy en Buenos Aires? La agenda | Che, hagamos",
+      "publishedAt": "2026-12-19T11:02:06Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "r5gDQQXDeZo",
       "title": "Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts",
@@ -34,7 +45,7 @@
       "title": "¿Bombonera o Monumental? Sin tibios #Shorts",
       "publishedAt": "2026-12-18T23:32:07Z",
       "privacy": "public",
-      "viewCount": "334",
+      "viewCount": "337",
       "likeCount": "9",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -59,7 +70,7 @@
       "title": "El mirador escondido de la Galería Güemes #Shorts",
       "publishedAt": "2026-12-18T21:32:39Z",
       "privacy": "public",
-      "viewCount": "21",
+      "viewCount": "22",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -225,17 +236,6 @@
       "publishedAt": "2026-12-16T18:31:13Z",
       "privacy": "public",
       "viewCount": "22",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "MCFqB_7YkAM",
-      "title": "Más de 300 salas de teatro en Buenos Aires #Shorts",
-      "publishedAt": "2026-12-16T15:32:09Z",
-      "privacy": "public",
-      "viewCount": "18",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
