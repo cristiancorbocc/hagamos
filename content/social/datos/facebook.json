@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-19T20:44:22.405Z",
+  "fetchedAt": "2026-12-19T21:32:19.525Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111791785566504",
+      "createdAt": "2026-12-19T21:31:34+0000",
+      "url": "https://www.facebook.com/reel/1696401175458470/",
+      "text": "La Línea A se inauguró el 1 de diciembre de 1913 entre Plaza de Mayo y Plaza Miserere: el primer subte de Latinoamérica.\nLa obra llevó 26 meses y sus coches bel",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111754447566504",
       "createdAt": "2026-12-19T18:31:28+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-16T18:30:43+0000",
       "url": "https://www.facebook.com/reel/1202992265397563/",
       "text": "La Noche de las Librerías, sin sufrir:\nsábado 19 de diciembre desde las 18, gratis, con Corrientes peatonal entre Callao y Cerrito. Antes de ir, mirá el mapa of",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110591965566504",
-      "createdAt": "2026-12-16T15:31:56+0000",
-      "url": "https://www.facebook.com/reel/2817112105357655/",
-      "text": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad. Casi la mitad está en solo 4 barrios:\nSan Nicolás (42), Almagro (39), Balvanera (36) y Palermo (",
       "reactions": 0,
       "comments": 0,
       "shares": 0
