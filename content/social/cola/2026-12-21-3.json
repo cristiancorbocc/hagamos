@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-21",
+  "publishAt": "08:00",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "foto",
+  "youtube": {
+    "title": "Un ataúd egipcio en Monserrat: el museo de la UBA #Shorts",
+    "description": "El Museo Etnográfico Ambrosetti (Moreno 350, Monserrat): arte plumario, tallas de la Isla de Pascua y un ataúd egipcio. Confirmá días y horarios en la fuente. https://www.chehagamos.com/lugares/museo-etnografico-ambrosetti\n\nMúsica: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #museos #monserrat"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/museo-etnografico-ambrosetti",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el Museo Etnográfico Ambrosetti.",
+    "musica": "Música: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-etnogr%C3%A1fico-juan-b-ambrosetti",
+    "http://museo.filo.uba.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Un ataúd egipcio en Monserrat",
+      "subtitle": "Museo Etnográfico"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Semana de rutina? En Monserrat hay un museo con un ataúd egipcio de verdad.\n\n1. Andá por lo raro: arte plumario del Chaco, cerámica y tejidos andinos.\n2. Buscá el ataúd egipcio de la Dinastía XXVI.\n3. Mirá figuras de la Isla de Pascua y tallas africanas.\nDe yapa: nació en 1904 en la Facultad de Filosofía y Letras (UBA).\n\nConfirmá los días en la fuente: chehagamos.com\n\nMúsica: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #museos #monserrat"
+  },
+  "facebook": {
+    "text": "Un ataúd egipcio en Monserrat. El Museo Etnográfico Ambrosetti (Moreno 350) guarda además arte plumario del Chaco y figuras de la Isla de Pascua. Confirmá días y horarios en la fuente. Más planes así: https://www.chehagamos.com/lugares/museo-etnografico-ambrosetti\n\nMúsica: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Un ataúd egipcio en Monserrat",
+    "caption": "Semana de rutina, no. Un museo con ataúd egipcio en Monserrat. Guardalo. #buenosaires #museos #monserrat #quehacer\n\nMúsica: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "sin-auto",
+    "nombre": "Sin Auto",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-19"
+  },
+  "music": "ninguna"
+}
