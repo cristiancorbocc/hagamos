@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-21",
+  "publishAt": "20:30",
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿La Torre Monumental o el tanque de agua? #Shorts",
+    "description": "Dos íconos de Retiro, un duelo: la Torre Monumental (1916, mirador, reloj con péndulo de más de 4 metros) contra el tanque de agua de 1915 que hoy es el Museo de Arquitectura y Diseño. ¿A o B? https://www.chehagamos.com/lugares/torre-monumental\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #retiro\nFotos: Eugenio Hansen, OFS (CC BY-SA 4.0), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/torre-monumental",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde «A o B» (duelo) armado solo en GitHub (19/12/2026): Torre Monumental contra el tanque de agua (Museo MARQ), en Retiro.",
+    "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arquitectura-y-dise%C3%B1o-marq",
+    "https://www.iprofesional.com/recreo/438225-buenos-aires-desde-arriba-los-mejores-miradores-para-observar-la-capital-federal"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Torre o tanque?",
+      "subtitle": "Retiro"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Torre o tanque? Dos íconos de Retiro, cero tibios.\n\nA: la Torre Monumental, de 1916, con mirador y un reloj con péndulo de más de 4 metros.\nB: el tanque de agua de 1915 que hoy es el Museo de Arquitectura y Diseño.\n\nComentá A o B. Y bancate los comentarios.\n\nCómo llegar y más lugares de Retiro en la guía: link en el perfil.\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Eugenio Hansen, OFS (CC BY-SA 4.0), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Wikimedia Commons.\n\n#buenosaires #retiro #quehacer"
+  },
+  "facebook": {
+    "text": "¿Torre Monumental o el tanque de agua? Dos íconos de Retiro: una torre de 1916 con mirador y un edificio de 1915 que hoy es museo. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/torre-monumental\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Eugenio Hansen, OFS (CC BY-SA 4.0), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Wikimedia Commons."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿La Torre o el tanque?",
+    "caption": "Retiro, dos íconos, cero tibios. ¿A o B? Comentá.\nCómo llegar y más lugares de Retiro en la guía: link en el perfil. #buenosaires #retiro #quehacer"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-19"
+  }
+}
