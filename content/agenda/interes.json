@@ -5,7 +5,7 @@
   "Dg_EyclD_Hs": {
    "handle": "usinadelarte",
    "fecha": "2026-12-15",
-   "interacciones": 140,
+   "interacciones": 141,
    "ids": [
     "teatrina-130ia0n"
    ]
@@ -29,7 +29,7 @@
   "Dg--_7zmbu2": {
    "handle": "ccmatienzo",
    "fecha": "2026-12-15",
-   "interacciones": 162,
+   "interacciones": 163,
    "ids": [
     "teatrina-1y3ibzf"
    ]
@@ -37,7 +37,7 @@
   "Dg-6ZtQyEV0": {
    "handle": "recorre.ba",
    "fecha": "2026-12-15",
-   "interacciones": 10121,
+   "interacciones": 10151,
    "ids": [
     "tba-wjjpoh",
     "cur-noche-de-las-librerias-2026"
@@ -46,7 +46,7 @@
   "Dg-8dn_JXk-": {
    "handle": "modernoba",
    "fecha": "2026-12-15",
-   "interacciones": 436,
+   "interacciones": 440,
    "ids": [
     "tba-wjjpoh",
     "cur-noche-de-las-librerias-2026"
@@ -55,7 +55,7 @@
   "Dg-QB3WRQSD": {
    "handle": "camaraturista",
    "fecha": "2026-12-15",
-   "interacciones": 4696,
+   "interacciones": 4701,
    "ids": [
     "tba-1a36w6l",
     "tba-182vmgv",
@@ -65,16 +65,15 @@
   "Dg-T2XGj1-h": {
    "handle": "bebopclub",
    "fecha": "2026-12-15",
-   "interacciones": 93,
+   "interacciones": 95,
    "ids": [
-    "bebop-club-ps26jv",
-    "cur-james-carter-quintet-bebop"
+    "bebop-club-ps26jv"
    ]
   },
   "Dg-uZOZDGoC": {
    "handle": "museomalba",
    "fecha": "2026-12-15",
-   "interacciones": 1633,
+   "interacciones": 1634,
    "ids": [
     "tba-19cteet",
     "cur-viva-frida-malba-2026"
@@ -128,10 +127,20 @@
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
   },
+  "Dg2d_qrkfYV": {
+   "handle": "museomalba",
+   "fecha": "2026-12-12",
+   "interacciones": 1508,
+   "ids": [
+    "tba-19cteet",
+    "cur-belkis-ayon-malba-2026",
+    "cur-viva-frida-malba-2026"
+   ]
+  },
   "Dg2ib7eFX8A": {
    "handle": "modoturista",
    "fecha": "2026-12-12",
-   "interacciones": 7541,
+   "interacciones": 7552,
    "ids": [
     "cur-juego-del-calamar-experience-ba-ferial"
    ]
@@ -181,7 +190,7 @@
   "Dg7ggZrR8pU": {
    "handle": "buenosairesrandom",
    "fecha": "2026-12-14",
-   "interacciones": 1994,
+   "interacciones": 2032,
    "ids": [
     "tba-1a36w6l",
     "tba-1mq2rvx"
@@ -198,7 +207,7 @@
   "Dg8gd53tgu_": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-14",
-   "interacciones": 500,
+   "interacciones": 501,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -206,7 +215,7 @@
   "Dg8if36JX4l": {
    "handle": "bebopclub",
    "fecha": "2026-12-14",
-   "interacciones": 798,
+   "interacciones": 801,
    "ids": [
     "bebop-club-1pieohg"
    ]
@@ -223,7 +232,7 @@
   "Dg8KDo1Pmf4": {
    "handle": "buenosaires",
    "fecha": "2026-12-14",
-   "interacciones": 1218,
+   "interacciones": 1230,
    "ids": [
     "tba-19xrp73"
    ]
@@ -295,7 +304,7 @@
   "Dg8Y8ykh-dB": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-14",
-   "interacciones": 772,
+   "interacciones": 773,
    "ids": [
     "tba-1a36w6l",
     "tba-182vmgv",
@@ -322,7 +331,7 @@
   "Dgn8ewMpD7m": {
    "handle": "destino.baires",
    "fecha": "2026-12-06",
-   "interacciones": 4711,
+   "interacciones": 4718,
    "ids": [
     "tba-145cge5"
    ]
@@ -346,7 +355,7 @@
   "DgsW2t7B3UC": {
    "handle": "amantesdelmorfi",
    "fecha": "2026-12-08",
-   "interacciones": 1085,
+   "interacciones": 1086,
    "ids": [
     "teatrina-1e3zopi"
    ]
@@ -423,7 +432,7 @@
   "DgyIlNLhbqW": {
    "handle": "turistaenbuenosaires",
    "fecha": "2026-12-10",
-   "interacciones": 1009,
+   "interacciones": 1011,
    "ids": [
     "tba-b9yr6m"
    ]
@@ -431,7 +440,7 @@
   "DhAvSHxp8aP": {
    "handle": "bebopclub",
    "fecha": "2026-12-16",
-   "interacciones": 27,
+   "interacciones": 29,
    "ids": [
     "teatrina-gm0ju7"
    ]
@@ -449,7 +458,7 @@
   "DhBafKbDeAq": {
    "handle": "baires.secreta",
    "fecha": "2026-12-16",
-   "interacciones": 1409,
+   "interacciones": 1435,
    "ids": [
     "cur-juego-del-calamar-experience-ba-ferial"
    ]
@@ -465,7 +474,7 @@
   "DhBQ256E36P": {
    "handle": "feriademataderos",
    "fecha": "2026-12-16",
-   "interacciones": 199,
+   "interacciones": 200,
    "ids": [
     "tba-1c9n07h",
     "cur-feria-de-mataderos-20-dic-2026",
@@ -475,7 +484,7 @@
   "DhBT6NFj4fA": {
    "handle": "buenosaires",
    "fecha": "2026-12-16",
-   "interacciones": 1696,
+   "interacciones": 1709,
    "ids": [
     "tba-182vmgv",
     "cur-un-sueno-navideno-colon-2026"
@@ -484,7 +493,7 @@
   "DhBU5-6JFUT": {
    "handle": "bebopclub",
    "fecha": "2026-12-16",
-   "interacciones": 243,
+   "interacciones": 247,
    "ids": [
     "bebop-club-50iqio",
     "cur-burin-de-urquiza-giunta-bebop"
@@ -501,7 +510,7 @@
   "DhBUyh2pS97": {
    "handle": "bebopclub",
    "fecha": "2026-12-16",
-   "interacciones": 21,
+   "interacciones": 22,
    "ids": [
     "teatrina-t1m4u2",
     "bebop-club-rq3x2l",
@@ -511,7 +520,7 @@
   "DhBYYglS9-S": {
    "handle": "elsanmartinctba",
    "fecha": "2026-12-16",
-   "interacciones": 1016,
+   "interacciones": 1021,
    "ids": [
     "ct-1x11g2d",
     "ct-12y1eqm",
@@ -521,7 +530,7 @@
   "DhBzVxTxhZY": {
    "handle": "theloniousbuenosaires",
    "fecha": "2026-12-16",
-   "interacciones": 63,
+   "interacciones": 64,
    "ids": [
     "teatrina-1krdve1"
    ]
@@ -537,7 +546,7 @@
   "DhD9UIOB87l": {
    "handle": "amartebsas",
    "fecha": "2026-12-17",
-   "interacciones": 511,
+   "interacciones": 519,
    "ids": [
     "tba-1c29myl",
     "cur-villancicos-belgrano-2026"
@@ -546,7 +555,7 @@
   "DhDTqP2sLMO": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-17",
-   "interacciones": 1507,
+   "interacciones": 1517,
    "ids": [
     "tba-wjjpoh",
     "cur-noche-de-las-librerias-2026"
@@ -555,7 +564,7 @@
   "DhEIBkBBHGm": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-17",
-   "interacciones": 52,
+   "interacciones": 53,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -563,7 +572,7 @@
   "DhEL0AWmMef": {
    "handle": "turismobuenosairesok",
    "fecha": "2026-12-17",
-   "interacciones": 89,
+   "interacciones": 92,
    "ids": [
     "tba-wjjpoh",
     "cur-noche-de-las-librerias-2026"
@@ -572,7 +581,7 @@
   "DhEPaQsuYXU": {
    "handle": "amartebsas",
    "fecha": "2026-12-17",
-   "interacciones": 160,
+   "interacciones": 162,
    "ids": [
     "tba-1c29myl",
     "cur-villancicos-belgrano-2026"
@@ -581,16 +590,15 @@
   "DhEZ7ZrCXJ5": {
    "handle": "bebopclub",
    "fecha": "2026-12-17",
-   "interacciones": 181,
+   "interacciones": 184,
    "ids": [
-    "bebop-club-ps26jv",
-    "cur-james-carter-quintet-bebop"
+    "bebop-club-ps26jv"
    ]
   },
   "DhF0CGCoDax": {
    "handle": "timeout.buenosaires",
    "fecha": "2026-12-18",
-   "interacciones": 246,
+   "interacciones": 248,
    "ids": [
     "tba-wjjpoh",
     "cur-noche-de-las-librerias-2026"
@@ -599,7 +607,7 @@
   "DhFe4_0SWd3": {
    "handle": "cinearte.cacodelphia",
    "fecha": "2026-12-18",
-   "interacciones": 2,
+   "interacciones": 3,
    "ids": [
     "teatrina-11dp5dk"
    ]
@@ -607,7 +615,7 @@
   "DhFhmM1FNM7": {
    "handle": "baires.secreta",
    "fecha": "2026-12-18",
-   "interacciones": 278,
+   "interacciones": 283,
    "ids": [
     "tba-wjjpoh",
     "cur-noche-de-las-librerias-2026"
@@ -616,7 +624,7 @@
   "DhG2ABkPQwr": {
    "handle": "vivoenpalermo_",
    "fecha": "2026-12-18",
-   "interacciones": 1188,
+   "interacciones": 1253,
    "ids": [
     "tba-1a36w6l",
     "tba-182vmgv",
@@ -626,7 +634,7 @@
   "DhGdNQzBrIm": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-18",
-   "interacciones": 980,
+   "interacciones": 1082,
    "ids": [
     "tba-1a36w6l"
    ]
@@ -642,17 +650,16 @@
   "DhGqyO5kfjh": {
    "handle": "museomalba",
    "fecha": "2026-12-18",
-   "interacciones": 544,
+   "interacciones": 640,
    "ids": [
     "teatrina-j9v4yk",
-    "teatrina-eywut1",
-    "cur-diciembre-negro-malba-2026"
+    "teatrina-eywut1"
    ]
   },
   "DhGRd82kd4-": {
    "handle": "ccmatienzo",
    "fecha": "2026-12-18",
-   "interacciones": 143,
+   "interacciones": 149,
    "ids": [
     "teatrina-1y3ibzf"
    ]
@@ -660,7 +667,7 @@
   "DhGXP-HMW_3": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-18",
-   "interacciones": 7702,
+   "interacciones": 8924,
    "ids": [
     "tba-1a36w6l"
    ]
@@ -668,7 +675,7 @@
   "DhHC8O0h85m": {
    "handle": "vivoenpalermo_",
    "fecha": "2026-12-18",
-   "interacciones": 195,
+   "interacciones": 220,
    "ids": [
     "tba-1a36w6l",
     "tba-182vmgv",
@@ -678,7 +685,7 @@
   "DhHFHf1h5l4": {
    "handle": "vivoenpalermo_",
    "fecha": "2026-12-18",
-   "interacciones": 274,
+   "interacciones": 337,
    "ids": [
     "tba-1a36w6l",
     "tba-182vmgv",
