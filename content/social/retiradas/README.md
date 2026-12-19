@@ -12,3 +12,7 @@ Piezas armadas que no salen (el robot solo mira `cola/`). Quedan acá por si sir
   repetido en el mes. Las dos del 14/12 repetían tema de la semana (parques del 13/12, pizzerías del 12/12) y lugares
   (Güerrín, El Imperio). La de las 20:30 del 14/12 (ranking de barrios) pasó a las 15:30 y la de Corrientes de las
   15:30 a las 18:30, con Los Inmortales y La Ópera en lugar de Las Cuartetas y Cadore (ya habían salido en el mes).
+- `2026-12-21-8` (A o B Torre Monumental contra el tanque de agua, 20:30): la Torre ya salió el 16/12 en «¿De qué barrio
+  es?» (`2026-12-16-3`), así que el armador la frenó por la regla de nada repetido en 14 días (dueño 18/12) y su falta
+  trababa la cola de todo el lunes. Sale del 21/12 el 19/12/2026; el contenido de la pieza quedó en
+  `remotion/moldes/auto/retiradas/` por si sirve de base. El turno de las 20:30 del lunes queda libre para un duelo nuevo.

@@ -166,8 +166,11 @@ jobs:
             if ! node scripts/social/validate.mjs "$d" > /tmp/val.txt 2>&1; then
               cat /tmp/val.txt
               python3 - "$FALTAN" /tmp/val.txt <<'PY'
-          import sys, re
-          faltan = set(sys.argv[1].split()); malo = None; ok = True
+          import sys, re, json
+          # FALTAN llega como lista JSON (["2026-12-21-3", …]), no separada por espacios (19/12: frenaba la cola entera).
+          try: faltan = set(json.loads(sys.argv[1] or "[]"))
+          except ValueError: faltan = set(sys.argv[1].split())
+          malo = None; ok = True
           for l in open(sys.argv[2]):
               m = re.match(r"✗ (\S+)", l)
               if m: malo = m.group(1); ok = ok and malo in faltan; continue
