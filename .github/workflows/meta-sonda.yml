@@ -1,0 +1,48 @@
+# Sonda de solo lectura de las métricas de Meta (dueño, 18/12/2026): qué métricas por pieza y por cuenta responden de
+# verdad en Instagram y Facebook (seguidores, vistas, alcance, interacciones). No publica ni cambia nada.
+# Corre sola cuando cambia el script y a mano desde Actions. Deja content/social/meta-sonda.json en main.
+name: Sonda de métricas de Meta
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/social/meta-sonda.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meta-sonda
+  cancel-in-progress: true
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar
+        run: npm ci --no-audit --no-fund
+      - name: Probar las métricas
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: node scripts/social/meta-sonda.mjs
+      - name: Guardar en main
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/social/guardar.mjs -m "Redes: sonda de métricas de Meta [skip ci]" content/social/meta-sonda.json

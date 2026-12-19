@@ -30,6 +30,8 @@ import { archivosEnv, fetchRawHtml, loadKey } from './firecrawl-scrape.mjs';
 import { gastoHoy, leerLibro, registrarGasto, yaLeidaHoy } from './lib/firecrawl-gasto.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { QUIEN_LIBRO, decidirNavegador, leerConNavegador } from './lib/navegador-lector.mjs';
 import {
   agendaConPagina,
   armarAgenda,
@@ -141,15 +143,33 @@ async function fetchHtml(url: string, { planB = true }: { planB?: boolean } = {}
   if (response.ok) return response.text();
   // Plan B (dueño, 12/12/2026): si la fuente bloquea al robot (403), se lee por Firecrawl, solo con clave cargada.
   // Los sitios privados de solo hechos no lo usan: si bloquean, no se insiste.
-  const key = planB && response.status === 403 ? loadKey(process.env, archivosEnv()) : '';
-  if (!key) throw new Error(`respondió ${response.status}`);
+  if (!planB || response.status !== 403) throw new Error(`respondió ${response.status}`);
+  const key = loadKey(process.env, archivosEnv());
+  const libro = leerLibro();
+  // Navegador propio gratis (dueño, 18/12/2026): cuando Firecrawl no tiene clave, saldo ni tope, o falla, o con
+  // FIRECRAWL_SOLO_NAVEGADOR=1. Anota la lectura con c:0 y quien='navegador'. Sin Chromium sigue como antes.
+  const conNavegador = async (motivo: string): Promise<string> => {
+    try {
+      const { html } = await leerConNavegador(url);
+      registrarGasto({ quien: QUIEN_LIBRO, url, creditos: 0 });
+      console.log(`plan B: ${url} respondió 403 y se leyó por el navegador propio (${motivo})`);
+      return html as string;
+    } catch (e) {
+      throw new Error(`respondió 403 y el navegador propio tampoco pudo (${e instanceof Error ? e.message : e})`);
+    }
+  };
+  if (decidirNavegador({ hayClave: !!key }).usar) return conNavegador(key ? 'FIRECRAWL_SOLO_NAVEGADOR=1' : 'sin clave de Firecrawl');
   // Prioridad alta (dueño, 14/12/2026): no mira el ritmo de los curadores, pero desde el 18/12 tiene tope diario propio
   // (40 % del ritmo por día, ver firecrawl-presupuesto.mjs) y no relee la misma fuente dos veces en el día.
-  const libro = leerLibro();
   if (yaLeidaHoy(libro, 'import-events', url)) throw new Error(`respondió ${response.status} y esa fuente ya se leyó hoy por Firecrawl`);
   const permiso = decidir(await saldoFirecrawl(key), leerConfig(), { prioridad: 'alta', gasto: { alta: gastoHoy(libro, { quien: 'import-events' }), total: gastoHoy(libro) } });
-  if (!permiso.ok) throw new Error(`respondió ${response.status} y Firecrawl no se usa: ${permiso.motivo}`);
-  const html = await fetchRawHtml(url, key);
+  if (decidirNavegador({ hayClave: true, permiso }).usar) return conNavegador(`Firecrawl en pausa: ${permiso.motivo}`);
+  let html: string;
+  try {
+    html = await fetchRawHtml(url, key);
+  } catch (e) {
+    return conNavegador(`Firecrawl falló: ${e instanceof Error ? e.message.slice(0, 80) : e}`);
+  }
   registrarGasto({ quien: 'import-events', url, creditos: 1 });
   console.log(`plan B: ${url} respondió 403 y se leyó por Firecrawl`);
   return html;

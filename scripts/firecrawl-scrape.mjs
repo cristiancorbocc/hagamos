@@ -13,7 +13,9 @@
 //   2. Intento directo con navegador común: si la página ya trae el texto o datos de eventos (JSON-LD), 0 créditos.
 //   3. Presupuesto: si el gasto del período va adelantado al ritmo parejo (scripts/lib/firecrawl-presupuesto.mjs),
 //      sale con código 3 y no gasta: el curador sigue sin esa fuente, la anota en la bitácora y la mira otro día.
-//   4. Recién ahí, Firecrawl (1 crédito por página, desde Argentina y nunca con el proxy caro: DESDE_ARGENTINA).
+//   4. Navegador propio gratis (scripts/lib/navegador-lector.mjs, Chromium sin cabeza): sin clave, sin saldo o tope, si
+//      Firecrawl falla, o siempre con FIRECRAWL_SOLO_NAVEGADOR=1. 0 créditos; si Chromium no está, sigue como antes.
+//   5. Recién ahí, Firecrawl (1 crédito por página, desde Argentina y nunca con el proxy caro: DESDE_ARGENTINA).
 //      Al final informa el saldo que queda.
 //
 // Clave: FIRECRAWL_API_KEY en el entorno (GitHub Secrets o el entorno de la rutina) o en .env.local / .env (nunca
@@ -26,6 +28,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { gastoHoy, leerLibro, registrarGasto } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
+import { QUIEN_LIBRO, decidirNavegador, leerConNavegador } from './lib/navegador-lector.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
 export const ENDPOINT = 'https://api.firecrawl.dev/v2/scrape';
@@ -207,14 +210,35 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
       process.exit(0);
     }
   }
+  // Plan B gratis (dueño, 18/12/2026): navegador propio (Chromium sin cabeza) cuando Firecrawl no tiene clave, saldo o
+  // falla, o siempre con FIRECRAWL_SOLO_NAVEGADOR=1. Cuenta en el libro con c:0 y quien='navegador'.
+  const conNavegador = async (motivo) => {
+    console.error(`firecrawl: ${url} por el navegador propio (${motivo})`);
+    try {
+      const { markdown } = await leerConNavegador(url, { esperar: waitFor });
+      registrarGasto({ quien: QUIEN_LIBRO, url, creditos: 0 });
+      console.error(`firecrawl: ok ${url} por navegador (${markdown.length} caracteres, ${fechaBA()}, 0 créditos)`);
+      guardarCache(url, waitFor, `${markdown}\n`);
+      process.stdout.write(`${markdown}\n`);
+      return true;
+    } catch (e) {
+      console.error(`firecrawl: el navegador tampoco pudo leer ${url}: ${e instanceof Error ? e.message : e}`);
+      return false;
+    }
+  };
   const key = loadKey(process.env, archivosEnv());
-  if (!key) {
-    console.error('firecrawl: sin FIRECRAWL_API_KEY, el plan B no está disponible (seguí sin esta fuente y anotalo en la bitácora)');
-    process.exit(2);
+  if (decidirNavegador({ hayClave: !!key }).usar && (process.env.FIRECRAWL_SOLO_NAVEGADOR === '1' || !key)) {
+    if (await conNavegador(key ? 'FIRECRAWL_SOLO_NAVEGADOR=1' : 'sin FIRECRAWL_API_KEY')) process.exit(0);
+    if (!key) {
+      console.error('firecrawl: sin FIRECRAWL_API_KEY, el plan B no está disponible (seguí sin esta fuente y anotalo en la bitácora)');
+      process.exit(2);
+    }
+    process.exit(1);
   }
   const saldo = await saldoFirecrawl(key);
   const permiso = decidir(saldo, leerConfig(), { gasto: { total: gastoHoy(leerLibro()) } });
-  if (!permiso.ok) {
+  if (decidirNavegador({ hayClave: true, permiso }).usar) {
+    if (await conNavegador(permiso.motivo)) process.exit(0);
     console.error(`firecrawl: no se lee ${url}: ${permiso.motivo}. Seguí sin esta fuente, anotala en la bitácora como pendiente y probá otro día.`);
     process.exit(3);
   }
@@ -237,7 +261,9 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
     guardarCache(url, waitFor, `${out.markdown}\n`);
     process.stdout.write(`${out.markdown}\n`);
   } catch (e) {
-    console.error(`firecrawl: no se pudo leer ${url}: ${e instanceof Error ? e.message : e}`);
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(`firecrawl: no se pudo leer ${url}: ${msg}`);
+    if (decidirNavegador({ hayClave: true, fallo: msg }).usar && (await conNavegador(`Firecrawl falló: ${msg.slice(0, 80)}`))) process.exit(0);
     process.exit(1);
   }
 }

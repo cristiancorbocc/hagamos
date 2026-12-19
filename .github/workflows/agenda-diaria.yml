@@ -57,6 +57,16 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Navegador propio gratis (dueño, 18/12/2026): plan B de Firecrawl para fuentes que bloquean (403). Chromium cacheado
+      # por versión de Playwright; si la descarga falla, el robot sigue como antes (sin ese plan B).
+      - name: Cache de Chromium
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Instalar Chromium (con la caché, solo las librerías del sistema)
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium
       - name: Importar agenda y aplicar el Quality Gate
         # Plan B (dueño, 12/12/2026): si una fuente le responde 403 al robot, se lee por Firecrawl (solo ese paso ve la clave).
         env:

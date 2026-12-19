@@ -15,6 +15,11 @@
 
 ## Armá tu salida pasa a plan resuelto (18/12/2026, dueño: camino C, "de catálogo a plan resuelto")
 Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min a pie, tarde o noche, bajo techo a elección (el clima solo lo sugiere, para que el link reproduzca el plan), "Cambiar este paso" y link con los pasos fijados. Sin votación (decisión del 16/12): las opciones se mandan juntas por WhatsApp. Código en `src/salida/plan.ts`.
+## Hueco de Firecrawl, Pinterest vigilado y métricas reales de Meta (18/12/2026, dueño: «¿será que lo podés hacer vos el scraping?», «hacele seguimiento para que no vuelva a ocurrir» y «probá la API real de Meta»)
+- Firecrawl no se paga: cuando no hay saldo, tope o falla, los curadores leen con un navegador propio sin cabeza (Playwright + Chromium, gratis en GitHub y en la PC), respetando robots.txt; cada lectura queda en el libro con `quien: navegador` y 0 créditos. Las pistas de Instagram siguen solo por Meta (Instagram pide login).
+- Pinterest: semáforo en el parte y alarma por mail si pasan >8 h sin pin en horario o hay 2 errores seguidos; si se pierde el tablero, reintenta una vez buscándolo o creándolo.
+- Meta: sonda de solo lectura que prueba cada métrica por separado en las últimas piezas de IG y FB; `publish.mjs` pide solo las que responden.
+
 ## Redes 100% autónomas desde el 21/12: los moldes salen sin ok del dueño y aprenden de los seguidores (18/12/2026, dueño: «A partir de todo el contenido nuevo que se arme debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad es aumentar seguidores en todas las redes»)
 
 - Responde RED-47: ni reservas ni ok 24 h antes; lo aprobado por el dueño llega hasta el domingo 20/12 y desde el lunes 21/12 la rutina de redes (06:00 y 14:00, `trig_01UVC7AjynJQFc7zD8p43qXM`, prompt nuevo) escribe pieza y cola 48 h antes, revisa la hoja de cada video contra la lista de control y corrige sola. La cola lleva `revision: { por: "robot" }` y el sello del video dice «robot (molde aprobado por el dueño)».

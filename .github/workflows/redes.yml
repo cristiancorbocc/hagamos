@@ -411,3 +411,12 @@ jobs:
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/social/guardar.mjs -m "Redes: videos adelantados de los próximos turnos" public/redes content/social/mapas || echo "::warning::Los videos adelantados quedan para el guardado del final del turno."
+      # Vigía de Pinterest (dueño, 18/12/2026): el paso de Pinterest corre con continue-on-error, así que un pin que no sale
+      # dejaba la corrida en verde y nadie se enteraba (días sin pines hasta el 18/12). Este paso solo LEE: falla si pasaron
+      # más de 8 h de horario de publicación sin pin o si las 2 últimas corridas dieron error; con 2 corridas de Redes
+      # seguidas en rojo, la alarma de robots abre el aviso a chehagamos@gmail.com nombrando este paso.
+      - name: Pinterest vigía (sin pines o errores seguidos)
+        if: ${{ always() && github.event_name != 'push' }}
+        env:
+          PINTEREST_POR_DIA: ${{ vars.PINTEREST_POR_DIA }}
+        run: node scripts/social/pinterest-vigia.mjs

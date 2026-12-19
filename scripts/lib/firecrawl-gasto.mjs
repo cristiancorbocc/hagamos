@@ -64,3 +64,9 @@ export function gastoPorQuien(libro, desde = '') {
   for (const l of libro) if (Date.parse(l.at) >= t) m.set(l.quien, (m.get(l.quien) ?? 0) + (Number(l.c) || 0));
   return [...m].sort((a, b) => b[1] - a[1]).map(([quien, creditos]) => ({ quien, creditos }));
 }
+
+/** Lecturas (no créditos) de un `quien` desde una fecha ISO: sirve para el navegador propio, que cuesta c:0. */
+export function lecturasDe(libro, quien, desde = '') {
+  const t = desde ? Date.parse(desde) : 0;
+  return libro.filter((l) => l.quien === quien && Date.parse(l.at) >= t).length;
+}

@@ -67,6 +67,8 @@ agenda vence sola). Con amarillo o rojo, la corrida siguiente de los curadores (
 hasta volver a pasar 1100, con la misma verificación de siempre. Los lugares rinden más que la agenda: no vencen.
 Fuentes que rindieron el 14/12 para lugares: ver la entrada de ese día en `content/learnings-log.md`.
 
+**18/12/2026 (dueño: "no quiero pagar"):** plan B gratis `scripts/lib/navegador-lector.mjs` (Chromium sin cabeza, Playwright). `firecrawl-scrape.mjs` y el robot de agenda (403) lo usan sin clave, sin saldo/tope, si Firecrawl falla o con `FIRECRAWL_SOLO_NAVEGADOR=1`; 0 créditos, anotado en el libro como `navegador`. Respeta robots.txt; sin Chromium falla limpio y sigue como antes.
+
 ## Presupuesto de Firecrawl (dueño, 14/12/2026: "no quedarnos sin créditos pero tener la agenda más que completa")
 
 El plan trae 1000 créditos por período mensual (1 por página leída; 2 por búsqueda). El 14/12 se habían gastado 546 en

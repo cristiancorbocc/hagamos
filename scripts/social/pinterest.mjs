@@ -26,6 +26,7 @@ import { BRAND, INK, PAPER, SUN, rect, text, wordmarkSvg } from './render.mjs';
 import { findSecrets } from '../security/gate.mjs';
 // Lo que decide si toca un pin (claves, pausa, ventana, cupo y espera) vive en pinterest-turno.mjs, sin paquetes de
 // npm: redes.yml lo consulta antes de instalarlos (09/12/2026). Se re-exporta para seguir importándolo desde acá.
+import { ERRORES, motivoCorto } from '../lib/pinterest-semaforo.mjs';
 import { HISTORIAL, ba, clavesFaltantes, decidir, leerHistorial, pinReady, porDia } from './pinterest-turno.mjs';
 export {
   CLAVES_PINTEREST,
@@ -657,7 +658,21 @@ export async function tableroId(t, token, env = process.env) {
   return (await pinApi('/boards', { method: 'POST', json: { name, description: t.description, privacy: 'PUBLIC' }, token, env })).id;
 }
 
+/** ¿El error de la API es por el tablero (no existe, id viejo, nombre rechazado)? Se reintenta una vez buscándolo de nuevo. */
+export const errorDeTablero = (e) => /board/i.test(String(e?.message)) && /(404|not found|does not exist|invalid|400)/i.test(String(e?.message));
+
+/** Publica el pin; si falla por el tablero, vuelve a buscarlo por nombre (o lo crea) y reintenta UNA vez (18/12/2026). */
 export async function publicarPin(p, jpg, token, env = process.env) {
+  try {
+    return await publicarPinUna(p, jpg, token, env);
+  } catch (e) {
+    if (!errorDeTablero(e)) throw e;
+    console.log(`::notice::Pinterest: el tablero falló (${String(e.message).slice(0, 80)}); se busca de nuevo y se reintenta una vez.`);
+    return publicarPinUna(p, jpg, token, env);
+  }
+}
+
+async function publicarPinUna(p, jpg, token, env = process.env) {
   const board_id = await tableroId(datosTablero(p), token, env);
   const data = await pinApi('/pins', {
     method: 'POST',
@@ -680,6 +695,19 @@ function anotar(entry) {
   const h = [...leerHistorial(), entry].filter((x) => Date.parse(x.at) >= corte);
   mkdirSync('content/social', { recursive: true });
   writeFileSync(HISTORIAL, JSON.stringify(h, null, 2) + '\n');
+}
+
+/** Una fila por corrida fallida (la leen el semáforo del parte y el vigía de redes.yml). Se queda 30 días. */
+function anotarError(e) {
+  try {
+    const corte = Date.now() - 30 * 864e5;
+    const previo = existsSync(ERRORES) ? JSON.parse(readFileSync(ERRORES, 'utf8')) : [];
+    const h = [...previo, { at: new Date().toISOString(), motivo: motivoCorto(e?.message), mensaje: String(e?.message).slice(0, 200) }].filter((x) => Date.parse(x.at) >= corte);
+    mkdirSync('content/social', { recursive: true });
+    writeFileSync(ERRORES, JSON.stringify(h, null, 2) + '\n');
+  } catch {
+    /* anotar el error nunca rompe el turno */
+  }
 }
 
 // ---------- Fuentes ----------
@@ -819,6 +847,7 @@ if (process.argv[1]?.endsWith('pinterest.mjs')) {
       anotar({ clave: clave(p), path: p.path, tipo: p.tipo, origen: p.origen ?? null, temporada: p.temporada ?? null, tablero: p.tablero, id: r.id, url: r.url, sandbox: process.env.PINTEREST_SANDBOX === 'true', at: new Date().toISOString() });
       console.log(`Pinterest publicado: ${r.url} (${p.tipo}${p.origen ? ' del día' : ''} → ${datosTablero(p).name})`);
     } catch (e) {
+      anotarError(e);
       console.log(`::warning::Pinterest: ${String(e.message).slice(0, 200)}`);
     }
   } else {

@@ -10,9 +10,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import {
   AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
+import { ERRORES, evaluarPinterest } from './lib/pinterest-semaforo.mjs';
 import { lineaSeguidores } from './lib/seguidores.mjs';
 import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
-import { gastoPorQuien, leerLibro } from './lib/firecrawl-gasto.mjs';
+import { gastoPorQuien, lecturasDe, leerLibro } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
 import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
@@ -238,7 +239,7 @@ if (!SIN_RED) {
     const p = decidir(saldo, leerConfig());
     agenda.nota += ` · Firecrawl: quedan ${saldo.restante} de ${saldo.plan} hasta el ${saldo.fin.slice(8, 10)}/${saldo.fin.slice(5, 7)} (${p.porDia} por día)${p.ok ? '' : ', curadores en pausa por ritmo'}`;
     const porQuien = gastoPorQuien(leerLibro(), saldo.inicio);
-    agenda.nota += ` · gasto del período por quién: ${porQuien.length ? porQuien.map((g) => `${g.quien} ${g.creditos}`).join(', ') : 'sin registros todavía'}`;
+    agenda.nota += ` · gasto del período por quién: ${porQuien.length ? porQuien.map((g) => `${g.quien} ${g.creditos}`).join(', ') : 'sin registros todavía'} · lecturas gratis por el navegador propio: ${lecturasDe(leerLibro(), 'navegador', saldo.inicio)}`;
     if (saldo.restante < 50) agenda.estado = peor(agenda.estado, ROJO);
     else if (!p.ok) agenda.estado = peor(agenda.estado, AMARILLO);
   }
@@ -277,19 +278,26 @@ try {
 } catch (e) {
   fallosRedes = { estado: AMARILLO, nota: `no se pudo leer (${e.message.slice(0, 100)})` };
 }
+let pinterest = null;
+try {
+  const leerLista = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []);
+  pinterest = evaluarPinterest({ historial: leerLista('content/social/pinterest-historial.json'), errores: leerLista(ERRORES), nowMs: now });
+} catch (e) {
+  pinterest = { estado: AMARILLO, nota: `no se pudo medir (${e.message.slice(0, 100)})` };
+}
 let seguidores = null;
 try {
   seguidores = lineaSeguidores(leerJson('content/social/datos/seguidores.json'), hoy);
 } catch {
   seguidores = null;
 }
-const { general, md } = armarParte({ seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
+const { general, md } = armarParte({ pinterest, seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes, pinterest }, null, 2)}\n`,
 );
-const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda, pinterest].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
 if (rojos && process.argv.includes('--estricto')) process.exit(1);

@@ -80,6 +80,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/security/gate.mjs` | Control de seguridad (secretos, historial, workflows, cabeceras, dependencias) |
 | `.claude/skills/watch/watch.mjs` | Mirar un video local con pocos cuadros (solo manual, nunca en workflows) |
 | `scripts/firecrawl-scrape.mjs` | Curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`; automático si WebFetch vuelve vacío; en worktrees lee la clave de la copia principal) |
+| `scripts/lib/navegador-lector.mjs` | Plan B gratis de Firecrawl (18/12/2026): Chromium sin cabeza (Playwright) → Markdown; lo usan `firecrawl-scrape.mjs` e `import-events.ts` sin clave, sin saldo, si Firecrawl falla o con `FIRECRAWL_SOLO_NAVEGADOR=1`; respeta robots.txt, solo http(s) públicos; libro con `quien=navegador`, `c:0`; sin Chromium (`npx playwright install chromium`) sigue como antes |
 | `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía, JSON-LD y SEO técnico (`check-seo.mjs --reporte` → `content/seo/auditoria.md`) |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
 | `scripts/qa-flujos.mjs` | Recorridos de UX en el celular (volver con filtros, sin pantallas vacías, barra fija, táctiles) |
