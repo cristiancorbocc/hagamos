@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **16/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar. Última actualización: **18/12/2026**.
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
@@ -40,6 +40,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (11/12/2026; el detalle completo está en `DECISIONS.md`, "Registro de cambios del 10 y 11/12")
 
+- **Siguiente nivel: caminos B y C (18/12, dueño: «Avanza con B y C»):** B = ser dueños de las búsquedas por fecha; ya hay páginas de Carnaval, San Valentín, Semana Santa, 1/5, 25/5, 9/7 y los findes de febrero 2027, y las fichas responden «¿A qué hora es…?». C = «Armá tu salida» como plan resuelto, hecho el mismo día (ver abajo). 👤 Pendiente: decidir si se habilita una cita semanal (camino A). Detalle en `DECISIONS.md`.
 - **Respaldo diario y "Instructivo para LLM" (17/12, dueño):** toda la carpeta se copia sola al Drive de chehagamos@ cada día a las 23:00, claves incluidas (ver la tabla de arriba). `INSTRUCTIVO_LLM.md` explica el proyecto a cualquier modelo y cómo replicarlo en otra provincia (qué es genérico, qué está atado a Buenos Aires, cuentas propias, qué no entregar). Mantenerlo al día si cambia la arquitectura.
 - **"Mi lista" para compartir (15/12, dueño: "es como un carrito pero es una lista para compartir"):** el botón "Guardar" pasó a ser **"+ Mi lista"** (con texto en las tarjetas de agenda, lugares y escapadas; "Agregar a mi lista" en cada ficha). La primera vez explica cómo funciona; el panel "Mi lista" muestra los 3 pasos y manda **la lista entera por WhatsApp** (hasta 12): agrupada por día con la fecha ("Viernes 18 de diciembre"), después "Varios días" y "Cuando quieran", con el link limpio a cada ficha y sin horarios ni precios. Al pasar el mouse por una tarjeta (solo compu) sale un resumen de 2 oraciones como mucho. Mide `share` con label `lista_whatsapp`. **Sin votación desde el 16/12** (dueño: "no los hagas votar… cada plan un link y listo"): los links viejos de /votar muestran "Te pasaron estos planes".
 - **Desafío del día más creativo (15/12, dueño: "es monótono, siempre preguntás por el barrio"; "compartir por redes"; "más Albus"):** 7 clases de pregunta al estilo de Famoso por barrio (¿Quién soy? con hitos, Momento de película, Línea de tiempo, El intruso del barrio, Vecinos famosos, ¿De qué barrio es?, ¿En qué década?); cada día 5 distintas, en otro orden, todas con una sola respuesta verdadera (tests). Compartir: imagen 1080×1920 para historias con Albus (se dibuja en el navegador, sin respuestas), WhatsApp, Facebook, Threads, Telegram, X y copiar. Albus se asoma en la placa de cada pregunta, reacciona y al final levanta "¡Compartilo!" sobre la imagen.

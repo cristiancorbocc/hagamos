@@ -25,6 +25,8 @@ function parseTimeInfo(text: string): TimeInfo | null {
   if (!HAS_TIME.test(text)) return null;
   // Fuera fechas (“del 12 al 25 de noviembre”) para no confundir días con horas.
   const t = text
+    // “jue 11/03, 21:00 h”: el 03 es el mes, no una hora (18/12/2026, salía “a las 3 y 21 h”).
+    .replace(/(?<![\d:.])\d{1,2}\/\d{1,2}(?:\/\d{2,4})?(?![\d:])/g, ' ')
     // “sábado 14, 20 h”: el 14 es el día, no una hora.
     .replace(/\b(lunes|martes|miercoles|jueves|viernes|sabados?|domingos?)\s+\d{1,2}\b(?!\s*(?:h\b|hs\b|horas?\b|[:.]\d|a\s+\d))/g, '$1')
     .replace(/\b(?:del|al|el)\s+\d{1,2}(?:\s+de\s+[a-z]+)?/g, ' ').replace(/\b\d{1,2}\s+de\s+[a-z]+/g, ' ');

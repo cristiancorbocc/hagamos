@@ -3,6 +3,7 @@
 import { displayTitle, formatLongDay } from './agenda';
 import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
+import { timeLabel, timeOn } from './times';
 
 type Ev = Pick<AgendaEvent, 'title' | 'category' | 'venue' | 'address' | 'barrio' | 'start' | 'end' | 'schedule' | 'free' | 'ticketUrl' | 'sourceName' | 'recurring'>;
 
@@ -32,11 +33,15 @@ export function eventSummary(e: Ev, today: string): { text: string; faq: Array<{
   const cat = (CATEGORY_INFO[e.category as Category]?.label ?? e.category).toLowerCase();
   const place = where(e);
   const schedule = e.schedule.trim().replace(/\.$/, '');
+  const hora = !e.recurring && e.start === e.end ? timeOn(e, e.start) : null;
   const text = `${title} es una propuesta de ${cat}${place ? ` en ${place}` : ''}, en la Ciudad de Buenos Aires, ${eventWhen(e, today)}. ${schedule ? `Días y horarios: ${schedule}. ` : ''}${eventPrice(e)}`;
   return {
     text,
     faq: [
       { q: `¿Cuándo es ${title}?`, a: `${eventWhen(e, today).replace(/^./, (c) => c.toUpperCase())}.${schedule ? ` Días y horarios: ${schedule}.` : ''}` },
+      // "¿A qué hora es…?" (18/12/2026): 4 de las 5 búsquedas con más impresiones preguntaban la hora (final de polo).
+      // Solo con un día y una hora que la fuente publica sin ambigüedad (timeOn); si no, la pregunta no va.
+      ...(hora ? [{ q: `¿A qué hora es ${title}?`, a: `${hora.kind === 'range' ? 'Es' : hora.times.length > 1 ? 'Hay funciones a las' : 'Empieza a las'} ${timeLabel(hora)}, según ${e.sourceName}. Antes de ir, confirmá el horario en la fuente.` }] : []),
       ...(place ? [{ q: `¿Dónde es ${title}?`, a: `En ${[e.venue, e.address, e.barrio].filter(Boolean).join(', ')}, Ciudad de Buenos Aires.` }] : []),
       { q: `¿Cuánto cuesta ${title}?`, a: `${eventPrice(e)} Dato de ${e.sourceName}; antes de ir, confirmalo en la fuente.` },
     ],

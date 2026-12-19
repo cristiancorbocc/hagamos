@@ -43,6 +43,9 @@ describe('hora de inicio desde el texto de la fuente', () => {
     expect(on('Jueves, viernes y sábados', '2026-11-14')).toBeNull();
     expect(on('Del 15 de septiembre al 28 de noviembre, de lunes a sábados de 11 a 20 horas', '2026-11-14')).toBe('de 11 a 20 h');
     expect(scheduleSegments('A partir del 5 de noviembre')).toEqual([]);
+    // Fecha numérica de la fuente (AllAccess): el mes no es una hora.
+    expect(on('jue 11/03, 21:00 h. Entradas en AllAccess.', '2027-03-11')).toBe('21 h');
+    expect(on('Sábado 14/11/2026 a las 20 h', '2026-11-14')).toBe('20 h');
   });
 
   it('datos estructurados: fecha con hora solo si hay una única función ese día', () => {

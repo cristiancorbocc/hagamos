@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Siguiente nivel del producto: caminos B y C (18/12/2026, dueño: «Avanza con B y C»)
+
+- Diagnóstico (foto del 18/12): 431 sesiones en diciembre (proyección ~750 contra 2.000); Google trae el 56 % y las
+  páginas por fecha son las que funcionan; las redes trajeron 37 sesiones en el mes. Mucha oferta, poca demanda.
+- **B, dueños de las búsquedas por fecha (en marcha):** cada fecha grande tiene su página publicada semanas antes
+  (`src/events/fechas.ts`, se indexa 45 días antes). El 18/12 se sumaron Carnaval (lunes 8/2), San Valentín, Semana
+  Santa (Viernes Santo 26/3), 1/5, 25/5, 9/7 y los 4 findes de febrero de 2027. Las fichas de evento de un solo día con
+  hora clara responden «¿A qué hora es…?» (4 de las 5 búsquedas con más impresiones preguntaban la hora).
+- **C, «Armá tu salida» como plan resuelto:** itinerario de 2–3 pasos en la misma zona, listo para mandar al grupo.
+  Hecho el 18/12 (sección siguiente).
+- **A, cita semanal (WhatsApp o mail) queda en pausa** por la regla del 07/12 de no hacer comunicaciones salientes.
+  Es la siguiente decisión del dueño.
+
 ## Armá tu salida pasa a plan resuelto (18/12/2026, dueño: camino C, "de catálogo a plan resuelto")
 Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min a pie, tarde o noche, bajo techo a elección (el clima solo lo sugiere, para que el link reproduzca el plan), "Cambiar este paso" y link con los pasos fijados. Sin votación (decisión del 16/12): las opciones se mandan juntas por WhatsApp. Código en `src/salida/plan.ts`.
 ## Redes 100% autónomas desde el 21/12: los moldes salen sin ok del dueño y aprenden de los seguidores (18/12/2026, dueño: «A partir de todo el contenido nuevo que se arme debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad es aumentar seguidores en todas las redes»)
