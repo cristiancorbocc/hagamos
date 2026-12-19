@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T17:58:51.314Z",
+  "fetchedAt": "2026-12-19T18:30:15.577Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 79,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
-        "reach": 80,
-        "views": 96,
+        "reach": 83,
+        "views": 99,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 4190,
-        "ig_reels_video_view_total_time": 343622
+        "ig_reels_avg_watch_time": 4195,
+        "ig_reels_video_view_total_time": 356659
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 127,
-        "views": 138,
+        "reach": 128,
+        "views": 141,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9097,
-        "ig_reels_video_view_total_time": 1173528
+        "ig_reels_avg_watch_time": 9251,
+        "ig_reels_video_view_total_time": 1211917
       }
     },
     {
@@ -64,21 +64,27 @@
     {
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
-      "comments_count": 6,
-      "like_count": 11,
+      "comments_count": 7,
+      "like_count": 13,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 525,
-        "views": 596,
+        "reach": 544,
+        "views": 623,
         "saved": 0,
         "shares": 2,
-        "total_interactions": 19,
-        "ig_reels_avg_watch_time": 11035,
-        "ig_reels_video_view_total_time": 5826808
+        "total_interactions": 22,
+        "ig_reels_avg_watch_time": 10880,
+        "ig_reels_video_view_total_time": 5940958
       },
       "comments": [
+        {
+          "id": "18208373482379093",
+          "text": "A A OBVIO LA BOMBONERA",
+          "timestamp": "2026-12-19T18:23:25+0000",
+          "answered": false
+        },
         {
           "id": "18117563098879851",
           "text": "River y river lcdlgrr🤍❤️🤍🐓🐔",

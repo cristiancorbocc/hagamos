@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-19T17:58:54.242Z",
+  "fetchedAt": "2026-12-19T18:33:08.299Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111754447566504",
+      "createdAt": "2026-12-19T18:31:28+0000",
+      "url": "https://www.facebook.com/reel/1826594685298515/",
+      "text": "El Jardín Japonés de Palermo se armó en 50 días para la visita de Akihito en 1967 y no cierra por lluvias.\nConfirmá en la fuente antes de ir. Más planes así: ht",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111704857566504",
       "createdAt": "2026-12-19T15:32:00+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-16T15:31:56+0000",
       "url": "https://www.facebook.com/reel/2817112105357655/",
       "text": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad. Casi la mitad está en solo 4 barrios:\nSan Nicolás (42), Almagro (39), Balvanera (36) y Palermo (",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110513995566504",
-      "createdAt": "2026-12-16T10:59:40+0000",
-      "url": "https://www.facebook.com/reel/1702061927985497/",
-      "text": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\nMandáselo a quien va a errar en todas. Más jueg",
       "reactions": 0,
       "comments": 0,
       "shares": 0
