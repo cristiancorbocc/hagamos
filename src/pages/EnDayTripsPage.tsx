@@ -1,4 +1,5 @@
 import './EnDayTripsPage.css';
+import { LinkCivitatis } from '../components/LinkCivitatis';
 import { Fragment } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
@@ -90,6 +91,14 @@ export function EnDayTripsPage({ trips = ESCAPADAS }: { trips?: readonly Escapad
               </ul>
             </section>
           ))}
+          <LinkCivitatis
+            producto="day-trips-en"
+            pagina="en-day-trips"
+            lang="en"
+            intro="Prefer a guided day trip with transport included? Civitatis lists day trips from Buenos Aires that you can book online."
+          >
+            See day trips on Civitatis
+          </LinkCivitatis>
           {faq.length > 0 && (
             <section className="en-day-trips__section" aria-labelledby="faq">
               <h2 id="faq" className="section-title">

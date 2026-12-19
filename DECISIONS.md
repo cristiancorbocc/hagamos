@@ -696,6 +696,23 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
 - El reel del 11/12 ya estaba en el feed de Instagram: el dueño lo fija desde el perfil ("Eso desestima").
 - Threads del 11/12 no salió: rechazó la tarjeta del link a la portada ("Invalid Link Attachment"). Arreglo pendiente de OK del dueño.
 
+## Civitatis: links listos esperando el código (12/12/2026)
+
+- **Dónde van (3 lugares, con intención turística):** /de-visita (sección "Tours y excursiones" → todos los tours de
+  Buenos Aires), /escapadas/tigre ("Barco a Tigre") y /en/day-trips (day trips en inglés). No van en la portada ni en
+  la agenda: hoy casi todo el tráfico es de Buenos Aires con intención local (feriado del 8/12, agenda), donde un tour
+  no suma. Si el turismo crece (/en, guías en inglés), se suman ahí.
+- **Cómo:** `src/config/afiliados.ts` (dónde va cada link) con el código en `CIVITATIS_AFILIADO` de `src/monetizacion/config.ts` (un solo interruptor; vacío = no se ve nada, tampoco el párrafo de /privacidad) y
+  `src/components/LinkCivitatis.tsx`: `rel="sponsored noopener"`, "Enlace de afiliado" visible, sin precios, y
+  `affiliate_click` (programa, producto, página) en GA4. Sin CSS nuevo (presupuesto al límite).
+- **Condiciones verificadas el 12/12 en civitatis.com:** 8% hasta 1.000 €/mes de ventas, 9% hasta 5.000 €, 10% arriba;
+  1 € por asistente a free tours; cookie de 30 días; se cobra el mes siguiente al servicio, en euros, por
+  transferencia (la portada del programa dice también PayPal), recién al pasar 50 € acumulados; la comisión de la
+  transferencia (mín. 2 €) la paga el afiliado; Civitatis emite la factura (autofacturación) y los impuestos son del
+  afiliado. Prohibido pujar por la marca Civitatis en buscadores.
+- **Falta:** que el dueño se dé de alta y pase el código; cargarlo y actualizar `LEGAL_UPDATED`. Según la decisión del
+  11/12 ("INPI antes de cobrar"), activar después de presentar la marca, salvo que el dueño diga otra cosa.
+
 ## Publicidad directa, fase 1 y cobro por día (17/12/2026, dueño)
 
 - Dueño: «vídeo 3x más caro que la imagen. No tiene que bajar el rendimiento del sitio web, hasta 15'». Cobro por día en dólares, un valor de lunes a miércoles y otro de jueves a domingo, más un precio por publicación en las 5 redes (montos solo en el plan privado).
