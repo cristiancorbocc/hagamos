@@ -15,4 +15,4 @@ Piezas armadas que no salen (el robot solo mira `cola/`). Quedan acá por si sir
 - `2026-12-21-8` (A o B Torre Monumental contra el tanque de agua, 20:30): la Torre ya salió el 16/12 en «¿De qué barrio
   es?» (`2026-12-16-3`), así que el armador la frenó por la regla de nada repetido en 14 días (dueño 18/12) y su falta
   trababa la cola de todo el lunes. Sale del 21/12 el 19/12/2026; el contenido de la pieza quedó en
-  `remotion/moldes/auto/retiradas/` por si sirve de base. El turno de las 20:30 del lunes queda libre para un duelo nuevo.
+  `remotion/moldes/auto/retiradas/` por si sirve de base. La reemplaza en el mismo turno «¿La locomotora Patria o el tanque de agua?» (19/12).
