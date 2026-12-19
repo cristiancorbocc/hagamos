@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T07:47:38.409Z",
+  "generatedAt": "2026-12-19T13:28:49.120Z",
   "goal": {
     "month": "2026-12",
     "target": 2000,
@@ -107,7 +107,7 @@
     "engagedSessions": 113,
     "screenPageViews": 410,
     "engagementRate": 0.6766467065868264,
-    "averageSessionDuration": 230.1368302934132
+    "averageSessionDuration": 230.13683029341314
   },
   "last28": {
     "activeUsers": 339,
@@ -1039,21 +1039,21 @@
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 251,
       "engagementRate": 0.7928286852589641,
-      "averageSessionDuration": 123.76477203984061,
+      "averageSessionDuration": 123.76477203984062,
       "screenPageViews": 645
     },
     {
       "sessionDefaultChannelGroup": "Direct",
       "sessions": 129,
       "engagementRate": 0.8527131782945736,
-      "averageSessionDuration": 441.5386029069767,
+      "averageSessionDuration": 441.5386029069768,
       "screenPageViews": 644
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 29,
       "engagementRate": 0.8275862068965517,
-      "averageSessionDuration": 327.86632134482767,
+      "averageSessionDuration": 327.8663213448276,
       "screenPageViews": 137
     },
     {
