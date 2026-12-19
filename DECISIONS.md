@@ -1068,6 +1068,11 @@ privados del mes se gastaron cuando `hagamos` era privado (hasta el 06/12). No s
 se espera el reinicio mensual de esos minutos. Mientras tanto, los reportes siguen saliendo del repo público como hasta
 ahora. Cuando llegue al Gmail del proyecto el primer reporte del repo privado, los reportes pasan allá y se apagan los
 del público.
+- **Revisado 19/12 (Claude):** las 22 corridas del privado (10/12 al 18/12) fallaron sin arrancar, todas con el mismo
+  aviso de facturación de GitHub; no hay error de código ni nada que arreglar. GitHub reinicia los minutos gratis el
+  día 1 de cada mes a las 00:00 UTC (31/12 21:00 en Buenos Aires). Primeras corridas esperadas: analytics 01/01 04:40,
+  reporte diario 01/01 08:00, semanal lunes 04/01 08:30. Si el 01/01 siguen sin arrancar, recién ahí revisar
+  Settings → Billing. No se pudo ver desde acá si los secretos `GA_PROPERTY_ID` y `GA_SA_KEY` están cargados.
 
 ## Meta en un solo portfolio y pedidos con paso a paso (10/12/2026, dueño)
 
