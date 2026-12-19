@@ -3,6 +3,8 @@ import { CuentaRegresiva } from '../components/CuentaRegresiva';
 import { InstallApp } from '../components/InstallApp';
 import { HomeWeather } from './HomeWeather';
 import { VolverASalida } from '../components/VolverASalida';
+import { Albus } from '../components/Albus';
+import { HomeDestacados, destacadosDeHoy } from './HomeDestacados';
 import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
@@ -27,7 +29,8 @@ const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
  * parejas de a tres en la compu y tres de a dos en el celular. "¿Qué plan va con vos?" vive en las pestañas de Ideas.
  */
 const MAS_FORMAS: ReadonlyArray<{ id: string; to: string; titulo: string; hint: string; icon: string }> = [
-  { id: 'salida', to: '/arma-tu-salida', titulo: 'Armá tu salida', hint: 'Todo en una zona', icon: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7' },
+  // Armá tu salida tiene su propia sección arriba desde el 18/12/2026: acá, los planes gratis.
+  { id: 'gratis', to: '/agenda/gratis', titulo: 'Planes gratis', hint: 'Sin gastar', icon: 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01' },
   { id: 'familia', to: '/familia', titulo: 'Con chicos', hint: 'Planes por edad', icon: 'M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3 21v-4a5 5 0 0 1 10 0v4M13.5 21v-3a3.5 3.5 0 0 1 7 0v3' },
   { id: 'en-casa', to: '/ideas/en-casa', titulo: 'Planes caseros', hint: 'Para no salir', icon: 'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z' },
   { id: 'equipos', to: '/ideas/equipos', titulo: 'Planes empresariales', hint: 'Team building', icon: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16' },
@@ -54,7 +57,10 @@ export function HomePage() {
   const { guest } = useAppState();
   const savedCount = Object.keys(guest.items).length;
   const today = todayInBuenosAires(new Date());
-  const cityPicks = highlights(AGENDA_EVENTS, today);
+  // Los 3 de hoy (dueño, 18/12/2026) van primero; "Esta semana" no los repite.
+  const destacados = destacadosDeHoy(today);
+  const yaEstan = new Set(destacados.map((d) => d.event.id));
+  const cityPicks = highlights(AGENDA_EVENTS.filter((e) => !yaEstan.has(e.id)), today);
   const ultimos = ultimosDias(AGENDA_EVENTS, today, 4, new Set(cityPicks.map((e) => e.id)));
   // Contador (dueño, 03/12/2026: "mostrar números siempre es indicio de confianza"): todo real, contado de lo publicado.
   // La próxima fecha especial (feriado, Navidad…) si toca en las próximas dos semanas.
@@ -78,7 +84,7 @@ export function HomePage() {
         <div className="hero-top">
           <div>
             <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
-            <p className="lead">Decime con quién salís y te tiro tres planes al toque. Sin registrarte, sin vueltas.</p>
+            <p className="lead">Los tres de hoy, la agenda completa y tu salida armada en un toque. Sin registrarte, sin vueltas.</p>
             <CuentaRegresiva />
             <ul className="hero-stats" aria-label="Números de la guía">
               {stats.map((s) => (
@@ -106,6 +112,32 @@ export function HomePage() {
           </picture>
         </div>
 
+        <VolverASalida />
+        {savedCount > 0 && (
+          <p className="hero-saved">
+            <Link to="/guardadas">
+              Tu lista: {savedCount} {savedCount === 1 ? 'plan' : 'planes'}
+            </Link>
+          </p>
+        )}
+      </section>
+
+      <HomeDestacados today={today} lista={destacados} />
+
+      {/* Armá tu salida (dueño, 18/12/2026: "no tiene visibilidad"): con nombre propio, debajo de los 3 de hoy. Primero
+          la inspiración (tres planes); si ninguno convence, la salida entera a medida. */}
+      <section className="home-salida" aria-labelledby="home-salida-title">
+        <div className="home-salida__head">
+          <Albus pose="senala" size={72} className="home-salida__albus" />
+          <div>
+            <h2 id="home-salida-title" className="section-title">
+              <Link to="/arma-tu-salida" data-ev="explore" data-ev-id="salida" data-ev-label="portada_titulo">
+                Armá tu salida
+              </Link>
+            </h2>
+            <p className="home-salida__sub">Algo antes, el plan y dónde comer después, todo a pie. Lista para mandar al grupo.</p>
+          </div>
+        </div>
         <div className="who" role="group" aria-labelledby="who-label">
           <p id="who-label" className="who-label">
             ¿Con quién salís?
@@ -128,15 +160,6 @@ export function HomePage() {
             ))}
           </div>
         </div>
-
-        <VolverASalida />
-        {savedCount > 0 && (
-          <p className="hero-saved">
-            <Link to="/guardadas">
-              Tu lista: {savedCount} {savedCount === 1 ? 'plan' : 'planes'}
-            </Link>
-          </p>
-        )}
       </section>
 
       {/* "Planes a menos de 2 km" vive en el Mapa desde el 15/12/2026 (dueño: "donde hace más sentido"). */}

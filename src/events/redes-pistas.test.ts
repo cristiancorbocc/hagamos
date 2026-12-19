@@ -26,9 +26,12 @@ describe('pistas de redes', () => {
 
   it('normaliza los posts de Firecrawl y de Meta al mismo formato', () => {
     const f = normalizarFirecrawl(firecrawl([{ code: 'ABC', taken_at: TAKEN, caption: { text: 'Hola' } }]));
-    expect(f).toEqual([{ code: 'ABC', fecha: '2026-12-12', url: 'https://www.instagram.com/p/ABC/', texto: 'Hola' }]);
+    expect(f).toEqual([{ code: 'ABC', fecha: '2026-12-12', url: 'https://www.instagram.com/p/ABC/', texto: 'Hola', interacciones: null }]);
     const m = normalizarMeta({ business_discovery: { media: { data: [{ id: '1', caption: 'Chau', timestamp: '2026-12-12T18:00:00+0000', permalink: 'https://www.instagram.com/reel/XYZ/' }] } } });
-    expect(m).toEqual([{ code: 'XYZ', fecha: '2026-12-12', url: 'https://www.instagram.com/reel/XYZ/', texto: 'Chau' }]);
+    expect(m).toEqual([{ code: 'XYZ', fecha: '2026-12-12', url: 'https://www.instagram.com/reel/XYZ/', texto: 'Chau', interacciones: null }]);
+    // Interés (18/12/2026): me gusta + comentarios, cuando la cuenta los muestra.
+    const conLikes = normalizarMeta({ business_discovery: { media: { data: [{ id: '2', caption: 'x', timestamp: '2026-12-12T18:00:00+0000', permalink: 'https://www.instagram.com/p/Q/', like_count: 40, comments_count: 2 }] } } });
+    expect(conLikes[0].interacciones).toBe(42);
   });
 
   it('saca lugares, fechas y si es gratis del texto', () => {

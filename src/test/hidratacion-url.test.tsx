@@ -282,7 +282,7 @@ describe('Agenda con los filtros en la dirección (PRO-06)', () => {
     const errores = await hidratarCon('/agenda', '/agenda?cuando=hoy', agenda());
     expect(errores).toEqual([]);
     expect(diaDeHoy()).toHaveAttribute('aria-pressed', 'true');
-    expect(chip('Este finde')).toHaveAttribute('aria-pressed', 'false');
+    expect(chip(/^Este finde\d/)).toHaveAttribute('aria-pressed', 'false');
     expect(tarjetas()).toEqual(expect.arrayContaining(['obra-de-hoy', 'feria-de-hoy']));
     expect(tarjetas()).toHaveLength(2);
     expect(window.location.search).toBe('?cuando=hoy');
@@ -291,7 +291,7 @@ describe('Agenda con los filtros en la dirección (PRO-06)', () => {
   it('/agenda?cuando=finde abre en "Este finde" con lo del finde', async () => {
     const errores = await hidratarCon('/agenda', '/agenda?cuando=finde', agenda());
     expect(errores).toEqual([]);
-    expect(chip('Este finde')).toHaveAttribute('aria-pressed', 'true');
+    expect(chip(/^Este finde\d/)).toHaveAttribute('aria-pressed', 'true');
     expect(diaDeHoy()).toHaveAttribute('aria-pressed', 'false');
     expect(tarjetas().sort()).toEqual(['feria-del-finde', 'obra-del-finde']);
     expect(window.location.search).toBe('?cuando=finde');
@@ -317,7 +317,7 @@ describe('Agenda con los filtros en la dirección (PRO-06)', () => {
   it('una página temática (/agenda/gratis?cuando=finde) suma el link a su propio filtro', async () => {
     const errores = await hidratarCon('/agenda/gratis', '/agenda/gratis?cuando=finde', agenda('/agenda/gratis'));
     expect(errores).toEqual([]);
-    expect(chip('Este finde')).toHaveAttribute('aria-pressed', 'true');
+    expect(chip(/^Este finde\d/)).toHaveAttribute('aria-pressed', 'true');
     expect(soloGratis()).toHaveAttribute('aria-checked', 'true');
     expect(tarjetas()).toEqual(['feria-del-finde']);
     expect(window.location.search).toBe('?cuando=finde');
@@ -336,7 +336,7 @@ describe('Agenda con los filtros en la dirección (PRO-06)', () => {
     await hidratarCon('/agenda', '/agenda?cuando=finde', agenda());
     act(() => vi.advanceTimersByTime(3000));
     expect(filtrosMedidos()).toEqual([]);
-    act(() => chip('Todo')?.click());
+    act(() => chip(/^Todo\d/)?.click());
     act(() => vi.advanceTimersByTime(3000));
     expect(filtrosMedidos()).toEqual([['filtro', expect.objectContaining({ content_type: 'agenda', when: 'all' })]]);
   });

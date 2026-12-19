@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import '../components/MiSalida.css';
 import './SalidaPage.css';
 import { PageHeading } from '../components/PageHeading';
+import { Albus } from '../components/Albus';
+import { IdeasTabs } from '../components/IdeasTabs';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { SITE_URL } from '../config/site';
 import { whatsappHref } from '../domain/shareLinks';
@@ -180,11 +182,35 @@ export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
   const zoneOptions = ['todas', ...ZONES] as const;
   return (
     <div className="salida">
-      <PageHeading title="Armá tu salida" />
-      <p className="lead lead--small">
-        Elegí cuándo, a qué hora, con quién y por dónde. Te armamos la tarde o la noche entera: algo antes, el plan y dónde comer o caminar después, todo cerca y a pie. Lista para mandar al grupo.
-      </p>
+      <IdeasTabs />
+      <header className="salida-hero">
+        <div>
+          <PageHeading title="Armá tu salida" />
+          <p className="lead lead--small">Te armamos la tarde o la noche entera: algo antes, el plan y dónde comer o caminar después, todo cerca y a pie. Lista para mandar al grupo.</p>
+          <ol className="salida-hero__pasos" aria-label="Cómo funciona">
+            <li>Elegí cuándo y con quién</li>
+            <li>Cambiá el paso que no te cierre</li>
+            <li>Mandalo al grupo</li>
+          </ol>
+        </div>
+        <Albus pose="guino" size={96} className="salida-hero__albus" />
+      </header>
 
+      {/* Las elecciones, plegadas en una línea (18/12/2026): en el celular el plan se ve sin bajar. Se abre con "Cambiar". */}
+      <details className="salida-ajustes">
+        <summary>
+          <span className="salida-ajustes__resumen">
+            {[SALIDA_WHEN[input.when], MOMENTO_LABEL[input.momento].toLowerCase(), SALIDA_WHO[input.who].toLowerCase(), input.zone ?? 'toda la ciudad', input.free && 'gratis', input.techo && 'bajo techo']
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+          <span className="salida-ajustes__cambiar" aria-hidden="true">
+            Cambiar
+          </span>
+          <span className="salida-ajustes__listo" aria-hidden="true">
+            Listo
+          </span>
+        </summary>
       <div className="salida-form">
         <Chips label="¿Cuándo?" options={WHENS} value={input.when} onChange={(when) => set({ when })} names={(w) => SALIDA_WHEN[w]} />
         <Chips label="¿A qué hora?" options={MOMENTOS} value={input.momento} onChange={(momento) => set({ momento })} names={(m) => MOMENTO_LABEL[m]} />
@@ -207,6 +233,7 @@ export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
           </p>
         )}
       </div>
+      </details>
 
       <section aria-live="polite" aria-labelledby="salida-results" className="salida-resultado">
         <h2 id="salida-results" className="section-title">

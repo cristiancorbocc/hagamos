@@ -21,10 +21,13 @@ import { fechaBA } from '../src/lib/fechaBA.ts';
 import { ENDPOINT, archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { gastoHoy, leerLibro, registrarGasto } from './lib/firecrawl-gasto.mjs';
 import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
+import { actualizarInteres } from '../src/events/interes.ts';
 
 export const CUENTAS = 'content/curaduria/cuentas-pistas.json';
 export const ESTADO = 'content/curaduria/pistas-estado.json';
 export const INFORME = 'content/curaduria/pistas-redes.md';
+/** Interés por actividad (me gusta + comentarios de posts que la nombran): lo lee la portada, "Destacados de hoy". */
+export const INTERES = 'content/agenda/interes.json';
 export const META_BASE = 'https://graph.facebook.com/v23.0';
 const HANDLE = /^[a-z0-9._]{1,30}$/;
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -50,6 +53,8 @@ export function normalizarMeta(json) {
     fecha: m.timestamp ? fechaBA(new Date(m.timestamp)) : '',
     url: String(m.permalink ?? ''),
     texto: String(m.caption ?? ''),
+    // Interés (dueño, 18/12/2026): me gusta + comentarios. null si la cuenta los oculta.
+    interacciones: Number.isFinite(m.like_count) || Number.isFinite(m.comments_count) ? (Number(m.like_count) || 0) + (Number(m.comments_count) || 0) : null,
   }));
 }
 
@@ -61,6 +66,7 @@ export function normalizarFirecrawl(json) {
     fecha: p.taken_at ? fechaBA(new Date(p.taken_at * 1000)) : '',
     url: p.code ? `https://www.instagram.com/p/${p.code}/` : String(p.url ?? ''),
     texto: String(p.caption?.text ?? ''),
+    interacciones: Number.isFinite(p.like_count) || Number.isFinite(p.comment_count) ? (Number(p.like_count) || 0) + (Number(p.comment_count) || 0) : null,
   }));
 }
 
@@ -121,7 +127,7 @@ export function armarInforme(hoy, lecturas) {
 
 /** Meta Business Discovery. Devuelve posts o lanza un error corto (sin el token). */
 export async function leerMeta(handle, env, fetchImpl = fetch) {
-  const campos = `business_discovery.username(${handle}){media.limit(12){caption,timestamp,permalink,media_type}}`;
+  const campos = `business_discovery.username(${handle}){media.limit(12){caption,timestamp,permalink,media_type,like_count,comments_count}}`;
   const url = `${META_BASE}/${encodeURIComponent(env.IG_USER_ID)}?fields=${encodeURIComponent(campos)}`;
   const res = await fetchImpl(url, { headers: { Authorization: `Bearer ${env.IG_TOKEN}` }, signal: AbortSignal.timeout(30_000) });
   const json = await res.json().catch(() => null);
@@ -164,6 +170,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
   const key = loadKey(env, archivosEnv());
   const mes = mesDe(hoy);
   const lecturas = [];
+  const leidosConInteres = [];
   for (const c of elegirCuentas(conf.cuentas ?? [], estado.leidas ?? {}, porNoche)) {
     let posts = null;
     let via = '';
@@ -201,6 +208,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
     if (!posts && !metaListo && !key) errores.push('sin IG_TOKEN ni FIRECRAWL_API_KEY');
     const nuevos = posts ? postsNuevos(posts, estado.vistos ?? {}, hoy, dias) : [];
     if (posts) {
+      for (const p of posts) leidosConInteres.push({ ...p, handle: c.handle, interacciones: p.interacciones ?? null });
       estado.leidas = { ...estado.leidas, [c.handle]: hoy };
       for (const p of nuevos) estado.vistos = { ...estado.vistos, [p.code]: hoy };
     }
@@ -210,7 +218,11 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
   estado.vistos = podarVistos(estado.vistos ?? {}, hoy);
   estado.leidas = Object.fromEntries(Object.entries(estado.leidas ?? {}).sort(([a], [b]) => a.localeCompare(b)));
   console.log(`pistas: créditos de Firecrawl en ${mes}: ${estado.creditos?.[mes] ?? 0} de ${tope}`);
+  const eventos = ['content/events.json', 'content/curated-events.json'].flatMap((f) => leerJson(f, []));
+  const interes = actualizarInteres(leerJson(INTERES, null), leidosConInteres, eventos, hoy);
+  console.log(`pistas: interés en redes para ${new Set(Object.values(interes.posts).flatMap((p) => p.ids)).size} actividades (${Object.keys(interes.posts).length} posts)`);
   if (!dry) {
+    writeFileSync(INTERES, `${JSON.stringify(interes, null, 1)}\n`);
     writeFileSync(INFORME, armarInforme(hoy, lecturas));
     writeFileSync(ESTADO, `${JSON.stringify(estado, null, 2)}\n`);
   }

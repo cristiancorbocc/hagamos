@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Portada: "Los 3 de hoy", Armá tu salida visible y nuevo "¿Cuándo?" de la Agenda (18/12/2026, dueño)
+
+- El dueño pidió tres destacados por día debajo del hero: el más esperado, medido por interacciones en redes; uno gratis pero con demanda; y uno innovador. La regla es la verdad: la etiqueta dice de dónde sale la elección. Las interacciones son me gusta + comentarios de las 27 cuentas de planes de BA que ya lee el robot de pistas (Meta, gratis), solo de los posts que nombran la actividad, y no se guardan textos de terceros. Sin esos datos se usa "lo más visto en la guía" (GA4), y sin ninguna de las dos señales nunca se dice "esperado". "Innovador" = anunciado como inmersivo, a oscuras, estreno, con realidad virtual o interactivo; si no hay nada así, la categoría menos común del día.
+- "Armá tu salida" pasa a ser subsección de Ideas (dueño: "hacela subsección") y queda en la portada debajo de los 3 de hoy: primero inspiración, después la salida a medida. Su dirección no cambia.
+- La Agenda deja la tira de 16 botones y la fila de fechas en dos renglones: ahora tiene atajos con cuántos planes hay y un calendario que se abre a pedido (divulgación progresiva).
+
 ## Siguiente nivel del producto: caminos B y C (18/12/2026, dueño: «Avanza con B y C»)
 
 - Diagnóstico (foto del 18/12): 431 sesiones en diciembre (proyección ~750 contra 2.000); Google trae el 56 % y las

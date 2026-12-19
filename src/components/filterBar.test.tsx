@@ -39,10 +39,11 @@ afterEach(() => window.history.replaceState({}, '', '/'));
 describe('barra de filtros de la agenda', () => {
   it('tres grupos, cada uno con su nombre y su tipo de control', () => {
     renderAgenda();
-    // 1 · Cuándo: botones de día.
+    // 1 · Cuándo (18/12/2026): cinco atajos con cuántos planes hay; los 14 días, en el calendario de "Otro día".
     const when = screen.getByRole('group', { name: '¿Cuándo?' });
-    expect(within(when).getByRole('button', { name: 'Todo' })).toBeInTheDocument();
-    expect(within(when).getAllByRole('button')).toHaveLength(16); // Todo, Este finde y 14 días
+    expect(within(when).getByRole('button', { name: /^Todo, \d+ plan(es)?$/ })).toBeInTheDocument();
+    expect(within(when).getAllByRole('button')).toHaveLength(5); // Hoy, Mañana, Este finde, Todo y Otro día
+    expect(within(when).getByRole('button', { name: /^Otro día/ })).toHaveAttribute('aria-expanded', 'false');
     // 2 · Qué: pestañas que son links (cada categoría tiene su página).
     const cats = screen.getByRole('navigation', { name: 'Categorías' });
     expect(within(cats).getAllByRole('link').map((l) => l.textContent)).toEqual(['Todas', 'Teatro', 'Música en vivo', 'Cine']);
