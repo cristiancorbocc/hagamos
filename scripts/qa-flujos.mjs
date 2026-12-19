@@ -281,6 +281,37 @@ const FLUJOS = [
     },
   },
   {
+    id: 'salida-plan',
+    nombre: 'Armá tu salida: plan de 2 o 3 pasos, "Cambiar este paso" toca uno solo y el link reproduce el mismo plan',
+    async run(page, origin) {
+      await open(page, origin, '/arma-tu-salida');
+      const pasos = page.locator('.salida-pasos > li');
+      const n = await pasos.count();
+      check(n >= 2 && n <= 3, `el plan tiene ${n} pasos (tienen que ser 2 o 3)`);
+      const titulos = () => page.locator('.salida-pasos .salida-parada__title').allTextContents();
+      const antes = await titulos();
+      const cambiar = page.locator('.salida-paso__cambiar').last();
+      check((await cambiar.count()) === 1, 'no hay "Cambiar este paso"');
+      const alto = await cambiar.evaluate((el) => el.getBoundingClientRect().height);
+      check(alto >= 44, `"Cambiar este paso" mide ${alto} px de alto (mínimo 44)`);
+      await cambiar.click();
+      await wait(300);
+      const despues = await titulos();
+      const distintos = despues.filter((t, i) => t !== antes[i]).length;
+      check(distintos === 1, `"Cambiar este paso" cambió ${distintos} pasos (tiene que cambiar uno)`);
+      const url = await here(page);
+      check(/[?&]plan=[el]-/.test(url), `la dirección no fija el plan: ${url}`);
+      await open(page, origin, url);
+      // El HTML pre-armado trae el plan del día; los pasos del link se toman al hidratar.
+      const mismo = await page
+        .waitForFunction((esperado) => JSON.stringify([...document.querySelectorAll('.salida-pasos .salida-parada__title')].map((a) => a.textContent)) === esperado, JSON.stringify(despues), { timeout: 8_000 })
+        .then(() => true, () => false);
+      check(mismo, `el link no abre el mismo plan: ${JSON.stringify(await titulos())} en vez de ${JSON.stringify(despues)}`);
+      const wa = await page.locator('.salida-plan__acciones a[href^="https://wa.me/"]').getAttribute('href');
+      check(wa && decodeURIComponent(wa).includes('plan='), 'el WhatsApp no lleva el link del plan');
+    },
+  },
+  {
     id: 'hidratacion',
     nombre: 'El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales y en links con filtros',
     async run(page, origin) {

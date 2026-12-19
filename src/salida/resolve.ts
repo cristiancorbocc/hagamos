@@ -129,6 +129,8 @@ export function legs(stops: readonly ResolvedStop[]): Leg[] {
 export function legLabel(l: Leg): string {
   if (l.minutes === null) return 'Distancia sin calcular';
   const km = (l.km * 1.3).toLocaleString('es-AR', { maximumFractionDigits: 1 });
+  // Menos de 100 m no se dice "0 km" (18/12/2026): está a la vuelta.
+  if (l.km * 1.3 < 0.1) return `${l.minutes} min a pie (a la vuelta)`;
   if (l.minutes <= WALK_LIMIT_MIN) return `${l.minutes} min a pie (${km} km)`;
   return `${km} km: mejor en bondi, subte o taxi`;
 }

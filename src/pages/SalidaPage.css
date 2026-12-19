@@ -1,0 +1,90 @@
+/* Armá tu salida como plan resuelto (18/12/2026): el plan en una tarjeta, con sus pasos, los minutos a pie y las acciones.
+   Celular primero; colores con variables (claro y oscuro). Lo de las paradas viene de MiSalida.css (itinerario). */
+.salida-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+}
+
+.salida-toggles .salida-free {
+  min-height: 44px;
+}
+
+.salida-clima {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-control);
+  background: var(--brand-tint);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.salida-opciones {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;
+  margin: 0 0 var(--s3);
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.salida-opciones .btn {
+  flex: none;
+}
+
+.salida-plan {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: var(--s4);
+}
+
+.salida-pasos {
+  margin-top: var(--s3);
+}
+
+.salida-paso__franja {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.salida-paso__cambiar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.salida-aviso {
+  margin: var(--s2) 0 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.salida-plan__acciones {
+  margin-top: var(--s4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.salida-plan__acciones .btn {
+  flex: 1 1 12rem;
+  justify-content: center;
+}
+
+.salida-plan__opciones {
+  margin: var(--s3) 0 0;
+  font-size: 0.9375rem;
+}
+
+.salida-plan__opciones a {
+  color: var(--accent);
+  font-weight: 600;
+}

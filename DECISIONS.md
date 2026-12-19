@@ -1,10 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Armá tu salida pasa a plan resuelto (18/12/2026, dueño: camino C, "de catálogo a plan resuelto")
+Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min a pie, tarde o noche, bajo techo a elección (el clima solo lo sugiere, para que el link reproduzca el plan), "Cambiar este paso" y link con los pasos fijados. Sin votación (decisión del 16/12): las opciones se mandan juntas por WhatsApp. Código en `src/salida/plan.ts`.
 ## Redes 100% autónomas desde el 21/12: los moldes salen sin ok del dueño y aprenden de los seguidores (18/12/2026, dueño: «A partir de todo el contenido nuevo que se arme debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad es aumentar seguidores en todas las redes»)
 
 - Responde RED-47: ni reservas ni ok 24 h antes; lo aprobado por el dueño llega hasta el domingo 20/12 y desde el lunes 21/12 la rutina de redes (06:00 y 14:00, `trig_01UVC7AjynJQFc7zD8p43qXM`, prompt nuevo) escribe pieza y cola 48 h antes, revisa la hoja de cada video contra la lista de control y corrige sola. La cola lleva `revision: { por: "robot" }` y el sello del video dice «robot (molde aprobado por el dueño)».
 - Qué molde y tema sale lo decide `content/social/datos/moldes-pesos.json`: ~70 % a lo que más seguidores sumó, ~30 % a explorar.
 - Firecrawl (misma charla): sin créditos hasta el 06/01/2027 17:44 ART; no se compra plan (Hobby USD 19/mes, 5.000 créditos) mientras «gratis hasta conseguir sponsors» siga en pie; se cierra la fuga del robot de agenda (prioridad alta sin tope) y se anota el gasto por quién.
+
 
 ## Redes: moldes automáticos y lo que el dueño corrigió el 18/12 (18/12/2026, dueño: «Es un proceso que tiene que estar automatizado. No debe depender de mí» y «Documentá todo… para no cometer los mismos errores»)
 
