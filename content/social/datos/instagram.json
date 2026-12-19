@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-19T23:30:55.841Z",
+  "fetchedAt": "2026-12-19T23:41:38.186Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 79,
     "follows_count": 2,
-    "media_count": 112
+    "media_count": 113
   },
   "media": [
+    {
+      "id": "18051772919826493",
+      "caption": "¿Teatro Colón o Teatro Cervantes? Sábado a la noche, elegí bando. Sin tibios.\n\nA: El Colón, inaugurado en 1908, con visitas guiadas y una acústica famosa en tod",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhJg3ofizae/",
+      "timestamp": "2026-12-19T23:31:32+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18136211339308411",
       "caption": "¿Sabías que en 1913 Buenos Aires ya tenía subte? El primero de Latinoamérica. Y sigue andando.\n\nLa Línea A se inauguró el 1 de diciembre de 1913, de Plaza de Ma",
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 85,
-        "views": 97,
+        "reach": 86,
+        "views": 99,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 11183,
-        "ig_reels_video_view_total_time": 972982
+        "ig_reels_avg_watch_time": 11066,
+        "ig_reels_video_view_total_time": 973843
       }
     },
     {
@@ -53,7 +71,7 @@
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
         "reach": 105,
-        "views": 121,
+        "views": 122,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
@@ -107,12 +125,12 @@
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
         "reach": 665,
-        "views": 760,
+        "views": 761,
         "saved": 0,
         "shares": 2,
         "total_interactions": 27,
-        "ig_reels_avg_watch_time": 11298,
-        "ig_reels_video_view_total_time": 7694306
+        "ig_reels_avg_watch_time": 11289,
+        "ig_reels_video_view_total_time": 7699153
       },
       "comments": [
         {
@@ -411,24 +429,6 @@
         "total_interactions": 5,
         "ig_reels_avg_watch_time": 5387,
         "ig_reels_video_view_total_time": 646532
-      }
-    },
-    {
-      "id": "17943270222122195",
-      "caption": "La Noche de las Librerías, sin sufrir: Corrientes sin autos el sábado 19.\n\nEs peatonal entre Callao y Cerrito, desde las 18 y gratis.\n\nMirá el mapa oficial ante",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
-      "timestamp": "2026-12-16T18:29:58+0000",
-      "insights": {
-        "reach": 113,
-        "views": 129,
-        "saved": 0,
-        "shares": 2,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 4531,
-        "ig_reels_video_view_total_time": 534658
       }
     }
   ]

@@ -1,12 +1,12 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 23:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 23:41 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | – | – | – | – | – | – |
+| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 107 | 0 / 0 / 0 | 2.8 % | – | – | – |
-| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 85 | 0 / 0 / 0 | 1.2 % | – | – | – |
+| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 86 | 0 / 0 / 0 | 1.2 % | – | – | – |
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 105 | 0 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | 134 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
@@ -27,7 +27,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-16 22:00 | Che, hagamos: la agenda | – | 526 | 4 / 2 / 0 | 3.6 % | – | – | – |
 | 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1359 | 24 / 24 / 0 | 5.4 % | – | – | – |
 | 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 114 | 2 / 3 / 0 | 4.4 % | – | – | – |
-| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 113 | 0 / 2 / 0 | 3.5 % | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | – | – | – | – | – | – |
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | – | – | – | – | – | – |
