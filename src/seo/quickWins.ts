@@ -41,6 +41,10 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   'bodegon-17-de-agosto': ['Bodegón del Club 17 de Agosto, Villa Pueyrredón: cómo llegar', 'Bodegón del Club 17 de Agosto'],
   // "bodegon chacabuco" (9,8)
   'club-chacabuco': ['Bodegón del Club Chacabuco: la tortilla de papas de Miró 750', 'Bodegón del Club Chacabuco'],
+  // "open park land" y su ficha: 372 impr., 1 clic, pos. 11,6 (SC al 17/12); plan de calor que sube desde el 21/12 — 19/12/2026
+  'open-park-land': ['Open Park Land, San Justo: parque acuático con piletas y parrillas, cómo llegar', 'Open Park Land, parque acuático en San Justo'],
+  // "bodegon de atlanta" (10,6), "bodegon atlanta" (10,7) — 19/12/2026
+  'los-bohemios': ['Los Bohemios, el bodegón de Atlanta en Villa Crespo: cómo llegar', 'Los Bohemios, bodegón de Atlanta'],
   // "cafe berlin donde queda" (10)
   'cafe-berlin': ['Café Berlín, Villa Devoto: dónde queda y cómo llegar a la sala', 'Café Berlín, sala de Villa Devoto'],
 };

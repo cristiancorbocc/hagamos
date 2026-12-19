@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-19 (sábado): ronda diaria
+
+**Meta:** 457 sesiones en diciembre al 18/12 (263 de Google, 147 directas, 40 de redes, 7 sin asignar). Ritmo de 7 días: 24 por día; proyección 769 contra la meta de 2.000; faltan unas 119 por día. No está en camino. Search Console (hasta el 17/12) sin cambios de fondo: las páginas con más impresiones siguen siendo eventos terminados (polo 1.553 impr., 2 clics) y fichas de lugar en pos. 8 a 12 con 0 clics (Albamonte 251, Al Fondo Bar 169, Bien être café 89, Bounce Park 69, Blest Palermo 45). Nueva: `/lugares/open-park-land` con 372 impr., 1 clic (pos. 11,6) y sin título propio.
+
+**GEO (WebSearch, 19/12):** para "qué hacer en Buenos Aires Navidad y fin de semana largo 25 al 27 de diciembre 2026" salen Meteored, Forbes Argentina, Time Out, Perfil (último finde largo del año, encendido del árbol en el Obelisco) y la guía oficial de la Ciudad; chehagamos.com no aparece. Casi todo lo que sale es de 2025: la ventaja es nuestra `/agenda/navidad` y `/agenda/fin-de-ano` con fuente y fecha de 2026. Falta confirmar con fuente oficial el encendido del Obelisco (curador, tareas 2 y 11).
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (nada que cerrar; sin huérfanas, cortas ni repetidas). Datos: títulos nuevos en `quickWins.ts` para `open-park-land` (372 impr., pos. 11,6; el plan de calor sube desde el 21/12) y `los-bohemios` ("bodegon de atlanta" pos. 10,6), solo con datos de la ficha y sin precios; se miden desde el 02/01. `npm run check` en verde.
+
 ## 2026-12-18 (viernes): ronda diaria
 
 **Meta:** 431 sesiones en diciembre al 17/12 (240 de Google, 145 directas, 37 de redes, 9 sin asignar). Ritmo de 7 días: 23 por día; proyección 753 contra la meta de 2.000; faltan unas 113 por día. No está en camino. Search Console (hasta el 16/12) sin cambios de fondo: `/agenda/fin-de-ano` 121 impr., 12 clics (pos. 6,1); `/agenda/gratis` 229 impr., 10 clics (pos. 8,6); `/agenda/este-finde` 238 impr., 6 clics (pos. 9,4, título con fechas desde el 17/12, se mide el 10/01). Fichas de lugar en pos. 8 a 11 con 0 clics (Albamonte, Al Fondo Bar, Bien être café): se miden el 18/12 y 28/12, sin números nuevos.
