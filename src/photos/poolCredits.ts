@@ -3807,5 +3807,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Wine_bottle_shelf_at_Iberostar_Selection_B%C3%A1varo_Suites.jpg"
+ },
+ "sala-la-rural-01": {
+  "file": "Entrada trasera a la Rural.jpg",
+  "author": "Kaled Naya",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Entrada_trasera_a_la_Rural.jpg"
  }
 };

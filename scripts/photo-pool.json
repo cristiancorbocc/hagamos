@@ -98,6 +98,28 @@
     "Esports at movistar arena buenosaires.jpg"
    ]
   },
+  "sala-la-rural": {
+   "queries": [
+    "La Rural Predio Ferial Buenos Aires",
+    "Sociedad Rural Argentina Palermo",
+    "La Rural Buenos Aires exposición",
+    "Predio La Rural Palermo"
+   ],
+   "count": 1,
+   "exclude": [
+    "Exposicion de toros en el predio rural 1915.jpg",
+    "Exposicion centenario pabellon frers.jpg",
+    "Jorge Porcel Jr..JPG",
+    "Jorge Porcel Jr. 2.png",
+    "Ford Kuga, Bs. As..JPG",
+    "FordEcosport-19jul2013.JPG",
+    "El escritor correntino Walter Lezcano 01.jpg"
+   ],
+   "elegidas": [
+    "Predio ferial 04.jpg",
+    "Entrada trasera a la Rural.jpg"
+   ]
+  },
   "teatro": {
    "illustrative": true,
    "queries": [

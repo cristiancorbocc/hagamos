@@ -21,6 +21,7 @@ import {
   PAUSA_MIN,
   PLANES,
   TAMANO,
+  hayAlbusALaVista,
   linkCartel,
   lugarLibre,
   planDePagina,
@@ -225,7 +226,8 @@ export default function Companero() {
       window.clearTimeout(reloj);
       if (ocupado || i >= plan.length) return;
       const falta = proximo - performance.now();
-      if (falta > 0 || document.hidden) {
+      // Un solo Albus a la vista: si hay uno fijo en pantalla, espera (19/12/2026).
+      if (falta > 0 || document.hidden || hayAlbusALaVista(document, window.innerHeight, window.innerWidth)) {
         reloj = window.setTimeout(intentar, Math.max(falta, 150));
         return;
       }

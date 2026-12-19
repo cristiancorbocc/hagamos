@@ -82,6 +82,22 @@ export const OBJETIVOS_EXTRA =
 export const INTOCABLES =
   'a,button,input,select,textarea,summary,label,[role="button"],[tabindex]:not([tabindex="-1"]),.photo-credit,.ilustrativa,.badge,.to-top,.toast--visible,.anuncio,img,picture,video,iframe,svg,canvas,header,nav';
 
+/**
+ * Un solo Albus a la vista (dueño, 19/12/2026: «Albus aparece con dos colas… no quiero que vuelva a pasar»). Si en la
+ * pantalla ya hay un Albus fijo (`img.albus`: portada, Armá tu salida, estados vacíos), el que se asoma espera a que
+ * ese salga de la vista: dos gatos encimados se leían como uno con dos colas.
+ */
+export const ALBUS_FIJO = 'img.albus';
+
+export function hayAlbusALaVista(doc: Pick<Document, 'querySelectorAll'>, alto: number, ancho: number): boolean {
+  for (const el of doc.querySelectorAll(ALBUS_FIJO)) {
+    if ((el as HTMLElement).hidden) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < alto && r.left < ancho) return true;
+  }
+  return false;
+}
+
 /** Link para el cartel: la página actual por WhatsApp, con UTM propia para medir cuánto comparte Albus. */
 export function linkCartel(origen: string, path: string, titulo: string): string {
   const u = new URL(path, origen);
