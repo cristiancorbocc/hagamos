@@ -325,3 +325,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Pinterest sin correr hace 51 h (🔴, credenciales: docs/REDES_CONEXION.md § Pinterest).
 - Cola 18/12: faltan 6 de 8 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00). Social-media-manager no pudo: regla vigente solo molde + piezaDelDueno (dueño 14/12) y las 12 reservas no validan. Solo está `2026-12-18-9` (YouTube del dueño).
 - Agenda de mañana: nada vencido. Sin avisos `alarma` abiertos.
+
+## Orquestador (18/12/2026 23:30)
+- Redes 🟡: los turnos de hoy salieron; el de las 08:00 con 138 min de atraso (cron de GitHub) y Threads 71 % en la semana. Pinterest 5/5. Sin fallos sin recuperar.
+- Cola de las próximas 24 h completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-19`). Agenda de mañana: nada vencido. Sin despachos.
+- Abierto: guardián con 3 lugares y 1 agenda por timeout de sitios externos (reintenta solo); Firecrawl en 0 de 1000 hasta el 06/01 (curadores usan navegador propio); Google -32 %. Nada para el dueño.

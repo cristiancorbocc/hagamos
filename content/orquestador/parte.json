@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-18T14:37:27.953Z",
+  "generadoEn": "2026-12-19T02:36:32.561Z",
   "fecha": "2026-12-18",
-  "hora": "11:37",
+  "hora": "23:36",
   "general": "🔴",
   "senales": [
     {
@@ -105,8 +105,8 @@
       "area": "Redes",
       "nombre": "Robot de Pinterest (5 pines por día, 10:27 a 20:27)",
       "arregla": "social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest)",
-      "estado": "🔴",
-      "nota": "sin correr hace 63 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "redes-cola",
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🔴",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": [
       {
         "fecha": "2026-12-18",
@@ -135,17 +135,17 @@
     "nota": "11/12 al 17/12: 91 % en hora (205 de 226; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 71 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
-    "estado": "🔴",
-    "nota": "faltan 5: 2026-12-18 12:30 (sin pieza); 2026-12-18 15:30 (sin pieza); 2026-12-18 20:30 (sin pieza); 2026-12-18 22:00 (sin pieza); 2026-12-19 08:00 (sin pieza)"
+    "estado": "🟢",
+    "nota": "todos los turnos tienen pieza y validan."
   },
   "feriados": [],
   "guardian": {
     "estado": "🔴",
-    "nota": "2 páginas con problemas · 1 fuentes caídas"
+    "nota": "3 páginas con problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 439 ms) · 1762 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 343 ms) · 1773 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -198,18 +198,18 @@
     ]
   },
   "agenda": {
-    "estado": "🟡",
-    "nota": "1060 planes vigentes · fuentes abiertas sin leer: Teatrina (desde 2026-12-17, 1 d), AllAccess (desde 2026-12-17, 1 d); ver el resumen de agenda-diaria.yml · Firecrawl: quedan 132 de 1000 hasta el 06/01 (6 por día), curadores en pausa por ritmo",
+    "estado": "🔴",
+    "nota": "1072 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: sin registros todavía · lecturas gratis por el navegador propio: 0",
     "cuenta": {
-      "total": 1060,
+      "total": 1072,
       "stand-up": 20,
       "Otros": 21,
-      "Infantil": 18,
+      "Infantil": 20,
       "Paseo": 24,
-      "Música": 592,
+      "Música": 599,
       "Deporte": 6,
-      "Teatro": 194,
-      "Danza": 8,
+      "Teatro": 196,
+      "Danza": 9,
       "Exposición": 34,
       "Feria": 22,
       "Cine": 26,
@@ -217,9 +217,7 @@
       "Gastronomía": 19
     }
   },
-  "pedidos": [
-    "👤 El banco de fotos de referencia de gastronomía (`ref-gastronomia`) está al límite: para sumar más lugares de comer sin foto propia hay que ampliarlo. _(content/gastronomia/bitacora.md)_"
-  ],
+  "pedidos": [],
   "avisos": [],
   "relojes": [
     {
@@ -239,7 +237,7 @@
     {
       "id": "guardian",
       "nombre": "Robot guardián",
-      "estado": "🟡",
+      "estado": "🟢",
       "atrasoMin": 48,
       "nota": "tocaba 12-18 06:00 ART; guardó 12-18 06:59, atraso 48 min"
     },
@@ -253,13 +251,28 @@
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
-      "estado": "🔴",
-      "atrasoMin": 182,
-      "nota": "tocaba 12-14 08:47 ART; guardó 12-14 11:52, atraso 182 min"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
+    },
+    {
+      "id": "agenda-pc",
+      "nombre": "Agenda desde la PC (Teatrina)",
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "subió hace 13 h"
     }
   ],
   "fallosRedes": {
     "estado": "🟢",
     "nota": "sin fallos sin recuperar (ayer y hoy)"
+  },
+  "pinterest": {
+    "estado": "🟢",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:36), último pin 2026-12-18 20:33.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-18 20:33",
+    "errorsSeguidos": 0
   }
 }
