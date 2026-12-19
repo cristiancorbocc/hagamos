@@ -224,7 +224,7 @@ const Guarda: React.FC<{ c: CorteE; dur: number }> = ({ c, dur }) => {
           </div>;
         })}
       </div>
-      <div style={{ position: 'absolute', left: 0, top: 930 }}><AlbusAccion accion="tren" W={1080} H={560} S={300} desde={2} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 670 }}><AlbusAccion accion="tren" W={1080} H={560} S={300} desde={2} /></div>
     </AbsoluteFill>
   );
 };

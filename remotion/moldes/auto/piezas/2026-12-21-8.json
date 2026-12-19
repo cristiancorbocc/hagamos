@@ -1,274 +1,55 @@
 {
  "stem": "2026-12-21-8",
- "molde": "a-o-b",
+ "molde": "escapada-sin-auto",
  "tipo": "segmentos",
- "componente": "duelo",
- "musica": {
-  "fuente": "incompetech",
-  "titulo": "Metalmania",
-  "credito": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "rate": "+14%",
+ "componente": "escapada",
+ "musica": { "fuente": "incompetech", "titulo": "Malt Shop Bop", "credito": "Música: «Malt Shop Bop», Kevin MacLeod (incompetech.com), CC BY 4.0" },
+ "rate": "+12%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arquitectura-y-dise%C3%B1o-marq (leída 19/12/2026: funciona en la ex torre de agua del complejo ferroviario de Retiro, edificio construido en 1915, cuatro plantas, museo de la Sociedad Central de Arquitectos)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-nacional-ferroviario-ra%C3%BAl-scalabrini-ortiz (leída 19/12/2026: se inauguró en 1971, se renovó entre 2017 y 2019, tiene la locomotora a vapor «Patria» de 1896)"
+  "https://www.lanacion.com.ar/sociedad/el-tren-mitre-interrumpira-el-ramal-tigre-del-21-al-24-de-noviembre-por-obras-de-renovacion-nid07112025/ (leída 19/12/2026: el ramal Tigre del Mitre pasa por San Isidro y tiene obras de renovación con cortes)",
+  "https://www.canal26.com/turismo/2025/05/19/tren-de-la-costa-un-paseo-economico-y-con-muchas-opciones-para-vivir-un-fin-de-semana-diferente/ (leída 19/12/2026: el casco histórico de San Isidro está a una cuadra de la estación; plaza Mitre en barranca y la Catedral)",
+  "https://www.sanisidro.gob.ar/san-isidro/turismo/circuitos-turisticos (leída 14/12/2026 para la ficha del sitio: Catedral neogótica de 1898, plaza Mitre en dos niveles, Villa Ocampo de la UNESCO)"
  ],
  "fotos": {
-  "c1": {
-   "file": "Museo Nacional Ferroviario.JPG"
-  },
-  "v1": {
-   "file": "Museo de Arquitectura y Diseño.jpg"
-  }
+  "c1": { "file": "Catedral san isidro vista frente.jpg" },
+  "c2": { "file": "Catedral de San Isidro fachada principal.jpg" },
+  "vo": { "file": "Villa Ocampo.jpg" },
+  "vo2": { "file": "Villa Ocampo San Isidro 18.JPG" },
+  "vo3": { "file": "Villa Ocampo San Isidro 37.JPG" }
  },
  "segmentos": [
-  {
-   "k": "intro",
-   "at": 0,
-   "pad": 0.05,
-   "gap": 0.3,
-   "texto": "¿La locomotora Patria o el tanque de agua? Dos museos de Retiro, elegí bando. Sin tibios."
-  },
-  {
-   "k": "a",
-   "gap": 0.3,
-   "minBeats": 8,
-   "texto": "A: El Museo Ferroviario. Abrió en 1971 y tiene la Patria, una locomotora a vapor de 1896."
-  },
-  {
-   "k": "b",
-   "gap": 0.3,
-   "minBeats": 8,
-   "texto": "B: El tanque de agua. Un edificio de 1915 que hoy es el Museo de Arquitectura y Diseño, con 4 pisos."
-  },
-  {
-   "k": "duelo",
-   "gap": 0.5,
-   "minBeats": 6,
-   "texto": "Trenes contra arquitectura. Vapor contra tanque de agua."
-  },
-  {
-   "k": "porteno",
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "¿Qué porteño sos? Si siempre tenés ganas de salir a la ruta, sos A. Si te fijás en cada detalle, sos B."
-  },
-  {
-   "k": "fin",
-   "pad": 0.15,
-   "gap": 0.35,
-   "minBeats": 5,
-   "texto": "Comentá A o B. Y bancate los comentarios."
-  },
-  {
-   "k": "cierre",
-   "cierre": true,
-   "pad": 0,
-   "texto": "Los dos, en un toque. chehagamos punto com"
-  }
+  { "k": "intro", "at": 0.02, "pad": 0.05, "gap": 0.25, "texto": "¿Sin auto y con ganas de rajar? Desde Retiro llegás en tren a un casco histórico sobre la barranca." },
+  { "k": "reveal", "gap": 0.35, "minBeats": 6, "texto": "San Isidro. El ramal Tigre del Mitre te deja en la estación y el casco está a una cuadra. Tres planes para hacer." },
+  { "k": "uno", "gap": 0.35, "minBeats": 7, "texto": "Uno: la Catedral, neogótica, de 1898, frente a la plaza Mitre." },
+  { "k": "dos", "gap": 0.35, "minBeats": 7, "texto": "Dos: la plaza Mitre, armada en dos niveles sobre la barranca. Sentate y bajá un cambio." },
+  { "k": "tres", "gap": 0.35, "minBeats": 7, "texto": "Tres: Villa Ocampo, la casa de Victoria Ocampo, hoy de la UNESCO." },
+  { "k": "tip", "gap": 0.35, "minBeats": 6, "texto": "El dato: antes de salir, mirá si el ramal Tigre anda, porque cada tanto tiene obras." },
+  { "k": "fin", "pad": 0.1, "gap": 0.35, "minBeats": 6, "texto": "Guardalo y escapate sin auto." },
+  { "k": "cierre", "cierre": true, "pad": 0, "texto": "Más escapadas así, en un toque. chehagamos punto com" }
  ],
- "drop": "@b",
+ "drop": "@reveal",
  "corte": {
-  "gancho": {
-   "a": [
-    "¿LA",
-    "LOCOMOTORA"
-   ],
-   "b": [
-    "¿O EL",
-    "TANQUE?"
-   ],
-   "enB": "@intro:tanque",
-   "tTibios": "@intro:Sin",
-   "sello": "SIN TIBIOS"
-  },
-  "lados": [
-   {
-    "letra": "A",
-    "nombre": [
-     "EL",
-     "FERROVIARIO"
-    ],
-    "tNombre": "@a:Ferroviario",
-    "ilustrativa": false,
-    "t": "@a",
-    "fin": "@b",
-    "chips": [
-     {
-      "t": "DESDE 1971",
-      "en": "@a:1971"
-     },
-     {
-      "t": "LA PATRIA",
-      "en": "@a:Patria"
-     },
-     {
-      "t": "A VAPOR, 1896",
-      "en": "@a:1896"
-     }
-    ],
+  "fuente": "Municipio de San Isidro, La Nación y Canal 26",
+  "gancho": { "tema": "¿SABÍAS QUE…?", "lineas": [ { "t": "DESDE RETIRO", "en": "@intro:Retiro" }, { "t": "LLEGÁS EN TREN", "en": "@intro:llegás" } ], "tSello": "@intro:barranca", "sello": ["CASCO", "HISTÓRICO"], "desde": "RETIRO",
     "planos": [
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.55
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.47
-      },
-      "credito": "@credito:c1"
-     },
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.32,
-       "y": 0.55,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.32,
-       "y": 0.55,
-       "w": 0.34
-      },
-      "credito": "@credito:c1"
-     },
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.68,
-       "y": 0.5,
-       "w": 0.45
-      },
-      "b": {
-       "x": 0.68,
-       "y": 0.5,
-       "w": 0.38
-      },
-      "credito": "@credito:c1"
-     }
-    ]
-   },
-   {
-    "letra": "B",
-    "nombre": [
-     "EL",
-     "TANQUE"
-    ],
-    "tNombre": "@b:tanque",
-    "ilustrativa": false,
-    "t": "@b",
-    "fin": "@duelo",
-    "chips": [
-     {
-      "t": "DE 1915",
-      "en": "@b:1915"
-     },
-     {
-      "t": "MUSEO MARQ",
-      "en": "@b:Museo"
-     },
-     {
-      "t": "4 PISOS",
-      "en": "@b:4"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.77,
-       "y": 0.5,
-       "w": 0.55
-      },
-      "b": {
-       "x": 0.77,
-       "y": 0.55,
-       "w": 0.46
-      },
-      "credito": "@credito:v1"
-     },
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.82,
-       "y": 0.25,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.82,
-       "y": 0.3,
-       "w": 0.34
-      },
-      "credito": "@credito:v1"
-     },
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.85,
-       "y": 0.72,
-       "w": 0.38
-      },
-      "b": {
-       "x": 0.85,
-       "y": 0.68,
-       "w": 0.32
-      },
-      "credito": "@credito:v1"
-     }
-    ]
-   }
+     { "src": "@foto:c2", "a": { "x": 0.5, "y": 0.4, "w": 0.45 }, "b": { "x": 0.5, "y": 0.35, "w": 0.38 }, "credito": "@credito:c2" },
+     { "src": "@foto:vo", "a": { "x": 0.5, "y": 0.5, "w": 0.42 }, "b": { "x": 0.52, "y": 0.5, "w": 0.36 }, "credito": "@credito:vo" },
+     { "src": "@foto:c1", "a": { "x": 0.45, "y": 0.5, "w": 0.42 }, "b": { "x": 0.48, "y": 0.45, "w": 0.36 }, "credito": "@credito:c1" } ] },
+  "reveal": { "t": "@reveal", "nombre": "SAN ISIDRO", "tNombre": "@reveal:Isidro", "km": { "t": "RAMAL TIGRE DEL MITRE", "en": "@reveal:ramal" }, "planes": { "t": "3 PLANES PARA HACER", "en": "@reveal:Tres" },
+    "planos": [ { "src": "@foto:c1", "a": { "x": 0.4, "y": 0.5, "w": 0.45 }, "b": { "x": 0.42, "y": 0.45, "w": 0.38 }, "credito": "@credito:c1" } ] },
+  "paradas": [
+   { "t": "@uno", "titulo": ["LA", "CATEDRAL"], "tTitulo": "@uno:Catedral", "chips": [ { "t": "NEOGÓTICA", "en": "@uno:neogótica" }, { "t": "DE 1898", "en": "@uno:1898" } ], "resumen": "LA CATEDRAL",
+     "planos": [ { "src": "@foto:c2", "a": { "x": 0.5, "y": 0.45, "w": 0.45 }, "b": { "x": 0.5, "y": 0.4, "w": 0.36 }, "credito": "@credito:c2" }, { "src": "@foto:c1", "a": { "x": 0.45, "y": 0.4, "w": 0.32 }, "b": { "x": 0.45, "y": 0.35, "w": 0.26 }, "credito": "@credito:c1" } ] },
+   { "t": "@dos", "titulo": ["PLAZA", "MITRE"], "tTitulo": "@dos:Mitre", "chips": [ { "t": "DOS NIVELES", "en": "@dos:niveles" }, { "t": "SOBRE LA BARRANCA", "en": "@dos:barranca" } ], "resumen": "PLAZA MITRE",
+     "planos": [ { "src": "@foto:c1", "a": { "x": 0.75, "y": 0.6, "w": 0.4 }, "b": { "x": 0.72, "y": 0.55, "w": 0.34 }, "credito": "@credito:c1" }, { "src": "@foto:c1", "a": { "x": 0.3, "y": 0.6, "w": 0.36 }, "b": { "x": 0.33, "y": 0.55, "w": 0.3 }, "credito": "@credito:c1" } ] },
+   { "t": "@tres", "titulo": ["VILLA", "OCAMPO"], "tTitulo": "@tres:Ocampo", "chips": [ { "t": "VICTORIA OCAMPO", "en": "@tres:Victoria" }, { "t": "HOY, DE LA UNESCO", "en": "@tres:UNESCO" } ], "resumen": "VILLA OCAMPO",
+     "planos": [ { "src": "@foto:vo", "a": { "x": 0.5, "y": 0.45, "w": 0.45 }, "b": { "x": 0.5, "y": 0.42, "w": 0.36 }, "credito": "@credito:vo" }, { "src": "@foto:vo2", "a": { "x": 0.5, "y": 0.45, "w": 0.42 }, "b": { "x": 0.5, "y": 0.42, "w": 0.34 }, "credito": "@credito:vo2" } ] }
   ],
-  "duelo": {
-   "t": "@duelo",
-   "filas": [
-    {
-     "a": "TRENES",
-     "b": "ARQUITECTURA",
-     "enA": "@duelo:Trenes",
-     "enB": "@duelo:arquitectura"
-    },
-    {
-     "a": "VAPOR",
-     "b": "TANQUE DE AGUA",
-     "enA": "@duelo:Vapor",
-     "enB": "@duelo:tanque"
-    }
-   ]
-  },
-  "porteno": {
-   "t": "@porteno",
-   "a": [
-    "ESPÍRITU",
-    "VIAJERO"
-   ],
-   "b": [
-    "OJO",
-    "DE DETALLE"
-   ],
-   "enA": "@porteno:A",
-   "enB": "@porteno:B"
-  },
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "COMENTÁ",
-    "A O B"
-   ]
-  },
-  "web": {
-   "voz": "",
-   "desde": "@desde",
-   "lineas": [
-    "Los dos,",
-    "en un toque"
-   ],
-   "marca": "@marca"
-  }
+  "tip": { "t": "@tip", "lineas": [ { "t": "MIRÁ SI EL RAMAL", "en": "@tip:mirá" }, { "t": "ANDA ESE DÍA", "en": "@tip:anda" } ], "tVuelta": "@tip:obras",
+    "planos": [ { "src": "@foto:vo3", "a": { "x": 0.5, "y": 0.5, "w": 0.45 }, "b": { "x": 0.5, "y": 0.45, "w": 0.38 }, "credito": "@credito:vo3" } ] },
+  "fin": { "t": "@fin", "lineas": ["GUARDALO Y", "ESCAPATE"] },
+  "web": { "voz": "", "desde": "@desde", "lineas": ["Más escapadas así,", "en un toque"], "marca": "@marca" }
  }
 }
