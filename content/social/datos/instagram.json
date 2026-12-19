@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T01:15:03.644Z",
+  "fetchedAt": "2026-12-19T02:54:01.914Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 75,
@@ -11,16 +11,18 @@
       "id": "18112180052190654",
       "caption": "La 9 de Julio mide 140 metros de ancho, según la Ciudad. Y la cruzás corriendo igual.\n\n110 son la calzada central; los otros 30, las calles de costado. Arrancó ",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhHGT1kNrG9/",
       "timestamp": "2026-12-19T01:00:57+0000",
       "insights": {
-        "reach": 0,
-        "views": 5,
+        "reach": 114,
+        "views": 135,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 4687,
+        "ig_reels_video_view_total_time": 553125
       }
     },
     {
@@ -32,11 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 135,
-        "views": 159,
+        "reach": 176,
+        "views": 205,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 8077,
+        "ig_reels_video_view_total_time": 1453958
       }
     },
     {
@@ -48,11 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 68,
-        "views": 80,
+        "reach": 74,
+        "views": 85,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 3748,
+        "ig_reels_video_view_total_time": 288663
       }
     },
     {
@@ -68,7 +74,9 @@
         "views": 122,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 4861,
+        "ig_reels_video_view_total_time": 539644
       }
     },
     {
@@ -80,11 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 69,
-        "views": 85,
+        "reach": 75,
+        "views": 93,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 5776,
+        "ig_reels_video_view_total_time": 479456
       },
       "comments": [
         {
@@ -104,11 +114,13 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1253,
-        "views": 1447,
+        "reach": 1303,
+        "views": 1504,
         "saved": 16,
         "shares": 9,
-        "total_interactions": 70
+        "total_interactions": 70,
+        "ig_reels_avg_watch_time": 6696,
+        "ig_reels_video_view_total_time": 8980322
       }
     },
     {
@@ -124,7 +136,9 @@
         "views": 68,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 4340,
+        "ig_reels_video_view_total_time": 290802
       }
     },
     {
@@ -140,7 +154,9 @@
         "views": 67,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 1
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 3846,
+        "ig_reels_video_view_total_time": 253888
       }
     },
     {
@@ -156,7 +172,9 @@
         "views": 102,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 5
+        "total_interactions": 5,
+        "ig_reels_avg_watch_time": 4338,
+        "ig_reels_video_view_total_time": 438168
       }
     },
     {
@@ -172,7 +190,9 @@
         "views": 124,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 5335,
+        "ig_reels_video_view_total_time": 608261
       }
     },
     {
@@ -188,7 +208,9 @@
         "views": 128,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 7642,
+        "ig_reels_video_view_total_time": 901765
       }
     },
     {
@@ -204,7 +226,9 @@
         "views": 135,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 6793,
+        "ig_reels_video_view_total_time": 828832
       }
     },
     {
@@ -220,7 +244,9 @@
         "views": 613,
         "saved": 4,
         "shares": 2,
-        "total_interactions": 19
+        "total_interactions": 19,
+        "ig_reels_avg_watch_time": 6345,
+        "ig_reels_video_view_total_time": 3553229
       }
     },
     {
@@ -236,7 +262,9 @@
         "views": 1522,
         "saved": 24,
         "shares": 24,
-        "total_interactions": 73
+        "total_interactions": 73,
+        "ig_reels_avg_watch_time": 7432,
+        "ig_reels_video_view_total_time": 10197955
       }
     },
     {
@@ -248,11 +276,13 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 112,
-        "views": 133,
+        "reach": 113,
+        "views": 134,
         "saved": 2,
         "shares": 3,
-        "total_interactions": 5
+        "total_interactions": 5,
+        "ig_reels_avg_watch_time": 5419,
+        "ig_reels_video_view_total_time": 644903
       }
     },
     {
@@ -268,7 +298,9 @@
         "views": 127,
         "saved": 0,
         "shares": 2,
-        "total_interactions": 4
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 4555,
+        "ig_reels_video_view_total_time": 533045
       }
     },
     {
@@ -284,7 +316,9 @@
         "views": 137,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 4
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 5906,
+        "ig_reels_video_view_total_time": 744232
       }
     },
     {
@@ -300,7 +334,9 @@
         "views": 138,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 7527,
+        "ig_reels_video_view_total_time": 948496
       }
     },
     {
@@ -316,7 +352,9 @@
         "views": 85,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 3
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 15545,
+        "ig_reels_video_view_total_time": 1165891
       }
     },
     {
@@ -328,11 +366,13 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1374,
-        "views": 1635,
+        "reach": 1378,
+        "views": 1640,
         "saved": 18,
         "shares": 19,
-        "total_interactions": 96
+        "total_interactions": 96,
+        "ig_reels_avg_watch_time": 8134,
+        "ig_reels_video_view_total_time": 11851734
       }
     }
   ]
