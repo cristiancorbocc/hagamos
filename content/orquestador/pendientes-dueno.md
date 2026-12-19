@@ -24,13 +24,6 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   turno. Paso a paso para hoy: 1) en GitHub entrá a `remotion/moldes/auto/salida/` y abrí cada `2026-12-18….hoja.jpg`
   y su `.mp4`; 2) en tu sesión de Claude Code en la compu decí «ok al video 2026-12-18-X» (o qué cambiar); 3) salió
   bien si en GitHub → `content/social/cola/` aparece `2026-12-18-X.json` antes de la hora del turno.
-- 👤 **Che, falta volver a pegar el código del reloj de Cloudflare** (16/12/2026; el pegado del 13/12 ya funciona,
-  gracias). La alarma de robots caídos tiene que correr cada 15 min, pero GitHub la larga unas 2 veces por día: hoy el
-  aviso #37 del CI te llegó 3 h tarde y siguió abierto horas después de volver a verde. El Worker nuevo pide la alarma
-  en cada turno de redes (unas 16 veces por día). Esta vez no hay que tocar la cron. Paso a paso: 1) entrá a
-  dash.cloudflare.com → **Workers & Pages** → `reloj-redes`; 2) tocá **Edit code** y borrá todo; 3) en GitHub abrí
-  `infra/reloj-redes/worker.mjs`, tocá **Raw**, copiá todo, pegalo en Cloudflare y tocá **Deploy**. Salió bien si en
-  GitHub → **Actions** → «Alarma de robots» aparecen corridas «workflow_dispatch» a los :57, :12, :27 o :42.
 - 👤 **Che, faltan las destacadas de Instagram con Albus** (11/12/2026). Son la vidriera del perfil para quien llega
   por un reel. Instagram no deja crearlas por la API y vos elegiste armarlas desde la app (DECISIONS 11/12). Tapas:
   `content/social/presentacion/albus/destacadas/` (Qué es, Hoy, Gratis, Barrios, Historias, Escapadas). Paso a paso:
