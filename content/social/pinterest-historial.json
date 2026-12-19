@@ -286,5 +286,17 @@
     "url": "https://www.pinterest.com/pin/222787512813889722/",
     "sandbox": true,
     "at": "2026-12-19T20:31:14.051Z"
+  },
+  {
+    "clave": "/escapadas/capilla-del-senor#b",
+    "path": "/escapadas/capilla-del-senor",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813892247",
+    "url": "https://www.pinterest.com/pin/222787512813892247/",
+    "sandbox": true,
+    "at": "2026-12-19T23:33:27.749Z"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T21:48:26.537Z",
+  "fetchedAt": "2026-12-19T23:30:55.841Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 79,
@@ -11,36 +11,36 @@
       "id": "18136211339308411",
       "caption": "¿Sabías que en 1913 Buenos Aires ya tenía subte? El primero de Latinoamérica. Y sigue andando.\n\nLa Línea A se inauguró el 1 de diciembre de 1913, de Plaza de Ma",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhJTEYmIiR_/",
       "timestamp": "2026-12-19T21:30:56+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 107,
+        "views": 122,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 5487,
+        "ig_reels_video_view_total_time": 614564
       }
     },
     {
       "id": "18130624357903435",
       "caption": "¿Un jardín japonés en pleno Palermo? Lo armaron en 50 días, para la visita de Akihito.\n\n1. Entrá por la Av. Casares 3500 (subte D, Plaza Italia).\n2. Andá aunque",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 81,
-        "views": 90,
+        "reach": 85,
+        "views": 97,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 11288,
-        "ig_reels_video_view_total_time": 936927
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 11183,
+        "ig_reels_video_view_total_time": 972982
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
-        "reach": 103,
-        "views": 120,
+        "reach": 105,
+        "views": 121,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4044,
-        "ig_reels_video_view_total_time": 432760
+        "ig_reels_avg_watch_time": 4016,
+        "ig_reels_video_view_total_time": 433810
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 133,
-        "views": 146,
+        "reach": 134,
+        "views": 147,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9077,
-        "ig_reels_video_view_total_time": 1243573
+        "ig_reels_avg_watch_time": 9027,
+        "ig_reels_video_view_total_time": 1245769
       }
     },
     {
@@ -101,18 +101,18 @@
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
       "comments_count": 8,
-      "like_count": 16,
+      "like_count": 17,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 634,
-        "views": 730,
+        "reach": 665,
+        "views": 760,
         "saved": 0,
         "shares": 2,
-        "total_interactions": 26,
-        "ig_reels_avg_watch_time": 11235,
-        "ig_reels_video_view_total_time": 7303147
+        "total_interactions": 27,
+        "ig_reels_avg_watch_time": 11298,
+        "ig_reels_video_view_total_time": 7694306
       },
       "comments": [
         {
@@ -242,13 +242,13 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1396,
-        "views": 1613,
+        "reach": 1398,
+        "views": 1614,
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6759,
-        "ig_reels_video_view_total_time": 9766869
+        "ig_reels_avg_watch_time": 6755,
+        "ig_reels_video_view_total_time": 9768019
       }
     },
     {
@@ -314,13 +314,13 @@
       "permalink": "https://www.instagram.com/reel/DhD00r7zhJg/",
       "timestamp": "2026-12-17T18:30:51+0000",
       "insights": {
-        "reach": 111,
-        "views": 124,
+        "reach": 112,
+        "views": 125,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5335,
-        "ig_reels_video_view_total_time": 608261
+        "ig_reels_avg_watch_time": 5312,
+        "ig_reels_video_view_total_time": 610937
       }
     },
     {
@@ -369,12 +369,12 @@
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
         "reach": 526,
-        "views": 613,
+        "views": 614,
         "saved": 4,
         "shares": 2,
         "total_interactions": 19,
-        "ig_reels_avg_watch_time": 6345,
-        "ig_reels_video_view_total_time": 3553229
+        "ig_reels_avg_watch_time": 6333,
+        "ig_reels_video_view_total_time": 3553339
       }
     },
     {
@@ -404,13 +404,13 @@
       "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
       "timestamp": "2026-12-16T21:31:22+0000",
       "insights": {
-        "reach": 113,
-        "views": 134,
+        "reach": 114,
+        "views": 135,
         "saved": 2,
         "shares": 3,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 5419,
-        "ig_reels_video_view_total_time": 644903
+        "ig_reels_avg_watch_time": 5387,
+        "ig_reels_video_view_total_time": 646532
       }
     },
     {
@@ -422,13 +422,13 @@
       "permalink": "https://www.instagram.com/reel/DhBP9mpN7c_/",
       "timestamp": "2026-12-16T18:29:58+0000",
       "insights": {
-        "reach": 112,
-        "views": 127,
+        "reach": 113,
+        "views": 129,
         "saved": 0,
         "shares": 2,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 4555,
-        "ig_reels_video_view_total_time": 533045
+        "ig_reels_avg_watch_time": 4531,
+        "ig_reels_video_view_total_time": 534658
       }
     }
   ]

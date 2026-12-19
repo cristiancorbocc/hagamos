@@ -3,8 +3,8 @@
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
-- Muestra: 10 publicaciones; 8 con dato de retención; 9 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
-- Índice promedio de la cuenta: **26.7** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
+- Muestra: 10 publicaciones; 9 con dato de retención; 9 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
+- Índice promedio de la cuenta: **26.72** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
@@ -13,32 +13,32 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 10.
-- Vistas por pieza: **642**
-- Alcance por pieza (cuentas únicas, Instagram): **258**
+- Vistas por pieza: **653**
+- Alcance por pieza (cuentas únicas, Instagram): **269**
 - Retención media: **17 %**
-- Guardados + compartidos + comentarios cada 1.000 vistas: **11.1**
-- Índice medio: **26.7**
+- Guardados + compartidos + comentarios cada 1.000 vistas: **10.9**
+- Índice medio: **26.72**
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
-- Molde: más **gratis-y-bueno** (índice 174.8, n=1); menos **ciudad-numeros** (índice 4.7, n=2).
+- Molde: más **gratis-y-bueno** (índice 174.8, n=1); menos **ciudad-numeros** (índice 1.4, n=1).
 - Tipo de gancho: más **número / lista** (índice 174.8, n=1); menos **sin gancho** (índice 0, n=1).
 - Duración: más **25 a 40 s** (índice 42.6, n=6); menos **40 s o más** (índice 3.9, n=3).
-- Horario: más **20:30** (índice 174.8, n=1); menos **08:00** (índice 2.9, n=2).
+- Horario: más **20:30** (índice 91.5, n=2); menos **12:30** (índice 1.7, n=1).
 
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
 | 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1707 |
-| 2026-12-16-6 | render: placas | La Noche de las Librerías sin sufrir | 29.2 | 0 | 7 | 0 | 258 |
-| 2026-12-16-4 | render: placas | Che, hagamos: la agenda | 22.4 | 4 | 2 | 0 | 722 |
-| 2026-12-16-7 | render: placas | Peñón del Águila o Untertürkheim | 19.5 | 2 | 3 | 0 | 300 |
-| 2026-12-16 | render: placas | Más de 300 salas de teatro | 8 | 0 | 2 | 0 | 372 |
+| 2026-12-16-6 | render: placas | La Noche de las Librerías sin sufrir | 29.2 | 0 | 7 | 0 | 260 |
+| 2026-12-16-4 | render: placas | Che, hagamos: la agenda | 22.4 | 4 | 2 | 0 | 696 |
+| 2026-12-16-7 | render: placas | Peñón del Águila o Untertürkheim | 19.5 | 2 | 3 | 0 | 301 |
+| 2026-12-17-8 | render: placas | ¿Esto es París? | 8.2 | 1 | 1 | 0 | 492 |
 
 ## Las 3 de menor impacto (no repetir el enfoque)
 - 2026-12-17-9 · render: placas · "" · índice 0, 1 vistas
-- 2026-12-17-7 · render: placas · "Más de 19 mil jacarandás" · índice 1.4, 1070 vistas
-- 2026-12-17 · render: placas · "La Flor de Almagro o Tino" · índice 1.7, 364 vistas
+- 2026-12-17-7 · render: placas · "Más de 19 mil jacarandás" · índice 1.4, 1073 vistas
+- 2026-12-17 · render: placas · "La Flor de Almagro o Tino" · índice 1.7, 369 vistas
 
 ## Motor de formatos (content/social/formatos_activos.json; decide con 6 piezas con datos reales, antes solo informa)
 - duelo · ALWAYS_ON · pruebas 0 · con datos reales 0 · score 0
@@ -63,7 +63,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 9 · score 29.67
+- voz elena · ALWAYS_ON · pruebas 9 · score 29.69
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -72,11 +72,11 @@
 | Valor | n | Índice medio | Índice c/1.000 vistas |
 |---|---|---|---|
 | gratis-y-bueno | 1 | 174.8 | 102.4 |
-| sin-sufrir | 2 | 16.8 | 58.5 |
-| marca | 2 | 11.2 | 15.5 |
-| a-o-b | 2 | 10.6 | 34.8 |
+| sin-sufrir | 2 | 16.8 | 58 |
+| marca | 2 | 11.2 | 16.1 |
+| a-o-b | 2 | 10.6 | 34.7 |
+| barrio-que-no | 1 | 8.2 | 16.7 |
 | escapada-sin-auto | 1 | 5.7 | 11.9 |
-| ciudad-numeros | 2 | 4.7 | 11.4 |
 
 ## Seguidores: qué piezas los traen (2026-12-19)
 
