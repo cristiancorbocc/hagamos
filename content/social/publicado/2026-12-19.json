@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7721033080564074497",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-19T15:31:22.327Z"
+    "at": "2026-12-19T15:31:22.327Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1495727425778764",
@@ -30,6 +31,8 @@
     "titulo": "¿MALBA o Bellas Artes? Sábado de museo #Shorts",
     "huella": "chehagamos-2026-12-19",
     "texto_final": "MALBA (Palermo, desde 2001, arte latinoamericano) o el Museo Nacional de Bellas Artes (Recoleta, desde 1895, con aporte voluntario). https://www.chehagamos.com/lugares\n\nMúsica: «Hitman», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #museos\nFotos: Iridescent (CC BY-SA 3.0), B.jars (CC BY-SA 4.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY 3.0), Beatrice Murch (CC BY-SA 2.0), Brian Barbutti (CC BY 2.0), Lars Curfs (Grashoofd) (CC BY-SA 3.0 nl), Wikimedia Commons.",
-    "link_final": "https://www.chehagamos.com/lugares"
+    "link_final": "https://www.chehagamos.com/lugares",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
