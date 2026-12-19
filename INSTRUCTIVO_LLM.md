@@ -40,6 +40,7 @@ datos en el repo (TS/JSON): content/*.json, src/places/, src/escapadas/, src/blo
    ▼
 build: React 19 + Vite + TypeScript strict → prerender SSR (scripts/prerender.mjs) → dist/ estático
    │  push a main → GitHub Actions subida-cloudflare.yml (Wrangler)
+   │  + todos los días 00:01 hora local (cron): rearma aunque no haya cambios, para que la portada muestre "los 3 de hoy"
    ▼
 Cloudflare Pages (functions/_middleware.ts: cabeceras de seguridad y redirecciones)
 

@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Los 3 de hoy se renuevan a las 00:00 (19/12/2026, dueño: «Quiero que actualices los 3 planes a las 00.00hs de todos los días»)
+
+- La portada se arma con la fecha del momento del build: sin un build después de la medianoche, el HTML (lo que ve Google y lo primero que ve la gente) seguía con los planes de ayer hasta el próximo commit.
+- `subida-cloudflare.yml` tiene una corrida fija `1 3 * * *` (00:01 ART) que sube siempre, aunque main no tenga nada nuevo (`CRON_DIA_NUEVO` en `scripts/subida/cloudflare.mjs`, test en `src/content/subida-cloudflare.test.ts`). GitHub demora un poco lo programado: queda en el aire entre las 00:05 y las 00:20.
+- Costo cero: el repo es público (minutos de Actions gratis) y la subida directa no cuenta para el tope de 500 de Cloudflare.
+
 ## Un solo Albus a la vista (19/12/2026, dueño: «Albus aparece con dos colas… No quiero que vuelva a pasar»)
 
 - Cada dibujo de Albus tiene una sola cola; las "dos colas" eran el Albus que se asoma encimado con un Albus fijo de la página.

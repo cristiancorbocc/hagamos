@@ -21,6 +21,10 @@ on:
   # Red de seguridad: sube si main tiene un commit sin [skip ci] que no está en el aire (un aviso que se perdió).
   schedule:
     - cron: '12,42 * * * *'
+    # Día nuevo (dueño, 19/12/2026): a las 00:01 ART (03:01 UTC) sube siempre, aunque main no tenga nada nuevo, para
+    # que la portada amanezca con "Los 3 de hoy" del día (el HTML se arma con la fecha del build). Tiene que ser igual
+    # a CRON_DIA_NUEVO de scripts/subida/cloudflare.mjs: con ese texto el script sabe que es la corrida del día nuevo.
+    - cron: '1 3 * * *'
   workflow_dispatch:
 
 permissions:

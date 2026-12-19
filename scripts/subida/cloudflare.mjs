@@ -16,6 +16,12 @@
 // (repository_dispatch "subir-sitio"). Además, cada 30 minutos una revisión sube si en main hay un commit sin
 // [skip ci] que todavía no está en el aire.
 //
+// Día nuevo (dueño, 19/12/2026: «Quiero que actualices los 3 planes a las 00.00hs de todos los días»): el HTML de la
+// portada se arma con la fecha del build ("Los 3 de hoy", números de hoy, últimos días). Sin un build después de la
+// medianoche, Google y el primer vistazo mostraban los planes de ayer hasta el próximo commit. La corrida programada
+// CRON_DIA_NUEVO (00:01 ART = 03:01 UTC) sube siempre, aunque main no tenga nada nuevo. GitHub puede demorar unos
+// minutos las corridas programadas: el cambio queda en el aire entre las 00:05 y las 00:20 más o menos.
+//
 // Compuerta (auditoría ING-02, 10/12/2026): si entre lo que está en el aire y el main que se va a subir cambió código
 // del sitio (CODIGO_SITIO), la subida corre lint y tests antes de armar. En rojo no sube nada y queda en el aire la
 // versión anterior. Lo que suben los robots (agenda, placas, videos, datos) no cambia código: sale sin esa espera.
@@ -27,6 +33,9 @@
 //   node scripts/subida/cloudflare.mjs avisar <quién>     → desde un robot: pide la subida (nunca falla)
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+
+/** Corrida programada del día nuevo (03:01 UTC = 00:01 ART): sube siempre. Igual que en subida-cloudflare.yml. */
+export const CRON_DIA_NUEVO = '1 3 * * *';
 
 /** Proyecto de Cloudflare Pages (hagamos.pages.dev; dominio propio www.chehagamos.com). */
 export const PROYECTO = 'hagamos';
@@ -79,14 +88,18 @@ export function pendientes(comparacion) {
  * - `evento`: el de GitHub (push, repository_dispatch, workflow_dispatch, schedule).
  * - `cloudflareConstruye`: lo que dice `construyeCloudflare`.
  * - `pendientes`: solo para la revisión programada.
+ * - `diaNuevo`: la corrida programada de las 00:01 ART (CRON_DIA_NUEVO), que sube aunque no haya nada nuevo.
  */
-export function decidir({ hayLlaves, evento, cloudflareConstruye, pendientes: pend = null }) {
+export function decidir({ hayLlaves, evento, cloudflareConstruye, pendientes: pend = null, diaNuevo = false }) {
   if (!hayLlaves) {
     return { subir: false, motivo: 'faltan CLOUDFLARE_API_TOKEN o CLOUDFLARE_ACCOUNT_ID en Secrets: no se sube nada (Cloudflare sigue armando el sitio solo)' };
   }
   if (cloudflareConstruye !== false) {
     if (evento === 'schedule') return { subir: false, motivo: 'la construcción automática de Cloudflare sigue prendida: el sitio lo publica Cloudflare' };
     return { subir: true, destino: 'vista-previa', rama: RAMA_PRUEBA, motivo: 'prueba: Cloudflare sigue armando producción, acá va la vista previa' };
+  }
+  if (evento === 'schedule' && diaNuevo) {
+    return { subir: true, destino: 'produccion', rama: 'main', motivo: 'producción: día nuevo (00:00 ART), la portada arma los 3 de hoy' };
   }
   if (evento === 'schedule' && pend) {
     if (!pend.length) return { subir: false, motivo: 'el sitio ya tiene lo último de main' };
@@ -187,8 +200,11 @@ async function cmdDecidir() {
   const head = process.env.GITHUB_SHA ?? '';
   const hayLlaves = Boolean(process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID);
   let quien = '';
+  let diaNuevo = false;
   try {
-    quien = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))?.client_payload?.de ?? '';
+    const ev = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+    quien = ev?.client_payload?.de ?? '';
+    diaNuevo = evento === 'schedule' && ev?.schedule === CRON_DIA_NUEVO;
   } catch {
     // sin datos del evento (corrida local)
   }
@@ -205,12 +221,12 @@ async function cmdDecidir() {
     }
     construye = construyeCloudflare(proyecto);
     vivo = commitEnElAire(proyecto);
-    if (construye === false && evento === 'schedule') {
+    if (construye === false && evento === 'schedule' && !diaNuevo) {
       pend = vivo === head ? [] : vivo ? pendientes(await github(`/compare/${vivo}...${head}`).catch(() => null)) : null;
     }
     console.log(`Cloudflare: construcción automática ${construye === false ? 'apagada' : construye ? 'prendida' : 'sin dato'}; en el aire: ${vivo ?? 'sin dato'}.`);
   }
-  const d = decidir({ hayLlaves, evento, cloudflareConstruye: construye, pendientes: pend });
+  const d = decidir({ hayLlaves, evento, cloudflareConstruye: construye, pendientes: pend, diaNuevo });
   salida('subir', d.subir ? 'true' : 'false');
   if (d.subir) {
     salida('rama', d.rama);

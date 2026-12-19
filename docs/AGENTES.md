@@ -83,7 +83,7 @@ No hay `workflow_run` (lo prohíbe `scripts/security/gate.mjs`): el que depende 
 | `reporte-diario.yml` / `reporte-semanal.yml` | 08:00 / lunes 08:30 | solo mail | GA4 directo | sin cruce |
 | `semanal.yml` | lunes 08:47 | `content/semanal`, tableros, `voz_registro.json`, `formatos_activos.json` | Analytics (04:30), guardián (06:00), datos de redes (08:23): lee lo escrito por otros | Aviso `::warning::` si falta el dato de hoy (no frena); `empujar` |
 | `alarma.yml` | cada 15 min | avisos (issues) | Todos | `concurrency: alarma` |
-| `subida-cloudflare.yml` | cada 30 min y al empujar | solo sube el sitio | Lo que empujan agenda y analytics ("avisar") | `concurrency` sin cancelar |
+| `subida-cloudflare.yml` | cada 30 min, al empujar y 00:01 ART (día nuevo: sube siempre, dueño 19/12) | solo sube el sitio | Lo que empujan agenda y analytics ("avisar") | `concurrency` sin cancelar |
 
 Los pares que se pisaban: (1) agenda, analytics, banco, guardián y semanal hacían `pull --rebase` + `push` una sola vez,
 y redes empuja a `main` todo el día: si alguien empujaba en el medio, el reporte se perdía (ahora `git-token.mjs empujar`
