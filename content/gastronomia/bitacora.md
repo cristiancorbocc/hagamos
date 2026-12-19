@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-19 — curador gastronómico
+
+- **Sumados (0):** `npm run check` falló por `referencia.test.ts` (752 fotos distintas de 756 lugares): el banco de referencia de comer (`ref-gastronomia`, 41 fotos) no alcanza para 4 lugares más con `photo: false`, y Wikimedia Commons no respondió hoy para buscar fotos exactas. Se descartaron los cambios de código. Estaban listos y con fuentes abiertas hoy: El Viejo Buzón (Caballito, Bar Notable), Café Roma (Balvanera, Bar Notable), Paulín (San Nicolás, abierto desde 1988) y El Símbolo (Almagro, desde 1954 según Canal26).
+- **Fuentes abiertas hoy:** fichas de Turismo BA de los cuatro; Canal26 (22/08/2025) El Viejo Buzón, InterPatagonia Café Roma, Canal26 (01/08/2026) Paulín y Canal26 (06/05/2026) El Símbolo. Coordenadas Nominatim: Viejo Buzón -34.61597,-58.44901 (Caballito); Café Roma -34.59936,-58.40882 (Balvanera); Paulín -34.60453,-58.37560 (San Nicolás); El Símbolo -34.60336,-58.41778 (Almagro). Discrepancia sin afirmar: origen de El Viejo Buzón (Turismo BA: panadería de hace más de un siglo; Canal26: 1987). Los dos Notables tienen que entrar como "Café y bar" con sello propio en `SELLOS_DE` (el tipo "Bar notable" exige foto propia).
+- **Re-verificados (1):** Boca a Boca (Gobierno de la Ciudad 13/08/2026 y Rio Times 12/08/2026). Acuario Bar y Bocanada quedan con fecha vieja: una sola fuente de 2026 cada uno y ninguna dice que sigan abiertos hoy; buscar su sitio o redes oficiales y, si no aparecen, sacarlos.
+- **Salió:** nadie.
+- **No entró:** Café Ocho Esquinas (Turismo BA sin fecha y C5N de 2023: falta una fuente reciente).
+- **Candidatos para mañana (28):** los cuatro de arriba (siguen en `candidatos.json`), Ocho Esquinas, Café Ocho Esquinas, Nika, José El Carnicero, Osaka, Uni Omakase, Gardiner, Los Maestros, Kalis Pizza, Nuvola y los barrios sin nada.
+- 👤 Para el dueño: el banco de fotos de referencia de comer está lleno; hay que ampliarlo (`ref-gastronomia`) o conseguir fotos exactas de Commons para seguir sumando.
+
 ## 2026-12-18 — curador gastronómico (corrida diaria, 15:00)
 
 - **Sumados (5):** Casa Veltri (Recoleta, restaurante, Michelin recomendado), Casa Palanti (Palermo, restaurante, Michelin recomendado), Ness (Núñez, restaurante, Michelin recomendado), Presencia (Retiro, restaurante, Michelin recomendado) y Sorrento (Puerto Madero, restaurante, Restaurante Icónico). Son los de la rama `gastronomia/2026-12-17` (fuentes abiertas ese día, detalle en la entrada del 17/12), pasados a main hoy. Total: 747. Hoy no se buscaron lugares nuevos: no hubo tiempo de abrir dos fuentes por cada uno.
