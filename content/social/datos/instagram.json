@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T23:45:27.215Z",
+  "fetchedAt": "2026-12-19T00:59:26.279Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 75,
@@ -11,16 +11,16 @@
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
+        "reach": 125,
+        "views": 153,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0
+        "total_interactions": 2
       }
     },
     {
@@ -32,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 53,
-        "views": 67,
+        "reach": 68,
+        "views": 79,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -49,7 +49,7 @@
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
         "reach": 101,
-        "views": 120,
+        "views": 122,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3
@@ -64,8 +64,8 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 67,
-        "views": 84,
+        "reach": 68,
+        "views": 85,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -83,16 +83,16 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 43,
+      "like_count": 44,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1227,
-        "views": 1417,
-        "saved": 15,
+        "reach": 1251,
+        "views": 1443,
+        "saved": 16,
         "shares": 9,
-        "total_interactions": 68
+        "total_interactions": 70
       }
     },
     {
@@ -184,7 +184,7 @@
       "permalink": "https://www.instagram.com/reel/DhDBP7rIpt9/",
       "timestamp": "2026-12-17T11:00:10+0000",
       "insights": {
-        "reach": 120,
+        "reach": 121,
         "views": 135,
         "saved": 0,
         "shares": 0,
@@ -312,8 +312,8 @@
       "permalink": "https://www.instagram.com/reel/Dg_NcAUv6Ib/",
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
-        "reach": 1370,
-        "views": 1630,
+        "reach": 1374,
+        "views": 1634,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96

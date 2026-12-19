@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-18T23:45:30.068Z",
+  "fetchedAt": "2026-12-19T01:02:24.820Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111450787566504",
+      "createdAt": "2026-12-19T01:01:43+0000",
+      "url": "https://www.facebook.com/reel/1950358692623590/",
+      "text": "La 9 de Julio mide 140 metros de ancho: 110 de calzada central y 30 de calles de costado.\nSu primer tramo, de cinco cuadras, se inauguró el 12 de octubre de 193",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111434107566504",
       "createdAt": "2026-12-18T23:32:06+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-15T23:30:04+0000",
       "url": "https://www.facebook.com/reel/2781950498944792/",
       "text": "Este finde, del 18 al 20, gratis:\nla Banda Sinfónica en la Usina del Arte, El cascanueces en la Floralis Genérica y la Feria de Mataderos. Todos los planes grat",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110330923566504",
-      "createdAt": "2026-12-15T21:30:02+0000",
-      "url": "https://www.facebook.com/reel/1723805662499779/",
-      "text": "Parrilla con estrella o parrilla de barrio: ¿Don Julio o El Mirasol de Boedo? Comentá A o B. Las parrillas de Buenos Aires:\nhttps://www.chehagamos.com/fb/lugare",
       "reactions": 0,
       "comments": 0,
       "shares": 0
