@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "noche",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "Parque Micaela Bastidas, Puerto Madero: qué hacer un lunes #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares/parque-micaela-bastidas",
   "piezaDelDueno": {
@@ -54,11 +54,11 @@
     "caption": "Tres plazas, escaleras y caminos para cortar el lunes. Guardalo.\nCómo llegar y otros 19 lugares de Puerto Madero en la guía: link en el perfil. #buenosaires #puertomadero #afteroffice #quehacer"
   },
   "hilo": {
-    "serie": "sin-auto",
-    "nombre": "Sin Auto",
-    "posicion": 2,
-    "total": 2,
-    "rol": "cierra"
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 5,
+    "rol": "sigue"
   },
   "revision": {
     "por": "robot",

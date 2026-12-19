@@ -3,7 +3,7 @@
   "publishAt": "08:00",
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "foto",
+  "estilo": "papel",
   "youtube": {
     "title": "Un ataúd egipcio en Monserrat: el museo de la UBA #Shorts",
     "description": "El Museo Etnográfico Ambrosetti (Moreno 350, Monserrat): arte plumario, tallas de la Isla de Pascua y un ataúd egipcio. Confirmá días y horarios en la fuente. https://www.chehagamos.com/lugares/museo-etnografico-ambrosetti\n\nMúsica: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #museos #monserrat"
@@ -15,8 +15,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/lugares/museo-etnografico-ambrosetti",
   "piezaDelDueno": {
@@ -53,10 +53,10 @@
     "caption": "Semana de rutina, no. Un museo con ataúd egipcio en Monserrat. Guardalo.\nCómo llegar y otros 26 lugares de Monserrat en la guía: link en el perfil. #buenosaires #museos #monserrat #quehacer\n\nMúsica: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "hilo": {
-    "serie": "sin-auto",
-    "nombre": "Sin Auto",
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
     "posicion": 1,
-    "total": 2,
+    "total": 5,
     "rol": "abre"
   },
   "revision": {

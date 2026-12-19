@@ -1,0 +1,25 @@
+{
+  "guion": "e271475f3ca8193d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4491517,
+  "seconds": 39,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-19",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Kick Shock», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-19T23:38:11.301Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "cd883f8dac85be8f4159ad53aa7df68ca490e221735cdd15efd2e6d0fa99f504"
+}

@@ -3,7 +3,7 @@
   "publishAt": "22:00",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "naranja",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Palacio de Aguas Corrientes: 72 millones de litros, ¿lo conocías? #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/mapa",
   "piezaDelDueno": {
@@ -56,5 +56,12 @@
     "format": "video",
     "title": "El palacio de 72 millones de litros",
     "caption": "Parece un palacio y es un tanque: 72 millones de litros en plena Av. Córdoba. ¿La conocías por dentro o por fuera?\nTodos los lugares de la guía en un mapa: link en el perfil. #buenosaires #palaciodeaguas #datos\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 5,
+    "rol": "cierra"
   }
 }

@@ -3,7 +3,7 @@
   "publishAt": "15:30",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "El Edificio Kavanagh en números: 120 metros en Retiro #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-papel"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/mapa",
   "piezaDelDueno": {
@@ -56,8 +56,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 4,
+    "posicion": 3,
+    "total": 5,
     "rol": "sigue"
   },
   "revision": {

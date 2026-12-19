@@ -1,0 +1,25 @@
+{
+  "guion": "7f5d493a16648a3a",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3133456,
+  "seconds": 43.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-19",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-19T23:37:27.693Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "1f4b00552815db6aef8094f50feec8d242fd81a89d6f371f9ac5981a28e88f01"
+}
