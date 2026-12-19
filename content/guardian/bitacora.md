@@ -2,6 +2,13 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-19) — sábado (nube)
+- Reporte del robot (18/12): 2000 páginas, 3 problemas: "dice app" en /agenda/diciembre-2026, /agenda/teatrina-km8h1w y /planes/palermo-lluvia. Causa: falso positivo, "After Apps" es el nombre real de una obra (Teatrina, Gorriti Art Center, 23/12) importada en `content/events.json`; no es texto nuestro. Arreglo pensado: excluir "after apps" del chequeo en `scripts/guardian.mjs`. NO publicado (ver abajo).
+- 28 fuentes sin responder (ETIMEDOUT / UND_ERR_CONNECT_TIMEOUT, casi todas bebopclub y ticketera): red, no 404; no se saca nada.
+- `npm run check` en rojo SIN mis cambios: falla `src/events/redes-pistas.test.ts` ("si Meta niega el permiso, sigue con Firecrawl…": esperaba via 'Firecrawl', dio 'sin leer'). Viene de `main` (probable efecto de que el lector de navegador propio vaya primero desde el 19/12, commit 1b1c288). Descarté mi cambio según la regla de las tres corridas.
+- Sábado: `visual.json`/`flujos.json` no revisados a fondo; `qa:visual` no corrido (sin Chromium/red).
+- 👤 Para el dueño: `main` tiene un test en rojo (`redes-pistas.test.ts`, lector de navegador antes que Firecrawl); hay que ajustarlo o inyectar el navegador en el test. Después, el guardián suma "after apps" al falso positivo de "app".
+
 ## Guardián (2026-12-18) — viernes (nube)
 - Reporte del robot (17/12): 1557 páginas, 0 problemas. 4 fuentes sin responder (virasoro-bar ETIMEDOUT; 3 de movistararena.com.ar TypeError): red, no 404; no se saca nada.
 - `npm run check` fallaba por dos cosas de la agenda importada hoy: (1) 13 palabras fuera del diccionario (nombres propios/inglés) → sumadas a `.cspell/palabras.txt`; (2) SEO: 6 títulos/descripciones cortados con "…" y 3 títulos repetidos (bebop-club, alpogo) → `src/seo/meta.ts` ahora quita el "…" de origen y suma un título corto con la fecha como último recurso. Check en verde.
