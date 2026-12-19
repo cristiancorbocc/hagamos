@@ -1,0 +1,273 @@
+{
+ "stem": "2026-12-21",
+ "molde": "a-o-b",
+ "tipo": "segmentos",
+ "componente": "duelo",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hard Boiled",
+  "credito": "Música: «Hard Boiled», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-ara-fragata-sarmiento (ficha verificada del sitio, 19/12/2026: botada en 1897, 37 viajes alrededor del mundo, Monumento Histórico Nacional en 1962, casco de acero forrado en madera y cobre, tres mástiles y mascarón de proa)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-corbeta-uruguay (ficha verificada del sitio, 19/12/2026: construida en Inglaterra en 1874, la nave argentina más antigua que aún flota, buque escuela de la Armada entre 1877 y 1880, museo desde 1960, se recorren camarotes y salas)"
+ ],
+ "fotos": {
+  "c1": {
+   "file": "Fragata Sarmiento en Madero.JPG"
+  },
+  "v1": {
+   "file": "Corbeta Uruguay - Puerto Madero.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿La Fragata o la Corbeta? Dos barcos de Puerto Madero, elegí bando. Sin tibios."
+  },
+  {
+   "k": "a",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "A: La Fragata Sarmiento. Botada en 1897, hizo 37 viajes alrededor del mundo y lleva un mascarón de proa gigante."
+  },
+  {
+   "k": "b",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "B: La Corbeta Uruguay. Construida en Inglaterra en 1874, es la nave argentina más antigua que todavía flota."
+  },
+  {
+   "k": "duelo",
+   "gap": 0.5,
+   "minBeats": 6,
+   "texto": "Mástiles contra camarotes. Dar la vuelta al mundo contra ser la más vieja."
+  },
+  {
+   "k": "porteno",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Qué porteño sos? Si sos de salir a recorrer el mundo, sos A. Si sos de quedarte con la historia más vieja, sos B."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Comentá A o B. Y bancate los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Los dos, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@b",
+ "corte": {
+  "gancho": {
+   "a": [
+    "¿LA FRAGATA"
+   ],
+   "b": [
+    "¿O LA",
+    "CORBETA?"
+   ],
+   "enB": "@intro:Corbeta",
+   "tTibios": "@intro:Sin",
+   "sello": "SIN TIBIOS"
+  },
+  "lados": [
+   {
+    "letra": "A",
+    "nombre": [
+     "LA",
+     "FRAGATA"
+    ],
+    "tNombre": "@a:Fragata",
+    "ilustrativa": false,
+    "t": "@a",
+    "fin": "@b",
+    "chips": [
+     {
+      "t": "DE 1897",
+      "en": "@a:1897"
+     },
+     {
+      "t": "37 VIAJES",
+      "en": "@a:37"
+     },
+     {
+      "t": "MASCARÓN DE PROA",
+      "en": "@a:mascarón"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.45,
+       "y": 0.55,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.33,
+       "y": 0.38,
+       "w": 0.34
+      },
+      "b": {
+       "x": 0.32,
+       "y": 0.42,
+       "w": 0.28
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.62,
+       "y": 0.72,
+       "w": 0.36
+      },
+      "b": {
+       "x": 0.62,
+       "y": 0.68,
+       "w": 0.3
+      },
+      "credito": "@credito:c1"
+     }
+    ]
+   },
+   {
+    "letra": "B",
+    "nombre": [
+     "LA",
+     "CORBETA"
+    ],
+    "tNombre": "@b:Corbeta",
+    "ilustrativa": false,
+    "t": "@b",
+    "fin": "@duelo",
+    "chips": [
+     {
+      "t": "DE 1874",
+      "en": "@b:1874"
+     },
+     {
+      "t": "LA MÁS ANTIGUA",
+      "en": "@b:antigua"
+     },
+     {
+      "t": "SIGUE FLOTANDO",
+      "en": "@b:flota"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.5,
+       "y": 0.55,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "credito": "@credito:v1"
+     },
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.42,
+       "y": 0.32,
+       "w": 0.34
+      },
+      "b": {
+       "x": 0.44,
+       "y": 0.36,
+       "w": 0.28
+      },
+      "credito": "@credito:v1"
+     },
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.65,
+       "y": 0.72,
+       "w": 0.36
+      },
+      "b": {
+       "x": 0.66,
+       "y": 0.7,
+       "w": 0.3
+      },
+      "credito": "@credito:v1"
+     }
+    ]
+   }
+  ],
+  "duelo": {
+   "t": "@duelo",
+   "filas": [
+    {
+     "a": "MÁSTILES",
+     "b": "CAMAROTES",
+     "enA": "@duelo:Mástiles",
+     "enB": "@duelo:camarotes"
+    },
+    {
+     "a": "AL MUNDO",
+     "b": "LA MÁS VIEJA",
+     "enA": "@duelo:mundo",
+     "enB": "@duelo:vieja"
+    }
+   ]
+  },
+  "porteno": {
+   "t": "@porteno",
+   "a": [
+    "VIAJERO",
+    "DE MAPA"
+   ],
+   "b": [
+    "AMANTE DE",
+    "LO VIEJO"
+   ],
+   "enA": "@porteno:A",
+   "enB": "@porteno:B"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "COMENTÁ",
+    "A O B"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Los dos,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}
