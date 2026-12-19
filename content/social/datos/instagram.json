@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-19T21:29:26.648Z",
+  "fetchedAt": "2026-12-19T21:46:06.004Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 79,
     "follows_count": 2,
-    "media_count": 111
+    "media_count": 112
   },
   "media": [
+    {
+      "id": "18136211339308411",
+      "caption": "¿Sabías que en 1913 Buenos Aires ya tenía subte? El primero de Latinoamérica. Y sigue andando.\n\nLa Línea A se inauguró el 1 de diciembre de 1913, de Plaza de Ma",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhJTEYmIiR_/",
+      "timestamp": "2026-12-19T21:30:56+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18130624357903435",
       "caption": "¿Un jardín japonés en pleno Palermo? Lo armaron en 50 días, para la visita de Akihito.\n\n1. Entrá por la Av. Casares 3500 (subte D, Plaza Italia).\n2. Andá aunque",
@@ -21,8 +39,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 11395,
-        "ig_reels_video_view_total_time": 934404
+        "ig_reels_avg_watch_time": 11288,
+        "ig_reels_video_view_total_time": 936927
       }
     },
     {
@@ -88,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 631,
-        "views": 721,
+        "reach": 634,
+        "views": 730,
         "saved": 0,
         "shares": 2,
         "total_interactions": 26,
-        "ig_reels_avg_watch_time": 11284,
-        "ig_reels_video_view_total_time": 7244345
+        "ig_reels_avg_watch_time": 11235,
+        "ig_reels_video_view_total_time": 7303147
       },
       "comments": [
         {
@@ -179,8 +197,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4863,
-        "ig_reels_video_view_total_time": 564204
+        "ig_reels_avg_watch_time": 4825,
+        "ig_reels_video_view_total_time": 564556
       }
     },
     {
@@ -411,24 +429,6 @@
         "total_interactions": 4,
         "ig_reels_avg_watch_time": 4555,
         "ig_reels_video_view_total_time": 533045
-      }
-    },
-    {
-      "id": "18133458892862015",
-      "caption": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad.\n\nY casi la mitad está en solo 4 barrios: San Nicolás (42, el de la calle Corrientes), Almagro (3",
-      "comments_count": 0,
-      "like_count": 3,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
-      "timestamp": "2026-12-16T15:31:13+0000",
-      "insights": {
-        "reach": 122,
-        "views": 139,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 5876,
-        "ig_reels_video_view_total_time": 746307
       }
     }
   ]
