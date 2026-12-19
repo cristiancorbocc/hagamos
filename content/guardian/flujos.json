@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-18T15:49:35.618Z",
+  "fecha": "2026-12-19T10:02:10.978Z",
   "results": [
     {
       "id": "fecha-especial-acciones",
@@ -60,6 +60,11 @@
     {
       "id": "mi-salida",
       "nombre": "Guardadas (antes Mi salida): guardar lugares, el acceso no tapa pestañas ni barra fija, panel y link para votar",
+      "ok": true
+    },
+    {
+      "id": "salida-plan",
+      "nombre": "Armá tu salida: plan de 2 o 3 pasos, \"Cambiar este paso\" toca uno solo y el link reproduce el mismo plan",
       "ok": true
     },
     {

@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-18T15:42:01.245Z",
+ "generatedAt": "2026-12-19T09:54:03.769Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 475,
+ "seconds": 385,
  "pageProblems": [
   {
    "url": "https://www.chehagamos.com/agenda/diciembre-2026",
@@ -28,119 +28,29 @@
  "deadSources": [],
  "unreachableSources": [
   {
-   "url": "https://gridxkart.com.ar/",
-   "what": "lugar gridx-kart-lanus",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://aracingsimuladores.com.ar/",
-   "what": "lugar a-racing-palermo",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://www.theargentineexperience.com/",
-   "what": "lugar the-argentine-experience",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://www.bebopclub.com.ar/",
-   "what": "agenda cur-bourbon-sweethearts-bebop-2026",
+   "url": "https://www.virasorobar.com.ar/eventos.php",
+   "what": "lugar virasoro-bar",
    "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
-   "url": "https://standupclubarg.com/donde-ver-standup-buenos-aires-recoleta",
-   "what": "lugar stand-up-club",
-   "status": "error: ETIMEDOUT"
+   "url": "https://www.crobar.com.ar/fechas",
+   "what": "lugar crobar",
+   "status": "error: ECONNRESET"
   },
   {
-   "url": "https://hacoaj.org.ar/amigos-a-la-pile/",
-   "what": "lugar hacoaj-tigre-maliar",
+   "url": "https://chela.org.ar/",
+   "what": "lugar chela-parque-patricios",
    "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
-   "url": "https://elemergente.com.ar/",
-   "what": "lugar emergente-club-almagro",
-   "status": "error: ETIMEDOUT"
+   "url": "https://www.crobar.com.ar/club",
+   "what": "agenda cur-ale-sergi-crobar-2026-12-26",
+   "status": "error: ECONNRESET"
   },
   {
-   "url": "https://ruthbenzacar.com/",
-   "what": "lugar galeria-ruth-benzacar",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://museobarriodeflores.com.ar/",
-   "what": "lugar museo-barrio-de-flores",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://www.teatrocoliseo.org.ar/zoe-gotusso-jueves-17-de-diciembre-21h-2026/",
-   "what": "agenda cur-zoe-gotusso-un-dia-de-verano-coliseo",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
-   "what": "agenda cur-bebop-rb-collective-miercoles-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/a30cb231-d7e3-489e-81bc-04d0a1bc813e",
-   "what": "agenda cur-grito-sagrado-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/6a8444cb-0f1b-4a36-827c-f84e6b9a91a1",
-   "what": "agenda cur-getz-y-gilberto-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/b5c4c63a-f2b1-413e-8fac-a061db13fce6",
-   "what": "agenda cur-homenaje-chucho-valdes-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750",
-   "what": "agenda cur-gingersoul-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21",
-   "what": "agenda cur-trio-sin-tiempo-new-york-sessions-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20",
-   "what": "agenda cur-back-to-black-20-anos-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/0650eb7b-a21c-4f79-897a-20ce19820ca5",
-   "what": "agenda cur-marta-te-amo-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/d30b6ee5-a835-4073-bb15-cafba87f7c67",
-   "what": "agenda cur-coltrane-sound-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24",
-   "what": "agenda cur-burin-de-urquiza-giunta-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71",
-   "what": "agenda cur-brazil-buraschi-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
-   "what": "agenda cur-blues-brothers-choco-mike-bebop-2027",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://www.cckonex.org/",
-   "what": "agenda cur-la-bomba-de-tiempo-konex-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
+   "url": "https://www.crobar.com.ar/jardin",
+   "what": "agenda cur-scippo-el-jardin-crobar-2026-12-19",
+   "status": "error: ECONNRESET"
   },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
@@ -151,21 +61,6 @@
    "url": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14",
    "what": "agenda cur-chapeaux-movistar-arena-2027",
    "status": "error: TypeError"
-  },
-  {
-   "url": "https://ferias.emprenzona.com.ar/feria/feriakawaii.arg/feria-kawaii-edicion-navidena/2026-12-19",
-   "what": "agenda cur-feria-kawaii-navidena-colegio-san-jose-2026",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://ferias.emprenzona.com.ar/feria/feriamakersok/makers-edicion-navidad/2026-12-13",
-   "what": "agenda cur-makers-navidad-villa-devoto-2026",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://ferias.emprenzona.com.ar/feria/creativomercado/mercado-creativo-maraton-navidena-en-palermo/2026-12-12",
-   "what": "agenda cur-mercado-creativo-maraton-navidena-oveja-negra-2026",
-   "status": "error: TimeoutError"
   }
  ],
  "slow": []
