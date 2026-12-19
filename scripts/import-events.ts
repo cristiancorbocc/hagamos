@@ -148,7 +148,10 @@ async function fetchHtml(url: string, { planB = true }: { planB?: boolean } = {}
   const libro = leerLibro();
   // Navegador propio gratis (dueño, 18/12/2026): cuando Firecrawl no tiene clave, saldo ni tope, o falla, o con
   // FIRECRAWL_SOLO_NAVEGADOR=1. Anota la lectura con c:0 y quien='navegador'. Sin Chromium sigue como antes.
+  let navegadorProbado = false;
   const conNavegador = async (motivo: string): Promise<string> => {
+    if (navegadorProbado) throw new Error('respondió 403 y el navegador propio ya no pudo leerla');
+    navegadorProbado = true;
     try {
       const { html } = await leerConNavegador(url);
       registrarGasto({ quien: QUIEN_LIBRO, url, creditos: 0 });
@@ -158,6 +161,14 @@ async function fetchHtml(url: string, { planB = true }: { planB?: boolean } = {}
       throw new Error(`respondió 403 y el navegador propio tampoco pudo (${e instanceof Error ? e.message : e})`);
     }
   };
+  // Navegador primero (dueño, 19/12/2026): gratis; Firecrawl solo si el navegador no puede. FIRECRAWL_PRIMERO=1 = orden viejo.
+  if (process.env.FIRECRAWL_PRIMERO !== '1') {
+    try {
+      return await conNavegador('navegador primero, gratis');
+    } catch {
+      /* muro anti-robot: sigue a Firecrawl si hay clave y saldo */
+    }
+  }
   if (decidirNavegador({ hayClave: !!key }).usar) return conNavegador(key ? 'FIRECRAWL_SOLO_NAVEGADOR=1' : 'sin clave de Firecrawl');
   // Prioridad alta (dueño, 14/12/2026): no mira el ritmo de los curadores, pero desde el 18/12 tiene tope diario propio
   // (40 % del ritmo por día, ver firecrawl-presupuesto.mjs) y no relee la misma fuente dos veces en el día.

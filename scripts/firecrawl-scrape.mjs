@@ -212,7 +212,10 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
   }
   // Plan B gratis (dueño, 18/12/2026): navegador propio (Chromium sin cabeza) cuando Firecrawl no tiene clave, saldo o
   // falla, o siempre con FIRECRAWL_SOLO_NAVEGADOR=1. Cuenta en el libro con c:0 y quien='navegador'.
+  let navegadorProbado = false;
   const conNavegador = async (motivo) => {
+    if (navegadorProbado) return false;
+    navegadorProbado = true;
     console.error(`firecrawl: ${url} por el navegador propio (${motivo})`);
     try {
       const { markdown } = await leerConNavegador(url, { esperar: waitFor });
@@ -226,6 +229,11 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
       return false;
     }
   };
+  // Navegador primero (dueño, 19/12/2026: «automatizarlo y reemplazar definitivamente a Firecrawl»). Barrido del 19/12
+  // contra las 134 fuentes: el navegador propio lee 83 (19 que el fetch simple no lee, como Alternativa Teatral,
+  // Ticketek y Plateanet). Firecrawl queda solo para lo que el navegador no puede (muros anti-robot), con su plan gratis.
+  // FIRECRAWL_PRIMERO=1 vuelve al orden viejo.
+  if (process.env.FIRECRAWL_PRIMERO !== '1' && (await conNavegador('navegador primero, gratis'))) process.exit(0);
   const key = loadKey(process.env, archivosEnv());
   if (decidirNavegador({ hayClave: !!key }).usar && (process.env.FIRECRAWL_SOLO_NAVEGADOR === '1' || !key)) {
     if (await conNavegador(key ? 'FIRECRAWL_SOLO_NAVEGADOR=1' : 'sin FIRECRAWL_API_KEY')) process.exit(0);

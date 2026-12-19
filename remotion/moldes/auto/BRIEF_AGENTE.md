@@ -44,3 +44,8 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 **Antes de terminar:** pasá la «Lista de control» de `docs/REDES_MOLDES.md` (fotos reales, créditos limpios, nada repetido, textos cortos).
 
 Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos elegidas, música, y cualquier duda.
+
+## Ajustes de la semana
+Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
+19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.
+- (Primera revisión: lunes 21/12/2026.)

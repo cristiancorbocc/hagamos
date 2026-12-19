@@ -276,6 +276,9 @@ jobs:
           node scripts/social/reels-prueba.mjs > /dev/null
           node scripts/social/youtube-learnings.mjs > /dev/null
           node scripts/social/cobertura.mjs
+          # Aprendizaje diario (dueño 19/12/2026): foto de seguidores del día, pesos de moldes y LEARNINGS al día. Antes
+          # corría solo los lunes y la foto diaria de seguidores no se guardaba. Si falla, el turno sigue.
+          node scripts/social/analyze-learnings.mjs || echo "::warning::analyze-learnings falló: LEARNINGS queda como estaba"
       # Cada llave renovada se guarda en Secrets y deja una anotación, que se lee por la API pública (el log no): notice
       # si se guardó y warning si no. Hasta el 10/12/2026 un `gh secret set` que fallaba dentro de un `&&` no frenaba el
       # paso (bash -e no corta ahí) y nadie se enteraba. Con GH_SECRETS_TOKEN vencido se perdían sin aviso las llaves

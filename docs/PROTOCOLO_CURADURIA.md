@@ -69,6 +69,8 @@ Fuentes que rindieron el 14/12 para lugares: ver la entrada de ese día en `cont
 
 **18/12/2026 (dueño: "no quiero pagar"):** plan B gratis `scripts/lib/navegador-lector.mjs` (Chromium sin cabeza, Playwright). `firecrawl-scrape.mjs` y el robot de agenda (403) lo usan sin clave, sin saldo/tope, si Firecrawl falla o con `FIRECRAWL_SOLO_NAVEGADOR=1`; 0 créditos, anotado en el libro como `navegador`. Respeta robots.txt; sin Chromium falla limpio y sigue como antes.
 
+**19/12/2026 (dueño: «reemplazar definitivamente a Firecrawl»): navegador primero.** Barrido de las 134 fuentes desde la PC: el navegador lee 83 (19 que el fetch simple no lee: Alternativa Teatral, Ticketek, Plateanet, Movistar Arena…); entre los dos, 99. No leen ni el navegador ni el fetch: muros anti-robot con 403 (Usina del Arte, La Tangente, Jardín Botánico, Goethe, Resident Advisor, Passline), páginas que llegan vacías (EntradaUno, CC San Martín, Gran Rex), dominios caídos (Vivamos Cultura, CC Borges, Amigos de la Astronomía) y robots.txt que no deja (C Art Media, Catedral). El resto son páginas cortas. Firecrawl (plan gratis) queda solo para cuando el navegador no puede; `FIRECRAWL_PRIMERO=1` vuelve al orden viejo.
+
 ## Presupuesto de Firecrawl (dueño, 14/12/2026: "no quedarnos sin créditos pero tener la agenda más que completa")
 
 El plan trae 1000 créditos por período mensual (1 por página leída; 2 por búsqueda). El 14/12 se habían gastado 546 en

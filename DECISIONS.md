@@ -21,6 +21,11 @@
 
 ## Armá tu salida pasa a plan resuelto (18/12/2026, dueño: camino C, "de catálogo a plan resuelto")
 Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min a pie, tarde o noche, bajo techo a elección (el clima solo lo sugiere, para que el link reproduzca el plan), "Cambiar este paso" y link con los pasos fijados. Sin votación (decisión del 16/12): las opciones se mandan juntas por WhatsApp. Código en `src/salida/plan.ts`.
+## Navegador propio primero y mejora semanal del contenido (19/12/2026, dueño: «¿Qué tan bien funciona como para automatizarlo y reemplazar definitivamente a Firecrawl?» y «usemos eso para ir mejorando el contenido semanalmente con los aprendizajes»)
+- Barrido real de las 134 fuentes: el navegador propio lee 83 (19 que el fetch simple no lee); con el fetch, 99. Desde hoy va **primero** y Firecrawl solo cuando el navegador no puede (muros anti-robot), con su plan gratis de 1.000: no se paga. Falta comprobarlo desde GitHub (corrida de agenda de las 03:30).
+- Instagram con la sesión de chehagamos: **no hecho**, se le preguntó al dueño (riesgo de bloqueo de la cuenta que publica; abierta en ESTADO.md 👤).
+- Mejora semanal: LEARNINGS se rehace en cada turno de Redes (antes solo los lunes; la foto diaria de seguidores no se guardaba), suma la dimensión «Molde», alcance y retención, y una sección «Semana contra semana». Los lunes 06:00 la rutina de redes escribe hasta 3 «Ajustes de la semana» medibles en `remotion/moldes/auto/BRIEF_AGENTE.md` y al lunes siguiente anota si se cumplieron.
+
 ## Hueco de Firecrawl, Pinterest vigilado y métricas reales de Meta (18/12/2026, dueño: «¿será que lo podés hacer vos el scraping?», «hacele seguimiento para que no vuelva a ocurrir» y «probá la API real de Meta»)
 - Firecrawl no se paga: cuando no hay saldo, tope o falla, los curadores leen con un navegador propio sin cabeza (Playwright + Chromium, gratis en GitHub y en la PC), respetando robots.txt; cada lectura queda en el libro con `quien: navegador` y 0 créditos. Las pistas de Instagram siguen solo por Meta (Instagram pide login).
 - Pinterest: semáforo en el parte y alarma por mail si pasan >8 h sin pin en horario o hay 2 errores seguidos; si se pierde el tablero, reintenta una vez buscándolo o creándolo.

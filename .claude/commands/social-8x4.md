@@ -28,6 +28,13 @@ el 04/12/2026.
 >    pieza): ~70 % de los turnos a lo que más seguidores sumó y ~30 % a explorar, respetando ≤2 por molde por día y
 >    nada repetido en 14 días. La meta de cada pieza es que la vea y la siga gente que todavía no nos sigue
 >    (skill `hagamos-redes-alcance`).
+> 3b. **Mejora semanal (dueño, 19/12/2026: «usemos eso para ir mejorando el contenido semanalmente con los aprendizajes»).**
+>    Antes de escribir, leé `content/social/datos/LEARNINGS.md` (se actualiza en cada turno): «Semana contra semana»,
+>    «Reglas para el próximo guion» y la tabla «Molde». **Los lunes en la corrida de las 06:00**, reemplazá la sección
+>    «Ajustes de la semana» de `remotion/moldes/auto/BRIEF_AGENTE.md` por hasta 3 cambios concretos y medibles (gancho,
+>    duración, tema, barrio, turno o molde), cada uno con el dato que lo justifica y la meta para el lunes siguiente;
+>    el lunes siguiente anotá si se cumplió (se queda, se ajusta o se deja). Con muestra chica, pistas y no leyes.
+>    Nunca rompe la Lista de control ni las reglas de verdad. Commit aparte: «Redes: ajustes de la semana <fecha>».
 > 4. **Si un turno se queda sin pieza** a 24 h, escribilo antes que nada: ningún turno vacío.
 > 5. Las piezas del 19 y el 20/12 ya las aprobó el dueño: no se tocan salvo un error claro. El 19/12 ya se escribe el 21/12.
 

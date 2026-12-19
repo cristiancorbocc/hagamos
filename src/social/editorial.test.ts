@@ -14,7 +14,7 @@ import { esGenerico, puntajeAtmosfera } from '../../scripts/social/atmosfera.mjs
 // @ts-expect-error módulo JS de scripts sin tipos
 import { frases, srtDePalabras } from '../../scripts/social/voz.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { agrupar, learningsMd, tipoDeGancho } from '../../scripts/social/analyze-learnings.mjs';
+import { agrupar, learningsMd, semanaContraSemana, tipoDeGancho } from '../../scripts/social/analyze-learnings.mjs';
 
 const dia = (k: number) => new Date(Date.UTC(2026, 11, 8 + k)).toISOString().slice(0, 10);
 
@@ -255,5 +255,18 @@ describe('loop de aprendizaje', () => {
     expect(md.trim().split('\n').length).toBeLessThanOrEqual(80);
     expect(md).toMatch(/Reglas para el próximo guion/);
     expect(learningsMd([], '2026-12-08')).toMatch(/Todavía no hay/);
+  });
+});
+
+describe('semana contra semana (dueño 19/12/2026)', () => {
+  const o = (fecha: string, vistas: number, guardados: number, retencion: number | null) => ({ fecha, vistas, alcance: vistas, guardados, compartidos: 0, comentarios: 0, retencion, indice: guardados * 3 });
+  it('compara las piezas de hace 2 a 8 días contra las de 9 a 15 y marca la flecha', () => {
+    const L = semanaContraSemana([o('2026-12-15', 400, 4, 0.3), o('2026-12-16', 600, 2, null), o('2026-12-08', 200, 0, 0.2), o('2026-12-18', 9999, 9, 1)], '2026-12-19').join('\n');
+    expect(L).toMatch(/Piezas: 2 \(antes 1\)/);
+    expect(L).toMatch(/Vistas por pieza: \*\*500\*\* \(antes 200\) ↑/);
+    expect(L).toMatch(/Retención media: \*\*30 %\*\* \(antes 20 %\) ↑/);
+  });
+  it('sin piezas de la semana lo dice', () => {
+    expect(semanaContraSemana([], '2026-12-19').join('\n')).toMatch(/Todavía no hay piezas/);
   });
 });
