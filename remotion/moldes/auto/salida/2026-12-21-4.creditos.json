@@ -1,0 +1,72 @@
+{
+ "fotos": {
+  "tor": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Palacio de Aguas Corrientes, Buenos Aires - 15.jpg"
+  },
+  "fro": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Palacio de Aguas Corrientes, Buenos Aires - 08.jpg"
+  },
+  "esq": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Palacio de Aguas Corrientes, Buenos Aires - 12.jpg"
+  },
+  "cer": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Palacio de Aguas Corrientes, Buenos Aires - 21.jpg"
+  },
+  "lat": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Palacio de Aguas Corrientes, Buenos Aires - 04.jpg"
+  },
+  "lar": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Palacio de Aguas Corrientes, Buenos Aires - 17.jpg"
+  },
+  "far": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Palacio de Aguas Corrientes, Buenos Aires - 10.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Aggressor",
+  "credito": "Música: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
