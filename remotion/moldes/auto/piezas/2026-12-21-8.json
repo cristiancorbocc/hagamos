@@ -1,0 +1,274 @@
+{
+ "stem": "2026-12-21-8",
+ "molde": "a-o-b",
+ "tipo": "segmentos",
+ "componente": "duelo",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Metalmania",
+  "credito": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arquitectura-y-dise%C3%B1o-marq (leída 19/12/2026: funciona en la ex torre de agua del complejo ferroviario de Retiro, edificio construido en 1915, cuatro plantas, museo de la Sociedad Central de Arquitectos)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-nacional-ferroviario-ra%C3%BAl-scalabrini-ortiz (leída 19/12/2026: se inauguró en 1971, se renovó entre 2017 y 2019, tiene la locomotora a vapor «Patria» de 1896)"
+ ],
+ "fotos": {
+  "c1": {
+   "file": "Museo Nacional Ferroviario.JPG"
+  },
+  "v1": {
+   "file": "Museo de Arquitectura y Diseño.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿La locomotora Patria o el tanque de agua? Dos museos de Retiro, elegí bando. Sin tibios."
+  },
+  {
+   "k": "a",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "A: El Museo Ferroviario. Abrió en 1971 y tiene la Patria, una locomotora a vapor de 1896."
+  },
+  {
+   "k": "b",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "B: El tanque de agua. Un edificio de 1915 que hoy es el Museo de Arquitectura y Diseño, con 4 pisos."
+  },
+  {
+   "k": "duelo",
+   "gap": 0.5,
+   "minBeats": 6,
+   "texto": "Trenes contra arquitectura. Vapor contra tanque de agua."
+  },
+  {
+   "k": "porteno",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Qué porteño sos? Si siempre tenés ganas de salir a la ruta, sos A. Si te fijás en cada detalle, sos B."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Comentá A o B. Y bancate los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Los dos, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@b",
+ "corte": {
+  "gancho": {
+   "a": [
+    "¿LA",
+    "LOCOMOTORA"
+   ],
+   "b": [
+    "¿O EL",
+    "TANQUE?"
+   ],
+   "enB": "@intro:tanque",
+   "tTibios": "@intro:Sin",
+   "sello": "SIN TIBIOS"
+  },
+  "lados": [
+   {
+    "letra": "A",
+    "nombre": [
+     "EL",
+     "FERROVIARIO"
+    ],
+    "tNombre": "@a:Ferroviario",
+    "ilustrativa": false,
+    "t": "@a",
+    "fin": "@b",
+    "chips": [
+     {
+      "t": "DESDE 1971",
+      "en": "@a:1971"
+     },
+     {
+      "t": "LA PATRIA",
+      "en": "@a:Patria"
+     },
+     {
+      "t": "A VAPOR, 1896",
+      "en": "@a:1896"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.55
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.47
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.32,
+       "y": 0.55,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.32,
+       "y": 0.55,
+       "w": 0.34
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.68,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.68,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:c1"
+     }
+    ]
+   },
+   {
+    "letra": "B",
+    "nombre": [
+     "EL",
+     "TANQUE"
+    ],
+    "tNombre": "@b:tanque",
+    "ilustrativa": false,
+    "t": "@b",
+    "fin": "@duelo",
+    "chips": [
+     {
+      "t": "DE 1915",
+      "en": "@b:1915"
+     },
+     {
+      "t": "MUSEO MARQ",
+      "en": "@b:Museo"
+     },
+     {
+      "t": "4 PISOS",
+      "en": "@b:4"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.77,
+       "y": 0.5,
+       "w": 0.55
+      },
+      "b": {
+       "x": 0.77,
+       "y": 0.55,
+       "w": 0.46
+      },
+      "credito": "@credito:v1"
+     },
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.82,
+       "y": 0.25,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.82,
+       "y": 0.3,
+       "w": 0.34
+      },
+      "credito": "@credito:v1"
+     },
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.85,
+       "y": 0.72,
+       "w": 0.38
+      },
+      "b": {
+       "x": 0.85,
+       "y": 0.68,
+       "w": 0.32
+      },
+      "credito": "@credito:v1"
+     }
+    ]
+   }
+  ],
+  "duelo": {
+   "t": "@duelo",
+   "filas": [
+    {
+     "a": "TRENES",
+     "b": "ARQUITECTURA",
+     "enA": "@duelo:Trenes",
+     "enB": "@duelo:arquitectura"
+    },
+    {
+     "a": "VAPOR",
+     "b": "TANQUE DE AGUA",
+     "enA": "@duelo:Vapor",
+     "enB": "@duelo:tanque"
+    }
+   ]
+  },
+  "porteno": {
+   "t": "@porteno",
+   "a": [
+    "ESPÍRITU",
+    "VIAJERO"
+   ],
+   "b": [
+    "OJO",
+    "DE DETALLE"
+   ],
+   "enA": "@porteno:A",
+   "enB": "@porteno:B"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "COMENTÁ",
+    "A O B"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Los dos,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}
