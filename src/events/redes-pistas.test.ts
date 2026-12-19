@@ -70,7 +70,8 @@ describe('pistas de redes', () => {
       return new Response(JSON.stringify(firecrawl([{ code: 'P1', taken_at: TAKEN, caption: { text: 'Plan' } }])));
     };
     const env = { IG_TOKEN: 'EAAprueba', IG_USER_ID: '123', FIRECRAWL_API_KEY: 'fc-prueba' };
-    const lecturas = await main({ argv: ['--dry-run'], env, fetchImpl, hoy: '2026-12-12' });
+    const confReal = JSON.parse(readFileSync('content/curaduria/cuentas-pistas.json', 'utf8'));
+    const lecturas = await main({ argv: ['--dry-run'], env, fetchImpl, hoy: '2026-12-12', libro: [], conf: { ...confReal, porNocheFirecrawl: 6, topeMensualFirecrawl: 80 } });
     // Lee tantas cuentas por noche como diga la configuración (porNoche: 6 desde el 14/12/2026).
     const conf = JSON.parse(readFileSync('content/curaduria/cuentas-pistas.json', 'utf8'));
     expect(lecturas).toHaveLength(conf.porNoche);

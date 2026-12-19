@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-19 (sábado, 29 °C, lluvia 14 %; el lunes 33 °C y 61 %)
+
+### #44 · Calor con tormenta a la tarde: "Hoy hace calor, estas ideas refrescan" en la portada y `/agenda/hoy`
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** cuando el pronóstico da 30 °C o más, un aviso corto arriba de la lista sugiere planes con sombra, agua o bajo techo (piletas, heladerías, museos, cines) y manda a la guía de piletas.
+- **Por qué mueve la aguja:** foto del día: máx. 33 °C el lunes y 29 a 33 °C toda la semana; la guía de piletas es la 3.ª entrada del mes (19 sesiones) y tiene 418 impresiones.
+- **Qué archivos toca:** `src/pages/` (portada y agenda de hoy), `src/domain/` (regla de calor), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics a la guía de piletas y a fichas bajo techo (evento `explore`), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: se carga aparte.
+- **Plan técnico:** 1. Reusar el pronóstico ya cargado. 2. Regla de umbral con test. 3. QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #45 · SEO/GEO: ficha de Open Park Land con respuesta directa y FAQ
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento
+- **Qué es:** subir `/lugares/open-park-land` con una respuesta de 40 a 60 palabras arriba (qué es, dónde, para quién), FAQ de 3 preguntas y enlaces desde guías de planes con chicos y de verano.
+- **Por qué mueve la aguja:** foto del día: 372 impresiones en posición 11,6, justo fuera de la primera página.
+- **Qué archivos toca:** `src/places/details.ts`, `src/seo/quickWins.ts`, guías del blog, test.
+- **Impacto esperado:** posición media a 10 o mejor (Search Console), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo; solo datos de la fuente oficial, sin precios.
+- **Plan técnico:** 1. Re-verificar la fuente. 2. Texto propio y FAQ. 3. Links internos y check de SEO.
+- **Estado:** Propuesta
+
+### #46 · Marketing: "Mandar el plan de Navidad al grupo" en `/agenda/navidad` y `/agenda/nochebuena`
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir
+- **Qué es:** botón que arma por WhatsApp un mensaje con 3 planes confirmados del 24, 25 o 31 y el link con `utm_campaign=navidad`, igual que el del finde.
+- **Por qué mueve la aguja:** exploración: las redes traen 40 de 457 sesiones y las fechas de fiestas son el pico de planificación en grupo; la página de Navidad aún no mide compartidos.
+- **Qué archivos toca:** `src/events/` (mensaje), páginas de fecha especial, `docs/ANALYTICS_EVENTOS.md`, test.
+- **Impacto esperado:** eventos `share` con `type=navidad` y sesiones con esa campaña, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo; sin datos personales.
+- **Plan técnico:** 1. Reusar `mensajeFinde.ts`. 2. Parámetros y evento `share`. 3. Test y QA en celular.
+- **Estado:** Propuesta
+
 ## 2026-12-18 (jueves, 27 °C, lluvia 94 %; el viernes 3 % y el sábado 41 %)
 
 ### #41 · Finde con lluvia partida: "Sábado seco, domingo con lluvia" en `/agenda/este-finde`

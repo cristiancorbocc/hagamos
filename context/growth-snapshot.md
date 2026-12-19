@@ -1,38 +1,38 @@
-# Foto del día · 2026-12-18
+# Foto del día · 2026-12-19
 
 La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).
 
 ## Meta de visitas
-- 431 sesiones en 2026-12 (21.6 % de 2000, regla: 2.000 en diciembre); ritmo de 7 días: 23 por día; hacen falta 113 por día. Proyección: 753.
-- Por canal: Organic Search 240 · Direct 145 · Organic Social 37 · Unassigned 9.
-- Entradas principales: / (124) · /agenda/feriado-8-de-diciembre (78) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (17) · /agenda/fin-de-ano (12) · /agenda/gratis (12).
+- 457 sesiones en 2026-12 (22.9 % de 2000, regla: 2.000 en diciembre); ritmo de 7 días: 24 por día; hacen falta 119 por día. Proyección: 769.
+- Por canal: Organic Search 263 · Direct 147 · Organic Social 40 · Unassigned 7.
+- Entradas principales: / (129) · /agenda/feriado-8-de-diciembre (78) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (19) · /agenda/gratis (13) · /agenda/fin-de-ano (12).
 - Búsquedas internas sin resultado: 2.
 
 ## Google (Search Console)
-- /agenda/tba-qw6co2: 1540 impresiones, posición 9.2
+- /agenda/tba-qw6co2: 1553 impresiones, posición 9.2
 - /agenda/feriado-8-de-diciembre: 1242 impresiones, posición 8.4
-- /agenda/tba-1amf7xu: 496 impresiones, posición 9.2
-- /blog/piletas-en-buenos-aires-para-pasar-el-dia: 394 impresiones, posición 8.2
-- /agenda/este-finde: 238 impresiones, posición 9.4
+- /agenda/tba-1amf7xu: 498 impresiones, posición 9.2
+- /blog/piletas-en-buenos-aires-para-pasar-el-dia: 418 impresiones, posición 8.2
+- /lugares/open-park-land: 372 impresiones, posición 11.6
 
 ## Agenda
-- 141 actividades en los próximos 3 días (24 gratis confirmadas).
+- 276 actividades en los próximos 3 días (22 gratis confirmadas).
 
 ## Clima (5 días)
-- 2026-12-18: máx 27 °C, lluvia 94 %
-- 2026-12-19: máx 29 °C, lluvia 3 %
-- 2026-12-20: máx 28 °C, lluvia 41 %
-- 2026-12-21: máx 30 °C, lluvia 60 %
-- 2026-12-22: máx 30 °C, lluvia 57 %
+- 2026-12-19: máx 29 °C, lluvia 14 %
+- 2026-12-20: máx 29 °C, lluvia 52 %
+- 2026-12-21: máx 33 °C, lluvia 61 %
+- 2026-12-22: máx 32 °C, lluvia 69 %
+- 2026-12-23: máx 31 °C, lluvia 73 %
 
 ## Redes
-- Instagram: 65 seguidores, 20 publicaciones, 281 vistas promedio.
-- TikTok: 20 videos, 151 vistas promedio.
-- YouTube: 20 videos, 121 vistas promedio. Facebook: 20 publicaciones.
+- Instagram: 78 seguidores, 20 publicaciones, 288 vistas promedio.
+- TikTok: 20 videos, 175 vistas promedio.
+- YouTube: 20 videos, 133 vistas promedio. Facebook: 20 publicaciones.
 
 ## Calidad y huecos
 - Fotos: 395 de 739 lugares y 446 de 484 actividades sin foto (muestran la placa de marca).
-- Guardián: 2 problemas en 1724 páginas, 1 fuentes caídas.
+- Guardián: 3 problemas en 2000 páginas, 0 fuentes caídas.
 - Planes publicados: 84 de 84 (el resto espera aprobación del dueño).
 
 ## Propuestas anteriores (no repetir)

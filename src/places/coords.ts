@@ -750,4 +750,9 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'london-city': [-34.60846, -58.37483],
   'cafe-roma-la-boca': [-34.63617, -58.35876],
   'la-giralda': [-34.60394, -58.38743],
+  'antonito-boedo': [-34.62496, -58.42644],
+  'bodegon-caballito': [-34.6176, -58.45247],
+  'del-rio-cantina': [-34.54944, -58.47487],
+  'umbral-devoto': [-34.5988, -58.51843],
+  'el-boliche-de-nico': [-34.57975, -58.47188],
 };

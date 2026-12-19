@@ -3094,3 +3094,11 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **Motor de crecimiento:** no había propuestas aprobadas. Mejora de UX: ninguna nueva; se comprobó el pendiente del guardián (los contadores de la portada ya son enlaces). Blog: sin pedidos del analista, no se publicaron artículos nuevos hoy (menos y mejor).
 - **Propuestas nuevas:** #41 finde con lluvia partida, #42 SEO de `/agenda/este-finde`, #43 mandar planes gratis por WhatsApp. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 - 👤 Para el dueño: ampliar el banco de fotos `ref-gastronomia` o aportar fotos para sumar los 5 bares pendientes.
+
+## Mejora diaria (19/12/2026)
+- **Test arreglado:** `redes-pistas.test.ts` dependía del libro de gasto y de `porNocheFirecrawl: 0` reales (config del 19/12); ahora `main` recibe `libro` y `conf` y la prueba es hermética.
+- **Revisión rotativa:** 10 ítems. Borges 1975 (`verified` 19/12, activo según Time Out y National Geographic). 9 guías revisadas sin cambios de datos y sin fecha nueva: ponerles `updated` hoy exige el piso de 600 palabras de `quality.test.ts` y varias son más cortas (la de amigos, 452). Pendiente: ampliarlas con datos del sitio. Piletas (tarea 19 del analista): la Ciudad no anunció 2026-2027; fecha 19/12 y link al finde.
+- **Lugares:** 5 nuevos (Boedo, Caballito, Saavedra, Villa Devoto, Villa Ortúzar), con 2 fuentes cada uno; 752 lugares (meta 10x: 750 de lugares/experiencias, ritmo bajo el pedido de 10 a 15). Sin fotos propias: Commons dio "too many requests"; usan foto de referencia. Experiencias: no hubo fuente reciente doble. Candidatos para sumar con foto: BAER Asador, El Gran Paraíso, Palacio Ceci, Sótanos de Devoto, Templo de Santa Felicitas, Luz Mala Bar, Puerto Piojo (necesita permiso de Escapadas en el mapa).
+- **UX del día:** sin propuesta aprobada, no se construyó mejora (sesión usada en el test y las revisiones).
+- **Propuestas nuevas:** #44 Calor: "Hoy hace calor, estas ideas refrescan"; #45 Ficha de Open Park Land con respuesta directa y FAQ; #46 "Mandar el plan de Navidad al grupo".
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).

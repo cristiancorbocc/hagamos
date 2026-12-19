@@ -3727,6 +3727,31 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Fue punto de encuentro de artistas y de gente de teatro: sirve para un chocolate antes o después de una función sobre Corrientes. Confirmá días y horarios en la fuente.',
     source: 'https://www.canal26.com/turismo/2026/09/21/abrio-en-1930-marco-las-noches-de-corrientes-y-hoy-es-una-institucion-el-bar-notable-famoso-por-sus-churros/',
   },
+  'antonito-boedo': {
+    about: 'Antonito es una pizzería de Boedo que nació en los años 70 y era parada obligada de los hinchas después de los partidos de San Lorenzo. Cerró durante décadas y reabrió en abril de 2026 en la misma esquina de Carlos Calvo y avenida La Plata, con una carta corta y pizza al molde.',
+    tip: 'Pedí la fugazzeta rellena, que es de lo más destacado de la carta. Confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://www.canal26.com/historia/2026/04/27/boedo-vuelve-a-oler-a-pizza-la-mitica-pizzeria-de-los-anos-70-que-reabrio-y-revive-la-memoria-del-barrio/',
+  },
+  'bodegon-caballito': {
+    about: 'Funciona dentro de las instalaciones del Club Caballito Juniors, sobre Nicasio Oroño, a pocos metros del Parque Centenario. Es un bodegón de comida casera y tradicional: vacío, tortilla de papas, milanesas, ñoquis, rabas y postres caseros.',
+    tip: 'Se llena: reservá por teléfono o por sus redes. Después podés caminar al Parque Centenario, que queda cerca. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-bodegones-mengano-puchero-abreboca-el-globo',
+  },
+  'del-rio-cantina': {
+    about: 'Del Río Cantina está sobre el bulevar de la avenida García del Río, a dos cuadras del Parque Saavedra. Su carta se inspira en los bodegones con acento italiano: provoleta con tomates y nueces, pastas artesanales y un menú de mediodía.',
+    tip: 'Sirve para combinar con una vuelta por el Parque Saavedra. Reservá y confirmá días y horarios en su Instagram.',
+    source: 'https://www.c5n.com/lifestyle/la-cantina-que-conquisto-saavedra-y-sigue-sumando-platos-emblematicos-n229990',
+  },
+  'umbral-devoto': {
+    about: 'Umbral es una sandwichería de inspiración francesa que abrió a fines de julio de 2026 en Seis Esquinas, a tres cuadras de la Plaza Arenales. Tiene fachada bordó y mesas de madera, sándwiches artesanales con opción sin gluten y mucho pedido para llevar.',
+    tip: 'Combinalo con una caminata por las calles arboladas de Villa Devoto. Confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://www.c5n.com/lifestyle/donde-comer-sandwiches-artesanales-inspiracion-francesa-devoto-n251771',
+  },
+  'el-boliche-de-nico': {
+    about: 'Parrilla de barrio sobre la avenida de los Incas, cerca de la estación De los Incas - Parque Chas de la línea B. Su plato estrella es el bife de chorizo mariposa, y también hay matambre a la pizza, milanesas, sándwiches y pastas en porciones grandes, pensadas para compartir.',
+    tip: 'Se llena al mediodía y a la noche: reservá por WhatsApp. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

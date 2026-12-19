@@ -156,9 +156,9 @@ export async function leerFirecrawl(handle, key, fetchImpl = fetch) {
 
 const leerJson = (f, vacio) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : vacio);
 
-export async function main({ argv = process.argv.slice(2), env = process.env, fetchImpl = fetch, hoy = fechaBA() } = {}) {
+export async function main({ argv = process.argv.slice(2), env = process.env, fetchImpl = fetch, hoy = fechaBA(), libro, conf: confIn } = {}) {
   const dry = argv.includes('--dry-run');
-  const conf = leerJson(CUENTAS, { cuentas: [] });
+  const conf = confIn ?? leerJson(CUENTAS, { cuentas: [] });
   const estado = leerJson(ESTADO, { leidas: {}, vistos: {}, creditos: {}, meta: {} });
   const porNoche = Number(conf.porNoche ?? 2);
   const porNocheFirecrawl = Number(conf.porNocheFirecrawl ?? 6);
@@ -188,7 +188,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, fe
     }
     if (!posts && key) {
       const gastado = Number(estado.creditos?.[mes] ?? 0);
-      if (permisoFirecrawl === undefined) permisoFirecrawl = decidir(await saldoFirecrawl(key, fetchImpl), leerConfig(), { gasto: { total: gastoHoy(leerLibro()) } });
+      if (permisoFirecrawl === undefined) permisoFirecrawl = decidir(await saldoFirecrawl(key, fetchImpl), leerConfig(), { gasto: { total: gastoHoy(libro ?? leerLibro()) } });
       if (gastado >= tope) errores.push(`tope mensual de Firecrawl (${tope}) alcanzado`);
       else if (lecturasFirecrawl >= porNocheFirecrawl) errores.push(`ya se leyeron ${porNocheFirecrawl} cuentas por Firecrawl esta noche`);
       else if (!permisoFirecrawl.ok) errores.push(`Firecrawl en pausa: ${permisoFirecrawl.motivo}`);
