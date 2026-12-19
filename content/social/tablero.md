@@ -1,14 +1,14 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 15:45 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 15:59 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-19 08:00 | 48 barrios | – | 121 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-19 08:00 | 48 barrios | – | 123 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 390 | 0 / 2 / 2 | 2.8 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 397 | 0 / 2 / 2 | 2.8 % | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 107 | 2 / 1 / 0 | 7.5 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 104 | 0 / 0 / 0 | 2.9 % | – | – | – |
 | 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 102 | 0 / 0 / 2 | 2.0 % | – | – | – |
