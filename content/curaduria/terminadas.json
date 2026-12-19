@@ -102,26 +102,24 @@
     ]
   },
   {
-    "id": "cur-dante-gebel-superclasico-juventud-velez",
-    "title": "Dante Gebel: Superclásico de la Juventud",
-    "description": "Encuentro masivo de jóvenes que conduce Dante Gebel en el estadio de Vélez.",
-    "category": "Otros",
-    "venue": "Estadio José Amalfitani (Vélez Sarsfield)",
+    "id": "allaccess-1juhp1k",
+    "title": "Dante Gebel",
+    "description": "",
+    "category": "Música",
+    "venue": "Estadio Vélez Sarsfield",
     "address": "Av. Juan B. Justo 9200",
-    "barrio": "Liniers",
-    "lat": -34.60241,
-    "lng": -58.45557,
+    "barrio": "",
+    "lat": null,
+    "lng": null,
     "free": null,
     "start": "2026-12-18",
     "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 21 h.",
+    "schedule": "vie 18/12, 21:00 h. Entradas en AllAccess.",
     "sourceUrl": "https://www.allaccess.com.ar/event/dante-gebel",
-    "sourceName": "AllAccess · Estadio Vélez Sarsfield",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/dante-gebel"
   },
   {
     "id": "cur-divididos-teatro-flores-diciembre-2026",
@@ -216,29 +214,6 @@
     "fetchedAt": "2026-12-08"
   },
   {
-    "id": "cur-dillom-la-nueva-violencia-malvinas-argentinas-2026",
-    "title": "Dillom presenta La Nueva Violencia (LNV Club)",
-    "description": "Show del rapero Dillom para llevar al vivo su tercer álbum, La Nueva Violencia, con el predio armado como un espacio para vivir el disco de cerca.",
-    "category": "Música",
-    "venue": "Estadio Malvinas Argentinas",
-    "address": "Gutenberg 350",
-    "barrio": "La Paternal",
-    "lat": -34.5963,
-    "lng": -58.4668,
-    "free": null,
-    "start": "2026-12-12",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-12",
-      "2026-12-13"
-    ],
-    "schedule": "Sábado 12 y domingo 13 de diciembre a las 21 h.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/dillom",
-    "sourceName": "Linda · Gobierno de la Ciudad",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
     "id": "cur-bandalos-chinos-c-art-media-2026",
     "title": "Bandalos Chinos",
     "description": "La banda de pop de Beccar toca un domingo de diciembre en C Art Media, en Chacarita.",
@@ -307,29 +282,6 @@
     "ticketUrl": "https://www.tuentrada.com/corazon-serrano-tgr"
   },
   {
-    "id": "cur-dm-experience-gran-rex-2026",
-    "title": "DM Experience: homenaje a Depeche Mode en el Gran Rex",
-    "description": "Show que repasa la historia y el sonido de Depeche Mode, de los años 80 a hoy, en el Teatro Gran Rex.",
-    "category": "Música",
-    "venue": "Teatro Gran Rex",
-    "address": "Av. Corrientes 857",
-    "barrio": "San Nicolás",
-    "lat": -34.60337,
-    "lng": -58.37877,
-    "sourceName": "TuEntrada · Teatro Gran Rex",
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, a las 20 h.",
-    "sourceUrl": "https://www.tuentrada.com/dm-experience-tgr",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "ticketUrl": "https://www.tuentrada.com/dm-experience-tgr"
-  },
-  {
     "id": "cur-alejo-igoa-rescatando-la-navidad-movistar-arena",
     "title": "Alejo Igoa: Rescatando la Navidad",
     "description": "Espectáculo navideño de Alejo Igoa pensado para ir con chicos, con tres funciones en el Movistar Arena.",
@@ -353,6 +305,29 @@
     "fetchedAt": "2026-12-03"
   },
   {
+    "id": "cur-bom-lali-miranda-movistar-arena",
+    "title": "BOM: Lali + Miranda! en el Movistar Arena",
+    "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
+    "category": "Música",
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre, a las 21 h (hora tomada de la cuenta regresiva de la ficha oficial; la ficha suma 2 fechas más; confirmá en la fuente).",
+    "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
+    "sourceName": "Movistar Arena",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-09",
+    "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
+  },
+  {
     "lat": -34.6285618,
     "lng": -58.3569582,
     "free": true,
@@ -373,6 +348,28 @@
     "schedule": "Viernes 18 de diciembre, a las 18 h, con entrada gratuita.",
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
     "sourceName": "Turismo de la Ciudad de Buenos Aires"
+  },
+  {
+    "id": "cur-chango-spasiuk-hielo-azul-trastienda",
+    "title": "Chango Spasiuk, Per Einar Watle y Steinar Raknes: Hielo azul, tierra roja",
+    "description": "El acordeonista Chango Spasiuk comparte escenario con Per Einar Watle y Steinar Raknes en el espectáculo Hielo azul, tierra roja, en La Trastienda.",
+    "category": "Música",
+    "venue": "La Trastienda",
+    "address": "Balcarce 460",
+    "barrio": "Monserrat",
+    "lat": -34.61311,
+    "lng": -58.37058,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "days": [
+      "2026-12-18"
+    ],
+    "schedule": "Viernes 18 de diciembre a las 21 h.",
+    "sourceUrl": "https://www.latrastienda.com/",
+    "sourceName": "La Trastienda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08"
   },
   {
     "id": "cur-candlelight-coldplay-imagine-dragons-aca",
@@ -399,49 +396,47 @@
     "ticketUrl": "https://feverup.com/m/740232"
   },
   {
-    "id": "cur-chango-spasiuk-hielo-azul-trastienda",
-    "title": "Chango Spasiuk, Per Einar Watle y Steinar Raknes: Hielo azul, tierra roja",
-    "description": "El acordeonista Chango Spasiuk comparte escenario con Per Einar Watle y Steinar Raknes en el espectáculo Hielo azul, tierra roja, en La Trastienda.",
+    "id": "allaccess-1ph532a",
+    "title": "CATUPECU MACHU DESPIDE EL AÑO",
+    "description": "",
     "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-bom-lali-miranda-movistar-arena",
-    "title": "BOM: Lali + Miranda! en el Movistar Arena",
-    "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
     "lat": null,
     "lng": null,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "schedule": "jue 17/12, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio"
+  },
+  {
+    "id": "cur-candlelight-hans-zimmer-xirgu",
+    "title": "Candlelight: lo mejor de Hans Zimmer",
+    "description": "Concierto a la luz de las velas con la música de Hans Zimmer, el compositor de bandas de sonido, en el Teatro Margarita Xirgu.",
+    "category": "Música",
+    "venue": "Teatro Margarita Xirgu",
+    "address": "Chacabuco 875",
+    "barrio": "San Telmo",
+    "lat": -34.61823,
+    "lng": -58.37593,
     "free": null,
     "start": "2026-12-17",
     "end": "2026-12-17",
     "days": [
       "2026-12-17"
     ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h (hora tomada de la cuenta regresiva de la ficha oficial; la ficha suma 2 fechas más; confirmá en la fuente).",
-    "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
-    "sourceName": "Movistar Arena",
+    "schedule": "Jueves 17 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
+    "sourceUrl": "https://feverup.com/m/364329",
+    "sourceName": "Fever",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
+    "fetchedAt": "2026-12-08",
+    "ticketUrl": "https://feverup.com/m/364329"
   },
   {
     "id": "cur-candlelight-calamaro-aca",
@@ -487,46 +482,6 @@
     "sourceName": "AllAccess · The Roxy Bar & Grill",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "allaccess-1ph532a",
-    "title": "CATUPECU MACHU DESPIDE EL AÑO",
-    "description": "",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "schedule": "jue 17/12, 21:00 h. Entradas en AllAccess.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio",
-    "sourceName": "AllAccess",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-15",
-    "ticketUrl": "https://www.allaccess.com.ar/event/catupecu-machu-despide-el-anio"
-  },
-  {
-    "free": null,
-    "lat": null,
-    "lng": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10",
-    "id": "cur-dancing-mood-konex-2026",
-    "title": "Dancing Mood en el patio del Konex",
-    "description": "La banda de ska toca al aire libre en el patio del Konex, de pie y por orden de llegada. Plan de jueves para bailar.",
-    "category": "Música",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "sourceName": "Ciudad Cultural Konex",
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "schedule": "Jueves 17 de diciembre a las 20.30 h. Patio, al aire libre.",
-    "sourceUrl": "https://entradas.cckonex.org/event/dancing-mood",
-    "ticketUrl": "https://entradas.cckonex.org/event/dancing-mood"
   },
   {
     "id": "cur-el-campo-en-mi-extraordinaria-ccr",
@@ -575,29 +530,6 @@
     "fetchedAt": "2026-12-09"
   },
   {
-    "id": "cur-candlelight-hans-zimmer-xirgu",
-    "title": "Candlelight: lo mejor de Hans Zimmer",
-    "description": "Concierto a la luz de las velas con la música de Hans Zimmer, el compositor de bandas de sonido, en el Teatro Margarita Xirgu.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
-    "sourceUrl": "https://feverup.com/m/364329",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/364329"
-  },
-  {
     "id": "cur-catupecu-machu-despide-el-anio-vorterix",
     "title": "Catupecu Machu despide el año",
     "description": "Catupecu Machu vuelve de su gira por España y cierra el año con un show en Teatro Vorterix.",
@@ -639,27 +571,27 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "cur-diciembre-negro-malba-2026",
-    "title": "Diciembre negro: cinco policiales en fílmico",
-    "description": "Dos de los cinco policiales noir en fílmico que cierran el ciclo: Los sobornados, de Fritz Lang, y Me despierto gritando, de H. Bruce Humberstone.",
-    "category": "Cine",
-    "venue": "MALBA",
-    "address": "Av. Pres. Figueroa Alcorta 3415",
-    "barrio": "Palermo",
-    "lat": -34.57688,
-    "lng": -58.40339,
+    "id": "cur-boite-siciliani-casella-trastienda",
+    "title": "Boite, con Griselda Siciliani y Carlos Casella",
+    "description": "Griselda Siciliani y Carlos Casella presentan Boite, un espectáculo de música y escena en La Trastienda.",
+    "category": "Música",
+    "venue": "La Trastienda",
+    "address": "Balcarce 460",
+    "barrio": "Monserrat",
+    "lat": -34.61311,
+    "lng": -58.37058,
     "free": null,
-    "start": "2026-12-03",
-    "end": "2026-12-18",
-    "schedule": "Jueves 17 a las 22 h y viernes 18 a las 24 h, en el auditorio.",
-    "sourceUrl": "https://malba.org.ar/evento/diciembre-negro-cinco-grandes-policiales-en-filmico/",
-    "sourceName": "MALBA",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
+    "start": "2026-12-16",
+    "end": "2026-12-17",
     "days": [
-      "2026-12-17",
-      "2026-12-18"
-    ]
+      "2026-12-16",
+      "2026-12-17"
+    ],
+    "schedule": "Miércoles 16 y jueves 17 de diciembre a las 20:30 h.",
+    "sourceUrl": "https://www.latrastienda.com/",
+    "sourceName": "La Trastienda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08"
   },
   {
     "id": "cur-candlelight-queen-abba-xirgu",
@@ -685,27 +617,26 @@
     "ticketUrl": "https://feverup.com/m/471527"
   },
   {
-    "id": "cur-boite-siciliani-casella-trastienda",
-    "title": "Boite, con Griselda Siciliani y Carlos Casella",
-    "description": "Griselda Siciliani y Carlos Casella presentan Boite, un espectáculo de música y escena en La Trastienda.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-16",
-    "end": "2026-12-17",
+    "id": "cur-ccr-los-fantasmas-contraatacan",
+    "title": "Los fantasmas contraatacan (ciclo Viernes de fiesta)",
+    "description": "Función del ciclo de diciembre del Recoleta dedicado a las fiestas en el cine.",
+    "category": "Cine",
+    "venue": "Cine del Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": -34.5863,
+    "lng": -58.39251,
+    "free": true,
+    "start": "2026-12-18",
+    "end": "2026-12-18",
     "days": [
-      "2026-12-16",
-      "2026-12-17"
+      "2026-12-18"
     ],
-    "schedule": "Miércoles 16 y jueves 17 de diciembre a las 20:30 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
+    "schedule": "Viernes 18 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/los-fantasmas-contraatacan-viernes-de-fiesta",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-03"
   },
   {
     "lat": null,
@@ -769,26 +700,43 @@
     "fetchedAt": "2026-12-03"
   },
   {
-    "id": "cur-ccr-los-fantasmas-contraatacan",
-    "title": "Los fantasmas contraatacan (ciclo Viernes de fiesta)",
-    "description": "Función del ciclo de diciembre del Recoleta dedicado a las fiestas en el cine.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
+    "id": "allaccess-16henhp",
+    "title": "Massacre en The Roxy",
+    "description": "",
+    "category": "Música",
+    "venue": "The Roxy Live",
+    "address": "Cnel. Niceto Vega 5542",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
     "start": "2026-12-18",
     "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/los-fantasmas-contraatacan-viernes-de-fiesta",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
+    "schedule": "vie 18/12, 21:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/massacre-en-the-roxy-",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-17",
+    "ticketUrl": "https://www.allaccess.com.ar/event/massacre-en-the-roxy-"
+  },
+  {
+    "id": "bebop-club-ps26jv",
+    "title": "James Carter Quintet | James Carter - Mariano Loiacono - Ernesto Jodos - Santiago Lamisovski - Tommy Campbell",
+    "description": "",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "schedule": "vie 18/12. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/09cd3b6f-d080-40dc-932c-373e456ad700",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
+    "fetchedAt": "2026-12-18"
   },
   {
     "id": "cur-colapsados-stand-up-paseo-la-plaza",
@@ -808,6 +756,74 @@
     "sourceName": "Atrápalo · Paseo La Plaza",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-10"
+  },
+  {
+    "id": "cur-dante-gebel-superclasico-juventud-velez",
+    "title": "Dante Gebel: Superclásico de la Juventud",
+    "description": "Encuentro masivo de jóvenes que conduce Dante Gebel en el estadio de Vélez.",
+    "category": "Otros",
+    "venue": "Estadio José Amalfitani (Vélez Sarsfield)",
+    "address": "Av. Juan B. Justo 9200",
+    "barrio": "Liniers",
+    "lat": -34.60241,
+    "lng": -58.45557,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "days": [
+      "2026-12-18"
+    ],
+    "schedule": "Viernes 18 de diciembre, a las 21 h.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/dante-gebel",
+    "sourceName": "AllAccess · Estadio Vélez Sarsfield",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-09"
+  },
+  {
+    "id": "cur-diciembre-negro-malba-2026",
+    "title": "Diciembre negro: cinco policiales en fílmico",
+    "description": "Dos de los cinco policiales noir en fílmico que cierran el ciclo: Los sobornados, de Fritz Lang, y Me despierto gritando, de H. Bruce Humberstone.",
+    "category": "Cine",
+    "venue": "MALBA",
+    "address": "Av. Pres. Figueroa Alcorta 3415",
+    "barrio": "Palermo",
+    "lat": -34.57688,
+    "lng": -58.40339,
+    "free": null,
+    "start": "2026-12-03",
+    "end": "2026-12-18",
+    "schedule": "Jueves 17 a las 22 h y viernes 18 a las 24 h, en el auditorio.",
+    "sourceUrl": "https://malba.org.ar/evento/diciembre-negro-cinco-grandes-policiales-en-filmico/",
+    "sourceName": "MALBA",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-14",
+    "days": [
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  {
+    "id": "cur-dm-experience-gran-rex-2026",
+    "title": "DM Experience: homenaje a Depeche Mode en el Gran Rex",
+    "description": "Show que repasa la historia y el sonido de Depeche Mode, de los años 80 a hoy, en el Teatro Gran Rex.",
+    "category": "Música",
+    "venue": "Teatro Gran Rex",
+    "address": "Av. Corrientes 857",
+    "barrio": "San Nicolás",
+    "lat": -34.60337,
+    "lng": -58.37877,
+    "sourceName": "TuEntrada · Teatro Gran Rex",
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "days": [
+      "2026-12-18"
+    ],
+    "schedule": "Viernes 18 de diciembre, a las 20 h.",
+    "sourceUrl": "https://www.tuentrada.com/dm-experience-tgr",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-11",
+    "ticketUrl": "https://www.tuentrada.com/dm-experience-tgr"
   },
   {
     "id": "cur-fede-simonetti-stand-up-paseo-la-plaza",
@@ -849,28 +865,5 @@
     "sourceName": "Niceto Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14"
-  },
-  {
-    "id": "cur-fiesta-sweat-navibrat-vorterix-2026",
-    "title": "Fiesta Sweat Navibrat en Teatro Vorterix",
-    "description": "Cierre del año de Sweat, la fiesta de pop alternativo (Charli XCX, Lorde, Gaga, Lali), con DJ sets de Kpuccina y Eva y dos shows sorpresa. Para mayores de 18.",
-    "category": "Fiesta",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "sourceName": "AllAccess · Teatro Vorterix",
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre, de 23.59 a 6 h (+18).",
-    "sourceUrl": "https://www.allaccess.com.ar/event/fiesta-sweat-navibrat",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "ticketUrl": "https://www.allaccess.com.ar/event/fiesta-sweat-navibrat"
   }
 ]
