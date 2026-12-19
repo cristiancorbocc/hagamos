@@ -1,12 +1,28 @@
 {
-  "fetchedAt": "2026-12-19T00:59:26.279Z",
+  "fetchedAt": "2026-12-19T01:15:03.644Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 75,
     "follows_count": 2,
-    "media_count": 107
+    "media_count": 108
   },
   "media": [
+    {
+      "id": "18112180052190654",
+      "caption": "La 9 de Julio mide 140 metros de ancho, según la Ciudad. Y la cruzás corriendo igual.\n\n110 son la calzada central; los otros 30, las calles de costado. Arrancó ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhHGT1kNrG9/",
+      "timestamp": "2026-12-19T01:00:57+0000",
+      "insights": {
+        "reach": 0,
+        "views": 5,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0
+      }
+    },
     {
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
@@ -16,8 +32,8 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 125,
-        "views": 153,
+        "reach": 135,
+        "views": 159,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2
@@ -33,7 +49,7 @@
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
         "reach": 68,
-        "views": 79,
+        "views": 80,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1
@@ -48,7 +64,7 @@
       "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
-        "reach": 101,
+        "reach": 102,
         "views": 122,
         "saved": 0,
         "shares": 0,
@@ -64,7 +80,7 @@
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 68,
+        "reach": 69,
         "views": 85,
         "saved": 0,
         "shares": 0,
@@ -88,8 +104,8 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1251,
-        "views": 1443,
+        "reach": 1253,
+        "views": 1447,
         "saved": 16,
         "shares": 9,
         "total_interactions": 70
@@ -200,8 +216,8 @@
       "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
       "timestamp": "2026-12-17T00:59:23+0000",
       "insights": {
-        "reach": 525,
-        "views": 612,
+        "reach": 526,
+        "views": 613,
         "saved": 4,
         "shares": 2,
         "total_interactions": 19
@@ -313,26 +329,10 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1374,
-        "views": 1634,
+        "views": 1635,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96
-      }
-    },
-    {
-      "id": "17982722163168277",
-      "caption": "Parrilla con estrella o parrilla de barrio. Sin tibios: ¿Don Julio o El Mirasol de Boedo?\n\nComentá A o B. Las dos, en chehagamos.com\n\n#buenosaires #parrilla #as",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg-_szHtXfy/",
-      "timestamp": "2026-12-15T21:29:20+0000",
-      "insights": {
-        "reach": 56,
-        "views": 62,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0
       }
     }
   ]

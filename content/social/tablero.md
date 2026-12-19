@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 00:59 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 01:15 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | – | – | – | – | – | – |
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 125 | 0 / 0 / 0 | 1.6 % | – | – | – |
+| 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 135 | 0 / 0 / 0 | 1.5 % | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 68 | 0 / 0 / 0 | 1.5 % | – | – | – |
-| 2026-12-18 15:30 | 90 Bares Notables | – | 101 | 0 / 0 / 0 | 3.0 % | – | – | – |
-| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 68 | 0 / 0 / 1 | 1.5 % | – | – | – |
-| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1251 | 16 / 9 / 0 | 5.5 % | – | – | – |
+| 2026-12-18 15:30 | 90 Bares Notables | – | 102 | 0 / 0 / 0 | 2.9 % | – | – | – |
+| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 69 | 0 / 0 / 1 | 1.4 % | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1253 | 16 / 9 / 0 | 5.5 % | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-17 22:00 | El mapa de Buenos Aires | – | 96 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 105 | 1 / 0 / 0 | 1.0 % | – | – | – |
@@ -18,7 +18,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 113 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-17 08:00 | La Plata en tren | – | 121 | 0 / 0 / 0 | 2.5 % | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 525 | 4 / 2 / 0 | 3.6 % | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 526 | 4 / 2 / 0 | 3.6 % | – | – | – |
 | 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1359 | 24 / 24 / 0 | 5.4 % | – | – | – |
 | 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 112 | 2 / 3 / 0 | 4.5 % | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 112 | 0 / 2 / 0 | 3.6 % | – | – | – |
@@ -26,7 +26,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | 119 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 68 | 0 / 0 / 0 | 4.4 % | – | – | – |
 | 2026-12-15 20:30 | 3 planes gratis este finde | – | 1374 | 18 / 19 / 0 | 6.7 % | – | – | – |
-| 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | 56 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | – | – | – | – | – | – |
 | 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | – | – | – | – | – | – |
 | 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
 | 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | – | – | – | – | – | – |
