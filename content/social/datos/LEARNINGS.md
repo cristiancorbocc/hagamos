@@ -29,7 +29,7 @@
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
-| 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1746 |
+| 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1747 |
 | 2026-12-16-6 | render: placas | La Noche de las Librerías sin sufrir | 29.2 | 0 | 7 | 0 | 280 |
 | 2026-12-16-4 | render: placas | Che, hagamos: la agenda | 22.4 | 4 | 2 | 0 | 722 |
 | 2026-12-16-7 | render: placas | Peñón del Águila o Untertürkheim | 19.5 | 2 | 3 | 0 | 317 |
@@ -71,7 +71,7 @@
 ## Molde
 | Valor | n | Índice medio | Índice c/1.000 vistas |
 |---|---|---|---|
-| gratis-y-bueno | 2 | 88.4 | 60.4 |
+| gratis-y-bueno | 2 | 88.4 | 60.3 |
 | sin-sufrir | 1 | 29.2 | 104.3 |
 | ciudad-numeros | 1 | 12.9 | 26.8 |
 | a-o-b | 2 | 10.8 | 41.1 |
