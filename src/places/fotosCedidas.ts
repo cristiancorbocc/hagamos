@@ -10,6 +10,7 @@ export interface FotoCedida {
 }
 
 export const FOTOS_CEDIDAS: Readonly<Record<string, FotoCedida>> = {
+  "la-brigada": {"fecha":"2026-12-19","fotos":5},
 };
 
 /** Fotos extra de la galería de un lugar con foto cedida (vacío si no tiene). */
