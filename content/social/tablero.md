@@ -1,17 +1,19 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 06:34 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 10:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-19 08:00 | 48 barrios | – | – | – | – | – | – | – |
+| 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 123 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 212 | 0 / 0 / 2 | 2.4 % | – | – | – |
-| 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 81 | 0 / 0 / 0 | 1.2 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 246 | 0 / 0 / 2 | 2.4 % | – | – | – |
+| 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 93 | 1 / 0 / 0 | 4.3 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 104 | 0 / 0 / 0 | 2.9 % | – | – | – |
-| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 87 | 0 / 0 / 1 | 1.1 % | – | – | – |
-| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1347 | 17 / 9 / 0 | 5.3 % | – | – | – |
+| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 101 | 0 / 0 / 2 | 2.0 % | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1372 | 18 / 9 / 0 | 5.4 % | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 96 | 0 / 0 / 0 | 2.1 % | – | – | – |
+| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 97 | 0 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 105 | 1 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 126 | 0 / 0 / 0 | 4.0 % | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | 111 | 1 / 0 / 0 | 2.7 % | – | – | – |
@@ -22,7 +24,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-1
 | 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1359 | 24 / 24 / 0 | 5.4 % | – | – | – |
 | 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 113 | 2 / 3 / 0 | 4.4 % | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 112 | 0 / 2 / 0 | 3.6 % | – | – | – |
-| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 121 | 1 / 0 / 0 | 3.3 % | – | – | – |
+| 2026-12-16 12:30 | Más de 300 salas de teatro | – | 122 | 1 / 0 / 0 | 3.3 % | – | – | – |
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | 120 | 0 / 0 / 0 | 1.7 % | – | – | – |
 | 2026-12-15 22:00 | Che, hagamos: escapadas | – | 68 | 0 / 0 / 0 | 4.4 % | – | – | – |
 | 2026-12-15 20:30 | 3 planes gratis este finde | – | 1380 | 18 / 19 / 0 | 6.7 % | – | – | – |

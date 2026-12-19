@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-19T06:34:37.964Z",
+  "fetchedAt": "2026-12-19T10:58:27.134Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 77,
+    "followers_count": 78,
     "follows_count": 2,
     "media_count": 108
   },
@@ -17,30 +17,30 @@
       "timestamp": "2026-12-19T01:00:57+0000",
       "insights": {
         "reach": 123,
-        "views": 140,
+        "views": 141,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4996,
-        "ig_reels_video_view_total_time": 629514
+        "ig_reels_avg_watch_time": 4980,
+        "ig_reels_video_view_total_time": 632490
       }
     },
     {
       "id": "18130639192687547",
       "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
       "comments_count": 2,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 212,
-        "views": 242,
+        "reach": 246,
+        "views": 280,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 5,
-        "ig_reels_avg_watch_time": 8749,
-        "ig_reels_video_view_total_time": 1898626
+        "total_interactions": 6,
+        "ig_reels_avg_watch_time": 8816,
+        "ig_reels_video_view_total_time": 2230514
       },
       "comments": [
         {
@@ -61,18 +61,18 @@
       "id": "17918762169592622",
       "caption": "En plena Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito.\n\n1. Entrá por Florida o por San Martín.\n2. Piso 14 y escale",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 81,
-        "views": 92,
-        "saved": 0,
+        "reach": 93,
+        "views": 105,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3642,
-        "ig_reels_video_view_total_time": 305975
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 4293,
+        "ig_reels_video_view_total_time": 412180
       }
     },
     {
@@ -96,21 +96,27 @@
     {
       "id": "18255146881311432",
       "caption": "¿Güerrín o El Cuartito? La pelea más vieja de la pizza porteña. Sin tibios.\n\nA: Güerrín, en Corrientes desde 1932, con horno a leña.\nB: El Cuartito, en Talcahua",
-      "comments_count": 1,
+      "comments_count": 2,
       "like_count": 0,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
-        "reach": 87,
-        "views": 109,
+        "reach": 101,
+        "views": 124,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5806,
-        "ig_reels_video_view_total_time": 563267
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 6266,
+        "ig_reels_video_view_total_time": 701795
       },
       "comments": [
+        {
+          "id": "18099530444219241",
+          "text": "A",
+          "timestamp": "2026-12-19T10:22:19+0000",
+          "answered": false
+        },
         {
           "id": "18476272855189139",
           "text": "B",
@@ -123,18 +129,18 @@
       "id": "17970273654248600",
       "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
       "comments_count": 0,
-      "like_count": 46,
+      "like_count": 47,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1347,
-        "views": 1551,
-        "saved": 17,
+        "reach": 1372,
+        "views": 1587,
+        "saved": 18,
         "shares": 9,
-        "total_interactions": 73,
-        "ig_reels_avg_watch_time": 6737,
-        "ig_reels_video_view_total_time": 9365500
+        "total_interactions": 75,
+        "ig_reels_avg_watch_time": 6710,
+        "ig_reels_video_view_total_time": 9548933
       }
     },
     {
@@ -146,13 +152,13 @@
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 96,
+        "reach": 97,
         "views": 69,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 4340,
-        "ig_reels_video_view_total_time": 290802
+        "ig_reels_avg_watch_time": 4308,
+        "ig_reels_video_view_total_time": 293001
       }
     },
     {
@@ -326,13 +332,13 @@
       "permalink": "https://www.instagram.com/reel/DhA7eplBmil/",
       "timestamp": "2026-12-16T15:31:13+0000",
       "insights": {
-        "reach": 121,
+        "reach": 122,
         "views": 139,
         "saved": 1,
         "shares": 0,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 5906,
-        "ig_reels_video_view_total_time": 744232
+        "ig_reels_avg_watch_time": 5876,
+        "ig_reels_video_view_total_time": 746307
       }
     },
     {
@@ -381,12 +387,12 @@
       "timestamp": "2026-12-15T23:29:24+0000",
       "insights": {
         "reach": 1380,
-        "views": 1641,
+        "views": 1642,
         "saved": 18,
         "shares": 19,
         "total_interactions": 96,
-        "ig_reels_avg_watch_time": 8156,
-        "ig_reels_video_view_total_time": 11908033
+        "ig_reels_avg_watch_time": 8151,
+        "ig_reels_video_view_total_time": 11908709
       }
     }
   ]

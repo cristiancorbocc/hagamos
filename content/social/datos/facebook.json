@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-19T06:34:42.103Z",
+  "fetchedAt": "2026-12-19T11:01:45.067Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111630919566504",
+      "createdAt": "2026-12-19T11:00:56+0000",
+      "url": "https://www.facebook.com/reel/1894232268237673/",
+      "text": "Buenos Aires tiene 48 barrios agrupados en 15 comunas, y el último en sumarse fue Parque Chas (2005). ¿En cuántos estuviste?\nhttps://www.chehagamos.com/fb/lugar",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111450787566504",
       "createdAt": "2026-12-19T01:01:43+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-16T00:59:30+0000",
       "url": "https://www.facebook.com/reel/2278673846198421/",
       "text": "¿Finde largo y no sabés adónde ir?\nEscapadas a menos de 4 horas en auto y destinos en avión de 2 a 4 días, cada una con cuánto tardás y qué hacer. Sin cuenta y ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110355733566504",
-      "createdAt": "2026-12-15T23:30:04+0000",
-      "url": "https://www.facebook.com/reel/2781950498944792/",
-      "text": "Este finde, del 18 al 20, gratis:\nla Banda Sinfónica en la Usina del Arte, El cascanueces en la Floralis Genérica y la Feria de Mataderos. Todos los planes grat",
       "reactions": 0,
       "comments": 0,
       "shares": 0
