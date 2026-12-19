@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-19T15:30:23.748Z",
+  "fetchedAt": "2026-12-19T15:45:11.293Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 78,
     "follows_count": 2,
-    "media_count": 109
+    "media_count": 110
   },
   "media": [
+    {
+      "id": "18122148755038414",
+      "caption": "¿MALBA o Bellas Artes? Sábado de museo. Elegí sin vueltas.\n\nA: MALBA, en Palermo desde 2001, con arte latinoamericano.\nB: Bellas Artes, en Recoleta desde 1895, ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
+      "timestamp": "2026-12-19T15:31:11+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18110771585201032",
       "caption": "¿En cuántos de los 48 barrios de Buenos Aires estuviste? Cuarenta y ocho, según la Ciudad. Y vos siempre vas a los mismos.\n\n47 ya estaban y el último en sumarse",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 118,
-        "views": 131,
+        "reach": 121,
+        "views": 132,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9103,
-        "ig_reels_video_view_total_time": 1092430
+        "ig_reels_avg_watch_time": 8926,
+        "ig_reels_video_view_total_time": 1098002
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 383,
-        "views": 454,
+        "reach": 390,
+        "views": 458,
         "saved": 0,
         "shares": 2,
         "total_interactions": 11,
-        "ig_reels_avg_watch_time": 10641,
-        "ig_reels_video_view_total_time": 4182021
+        "ig_reels_avg_watch_time": 10609,
+        "ig_reels_video_view_total_time": 4254438
       },
       "comments": [
         {
@@ -152,13 +170,13 @@
       "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
-        "reach": 1394,
+        "reach": 1396,
         "views": 1613,
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6760,
-        "ig_reels_video_view_total_time": 9742428
+        "ig_reels_avg_watch_time": 6763,
+        "ig_reels_video_view_total_time": 9766852
       }
     },
     {
@@ -375,24 +393,6 @@
         "total_interactions": 2,
         "ig_reels_avg_watch_time": 7490,
         "ig_reels_video_view_total_time": 951281
-      }
-    },
-    {
-      "id": "18001364328054236",
-      "caption": "¿Finde largo y no sabés adónde ir?\nEscapate de Buenos Aires: pueblos, lagunas, ríos y campo a menos de 4 horas en auto. Y si tenés más días, en avión: montañas,",
-      "comments_count": 0,
-      "like_count": 3,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/Dg_XrV1u86n/",
-      "timestamp": "2026-12-16T00:58:40+0000",
-      "insights": {
-        "reach": 68,
-        "views": 85,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 15545,
-        "ig_reels_video_view_total_time": 1165891
       }
     }
   ]

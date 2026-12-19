@@ -5,14 +5,14 @@
 - Muestra: 13 Shorts; promedio de la cuenta **172 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (246 vistas, n=4); menos **26 a 40 s** (178, n=7).
+- Duración: más **más de 40 s** (245 vistas, n=4); menos **26 a 40 s** (178, n=7).
 - Cómo arranca el título: más **otro** (287 vistas, n=6); menos **número + categoría ("3 mercados…")** (28, n=3).
 - Momento en el título: más **sin momento** (212 vistas, n=10); menos **con momento** (36, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
-| 902 | 2 | placas | más de 40 s | Cómo subir al Mirador del Obelisco sin sufrir #Shorts |
+| 901 | 2 | placas | más de 40 s | Cómo subir al Mirador del Obelisco sin sufrir #Shorts |
 | 781 | 12 | placas | 26 a 40 s | Buenos Aires tiene más de 19 mil jacarandás #Shorts |
 | 289 | 0 | placas | 26 a 40 s | ¿Esto es París? No: es el Pasaje Rivarola #Shorts |
 | 59 | 1 | placas | más de 40 s | ¿Güerrín o El Cuartito? La pelea de la pizza porteña #Shorts |
@@ -26,7 +26,7 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| más de 40 s | 4 | 246 | 0.8 |
+| más de 40 s | 4 | 245 | 0.8 |
 | 26 a 40 s | 7 | 178 | 1.7 |
 | sin dato | 2 (poco) | 2 | 0 |
 

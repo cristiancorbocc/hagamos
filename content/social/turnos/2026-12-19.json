@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-19",
-  "actualizado": "12:30",
+  "actualizado": "12:44",
   "piezas": {
     "2026-12-19": {
       "instagram": {
@@ -24,9 +24,8 @@
         "hora": "12:31"
       },
       "threads": {
-        "estado": "fallo",
-        "motivo": "Fatal (Invalid Link Attachment: The post you're trying to publish has an invalid link attachment.) [-1/4279047]",
-        "hora": "12:30"
+        "estado": "publicado",
+        "hora": "12:45"
       }
     },
     "2026-12-19-3": {
