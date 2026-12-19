@@ -5378,5 +5378,28 @@
     "sourceName": "Timbre 4",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-19"
+  },
+  {
+    "id": "cur-les-diabolettes-rondeman",
+    "title": "Les Diabolettes en Rondeman Abasto",
+    "description": "Show en vivo de Les Diabolettes en Rondeman Abasto, sobre Lavalle, en el Abasto. Función única del domingo.",
+    "category": "Música",
+    "venue": "Rondeman Abasto",
+    "address": "Lavalle 3177",
+    "barrio": "Balvanera",
+    "lat": -34.60213,
+    "lng": -58.41081,
+    "free": null,
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "days": [
+      "2026-12-20"
+    ],
+    "schedule": "Domingo 20 de diciembre a las 20 h.",
+    "sourceUrl": "https://www.tuentrada.com/les-diabolettes-rondeman",
+    "sourceName": "Tuentrada",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-19",
+    "ticketUrl": "https://www.tuentrada.com/les-diabolettes-rondeman"
   }
 ]

@@ -3,6 +3,23 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (19/12/2026 11:30) · corrida completa (sábado: el finde)
+
+**Estado: 🔴 → 🟡** (el robot de agenda se arregló en `main` a las 10:32 y su alarma #45 se cierra sola con la próxima corrida verde; las 3 páginas del guardián eran un falso positivo, resuelto).
+
+- **Verificado de ayer:** Pinterest 🟢 (último pin 19/12 10:30). Cola de 24 h completa y validada. Sitio responde (434 ms la más lenta), 1642 planes en la guía y 922 vigentes. La guía con chicos tenía fotos repetidas y ya quedó resuelta (abajo).
+- **🔴 Alarma #45, Agenda diaria:** dos corridas rojas hoy. La de las 03:56 falló por el test `redes-pistas` en rojo, que la mejora diaria dejó hermético (25bb45f2). La de las 09:39 publicó (c2c86170), pero quedó roja en «Resumen de fuentes» por el 403 de Palacio Libertad con el texto nuevo del navegador propio; otra sesión lo arregló a las 10:32 (4132f4fd, con test). Suite entera 2396/2396 en verde. La alarma se cierra sola con la próxima corrida verde.
+- **🔴 Guardián, 3 páginas con «app»:** era un falso positivo. «After Apps» es una obra real de Teatrina (Gorriti Art Center, 23/12). Lo resolví yo: excepción en `scripts/guardian.mjs` con test en `guardian.test.ts`, que sigue frenando «app» suelto aunque aparezca «After Apps». Saqué los dos 👤 de las bitácoras de guardián y Escapadas sobre el test rojo porque ya estaba resuelto.
+- **🔴 Cobertura de la agenda** → `curador-agenda`, con el lector propio y 0 créditos de Firecrawl. Leyó Fever, Tuentrada, Alpogo y Livepass. Ticketek, Plateanet y EntradaUno no abren con el navegador. Sumó Les Diabolettes (Abasto, 20/12). Navidad y Año Nuevo: 0, porque no hay ficha oficial 2026 nueva. `test:agenda` 595/595 y Gate `--dry-run` con código 0.
+- **Fotos repetidas en la guía con chicos** → `guardian-ux`. Causa: un plan que está en dos bloques usaba la misma foto, porque `MissionCard` la guardaba por id. Ahora usa `idPrefix`. Test nuevo para todas las guías (`fotosSinRepetir.test.tsx`) y la guía sumada a `qa-flujos`. Repetidas en el prerender: con chicos 4 → 0 y de noche 1 → 0.
+- **Control del sábado (el finde):** `/agenda/este-finde` y `/hoy` tienen título con fecha, 19 barrios, cero after office y cero fotos repetidas. `validate.mjs` 2026-12-19 y 2026-12-20 en verde. Un aviso: la leyenda del 20/12-4 (Rivadavia, 22:00) tiene 126 caracteres antes del «más», 1 de más. Es una pieza del dueño, así que no la toco.
+
+**Mejora del día (M-1912):** redes → sitio en la semana de Navidad. Instagram tuvo 1600 de alcance y trajo 3 sesiones. Ninguna de las ~33 piezas del 15 al 20/12 cumplía la regla del 11/12: «link en el perfil» y 2 piezas por día a la página de fecha. → `social-media-manager`: `motivo-fecha.mjs` y un control en `validate.mjs`, con 6 tests y 824/824 en redes. **Mi revisión:** (1) el control quedó como **aviso**, porque como error frenaba la publicación de cualquier pieza sin la frase desde el 22/12 y un turno vacío es peor; (2) **veto de marca:** el script colgaba «Los 20 planes para Navidad» de la pieza del Palacio de Aguas Corrientes. Revertí -4 y -6 y no lo conecté a `moldes-auto`. Quedan -3 y -7 con «link en el perfil» hacia su propio tema. Meta: Instagram de 3 a ≥ 8 sesiones al 26/12.
+
+**A verificar (23:30 y mañana):** alarma #45 cerrada después de la corrida de las 03:30. Para que las 2 piezas de fecha por día salgan **de la fecha**, `moldes-auto` tiene que elegir moldes de Navidad y fin de año: va a `social-media-manager` el 20/12. Videos de la cola del 21/12 armados.
+
+👤 Nuevo: link corto de la bio a `/agenda/navidad` hasta el 25/12.
+
 ## Orquestador (18/12/2026 11:30) · corrida completa (viernes: contenido)
 
 **Estado: 🔴 → 🟡** (Pinterest, títulos y fuente caída resueltos con este push; la cola del viernes depende del ok del dueño a los moldes automáticos).

@@ -456,6 +456,29 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (18/12/2026)"
+    },
+    {
+      "id": "M-1912-redes-fecha",
+      "area": "redes",
+      "titulo": "Instagram lleva al sitio en la semana de Navidad",
+      "hipotesis": "Si IG y TikTok cierran con «link en el perfil» y lo que hay en la web con un número real, y al menos 2 piezas por día mandan a /agenda/navidad o /agenda/fin-de-ano (regla del 11/12, hagamos-redes-alcance §4, ahora con control en validate.mjs), las sesiones desde Instagram pasan de 3 a 8 o más en 7 días.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "content/analytics/latest.json → social.byNetworkArgentina.instagram.sessions"
+      },
+      "fuente": "content/analytics/latest.json → social.byNetworkArgentina",
+      "linea_base": {
+        "valor": 3,
+        "nota": "3 sesiones de Instagram (2 con interacción) con 1600 de alcance en IG (informe de redes 18/12; latest.json 19/12)"
+      },
+      "umbral": {
+        "texto": "8 sesiones o más desde Instagram al 26/12"
+      },
+      "inicio": "2026-12-19",
+      "lectura": "2026-12-26",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (19/12/2026)"
     }
   ]
 }

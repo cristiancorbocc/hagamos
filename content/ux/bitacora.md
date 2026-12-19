@@ -3,6 +3,11 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (19/12/2026) · fotos repetidas en guías del blog
+
+- Causa: el mismo plan aparecía en dos bloques de la guía "con chicos" y `useCardImage` lo memorizaba por `mission.id`, así que repetía foto. Antes: 4 repetidas en esa guía y 1 en `que-hacer-en-buenos-aires-de-noche`; después: 0 en todas las guías.
+- Arreglo: `MissionCard` pide la foto con `idPrefix + id` (`src/components/MissionCard.tsx`). Test `src/blog/fotosSinRepetir.test.tsx` (todas las guías) y la guía sumada a `fotos-sin-repetir` en `scripts/qa-flujos.mjs`.
+
 ## Guardián UX (19/12/2026) · fichas de actividad y de plan, búsqueda del sitio (sábado)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.

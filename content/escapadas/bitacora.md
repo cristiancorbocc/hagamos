@@ -214,4 +214,4 @@ Re-verificadas (en auto): Monte (monte.gob.ar/turismo confirma la laguna, el pej
 Re-verificada: Posadas (Wikipedia confirma San Ignacio Miní, misión jesuítica fundada a comienzos del siglo XVII, Patrimonio de la Humanidad). verified 19/12; no pude abrir aerolineas.com.ar para el vuelo, queda como estaba. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía, Altamirano.
 
 Nota: `npm run check` falló por una prueba ajena a Escapadas (`src/events/redes-pistas.test.ts`, "sigue con Firecrawl": esperaba 'Firecrawl' y dio 'sin leer'; probablemente el lector de navegador del entorno de la nube). Descarté las fechas `verified` y dejo solo la bitácora.
-👤 Para el dueño: revisar esa prueba (`redes-pistas.test.ts`) tras el lector propio del 19/12.
+✅ Resuelto (orquestador, 19/12): la mejora diaria dejó el test hermético (commit 25bb45f2); 2396/2396 en verde.

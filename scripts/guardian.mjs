@@ -32,7 +32,7 @@ export function auditHtml(url, html) {
       p.push('JSON-LD que no se puede leer');
     }
   }
-  if (/\bapps?\b/i.test(html.replace(/<[^>]+>/g, ' ').replace(/apple|application\/|webapp|whatsapp/gi, ''))) p.push('dice “app” en el texto visible');
+  if (/\bapps?\b/i.test(html.replace(/<[^>]+>/g, ' ').replace(/apple|application\/|webapp|whatsapp|after apps/gi, '') /* «After Apps»: obra de Teatrina (19/12/2026), nombre propio */)) p.push('dice “app” en el texto visible');
   return p;
 }
 

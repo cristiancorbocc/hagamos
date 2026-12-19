@@ -7,7 +7,7 @@ Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y po
 - 28 fuentes sin responder (ETIMEDOUT / UND_ERR_CONNECT_TIMEOUT, casi todas bebopclub y ticketera): red, no 404; no se saca nada.
 - `npm run check` en rojo SIN mis cambios: falla `src/events/redes-pistas.test.ts` ("si Meta niega el permiso, sigue con Firecrawl…": esperaba via 'Firecrawl', dio 'sin leer'). Viene de `main` (probable efecto de que el lector de navegador propio vaya primero desde el 19/12, commit 1b1c288). Descarté mi cambio según la regla de las tres corridas.
 - Sábado: `visual.json`/`flujos.json` no revisados a fondo; `qa:visual` no corrido (sin Chromium/red).
-- 👤 Para el dueño: `main` tiene un test en rojo (`redes-pistas.test.ts`, lector de navegador antes que Firecrawl); hay que ajustarlo o inyectar el navegador en el test. Después, el guardián suma "after apps" al falso positivo de "app".
+- ✅ Resuelto (orquestador, 19/12): el test quedó hermético con la mejora diaria (25bb45f2) y "after apps" ya es excepción en `scripts/guardian.mjs` (test en `guardian.test.ts`).
 
 ## Guardián (2026-12-18) — viernes (nube)
 - Reporte del robot (17/12): 1557 páginas, 0 problemas. 4 fuentes sin responder (virasoro-bar ETIMEDOUT; 3 de movistararena.com.ar TypeError): red, no 404; no se saca nada.

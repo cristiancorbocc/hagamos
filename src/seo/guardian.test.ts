@@ -24,6 +24,8 @@ describe('guardián del sitio', () => {
   it('frena “app” en el texto visible, pero no WhatsApp ni Apple', () => {
     expect(auditHtml(URL, page('<p>Bajate la app</p>')).join(' ')).toMatch(/app/);
     expect(auditHtml(URL, page('<p>Mandalo por WhatsApp desde tu iPhone de Apple</p>'))).toEqual([]);
+    expect(auditHtml(URL, page('<p>After Apps, en Gorriti Art Center</p>'))).toEqual([]);
+    expect(auditHtml(URL, page('<p>After Apps y bajate la app</p>')).join(' ')).toMatch(/app/);
   });
 
   it('junta links internos e imágenes, sin anclas, externos ni la protección de emails de Cloudflare', () => {

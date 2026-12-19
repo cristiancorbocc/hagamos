@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-18 23:36 (Buenos Aires)
+# Parte del orquestador · 2026-12-19 11:42 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,12 +7,11 @@
 
 ## Redes (relojito)
 
-- 🔴 Turnos de hoy ya vencidos: 6.
-  - 08:00 (`publicado/2026-12-18-3.json`): salió 138 min tarde
+- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
-- 🟡 Puntualidad de la semana: 11/12 al 17/12: 91 % en hora (205 de 226; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 71 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:36), último pin 2026-12-18 20:33.
-- Seguidores (la meta de las redes): sin historial de seguidores todavía (lo arma `analyze-learnings.mjs`).
+- 🟡 Puntualidad de la semana: 12/12 al 18/12: 92 % en hora (202 de 220; Instagram 95 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 73 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:42), último pin 2026-12-19 10:30.
+- Seguidores (la meta de las redes): Instagram 78 (sin 7 días) · Facebook 1 (sin 7 días) · YouTube 14 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 23 (sin 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
@@ -41,24 +40,24 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🟢 | Agenda + Quality Gate | tocaba 12-18 03:30 ART; guardó 12-18 03:59, atraso 17 min |
-| 🟢 | Analytics diario | tocaba 12-18 04:30 ART; guardó 12-18 04:47, atraso 15 min |
-| 🟢 | Robot guardián | tocaba 12-18 06:00 ART; guardó 12-18 06:59, atraso 48 min |
-| 🟢 | Pistas de redes | tocaba 12-18 00:20 ART; guardó 12-18 00:46, atraso 25 min |
+| 🔴 | Agenda + Quality Gate | tocaba 12-19 03:30 ART; guardó 12-19 09:50, atraso 369 min |
+| 🟢 | Analytics diario | tocaba 12-19 04:30 ART; guardó 12-19 04:48, atraso 15 min |
+| 🟢 | Robot guardián | tocaba 12-19 06:00 ART; guardó 12-19 07:02, atraso 50 min |
+| 🟢 | Pistas de redes | tocaba 12-19 00:20 ART; guardó 12-19 00:49, atraso 28 min |
 | 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
-| 🟢 | Agenda desde la PC (Teatrina) | subió hace 13 h |
+| 🟢 | Agenda desde la PC (Teatrina) | subió hace 25 h |
 
-- Actions: 10463 min en 2026-12 en 2216 corridas (top 3: CI 5135 min, Subida a Cloudflare 1996 min, Redes 1384 min)
+- Actions: 12019 min en 2026-12 en 2396 corridas (top 3: CI 5512 min, Subida a Cloudflare 2432 min, Redes 1554 min)
 
 ## Experimentos (registro único)
 
-- 16 experimentos para leer esta semana, 8 sin datos (2 con la fecha ya vencida; detalle en content/experimentos.md)
+- 20 experimentos para leer esta semana, 11 sin datos (3 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 343 ms) · 1773 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 222 ms) · 1642 planes en la guía (piso 1000)
 - 🔴 Recorrido del robot guardián: 3 páginas con problemas
-- 🔴 Cobertura de la agenda: 1072 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: sin registros todavía · lecturas gratis por el navegador propio: 0
+- 🔴 Cobertura de la agenda: 923 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · bloqueadas conocidas (403 al robot, las cubre el curador): AllAccess, Teatrina, Palacio Libertad · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 1
 
 ## Números (medición)
 
@@ -66,20 +65,19 @@
 
 | Indicador | Valor |
 |---|---|
-| Sesiones (7 días) | 158 (▼ 33 %) |
-| Sesiones con interacción (7 días) | 109 (▼ 47 %) |
-| Tasa de interacción (1 − rebote) | 69 % |
-| Permanencia promedio | 302 s (▲ 57 %) |
-| Meta del mes | 427 de 2000 (21.4 %) · ritmo 7 d 23/día · hace falta 113/día |
-| ↳ Google | 96 sesiones (▼ 32 %) · 50 s · rebote 32 % |
-| ↳ Bing | 2 sesiones · 5 s · rebote 100 % |
-| ↳ Redes sociales | 27 sesiones (▲ 170 %) · 124 s · rebote 19 % |
-| ↳ Directo | 33 sesiones (▼ 60 %) · 41 s · rebote 33 % |
+| Sesiones (7 días) | 167 (▼ 27 %) |
+| Sesiones con interacción (7 días) | 113 (▼ 43 %) |
+| Tasa de interacción (1 − rebote) | 68 % |
+| Permanencia promedio | 230 s (▲ 4 %) |
+| Meta del mes | 457 de 2000 (22.9 %) · ritmo 7 d 24/día · hace falta 119/día |
+| ↳ Google | 111 sesiones (▼ 20 %) · 47 s · rebote 32 % |
+| ↳ Bing | 3 sesiones · 3 s · rebote 100 % |
+| ↳ Redes sociales | 27 sesiones (▲ 145 %) · 128 s · rebote 19 % |
+| ↳ Directo | 28 sesiones (▼ 63 %) · 42 s · rebote 43 % |
 | ↳ Otros sitios | 0 sesiones (▼ 100 %) · 0 s · rebote — % |
 
-- 🟡 Meta del mes fuera de ritmo: proyección 749 contra 2000.
-- 🟡 Google cayó 32 % contra la semana anterior.
-- 🟡 Directo cayó 60 % contra la semana anterior.
+- 🟡 Meta del mes fuera de ritmo: proyección 769 contra 2000.
+- 🟡 Directo cayó 63 % contra la semana anterior.
 
 ## 👤 Para charlar con el dueño
 

@@ -27,6 +27,7 @@ import { xLinkMode, xProblems, xText } from './x.mjs';
 import { calendarioProblems } from './contexto-temporal.mjs';
 import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './feed-armonia.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
+import { motivoDiaProblems, motivoPiezaProblems } from './motivo-fecha.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
 // Turnos (hora de Buenos Aires); coinciden con las corridas del robot (redes.yml). Hasta el 03/12/2026 eran 10:00, 12:30,
@@ -541,6 +542,12 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
     console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
     // Buenas prácticas de cada red (08/12/2026): avisos para corregir al producir; no frenan la publicación.
     for (const a of avisosBuenasPracticas(post)) console.log(`  ⚠ ${a}`);
+    // Motivo para entrar (M-1912, 19/12/2026): aviso, no frena la publicación (un turno vacío es peor que un cierre flojo).
+    // Lo aplica solo `motivo-fecha.mjs --aplicar` en moldes-auto.yml.
+    for (const a of motivoPiezaProblems(post)) console.log(`  ⚠ ${a}`);
   }
+  // Del día entero: al menos 2 piezas a la página de la fecha especial (M-1912).
+  const delDia = motivoDiaProblems(stems.map((/** @type {any} */ s) => JSON.parse(readFileSync(`${dir}/${s}.json`, 'utf8'))), fecha);
+  for (const x of delDia) console.log(`⚠ ${x}`);
   process.exit(mal ? 1 : 0);
 }

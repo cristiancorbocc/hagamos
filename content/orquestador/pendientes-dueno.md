@@ -7,6 +7,15 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
+- 👤 **Che, falta que el link de la bio de Instagram y TikTok lleve a Navidad hasta el 25/12** (19/12/2026). Instagram
+  tuvo 1600 de alcance en la semana y trajo 3 visitas al sitio; desde la cola del 21/12 las piezas cierran con «link en el
+  perfil», y si el perfil lleva a la portada se pierde el motivo para entrar (regla del 11/12, `hagamos-redes-alcance`
+  §4). Lo que propongo: que el link corto de cada red apunte a `/agenda/navidad` hasta el 25/12 y a `/agenda/fin-de-ano`
+  del 26 al 31/12 (sigue limpio, sin UTM: la red la pone `LINKS_BIO`). Paso a paso: 1) en tu sesión de Claude Code en
+  la compu decí «que el link corto de la bio de Instagram y TikTok lleve a /agenda/navidad hasta el 25/12» (toca
+  `functions/_middleware.ts`, por eso necesita tu ok y pasa por `appsec-hardening-guardian`); 2) no hace falta tocar
+  la bio en las redes: el link sigue siendo el mismo; 3) salió bien si al tocar el link de tu perfil de Instagram desde
+  el celular se abre «Navidad en Buenos Aires» en chehagamos.com.
 - 👤 **Che, falta tu ok a los videos de hoy que esperan revisión** (18/12/2026; reemplaza el pedido de moldes del
   16/12: desde hoy los arma solo `moldes-auto.yml`, gracias). A las 11:37 la cola del viernes tenía 08:00 (salió 10:16,
   138 min tarde), 18:30 Galería Güemes y el largo de YouTube; **12:30, 15:30, 20:30 y 22:00 seguían sin pieza** y el

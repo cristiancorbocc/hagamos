@@ -62,7 +62,7 @@ para una fecha especial (`src/events/fechas.ts`: Navidad, 31/12, Año Nuevo, Rey
 piezas por día mandan a **esa página de fecha**: suma visitas y le da señales a Google justo antes del pico. El link
 va donde se puede tocar (Threads tarjeta, descripción de YouTube, Pinterest, Facebook) y en Instagram y TikTok se dice
 "link en el perfil" con la bio apuntando a la misma página esos días (`docs/REDES_BUENAS_PRACTICAS.md`, links limpios).
-Se mide con `por-pieza.mjs`.
+Se mide con `por-pieza.mjs`. **Control (19/12/2026, M-1912):** `scripts/social/motivo-fecha.mjs <fecha> --aplicar` reescribe el cierre y elige los links; `validate.mjs` **avisa** (⚠, no frena: un turno vacío es peor) la leyenda sin «link en el perfil» y el día con menos de 2 piezas a la página de fecha (desde la cola del 21/12). Las 2 piezas de fecha tienen que ser **de la fecha**: no se cuelga Navidad de una pieza de otro tema (veto del orquestador, 19/12).
 
 ## 5. Video de presentación (fijado)
 60–90 s: qué es, cómo se usa (agenda, Armá tu salida, mapa, juegos) y "entrá a chehagamos.com". Material real:

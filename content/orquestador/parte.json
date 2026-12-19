@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-19T02:36:32.561Z",
-  "fecha": "2026-12-18",
-  "hora": "23:36",
+  "generadoEn": "2026-12-19T14:42:22.285Z",
+  "fecha": "2026-12-19",
+  "hora": "11:42",
   "general": "🔴",
   "senales": [
     {
@@ -118,21 +118,13 @@
     }
   ],
   "turnos": {
-    "estado": "🔴",
-    "vencidos": 6,
-    "problemas": [
-      {
-        "fecha": "2026-12-18",
-        "hora": "08:00",
-        "stem": "2026-12-18-3",
-        "grave": true,
-        "falta": "salió 138 min tarde"
-      }
-    ]
+    "estado": "🟢",
+    "vencidos": 1,
+    "problemas": []
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "11/12 al 17/12: 91 % en hora (205 de 226; Instagram 96 %, Facebook 98 %, TikTok (bandeja) 96 %, YouTube 93 %, Threads 71 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "12/12 al 18/12: 92 % en hora (202 de 220; Instagram 95 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 73 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -145,46 +137,46 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 343 ms) · 1773 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 222 ms) · 1642 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "158 (▼ 33 %)"
+        "167 (▼ 27 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "109 (▼ 47 %)"
+        "113 (▼ 43 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "69 %"
+        "68 %"
       ],
       [
         "Permanencia promedio",
-        "302 s (▲ 57 %)"
+        "230 s (▲ 4 %)"
       ],
       [
         "Meta del mes",
-        "427 de 2000 (21.4 %) · ritmo 7 d 23/día · hace falta 113/día"
+        "457 de 2000 (22.9 %) · ritmo 7 d 24/día · hace falta 119/día"
       ],
       [
         "↳ Google",
-        "96 sesiones (▼ 32 %) · 50 s · rebote 32 %"
+        "111 sesiones (▼ 20 %) · 47 s · rebote 32 %"
       ],
       [
         "↳ Bing",
-        "2 sesiones · 5 s · rebote 100 %"
+        "3 sesiones · 3 s · rebote 100 %"
       ],
       [
         "↳ Redes sociales",
-        "27 sesiones (▲ 170 %) · 124 s · rebote 19 %"
+        "27 sesiones (▲ 145 %) · 128 s · rebote 19 %"
       ],
       [
         "↳ Directo",
-        "33 sesiones (▼ 60 %) · 41 s · rebote 33 %"
+        "28 sesiones (▼ 63 %) · 42 s · rebote 43 %"
       ],
       [
         "↳ Otros sitios",
@@ -192,29 +184,28 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 749 contra 2000.",
-      "Google cayó 32 % contra la semana anterior.",
-      "Directo cayó 60 % contra la semana anterior."
+      "Meta del mes fuera de ritmo: proyección 769 contra 2000.",
+      "Directo cayó 63 % contra la semana anterior."
     ]
   },
   "agenda": {
     "estado": "🔴",
-    "nota": "1072 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: sin registros todavía · lecturas gratis por el navegador propio: 0",
+    "nota": "923 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · bloqueadas conocidas (403 al robot, las cubre el curador): AllAccess, Teatrina, Palacio Libertad · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 1",
     "cuenta": {
-      "total": 1072,
-      "stand-up": 20,
-      "Otros": 21,
-      "Infantil": 20,
-      "Paseo": 24,
-      "Música": 599,
+      "total": 923,
+      "stand-up": 16,
+      "Otros": 20,
+      "Infantil": 21,
+      "Paseo": 22,
+      "Música": 508,
       "Deporte": 6,
-      "Teatro": 196,
+      "Teatro": 162,
       "Danza": 9,
-      "Exposición": 34,
+      "Exposición": 35,
       "Feria": 22,
-      "Cine": 26,
-      "Fiesta": 96,
-      "Gastronomía": 19
+      "Gastronomía": 19,
+      "Fiesta": 84,
+      "Cine": 15
     }
   },
   "pedidos": [],
@@ -223,30 +214,30 @@
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
-      "estado": "🟢",
-      "atrasoMin": 17,
-      "nota": "tocaba 12-18 03:30 ART; guardó 12-18 03:59, atraso 17 min"
+      "estado": "🔴",
+      "atrasoMin": 369,
+      "nota": "tocaba 12-19 03:30 ART; guardó 12-19 09:50, atraso 369 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
       "atrasoMin": 15,
-      "nota": "tocaba 12-18 04:30 ART; guardó 12-18 04:47, atraso 15 min"
+      "nota": "tocaba 12-19 04:30 ART; guardó 12-19 04:48, atraso 15 min"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 48,
-      "nota": "tocaba 12-18 06:00 ART; guardó 12-18 06:59, atraso 48 min"
+      "atrasoMin": 50,
+      "nota": "tocaba 12-19 06:00 ART; guardó 12-19 07:02, atraso 50 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 25,
-      "nota": "tocaba 12-18 00:20 ART; guardó 12-18 00:46, atraso 25 min"
+      "atrasoMin": 28,
+      "nota": "tocaba 12-19 00:20 ART; guardó 12-19 00:49, atraso 28 min"
     },
     {
       "id": "semanal",
@@ -260,7 +251,7 @@
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 13 h"
+      "nota": "subió hace 25 h"
     }
   ],
   "fallosRedes": {
@@ -269,10 +260,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 5/5 (tocaban 5 a las 23:36), último pin 2026-12-18 20:33.",
-    "hoy": 5,
-    "esperados": 5,
-    "ultimo": "2026-12-18 20:33",
+    "nota": "hoy 1/5 (tocaban 1 a las 11:42), último pin 2026-12-19 10:30.",
+    "hoy": 1,
+    "esperados": 1,
+    "ultimo": "2026-12-19 10:30",
     "errorsSeguidos": 0
   }
 }
