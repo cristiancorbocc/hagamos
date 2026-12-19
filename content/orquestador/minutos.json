@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-18T14:13:07.312Z",
+  "generadoEn": "2026-12-19T07:47:38.449Z",
   "mes": "2026-12",
-  "total": 10463,
-  "corridas": 2216,
-  "proyeccionMes": 18020,
+  "total": 11882,
+  "corridas": 2373,
+  "proyeccionMes": 19386,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 5135,
-      "corridas": 757
+      "minutos": 5483,
+      "corridas": 789
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 1996,
-      "corridas": 548
+      "minutos": 2388,
+      "corridas": 607
     },
     {
       "nombre": "Redes",
-      "minutos": 1384,
-      "corridas": 389
+      "minutos": 1543,
+      "corridas": 412
     },
     {
       "nombre": "Avisar a buscadores",
@@ -27,24 +27,24 @@
       "corridas": 243
     },
     {
+      "nombre": "Moldes automáticos",
+      "minutos": 419,
+      "corridas": 41
+    },
+    {
       "nombre": "Voces",
-      "minutos": 250,
-      "corridas": 88
+      "minutos": 416,
+      "corridas": 98
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 233,
-      "corridas": 23
+      "minutos": 252,
+      "corridas": 24
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 136,
-      "corridas": 21
-    },
-    {
-      "nombre": "Moldes automáticos",
-      "minutos": 113,
-      "corridas": 19
+      "minutos": 147,
+      "corridas": 22
     },
     {
       "nombre": "Prueba de video",
@@ -53,23 +53,23 @@
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 40,
-      "corridas": 26
+      "minutos": 42,
+      "corridas": 27
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 31,
-      "corridas": 31
+      "minutos": 35,
+      "corridas": 35
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 16,
-      "corridas": 12
+      "minutos": 20,
+      "corridas": 13
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 14,
-      "corridas": 13
+      "minutos": 15,
+      "corridas": 14
     },
     {
       "nombre": "Fotos de escena (temporal)",
@@ -92,6 +92,11 @@
       "corridas": 1
     },
     {
+      "nombre": "Retención de YouTube",
+      "minutos": 6,
+      "corridas": 2
+    },
+    {
       "nombre": "Agenda (lun, mié, vie)",
       "minutos": 5,
       "corridas": 2
@@ -110,6 +115,11 @@
       "nombre": "Reporte semanal",
       "minutos": 3,
       "corridas": 3
+    },
+    {
+      "nombre": "Sonda de métricas de Meta",
+      "minutos": 3,
+      "corridas": 1
     },
     {
       "nombre": "Banco de videos",
@@ -148,11 +158,6 @@
     },
     {
       "nombre": "npm_and_yarn in /remotion for ws - Update #1775243820",
-      "minutos": 2,
-      "corridas": 1
-    },
-    {
-      "nombre": "Retención de YouTube",
       "minutos": 2,
       "corridas": 1
     },
