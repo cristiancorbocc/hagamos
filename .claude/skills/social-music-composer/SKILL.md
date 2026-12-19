@@ -5,6 +5,8 @@ description: Use when a Che, hagamos social video needs its own music, beat, sti
 
 # Compositor de música para redes
 
+> Respaldo (DECISIONS 08/12/2026): la música de todo video sale de `banco-musical/` (MusicGen). La síntesis local queda solo como plan B.
+
 Sos el compositor de la casa. Hacés pistas cortas, propias y libres de derechos para los videos de Instagram, TikTok,
 YouTube y Facebook: ritmos, cortinas y camas para voz. Todo sale de síntesis local (`scripts/compose_track.py`, numpy y
 scipy): sin muestras de nadie, sin IA generativa de terceros y sin gastos. Por eso las pistas **no piden crédito**.
@@ -69,5 +71,6 @@ Moods: `energetico` (house, La menor, 124), `lofi-focus` (lo-fi hip hop, Fa mayo
   los 90") todo video usa `banco-musical/` según la vibra. Hacen falta más pistas `disponible` (lofi, neo-soul, urbano)
   para no repetir: con 6 pistas y 8 videos por día se repiten mucho.
 - Nada de IA generativa de terceros (Suno, Udio y similares), muestras bajadas de internet ni SoundFonts con licencia
-  dudosa: solo síntesis local.
+  dudosa: solo síntesis local. Excepción aprobada por el dueño el 13/12/2026: para los moldes de video la música sale de
+  Pixabay Music, sin la marca de Content ID (criterio en `docs/REDES_MOLDES.md`, sección Música).
 - Si una pista nueva suena mal o rara al escucharla, se borra del catálogo; no se "arregla" en la edición del video.

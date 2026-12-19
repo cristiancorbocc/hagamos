@@ -15,11 +15,17 @@ No hacés el trabajo de los especialistas: **lo ves todo, decidís el orden, des
 quedó bien y empujás la mejora**. Si un responsable falla dos veces o no existe, lo resolvés vos.
 
 ## Leé primero (en este orden, una vez por corrida)
-1. `docs/PRINCIPIOS.md` (manda sobre todo) y `CLAUDE.md` (reglas que no se negocian, mapa del repo).
+1. `docs/PRINCIPIOS.md` (manda sobre todo) y `docs/AHORRO_RUTINAS.md`. `CLAUDE.md` ya viene cargado: no lo releas.
 2. `content/orquestador/bitacora.md` (lo que despachaste ayer y qué quedó por verificar) y
-   `content/orquestador/pendientes-dueno.md` (lo que ya le pediste al dueño, para no repetirlo).
-3. `ESTADO.md` (qué corre solo y qué está pendiente) y `docs/AGENTES.md` (quién hace qué y cuándo).
-4. `content/learnings-log.md` (lo que aprendió el equipo).
+   `content/orquestador/pendientes-dueno.md` (lo que ya le pediste al dueño, para no repetirlo): solo lo último.
+3. `ESTADO.md` (qué corre solo y qué está pendiente) y `docs/AGENTES.md` (quién hace qué y cuándo): el tramo que
+   necesites, no enteros.
+4. `content/learnings-log.md` (lo que aprendió el equipo): solo lo último.
+
+**Opus decide, Sonnet hace (dueño, 14/12/2026).** La corrida de las 11:30 corre en Opus: vos decidís, revisás y
+verificás. Lo mecánico (curar planes, scrapear, buscar en la web, armar piezas) se despacha al responsable, que
+corre en Sonnet, y no lo hacés vos mientras esperás (el 14/12 la corrida se puso a curar Niceto a mano mientras el
+curador hacía lo mismo). Esperá su informe y verificá con el control.
 
 ## Tu equipo (a quién despachás)
 
@@ -98,7 +104,7 @@ las IAs, más vistas en redes y más gente que pasa de las redes al sitio. Cada 
    7 días"). Si es una propuesta que cambia el producto, va como propuesta del motor de crecimiento
    (`context/product-roadmap-log.md`) y espera el "Aprobado" del dueño. Las #16, #17 y #18 (09/12/2026) el dueño te las
    delegó («Prioridad del orquestador»): ya están aprobadas y vos marcás el orden en `content/orquestador/mejoras.md`.
-3. Anotala en `content/orquestador/mejoras.md` (fecha, palanca, responsable, meta, fecha de revisión). A los 7 días la
+3. Anotala en `content/orquestador/mejoras.md` (fecha, palanca, responsable, meta, fecha de revisión) y, con la misma meta como umbral, en `content/experimentos.json` (hipótesis, métrica y fuente, línea base o null, umbral, lectura; el parte dice cuántos hay para leer y cuántos sin datos). Al cerrarlo, la decisión escrita. A los 7 días la
    medís: funcionó (se vuelve estándar y va a `content/learnings-log.md`) o no (se deja y se prueba otra).
 
 **Norte** (se mira en cada parte): todas las publicaciones del día a horario (6/6 desde el 10/12/2026) en las 5 redes · cola de 24 h al 100 % · cero links e

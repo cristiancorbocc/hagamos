@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-18",
+  "publishAt": "22:00",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "La 9 de Julio mide 140 metros: ¿en cuántos semáforos la cruzás? #Shorts",
+    "description": "La avenida 9 de Julio mide 140 metros de ancho (110 de calzada central). Su primer tramo se inauguró el 12/10/1937. https://www.chehagamos.com/lugares\n\nMúsica: «Power Music», 331music (Pixabay)\n\n#buenosaires\nFotos: ProtoplasmaKid (CC BY-SA 4.0), Pavel Špindler (CC BY 3.0), Enrico Fantoni / Subse Contenidos / GCBA (CC BY 2.5 ar), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: la 9 de Julio, 140 metros.",
+    "musica": "Música: «Power Music», 331music (Pixabay)",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/avenida-9-de-julio",
+    "https://chequeado.com/?p=432",
+    "https://www.perfil.com/noticias/sociedad/la-avenida-9-de-julio-cumplio-89-anos-como-nacio-un-icono-de-buenos-aires.phtml",
+    "https://ar.vlex.com/vid/9-julio-historia-20-947502127",
+    "https://www.ecured.cu/Avenida_9_de_Julio"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La 9 de Julio: 140 metros",
+      "subtitle": "San Nicolás · Monserrat"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "La 9 de Julio mide 140 metros de ancho, según la Ciudad. Y la cruzás corriendo igual.\n\n110 son la calzada central; los otros 30, las calles de costado. Arrancó el 12 de octubre de 1937 con apenas cinco cuadras.\n\n¿En cuántos semáforos la cruzás? Más datos en chehagamos.com\n\nMúsica: «Power Music», 331music (Pixabay)\nFotos: ProtoplasmaKid (CC BY-SA 4.0), Pavel Špindler (CC BY 3.0), Enrico Fantoni / Subse Contenidos / GCBA (CC BY 2.5 ar), Wikimedia Commons.\n\n#buenosaires #9dejulio #datos"
+  },
+  "facebook": {
+    "text": "La 9 de Julio mide 140 metros de ancho: 110 de calzada central y 30 de calles de costado. Su primer tramo, de cinco cuadras, se inauguró el 12 de octubre de 1937. https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "La 9 de Julio: 140 metros",
+    "caption": "140 metros de avenida. ¿En cuántos semáforos la cruzás? #buenosaires"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 3,
+    "rol": "cierra"
+  }
+}

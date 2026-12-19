@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
@@ -186,6 +187,32 @@ describe('Juegos', () => {
     expect(leerPartida(window.localStorage.getItem(STORAGE_KEY))!.apuestas).toEqual([12, 0]);
   });
 
+  it('final: al terminar el tiempo hay una pausa y la respuesta sale con un botón (dueño, 13/12)', () => {
+    vi.useFakeTimers();
+    const p = retomarEn({ tipo: 'pregunta', ronda: 6, i: 0 });
+    const f = famoso(p.plan.r6[0]!.famoso);
+    const main = () => document.querySelector('.juego-pantalla')!.textContent!;
+    act(() => {
+      vi.advanceTimersByTime((p.config.tiempo + 5) * 1_000);
+    });
+    expect(document.querySelector('.juego-revela')).toBeNull();
+    expect(main()).toContain('Lápices abajo');
+    act(() => {
+      vi.advanceTimersByTime(30_000);
+    });
+    expect(document.querySelector('.juego-revela')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver la respuesta final' }));
+    expect(document.querySelector('.juego-revela')?.textContent).toContain(f.nombre);
+  });
+
+  it('final: "Ya escribieron todos" también pasa por la pausa', () => {
+    vi.useFakeTimers();
+    retomarEn({ tipo: 'pregunta', ronda: 6, i: 0 });
+    fireEvent.click(screen.getByRole('button', { name: 'Ya escribieron todos' }));
+    expect(document.querySelector('.juego-revela')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Ver la respuesta final' })).toBeTruthy();
+  });
+
   it('año: el mes no aparece en pantalla hasta que los equipos lo anotaron', () => {
     vi.useFakeTimers();
     const p = retomarEn({ tipo: 'pregunta', ronda: 2, i: 0 });
@@ -304,7 +331,7 @@ describe('Juegos en el menú (dueño, 08/12/2026: "tiene que ser una sección y 
     const tabs = within(nav).getAllByRole('link', { name: /Inicio|Ideas|Agenda|Escapadas|Juegos|Mapa/ }).filter((a) => a.classList.contains('nav-link'));
     expect(tabs.map((a) => a.textContent)).toEqual(['Inicio', 'Ideas', 'Agenda', 'Escapadas', 'Juegos', 'Mapa']);
     expect(IDEAS_SECCIONES.some((s) => s.to === '/juegos')).toBe(false);
-    expect(screen.getByRole('link', { name: 'Guardadas' }).getAttribute('href')).toBe('/guardadas');
+    expect(screen.getByRole('link', { name: 'Mi lista' }).getAttribute('href')).toBe('/guardadas');
     // El pie, en tres columnas con todos los links de antes.
     for (const t of ['Planes', 'Explorá', 'Che, hagamos']) expect(screen.getByRole('navigation', { name: t })).toBeTruthy();
     expect(within(screen.getByRole('navigation', { name: 'Explorá' })).getByRole('link', { name: 'Juegos' }).getAttribute('href')).toBe('/juegos');

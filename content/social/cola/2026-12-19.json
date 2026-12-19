@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "12:30",
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿MALBA o Bellas Artes? Sábado de museo #Shorts",
+    "description": "MALBA (Palermo, desde 2001, arte latinoamericano) o el Museo Nacional de Bellas Artes (Recoleta, desde 1895, con aporte voluntario). https://www.chehagamos.com/lugares\n\nMúsica: «Hitman», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #museos\nFotos: Iridescent (CC BY-SA 3.0), B.jars (CC BY-SA 4.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY 3.0), Beatrice Murch (CC BY-SA 2.0), Brian Barbutti (CC BY 2.0), Lars Curfs (Grashoofd) (CC BY-SA 3.0 nl), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 8 «A o B» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026): MALBA o Bellas Artes.",
+    "musica": "Música: «Hitman», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://malba.org.ar/museo/",
+    "https://malba.org.ar/coleccion/",
+    "https://www.bellasartes.gob.ar/paginas/museo/",
+    "https://www.bellasartes.gob.ar/paginas/colaborar/",
+    "https://www.bellasartes.gob.ar/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿MALBA o Bellas Artes?",
+      "subtitle": "Palermo · Recoleta"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿MALBA o Bellas Artes? Sábado de museo. Elegí sin vueltas.\n\nA: MALBA, en Palermo desde 2001, con arte latinoamericano.\nB: Bellas Artes, en Recoleta desde 1895, con aporte voluntario según su sitio oficial.\n\nComentá A o B. Y bancate los comentarios. Más en chehagamos.com\n\nMúsica: «Hitman», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Iridescent (CC BY-SA 3.0), B.jars (CC BY-SA 4.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY 3.0), Beatrice Murch (CC BY-SA 2.0), Brian Barbutti (CC BY 2.0), Lars Curfs (Grashoofd) (CC BY-SA 3.0 nl), Wikimedia Commons.\n\n#buenosaires #museos #aob"
+  },
+  "facebook": {
+    "text": "¿MALBA o Bellas Artes? A: MALBA, Palermo, desde 2001. B: Bellas Artes, Recoleta, desde 1895. Comentá A o B. https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿MALBA o Bellas Artes?",
+    "caption": "MALBA o Bellas Artes. Comentá A o B. #buenosaires #museos #aob"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 7,
+    "rol": "sigue"
+  }
+}

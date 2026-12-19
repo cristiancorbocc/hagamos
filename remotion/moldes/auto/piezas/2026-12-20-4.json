@@ -1,0 +1,302 @@
+{
+ "stem": "2026-12-20-4",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rhinoceros",
+  "bpm": 126,
+  "credito": "Música: «Rhinoceros», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://www.lanacion.com.ar/revista-lugares/rivadavia-del-real-camino-del-oeste-a-la-avenida-mas-larga-del-mundo-nid16092026/ (leída 18/12/2026: 35 km de Plaza de Mayo a Moreno; no es la más larga del mundo, el Libro Guinness da a Yonge Street, Toronto, con 56 km; en la Ciudad cruza Monserrat, San Nicolás, Balvanera, Almagro, Caballito, Flores, Floresta, Vélez Sarsfield, Villa Luro y Liniers)",
+  "https://chequeado.com/mitos-y-enganos/ies-rivadavia-la-calle-mas-larga-del-mundo/ (leída 18/12/2026: el mito nace en 1914 y hoy mide 35 km; no es la avenida más larga del mundo)",
+  "https://www.c5n.com/sociedad/convertir-piedras-esmeraldalos-secretos-las-calles-que-cambian-nombre-buenos-aires-n233062 (leída 18/12/2026, nota del 22/03/2026: casi ninguna calle cruza Rivadavia sin cambiar de nombre; es límite de los polígonos de numeración de la ordenanza de 1904)"
+ ],
+ "fotos": {
+  "rev": {
+   "file": "Plaza del Congreso desde Rivadavia 1545 03.jpg"
+  },
+  "diag": {
+   "file": "Rivadavia & Diagonal N Buenos Aires.jpg"
+  },
+  "ayac": {
+   "file": "Avenida Rivadavia y Ayacucho esq NO.jpg"
+  },
+  "cong": {
+   "file": "Congreso de la Nación Argentina - National Congress of Argentina (24825135872).jpg"
+  },
+  "mol": {
+   "file": "Buenos Aires - Balvanera - Confitería del Molino.jpg"
+  },
+  "lin": {
+   "file": "Avenida Rivadavia Liniers.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿La Rivadavia, la más larga del mundo? Mentira. Mide treinta y cinco kilómetros, de Plaza de Mayo a Moreno."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "Treinta y cinco ella. Yonge Street, en Toronto, cincuenta y seis, según Guinness."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Y por qué importa? Porque parte la Ciudad en norte y sur. Casi ninguna calle la cruza sin cambiar de nombre."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Cruza diez barrios de la Ciudad. Arranca en Monserrat, pasa por Caballito y llega hasta Liniers."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿En qué barrio de Rivadavia vivís? Contalo abajo. Che, hagamos el recorrido."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "La Nación (16/9/2026), Chequeado y C5N (22/3/2026)",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 35,
+   "arriba": "LA RIVADAVIA",
+   "tFin": "@intro:cinco",
+   "abajo": {
+    "t": "KILÓMETROS",
+    "en": "@intro:kilómetros"
+   },
+   "chip": {
+    "t": "HASTA MORENO",
+    "en": "@intro:Moreno"
+   },
+   "planos": [
+    {
+     "src": "@foto:rev",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:rev"
+    },
+    {
+     "src": "@foto:diag",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:diag"
+    },
+    {
+     "src": "@foto:ayac",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.4,
+      "w": 0.36
+     },
+     "credito": "@credito:ayac"
+    }
+   ]
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 56,
+   "titulo": "CADA PUNTO: UN KM",
+   "col": 8,
+   "p": 76,
+   "g": 14,
+   "partes": [
+    {
+     "n": 35,
+     "label": "RIVADAVIA",
+     "en": "@desg:Treinta",
+     "color": "#ffffff"
+    },
+    {
+     "n": 21,
+     "label": "MÁS: YONGE STREET",
+     "en": "@desg:cincuenta",
+     "color": "#ffc21a"
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "NORTE",
+     "en": "@dato:norte"
+    },
+    {
+     "t": "Y SUR",
+     "en": "@dato:sur"
+    }
+   ],
+   "sello": {
+    "t": "CAMBIAN DE NOMBRE",
+    "en": "@dato:cambiar"
+   },
+   "nombre": {
+    "t": "AL CRUZARLA",
+    "en": "@dato:nombre"
+   },
+   "planos": [
+    {
+     "src": "@foto:diag",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:diag"
+    },
+    {
+     "src": "@foto:cong",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:cong"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "DIEZ BARRIOS",
+   "nombres": [
+    {
+     "t": "MONSERRAT",
+     "en": "@otras:Monserrat",
+     "chip": {
+      "t": "EL PRIMERO",
+      "en": "@otras:Monserrat"
+     }
+    },
+    {
+     "t": "CABALLITO",
+     "en": "@otras:Caballito"
+    },
+    {
+     "t": "LINIERS",
+     "en": "@otras:Liniers",
+     "chip": {
+      "t": "EL ÚLTIMO",
+      "en": "@otras:Liniers"
+     }
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:mol",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:mol"
+    },
+    {
+     "src": "@foto:lin",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:lin"
+    },
+    {
+     "src": "@foto:ayac",
+     "a": {
+      "x": 0.5,
+      "y": 0.6,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.6,
+      "w": 0.34
+     },
+     "credito": "@credito:ayac"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿EN QUÉ BARRIO",
+    "DE RIVADAVIA",
+    "VIVÍS?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ }
+}

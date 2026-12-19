@@ -1,0 +1,19 @@
+{
+  "version": "comercial-manifiesto-16x9",
+  "width": 1920,
+  "height": 1080,
+  "bitrate": 5606667,
+  "seconds": 26.07,
+  "music": "Stylish Beat de prettyjohn1, Pixabay Music, sin Content ID",
+  "sfx": true,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-14",
+    "video": "Formato 14, pieza 1 (manifiesto) 16:9, el mismo archivo que va a YouTube (2026-12-15-9)",
+    "musica": "Stylish Beat de prettyjohn1, Pixabay Music, sin Content ID"
+  },
+  "sha256": "41f7725861e15a24f68343521b3a4437e20dc1bea1346f9d32f3603f7679820a",
+  "at": "2026-12-15T14:35:00.000Z",
+  "ok": true,
+  "problems": []
+}

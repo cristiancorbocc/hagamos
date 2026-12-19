@@ -1,0 +1,64 @@
+{
+ "fotos": {
+  "rev": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "BugWarp",
+   "lic": "CC BY 4.0",
+   "archivo": "Plaza del Congreso desde Rivadavia 1545 03.jpg"
+  },
+  "diag": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "josesanmartin",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Rivadavia & Diagonal N Buenos Aires.jpg"
+  },
+  "ayac": {
+   "medida": [
+    1713,
+    2400
+   ],
+   "autor": "I'm the author of this work Roberto Fiadone",
+   "lic": "Public domain",
+   "archivo": "Avenida Rivadavia y Ayacucho esq NO.jpg"
+  },
+  "cong": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Nicolas Solop",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Congreso de la Nación Argentina - National Congress of Argentina (24825135872).jpg"
+  },
+  "mol": {
+   "medida": [
+    2400,
+    1585
+   ],
+   "autor": "Beatrice Murch from Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "Buenos Aires - Balvanera - Confitería del Molino.jpg"
+  },
+  "lin": {
+   "medida": [
+    2047,
+    1535
+   ],
+   "autor": "El xeneixe12",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Avenida Rivadavia Liniers.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rhinoceros",
+  "bpm": 126,
+  "credito": "Música: «Rhinoceros», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

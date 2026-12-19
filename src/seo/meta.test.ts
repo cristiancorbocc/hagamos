@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ESCAPADAS_AVION } from '../escapadas/avion';
 import { loose } from '../test/ld';
+import { PLACE_COORDS } from '../places/coords';
 import { INDEXING_ENABLED, SITE_URL } from '../config/site';
 import { ALL_MISSIONS } from '../content/catalog';
 import { renderPage } from '../entry-server';
@@ -42,10 +43,13 @@ import {
   clip,
   escapadaSeoTitles,
   llmsTxt,
+  organizationLd,
+  websiteLd,
   renderDocument,
   robotsTxt,
   seoPages,
   seoTitle,
+  eventSeoTitles,
   sitemapXml,
 } from './meta';
 
@@ -117,11 +121,16 @@ describe('páginas y metadatos', () => {
       ['/creditos-fotos', 'creditos-fotos.html'],
       ['/votar', 'votar.html'],
       ['/salida-armada', 'salida-armada.html'],
+      ['/agenda/publica-tu-evento', 'agenda/publica-tu-evento.html'],
+      ['/publica-tu-evento', 'publica-tu-evento.html'],
       ['/quienes-somos', 'quienes-somos.html'],
       ['/privacidad', 'privacidad.html'],
       ['/terminos', 'terminos.html'],
       ['/contacto', 'contacto.html'],
+      ['/como-nos-financiamos', 'como-nos-financiamos.html'],
+      ['/publicidad', 'publicidad.html'],
       ['/fotosbuenosaires', 'fotosbuenosaires.html'],
+      ['/para-lugares', 'para-lugares.html'],
       ['/en', 'en.html'],
       ['/en/whats-on', 'en/whats-on.html'],
       ['/arma-tu-salida', 'arma-tu-salida.html'],
@@ -191,14 +200,33 @@ describe('archivos para buscadores', () => {
   it('sitemap con todas las páginas listadas', () => {
     const xml = sitemapXml(seoPages([mission]), '2026-11-10');
     expect(xml).toContain(`<loc>${SITE_URL}/idea/idea-x</loc>`);
-    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + 1 + ESCAPADAS_AVION.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3 + 3 - BARRIOS_TODOS.filter((b) => !barrioIndexable(b)).length); // las páginas de barrio con menos de 2 lugares van noindex y fuera del sitemap (11/12/2026)
-    // (siguen: // 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026); +3: /en/guides, /en/whats-on y /en/day-trips (PRO-04, 10/12/2026); 1 + ESCAPADAS_AVION: /escapadas/en-avion y cada destino (11/12/2026)
+    expect(xml.match(/<url>/g)).toHaveLength(8 + POSTS.filter((p) => p.status === 'published').length + TAGS_USED.length + PLACE_PAGES.length + 9 + RECORRIDOS.length + 1 + (1 + WALKS.length) + ESCAPADAS.length + 1 + ESCAPADAS_AVION.length + PLAN_PAGES.length + HOY_PAGES.length + 3 + 3 + 3 + 1 + 1 + 1 + 1 - BARRIOS_TODOS.filter((b) => !barrioIndexable(b)).length); // las páginas de barrio con menos de 2 lugares van noindex y fuera del sitemap (11/12/2026)
+    // (siguen: +1: /como-nos-financiamos (12/12/2026); +1: /para-lugares (15/12/2026); +1: /publicidad (17/12/2026); +1: /publica-tu-evento (17/12/2026); 1 + WALKS: /en/walks y cada recorrido en inglés; +3: /juegos y /juegos/famoso-por-barrio (08/12/2026) y /juegos/desafio (09/12/2026); +3: /en/guides, /en/whats-on y /en/day-trips (PRO-04, 10/12/2026); 1 + ESCAPADAS_AVION: /escapadas/en-avion y cada destino (11/12/2026)
   });
 
   it('llms.txt enumera las ideas con enlace', () => {
     const txt = llmsTxt([mission]);
     expect(txt.startsWith('# Che, hagamos')).toBe(true);
-    expect(txt).toContain(`(${SITE_URL}/idea/idea-x): Un gancho.`);
+    // GEO-07: ya no lista cada idea; da 3 índices, fecha de actualización y fechas vigentes.
+    expect(txt).not.toContain(`${SITE_URL}/idea/idea-x`);
+    expect(txt.match(/\/idea\/[a-z0-9-]+\)/g) ?? []).toHaveLength(0);
+    expect(txt).toMatch(/\nActualizado: \d{4}-\d{2}-\d{2}\n/);
+    expect(txt).toContain(`(${SITE_URL}/ideas)`);
+    expect(txt).not.toContain('## Fechas especiales');
+  });
+
+  it('GEO-05: la organización y cada lugar llevan @id estable; geo solo con coordenadas; sameAs solo de Wikipedia', () => {
+    expect((organizationLd() as unknown as Record<string, unknown>)['@id']).toBe('https://www.chehagamos.com/#organization');
+    expect((websiteLd() as unknown as Record<string, unknown>).publisher).toMatchObject({ '@id': 'https://www.chehagamos.com/#organization' });
+    for (const page of seoPages([mission]).filter((x) => x.path.startsWith('/lugares/') && x.file.startsWith('lugares/'))) {
+      const place = (page.jsonLd as Array<Record<string, unknown>>).find((j) => j['@type'] === 'TouristAttraction');
+      if (!place) continue;
+      const id = page.path.split('/').pop()!;
+      expect(place['@id']).toBe(`${SITE_URL}${page.path}#place`);
+      expect(Boolean(place.geo)).toBe(Boolean(PLACE_COORDS[id]));
+      if (place.geo) expect(place.geo).toEqual({ '@type': 'GeoCoordinates', latitude: PLACE_COORDS[id]![0], longitude: PLACE_COORDS[id]![1] });
+      if (place.sameAs) for (const u of place.sameAs as string[]) expect(u).toMatch(/^https:\/\/[a-z]{2,3}\.wikipedia\.org\/wiki\//);
+    }
   });
 });
 
@@ -250,6 +278,17 @@ describe('agenda en SEO', () => {
     fetchedAt: '2026-11-09',
   };
 
+  it('el mismo show en dos fechas: cada ficha lleva su fecha en el título; una copia terminada idéntica no repite página', () => {
+    const otra = { ...event, id: 'tba-y', start: '2026-11-21', end: '2026-11-21' };
+    const copia = { ...event, id: 'cur-x', start: '2026-11-01', end: '2026-11-01' };
+    const pages = seoPages([], [event, otra], '2026-11-10', [copia, { ...copia, id: 'cur-x2' }]);
+    const t = (id: string) => pages.find((p) => p.path === `/agenda/${id}`)?.title;
+    expect(t('tba-x')).toContain('(14/11)');
+    expect(t('tba-y')).toContain('(21/11)');
+    expect(t('cur-x')).toContain('(01/11)');
+    expect(t('cur-x2')).toBeUndefined();
+  });
+
   it('Event con lugar, fechas, gratuidad y URL de la fuente', () => {
     const ld = eventLd(event);
     expect(ld).toMatchObject({
@@ -291,7 +330,7 @@ describe('títulos para Google', () => {
   it('suelta primero la marca, después "Agenda", y si no entra corta en una palabra', () => {
     expect(seoTitle('Recoleta', 'Agenda', 'Che, hagamos')).toBe('Recoleta · Agenda · Che, hagamos');
     const long = 'Festival de jazz en el Anfiteatro del Parque Centenario con bandas invitadas';
-    expect(seoTitle(long, 'Agenda', 'Che, hagamos')).toBe('Festival de jazz en el Anfiteatro del Parque Centenario con bandas…');
+    expect(seoTitle(long, 'Agenda', 'Che, hagamos')).toBe('Festival de jazz en el Anfiteatro del Parque Centenario');
     // el "&" se escapa como &amp; en el HTML y ocupa 5 caracteres
     expect(seoTitle('Prez Jazz & Music Club: qué es, qué hacer y cómo llegar', 'Che, hagamos').replace(/&/g, '&amp;').length).toBeLessThanOrEqual(70);
     expect(seoTitle(['Un título largo de verdad para probar la alternativa más corta, sí', 'Corto'], 'Che, hagamos')).toBe(
@@ -319,6 +358,28 @@ describe('textos que entran enteros (08/12/2026)', () => {
     expect(clip('corto')).toBe('corto');
   });
 
+  it('clip corta en una cláusula natural, sin "…" (12/12/2026)', () => {
+    const lista = 'Almagro es barrio de cafés y de tango: la Confitería Las Violetas, el bar El Banderín con sus banderines de fútbol, La Catedral Club para bailar, la sala de teatro y más lugares de la zona';
+    const c = clip(lista);
+    expect(c.length).toBeLessThanOrEqual(160);
+    expect(c).not.toMatch(/…$/);
+    expect(c.length).toBeGreaterThanOrEqual(70);
+    const par = clip('Qué hacer hoy en Palermo, sábado 12 de diciembre: 4 salidas de dos paradas a menos de 20 minutos a pie (a la mañana, a la tarde, a la noche y sin gastar) y la agenda del día');
+    expect(par).not.toMatch(/…$|\(/);
+  });
+
+  it('un título de evento largo se corta antes de un conector, sin "…" (12/12/2026)', () => {
+    const t = seoTitle('Banda Sinfónica de Buenos Aires con repertorio navideño en la Usina del Arte', 'Che, hagamos');
+    expect(t).toBe('Banda Sinfónica de Buenos Aires con repertorio navideño en la Usina');
+    expect(seoTitle('Cosenza, Fran Tettamanti, Lulù Matheou y Pato Mallet & Tres en Crobar', 'Che, hagamos')).not.toMatch(/…$/);
+  });
+
+  it('clip prefiere una frase completa corta (desde 60) a terminar en "…" (12/12/2026)', () => {
+    const d = 'A historic San Telmo bar in a 19th-century building, with a carved wooden counter. Combine it with the Sunday fair on Defensa street or with a walk through the old streets nearby';
+    const c = clip(d);
+    expect(c).toBe('A historic San Telmo bar in a 19th-century building, with a carved wooden counter.');
+  });
+
   it('las escapadas tienen títulos que entran sin "…"', () => {
     const t = seoTitle(escapadaSeoTitles('Parque Nacional Ciervo de los Pantanos', '55 minutos'), 'Che, hagamos');
     expect(t.length).toBeLessThanOrEqual(70);
@@ -330,5 +391,13 @@ describe('textos que entran enteros (08/12/2026)', () => {
   it('ninguna página propia indexable tiene título cortado con "…"', () => {
     const cortados = seoPages(ALL_MISSIONS, AGENDA_EVENTS).filter((p) => !p.noindex && !p.path.startsWith('/agenda/') && p.title.endsWith('…'));
     expect(cortados.map((p) => p.path)).toEqual([]);
+  });
+  it('fichas de agenda con nombre largo y "&" (Bebop) nunca pasan de 70 en el HTML, con o sin fecha', () => {
+    const e = { id: 'bebop-club-x', title: 'Elis & Tom | BA Jazz Experience | x Josi Dias + Iván Buraschi 4tet', venue: 'Bebop Club', start: '2027-01-17', end: '2027-01-17', category: 'Música' } as unknown as AgendaEvent;
+    for (const conFecha of [false, true]) {
+      const t = seoTitle(eventSeoTitles(e, conFecha), 'Che, hagamos');
+      expect(t.replace(/&/g, '&amp;').length).toBeLessThanOrEqual(70);
+      expect(t.endsWith('…')).toBe(false);
+    }
   });
 });

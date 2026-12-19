@@ -27,7 +27,7 @@ export function ResumenLanding({ landing, events, today, parte }: { landing?: La
     const msg = esFinde ? mensajeFinde(events, today) : mensajeFecha(events, today, landing.fecha as FechaEspecial, landing.when);
     if (!msg) return null;
     return (
-      <p className="share-guide">
+      <p className="share-guide share-grupo">
         <a
           className="btn btn--secondary btn--small"
           href={`https://wa.me/?text=${encodeURIComponent(msg)}`}

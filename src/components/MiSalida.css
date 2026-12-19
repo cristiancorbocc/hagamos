@@ -269,3 +269,18 @@
 .salida-armada .salida-lista {
   max-width: 36rem;
 }
+
+/* Cómo funciona Mi lista (dueño, 15/12/2026): tres pasos cortos arriba del panel. */
+.lista-pasos {
+  margin: 0 0 var(--s2);
+  padding: var(--s2) var(--s2) var(--s2) 2.1rem;
+  border-radius: var(--r-control);
+  background: var(--brand-tint);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.lista-pasos li + li {
+  margin-top: 0.25rem;
+}

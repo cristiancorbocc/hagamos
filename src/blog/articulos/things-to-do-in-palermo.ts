@@ -19,10 +19,14 @@ const post: Post = {
       type: 'p',
       text: 'Palermo is the biggest and most varied neighborhood in Buenos Aires: the city’s largest parks, first-rate museums and cobbled streets full of bars, design shops and murals. Spend the morning in the Rosedal or the Japanese Garden, the afternoon at MALBA or in Palermo Soho, and the night at a steakhouse, a jazz club or a milonga.',
     },
-    { type: 'h2', text: 'Parks and gardens in Palermo' },
+    { type: 'h2', text: 'Which parks and gardens are worth visiting in Palermo?' },
     {
       type: 'p',
-      text: 'The Bosques de Palermo are the biggest green space in the city, with lakes, bridges and room to walk, run or have a picnic. At their center, the Rosedal gathers thousands of rose bushes by the lake, with the Poets’ Garden next to it; roses are at their best in spring, and weekend mornings are calmer. A few blocks away, the Japanese Garden is one of the largest outside Japan, with a koi pond, bridges and waterfalls. The Carlos Thays Botanical Garden has thousands of plant species and iron and glass greenhouses, a cool, shady stop on a hot day.',
+      text: 'The Bosques de Palermo are the biggest green space in the city, with lakes, bridges and room to walk, run or have a picnic. At their center, the Rosedal gathers thousands of rose bushes by the lake, with the Poets’ Garden next to it; roses are at their best in spring, and weekend mornings are calmer.',
+    },
+    {
+      type: 'p',
+      text: 'A few blocks away, the Japanese Garden is one of the largest outside Japan, with a koi pond, bridges and waterfalls. The Carlos Thays Botanical Garden has thousands of plant species and iron and glass greenhouses, a cool, shady stop on a hot day.',
     },
     {
       type: 'places',
@@ -34,10 +38,14 @@ const post: Post = {
         ecoparque: 'The old zoo, now a park for conservation and environmental education, next to the Japanese Garden.',
       },
     },
-    { type: 'h2', text: 'Museums in Palermo' },
+    { type: 'h2', text: 'Which museums should you visit in Palermo?' },
     {
       type: 'p',
-      text: 'MALBA, the Museum of Latin American Art of Buenos Aires, holds one of the region’s most important collections of modern and contemporary art, with works by Frida Kahlo, Diego Rivera, Xul Solar and Antonio Berni, plus temporary shows and its own cinema. The Museo Evita tells the life of Eva Perón in an early 20th-century mansion, with dresses, documents and personal objects. The National Museum of Decorative Art is in the Palacio Errázuriz, with rooms decorated in different European styles. And the Planetarium, shaped like a spaceship, has dome shows about the sky for adults and kids.',
+      text: 'MALBA, the Museum of Latin American Art of Buenos Aires, holds one of the region’s most important collections of modern and contemporary art, with works by Frida Kahlo, Diego Rivera, Xul Solar and Antonio Berni, plus temporary shows and its own cinema.',
+    },
+    {
+      type: 'p',
+      text: 'The Museo Evita tells the life of Eva Perón in an early 20th-century mansion, with dresses, documents and personal objects. The National Museum of Decorative Art is in the Palacio Errázuriz, with rooms decorated in different European styles. And the Planetarium, shaped like a spaceship, has dome shows about the sky for adults and kids.',
     },
     {
       type: 'places',
@@ -61,15 +69,23 @@ const post: Post = {
         ['Steak dinner', 'Don Julio or La Cabrera', 'Two hours', 'A special night out'],
       ],
     },
-    { type: 'h2', text: 'Palermo Soho and the streets to walk' },
+    { type: 'h2', text: 'Where should you walk in Palermo Soho?' },
     {
       type: 'p',
-      text: 'The area around Plaza Serrano, known as Palermo Soho, is the center of design, bars and nightlife: cobbled streets, low houses, murals and independent design shops that you can walk without a plan. By day it is for browsing; by night, for going out, and on weekends there are design fairs on the square. Toward Colegiales, the Mercado de Pulgas is a huge shed full of antique furniture, lamps and vintage objects; take your time and ask, because many stalls keep more than they show.',
+      text: 'The area around Plaza Serrano, known as Palermo Soho, is the center of design, bars and nightlife: cobbled streets, low houses, murals and independent design shops that you can walk without a plan. By day it is for browsing; by night, for going out, and on weekends there are design fairs on the square.',
     },
-    { type: 'h2', text: 'Where to eat and drink in Palermo' },
     {
       type: 'p',
-      text: 'Palermo has the most famous steakhouses in the city. Don Julio, on a Palermo corner, has a Michelin star and a place on the list of the world’s 50 best restaurants, with dry-aged beef and a huge cellar of Argentine wine; book well ahead. La Cabrera, opened in 2002 by the chef Gastón Riveira, is known for big cuts to share. For a drink, Tres Monos is a small, lively bar that ranked 21st on The World’s 50 Best Bars 2026, with spirits and flavors from Argentina.',
+      text: 'Toward Colegiales, the Mercado de Pulgas is a huge shed full of antique furniture, lamps and vintage objects; take your time and ask, because many stalls keep more than they show.',
+    },
+    { type: 'h2', text: 'Where can you eat and drink in Palermo?' },
+    {
+      type: 'p',
+      text: 'Palermo has the most famous steakhouses in the city. Don Julio, on a Palermo corner, has a Michelin star and a place on the list of the world’s 50 best restaurants, with dry-aged beef and a huge cellar of Argentine wine; book well ahead.',
+    },
+    {
+      type: 'p',
+      text: 'La Cabrera, opened in 2002 by the chef Gastón Riveira, is known for big cuts to share. For a drink, Tres Monos is a small, lively bar that ranked 21st on The World’s 50 Best Bars 2026, with spirits and flavors from Argentina.',
     },
     {
       type: 'places',
@@ -82,10 +98,14 @@ const post: Post = {
         'mercado-de-pulgas': 'A huge shed of antiques and vintage objects in Colegiales, for browsing slowly.',
       },
     },
-    { type: 'h2', text: 'Jazz and tango at night' },
+    { type: 'h2', text: 'Where can you hear jazz and tango at night in Palermo?' },
     {
       type: 'p',
-      text: 'Palermo is also the best neighborhood for live music. Bebop Club, run by the sommelier Aldo Graziani, has shows every night, from jazz to big bands, soul and blues. Thelonious Club is known for its sound and for having the stage a few meters from the tables. For tango, Salón Canning is one of the most famous milongas in the city, a good place to watch real social dancing, and La Viruta has beginner classes before each milonga, the easiest way to try tango for the first time.',
+      text: 'Palermo is also the best neighborhood for live music. Bebop Club, run by the sommelier Aldo Graziani, has shows every night, from jazz to big bands, soul and blues. Thelonious Club is known for its sound and for having the stage a few meters from the tables.',
+    },
+    {
+      type: 'p',
+      text: 'For tango, Salón Canning is one of the most famous milongas in the city, a good place to watch real social dancing, and La Viruta has beginner classes before each milonga, the easiest way to try tango for the first time.',
     },
     {
       type: 'places',

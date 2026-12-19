@@ -1,13 +1,8 @@
-// Links de afiliado (dueño, 07/12 y 11/12/2026: "Sí, las 3"; Civitatis primero). Reglas en docs/AFILIADOS.md:
-// marcados "Link de afiliado", rel="sponsored", nunca en lugar de la fuente oficial, sin precios, y se mide
+// Dónde van los links de Civitatis (12/12/2026). El código de afiliado vive en un solo lugar:
+// CIVITATIS_AFILIADO en src/monetizacion/config.ts (vacío = no se ve ningún link ni el párrafo de /privacidad).
+// Reglas en docs/AFILIADOS.md: marcados, rel="sponsored", nunca en lugar de la fuente oficial, sin precios, y se mide
 // `affiliate_click` (programa, producto y página; nada de la persona).
-
-/**
- * CÓDIGO DE AFILIADO DE CIVITATIS: el número "aid" que muestra el panel de afiliados de Civitatis (por ejemplo '123456').
- * Vacío = no se muestra ningún link de Civitatis en el sitio ni el párrafo de afiliados en /privacidad.
- * No es un secreto: va en la URL de cada link. Al cargarlo, cambiar también LEGAL_UPDATED en src/pages/LegalPages.tsx.
- */
-export const CIVITATIS_AID = '';
+import { CIVITATIS_AFILIADO, afiliadoActivo, civitatisUrl as urlConCodigo } from '../monetizacion/config';
 
 /** Páginas de Civitatis que enlazamos (verificadas el 12/12/2026 en civitatis.com). */
 export const CIVITATIS_PRODUCTOS = {
@@ -26,15 +21,9 @@ export const CIVITATIS_ESCAPADAS: Partial<Record<string, ProductoCivitatis>> = {
   tigre: 'tigre-barco',
 };
 
-const aidValido = (aid: string) => /^\d{1,10}$/.test(aid.trim());
-
 /** ¿Hay código cargado? Sin código no se muestra nada. */
-export const civitatisActivo = (aid: string = CIVITATIS_AID) => aidValido(aid);
+export const civitatisActivo = (codigo: string = CIVITATIS_AFILIADO) => afiliadoActivo(codigo);
 
-/** URL con el código de afiliado, o null si todavía no hay código. */
-export function civitatisUrl(producto: ProductoCivitatis, aid: string = CIVITATIS_AID): string | null {
-  if (!aidValido(aid)) return null;
-  const url = new URL(CIVITATIS_PRODUCTOS[producto]);
-  url.searchParams.set('aid', aid.trim());
-  return url.toString();
-}
+/** URL del producto con el código de afiliado, o null si todavía no hay código. */
+export const civitatisUrl = (producto: ProductoCivitatis, codigo: string = CIVITATIS_AFILIADO): string | null =>
+  urlConCodigo(CIVITATIS_PRODUCTOS[producto], codigo);

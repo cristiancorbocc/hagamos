@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-18",
+  "publishAt": "12:30",
+  "pillar": "Comer y beber",
+  "molde": "a-o-b",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Güerrín o El Cuartito? La pelea de la pizza porteña #Shorts",
+    "description": "Güerrín (Corrientes, desde 1932) o El Cuartito (Talcahuano, desde 1934). Comentá A o B. Más pizzerías: https://www.chehagamos.com/lugares/tipo/pizzerias\n\nMúsica: «Hotrock», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #pizza\nFotos: Roberto Fiadone (CC BY-SA 4.0), Horacio Cambeiro (CC BY-SA 4.0), Aleposta (CC BY-SA 3.0), ProtoplasmaKid (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/pizzerias",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 8 «A o B» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: Güerrín o El Cuartito.",
+    "musica": "Música: «Hotrock», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/pizzería-güerrín",
+    "https://www.lanacion.com.ar/la-nacion-revista/el-fuego-sagrado-se-creo-antes-que-el-obelisco-y-su-horno-nunca-se-apago-en-90-anos-curiosidades-de-nid26052022/",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cuartito"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Güerrín o El Cuartito?",
+      "subtitle": "Corrientes · Talcahuano"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Güerrín o El Cuartito? La pelea más vieja de la pizza porteña. Sin tibios.\n\nA: Güerrín, en Corrientes desde 1932, con horno a leña.\nB: El Cuartito, en Talcahuano desde 1934, y una fugazzeta que no se discute.\n\nComentá A o B. Las dos, en chehagamos.com\n\nMúsica: «Hotrock», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Roberto Fiadone (CC BY-SA 4.0), Horacio Cambeiro (CC BY-SA 4.0), Aleposta (CC BY-SA 3.0), ProtoplasmaKid (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #pizza #pizzaporteña #aob"
+  },
+  "facebook": {
+    "text": "¿Güerrín o El Cuartito? A: Güerrín, en Corrientes desde 1932. B: El Cuartito, en Talcahuano desde 1934. Comentá A o B. Las dos pizzerías: https://www.chehagamos.com/lugares/tipo/pizzerias"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Güerrín o El Cuartito?",
+    "caption": "Güerrín o El Cuartito. Comentá A o B. #buenosaires #pizza #pizzaporteña"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 4,
+    "rol": "sigue"
+  }
+}

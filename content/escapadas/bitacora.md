@@ -126,3 +126,92 @@ Candidatas en auto: Brandsen, Punta Indio, Giles (ya cubierta), Gualeguay y Chiv
 Sumado: Esquel, Trevelin y Los Alerces (Chubut; 3 días; ~2 h 30 de vuelo directo desde Ezeiza según Kayak/Aerolíneas, hoy solo los viernes; coords Nominatim -42.91731, -71.32165). Fuentes abiertas hoy: Parques Nacionales (Los Alerces), welcomeargentina (Esquel), Ámbito (2024, Trevelin y Lago Verde; fecha vieja, solo apoyo) y Kayak. Foto: Lago Futalaufquen (Commons, CC BY-SA 4.0, 2048 px, sin personas; descartada una de 1200 px por pesar 234 KB).
 Re-verificada: Mar del Plata (Kayak: vuelo directo AEP-MDQ de 1 h 5 min, jueves a sábado ida). Sigue con Wikipedia como fuente principal: falta sitio oficial de turismo.
 Candidatas: Catamarca (AEP, domingos), La Rioja (Talampaya; AEP, domingos), San Rafael y Malargüe (sin vuelo en la tabla de Kayak), Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+## 2026-12-13
+
+Sumada (en auto): Tapalqué y su complejo termal (271 km, 202 min por OSRM; Nominatim -36.35631, -60.02513; banda `finde`). Fuentes abiertas hoy (WebFetch): iProfesional 03/02/2026 (pueblo, costanera, balneario, pulpería San Gervasio, Museo de Crotto, ruta 3 a Azul y 51, combis desde el AMBA) e iProfesional 24/01/2026 (17 hectáreas, piscinas de 26 a 39 grados, patio comercial). Sin precios ni horarios en la ficha: las dos notas dan días distintos (jueves a domingo vs. miércoles a domingo). Foto de Commons: estación de Tapalqué (CC BY-SA 4.0, sin personas), aproximada al plan, no al atractivo; las consultas a Commons dieron 429 un rato (reintentar espaciado).
+
+Re-verificadas y corregidas: Campanópolis (Canal 26 06/08/2026: entrada con visita guiada de unos 90 minutos y después recorrido libre, compra online anticipada, Ruta 3 km 31,2; saqué "no se entra por libre" y "abre algunos días") y Tigre (La Nación 2025 y welcomeargentina: sin Acceso Norte ni tren Mitre; ahora Panamericana y tren hasta la estación de Tigre). Ambas verified 13/12. Pilar sigue con verified 05/12 (no la tocó el curador hoy; es la próxima).
+
+Candidatas en auto: Vicente Casares (Cañuelas, 50 km, Canal 26 2026/08/29), Villa Lía (Fiesta del Pan Dulce, iProfesional), Brandsen, Chivilcoy, Pergamino.
+
+### En avión
+Re-verificada: Córdoba (cordobaturismo.gov.ar solo se leyó con Firecrawl: WebFetch vuelve vacío en ese dominio; Forbes Argentina confirma Córdoba con 70 frecuencias semanales desde Buenos Aires en enero 2027). verified 13/12. No sumé destino nuevo hoy (sin tiempo para foto y fuentes por top); candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+## 2026-12-14
+
+Sumada (en auto): Brandsen, Jeppener y Oliden (85 km, 66 min por OSRM; Nominatim -35.16794, -58.23738; banda `dia`). Fuentes abiertas hoy (WebFetch): Corrientes Ya 19/09/2026 (fiesta de Oliden, ruta 36 km 77, entrada gratuita), El Día 23/02/2025 (Campo Brandsen, Jeppener, Museo, Tivoli Park) y Capital24 05/01/2024 (apoyo). Sin precios ni horarios. Foto de Commons: estación Coronel Brandsen (CC BY-SA 4.0, sin personas), aproximada al plan.
+
+Re-verificadas y corregidas: Navarro (Canal 26: el mes de la Fiesta del Buñuelo no figura, saqué "agosto") y Baradero (Canal 26 04/2026 confirma Cristo, Mercado Raíz, tren y 1615; saqué "reducción de chanás y mbeguás" y "familias suizas 1856": el sitio municipal da 403 y Firecrawl vuelve vacío). Ambas verified 14/12.
+
+Candidatas en auto: Vicente Casares (Cañuelas), Villa Lía, Altamirano (Canal 26 03/07/2026), Chivilcoy, Pergamino.
+
+### En avión
+Re-verificada y corregida: Bariloche (barilocheturismo.gob.ar y Parques Nacionales no mencionan Isla Victoria con "bosque de arrayanes": el bosque está en Quetrihué; ahora "Isla Victoria" solo, con Wikipedia como apoyo). verified 14/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: la ortografía frenaba los dominios `corrientesya` y `eldia` de las fuentes; los sumé a `.cspell/palabras.txt` (fuera de mi lista de archivos, cambio mínimo).
+
+## 2026-12-15
+
+Sumada (en auto): Chacabuco y sus lagunas (228 km, 160 min por OSRM; Nominatim -34.6297, -60.47019; banda `finde`). Fuente abierta hoy (WebFetch): C5N 05/03/2026 (Laguna de Rocha, Las Toscas, Los Patos, casco histórico, Parque Municipal, ruta 7 km 205, micro y tren). La nota dice "dos a tres horas" y "a media hora de Junín" (dudoso): no lo usé. Sin foto propia: Commons respondió con límite de pedidos todo el rato (reintentar mañana espaciado: Plaza San Martín, Laguna de Rocha); mientras tanto sale con la foto de referencia de categoría. Sin precios ni horarios.
+
+Re-verificadas y corregidas: Parque Nacional Ciervo de los Pantanos (argentina.gob.ar confirma 2.500 ha, ciervo y acceso gratuito; Canal 26 06/07/2026 confirma Camino Islas Malvinas de 5 km, +300 aves, picnic, prohibido el fuego, ecoferia algunos fines de semana y registro al llegar; ajusté "tren hasta Otamendi" a "combinar tren y bici o transporte local", como dice la nota) y Gualeguaychú (Elonce 03/12/2026: Carnaval del País del 9/1 al 27/2/2027, diez noches, sábados y fin de semana largo del 6 al 8/2, entradas en Ticketek con tarifa residentes y menores; municipio: termas, Camino del Vino y reservas). Ambas verified 15/12.
+
+Candidatas en auto: Vicente Casares (Cañuelas), Villa Lía, Altamirano, Chivilcoy (171 km, 136 min; falta nota de 2026 abierta), Pergamino.
+
+### En avión
+Re-verificada: Esteros del Iberá (argentina.travel: pueblo junto a laguna, safaris, cabalgatas, senderos, 362 km desde Corrientes por RN 12 y RP 40, 1 a 4 días; Parques Nacionales: más de 195 mil ha). verified 15/12. No sumé destino nuevo hoy: sin fuente por cada top ni foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: el test de conteo pedía subir `ESCAPADAS_COUNT` a 67 en `src/places/count.ts` (fuera de mi lista de archivos, cambio mínimo).
+
+## 2026-12-16
+
+Sumada (en auto): Vicente Casares (Cañuelas, 55 km, 46 min por OSRM; Nominatim -34.96226, -58.64797; banda `dia`). Fuentes abiertas hoy (WebFetch): El Destape 14/09/2026 (estancia San Martín sin acceso libre, Bosque de la Virgen, capilla, estación, cómo llegar en auto y tren) e Infocañuelas (La Martona, capilla de 1902, confitería). Sin foto propia: sale con la de referencia de categoría. Sin precios ni horarios.
+
+Re-verificadas: Rosario (rosario.tur.ar confirma mirador, Galería y Cripta gratis, cierres 24/25/31/12 y 1/1; verified 16/12) y Colón (corregida: las fuentes abiertas no confirman "playas de arena y palmares" ni la Fiesta Nacional de la Artesanía; los saqué. Canal 26 sí confirma toboganes en primavera, verano y julio y tarifas especiales). verified 16/12.
+
+Candidatas en auto: Villa Lía, Altamirano, Chivilcoy (171 km, 136 min), Pergamino.
+
+### En avión
+Re-verificada: Merlo (Wikipedia confirma atractivos; Agencia San Luis 23/09/2026 confirma vuelo regular Aeroparque–Valle del Conlara jueves y domingos en octubre; no hallé cronograma de diciembre, lo dejé dicho en `llegar`). verified 16/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 68) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que pedían los tests.
+
+## 2026-12-17
+
+Sumada (en auto): Chivilcoy (171 km, 136 min por OSRM; Nominatim -34.89696, -60.01905; banda `finde`). Fuentes abiertas hoy (WebFetch): blog iúnigo 17/10/2025 (ruta 5, ~160 km, micros y tren desde Once, parque lacunario, museos, plaza) y Revista Infotigre (Almacén El Recreo, Parque Lacunario Martija, Cielos del Sur, Museo Histórico, Catedral). Ninguna fuente confirma fechas de fiestas 2026: no las puse. Sin foto propia: sale con la de referencia de categoría. Sin precios ni horarios.
+
+Re-verificadas: Escobar (temaiken.org.ar/bioparque confirma ruta 25 a 1 km de la Panamericana, acuario, aviario, La Chacra; verified 17/12) y La Plata (turismo.laplata.gob.ar confirma Catedral, Casa Curutchet, República de los Niños, Planetario y visitas guiadas gratuitas; saqué "Baxar" del texto de comer porque no lo confirmé).
+
+Candidatas en auto: Villa Lía, Altamirano, Pergamino.
+
+### En avión
+Re-verificada y corregida: El Calafate (Wikipedia: aeropuerto a 23 km del pueblo, Laguna Nimez, minitrekking, pasarelas del Perito Moreno, Upsala, navegación por Punta Bandera, Fitz Roy; Parques Nacionales: Patrimonio Mundial 1981). Corregí 20 → 23 km y saqué "tres horas" de El Chaltén en el tope (no confirmado). argentina.travel, elcalafate.tur.ar y aerolineas.com.ar no dieron contenido abierto hoy (JavaScript/404). verified 17/12. No sumé destino nuevo hoy: sin tiempo para fuente por cada top y foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+👤 Para el dueño: toqué fuera de mi lista `src/places/count.ts` (ESCAPADAS_COUNT 69) y `.cspell/palabras.txt` (dominios de fuentes), cambios mínimos que piden los tests.
+
+## 2026-12-18
+
+No sumé escapada nueva en auto hoy. Pergamino (230 km, 158 min por OSRM; Nominatim -33.89749, -60.57505; banda `finde`) quedó pendiente: la única nota abierta es C5N del 22/10/2025 (Parque Municipal de 25 ha, Museo Ferroviario, Puente de Hierro, Plaza de la Merced, micros desde Retiro); el sitio del municipio no dio contenido (WebFetch y Firecrawl fallaron) y no hay nota de 2026 abierta. Mejor ninguna que una dudosa.
+
+Re-verificadas: Morea (Canal26 02/12/2026: 17.ª edición, segundo fin de semana de diciembre por Ley 15.012; la de 2026 ya pasó, dejé dicho que la próxima es en diciembre de 2027) y San Isidro (sanisidro.gob.ar confirma circuitos "Descubrí San Isidro" y "De cara al río", Catedral, Museo Pueyrredón, Villa Ocampo, Espigón Pacheco y Tren de la Costa; saqué la "visita guiada gratuita mensual" porque esa página no la confirma). Ambas verified 18/12.
+
+Candidatas en auto: Pergamino (falta fuente de 2026 o del municipio), Villa Lía, Altamirano.
+
+### En avión
+Re-verificada: Mar del Plata (Wikipedia confirma Casino y Hotel Provincial, rambla y lobos, Laguna de los Padres, puerto). verified 18/12. No sumé destino nuevo hoy: sin fuente por cada top ni foto verificadas. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto.
+
+### Despacho del orquestador 18/12 (sin commit)
+Victoria (Entre Ríos): fuente oficial primero, victoria.tur.ar (Municipalidad, EMVITUR), cuya portada lista termas, casino, Abadía del Niño Dios, casco histórico y paseos por islas. verified 18/12; canal26 queda segunda. Texto sin cambios. Pendiente: las subpáginas de victoria.tur.ar y victoria.gob.ar piden verificación anti-bot (no se saltea), entreriostur.com no resuelve en esta sesión y Firecrawl sin cupo hoy; leer las fichas de cada atractivo otro día.
+
+## 2026-12-19
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato y foto verificadas. Mejor ninguna que una dudosa.
+
+Re-verificadas (en auto): Monte (monte.gob.ar/turismo confirma la laguna, el pejerrey, la carpa y la tararira) y Mercedes (nw.mercedes.gob.ar/turismo confirma la Pulpería de Cacho Dicatarina, salame quintero, quesos y vinos). Ambas verified 19/12, texto sin cambios.
+
+### En avión
+Re-verificada: Posadas (Wikipedia confirma San Ignacio Miní, misión jesuítica fundada a comienzos del siglo XVII, Patrimonio de la Humanidad). verified 19/12; no pude abrir aerolineas.com.ar para el vuelo, queda como estaba. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía, Altamirano.
+
+Nota: `npm run check` falló por una prueba ajena a Escapadas (`src/events/redes-pistas.test.ts`, "sigue con Firecrawl": esperaba 'Firecrawl' y dio 'sin leer'; probablemente el lector de navegador del entorno de la nube). Descarté las fechas `verified` y dejo solo la bitácora.
+✅ Resuelto (orquestador, 19/12): la mejora diaria dejó el test hermético (commit 25bb45f2); 2396/2396 en verde.

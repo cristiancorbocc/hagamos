@@ -6,6 +6,8 @@ import { Link } from "../router";
 import { DESAFIO_PATH, FAMOSO_PATH, PREGUNTAS_POR_DEFECTO, duracionEstimada } from "../juegos/famosoPorBarrio";
 import { FAMOSOS } from "../juegos/famosos";
 import { JUEGOS_FAQ } from "../juegos/faq";
+import { PatrocinioJuegosCard } from "../monetizacion/Afiliado";
+import { PATROCINIO_JUEGOS } from "../monetizacion/config";
 
 /**
  * /juegos: sección de juegos porteños (lanzada el 08/12/2026; Desafío del día desde el 09/12/2026). Desde el
@@ -57,6 +59,8 @@ export function JuegosPage() {
             </Link>
           </li>
         </ul>
+        {/* Patrocinio (dueño, 15/12/2026): tercera tarjeta, ancho de las dos de arriba. */}
+        <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />
         <h2 className="section-title">Preguntas frecuentes</h2>
         <dl className="juegos-faq">
           {JUEGOS_FAQ.map((f) => (

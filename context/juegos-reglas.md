@@ -89,8 +89,14 @@ Si la diferencia pasa del 15 %, se recalibra la fórmula con test (`famosoPorBar
 ### A.6 Desafío del día (`/juegos/desafio`, segundo formato, 09/12/2026)
 
 De a uno, 5 preguntas iguales para todos según la fecha de Buenos Aires (cambian a las 0 h). Un famoso por pregunta,
-en una rotación fija de 5 por día: con 146 famosos no se repite ninguno en 29 días. Con barrio: ¿en qué barrio?; sin
-barrio: ¿en qué década nació? o ¿quién es? (disciplina y año). Racha diaria con 1 día de gracia por semana, guardada
+en una rotación fija de 5 por día: con 146 famosos no se repite ninguno en 29 días. Desde el 15/12/2026 (dueño: "es
+monótono… que sean más creativas, ese estilo de Famoso por barrio") hay 7 clases de pregunta y cada día salen 5
+distintas: ¿Quién soy? (barrio y año + 2 hitos; las otras opciones nacieron otro año), Momento de película (¿cuál de
+estos hitos es de X?; los ajenos son de otra disciplina y no lo nombran), Línea de tiempo (quién nació primero o el más
+joven, 2 años de diferencia mínima), El intruso del barrio, Vecinos famosos (solo famosos con barrio verificado), ¿De
+qué barrio es? y ¿En qué década? Todo sale de `famosos.ts` y `hitos.ts`. Compartir: imagen 1080×1920 para historias
+con Albus (`src/juegos/desafioImagen.ts`, sin respuestas), WhatsApp, Facebook, Threads, Telegram, X y copiar. Albus
+(`AlbusJuego`) se asoma en cada pregunta y al final señala la imagen con "¡Compartilo!". Racha diaria con 1 día de gracia por semana, guardada
 en el navegador. El resultado se comparte sin las respuestas y el final lleva a "Hoy en <barrio>" (un barrio con
 página propia, el de un famoso del día si hay). Sin sonido ni música. Código: `src/juegos/desafio.ts` y
 `src/pages/DesafioPage.tsx`; su trozo pesa 8 kB o menos (`check-size.mjs`).

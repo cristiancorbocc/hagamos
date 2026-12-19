@@ -1,0 +1,25 @@
+{
+  "guion": "f879c613fa3ee376",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3355992,
+  "seconds": 42.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Movement Proposition», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:04:08.436Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f8cd538cda0b1c578a71f60e8572e7ac2941bfaf303df6b5256a38b3a689a4dd"
+}

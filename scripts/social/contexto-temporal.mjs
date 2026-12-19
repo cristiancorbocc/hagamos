@@ -27,23 +27,38 @@ export const AIRE_LIBRE = ['Parque', 'Paseo', 'Mirador', 'Terraza', 'Feria y mer
 export const LLUVIA_BLOQUEA = 60;
 
 let cacheFeriados = null;
+/**
+ * @param {any} [file]
+ */
 export function leerFeriados(file = FERIADOS_AR) {
   if (file === FERIADOS_AR && cacheFeriados) return cacheFeriados;
   const f = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { dias: [] };
-  const mapa = Object.fromEntries((f.dias ?? []).map((d) => [d.fecha, d]));
+  const mapa = Object.fromEntries((f.dias ?? []).map((/** @type {any} */ d) => [d.fecha, d]));
   if (file === FERIADOS_AR) cacheFeriados = mapa;
   return mapa;
 }
 
+/**
+ * @param {any} fecha
+ * @param {any} n
+ */
 export const sumarDias = (fecha, n) => new Date(Date.parse(`${fecha}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+/**
+ * @param {any} fecha
+ */
 export const diaDeSemana = (fecha) => new Date(`${fecha}T12:00:00Z`).getUTCDay();
 
-/** Fecha y hora de Buenos Aires para un instante (sin depender de la zona de la máquina: ART es UTC−3 fijo). */
+/** Fecha y hora de Buenos Aires para un instante (sin depender de la zona de la máquina: ART es UTC−3 fijo).
+ * @param {number} [ms]
+ */
 export function ahoraBA(ms = Date.now()) {
   return { fecha: fechaBA(ms), hora: horaBA(ms) };
 }
 
-/** Un día: feriado (o no laborable), fin de semana y si es hábil. */
+/** Un día: feriado (o no laborable), fin de semana y si es hábil.
+ * @param {any} fecha
+ * @param {any} [feriados]
+ */
 export function diaInfo(fecha, feriados = leerFeriados()) {
   const dow = diaDeSemana(fecha);
   const feriado = feriados[fecha] ?? null;
@@ -51,7 +66,10 @@ export function diaInfo(fecha, feriados = leerFeriados()) {
   return { fecha, dia_semana: DIAS[dow], dow, feriado, es_feriado: Boolean(feriado), finde, laborable: !finde && !feriado };
 }
 
-/** Bloque de días no hábiles seguidos que contiene `fecha` (o null si `fecha` es hábil). */
+/** Bloque de días no hábiles seguidos que contiene `fecha` (o null si `fecha` es hábil).
+ * @param {any} fecha
+ * @param {any} [feriados]
+ */
 export function bloqueLibre(fecha, feriados = leerFeriados()) {
   if (diaInfo(fecha, feriados).laborable) return null;
   let desde = fecha;
@@ -62,6 +80,9 @@ export function bloqueLibre(fecha, feriados = leerFeriados()) {
   return { desde, hasta, dias };
 }
 
+/**
+ * @param {any} [hora]
+ */
 export function franjaDe(hora = '12:00') {
   const h = Number(String(hora).slice(0, 2));
   if (h < 6) return 'madrugada';
@@ -70,12 +91,16 @@ export function franjaDe(hora = '12:00') {
   return 'noche';
 }
 
+/**
+ * @param {any} f
+ */
 const fechaLarga = (f) => `${DIAS[diaDeSemana(f)]} ${Number(f.slice(8))}/${Number(f.slice(5, 7))}`;
 
 /**
  * contexto_temporal de un turno. `clima`: lo que guardó el radar para ese día ({ horas: [{ hora, lluvia, temp }] }) o
  * null. after_office_ok sigue la regla del dueño: solo lunes a viernes hábiles y si ni ese día ni el siguiente son
  * feriado.
+ * @param {Record<string, any>} opts
  */
 export function contextoTemporal({ fecha, hora = '12:00', feriados = leerFeriados(), clima = climaCaba(fecha) } = {}) {
   const hoy = diaInfo(fecha, feriados);
@@ -154,6 +179,7 @@ export function contextoTemporal({ fecha, hora = '12:00', feriados = leerFeriado
  * Serie narrativa del turno (dueño, 06/12/2026: "que los contenidos se hablen entre sí"): día libre, viernes o víspera
  * de feriado desde las 17:30 → "finde-en-caba"; el resto de los días hábiles → "radar-de-barrio". Las rutas a pie
  * ("sin-auto") las marca el formato, no el calendario (scripts/social/feed-armonia.mjs).
+ * @param {any} c
  */
 export function serieDelTurno(c) {
   if (!c.laborable) return 'finde-en-caba';
@@ -161,22 +187,31 @@ export function serieDelTurno(c) {
   return 'radar-de-barrio';
 }
 
-/** Clima que guardó el radar para ese día (content/social/radar/<fecha>.clima.json) o null. */
+/** Clima que guardó el radar para ese día (content/social/radar/<fecha>.clima.json) o null.
+ * @param {any} fecha
+ * @param {any} [dir]
+ */
 export function climaCaba(fecha, dir = 'content/social/radar') {
   const f = `${dir}/${fecha}.clima.json`;
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
 }
 
-/** Clima a una hora ("HH:MM") del día: { hora, lluvia, temp, tormenta } o null si no hay pronóstico guardado. */
+/** Clima a una hora ("HH:MM") del día: { hora, lluvia, temp, tormenta } o null si no hay pronóstico guardado.
+ * @param {any} clima
+ * @param {any} [hora]
+ */
 export function climaDeLaHora(clima, hora = '12:00') {
   if (!clima?.horas?.length) return null;
   const h = String(hora).slice(0, 2);
-  const x = clima.horas.find((y) => y.hora.slice(0, 2) === h);
+  const x = clima.horas.find((/** @type {any} */ y) => y.hora.slice(0, 2) === h);
   return x ? { ...x, resumen: clima.resumen ?? null } : null;
 }
 
 /** Tipo de cada lugar del sitio (src/places/places.ts) y su id por nombre normalizado (para placas sin "lugar"). */
 let cacheTipos = null;
+/**
+ * @param {any} [file]
+ */
 export function tiposDeLugar(file = 'src/places/places.ts') {
   if (file === 'src/places/places.ts' && cacheTipos) return cacheTipos;
   const out = {};
@@ -193,6 +228,9 @@ export function tiposDeLugar(file = 'src/places/places.ts') {
   if (file === 'src/places/places.ts') cacheTipos = out;
   return out;
 }
+/**
+ * @param {any} t
+ */
 const normNombre = (t) =>
   String(t ?? '')
     .toLowerCase()
@@ -201,7 +239,10 @@ const normNombre = (t) =>
     .replace(/[^a-z0-9 ]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-/** Id del lugar de una parada o placa: "lugar" o, si falta, el nombre que coincide con una ficha del sitio. */
+/** Id del lugar de una parada o placa: "lugar" o, si falta, el nombre que coincide con una ficha del sitio.
+ * @param {any} p
+ * @param {any} [tipos]
+ */
 export function lugarDe(p, tipos = tiposDeLugar()) {
   if (p?.lugar) return p.lugar;
   const n = normNombre(p?.nombre ?? p?.title ?? '');
@@ -216,10 +257,12 @@ export function lugarDe(p, tipos = tiposDeLugar()) {
 }
 
 const OMITIR = new Set(['photo', 'credit', 'id', 'foco', 'fuente', 'url', 'link', 'lugar', 'abreFeriado', 'fecha', 'fotos', 'coords', 'musica', 'look']);
-/** Todo el texto que ve o escucha el público (placas, video, voz y los copys de las cinco redes). */
+/** Todo el texto que ve o escucha el público (placas, video, voz y los copys de las cinco redes).
+ * @param {Post} post
+ */
 export function textosDe(post) {
   const out = [];
-  const juntar = (v, k) => {
+  const juntar = (/** @type {any} */ v, /** @type {any} */ k) => {
     if (OMITIR.has(k)) return;
     if (typeof v === 'string') out.push(v);
     else if (Array.isArray(v)) v.forEach((x) => juntar(x, k));
@@ -229,14 +272,23 @@ export function textosDe(post) {
   return out.join('\n').replace(/\*/g, '');
 }
 
+/**
+ * @param {any} t
+ */
 const minus = (t) => String(t).toLowerCase();
 const RE_AFTER = /after[\s-]?office|afteroffice|despu[eé]s (?:del|de la) (?:laburo|oficina|trabajo)|salida de la oficina|al salir de la oficina/;
 const RE_LABURA_MANANA = /ma[ñn]ana (?:se )?(?:labura|trabaja)|ma[ñn]ana hay que (?:laburar|trabajar|madrugar)|arranca la semana|vuelta a la (?:oficina|rutina)|lunes laboral|domingo de baj[oó]n|antes de volver al laburo|ma[ñn]ana es lunes/;
 const RE_FINDE_LARGO = /finde (?:largo|xl|extra ?largo)|fin de semana (?:largo|extra ?largo)|\bpuente\b|\bferiados?\b/;
 const RE_DIA = /(?:el|este|del|pr[oó]ximo|para el) (lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\b/g;
+/**
+ * @param {any} t
+ */
 const sinTilde = (t) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '');
 
-/** Días a los que apunta el texto: "mañana", "el lunes", "este viernes" (próxima ocurrencia, hoy incluido). */
+/** Días a los que apunta el texto: "mañana", "el lunes", "este viernes" (próxima ocurrencia, hoy incluido).
+ * @param {any} texto
+ * @param {any} fecha
+ */
 export function diasReferidos(texto, fecha) {
   const t = minus(texto);
   const out = new Set();
@@ -253,6 +305,8 @@ export function diasReferidos(texto, fecha) {
 /**
  * Bloqueos duros del contexto calendario y del clima (los corre validate.mjs: si algo choca, la pieza no sale y el
  * guionista la vuelve a escribir con el contexto del turno). ctx: { feriados, tipos, clima } para tests.
+ * @param {Post} post
+ * @param {any} [ctx]
  */
 export function calendarioProblems(post, ctx = {}) {
   if (!post?.date || (post.date < CALENDARIO_DESDE && !ctx.siempre)) return [];
@@ -282,7 +336,7 @@ export function calendarioProblems(post, ctx = {}) {
   const fechasParadas = [...(post.remotion?.paradas ?? []), ...(post.slides ?? [])].map((p) => p.fecha).filter(Boolean);
   const diasPlan = [...new Set([post.date, post.contexto?.dia_plan, ...referidos, ...fechasParadas].filter(Boolean))].filter((f) => feriados[f]);
   if (diasPlan.length) {
-    const paradas = [...(post.remotion?.paradas ?? []), ...(post.slides ?? []).filter((s) => s.kind === 'item')].map((p) => ({ ...p, lugar: lugarDe(p, tipos) ?? p.lugar }));
+    const paradas = [...(post.remotion?.paradas ?? []), ...(post.slides ?? []).filter((/** @type {any} */ s) => s.kind === 'item')].map((p) => ({ ...p, lugar: lugarDe(p, tipos) ?? p.lugar }));
     const vistos = new Set();
     for (const p of paradas) {
       // Toda parada es un lugar: con ficha (lugar) o sin ella (el nombre). Sin ficha también hay que confirmarlo.
@@ -314,9 +368,11 @@ export function calendarioProblems(post, ctx = {}) {
   return e;
 }
 
-/** Contexto en Markdown para el radar y los prompts del guionista. */
+/** Contexto en Markdown para el radar y los prompts del guionista.
+ * @param {any} c
+ */
 export function contextoMd(c) {
-  const si = (b) => (b ? 'sí' : 'no');
+  const si = (/** @type {any} */ b) => (b ? 'sí' : 'no');
   return [
     `- **${c.dia_semana} ${c.fecha}, ${c.hora} (${c.franja})** · mood: **${c.mood_calendario}**`,
     `- Feriado hoy: ${c.feriado ?? 'no'} · hábil: ${si(c.laborable)} · mañana (${c.manana.dia_semana}): ${c.manana.laborable ? 'hábil' : c.manana.feriado ?? 'fin de semana'} · pasado (${c.pasado.dia_semana}): ${c.pasado.laborable ? 'hábil' : c.pasado.feriado ?? 'fin de semana'}`,

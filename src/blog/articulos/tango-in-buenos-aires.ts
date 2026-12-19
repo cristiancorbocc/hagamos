@@ -44,10 +44,14 @@ const post: Post = {
       type: 'p',
       text: 'A milonga is not a show: it is where porteños of all ages go to dance, and visitors are welcome to sit, have a drink and watch. A show is the opposite, a polished performance on a stage. If you have one night, go to a milonga; if you want spectacle, book a show.',
     },
-    { type: 'h2', text: 'The best milongas to start with' },
+    { type: 'h2', text: 'Which are the best milongas to start with?' },
     {
       type: 'p',
-      text: 'Salón Canning, in Palermo, is one of the most famous milongas in the city, where locals and visitors share the floor. La Viruta Tango Club, also in Palermo, offers classes for beginners before the dance and stays open very late. La Catedral Club, in an old warehouse in Almagro, has a bohemian atmosphere and classes to start dancing. Milongas get going late: arrive after 23 h to see the floor full.',
+      text: 'Salón Canning, in Palermo, is one of the most famous milongas in the city, where locals and visitors share the floor. La Viruta Tango Club, also in Palermo, offers classes for beginners before the dance and stays open very late. La Catedral Club, in an old warehouse in Almagro, has a bohemian atmosphere and classes to start dancing.',
+    },
+    {
+      type: 'p',
+      text: 'Milongas get going late: arrive after 23 h to see the floor full.',
     },
     {
       type: 'places',
@@ -69,10 +73,14 @@ const post: Post = {
         'Ask before filming people dancing, and never use flash.',
       ],
     },
-    { type: 'h2', text: 'Free tango and tango shows' },
+    { type: 'h2', text: 'Where can you see free tango in Buenos Aires?' },
     {
       type: 'p',
-      text: 'The easiest free tango is in the street: dancers perform in Caminito, in La Boca, and musicians play along Defensa street during the San Telmo fair on Sundays. For a real milonga at no cost, the Milonga de campeones at the Casa de la Cultura, in the old La Prensa building on Avenida de Mayo, is free on Mondays from 18 to 21 h.',
+      text: 'The easiest free tango is in the street: dancers perform in Caminito, in La Boca, and musicians play along Defensa street during the San Telmo fair on Sundays. For a real milonga at no cost, the Milonga de campeones at the Casa de la Cultura is free on Mondays from 18 to 21 h.',
+    },
+    {
+      type: 'p',
+      text: 'The Casa de la Cultura is in the old La Prensa building on Avenida de Mayo.',
     },
     {
       type: 'p',
@@ -88,10 +96,14 @@ const post: Post = {
         '36-billares': 'A century-old bar on Avenida de Mayo with pool tables and tango.',
       },
     },
-    { type: 'h2', text: 'Dinner shows in San Telmo, Monserrat and Puerto Madero' },
+    { type: 'h2', text: 'Where can you see dinner shows in San Telmo, Monserrat and Puerto Madero?' },
     {
       type: 'p',
-      text: 'The city tourism board lists several long-running dinner-show venues. Bar Sur, in San Telmo, is a notable bar open since 1967 with a small room and an optional introductory class. El Querandí, on the corner of Perú and Moreno in Monserrat, opened in 1920 and tells the history of tango in its show. El Viejo Almacén, in a San Telmo building dating to 1769, runs a nightly dinner show. La Ventana is a restored tenement house in San Telmo, and Madero Tango offers several dinner-show formats in Puerto Madero. Book ahead and confirm days, times and prices at the source.',
+      text: 'The city tourism board lists several long-running dinner-show venues. Bar Sur, in San Telmo, is a notable bar open since 1967 with a small room and an optional introductory class. El Querandí, on the corner of Perú and Moreno in Monserrat, opened in 1920 and tells the history of tango in its show.',
+    },
+    {
+      type: 'p',
+      text: 'El Viejo Almacén, in a San Telmo building dating to 1769, runs a nightly dinner show. La Ventana is a restored tenement house in San Telmo, and Madero Tango offers several dinner-show formats in Puerto Madero. Book ahead and confirm days, times and prices at the source.',
     },
     {
       type: 'places',
@@ -104,10 +116,14 @@ const post: Post = {
         'madero-tango': 'A Puerto Madero dinner show with several packages and an optional class.',
       },
     },
-    { type: 'h2', text: 'The Carlos Gardel route' },
+    { type: 'h2', text: 'What is the Carlos Gardel route?' },
     {
       type: 'p',
-      text: 'Carlos Gardel, the voice of tango, lived in the Abasto neighborhood: the Museo Casa Carlos Gardel is his house, decorated with fileteado, the city’s traditional ornamental painting. He is buried at the Chacarita Cemetery, the largest in the city. In Boedo, the Esquina Homero Manzi café stands on the corner of San Juan and Boedo that the tango “Sur” sings about.',
+      text: 'Carlos Gardel, the voice of tango, lived in the Abasto neighborhood: the Museo Casa Carlos Gardel is his house, decorated with fileteado, the city’s traditional ornamental painting. He is buried at the Chacarita Cemetery, the largest in the city.',
+    },
+    {
+      type: 'p',
+      text: 'In Boedo, the Esquina Homero Manzi café stands on the corner of San Juan and Boedo that the tango “Sur” sings about.',
     },
     {
       type: 'places',

@@ -1,0 +1,180 @@
+{
+  "fecha": "2026-12-17",
+  "actualizado": "23:56",
+  "piezas": {
+    "2026-12-17": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "12:30"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "12:30"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "12:30"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "12:31"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "12:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "12:44"
+      }
+    },
+    "2026-12-17-3": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "08:00"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "08:01"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "08:14"
+      }
+    },
+    "2026-12-17-4": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "21:59"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "22:00"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "21:59"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "22:01"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "22:00"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "22:00"
+      }
+    },
+    "2026-12-17-6": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "15:31"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "15:31"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "15:31"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "15:33"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:31"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:31"
+      }
+    },
+    "2026-12-17-7": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "18:29"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "18:29"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "18:29"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "18:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "18:29"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "18:30"
+      }
+    },
+    "2026-12-17-8": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "20:30"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "20:30"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "20:30"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "20:31"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "20:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "20:30"
+      }
+    },
+    "2026-12-17-9": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:43"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:43"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:43"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:01"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { looseAll } from '../test/ld';
 import userEvent from '@testing-library/user-event';
@@ -9,10 +10,13 @@ import { PAGE_SIZE, PhotoCreditsPage, PlacesPage, shareBudget } from '../pages/P
 import { abiertoAhora, PASEO_CALLEJERO } from './horarios';
 import { RouterProvider, matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
-import { PLACES_COUNT } from './count';
+import { ESCAPADAS_COUNT, PLACES_COUNT } from './count';
+import { ESCAPADAS } from '../escapadas/escapadas';
+import { ESCAPADAS_AVION } from '../escapadas/avion';
 import { PLACES, PLACE_GROUPS, PLACE_ZONES, filterFromQuery, groupOf, inGroup, matchesFilter, placeMapUrl, placesIn } from './places';
 
 it('el contador de la portada sabe cuántos lugares hay', () => expect(PLACES_COUNT).toBe(PLACES.length));
+it('y cuántas escapadas (en auto y en avión)', () => expect(ESCAPADAS_COUNT).toBe(ESCAPADAS.length + ESCAPADAS_AVION.length));
 
 const ev = (id: string, barrio: string, venue = 'Sala'): AgendaEvent => ({
   id,

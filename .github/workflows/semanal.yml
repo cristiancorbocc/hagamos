@@ -7,7 +7,7 @@ name: Resumen semanal
 
 on:
   schedule:
-    - cron: '0 12 * * 1'
+    - cron: '47 11 * * 1' # lunes 08:47 ART, después de los datos de redes (08:23); a la hora en punto se atrasaba ~3 h (16/12)
   workflow_dispatch:
 
 permissions:
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 5
     steps:
       # Sin el token en .git/config (auditoría SEG-02): lo recibe solo el paso que guarda.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
       - name: Avisar si los datos de hoy todavía no están (no frena nada)
@@ -63,6 +63,9 @@ jobs:
           git config user.name "hagamos-semanal-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/semanal context/tablero.md content/analytics/tablero.json content/social/tablero.md content/social/datos/LEARNINGS.md content/social/formatos_activos.json content/social/voz_registro.json
+          # Lo demás que reescribe semanal.mjs (ciclo semanal, learnings-log y la regla que se queda): sin esto el pull --rebase
+          # de git-token.mjs frenaba con "unstaged changes" y el resumen no se guardaba (orquestador, 14/12/2026).
+          git add -u
           [ -f content/social/formatos-pedido-id.md ] && git add content/social/formatos-pedido-id.md
           git diff --cached --quiet && exit 0
           git commit -m "Resumen semanal $(date -u +%F) [skip ci]"

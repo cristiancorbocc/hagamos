@@ -1,0 +1,293 @@
+{
+ "stem": "2026-12-20-6",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Take a Chance",
+  "credito": "Música: «Take a Chance», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Take a Chance"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://puertomadero.com/nuevo-sitio/puente-de-la-mujer-2/ (leída 18/12/2026: 170 metros de longitud y una parte central que rota 90 grados; obra de Santiago Calatrava)",
+  "https://arquitecturayempresa.es/noticia/la-historia-del-puente-de-la-mujer-arquitectura-portena (leída 18/12/2026: inaugurado en diciembre de 2001; 170 metros; gira a 90 grados sobre su eje)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/puente-de-la-mujer (leída 18/12/2026: inaugurado oficialmente en diciembre de 2001; diseño de Santiago Calatrava; uno de los mecanismos de giro más grandes del mundo; la ficha de la Ciudad da 160 m para el cuerpo cubierto)",
+  "https://billiken.lat/interesante/el-punte-de-la-mujer-una-imponente-obra-en-el-corazon-de-la-ciudad/ (leída 18/12/2026: 170 metros, tres secciones: dos fijas y una móvil que se abre en menos de dos minutos)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Puente de la mujer Buenos Aires Argentina.JPG"
+  },
+  "n2": {
+   "file": "2011.10.17.162313 Puente de la Mujer Puerto Madero Buenos Aires.jpg"
+  },
+  "n3": {
+   "file": "Puente de la mujer bsas.jpg"
+  },
+  "n4": {
+   "file": "Puente de la Mujer Woman's bridge, Puerto Madero, Buenos Aires (32029221153).jpg"
+  },
+  "n5": {
+   "file": "Buenos Aires, the Woman's Bridge (123009).jpg"
+  },
+  "n6": {
+   "file": "Puente de la Mujer (5458733237).jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuánto mide el Puente de la Mujer? Ciento setenta metros de largo. ¡Y gira!"
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "¿Cuánto gira? Noventa grados, para dejar pasar a los barcos."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Quién lo hizo? Santiago Calatrava. Lo inauguraron en diciembre de 2001."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Tiene tres tramos. Dos fijos y uno que gira. Se abre en menos de dos minutos."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Lo viste girar alguna vez? Contalo en comentarios. Che, hagamos Puerto Madero."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Ciudad de Buenos Aires, Puerto Madero y Arquitectura y Empresa",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 170,
+   "arriba": "PUENTE DE LA MUJER",
+   "tFin": "@intro:setenta",
+   "abajo": {
+    "t": "METROS DE LARGO",
+    "en": "@intro:metros"
+   },
+   "chip": {
+    "t": "¡Y GIRA!",
+    "en": "@intro:gira"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n3"
+    }
+   ]
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 90,
+   "titulo": "CADA PUNTO: UN GRADO",
+   "col": 15,
+   "p": 40,
+   "g": 8,
+   "partes": [
+    {
+     "n": 90,
+     "label": "GRADOS DE GIRO",
+     "en": "@desg:Noventa",
+     "color": "#ffc21a"
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "DICIEMBRE",
+     "en": "@dato:diciembre"
+    },
+    {
+     "t": "DE 2001",
+     "en": "@dato:diciembre+0.5"
+    }
+   ],
+   "sello": {
+    "t": "EL AUTOR",
+    "en": "@dato:hizo"
+   },
+   "nombre": {
+    "t": "CALATRAVA",
+    "en": "@dato:Calatrava"
+   },
+   "planos": [
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n5"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "TRES TRAMOS",
+   "nombres": [
+    {
+     "t": "2 FIJOS",
+     "en": "@otras:fijos"
+    },
+    {
+     "t": "1 QUE GIRA",
+     "en": "@otras:gira"
+    },
+    {
+     "t": "SE ABRE",
+     "en": "@otras:abre",
+     "chip": {
+      "t": "EN MENOS DE 2 MIN",
+      "en": "@otras:minutos"
+     }
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n6",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n6"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n5"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿LO VISTE",
+    "GIRAR",
+    "ALGUNA VEZ?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ }
+}

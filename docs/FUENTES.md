@@ -23,11 +23,14 @@ Reglas de validación (las controlan los tests):
 | Fuente | Tipo | Estado | Por qué |
 |---|---|---|---|
 | Turismo Buenos Aires | Oficial | ✅ Integrada | Agenda pública |
-| Complejo Teatral de Buenos Aires | Oficial | ⚠️ Integrada, pero el robot de GitHub recibe 403 (09/12/2026) | Agenda pública. La lee el curador con Firecrawl; figura `bloquea` en `content/fuentes-curaduria.json` |
-| Palacio Libertad | Oficial | ⚠️ Integrada (JSON-LD), pero el robot de GitHub recibe 403 (09/12/2026) | Publica datos estructurados. La lee el curador con Firecrawl; figura `bloquea` en `content/fuentes-curaduria.json` |
+| Complejo Teatral de Buenos Aires | Oficial | ⚠️ Integrada, pero el robot de GitHub recibe 403 (09/12/2026) | Agenda pública. La lee el curador con el navegador propio (o Firecrawl si no puede); figura `bloquea` en `content/fuentes-curaduria.json` |
+| Palacio Libertad | Oficial | ⚠️ Integrada (JSON-LD), pero el robot de GitHub recibe 403 (09/12/2026) | Publica datos estructurados. La lee el curador con el navegador propio (o Firecrawl si no puede); figura `bloquea` en `content/fuentes-curaduria.json` |
 | Teatro Colón, Teatro Cervantes, Cultura de la Nación, museos | Oficial | 🔜 Canal 2 | No publican datos estructurados; la rutina verifica sus funciones |
 | Alternativa Teatral | Privada (teatro independiente, ~3.000 obras) | ✅ Canal 2, solo fichas sueltas (08/12/2026) | Su robots.txt deja leer fichas de obra pero bloquea a quien recorre el listado. El curador llega a cada obra desde WebSearch y la verifica en la ficha o en la sala. El feed sigue siendo el acuerdo a pedir. |
-| Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park, Paseo La Plaza | Boleterías y experiencias | ✅ Canal 2, barrido en cada corrida (08/12/2026) | Su robots.txt deja leer las fichas. El curador las recorre enteras y carga lo que falta, verificado función por función, con sus palabras y sin precios. El importador automático sigue sin leerlas (acuerdo pendiente). |
+| Fever, Ticketek, AllAccess, Tuentrada, Plateanet, Movistar Arena, Luna Park, Paseo La Plaza | Boleterías y experiencias | ✅ Canal 2, barrido en cada corrida (08/12/2026) | Su robots.txt deja leer las fichas. El curador las recorre enteras y carga lo que falta, verificado función por función, con sus palabras y sin precios. El importador lee Livepass y AllAccess desde el 12/12/2026 (fila de abajo); las otras siguen sin robot. |
+| Teatrina | Privada (cartelera de teatro y salas) | ⚠️ Robot armado, pero GitHub recibe 403 (12/12/2026) | Figura `bloquea` en `content/fuentes-curaduria.json`: el robot no la fuerza y las obras las trae el curador desde las fichas. Su robots.txt deja leer las carteleras. El importador toma obra, sala, barrio y próxima función de las salas de la Ciudad, con link a la obra; sin textos ni precios. |
+| Livepass y AllAccess | Boleterías | ✅ Livepass robot diario, solo hechos (12/12/2026). ⚠️ AllAccess: GitHub recibe 403 (13/12/2026), figura `bloquea` y la cubre el curador | Su robots.txt deja leer las fichas. El importador lee hasta 40 fichas por boletería por noche (sus datos estructurados), solo las de la Ciudad, con 2 s entre pedidos. Livepass puede pedir verificación de Cloudflare: si pasa, queda como aviso y sigue el curador. |
+| Instagram (guías y organizadores de planes) | Redes, solo pista | ✅ Robot diario de pistas (12/12/2026) | `scripts/redes-pistas.mjs` lee los posts públicos de las cuentas de `content/curaduria/cuentas-pistas.json` (vía oficial de Meta si la permite; si no, Firecrawl con tope de 80 créditos por mes). Nunca es fuente: el curador confirma cada plan en una web oficial y esa URL va en `sourceUrl`. |
 | Passline | Boletería | ⛔ No | Su robots.txt bloquea las fichas (`/ticket*`). |
 | Movistar Arena, Niceto, salas | Salas | 🔜 Canal 2 | Sin datos estructurados; se verifican los shows en su web. |
 | Eventbrite, Alpogo | Plataformas | ✅ Canal 2 (08/12/2026) | Alpogo permite leer todo con uso de referencia; Eventbrite deja leer fichas sueltas, no listados ni calendarios. |
@@ -35,7 +38,7 @@ Reglas de validación (las controlan los tests):
 | Resident Advisor, Bandsintown | Música | ⛔ No | Bloquean el acceso automático. |
 
 **Páginas armadas por JavaScript (06/12/2026):** si WebFetch vuelve vacío, los curadores usan
-`node scripts/firecrawl-scrape.mjs <url>` (Firecrawl `/v2/scrape` sin caché, Markdown limpio; necesita `FIRECRAWL_API_KEY`).
+`node scripts/firecrawl-scrape.mjs <url>` (Markdown limpio). Orden desde el 19/12/2026: caché del día, lectura directa, navegador propio primero (`scripts/lib/navegador-lector.mjs`, Chromium sin cabeza, gratis) y Firecrawl solo si el navegador no puede (`/v2/scrape`, `FIRECRAWL_API_KEY`). Antes de gastar prueba gratis y respeta el presupuesto del período: código 3 = sin presupuesto hoy (`docs/PROTOCOLO_CURADURIA.md`).
 Sirve para renderizar, no para saltar bloqueos: lo marcado ⛔ sigue afuera, y también robots.txt, login y captcha.
 
 **Catálogo y modos de búsqueda (08/12/2026):** el detalle de cada fuente (vertical, acceso y estado) vive en

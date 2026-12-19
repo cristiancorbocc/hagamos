@@ -59,6 +59,19 @@ async function open(page, origin, path) {
 
 const FLUJOS = [
   {
+    id: 'fecha-especial-acciones',
+    nombre: 'Fecha especial: entra arriba y las acciones van en una fila sin WhatsApp repetido',
+    async run(page, origin) {
+      await open(page, origin, '/agenda/nochebuena');
+      const y = await page.evaluate(() => window.scrollY);
+      check(y < 40, `/agenda/nochebuena abre ya bajada (scrollY ${y})`);
+      const visibles = await page.locator('.acciones-fila a:visible, .acciones-fila summary:visible').count();
+      check(visibles <= 3, `la fila de acciones tiene ${visibles} botones (máximo 3)`);
+      const wa = await page.locator('.acciones-fila a[href^="https://wa.me"]:visible').count();
+      check(wa <= 1, `hay ${wa} botones de WhatsApp a la vista (debe haber uno)`);
+    },
+  },
+  {
     id: 'volver-con-filtros',
     nombre: 'Volver de una ficha trae los filtros y el lugar de la lista',
     async run(page, origin) {
@@ -186,7 +199,7 @@ const FLUJOS = [
     async run(page, origin) {
       // Las vistas más cargadas: la categoría con más actividades, la agenda general, todos los lugares, escapadas,
       // la portada, un barrio y la página en inglés (dueño, 06/12/2026).
-      for (const path of ['/agenda/categoria/musica', '/agenda/categoria/teatro', '/agenda?cuando=todo', '/lugares', '/escapadas', '/', '/barrios/palermo', '/en']) {
+      for (const path of ['/agenda/categoria/musica', '/agenda/categoria/teatro', '/agenda?cuando=todo', '/lugares', '/escapadas', '/', '/barrios/palermo', '/en', '/blog/que-hacer-en-palermo', '/blog/que-hacer-en-san-telmo', '/blog/que-hacer-con-chicos-en-buenos-aires']) {
         await open(page, origin, path);
         await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
         await wait(300);
@@ -249,12 +262,11 @@ const FLUJOS = [
       const panel = page.locator('dialog.salida-panel');
       await panel.waitFor({ timeout: 5_000 });
       check((await panel.locator('.salida-lista > li').count()) === 2, 'el panel no muestra las 2 guardadas');
-      const votar = await panel.getByRole('link', { name: /Mandar a votar/ }).getAttribute('href');
-      check(decodeURIComponent(votar ?? '').includes('/votar?p=l-'), `el link para votar no trae las opciones (${votar})`);
-      await panel.getByRole('link', { name: 'Ver cómo le llega al grupo' }).click();
-      await page.waitForURL(/\/votar\?p=/, { timeout: 10_000 });
-      await wait(400);
-      check((await page.getByRole('link', { name: /Voto por esta/ }).count()) === 2, '/votar no muestra las 2 opciones');
+      // Desde el 16/12 no hay votación: la lista se manda por WhatsApp, con el link de cada plan.
+      const wa = await panel.getByRole('link', { name: /Mandar mi lista por WhatsApp/ }).getAttribute('href');
+      check(decodeURIComponent(wa ?? '').includes('chehagamos.com'), `el WhatsApp de la lista no trae los links de los planes (${wa})`);
+      check((await panel.getByRole('link', { name: /Mandar a votar|Ver cómo le llega/ }).count()) === 0, 'el panel volvió a ofrecer votar');
+      await panel.getByRole('button', { name: 'Cerrar' }).click();
       // En una ficha con la barra fija a la vista, el acceso queda arriba de ella.
       await open(page, origin, '/lugares/teatro-colon');
       await scrollTo(page, await page.evaluate(() => document.body.scrollHeight - 1200));
@@ -265,6 +277,37 @@ const FLUJOS = [
         const f = await fab.boundingBox();
         check(b && f && f.y + f.height <= b.y + 1, 'el acceso de las guardadas tapa la barra fija de la ficha');
       }
+    },
+  },
+  {
+    id: 'salida-plan',
+    nombre: 'Armá tu salida: plan de 2 o 3 pasos, "Cambiar este paso" toca uno solo y el link reproduce el mismo plan',
+    async run(page, origin) {
+      await open(page, origin, '/arma-tu-salida');
+      const pasos = page.locator('.salida-pasos > li');
+      const n = await pasos.count();
+      check(n >= 2 && n <= 3, `el plan tiene ${n} pasos (tienen que ser 2 o 3)`);
+      const titulos = () => page.locator('.salida-pasos .salida-parada__title').allTextContents();
+      const antes = await titulos();
+      const cambiar = page.locator('.salida-paso__cambiar').last();
+      check((await cambiar.count()) === 1, 'no hay "Cambiar este paso"');
+      const alto = await cambiar.evaluate((el) => el.getBoundingClientRect().height);
+      check(alto >= 44, `"Cambiar este paso" mide ${alto} px de alto (mínimo 44)`);
+      await cambiar.click();
+      await wait(300);
+      const despues = await titulos();
+      const distintos = despues.filter((t, i) => t !== antes[i]).length;
+      check(distintos === 1, `"Cambiar este paso" cambió ${distintos} pasos (tiene que cambiar uno)`);
+      const url = await here(page);
+      check(/[?&]plan=[el]-/.test(url), `la dirección no fija el plan: ${url}`);
+      await open(page, origin, url);
+      // El HTML pre-armado trae el plan del día; los pasos del link se toman al hidratar.
+      const mismo = await page
+        .waitForFunction((esperado) => JSON.stringify([...document.querySelectorAll('.salida-pasos .salida-parada__title')].map((a) => a.textContent)) === esperado, JSON.stringify(despues), { timeout: 8_000 })
+        .then(() => true, () => false);
+      check(mismo, `el link no abre el mismo plan: ${JSON.stringify(await titulos())} en vez de ${JSON.stringify(despues)}`);
+      const wa = await page.locator('.salida-plan__acciones a[href^="https://wa.me/"]').getAttribute('href');
+      check(wa && decodeURIComponent(wa).includes('plan='), 'el WhatsApp no lleva el link del plan');
     },
   },
   {
@@ -315,8 +358,34 @@ const FLUJOS = [
       await open(page, origin, link[1]);
       check((await page.locator('.salida-armada .salida-lista > li').count()) === 2, 'la salida armada no muestra las 2 paradas');
       await open(page, origin, '/');
-      // Desde el 11/12 (PRO-03) la portada dice "Tenés N guardadas" con "Armar la salida" y "Ver guardadas".
-      check((await page.getByRole('button', { name: 'Armar la salida' }).count()) === 1, 'la portada no ofrece armar la salida con las guardadas');
+      // Desde el 16/12 la portada dice "Tenés N planes en tu lista" con "Mandarla por WhatsApp".
+      check((await page.getByRole('button', { name: 'Mandarla por WhatsApp' }).count()) === 1, 'la portada no ofrece mandar la lista por WhatsApp');
+    },
+  },
+  {
+    id: 'buscar-ideas-guardadas-juegos',
+    nombre: 'Buscar da resultados, Guardadas vacía tiene salida, Ideas abre una idea y vuelve, Juegos carga',
+    async run(page, origin) {
+      await open(page, origin, '/buscar?q=tango');
+      check((await page.locator('.search-page .detail-section a').count()) >= 1, '/buscar?q=tango no muestra resultados');
+      check((await page.locator('.search-page input[type="search"], .search-page input').first().inputValue()) === 'tango', 'la búsqueda no trae "tango" en el campo');
+
+      await open(page, origin, '/guardadas');
+      check((await page.locator('.saved a[href="/agenda"]').count()) >= 1, 'Guardadas vacía no manda a la agenda');
+      check((await page.locator('.saved a[href="/arma-tu-salida"]').count()) >= 1, 'Guardadas vacía no ofrece Armá tu salida');
+
+      await open(page, origin, '/ideas');
+      await page.getByRole('button', { name: 'Dale, mostrame' }).click();
+      const idea = page.locator('.results .card-link').first();
+      await idea.waitFor({ timeout: 8_000 });
+      await idea.click();
+      await page.waitForURL(/\/idea\//, { timeout: 8_000 });
+      await page.getByRole('link', { name: /Volver/ }).first().click();
+      await wait(500);
+      check((await here(page)).startsWith('/ideas'), `volver de una idea no regresa a Ideas (${await here(page)})`);
+
+      await open(page, origin, '/juegos');
+      check((await page.locator('.juegos-lista a').count()) >= 1, 'Juegos no muestra ningún juego');
     },
   },
   {

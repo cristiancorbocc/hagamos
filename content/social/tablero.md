@@ -1,31 +1,83 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-12 15:43 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-19 23:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | 81 | 2 / 0 / 0 | 4.9 % | 2 | 0 / 0 / 0 | 0.0 % |
+| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | – | – | – | – | – | – |
+| 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 107 | 0 / 0 / 0 | 2.8 % | – | – | – |
+| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 85 | 0 / 0 / 0 | 1.2 % | – | – | – |
+| 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 105 | 0 / 0 / 0 | 1.0 % | – | – | – |
+| 2026-12-19 08:00 | 48 barrios | – | 134 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
+| 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 665 | 0 / 2 / 8 | 4.1 % | – | – | – |
+| 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 110 | 2 / 1 / 0 | 7.3 % | – | – | – |
+| 2026-12-18 15:30 | 90 Bares Notables | – | 106 | 0 / 0 / 0 | 2.8 % | – | – | – |
+| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 102 | 0 / 0 / 2 | 2.0 % | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1398 | 18 / 9 / 0 | 5.3 % | – | – | – |
+| 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
+| 2026-12-17 22:00 | El mapa de Buenos Aires | – | 98 | 0 / 0 / 0 | 2.0 % | – | – | – |
+| 2026-12-17 20:30 | ¿Esto es París? | – | 106 | 1 / 0 / 0 | 0.9 % | – | – | – |
+| 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 126 | 0 / 0 / 0 | 4.0 % | – | – | – |
+| 2026-12-17 15:30 | El Obelisco tiene mirador | – | 112 | 1 / 0 / 0 | 2.7 % | – | – | – |
+| 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 113 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-17 08:00 | La Plata en tren | – | 121 | 0 / 0 / 0 | 2.5 % | – | – | – |
+| 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
+| 2026-12-16 22:00 | Che, hagamos: la agenda | – | 526 | 4 / 2 / 0 | 3.6 % | – | – | – |
+| 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1359 | 24 / 24 / 0 | 5.4 % | – | – | – |
+| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 114 | 2 / 3 / 0 | 4.4 % | – | – | – |
+| 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | 113 | 0 / 2 / 0 | 3.5 % | – | – | – |
+| 2026-12-16 12:30 | Más de 300 salas de teatro | – | – | – | – | – | – | – |
+| 2026-12-16 08:00 | ¿De qué barrio es? | – | – | – | – | – | – | – |
+| 2026-12-15 22:00 | Che, hagamos: escapadas | – | – | – | – | – | – | – |
+| 2026-12-15 20:30 | 3 planes gratis este finde | – | – | – | – | – | – | – |
+| 2026-12-15 18:30 | Don Julio o El Mirasol de Boedo | – | – | – | – | – | – | – |
+| 2026-12-15 15:30 | ¿Esto es Londres? No. Es Caballito | – | – | – | – | – | – | – |
+| 2026-12-15 12:30 |  | – | – | – | – | – | – | – |
+| 2026-12-15 12:30 | ¿Mito o verdad porteño? | – | – | – | – | – | – | – |
+| 2026-12-15 08:00 | Queda una sola función, y es gratis | – | – | – | – | – | – | – |
+| 2026-12-15 08:00 |  | – | – | – | – | – | – | – |
+| 2026-12-14 23:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
+| 2026-12-14 22:00 | ¿Qué hacemos hoy en Buenos Aires? | – | – | – | – | – | – | – |
+| 2026-12-14 20:30 | El Cabildo que ves está incompleto | – | – | – | – | – | – | – |
+| 2026-12-14 18:30 | De Retiro a Baradero en tren | – | – | – | – | – | – | – |
+| 2026-12-14 15:30 | La Feria de San Telmo sin sufrir | – | – | – | – | – | – | – |
+| 2026-12-14 12:30 | ¿Hoy llueve? ¡Mejor! | – | – | – | – | – | – | – |
+| 2026-12-14 08:00 | 58 restaurantes en la Guía Michelin | – | – | – | – | – | – | – |
+| 2026-12-13 22:00 | Cómo hacer Barracas sin perderte lo bueno | Cómo hacer Barracas en tres pasos, pensado para guardar para el finde que viene, a las 22:00 del domingo | – | – | – | – | – | – |
+| 2026-12-13 18:30 | Devoto un domingo, según con quién vayas | Según con quién en Villa Devoto: caminata, billares y bodegón, con gancho de domingo, a las 18:30 | – | – | – | – | – | – |
+| 2026-12-13 15:30 | Cómo hacer Recoleta sin la foto de siempre | Cómo hacer Recoleta sin la postal, en tres pasos con error típico, a las 15:30 del domingo | – | – | – | – | – | – |
+| 2026-12-13 12:30 | Tres lugares de historia: ¿mito o verdad? | Mito o verdad con tres lugares de historia, gancho de pregunta y cierre "guardalo", a las 12:30 | – | – | – | – | – | – |
+| 2026-12-13 08:00 | 3 parques para un domingo a la mañana | Ranking 3, 2, 1 de parques del norte porteño con cierre "mandáselo", a las 08:00 | – | – | – | – | – | – |
+| 2026-12-12 22:00 | Un sábado de noche en Balvanera | Mapa de Balvanera con cinco paradas de noche y gancho que afirma el sábado, a las 22:00 | – | – | – | – | – | – |
+| 2026-12-12 20:30 | Sábado de noche en Chacarita según con quién | Según con quién en Chacarita: vermut, pastas y bar histórico, con gancho que afirma el sábado, a las 20:30 | – | – | – | – | – | – |
+| 2026-12-12 19:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
+| 2026-12-12 18:45 | ¿Jugar El juego del calamar de verdad? Llega a Buenos Aires | Pieza de anticipo (preventa del 15/12) pedida por el dueño, fuera de turno, a las 18:45 | – | – | – | – | – | – |
+| 2026-12-12 18:30 | 3 pizzerías clásicas para el sábado | Ranking 3, 2, 1 de pizzerías de Corrientes y alrededores con cierre "mandáselo", a las 18:30 | – | – | – | – | – | – |
+| 2026-12-12 15:30 | Cómo hacer San Telmo sin cansarte | Cómo hacer una tarde en San Telmo sin perderte lo bueno, en tres pasos con error típico, a las 15:30 | – | – | – | – | – | – |
+| 2026-12-12 12:30 | Tu parque del sábado según con quién vas | Según con quién: tres parques de barrio (Caballito, Belgrano, Saavedra) con gancho de contraste, a las 12:30 | – | – | – | – | – | – |
+| 2026-12-12 08:00 | Un sábado en Palermo: no te pierdas esto | Mapa de Palermo con cinco paradas al aire libre y de museo, gancho que afirma un sábado, a las 08:00 | – | – | – | – | – | – |
 | 2026-12-11 22:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
-| 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | 103 | 1 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-11 22:00 | Tres lugares con historia para un finde | Historia en paseo de fotos reales: Hotel de Inmigrantes, Villa Ocampo y La Bombonera, con gancho de pregunta, a las 22:00 | – | – | – | – | – | – |
 | 2026-12-11 20:30 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
-| 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | 12 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | 62 | 2 / 0 / 0 | 8.1 % | – | – | – |
-| 2026-12-11 15:30 | Un viernes en San Telmo: de la tarde a la noche | Mapa de San Telmo con portada de pérdida y cierre "mandáselo", a las 15:30 | 7 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-11 12:30 | ¿Café de teatro o de barrio? | Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30 | 50 | 0 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-11 08:00 | Un viernes en Monserrat: no te pierdas esto | Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00 | 61 | 1 / 0 / 0 | 1.6 % | 73 | 3 / 0 / 0 | 4.1 % |
-| 2026-12-10 22:00 | Villa Crespo según con quién vayas | Formato según-con-quién en exploración, en carrusel de placas: Villa Crespo en pareja, con amigos y en grupo con chicos, con cierre para mandar, a las 22:00 | 5 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-10 20:30 | Un almacén de 1769 que hoy es tanguería | Formato zoom en exploración: un lugar, tres datos con fuente y cierre para mandar, a las 20:30 | 65 | 0 / 0 / 0 | 1.5 % | – | – | – |
-| 2026-12-10 18:30 | 3 bares notables con historia para una tarde de semana | Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30 | 7 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-10 15:30 | Buenos Aires vieja: 3 paradas con historia | Formato historia en exploración con paseo de fotos reales: tres lugares con historia, de La Boca a Saavedra, a las 15:30 | 123 | 1 / 0 / 0 | 3.3 % | – | – | – |
-| 2026-12-10 12:30 | Núñez más allá de la cancha: no te pierdas esto | Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre "guardalo", a las 12:30 (iteración: horario) | 8 | 1 / 0 / 0 | 25.0 % | – | – | – |
-| 2026-12-10 08:00 | Palermo sin Rosedal: 3 paradas en orden | Micro-itinerario de Palermo (Museo Evita, Arte Decorativo y Ecoparque) con gancho de curiosidad por el orden, a las 08:00; iteración: barrio nuevo | 107 | 0 / 0 / 0 | 0.9 % | – | – | – |
-| 2026-12-09 22:00 | Tango de salón o milonga de club de barrio | Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00 | 71 | 0 / 0 / 1 | 4.2 % | – | – | – |
-| 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | 110 | 0 / 0 / 0 | 1.8 % | – | – | – |
-| 2026-12-09 18:30 | Para salir del laburo: cinco barras que no son las de siempre | Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico. | 9 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-09 17:30 | Barrio Chino sin la marea del finde | Primer "Cómo Hacerlo Bien": Barrio Chino entre semana, Barrancas y Larreta, en placas, a las 17:30 de un día hábil. | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-09 15:30 | Chacarita: no termines en la cuadra equivocada | Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre "guardalo", a las 15:30 | 8 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-11 20:30 | 3 heladerías con historia para cerrar un viernes | Ranking 3, 2, 1 de heladerías con historia en carrusel de placas, con cierre "mandáselo", a las 20:30 | – | – | – | – | – | – |
+| 2026-12-11 19:00 | Qué hacer en Buenos Aires hoy | – | – | – | – | – | – | – |
+| 2026-12-11 18:30 | ¿Dique o casa-taller? | Porteño vs turista: Colección Fortabat (Puerto Madero) contra Museo Perlotti (Caballito), gancho de contraste, a las 18:30 | – | – | – | – | – | – |
+| 2026-12-11 15:30 | Un viernes en San Telmo: de la tarde a la noche | Mapa de San Telmo con portada de pérdida y cierre "mandáselo", a las 15:30 | – | – | – | – | – | – |
+| 2026-12-11 12:30 | ¿Café de teatro o de barrio? | Duelo Los Galgos contra Bar de Cao con gancho de contraste (teatro o barrio), a las 12:30 | – | – | – | – | – | – |
+| 2026-12-11 08:00 | Un viernes en Monserrat: no te pierdas esto | Mapa de Monserrat con portada de pérdida y gancho que afirma un viernes, a las 08:00 | – | – | – | – | – | – |
+| 2026-12-10 22:00 | Villa Crespo según con quién vayas | Formato según-con-quién en exploración, en carrusel de placas: Villa Crespo en pareja, con amigos y en grupo con chicos, con cierre para mandar, a las 22:00 | – | – | – | – | – | – |
+| 2026-12-10 20:30 | Un almacén de 1769 que hoy es tanguería | Formato zoom en exploración: un lugar, tres datos con fuente y cierre para mandar, a las 20:30 | – | – | – | – | – | – |
+| 2026-12-10 18:30 | 3 bares notables con historia para una tarde de semana | Ranking 3, 2, 1 de bares notables en carrusel de placas, con pregunta final (¿cuál pondrías primero?), a las 18:30 | – | – | – | – | – | – |
+| 2026-12-10 15:30 | Buenos Aires vieja: 3 paradas con historia | Formato historia en exploración con paseo de fotos reales: tres lugares con historia, de La Boca a Saavedra, a las 15:30 | – | – | – | – | – | – |
+| 2026-12-10 12:30 | Núñez más allá de la cancha: no te pierdas esto | Mapa de Núñez más allá de la cancha, con portada de pérdida y cierre "guardalo", a las 12:30 (iteración: horario) | – | – | – | – | – | – |
+| 2026-12-10 08:00 | Palermo sin Rosedal: 3 paradas en orden | Micro-itinerario de Palermo (Museo Evita, Arte Decorativo y Ecoparque) con gancho de curiosidad por el orden, a las 08:00; iteración: barrio nuevo | – | – | – | – | – | – |
+| 2026-12-09 22:00 | Tango de salón o milonga de club de barrio | Formato porteño-vs-turista en exploración: dos milongas con gancho de identidad y pregunta final (¿cuál sos vos?), a las 22:00 | – | – | – | – | – | – |
+| 2026-12-09 20:30 | Si llueve, quedate en uno de estos 3 bares | Formato clima en exploración: gancho con la condición (si llueve) y tres bares notables con techo y mesa, a las 20:30 | – | – | – | – | – | – |
+| 2026-12-09 18:30 | Para salir del laburo: cinco barras que no son las de siempre | Mismo after office del domingo 06/12 (borrado por caer en víspera de finde XL), movido al miércoles 09/12 a las 18:30 como mapa táctico. | – | – | – | – | – | – |
+| 2026-12-09 17:30 | Barrio Chino sin la marea del finde | Primer "Cómo Hacerlo Bien": Barrio Chino entre semana, Barrancas y Larreta, en placas, a las 17:30 de un día hábil. | – | – | – | – | – | – |
+| 2026-12-09 15:30 | Chacarita: no termines en la cuadra equivocada | Mapa de Chacarita con portada de pérdida (no termines en la cuadra equivocada) y cierre "guardalo", a las 15:30 | – | – | – | – | – | – |
 | 2026-12-09 12:30 | ¿Sívori o Arte Popular? | Duelo Sívori contra Arte Popular con gancho de curiosidad en vez de contraste, a las 12:30 | – | – | – | – | – | – |
 | 2026-12-09 10:30 | La Boca sin Caminito: 3 paradas en orden | Micro-itinerario de La Boca sin Caminito (cine, casa de Quinquela y Proa) con gancho de curiosidad por el orden, a las 10:30 | – | – | – | – | – | – |
 | 2026-12-09 08:00 | ¿Mirar o tocar? Dos museos de Recoleta | Duelo Bellas Artes contra Prohibido No Tocar con gancho de contraste (mirar o tocar), a las 08:00 | – | – | – | – | – | – |

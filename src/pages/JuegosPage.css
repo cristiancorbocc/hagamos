@@ -727,6 +727,95 @@ a.juegos-tarjeta:focus-visible .juegos-tarjeta-cta {
 .desafio .juego-grande {
   margin-bottom: var(--s5);
 }
+/* Desafío creativo (15/12/2026): la pregunta va en una placa como en Famoso por barrio, con la clase arriba. */
+.desafio-cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.desafio-albus-hola {
+  margin-bottom: var(--s2);
+}
+.desafio-placa {
+  gap: var(--s2);
+}
+/* Aire arriba de la placa: ahí se asoma Albus (AlbusJuego) sin pisar el avance. */
+.desafio .juego-pantalla .desafio-avance {
+  margin-bottom: 72px;
+}
+.desafio-clase {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.desafio-placa .juego-pregunta {
+  margin: 0;
+}
+.desafio-placa .desafio-pistas {
+  margin: var(--s1) 0 0;
+}
+.desafio-placa .desafio-pistas li {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: transparent;
+}
+.desafio-pistas--hitos {
+  flex-direction: column;
+  counter-reset: pista;
+}
+.desafio-pistas--hitos li {
+  border-radius: var(--r-card);
+}
+.desafio-pistas--hitos li::before {
+  counter-increment: pista;
+  content: counter(pista) '. ';
+  font-weight: 800;
+}
+.desafio .desafio-grilla--larga {
+  grid-template-columns: minmax(0, 1fr);
+}
+.desafio-grilla--larga .juego-opcion {
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 1rem;
+}
+.desafio-clases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s3);
+}
+.desafio-clases li {
+  padding: var(--s1) var(--s3);
+  border-radius: 999px;
+  background: var(--brand-tint);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.desafio-compartir-titulo {
+  font-size: 1.125rem;
+  margin: var(--s5) 0 var(--s2);
+}
+.desafio-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: var(--s3) 0 0;
+}
+.desafio-redes .btn {
+  min-height: 44px;
+}
+/* Aire arriba del primer botón: ahí se para Albus con el cartel "¡Compartilo!" (AlbusJuego). */
+.desafio-final .juego-compartir {
+  margin-top: 76px;
+}
 
 /* ───────── Mesa de juego (dueño, 10/12/2026): "más diseño", con espíritu de caja de juego de mesa ─────────
    Bordes de tinta, sombras duras de cartón, fichas y cartas numeradas. Solo colores de marca (naranja, sol, tinta,
@@ -1752,4 +1841,133 @@ details.juego-anfitrion .juego-lista {
   .juego-albus {
     animation: none !important;
   }
+}
+
+/* Compartir el resultado: deja el hueco justo para que Albus se asome arriba del botón (AlbusJuego). */
+.juego-compartir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: 56px;
+}
+@media (min-width: 1024px) {
+  .juego-compartir {
+    margin-top: 72px;
+  }
+}
+.juego-compartir {
+  align-items: flex-start;
+}
+/* "Otras redes" con la misma pinta del juego (dueño, 12/12): una tarjeta de mesa con botones gruesos, no la lista del sitio. */
+.juego-compartir .cal-menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  width: auto;
+  margin-top: var(--s3);
+  padding: var(--s3);
+  border: var(--mesa-borde);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--mesa-sombra);
+  animation: juego-rebota 420ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.juego-compartir .cal-menu-list .btn {
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: var(--mesa-borde);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--mesa-sombra-chica);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+.juego-compartir .cal-menu-list .btn:hover {
+  background: var(--brand);
+  color: var(--paper);
+}
+.juego-compartir .cal-menu-list .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .juego-compartir .cal-menu-list {
+    animation: none;
+  }
+}
+
+/* Patrocinio de /juegos (dueño, 15/12/2026): versión A elegida por el dueño. Forma de las tarjetas del sitio con
+   los colores del anunciante (violeta y lima, a ojo de su banner); el título grande llena el ancho. */
+.juegos-caja--patrocinio {
+  --patro-violeta: #6a45b0;
+  --patro-lima: #b4f03c;
+  height: auto;
+  gap: var(--s3);
+  margin: calc(-1 * var(--s2)) 0 var(--s6);
+  padding: var(--s4) var(--s4) var(--s5);
+  background: var(--patro-violeta);
+  color: #fff;
+}
+.juegos-patro-marca,
+.juegos-patro-acento,
+.juegos-caja--patrocinio .juegos-caja-texto strong {
+  color: var(--patro-lima);
+}
+.juegos-patro-titulo {
+  font-size: clamp(1.75rem, 8.2vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.juegos-patro-acento {
+  display: block;
+}
+.juegos-patro-pie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.juegos-caja--patrocinio .juegos-caja-texto {
+  font-size: 1.0625rem;
+}
+.juegos-caja--patrocinio .juegos-caja-cta {
+  background: #121212;
+  color: #fff;
+  text-decoration: none;
+}
+@media (min-width: 48rem) {
+  .juegos-patro-pie {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+  }
+  .juegos-caja--patrocinio .juegos-caja-texto {
+    max-width: 26rem;
+  }
+  .juegos-caja--patrocinio .juegos-caja-cta {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+/* Toda la tarjeta lleva a Boardbuster (dueño, 15/12/2026): el link del botón se estira sobre la tarjeta entera.
+   Sigue siendo un solo link (lectores de pantalla y teclado), y el toque en cualquier parte cuenta en affiliate_click. */
+.juegos-caja--patrocinio {
+  position: relative;
+  cursor: pointer;
+}
+.juegos-caja--patrocinio .juegos-caja-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-dialog);
+}
+.juegos-caja--patrocinio .juegos-caja-cta:focus-visible {
+  outline: 3px solid var(--patro-lima);
+  outline-offset: 2px;
+}
+.juegos-caja--patrocinio:has(.juegos-caja-cta:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }

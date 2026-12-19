@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Auditoría automática de accesibilidad (axe-core) sobre cada pantalla y estado clave.
 // No reemplaza la prueba con lector de pantalla real, pero atrapa regresiones (WCAG 2.x A/AA).
 import { render, within } from '@testing-library/react';

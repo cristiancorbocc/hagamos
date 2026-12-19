@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "publishAt": "20:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Esto es París? No: es el Pasaje Rivarola #Shorts",
+    "description": "Una sola cuadra con fachadas espejadas, un lado igual al otro, en pleno centro porteño: el Pasaje Rivarola une Bartolomé Mitre con Perón, entre Talcahuano y Uruguay. Desde 2001 la Ley 713 lo protege como Área de Protección Histórica. Más rincones así: https://www.chehagamos.com/barrios/san-nicolas\n\nFotos: Elsapucai (dominio público), Nicolas Solop (CC BY-SA 3.0) y Matías Profeta (CC BY-SA 4.0), Wikimedia Commons. Mapa: © colaboradores de OpenStreetMap.\n\n#buenosaires #sannicolas #arquitectura"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/barrios/san-nicolas",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 9 «El barrio que no te contaron» aprobado por el dueño el 13/12/2026 (piloto: Barrio Inglés de Caballito). Esta pieza: el Pasaje Rivarola (San Nicolás), una cuadra de fachadas espejadas protegida por la Ley 713 de 2001 (APH 16); a pocas cuadras, el Palacio del Congreso.",
+    "musica": "«Elegant» (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://es.wikipedia.org/wiki/Pasaje_Rodolfo_Rivarola",
+    "https://www.infobae.com/economia/2024/02/03/centenario-del-pasaje-rivarola-arquitectura-en-espejo-y-lugar-mas-parisino-de-la-geografia-portena/",
+    "https://ciudadabierta.org/datos/leyes/160826",
+    "https://www.openstreetmap.org"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Esto es París?",
+      "subtitle": "San Nicolás · centro"
+    },
+    {
+      "kind": "closing",
+      "title": "Más rincones así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Esto es París? No. Es San Nicolás, en pleno centro.\n\nEl Pasaje Rivarola es una sola cuadra con fachadas espejadas: un lado igual al otro. Une Bartolomé Mitre con Perón, entre Talcahuano y Uruguay, y desde 2001 una ley lo protege como Área de Protección Histórica. A pocas cuadras, el Congreso. Guardalo y mandáselo a quien todavía no lo conoce.\n\nFotos: Elsapucai (dominio público), Nicolas Solop (CC BY-SA 3.0) y Matías Profeta (CC BY-SA 4.0), Wikimedia Commons. Mapa: © colaboradores de OpenStreetMap.\n\n#buenosaires #sannicolas #arquitectura #rinconesporteños"
+  },
+  "facebook": {
+    "text": "¿Esto es París? No: es el Pasaje Rivarola, en San Nicolás. Una cuadra con fachadas espejadas, protegida por ley desde 2001. Más rincones así: https://www.chehagamos.com/barrios/san-nicolas"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Esto es París? No",
+    "caption": "Una cuadra espejada en pleno centro porteño. Guardalo. #buenosaires #arquitectura #rincones"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

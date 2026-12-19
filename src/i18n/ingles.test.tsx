@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // El inglés no es una isla (auditoría PRO-04, 10/12/2026): en las páginas en inglés, el marco (menú, logo, migas y 404)
 // lleva solo a páginas en inglés, y lo que existe solo en castellano lo dice antes del clic.
 import { render, screen, within } from '@testing-library/react';

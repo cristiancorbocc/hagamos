@@ -11,15 +11,21 @@ export const AMARILLO = '🟡';
 export const ROJO = '🔴';
 export const MIN_VERDE = 30;
 export const MIN_AMARILLO = 120;
+// Robots con respaldo del Worker (infra/reloj-redes: mira a los :45 y los pide si no corrieron). GitHub llega tarde
+// con el cron a la hora en punto casi todos los días (guardián: 47 a 49 min del 13 al 18/12, siempre guardado ~09:59
+// UTC = respaldo de las 09:45 + lo que tarda). Eso es demora normal, no falla: verde hasta MIN_VERDE_RESPALDO. Pasado
+// ese margen, o si el robot no corre, sigue amarillo/rojo como siempre.
+export const MIN_VERDE_RESPALDO = 60;
 
 /**
  * Robots de Actions con cron propio que dejan un commit en main (la alarma y los de redes se miden aparte).
  * `duraMin`: lo que tarda el robot desde que arranca hasta que guarda; se resta, así el atraso es el del cron.
  */
 export const ROBOTS_RELOJ = [
-  { id: 'agenda-diaria', nombre: 'Agenda + Quality Gate', flujo: 'agenda-diaria.yml', autor: 'hagamos-agenda-bot', duraMin: 12 },
-  { id: 'analytics-diario', nombre: 'Analytics diario', flujo: 'analytics-diario.yml', autor: 'hagamos-analytics-bot', duraMin: 3 },
-  { id: 'guardian', nombre: 'Robot guardián', flujo: 'guardian.yml', autor: 'hagamos-guardian-bot', duraMin: 12 },
+  { id: 'agenda-diaria', nombre: 'Agenda + Quality Gate', flujo: 'agenda-diaria.yml', autor: 'hagamos-agenda-bot', duraMin: 12, respaldo: true },
+  { id: 'analytics-diario', nombre: 'Analytics diario', flujo: 'analytics-diario.yml', autor: 'hagamos-analytics-bot', duraMin: 3, respaldo: true },
+  { id: 'guardian', nombre: 'Robot guardián', flujo: 'guardian.yml', autor: 'hagamos-guardian-bot', duraMin: 12, respaldo: true },
+  { id: 'pistas-redes', nombre: 'Pistas de redes', flujo: 'pistas-redes.yml', autor: 'hagamos-pistas-bot', duraMin: 1, respaldo: true },
   { id: 'semanal', nombre: 'Resumen semanal (lunes)', flujo: 'semanal.yml', autor: 'hagamos-semanal-bot', duraMin: 4 },
 ];
 
@@ -65,23 +71,55 @@ export function ultimaProgramada(ahoraMs, expresiones) {
  * Semáforo de un robot. `corridaMs`: hora del último commit que dejó (null = nunca). Atraso = corrida - programada -
  * duración. Si el último commit es anterior a la hora programada y ya pasó el plazo, no llegó.
  */
-export function evaluarReloj(robot, { ahoraMs, programadaMs, corridaMs }) {
+export function evaluarReloj(robot, { ahoraMs, programadaMs, corridaMs, cronCambioMs = null }) {
   const base = { id: robot.id, nombre: robot.nombre };
   if (programadaMs == null) return { ...base, estado: VERDE, atrasoMin: null, nota: 'sin horario reciente que medir' };
+  // Si el cron se cambió después de la hora que se mide, esa hora no era la del robot (semanal: cron nuevo del 16/12 contra
+  // la corrida del lunes 14/12 con el cron viejo = "182 min tarde" falso). Se mide desde la próxima vez que toque.
+  if (cronCambioMs != null && programadaMs < cronCambioMs)
+    return { ...base, estado: VERDE, atrasoMin: null, nota: 'cron cambiado después de la última hora programada: se mide desde la próxima' };
+  const verde = robot.respaldo ? MIN_VERDE_RESPALDO : MIN_VERDE;
   const dura = (robot.duraMin ?? 0) * 60e3;
   const min = (ms) => Math.round(ms / 60e3);
   const hhmm = (ms) => new Date(ms - 3 * 3600e3).toISOString().slice(5, 16).replace('T', ' ');
   const horario = `${hhmm(programadaMs)} ART`;
   if (corridaMs != null && corridaMs >= programadaMs) {
     const atrasoMin = Math.max(0, min(corridaMs - programadaMs - dura));
-    const estado = atrasoMin <= MIN_VERDE ? VERDE : atrasoMin <= MIN_AMARILLO ? AMARILLO : ROJO;
+    const estado = atrasoMin <= verde ? VERDE : atrasoMin <= MIN_AMARILLO ? AMARILLO : ROJO;
     return { ...base, estado, atrasoMin, nota: `tocaba ${horario}; guardó ${hhmm(corridaMs)}, atraso ${atrasoMin} min` };
   }
   const espera = Math.max(0, min(ahoraMs - programadaMs - dura));
-  if (espera <= MIN_VERDE) return { ...base, estado: VERDE, atrasoMin: null, nota: `tocaba ${horario}; todavía en plazo (${espera} min)` };
+  if (espera <= verde) return { ...base, estado: VERDE, atrasoMin: null, nota: `tocaba ${horario}; todavía en plazo (${espera} min)` };
   const estado = espera <= MIN_AMARILLO ? AMARILLO : ROJO;
   return { ...base, estado, atrasoMin: espera, nota: `tocaba ${horario} y no llegó (van ${espera} min)${corridaMs == null ? '' : `; lo último fue ${hhmm(corridaMs)}`}` };
 }
 
+/**
+ * Hora que se mide: el PRIMER guardado desde la hora programada (no el último). Si GitHub larga tarde la cron después
+ * de que el reloj de Cloudflare ya la pidió a tiempo, el segundo commit no tiene que tapar al primero (16/12/2026: las
+ * pistas guardaron 00:46 y la cron atrasada 11:34 las marcaba 673 min tarde). Sin guardado desde entonces, el último.
+ * `tiemposMs`: horas de los commits del robot, en cualquier orden.
+ */
+export function corridaAMedir(tiemposMs, programadaMs) {
+  const ts = tiemposMs.filter((t) => Number.isFinite(t) && t > 0);
+  if (!ts.length) return null;
+  const desde = programadaMs == null ? [] : ts.filter((t) => t >= programadaMs);
+  return desde.length ? Math.min(...desde) : Math.max(...ts);
+}
+
 /** Peor estado de la lista. */
 export const peorReloj = (rs) => (rs.some((r) => r.estado === ROJO) ? ROJO : rs.some((r) => r.estado === AMARILLO) ? AMARILLO : VERDE);
+
+/**
+ * Agenda desde la PC del dueño (18/12/2026): tarea de Windows diaria, sin cron de Actions. Se mide por su último commit
+ * ("Agenda desde la PC: …"). Hasta 36 h, verde; hasta 4 días (PC apagada un finde largo), amarillo; después, rojo:
+ * Teatrina deja de sumar lo nuevo (lo ya importado sigue mientras esté vigente).
+ */
+export function evaluarAgendaPc({ ahoraMs, ultimaMs }) {
+  const base = { id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)' };
+  if (ultimaMs == null) return { ...base, estado: ROJO, atrasoMin: null, nota: 'nunca subió: revisar la tarea de Windows y agenda-pc.log' };
+  const horas = Math.round((ahoraMs - ultimaMs) / 3_600_000);
+  if (horas <= 36) return { ...base, estado: VERDE, atrasoMin: null, nota: `subió hace ${horas} h` };
+  const nota = `no sube hace ${horas} h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log`;
+  return { ...base, estado: horas <= 96 ? AMARILLO : ROJO, atrasoMin: (horas - 24) * 60, nota };
+}

@@ -1,0 +1,169 @@
+{
+  "fecha": "2026-12-19",
+  "actualizado": "20:30",
+  "piezas": {
+    "2026-12-19": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "12:31"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "12:31"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "12:31"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "12:32"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "12:31"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "12:45"
+      }
+    },
+    "2026-12-19-3": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "08:00"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "08:01"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:00"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "08:00"
+      }
+    },
+    "2026-12-19-4": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "03:34"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "03:34"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "03:34"
+      }
+    },
+    "2026-12-19-6": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "15:30"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "15:31"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "15:31"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "15:33"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "15:31"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "15:31"
+      }
+    },
+    "2026-12-19-7": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "18:31"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "18:31"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "18:31"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "18:32"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "18:31"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "18:31"
+      }
+    },
+    "2026-12-19-8": {
+      "instagram": {
+        "estado": "publicado",
+        "hora": "20:31"
+      },
+      "facebook": {
+        "estado": "publicado",
+        "hora": "20:31"
+      },
+      "tiktok": {
+        "estado": "bandeja",
+        "hora": "20:31"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "20:32"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "20:31"
+      },
+      "threads": {
+        "estado": "fallo",
+        "motivo": "Fatal (Invalid Link Attachment: The post you're trying to publish has an invalid link attachment.) [-1/4279047]",
+        "hora": "20:30"
+      }
+    },
+    "2026-12-19-9": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "03:34"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "03:34"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "03:34"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:01"
+      }
+    }
+  }
+}

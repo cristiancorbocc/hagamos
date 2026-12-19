@@ -14,7 +14,7 @@ import { esGenerico, puntajeAtmosfera } from '../../scripts/social/atmosfera.mjs
 // @ts-expect-error módulo JS de scripts sin tipos
 import { frases, srtDePalabras } from '../../scripts/social/voz.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { agrupar, learningsMd, tipoDeGancho } from '../../scripts/social/analyze-learnings.mjs';
+import { agrupar, learningsMd, semanaContraSemana, tipoDeGancho } from '../../scripts/social/analyze-learnings.mjs';
 
 const dia = (k: number) => new Date(Date.UTC(2026, 11, 8 + k)).toISOString().slice(0, 10);
 
@@ -29,7 +29,8 @@ describe('motor editorial evolutivo 70/20/10', () => {
     expect(reg.formatos.filter((f) => f.estado === 'ALWAYS_ON')).toHaveLength(3);
     expect(reg.formatos.filter((f) => f.estado === 'TESTING')).toHaveLength(9);
     expect(reg.formatos).toHaveLength(12);
-    expect(reg.formatos.every((f) => f.pruebas_realizadas === 0)).toBe(true);
+    // El robot suma pruebas a medida que publica (12/12): solo exigimos un conteo válido.
+    expect(reg.formatos.every((f) => Number.isInteger(f.pruebas_realizadas) && f.pruebas_realizadas >= 0)).toBe(true);
   });
 
   it('reparte cerca de 70/20/10, explota lo que más rinde y nunca repite formato en turnos seguidos', () => {
@@ -64,7 +65,11 @@ describe('motor editorial evolutivo 70/20/10', () => {
     expect(cuenta.iteracion! / total).toBeLessThan(0.25);
     expect(cuenta.exploracion! / total).toBeGreaterThan(0.06);
     expect(cuenta.exploracion! / total).toBeLessThan(0.4);
-    expect(porFormato['duelo']!).toBeGreaterThan(porFormato['micro-itinerario']!);
+    // Explota lo que más rinde: el fijo con mejor score sale más que el de peor score. Los scores los mueve el robot
+    // semanal (14/12 dejó duelo y micro-itinerario empatados en 0), así que se comparan los extremos reales.
+    const fijos = reg.formatos.filter((f) => f.estado === 'ALWAYS_ON').sort((a, b) => (b.score_promedio ?? 0) - (a.score_promedio ?? 0));
+    const [mejor, peor] = [fijos[0]!, fijos.at(-1)!];
+    if ((mejor.score_promedio ?? 0) - (peor.score_promedio ?? 0) >= 1) expect(porFormato[mejor.id] ?? 0).toBeGreaterThan(porFormato[peor.id] ?? 0);
   });
 
   it('semana a semana usa 10 formatos distintos o más (dueño 08/12)', () => {
@@ -164,6 +169,12 @@ describe('lo que exige cada formato', () => {
     const ruta = { formatoEditorial: 'micro-itinerario', barrio: 'San Telmo', remotion: { plantilla: 'ruta', formato: 'micro-itinerario', gasto: 'medio', paradas: [{ hora: '17:00', barrio: 'X' }, { hora: '19:00', barrio: 'X' }, { hora: '21:00', barrio: 'X' }] } };
     expect(formatoEditorialProblems(ruta)).toEqual([]);
     expect(formatoEditorialProblems({ ...ruta, remotion: { ...ruta.remotion, gasto: '$5000' } }).join(' ')).toMatch(/gasto/);
+    // Solo GRATIS desde el 14/12/2026 (dueño, 13/12, CTR-19): sin nivel estimado; "gratis" con la fuente que lo dice.
+    const nueva = { ...ruta, date: '2026-12-14', remotion: { ...ruta.remotion, gasto: undefined } };
+    expect(formatoEditorialProblems(nueva)).toEqual([]);
+    expect(formatoEditorialProblems({ ...nueva, remotion: { ...nueva.remotion, gasto: 'medio' } }).join(' ')).toMatch(/sin nivel de gasto/);
+    expect(formatoEditorialProblems({ ...nueva, remotion: { ...nueva.remotion, gasto: 'gratis' } }).join(' ')).toMatch(/gratisFuente/);
+    expect(formatoEditorialProblems({ ...nueva, remotion: { ...nueva.remotion, gasto: 'gratis', gratisFuente: 'https://turismo.buenosaires.gob.ar/' } })).toEqual([]);
     expect(formatoEditorialProblems({ ...ruta, remotion: { ...ruta.remotion, paradas: [{ hora: '21:00', barrio: 'X' }, { hora: '19:00', barrio: 'X' }, { hora: '22:00', barrio: 'X' }] } }).join(' ')).toMatch(/cronológico/);
     expect(formatoEditorialProblems({ formatoEditorial: 'clima', formato: 'placas' }).join(' ')).toMatch(/clima/);
     expect(formatoEditorialProblems({ formatoEditorial: 'anti-plan', barrio: 'La Boca', formato: 'paseo', slides: [{ kind: 'item', lines: ['Andá temprano'] }] }).join(' ')).toMatch(/evitar/);
@@ -244,5 +255,18 @@ describe('loop de aprendizaje', () => {
     expect(md.trim().split('\n').length).toBeLessThanOrEqual(80);
     expect(md).toMatch(/Reglas para el próximo guion/);
     expect(learningsMd([], '2026-12-08')).toMatch(/Todavía no hay/);
+  });
+});
+
+describe('semana contra semana (dueño 19/12/2026)', () => {
+  const o = (fecha: string, vistas: number, guardados: number, retencion: number | null) => ({ fecha, vistas, alcance: vistas, guardados, compartidos: 0, comentarios: 0, retencion, indice: guardados * 3 });
+  it('compara las piezas de hace 2 a 8 días contra las de 9 a 15 y marca la flecha', () => {
+    const L = semanaContraSemana([o('2026-12-15', 400, 4, 0.3), o('2026-12-16', 600, 2, null), o('2026-12-08', 200, 0, 0.2), o('2026-12-18', 9999, 9, 1)], '2026-12-19').join('\n');
+    expect(L).toMatch(/Piezas: 2 \(antes 1\)/);
+    expect(L).toMatch(/Vistas por pieza: \*\*500\*\* \(antes 200\) ↑/);
+    expect(L).toMatch(/Retención media: \*\*30 %\*\* \(antes 20 %\) ↑/);
+  });
+  it('sin piezas de la semana lo dice', () => {
+    expect(semanaContraSemana([], '2026-12-19').join('\n')).toMatch(/Todavía no hay piezas/);
   });
 });

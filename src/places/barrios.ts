@@ -38,7 +38,7 @@ export function barrioIntroDe(b: string): string {
   }
   const nombres = l.map((p) => p.name);
   const lista = nombres.length === 1 ? nombres[0] : `${nombres.slice(0, -1).join(', ')} y ${nombres[nombres.length - 1]}`;
-  return `${b} es un barrio de Buenos Aires donde la guía de Che, hagamos tiene ${l.length === 1 ? 'un lugar' : `${l.length} lugares`}${KIND_PLURAL([...new Set(l.map((p) => p.kind))])}: ${lista}. Los planes con fecha de los barrios de al lado aparecen más abajo, con la distancia.`;
+  return `${b} es un barrio de Buenos Aires donde la guía de Che, hagamos tiene ${l.length === 1 ? 'un lugar' : `${l.length} lugares`}${KIND_PLURAL([...new Set(l.map((p) => p.kind))])}: ${lista}. Las actividades con fecha de los barrios de al lado aparecen más abajo, con la distancia.`;
 }
 
 export function barrioCentro(b: string): readonly [number, number] | null {

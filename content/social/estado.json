@@ -1,10 +1,10 @@
 {
   "ytDay": {
-    "date": "2026-12-12",
-    "count": 2
+    "date": "2026-12-19",
+    "count": 6
   },
   "ytLocked": false,
-  "threadsTokenRefreshedAt": "2026-12-06T23:28:46.817Z",
-  "threadsTokenExpiresAt": "2027-02-04T23:00:19.817Z",
+  "threadsTokenRefreshedAt": "2026-12-13T23:43:38.899Z",
+  "threadsTokenExpiresAt": "2027-02-11T23:43:38.899Z",
   "igPruebaRechazadaAt": "2026-12-10T00:58:28.093Z"
 }

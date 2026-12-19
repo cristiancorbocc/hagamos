@@ -50,12 +50,17 @@ export const FAMILY_POOLS: Record<Familia, readonly string[]> = {
   otros: ['otros'],
 };
 
-/** Si una familia se queda sin fotos en una pantalla, sigue por la más parecida (nunca repite). */
+/**
+ * Si una familia se queda sin fotos en una pantalla, sigue por la más parecida (nunca repite). Las últimas de cada
+ * lista (gastronomía, escapadas, escena) son la reserva para las listas muy largas: desde el 12/12/2026 los robots de
+ * Livepass y AllAccess suman recitales y /agenda/categoria/musica pasó las 190 fotos de escena, museos, aire libre y
+ * otros. Mejor una foto ilustrativa de otra familia que la placa vacía o una repetida.
+ */
 const SPILL: Record<Familia, readonly Familia[]> = {
-  museos: ['otros', 'escena', 'aire-libre'],
-  escena: ['otros', 'museos', 'aire-libre'],
-  gastronomia: ['otros', 'aire-libre', 'escena'],
-  'aire-libre': ['escapadas', 'otros', 'museos'],
+  museos: ['otros', 'escena', 'aire-libre', 'gastronomia', 'escapadas'],
+  escena: ['otros', 'museos', 'aire-libre', 'gastronomia', 'escapadas'],
+  gastronomia: ['otros', 'aire-libre', 'escena', 'museos', 'escapadas'],
+  'aire-libre': ['escapadas', 'otros', 'museos', 'escena', 'gastronomia'],
   escapadas: ['aire-libre', 'otros'],
   casa: ['gastronomia', 'otros'],
   otros: ['aire-libre', 'museos', 'escena', 'gastronomia', 'escapadas'],
@@ -106,16 +111,37 @@ export interface Asignador {
   tomar(id: string, clave: string): CardImage | null;
 }
 
+/**
+ * Distancia mínima entre dos tarjetas con la misma foto de referencia (17/12/2026). Con la agenda de más de 800 planes,
+ * una categoría (Música, 400) tiene más tarjetas que fotos distintas en su banco. Antes de caer en la placa de marca,
+ * una foto vuelve recién 48 tarjetas después: el doble de una tanda de "Mostrar más" (24), así nunca se repite en la
+ * misma pantalla (dueño, 06/12/2026: 100 % de las tarjetas con foto real, sin repetir en pantalla).
+ */
+export const VENTANA_SIN_REPETIR = 48;
+
 /** Un asignador por pantalla: reparte las fotos de referencia sin repetir entre las tarjetas de esa vista. */
 export function crearAsignador(index: Readonly<Record<string, readonly string[]>> = POOL_INDEX): Asignador {
-  const used = new Set<string>();
+  const usadaEn = new Map<string, number>();
   const memo = new Map<string, CardImage | null>();
+  let vuelta = 0;
   return {
     tomar(id, clave) {
       const key = `${clave}|${id}`;
       if (memo.has(key)) return memo.get(key)!;
-      const src = candidatos(id, clave, index).find((s) => !used.has(s)) ?? null;
-      if (src) used.add(src);
+      const cands = candidatos(id, clave, index);
+      // Primero una que nadie usó; si no queda, la que se usó hace más tiempo, a 48 tarjetas o más.
+      let src: string | null = cands.find((s) => !usadaEn.has(s)) ?? null;
+      if (!src) {
+        let mejor = Infinity;
+        for (const s of cands) {
+          const en = usadaEn.get(s)!;
+          if (vuelta - en >= VENTANA_SIN_REPETIR && en < mejor) {
+            mejor = en;
+            src = s;
+          }
+        }
+      }
+      if (src) usadaEn.set(src, vuelta++);
       const img = src ? { src, illustrative: true } : null;
       memo.set(key, img);
       return img;

@@ -1,0 +1,25 @@
+{
+  "guion": "90d1f224ed7c3daf",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3637519,
+  "seconds": 35.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Take a Chance», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:07:14.011Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "dcf377c97156b8f631f923dc80848984cf04eb98b79a3b433cab7087b83f57b9"
+}

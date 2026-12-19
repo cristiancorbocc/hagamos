@@ -31,26 +31,35 @@ export const POSTALES = [
 /** Lo que sí buscamos: tipos de lugar de porteños (src/places/places.ts → kind). */
 export const KINDS_PORTENOS = ['Café y bar', 'Bar notable', 'Café de especialidad', 'Cultura', 'Música en vivo', 'Bodegón', 'Pizzería', 'Heladería', 'Cervecería', 'Coctelería', 'Peña', 'Milonga', 'Stand-up', 'Teatro', 'Restaurante', 'Parrilla', 'Feria y mercado', 'Terraza', 'Museo', 'Parque', 'Paseo', 'Experiencia', 'Mirador', 'Clases'];
 
+/**
+ * @param {any} t
+ */
 const sinTildes = (t) => String(t ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-/** ¿Es una postal turística? Acepta un id del sitio o un nombre. */
+/** ¿Es una postal turística? Acepta un id del sitio o un nombre.
+ * @param {any} x
+ */
 export function esPostal(x) {
   const t = sinTildes(x);
   return POSTALES.some(([id, re]) => t === id || re.test(t));
 }
 
-/** Paradas de la pieza (video y carrusel) que son postal turística sin evento puntual declarado. */
+/** Paradas de la pieza (video y carrusel) que son postal turística sin evento puntual declarado.
+ * @param {Post} post
+ */
 export function postalesProblems(post) {
   const paradas = [
-    ...(post.remotion?.paradas ?? []).map((p) => ({ nombre: `${p.antes ?? ''} ${p.nombre}`, lugar: p.lugar, evento: p.postalEvento })),
-    ...(post.slides ?? []).filter((s) => s.kind === 'item').map((s) => ({ nombre: s.title, lugar: s.lugar, evento: s.postalEvento })),
+    ...(post.remotion?.paradas ?? []).map((/** @type {any} */ p) => ({ nombre: `${p.antes ?? ''} ${p.nombre}`, lugar: p.lugar, evento: p.postalEvento })),
+    ...(post.slides ?? []).filter((/** @type {any} */ s) => s.kind === 'item').map((/** @type {any} */ s) => ({ nombre: s.title, lugar: s.lugar, evento: s.postalEvento })),
   ];
   return paradas
     .filter((p) => !p.evento && (esPostal(p.lugar) || esPostal(p.nombre)))
     .map((p) => `parada de postal turística (${(p.lugar ?? p.nombre).trim()}): el contenido es para porteños; cambiala por un lugar de barrio o, si es un evento puntual nuevo, declaralo con "postalEvento"`);
 }
 
-/** Lugares del sitio: { id, name, barrio, kind, ilustrativa } (ilustrativa: la foto del sitio no es de ese lugar). */
+/** Lugares del sitio: { id, name, barrio, kind, ilustrativa } (ilustrativa: la foto del sitio no es de ese lugar).
+ * @param {any} [file]
+ */
 export function lugaresDelSitio(file = 'src/places/places.ts') {
   const src = readFileSync(file, 'utf8');
   const out = [];
@@ -62,6 +71,8 @@ export function lugaresDelSitio(file = 'src/places/places.ts') {
 /**
  * Ids con foto REAL del lugar: en src/places/photos.ts (Wikimedia Commons) y sin "photoIllustrative" (las ilustrativas
  * muestran otra cosa: un café cualquiera, una pizza). Solo estas valen como foto de la parada en un video.
+ * @param {any} [fotos]
+ * @param {any} [lugares]
  */
 export function conFotoReal(fotos = 'src/places/photos.ts', lugares = 'src/places/places.ts') {
   if (!existsSync(fotos)) return new Set();
@@ -69,10 +80,12 @@ export function conFotoReal(fotos = 'src/places/photos.ts', lugares = 'src/place
   return new Set([...readFileSync(fotos, 'utf8').matchAll(/^ {2}"([\w-]+)":\s*\{\s*"file"/gm)].map((m) => m[1]).filter((id) => !ilustrativas.has(id)));
 }
 
-/** Selector: lugares de porteños con foto real libre (sin usar en 45 días), sin postales. */
+/** Selector: lugares de porteños con foto real libre (sin usar en 45 días), sin postales.
+ * @param {Record<string, any>} opts
+ */
 export async function lugaresPortenos({ fecha = fechaBA(), barrio = null } = {}) {
   const { todosLosUsos, BLOQUEO_DIAS } = await import('./visual-history.mjs');
-  const dias = (a, b) => Math.abs(Date.parse(`${a}T12:00:00Z`) - Date.parse(`${b}T12:00:00Z`)) / 864e5;
+  const dias = (/** @type {any} */ a, /** @type {any} */ b) => Math.abs(Date.parse(`${a}T12:00:00Z`) - Date.parse(`${b}T12:00:00Z`)) / 864e5;
   const usadas = new Set(todosLosUsos().filter((u) => dias(u.date, fecha) < BLOQUEO_DIAS).map((u) => u.clave));
   const fotos = conFotoReal();
   return lugaresDelSitio()
@@ -86,7 +99,7 @@ if (process.argv[1]?.endsWith('anti-turista.mjs')) {
   const fecha = /^\d{4}-\d{2}-\d{2}$/.test(process.argv[i + 1] ?? '') ? process.argv[i + 1] : undefined;
   const b = process.argv.indexOf('--barrio');
   const ls = await lugaresPortenos({ fecha, barrio: b > 0 ? process.argv[b + 1] : null });
-  const porBarrio = Object.groupBy(ls, (l) => l.barrio);
+  const porBarrio = Object.groupBy(ls, (/** @type {any} */ l) => l.barrio);
   console.log(`# Lugares de porteños con foto real libre (${ls.length}); en Remotion la foto es "id": "<id del lugar>"\n`);
-  for (const [barrio, xs] of Object.entries(porBarrio).sort((a, b) => b[1].length - a[1].length)) console.log(`- ${barrio}: ${xs.map((l) => `${l.id} (${l.kind})`).join(', ')}`);
+  for (const [barrio, xs] of Object.entries(porBarrio).sort((a, b) => b[1].length - a[1].length)) console.log(`- ${barrio}: ${xs.map((/** @type {any} */ l) => `${l.id} (${l.kind})`).join(', ')}`);
 }

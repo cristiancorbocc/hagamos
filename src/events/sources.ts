@@ -1,11 +1,22 @@
 // Registro de fuentes de la agenda. REGLA: solo se importan fuentes con `permission` distinto de 'none',
-// y cada una deja asentada la evidencia (licencia abierta o autorización escrita con fecha).
+// y cada una deja asentada la evidencia (licencia abierta, autorización escrita o decisión del dueño, con fecha).
 // Para sumar un socio: conseguir su OK por escrito, completar `permission: 'written'` y `evidence`,
 // y elegir `reader: 'jsonld'` si publica schema.org Event, o pedir un lector a medida.
 
-/** 'public-info': organismo público que publica su agenda para difusión; se toman solo hechos (qué, cuándo, dónde) con cita y link. */
-export type Permission = 'open-license' | 'public-info' | 'written' | 'none';
-export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld';
+/**
+ * - 'public-info': organismo público que publica su agenda para difusión; se toman solo hechos (qué, cuándo, dónde) con cita y link.
+ * - 'public-facts': sitio privado que el dueño decidió leer solo para hechos (12/12/2026: "Armalos"): qué, cuándo y dónde,
+ *   con link a la ficha de la fuente; nunca textos, fotos ni precios. Solo con un lector de hechos (LECTORES_SOLO_HECHOS)
+ *   y solo lo que el robots.txt del sitio deja (el importador lo mira antes de cada pedido, src/events/robots.ts).
+ */
+export type Permission = 'open-license' | 'public-info' | 'public-facts' | 'written' | 'none';
+export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld' | 'teatrina' | 'boleteria' | 'salas' | 'venti';
+
+/** Lectores que toman solo hechos (sin descripción ni precio): los únicos que pueden leer una fuente 'public-facts'. */
+export const LECTORES_SOLO_HECHOS: readonly Reader[] = ['teatrina', 'boleteria', 'salas', 'venti'];
+
+const SOLO_HECHOS_DUENO =
+  'Dueño, 12/12/2026 ("Armalos", tarea "Duplicar los planes de la agenda"): leer sitios privados solo para hechos (qué, cuándo, dónde) con link a la ficha de la fuente, sin textos, fotos ni precios, a 1 pedido cada 2 s o más.';
 
 export interface SourceEntry {
   id: string;
@@ -58,6 +69,95 @@ export const SOURCES: SourceEntry[] = [
     reader: 'palacio-libertad',
     license: 'información pública, Ley 27.275',
     defaultCategory: 'Otros',
+  },
+  // ---- Privadas leídas solo para hechos (dueño, 12/12/2026) ----
+  {
+    id: 'teatrina',
+    name: 'Teatrina',
+    url: 'https://teatrina.com/obras/todas',
+    kind: 'privada',
+    covers: 'Cartelera de teatro independiente (más de 300 obras): obra, sala de la Ciudad y próxima función',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de teatrina.com deja /obras/ y /salas/ a robots que no son de entrenamiento de IA (relevado el 12/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'teatrina',
+    license: 'Datos de hecho con link a la fuente',
+    defaultCategory: 'Teatro',
+  },
+  {
+    id: 'livepass',
+    name: 'Livepass',
+    url: 'https://livepass.com.ar/',
+    kind: 'privada',
+    covers: 'Boletería: recitales, teatro y fiestas (Café Berlín, Teatro Ópera, salas de la Ciudad)',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de livepass.com.ar deja /events/<ficha> y /t/<rubro> (no carritos ni /api; relevado el 12/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de venta',
+    defaultCategory: 'Música',
+  },
+  {
+    id: 'allaccess',
+    name: 'AllAccess',
+    url: 'https://www.allaccess.com.ar/',
+    kind: 'privada',
+    covers: 'Boletería: recitales, fiestas y teatro (Vorterix, The Roxy, Gran Rex, Ópera, estadios)',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de allaccess.com.ar solo pone reglas a Google y deja todo lo demás (relevado el 12/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de venta',
+    defaultCategory: 'Música',
+  },
+  {
+    id: 'alpogo',
+    name: 'Alpogo',
+    url: 'https://alpogo.com/',
+    kind: 'privada',
+    covers: 'Boletería: fiestas, recitales y eventos (fichas del sitemap, solo las de la Ciudad)',
+    // Apagada (17/12/2026, noche): sus fichas no traen dirección y se colaban eventos de Morón, La Plata, San Justo y
+    // Monte Grande (la agenda es solo CABA). Se vuelve a prender con un lector que confirme la dirección en la Ciudad.
+    permission: 'none',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de alpogo.com deja todo a los robots comunes y declara sus sitemaps; cada ficha trae schema.org Event (relevado el 17/12/2026). Pedido del dueño, 17/12/2026: salas y boleterías por datos propios, sin Firecrawl. A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Fiesta',
+  },
+  {
+    id: 'eventbrite',
+    name: 'Eventbrite Argentina',
+    url: 'https://www.eventbrite.com.ar/',
+    kind: 'privada',
+    covers: 'Plataforma de eventos: talleres, música, gastronomía (fichas del sitemap de eventos, solo las de la Ciudad)',
+    // Apagada (17/12/2026, noche): traía cursos (primeros auxilios) y catas para pocas personas; el dueño no quiere
+    // eventos chicos ni de poco movimiento. Se vuelve a prender solo con un filtro de convocatoria.
+    permission: 'none',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de eventbrite.com.ar declara el sitemap de eventos y no veda las fichas /e/ (relevado el 17/12/2026); no se leen listados ni calendarios. A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Otros',
+  },
+  {
+    id: 'venti',
+    name: 'Venti',
+    url: 'https://venti.live/',
+    kind: 'privada',
+    covers: 'Boletería de fiestas y shows (Niceto y otras salas): API pública de la portada',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de venti.live deja /api/home/*, /evento/* y /sitemap.xml, con 10 s entre pedidos (relevado el 17/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'venti',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Fiesta',
+  },
+  {
+    id: 'salas-abiertas',
+    name: 'Salas con datos propios',
+    url: 'https://bebopclub.com.ar/',
+    kind: 'privada',
+    covers: 'Salas de la Ciudad que publican su cartelera ordenada (JSON-LD, The Events Calendar o .ics); lista en SALAS_ABIERTAS',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} El robots.txt de cada sala deja leer su cartelera y el importador lo vuelve a mirar antes de cada pedido (relevado el 17/12/2026). Sala por sala en src/events/salas.ts.`,
+    reader: 'salas',
+    license: 'Datos de hecho con link a la ficha de la fuente',
+    defaultCategory: 'Música',
   },
   // ---- Privadas: listas para importar apenas den permiso por escrito ----
   {
@@ -144,19 +244,9 @@ export const SOURCES: SourceEntry[] = [
     license: '',
     defaultCategory: 'Teatro',
   },
-  {
-    id: 'eventbrite',
-    name: 'Eventbrite',
-    url: 'https://www.eventbrite.com.ar',
-    kind: 'privada',
-    covers: 'Talleres, comedy, eventos sociales y corporativos',
-    permission: 'none',
-    evidence: '',
-    reader: 'jsonld',
-    license: '',
-    defaultCategory: 'Evento',
-  },
 ];
 
-/** Fuentes habilitadas: las únicas que el importador puede leer. */
-export const ENABLED_SOURCES = SOURCES.filter((s) => s.permission !== 'none' && s.evidence.trim().length > 0);
+/** Fuentes habilitadas: las únicas que el importador puede leer. Una 'public-facts' solo con un lector de hechos. */
+export const ENABLED_SOURCES = SOURCES.filter(
+  (s) => s.permission !== 'none' && s.evidence.trim().length > 0 && (s.permission !== 'public-facts' || LECTORES_SOLO_HECHOS.includes(s.reader)),
+);

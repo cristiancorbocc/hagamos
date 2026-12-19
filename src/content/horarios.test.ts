@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, crones, evaluarReloj, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
+import { AMARILLO, ROBOTS_RELOJ, ROJO, VERDE, MIN_VERDE_RESPALDO, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, parseCron, peorReloj, ultimaProgramada } from '../../scripts/lib/horarios.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { empujarConReintentos } from '../../scripts/lib/git-token.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -48,6 +48,18 @@ describe('horarios de los robots', () => {
     expect(peorReloj([{ estado: VERDE }, { estado: AMARILLO }])).toBe(AMARILLO);
   });
 
+  it('mide el primer guardado desde la hora programada: una cron atrasada no tapa al reloj de Cloudflare', () => {
+    const p = utc('2026-12-16T03:20:00');
+    const reloj = utc('2026-12-16T03:46:00'); // lo pidió el Worker a las 00:45 ART
+    const cronTarde = utc('2026-12-16T14:34:00'); // GitHub largó la cron 11 h después
+    const ayer = utc('2026-12-15T23:23:00');
+    expect(corridaAMedir([cronTarde, reloj, ayer], p)).toBe(reloj);
+    expect(evaluarReloj(robot, { ahoraMs: cronTarde, programadaMs: p, corridaMs: corridaAMedir([cronTarde, reloj, ayer], p) }).estado).toBe(VERDE);
+    // sin guardado desde la hora programada: el último, para que se vea "no llegó"
+    expect(corridaAMedir([ayer, utc('2026-12-15T03:46:00')], p)).toBe(ayer);
+    expect(corridaAMedir([], p)).toBeNull();
+  });
+
   it('el parte muestra la tabla de puntualidad y suma al estado general', () => {
     const base = {
       fecha: '2026-12-11', hora: '10:00', senales: [], turnos: { estado: VERDE, vencidos: 0, problemas: [] },
@@ -78,5 +90,43 @@ describe('guardar en main con reintentos', () => {
     const llamadas: string[] = [];
     expect(empujarConReintentos((a: string[]) => (llamadas.push(a[0] ?? ""), a[0] === 'pull' ? 1 : 0), { intentos: 1, esperaMs: 0 })).toBe(false);
     expect(llamadas).toEqual(['pull', 'rebase']);
+  });
+});
+
+describe('agenda desde la PC del dueño (18/12/2026)', () => {
+  const h = 3_600_000;
+  it('verde hasta 36 h, amarillo hasta 4 días, rojo después o si nunca subió', () => {
+    expect(evaluarAgendaPc({ ahoraMs: 100 * h, ultimaMs: 70 * h }).estado).toBe(VERDE);
+    expect(evaluarAgendaPc({ ahoraMs: 100 * h, ultimaMs: 40 * h }).estado).toBe(AMARILLO);
+    expect(evaluarAgendaPc({ ahoraMs: 200 * h, ultimaMs: 50 * h }).estado).toBe(ROJO);
+    expect(evaluarAgendaPc({ ahoraMs: 100 * h, ultimaMs: null }).estado).toBe(ROJO);
+  });
+});
+
+describe('falsas alarmas de puntualidad (18/12/2026)', () => {
+  const guardian = ROBOTS_RELOJ.find((r: { id: string }) => r.id === 'guardian');
+  const prog = utc('2026-12-18T09:00:00');
+  it('robot con respaldo del Worker: la demora normal del cron (~48 min) es verde, 90 min sigue amarillo, sin correr rojo', () => {
+    const ev = (min: number | null, ahora = prog + 5 * 3600e3) => evaluarReloj(guardian, { ahoraMs: ahora, programadaMs: prog, corridaMs: min == null ? null : prog + min * 60e3 });
+    expect(guardian.duraMin).toBe(12);
+    expect(ev(60).atrasoMin).toBe(48);
+    expect(ev(60).estado).toBe(VERDE);
+    expect(ev(12 + MIN_VERDE_RESPALDO + 5).estado).toBe(AMARILLO);
+    expect(ev(12 + 200).estado).toBe(ROJO);
+    expect(ev(null).estado).toBe(ROJO);
+  });
+  it('robot sin respaldo mantiene los 30 min', () => {
+    const semanal = ROBOTS_RELOJ.find((r: { id: string }) => r.id === 'semanal');
+    expect(evaluarReloj(semanal, { ahoraMs: prog + 5 * 3600e3, programadaMs: prog, corridaMs: prog + 60 * 60e3 }).estado).toBe(AMARILLO);
+  });
+  it('cron cambiado después de la hora medida: no compara la corrida vieja con el cron nuevo (semanal 182 min)', () => {
+    const semanal = ROBOTS_RELOJ.find((r: { id: string }) => r.id === 'semanal');
+    const lunes = utc('2026-12-14T11:47:00');
+    const ahora = utc('2026-12-18T14:00:00');
+    const vieja = utc('2026-12-14T14:52:00');
+    expect(evaluarReloj(semanal, { ahoraMs: ahora, programadaMs: lunes, corridaMs: vieja }).estado).toBe(ROJO);
+    expect(evaluarReloj(semanal, { ahoraMs: ahora, programadaMs: lunes, corridaMs: vieja, cronCambioMs: utc('2026-12-16T22:45:00') }).estado).toBe(VERDE);
+    // si el cron no cambió, un robot que no corre sigue en rojo
+    expect(evaluarReloj(semanal, { ahoraMs: ahora, programadaMs: lunes, corridaMs: null, cronCambioMs: utc('2026-12-10T00:00:00') }).estado).toBe(ROJO);
   });
 });

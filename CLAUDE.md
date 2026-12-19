@@ -60,6 +60,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `.agents/` | Contexto de marca para skills externas (`brand-profile.md`, `product-marketing.md`) |
 | `docs/` | Principios, playbooks y planes (tabla abajo) |
 | `infra/reloj-redes/` | Worker de Cloudflare que dispara el robot de redes a horario |
+| `infra/fichas/` | Worker del formulario "Mejorar mi ficha" (`/api/ficha` → mail con fotos por Email Routing) |
 
 ## Scripts principales
 
@@ -79,6 +80,8 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/security/gate.mjs` | Control de seguridad (secretos, historial, workflows, cabeceras, dependencias) |
 | `.claude/skills/watch/watch.mjs` | Mirar un video local con pocos cuadros (solo manual, nunca en workflows) |
 | `scripts/firecrawl-scrape.mjs` | Curadores: Markdown de páginas con JavaScript (Firecrawl, `FIRECRAWL_API_KEY`; automático si WebFetch vuelve vacío; en worktrees lee la clave de la copia principal) |
+| `scripts/social/meta-sonda.mjs`, `pinterest-vigia.mjs` | Sonda de solo lectura de métricas de Meta (`content/social/meta-sonda.json`) y vigía de Pinterest (rojo: >8 h sin pin o 2 errores) |
+| `scripts/lib/navegador-lector.mjs` | Lector propio gratis (18/12/2026; va **primero** desde el 19/12, Firecrawl solo si no puede): Chromium sin cabeza (Playwright) → Markdown; lo usan `firecrawl-scrape.mjs` e `import-events.ts` sin clave, sin saldo, si Firecrawl falla o con `FIRECRAWL_SOLO_NAVEGADOR=1`; respeta robots.txt, solo http(s) públicos; libro con `quien=navegador`, `c:0`; sin Chromium (`npx playwright install chromium`) sigue como antes |
 | `scripts/check-*.mjs` | Peso, idioma ("app"), ortografía, JSON-LD y SEO técnico (`check-seo.mjs --reporte` → `content/seo/auditoria.md`) |
 | `scripts/qa-visual.mjs` | Capturas celular/compu, claro/oscuro, axe |
 | `scripts/qa-flujos.mjs` | Recorridos de UX en el celular (volver con filtros, sin pantallas vacías, barra fija, táctiles) |
@@ -92,7 +95,7 @@ número 1 del mundo para Buenos Aires (best-in-class). HAGAMOS es nombre de trab
 | `scripts/social/mapa-real.mjs` | Mini-mapa real de OpenStreetMap para placas y videos (`--cola` baja lo que falta a `content/social/mapas/`) |
 | `scripts/social/zonas-seguras.json`, `buenas-practicas.mjs` | Zona segura única (placas, formatos, video y Remotion) y buenas prácticas de texto por red (`docs/REDES_BUENAS_PRACTICAS.md`) |
 | `scripts/social/feed-armonia.mjs`, `portada.mjs` | Armonía de feed: familias de portada A/B/C, guardia, hilo del día y portada oficial; `seleccionar.mjs --simular <fecha>` simula 8 turnos |
-| `scripts/compose_track.py` | Música propia por síntesis (sin samples) |
+| `scripts/compose_track.py` | Música propia por síntesis (respaldo; la de los videos es MusicGen de `banco-musical/`) |
 | `scripts/lib/media-safety.mjs` | Toda descarga de fotos/videos pasa por acá |
 
 ## Comandos
@@ -177,14 +180,16 @@ Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 | Contenido, lugares y blog | skills `hagamos-content`, `hagamos-lugares`, `geo-aeo-architect`; `docs/PLAN_BLOG.md`, `docs/FUENTES.md` |
 | Curaduría de agenda y Escapadas (fuentes, dos modos, triangulación) | `docs/PROTOCOLO_CURADURIA.md`, `content/fuentes-curaduria.json`, agentes `curador-agenda` y `curador-escapadas` |
 | SEO / GEO (corre solo, diario) | `docs/SEO_GEO.md`; skills `hagamos-seo-geo`, `seo-audit`, `schema`, `ai-seo`; `content/seo/prioridades.md` |
-| Redes | skill `hagamos-redes-alcance` (alcance primero, dueño 11/12), `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad`; perfil y armonía de feed: `docs/IDENTIDAD_PERFILES_REDES.md`; Pinterest (estrategia propia): `docs/PINTEREST_ESTRATEGIA.md`; zonas seguras y prácticas por red: `docs/REDES_BUENAS_PRACTICAS.md` |
+| Redes | **moldes de video aprobados (playbook, dueño 13/12): `docs/REDES_MOLDES.md`**; skills `hagamos-redes-comunicacion` (los 12 formatos) y `hagamos-video-comercial` (formato 14, comercial de marca; dueño 14/12); skill `hagamos-redes-alcance` (alcance primero, dueño 11/12), `docs/REDES_PLAYBOOK.md`, `.claude/commands/social-8x4.md`, skill `hagamos-redes-calidad`; perfil y armonía de feed: `docs/IDENTIDAD_PERFILES_REDES.md`; Pinterest (estrategia propia): `docs/PINTEREST_ESTRATEGIA.md`; zonas seguras y prácticas por red: `docs/REDES_BUENAS_PRACTICAS.md` |
 | UX/UI y código | `DESIGN.md` (ficha de diseño), `docs/UX_UI.md` (agente `guardian-ux`), skills `hagamos-ux-ui`, `web-dev`, `hagamos-engineering`, `hagamos-qa`; `impeccable` solo para mejoras visuales |
 | Agentes, rutinas y horarios | `docs/AGENTES.md`, `ESTADO.md`; coordina todo el `orquestador` (COO, `/orquestar`, `content/orquestador/`) |
 | Propuestas que llegan por mail (difusión) | `docs/PROPUESTAS_DIFUSION.md` (manual de trabajo) |
+| Albus, la mascota (no habla; uso en sitio y videos) | `docs/ALBUS_PERSONAJE.md` |
 | Juegos (`/juegos`) | skill `hagamos-juegos`, `context/juegos-reglas.md` |
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
 | Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |
+| Instructivo para otro LLM / replicar en otra provincia (dueño, 17/12/2026) | `INSTRUCTIVO_LLM.md` y prompts de las rutinas de la nube en `docs/RUTINAS_NUBE.md` (mantenerlos al día) |
 
 ## Al terminar una tarea
 

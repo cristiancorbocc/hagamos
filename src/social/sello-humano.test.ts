@@ -41,6 +41,15 @@ describe('sello humano (dueño, 08/12: que no se note la IA ni la plantilla)', (
     expect(e).toMatch(/no es solo/);
     expect(e).toMatch(/raya larga/);
   });
+
+  it('pedidos explícitos de comentario con respuesta armada (RED-38)', () => {
+    for (const frase of ['Dejá tu letra.', 'Comentá A o B.', 'Comentá tu respuesta abajo.', 'A o B en los comentarios.']) {
+      const e = selloHumanoProblems(pieza('15:30', ['¡Feriado en el centro! Tres planes.', frase], { date: '2026-12-13' }), 'nueva', []).join(' ');
+      expect(e, frase).toMatch(/pedido explícito de comentario/);
+    }
+    // Una pregunta abierta real no se frena.
+    expect(selloHumanoProblems(pieza('15:30', ['¡Feriado en el centro! Tres planes.', '¿Cuál falta en tu lista?'], { date: '2026-12-13' }), 'nueva', [])).toEqual([]);
+  });
 });
 
 describe('locución repetida (dueño, 09/12: sin vigencia de 7 días, nada se reutiliza rápido)', () => {

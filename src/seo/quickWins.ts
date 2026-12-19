@@ -32,12 +32,19 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   // Fichas con apariciones y cero clics en Search Console (11/11 al 09/12/2026), propuesta del 11/12/2026:
   // "bodegon de racing" (8,4), "bodegon racing" (8,2), "bodegón racing villa del parque" (6,9)
   lacade: ['Bodegón de Racing en Villa del Parque: Lacadé, en Nogoyá 3065', 'Lacadé, el bodegón de Racing en Villa del Parque'],
+  // "bien être café" (30 impr., 9,5), "albamonte" (26 impr., 10,5), sin clics (SC al 12/12) — 14/12/2026
+  'bien-etre-cafe': ['Bien être café, Villa del Parque: café de especialidad con patio y cómo llegar', 'Bien être café, Villa del Parque'],
+  albamonte: ['Albamonte, Chacarita: bodegón de pastas caseras y flan, cómo llegar', 'Albamonte, bodegón en Chacarita'],
   // "al fondo bar" (10,2)
   'al-fondo-bar': ['Al Fondo Bar, Núñez: el bar oculto de Piedra Pasillo y cómo entrar', 'Al Fondo Bar, bar oculto en Núñez'],
   // "bodegon 17 de agosto" (10,4), "bodegon club 17 de agosto" (11)
   'bodegon-17-de-agosto': ['Bodegón del Club 17 de Agosto, Villa Pueyrredón: cómo llegar', 'Bodegón del Club 17 de Agosto'],
   // "bodegon chacabuco" (9,8)
   'club-chacabuco': ['Bodegón del Club Chacabuco: la tortilla de papas de Miró 750', 'Bodegón del Club Chacabuco'],
+  // "open park land" y su ficha: 372 impr., 1 clic, pos. 11,6 (SC al 17/12); plan de calor que sube desde el 21/12 — 19/12/2026
+  'open-park-land': ['Open Park Land, San Justo: parque acuático con piletas y parrillas, cómo llegar', 'Open Park Land, parque acuático en San Justo'],
+  // "bodegon de atlanta" (10,6), "bodegon atlanta" (10,7) — 19/12/2026
+  'los-bohemios': ['Los Bohemios, el bodegón de Atlanta en Villa Crespo: cómo llegar', 'Los Bohemios, bodegón de Atlanta'],
   // "cafe berlin donde queda" (10)
   'cafe-berlin': ['Café Berlín, Villa Devoto: dónde queda y cómo llegar a la sala', 'Café Berlín, sala de Villa Devoto'],
 };
@@ -48,7 +55,13 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
  * precios. Propuesta del 11/12/2026 para las fichas con apariciones y cero clics.
  */
 export const PLACE_SEO_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  'almagna-teatro': 'Almagna Teatro: sala independiente de Almagro (Guardia Vieja 3783) que Time Out incluye entre los teatros alternativos. Cómo llegar y qué hay cerca.',
+  'felisberto-teatro': 'Felisberto Teatro: sala independiente de Almagro (Yatay 112) que Time Out incluye entre los teatros alternativos. Cómo llegar y qué hay cerca.',
+  'el-metodo-kairos': 'El Método Kairós: sala independiente de Palermo (El Salvador 4530) que Time Out menciona entre los teatros alternativos. Cómo llegar y qué hay cerca.',
+  'teatro-el-grito-palermo': 'Teatro El Grito: sala independiente de Palermo (Costa Rica 5459) que Time Out menciona entre los teatros alternativos. Cómo llegar y qué hay cerca.',
   lacade: 'Lacadé es el bodegón de la sede de Racing en Villa del Parque: platos que homenajean al club y lugar para 150. Suele llenarse: reservá. Cómo llegar.',
+  'bien-etre-cafe': 'Café de especialidad en Villa del Parque: patio con plantas, mesas al aire libre y pastelería con opciones sin TACC. Cómo llegar y qué hay cerca.',
+  albamonte: 'Bodegón ítalo-porteño frente al cementerio de Chacarita: pastas caseras y uno de los flanes más elogiados de la ciudad. Cómo llegar y qué hay cerca.',
   'al-fondo-bar': 'Bar escondido en Núñez: entrás por el restaurante Piedra Pasillo, preguntás por el bar y subís una escalera. Dónde queda, cómo llegar y qué hay cerca.',
   'bodegon-17-de-agosto': 'El bodegón del club 17 de Agosto, en Villa Pueyrredón: milanesas gigantes, parrilla y pastas para compartir. No hace falta ser socio. Cómo llegar.',
   'club-chacabuco': 'El restaurante del Club Gimnasio Chacabuco, en Miró 750: bodegón de club de barrio famoso por su tortilla de papas. Qué pedir y cómo llegar.',

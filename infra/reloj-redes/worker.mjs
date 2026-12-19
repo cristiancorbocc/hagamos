@@ -15,8 +15,10 @@ export const TURNOS_UTC = ['11:00', '13:30', '15:30', '18:30', '20:30', '21:30',
 // Robots diarios (12/12/2026): ese día GitHub salteó las corridas programadas de la agenda (03:30), Analytics (04:30)
 // y el guardián (06:00). Con una sola cron más (CRON_DIARIOS), el Worker mira a los 45 de cada hora si el robot ya
 // corrió desde su horario y, si no, lo pide. Hora UTC → workflow y desde qué minuto UTC cuenta como "ya corrió".
-export const CRON_DIARIOS = '45 6,7,9 * * *';
+export const CRON_DIARIOS = '45 3,6,7,9 * * *';
 export const ROBOTS_DIARIOS = {
+  // Pistas de redes (13/12/2026): su cron de las 00:20 de Buenos Aires no largó la primera noche.
+  3: { workflow: 'pistas-redes.yml', desde: '03:20' },
   6: { workflow: 'agenda-diaria.yml', desde: '06:30' },
   7: { workflow: 'analytics-diario.yml', desde: '07:30' },
   9: { workflow: 'guardian.yml', desde: '09:00' },
@@ -62,8 +64,24 @@ export async function robotDiario(env, scheduledTime, fetchImpl = globalThis.fet
   return `pedido ${robot.workflow}`;
 }
 
+// Alarma de robots (16/12/2026): su cron de cada 15 min la larga GitHub unas 2 veces por día, así un robot caído
+// avisaba horas tarde y el aviso seguía abierto horas después de volver a verde (#37). Con cada pedido de redes
+// (~16 por día) el Worker pide también la alarma; si ese pedido falla, el de redes no se entera.
+export const ALARMA = 'alarma.yml';
+
+/** Turno de redes y, después, la alarma de robots. Devuelve qué pidió. */
+export async function turno(env, fetchImpl = globalThis.fetch) {
+  await dispatch(env, fetchImpl);
+  try {
+    await dispatch(env, fetchImpl, ALARMA);
+    return `pedido ${WORKFLOW} y ${ALARMA}`;
+  } catch {
+    return `pedido ${WORKFLOW}`;
+  }
+}
+
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(event?.cron === CRON_DIARIOS ? robotDiario(env, event.scheduledTime) : dispatch(env));
+    ctx.waitUntil(event?.cron === CRON_DIARIOS ? robotDiario(env, event.scheduledTime) : turno(env));
   },
 };

@@ -6,7 +6,7 @@ panel antes de activar. El alta (cuenta, términos, datos de cobro) la hace el d
 
 | Prioridad | Programa | Dónde va en el sitio | Comisión (a confirmar) | Notas |
 |---|---|---|---|---|
-| 1 | **Civitatis** (directo, sin red) | `/de-visita`, `/escapadas/tigre`, `/en/day-trips` (12/12/2026; `src/config/afiliados.ts`) | 8% (<1.000 €/mes), 9% (hasta 5.000 €), 10% (más); 1 € por asistente a free tours; cookie 30 días (verificado 12/12/2026) | Pide web operativa de viajes. Paga en euros desde 50 € acumulados, transferencia (comisión mín. 2 € a cargo del afiliado); autofactura |
+| 1 | **Civitatis** (directo, sin red) | `/de-visita`, `/escapadas/tigre`, `/en/day-trips` (12/12/2026; `src/config/afiliados.ts`, código en `CIVITATIS_AFILIADO`) | 8% (<1.000 €/mes), 9% (hasta 5.000 €), 10% (más); 1 € por asistente a free tours; cookie 30 días (verificado 12/12/2026) | Pide web operativa de viajes. Paga en euros desde 50 € acumulados, transferencia (comisión mín. 2 € a cargo del afiliado); autofactura |
 | 2 | **GetYourGuide** (directo o vía Awin/Travelpayouts) | Mismas páginas, público en inglés | 5–8% según red; cookie 30 días | Fuentes no coinciden: ver el portal oficial |
 | 3 | **Viator** (Tripadvisor) | Mismas páginas | 8% directo (4% en Awin); cookie 30 días | Cobra después de la fecha del tour |
 | 4 | **Booking.com** (directo o vía Awin) | `/escapadas` (alojamiento) | Variable (4% en Awin; el directo paga parte de la comisión de Booking) | Se cobra después de la estadía; pagos lentos |

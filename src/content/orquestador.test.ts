@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarGuardian, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -84,6 +84,15 @@ describe('parte del orquestador', () => {
     expect(con('11:04').estado).toBe(VERDE);
     expect(con('11:09').estado).toBe(AMARILLO);
     expect(con('11:45').estado).toBe(ROJO);
+  });
+
+  it('mide cada red con el mismo umbral: una red atrasada con otra puntual no queda en verde (RED-21)', () => {
+    const hoy = '2026-12-09';
+    const pub = Object.fromEntries(['instagram', 'facebook', 'tiktok', 'youtube', 'threads'].map((k) => [k, { at: `${hoy}T11:01:00Z` }]));
+    pub.facebook = { at: `${hoy}T11:50:00Z` };
+    const r = evaluarTurnos([{ fecha: hoy, hora: '08:00', stem: hoy }], () => pub, '12:30');
+    expect(r.estado).toBe(ROJO);
+    expect(r.problemas.map((p: { falta: string }) => p.falta)).toEqual(['salió 50 min tarde (facebook)']);
   });
 
   it('números: tendencia, meta y tráfico por fuente', () => {
@@ -222,7 +231,77 @@ describe('fuentes abiertas de la agenda (09/12/2026: dos fuentes con 403 y el pa
     expect(r.nota).toContain('B (desde 2026-12-08, 1 d)');
     expect(r.nota).not.toContain('A (');
   });
+  it('boletería abierta hoy pero sin fichas nuevas: verde con lectura-fuentes.json (17/12/2026)', () => {
+    const viejos = [ev('Livepass', '2026-12-15'), ev('AllAccess', '2026-12-15')];
+    expect(evaluarFuentesAgenda(viejos, '2026-12-17').estado).toBe(AMARILLO);
+    const lecturas = { Livepass: '2026-12-17', AllAccess: '2026-12-17', Inventada: '2026-12-17' };
+    const r = evaluarFuentesAgenda(viejos, '2026-12-17', lecturas);
+    expect(r.estado).toBe(VERDE);
+    // una fuente que falló no figura en lecturas: sigue marcada
+    expect(evaluarFuentesAgenda(viejos, '2026-12-17', { Livepass: '2026-12-17' }).nota).toContain('AllAccess (desde 2026-12-15, 2 d)');
+  });
+  it('fuente bloqueada conocida (403 al robot): no pinta el parte pero queda en la nota (18/12/2026)', () => {
+    const viejos = [ev('AllAccess', '2026-12-17'), ev('Teatrina', '2026-12-15')];
+    expect(evaluarFuentesAgenda(viejos, '2026-12-18').estado).toBe(ROJO);
+    const r = evaluarFuentesAgenda(viejos, '2026-12-18', {}, ['AllAccess', 'Teatrina (cartelera de teatro independiente)']);
+    expect(r.estado).toBe(VERDE);
+    expect(r.nota).toContain('bloqueadas conocidas');
+    // otra fuente que no es la bloqueada sigue marcando
+    expect(evaluarFuentesAgenda([viejos[0], ev('Eventbrite', '2026-12-17')], '2026-12-18', {}, ['AllAccess']).estado).toBe(AMARILLO);
+  });
   it('rojo desde 3 días sin leer', () => {
     expect(evaluarFuentesAgenda([ev('B', '2026-12-06')], '2026-12-09').estado).toBe(ROJO);
+  });
+});
+
+describe('TikTok contado de verdad (dueño, 13/12/2026, CTR-02)', () => {
+  const H = 3600e3;
+  const base = Date.parse('2026-12-13T12:00:00Z');
+  const tt = (videosMs: number[], leido = base + 48 * H) => ({ fetchedAt: new Date(leido).toISOString(), videos: videosMs.map((ms) => ({ create_time: ms / 1000 })) });
+  it('cuenta publicado solo si la cuenta muestra un video después del envío', () => {
+    const r = evaluarTikTok([{ stem: 'a', atMs: base }, { stem: 'b', atMs: base + 2 * H }], tt([base + H]));
+    expect(r.publicados).toBe(1);
+    expect(r.perdidos).toEqual(['b']);
+    expect(r.estado).toBe(AMARILLO);
+  });
+  it('menos de 24 h sin publicar queda en bandeja, no perdido', () => {
+    const r = evaluarTikTok([{ stem: 'a', atMs: base }], tt([], base + 5 * H));
+    expect(r).toMatchObject({ enBandeja: 1, perdidos: [], estado: VERDE });
+  });
+  it('un video no se cuenta dos veces', () => {
+    const r = evaluarTikTok([{ stem: 'a', atMs: base }, { stem: 'b', atMs: base + H }], tt([base + 2 * H]));
+    expect(r.publicados).toBe(1);
+    expect(r.perdidos).toEqual(['b']);
+  });
+  it('sin datos de la cuenta, amarillo y sin inventar', () => {
+    expect(evaluarTikTok([{ stem: 'a', atMs: base }], null).estado).toBe(AMARILLO);
+  });
+  it('entra al parte en Redes', () => {
+    const { md } = armarParte({ fecha: '2026-12-13', hora: '11:30', senales: [], turnos: { estado: VERDE, vencidos: 0, problemas: [] }, cobertura: { estado: VERDE, nota: 'ok' }, feriados: [], guardian: { estado: VERDE, nota: '' }, kpi: { estado: VERDE, filas: [], alertas: [] }, produccion: { estado: VERDE, nota: '' }, pedidos: [], tiktok: { estado: VERDE, nota: '3 publicados' } });
+    expect(md).toMatch(/TikTok \(lo publica el dueño desde la bandeja\): 3 publicados/);
+  });
+});
+
+describe('piso de 1000 planes (dueño, 14/12/2026)', () => {
+  const portada = (n: string) => `<li><strong>${n}</strong> <!-- -->en la guía</li>`;
+  it('rojo debajo de 1000, amarillo debajo del colchón y verde arriba', () => {
+    expect(evaluarPisoPlanes(portada('724')).estado).toBe(ROJO);
+    expect(evaluarPisoPlanes(portada('1050')).estado).toBe(AMARILLO);
+    expect(evaluarPisoPlanes(portada('1.120'))).toMatchObject({ estado: VERDE, total: 1120 });
+  });
+  it('sin contador en la portada avisa en amarillo', () => expect(evaluarPisoPlanes('<html></html>').estado).toBe(AMARILLO));
+});
+
+describe('cola de mañana', () => {
+  const al = { id: 'redes-cola', area: 'Redes', nombre: 'Rutina de redes', arregla: 'social-media-manager', estado: VERDE, nota: 'al día' };
+  it('desde las 10:00, sin archivos de mañana, la rutina de redes va a rojo aunque la carpeta se haya tocado', () => {
+    const r = evaluarColaManana(al, { archivosManana: 0, hora: 11, manana: '2026-12-17' });
+    expect(r.estado).toBe(ROJO);
+    expect(r.nota).toContain('2026-12-17');
+  });
+  it('antes de las 10:00, o con la cola armada, no cambia; y solo mira la señal de la cola', () => {
+    expect(evaluarColaManana(al, { archivosManana: 0, hora: 8, manana: 'x' }).estado).toBe(VERDE);
+    expect(evaluarColaManana(al, { archivosManana: 6, hora: 11, manana: 'x' }).estado).toBe(VERDE);
+    expect(evaluarColaManana({ ...al, id: 'pinterest' }, { archivosManana: 0, hora: 11, manana: 'x' }).estado).toBe(VERDE);
   });
 });

@@ -1,0 +1,268 @@
+{
+ "stem": "2026-12-20",
+ "molde": "a-o-b",
+ "tipo": "segmentos",
+ "componente": "duelo",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Cut and Run",
+  "credito": "Música: «Cut and Run», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-centenario (leída 18/12/2026: 12 hectáreas diseñadas por Thays; lago con patos y peces; Anfiteatro Eva Perón, el anfiteatro a cielo abierto más grande del país, con espectáculos gratuitos; Museo Argentino de Ciencias Naturales en el perímetro; Asociación Amigos de la Astronomía con observatorio y visitas al público)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-rivadavia-0 (leída 18/12/2026: inaugurado en 1928, 6 hectáreas, diseño de Thays; lago artificial junto al anfiteatro; Monumento a la Madre de Luis Perlotti; feria de libros, revistas y discos usados todos los días; domingos feria de filatelia y numismática)"
+ ],
+ "fotos": {
+  "c1": {
+   "file": "Buenos Aires - Caballito - Parque Centenario.jpg"
+  },
+  "c2": {
+   "file": "Laguna y fuente Parque Centenario, Buenos Aires.jpg"
+  },
+  "c3": {
+   "file": "Fuente Parque Centenario, Buenos Aires 02.jpg"
+  },
+  "r1": {
+   "file": "Parque Rivadavia - Imagen aérea.jpg"
+  },
+  "r2": {
+   "file": "Parque Rivadavia - Monumento 02.JPG"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿Centenario o Rivadavia? Dos parques en Caballito. Cero tibios."
+  },
+  {
+   "k": "a",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "A: Parque Centenario. Doce hectáreas con lago, el anfiteatro a cielo abierto más grande del país y un observatorio para mirar las estrellas."
+  },
+  {
+   "k": "b",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "B: Parque Rivadavia. Desde 1928, con lago, monumento y feria de libros y discos usados. Y los domingos, sellos y monedas."
+  },
+  {
+   "k": "duelo",
+   "gap": 0.5,
+   "minBeats": 6,
+   "texto": "Estrellas contra libros. Anfiteatro contra feria. Elegí."
+  },
+  {
+   "k": "porteno",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Qué porteño sos? Si sos de mate, sol y ronda de amigos, sos A. Si sos de revolver puestos hasta encontrar un tesoro, sos B."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Comentá A o B. Y bancate los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Los dos parques, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@b",
+ "corte": {
+  "gancho": {
+   "a": [
+    "¿CENTENARIO"
+   ],
+   "b": [
+    "¿O",
+    "RIVADAVIA?"
+   ],
+   "enB": "@intro:Rivadavia",
+   "tTibios": "@intro:tibios",
+   "sello": "CERO TIBIOS"
+  },
+  "lados": [
+   {
+    "letra": "A",
+    "nombre": [
+     "PARQUE",
+     "CENTENARIO"
+    ],
+    "tNombre": "@a:Centenario",
+    "ilustrativa": false,
+    "t": "@a",
+    "fin": "@b",
+    "chips": [
+     {
+      "t": "12 HECTÁREAS",
+      "en": "@a:Doce"
+     },
+     {
+      "t": "ANFITEATRO GIGANTE",
+      "en": "@a:anfiteatro"
+     },
+     {
+      "t": "OBSERVATORIO",
+      "en": "@a:observatorio"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.43
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:c2"
+     },
+     {
+      "src": "@foto:c3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "credito": "@credito:c3"
+     }
+    ]
+   },
+   {
+    "letra": "B",
+    "nombre": [
+     "PARQUE",
+     "RIVADAVIA"
+    ],
+    "tNombre": "@b:Rivadavia",
+    "ilustrativa": false,
+    "t": "@b",
+    "fin": "@duelo",
+    "chips": [
+     {
+      "t": "DESDE 1928",
+      "en": "@b:1928"
+     },
+     {
+      "t": "MONUMENTO",
+      "en": "@b:monumento"
+     },
+     {
+      "t": "LIBROS Y DISCOS",
+      "en": "@b:libros"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:r1"
+     },
+     {
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.46,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:r2"
+     }
+    ]
+   }
+  ],
+  "duelo": {
+   "t": "@duelo",
+   "filas": [
+    {
+     "a": "ESTRELLAS",
+     "b": "LIBROS",
+     "enA": "@duelo:Estrellas",
+     "enB": "@duelo:libros"
+    },
+    {
+     "a": "ANFITEATRO",
+     "b": "FERIA",
+     "enA": "@duelo:Anfiteatro",
+     "enB": "@duelo:feria"
+    }
+   ]
+  },
+  "porteno": {
+   "t": "@porteno",
+   "a": [
+    "MATE, SOL",
+    "Y RONDA"
+   ],
+   "b": [
+    "CAZADOR",
+    "DE TESOROS"
+   ],
+   "enA": "@porteno:A",
+   "enB": "@porteno:B"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "COMENTÁ",
+    "A O B"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Los dos parques,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

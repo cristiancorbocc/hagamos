@@ -1,14 +1,11 @@
 {
   "fotos": [],
   "maxUpscale": 1.15,
-  "guion": "42b4acb8751648c1",
-  "at": "2026-12-12T17:15:18.038Z",
+  "guion": "4c962072d38163a8",
+  "numeros": [],
+  "at": "2026-12-14T05:03:04.768Z",
   "zonas": "2026-12-11-maqueta",
-  "zonaSegura": [],
-  "sinMapa": [
-    "cafe-rivas",
-    "pirilo",
-    "doppelganger",
-    "bar-sur"
+  "zonaSegura": [
+    "portada · 58 restaurantes en la Guía M: 17 px bajo los botones de la derecha"
   ]
 }

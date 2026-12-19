@@ -8,6 +8,7 @@ import type { Mission } from "../domain/types";
 import { POSTS, postPath, type Block, type Post } from "../blog/posts";
 import { PLACES, placePath } from "../places/places";
 import { withGlance } from "../blog/glance";
+import { resolveRelated } from "../blog/related";
 import { absoluteUrl } from "./meta";
 
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
@@ -132,7 +133,7 @@ export function postMarkdown(p: Post, missions: readonly Mission[]): string {
     "",
     ...meta.map((m) => `- ${m}`),
     "",
-    ...withGlance(p).blocks
+    ...withGlance(resolveRelated(p)).blocks
       .map((b) => blockMd(b, missions, en))
       .filter(Boolean)
       .flatMap((t) => [t, ""]),

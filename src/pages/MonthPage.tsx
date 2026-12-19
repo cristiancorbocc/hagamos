@@ -1,9 +1,9 @@
 import { PageHeading } from '../components/PageHeading';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, vigente } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath, groupByCategory } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { FECHAS, fechasCercanas, findesListados } from '../events/fechas';
-import { monthEvents, monthName, monthPath, monthsFor, monthSummary } from '../events/month';
+import { masAdelante, monthEvents, monthName, monthPath, monthsFor, monthSummary } from '../events/month';
 import { eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
 import { Link } from '../router';
@@ -48,6 +48,8 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
     ...FECHAS.filter((f) => !f.finde && f.dates.some((d) => d.slice(0, 7) === ym && d < today) && !fechasCercanas(today).some((x) => x.fecha.slug === f.slug)).map((fecha) => ({ fecha })),
   ];
   const other = ym === current ? next : current;
+  // Solo lo que tiene ficha (dentro de la ventana de la agenda): un show de mayo anunciado en diciembre no se linkea todavía.
+  const adelante = ym === next ? masAdelante(events, ym).filter((e) => vigente(e, today)) : [];
 
   return (
     <div className="agenda">
@@ -152,6 +154,22 @@ export function MonthPage({ ym, events = AGENDA_EVENTS, now }: { ym: string; eve
             {fechas.map(({ fecha }) => (
               <li key={fecha.slug}>
                 <Link to={`/agenda/${fecha.slug}`}>Qué hacer {fecha.name.startsWith('el ') ? fecha.name : `en ${fecha.name}`} en Buenos Aires</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {adelante.length > 0 && (
+        <section className="home-city" aria-labelledby="mes-adelante">
+          <h2 id="mes-adelante" className="section-title">
+            Más adelante
+          </h2>
+          <ul>
+            {adelante.map((e) => (
+              <li key={e.id}>
+                <Link to={agendaPath(e.id)}>{displayTitle(e.title)}</Link> · {formatDates(e, today)}
+                {e.venue ? ` · ${e.venue}` : ''}
               </li>
             ))}
           </ul>

@@ -1,8 +1,220 @@
 # Historial vivo del motor de crecimiento
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y rutina "mejora diaria" en la nube). Lo más
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
+
+## 2026-12-19 (sábado, 29 °C, lluvia 14 %; el lunes 33 °C y 61 %)
+
+### #44 · Calor con tormenta a la tarde: "Hoy hace calor, estas ideas refrescan" en la portada y `/agenda/hoy`
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** cuando el pronóstico da 30 °C o más, un aviso corto arriba de la lista sugiere planes con sombra, agua o bajo techo (piletas, heladerías, museos, cines) y manda a la guía de piletas.
+- **Por qué mueve la aguja:** foto del día: máx. 33 °C el lunes y 29 a 33 °C toda la semana; la guía de piletas es la 3.ª entrada del mes (19 sesiones) y tiene 418 impresiones.
+- **Qué archivos toca:** `src/pages/` (portada y agenda de hoy), `src/domain/` (regla de calor), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics a la guía de piletas y a fichas bajo techo (evento `explore`), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: se carga aparte.
+- **Plan técnico:** 1. Reusar el pronóstico ya cargado. 2. Regla de umbral con test. 3. QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #45 · SEO/GEO: ficha de Open Park Land con respuesta directa y FAQ
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento
+- **Qué es:** subir `/lugares/open-park-land` con una respuesta de 40 a 60 palabras arriba (qué es, dónde, para quién), FAQ de 3 preguntas y enlaces desde guías de planes con chicos y de verano.
+- **Por qué mueve la aguja:** foto del día: 372 impresiones en posición 11,6, justo fuera de la primera página.
+- **Qué archivos toca:** `src/places/details.ts`, `src/seo/quickWins.ts`, guías del blog, test.
+- **Impacto esperado:** posición media a 10 o mejor (Search Console), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo; solo datos de la fuente oficial, sin precios.
+- **Plan técnico:** 1. Re-verificar la fuente. 2. Texto propio y FAQ. 3. Links internos y check de SEO.
+- **Estado:** Propuesta
+
+### #46 · Marketing: "Mandar el plan de Navidad al grupo" en `/agenda/navidad` y `/agenda/nochebuena`
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir
+- **Qué es:** botón que arma por WhatsApp un mensaje con 3 planes confirmados del 24, 25 o 31 y el link con `utm_campaign=navidad`, igual que el del finde.
+- **Por qué mueve la aguja:** exploración: las redes traen 40 de 457 sesiones y las fechas de fiestas son el pico de planificación en grupo; la página de Navidad aún no mide compartidos.
+- **Qué archivos toca:** `src/events/` (mensaje), páginas de fecha especial, `docs/ANALYTICS_EVENTOS.md`, test.
+- **Impacto esperado:** eventos `share` con `type=navidad` y sesiones con esa campaña, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo; sin datos personales.
+- **Plan técnico:** 1. Reusar `mensajeFinde.ts`. 2. Parámetros y evento `share`. 3. Test y QA en celular.
+- **Estado:** Propuesta
+
+## 2026-12-18 (jueves, 27 °C, lluvia 94 %; el viernes 3 % y el sábado 41 %)
+
+### #41 · Finde con lluvia partida: "Sábado seco, domingo con lluvia" en `/agenda/este-finde`
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** la página del finde muestra el pronóstico de cada día (viernes a domingo) y, en el día con 60 % o más de lluvia, reemplaza la lista por "Bajo techo" y deja al aire libre en el día seco.
+- **Por qué mueve la aguja:** foto del día: lluvia 94 % hoy, 3 % el viernes y 41 % el sábado; `/agenda/este-finde` tiene 238 impresiones y es la 5.ª página en Google; 141 actividades en 3 días.
+- **Qué archivos toca:** `src/pages/` de agenda, `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más pasos de la página del finde a una ficha (evento `explore`), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: se carga aparte.
+- **Plan técnico:** 1. Reusar el pronóstico de Open-Meteo ya cargado. 2. Agrupar por día. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #42 · SEO/GEO: guía "Qué hacer este finde" para lo que Google ya muestra de Time Out y Meteored
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento
+- **Qué es:** subir la página `/agenda/este-finde` a respuesta directa en las primeras 50 palabras ("este finde hay N planes, X gratis") con la fecha de verificación y FAQ de 3 preguntas.
+- **Por qué mueve la aguja:** foto del día: 238 impresiones en posición 9,4 y Organic Search trae 240 de 431 sesiones; para "qué hacer este finde" el analista no nos encuentra entre los resultados.
+- **Qué archivos toca:** `src/seo/meta.ts`, página del finde, `src/blog/quality.test.ts` si aplica.
+- **Impacto esperado:** posición media de la página (Search Console), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo.
+- **Plan técnico:** 1. Párrafo con cifras reales del día. 2. FAQ y JSON-LD. 3. Check de SEO.
+- **Estado:** Propuesta
+
+### #43 · Marketing: "Mandar la salida del finde" con link medible desde `/agenda/gratis`
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir
+- **Qué es:** botón que arma un mensaje de WhatsApp con los 3 planes gratis más cercanos y el link con `utm_source=whatsapp`.
+- **Por qué mueve la aguja:** foto del día: 24 actividades gratis confirmadas; `/agenda/gratis` tiene 12 sesiones de entrada y Direct pesa 145 de 431 sesiones (el boca a boca ya funciona).
+- **Qué archivos toca:** `src/events/` (mensajes de compartir ya existentes), página gratis, test.
+- **Impacto esperado:** sesiones con `utm_source=whatsapp` a `/agenda/gratis`, a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** bajo; sin datos personales.
+- **Plan técnico:** 1. Reusar `mensajeFinde.ts`. 2. Botón y evento `share`. 3. Test.
+- **Estado:** Propuesta
+
+## 2026-12-16 (miércoles, 29 °C, lluvia 0 %; el jueves 66 % y el viernes 84 %)
+
+### #38 · Aviso de lluvia en la agenda: "Mañana llueve, estos planes siguen"
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** en `/agenda` y `/agenda/este-finde`, cuando el pronóstico de mañana o pasado tiene 60 % o más de lluvia, una franja arriba ofrece el filtro "bajo techo" ya aplicado con un toque.
+- **Por qué mueve la aguja:** foto del día: el jueves 17 llueve 66 % y el viernes 18 84 %; hay 91 actividades en los próximos 3 días y `/agenda/este-finde` suma 237 impresiones en Google.
+- **Qué archivos toca:** `src/pages/` de agenda, `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** uso del filtro "bajo techo" desde la franja (evento `filtro`), a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial en 145,8 de 150 kB: se carga aparte.
+- **Plan técnico:** 1. Reusar el pronóstico del aviso de Lugares. 2. Franja con enlace al filtro. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #39 · SEO/GEO: ficha de agenda `/agenda/tba-qw6co2` con la respuesta directa arriba
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento en buscadores
+- **Qué es:** las 2 fichas con más impresiones (`tba-qw6co2`: 1.517 y `tba-1amf7xu`: 488, pos. 9,2) llevan arriba una frase con qué es, dónde y qué días, y su FAQ con la fuente.
+- **Por qué mueve la aguja:** foto del día: son las dos páginas con más impresiones del sitio y están en el borde de la primera página.
+- **Qué archivos toca:** `src/seo/meta.ts`, `src/pages/` de agenda, test.
+- **Impacto esperado:** CTR y posición en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** no inventar datos: solo lo que dice la fuente.
+- **Plan técnico:** 1. Ver qué son esas fichas. 2. Respuesta directa y FAQ. 3. Auditoría `check-seo`.
+- **Estado:** Propuesta
+
+### #40 · Marketing: "Mandar este plan por WhatsApp" en cada ficha de lugar
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir y volver
+- **Qué es:** botón en las fichas de lugar que arma un mensaje corto con nombre, barrio y link con UTM, sin horarios ni precios.
+- **Por qué mueve la aguja:** foto del día: 138 sesiones directas de 374 (señal de que se pasan links) y solo 27 de redes; el botón de "Mi finde" ya existe.
+- **Qué archivos toca:** `src/pages/` de lugares, `src/events/mensajeFinde.ts` (reuso), test.
+- **Impacto esperado:** evento `share` con `type=lugar`, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** ninguno en JS inicial.
+- **Plan técnico:** 1. Reusar el armado del mensaje. 2. Botón táctil de 44 px. 3. Test y QA.
+- **Estado:** Propuesta
+
+## 2026-12-15 (martes, 28 °C, lluvia 4 %; el jueves 28 % y el viernes 78 %)
+
+### #35 · Plan para el viernes de lluvia: "Esta semana si llueve" en la portada
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** cuando el pronóstico de los próximos 3 días trae lluvia de 60 % o más, la portada muestra un bloque con 4 planes bajo techo de la agenda y de Lugares, con el día de la lluvia.
+- **Por qué mueve la aguja:** foto del día: el viernes 18 llueve 78 % y la portada concentra 102 de 333 sesiones del mes; hoy el aviso "Si llueve" solo aparece el mismo día.
+- **Qué archivos toca:** `src/pages/Home.tsx` (carga aparte), `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics a fichas desde la portada los días de lluvia; evento `filtro` con `bajo_techo_portada`, a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial en 145,8 de 150 kB: el bloque se carga aparte.
+- **Plan técnico:** 1. Usar el pronóstico que ya trae el aviso de Lugares. 2. Elegir 4 planes con `INDOOR_KINDS`. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #36 · SEO/GEO: títulos con fecha y lugar en las fichas de agenda de la semana que viene
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento en buscadores
+- **Qué es:** para toda ficha de agenda que empieza en los próximos 14 días, el título lleva lugar y días ("X en Sala: 17 al 19 de diciembre"), como se hizo hoy con Margarita y la Floralis.
+- **Por qué mueve la aguja:** foto del día: la ficha `/agenda/tba-qw6co2` suma 1.435 impresiones en pos. 9,3 y `/agenda/tba-1amf7xu` 425 en pos. 9,4; las dos con muy pocos clics.
+- **Qué archivos toca:** `src/seo/meta.ts` (`eventSeoTitles`), test.
+- **Impacto esperado:** CTR de las fichas en pos. 8 a 10; se mide en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** títulos largos: se recortan con `seoTitle`.
+- **Plan técnico:** 1. Generalizar el mapa de excepciones a una regla por fecha. 2. Test con 3 casos. 3. Auditoría `check-seo`.
+- **Estado:** Propuesta
+
+### #37 · Marketing: tarjeta "Los 3 gratis de hoy" para mandar por WhatsApp
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir y volver
+- **Qué es:** un botón en `/agenda/gratis` que arma un mensaje con las 3 actividades gratis confirmadas de hoy, con link y UTM, listo para mandar al grupo.
+- **Por qué mueve la aguja:** foto del día: 22 actividades gratis confirmadas en los próximos 3 días y `/agenda/gratis` entre las 5 entradas principales (11 sesiones); el botón de "Mi finde" ya existe y reutiliza `mensajeFinde.ts`.
+- **Qué archivos toca:** `src/events/`, `src/pages/` de agenda, test.
+- **Impacto esperado:** evento `share` con `type=gratis`; se mide a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** ninguno en JS inicial.
+- **Plan técnico:** 1. Variante de `mensajeFinde.ts` con filtro gratis. 2. Botón. 3. Test y QA.
+- **Estado:** Propuesta
+
+## 2026-12-14 (lunes)
+
+### #32 · Búsqueda sin resultado: sugerencias y atajos en vez de pantalla vacía
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** cuando la búsqueda interna no encuentra nada, mostrar los términos más cercanos, las categorías y 3 atajos (hoy, gratis, bajo techo) en lugar de un vacío.
+- **Por qué mueve la aguja:** foto del día: 2 búsquedas internas sin resultado en el mes; cada una es alguien que quería algo y se fue.
+- **Qué archivos toca:** `src/pages/` de búsqueda, `src/domain/`, `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** menos salidas desde búsquedas vacías; se mide con el evento de búsqueda sin resultado a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** no sumar JS inicial (145,8 de 150 kB).
+- **Plan técnico:** 1. Sugerencias por coincidencia aproximada con datos ya cargados. 2. Atajos. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #33 · Fichas de agenda con más impresiones: título y descripción con la búsqueda real
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A7 Google
+- **Qué es:** revisar título, descripción y primer párrafo de las 3 fichas de agenda con más impresiones y posición cerca de 9 para pasar a primera página.
+- **Por qué mueve la aguja:** foto del día: `/agenda/tba-qw6co2` 1.435 impresiones (pos. 9,3), `/agenda/tba-1amf7xu` 425 (pos. 9,4) y una tercera con 412 (pos. 9,4).
+- **Qué archivos toca:** `src/seo/`, `src/events/`, test de SEO.
+- **Impacto esperado:** subir 1 a 3 puestos y más clics; se mide en Search Console a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** sin horarios ni precios en el título.
+- **Plan técnico:** 1. Mirar las consultas reales. 2. Reescribir meta. 3. Check.
+- **Estado:** Propuesta
+
+### #34 · "Mandar esta guía por WhatsApp" al final de cada guía del blog
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión
+- **Qué es:** botón al final de las guías con texto corto y link con `utm_source=whatsapp`.
+- **Por qué mueve la aguja:** foto del día: la guía de piletas tiene 391 impresiones y 13 sesiones; solo 16 de 327 sesiones vienen de redes y la gente planea en grupo.
+- **Qué archivos toca:** `src/pages/` del blog, `docs/ANALYTICS_EVENTOS.md`, test.
+- **Impacto esperado:** sesiones directas con UTM de WhatsApp; se mide con el evento `share` a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** sin datos personales.
+- **Plan técnico:** 1. Reusar el botón de #28. 2. Evento. 3. Test.
+- **Estado:** Propuesta
+
+## 2026-12-13 (domingo, lluvia 59 %; el lunes 69 % y el martes 14 %)
+
+### #29 · "Gratis hoy": atajo fijo en la portada a las actividades gratis confirmadas
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir · nota 6 → 7
+- **Qué es:** un chip "Gratis hoy" en la portada que abre la agenda con el filtro gratis y la fecha de hoy ya puestos, con el conteo real ("17 confirmadas") sin prometer nada que su fuente no diga.
+- **Por qué mueve la aguja:** foto del día: 17 actividades gratis confirmadas en los próximos 3 días y `/agenda/gratis` ya trae 11 entradas sin ayuda; la portada recibe 97 de 306 sesiones y hoy no ofrece ese atajo.
+- **Qué archivos toca:** `src/pages/Home.tsx` (chip diferido), `src/events/` (conteo), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** más clics de la portada a la agenda gratis; se mide con el evento `filtro` a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial en 145,8 de 150 kB: cargar aparte.
+- **Plan técnico:** 1. Conteo con la agenda ya cargada en el servidor. 2. Chip con enlace `?gratis=1&fecha=hoy`. 3. Test y QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #30 · Guía del finde largo → "Qué hacer este fin de semana en Buenos Aires" que se renueva sola
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A7 Google · nota 4 → 5
+- **Qué es:** convertir la guía del finde largo (pasó el feriado) en una página permanente de "este finde" con título y bloque de planes que cambian cada semana desde la agenda confirmada, más FAQ.
+- **Por qué mueve la aguja:** foto del día: la guía del finde largo suma 164 impresiones en la posición 9,2 y la consulta semanal es evergreen; hoy esa autoridad se pierde al vencer el feriado.
+- **Qué archivos toca:** `src/blog/articulos/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires.ts` (o página nueva), `src/seo/`, test de calidad.
+- **Impacto esperado:** mantener y subir las 164 impresiones a primera página; se mide en Search Console a los 14 días.
+- **Esfuerzo:** mediano. **Riesgo:** redirecciones: conservar la URL actual.
+- **Plan técnico:** 1. Bloque dinámico desde la agenda. 2. Título y FAQ. 3. Enlaces desde la portada y la agenda. 4. Check.
+- **Estado:** Propuesta
+
+### #31 · Resultado de "Armá tu salida" para mandar por WhatsApp con link medible
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A6 Difusión · nota 3 → 4
+- **Qué es:** al terminar Armá tu salida, un botón "Mandar esta salida" con texto corto y link con `utm_source=whatsapp` que reabre la misma salida para el grupo.
+- **Por qué mueve la aguja:** foto del día: solo 15 de 306 sesiones vienen de redes; salir se decide en grupo y hoy el resultado no se comparte (exploración: no hay dato de uso del flujo en la foto).
+- **Qué archivos toca:** `src/pages/` de Armá tu salida, `docs/ANALYTICS_EVENTOS.md`, test.
+- **Impacto esperado:** sesiones directas con UTM de WhatsApp; se mide con el evento `share` a los 14 días.
+- **Esfuerzo:** chico. **Riesgo:** sin datos personales; el texto no lleva precios ni horarios.
+- **Plan técnico:** 1. Reusar `mensajeFinde.ts`. 2. Botón y link con la selección. 3. Evento y test.
+- **Estado:** Propuesta
 
 ## 2026-12-12 (sábado, lluvia 8 %; el domingo 49 % y el lunes 68 %)
 

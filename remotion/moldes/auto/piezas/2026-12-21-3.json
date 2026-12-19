@@ -1,0 +1,370 @@
+{
+ "stem": "2026-12-21-3",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Ready Aim Fire",
+  "bpm": 172,
+  "credito": "Música: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-etnogr%C3%A1fico-juan-b-ambrosetti (leída 19/12/2026: Moreno 350, Monserrat; creado en 1904 por la Facultad de Filosofía y Letras de la UBA; la Legislatura porteña lo declaró sitio de Interés Cultural; colecciones arqueológicas y antropológicas con arte plumario del Chaco, cerámica precolombina, tejidos andinos, tallas africanas y de la isla de Pascua y un ataúd egipcio de la Dinastía XXVI)",
+  "https://museo.filo.uba.ar/ (sitio oficial, leído 19/12/2026: Museo Etnográfico J. B. Ambrosetti, Moreno 350; colecciones arqueológicas, etnográfica y de antropología biológica; «Un recorrido por el Museo en 10 objetos»)"
+ ],
+ "fotos": {
+  "fac": {
+   "file": "MuseoEtnografico001.JPG"
+  },
+  "eti": {
+   "file": "Museo Etnográfico de la UBA.JPG"
+  },
+  "moa": {
+   "file": "Fat wooden Moai.JPG"
+  },
+  "dos": {
+   "file": "Two moai statuettes.JPG"
+  },
+  "but": {
+   "file": "Butsudan Shin Shu, Museo Etnográfico UBA, Ambrosetti.jpg"
+  },
+  "sel": {
+   "file": "Selknam bow.JPG"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "gap": 0.3,
+   "texto": "¿Semana de rutina? En Monserrat hay un museo con un ataúd egipcio de verdad.",
+   "at": 0,
+   "pad": 0.02
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Uno: andá por lo raro. Arte plumario del Chaco, cerámica precolombina y tejidos andinos."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Dos: buscá el ataúd egipcio. Es de la Dinastía veintiséis, y está en pleno Monserrat."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Tres: mirá figuras de la Isla de Pascua. Y también tallas africanas, a metros de la Manzana de las Luces."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 10,
+   "texto": "De yapa: nació en 1904 en la Facultad de Filosofía y Letras. Y la Legislatura lo declaró de Interés Cultural."
+  },
+  {
+   "k": "fin",
+   "gap": 0.35,
+   "minBeats": 10,
+   "texto": "Guardalo y mandáselo al que se aburre. Confirmá los días en la fuente.",
+   "pad": 0.15
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "MUSEO ETNOGRÁFICO",
+   "lineas": [
+    {
+     "t": "UN MUSEO",
+     "en": 0
+    },
+    {
+     "t": "EN MONSERRAT",
+     "en": "@intro:Monserrat"
+    }
+   ],
+   "tError": "@intro:egipcio",
+   "sello": [
+    "ATAÚD",
+    "EGIPCIO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:fac",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.49
+     },
+     "credito": "@credito:fac"
+    },
+    {
+     "src": "@foto:moa",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.4,
+      "w": 0.44
+     },
+     "credito": "@credito:moa"
+    },
+    {
+     "src": "@foto:eti",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.44
+     },
+     "credito": "@credito:eti"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ANDÁ POR",
+     "LO RARO"
+    ],
+    "tTitulo": "@uno:raro",
+    "chips": [
+     {
+      "t": "ARTE PLUMARIO",
+      "en": "@uno:plumario"
+     },
+     {
+      "t": "TEJIDOS ANDINOS",
+      "en": "@uno:tejidos"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:sel",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:sel"
+     },
+     {
+      "src": "@foto:but",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:but"
+     }
+    ],
+    "resumen": "ANDÁ POR LO RARO"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "BUSCÁ EL",
+     "ATAÚD"
+    ],
+    "tTitulo": "@dos:buscá",
+    "chips": [
+     {
+      "t": "DINASTÍA XXVI",
+      "en": "@dos:Dinastía"
+     },
+     {
+      "t": "MONSERRAT",
+      "en": "@dos:Monserrat"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:eti",
+      "a": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.45,
+       "w": 0.39
+      },
+      "credito": "@credito:eti"
+     },
+     {
+      "src": "@foto:fac",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.44
+      },
+      "credito": "@credito:fac"
+     }
+    ],
+    "resumen": "BUSCÁ EL ATAÚD"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "ISLA DE",
+     "PASCUA"
+    ],
+    "tTitulo": "@tres:figuras",
+    "chips": [
+     {
+      "t": "TALLAS AFRICANAS",
+      "en": "@tres:africanas"
+     },
+     {
+      "t": "LAS LUCES",
+      "en": "@tres:Luces"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:moa",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.4,
+       "w": 0.44
+      },
+      "credito": "@credito:moa"
+     },
+     {
+      "src": "@foto:dos",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:dos"
+     }
+    ],
+    "resumen": "FIGURAS DE PASCUA"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "NACIÓ EN",
+    "1904"
+   ],
+   "tTitulo": "@yapa:1904",
+   "chips": [
+    {
+     "t": "FILOSOFÍA Y LETRAS",
+     "en": "@yapa:Filosofía"
+    },
+    {
+     "t": "INTERÉS CULTURAL",
+     "en": "@yapa:Interés"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:eti",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:eti"
+    },
+    {
+     "src": "@foto:sel",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:sel"
+    }
+   ],
+   "resumen": "EL MUSEO DE LA UBA"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO AL",
+    "QUE SE ABURRE"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

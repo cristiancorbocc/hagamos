@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-17",
+  "publishAt": "22:00",
+  "pillar": "Marca",
+  "molde": "marca",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Qué hay para hacer cerca tuyo? El mapa de Che, hagamos #Shorts",
+    "description": "Abrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío» y ves lo que tenés a unas cuadras; filtrá por comer, salir o aire libre, y cada punto te lleva a su ficha, con cómo llegar. Sin cuenta y sin vueltas: https://www.chehagamos.com/mapa\n\n#buenosaires #quehacerenbuenosaires #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/mapa",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-14",
+    "que": "Formato 14 «Che, hagamos: la marca» (contenido comercial), pieza 4: el Mapa (lugares, planes de la semana y escapadas; «Cerca mío» con lo que hay a unas cuadras; filtros comer, salir y aire libre; cada punto lleva a su ficha con cómo llegar). Mismo oficio que los comerciales 1 a 3. Capturas reales del sitio del 16/12/2026 (ubicación simulada en Palermo Soho), sin cifras del día.",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://www.chehagamos.com/mapa"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El mapa de Buenos Aires",
+      "subtitle": "Tu plan, a unas cuadras"
+    },
+    {
+      "kind": "closing",
+      "title": "Tu plan, a unas cuadras",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Qué hay para hacer cerca tuyo?\n\nAbrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío», filtrá por comer, salir o aire libre, y cada punto te lleva a su ficha con cómo llegar. Sin cuenta y sin vueltas.\n\nTu plan, a unas cuadras: chehagamos.com\n\n#buenosaires #quehacerenbuenosaires #planesbuenosaires"
+  },
+  "facebook": {
+    "text": "¿Qué hay para hacer cerca tuyo? Abrí el mapa de Buenos Aires: tocá «Cerca mío», filtrá por comer, salir o aire libre y cada punto te lleva a su ficha con cómo llegar. Sin cuenta: https://www.chehagamos.com/mapa"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Qué hay cerca tuyo?",
+    "caption": "Tocá «Cerca mío» y mirá lo que tenés a unas cuadras. Sin cuenta. #buenosaires #planes #quehacer"
+  },
+  "creditos": "Fotos (Wikimedia Commons): Roberto Fiadone CC BY-SA 3.0 y 4.0; ProtoplasmaKid, FLfotos, Hersims y Sally V CC BY-SA 4.0; Jorge Láscar CC BY-SA 3.0; Green Mostaza CC BY 4.0; Miguel CC BY-SA 2.0; Liam Quinn CC BY-SA 2.0; Deensel CC BY 2.0. Capturas reales de chehagamos.com; mapa © colaboradores de OpenStreetMap. Música: Stylish Beat, prettyjohn1 (Pixabay).",
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  }
+}

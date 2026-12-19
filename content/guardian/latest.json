@@ -1,32 +1,41 @@
 {
- "generatedAt": "2026-12-12T14:42:27.086Z",
+ "generatedAt": "2026-12-19T14:57:48.549Z",
  "base": "https://www.chehagamos.com",
- "pages": 1197,
- "seconds": 301,
- "pageProblems": [],
+ "pages": 2000,
+ "seconds": 334,
+ "pageProblems": [
+  {
+   "url": "https://www.chehagamos.com/agenda/diciembre-2026",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/agenda/teatrina-km8h1w",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  },
+  {
+   "url": "https://www.chehagamos.com/planes/palermo-lluvia",
+   "problems": [
+    "dice “app” en el texto visible"
+   ]
+  }
+ ],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
   {
-   "url": "https://www.argentina.gob.ar/node/506802",
-   "what": "lugar museo-historico-nacional",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://www.centroculturalrecoleta.org/agenda/ciclos/sabados-de-superaccion",
-   "what": "agenda cur-prisionero-de-zenda-recoleta-2026-12-12",
-   "status": "error: ERR_SSL_WRONG_VERSION_NUMBER"
-  },
-  {
-   "url": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
-   "what": "agenda cur-bom-lali-miranda-movistar-arena",
-   "status": "error: TypeError"
+   "url": "https://www.virasorobar.com.ar/eventos.php",
+   "what": "lugar virasoro-bar",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
    "what": "agenda cur-rush-movistar-arena-2027",
-   "status": "error: ETIMEDOUT"
+   "status": "error: TypeError"
   },
   {
    "url": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14",

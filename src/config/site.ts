@@ -14,6 +14,29 @@ export const META_PIXEL_ID = '4028152460655128';
 export const CONTACT_EMAIL = 'chehagamos@gmail.com';
 export const contactLink = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
+/**
+ * Publicidad (dueño, 17/12/2026): el único contacto es por mail. El asunto fijo es lo que busca el robot de mails
+ * (`che-hagamos-contactos-comerciales`, diario 08:30) para avisarle al dueño. No cambiarlo sin cambiar
+ * también esas tareas.
+ */
+export const PUBLICIDAD_ASUNTO = 'Publicidad en Che, hagamos';
+export const PUBLICIDAD_CUERPO = [
+  'Hola, quiero anunciar en Che, hagamos.',
+  '',
+  'Marca o lugar:',
+  'Rubro:',
+  'Web o Instagram:',
+  'Qué me interesa (tarjeta destacada, banner, video, carrusel, guía, nota patrocinada o lo que recomienden):',
+  'Fechas o duración:',
+  'Nombre y teléfono (opcional):',
+].join('\n');
+export const publicidadLink = () =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(PUBLICIDAD_ASUNTO)}&body=${encodeURIComponent(PUBLICIDAD_CUERPO)}`;
+/** Media kit en PDF (sin precios ni números de tráfico por ahora, dueño 17/12/2026). Lo arma scripts/publicidad/media-kit.mjs. */
+export const MEDIA_KIT_PDF = '/publicidad/media-kit-che-hagamos.pdf';
+/** Ficha técnica para anunciantes: qué mandar para cada espacio, imagen o video (17/12/2026). */
+export const ESPECIFICACIONES_PDF = '/publicidad/especificaciones-che-hagamos.pdf';
+
 /** Redes oficiales (las maneja el Social Media Manager). Van en el pie y en los datos estructurados (sameAs). */
 export const SOCIAL_PROFILES = [
   { name: 'Instagram', handle: '@chehagamos', url: 'https://www.instagram.com/chehagamos/' },

@@ -11,6 +11,13 @@ chehagamos.com. Esta skill manda sobre cualquier consejo de las skills genérica
 que se usan como consulta. Nunca afloja las reglas fijas: plantilla aprobada (voz de Elena, subtítulos abajo, cierre a
 la web), fotos reales, nada inventado, sin precios ni horarios garantizados, contexto calendario, zonas seguras.
 
+**Dueño, 13/12/2026** (0 compartidos en 60 piezas, carruseles de IG con 5 a 8 de alcance, los mismos parques): **nada
+repetido en el mes** (lugar 30 días, tema una vez por semana: `sin-repetir.mjs`, lo frena `validate.mjs`), **Instagram
+solo reels**, **6 por día del 14/12 al 31/12 y 4 desde el 01/01/2027** (dueño, 13/12 tarde; moldes aprobados en `docs/REDES_MOLDES.md`), historia o "ayer y hoy" hasta 2 por semana sin lugares
+repetidos, opinión editorial en Threads con argumento y sin rankings inventados, estudio de cuentas mensual con la vara
+del dueño (`content/social/referentes/cuentas.json`, `vara`: influencers con cara, no para copiar) y grupos de Facebook
+no viables (Meta sacó la API de grupos el 22/04/2024). Detalle: `docs/REDES_PLAYBOOK.md` §4.
+
 ## 1. La pregunta de cada pieza
 "¿Dónde la ve alguien que no nos conoce, y por qué se queda?" Si la respuesta es "solo en el perfil" o "solo la ven
 los seguidores", esa pieza no va (hoy). Métrica principal: **alcance a no seguidores** y **personas que llegan al
@@ -20,11 +27,11 @@ sitio** por pieza (`por-pieza.mjs`); después, retención y compartidos. Los "me
 
 | Red | Dónde nos ve gente nueva | Pieza | Qué no sirve hoy |
 |---|---|---|---|
-| Instagram | Reels (pestaña y Explorar) y **reels de prueba** (solo no seguidores) | Reel 12–20 s, en loop | Carrusel (casi solo seguidores; vuelve cuando haya a quién retener) |
+| Instagram | Reels (pestaña y Explorar) y **reels de prueba** (solo no seguidores) | Reel 12–20 s, en loop | Carrusel: prohibido desde el 14/12/2026 (dueño; 5 a 8 de alcance contra ~70 de los reels) |
 | TikTok | "Para ti" y **buscador** | Video 20–35 s o modo foto (también entra al "Para ti") | Videos sin palabras de búsqueda |
 | YouTube | Feed de Shorts, **búsqueda** y Google; tráiler del canal | Short con título buscable + video largo atemporal | Resumen del finde (vence y nadie lo busca) |
 | Facebook | Reels recomendados | Reel con subtítulos y más datos útiles (público 35–65) | Post de texto o link solo |
-| Threads | Recomendados y etiqueta de tema | Texto primero (`threads.mjs`) | — |
+| Threads | Recomendados y etiqueta de tema | Texto primero (`threads.mjs`); opinión editorial con argumento OK (dueño, 13/12/2026) | Rankings inventados |
 | Pinterest | Búsqueda (atemporal) | Pin 2:3 propio (`docs/PINTEREST_ESTRATEGIA.md`) | — |
 
 **Cortes por red:** hoy un solo video de 21–25 s sirve a las cinco (entra en el rango de TikTok y queda cerca del de
@@ -55,7 +62,7 @@ para una fecha especial (`src/events/fechas.ts`: Navidad, 31/12, Año Nuevo, Rey
 piezas por día mandan a **esa página de fecha**: suma visitas y le da señales a Google justo antes del pico. El link
 va donde se puede tocar (Threads tarjeta, descripción de YouTube, Pinterest, Facebook) y en Instagram y TikTok se dice
 "link en el perfil" con la bio apuntando a la misma página esos días (`docs/REDES_BUENAS_PRACTICAS.md`, links limpios).
-Se mide con `por-pieza.mjs`.
+Se mide con `por-pieza.mjs`. **Control (19/12/2026, M-1912):** `scripts/social/motivo-fecha.mjs <fecha> --aplicar` reescribe el cierre y elige los links; `validate.mjs` **avisa** (⚠, no frena: un turno vacío es peor) la leyenda sin «link en el perfil» y el día con menos de 2 piezas a la página de fecha (desde la cola del 21/12). Las 2 piezas de fecha tienen que ser **de la fecha**: no se cuelga Navidad de una pieza de otro tema (veto del orquestador, 19/12).
 
 ## 5. Video de presentación (fijado)
 60–90 s: qué es, cómo se usa (agenda, Armá tu salida, mapa, juegos) y "entrá a chehagamos.com". Material real:
@@ -92,3 +99,6 @@ se proponen en `content/social/colaboraciones.md` con el lugar, su cuenta, la pi
 - [ ] Cierre con chehagamos.com y link medido (`docs/REDES_BUENAS_PRACTICAS.md`).
 - [ ] El cierre da un motivo concreto para entrar (lo que hay en la web y el video no muestra); cerca de una fecha
       especial, 2 piezas por día van a su página (sección 4).
+
+- **18/12/2026 (dueño):** el ciclo aprende solo y la meta es el seguidor nuevo en todas las redes: pesos de moldes por seguidores en `content/social/datos/moldes-pesos.json` (70 % explotar, 30 % explorar; `docs/REDES_MOLDES.md`).
+- **19/12/2026 (dueño):** mejora semanal con los aprendizajes. Meta no da seguidores ni impresiones por reel (sonda real, `content/social/meta-sonda.json`): la suba diaria de seguidores de Instagram se reparte según el alcance de cada pieza. LEARNINGS se rehace en cada turno con «Semana contra semana» y la tabla «Molde»; los lunes 06:00 la rutina escribe hasta 3 «Ajustes de la semana» medibles en `remotion/moldes/auto/BRIEF_AGENTE.md` y al lunes siguiente anota si se cumplieron.

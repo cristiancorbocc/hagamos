@@ -31,7 +31,7 @@ que recorre producción a las 6:00) y `content/guardian/bitacora.md` (lo que ya 
    - **Viernes:** fotos y mapa: que cada lugar tenga coordenadas (aparece en /mapa) y anotá en la bitácora cuántos siguen sin foto.
    - **Sábado:** que `content/guardian/visual.json` y `flujos.json` no tengan problemas viejos sin atender en `content/ux/bitacora.md` (la revisión de diseño es de `guardian-ux`; si lleva más de 2 días sin correr, avisá con "👤 Para el dueño:").
    - **Domingo:** que no haya fotos repetidas ni sin crédito (`src/photos/*.test.ts`).
-4. Cada arreglo, con su test cuando el error pueda volver. `npm run check` en verde, como máximo tres veces; si la última falla, descartá tus cambios (`git checkout -- . && git clean -fd`) y dejá solo la bitácora.
+4. Cada arreglo, con su test cuando el error pueda volver. `npm run check` en verde, como máximo tres veces; si la última falla, descartá tus cambios (`git restore -- <archivo>` solo de lo que tocaste, y borrá solo lo que creaste (nunca `git clean` ni `checkout -- .`: otras sesiones trabajan en el mismo repo)) y dejá solo la bitácora.
 5. **Bitácora**: en `content/guardian/bitacora.md` (el robot reescribe reporte.md todos los días), sumá arriba de todo "Guardián (fecha)" con qué arreglaste, qué quedó pendiente y por qué. Si algo necesita al dueño (por ejemplo un dominio que hay que habilitar, una cuenta o una decisión), anotalo en una línea que empiece con "👤 Para el dueño:".
 6. Commit en español, terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. Después `git pull --rebase origin main` y `git push origin HEAD:main`; si te lo rechazan, subilo a la rama `guardian/<fecha>`.
 

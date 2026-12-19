@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-18",
+  "publishAt": "08:00",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes culturales gratis en Buenos Aires este finde #Shorts",
+    "description": "Tres planes gratis del finde del 18 al 20 de diciembre: viernes, Los fantasmas contraatacan (Bill Murray) en el cine del Centro Cultural Recoleta; sábado, la Noche de las Librerías con Corrientes peatonal; domingo, Navidad Barroca en la Usina del Arte, La Boca. Confirmalo en la fuente: https://www.chehagamos.com/agenda/gratis\n\nFotos: Claudio Elias, ProtoplasmaKid, Roberto Fiadone y Gelpgim22 (Wikimedia Commons).\n\n#buenosaires #planesgratis #finde"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 2 «Gratis y bueno» aprobado por el dueño el 13/12/2026, componente Gratis (el del 16/12). Primera pieza armada sola en GitHub (moldes-auto.yml, 18/12/2026): cine en el Recoleta, Noche de las Librerías y Navidad Barroca en la Usina del Arte, de la agenda curada y verificados el 18/12/2026.",
+    "musica": "Música propia (RKT 98), cortina fija con drop"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/los-fantasmas-contraatacan-viernes-de-fiesta",
+    "https://linda.buenosaires.gob.ar/eventos/la-noche-de-las-librerias",
+    "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes culturales gratis",
+      "subtitle": "Recoleta · San Nicolás · La Boca"
+    },
+    {
+      "kind": "closing",
+      "title": "Para que el finde no sea lo mismo",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y la Noche de las Librerías. Domingo: Navidad barroca, un concierto en la Usina del Arte. Guardalo y confirmalo en la fuente: chehagamos.com\n\nFotos: Claudio Elias, ProtoplasmaKid, Roberto Fiadone y Gelpgim22 (Wikimedia Commons)\n\n#buenosaires #planesgratis #findeenba #navidad"
+  },
+  "facebook": {
+    "text": "Tres planes culturales gratis este finde: viernes 18, Los fantasmas contraatacan en el cine del Centro Cultural Recoleta; sábado 19, la Noche de las Librerías con Corrientes peatonal; domingo 20, Navidad Barroca en la Usina del Arte, La Boca. Confirmalo en la fuente: https://www.chehagamos.com/agenda/gratis"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes culturales gratis",
+    "caption": "Cine, libros y un concierto barroco, sin pagar entrada. Guardalo para el finde. #buenosaires #planesgratis #finde"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  }
+}

@@ -191,3 +191,20 @@ export const ABRIR_SALIDA = 'hagamos:abrir-salida';
 export const abrirSalida = () => {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(ABRIR_SALIDA));
 };
+
+/**
+ * La primera vez que alguien suma un plan se le explica cómo funciona la lista (dueño, 15/12/2026: "hay que explicar bien
+ * cómo funciona"). Se anota en este navegador para no repetirlo; si no se puede anotar, se explica igual.
+ */
+export const LISTA_PRIMERA_VEZ = 'Lo sumaste a Mi lista. Juntá todos los planes que quieras y mandá la lista entera por WhatsApp, con la fecha y el link de cada uno.';
+const LISTA_EXPLICADA_KEY = 'hagamos:lista-explicada';
+export function primeraVezEnLista(): boolean {
+  const s = store();
+  try {
+    if (s?.getItem(LISTA_EXPLICADA_KEY)) return false;
+    s?.setItem(LISTA_EXPLICADA_KEY, '1');
+  } catch {
+    // Sin almacenamiento: se explica cada vez, mejor que nunca.
+  }
+  return true;
+}

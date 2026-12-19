@@ -120,7 +120,7 @@ export function datedLanding(l: Landing, today: string = todayInBuenosAires()): 
   }
   if (l.when === 'weekend') {
     const w = weekendLabel(today);
-    return { ...l, title: `Qué hacer este finde en Buenos Aires: ${w}`, seoTitle: `Qué hacer este fin de semana en Buenos Aires: ${w}` };
+    return { ...l, title: `Qué hacer este finde en Buenos Aires: ${w}`, seoTitle: `Planes para este finde en Buenos Aires: ${w}` };
   }
   if (l.free) {
     const w = nextFullWeekendLabel(today);

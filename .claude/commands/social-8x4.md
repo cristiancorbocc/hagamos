@@ -1,14 +1,44 @@
 ---
-description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en Instagram, TikTok, YouTube y Facebook, cada una con el circuito de calidad completo
+description: Rutina diaria de redes 8×4 de Che, hagamos — 6 publicaciones por día desde el 10/12/2026 (8 hasta el 09/12) en las 5 redes de la cola (Pinterest, la 6.ª, va con estrategia propia: `docs/PINTEREST_ESTRATEGIA.md`) (Instagram, TikTok, YouTube, Facebook y Threads), cada una con el circuito de calidad completo
 ---
 
-Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 8, 6 o 4 publicaciones
-por día según la cadencia de abajo, cada una en las cuatro redes (Instagram reel, TikTok video, YouTube Short y Facebook), decidido por el dueño
+Sos el Social Media Manager (`.claude/agents/social-media-manager.md`). Armá el día de redes: 6 o 4 publicaciones (8 solo hasta el 09/12/2026)
+por día según la cadencia de abajo, cada una en las cinco redes (Instagram reel, TikTok video, YouTube Short, Facebook y Threads), decidido por el dueño
 el 04/12/2026.
 
 ## 1. Turnos y archivos (hora de Buenos Aires)
 
-> Desde el 10/12/2026 rigen 6 turnos (sin 10:30 ni 17:30; ver `docs/PRINCIPIOS.md` > Derogado). Las filas 10:30 y 17:30 son solo historia.
+> Dueño, 13/12/2026 (tarde): del 14/12 al 31/12 vuelven los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00) y desde el 01/01/2027 quedan 4 (08:00, 15:30, 18:30, 22:00). Los 6 moldes de video aprobados ese día (`docs/REDES_MOLDES.md`) son la forma de trabajo: una pieza con `"molde"` y `"piezaDelDueno"` ya tiene su video hecho y **no se toca ni se reemplaza**; los turnos sin molde los sigue cubriendo esta rutina.
+> **Solo moldes desde el 16/12/2026** (dueño, 14/12/2026: «no quiero más formatos viejos»): esta rutina **ya no escribe piezas** de formato viejo en `content/social/cola/` para fechas desde el 16/12, ni reservas para esos días. Un turno sin molde queda vacío (`validate.mjs` y `publish.mjs` frenan cualquier pieza sin `molde` + `piezaDelDueno`: `esFormatoViejo`). Lo que sigue haciendo: Threads de texto, respuestas, métricas y el registro. Los moldes los arma una sesión con Remotion (`docs/REDES_MOLDES.md`, «Cómo sale un molde hoy»). **Desde el 18/12/2026 se arman solos** (`moldes-auto.yml`): el contenido de cada turno tiene que estar listo **48 h antes** y pasar la «Lista de control» de `docs/REDES_MOLDES.md`; desde el 21/12 sin ok del dueño (abajo).
+> **Moldes 100% autónomos desde el 21/12/2026** (dueño, 18/12/2026: «A partir de todo el contenido nuevo que se arme
+> debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad
+> es aumentar seguidores en todas las redes»). Lo aprobado por el dueño llega hasta el domingo 20/12; **desde el lunes
+> 21/12 esta rutina escribe y manda a la cola los moldes sola, sin pedir ok**. En cada corrida:
+> 1. **Revisar lo armado (primero):** para cada pieza de la cola de hoy, mañana y pasado con video en
+>    `remotion/moldes/auto/salida/<stem>.hoja.jpg`, mirá la hoja a tamaño real contra la «Lista de control» de
+>    `docs/REDES_MOLDES.md` (textos cortados, subtítulos pisados, fotos que no son el lugar, datos). Si algo falla,
+>    corregí `remotion/moldes/auto/piezas/<stem>.json` y borrá `remotion/moldes/auto/salida/<stem>.*` y
+>    `public/redes/v/<stem>.mp4` en el mismo commit: el robot la rearma sola. Si no tiene arreglo, cambiá el tema.
+> 2. **Escribir pasado mañana (48 h antes):** todos los turnos de `slotsFor(<pasado mañana>)` que no estén en la cola.
+>    Por cada uno, siguiendo `remotion/moldes/auto/BRIEF_AGENTE.md` al pie de la letra: `remotion/moldes/auto/piezas/<stem>.json`
+>    y, en el mismo commit, `content/social/cola/<stem>.json` (el «borrador de cola» del brief va directo acá, con
+>    `piezaDelDueno.aprobada` = fecha en que el dueño aprobó ese molde y `revision: { "por": "robot", "fecha": <hoy> }`
+>    en lugar de `aprobadaVideo`). `moldes-auto.yml` arma el video y lo pasa a la cola solo.
+> 3. **Qué molde y qué tema:** leé `content/social/datos/moldes-pesos.json` (aprende de los seguidores que trae cada
+>    pieza): ~70 % de los turnos a lo que más seguidores sumó y ~30 % a explorar, respetando ≤2 por molde por día y
+>    nada repetido en 14 días. La meta de cada pieza es que la vea y la siga gente que todavía no nos sigue
+>    (skill `hagamos-redes-alcance`).
+> 3b. **Mejora semanal (dueño, 19/12/2026: «usemos eso para ir mejorando el contenido semanalmente con los aprendizajes»).**
+>    Antes de escribir, leé `content/social/datos/LEARNINGS.md` (se actualiza en cada turno): «Semana contra semana»,
+>    «Reglas para el próximo guion» y la tabla «Molde». **Los lunes en la corrida de las 06:00**, reemplazá la sección
+>    «Ajustes de la semana» de `remotion/moldes/auto/BRIEF_AGENTE.md` por hasta 3 cambios concretos y medibles (gancho,
+>    duración, tema, barrio, turno o molde), cada uno con el dato que lo justifica y la meta para el lunes siguiente;
+>    el lunes siguiente anotá si se cumplió (se queda, se ajusta o se deja). Con muestra chica, pistas y no leyes.
+>    Nunca rompe la Lista de control ni las reglas de verdad. Commit aparte: «Redes: ajustes de la semana <fecha>».
+> 4. **Si un turno se queda sin pieza** a 24 h, escribilo antes que nada: ningún turno vacío.
+> 5. Las piezas del 19 y el 20/12 ya las aprobó el dueño: no se tocan salvo un error claro. El 19/12 ya se escribe el 21/12.
+
+> **Nada repetido en el mes** (dueño, 13/12/2026; `scripts/social/sin-repetir.mjs`, lo frena `validate.mjs`): un lugar no vuelve en 30 días, un tema (parques, pizzerías, bares notables, heladerías…) sale una vez por semana como mucho, historia o "ayer y hoy" hasta 2 por semana (lunes a domingo). Antes de elegir lugares: `node scripts/social/sin-repetir.mjs <fecha>` (lista lo bloqueado). **Instagram solo reels** desde el 14/12 (`instagram.format` "reel"; los carruseles tuvieron 5 a 8 de alcance).
 
 | Turno | Archivo en `content/social/cola/` | Carpeta de placas |
 |---|---|---|
@@ -30,9 +60,11 @@ turnos y publica lo que esté en la cola con el sello de calidad. Se arma primer
 |---|---|---|
 | 05/12/2026 al 09/12/2026 | 8 | los 8 de la tabla |
 | 10/12/2026 (dueño, 09/12: "Podemos bajar a 6 piezas por día a partir de mañana") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
-| 30/01/2027 (siempre) | 4 | 08:00, 12:30, 18:30, 20:30 |
+| 13/12/2026 (ya habían salido 08:00 y 12:30) | 5 | 08:00, 12:30, 15:30, 18:30, 22:00 |
+| 14/12/2026 al 31/12/2026 (dueño, 13/12 tarde: "volvamos a los 6 videos por día … de acá a fin de año") | 6 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 |
+| 01/01/2027 en adelante (dueño, 13/12: "a partir de enero podemos bajar a 4"; los 4 de mejor alcance en IG) | 4 | 08:00, 15:30, 18:30, 22:00 |
 
-Siempre en las 4 redes (y en Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
+Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads como texto con link, automático desde la misma pieza). Los cupos de abajo (carruseles, videos, palancas) se ajustan en proporción.
 
 ## 1 bis. Con 24 h de anticipación (dueño, 07/12/2026: "al menos tenemos que tener todo el contenido a publicar 24 hs antes")
 
@@ -42,6 +74,10 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
 - **Primero lo que falta en las próximas 24 h:** `node scripts/social/cobertura.mjs` (también lo corre el robot en cada
   turno y lo deja en `content/social/cobertura.md`). Si marca turnos de hoy o de mañana sin pieza o que no validan,
   esos van antes que nada.
+- **PASO 0, antes de cualquier otra cosa, también los días de «solo moldes»** (orquestador, 15/12/2026: el informe quedó 53 h sin
+  correr porque este paso era una línea suelta y la rutina del 14/12 fue directo a escribir piezas): `head -1
+  content/social/datos/informe.md`; si la fecha no es la de hoy, llamá a `redes-datos` y esperá su informe antes de tocar
+  la cola. Sin informe de hoy la corrida no termina. Si el agente falla, hacelo vos con sus mismas instrucciones.
 - **Datos primero, en la corrida de las 06:00** (orquestador, 08/12/2026: desde el cambio a 24 h el informe dejó de
   escribirse): antes de escribir la primera pieza, llamá a `redes-datos` (herramienta Agent) para que deje
   `content/social/datos/informe.md` con fecha de hoy; las piezas de mañana se deciden con ese informe. El parte del
@@ -73,6 +109,8 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   visual repetido en 45 días (`visual-history.mjs`; si no hay foto libre, capa gráfica). Lo controlan `validate.mjs`
   (`voz-editorial.mjs`, `formatos-editoriales.mjs`, `visual-history.mjs`) y `src/social/editorial.test.ts`.
   `"formatoCreativo"` (F01–F20) ya no se usa.
+  **Ranking** (dueño, 12/12/2026): cada placa lleva `"numero"` con su puesto (3, 2, 1 en el orden de la voz); la voz y
+  el número grande de la placa dicen lo mismo (`node scripts/social/puestos.mjs <stem>`).
 - **Contexto calendario y realidad porteña** (dueño, 06/12/2026, después del "after office del lunes" publicado un
   domingo víspera de finde XL): después del radar, `node scripts/social/seleccionar.mjs <fecha>` y en cada pieza
   `"contexto"` del turno; hook, guion y los copys de las 5 redes se escriben desde su ángulo. Si `validate.mjs` frena
@@ -82,17 +120,17 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
   también `"portada"` (familia A/B/C y variante) en cada pieza; el hilo del día (serie, retomas) lo completa la guardia.
   Después de escribir la cola: `node scripts/social/validate.mjs <fecha> --armonizar` y `node scripts/social/render.mjs <stem>`
   (**obligatorio**, también en piezas escritas a mano o de apuro: el 08/12/2026 cinco piezas subidas sin placas dejaron
-  el turno de las 15:30 sin salir; antes de commitear, `node scripts/social/cobertura.mjs --sin-placas` tiene que salir vacío; los avisos "⚠" de `validate.mjs` (buenas prácticas de cada red: gancho, hashtags, título de Shorts) se corrigen antes de commitear, y render.mjs no tiene que avisar "fuera de la zona segura" ni "sin mapa real" (si avisa: `node scripts/social/mapa-real.mjs --cola` y redibujar): `docs/REDES_BUENAS_PRACTICAS.md`)
+  el turno de las 15:30 sin salir; antes de commitear, `node scripts/social/cobertura.mjs --sin-placas` tiene que salir vacío y la rutina cierra con `node scripts/social/cobertura.mjs --horas 48 --estricto` (sale con error si falta un turno de las próximas 48 h: RED-06, 16/12); los avisos "⚠" de `validate.mjs` (buenas prácticas de cada red: gancho, hashtags, título de Shorts) se corrigen antes de commitear, y render.mjs no tiene que avisar "fuera de la zona segura" ni "sin mapa real" (si avisa: `node scripts/social/mapa-real.mjs --cola` y redibujar): `docs/REDES_BUENAS_PRACTICAS.md`)
   (dibuja placas y la portada oficial `portada.jpg`, que va como cover del reel, primer cuadro del video y miniatura
   de YouTube). Guía: `docs/IDENTIDAD_PERFILES_REDES.md`.
 - **Lo que funciona (análisis del 07/12 noche, revisar el lunes 14/12 con `analyze-learnings.mjs` y `redes-datos`):**
   los carruseles de placas rinden unas 2,5 veces más vistas que el video en TikTok (293 contra 119 de promedio, n=4
   contra 8) y tienen el índice más alto en LEARNINGS (1,6, n=8); los ganchos que afirman un momento son los 3 mejores;
-  las listas y duelos de Remotion sin momento quedaron en 0. Mientras no haya más datos: **al menos 2 carruseles por
-  día** (mapa-barrio u otro con `instagram.format` "carousel" y `tiktok.format` "photo"), uno en el turno de 15:30;
+  las listas y duelos de Remotion sin momento quedaron en 0. Mientras no haya más datos: **al menos 2 carruseles de
+  fotos en TikTok por día** (mapa-barrio u otro con `tiktok.format` "photo"; en Instagram siempre reel desde el 14/12), uno en el turno de 15:30;
   gancho que **afirma un momento** ("para un sábado a la tarde", "un domingo de lluvia" o, desde el 09/12, el del día:
   "hoy", "este finde", si es verdad cuando sale). Muestra chica: es pista, no ley; el motor y la variedad siguen mandando.
-- **Nunca un turno vacío, tampoco en feriado** (dueño, 08/12/2026: "el contenido tiene que estar 24 h antes, ¿por qué no teníamos contenido hoy?"). El 08/12 (feriado) la rutina dejó 5 turnos sin escribir porque no le alcanzaban los lugares con foto sin repetir, y las reservas eran todas de lugares cerrados en feriado. Si faltan fotos o es feriado: carrusel de placas con capa gráfica (`grafico: true`, no gasta fotos) en un formato distinto por turno (ranking, mito o verdad, cómo hacerlo, según con quién, clima como condición) y lugares de tipo Parque, Paseo o Mirador (o con `abreFeriado` y fuente). Ningún lugar se repite en el mismo día. Abandonar un turno no es una opción; si de verdad no sale, `PushNotification` al dueño en ese momento con el turno y el motivo. `cobertura.mjs` avisa cuando un feriado de los próximos 30 días tiene menos de 2 reservas que validan.
+- **Nunca un turno vacío, tampoco en feriado** (dueño, 08/12/2026: "el contenido tiene que estar 24 h antes, ¿por qué no teníamos contenido hoy?"). El 08/12 (feriado) la rutina dejó 5 turnos sin escribir porque no le alcanzaban los lugares con foto sin repetir, y las reservas eran todas de lugares cerrados en feriado. Si faltan fotos o es feriado: placas con capa gráfica (reel en Instagram) (`grafico: true`, no gasta fotos) en un formato distinto por turno (ranking, mito o verdad, cómo hacerlo, según con quién, clima como condición) y lugares de tipo Parque, Paseo o Mirador (o con `abreFeriado` y fuente). Ningún lugar se repite en el mismo día. Abandonar un turno no es una opción; si de verdad no sale, `PushNotification` al dueño en ese momento con el turno y el motivo. `cobertura.mjs` avisa cuando un feriado de los próximos 30 días tiene menos de 2 reservas que validan.
 - **Sello humano** (dueño, 08/12/2026: "no quiero que sea repetitivo y que no quede en evidencia que es una IA"; `sello-humano.mjs` en `validate.mjs` desde el turno 08/12 15:30): cada muletilla del gancho ("otra vez", "cortá la rutina", "mirá", "lo mismo", "sin plan", "guardalo", "no termines") una vez por día y 2 en 7 días; el arranque del gancho (dos primeras palabras) no se repite en el día ni en los 3 turnos anteriores; hasta 4 golpes con "¿" por día (el resto con "¡" sobre un dato: "¡Gardel descansa en Chacarita!") y "¡¿…?!" una vez por día; el cierre no se repite en el día. Nada de giros de texto generado: raya larga (—), "no es solo…", "en el corazón de", "descubrí", "explorá", "ideal para", "sin dudas", "y lo mejor". Los ejemplos de esta guía son ejemplos, no moldes: escribí como alguien de Buenos Aires que le cuenta un plan a un amigo, cada pieza distinta.
 - **Verdad del día, sin vigencia de 7 días** (dueño, 09/12/2026: "Podemos sacarlo… si podemos asegurar que los
   recursos en redes sociales no se van a reutilizar rápidamente"; la vara de 7 días rigió del 08/12 15:30 al 09/12
@@ -181,7 +219,7 @@ Siempre en las 4 redes (y en Threads como texto con link, automático desde la m
 ## 3. Circuito de calidad (obligatorio, en este orden)
 0. Alcance primero → `hagamos-redes-alcance` (dueño, 11/12/2026): superficie de descubrimiento de cada red, frase de
    búsqueda real en la voz, el primer renglón y el título, gancho que se entiende sin conocernos. **Primer lunes de cada
-   mes:** además, el estudio de cuentas similares (§8 de esa skill) → cargá lo público en `content/social/referentes/cuentas.json`, corré `node scripts/social/benchmark.mjs --si-toca` → `content/social/referentes/AAAA-MM.md` y 3 pruebas.
+   mes:** además, el estudio de cuentas similares (§8 de esa skill; incluye la vara del dueño, `vara` en cuentas.json: actualizá seguidores con el og:description público, sin iniciar sesión) → cargá lo público en `content/social/referentes/cuentas.json`, corré `node scripts/social/benchmark.mjs --si-toca` → `content/social/referentes/AAAA-MM.md` y 3 pruebas.
 1. Guion → `viral-retention-critic` (gancho en el segundo 1, portada con foto, cada placa se entiende sin sonido).
 2. Texto → `humanizer-editor` (voz porteña, sin muletillas de IA, nunca "app").
 3. Fotos → `zero-attribution-image-pipeline` (sin IA; reales del sitio o Commons en alta; nunca Unsplash).

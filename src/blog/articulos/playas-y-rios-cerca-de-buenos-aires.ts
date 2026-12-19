@@ -32,19 +32,27 @@ const post: Post = {
       type: 'p',
       text: 'Frente a la Ciudad no hay playa para meterse al agua: bañarse en el Río de la Plata está prohibido desde 1975. Pero a una o dos horas hay playas de río con guardavidas, lagunas y costas del Paraná y del Uruguay para pasar el día. El mar de verdad queda a más de cuatro horas.',
     },
-    { type: 'h2', text: 'Primero, lo que no se puede: bañarse en el río frente a la Ciudad' },
+    { type: 'h2', text: '¿Se puede nadar en el río frente a la Ciudad de Buenos Aires?' },
     {
       type: 'p',
-      text: 'La veda de 1975 cubre unos 100 kilómetros de costa, de Tigre a Berisso, e incluye la costanera de la Ciudad. Las razones son el fondo irregular con pozos, las corrientes y los cambios bruscos de nivel con las sudestadas, la falta de guardavidas y la contaminación del agua. En la costa de Vicente López hay carteles que lo advierten. Caminar, andar en bici y mirar el atardecer sí; meterse al agua, no.',
+      text: 'No. La veda de 1975 cubre unos 100 kilómetros de costa, de Tigre a Berisso, e incluye la costanera de la Ciudad. Las razones son el fondo irregular con pozos, las corrientes y los cambios bruscos de nivel con las sudestadas, la falta de guardavidas y la contaminación del agua.',
+    },
+    {
+      type: 'p',
+      text: 'En la costa de Vicente López hay carteles que lo advierten. Caminar, andar en bici y mirar el atardecer sí; meterse al agua, no.',
     },
     {
       type: 'p',
       text: 'Un criterio práctico para todo lo que sigue: una playa de río no es un balneario habilitado por el solo hecho de tener arena. Antes de ir, confirmá en la fuente del municipio si hay guardavidas y si se puede entrar al agua ese día, y fijate si hay avisos por algas tóxicas (cianobacterias) en el semáforo de la Provincia.',
     },
-    { type: 'h2', text: 'Playas de río a una o dos horas' },
+    { type: 'h2', text: '¿Dónde hay playas de río a una o dos horas de la Ciudad?' },
     {
       type: 'p',
-      text: 'La opción más parecida a “ir a la playa” sin salir de la provincia está en la costa del Río de la Plata, más al sur. Punta Indio, a unas dos horas, tiene playas tranquilas dentro del Parque Costero del Sur, Reserva de Biosfera de la UNESCO: El Pericón, la principal, con guardavidas y parador, y La Escondida, más agreste. Magdalena, a poco más de una hora y cuarto, es la puerta al mismo parque, con sus senderos y más de 200 especies de aves. Son planes de naturaleza: poca señal de celular, último tramo de tierra y pocos servicios, así que llevá agua y comida.',
+      text: 'La opción más parecida a “ir a la playa” sin salir de la provincia está en la costa del Río de la Plata, más al sur. Punta Indio, a unas dos horas, tiene playas tranquilas dentro del Parque Costero del Sur, Reserva de Biosfera de la UNESCO: El Pericón, la principal, con guardavidas y parador, y La Escondida, más agreste.',
+    },
+    {
+      type: 'p',
+      text: 'Magdalena, a poco más de una hora y cuarto, es la puerta al mismo parque, con sus senderos y más de 200 especies de aves. Son planes de naturaleza: poca señal de celular, último tramo de tierra y pocos servicios, así que llevá agua y comida.',
     },
     { type: 'cta', to: '/escapadas/punta-indio', label: 'Punta Indio: playas del Parque Costero del Sur' },
     { type: 'cta', to: '/escapadas/magdalena', label: 'Magdalena y la costa del Río de la Plata' },
@@ -67,10 +75,14 @@ const post: Post = {
         ['Concepción del Uruguay y Colón (Entre Ríos)', 'Entre 3 h 30 min y 4 horas', 'Finde largo: playas del río Uruguay y termas'],
       ],
     },
-    { type: 'h2', text: 'Delta, lagunas y costaneras para el día' },
+    { type: 'h2', text: '¿Adónde ir por el día si lo que buscás es agua y sombra?' },
     {
       type: 'p',
-      text: 'Si lo que buscás es agua, sombra y un día tranquilo más que nadar, el Delta de Tigre es la salida más cercana: paseos en lancha entre islas y canales, kayak y almuerzo en la isla. San Isidro, más cerca todavía, tiene la ribera para caminar o pedalear. Chascomús, a una hora y media, gira alrededor de su laguna: se pasea, se navega y se pesca, pero la fuente no recomienda nadar. Villa Paranacito, el “Delta entrerriano”, queda a poco más de dos horas, sin la multitud de Tigre.',
+      text: 'Si lo que buscás es agua, sombra y un día tranquilo más que nadar, el Delta de Tigre es la salida más cercana: paseos en lancha entre islas y canales, kayak y almuerzo en la isla. San Isidro, más cerca todavía, tiene la ribera para caminar o pedalear.',
+    },
+    {
+      type: 'p',
+      text: 'Chascomús, a una hora y media, gira alrededor de su laguna: se pasea, se navega y se pesca, pero la fuente no recomienda nadar. Villa Paranacito, el “Delta entrerriano”, queda a poco más de dos horas, sin la multitud de Tigre.',
     },
     {
       type: 'places',

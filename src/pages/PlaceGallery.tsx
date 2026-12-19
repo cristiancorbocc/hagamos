@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './PlaceGallery.css';
 import { CardPhoto } from '../components/CardPhoto';
 import { useReferencias } from '../components/PhotoScope';
+import { galeriaCedida } from '../places/fotosCedidas';
 import { PLACE_GALLERY } from '../places/gallery';
 import type { Place } from '../places/places';
 
@@ -15,8 +16,10 @@ export const GALLERY_SIZE = 3;
  * Celular: fila deslizable con imán. Compu: grilla de tres.
  */
 export function PlaceGallery({ place: p }: { place: Pick<Place, 'id' | 'name' | 'barrio' | 'kind'> }) {
-  const exactas = (PLACE_GALLERY[p.id] ?? []).slice(0, GALLERY_SIZE);
-  const refs = useReferencias(`${p.id}~galeria`, p.kind, GALLERY_SIZE - exactas.length);
+  // Las fotos cedidas por el lugar ganan sobre las de Commons (y pueden ser hasta 4 extra).
+  const cedidas = galeriaCedida(p.id).map((src) => ({ src }));
+  const exactas = cedidas.length > 0 ? cedidas : (PLACE_GALLERY[p.id] ?? []).slice(0, GALLERY_SIZE);
+  const refs = useReferencias(`${p.id}~galeria`, p.kind, Math.max(0, GALLERY_SIZE - exactas.length));
   const fotos = [
     ...exactas.map((f, i) => ({ src: f.src, illustrative: false, alt: `${p.name} (${p.barrio}): otra vista, foto ${i + 2}` })),
     ...refs.map((r) => ({ src: r.src, illustrative: true, alt: `Foto ilustrativa de ${p.kind.toLowerCase()} (no es ${p.name})` })),

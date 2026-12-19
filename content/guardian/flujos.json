@@ -1,7 +1,12 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-12T14:48:39.900Z",
+  "fecha": "2026-12-19T15:05:14.498Z",
   "results": [
+    {
+      "id": "fecha-especial-acciones",
+      "nombre": "Fecha especial: entra arriba y las acciones van en una fila sin WhatsApp repetido",
+      "ok": true
+    },
     {
       "id": "volver-con-filtros",
       "nombre": "Volver de una ficha trae los filtros y el lugar de la lista",
@@ -58,6 +63,11 @@
       "ok": true
     },
     {
+      "id": "salida-plan",
+      "nombre": "Armá tu salida: plan de 2 o 3 pasos, \"Cambiar este paso\" toca uno solo y el link reproduce el mismo plan",
+      "ok": true
+    },
+    {
       "id": "hidratacion",
       "nombre": "El navegador reusa el HTML pre-armado (sin rehacer la página) en las páginas principales y en links con filtros",
       "ok": true
@@ -65,6 +75,11 @@
     {
       "id": "hoy-y-salida-armada",
       "nombre": "Qué hacer hoy en un barrio: franjas, sumar a mi salida y la salida armada que llega por WhatsApp",
+      "ok": true
+    },
+    {
+      "id": "buscar-ideas-guardadas-juegos",
+      "nombre": "Buscar da resultados, Guardadas vacía tiene salida, Ideas abre una idea y vuelve, Juegos carga",
       "ok": true
     },
     {

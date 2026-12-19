@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-16",
+  "publishAt": "12:30",
+  "pillar": "¿Esto o esto?",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/torre-monumental",
+  "formatoEditorial": "duelo",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#torre-monumental",
+    "src/places/details.ts#torre-monumental",
+    "src/places/places.ts#mirador-galeria-guemes",
+    "src/places/details.ts#mirador-galeria-guemes"
+  ],
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "experimento": {
+    "hipotesis": "Un duelo de dos miradores del Centro invita a comentar una letra.",
+    "cambio": "Duelo de contraste entre dos miradores (torre de 1916 contra piso 14), cierre que pide comentar A o B, a las 12:30 de un miércoles"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Torre Monumental o Galería Güemes?",
+      "subtitle": "Dos miradores del Centro",
+      "lugar": "torre-monumental",
+      "barrio": "Retiro",
+      "credit": "Fotos: Eugenio Hansen, OFS y Meliblos / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "¿Cuál subirías primero?",
+      "subtitle": "Más miradores en chehagamos.com"
+    }
+  ],
+  "remotion": {
+    "plantilla": "versus",
+    "formato": "duelo",
+    "look": {
+      "paleta": "naranja",
+      "titulo": "contorno",
+      "transicion": "zoom"
+    },
+    "gancho": {
+      "etiqueta": "Miradores",
+      "lineas": [
+        "¿Torre inglesa",
+        "o piso 14?"
+      ],
+      "remate": []
+    },
+    "paradas": [
+      {
+        "antes": "Una torre de 1916 en Retiro:",
+        "nombre": "Torre Monumental",
+        "barrio": "Retiro",
+        "lugar": "torre-monumental",
+        "fotos": [
+          {
+            "id": "torre-monumental",
+            "foco": "50% 50%"
+          }
+        ]
+      },
+      {
+        "antes": "El piso 14 de una galería art nouveau:",
+        "nombre": "Galería Güemes",
+        "barrio": "San Nicolás",
+        "lugar": "mirador-galeria-guemes",
+        "fotos": [
+          {
+            "id": "mirador-galeria-guemes",
+            "foco": "50% 50%"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "pregunta": "¿A o B?"
+    },
+    "cierre": {
+      "lineas": [
+        "¿Cuál subirías",
+        "primero?"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Torre de 1916 o piso 14? Dos miradores del Centro.\n\nA) Torre Monumental (Retiro): inaugurada en 1916, regalo de la comunidad británica, con vista a la terminal y al puerto\nB) Mirador de la Galería Güemes (San Nicolás): piso 14, unos 87 metros de altura y vista de 360 grados al Río de la Plata\n\n¿Cuál subirías primero? Confirmá días y condiciones de visita en la fuente.\n\nMás miradores en chehagamos.com (link en la bio).\n\n#buenosaires #miradores #quehacerenbuenosaires",
+    "alt": [
+      "La Torre Monumental de Retiro, con el título: ¿Torre Monumental o Galería Güemes?",
+      "Cierre: ¿cuál subirías primero? Más miradores en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Torre o piso 14? Miradores de Buenos Aires",
+    "caption": "Torre Monumental (Retiro) o Galería Güemes (San Nicolás). ¿Cuál subirías primero? Más en chehagamos.com #buenosaires #miradores #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "¿Torre de 1916 o piso 14? Miradores de Buenos Aires #Shorts",
+    "description": "Dos miradores del Centro: la Torre Monumental de Retiro, de 1916, y el mirador del piso 14 de la Galería Güemes, con vista de 360 grados. Más: https://www.chehagamos.com/lugares/torre-monumental\n\n#buenosaires #miradores"
+  },
+  "facebook": {
+    "text": "¿Torre de 1916 o piso 14?\n\nA) Torre Monumental (Retiro): inaugurada en 1916, con vista a la terminal y al puerto\nB) Galería Güemes (San Nicolás): mirador en el piso 14, con vista de 360 grados\n\n¿Cuál subirías primero? Confirmá días y condiciones en la fuente. Más: https://www.chehagamos.com/lugares/torre-monumental"
+  },
+  "voz": {
+    "duo": true,
+    "bloques": [
+      "¿Torre inglesa o piso 14? Elegí tu vista.",
+      "La *Torre Monumental* es de 1916 y mira a Retiro.",
+      "La *Galería Güemes* sube 87 metros, con el río al fondo.",
+      "¿Cuál subirías primero?"
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  }
+}

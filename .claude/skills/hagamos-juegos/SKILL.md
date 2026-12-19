@@ -16,9 +16,15 @@ Para lo visual, sumar `hagamos-ux-ui` e `impeccable`; para el código, `web-dev`
   preguntas en ~2 min, iguales para todos por fecha de Buenos Aires, racha con 1 día de gracia por semana).
 - Verdad: cada dato del juego sale de una fuente verificada (pistas: barrio + año y después hitos reales).
   Excluidos y quiénes se quedan: `EXCLUIDOS` en `src/juegos/famosos.ts` (no volver a proponer sacar a Moria ni a Sofovich).
-- Música propia lo-fi + funk suave (`src/juegos/musica.ts`); nunca 8-bit ni retro. Video explicativo antes de jugar.
-- Albus, la mascota (dueño, 11/12/2026), acompaña los juegos: festeja al acertar, se sorprende con el error y guiña
-  en la portada. Componente `Albus` (`src/components/Albus.tsx`), siempre decorativo y sin tapar nada.
+- Música propia lo-fi + funk suave (`src/juegos/musica.ts`); nunca 8-bit ni retro. Video explicativo antes de jugar,
+  corto: ~1,5 min con solo el título de cada ronda (dueño, 13/12/2026: "muy largo, tedioso"); el detalle de cada ronda
+  ya se explica en pantalla antes de jugarla.
+- Albus 2.0, la mascota (dueño, 11/12/2026; guía de uso en `docs/ALBUS_PERSONAJE.md`), acompaña los juegos: festeja al acertar, se sorprende con el error y guiña
+  en la portada. Componente `Albus` (`src/components/Albus.tsx`), siempre decorativo y sin tapar nada. Nunca pisa
+  texto (dueño, 13/12/2026): el lugar se busca contra **todo** texto visible y el aire del saltito; se controla en el
+  navegador recorriendo todas las pantallas del juego.
+- Revelar una respuesta grande (la pregunta final) nunca es automático: al terminar el tiempo, pausa y botón "Ver la
+  respuesta final" (dueño, 13/12/2026: "se devela muy rápido").
 
 ## La vara de calidad (qué hace grande a un juego)
 1. **Bucle central claro en 5 segundos:** la persona entiende qué hacer sin leer. Primera jugada en ≤10 s desde que entra.

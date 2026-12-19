@@ -1,0 +1,371 @@
+{
+ "stem": "2026-12-20-3",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Exhilarate",
+  "bpm": 170,
+  "credito": "Música: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-francia (leída 18/12/2026: Feria Artesanal Plaza Intendente Alvear, conocida como Feria Plaza Francia; sábados, domingos y feriados; declarada Hito Cultural y Turístico por la Legislatura; piezas de vidrio y plata, telar, metal y cuero; artesanos que cuentan materiales y técnicas; cerca: Bellas Artes, Museo Roca, Centro Cultural Recoleta, Iglesia del Pilar y Cementerio)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/plaza-francia (leída 18/12/2026: la plaza debe su nombre al monumento «Francia a la Argentina», de Edmond Peynot, inaugurado en 1910, obsequio de la colectividad francesa por el Centenario de la Revolución de Mayo; diseñada por Carlos Thays)",
+  "https://www.instagram.com/artesanosplazafrancia/ (cuenta oficial de la feria, vista 18/12/2026 en resultados de búsqueda: «Sábados, Domingos y Feriados», Av. Libertador y Av. Pueyrredón, Recoleta)"
+ ],
+ "fotos": {
+  "pla": {
+   "file": "Buenos Aires, plaza Intendente Alvear (5460049796).jpg"
+  },
+  "pil": {
+   "file": "Plaza Intendente Alvear4.jpg"
+  },
+  "alv": {
+   "file": "Plaza Intendente Alvear2.jpg"
+  },
+  "gom": {
+   "file": "Rubber Tree in Recoleta.jpg"
+  },
+  "fia": {
+   "file": "Plaza Intendente Torcuato de Alvear.JPG"
+  },
+  "vis": {
+   "file": "Plaza Intendente Torcuato de Alvear - Vista a la UBA.JPG"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "gap": 0.3,
+   "texto": "¿Domingo sin plan? En Recoleta hay una feria de artesanos que la Legislatura declaró Hito Cultural y Turístico.",
+   "at": 0,
+   "pad": 0.02
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Uno: andá en fin de semana. La feria abre sábados, domingos y feriados."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Dos: caminala sin apuro. Hay vidrio, plata, telar, metal y cuero. Y los artesanos te cuentan cómo lo hacen."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Tres: después seguí caminando. Alrededor tenés Bellas Artes, el Centro Cultural y el Cementerio de la Recoleta."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 10,
+   "texto": "De yapa: la plaza se llama Francia por un monumento. Lo regaló la colectividad francesa en 1910, por el Centenario."
+  },
+  {
+   "k": "fin",
+   "gap": 0.35,
+   "minBeats": 10,
+   "texto": "Guardalo, y mandáselo al que se queda en casa los domingos.",
+   "pad": 0.15
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "salta",
+  "gancho": {
+   "tema": "FERIA PLAZA FRANCIA",
+   "lineas": [
+    {
+     "t": "UNA FERIA",
+     "en": 0
+    },
+    {
+     "t": "EN RECOLETA",
+     "en": "@intro:Recoleta"
+    }
+   ],
+   "tError": "@intro:Hito",
+   "sello": [
+    "HITO",
+    "CULTURAL"
+   ],
+   "planos": [
+    {
+     "src": "@foto:pla",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.49
+     },
+     "credito": "@credito:pla"
+    },
+    {
+     "src": "@foto:alv",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.44
+     },
+     "credito": "@credito:alv"
+    },
+    {
+     "src": "@foto:gom",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.4,
+      "w": 0.39
+     },
+     "credito": "@credito:gom"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ANDÁ EN",
+     "FINDE"
+    ],
+    "tTitulo": "@uno:semana",
+    "chips": [
+     {
+      "t": "SÁBADOS",
+      "en": "@uno:sábados"
+     },
+     {
+      "t": "FERIADOS",
+      "en": "@uno:feriados"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:fia",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:fia"
+     },
+     {
+      "src": "@foto:vis",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:vis"
+     }
+    ],
+    "resumen": "ANDÁ EN FINDE"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "CHARLÁ CON",
+     "EL ARTESANO"
+    ],
+    "tTitulo": "@dos:artesanos",
+    "chips": [
+     {
+      "t": "VIDRIO Y PLATA",
+      "en": "@dos:vidrio"
+     },
+     {
+      "t": "TELAR Y CUERO",
+      "en": "@dos:telar"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:pil",
+      "a": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.45,
+       "w": 0.39
+      },
+      "credito": "@credito:pil"
+     },
+     {
+      "src": "@foto:gom",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:gom"
+     }
+    ],
+    "resumen": "CHARLÁ CON EL ARTESANO"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "TODO",
+     "AL LADO"
+    ],
+    "tTitulo": "@tres:Alrededor",
+    "chips": [
+     {
+      "t": "BELLAS ARTES",
+      "en": "@tres:Bellas"
+     },
+     {
+      "t": "CEMENTERIO",
+      "en": "@tres:Cementerio"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:pil",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.44
+      },
+      "credito": "@credito:pil"
+     },
+     {
+      "src": "@foto:vis",
+      "a": {
+       "x": 0.35,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.38,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:vis"
+     }
+    ],
+    "resumen": "TODO AL LADO"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "FRANCIA A",
+    "LA ARGENTINA"
+   ],
+   "tTitulo": "@yapa:monumento",
+   "chips": [
+    {
+     "t": "REGALO DE 1910",
+     "en": "@yapa:1910"
+    },
+    {
+     "t": "CENTENARIO",
+     "en": "@yapa:Centenario"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:fia",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:fia"
+    },
+    {
+     "src": "@foto:pla",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:pla"
+    }
+   ],
+   "resumen": "EL MONUMENTO DE LA PLAZA"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO AL",
+    "QUE SE QUEDA"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

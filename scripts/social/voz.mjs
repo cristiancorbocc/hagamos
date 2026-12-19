@@ -55,7 +55,9 @@ export const GOLPE_DESDE = '2026-12-08';
 export const MIN_PALABRAS_GOLPE = 2;
 export const MAX_PALABRAS_GOLPE = 5;
 export const MIN_PALABRAS_GANCHO_GOLPE = 6;
-/** La otra voz del dúo. */
+/** La otra voz del dúo.
+ * @param {any} quien
+ */
 export const otraVoz = (quien) => (quien === 'tomas' ? 'elena' : 'tomas');
 /** Python: en Windows el de python.org se llama python; en Actions (Linux), python3. */
 export const PYTHON = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
@@ -70,41 +72,54 @@ export const ORDEN_TURNOS = ['-3', '-5', '', '-6', '-2', '-7', '-8', '-4'];
  */
 export const VOZ_PRINCIPAL = 'elena';
 export const ROTACION = { elena: 0.8, tomas: 0.2 };
+/**
+ * @param {any} t
+ */
 const sorteo = (t) => {
   let h = 2166136261;
   for (const c of String(t)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
   return h / 2 ** 32;
 };
+/**
+ * @param {Post} post
+ * @param {any} [stem]
+ */
 export function quienPara(post, stem = '') {
   if (post?.voz?.quien) return post.voz.quien;
   return sorteo(stem || post?.date || '') < ROTACION.tomas ? 'tomas' : VOZ_PRINCIPAL;
 }
 
-/** SRT → WebVTT (coma decimal → punto, cabecera WEBVTT). */
+/** SRT → WebVTT (coma decimal → punto, cabecera WEBVTT).
+ * @param {any} srt
+ */
 export function srtToVtt(srt) {
   const body = srt
     .replace(/\r/g, '')
     .trim()
     .split(/\n{2,}/)
-    .map((block) => block.split('\n').filter((l) => !/^\d+$/.test(l)).join('\n').replace(/(\d\d:\d\d:\d\d),(\d{3})/g, '$1.$2'))
+    .map((/** @type {any} */ block) => block.split('\n').filter((/** @type {any} */ l) => !/^\d+$/.test(l)).join('\n').replace(/(\d\d:\d\d:\d\d),(\d{3})/g, '$1.$2'))
     .join('\n\n');
   return `WEBVTT\n\n${body}\n`;
 }
 
-/** Duración (s) del último subtítulo: alcanza para saber si la voz entra en el video. */
+/** Duración (s) del último subtítulo: alcanza para saber si la voz entra en el video.
+ * @param {any} srt
+ */
 export function srtSeconds(srt) {
   const ends = [...srt.matchAll(/--> (\d\d):(\d\d):(\d\d)[,.](\d{3})/g)].map(([, h, m, s, ms]) => +h * 3600 + +m * 60 + +s + +ms / 1000);
   return ends.length ? Math.max(...ends) : 0;
 }
 
-/** Problemas del pedido de voz (los usa validate.mjs). */
+/** Problemas del pedido de voz (los usa validate.mjs).
+ * @param {any} voz
+ */
 export function vozProblems(voz) {
   if (voz === undefined) return [];
   const p = [];
   // Voz respirada (06/12/2026): "bloques" (gancho + una oración por parada); las piezas viejas traen "texto".
   const conBloques = Array.isArray(voz?.bloques);
   if (conBloques) {
-    if (!voz.bloques.length || voz.bloques.some((b) => typeof b !== 'string' || !b.trim())) return ['voz.bloques: textos no vacíos'];
+    if (!voz.bloques.length || voz.bloques.some((/** @type {any} */ b) => typeof b !== 'string' || !b.trim())) return ['voz.bloques: textos no vacíos'];
   } else if (typeof voz?.texto !== 'string' || !voz.texto.trim()) return ['voz.texto falta (o voz.bloques)'];
   const todo = conBloques ? voz.bloques.join(' ') : voz.texto;
   if (!conBloques && voz.texto.length > MAX_TEXTO) p.push(`voz.texto tiene ${voz.texto.length} caracteres (máximo ${MAX_TEXTO}: unos 15 segundos)`);
@@ -113,30 +128,46 @@ export function vozProblems(voz) {
   return p;
 }
 
+/**
+ * @param {any} t
+ */
 const palabrasDe = (t) => String(t ?? '').trim().split(/\s+/).filter(Boolean);
+/**
+ * @param {any} t
+ */
 const esCierre = (t) => /chehagamos punto com/i.test(t ?? '');
-/** Texto que se pronuncia (sin las marcas de énfasis *…*). */
+/** Texto que se pronuncia (sin las marcas de énfasis *…*).
+ * @param {any} t
+ */
 export const hablado = (t) => String(t ?? '').replace(/\*/g, '');
-/** Oraciones de un bloque (cortan en . ? ! y …; los signos de apertura ¿ ¡ quedan con su oración). */
+/** Oraciones de un bloque (cortan en . ? ! y …; los signos de apertura ¿ ¡ quedan con su oración).
+ * @param {any} t
+ */
 export const oracionesDe = (t) => (hablado(t).match(/[^.?!…]+[.?!…]*/g) ?? []).map((x) => x.trim()).filter((x) => x && /\p{L}/u.test(x));
 
-/** Bloques de voz de una publicación, sin el cierre: "voz.bloques" o, en piezas viejas, "voz.texto" por oraciones. */
+/** Bloques de voz de una publicación, sin el cierre: "voz.bloques" o, en piezas viejas, "voz.texto" por oraciones.
+ * @param {Post} post
+ */
 export function bloquesDe(post) {
   const v = post?.voz;
   if (!v) return [];
   const bs = Array.isArray(v.bloques) ? v.bloques : (String(v.texto ?? '').match(/[^.!?]+[.!?]*/g) ?? []);
-  return bs.map((b) => b.trim()).filter((b) => b && !esCierre(b));
+  return bs.map((/** @type {any} */ b) => b.trim()).filter((/** @type {any} */ b) => b && !esCierre(b));
 }
 /**
  * Los bloques con el cierre al final. Desde el 06/12/2026 el cierre rota (dueño: "no quiero que sea siempre el mismo"):
  * lo elige voz-evolutiva.mjs desde content/social/voz_registro.json; sin elección va el aprobado (CIERRE_VOZ).
+ * @param {any} bloques
+ * @param {any} [cierre]
  */
-export const conCierre = (bloques, cierre = CIERRE_VOZ) => [...bloques.filter((b) => !esCierre(b)), cierre || CIERRE_VOZ];
+export const conCierre = (bloques, cierre = CIERRE_VOZ) => [...bloques.filter((/** @type {any} */ b) => !esCierre(b)), cierre || CIERRE_VOZ];
 
 /** Perfil por defecto (sin registro): la prosodia aprobada tal cual. El registro vivo suma la variación frase a frase. */
 export const PERFIL_APROBADO = { id: 'aprobada', prosodia: PROSODIA, variacion: { rate: 0, pitch: 0, pausa: 0 } };
 
-/** Azar reproducible por pieza (FNV + mulberry32) para la micro-variación: la misma pieza siempre suena igual. */
+/** Azar reproducible por pieza (FNV + mulberry32) para la micro-variación: la misma pieza siempre suena igual.
+ * @param {any} semilla
+ */
 function azarDe(semilla) {
   let a = Math.floor(sorteo(`humano/${semilla}`) * 2 ** 32) | 0;
   return () => {
@@ -146,18 +177,38 @@ function azarDe(semilla) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-/** Entero al azar entre -m y +m. */
+/** Entero al azar entre -m y +m.
+ * @param {any} rnd
+ * @param {any} m
+ */
 const jitter = (rnd, m) => (m ? Math.round((rnd() * 2 - 1) * m) : 0);
+/**
+ * @param {any} x
+ * @param {any} lo
+ * @param {any} hi
+ */
 const entre = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
-/** Silencio que se oye después del bloque i (de n, cierre incluido); el último no lleva. */
+/** Silencio que se oye después del bloque i (de n, cierre incluido); el último no lleva.
+ * @param {any} i
+ * @param {any} n
+ */
 export function pausaTras(i, n) {
   if (i >= n - 1) return 0;
   if (i === 0) return PAUSAS.gancho;
   return i === n - 2 ? PAUSAS.cierre : PAUSAS.parada;
 }
 
+/**
+ * @param {any} i
+ * @param {any} n
+ */
 const parteDe = (i, n) => (i === 0 ? 'gancho' : i === n - 1 ? 'cierre' : 'parada');
+/**
+ * @param {any} base
+ * @param {any} extra
+ * @param {any} unidad
+ */
 const sumar = (base, extra, unidad) => {
   const v = Number(String(base).replace(/[^\d.+-]/g, '')) + extra;
   return `${v >= 0 ? '+' : ''}${v}${unidad}`;
@@ -170,6 +221,8 @@ const sumar = (base, extra, unidad) => {
  * frase a frase reproducible por `semilla` (ritmo ± variacion.rate %, tono ± variacion.pitch Hz, pausas ±
  * variacion.pausa s), como habla una persona: ninguna frase sale calcada a la anterior. El gancho no varía de tono
  * (su golpe es el aprobado) y las pausas quedan siempre entre 0,45 y 0,65 s entre bloques y 0,28 y 0,42 s entre frases.
+ * @param {any} bloques
+ * @param {Record<string, any>} opts
  */
 export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '', golpe = false, duo = null } = {}) {
   const n = bloques.length;
@@ -177,7 +230,7 @@ export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '', g
   const pros = perfil?.prosodia ?? PROSODIA;
   const v = perfil?.variacion ?? { rate: 0, pitch: 0, pausa: 0 };
   const rnd = azarDe(`${perfil?.id ?? 'aprobada'}/${semilla}`);
-  bloques.forEach((b, i) => {
+  bloques.forEach((/** @type {any} */ b, /** @type {any} */ i) => {
     // El gancho va entero en un solo segmento (sin el silencio de 350 ms entre sus frases): sale de un tirón.
     // Con golpe (07/12/2026): el gancho se parte en golpe (primera oración, sola) y promesa (el resto, de un tirón).
     const todas = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
@@ -209,12 +262,19 @@ export function segmentosDe(bloques, { perfil = PERFIL_APROBADO, semilla = '', g
   return out;
 }
 
+/**
+ * @param {any} t
+ */
 const escaparXml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/** El guion como SSML (W3C): prosodia por parte, énfasis moderado en *palabras clave* y pausas explícitas. */
+/** El guion como SSML (W3C): prosodia por parte, énfasis moderado en *palabras clave* y pausas explícitas.
+ * @param {any} bloques
+ * @param {any} [voz]
+ * @param {any} [perfil]
+ */
 export function ssmlDe(bloques, voz = VOCES[VOZ_PRINCIPAL], perfil = PERFIL_APROBADO) {
   const n = bloques.length;
   const cuerpo = bloques
-    .map((b, i) => {
+    .map((/** @type {any} */ b, /** @type {any} */ i) => {
       const pr = perfil?.prosodia?.[parteDe(i, n)] ?? PROSODIA[parteDe(i, n)];
       const frasesB = String(b).match(/[^.?!…]+[.?!…]*/g)?.map((x) => x.trim()).filter((x) => /\p{L}/u.test(x)) ?? [];
       const txt = frasesB.map((f) => escaparXml(f).replace(/\*([^*]+)\*/g, '<emphasis level="moderate">$1</emphasis>')).join(i === 0 ? ' ' : `<break time="${PAUSAS.frase * 1000}ms"/>`);
@@ -229,12 +289,17 @@ export function ssmlDe(bloques, voz = VOCES[VOZ_PRINCIPAL], perfil = PERFIL_APRO
  * Subtítulos bien escritos (dueño, 07/12/2026: "en el subtítulo corregí redacción y coherencia"): edge-tts devuelve las
  * palabras sin signos ("Último día del finde"); se les devuelve la forma del guion ("¿Último", "finde?!", "opción:",
  * "Isidro,") emparejando en orden por letras. Lo que no empareja queda como lo dijo la voz.
+ * @param {any} w
  */
 const letras = (w) => String(w).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+/**
+ * @param {any} palabras
+ * @param {any} texto
+ */
 export function puntuar(palabras, texto) {
   const tokens = hablado(texto).trim().split(/\s+/).filter(Boolean);
   let k = 0;
-  return palabras.map((p) => {
+  return palabras.map((/** @type {any} */ p) => {
     const w = letras(p.w);
     for (let j = k; j < Math.min(tokens.length, k + 4); j++) {
       if (letras(tokens[j]) === w) {
@@ -250,17 +315,18 @@ export function puntuar(palabras, texto) {
  * Une los bloques: recorta cada uno de su primera a su última palabra (con ENTRADA y COLA de aire) y suma el silencio
  * justo para que la pausa que se oye sea la de PAUSAS. partes: [{ palabras, dur }] (tiempos de cada bloque suelto).
  * Devuelve { recortes: [{ desde, hasta, relleno }], palabras (con el tiempo final), bloques: [{ desde, hasta }], seconds }.
+ * @param {any} partes
  */
 export function unirBloques(partes) {
   let t = 0;
   const recortes = [];
   const palabras = [];
   const bloques = [];
-  partes.forEach((p, i) => {
+  partes.forEach((/** @type {any} */ p, /** @type {any} */ i) => {
     const desde = Math.max(0, (p.palabras[0]?.t0 ?? 0) - ENTRADA);
     const hasta = Math.min(p.dur ?? Infinity, (p.palabras.at(-1)?.t1 ?? p.dur) + COLA);
     const relleno = Math.max(0, (p.pausa ?? pausaTras(i, partes.length)) - ENTRADA - COLA);
-    const r3 = (x) => Math.round(x * 1000) / 1000;
+    const r3 = (/** @type {any} */ x) => Math.round(x * 1000) / 1000;
     for (const w of p.palabras) palabras.push({ w: w.w, t0: r3(w.t0 - desde + t), t1: r3(w.t1 - desde + t) });
     // Las frases del mismo bloque se juntan: cada bloque va de su primera frase al final de la última.
     const b = p.bloque ?? i;
@@ -272,13 +338,16 @@ export function unirBloques(partes) {
   return { recortes, palabras, bloques, seconds: Math.round(t * 1000) / 1000 };
 }
 
-/** Problemas de la voz respirada (validate.mjs, desde VOZ_RESPIRADA_DESDE). `partes`: cuántas partes tiene el video. */
+/** Problemas de la voz respirada (validate.mjs, desde VOZ_RESPIRADA_DESDE). `partes`: cuántas partes tiene el video.
+ * @param {Post} post
+ * @param {any} [partes]
+ */
 export function vozRespiradaProblems(post, partes = null) {
   if (!post?.voz || (post.date ?? '') < VOZ_RESPIRADA_DESDE) return [];
   const e = [];
   const v = post.voz;
   if (!Array.isArray(v.bloques)) return ['voz.bloques: un bloque por idea (gancho, una oración por parada); el cierre a chehagamos.com lo suma el robot'];
-  const bs = v.bloques.map((b) => String(b).trim());
+  const bs = v.bloques.map((/** @type {any} */ b) => String(b).trim());
   if (bs.some(esCierre)) e.push('voz.bloques: no escribas el cierre, lo suma el robot (rota desde content/social/voz_registro.json)');
   const [gancho, ...resto] = bs;
   const conGolpe = (post.date ?? '') >= GOLPE_DESDE;
@@ -296,12 +365,12 @@ export function vozRespiradaProblems(post, partes = null) {
   const ng = palabrasDe(hablado(gancho)).length;
   const minG = conGolpe ? MIN_PALABRAS_GANCHO_GOLPE : MIN_PALABRAS_GANCHO;
   if (ng < minG || ng > MAX_PALABRAS_GANCHO) e.push(`voz.bloques[0] (gancho): de ${minG} a ${MAX_PALABRAS_GANCHO} palabras (tiene ${ng})`);
-  bs.forEach((b, i) => {
+  bs.forEach((/** @type {any} */ b, /** @type {any} */ i) => {
     const os = oracionesDe(b);
     const larga = os.find((o) => palabrasDe(o).length > MAX_PALABRAS_ORACION);
     if (larga) e.push(`voz.bloques[${i}]: oración de ${palabrasDe(larga).length} palabras; máximo ${MAX_PALABRAS_ORACION} para que respire ("${larga.slice(0, 40)}…")`);
   });
-  resto.forEach((b, i) => {
+  resto.forEach((/** @type {any} */ b, /** @type {any} */ i) => {
     if (oracionesDe(b).length > MAX_ORACIONES_PARADA) e.push(`voz.bloques[${i + 1}]: máximo ${MAX_ORACIONES_PARADA} oraciones cortas por parada`);
   });
   if (partes != null && bs.length !== partes) e.push(`voz.bloques: tiene que haber ${partes} (gancho + uno por parte del video); hay ${bs.length}`);
@@ -310,7 +379,10 @@ export function vozRespiradaProblems(post, partes = null) {
   return e;
 }
 
-/** Duración (s) de un audio, leída por ffmpeg. */
+/** Duración (s) de un audio, leída por ffmpeg.
+ * @param {any} file
+ * @param {any} [bin]
+ */
 export function duracionAudio(file, bin = ffmpegBin()) {
   const err = spawnSync(bin, ['-hide_banner', '-i', file], { encoding: 'utf8' }).stderr ?? '';
   const m = err.match(/Duration: (\d+):(\d+):([\d.]+)/);
@@ -321,6 +393,10 @@ export function duracionAudio(file, bin = ffmpegBin()) {
  * Voz respirada: un audio por bloque (gancho, paradas, cierre), recortado y unido con las pausas de PAUSAS.
  * Deja <base>.mp3, .palabras.json, .bloques.json, .srt y .vtt. Devuelve { mp3, srt, vtt, palabras, bloques, seconds,
  * voz } o null si edge-tts o ffmpeg fallan (el video sale igual, con música sola).
+ * @param {any} bloques
+ * @param {any} quien
+ * @param {any} base
+ * @param {Record<string, any>} opts
  */
 export function generarVozBloques(bloques, quien, base, { run = execFileSync, bin = ffmpegBin(), dur = duracionAudio, perfil = PERFIL_APROBADO, semilla = base, golpe = false, duo = false } = {}) {
   mkdirSync(base.replace(/\/[^/]+$/, ''), { recursive: true });
@@ -340,13 +416,18 @@ export function generarVozBloques(bloques, quien, base, { run = execFileSync, bi
   return unirYGuardar(partes, base, voz, { run, bin });
 }
 
-/** Une los audios de cada segmento con sus pausas y deja <base>.mp3, .palabras.json, .bloques.json, .srt y .vtt. */
+/** Une los audios de cada segmento con sus pausas y deja <base>.mp3, .palabras.json, .bloques.json, .srt y .vtt.
+ * @param {any} partes
+ * @param {any} base
+ * @param {any} voz
+ * @param {Record<string, any>} opts
+ */
 export function unirYGuardar(partes, base, voz, { run = execFileSync, bin = ffmpegBin() } = {}) {
   const u = unirBloques(partes);
   const filtro = u.recortes.map((r, i) => `[${i}:a]atrim=start=${r.desde}:end=${r.hasta},asetpts=PTS-STARTPTS${r.relleno ? `,apad=pad_dur=${r.relleno}` : ''}[b${i}]`);
   filtro.push(`${u.recortes.map((_, i) => `[b${i}]`).join('')}concat=n=${u.recortes.length}:v=0:a=1[voz]`);
   try {
-    run(bin, ['-hide_banner', '-loglevel', 'error', '-y', ...partes.flatMap((p) => ['-i', p.mp3]), '-filter_complex', filtro.join(';'), '-map', '[voz]', '-ar', '48000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '160k', `${base}.mp3`], { stdio: ['ignore', 'ignore', 'inherit'] });
+    run(bin, ['-hide_banner', '-loglevel', 'error', '-y', ...partes.flatMap((/** @type {any} */ p) => ['-i', p.mp3]), '-filter_complex', filtro.join(';'), '-map', '[voz]', '-ar', '48000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '160k', `${base}.mp3`], { stdio: ['ignore', 'ignore', 'inherit'] });
   } catch (err) {
     console.warn(`Sin voz (ffmpeg: ${err.message.split('\n')[0]}); el video sale con música sola.`);
     return null;
@@ -359,15 +440,20 @@ export function unirYGuardar(partes, base, voz, { run = execFileSync, bin = ffmp
   return { mp3: `${base}.mp3`, srt: `${base}.srt`, vtt: `${base}.vtt`, ssml: `${base}.ssml`, palabras: u.palabras, bloques: u.bloques, seconds: u.seconds, voz };
 }
 
+/**
+ * @param {any} t
+ */
 const ts = (t) => {
   const ms = Math.max(0, Math.round(t * 1000));
-  const p = (n, k = 2) => String(n).padStart(k, '0');
+  const p = (/** @type {any} */ n, k = 2) => String(n).padStart(k, '0');
   return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`;
 };
 
 /**
  * Agrupa las palabras en frases cortas para leer de un vistazo (hasta `max` palabras, corta en puntuación).
  * Cada frase: { desde, hasta, palabras: [{ w, t0, t1 }] }. La usan el .srt y los subtítulos activos de Remotion.
+ * @param {any} palabras
+ * @param {any} [max]
  */
 export function frases(palabras, max = 4) {
   const out = [];
@@ -388,7 +474,9 @@ export function frases(palabras, max = 4) {
   return out.map((ws) => ({ desde: ws[0].t0, hasta: ws.at(-1).t1, palabras: ws }));
 }
 
-/** SRT desde las palabras (una frase por subtítulo). */
+/** SRT desde las palabras (una frase por subtítulo).
+ * @param {any} palabras
+ */
 export const srtDePalabras = (palabras) =>
   frases(palabras)
     .map((f, i) => [i + 1, `${ts(f.desde)} --> ${ts(f.hasta)}`, f.palabras.map((p) => p.w).join(' ')].join('\n'))
@@ -398,6 +486,10 @@ export const srtDePalabras = (palabras) =>
  * Genera <base>.mp3, <base>.palabras.json, <base>.srt y <base>.vtt. Devuelve { mp3, srt, vtt, palabras, seconds, voz }
  * o null si edge-tts no anda. Primero con marcas por palabra (voz_palabras.py); si falla, la CLI de edge-tts (sin
  * palabras: el video sale con subtítulos por frase).
+ * @param {any} texto
+ * @param {any} quien
+ * @param {any} base
+ * @param {any} [run]
  */
 export function generarVoz(texto, quien, base, run = execFileSync) {
   mkdirSync(base.replace(/\/[^/]+$/, ''), { recursive: true });

@@ -29,7 +29,11 @@ const post: Post = {
     { type: 'h2', text: 'What is a Bib Gourmand, and how is it different from a star?' },
     {
       type: 'p',
-      text: 'A star rewards high-level cooking; a Bib Gourmand recognizes places where you eat very well without a luxury tasting menu. That is why the list mixes author-style bodegón cooking, bistros and tapas bars. The selection changes with every edition, so check the official Michelin Guide before you book. Michelin’s own announcement says these restaurants are recognized for their excellent value for money.',
+      text: 'A star rewards high-level cooking; a Bib Gourmand recognizes places where you eat very well without a luxury tasting menu. That is why the list mixes author-style bodegón cooking, bistros and tapas bars. The selection changes with every edition, so check the official Michelin Guide before you book.',
+    },
+    {
+      type: 'p',
+      text: 'Michelin’s own announcement says these restaurants are recognized for their excellent value for money.',
     },
     {
       type: 'table',
@@ -47,7 +51,7 @@ const post: Post = {
         ['Barracas', 'Caseros', 'Traditional home-style cooking'],
       ],
     },
-    { type: 'h2', text: 'Where to eat at a Bib Gourmand in Palermo and Colegiales' },
+    { type: 'h2', text: 'Where can you eat at a Bib Gourmand in Palermo and Colegiales?' },
     {
       type: 'p',
       text: 'Palermo has three: La Alacena Trattoria (neighborhood Italian cooking), Mengano (you get in by ringing a doorbell, with informal tapas) and Reliquia (an old house on a classic corner). Colegiales adds Anafe, where fire and the grill lead and dishes are meant to be shared.',
@@ -65,7 +69,11 @@ const post: Post = {
     { type: 'h2', text: 'Which Bib Gourmand restaurants are outside the Palermo circuit?' },
     {
       type: 'p',
-      text: 'Chacarita has Ácido and Ajo Negro, and La Paternal has MN Santa Inés, an author-style bodegón in a former industrial bakery. Further north, Garabato is steps from the Núñez station, and Chuchú is inside the National Railway Museum near Retiro. According to Michelin, these last two are the new entries for 2026. They are neighborhood plans, away from the usual tourist routes.',
+      text: 'Chacarita has Ácido and Ajo Negro, and La Paternal has MN Santa Inés, an author-style bodegón in a former industrial bakery. Further north, Garabato is steps from the Núñez station, and Chuchú is inside the National Railway Museum near Retiro. According to Michelin, these last two are the new entries for 2026.',
+    },
+    {
+      type: 'p',
+      text: 'They are neighborhood plans, away from the usual tourist routes.',
     },
     {
       type: 'places',

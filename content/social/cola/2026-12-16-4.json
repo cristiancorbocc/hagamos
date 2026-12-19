@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-16",
+  "publishAt": "22:00",
+  "pillar": "Marca",
+  "molde": "marca",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Qué hay para hacer hoy en Buenos Aires? La agenda de Che, hagamos #Shorts",
+    "description": "La agenda de Buenos Aires: teatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis. Cada plan te dice dónde es y de dónde sale el dato, y se actualiza todos los días. Sin cuenta y sin vueltas: https://www.chehagamos.com/agenda\n\nFotos (Wikimedia Commons): Roberto Fiadone, ProtoplasmaKid, FLfotos, Liam Quinn, Sally V, Hersims, Jorge Láscar, Green Mostaza y Deensel. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #agendacultural #quehacerhoy"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/agenda",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-14",
+    "que": "Formato 14 «Che, hagamos: la marca» (contenido comercial), pieza 3: la Agenda (hoy, el finde, gratis; dónde es y de dónde sale el dato; se actualiza todos los días). Mismo oficio que el manifiesto y Escapadas; el dueño pidió el 14/12 armar el 16/12 en moldes con el comercial 3. Capturas reales del sitio del 16/12, sin cifras del día.",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://www.chehagamos.com/agenda",
+    "https://www.chehagamos.com/agenda/cur-villancicos-palermo-2026"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Che, hagamos: la agenda",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Tu plan de hoy, al toque",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Qué hay para hacer hoy en Buenos Aires? Abrí la agenda.\n\nTeatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis: cada plan te dice dónde es y de dónde sale el dato. Sin cuenta y sin vueltas, en chehagamos.com\n\nFotos (Wikimedia Commons): Roberto Fiadone, ProtoplasmaKid, FLfotos, Liam Quinn, Sally V, Hersims, Jorge Láscar, Green Mostaza y Deensel. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #agendacultural #quehacerhoy #planesenba"
+  },
+  "facebook": {
+    "text": "¿Qué hay para hacer hoy en Buenos Aires? Teatro, música en vivo, cine, ferias y planes gratis, con dónde es y de dónde sale cada dato. Se actualiza todos los días, sin cuenta: https://www.chehagamos.com/agenda"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Qué hay para hacer hoy en Buenos Aires?",
+    "caption": "Abrí la agenda: hoy, el finde o gratis. Sin cuenta y sin vueltas. #buenosaires #quehacerhoy #agendacultural"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  },
+  "creditos": "Fotos (Wikimedia Commons): Roberto Fiadone CC BY-SA 3.0 y 4.0; ProtoplasmaKid, FLfotos, Sally V, Hersims y Green Mostaza (CC BY-SA 4.0 / CC BY 4.0); Liam Quinn CC BY-SA 2.0; Jorge Láscar CC BY-SA 3.0; Deensel CC BY 2.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+}

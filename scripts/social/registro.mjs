@@ -20,16 +20,23 @@ import { join } from 'node:path';
 import { entornoGit } from '../lib/git-token.mjs';
 
 export const PUB_DIR = 'content/social/publicado';
+/**
+ * @param {any} stem
+ */
 export const rutaRegistro = (stem) => `${PUB_DIR}/${stem}.json`;
 const BOT = { nombre: 'hagamos-redes-bot', mail: '41898282+github-actions[bot]@users.noreply.github.com' };
 
-/** ¿Esa entrada dice que la red ya publicó? (id del post, publish_id de TikTok o ids de las historias) */
+/** ¿Esa entrada dice que la red ya publicó? (id del post, publish_id de TikTok o ids de las historias)
+ * @param {any} v
+ */
 export const salio = (v) => Boolean(v && typeof v === 'object' && (v.id || v.publish_id || v.ids?.length));
 
 /**
  * Une lo que main sabe de la pieza con lo de esta corrida, red por red. Lo que dice que salió nunca se pisa con algo
  * que no (un omitido, un error o nada): así un registro viejo no hace volver a publicar. Si los dos dicen que salió,
  * queda lo de esta corrida (es lo más nuevo: por ejemplo, la miniatura y la lista de YouTube).
+ * @param {any} [enMain]
+ * @param {any} [local]
  */
 export function unirRegistro(enMain = {}, local = {}) {
   const out = { ...enMain };
@@ -37,9 +44,16 @@ export function unirRegistro(enMain = {}, local = {}) {
   return out;
 }
 
+/**
+ * @param {any} r
+ */
 export const textoRegistro = (r) => `${JSON.stringify(r, null, 2)}\n`;
 
 // El token del paso (GIT_PUSH_TOKEN) llega a git solo por entorno: los checkouts no dejan credenciales en disco (SEG-02).
+/**
+ * @param {any} args
+ * @param {Record<string, any>} opts
+ */
 function git(args, { cwd, env, input } = {}) {
   return execFileSync('git', args, {
     cwd,
@@ -59,12 +73,21 @@ function git(args, { cwd, env, input } = {}) {
   }).trim();
 }
 
-/** Espera sin promesas (el robot guarda en orden, red por red). */
+/** Espera sin promesas (el robot guarda en orden, red por red).
+ * @param {number} ms
+ */
 const esperarSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
+/**
+ * @param {any} e
+ */
 const motivoGit = (e) => String(e?.stderr || e?.message || e).trim().split('\n').filter(Boolean).pop()?.slice(0, 200) ?? 'error de git';
 
-/** El registro de la pieza en un commit: {} si no existe; null si existe pero no se puede leer. */
+/** El registro de la pieza en un commit: {} si no existe; null si existe pero no se puede leer.
+ * @param {any} commit
+ * @param {any} stem
+ * @param {any} cwd
+ */
 function registroEn(commit, stem, cwd) {
   let texto;
   try {
@@ -84,6 +107,9 @@ function registroEn(commit, stem, cwd) {
  * sube. Nunca tira: devuelve { ok, registro, subido, intentos, error }. `registro` es lo unido: la corrida sigue con
  * eso (si main dice que una red ya salió, no se vuelve a publicar).
  * `antesDeSubir(intento)`: solo para los tests (simula que otro empuja en el medio).
+ * @param {any} stem
+ * @param {any} local
+ * @param {Record<string, any>} opts
  */
 export function guardarEnMain(stem, local, { cwd = '.', remoto = 'origin', rama = 'main', intentos = 4, motivo = '', esperar = esperarSync, antesDeSubir } = {}) {
   const ruta = rutaRegistro(stem);
@@ -122,7 +148,9 @@ export function guardarEnMain(stem, local, { cwd = '.', remoto = 'origin', rama 
   return { ok: false, registro, subido: false, intentos, error };
 }
 
-/** Registros locales (content/social/publicado) nuevos o cambiados respecto del commit actual. */
+/** Registros locales (content/social/publicado) nuevos o cambiados respecto del commit actual.
+ * @param {Record<string, any>} opts
+ */
 export function registrosSinSubir({ cwd = '.' } = {}) {
   const cambiados = git(['diff', '--name-only', 'HEAD', '--', PUB_DIR], { cwd });
   const nuevos = git(['ls-files', '--others', '--exclude-standard', '--', PUB_DIR], { cwd });
@@ -137,6 +165,8 @@ export function registrosSinSubir({ cwd = '.' } = {}) {
 /**
  * Registro local ilegible (por ejemplo, con las marcas de un choque de git): se reemplaza por el de main, o por el del
  * commit actual si main no lo tiene. Se pierde solo lo que esta corrida no llegó a subir (lo publicado ya está en main).
+ * @param {any} stem
+ * @param {Record<string, any>} opts
  */
 function restaurar(stem, { cwd, remoto = 'origin', rama = 'main' }) {
   let deMain = null;
@@ -153,7 +183,9 @@ function restaurar(stem, { cwd, remoto = 'origin', rama = 'main' }) {
   return bueno;
 }
 
-/** Sube a main todo registro local que difiera. Devuelve [{ stem, ok, subido, error, restaurado? }]. */
+/** Sube a main todo registro local que difiera. Devuelve [{ stem, ok, subido, error, restaurado? }].
+ * @param {Record<string, any>} opts
+ */
 export function subirPendientes({ cwd = '.', ...opts } = {}) {
   return registrosSinSubir({ cwd }).map((stem) => {
     const archivo = join(cwd, rutaRegistro(stem));

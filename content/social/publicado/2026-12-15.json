@@ -1,0 +1,53 @@
+{
+  "instagram": {
+    "id": "18382165333241850",
+    "permalink": "https://www.instagram.com/reel/Dg-Wiv0CkwS/",
+    "at": "2026-12-15T15:29:48.298Z",
+    "texto_final": "Tres datos porteños: ¿mito o verdad? La Casa Rosada, el Puente de la Mujer y el Barolo. Contá cuántas acertás.\n\nMás para jugar en la mesa: chehagamos.com\n\n#buenosaires #mitooverdad #casarosada #barolo",
+    "link_final": "https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7719551725702989845",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-15T15:29:52.034Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1848290513164912",
+    "url": "https://www.facebook.com/reel/1848290513164912",
+    "format": "reel",
+    "at": "2026-12-15T15:30:08.079Z",
+    "texto_final": "¿Mito o verdad? Tres datos porteños: la Casa Rosada, el Puente de la Mujer y el Palacio Barolo. ¿Cuántas sacaste?\nMás juegos de Buenos Aires: https://www.chehagamos.com/fb/juegos",
+    "link_final": "https://www.chehagamos.com/fb/juegos"
+  },
+  "youtube": {
+    "id": "9nB03sQJJOY",
+    "url": "https://www.youtube.com/shorts/9nB03sQJJOY",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-15T15:30:11.905Z",
+    "titulo": "¿Mito o verdad? 3 datos de Buenos Aires #Shorts",
+    "huella": "chehagamos-2026-12-15",
+    "texto_final": "La Casa Rosada, el Puente de la Mujer y el Palacio Barolo: ¿cuántas sacás? Más juegos de Buenos Aires: https://www.chehagamos.com/juegos\n\n#buenosaires #mitooverdad",
+    "link_final": "https://www.chehagamos.com/juegos",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "stories": {
+    "ids": [
+      "18134461325312584"
+    ],
+    "at": "2026-12-15T15:31:00.438Z"
+  },
+  "threads": {
+    "id": "17994759903086582",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dg-YOowFaYb",
+    "mode": "text",
+    "clave": "url:/juegos",
+    "at": "2026-12-15T15:44:06.494Z",
+    "texto_final": "¿Mito o verdad porteño?\n\nMás planes así. El plan completo, en el link de abajo.",
+    "link_final": "https://www.chehagamos.com/juegos?utm_source=threads&utm_medium=social&utm_campaign=perfil&utm_content=2026-12-15"
+  }
+}

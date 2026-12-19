@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { matchRoute } from '../router';
 import { BARRIO_INTROS } from '../places/details';
 import { FAMOSOS } from './famosos';
-import { anio } from './famosoPorBarrio';
+import { anio, hitosDe } from './famosoPorBarrio';
 import {
   BARRIOS_CON_PAGINA,
   DESAFIO_INICIO,
   DIAS_SIN_REPETIR,
   ESTADO_INICIAL,
   PREGUNTAS_DESAFIO,
+  TIPOS_DESAFIO,
   barrioDelDia,
   diasEntre,
   etiquetaDecada,
@@ -21,9 +22,12 @@ import {
   sumarDias,
   terminar,
   textoCompartir,
+  textoRedes,
   tiempoTexto,
+  tiposPosibles,
   urlDesafio,
 } from './desafio';
+import { textosPlaca } from './desafioImagen';
 
 const fechas = Array.from({ length: 400 }, (_, i) => sumarDias(DESAFIO_INICIO, i));
 const ids = (f: string) => famososDelDia(f).map((x) => x.id);
@@ -63,22 +67,76 @@ describe('Desafío del día', () => {
     expect(ultimo.size).toBe(FAMOSOS.length);
   });
 
-  it('cada pregunta: 4 opciones distintas y la respuesta verdadera entre ellas', () => {
-    const tipos = new Set<string>();
-    for (const f of fechas.slice(0, 120)) {
+  it('cada pregunta: 4 opciones distintas, una sola verdadera según los datos', () => {
+    const tipos = new Map<string, number>();
+    for (const f of fechas) {
       for (const p of preguntasDelDia(f)) {
-        tipos.add(p.tipo);
+        tipos.set(p.tipo, (tipos.get(p.tipo) ?? 0) + 1);
         expect(p.opciones).toHaveLength(4);
         expect(new Set(p.opciones).size).toBe(4);
-        const ok = p.opciones[p.correcta];
-        if (p.tipo === 'barrio') expect(ok).toBe(p.famoso.barrio);
-        else expect(p.famoso.barrio).toBeUndefined();
-        if (p.tipo === 'decada') expect(ok).toBe(etiquetaDecada(Math.floor(anio(p.famoso) / 10) * 10));
-        if (p.tipo === 'quien') expect(ok).toBe(p.famoso.nombre);
+        expect(tiposPosibles(p.famoso)).toContain(p.tipo);
+        const ok = p.opciones[p.correcta]!;
+        const otras = p.opciones.filter((_, k) => k !== p.correcta);
+        const por = (n: string) => FAMOSOS.find((x) => x.nombre === n)!;
         expect(p.dato).toContain(p.famoso.nombre);
+        switch (p.tipo) {
+          case 'barrio':
+            expect(ok).toBe(p.famoso.barrio);
+            break;
+          case 'decada':
+            expect(ok).toBe(etiquetaDecada(Math.floor(anio(p.famoso) / 10) * 10));
+            break;
+          case 'quien':
+            expect(ok).toBe(p.famoso.nombre);
+            expect(p.pistas[0]).toContain(String(anio(p.famoso)));
+            for (const o of otras) expect(anio(por(o))).not.toBe(anio(p.famoso));
+            for (const t of p.pistas.slice(1)) expect(hitosDe(p.famoso)).toContain(t);
+            break;
+          case 'momento':
+            expect(hitosDe(p.famoso)).toContain(ok);
+            for (const o of otras) {
+              const duenio = FAMOSOS.find((x) => hitosDe(x).includes(o))!;
+              expect(duenio.categoria).not.toBe(p.famoso.categoria);
+            }
+            break;
+          case 'primero': {
+            expect(ok).toBe(p.famoso.nombre);
+            const anios = otras.map((o) => anio(por(o)));
+            const y = anio(p.famoso);
+            if (p.texto.includes('primero')) for (const a of anios) expect(a).toBeGreaterThanOrEqual(y + 2);
+            else for (const a of anios) expect(a).toBeLessThanOrEqual(y - 2);
+            break;
+          }
+          case 'intruso': {
+            expect(ok).toBe(p.famoso.nombre);
+            const barrios = new Set(otras.map((o) => por(o).barrio));
+            expect(barrios.size).toBe(1);
+            expect(barrios.has(p.famoso.barrio)).toBe(false);
+            expect(p.famoso.barrio).toBeTruthy();
+            break;
+          }
+          case 'vecino':
+            expect(por(ok).barrio).toBe(p.famoso.barrio);
+            for (const o of otras) {
+              expect(por(o).barrio).toBeTruthy();
+              expect(por(o).barrio).not.toBe(p.famoso.barrio);
+            }
+            break;
+        }
       }
     }
-    expect([...tipos].sort()).toEqual(['barrio', 'decada', 'quien']);
+    // Las 7 clases salen y ninguna se come el juego (antes era casi todo "¿en qué barrio?").
+    expect([...tipos.keys()].sort()).toEqual([...TIPOS_DESAFIO].sort());
+    const total = fechas.length * PREGUNTAS_DESAFIO;
+    for (const [t, n] of tipos) expect(n / total, t).toBeLessThan(0.25);
+  });
+
+  it('cada día, 5 clases de pregunta distintas (el barrio, a lo sumo una vez)', () => {
+    for (const f of fechas) {
+      const ts = preguntasDelDia(f).map((p) => p.tipo);
+      expect(new Set(ts).size, f).toBe(PREGUNTAS_DESAFIO);
+    }
+    expect(preguntasDelDia('2026-12-15').map((p) => p.tipo)).not.toEqual(preguntasDelDia('2026-12-16').map((p) => p.tipo));
   });
 
   it('"Hoy en <barrio>" siempre lleva a un barrio con página propia', () => {
@@ -142,5 +200,15 @@ describe('Desafío del día', () => {
       'https://www.chehagamos.com/juegos/desafio?utm_source=juego&utm_medium=share&utm_campaign=desafio-del-dia&utm_content=compartir',
     );
     expect([tiempoTexto(48), tiempoTexto(75)]).toEqual(['48 s', '1:15 min']);
+    const redes = textoRedes(r, 3);
+    expect(redes).toContain('3 de 5');
+    expect(redes).toContain('racha de 3 días');
+    const placa = Object.values(textosPlaca(r, 3, '¡Bien ahí!')).join(' ');
+    expect(placa).toContain('3 de 5');
+    expect(placa).toContain('Racha de 3 días');
+    for (const p of preguntasDelDia(fecha)) {
+      expect(redes + placa).not.toContain(p.famoso.nombre);
+      for (const o of p.opciones) expect(redes + placa).not.toContain(o);
+    }
   });
 });

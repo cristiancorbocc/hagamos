@@ -21,7 +21,7 @@ nube, `npx -y @playwright/cli@0.1.25 <comando>`. Para mirar el sitio a mano, el 
 4. SEO/GEO en el HTML de `dist/`: `<title>`, descripción, canonical, `lang`, hreflang, JSON-LD (tipos correctos),
    texto visible prerenderizado, sitemap y llms.txt.
 5. Después del deploy: la URL da 200, sin errores de consola, y una mirada en celular oscuro en producción.
-   Toda visita de Claude a producción en un navegador entra primero con `?equipo=1` (marca el navegador como del
+   Toda visita de Claude a producción en un navegador entra primero con la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`) (marca el navegador como del
    equipo: desde el 11/12 no se cargan ni GA ni el píxel). Nunca `?v=`, `?c=` ni `?fbclid=` inventados (dueño, 08/12/2026).
 
 ## Ortografía (`npm run ortografia`, parte del check)
@@ -38,6 +38,11 @@ Lee el JSON-LD de todas las páginas de `dist/` y aplica las reglas de Google po
 location; BreadcrumbList con posiciones y item; FAQPage con respuestas; artículos con fecha, imagen y autor), más
 URLs absolutas a https://www.chehagamos.com, fechas ISO y nada vacío. Si falla, se arregla el generador en
 `src/seo/meta.ts`, nunca el control.
+
+## Entorno de los tests (12/12/2026, ING-08)
+Por defecto los tests corren en `node` (la suite bajó de ~200 s a ~140 s). Un test que renderiza componentes o usa
+`document`/`window`/`localStorage` lleva `// @vitest-environment jsdom` en la línea 1; sin eso falla con
+"document is not defined".
 
 ## Lighthouse (CI)
 SEO, accesibilidad y buenas prácticas ≥95 (falla); velocidad ≥85 (avisa). Si baja la velocidad: LCP (foto principal

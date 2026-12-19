@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-12 11:48 (Buenos Aires)
+# Parte del orquestador · 2026-12-19 11:42 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,11 +7,13 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes.
-- 🟡 Puntualidad de la semana: 10/12 al 11/12: 88 % en hora (59 de 67; Instagram 92 %, Facebook 92 %, TikTok (bandeja) 87 %, YouTube 85 %, Threads 85 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟡 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
-  - 🟡 feriado 2026-12-25 (Navidad): 1 reservas validan, hacen falta 2
-  - 🟡 feriado 2027-01-01 (Año Nuevo): 1 reservas validan, hacen falta 2
+- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
+- 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
+- 🟡 Puntualidad de la semana: 12/12 al 18/12: 92 % en hora (202 de 220; Instagram 95 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 73 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:42), último pin 2026-12-19 10:30.
+- Seguidores (la meta de las redes): Instagram 78 (sin 7 días) · Facebook 1 (sin 7 días) · YouTube 14 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 23 (sin 7 días)
+- 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
+- 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
 
@@ -38,16 +40,24 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🔴 | Agenda + Quality Gate | tocaba 12-12 03:30 ART; guardó 12-12 11:40, atraso 479 min |
-| 🔴 | Analytics diario | tocaba 12-12 04:30 ART; guardó 12-12 11:37, atraso 424 min |
-| 🔴 | Robot guardián | tocaba 12-12 06:00 ART y no llegó (van 336 min); lo último fue 12-11 07:42 |
-| 🟡 | Resumen semanal (lunes) | tocaba 12-07 09:00 ART; guardó 12-07 10:05, atraso 62 min |
+| 🔴 | Agenda + Quality Gate | tocaba 12-19 03:30 ART; guardó 12-19 09:50, atraso 369 min |
+| 🟢 | Analytics diario | tocaba 12-19 04:30 ART; guardó 12-19 04:48, atraso 15 min |
+| 🟢 | Robot guardián | tocaba 12-19 06:00 ART; guardó 12-19 07:02, atraso 50 min |
+| 🟢 | Pistas de redes | tocaba 12-19 00:20 ART; guardó 12-19 00:49, atraso 28 min |
+| 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Agenda desde la PC (Teatrina) | subió hace 25 h |
+
+- Actions: 12019 min en 2026-12 en 2396 corridas (top 3: CI 5512 min, Subida a Cloudflare 2432 min, Redes 1554 min)
+
+## Experimentos (registro único)
+
+- 20 experimentos para leer esta semana, 11 sin datos (3 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 202 ms)
-- 🟢 Recorrido del robot guardián: 1033 páginas sin problemas
-- 🔴 Cobertura de la agenda: 411 planes vigentes · fuentes abiertas sin leer: Palacio Libertad (desde 2026-12-08, 4 d), Complejo Teatral de Buenos Aires (desde 2026-12-08, 4 d); ver el resumen de agenda-diaria.yml
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 222 ms) · 1642 planes en la guía (piso 1000)
+- 🔴 Recorrido del robot guardián: 3 páginas con problemas
+- 🔴 Cobertura de la agenda: 923 planes vigentes · la última corrida del curador no barrió las boleterías (Fever, Ticketek, AllAccess…) · bloqueadas conocidas (403 al robot, las cubre el curador): AllAccess, Teatrina, Palacio Libertad · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 1
 
 ## Números (medición)
 
@@ -55,19 +65,20 @@
 
 | Indicador | Valor |
 |---|---|
-| Sesiones (7 días) | 230 (▼ 30 %) |
-| Sesiones con interacción (7 días) | 199 |
-| Tasa de interacción (1 − rebote) | 87 % |
-| Permanencia promedio | 222 s (▲ 202 %) |
-| Meta del mes | 288 de 5000 (5.8 %) · ritmo 7 d 33/día · hace falta 236/día |
-| ↳ Google | 139 sesiones (▲ 1290 %) · 59 s · rebote 12 % |
-| ↳ Redes sociales | 11 sesiones (▲ 450 %) · 163 s · rebote 9 % |
-| ↳ Directo | 76 sesiones (▲ 65 %) · 39 s · rebote 14 % |
-| ↳ Otros sitios | 4 sesiones · 5 s · rebote 75 % |
+| Sesiones (7 días) | 167 (▼ 27 %) |
+| Sesiones con interacción (7 días) | 113 (▼ 43 %) |
+| Tasa de interacción (1 − rebote) | 68 % |
+| Permanencia promedio | 230 s (▲ 4 %) |
+| Meta del mes | 457 de 2000 (22.9 %) · ritmo 7 d 24/día · hace falta 119/día |
+| ↳ Google | 111 sesiones (▼ 20 %) · 47 s · rebote 32 % |
+| ↳ Bing | 3 sesiones · 3 s · rebote 100 % |
+| ↳ Redes sociales | 27 sesiones (▲ 145 %) · 128 s · rebote 19 % |
+| ↳ Directo | 28 sesiones (▼ 63 %) · 42 s · rebote 43 % |
+| ↳ Otros sitios | 0 sesiones (▼ 100 %) · 0 s · rebote — % |
 
-- 🟡 Meta del mes fuera de ritmo: proyección 948 contra 5000.
+- 🟡 Meta del mes fuera de ritmo: proyección 769 contra 2000.
+- 🟡 Directo cayó 63 % contra la semana anterior.
 
 ## 👤 Para charlar con el dueño
 
-- 👤 Para el dueño: habilitar en la red de la nube palaciolibertad.gob.ar y los dominios de salas que no resuelven (docs/AGENTES.md). _(content/agenda/bitacora.md)_
-- 👤 Para llegar a 20 hacen falta cafés del sur y oeste que hoy no están en listas abiertas: conviene decidir si se acepta un local con Instagram oficial activo más una sola nota, o si se esperan más notas. _(content/gastronomia/bitacora.md)_
+- Nada pendiente que dependa del dueño.

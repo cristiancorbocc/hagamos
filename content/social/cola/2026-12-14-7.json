@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "18:30",
+  "pillar": "Escapadas",
+  "molde": "escapada-sin-auto",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Escapada sin auto: Baradero en tren desde Retiro #Shorts",
+    "description": "Un pueblo de 1615 a 150 km, con reserva, río y centro histórico. La escapada completa: https://www.chehagamos.com/escapadas/baradero\n\n#buenosaires #escapadas #baradero"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/escapadas/baradero",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 12 «Escapada sin auto alquilado» aprobado por el dueño el 13/12/2026 con esta misma pieza: Baradero en tren desde Retiro.",
+    "musica": "Pixabay Music, cortina fija"
+  },
+  "sources": [
+    "src/escapadas/escapadas.ts#baradero"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "De Retiro a Baradero en tren",
+      "subtitle": "Escapada sin auto"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para el finde",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sabías que desde Retiro llegás en tren a un pueblo de 1615? Es Baradero.\n\nEstá a 150 km y tiene tres planes: la reserva Parque del Este, el río con paradores y el centro donde llegaron las familias suizas.\n\nUn consejo: mirá el horario de la vuelta antes de ir. Guardalo para el próximo finde. La escapada completa, en chehagamos.com\n\n#buenosaires #escapadas #baradero #findesemana"
+  },
+  "facebook": {
+    "text": "Desde Retiro llegás en tren a Baradero, un pueblo de 1615 a 150 km, con tres planes: la reserva Parque del Este, el río y el centro de las familias suizas. Mirá el horario de la vuelta antes de ir: https://www.chehagamos.com/escapadas/baradero"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Baradero en tren desde Retiro",
+    "caption": "Desde Retiro llegás en tren a un pueblo de 1615.\n¿Con quién irías? Etiquetalo. Más escapadas en chehagamos.com #buenosaires #escapadas #baradero"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

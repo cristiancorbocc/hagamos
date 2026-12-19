@@ -3,6 +3,143 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (19/12/2026 11:30) · corrida completa (sábado: el finde)
+
+**Estado: 🔴 → 🟡** (el robot de agenda se arregló en `main` a las 10:32 y su alarma #45 se cierra sola con la próxima corrida verde; las 3 páginas del guardián eran un falso positivo, resuelto).
+
+- **Verificado de ayer:** Pinterest 🟢 (último pin 19/12 10:30). Cola de 24 h completa y validada. Sitio responde (434 ms la más lenta), 1642 planes en la guía y 922 vigentes. La guía con chicos tenía fotos repetidas y ya quedó resuelta (abajo).
+- **🔴 Alarma #45, Agenda diaria:** dos corridas rojas hoy. La de las 03:56 falló por el test `redes-pistas` en rojo, que la mejora diaria dejó hermético (25bb45f2). La de las 09:39 publicó (c2c86170), pero quedó roja en «Resumen de fuentes» por el 403 de Palacio Libertad con el texto nuevo del navegador propio; otra sesión lo arregló a las 10:32 (4132f4fd, con test). Suite entera 2396/2396 en verde. La alarma se cierra sola con la próxima corrida verde.
+- **🔴 Guardián, 3 páginas con «app»:** era un falso positivo. «After Apps» es una obra real de Teatrina (Gorriti Art Center, 23/12). Lo resolví yo: excepción en `scripts/guardian.mjs` con test en `guardian.test.ts`, que sigue frenando «app» suelto aunque aparezca «After Apps». Saqué los dos 👤 de las bitácoras de guardián y Escapadas sobre el test rojo porque ya estaba resuelto.
+- **🔴 Cobertura de la agenda** → `curador-agenda`, con el lector propio y 0 créditos de Firecrawl. Leyó Fever, Tuentrada, Alpogo y Livepass. Ticketek, Plateanet y EntradaUno no abren con el navegador. Sumó Les Diabolettes (Abasto, 20/12). Navidad y Año Nuevo: 0, porque no hay ficha oficial 2026 nueva. `test:agenda` 595/595 y Gate `--dry-run` con código 0.
+- **Fotos repetidas en la guía con chicos** → `guardian-ux`. Causa: un plan que está en dos bloques usaba la misma foto, porque `MissionCard` la guardaba por id. Ahora usa `idPrefix`. Test nuevo para todas las guías (`fotosSinRepetir.test.tsx`) y la guía sumada a `qa-flujos`. Repetidas en el prerender: con chicos 4 → 0 y de noche 1 → 0.
+- **Control del sábado (el finde):** `/agenda/este-finde` y `/hoy` tienen título con fecha, 19 barrios, cero after office y cero fotos repetidas. `validate.mjs` 2026-12-19 y 2026-12-20 en verde. Un aviso: la leyenda del 20/12-4 (Rivadavia, 22:00) tiene 126 caracteres antes del «más», 1 de más. Es una pieza del dueño, así que no la toco.
+
+**Mejora del día (M-1912):** redes → sitio en la semana de Navidad. Instagram tuvo 1600 de alcance y trajo 3 sesiones. Ninguna de las ~33 piezas del 15 al 20/12 cumplía la regla del 11/12: «link en el perfil» y 2 piezas por día a la página de fecha. → `social-media-manager`: `motivo-fecha.mjs` y un control en `validate.mjs`, con 6 tests y 824/824 en redes. **Mi revisión:** (1) el control quedó como **aviso**, porque como error frenaba la publicación de cualquier pieza sin la frase desde el 22/12 y un turno vacío es peor; (2) **veto de marca:** el script colgaba «Los 20 planes para Navidad» de la pieza del Palacio de Aguas Corrientes. Revertí -4 y -6 y no lo conecté a `moldes-auto`. Quedan -3 y -7 con «link en el perfil» hacia su propio tema. Meta: Instagram de 3 a ≥ 8 sesiones al 26/12.
+
+**A verificar (23:30 y mañana):** alarma #45 cerrada después de la corrida de las 03:30. Para que las 2 piezas de fecha por día salgan **de la fecha**, `moldes-auto` tiene que elegir moldes de Navidad y fin de año: va a `social-media-manager` el 20/12. Videos de la cola del 21/12 armados.
+
+👤 Nuevo: link corto de la bio a `/agenda/navidad` hasta el 25/12.
+
+## Orquestador (18/12/2026 11:30) · corrida completa (viernes: contenido)
+
+**Estado: 🔴 → 🟡** (Pinterest, títulos y fuente caída resueltos con este push; la cola del viernes depende del ok del dueño a los moldes automáticos).
+
+- **Verificado de ayer:** alarmas abiertas: ninguna. Sitio responde (439 ms la más lenta), 1762 planes en la guía, 1060 vigentes. Los moldes ya no dependen de la compu del dueño: `moldes-auto.yml` los arma solo desde hoy (sesión del dueño, 11:36).
+- **🔴 Pinterest 63 h sin pines** → resuelto por mí. Mi arreglo del 17/12 midió solo los tableros fijos: el de temporada «Verano en Buenos Aires: piletas, aire libre y noches» (52 caracteres, `pinterest-temporadas.json`) seguía dando `POST /boards → 400` (log del turno de las 10:42). Ahora es «Verano en Buenos Aires: piletas y aire libre» (44) y el test mide también las temporadas (`pinterest.test.ts`, 24/24). Lección: el control tiene que medir todas las fuentes del dato, no la que se rompió.
+- **🔴 Cola del viernes:** 08:00 salió 138 min tarde (10:16, con el ok del dueño); 12:30, 15:30, 20:30, 22:00 y el sábado 08:00 esperan el ok del dueño a los videos de `remotion/moldes/auto/salida/`. No se despacha a `social-media-manager`: la sesión del dueño está armándolos. 👤 actualizado.
+- **🔴 Guardián: 2 títulos de 71 caracteres (Bebop) y 1 fuente caída** → `guardian-sitio`. Los títulos ya estaban corregidos en `eventSeoTitles` (commit de las 09:48, el robot pasó a las 09:52 sobre el HTML viejo): ahora 58 caracteres y test nuevo en `meta.test.ts`. La Carnicería: Michelin da 404 → fuente nueva turismo.buenosaires.gob.ar (sin evidencia de cierre; re-verificar con fuente 2026).
+- **🟡 Threads 71 % en hora en la semana:** sigue la lectura del M-1412 el 21/12. **🟡 Teatrina y AllAccess sin leer (1 d):** Teatrina la trae la PC del dueño desde hoy (ESTADO).
+- **Control del viernes (contenido), 5 fichas al azar:** Museo Evita, Perfume en Malba Cine (Teatrina, 18/12), Escapada a Victoria, guía de Palermo y Planes en casa. Sin «app», sin vencidos, títulos ≤ 67. Dos fallas: (1) la guía de Palermo repetía 6 lugares con la misma foto en «Más lugares de la zona» → `guardian-ux`: los relacionados excluyen lo ya mostrado (`src/blog/related.ts` + test; prerender con 0 fotos repetidas en Palermo, San Telmo y Gratis) y `qa-flujos` ahora mira el blog; (2) Victoria tenía solo una nota de canal26 como fuente → `curador-escapadas`: primero victoria.tur.ar (oficial), verificada hoy.
+- **Hallazgo nuevo, anotado para el 19/12:** `/blog/que-hacer-con-chicos-en-buenos-aires` tiene 4 fotos de referencia repetidas entre 29 (`ref-casa-juegos-01/03`, `gastronomia-02`, `paseo-06`; `src/photos/referencia.ts`). Fuera del recorrido de `qa-flujos` hasta que `guardian-ux` lo arregle.
+
+**Mejora del día:** guía de piletas para el arranque del verano (M-1812, tarea 19 de `analista-seo-geo`): de 10 a ≥ 20 clics a 28 días al 26/12.
+
+**Chequeos:** `npm run check` en verde.
+
+**A verificar (23:30 y mañana):** un pin en `pinterest-historial.json` con fecha 18/12; turnos de la tarde en la cola; guardián sin títulos > 70 tras la subida; fotos repetidas de la guía con chicos → `guardian-ux`.
+
+👤 Actualizado: ok a los videos de hoy (reemplaza «moldes del 18/12»). Sacados: los dos sueltos del 18/12 (cola y Pinterest).
+
+## Orquestador (17/12/2026 11:30) · corrida completa (jueves: medición)
+
+**Estado: 🔴 → 🟡** (Pinterest arreglado con este push; la cola del viernes 18/12 sigue sin moldes: necesita al dueño).
+
+- **Verificado de ayer:** la cola del 17/12 salió con los 6 moldes del dueño (08:00 en las 5 redes; Threads 15 min tarde, sigue la lectura del M-1412 al 21/12). Sitio responde (456 ms la más lenta), guardián 1547 páginas sin problemas, 418 planes vigentes. Alarmas abiertas: ninguna. La alarma #37 se cerró sola.
+- **🔴 Pinterest 39 h sin pines** → resuelto por mí (ingeniería de redes). Causa, en las anotaciones de la corrida de Redes de las 10:42: `POST /boards → 400 Name should be less than 50 characters`. El tablero «Dónde comer en Buenos Aires: bodegones, pizzerías y parrillas» tenía 62 caracteres y cada turno elegía un pin de ese tablero. Ahora se llama «Dónde comer en Buenos Aires: bodegones» y hay un test nuevo que mide todos los tableros (`pinterest.test.ts`). El paso tenía `continue-on-error`, así que la corrida quedaba en verde: el parte fue el que lo vio.
+- **Hallazgo: «no llega» falso en cada turno de hoy** → resuelto por mí. `reemplazo.mjs` marcaba el molde de las 12:30 (A o B de heladerías, aprobado por el dueño) como repetido por el tema del 11/12. `validate.mjs` ya exime a las piezas del dueño de sin-repetir; el reemplazo no las eximía, así que con una reserva válida **habría pisado un molde aprobado**. Ahora las exime (la agenda y la regla de 4 h siguen valiendo) y hay test en `sin-repetir.test.ts`. Verificado: `reemplazo.mjs hoy --prueba` sin errores y `validate.mjs 2026-12-17` 7/7 ✓.
+- **🔴 Cola del 18/12 sin moldes** (08:00 en el parte; en realidad, todo el viernes menos el largo de YouTube de las 09:00). Es el mismo hueco de ayer: el dueño armó los del 17/12 en su compu. 👤 actualizado al 18/12, con «Armá tu salida».
+- **🟡 Cobertura de la agenda (boleterías sin barrer)** → `curador-agenda`, junto con la tarea 16 (Navidad en la Ciudad, Banda Sinfónica 18/12) y las fiestas de Año Nuevo, que seguían sin ficha. Resultado: +4 de Navidad (mercados navideños de Parque Patricios, Parque Centenario y Plaza Echeverría, del 18 al 30/12, y el concierto de Cantori del 19/12 en Belgrano). La tarea 16 ya estaba hecha. Año Nuevo: 0, porque no hay ficha oficial 2026 que se pueda verificar; se repite el 22/12 en Venti, Alpogo y Passline. Leídas: Fever (72), AllAccess (200 directo), Ticketek (Firecrawl, 5 créditos) y Alpogo, sin faltantes. Sin leer: Tuentrada, EntradaUno y Plateanet. `test:agenda` 527/527 y Gate `--dry-run` sin errores (259 publicadas).
+- **Resumen semanal 🔴 (182 min el lunes):** es el relanzado a mano del 14/12. Su próxima corrida es el lunes 21.
+- **Control del jueves (medición):** GA4 recibe los eventos clave en 28 días: `select_content` 41, `compartir_whatsapp` 6, `blog_cta` 2 y `directions_click` 1. `latest.json` trae `traffic`. Los links de redes llevan UTM con la pieza (`utm_content=2026-12-17-3` en Threads). Lo flojo: con UTM llegaron 13 sesiones en 28 días, pero el canal «Redes sociales» marca 27 solo en 7 días, así que la mayoría entra sin etiqueta (bio, navegador de la red). Es una cuestión de muestra, no una falla: lo mide el M-0812 al 22/12.
+
+**Mejora del día:** `/agenda/navidad` (M-1712). Tiene 0 impresiones en 28 días, contra 121 de `/agenda/fin-de-ano`. Meta: ≥ 50 impresiones al 27/12. Tarea 18 en Alta en las prioridades SEO.
+
+**Chequeos:** `npm run check` en verde.
+
+**A verificar (23:30 y mañana):** parte con Pinterest en verde (un pin en `pinterest-historial.json`); moldes del 18/12 en la cola antes de las 08:00; informe del curador (boleterías, Navidad y Año Nuevo).
+
+👤 Actualizado: moldes del 18/12. Sigue: volver a pegar el Worker (la alarma todavía corre solo por cron: 3 veces el 17/12).
+
+## Orquestador (16/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
+
+**Estado: 🔴** (redes de mañana sin piezas: necesita al dueño; lo demás, en verde o anotado).
+
+- **Verificado de ayer:** informe de redes en verde (16/12 09:10). Sitio responde (526 ms la más lenta), guardián 1547 páginas sin problemas, 427 planes vigentes. Las placas de las reservas de feriado no se ven más: con «solo moldes desde el 16/12» las reservas no se usan.
+- **🔴 Cola del 17/12 vacía (6 turnos)** → `social-media-manager`: no la arma y tiene razón. Desde el 16/12 la rutina solo acepta moldes (`social-8x4.md` §1, dueño 14/12), y un molde sale de una sesión con Remotion: no hay Remotion ni voz de Elena en la nube. No es una falla de la rutina: el criterio deja ese hueco. **Aviso al dueño por notificación** y 👤 nuevo. **Arreglo del control:** el parte la daba «al día» porque la carpeta se tocó a las 00:29 → `evaluarColaManana` (desde las 10:00, sin archivos de mañana, va a rojo). Test en `orquestador.test.ts`, 30/30, y el parte ya la marca en rojo.
+- **🔴 Pistas de redes «673 min tarde» era falso:** el Worker las pidió a las 00:45 y guardaron a las 00:46. La cron de GitHub largó 11 h tarde y su commit tapaba al primero. El parte mide ahora el **primer** guardado desde la hora programada (`corridaAMedir` en `horarios.mjs`, test nuevo): 🟢 25 min. Con esto queda verificado que el dueño **ya pegó el reloj de Cloudflare** (pide las pistas desde el 14/12), así que sale ese pendiente.
+- **Alarma #37 (CI) abierta, con CI en verde desde las 07:29:** falló `qa:flujos` 5 veces hasta las 06:53 y después volvió a verde. La alarma no se cerró porque `alarma.yml` (cron cada 15 min) la largó GitHub 2 veces por día. `workflow_run` lo frena el control de seguridad (bien). **Arreglo:** el Worker pide `alarma.yml` en cada turno de redes, unas 16 veces por día (`turno()` en `worker.mjs`; si ese pedido falla, el de redes sale igual; test en `reloj.test.ts`, 7/7). Para que corra hay que pegar el Worker → 👤.
+- **Resumen semanal 🔴 (169 min el lunes):** ya se sabía: es el relanzado a mano del 14/12. Queda en rojo hasta el lunes 21, que es su próxima corrida.
+- **🟡 Livepass y AllAccess sin leer (1 d):** AllAccess es el 403 de siempre. Livepass se mira en la corrida de las 23:30.
+- **Control del miércoles (SEO/GEO)** → `analista-seo-geo`. Google cae porque cae la demanda, no la posición (8 a 10). Lo que traía eran el feriado del 8 (70 clics) y la final de polo. Navidad y 31/12 suben desde el 20/12. Top 5 por impresiones: albamonte (251, pos. 10,5), al fondo bar (101, pos. 8,8) y tres de «a qué hora es la final de polo» (evento terminado). En las 3 búsquedas tipo IA (qué hacer hoy, este finde, Navidad 2026) **no aparecemos**: salen Time Out, turismo.buenosaires.gob.ar, Forbes, Meteored e iProfesional. Tareas 14 a 17 en `content/seo/prioridades.md` (commit fda32c48). La 16 (Navidad en la Ciudad, Banda Sinfónica en la Usina 18/12) es para `curador-agenda`.
+
+**Mejora del día:** `/agenda/hoy` para «qué hacer hoy en Buenos Aires» (M-1612): ≥ 30 impresiones al 23/12; la línea base es 1.
+
+**A verificar (23:30 y mañana):** cola del 17/12 con moldes antes de las 08:00 (si no hay, ese día no sale nada: decisión del dueño); alarma #37 cerrada; Livepass leída; tarea 16 en la curaduría.
+
+👤 Nuevos: moldes del 17/12 en adelante y volver a pegar el Worker (alarma). Sacado: reloj de Cloudflare (hecho).
+
+## Orquestador (15/12/2026 11:30) · corrida completa (martes: UX/UI)
+
+**Estado: 🔴 → 🟡** (el informe de redes queda en verde con este push; el "resumen semanal 169 min tarde" es el relanzado a mano de ayer, que sí guardó).
+
+- **Verificado de ayer:** alarmas abiertas: ninguna. Resumen semanal relanzado guardado. `visual.json` con fecha de hoy (09:57 UTC). Threads: desde el reintento (14/12 11:51), 4 de 5 turnos en hora; el 15:30 del 14/12 siguió +14 → sigue la lectura del M-1412 (21/12).
+- **🔴 Informe de datos de redes sin correr hace 53 h** → `social-media-manager`: informe del 15/12 y LEARNINGS al día (ganaron Devoto "según con quién" y Barracas "cómo hacer"; el 08:00 sigue con más alcance en IG). Causa: "llamar a redes-datos" era una línea suelta de `social-8x4.md` sin control → ahora es el PASO 0 y la corrida no termina sin el informe de hoy.
+- **🟡 Reservas de feriado (Navidad y Año Nuevo, 0 de 2)** → `social-media-manager`: 4 reservas nuevas de plazas y parques; `cobertura.mjs` 4 ok en cada feriado. A mirar: no se dibujaron placas todavía (verlas antes del 24/12).
+- **🟡 Cobertura de la agenda (boleterías sin barrer)** → `curador-agenda`: barridas Livepass (39), Ticketek, Fever (37), Tuentrada, Alpogo y Plateanet; casi todo ya estaba. +3: Feliz Domingo (Paseo La Plaza), Club de Humoristas (Terraza Teatro Bar) y Sara Hebe (Niceto, 19/12). EntradaUno sin leer (WebFetch vacío) y AllAccess 403. Hueco: fiestas de Año Nuevo 2026 sin ficha todavía → repetir el 22/12. `test:agenda` 518/518; Gate `--dry-run` sin errores.
+- **Control del martes (UX):** `qa:flujos` 15/15. Mirando con ojos de cliente `/agenda/nochebuena` en el celular: 4 botones apilados (dos de WhatsApp) y la página abría ya bajada → `guardian-ux`: un solo WhatsApp ("Mandar al grupo", aprobado por el dueño), acciones en fila, y la tira de días ya no baja la página (`scrollIntoView` → `scrollLeft`). Recorrido nuevo en `qa-flujos` (16/16). Verificado con capturas claro y oscuro: `scrollY` 0.
+- **Hallazgo propio (SEO):** la final del Abierto de Polo (`/agenda/tba-qw6co2`, 1435 impr., la página con más impresiones) había quedado fuera del tope de 40 fichas terminadas el 13/12 e iba a 404 con el próximo deploy. Dentro del mismo tope ahora van primero las que Google ya muestra (`src/events/terminadas.ts` + test); recuperadas del historial 4 fichas (polo, La Mágica, La Porteña, una más). Build: salen con "ya terminó, mirá qué sigue", fuera del sitemap. Nota en `DECISIONS.md`.
+- **Experimento M-0812 (redes → sitio por pieza):** a la lectura solo 3 sesiones desde redes: sin muestra, se extiende al 22/12.
+
+**Mejora del día:** fichas terminadas con Google (M-1512): ≥ 3 clics en polo y La Mágica al 22/12.
+
+**Chequeos:** `npm run check` en verde (2152 tests).
+
+**A verificar (23:30 y mañana):** parte con el informe de redes en verde; `/agenda/tba-qw6co2` responde con "ya terminó" en producción; placas de las 4 reservas de feriado; Threads de hoy en hora.
+
+## Orquestador (14/12/2026 11:30) · corrida completa (lunes: redes y marca)
+
+**Estado: 🔴 → 🟡** (los dos rojos arreglados en el código; se ven en verde con las próximas corridas).
+
+- **Verificado de ayer:** alarmas abiertas: ninguna (#25 y #26 cerradas solas). Pistas de redes corrieron solas (guardó 00:46). Escapadas al día. Sitio responde (412 ms la más lenta); guardián 1181 páginas sin problemas.
+- **🔴 Resumen semanal no se guardó** (corrida 49300471878): `semanal.mjs` reescribe `context/ciclo-semanal.*`, `content/learnings-log.md` y la regla que se queda, pero el paso "Guardar el resumen" no los agregaba → `pull --rebase` frenaba con "unstaged changes". Arreglo: `git add -u` en `semanal.yml` + test nuevo (`src/content/reportes-robot.test.ts`: todo lo que escribe semanal.mjs se agrega). Relanzado a mano después del push.
+- **🔴 "Revisión visual sin correr hace 38 h" era falso:** el robot corre bien (112 vistas hoy 09:50 UTC), pero `visual.json` no tenía fecha y un reporte idéntico no genera commit. `qa-visual.mjs` ahora escribe `fecha` (como `flujos.json`), con test.
+- **🟡 Threads 76 % en hora → causa encontrada:** 9 corridas de Redes en rojo del 11 al 14/12, todas por "Invalid Link Attachment" (4279047) en el primer intento; salía en el reintento ~15 min después. `threads.mjs` reintenta a los 30 y 60 s en la misma corrida (3 tests nuevos, `threads.test.ts`).
+- **🟡 Cobertura de la agenda** → `curador-agenda`: +6 (Fiesta 5 de Niceto, Música 1: Las Chékere, Livepass). Fiesta 13 → 18 vigentes; 339 vigentes. Livepass barrida (~100 eventos, solo faltaba uno); la línea sigue amarilla porque mide el `fetchedAt` de `events.json`, que refresca el robot de las 03:30. Vetados: 2 conciertos marcados como fiesta, Crobar (web suspendida), AllAccess (403), 4 fuera de ventana. `vitest src/events` 334/334; Gate `--dry-run` sin errores.
+- **Control del lunes (redes y marca):** cola de hoy y mañana valida entera (`validate.mjs`). Revisadas 3 piezas (San Telmo sin sufrir 15:30, Cabildo 20:30, CCR gratis mañana 08:00): verdad contra la fuente ✅ (CCR: jueves 17 a las 18, gratis con reserva), portadas A/B/C variadas, sin after office. Observación para `social-media-manager`: la portada B de la de mañana dice "BUENOS AIRES" teniendo barrio (Recoleta) — mirar en su rutina.
+- **Amarillos anotados:** reservas de feriado de Navidad y Año Nuevo (0 de 2) → 18/12 con `social-media-manager`. Planes en la guía 1052 (colchón 1100): la mejora diaria suma lugares.
+
+**Mejora del día:** puntualidad de Threads ≥ 95 % del 15 al 21/12 (`mejoras.md`, `experimentos.json` M-1412). La palanca de tráfico más grande (fichas de agenda con más impresiones, #33) espera tu "Aprobado".
+
+**A verificar (23:30 y mañana):** resumen semanal relanzado guardado; `visual.json` con fecha de hoy; turnos de Threads sin "Invalid Link Attachment"; Livepass leída por el robot de las 03:30.
+
+## Orquestador (13/12/2026 11:30) · corrida completa (domingo: retro de la semana)
+
+**Estado: 🔴 → 🟡** (Escapadas al día otra vez; queda el atraso de Threads y las alarmas que se cierran solas esta noche).
+
+- **Verificado de ayer:** turnos de hoy en las 5 redes (08:00 con Threads 14 min tarde); cola de 24 h valida; sitio responde (303 ms la más lenta); guardián 1234 páginas sin problemas; agenda 410 vigentes.
+- **Alarmas #25 (Agenda) y #26 (Redes):** la de agenda era el 403 de AllAccess al robot ("Resumen de fuentes"); ya quedó como `bloquea` en el PR #29 (otra sesión, con OK del dueño), se cierra sola con la corrida de esta noche. Redes: las últimas 3 corridas en verde (13:28 y 13:42 UTC); se cierra sola.
+- **🔴 Pistas de redes nunca corrieron** (workflow nuevo del 12/12; GitHub no largó la cron de las 00:20). Pedidas a mano: corrida 49122522261 ✅. El Worker nuevo las respalda a las 00:45 → 👤 volver a pegarlo.
+- **🔴 Misma pieza dos veces en Instagram** (presentación con Albus, 11/12 y 12/12) → `social-media-manager`: era el repost que pidió el dueño el 11/12. Arreglo del control: `validate.mjs` ahora frena la misma primera línea en Instagram de los últimos 14 días salvo `piezaDelDueno.repite: true` (marcado en `cola/2026-12-12-5.json`; `cola.test.ts` 127/127), y `puntualidad.mjs` ya no cuenta como repetido un repost pedido (test nuevo, 31/31). Puntualidad después: "dos veces a la vista: ninguna". Threads sigue 80 % en hora (atraso de ~14 min a las 08:00 y 20:30): sin causa todavía, se mira el 14/12.
+- **🔴 Curador de Escapadas sin correr hace 34 h** → `curador-escapadas` despachado: +1 en auto, **Tapalqué y su complejo termal** (271 km, 202 min, 2 notas de iProfesional de 2026, foto de Commons); re-verificadas Campanópolis y Tigre (sacó datos que la fuente no dice) y Córdoba en avión. `vitest src/escapadas src/seo src/events` 426/426. Ninguna en avión nueva (candidatas en `content/escapadas/bitacora.md`). El check frenó "parquizadas" → al diccionario. También bajó el tope de tipos de `publish.mjs` de 268 a 265 (la JSDoc de `validatePost` había quedado suelta).
+- **Retro de la semana (domingo):** sesiones 230 (▼ 30 %), pero Google 140 (▲ 678 %) y permanencia 201 s; meta del mes 306 de 5.000 (proyección 933). Mejoras: fechas exactas en títulos (09/12) va adelante (`/agenda/feriado-8-de-diciembre` CTR 5,6 % contra meta 4 %; `/agenda/fin-de-ano` pos. 5,7); el resto todavía sin datos (Search Console llega hasta el 11/12). **Arreglo de medición:** el experimento redes → sitio por pieza (08/12) leía "0 % de 6" porque contaba visitas de antes del cambio y no reconocía la pieza por página y día (los links /fb/ y /yt/ no llevan `utm_content` por decisión del dueño del 09/12). `scripts/lib/experimentos.mjs` ahora cuenta desde el inicio y usa `por-pieza.mjs` (test nuevo, 14/14): 33 % de 3 sesiones, lectura el 15/12.
+
+**Mejora del día:** fichas de agenda en pos. 8 a 10 con CTR bajo: "Margarita en vivo" (80 impr., 0 clics) y "Concierto de Navidad en la Floralis" (67 impr., 1 clic). Tarea 13 de `content/seo/prioridades.md` en Alta; meta ≥ 4 clics en 7 días (`mejoras.md`, `experimentos.json` M-1312, lectura 20/12).
+
+**A verificar (23:30 y mañana):** alarmas #25 y #26 cerradas; pistas de redes de esta noche corrieron solas (o por el Worker); Escapadas al día; atraso de Threads.
+
+👤 Nuevo: volver a pegar el reloj de Cloudflare (en `pendientes-dueno.md`, con paso a paso).
+
+## Orquestador (12/12/2026 23:30) · cierre del día
+
+**Estado: 🟡** (redes en orden; amarillos de puntualidad).
+
+- **Redes:** los 8 turnos de hoy salieron (8 registros publicados); Threads tardó 14 min en 08:00 y 20:30. Puntualidad semana 88 % (59 de 67), Threads 85 %, YouTube 85 %: sigue a vigilar.
+- **Cola de mañana:** `cobertura.mjs --horas 24` completa y `validate.mjs 2026-12-13` todo ✓. Agenda: robots en verde, sin vencidos marcados en el parte.
+- **🔴 Informe de datos de redes** sin correr hace 41 h (último 11/12); lo toma `social-media-manager` → `redes-datos` en su rutina de mañana.
+- **Relojes de Actions** (agenda, analytics, guardián, pistas de redes) atrasados hasta 16 h el 12/12: ya anotado en la corrida de las 11:30, depende del Worker del dueño.
+
+**A verificar mañana 11:30:** informe de redes al día, puntualidad de Threads.
+
 ## Orquestador (12/12/2026 11:30) · corrida completa (sábado: el finde)
 
 **Estado: 🔴 → 🟡** (quedan en rojo la puntualidad de hoy de los robots, ya relanzados, y la lectura de Palacio Libertad y Complejo Teatral por el robot, que cubre el curador).
@@ -175,3 +312,38 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 **Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes, 100 % en hora; cola de las próximas 24 h completa y válida (`cobertura.mjs --horas 24`). Sin despachos.
 
 **Abierto:** 🔴 cobertura de agenda por Palacio Libertad y Complejo Teatral sin leer por el robot desde el 08/12 (403 a GitHub; conocido, decisión del 09/12 de no saltearlo, lo cubre el curador). Atrasos de cron de 90 a 110 min (🟡, GitHub atrasa). Meta del mes 🟡.
+
+## Orquestador (13/12/2026 23:30)
+
+**Redes 🟢:** los 5 turnos vencidos de hoy salieron en las 5 redes (solo Threads con 14 min de atraso en 08:00 y 22:00, el patrón de siempre); cola de las próximas 24 h completa y válida (`cobertura.mjs --horas 24`). Agenda de mañana: 0 ítems vencidos en `curated-events.json`. Sin despachos.
+
+**Abierto:** 🟡 faltan 2 reservas que validen para los feriados del 25/12 y el 01/01 (al aire libre o con `abreFeriado`; a tiempo, se despacha a `social-media-manager` el 20/12). 🟡 Atrasos de cron de GitHub de ~15 h el 13/12 (agenda, analytics, guardián, pistas): el parte los marca 🔴 pero las corridas guardaron; mirar mañana 11:30 que las de hoy lleguen a horario.
+
+## Orquestador (14/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso en 08:00 y 15:30, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-15` en verde). Agenda de mañana: nada vencido. Sin despachos.
+
+**Abierto (a verificar mañana 11:30):** 🔴 "Revisión visual y flujos" (50 h), "Informe de datos de redes" (41 h) y "Pinterest" (32 h) sin correr: ver si llegan tras la corrida de las 06:00 y, si no, despachar a `guardian-ux` / `social-media-manager`. 🟡 faltan 2 reservas que validen para los feriados del 25/12 y el 01/01 (se despacha a `social-media-manager` el 20/12). Sin avisos `alarma` abiertos.
+
+## Orquestador (15/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso en 12:30, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-16` en verde). Agenda de mañana: 0 ítems vencidos en `curated-events.json`. Sin despachos.
+
+**Abierto:** 🔴 en el parte solo por atrasos de cron de GitHub ya pasados (Pistas de redes 1202 min y Resumen semanal 169 min el 14-15/12; las corridas guardaron). 🟡 Meta del mes fuera de ritmo (758 contra 5000), Directo -31 %. Sin pendientes nuevos para el dueño.
+
+## Orquestador (16/12/2026 23:30)
+
+**Redes 🟢:** los 6 turnos de hoy salieron en las 5 redes (Threads con 14 min de atraso, el patrón de siempre); la cola de las próximas 24 h está completa y valida (`cobertura.mjs --horas 24`). Agenda: Quality Gate al día (robot 03:30 verde).
+
+**Abierto:** 🔴 del parte solo por el atraso de cron del Resumen semanal (182 min el 14/12, ya guardó). 🟡 Puntualidad Threads 74 %, Livepass/AllAccess sin leer 1 d, meta del mes fuera de ritmo, Google -35 %. Nada para el dueño hoy.
+
+## Orquestador (17/12/2026 23:30)
+- Redes hoy: turnos salieron; Threads 2 turnos con 14-15 min de atraso (🟡). Puntualidad semana 92 %.
+- Pinterest sin correr hace 51 h (🔴, credenciales: docs/REDES_CONEXION.md § Pinterest).
+- Cola 18/12: faltan 6 de 8 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00). Social-media-manager no pudo: regla vigente solo molde + piezaDelDueno (dueño 14/12) y las 12 reservas no validan. Solo está `2026-12-18-9` (YouTube del dueño).
+- Agenda de mañana: nada vencido. Sin avisos `alarma` abiertos.
+
+## Orquestador (18/12/2026 23:30)
+- Redes 🟡: los turnos de hoy salieron; el de las 08:00 con 138 min de atraso (cron de GitHub) y Threads 71 % en la semana. Pinterest 5/5. Sin fallos sin recuperar.
+- Cola de las próximas 24 h completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-19`). Agenda de mañana: nada vencido. Sin despachos.
+- Abierto: guardián con 3 lugares y 1 agenda por timeout de sitios externos (reintenta solo); Firecrawl en 0 de 1000 hasta el 06/01 (curadores usan navegador propio); Google -32 %. Nada para el dueño.

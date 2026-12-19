@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Pruebas de la tanda “Ahora” del roadmap: zonas, orden y filtro inicial de la agenda, página propia por
 // actividad, vista previa para redes y personalización en el dispositivo.
 import { render, screen, within } from '@testing-library/react';
@@ -82,7 +83,7 @@ describe('orden y filtro inicial de la agenda', () => {
         />
       </RouterProvider>,
     );
-    expect(screen.getByRole('button', { name: 'Este finde' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^Este finde, \d+ plan(es)?$/ })).toHaveAttribute('aria-pressed', 'true');
     await user.click(screen.getByRole('button', { name: /^Filtros/ })); // zona y momento viven en el panel de filtros
     await user.selectOptions(screen.getByRole('combobox', { name: 'Zona' }), 'Oeste');
     expect(screen.getAllByRole('article').filter((a) => a.classList.contains('event-card'))).toHaveLength(1);

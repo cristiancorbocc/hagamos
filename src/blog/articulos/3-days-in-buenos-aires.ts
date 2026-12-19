@@ -34,10 +34,14 @@ const post: Post = {
       type: 'p',
       text: 'If your trip includes a Sunday, swap so that day one falls on it: the San Telmo fair only runs on Sundays and is worth planning around. Opening hours change, so check each place’s official website the day before.',
     },
-    { type: 'h2', text: 'Day 1: the historic center and San Telmo' },
+    { type: 'h2', text: 'What should you do on day 1 in the historic center and San Telmo?' },
     {
       type: 'p',
-      text: 'Start at Plaza de Mayo, with the Casa Rosada, the Cabildo and the Cathedral around one square. Walk west along Avenida de Mayo, stop for coffee at Café Tortoni, and book a guided visit to the Palacio Barolo, a building inspired by the Divine Comedy with a view from the top. In the afternoon, head south to San Telmo, the oldest neighborhood: cobbled streets, antique shops and the Mercado de San Telmo, a 19th-century iron market with food stalls.',
+      text: 'Start at Plaza de Mayo, with the Casa Rosada, the Cabildo and the Cathedral around one square. Walk west along Avenida de Mayo, stop for coffee at Café Tortoni, and book a guided visit to the Palacio Barolo, a building inspired by the Divine Comedy with a view from the top.',
+    },
+    {
+      type: 'p',
+      text: 'In the afternoon, head south to San Telmo, the oldest neighborhood: cobbled streets, antique shops and the Mercado de San Telmo, a 19th-century iron market with food stalls.',
     },
     {
       type: 'places',
@@ -50,10 +54,14 @@ const post: Post = {
         'bar-el-federal': 'End the day at this San Telmo classic, in a 19th-century building with hearty food.',
       },
     },
-    { type: 'h2', text: 'Day 2: La Boca and Puerto Madero' },
+    { type: 'h2', text: 'What should you do on day 2 in La Boca and Puerto Madero?' },
     {
       type: 'p',
-      text: 'Go to La Boca in the morning. Walk Caminito, the street of colorful tin houses with tango on the sidewalk, then visit Fundación Proa for contemporary art by the Vuelta de Rocha, or the Museo Benito Quinquela Martín, the port painter’s house. Football fans can visit La Bombonera and the Boca Juniors museum, and save another morning for River Plate’s Monumental in Núñez, the largest stadium in South America, with its museum and a tour that ends on the pitch. Stay around these streets and go during the day.',
+      text: 'Go to La Boca in the morning. Walk Caminito, the street of colorful tin houses with tango on the sidewalk, then visit Fundación Proa for contemporary art by the Vuelta de Rocha, or the Museo Benito Quinquela Martín, the port painter’s house.',
+    },
+    {
+      type: 'p',
+      text: 'Football fans can visit La Bombonera and the Boca Juniors museum, and save another morning for River Plate’s Monumental in Núñez, the largest stadium in South America, with its museum and a tour that ends on the pitch. Stay around these streets and go during the day.',
     },
     {
       type: 'p',
@@ -70,10 +78,14 @@ const post: Post = {
         'puerto-madero': 'Old docks turned into a promenade; time it for sunset. Free.',
       },
     },
-    { type: 'h2', text: 'Day 3: Recoleta and Palermo' },
+    { type: 'h2', text: 'What should you do on day 3 in Recoleta and Palermo?' },
     {
       type: 'p',
-      text: 'Begin at the Recoleta Cemetery, a city of mausoleums and sculptures where Eva Perón is buried. Next door is the Centro Cultural Recoleta, and a short walk away the Museo Nacional de Bellas Artes and the giant steel flower of the Floralis Genérica. After lunch, cross into Palermo: the Rosedal and its lakes, the Japanese Garden and, if you still have energy, the MALBA. End the day in Palermo Soho, the heart of the city’s nightlife.',
+      text: 'Begin at the Recoleta Cemetery, a city of mausoleums and sculptures where Eva Perón is buried. Next door is the Centro Cultural Recoleta, and a short walk away the Museo Nacional de Bellas Artes and the giant steel flower of the Floralis Genérica.',
+    },
+    {
+      type: 'p',
+      text: 'After lunch, cross into Palermo: the Rosedal and its lakes, the Japanese Garden and, if you still have energy, the MALBA. End the day in Palermo Soho, the heart of the city’s nightlife.',
     },
     {
       type: 'places',
@@ -87,7 +99,7 @@ const post: Post = {
         'palermo-soho': 'Cobbled streets with bars and murals around Plaza Serrano: where the night starts.',
       },
     },
-    { type: 'h2', text: 'If you have a fourth day' },
+    { type: 'h2', text: 'What can you do if you have a fourth day?' },
     {
       type: 'p',
       text: 'Leave the city. The Tigre Delta is about an hour by train from Retiro: islands and canals you explore by boat, and the Puerto de Frutos market. Or cross the river by ferry to Colonia del Sacramento in Uruguay, a colonial old town listed by UNESCO; bring your passport.',

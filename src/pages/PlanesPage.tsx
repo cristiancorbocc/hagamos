@@ -150,7 +150,7 @@ function PlanesIndex({ all }: { all: PlanSet[] }) {
       </p>
       <ElegiPorMi />
       <DataTable
-        caption="Planes por barrio y tipo de salida"
+        caption="Actividades por barrio y tipo de actividad"
         head={['Barrio', ...INTENCION_IDS.map((i) => INTENCIONES[i].label)]}
         rows={barrios.map((b) => ({
           key: b,

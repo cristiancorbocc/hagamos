@@ -32,6 +32,8 @@ export const EVENTOS = [
  * @param {object} d.seo   { organicas: {dia, semana}, gsc: null | {rango, actual, previo, consultas} }
  * @param {object} d.geo   { ia: {actual, previo, fuentes}, bing: {actual, previo} }
  * @param {{mes: number, objetivo: number, diasRestantes: number} | null} d.meta
+ * @param {{total: number, agenda: number, lugares: number, escapadas: number} | null} [d.planesNuevos]  del día del reporte
+ * @param {{marca: string, dia: object, semana: object} | null} [d.patrocinio]  { clicks, personas, vistas: {actual, previo} }
  */
 export function armarReporte(d) {
   const l = [];
@@ -49,6 +51,12 @@ export function armarReporte(d) {
     l.push('');
     l.push(`**Meta del mes:** ${num(d.meta.mes)} de ${num(d.meta.objetivo)} sesiones (${pct1((d.meta.mes / d.meta.objetivo) * 100)} %). Para llegar hacen falta ${num(porDia)} por día.`);
   }
+  // Planes nuevos del día del reporte (dueño, 15/12/2026), de lib/planes-nuevos.mjs.
+  if (d.planesNuevos) {
+    const p = d.planesNuevos;
+    l.push('');
+    l.push(`**Planes nuevos en la guía:** ${num(p.total)} (agenda ${num(p.agenda)} · lugares ${num(p.lugares)} · escapadas ${num(p.escapadas)}).`);
+  }
   l.push('');
   l.push('## Acciones clave');
   l.push('| Evento | Ayer vs anteayer | Últimos 7 días vs 7 anteriores |');
@@ -57,6 +65,19 @@ export function armarReporte(d) {
     const dia = d.eventos.dia[id] ?? { actual: 0, previo: 0 };
     const sem = d.eventos.semana[id] ?? { actual: 0, previo: 0 };
     l.push(`| ${nombre} | ${variacion(dia.actual, dia.previo)} | ${variacion(sem.actual, sem.previo)} |`);
+  }
+  // Patrocinio de /juegos (dueño, 16/12/2026): clicks en la tarjeta, personas y porcentaje sobre las vistas.
+  if (d.patrocinio) {
+    const p = d.patrocinio;
+    const tasa = (x) => (x.vistas.actual ? `${pct1((x.clicks.actual / x.vistas.actual) * 100)} %` : '—');
+    l.push('');
+    l.push(`## Patrocinio en /juegos (${p.marca})`);
+    l.push('| | Ayer vs anteayer | Últimos 7 días vs 7 anteriores |');
+    l.push('|---|---|---|');
+    l.push(`| Clicks en la tarjeta | ${variacion(p.dia.clicks.actual, p.dia.clicks.previo)} | ${variacion(p.semana.clicks.actual, p.semana.clicks.previo)} |`);
+    l.push(`| Personas que tocaron | ${variacion(p.dia.personas.actual, p.dia.personas.previo)} | ${variacion(p.semana.personas.actual, p.semana.personas.previo)} |`);
+    l.push(`| Vistas de /juegos | ${variacion(p.dia.vistas.actual, p.dia.vistas.previo)} | ${variacion(p.semana.vistas.actual, p.semana.vistas.previo)} |`);
+    l.push(`| Clicks cada 100 vistas | ${tasa(p.dia)} | ${tasa(p.semana)} |`);
   }
   if (d.canales.length) {
     l.push('');

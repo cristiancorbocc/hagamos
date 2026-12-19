@@ -30,6 +30,16 @@ Leé `docs/PRINCIPIOS.md` (Verdad) y `docs/PLAN_BLOG.md` ("Estándar best-in-cla
 | Agenda investigada | `content/curated-events.json` | horario con "h" para que se lea la hora |
 | Guías | `src/blog/articulos/` | `src/blog/quality.test.ts` (se publican solas si pasan) |
 
+## Glosario (dueño, 13/12/2026, PRO-08)
+
+Cuatro palabras, un solo significado cada una. En textos visibles no se mezclan:
+- **Actividad**: algo con fecha de la agenda (recital, feria, obra). Nunca "idea" ni "lugar".
+- **Lugar**: un sitio fijo con ficha en /lugares.
+- **Idea**: una propuesta armada sin fecha, de la sección Ideas (en casa, equipos, familia). Nunca "actividad" ni "salida".
+- **Salida**: lo que arma la persona en "Armá tu salida" (paradas en orden). Una idea no es una salida.
+- **"Plan"** queda como palabra libre ("¿qué plan hay hoy?", "te tiro tres planes"): no es un tipo. Si el texto cuenta o lista cosas de un tipo (contadores, "sin planes con fecha", "esta idea ya no está"), usar la palabra del tipo.
+Lo frena `src/content/glosario.test.ts`.
+
 ## Fotos
 Solo Wikimedia Commons con licencia libre y crédito, o propias del sitio. Nunca de Google Maps, de las fuentes de
 eventos ni generadas por IA. Nunca una foto de otro lugar. Sin repetir.

@@ -1,0 +1,64 @@
+{
+ "fotos": {
+  "b1": {
+   "medida": [
+    2400,
+    1802
+   ],
+   "autor": "Sangianense",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Bombonera 01.jpg"
+  },
+  "b2": {
+   "medida": [
+    1802,
+    2400
+   ],
+   "autor": "Sangianense",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Bombonera 02.jpg"
+  },
+  "b3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Cultura de la Nación",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Estadio Alberto J. Armando field view.jpg"
+  },
+  "r1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Stefano Vigorelli",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Estadio Monumental, Buenos Aires ARG.jpg"
+  },
+  "r2": {
+   "medida": [
+    2400,
+    1350
+   ],
+   "autor": "Danirepe",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "River Avion.jpg"
+  },
+  "r3": {
+   "medida": [
+    2400,
+    1599
+   ],
+   "autor": "Matt Kieffer from London, United Kingdom",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Estadio Antonio Vespucio Liberti, Buenos Aires, Argentina (46511339261).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Motivator",
+  "bpm": 126,
+  "credito": "Música: «Motivator», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

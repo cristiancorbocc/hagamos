@@ -1,118 +1,119 @@
 # Post-mortem de redes
 
-Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-08. 8 publicaciones con 48 h o más; promedio en TikTok: 176 vistas y 1.8 interacciones (likes + comentarios + compartidos).
+Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-18. 10 publicaciones con 48 h o más; promedio en TikTok: 177 vistas y 3.3 interacciones (likes + comentarios + compartidos).
 
 ## Formato creativo (F01–F20)
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 8 | 176 | 1.8 | +0 % | empata |
+| – | 10 | 177 | 3.3 | +0 % | empata |
 
 ## Formato
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| placas | 7 | 179 | 1.9 | +2 % | empata |
-| paseo | 1 | 152 | 1.0 | -14 % | pista (pocas publicaciones) |
+| placas | 10 | 177 | 3.3 | +0 % | empata |
 
 ## Horario
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| 15:30 | 2 | 268 | 4.0 | +52 % | pista (pocas publicaciones) |
-| 10:30 | 1 | 190 | 4.0 | +8 % | pista (pocas publicaciones) |
-| 22:00 | 1 | 156 | 0.0 | -11 % | pista (pocas publicaciones) |
-| 18:30 | 1 | 156 | 0.0 | -11 % | pista (pocas publicaciones) |
-| 12:30 | 1 | 152 | 1.0 | -14 % | pista (pocas publicaciones) |
-| 20:30 | 1 | 133 | 1.0 | -24 % | pista (pocas publicaciones) |
-| 08:00 | 1 | 86 | 0.0 | -51 % | pista (pocas publicaciones) |
+| 15:30 | 1 | 488 | 16.0 | +175 % | pista (pocas publicaciones) |
+| 12:30 | 1 | 249 | 4.0 | +40 % | pista (pocas publicaciones) |
+| 18:30 | 2 | 222 | 4.0 | +25 % | pista (pocas publicaciones) |
+| 20:30 | 2 | 124 | 2.0 | -30 % | pista (pocas publicaciones) |
+| 08:00 | 1 | 122 | 1.0 | -31 % | pista (pocas publicaciones) |
+| 23:00 | 1 | 107 | 0.0 | -40 % | pista (pocas publicaciones) |
+| 22:00 | 2 | 58 | 0.0 | -67 % | pista (pocas publicaciones) |
 
 ## Pilar
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| Hoy | 1 | 324 | 6.0 | +84 % | pista (pocas publicaciones) |
-| Plan para hoy | 1 | 211 | 2.0 | +20 % | pista (pocas publicaciones) |
-| Cultura | 1 | 190 | 4.0 | +8 % | pista (pocas publicaciones) |
-| Noche | 2 | 156 | 0.0 | -11 % | pista (pocas publicaciones) |
-| Salir | 1 | 152 | 1.0 | -14 % | pista (pocas publicaciones) |
-| Comer | 2 | 110 | 0.5 | -38 % | pista (pocas publicaciones) |
+| Barrios | 1 | 488 | 16.0 | +175 % | pista (pocas publicaciones) |
+| Escapadas | 1 | 263 | 7.0 | +48 % | pista (pocas publicaciones) |
+| Historia y datos | 1 | 249 | 4.0 | +40 % | pista (pocas publicaciones) |
+| Comer y beber | 1 | 180 | 1.0 | +2 % | pista (pocas publicaciones) |
+| Historia | 1 | 151 | 2.0 | -15 % | pista (pocas publicaciones) |
+| Plan para hoy | 3 | 112 | 0.3 | -37 % | pierde: probar otra cosa |
+| Gratis | 1 | 97 | 2.0 | -45 % | pista (pocas publicaciones) |
+| Marca | 1 | 9 | 0.0 | -95 % | pista (pocas publicaciones) |
 
 ## Estilo
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| naranja | 3 | 200 | 3.3 | +14 % | empata |
-| foto | 2 | 182 | 1.5 | +3 % | pista (pocas publicaciones) |
-| noche | 3 | 148 | 0.3 | -16 % | empata |
+| naranja | 2 | 320 | 9.0 | +80 % | pista (pocas publicaciones) |
+| papel | 3 | 161 | 3.3 | -9 % | empata |
+| noche | 5 | 130 | 1.0 | -26 % | pierde: probar otra cosa |
 
 ## Música
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 8 | 176 | 1.8 | +0 % | empata |
+| ninguna | 10 | 177 | 3.3 | +0 % | empata |
 
 ## Tablero diario por red
 
 Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 48 h). Lo lee `redes-empaquetado` cada mañana para decidir un cambio por red.
 
-### Instagram · promedio 88 vistas (17 publicaciones)
+### Instagram · promedio 311 vistas (18 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-07-6 (parcial) · Norte sin auto: 3 paradas para esta tarde | placas | 55 | 0 | -37 % |
-| 2026-12-07-5 (parcial) · Lunes largo en el centro: 3 clásicos | paseo | 112 | 3 | +28 % |
-| 2026-12-07-3 (parcial) · Lunes largo con chicos: 3 planes | placas | 64 | 0 | -27 % |
-| 2026-12-07 (parcial) · Oeste porteño: 4 paseos para hoy | placas | 113 | 1 | +29 % |
-| 2026-12-06-9 (parcial) · ¿Domingo a la noche y te quedan dos días libres? | placas | 134 | 1 | +53 % |
-| 2026-12-06-7 (parcial) · POV: el próximo finde te escapás de la Ciudad sin irte lejos | pov | 144 | 4 | +64 % |
-| 2026-12-06-6 · 6/12: 6 planes gratis para hoy | placas | 113 | 0 | +29 % |
-| 2026-12-06-5 · Domingo de museos: 3 casas que no son las de siempre | placas | 58 | 0 | -34 % |
+| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | 1520 | 97 | +389 % |
+| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | 131 | 7 | -58 % |
+| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | 121 | 4 | -61 % |
+| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | 610 | 23 | +96 % |
+| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | 136 | 2 | -56 % |
+| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | 135 | 5 | -57 % |
+| 2026-12-15-9 · 2026-12-15-9 | placas | 173 | 7 | -44 % |
+| 2026-12-15-8 · 3 planes gratis este finde | placas | 1604 | 114 | +416 % |
 
-Mejor: 2026-12-06-7 (+64 %). Peor: 2026-12-05-6 (-84 %).
+Mejor: 2026-12-15-8 (+416 %). Peor: 2026-12-15-7 (-81 %).
 
-### TikTok · promedio 172 vistas (15 publicaciones)
-
-| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
-|---|---|---|---|---|
-| 2026-12-07-6 (parcial) · Norte sin auto: 3 paradas para esta tarde | placas | 194 | 2 | +13 % |
-| 2026-12-07-5 (parcial) · Lunes largo en el centro: 3 clásicos | paseo | 146 | 2 | -15 % |
-| 2026-12-07-3 (parcial) · Lunes largo con chicos: 3 planes | placas | 35 | 0 | -80 % |
-| 2026-12-07 (parcial) · Oeste porteño: 4 paseos para hoy | placas | 194 | 2 | +13 % |
-| 2026-12-06-7 (parcial) · POV: el próximo finde te escapás de la Ciudad sin irte lejos | pov | 205 | 2 | +19 % |
-| 2026-12-06-6 · 6/12: 6 planes gratis para hoy | placas | 211 | 2 | +22 % |
-| 2026-12-06-5 · Domingo de museos: 3 casas que no son las de siempre | placas | 86 | 0 | -50 % |
-| 2026-12-06-3 · 5 cafés de especialidad para el domingo | placas | 86 | 0 | -50 % |
-
-Mejor: 2026-12-05-6 (+88 %). Peor: 2026-12-07-3 (-80 %).
-
-### YouTube · promedio 169 vistas (9 publicaciones)
+### TikTok · promedio 172 vistas (18 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-07-5 (parcial) · Lunes largo en el centro: 3 clásicos | paseo | 103 | 1 | -39 % |
-| 2026-12-07-3 (parcial) · Lunes largo con chicos: 3 planes | placas | 253 | 0 | +50 % |
-| 2026-12-07 (parcial) · Oeste porteño: 4 paseos para hoy | placas | 103 | 1 | -39 % |
-| 2026-12-06-6 · 6/12: 6 planes gratis para hoy | placas | 292 | 1 | +73 % |
-| 2026-12-06-5 · Domingo de museos: 3 casas que no son las de siempre | placas | 110 | 0 | -35 % |
-| 2026-12-06-3 · 5 cafés de especialidad para el domingo | placas | 110 | 0 | -35 % |
-| 2026-12-06 · Domingo por el oeste: 3 planes | paseo | 106 | 0 | -37 % |
-| 2026-12-05-5 · Guardalo: 3 mercados para esta mañana de sábado | placas | 307 | 0 | +82 % |
+| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | 185 | 4 | +8 % |
+| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | 116 | 1 | -32 % |
+| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | 131 | 10 | -24 % |
+| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | 80 | 0 | -53 % |
+| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | 174 | 2 | +1 % |
+| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | 261 | 5 | +52 % |
+| 2026-12-15-9 · 2026-12-15-9 | placas | 122 | 1 | -29 % |
+| 2026-12-15-8 · 3 planes gratis este finde | placas | 97 | 2 | -44 % |
 
-Mejor: 2026-12-05-5 (+82 %). Peor: 2026-12-07-5 (-39 %).
+Mejor: 2026-12-15-6 (+184 %). Peor: 2026-12-15-4 (-95 %).
 
-### Facebook · promedio 0 interacciones (17 publicaciones)
+### YouTube · promedio 32 vistas (14 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-07-6 (parcial) · Norte sin auto: 3 paradas para esta tarde | placas | — | 0 | +0 % |
-| 2026-12-07-5 (parcial) · Lunes largo en el centro: 3 clásicos | paseo | — | 0 | +0 % |
-| 2026-12-07-3 (parcial) · Lunes largo con chicos: 3 planes | placas | — | 0 | +0 % |
-| 2026-12-07 (parcial) · Oeste porteño: 4 paseos para hoy | placas | — | 0 | +0 % |
-| 2026-12-06-9 (parcial) · ¿Domingo a la noche y te quedan dos días libres? | placas | — | 0 | +0 % |
-| 2026-12-06-7 (parcial) · POV: el próximo finde te escapás de la Ciudad sin irte lejos | pov | — | 0 | +0 % |
-| 2026-12-06-6 · 6/12: 6 planes gratis para hoy | placas | — | 0 | +0 % |
-| 2026-12-06-5 · Domingo de museos: 3 casas que no son las de siempre | placas | — | 0 | +0 % |
+| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | 38 | 0 | +18 % |
+| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | 16 | 0 | -50 % |
+| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | 22 | 0 | -32 % |
+| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | 24 | 0 | -26 % |
+| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | 4 | 0 | -88 % |
+| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | 18 | 0 | -44 % |
+| 2026-12-15-9 · 2026-12-15-9 | placas | 26 | 1 | -19 % |
+| 2026-12-15-8 · 3 planes gratis este finde | placas | 32 | 0 | -1 % |
 
-Mejor: 2026-12-07-6 (+0 %). Peor: 2026-12-07-6 (+0 %).
+Mejor: 2026-12-15-7 (+365 %). Peor: 2026-12-16-3 (-88 %).
+
+### Facebook · promedio 0 interacciones (18 publicaciones)
+
+| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
+|---|---|---|---|---|
+| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | — | 0 | +0 % |
+| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | — | 0 | +0 % |
+| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | — | 0 | +0 % |
+| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | — | 0 | +0 % |
+| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
+| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | — | 0 | +0 % |
+| 2026-12-15-9 · 2026-12-15-9 | placas | — | 0 | +0 % |
+| 2026-12-15-8 · 3 planes gratis este finde | placas | — | 0 | +0 % |
+
+Mejor: 2026-12-16-8 (+0 %). Peor: 2026-12-16-8 (+0 %).
 

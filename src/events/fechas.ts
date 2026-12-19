@@ -36,8 +36,11 @@ export interface FechaEspecial {
 
 export const FERIADOS_FUENTE = 'https://www.argentina.gob.ar/feriados';
 
-/** Sábados de enero de 2027: cada uno es la página de su finde (sábado y domingo). */
-const SABADOS_ENERO_2027 = ['2027-01-02', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30'] as const;
+/**
+ * Sábados del verano 2027: cada uno es la página de su finde (sábado y domingo). Enero desde el 11/12/2026; febrero
+ * desde el 18/12/2026 (camino B del dueño: ser dueños de las búsquedas por fecha, con la página publicada semanas antes).
+ */
+const SABADOS_VERANO_2027 = ['2027-01-02', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-13', '2027-02-20', '2027-02-27'] as const;
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** "el finde del 2 y 3 de enero", "el finde del 30 y 31 de enero": el nombre del finde que arranca ese sábado. */
@@ -50,11 +53,13 @@ const nombreFinde = (sabado: string) => {
     : `el finde del ${d.getUTCDate()} de ${mes(d)} y ${dom.getUTCDate()} de ${mes(dom)}`;
 };
 
-const FINDES_ENERO: readonly FechaEspecial[] = SABADOS_ENERO_2027.map((sabado) => {
+const FINDES_VERANO: readonly FechaEspecial[] = SABADOS_VERANO_2027.map((sabado) => {
   const name = nombreFinde(sabado);
   const dia = (iso: string) => Number(iso.slice(8));
-  const slug = `finde-${dia(sabado)}-y-${dia(sabado) + 1}-de-enero`;
-  return { slug, name, motivo: 'un fin de semana de enero', feriado: false, dates: [sabado], finde: true };
+  const mes = MESES[Number(sabado.slice(5, 7)) - 1]!;
+  // Todos los sábados de la lista tienen el domingo en el mismo mes (el 30/1 cae sábado y el 31/1 domingo).
+  const slug = `finde-${dia(sabado)}-y-${dia(sabado) + 1}-de-${mes}`;
+  return { slug, name, motivo: `un fin de semana de ${mes}`, feriado: false, dates: [sabado], finde: true };
 });
 
 export const FECHAS: readonly FechaEspecial[] = [
@@ -64,9 +69,17 @@ export const FECHAS: readonly FechaEspecial[] = [
   { slug: 'fin-de-ano', name: 'el 31 de diciembre', motivo: 'la última noche del año', feriado: false, dates: ['2026-12-31', '2027-12-31'], estricta: true },
   { slug: 'ano-nuevo', name: 'Año Nuevo', motivo: 'Año Nuevo', feriado: true, dates: ['2027-01-01', '2028-01-01'], estricta: true },
   { slug: 'dia-de-reyes', name: 'el Día de Reyes', motivo: 'la Epifanía, cuando los chicos esperan a los Reyes Magos', feriado: false, dates: ['2027-01-06', '2028-01-06'] },
+  // Desde el 18/12/2026 (camino B): las fechas grandes de 2027 con decreto (content/feriados-ar.json). Carnaval y
+  // Semana Santa cambian de día cada año: la página mira el feriado principal (lunes de Carnaval, Viernes Santo).
+  { slug: 'carnaval', name: 'Carnaval', motivo: 'Carnaval', feriado: true, dates: ['2027-02-08'] },
+  { slug: 'san-valentin', name: 'San Valentín', motivo: 'el Día de los Enamorados', feriado: false, dates: ['2027-02-14'] },
   { slug: 'feriado-24-de-marzo', name: 'el 24 de marzo', motivo: 'Día Nacional de la Memoria por la Verdad y la Justicia', feriado: true, dates: ['2027-03-24'] },
+  { slug: 'semana-santa', name: 'Semana Santa', motivo: 'el Viernes Santo', feriado: true, dates: ['2027-03-26'] },
   { slug: 'feriado-2-de-abril', name: 'el 2 de abril', motivo: 'Día del Veterano y de los Caídos en la Guerra de Malvinas', feriado: true, dates: ['2027-04-02'] },
-  ...FINDES_ENERO,
+  { slug: 'feriado-1-de-mayo', name: 'el 1 de mayo', motivo: 'el Día del Trabajador', feriado: true, dates: ['2027-05-01'] },
+  { slug: 'feriado-25-de-mayo', name: 'el 25 de mayo', motivo: 'la Revolución de Mayo', feriado: true, dates: ['2027-05-25'] },
+  { slug: 'feriado-9-de-julio', name: 'el 9 de julio', motivo: 'el Día de la Independencia', feriado: true, dates: ['2027-07-09'] },
+  ...FINDES_VERANO,
 ];
 
 /**
@@ -121,8 +134,9 @@ export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
   const file = `agenda/${f.slug}.html`;
   const ultima = ultimaFecha(f, today);
   if (ultima && estadoFecha(f, today) === 'pasada') {
-    // Ya pasó: título sin año (la búsqueda de siempre), la agenda de los próximos 7 días y lo que sigue.
-    const title = `Qué hacer ${enFecha(f)} en Buenos Aires`;
+    // Ya pasó (17/12/2026): el título no promete algo vencido ("Qué hacer el 8 de diciembre" seguía trayendo clics con
+    // el feriado ya pasado); dice qué se hizo y qué viene. Misma URL, 200 e indexada.
+    const title = `${fechaChip(f)} en Buenos Aires: qué se hizo y qué viene`;
     return {
       path,
       file,

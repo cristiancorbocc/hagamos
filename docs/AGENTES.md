@@ -9,8 +9,9 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 
 | Hora | Quién | Dónde corre | Qué hace | Deja su rastro en |
 |---|---|---|---|---|
-| 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Barrido de las 6 verticales del catálogo (ticketeras y salas enteras) + descubrimiento (≥12 búsquedas barrio + rubro + fecha), suma las fuentes nuevas al catálogo y triangula; carga todo lo verificado (mínimo 20) y re-verifica las viejas; publica solo si pasa el Quality Gate | `content/curated-events.json`, `content/agenda/bitacora.md` |
-| 01:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Barrido de la vertical escapadas + descubrimiento de fiestas y estancias con fecha; suma 1 a 3 escapadas en auto verificadas por día y 1 en avión (desde el 11/12/2026), y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `src/escapadas/avion.ts`, `content/escapadas/bitacora.md` |
+| 00:20 | Robot de pistas de redes | GitHub Actions (`pistas-redes.yml`) | Lee los últimos posts públicos de todas las cuentas de Instagram de planes de `content/curaduria/cuentas-pistas.json` (91 al 18/12/2026): solo por la vía oficial de Meta (Business Discovery; dueño 19/12/2026: nunca la sesión de chehagamos, respaldo de Firecrawl en 0; el 19/12 leyó las 91). Deja lo nuevo como pistas para el curador, que las confirma en la web (dueño, 12/12/2026) | `content/curaduria/pistas-redes.md`, `content/curaduria/pistas-estado.json` |
+| 01:00 | Curador de la agenda (`curador-agenda`) | Nube | Barrido de las 6 verticales del catálogo (ticketeras y salas enteras) + descubrimiento (≥12 búsquedas barrio + rubro + fecha), suma las fuentes nuevas al catálogo y triangula; confirma en la web las pistas de redes de la noche; los lunes, radar de fuentes (busca salas, organizadores y cuentas de pistas que faltan, los valida y los suma o propone un robot; Firecrawl hasta 10 páginas); carga todo lo verificado (mínimo 20) y re-verifica las viejas; publica solo si pasa el Quality Gate | `content/curated-events.json`, `content/agenda/bitacora.md`, `content/curaduria/radar-fuentes.md` |
+| 02:00 | Curador de Escapadas (`curador-escapadas`) | Nube | Barrido de la vertical escapadas + descubrimiento de fiestas y estancias con fecha; suma 1 a 3 escapadas en auto verificadas por día y 1 en avión (desde el 11/12/2026), y re-verifica las viejas (la sección es acumulativa) | `src/escapadas/escapadas.ts`, `src/escapadas/avion.ts`, `content/escapadas/bitacora.md` |
 | 03:30 | Robot de agenda + Quality Gate | GitHub Actions (`agenda-diaria.yml`) | Importa fuentes abiertas, pasa la agenda curada y las Escapadas por las 6 validaciones; descarta solo lo terminado, con fuente caída o a más de 4 h y publica el resto con aviso (lo repetido se ve una vez, la copia que dura más, sin borrarse); corre solo las pruebas de la agenda (`npm run test:agenda`), build y pide la subida (que avisa a IndexNow lo que cambió) | `content/events.json`, `content/curaduria/descartes.md`, bloque "Planes repetidos" de `content/agenda/bitacora.md` |
 | 06:00 | Social media manager + equipo de redes | Nube | Instagram, Facebook, TikTok y YouTube Shorts: arma las publicaciones de mañana: 6 por día desde el 10/12/2026 (08:00, 12:30, 15:30, 18:30, 20:30 y 22:00; dueño 09/12) con su equipo (`/social-8x4`) | `content/social/` |
 | 06:00 | Robot guardián | GitHub Actions (`guardian.yml`) | Recorre todo www.chehagamos.com: páginas, links, imágenes, fuentes | `content/guardian/latest.json` y `reporte.md` |
@@ -19,6 +20,7 @@ sube arriba de todo lo que necesita al dueño (las líneas con 👤).
 | 08:30 | Contactos comerciales | Tarea **local** de la app de escritorio (`che-hagamos-contactos-comerciales`) | Lee el Gmail del proyecto (solo lectura) y suma los contactos comerciales nuevos a la planilla privada de Drive | Planilla "Che, hagamos — Contactos comerciales" (Drive del dueño) |
 | 09:00 | Propuestas de difusión | Tarea **local** de la app de escritorio (`che-hagamos-propuestas-difusion`) | Lee el Gmail del proyecto, detecta lo que la gente quiere difundir y revisa los 3 requisitos (imagen, propuesta clara, fuente pública). Si cumple, lo publica en la agenda curada y le manda al remitente el link a su actividad; si falta algo, le pide por mail foto, nombre, horario y link. Mails formales firmados por **ClaudiA** con logo (ver `docs/PROPUESTAS_DIFUSION.md`) | Agenda curada; registro privado en la carpeta de la tarea (nunca el repo) |
 | 09:00 | Mejora diaria | Nube | Lugares de todas las categorías y barrios (comer y beber: la tanda de `docs/PLAN_GASTRONOMIA.md` §4 solo si el curador gastronómico no dejó entrada de ayer o de hoy en su bitácora), fotos, una mejora y el blog (con las prioridades del analista); revisa en celular y oscuro solo lo que construye (la revisión de diseño es del guardián de UX/UI) | `DECISIONS.md` |
+| 10:00 diario (o al prender la PC) | Agenda desde la PC (dueño, 18/12) | Tarea **de Windows** "Che hagamos - agenda desde la PC" (`scripts/agenda-pc/`), en su copia propia `C:\Users\ACER\HAGAMOS_agenda-pc` | Corre el importador desde una conexión argentina (Teatrina no le responde a GitHub), pasa `test:agenda` y sube a main; sin Firecrawl. Instalar: `scripts/agenda-pc/instalar.ps1`. El orquestador lo marca en amarillo a las 36 h sin subir y en rojo a los 4 días | Commits "Agenda desde la PC: …" + `agenda-pc.log` en esa carpeta |
 | 10:00 diario | Analista de SEO y GEO (`analista-seo-geo`) | Nube | Auditoría técnica (`check-seo.mjs`), Search Console, GEO; mejora y publica solo (ver `docs/SEO_GEO.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
 | Cada turno de redes | Robot de redes | GitHub Actions (`redes.yml`, lo dispara `infra/reloj-redes` 3 min antes y 12 después) | Placas que falten → video del turno → publicar en las 5 redes → adelantar los videos de los próximos turnos y de mañana. Publicar nunca queda bloqueado por un paso previo (08/12/2026). Auditoría: `docs/AUDITORIA_REDES_PUBLICACION.md` | `content/social/publicado/`, `public/redes/` |
 | 11:30 y 23:30 | **Orquestador / COO** (`orquestador`) | Nube | Parte con semáforo de todos los robots, agentes y redes (`scripts/orquestador.mjs`), despacha cada problema a su responsable y verifica, control de calidad "Apple" del día, una mejora medible por día y lo que necesita al dueño. A las 23:30, cierre: los 8 turnos y la cola de mañana | `content/orquestador/` (parte, bitácora, mejoras, pendientes del dueño) |
@@ -38,17 +40,25 @@ antes de pushear (`node scripts/import-events.ts --solo-curaduria`). Rige comple
 07/12/2026; lo anterior se re-verifica en 14 días; si no, se sigue viendo con "confirmá en la fuente". Siguen pidiendo aprobación del dueño: las propuestas
 del motor de crecimiento (`context/`), gastos, permisos y credenciales.
 
-**Plan B de lectura (06/12/2026):** si WebFetch vuelve vacío porque la página se arma con JavaScript, los dos
-curadores usan `node scripts/firecrawl-scrape.mjs <url>` (Firecrawl por API REST, sin MCP). La clave
+**Plan B de lectura (06/12/2026; navegador primero desde el 19/12/2026):** si WebFetch vuelve vacío porque la página
+se arma con JavaScript, los curadores usan `node scripts/firecrawl-scrape.mjs <url>`: caché del día, lectura directa,
+navegador propio primero (`scripts/lib/navegador-lector.mjs`, Chromium sin cabeza, gratis) y Firecrawl solo si el navegador no puede (muros anti-robot; plan gratis de 1.000 créditos). Barrido del 19/12: el navegador lee 83 de las
+134 fuentes. Cada lectura queda en `content/curaduria/firecrawl-gasto.json` (`quien: navegador` = 0 créditos). La clave
 `FIRECRAWL_API_KEY` está en las variables del entorno de nube Default. Nunca para saltar bloqueos; anotan en la
 bitácora qué dominios lo necesitaron.
+
+**Seguimiento de redes (18–19/12/2026):** Pinterest tiene vigía (`scripts/lib/pinterest-semaforo.mjs` +
+`scripts/social/pinterest-vigia.mjs`, último paso de `redes.yml`): rojo con >8 h sin pin en horario o 2 errores seguidos
+(`content/social/pinterest-errores.json`), y con 2 corridas rojas la alarma manda mail. `analyze-learnings.mjs` corre en
+cada turno de Redes (LEARNINGS, foto de seguidores y `moldes-pesos.json`). `meta-sonda.yml` prueba a mano qué métricas
+de Meta responden (`content/social/meta-sonda.json`).
 
 ### Equipo de redes (desde el 03/12/2026)
 El social media manager es el jefe: decide el plan y aprueba. Llama a cinco especialistas dentro de su misma sesión de las 06:00, así que no suman rutinas ni costo fijo:
 
 | Especialista | Qué hace |
 |---|---|
-| Skills `trend-pulse-scanner` + `chehagamos-creative-director` (desde el 04/12/2026) | Radar del día (clima, agenda, tendencias) y grilla de formatos F01–F20 con voz y efectos; bitácora en `context/format-evolution-log.md` |
+| Skills `trend-pulse-scanner` + `chehagamos-creative-director` (desde el 04/12/2026) | Radar del día (clima, agenda, tendencias) y grilla de los 12 formatos editoriales (F01–F20 derogados) con voz y efectos; bitácora en `context/format-evolution-log.md` |
 | `redes-datos` (Social Data Analytics) | Lee Instagram, TikTok, YouTube y GA4; evalúa los experimentos y deja `content/social/datos/informe.md` con las decisiones del día |
 | `redes-produccion` (Producción) | Convierte el plan en publicaciones: gancho, guion, datos verificados del sitio y fuentes |
 | `redes-diseno` (Diseño) | Estilo, placas, zonas seguras y legibilidad; mira la hoja y corrige |
@@ -79,9 +89,9 @@ No hay `workflow_run` (lo prohíbe `scripts/security/gate.mjs`): el que depende 
 | `redes.yml` | 08:23 y 22:23 (datos) + 6 turnos (10:53 a 20:53) | `content/social/`, `public/redes/` | Agenda (03:30), cola de la nube (06:00); el semanal escribe `voz_registro.json` y `formatos_activos.json` | `guardar.mjs` une los choques; nunca espera a otro flujo |
 | `voces.yml` | al empujar la cola + 06:17, 10:17 y 18:17 | voces de la cola | Cola de redes | `concurrency: voces` |
 | `reporte-diario.yml` / `reporte-semanal.yml` | 08:00 / lunes 08:30 | solo mail | GA4 directo | sin cruce |
-| `semanal.yml` | lunes 09:00 | `content/semanal`, tableros, `voz_registro.json`, `formatos_activos.json` | Analytics (04:30), guardián (06:00), datos de redes (08:23): lee lo escrito por otros | Aviso `::warning::` si falta el dato de hoy (no frena); `empujar` |
+| `semanal.yml` | lunes 08:47 | `content/semanal`, tableros, `voz_registro.json`, `formatos_activos.json` | Analytics (04:30), guardián (06:00), datos de redes (08:23): lee lo escrito por otros | Aviso `::warning::` si falta el dato de hoy (no frena); `empujar` |
 | `alarma.yml` | cada 15 min | avisos (issues) | Todos | `concurrency: alarma` |
-| `subida-cloudflare.yml` | cada 30 min y al empujar | solo sube el sitio | Lo que empujan agenda y analytics ("avisar") | `concurrency` sin cancelar |
+| `subida-cloudflare.yml` | cada 30 min, al empujar y 00:01 ART (día nuevo: sube siempre, dueño 19/12) | solo sube el sitio | Lo que empujan agenda y analytics ("avisar") | `concurrency` sin cancelar |
 
 Los pares que se pisaban: (1) agenda, analytics, banco, guardián y semanal hacían `pull --rebase` + `push` una sola vez,
 y redes empuja a `main` todo el día: si alguien empujaba en el medio, el reporte se perdía (ahora `git-token.mjs empujar`
@@ -104,8 +114,8 @@ Tres áreas, un responsable por tarea. Si dos agentes podrían hacer lo mismo, m
 | | `redes-empaquetado` | Dentro del SMM | Feedback diario y empaquetado de las 4 redes, más el texto de Threads (`threads.*`, opcional) | Producción y diseño |
 | | Robot de Pinterest (`pinterest.mjs`, paso de `redes.yml`) | Actions, 5 por día 10:27–20:27 | Pines propios de Pinterest (no copia la cola; `docs/PINTEREST_ESTRATEGIA.md`); señal `pinterest` en el parte del orquestador | La cola de las otras redes |
 | **Producto (web)** | Rutina "mejora diaria" | Nube, 09:00 | Lugares (comer y beber, solo si no corrió el curador gastronómico), fotos, UX, blog, código nuevo | Agenda y redes |
-| | `curador-agenda` | Nube, 08:00 | `content/curated-events.json` (agenda investigada) | Código |
-| | `curador-escapadas` | Nube, 12:00 | `src/escapadas/escapadas.ts` y `avion.ts` (sección Escapadas, en auto y en avión) | El resto del código |
+| | `curador-agenda` | Nube, 01:00 | `content/curated-events.json` (agenda investigada) | Código |
+| | `curador-escapadas` | Nube, 02:00 | `src/escapadas/escapadas.ts` y `avion.ts` (sección Escapadas, en auto y en avión) | El resto del código |
 | | `curador-gastronomico` | Nube, 15:00 | Lugares de comer y beber (`src/places/`, sus fotos y `content/gastronomia/`) | Agenda, Escapadas, redes y el resto del código |
 | | Tarea local "propuestas de difusión" | Local, 09:00 | Mails de quienes quieren difundir algo: validar, publicar en la agenda curada, pedir datos y avisar con el link | Código |
 | | `analista-seo-geo` | Nube, diario 10:00 | Prioridades, auditoría técnica, títulos/descripciones, enlaces internos y huérfanas de páginas existentes | Páginas nuevas (las hace la mejora diaria) |
@@ -142,12 +152,15 @@ que sirve a los demás.
    Full y elegirlo en cada rutina (https://claude.ai/code/routines → la rutina → editar → Cloud environment).
    Vale desde la próxima corrida. No tiene costo extra. ("Limited" con una lista de dominios no alcanza: el curador
    visita decenas de sitios distintos de salas y boleterías.)
+   **17/12/2026:** si un sitio argentino "no abre desde la nube", NO es este paso (ya está en Completo): el sitio bloquea
+   a los servidores de afuera. Se lee con `scripts/firecrawl-scrape.mjs`, que entra desde Argentina por 1 crédito.
+   No anotar "👤 habilitar internet" en las bitácoras por eso.
 2. **Contraseña de aplicación de Gmail** (`GMAIL_APP_PASSWORD` en GitHub → Settings → Secrets → Actions) para que
    llegue el email de los lunes. Ver `docs/REPORTE_SEMANAL.md`.
 
 ## Cómo apagar o pausar un agente
 
-- Tareas locales (contactos comerciales, propuestas de difusión): app de escritorio de Claude → **Programadas** → la
+- Tareas locales (contactos comerciales, propuestas de difusión, pedido de fotos a lugares y pedidos del formulario "Mejorar mi ficha" a las 9:07): app de escritorio de Claude → **Programadas** → la
   tarea → apagar. Corren solo con la compu prendida y la app abierta; si la app estaba cerrada a la hora, corren al
   abrirla. Para que no se frenen a pedir permisos: abrir la tarea y apretar **Ejecutar ahora** una vez para aprobar
   Gmail, la búsqueda web y git.

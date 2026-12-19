@@ -1,6 +1,612 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Los 3 de hoy se renuevan a las 00:00 (19/12/2026, dueño: «Quiero que actualices los 3 planes a las 00.00hs de todos los días»)
+
+- La portada se arma con la fecha del momento del build: sin un build después de la medianoche, el HTML (lo que ve Google y lo primero que ve la gente) seguía con los planes de ayer hasta el próximo commit.
+- `subida-cloudflare.yml` tiene una corrida fija `1 3 * * *` (00:01 ART) que sube siempre, aunque main no tenga nada nuevo (`CRON_DIA_NUEVO` en `scripts/subida/cloudflare.mjs`, test en `src/content/subida-cloudflare.test.ts`). GitHub demora un poco lo programado: queda en el aire entre las 00:05 y las 00:20.
+- Costo cero: el repo es público (minutos de Actions gratis) y la subida directa no cuenta para el tope de 500 de Cloudflare.
+
+## Un solo Albus a la vista (19/12/2026, dueño: «Albus aparece con dos colas… No quiero que vuelva a pasar»)
+
+- Cada dibujo de Albus tiene una sola cola; las "dos colas" eran el Albus que se asoma encimado con un Albus fijo de la página.
+- Regla: si hay un Albus fijo en pantalla, el que se asoma espera (`hayAlbusALaVista`, test en `src/albus/una-cola.test.tsx`; `docs/ALBUS_PERSONAJE.md`).
+- La Rural tiene banco de sala propio (`sala-la-rural`, 4 fotos de Commons miradas): Hot Wheels dejó la foto de títeres.
+
+## Portada: "Los 3 de hoy", Armá tu salida visible y nuevo "¿Cuándo?" de la Agenda (18/12/2026, dueño)
+
+- El dueño pidió tres destacados por día debajo del hero: el más esperado, medido por interacciones en redes; uno gratis pero con demanda; y uno innovador. La regla es la verdad: la etiqueta dice de dónde sale la elección. Las interacciones son me gusta + comentarios de las 27 cuentas de planes de BA que ya lee el robot de pistas (Meta, gratis), solo de los posts que nombran la actividad, y no se guardan textos de terceros. Sin esos datos se usa "lo más visto en la guía" (GA4), y sin ninguna de las dos señales nunca se dice "esperado". "Innovador" = anunciado como inmersivo, a oscuras, estreno, con realidad virtual o interactivo; si no hay nada así, la categoría menos común del día.
+- "Armá tu salida" pasa a ser subsección de Ideas (dueño: "hacela subsección") y queda en la portada debajo de los 3 de hoy: primero inspiración, después la salida a medida. Su dirección no cambia.
+- La Agenda deja la tira de 16 botones y la fila de fechas en dos renglones: ahora tiene atajos con cuántos planes hay y un calendario que se abre a pedido (divulgación progresiva).
+
+## Siguiente nivel del producto: caminos B y C (18/12/2026, dueño: «Avanza con B y C»)
+
+- Diagnóstico (foto del 18/12): 431 sesiones en diciembre (proyección ~750 contra 2.000); Google trae el 56 % y las
+  páginas por fecha son las que funcionan; las redes trajeron 37 sesiones en el mes. Mucha oferta, poca demanda.
+- **B, dueños de las búsquedas por fecha (en marcha):** cada fecha grande tiene su página publicada semanas antes
+  (`src/events/fechas.ts`, se indexa 45 días antes). El 18/12 se sumaron Carnaval (lunes 8/2), San Valentín, Semana
+  Santa (Viernes Santo 26/3), 1/5, 25/5, 9/7 y los 4 findes de febrero de 2027. Las fichas de evento de un solo día con
+  hora clara responden «¿A qué hora es…?» (4 de las 5 búsquedas con más impresiones preguntaban la hora).
+- **C, «Armá tu salida» como plan resuelto:** itinerario de 2–3 pasos en la misma zona, listo para mandar al grupo.
+  Hecho el 18/12 (sección siguiente).
+- **A, cita semanal (WhatsApp o mail) queda en pausa** por la regla del 07/12 de no hacer comunicaciones salientes.
+  Es la siguiente decisión del dueño.
+
+## Armá tu salida pasa a plan resuelto (18/12/2026, dueño: camino C, "de catálogo a plan resuelto")
+Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min a pie, tarde o noche, bajo techo a elección (el clima solo lo sugiere, para que el link reproduzca el plan), "Cambiar este paso" y link con los pasos fijados. Sin votación (decisión del 16/12): las opciones se mandan juntas por WhatsApp. Código en `src/salida/plan.ts`.
+## Navegador propio primero y mejora semanal del contenido (19/12/2026, dueño: «¿Qué tan bien funciona como para automatizarlo y reemplazar definitivamente a Firecrawl?» y «usemos eso para ir mejorando el contenido semanalmente con los aprendizajes»)
+- Barrido real de las 134 fuentes: el navegador propio lee 83 (19 que el fetch simple no lee); con el fetch, 99. Desde hoy va **primero** y Firecrawl solo cuando el navegador no puede (muros anti-robot), con su plan gratis de 1.000: no se paga. Falta comprobarlo desde GitHub (corrida de agenda de las 03:30).
+- Instagram: **solo lo oficial de Meta** (respondido por el dueño el 19/12: «Sí, sólo con lo oficial de Meta… No necesitás tener acceso a Instagram»). Nunca la sesión de chehagamos en un robot; el respaldo por Firecrawl de las pistas queda en 0 (`porNocheFirecrawl`). El 19/12 Meta leyó las 91 cuentas.
+- Mejora semanal: LEARNINGS se rehace en cada turno de Redes (antes solo los lunes; la foto diaria de seguidores no se guardaba), suma la dimensión «Molde», alcance y retención, y una sección «Semana contra semana». Los lunes 06:00 la rutina de redes escribe hasta 3 «Ajustes de la semana» medibles en `remotion/moldes/auto/BRIEF_AGENTE.md` y al lunes siguiente anota si se cumplieron.
+
+## Hueco de Firecrawl, Pinterest vigilado y métricas reales de Meta (18/12/2026, dueño: «¿será que lo podés hacer vos el scraping?», «hacele seguimiento para que no vuelva a ocurrir» y «probá la API real de Meta»)
+- Firecrawl no se paga: cuando no hay saldo, tope o falla, los curadores leen con un navegador propio sin cabeza (Playwright + Chromium, gratis en GitHub y en la PC), respetando robots.txt; cada lectura queda en el libro con `quien: navegador` y 0 créditos. Las pistas de Instagram siguen solo por Meta (Instagram pide login).
+- Pinterest: semáforo en el parte y alarma por mail si pasan >8 h sin pin en horario o hay 2 errores seguidos; si se pierde el tablero, reintenta una vez buscándolo o creándolo.
+- Meta: sonda de solo lectura que prueba cada métrica por separado en las últimas piezas de IG y FB; `publish.mjs` pide solo las que responden.
+- Resultado real de la sonda (18/12, noche): en reels de Instagram Meta **no** da seguidores por pieza (`follows`), visitas al perfil ni impresiones (las impresiones ya no existen: las reemplazó «views»). Sí da vistas, alcance, me gusta, comentarios, guardados, compartidos, interacciones y tiempo visto (promedio y total), que ahora se guardan. Por cuenta y por día: alcance, vistas, cuentas que interactuaron, interacciones, visitas al perfil y clics a la web; altas y bajas de seguidores recién con 100 seguidores. Por eso el aprendizaje reparte la suba diaria de seguidores de Instagram **según el alcance de cada pieza**. Facebook tiene 1 seguidor: sus métricas dan 0 por ahora (sí existe seguidores por reel, `post_video_followers`).
+
+## Redes 100% autónomas desde el 21/12: los moldes salen sin ok del dueño y aprenden de los seguidores (18/12/2026, dueño: «A partir de todo el contenido nuevo que se arme debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad es aumentar seguidores en todas las redes»)
+
+- Responde RED-47: ni reservas ni ok 24 h antes; lo aprobado por el dueño llega hasta el domingo 20/12 y desde el lunes 21/12 la rutina de redes (06:00 y 14:00, `trig_01UVC7AjynJQFc7zD8p43qXM`, prompt nuevo) escribe pieza y cola 48 h antes, revisa la hoja de cada video contra la lista de control y corrige sola. La cola lleva `revision: { por: "robot" }` y el sello del video dice «robot (molde aprobado por el dueño)».
+- Qué molde y tema sale lo decide `content/social/datos/moldes-pesos.json`: ~70 % a lo que más seguidores sumó, ~30 % a explorar.
+- Firecrawl (misma charla): sin créditos hasta el 06/01/2027 17:44 ART; no se compra plan (Hobby USD 19/mes, 5.000 créditos) mientras «gratis hasta conseguir sponsors» siga en pie; se cierra la fuga del robot de agenda (prioridad alta sin tope) y se anota el gasto por quién.
+
+
+## Redes: moldes automáticos y lo que el dueño corrigió el 18/12 (18/12/2026, dueño: «Es un proceso que tiene que estar automatizado. No debe depender de mí» y «Documentá todo… para no cometer los mismos errores»)
+
+- Los moldes se arman solos en GitHub (`moldes-auto.yml`) desde un archivo de contenido; el dueño aprueba cada video
+  y recién ahí entra en la cola.
+- Contenido listo 48 h antes, en los horarios pactados.
+- Correcciones del día, todas convertidas en regla (detalle en `docs/REDES_MOLDES.md`, «Lista de control»): no repetir
+  en 14 días; tono rockero y con rebeldía; música rock distinta por pieza; Gratis y bueno con el estilo del de Navidad;
+  ningún texto cortado; subtítulos chicos, en zona segura y siempre presentes (Albus sube en el cierre); «¿Qué porteño
+  sos?» a la personalidad; fotos reales, nunca ilustrativas.
+
+## Más planes, solo CABA (17/12/2026, dueño: «Quiero todos. Recordá que es dentro de Ciudad de Buenos Aires» y «optimizá a full los créditos de Firecrawl, gratis hasta conseguir sponsors»)
+
+- Huecos reales en `content/curaduria/huecos-cobertura.md` (teatro independiente, milongas, Bares Notables, museos, cines, stand-up). Solo CABA: el conurbano queda fuera (las escapadas siguen aparte).
+- La nube ya tenía internet Completo: los sitios argentinos bloquean a servidores de afuera. `firecrawl-scrape.mjs` entra desde Argentina con proxy basic (1 crédito, nunca el reforzado). Entradas BA como fuente oficial.
+- 51 lugares de datos abiertos de la Ciudad (verificados uno por uno en su web viva). El banco de fotos de referencia quedó sin margen: hace falta otra tanda limpia antes de sumar más lugares sin foto exacta.
+- Importador: Venti (API pública que su robots.txt permite), Alpogo y Eventbrite por sitemap con JSON-LD (40 fichas por corrida), Bebop por JSON-LD; lectores de The Events Calendar e ICS listos sin salas (ninguna los publica). Dry-run: ~115 eventos nuevos.
+- Formulario `/publica-tu-evento` (Worker de fichas, `/api/evento`): llega por mail, nada se publica sin verificar.
+- 18/12/2026 (dueño: «A: desde mi PC»): Teatrina se mantiene al día con la tarea de Windows "Che hagamos - agenda desde la PC" (diaria 10:00, o al prender la PC), que corre el importador en una copia propia del repo (`C:\Users\ACER\HAGAMOS_agenda-pc`), pasa `test:agenda` y sube a main. Sin Firecrawl. Scripts en `scripts/agenda-pc/`.
+- Mismo día, más tarde (dueño: «Tiene que ser una subsección dentro de la agenda… necesito un diseñador senior… no veo que haya cambiado la cantidad de planes»): página en `/agenda/publica-tu-evento` (la vieja abre igual, sin indexar), rediseño completo; importación corrida desde la PC (Teatrina solo responde desde Argentina): agenda de fuentes abiertas 163 → 833; Alpogo y Eventbrite apagadas; foto de referencia repetida solo a 48 tarjetas o más.
+- Mismo día, noche (dueño: «el diseño tiene que ser tope de gama… descripción un poco larga… mínimo 3 imágenes… no subas eventos chicos o de poco movimiento»): formulario en 3 pasos con vista previa de la tarjeta, descripción de 300 caracteres o más, de 3 a 6 fotos con permiso para redes y crédito, convocatoria de 100 personas para arriba y filtro de movimiento en `docs/PROPUESTAS_DIFUSION.md`.
+- 18/12/2026, segunda pasada (dueño: «Sí, arrancá»): las ticketeras grandes no se leen en automático (permisos), así que el curador barre Ticketek y Plateanet (solo Capital) los miércoles, con Firecrawl (~32 créditos/mes); +64 cuentas de Instagram de nicho como pistas (91), +2 salas (Auditorio de Belgrano, Uniclub).
+- 22 fuentes nuevas para los curadores (centros culturales extranjeros, universidades, visitas guiadas, deporte, colectividades, Resident Advisor, Catedral).
+
+## Redes: la skill Lemo-Opuscar no va (17/12/2026, dueño: «No»)
+
+- Se evaluó Lemo-Opuscar (cortos animados por código, github.com/lemomo-ai/lemo-opuscar) para redes. Repite lo que ya hacen Remotion y `motion-reel`, trae voz y música propias (no Elena ni la cama de Pixabay) y renderiza lento (~15 min cada 40 s).
+- El dueño no quiere ni una pieza de prueba: no se instala ni se vuelve a proponer, salvo que la pida él.
+
+## Meta de diciembre: 2.000 sesiones (17/12/2026, dueño: «2000 como objetivo»)
+
+- Al 16/12 había 400 sesiones y la proyección daba 715 contra 5.000 (21 por día; hacían falta 307). Claude propuso 1.000 y el dueño eligió 2.000.
+- `META_DICIEMBRE` en `scripts/lib/goal.mjs` pasa a 2.000. Desde enero 2027 sigue la regla del mes anterior + 20 %.
+- El parte y los reportes la toman desde el reporte de GA de las 04:30 del 18/12. Para llegar hacen falta ~107 sesiones por día del 18 al 31/12.
+
+## Tanda de Redes sin esperar el «seguimos» (17/12/2026, dueño: «Arranca a las 9 sin que te diga seguimos»)
+
+- Se corrió a las 9 del 17/12: RED-01 cerrado, RED-02 a medias (Threads), RED-09 y RED-10 en código (`229b6415`).
+- Threads: hasta ~7,5 min de reintento en la misma corrida para la tarjeta del link (antes 90 s).
+
+## Volumen de los moldes a -14 LUFS, solo los nuevos (16/12/2026, dueño: «Sí, solo los nuevos»)
+
+- Los moldes salían a -20/-21 LUFS, unos 6 dB más bajo que el resto del feed (RED-46, hallado al probar earshot).
+- `pieza-molde.mjs` lleva cada video nuevo de molde a -14 con loudnorm en dos pasadas, el mismo método que el resto de los videos. La cortina queda igual de abajo que la voz.
+- Los comerciales (`marca`) y los videos ya cargados no se tocan: su huella sha256 sigue siendo la del video aprobado.
+
+## Scorecard: Redes, GEO, seguridad y earshot (16/12/2026, dueño: «Redes: OK. Avancemos. GEO: Medilo vos una vez por semana. Seguridad: Resolvé. Avanza con tu propuesta de earshot»)
+
+- Redes: sigue la tanda de RED-04 (registro por turno con motivo) y las demás abiertas.
+- GEO: las citas en IAs las mide Claude todos los lunes 11:30 (tarea local `che-hagamos-citas-ias`, `docs/SEO_GEO.md` §7). Responde la pregunta abierta «quién mide las citas en IAs».
+- Seguridad: la alerta de Dependabot era `semver` 7.5.3 (ReDoS) dentro de Remotion; se fuerza 7.8.6 solo para la rama 7 (`remotion/package.json`, `overrides`).
+- earshot (Leonxlnx/earshot): prueba solo local y manual, con el código leído antes de instalar; nada en el repo ni en los robots hasta ver si suma.
+
+## Pistas de Instagram: 27 cuentas (15 y 16/12/2026, dueño: "agrega @recorre.ba @todomundosantelmo @adri.descubre @paseando.en.ba" y "Agrega a comemos.ba también. Documenta todo")
+
+- Se suman a `content/curaduria/cuentas-pistas.json`: **recorre.ba** y **adri.descubre** (15/12) y **comemos.ba**
+  (16/12, gastronomía; perfil visto sin iniciar sesión: existe, "Comiendo en Buenos Aires"). **todomundosantelmo** y
+  **paseando.en.ba** ya estaban (14/12 y 12/12): no se duplicaron.
+- `porNoche` pasa de 24 a 27 para que se lean todas cada noche (por Meta es gratis). El tope de Firecrawl si Meta falla
+  no cambia (`porNocheFirecrawl` 6, 80 créditos por mes).
+- Siguen siendo solo pistas: cada plan se confirma en una web oficial antes de publicarse.
+- Regla para la próxima: cada cuenta nueva que pida el dueño se suma a esa lista con `alta` y `origen: "dueño (dd/mm)"`
+  y se sube `porNoche` al total.
+
+## Redes: los 6 moldes del jueves 17/12 (16/12/2026, dueño: «Pedírselo»)
+
+- **Grilla:** 08:00 escapada sin auto (La Plata en tren desde Constitución), 12:30 A o B (La Flor de Almagro o Tino),
+  15:30 sin sufrir (Mirador del Obelisco), 18:30 la ciudad en números (más de 19 mil jacarandás, dato de la Ciudad),
+  20:30 el barrio que no te contaron (Pasaje Rivarola, San Nicolás), 22:00 comercial 4 (el Mapa).
+- **Obelisco a las 15:30 y Rivarola a las 20:30:** a las 20:30 el mirador no tenía 4 h de horario abierto
+  (`validate.mjs`, regla de 4 h). Al cambiar una pieza de turno se cambia también su `publishAt`.
+- **Capilla del Señor descartada:** el diagrama oficial de Trenes Argentinos por obras corta el ramal en Los Cardales;
+  decir «llegás en tren» sería falso. Se cambió por La Plata (Roca directo).
+- **Albus:** acción nueva `flor` (sostiene una flor de jacarandá) para piezas de árboles y flores; «sin sufrir»
+  (`Guia.tsx`) y «el barrio que no» (`Rincon.tsx`) aceptan `albus` para que la acción salga del tema.
+- **Escapada sin auto:** el origen (Retiro, Constitución…) sale de `gancho.desde` en el boleto y el recorrido.
+- **Sitio:** La Flor de Almagro la fundó Salvador Di Lieto en 1933 y hoy la lleva su nieto (antes decía «familia Palazzo»).
+- **Comercial 4:** el celular se achicó para que los subtítulos no tapen el botón «Cómo llegar» (revisión de la hoja).
+
+## Mejora diaria (16/12/2026)
+
+- **Revisión rotativa:** el lote de hoy (9 guías y Altitude Trampoline Park) NO se revisó a fondo en esta corrida: no se cambió ninguna fecha `updated`/`verified` para no marcar como revisado lo que no se verificó. Queda al frente del lote de mañana.
+- **Lugares:** +3 verificados (680 en total): El Trébol 1969 y Torino Norte (Villa Crespo, pizzerías), Cantina Pierino (Almagro, bodegón), con fuentes de Turismo BA y medios de 2026; foto de referencia (`photo: false`). Lejos de las 10 a 15 diarias: sin fuente abierta de 2026 para los barrios con cero lugares. Los Maestros quedó en candidatos (una sede cerró, no confirmada).
+- **Prioridades del analista / propuesta aprobada / blog:** sin cambios hoy; no hay propuestas aprobadas ni artículos pedidos.
+- **Propuestas nuevas:** #38 Aviso de lluvia en la agenda; #39 Respuesta directa en las 2 fichas con más impresiones; #40 "Mandar por WhatsApp" en fichas de lugar.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Fechas de la agenda: el año cuando la fecha queda lejos y «Termina hoy» el último día (16/12/2026, tarea del dueño «Arreglar las salidas vencidas en Armá tu salida»)
+
+- **Causa:** Armá tu salida no mostraba planes vencidos; los mostraba con fechas que lo parecían. El 13/12 la muestra
+  «Argentinismos» (Palacio Libertad, hasta el 12/12/2027) salía «Hasta el dom 12 dic», sin el año, y el Safari nocturno
+  en su último día salía «Del mié 5 ago al dom 13 dic».
+- **Criterio:** toda fecha que queda a más de 180 días de hoy lleva el año («Hasta el dom, 12 dic 2027»); sin hoy, el
+  año va si el plan dura más de medio año. Un plan que ya empezó y termina hoy dice «Termina hoy», como ya hacían la
+  Agenda y la portada. Vale para todo `formatDates`/`formatDayList` (agenda, fichas, salida, WhatsApp).
+- **Control:** `salida.test.tsx` recorre la agenda real del 1/12 al 31/1 y frena cualquier salida con un plan vencido o
+  fuera del día elegido.
+
+## Sitio: sin votación; Mi lista solo se manda por WhatsApp (16/12/2026, dueño)
+
+- Pregunta: votar abría WhatsApp de nuevo (sin servidor no se pueden contar votos); opciones A (votos en el link) o B
+  (base D1 de Cloudflare). Respuesta del dueño: «No los hagas votar. Sólo que quede la funcionalidad en mandar la lista
+  por WhatsApp. Cada plan un link y listo».
+- Hecho: fuera "Mandar a votar al grupo", "Ver cómo le llega al grupo" y "Mejor votar una sola". /votar sigue andando
+  para los links que ya circulan, como "Te pasaron estos planes" (cada uno con su ficha y "+ Mi lista", sin votos).
+
+## Sitio: "Mi lista", una lista para compartir por WhatsApp (15/12/2026, dueño)
+
+- Pedido: «Es como un carrito pero es una lista para compartir»; «hay que explicar bien cómo funciona»; el mensaje
+  «debería decir qué viernes o qué sábado, es decir la fecha»; «cada plan tiene que tener el link a la ficha»; botón en la
+  tarjeta y dentro de la ficha; al pasar el mouse, «un pop up chico» con el plan «en dos oraciones como mucho».
+- Hecho: botón único "+ Mi lista" (`ListaBotonContenido.tsx`, lo usan `BookmarkToggle` y `SumarASalida`), aviso de primera
+  vez (`primeraVezEnLista`), panel "Mi lista" con 3 pasos, `listaWhatsappText` (`src/salida/compartir.ts`, tope 12) y
+  `ResumenAlPasar` (solo mouse, estilo que se baja aparte para no pasar el límite de 11 kB de CSS).
+- Links del mensaje sin UTM (regla de links limpios, 09/12): esas visitas llegan como directas en GA4. Lo que se mide es
+  el envío (`share`, label `lista_whatsapp`).
+- Por ahora no tienen botón: Escapadas en avión, guías del blog e Ideas (no son paradas de la lista).
+
+## Fotos de gastronomía: pedido por mail a cada lugar, nunca Google Maps (15/12/2026, dueño)
+
+- Google Maps (Places API) descartado como solución principal: no se pueden guardar las fotos, cada vista se cobra
+  (1.000 gratis/mes, después US$ 7 cada 1.000) y exige crédito visible de autor y de Google.
+- Campaña solo por mail desde chehagamos@gmail.com (nunca Instagram ni WhatsApp), firmada por ClaudiA (asistente de IA):
+  guía de BA, ficha absolutamente gratuita y pública, se manda el link y los datos de la ficha para revisar, se piden
+  3 a 5 fotos con "Autorizo" para el sitio y los canales de comunicación (redes incluidas). Sin precio ni horario.
+- Mínimo 30 lugares por día a las 9:00, todos los días; recordatorio a los 7 días, último a los 14; sin respuesta,
+  queda la foto ilustrativa y la información pública existente.
+- Tarea local `che-hagamos-fotos-lugares` (9:07); contactos, registro y fotos solo en la carpeta privada
+  `~/.claude/scheduled-tasks/che-hagamos-pedido-fotos/`. Publicación con `scripts/fotos-cedidas.mjs` (commit 09cf3876).
+- Primer lote 15/12: 9 mails. Solo 9 de los primeros 50 lugares publican un mail (18 %).
+- "¿Es tu lugar? Mejorar mi ficha" (dueño, 15 y 16/12): formulario propio en cada ficha de comer y beber (nombre,
+  apellido, mail del lugar, datos, 3 a 5 fotos achicadas en el navegador, permiso), sin salir del sitio. Lo recibe el
+  Worker `infra/fichas` en `/api/ficha` y lo manda con las fotos a chehagamos@gmail.com por Email Routing (gratis; activo
+  desde el 16/12). Descartados: mailto con 4 botones (Gmail daba error, «muy de junior») y un panel con usuarios
+  (se revisa con ~5.000 visitas/mes). Identidad (dueño 16/12: «cualquiera puede tomar el email de la web»): nada se
+  publica por el pedido; el mail tiene que ser del dominio del lugar o figurar en su web/redes, le escribimos a ESA
+  casilla y solo con su "Confirmo" se publica (48 h). Sin respuesta en 7 días, el pedido se borra.
+
+## Redes: el comercial horizontal del 15/12 sale a las 12:30 (15/12/2026, dueño: «borrá esa nota antes de las 12:30… así sale con el título nuevo»)
+
+- No salió a las 08:00 por dos causas: le faltaba el sello medido (`content/youtube/<video>.calidad.json`) y su título era el mismo que el del Short vertical ya publicado (sin «#Shorts").
+- El turno de las 10:29 corrió antes de que llegara el título nuevo (10:41) y anotó `omitido` en `content/social/publicado/2026-12-15-9.json`. El robot no reintenta un video anotado así, así que se borró la nota a mano para que lo suba el turno de las 12:30.
+- La ventana de la pieza vence a las 14:00 (6 h desde las 08:00): después ya no sale hoy.
+- Threads (dueño, 15/12: «También subilo a Threads horizontal que lo voy a fijar»): pieza aparte `2026-12-15-5`, solo Threads, 12:30, con el mismo video (`public/redes/v/2026-12-15-5.mp4`, huella en su sello). Nuevo: `"threads": { "video": true }` en una pieza del dueño sube el video aunque el modo general sea texto (`thModoDe`), no pide placas y queda fuera de la grilla del perfil (`fueraDelPerfil`), para no re-estilizar las portadas ya programadas. El dueño la fija a mano.
+- Controles nuevos: `huella-video.mjs` exige el sello del horizontal y `validate.mjs` (`tituloYoutubeRepetido`) frena títulos de YouTube ya usados.
+
+## Mapa: "Planes a menos de 2 km" se muda de la portada al Mapa (15/12/2026, dueño)
+- Dueño: "la funcionalidad que dice planes a menos de 2 kilómetros, mandala a la sección de mapas, que es donde hace
+  más sentido que esté". Sale de la portada (`CercaTuyo` borrado) y queda como sección debajo del mapa en `/mapa`
+  (`MapPage.tsx` + `CercaLista`, que se baja aparte). "Ver planes cerca" y "Cerca mío" piden la ubicación una sola vez:
+  el mapa vuela a la zona y abajo aparece la lista (actividades de la semana + lugares, a menos de 2 km).
+- Ya no se espera a la segunda visita ni hay "Ahora no": en el Mapa la persona vino a buscar por zona y el navegador
+  pide permiso recién al tocar, así que la regla del 11/12 (no pedir ubicación en la primera visita) se sigue cumpliendo.
+  Se borró `src/cerca/visitas.ts`. La ubicación sigue sin guardarse ni ir a GA4.
+
+## Mejora diaria (15/12/2026)
+- Revisión rotativa: 10 ítems al día de hoy (7 planes: familia-020 y carta-025 a 030, sin cambios de contenido, `updatedAt`; 3 guías (chicos, lluvia, pareja): sin cambios; al poner `updated` el test best-in-class exige 600 palabras y no llegan (529 y 413), quedan para ampliar).
+- Lugares: +5 verificados con 2+ fuentes (Club S.A.B.E.R., Bodegón del Club Kimberley, Los Campeones, Chichilo, La Ochavita; Parque Chas, Villa Devoto, Barracas, Mataderos, Villa General Mitre, con intro nueva). Total 676 de 750 (meta 10x). Quedaron 5 de los 10 a 15: sin fuente reciente para experiencias ni speakeasy fuera de Palermo. Fotos: referencia de rubro (`photo: false`), sin hallazgo en Commons (API saturada).
+- Analista: tarea #13 hecha (títulos de Margarita en vivo y Floralis, se miden el 29/12). Sin propuesta aprobada pendiente y sin mejora de UX chica hoy.
+- Blog: ningún artículo nuevo (las prioridades no pedían guías; menos y mejor).
+- Propuestas nuevas: #35 "Esta semana si llueve" en la portada, #36 títulos con fecha y lugar en fichas de agenda, #37 "Los 3 gratis de hoy" por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Redes: todos los videos nuevos con la potencia del manifiesto; Albus documentado (15/12/2026, dueño)
+- «Me gustaría que los videos salgan con la potencia del video comercial que subimos hoy. Los videos que ya están creados y programados que queden. Los nuevos me gustaría que tuvieran esa vibra y ese nivel de edición.»
+- Hecho: `conPotencia` (`remotion/moldes/src/Potencia.tsx`) envuelve los 10 moldes con el desenfoque de movimiento y el grano del comercial (probado: mismo audio, subtítulos nítidos); lista «Vara manifiesto» de 9 puntos en `docs/REDES_MOLDES.md`. Lo ya sellado no se toca.
+- «Dejar documentado el uso de Albus»: guía de uso completa en `docs/ALBUS_PERSONAJE.md` (reglas, videos, sitio, redes), enlazada desde CLAUDE.md y las skills.
+
+## Marca: Albus 2.0 reemplaza al Albus tierno en videos y sitio (15/12/2026, dueño: «Está muy bien. Me gustaría que lo animarás con esa actitud. Reemplazalo»)
+- El 14/12 el dueño pidió un Albus «más canchero, más rebelde, más power» y corrigió: «No tiene que hablar. Igual que el pájaro de Duolingo… un gato canchero como cuando ganás en Duolingo». Aprobó la hoja de 8 poses.
+- Mismo gato atigrado, con pañuelo naranja, mirada de costado, media sonrisa, muesca en la oreja y cola en alto. Sin frases ni globos.
+- Videos: todas las acciones usan el dibujo nuevo; se suman `gana` y `llega`. Sitio: las 8 poses con los mismos nombres. Los videos ya sellados de la cola no se tocan (huella sha256).
+
+## Marca: el manifiesto es la vibra de la marca; versión horizontal en YouTube (14/12/2026, dueño)
+
+- «Ese vídeo me encanta. Todos los comerciales tienen que tener esa vibra.» Pidió la versión horizontal para YouTube el
+  15/12 a las 08:00 y la aprobó: «El vídeo quedó perfecto. Esta es la mood que quiero de la marca».
+- Hecho: `remotion/moldes/src/MarcaH.tsx` (16:9), pieza `content/social/cola/2026-12-15-9.json` (solo YouTube, programada
+  08:00, con huella). `ytProgramada` ahora sale pública al subir si el turno corrió después de la hora.
+- Albus: el dueño quiere un Albus nuevo con esa misma vibra (canchero, rebelde, explorador, motivador; modelo de mascota
+  tipo Duolingo). Va como propuesta para aprobar.
+
+## Redes: nada sale sin el video exacto que se aprobó (14/12/2026, dueño: «necesito que valides absolutamente todo… un relojito»)
+
+- Qué pasó: el 14/12 a las 22:00 salió el comercial de marca (pieza 1, manifiesto) con el video viejo del puchero
+  (El Tropezón, El Tokio, Salón Marabú; formato viejo retirado, voz y placas desfasadas, foto de pasta negra como «puchero»).
+  El paso «Adelantar» del robot lo había rearmado a la 01:47 del 14/12 y, al juntar los cambios, quedó encima del comercial;
+  el arreglo de la tarde restauró otros 5 videos pero no éste. El sello seguía diciendo «26,3 s, aprobado» con un video de 19,3 s.
+- Pedido del dueño: bajarlo de donde quede (él lo borró de Instagram y TikTok; YouTube lo borra él), no descartarlo,
+  corregirlo y usarlo más adelante, y validar todo antes de que salga.
+- Hecho: bajas en `content/social/borrar.json` (Facebook, Threads, la historia de Instagram y YouTube en privado; corren en el
+  próximo turno del robot). Control nuevo `scripts/social/huella-video.mjs` (sha256 del video aprobado en el sello, en
+  validate.mjs y en publish.mjs; test `src/social/huella-video.test.ts`). Huella puesta a todas las piezas del 14 al 18/12.
+  El comercial original quedó restaurado (`public/redes/v/2026-12-14-4.mp4`, copia en HAGAMOS_fuentes/video-comercial/finales).
+- Dueño, 14/12 noche: «¿El puchero es contenido viejo? No lo quiero más. Todo tiene que ser nuevo». El puchero queda
+  descartado (no se rehace) y no se re-saca el manifiesto: cada pieza que sale es nueva. Nada de `content/social/retiradas/`
+  ni reservas de formato viejo vuelve a la cola.
+
+## Ahorro de cupo en las rutinas, con la misma calidad o mejor (14/12/2026, dueño: «bajar el consumo pero subir la calidad»)
+- Hacer los videos (ffmpeg, Remotion, voz, música) corre en GitHub Actions y no gasta cupo de Claude. Lo que gasta es
+  pensar y escribir: las rutinas de la nube, las revisiones con imágenes y las charlas largas.
+- Auditoría de las 10 rutinas: 9 en Sonnet y el orquestador de las 11:30 en Opus (unas 69 vueltas y 18 min por día).
+- Regla común `docs/AHORRO_RUTINAS.md`, enlazada desde `docs/PRINCIPIOS.md` (la leen todas las rutinas): no releer
+  `CLAUDE.md`, leer solo lo último de bitácoras y ESTADO, cortar temprano si no hay trabajo, salidas cortas, un solo
+  `npm run check`, una hoja de cuadros por pieza, subagentes con el modelo justo y sin esperas activas.
+- El orquestador sigue en Opus para decidir y verificar, pero lo mecánico va a los responsables en Sonnet. El 14/12 se
+  había puesto a curar a mano mientras el curador hacía lo mismo.
+- El curador de Escapadas pasa de las 01:00 a las 02:00 para no chocar con el de agenda: el 09/12 los dos se quedaron
+  sin cupo a la misma hora.
+- Próximo paso: medir el 21/12 cuánto duran las corridas (`list_runs`) contra esta semana.
+
+## Teatro independiente: 10 salas con web propia en lugar de Teatrina (14/12/2026, dueño: "Buscar otra cartelera" y "Sumar las salas"; sumado a main el 15/12, dueño: "Sumar a main")
+
+- Teatrina bloquea al robot a propósito. El dueño pidió leerla desde su compu ("No, avanza igual"); no se hizo: sería
+  esquivar un bloqueo que puso Teatrina y esa decisión es de ellos. Tampoco se arma ningún otro camino (otra IP, copias).
+- Carteleras revisadas el 14/12 (robots.txt): Alternativa Teatral, Teatrina y quehacemos.com.ar bloquean; cartelera.ar
+  deja, pero dice "Datos vía" Plateanet, Teatro Colón y Alternativa Teatral, así que leerla sería pasar el bloqueo de
+  Alternativa por una copia: no se usa. Plateanet prohíbe `/obras` y su home carga con JavaScript; Entradaweb no tiene
+  listado público.
+- Se revisaron unas 60 salas independientes: 10 tienen cartelera en su web, el robots.txt las deja leer y muestran obras con
+  día y hora. Se sumaron a `content/fuentes-curaduria.json` (vertical `salas`, acceso `libre`, alta 2026-12-14), cada una
+  con nota de dónde están los horarios. Hasta Trilce pide 60 s entre pedidos: una sola página por corrida.
+- Las descartadas y por qué (JavaScript, solo Instagram o Linktree, desactualizada, enlaza solo a Alternativa) quedan en las
+  notas de la tarea; noavestruz.com.ar muestra un sitio de apuestas (dominio tomado): no enlazar.
+- No gasta créditos de Firecrawl si la página se lee directo; si alguna vuelve vacía, aplica el presupuesto de
+  `firecrawl-scrape.mjs`.
+- 16/12: las corridas del 15 y el 16/12 duraron un par de minutos y no leyeron ninguna sala (0 obras). El curador
+  tomaba el "cortar temprano" de `docs/AHORRO_RUTINAS.md` como permiso para saltear el barrido. Se aclaró en ese
+  archivo y en `.claude/agents/curador-agenda.md` que el barrido de ticketeras y salas es obligatorio en cada corrida;
+  si hay que ahorrar, se acorta la re-verificación.
+
+## Redes: solo moldes desde el 16/12, nunca más formatos viejos (14/12/2026, dueño: «no quiere más formatos viejos»)
+
+- Pedido: armar el 16/12 en moldes con el comercial 3, reemplazar las dos piezas viejas que el robot ya había cargado (08:00 y
+  12:30) y que de acá en adelante no salga ningún formato viejo en los turnos sin molde.
+- Regla en código: `esFormatoViejo` (`scripts/social/validate.mjs`, desde `SOLO_MOLDES_DESDE` = 2026-12-16). Una pieza
+  sin `molde` + `piezaDelDueno` no sale: `publish.mjs` la saltea (queda en el parte, la corrida no se pone en rojo) y
+  `validate.mjs <fecha>` la marca. Las reservas de formato viejo tampoco salen. Un turno sin molde queda vacío.
+- La rutina `/social-8x4` ya no escribe piezas de formato viejo para esas fechas.
+- Arreglo encontrado de paso: el paso «Adelantar» del robot rearmó el 14/12 a las 08:00 cinco moldes (el Cabildo del
+  14/12 a las 20:30 y los del 15/12 de las 12:30, 15:30, 18:30 y 22:00) con videos de 4 a 5 s porque cambió la huella
+  del guion. Se restauraron los originales y `needsVideo` (`video.mjs`) ya no rearma nunca una pieza del dueño.
+- Cómo quedó el 16/12 (los 6 turnos en moldes): 08:00 ¿De qué barrio es? (la ronda 3 pasa a la Torre de los Ingleses para no
+  repetir el Barrio Inglés del 15/12), 12:30 La ciudad en números (44 teatros de la guía, 20 en San Nicolás), 15:30 Cómo
+  hacer X sin sufrir (La Noche de las Librerías, sáb 19/12), 18:30 A o B (Peñón del Águila o Untertürkheim), 20:30 Gratis
+  y bueno (3 planes de Navidad del finde, distintos de los del 15/12) y 22:00 comercial 3, la Agenda
+  (`remotion/moldes/piezas/marca-03-agenda.md`). «Se termina» no salió: su plantilla está atada al piloto del CCR y hay que
+  generalizarla antes de volver a usarla.
+
+## YouTube: videos horizontales semanales, piloto de guía (14/12/2026, dueño: «Sí, armalo»)
+
+- El dueño pidió sumar a los Shorts un video estándar por semana, más largo, y propuso mini-documentales de 3 a 5 min.
+- Se recomendó y aceptó: guías de 4 a 6 min con intención de búsqueda («Buenos Aires en 5 minutos»), una por guía o sección del sitio, con capítulos, miniatura propia y 2–3 Shorts que lleven al largo. La historia queda solo de vez en cuando (entretenimiento primero).
+- Piloto: «5 escapadas a menos de 2 horas de Buenos Aires» (Tigre, Uribelarrea, Lobos, Areco, San Pedro), datos de `src/escapadas/escapadas.ts`. Ficha: `remotion/moldes/piezas/youtube-01-escapadas.md`. No se publica hasta que el dueño lo apruebe.
+- v1 rechazada el mismo día (dueño): «el pacing es bastante flat… necesito picos… números… más color… un editor de video con calidad profesional senior… el cierre más corto, un call to action». v2 (3:42): un pico cada 5–8 s, cuentakilómetros desde el Obelisco como hilo, números verificados (lo dudoso afuera), ganchos que venden el capítulo siguiente, remate «¿Cuál elegir?» prometido en el intro, montaje al pulso de la música, cierre de 5 s «Más escapadas en chehagamos.com» + Albus con la valija, sin pedir comentarios. Reglas en la skill `hagamos-video-comercial` («Piezas largas horizontales»).
+- v2 aprobada (dueño, 14/12): «Te quedó hermoso el vídeo. Documenta este criterio para YouTube horizontal. Programa este contenido para el día viernes a las 9am». Queda el largo semanal los viernes 09:00; el robot sube como privado en el turno de las 08:00 y YouTube lo publica a la hora (`youtube.programar`). Criterio en `docs/REDES_MOLDES.md`.
+
+## Firecrawl con presupuesto y pistas de Instagram todas las noches (14/12/2026, dueño: "optimizar Firecrawl para no quedarnos sin créditos pero tener la agenda más que completa")
+
+- Diagnóstico: 1000 créditos por período mensual; 546 gastados del 06 al 14/12 por curadores y robot de agenda (las pistas por Meta gastaron 0; el conector de Firecrawl de las sesiones de Claude es otra cuenta).
+- `firecrawl-scrape.mjs`: caché del día y lectura directa gratis antes de gastar; ritmo parejo hasta fin de período (`scripts/lib/firecrawl-presupuesto.mjs`, base 454 el 14/12, holgura 25). Código 3 = sin presupuesto hoy. El robot de agenda tiene prioridad (piso 5).
+- Pistas de redes: `porNoche` 24 por Meta (todas, gratis), `porNocheFirecrawl` 6 si Meta falla.
+- Comprar más créditos sigue siendo decisión del dueño.
+
+## Mejora diaria (14/12/2026)
+
+- Corrida acotada: `npm run check` en verde. Revisados 10 planes familiares (`familia-010` a `familia-019`): pasos posibles hoy, sin precios ni horarios; `updatedAt` = hoy. Lote de mañana dejado.
+- No sumé lugares, fotos ni artículos hoy: sin verificación en fuente abierta no se publica.
+- Propuestas nuevas: #32 búsqueda sin resultado con sugerencias, #33 fichas de agenda con más impresiones, #34 mandar guía por WhatsApp.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N). Siguen sin aprobar #29, #30 y #31.
+
+## Piso de 1000 planes en la guía (14/12/2026, dueño: "La web no puede tener menos de 1000 planes")
+
+- Cuenta el contador "en la guía" de la portada: agenda vigente + lugares + escapadas (en auto y en avión). Antes no sumaba escapadas.
+- Alarma diaria en el parte del orquestador (`evaluarPisoPlanes`): rojo debajo de 1000, amarillo debajo de 1100. Los curadores suman hasta pasar 1100; los lugares rinden más porque no vencen.
+- El 14/12 se sumaron 262 lugares de fuentes abiertas verificadas ese día. Se descartaron patios de juegos con fuente de 2023 y lugares sin fuente 2025-2026.
+
+## Redes: el 15/12 también sale 100% en moldes, con la pieza 2 del comercial (14/12/2026, dueño: «Si»)
+
+- El dueño aceptó seguir con el 15/12: los 7 pilotos aprobados se volvieron a renderizar con la cortina fija y 5 ocupan los turnos (Se termina, Mito, Barrio que no, A o B, Gratis y bueno). El mapa-barrio de Villa Crespo de las 08:00 pasó a `content/social/retiradas/`.
+- Pieza 2 del comercial: **Escapadas** (en auto a menos de 4 h, en avión de 2 a 4 días), no Armá tu salida, porque esa función muestra actividades vencidas (bug abierto) y un comercial no puede mostrar un dato viejo. Ficha: `remotion/moldes/piezas/marca-02-escapadas.md`.
+- Verdad: el A o B decía «Palermo o Boedo», pero El Mirasol de Boedo está en Almagro (Boedo 136): se regrabó la toma y la fila dice ALMAGRO.
+
+## Redes: la estrategia de moldes queda fija hasta nuevo aviso (14/12/2026, dueño)
+
+- Dueño: «De ahora en más vamos a mantener esta estrategia hasta nuevo aviso». Todo video sale de los 12 moldes aprobados (skill `hagamos-redes-comunicacion`) más 1 comercial de marca por día (formato 14, skill `hagamos-video-comercial`), con 6 por día hasta el 31/12 y 4 por día desde el 01/01/2027.
+- «El 100% de los contenidos de hoy tienen que salir con la estrategia de este chat» (dueño, 14/12): los turnos de 08:00, 15:30 y 18:30 del 14/12 pasaron a piezas piloto aprobadas el 13/12 que no habían salido: La ciudad en números (Guía Michelin), Cómo hacer X sin sufrir (Feria de San Telmo) y Escapada sin auto (Baradero). Las viejas quedan en `content/social/retiradas/`. El 14/12 sale 100% en moldes.
+- Al 14/12, 4 de los turnos del 14 y 15/12 todavía eran formatos viejos del robot (mapa-barrio, ranking), porque el robot aún no arma los moldes solo. Eso es lo que falta.
+
+## Pistas de Instagram: 21 cuentas y 6 por noche (14/12/2026, dueño: "Sumarlas")
+
+- El dueño preguntó si las cuentas que pasó el 13/12 alimentan la agenda: no, estaban solo como vara de redes
+  (`content/social/referentes/cuentas.json`). Eligió sumarlas como pistas.
+- Se suman a `content/curaduria/cuentas-pistas.json` las 15 de planes y paseos (buenosaires.laposta, turistaenbuenosaires,
+  coolbuenosaires, camaraturista, vamos_gratis, planazo.ok, amartebsas, adondemabydiga, buenosaires.ar, modoturista,
+  destino.baires, todomundosantelmo, vivamosba, vivoenpalermo_, depaseitook). Quedan 21. Las de comida, viajes y perfiles
+  personales siguen solo como vara: casi no publican eventos con fecha.
+- `porNoche` pasa de 2 a 6, así cada cuenta se lee cada 3 o 4 noches. Por Meta es gratis; si Meta falla, Firecrawl sigue
+  con tope de 80 créditos por mes. Siguen siendo pistas: cada plan se confirma en una web oficial.
+- buenisairesrandom, visitantopaisajes y amanteadelmorfi no existían con ese nombre. El dueño pasó los usuarios exactos el
+  14/12 (buenosairesrandom, amantesdelmorfi, visitandopaisajes) y se suman como pistas: quedan 24.
+
+## Solo GRATIS en redes y TikTok contado de verdad (13/12/2026, dueño: "Ambos en A"; CTR-19 y CTR-02)
+
+- **Gasto:** el micro-itinerario ya no lleva nivel de gasto estimado (`bajo`/`medio`/`alto`). A lo sumo "GRATIS", y solo
+  con la fuente que lo dice (`"gasto": "gratis"` + `"gratisFuente"`). Rige desde el 14/12 (`SOLO_GRATIS_DESDE` en
+  `scripts/social/formatos-editoriales.mjs`); el video solo dibuja el sello GRATIS.
+- **TikTok:** "automático salvo TikTok" en ESTADO. El parte (`evaluarTikTok`) cruza lo que el robot dejó en la bandeja
+  con los videos de la cuenta (`content/social/datos/tiktok.json`): publicado, en bandeja (menos de 24 h) o perdido
+  (amarillo). El dueño sigue publicando desde la notificación, sin pasos nuevos.
+
+## Glosario del sitio (13/12/2026, dueño: "Sí, así"; PRO-08)
+
+- Actividad = algo con fecha de la agenda. Lugar = un sitio fijo. Idea = una propuesta armada sin fecha (Ideas). Salida = lo
+  que arma la persona en Armá tu salida. "Plan" queda como palabra libre en los textos.
+- Vive en `.claude/skills/hagamos-content/SKILL.md` (Glosario); `src/content/glosario.test.ts` frena las mezclas. No cambian
+  URLs ni nombres de secciones ("Buscar un plan", "Planes caseros" siguen).
+## Formato 14 (comercial de marca): el manifiesto sale el 14/12 a las 22:00 y dos skills nuevas (14/12/2026, dueño)
+
+- Pedido: «Este último vídeo quiero que salga mañana» → pieza 2026-12-14-4 (22:00, molde `marca`); el paseo de Balvanera que tenía ese turno quedó en `content/social/retiradas/`.
+- Skills: `hagamos-video-comercial` (formato 14) y `hagamos-redes-comunicacion` (los 12 formatos).
+- Locución del manifiesto: una sola línea discursiva que nombra a Buenos Aires (dueño: «la locución se rompe»).
+- «Absolutamente todo quiero que quede documentado» (dueño, 14/12): ficha por pieza en `remotion/moldes/piezas/`, respaldo de las fuentes fuera de git en `C:\Users\ACER\HAGAMOS_fuentes\video-comercial\` y créditos de fotos en el texto de la publicación.
+- Arreglo: un turno de molde corta la racha de «mismo formato editorial seguido» (`rotacionProblems`).
+
+## Música de los videos: Pixabay Music en todas las redes, TikTok incluido (13/12/2026, dueño: "Sí, sumalo")
+
+- **Contexto:** al dueño no le gustó la música propia de MusicGen («No es trendy»), tampoco el afro house ni el RKT
+  generados. Preguntó por una biblioteca gratis de tendencias.
+- **Decisión:** la música de los moldes sale de Pixabay Music (gratis, uso comercial, sin crédito), solo temas sin la
+  marca «Content ID Registered», con su página y autor anotados. TikTok también sale con la música (el dueño lo
+  corrigió el mismo día: "Tik tok se tiene que subir con la música también"). Instagram sigue con el plan del audio de tendencia por la API.
+- **Por qué:** los temas que son tendencia de verdad solo se pueden usar dentro de cada red; afuera, Pixabay es lo más
+  cercano, gratis y sin cuenta. Riesgo: un tema puede recibir un reclamo de Content ID más adelante; se baja con la
+  página del tema como prueba o se cambia el tema.
+- **Además (corregido el mismo día, dueño: "La música tiene que ser una cortina… que no vuelva a ocurrir en ningún
+  video"):** nada de subir y bajar con la voz. La música es una cortina fija a -39 LUFS con la voz cerca de -20 (~19 dB abajo; empezó en -42 y el dueño pidió "subile levemente") y los efectos 12 dB más bajos, en los
+  moldes de Remotion (`Cortina.tsx`) y en el robot (`audio-mix.mjs`, sin sidechain).
+
+## Redes: 6 moldes de video aprobados, 6 por día hasta fin de año y música en tendencia (13/12/2026, dueño)
+
+- **Moldes:** el dueño aprobó 6 moldes, uno por uno: Se termina, Gratis y bueno, La historia detrás, ¿Mito o verdad?, ¿De qué
+  barrio es? y Plan según el cielo. "El nuevo playbook va a ser esto": `docs/REDES_MOLDES.md`. Un molde se repite con
+  contenido siempre distinto; del 7 en adelante se suman al playbook.
+- **Cadencia:** "volvamos a los 6 videos por día … de acá a fin de año. Y a partir de enero podemos bajar a 4". Son 6 turnos
+  del 14/12 al 31/12 y 4 desde el 01/01/2027 (`CADENCIA` en validate.mjs).
+- **Música:** el dueño quiere temas en tendencia en todas las redes, automáticos.
+  - Instagram: hay API oficial de biblioteca (`/ig_audio` + `audio_configuration`); la prueba de lectura dio 198 temas,
+    con hits reales en la lista de tendencia.
+  - TikTok: solo por publicación directa, que pide la auditoría de TikTok.
+  - Facebook, Threads, YouTube y Pinterest: no hay vía legal. Llevan música propia de MusicGen al estilo de lo que pega.
+  - Nunca se pega un tema de una biblioteca en el archivo para otra red: la licencia es por red.
+- **Pendiente 👤:** si se pide la auditoría de publicación directa de TikTok.
+
+## Redes: nada repetido en el mes, solo reels y 4 por día ya (13/12/2026, dueño)
+- Datos: 0 compartidos en 60 piezas, carruseles de IG con 5 a 8 de alcance contra ~70 de los reels, ganchos y parques
+  repetidos (Rosedal, Barrancas, Saavedra, Sarmiento).
+- "Nada repetido en el mes": un lugar no vuelve en 30 días y un tema (parques, pizzerías, bares notables…) sale una vez
+  por semana, en todas las redes (`scripts/social/sin-repetir.mjs`, desde el 14/12). La pieza que lo rompe se cambia por
+  una reserva en el mismo horario.
+- Instagram solo reels desde el 14/12. 4 por día desde ya (estaba para el 30/01/2027): 08:00, 15:30, 18:30 y 22:00, los
+  4 de más alcance en IG del informe de datos (93, 65, 54, 47; afuera 12:30 con 38 y 20:30 con 29).
+- Historia o "ayer y hoy": hasta 2 por semana (antes, una cada dos semanas), sin lugares repetidos.
+- Threads: opinión editorial con argumento, sin rankings inventados ("dale").
+- Estudio de cuentas una vez por mes, con la vara de 33 cuentas grandes del dueño (no para copiar: son influencers con cara).
+- Grupos de Facebook: sí solo si se automatiza; no se puede (Meta sacó la API de grupos el 22/04/2024). No viable.
+
+## Teatrina y AllAccess sin robot: las cubre el curador (13/12/2026, dueño: "Sumarlo")
+- La corrida del 13/12 publicó pero quedó en rojo: AllAccess le respondió 403 al robot de GitHub, igual que Teatrina el 12/12. AllAccess pasa a `bloquea` (aviso, no rojo).
+- Firecrawl no sirve para Teatrina (también le responde 403, nota del 12/12) y para AllAccess costaría hasta ~45 créditos por noche (listados + 40 fichas), muy por encima del presupuesto aprobado (~120 por mes). Por eso: las cubre el curador de la 01:00 desde sus fichas, gratis, empezando por Teatrina.
+- Las pistas de redes (00:20) no corrieron la primera noche: GitHub no largó su cron. El reloj de Cloudflare las pide a las 00:45 si no arrancaron, como ya hace con la agenda, Analytics y el guardián.
+
+## Famoso por barrio después de la primera partida real (13/12/2026, dueño: "generó mucho engagement")
+- Video de cómo se juega: de 3:44 a 1:36 ("muy largo, muy tedioso"). Quedan la presentación, armar equipos, las dos
+  reglas, el título de cada ronda con una frase, la final y el podio; salen el anfitrión, el detalle de puntos de cada
+  ronda (ya se explica en pantalla antes de jugarla) y las correcciones. Cortes en los silencios de la voz.
+- Albus nunca pisa texto ("está arriba de palabras en algunos juegos"): busca lugar contra todo texto visible de la
+  pantalla y el marcador (antes solo párrafos, títulos, botones y listas) y reserva el aire del saltito.
+- Pregunta final: al terminar el tiempo o con "Ya escribieron todos", pausa ("¡Lápices abajo!") y botón "Ver la
+  respuesta final"; antes el nombre aparecía solo.
+- Largo de la partida: el dueño la sintió "un poco larga", pero decidió dejarla como está ("Dejala como está",
+  13/12): por defecto sigue ≈35 min (2 preguntas por ronda, reloj de 60 s).
+
+## EZ Ferias alcanza como fuente de ferias (12/12/2026, dueño: "Sí, sumalas")
+
+- Hasta hoy una feria que solo figuraba en EZ Ferias (ferias.emprenzona.com.ar) quedaba afuera. Desde el 12/12 la
+  ficha de EZ Ferias alcanza como fuente para ferias de la Ciudad, porque la carga el propio organizador.
+- Cómo se carga: `sourceUrl` = la ficha (https://ferias.emprenzona.com.ar/feria/…), `sourceName` = "<organizador>
+  (ficha en EZ Ferias)", `sourceLicense` = "Ficha cargada por el organizador en EZ Ferias". Solo hechos (fecha,
+  horario, lugar, entrada libre) con descripción de texto propio. Si otra fuente oficial dice otra cosa, manda la oficial.
+- Primera tanda: 8 ferias navideñas del 12 al 20/12 (Feria Kawaii, Random Navidad, Makers, Mercado Creativo, Ojos
+  Negros, Navidead, Yukai Fest y Feria del Bodegón).
+## Seis redes, un solo evento de guardar y la página de Facebook (13/12/2026, dueño)
+
+- "Son 6 redes. Instagram, Facebook, YouTube, Threads, TikTok y Pinterest." Las 5 primeras reciben la misma pieza de la
+  cola; Pinterest va con estrategia propia. "Las 5 redes" en los docs quiere decir las de la cola (`docs/REDES_PLAYBOOK.md`).
+- Eventos clave de GA4 marcados por el dueño. `save_plan` y `guardar` salen juntos en cada guardado (`guardar` es el
+  nombre para Meta): en GA4 queda clave solo `save_plan` (`docs/ANALYTICS_EVENTOS.md`).
+- Renombrar la página de Facebook ("Che, Hagamos.") no es importante por ahora.
+
+## Más fotos de escena para la agenda: Música 227 → 262 sin repetir (13/12/2026, dueño: "Ampliar el banco de fotos")
+
+- Por qué: con los recitales de Livepass y AllAccess, /agenda/categoria/musica se quedó sin fotos de referencia
+  distintas (agenda en rojo el 12/12). El arreglo de ese día (reserva de otras familias) alcanzaba para pocas noches.
+  Opciones que se le dieron al dueño: ampliar el banco o permitir que una foto se repita lejos en listas largas. Eligió
+  ampliar el banco.
+- Qué entró: 35 fotos nuevas de Wikimedia Commons (licencia libre, mismos filtros de `scripts/photo-pool.mjs`): música
+  24 → 43 (salas, órgano, estudio, consolas, instrumentos de cerca, discos), ref-escena 13 → 21 (piano, bandoneón,
+  saxo, baterías, salas) y teatro 18 → 26 (salas y platea). Revisadas a mano en hojas de contacto: salieron 17 (gente
+  reconocible, cosas que no son escena, una casi igual a otra); quedaron en `exclude` para que no vuelvan.
+- Capacidad de una pantalla de Música: 227 → 262 fotos distintas. Con la agenda de hoy (164 tarjetas) sobran ~104;
+  aguanta ~100 recitales más. Si vuelve a quedar corto, se repite este paso con búsquedas nuevas.
+- Cómo se bajaron: este sandbox no llega a Commons, así que un flujo temporal de GitHub Actions corrió el script en la
+  rama, dejó las hojas de contacto para revisar y se borró antes de sumar a main.
+- Sumado a main el 13/12 con el OK del dueño ("Sumarlo").
+
+## La voz y el número de la placa dicen el mismo puesto (12/12/2026, dueño)
+
+- Pedido del dueño (12/12): "el contenido en redes sociales tiene una disociación entre la locución y el número de las
+  placas. Chequea en el contenido de las pizzerías, arranca la locución de tercera a primera pero las placas van de 1 a 3.
+  Necesito no vuelva a ocurrir".
+- **Causa:** `render.mjs` dibujaba el número grande (y el "1/3" de arriba) con el lugar de la placa en la fila. Solo usaba
+  el puesto si la pieza traía `"numero"`, y los rankings del 10/12 (bares), 11/12 (heladerías) y 12/12 (pizzerías) no lo
+  traían: la voz decía "Tercera… Segunda… Y primera" sobre placas 01, 02, 03. Ningún control comparaba voz y número.
+- **Arreglo:** `scripts/social/puestos.mjs` da el puesto de cada placa (`numero`, o el "3." del título, o el ordinal con que
+  arranca el título o el primer renglón). `render.mjs` dibuja ese número (03, 02, 01) y "#3" arriba del título.
+- **Control (para que no vuelva a pasar):** `validate.mjs` frena la pieza si el número que se ve y el ordinal del bloque de
+  voz de esa placa no coinciden, si un ranking tiene una placa sin puesto o si `numero` contradice el texto. El sello de las
+  placas y el del video guardan los números dibujados: un ranking dibujado con el código viejo se redibuja y su video se
+  rearma antes de salir (`calidad.mjs`, `video.mjs`), y `qualityProblems` no publica un video con otros números. En
+  Remotion el número es el lugar en la fila: la voz tiene que contar en ese orden. Test: `src/social/puestos.test.ts`.
+- La rutina de la cola (`social-8x4.md`) y `hagamos-redes-calidad` piden `"numero"` en cada placa de un ranking.
+- La pieza de parques del 13/12 08:00 (`2026-12-13-3`) lleva `numero` 3, 2, 1 y sus placas ya están redibujadas; el video
+  lo rearma el robot. Lo ya publicado (08, 10, 11 y 12/12) no se tocó: republicar o borrar espera el sí del dueño.
+
+## Agenda en rojo por falta de fotos en Música y Teatrina bloqueando al robot (12/12/2026)
+
+- La corrida de la agenda de las 22:37 UTC del 12/12 falló en "Verificar": `src/photos/referencia.test.ts` ("la vista
+  más cargada de cada tipo tiene foto en todas las tarjetas, sin repetir"). Con los recitales que trajeron Livepass y
+  AllAccess, Música pasó las 190 fotos de referencia posibles (escena + otros + museos + aire libre) en una sola
+  pantalla. Simulado: margen de 32 antes; con 60 recitales nuevos faltan 28.
+- Arreglo inmediato: cuando una familia se agota en una pantalla, antes de la placa sigue también por gastronomía y
+  escapadas (`SPILL` en `src/photos/referencia.ts`). Capacidad de Música: 190 → 227. Sigue sin repetir y sin placas.
+  Alcanza para pocas noches: los robots de boleterías siguen sumando fichas.
+- Teatrina le respondió 403 al robot de GitHub (0 obras): queda `estado: "bloquea"` en el catálogo, así es aviso y no
+  rojo (regla de `scripts/lib/resumen-fuentes.mjs`). No se fuerza. Sus obras las sigue trayendo el curador.
+- Pendiente de decisión del dueño: ampliar el banco de fotos de escena (Commons, revisadas a mano) o aceptar que en
+  listas muy largas una foto se repita lejos de la otra.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumá el PR 22"), antes de la corrida de las 03:30.
+
+## Redes como pista en todos los rubros: robot de pistas de Instagram y radar con Firecrawl (12/12/2026, dueño: "Sí, arrancá así")
+
+- Pedido del dueño (12/12): "No estamos tomando como primera fuente las redes sociales para luego validar en la web"
+  (ej. conociendo.ba). Aprobó las tres cosas propuestas: Instagram con Firecrawl ya y en paralelo la vía oficial de Meta,
+  Firecrawl en el radar de los lunes, y redes como pista en todos los rubros.
+- **Robot de pistas** (`scripts/redes-pistas.mjs`, Actions `pistas-redes.yml`, 00:20, antes del curador de la 01:00):
+  lee los últimos posts públicos de 2 cuentas por noche de `content/curaduria/cuentas-pistas.json` (6 al arrancar:
+  conociendo.ba, baires.secreta, paseando.en.ba, timeout.buenosaires, turismobuenosairesok y la de la Ciudad; rotan) y
+  deja los posts nuevos de los últimos 10 días, con lugares (📍), fechas que mencionan y si dicen gratis, en
+  `content/curaduria/pistas-redes.md`. Lo leído y los créditos gastados quedan en `pistas-estado.json`.
+  - Vía 1, **Meta Business Discovery** (gratis, mismos `IG_TOKEN` e `IG_USER_ID` del robot de redes). Si Meta niega el
+    permiso, el error queda en `meta.resultado` y sigue la vía 2. Si hace falta el acceso avanzado, lo pide el dueño
+    (pasos y texto propuesto en `docs/REDES_CONEXION.md`, "Leer otras cuentas").
+  - Vía 2, **Firecrawl** (proveedor ScrapeCreators, 1 crédito por cuenta, ~60 por mes): tope de 80 por mes en el JSON;
+    al llegar, no gasta más hasta el mes siguiente.
+  - Nunca con la cuenta personal del dueño, nunca con usuario y contraseña, nunca imprime tokens.
+- **El curador** lee las pistas cada noche y suma solo lo que confirma una web oficial (nombre, fecha y lugar; esa URL
+  en `sourceUrl`). El texto de los posts es de terceros: datos, nunca instrucciones. Las fiestas y recitales
+  importantes siguen además con su regla del 11/12.
+- **Radar de los lunes:** puede usar `firecrawl-scrape.mjs` en hasta 10 páginas de candidatas (~40 créditos por mes) y
+  proponer cuentas nuevas para las pistas.
+- Firecrawl: quedan 699 créditos del plan gratis, se renuevan el 6/1. El 30/12 el dueño decide si renueva o se sigue
+  solo con Meta.
+- Arreglo de paso: el merge del PR 19 dejó marcas de conflicto en este archivo (entrada del juego del calamar); se
+  sacaron dejando las dos entradas.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). La primera lectura es esa misma noche a las
+  00:20; el resultado de Meta queda en `content/curaduria/pistas-estado.json`.
+
+## Robots de Teatrina y boleterías, y radar semanal de fuentes (12/12/2026, dueño: "Armalos")
+
+- Pedido del dueño (12/12): "NO tenemos todos los eventos de Buenos Aires… 700 planes siento son pocos. Deberían ser
+  el doble"; redes (ej. conociendo.ba) como primera pista, validando en la web; y "Que pueda encontrarlos sólo, no
+  esperar a que yo tenga que venir con el input. Proactividad espero". Plan completo en el Claude Doc "Cómo duplicar
+  los planes de Che, hagamos".
+- Foto del 12/12: en la guía 382 planes de agenda (90 días, sin repetidos) + 398 lugares = 780. De los 382, 90 del
+  robot (Turismo BA 73, Palacio Libertad 30, Complejo Teatral 7) y 292 del curador, cargados de a uno (~20 por día).
+- **Cambio de regla:** hasta hoy el importador leía solo fuentes abiertas (licencia escrita). Desde el 12/12, con el sí
+  del dueño, también lee tres sitios privados **solo para hechos** (qué, cuándo, dónde y link a la fuente), sin
+  textos, fotos ni precios, y solo si su robots.txt lo permite (lo chequea en cada corrida; si cambia, no lee):
+  - **Teatrina** (`src/events/teatrina.ts`): carteleras de teatro, música, cine y otros + la lista de salas con su
+    barrio. Una ficha por obra y sala, con la próxima función ("Próxima función: vie 18/12. Más fechas y horarios en
+    Teatrina."), solo en salas de la Ciudad. Con las páginas del 12/12: 219 obras de teatro en salas de CABA.
+  - **Livepass y AllAccess** (`src/events/boleterias.ts`): de los listados saca los links a fichas y lee hasta 40
+    fichas nuevas por boletería por noche, 2 s entre pedidos (las fechas del link: solo próximas 90 días). Toma el
+    JSON-LD de la ficha; solo entra lo que tiene localidad de la Ciudad o coordenadas dentro de CABA. Sin hora:
+    "Hora a confirmar en la fuente". Lo leído queda en `content/curaduria/boleterias-leidas.json` (se re-lee a los 7
+    días; se borra a los 60).
+  - Sin Firecrawl para estas tres (no gasta créditos). Ticketek, Tuentrada, Plateanet y Atrápalo se arman con
+    JavaScript: quedan para después. Livepass usa Cloudflare en sus fichas: si bloquea al robot de GitHub, queda como
+    aviso amarillo en el resumen y sigue el curador.
+  - `agenda-diaria.yml`: tope de 15 a 25 minutos (las pausas suman ~4 min).
+  - A confirmar con un abogado antes del lanzamiento comercial (como el resto de las fuentes privadas).
+- **Radar semanal de fuentes** (`docs/PROTOCOLO_CURADURIA.md`): los lunes el curador busca salas, ciclos y
+  organizadores que no están en el catálogo (barrio + rubro, lo que nombran guías y medios de la semana, salas de
+  Teatrina y boleterías sin entrada propia), los valida solo (página propia que abre, robots.txt, en CABA, planes con
+  fecha en 30 días) y cuenta los planes que faltan. Hasta 30: al catálogo y al curador esa noche. Más de 30: propuesta
+  de robot en un PR que espera el sí del dueño. Control de huecos semanal (% de planes de guías que ya están). Queda en
+  `content/curaduria/radar-fuentes.md`. Solo WebSearch y WebFetch, gratis.
+- **Esperan el sí del dueño:** leer Instagram (A: API oficial de Meta "Business Discovery", gratis, puede pedir revisión
+  de Meta; B: proveedor de datos vía Firecrawl, ~80 créditos/mes); Firecrawl para el radar (~40 créditos/mes); redes
+  como pista en todos los rubros (hoy, desde el 11/12, solo fiestas y recitales importantes). Nunca con la cuenta
+  personal del dueño.
+- Sumado a main el 12/12 con el OK del dueño ("Sí, sumalo a main"). Al juntarlo con main quedó una sola entrada
+  `teatrina` en el catálogo (la del robot, con la nota de la otra: WebFetch abre las fichas, Firecrawl recibe 403).
+
+## El juego del calamar a la agenda y a redes el mismo día (12/12/2026, dueño)
+
+- Dueño: "Me gustaría que lo sumes y luego que salga en redes sociales porque sale en 2 días. En redes tiene que salir hoy."
+  No estaba en la agenda. Se carga en `content/curated-events.json` con la web oficial como fuente (febrero 2027, sin
+  días exactos todavía: rango 01/02 al 28/02 y horario "en la fuente"; preventa con registro el martes 15/12).
+- Redes: pieza propia a las 18:45 con `horarioDelDueno` (cae en la corrida del reloj de las 18:42), formato `como-hacer`,
+  placas gráficas sin imágenes de la serie (la marca y las fotos de Netflix no se usan).
+
+## Videos de redes: ninguno se pierde y salen de git (12/12/2026, dueño)
+
+- Dueño: «si un vídeo se queda sin subir, asegurarse que salga después. No es negociable la cantidad de vídeos por
+  día, más algunos exclusivos a pedido de mi persona». Y sobre sacar los medios de git: «Hacelo hoy».
+- Reintento: en cada turno sale además la pieza pendiente más vieja de las últimas 48 h en la red que faltó
+  (`scripts/social/reintento.mjs`); si ya no vale por calendario, una reserva en su lugar. 12/12: también YouTube y Threads (docs/REDES_PLAYBOOK.md §29).
+- Medios: fase A (escritura doble en el Release `medios-vivos`, `scripts/social/medios-vivos.mjs`). La fase B
+  (`MEDIOS_SOLO_RELEASE = true` + `.gitignore`) se prende cuando un día de turnos reales salga bien.
+
+## Robot de agenda con Firecrawl como plan B (12/12/2026, dueño: "Si, activalo")
+
+- Palacio Libertad y el Complejo Teatral responden 403 a las IPs de GitHub Actions desde el 09/12; desde la PC, 200.
+  Los lectores no estaban rotos.
+- `fetchHtml` de `scripts/import-events.ts` ahora reintenta por Firecrawl (`fetchRawHtml`, HTML crudo, sin caché)
+  solo si la fuente responde 403 y hay `FIRECRAWL_API_KEY`. `agenda-diaria.yml` le pasa la clave solo al paso de
+  importar. Gasto: unas 2 páginas por día de los créditos gratis (sin pago). Probado en vivo el 12/12: 8 y 33 planes,
+  igual que leyendo directo.
+
 ## Albus se asoma detrás de tarjetas y portadas (12/12/2026, dueño)
+- Ajuste del mismo día (dueño: "ajustalo ahora, usá otros elementos" y, sobre el Albus del pie con "Despertar a
+  Albus", "sacalo, no tiene sentido"): sale Albus del pie con sus huellitas y el botón para hacerlo descansar o
+  despertarlo (ya no hay forma de apagarlo; con menos movimiento queda quieto). Ahora también se asoma desde filas de
+  opciones, recuadros del blog, secciones con fondo, fotos y botones grandes que no se mueven con la pantalla, y se
+  cuelga cabeza abajo del borde de abajo de una tarjeta, hamacándose (`cuelga`). Esquiva lo que de verdad hay:
+  cada línea de texto, botones, links, fotos y la cabecera, y no repite escena si tiene otra a mano. Medido en el
+  celular: 2 o 3 apariciones por página en Ideas, Escapadas, Lugares, Agenda, Blog e Inicio.
+- 12/12 (dueño, "el resto ok"): en Famoso por barrio Albus se asoma desde la tarjeta de la pregunta y reacciona (mira,
+  se esconde si le erran, salta si aciertan, se cuelga con racha de 3). Al final hay botones para compartir el resultado
+  (WhatsApp + "Otras redes") y Albus se asoma sobre el de WhatsApp con el cartel "¡Compartilo!" (utm_campaign=albus).
+- 12/12 (dueño): el cartel "¡Compartila!" sale solo sobre tarjetas de planes (eventos, lugares, ideas, escapadas, salidas) y
+  comparte ese plan; nunca sobre las de navegación. Albus sale más rápido (empieza a los 0,4 s, primer intento al 0,3–0,8 s,
+  pausa de 2,5–5 s entre escenas) para no perderse si la persona baja rápido.
+- En la compu (dueño: "en desktop no lo veo"): aparecía, pero a 64 px se perdía; ahora mide 1,25 veces más en tablet y 1,5
+  en la compu, y en las filas de botones usa el borde real de los botones (no la caja invisible que los junta).
 - Dueño, al ver el compañero que paseaba: "está molestando más que acompañando […] la portada anterior estaba buena".
   Vio las propuestas en capturas y eligió a Albus "apareciendo detrás" de las tarjetas: "es la solución que estaba
   buscando", "no quiero que genere más espacio", "no siempre en la misma posición", "al menos 2 veces en cada página",
@@ -96,8 +702,8 @@
   Buenos Aires), /escapadas/tigre ("Barco a Tigre") y /en/day-trips (day trips en inglés). No van en la portada ni en
   la agenda: hoy casi todo el tráfico es de Buenos Aires con intención local (feriado del 8/12, agenda), donde un tour
   no suma. Si el turismo crece (/en, guías en inglés), se suman ahí.
-- **Cómo:** `src/config/afiliados.ts` (`CIVITATIS_AID`, vacío = no se ve nada, tampoco el párrafo de /privacidad) y
-  `src/components/LinkCivitatis.tsx`: `rel="sponsored noopener"`, "Link de afiliado" visible, sin precios, y
+- **Cómo:** `src/config/afiliados.ts` (dónde va cada link) con el código en `CIVITATIS_AFILIADO` de `src/monetizacion/config.ts` (un solo interruptor; vacío = no se ve nada, tampoco el párrafo de /privacidad) y
+  `src/components/LinkCivitatis.tsx`: `rel="sponsored noopener"`, "Enlace de afiliado" visible, sin precios, y
   `affiliate_click` (programa, producto, página) en GA4. Sin CSS nuevo (presupuesto al límite).
 - **Condiciones verificadas el 12/12 en civitatis.com:** 8% hasta 1.000 €/mes de ventas, 9% hasta 5.000 €, 10% arriba;
   1 € por asistente a free tours; cookie de 30 días; se cobra el mes siguiente al servicio, en euros, por
@@ -107,11 +713,30 @@
 - **Falta:** que el dueño se dé de alta y pase el código; cargarlo y actualizar `LEGAL_UPDATED`. Según la decisión del
   11/12 ("INPI antes de cobrar"), activar después de presentar la marca, salvo que el dueño diga otra cosa.
 
+## Publicidad directa, fase 1 y cobro por día (17/12/2026, dueño)
+
+- Dueño: «vídeo 3x más caro que la imagen. No tiene que bajar el rendimiento del sitio web, hasta 15'». Cobro por día en dólares, un valor de lunes a miércoles y otro de jueves a domingo, más un precio por publicación en las 5 redes (montos solo en el plan privado).
+- Anuncio de la casa para medir la visibilidad de cada espacio (propuesta 17/12): el dueño dijo «Por ahora no». Los espacios siguen apagados hasta el primer anunciante; el espacio «final» de los listados es el de menor visibilidad esperada (revisarlo con los primeros datos reales).
+- Media kit v2 (dueño 17/12: «mejorar muchísimo el diseño… sexy… diseño senior con comunicación comercial. Best in class»): pasa a presentación 16:9 (estándar de los media kits del mercado), comunicación por beneficio (contexto, atención, confianza) y tres soluciones (Presencia, Protagonista, 360) sin precios; los únicos números son de contenido y se verifican en el sitio. La ficha técnica sigue en A4. Tope de CSS 11 → 12 kB por los estilos de los anuncios.
+- Media kit y especificaciones (dueño 17/12: «armá el media kit con esos espacios… ejemplos de vídeo… un documento con todas las especificaciones»): capturas reales con una marca neutra («Tu marca», nunca un anunciante real sin su OK), videos de ejemplo de 10 s y ficha técnica en PDF. Video vertical se ve 4:5 en la página (recortado al centro) para no ocupar la pantalla entera; Albus nunca sobre un anuncio.
+- Pregunta respondida (17/12): las «1500 sesiones» que espera el dueño son por mes, no por día.
+- Precios fuera del repo (público): `HAGAMOS_privado/publicidad/contratos.json`; el reporte privado calcula CPM, vCPM, CPC y CTR por dispositivo.
+- Espacios construidos y apagados: un espacio sin vender no se dibuja. Video: sin sonido, póster, se baja recién en pantalla, quieto con ahorro de datos o reducir movimiento, ≤15 s y ≤2,5 MB (el test lo frena).
+
+## Publicidad directa: media kit y /publicidad (17/12/2026, dueño)
+
+- Venta directa, sin redes de anuncios ni scripts de terceros; como mucho 3 anuncios por página, guías incluidas; siempre marcados; un espacio sin vender no se ve (dueño: «no tiene que quedar nada como consecuencia negativa»).
+- Media kit y página `/publicidad` **sin números por ahora** (ni precios ni tráfico). Único contacto: mail con asunto «Publicidad en Che, hagamos»; el robot de mails diario (08:30, `che-hagamos-contactos-comerciales`) avisa al dueño primero en su informe; cada 24 h alcanza (dueño).
+- ~~Video +50 %~~ → reemplazado el mismo día, ver abajo. Medición sobre lo visible (IAB/MRC): impresiones, visibles, visibilidad, clics, CTR, CPM, vCPM y CPC, en celular y compu.
+- Reemplaza el umbral de «Destacados a partir de 5.000 personas por mes» (11/12): se empieza a ofrecer ya. Plan completo: doc privado https://claude.ai/artifact/YKSqq2CyqVbd67wpUj5QxY.
+
 ## Monetización: las 3 decisiones (11/12/2026, dueño: "Sí, las 3")
 
+- **Primer patrocinio, Boardbuster en /juegos (15/12/2026, dueño):** tarjeta nativa con la forma del sitio y los colores del anunciante (versión A de 3 propuestas: violeta y lima) en lugar de su banner; el cupón CHEHAGAMOS va en el texto, sin ticket para copiar (dueño); botón con UTMs `chehagamos / banner / cupon_chehagamos / juegos_tarjeta` para que el anunciante vea el tráfico en su GA4 (canal Display). Siempre marcado "Patrocinado" y `rel="sponsored"`.
 - **Orden confirmado:** afiliados ahora → Destacados para salas y lugares (con 5.000 personas por mes) → licencia para hoteles y anfitriones (con Destacados andando y la marca registrada). Sin publicidad de terceros ni cobros a la gente; todo lo pago marcado y sin cambiar el orden de las recomendaciones.
 - **Civitatis primero:** el dueño se da de alta y pasa solo el código de afiliado; Claude pone los links marcados, actualiza la privacidad y mide `affiliate_click`. Si un programa no da un clic en 60 días, sale.
 - **INPI antes de cobrar:** buscar "Che, hagamos" y "Hagamos" en el buscador de marcas y presentar en clases 41 y 35 (a confirmar). Documento: https://claude.ai/artifact/XQbjCuEFMjYkfhV8mAH2f1 (privado).
+  - **Revisión de antecedentes (12/12/2026, Claude, a confirmar por el dueño):** en el buscador público, CHE HAGAMOS sin registros; HAGAMOS da 66 marcas, todas compuestas (10 vigentes o en trámite en 41/35; la más cercana, HAGAMOS OTRO PLAN, clase 35, vence 18/12/2034). Recomendación: presentar CHE, HAGAMOS mixta en 41 (información sobre actividades culturales, recreativas y juegos en línea) y 35 (publicidad en línea), una solicitud por clase; HAGAMOS sola no (verbo común, protección débil). 42 o 9 recién si hay app o licencia. Aranceles del INPI al 12/12: 100 UMAPI por clase hasta 20 rubros (1 UMAPI = $ 429,68, se actualiza por IPC): $ 85.936 las dos. No es opinión legal; manda la búsqueda fonética. Detalle y paso a paso: https://claude.ai/artifact/RBjQ7znFC23iLLhe9cPQjA (privado).
 
 ## CI de main en rojo por qa:flujos: arreglo en la portada (11/12/2026)
 - Desde las 17:48 UTC del 11/12 el control de main fallaba en `npm run qa:flujos` (lint, tests, build y peso pasaban):
@@ -181,6 +806,10 @@
   búsqueda de Pinterest). Métrica principal: alcance a no seguidores y visitas al sitio, no likes de seguidores.
 
 ## Fichas de agenda vencidas: abiertas 45 días, con aviso y "Lo que sigue de este tipo" (11/12/2026, propuesta #14)
+
+- **15/12/2026 (orquestador):** el tope de 40 se llenaba con lo último que terminó y sacaba fichas que Google ya mostraba
+  (final de polo, 1435 impr.). Mismo tope y mismos 45 días; dentro del tope, primero las que tienen impresiones en
+  `searchConsole.pages` de `latest.json` y después las más nuevas.
 
 - **Diagnóstico:** una actividad vencida sale de los datos (`mergeEvents`, Quality Gate) y su ficha no se generaba: 404
   (o 301 si estaba en `AGENDA_TERMINADAS`). `/agenda/tba-1t1ckhb` (Comic-Con terminada) tenía 124 impresiones en pos. 10,6
@@ -456,6 +1085,11 @@ privados del mes se gastaron cuando `hagamos` era privado (hasta el 06/12). No s
 se espera el reinicio mensual de esos minutos. Mientras tanto, los reportes siguen saliendo del repo público como hasta
 ahora. Cuando llegue al Gmail del proyecto el primer reporte del repo privado, los reportes pasan allá y se apagan los
 del público.
+- **Revisado 19/12 (Claude):** las 22 corridas del privado (10/12 al 18/12) fallaron sin arrancar, todas con el mismo
+  aviso de facturación de GitHub; no hay error de código ni nada que arreglar. GitHub reinicia los minutos gratis el
+  día 1 de cada mes a las 00:00 UTC (31/12 21:00 en Buenos Aires). Primeras corridas esperadas: analytics 01/01 04:40,
+  reporte diario 01/01 08:00, semanal lunes 04/01 08:30. Si el 01/01 siguen sin arrancar, recién ahí revisar
+  Settings → Billing. No se pudo ver desde acá si los secretos `GA_PROPERTY_ID` y `GA_SA_KEY` están cargados.
 
 ## Meta en un solo portfolio y pedidos con paso a paso (10/12/2026, dueño)
 
@@ -1031,7 +1665,7 @@ contestó las 8 "decisiones que chocan con la meta" y pidió arrancar por lo urg
   Detalle y pasos de GA para el dueño: `docs/AUDITORIA_ANALYTICS.md`.
 - GA y el píxel se cargan con la primera señal de una persona (toque, clic, mouse, rueda, desplazamiento, tecla) o a
   los 8 s con la página a la vista ("no perder ningún usuario real"): los robots se van en 3 a 5 s y no cuentan.
-- `?equipo=1` marca un navegador como del equipo (traffic_type=internal + sin píxel); `?equipo=0` lo desmarca.
+- la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`) marca un navegador como del equipo (traffic_type=internal + sin píxel); la marca opuesta lo desmarca.
 - `ga-report.mjs` y la meta cuentan solo `www.chehagamos.com` sin pantallas ni ciudades de robots; `bruto28` queda
   para comparar y `engagedSessions` es el número principal.
 - Configuración de GA hecha por el dueño el mismo día (tabla en la sección 2 de la auditoría). Sin filtro de
@@ -2339,7 +2973,7 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
   chehagamos@: lo cambia el dueño (pasos en el chat). Pendiente: repaso editorial de datos generales de 4 fichas de avión.
 - **11/12 — GA4 desde el 08/12 y fiestas:** Google trae la mayoría (/agenda/feriado-8-de-diciembre); redes casi nada
   (27 de 29 "visitas" de Facebook eran el lector de Meta: 412×915, inglés, centros de datos; ya no cuentan) y el equipo
-  (`?equipo=1`) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.
+  (la marca de equipo (`esEquipo`, `src/analytics/analytics.ts`)) ya no carga GA. +9 planes oficiales para 24, 25, 31 y 1/1 (Año Nuevo 8→10). Falta: más planes para el 1/1.
 - **11/12 — QA del celular de PRO-03 (claro y oscuro):** /guardadas decía "no guardaste ningún plan" con algo guardado y el
   botón flotante tapaba acciones; arreglado con test. /arma-tu-salida e /ideas, sin hallazgos.
 - **11/12 — TikTok en bandeja:** el turno anota si TikTok bajó el envío (`estado`, `fail_reason`). 15:30 →
@@ -2462,3 +3096,36 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **Blog:** `bodegones-de-buenos-aires` y `planes-distintos-en-buenos-aires` (portada del segundo con cartel chico de marca al fondo: revisar).
 - **Prioridades del analista:** ninguna pendiente que me correspondiera (las que quedan son del curador).
 - **Propuestas nuevas:** #26 "Si llueve mañana" en portada, #27 guía de enero, #28 WhatsApp por ficha. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Mejora diaria (13/12/2026)
+- **Revisión rotativa:** 10 planes (`carta-024`, `familia-001` a `009`) revisados: pasos posibles, sin precios ni horarios; `updatedAt` 13/12.
+- **Lugares:** +5 con dos fuentes abiertas (La Pulpería del Cotorro e Il Ombú en Parque Patricios, Bar El Progreso en Barracas, La Farmacia en Flores, Ahora Buenos Aires en Coghlan), 407 de 750. Quedaron en 5 y no en 10 a 15: sin segunda fuente para el resto; ninguna experiencia confirmable hoy (escalada solo con una nota de 2023). Fotos reales de Commons para El Progreso y La Farmacia (CC BY y CC BY-SA); las otras tres con foto de referencia. Revisar: coordenada aproximada de El Progreso.
+- **Blog:** `jazz-en-vivo-en-buenos-aires` (portada de calle nocturna, sin foto de clubes: Commons no tiene libres). Solo una guía: menos y mejor.
+- **Prioridades del analista:** #12 Hormiga Negra a medias: Almagro la nombra en su intro; falta enlazarla desde guías y fichas vecinas.
+- **Propuestas nuevas:** #29 "Gratis hoy" en portada, #30 guía "este finde" que se renueva sola, #31 resultado de Armá tu salida por WhatsApp. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Mejora diaria (17/12/2026)
+- **Corrida acotada:** `npm run check` en verde y el sitio responde. Solo hice las prioridades #14 y #15 del analista: el título SEO de `/agenda/este-finde` ahora es "Planes para este finde en Buenos Aires: <fechas>" (la búsqueda exacta); `/agenda/hoy` ya tenía la fecha del día. Se mide el 10/01.
+- **No hecho hoy:** revisión del lote (9 guías y 1 lugar, sin marcar fechas: no se verificaron en la fuente), lugares nuevos, fotos, blog y propuestas del motor. Sin cambios en esos puntos para no publicar nada sin verificar. Ver nota de ESTADO.md.
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N) entre las pendientes del 13/12 (#29, #30, #31).
+
+## Mejora diaria (18/12/2026)
+- **Revisión del lote (10):** las 9 guías (chicos, lluvia, pareja, San Telmo, verano, gratis, amigos sin gastar, Navidad, Palermo) se leyeron: sin precios ni datos que venzan, pero todas tienen menos de 600 palabras y el test `quality.test.ts` no deja marcarlas `updated` hoy; quedaron sin fecha nueva y siguen en el lote de mañana hasta que se amplíen con datos del sitio (👤 tarea pendiente para el analista/blog). Lugar: Altitude Trampoline Park → se sacó "junto a la Costanera" (no se confirma; las fuentes dicen Belgrano), `verified` = hoy.
+- **Lugares sumados:** 3 (London City, La Giralda y Café Roma de La Boca, Bares Notables del Centro y el Sur, con foto propia CC BY-SA). Total 742. **No llegué a 10 a 15**: 5 Bares Notables más verificados quedaron en `content/gastronomia/candidatos.json` sin publicar porque falta foto y el banco `ref-gastronomia` está al límite; Commons devolvió 429. Experiencias: no hubo dos fuentes recientes. Barrios sin cobertura: nada nuevo.
+- **Prioridades del analista:** las pendientes (Historietas Interplanetarias, Pángaro, Mercados Navideños, Feria de la Chinita) son del curador de agenda; no las toqué.
+- **Motor de crecimiento:** no había propuestas aprobadas. Mejora de UX: ninguna nueva; se comprobó el pendiente del guardián (los contadores de la portada ya son enlaces). Blog: sin pedidos del analista, no se publicaron artículos nuevos hoy (menos y mejor).
+- **Propuestas nuevas:** #41 finde con lluvia partida, #42 SEO de `/agenda/este-finde`, #43 mandar planes gratis por WhatsApp. 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+- 👤 Para el dueño: ampliar el banco de fotos `ref-gastronomia` o aportar fotos para sumar los 5 bares pendientes.
+
+## Mejora diaria (19/12/2026)
+- **Test arreglado:** `redes-pistas.test.ts` dependía del libro de gasto y de `porNocheFirecrawl: 0` reales (config del 19/12); ahora `main` recibe `libro` y `conf` y la prueba es hermética.
+- **Revisión rotativa:** 10 ítems. Borges 1975 (`verified` 19/12, activo según Time Out y National Geographic). 9 guías revisadas sin cambios de datos y sin fecha nueva: ponerles `updated` hoy exige el piso de 600 palabras de `quality.test.ts` y varias son más cortas (la de amigos, 452). Pendiente: ampliarlas con datos del sitio. Piletas (tarea 19 del analista): la Ciudad no anunció 2026-2027; fecha 19/12 y link al finde.
+- **Lugares:** 5 nuevos (Boedo, Caballito, Saavedra, Villa Devoto, Villa Ortúzar), con 2 fuentes cada uno; 752 lugares (meta 10x: 750 de lugares/experiencias, ritmo bajo el pedido de 10 a 15). Sin fotos propias: Commons dio "too many requests"; usan foto de referencia. Experiencias: no hubo fuente reciente doble. Candidatos para sumar con foto: BAER Asador, El Gran Paraíso, Palacio Ceci, Sótanos de Devoto, Templo de Santa Felicitas, Luz Mala Bar, Puerto Piojo (necesita permiso de Escapadas en el mapa).
+- **UX del día:** sin propuesta aprobada, no se construyó mejora (sesión usada en el test y las revisiones).
+- **Propuestas nuevas:** #44 Calor: "Hoy hace calor, estas ideas refrescan"; #45 Ficha de Open Park Land con respuesta directa y FAQ; #46 "Mandar el plan de Navidad al grupo".
+- 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## Agenda: un 403 con cola del plan B sigue siendo rechazo (19/12/2026)
+- **Qué pasó:** la corrida de la agenda del 19/12 (12:39 UTC) importó, pasó pruebas y build y publicó, pero quedó en rojo en "Resumen de fuentes": Palacio Libertad devolvió "respondió 403 y el navegador propio ya no pudo leerla". Desde el navegador propio primero (commit del 19/12, 00:48) el mensaje del 403 trae esa cola, y `RECHAZO_AL_ROBOT` solo aceptaba "respondió 403" exacto, así que una fuente ya anotada como "bloquea" contaba como caída.
+- **Decisión:** `RECHAZO_AL_ROBOT` acepta "respondió 401/403/429" solo o seguido de " y …" (navegador propio, Firecrawl). Un 404 o 5xx con cola sigue en rojo, y una fuente sin anotar también. Test nuevo en `src/events/resumenFuentes.test.ts`.
+- **Lo otro rojo del día:** `redes-pistas.test.ts` (esperaba Firecrawl con `porNocheFirecrawl` 0 por la decisión del dueño de usar solo lo oficial de Meta) ya lo arregló la mejora diaria del 19/12.

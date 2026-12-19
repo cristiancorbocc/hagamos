@@ -1,0 +1,357 @@
+{
+ "stem": "2026-12-20-7",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Pump",
+  "credito": "Música: «Pump», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://buenosaires.gob.ar/bienes/planetario (leída 18/12/2026: «lo inauguró el 20 de diciembre de 1966»; Av. Sarmiento y B. Roldán)",
+  "https://entradasba.buenosaires.gob.ar/espacios/89 (leída 18/12/2026: el sitio oficial del Planetario, planetario.buenosaires.gob.ar, redirige acá; Av. Sarmiento S/N; lista las funciones y cada una enlaza a su página de Entradas BA)",
+  "https://turismo.buenosaires.gob.ar/en/atractivo/galileo-galilei-planetarium (leída 18/12/2026: en el Parque Tres de Febrero, Palermo; edificio de los años 60 con forma de OVNI)",
+  "https://en.wikipedia.org/wiki/Galileo_Galilei_Planetarium (leída 18/12/2026, respaldo: inaugurado el 20/12/1966; «a metallic meteorite from Chaco Province is displayed on the entrance terrace»)"
+ ],
+ "fotos": {
+  "aer": {
+   "file": "Planetario Galileo Galilei-capturemind.jpg"
+  },
+  "noc": {
+   "file": "Planetario \"Galileo Galilei\" 02.jpg"
+  },
+  "lag": {
+   "file": "Planetario y su alrededor.jpg"
+  },
+  "ir": {
+   "file": "Planetario de Buenos Aires 3.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: andá a Palermo, al Parque Tres de Febrero, sobre Avenida Sarmiento y Belisario Roldán."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: entrá al sitio oficial del Planetario y mirá las funciones."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: sacá la entrada desde ahí, en Entradas BA. Cada función tiene su página."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "De yapa: en la terraza de entrada hay un meteorito metálico del Chaco. Sacale una foto."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Guardalo y mandáselo al que nunca fue."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "salta",
+  "gancho": {
+   "tema": "PLANETARIO GALILEI",
+   "lineas": [
+    {
+     "t": "UNA NAVE",
+     "en": 0
+    },
+    {
+     "t": "EN PALERMO",
+     "en": "@intro:Palermo"
+    }
+   ],
+   "tError": "@intro:1966",
+   "sello": [
+    "DESDE",
+    "1966"
+   ],
+   "planos": [
+    {
+     "src": "@foto:aer",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.47
+     },
+     "credito": "@credito:aer"
+    },
+    {
+     "src": "@foto:ir",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.43
+     },
+     "credito": "@credito:ir"
+    },
+    {
+     "src": "@foto:noc",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:noc"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ANDÁ A",
+     "PALERMO"
+    ],
+    "tTitulo": "@uno:Palermo",
+    "chips": [
+     {
+      "t": "SARMIENTO Y ROLDÁN",
+      "en": "@uno:Sarmiento"
+     },
+     {
+      "t": "TRES DE FEBRERO",
+      "en": "@uno:Febrero"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:lag",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.43
+      },
+      "credito": "@credito:lag"
+     },
+     {
+      "src": "@foto:aer",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:aer"
+     }
+    ],
+    "resumen": "PARQUE TRES DE FEBRERO"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "SITIO",
+     "OFICIAL"
+    ],
+    "tTitulo": "@dos:oficial",
+    "chips": [
+     {
+      "t": "MIRÁ LAS FUNCIONES",
+      "en": "@dos:funciones"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:ir",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:ir"
+     },
+     {
+      "src": "@foto:noc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:noc"
+     }
+    ],
+    "resumen": "SITIO OFICIAL"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "SACÁ TU",
+     "ENTRADA"
+    ],
+    "tTitulo": "@tres:entrada",
+    "chips": [
+     {
+      "t": "ENTRADAS BA",
+      "en": "@tres:Entradas"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:aer",
+      "a": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.45,
+       "w": 0.34
+      },
+      "credito": "@credito:aer"
+     },
+     {
+      "src": "@foto:lag",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:lag"
+     }
+    ],
+    "resumen": "SACÁ TU ENTRADA"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "METEORITO",
+    "DEL CHACO"
+   ],
+   "tTitulo": "@yapa:meteorito",
+   "chips": [
+    {
+     "t": "TERRAZA DE ENTRADA",
+     "en": "@yapa:terraza"
+    },
+    {
+     "t": "METEORITO METÁLICO",
+     "en": "@yapa:metálico"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:ir",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:ir"
+    },
+    {
+     "src": "@foto:aer",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:aer"
+    }
+   ],
+   "resumen": "UN METEORITO DEL CHACO"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO AL",
+    "QUE NUNCA FUE"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

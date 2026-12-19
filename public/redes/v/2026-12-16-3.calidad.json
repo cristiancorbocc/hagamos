@@ -1,0 +1,25 @@
+{
+  "guion": "24f1d439c2f98408",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2513136,
+  "seconds": 41.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "de-que-barrio",
+    "musica": "Música propia (afro groove 100), cortina fija"
+  },
+  "at": "2026-12-16T01:37:21.039Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "31ea5e55b4c1818283a6eaae87fc653635c0a565f803d7042dec65f6221ac9cf"
+}

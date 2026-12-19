@@ -99,7 +99,7 @@ export function IdeaDetailPage({ id }: { id: string }) {
           <h2 id="needs-h">Qué hace falta</h2>
           {mission.requiredCost && (
             <p>
-              <strong>Este plan implica un gasto.</strong> Acuerden antes cuánto les queda cómodo.
+              <strong>Esta idea implica un gasto.</strong> Acuerden antes cuánto les queda cómodo.
             </p>
           )}
           {mission.materialsOptional.length > 0 && (

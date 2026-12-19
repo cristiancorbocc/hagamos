@@ -3,6 +3,98 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-19 — curador gastronómico
+
+- **Sumados (0):** `npm run check` falló por `referencia.test.ts` (752 fotos distintas de 756 lugares): el banco de referencia de comer (`ref-gastronomia`, 41 fotos) no alcanza para 4 lugares más con `photo: false`, y Wikimedia Commons no respondió hoy para buscar fotos exactas. Se descartaron los cambios de código. Estaban listos y con fuentes abiertas hoy: El Viejo Buzón (Caballito, Bar Notable), Café Roma (Balvanera, Bar Notable), Paulín (San Nicolás, abierto desde 1988) y El Símbolo (Almagro, desde 1954 según Canal26).
+- **Fuentes abiertas hoy:** fichas de Turismo BA de los cuatro; Canal26 (22/08/2025) El Viejo Buzón, InterPatagonia Café Roma, Canal26 (01/08/2026) Paulín y Canal26 (06/05/2026) El Símbolo. Coordenadas Nominatim: Viejo Buzón -34.61597,-58.44901 (Caballito); Café Roma -34.59936,-58.40882 (Balvanera); Paulín -34.60453,-58.37560 (San Nicolás); El Símbolo -34.60336,-58.41778 (Almagro). Discrepancia sin afirmar: origen de El Viejo Buzón (Turismo BA: panadería de hace más de un siglo; Canal26: 1987). Los dos Notables tienen que entrar como "Café y bar" con sello propio en `SELLOS_DE` (el tipo "Bar notable" exige foto propia).
+- **Re-verificados (1):** Boca a Boca (Gobierno de la Ciudad 13/08/2026 y Rio Times 12/08/2026). Acuario Bar y Bocanada quedan con fecha vieja: una sola fuente de 2026 cada uno y ninguna dice que sigan abiertos hoy; buscar su sitio o redes oficiales y, si no aparecen, sacarlos.
+- **Salió:** nadie.
+- **No entró:** Café Ocho Esquinas (Turismo BA sin fecha y C5N de 2023: falta una fuente reciente).
+- **Candidatos para mañana (28):** los cuatro de arriba (siguen en `candidatos.json`), Ocho Esquinas, Café Ocho Esquinas, Nika, José El Carnicero, Osaka, Uni Omakase, Gardiner, Los Maestros, Kalis Pizza, Nuvola y los barrios sin nada.
+- 👤 Para el dueño: el banco de fotos de referencia de comer está lleno; hay que ampliarlo (`ref-gastronomia`) o conseguir fotos exactas de Commons para seguir sumando.
+
+## 2026-12-18 — curador gastronómico (corrida diaria, 15:00)
+
+- **Sumados (5):** Casa Veltri (Recoleta, restaurante, Michelin recomendado), Casa Palanti (Palermo, restaurante, Michelin recomendado), Ness (Núñez, restaurante, Michelin recomendado), Presencia (Retiro, restaurante, Michelin recomendado) y Sorrento (Puerto Madero, restaurante, Restaurante Icónico). Son los de la rama `gastronomia/2026-12-17` (fuentes abiertas ese día, detalle en la entrada del 17/12), pasados a main hoy. Total: 747. Hoy no se buscaron lugares nuevos: no hubo tiempo de abrir dos fuentes por cada uno.
+- **Re-verificados (3):** Cadore, Burgio y Buller (fecha del 17/12, fuentes de la entrada del 17/12). Hoy no se re-abrieron las fuentes.
+- **Salió:** nadie.
+- **Banco de referencia ampliado:** `ref-gastronomia` pasa de 31 a 41 fotos de Commons (miradas en la hoja; se descartaron una con gente, un hidrómetro y un menú con precios). Con eso `referencia.test.ts` deja de frenar el check y los cinco candidatos con texto armado del 18/12 (El Símbolo, Paulín, Café Roma Balvanera, El Viejo Buzón, Café Ocho Esquinas) ya pueden entrar mañana con `photo: false`.
+- **Ortografía:** se sumaron pastificio, mercato, sodería, agnolotti y plin a `.cspell/palabras.txt`.
+- **Candidatos para mañana (28):** los cinco de arriba, Nika, José El Carnicero, Osaka, Uni Omakase, Gardiner, Los Maestros, Kalis Pizza, Nuvola y los barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati).
+
+## 2026-12-18 — curador gastronómico (tanda pedida por el coordinador, sin commit)
+
+- **Sumados (3):** London City (Monserrat), La Giralda (San Nicolás) y Café Roma (La Boca), los tres Bar Notable con foto exacta de Commons (CC BY-SA). Total: 742. Sin commit, en el working tree.
+- **Fuentes abiertas hoy:** London City: ficha de Turismo BA y Canal26 (01/08/2026). La Giralda: ficha de Turismo BA y Canal26 (21/09/2026). Café Roma (La Boca): ficha de Turismo BA y Canal26 (06/05/2026). Coordenadas de Nominatim.
+- **Re-verificados (0):** no tocados en esta tanda.
+- **Salió:** nadie.
+- **Quedaron como candidatos (5, verificados con dos fuentes, texto armado):** El Símbolo (Almagro), Paulín (San Nicolás), Café Roma (Balvanera), El Viejo Buzón (Caballito) y Café Ocho Esquinas (Chacarita). No entraron porque no hay foto exacta (Commons con límite de uso) y el banco de referencia de comer está lleno: `referencia.test.ts` frena el check.
+- **No entraron:** Di Berni (sin año de apertura), La Miralla (una sola fuente), Boulder CABA y Escalada Rustik (solo una nota de 2023), Argot (solo Time Out).
+- 👤 El banco de fotos de referencia de gastronomía (`ref-gastronomia`) está al límite: para sumar más lugares de comer sin foto propia hay que ampliarlo.
+
+## 2026-12-17 — curador gastronómico (corrida diaria)
+
+- **Sumados (0):** `npm run check` falló 3 veces por el peso del CSS (11.4 kB, límite 11 kB: `app.css` viene de los commits de Publicidad, no de gastronomía), así que no se publicó nada. Quedaron preparados en la rama `gastronomia/2026-12-17` (aún no sumados en main): Casa Veltri (Recoleta, restaurante, Michelin recomendado), Casa Palanti (Palermo, restaurante, Michelin recomendado), Ness (Núñez, restaurante, Michelin recomendado), Presencia (Retiro según OSM, restaurante, Michelin recomendado) y Sorrento (Puerto Madero, restaurante, Restaurante Icónico). Total con ellos: 693. Los cinco con foto de referencia (`photo: false`). Mejor 5 perfectos que 10 dudosos.
+- **Fuentes abiertas hoy:** Veltri: Forbes (lista Michelin 2026), Time Out (22/10/2026) e Infogastronómica (04/09/2025), Juncal 1642; OSM la ubica en Recoleta (Forbes la pone en Villa Devoto: no se afirma). Palanti: Forbes (10/06/2026: Ortiz de Ocampo 2901, Casa Redonda de 1922) y Time Out (13/10/2026). Ness: the50.com (Grecia 3691, Núñez) y Perfil (03/12/2026: abrió en octubre de 2024). Presencia: Cronista (09/10/2025: Montevideo 1789) y Caras (23/09/2026: abrió en 2025). Sorrento: Turismo BA (Icónico) y el sitio oficial (con firecrawl; reservas activas). Coordenadas de Nominatim.
+- **Discrepancias sin afirmar:** Sorrento (Turismo BA dice 420 y 1995; el sitio, "más de 50 años"; OSM tiene el nodo en 410): sin número ni año en los textos. Presencia: las notas dicen Recoleta, OSM dice Retiro (se usa OSM).
+- **Re-verificados (0):** hechos pero también en la rama, sin publicar: Cadore (Cronista 18/11/2026 + Canal26 12/04/2026), Burgio (Turismo BA + Canal26 22/02/2026) y Buller (Time Out 19/05/2026 + BuenosTours 27/02/2026).
+- **Salió:** nadie.
+- **No entraron:** Nika Club Omakase (Time Out 2024 confirma Nicaragua 5952, pero falta fuente de 2026 y Nominatim no la ubica), José El Carnicero (barrio en conflicto: Villa Crespo según Forbes, Palermo según Pearl; sin dirección), Gardiner (sin fuente de 2026; gardiner.com.ar anti-robot), Los Maestros (sin fuente nueva sobre qué sede sigue), Osaka y Uni Omakase (sin dirección). Barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati): no se buscó nada nuevo hoy.
+- **Fuentes que fallaron:** infogastronomica.com.ar y sorrentorestaurante.com.ar con WebFetch (anti-robot; el segundo abrió con firecrawl-scrape), bairessecreta.com (vacío), Nominatim por nombre en la mayoría de los casos (devolvió vacío o error; anduvo con la dirección más "Ciudad Autónoma de Buenos Aires").
+- 👤 Alguien tiene que bajar el CSS a 11 kB o subir el límite en `scripts/check-size.mjs`; mientras tanto el check de main está en rojo y esta tanda espera en la rama.
+- **Candidatos para mañana (24, más los 5 de la rama):** Nika, José El Carnicero, Osaka, Uni Omakase, Gardiner, Los Maestros, Kalis Pizza, Nuvola, La Miralla, Di Berni y los barrios sin nada.
+
+## 2026-12-16 — curador gastronómico (corrida diaria)
+
+- **Sumados (3):** Narda Comedor (Belgrano, restaurante, Michelin recomendado), Niño Gordo (Palermo, parrilla asiática, Michelin recomendado) y Mishiguene (Palermo, restaurante, Michelin recomendado). Total: 683. Los tres con foto de referencia (`photo: false`). Mejor 3 perfectos que 10 dudosos.
+- **Fuentes abiertas hoy:** la lista Michelin 2026 del Cronista (31/07/2026) para los tres. Narda: Vidriera BA y the50.com (Mariscal Antonio José de Sucre 664, Belgrano). Niño Gordo: C5N (02/06/2023: Thames 1810, abrió en 2017) y La Tercera (31/05/2023). Mishiguene: joinpearl.co (Lafinur 3368, Michelin Plate 2024 y 2025). Coordenadas de Nominatim (Belgrano, Palermo Soho y Palermo Botánico, todos Palermo/Belgrano según OSM). Sin año de apertura de Narda ni de Mishiguene: no se afirma.
+- **Re-verificados (3):** Josephina's Café (Infobae 05/08/2026 + Canal26 03/08/2026: Bar Notable nuevo, Guido 1532), Plaza Café, nuestro "Café Plaza" (Infobae 05/08/2026 + Canal26: Rivadavia 4732, ex Bar Lezica) y Florería Atlántico (floreriaatlantico.com.ar con reservas, BarMagazine con nota de septiembre de 2026 y Godiamo; el sello de 50 Best sigue por confirmar).
+- **Salió:** nadie.
+- **No entraron:** Osaka (Michelin lista "Osaka Concepción", Concepción Arenal 2913; la nota del Cronista dice "Osaka Buenos Aires": no se sabe si es la misma sede), Uni Omakase (solo agregadores), Los Maestros (La Nación del 27/05/2026 no dice que una sede cerrara; falta fuente que confirme cuál sigue abierta), El Palacio de la Pizza ya estaba publicado.
+- **Fuentes que fallaron:** guide.michelin.com (vacío), quecomemosba.com (402), strega.com.ar (403).
+- **Ojo:** el barrio de los recomendados Michelin sale casi todo en Palermo y Belgrano; los barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati) siguen sin fuente abierta reciente.
+- **Candidatos para mañana (29):** Casa Veltri, Casa Palanti, Nika Club Omakase, Ness, Presencia, José El Carnicero, Osaka, Uni Omakase, Sorrento, Gardiner, Los Maestros y los barrios sin nada.
+
+## 2026-12-16 — curador gastronómico (tanda pedida por el coordinador, sin commit)
+
+- **Sumados (3):** El Trébol 1969 (Villa Crespo, pizzería), Torino Norte (Villa Crespo según OSM; las notas dicen La Paternal, pizzería) y Cantina Pierino (Almagro, bodegón). Total: 680. Los tres con foto de referencia (`photo: false`). Sin sello en `SELLOS_DE`: las "pizzerías emblemáticas" de APYCE no son un sello del plan.
+- **Fuentes abiertas hoy:** El Trébol: Turismo BA (1969, Ángel Gallardo 3) + La Nación (26/05/2026), Infobae (29/05/2026) y Canal26 (27/05/2026) sobre las 10 emblemáticas 2026; coordenadas Nominatim por nombre. Torino Norte: Cronista (05/12/2024 y 06/01/2025) + La Nación y Canal26 de mayo 2026 (Juan B. Justo 3995, 1968). Pierino: Turismo BA + Cronista (21/03/2023) + Canal26 (30/05/2026), 1909 en las tres.
+- **Re-verificados (0):** no tocados en esta tanda.
+- **Salió:** nadie.
+- **No entraron:** Los Maestros (emblemática 2026, pero una nota dice que una sede cerró; quedó en candidatos), El Mazacote y Petit Colón (solo notas de 2022-2023 y Turismo; sin fuente de 2026), London City (Turismo + patrimonio de la Ciudad, sin medio reciente), El Gato Negro (es una tienda de especias). Ya estaban publicados: El Fortín, Bodegón de Villa Luro, Pirilo, El Cedrón, San Carlos, Gran Pizzería José.
+- **Fuentes que fallaron:** Nominatim con la dirección de Torino Norte (solo ubicó la calle; salió por nombre), guía de Time Out por barrios del oeste (no hay para Saavedra, Constitución, Villa Soldati).
+- **Candidatos para mañana (31):** Los Maestros, Sorrento, Gardiner, los Michelin sin barrio y los barrios sin nada: Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati.
+
+## 2026-12-15 — curador gastronómico (corrida diaria)
+
+- **Sumados (1):** Estilo Campo (Puerto Madero, parrilla, Restaurante Icónico). Total: 677. Foto de referencia (`photo: false`). Mejor 1 perfecto que 10 dudosos.
+- **Fuentes abiertas hoy:** Canal26 (23/08/2026: dirección Alicia Moreau de Justo 1840, abrió en 1998, Icónico), C5N (20/08/2026: mismo dato) y estilo-campo.com.ar (misma dirección, activo). Coordenadas: Nominatim por nombre.
+- **Re-verificados (3):** Bar Portuario (lista de la Ciudad + Infobae 05/08/2026 + barelportuario.com.ar con carta de noviembre), Bar Vía 71 (lista de la Ciudad + Infobae 05/08/2026 + La Nación 06/08/2026) y Bar Oviedo (Canal26 30/10/2026 + BarriosComuna9 2023 para el sello; la nota de 2014 de parabuenosaires no cuenta). Ojo con Oviedo: solo una fuente reciente.
+- **Salió:** nadie.
+- **No entraron:** Di Berni y La Miralla (ninguna fuente da el año de apertura), Gardiner (barrio sin resolver y gardiner.com.ar no abre), Sorrento (Turismo BA dice 420 y el sitio 410).
+- **Fuentes que fallaron:** barrioscomuna9 con WebFetch (verificación; abrió con firecrawl-scrape), Turismo BA node/49682 (404), Tripadvisor.
+- **Candidatos para mañana (33):** Sorrento, Gardiner, los Michelin sin barrio, y los barrios sin nada: Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati.
+
+## 2026-12-15 — curador gastronómico (tanda puntual pedida por el coordinador)
+
+- **Sumados (5):** Club S.A.B.E.R. Vermutería (Parque Chas), Bodegón del Club Kimberley (Villa Devoto), Los Campeones (Barracas, pizzería), Chichilo (Villa General Mitre según OSM; las notas dicen La Paternal) y La Ochavita (Mataderos). Todos con foto de referencia (`photo: false`). Total: 676. Intro nueva de Villa General Mitre.
+- **Fuentes abiertas hoy:** S.A.B.E.R.: Canal26 (06/03/2025), Cronista (25/01/2025), Perfil (30/07/2025), iProfesional (16/03/2026). Kimberley: C5N (26/02/2026), Time Out (2024), Perfil (2025). Los Campeones: Turismo BA, Canal26 (31/05/2026), Cronista (2023). Chichilo: La Nación (01/08/2026 y 12/11/2025), Cronista, Time Out. La Ochavita: Canal26 (15/01/2026), Infogastronómica (26/12/2023: diez años), Time Out (10/2024). Coordenadas: Nominatim.
+- **Re-verificados (0):** no tocados en esta tanda puntual.
+- **Salió:** nadie.
+- **No entraron:** Buffet GEVS y Club Buchardo (solo notas de 2023-2024), Los Martínez (una sola fuente), La Fonda del Artigas (Agronomía; una fuente y abrió en agosto de 2025), Bodegón Sahores (el bodegón sale solo en una nota), El Parrillón de Versalles y Acacia Negra (solo Time Out), Café Olimpo (solo Guardian y Time Out), Rayuela Bar y La Vuelta (sin segunda fuente). Mr. Ho ya no está en Floresta (se mudó a Retiro en 2019).
+- **Sin experiencias:** no apareció una fuente abierta reciente para escape rooms, karting ni escalada en barrios con poca cobertura.
+- **Fuentes que fallaron:** inkl.com (403), Time Out de barrios para Liniers, Villa Luro y Monte Castro (no existen).
+
+## 2026-12-14 — curador gastronómico
+
+- **Sumados (2):** Piegari Ristorante (Retiro, restaurante, Restaurante Icónico) y Marcelo Restaurante (Puerto Madero, restaurante, Restaurante Icónico). Total: 671 lugares en la guía. Los dos con foto de referencia (`photo: false`). Mejor 2 perfectos que 10 dudosos.
+- **Fuentes abiertas hoy:** Piegari: ficha de Turismo BA (1994, Posadas 1042, Icónico) y piegari.com.ar (misma dirección, horarios y reservas vigentes). Marcelo: ficha de Turismo BA, marcelorestaurante.com.ar (teléfonos y horarios; pie de 2023) y una nota de Ámbito (02/01/2009) que dice que abrió en 2001 en Puerto Madero: no se afirma año exacto. Las dos están en la categoría Restaurante Icónico de Turismo BA (pág. 2). Coordenadas con Nominatim: Posadas 1042 cae en **Retiro** (no Recoleta, como dice Canal26).
+- **Re-verificados (3):** Alvear Roof Bar (alvearpalace.com + guía de Loomi del 20/08/2026), Arde (C5N 23/01/2026 + Ámbito 18/05/2025) y Banchero (ficha de Turismo BA, 1932, + Canal26 18/04/2026). Salió: nadie.
+- **Salió:** nadie.
+- **No entraron:** Gardiner (Icónico confirmado, pero OSM no ubica el número y no se puede afirmar el barrio: Palermo según Tripadvisor, Núñez según otras), La Miralla de Villa Lugano (dos fuentes, falta confirmar 2 años abierta), Di Berni (la nota del Cronista era de otro bodegón, Pepiri 320: corregido en candidatos). Sorrento: la ficha de Turismo BA da 404 con la dirección adivinada y sorrento.com.ar no es el restaurante; buscarla por la categoría.
+- **Fuentes que fallaron:** gardiner.com.ar (verificación anti-robot), cuisine.com.ar (403), lhw.com (403), Instagram (429), Tripadvisor (403).
+- **Candidatos para mañana (34):** Sorrento y Estilo Campo (Icónicos, Puerto Madero ya tiene 7: tope de 2 por día), Gardiner, los 5 Michelin sin barrio, y los barrios sin nada: Agronomía, Vélez Sarsfield, Villa Lugano (La Miralla), Villa Real, Villa Riachuelo, Villa Soldati.
+
 ## 2026-12-11 — curador gastronómico (tanda de cafés de especialidad, pedido del dueño: llegar a 20)
 
 - **Sumados (9, cafés de especialidad):** Bien etre café (Villa del Parque), Ӧss Kaffe Devoto, Boreal Café y Korto Café (Villa Devoto), Ugá Coffee House, Tueste y Macha (Caballito), Artífice Café y Cobre Café (Villa Crespo). Cafés de especialidad en la guía: 6 a 15; faltan 5 para el piso de 20.
@@ -34,6 +126,24 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 - **Re-verificados (3):** El Preferido de Palermo (ficha de Turismo BA + Wikipedia y C5N de 11/2025), Albamonte (Turismo BA, abril de 1958, + Canal26 del 05/10/2026) y Angelín (Canal26 del 31/05/2026 + Time Out de 03/2024, Av. Córdoba 5270). **Salió:** nadie.
 - **Fuentes que fallaron:** noticiasdebariloche.com dio 403; Nominatim no devolvió Posadas 1042 ni la Costanera 6311 (solo Piegari Carnes en Posadas 1089, Retiro). Parrilla Los Martínez, La Barra del Parque y De Flores Café quedaron con una sola fuente fechada y sin prueba de 2 años: siguen de candidatos.
 - **Candidatos para mañana (37):** Piegari y Gardiner ya tienen dos fuentes abiertas (falta barrio y coordenadas con OSM); luego Marcelo, Sorrento, Estilo Campo, Kalis Pizza, Nuvola, y los barrios sin nada: Agronomía, Villa Real, Villa Riachuelo y Villa Soldati.
+
+## 2026-12-12 — curador gastronómico
+
+- **Sumados (0):** hoy no entró ninguno: los candidatos con sello (Piegari, Marcelo, Sorrento, Gardiner) tienen dos fuentes abiertas, pero OpenStreetMap (Nominatim) no ubica el número de ninguno y el barrio de Piegari no cierra (Recoleta o Retiro). Mejor 0 que dudosos.
+- **Re-verificados (3):** Bar Conde (Colegiales), Café Rivas (San Telmo) y Confitería El Greco (Caballito), fecha 12/12: la nota de la Ciudad (13/08/2026) y Nota al Pie (10/08/2026) los listan entre los 12 Bares Notables nuevos, con las mismas direcciones. Las fichas de Turismo BA que probé dieron 404.
+- **Salió:** nadie.
+- **Fuentes que sirvieron hoy:** Turismo BA (categoría Restaurante Icónico y fichas de Piegari, Gardiner, Marcelo y Sorrento), piegari.com.ar, marcelorestaurante.com.ar, sorrentorestaurante.com.ar, gardiner.com.ar, Time Out (La Miralla, 08/03/2026). Ojo: Sorrento figura en 420 (Turismo BA) y 410 (su sitio).
+- **Candidatos (38):** se sumó Gardiner (Núñez, Icónico) y se actualizó lo que falta de Piegari, Marcelo, Sorrento y La Miralla. Para mañana: resolver coordenadas de Puerto Madero y Costanera Norte con otra consulta a OSM, y los barrios sin nada (Agronomía, Villa Real, Villa Riachuelo, Villa Soldati, Villa Lugano).
+
+## 2026-12-13 — curador gastronómico
+
+- **Sumados (0):** hoy no se cargó ningún lugar porque ninguno quedó con coordenadas exactas de OpenStreetMap (sin ellas no entra, mejor ninguno que uno mal ubicado).
+- **Re-verificados (0):** no se llegó a la ronda de re-verificación.
+- **Salió:** nadie.
+- **Fuentes abiertas hoy (el entorno sí abre sitios):** Piegari Ristorante (Turismo BA, 1994, Posadas 1042, + piegari.com.ar, mismo dato, en La Recova), Marcelo Restaurante (Turismo BA + marcelorestaurante.com.ar, Av. Alicia Moreau de Justo 1140, Puerto Madero) y Gardiner (Turismo BA + gardiner.com.ar, Av. Rafael Obligado 6311, más de 30 años). Los tres listos salvo coordenadas.
+- **Bloqueo:** Nominatim no ubica los números 1140 y 6311 ni el nombre de Marcelo o Gardiner; Posadas 1042 solo da la calle (Recoleta), y por nombre aparece Piegari Carnes (Posadas 1089, Retiro), que es otro local.
+- **Candidatos para mañana:** esos tres con sello Restaurante Icónico (resolver coordenadas con otra consulta de OSM o dejar mapQuery sin coordenada si el sitio lo admite), Sorrento (número 420 vs 410 sin resolver), Estilo Campo, La Miralla (Villa Lugano, falta segunda fuente) y los barrios sin nada: Agronomía, Villa Real, Villa Riachuelo, Villa Soldati.
+- 👤 Para el dueño: nada urgente.
 
 ## 2026-12-09 — estrellas Michelin (sesión de gastronomía)
 

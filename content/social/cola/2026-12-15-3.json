@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "molde": "se-termina",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Cine gratis en Buenos Aires: queda una sola función #Shorts",
+    "description": "Jueves 17 en el Centro Cultural Recoleta, con reserva en Entradas BA. La actividad en el sitio: https://www.chehagamos.com/agenda/cur-el-campo-en-mi-extraordinaria-ccr\n\n#buenosaires #cinegratis #recoleta"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/agenda/cur-el-campo-en-mi-extraordinaria-ccr",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 1 «Se termina» aprobado por el dueño el 13/12/2026 con esta misma pieza: la última función gratis de El campo en mí + Extraordinaria (Centro Cultural Recoleta, jueves 17/12).",
+    "musica": "Música propia (groove house 122), cortina fija"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/el-campo-en-mi-proyeccion-del-cortometraje-extraordinaria",
+    "content/curated-events.json#cur-el-campo-en-mi-extraordinaria-ccr"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Queda una sola función, y es gratis",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Queda una sola función, y es gratis:\ncine en el Centro Cultural Recoleta. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. Jueves 17, con reserva en Entradas BA.\n\nMandáselo a quien siempre llega tarde. Todo en chehagamos.com\n\n#buenosaires #cinegratis #recoleta #planesgratis"
+  },
+  "facebook": {
+    "text": "Queda una sola función, y es gratis: cine en el Centro Cultural Recoleta, el jueves 17. Una superheroína retirada de 75 años y el documental sobre la abuela de la directora. Se reserva en Entradas BA: https://www.chehagamos.com/agenda/cur-el-campo-en-mi-extraordinaria-ccr"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Queda una sola función, y es gratis",
+    "caption": "Si no vas el jueves, no lo ves más. Cine gratis en el Centro Cultural Recoleta.\n¿Con quién vas? Más en chehagamos.com #buenosaires #cinegratis #recoleta"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 6,
+    "rol": "abre"
+  }
+}

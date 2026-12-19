@@ -3,6 +3,75 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (19/12/2026) · fotos repetidas en guías del blog
+
+- Causa: el mismo plan aparecía en dos bloques de la guía "con chicos" y `useCardImage` lo memorizaba por `mission.id`, así que repetía foto. Antes: 4 repetidas en esa guía y 1 en `que-hacer-en-buenos-aires-de-noche`; después: 0 en todas las guías.
+- Arreglo: `MissionCard` pide la foto con `idPrefix + id` (`src/components/MissionCard.tsx`). Test `src/blog/fotosSinRepetir.test.tsx` (todas las guías) y la guía sumada a `fotos-sin-repetir` en `scripts/qa-flujos.mjs`.
+
+## Guardián UX (19/12/2026) · fichas de actividad y de plan, búsqueda del sitio (sábado)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm ci`, `build` y `qa:flujos` (17 de 17) en verde. `qa:visual` local repite los errores de consola "429 Too Many Requests" en vistas distintas (/lugares, /lugares?tipo=comer, /, /arma-tu-salida), que no salen en producción: límite de un recurso externo desde la nube, no un bug del sitio.
+- Mirado en celular oscuro: ficha de actividad (Geese: foto ilustrativa rotulada, chips, fecha, Mandar al grupo → Cómo llegar, preguntas frecuentes y fuente) y búsqueda "tango" (68 resultados, filtros de barrio y tipo con activo claro, secciones Lugares/Guías/Agenda con "Ver los 31 lugares"). Sin textos cortados. La barra inferior encimada es artefacto de la captura de página entera.
+- Sin arreglos hoy: nada visible lo justifica (mejor menos y bien). No se corrió `npm run check` porque no hubo cambios de código. No se vio compu ni claro al detalle.
+- Pendiente: identificar qué recurso externo da el 429 si aparece en `qa:visual` de CI.
+
+## Guardián UX (18/12/2026) · Armá tu salida, Planes, test y Guardadas (viernes)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm ci`, `build`, `qa:visual` (120 vistas, sin problemas) y `qa:flujos` (16 de 16) en verde.
+- Mirado en celular oscuro: /arma-tu-salida (chips Cuándo/Con quién/Por dónde con estado activo claro, "Solo planes gratis", 3 salidas con "Primero/Después" y WhatsApp), /guardadas (Mi lista vacía: explica por qué, "Armá tu salida" e ideas como salida; borrar datos a la vista) y el test "¿Qué plan va con vos?" (progreso 1 de 4, opciones grandes, los 8 planes debajo como contenido). Sin textos cortados. La barra inferior encimada es artefacto de la captura de página entera.
+- Sin arreglos hoy: nada visible lo justifica (mejor menos y bien); no se corrió `npm run check` porque no hubo cambios de código. No se vio compu ni claro al detalle.
+
+## Guardián UX (17/12/2026) · escapadas y mapa (jueves)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (reportes de las 6:00): `visual.json` sin problemas y `flujos.json` 16 de 16 en verde. Local: `build`, `qa:flujos` (16 recorridos) en verde.
+- `qa:visual` local (120 vistas) marcó 3 a 5 errores de consola "429 Too Many Requests" distintos en cada corrida (/, /lugares, /lugares?tipo=comer). No se reproducen al abrir las páginas a mano y no salen en producción: es un límite de pedidos de un recurso externo desde el entorno de la nube, no un bug del sitio. Sin cambios.
+- Mirado en celular oscuro: /escapadas (pestañas En auto/En avión, filtros, tarjetas con "X minutos en auto" sobre la foto, foto de referencia rotulada, Mi lista y compartir) y /mapa (clusters, Filtros/Gratis/Lugares, Pantalla completa, "Cerca mío", lista debajo con barrio y tipo). Todo claro, sin textos cortados. La barra inferior encimada en las capturas de página entera es un artefacto de la captura, no del sitio.
+- Sin arreglos hoy: nada visible que justifique un cambio (mejor menos y bien). No se vio compu ni claro al detalle.
+- Pendiente: si el 429 aparece también en `qa:visual` de CI, identificar qué recurso externo lo causa.
+
+## Guardián UX (16/12/2026) · lugares, barrios y ficha (miércoles)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- **Arreglo:** 2 recorridos de `qa-flujos` fallaban (también en el reporte de producción de las 6:00) porque seguían buscando "Mandar a votar" y "Armar la salida", que el dueño sacó el 16/12 (Mi lista sin votación). No era un bug del sitio: se actualizaron `mi-salida` (WhatsApp de la lista con links, sin votar) y `hoy-y-salida-armada` (portada: "Mandarla por WhatsApp"). 16 de 16 en verde.
+- Local: `npm ci`, `build`, `qa:visual` (120 vistas, sin problemas), `qa:flujos` y `npm run check` en verde.
+- Mirado en celular oscuro: /lugares, /lugares/malba y /barrios/palermo. Fotos de referencia en todas las tarjetas, "Mi lista" y barrio/GRATIS a la vista, sin textos cortados. Las capturas de página entera salen muy chicas: no se vio compu ni claro al detalle.
+
+## Guardián UX (15/12/2026) · control del orquestador: fechas especiales (/agenda/nochebuena)
+
+- **Redundancia confirmada:** "Mandar al grupo" (pedido y aprobado por el dueño, DECISIONS 09/12 #18 y 11/12) y "Mandar por WhatsApp" (de `ShareGuide`) mandaban a WhatsApp. Se queda "Mandar al grupo" (no se saca); el otro WhatsApp se esconde por CSS solo cuando "Mandar al grupo" está (si no hay planes o la fecha pasó, vuelve). Los eventos de GA4 no cambian: `share` con `data-ev-label="whatsapp"` en "Mandar al grupo" y `share` del menú Compartir.
+- **Fila compacta:** `.acciones-fila` (flex, 44 px de alto) junta Mandar al grupo + mapa + Compartir; antes eran 4 botones apilados de anchos distintos.
+- **Scroll automático (bug):** la página abría bajada porque el efecto de la tira de días usaba `scrollIntoView({block:'nearest'})`, que también baja la página. Ahora mueve solo la tira de costado (`scrollLeft`).
+- Tests: `ResumenLanding.test.tsx` (clase `share-grupo`) y recorrido nuevo `fecha-especial-acciones` en `scripts/qa-flujos.mjs` (scrollY<40, ≤3 botones, un solo WhatsApp a la vista). Puntaje de la superficie no reevaluado (control puntual).
+- Pendiente: mirar la captura en celular claro/oscuro con `qa:visual` (no corrió acá).
+
+## Guardián UX (15/12/2026) · agenda y filtros (martes)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:flujos` (15 recorridos) y `src/test/a11y.test.tsx` (14 tests) en verde. `qa:visual`: solo avisos 429 del pedido de clima externo (open-meteo) desde la nube. `visual.json` y `flujos.json` de producción sin problemas. No se corrió `npm run check` (sin cambios de código).
+- Mirado en celular oscuro: /agenda (título, chips de fechas especiales, selector de días con HOY activo, pestañas de categoría, Filtros y Gratis con contador, "Empieza pronto", carruseles). Sin textos cortados ni encimados; la barra inferior sobre el contenido es artefacto de captura. No se probó a mano el teclado de punta a punta ni la compu al detalle. Sin arreglos hoy.
+
+## Guardián UX (14/12/2026) · portada (lunes)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:flujos` (15 recorridos) en verde. `qa:visual`: solo avisos 429 del pedido de clima externo (open-meteo) desde la nube. `visual.json` y `flujos.json` de producción sin problemas. No se corrió `npm run check` ni Lighthouse (sin cambios de código).
+- Mirado en celular oscuro: título, 3 contadores, "¿Con quién salís?" con 4 opciones táctiles, chips de la semana. Se entiende en 3 s y se elige un plan sin scrollear. Pendiente de verificar a mano: que los contadores (48 / 215 / 724) sean enlaces. No se vio la compu al detalle. Sin arreglos hoy.
+
+## Guardián UX (13/12/2026) · blog, páginas en inglés y 404 (domingo)
+
+Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.
+
+- Local: `npm ci`, `build`, `qa:visual` (120 vistas, sin avisos) y `qa:flujos` (15 recorridos) en verde. `visual.json` y `flujos.json` de producción sin problemas.
+- Mirado en celular oscuro: /blog (filtros con contador, tarjetas parejas con foto y acciones) y /en (título, guías, barra inferior en inglés). Sin textos cortados ni encimados; la barra inferior sobre el contenido es artefacto de captura de página entera. No se vio la 404 en capturas (no está en las vistas de qa:visual) ni la compu al detalle. Sin arreglos hoy: nada visible lo justificaba.
+
 ## Guardián UX (12/12/2026) · fichas de actividad y de plan, búsqueda (sábado)
 
 Puntaje 17/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 3, integridad 3.

@@ -1,0 +1,12 @@
+{
+ "nota": "Libro de gasto de Firecrawl: quién leyó qué y cuánto costó. Lo escribe scripts/lib/firecrawl-gasto.mjs.",
+ "gasto": [
+  {
+   "at": "2026-12-19T12:41:19.127Z",
+   "quien": "navegador",
+   "host": "complejoteatral.gob.ar",
+   "ruta": "/agenda/",
+   "c": 0
+  }
+ ]
+}

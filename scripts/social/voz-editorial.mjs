@@ -44,6 +44,9 @@ const EXCLAMACION = /[!¡]/;
 export const ARRANQUES_GASTADOS = [/^pov\b/i, /^\d+ (?:planes|cosas|lugares) (?:que|para)\b/i, /^cosas que\b/i, /^s[aá]bias que\b/i, /^hoy te (?:traemos|traigo)\b/i];
 const MAYUSCULAS = /\b(?!GRATIS\b)[A-ZÁÉÍÓÚÑ]{5,}(?:\s+[A-ZÁÉÍÓÚÑ]{3,}){1,}/u;
 
+/**
+ * @param {any} t
+ */
 const emojisDe = (t) => t.match(EMOJI) ?? [];
 
 /**
@@ -65,6 +68,10 @@ const TENSION = /(?<![\p{L}])(?:si|no|nunca|nadie|siempre|dej[aá]|evit\p{L}*|fi
 /** Motivación: ganas de salir, cortar la rutina o inspiración (verbos de acción en voseo, viaje, rutina). */
 const MOTIVACION_OBLIGATORIA = false;
 const MOTIVACION = /(?<![\p{L}])(?:rutina|igual|otra vez|cort[aá]|mir[aá]|sal[ií]|and[aá]|ven[ií]|prob[aá]|cambi[aá]|animate|dale|ganas|viaje|te fuiste|escapate|plan|sorprend\p{L}*|distint[oa]|nuev[oa])(?![\p{L}])/iu;
+/**
+ * @param {any} t
+ * @param {Record<string, any>} opts
+ */
 export function ganchoProblems(t, { max = 14 } = {}) {
   if (!t) return [];
   t = String(t).replace(/\*/g, '');
@@ -80,7 +87,10 @@ export function ganchoProblems(t, { max = 14 } = {}) {
   return e;
 }
 
-/** Problemas de un texto suelto. `pantalla`: texto que va sobre la imagen o en la voz (más estricto). */
+/** Problemas de un texto suelto. `pantalla`: texto que va sobre la imagen o en la voz (más estricto).
+ * @param {any} t
+ * @param {Record<string, any>} opts
+ */
 export function textoProblems(t, { pantalla = false, voz = false } = {}) {
   if (!t || typeof t !== 'string') return [];
   t = t.replace(/\*/g, '');
@@ -91,29 +101,33 @@ export function textoProblems(t, { pantalla = false, voz = false } = {}) {
   // En la voz se permite una exclamación suave por pieza (dueño, 06/12: "exclamaciones suaves"); en pantalla, nunca.
   if (!voz && EXCLAMACION.test(t)) p.push(`signos de exclamación: el tono editorial no grita ("${t.slice(0, 40)}…")`);
   const em = emojisDe(t);
-  const inf = em.filter((e) => EMOJIS_INFANTILES.includes(e));
+  const inf = em.filter((/** @type {any} */ e) => EMOJIS_INFANTILES.includes(e));
   if (inf.length) p.push(`emojis infantiles o de festejo: ${[...new Set(inf)].join(' ')}`);
   if (em.length > (pantalla ? 0 : MAX_EMOJIS)) p.push(pantalla ? 'sin emojis en pantalla ni en la voz' : `más de ${MAX_EMOJIS} emojis en un texto (${em.length})`);
   if (pantalla && MAYUSCULAS.test(t)) p.push(`mayúsculas sostenidas ("${t.match(MAYUSCULAS)[0]}"); solo GRATIS va en mayúsculas`);
   return p;
 }
 
-/** Textos de una publicación: { pantalla: [...], caption: [...], ganchos: [...] }. */
+/** Textos de una publicación: { pantalla: [...], caption: [...], ganchos: [...] }.
+ * @param {Post} post
+ */
 export function textosDe(post) {
   const slides = post.slides ?? [];
   const g = post.remotion;
   const pantalla = [
-    ...slides.flatMap((s) => [s.title, s.subtitle, ...(s.lines ?? []), s.evitar, s.porque]),
-    ...(g ? [g.gancho?.etiqueta, ...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? []), ...(g.paradas ?? []).flatMap((p) => [p.antes, p.nombre, p.porque, p.evitar]), ...(g.datos ?? []), g.duelo?.pregunta, ...(g.cierre?.lineas ?? [])] : []),
+    ...slides.flatMap((/** @type {any} */ s) => [s.title, s.subtitle, ...(s.lines ?? []), s.evitar, s.porque]),
+    ...(g ? [g.gancho?.etiqueta, ...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? []), ...(g.paradas ?? []).flatMap((/** @type {any} */ p) => [p.antes, p.nombre, p.porque, p.evitar]), ...(g.datos ?? []), g.duelo?.pregunta, ...(g.cierre?.lineas ?? [])] : []),
     post.voz?.texto,
   ].filter(Boolean);
   const caption = [post.instagram?.caption, post.tiktok?.title, post.tiktok?.caption, post.youtube?.title, post.youtube?.description, post.facebook?.text].filter(Boolean);
-  const cover = slides.find((s) => s.kind === 'cover')?.title;
+  const cover = slides.find((/** @type {any} */ s) => s.kind === 'cover')?.title;
   const ganchos = [cover, g ? [...(g.gancho?.lineas ?? [])].join(' ') : null, post.tiktok?.title].filter(Boolean);
   return { pantalla, caption, ganchos };
 }
 
-/** Todo lo que la publicación incumple del manual de voz. */
+/** Todo lo que la publicación incumple del manual de voz.
+ * @param {Post} post
+ */
 export function vozEditorialProblems(post) {
   const { pantalla, caption, ganchos } = textosDe(post);
   const e = [];
@@ -126,7 +140,7 @@ export function vozEditorialProblems(post) {
   for (const t of ganchos) if (ARRANQUES_GASTADOS.some((r) => r.test(t.trim()))) e.push(`gancho gastado ("${t.slice(0, 30)}…"): abrí con curiosidad, contraste o pérdida`);
   // El gancho que se oye (o, sin voz, el de pantalla) se mide con la regla de tensión desde la voz respirada.
   if ((post.date ?? '') >= '2026-12-08') {
-    const primero = post.voz?.bloques?.[0] ?? (post.remotion ? (post.remotion.gancho?.lineas ?? []).join(' ') : post.slides?.find((s) => s.kind === 'cover')?.title);
+    const primero = post.voz?.bloques?.[0] ?? (post.remotion ? (post.remotion.gancho?.lineas ?? []).join(' ') : post.slides?.find((/** @type {any} */ s) => s.kind === 'cover')?.title);
     e.push(...ganchoProblems(primero).map((x) => `gancho: ${x}`));
   }
   return [...new Set(e)];

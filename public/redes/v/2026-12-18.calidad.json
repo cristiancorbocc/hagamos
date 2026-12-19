@@ -1,0 +1,25 @@
+{
+  "guion": "48dbfb1e6fd824ed",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2987817,
+  "seconds": 45.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "a-o-b",
+    "musica": "Música: «Hotrock», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T15:14:04.239Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "23fbd5efbb682ec3c4773a073ffbb42a74b7bc8108a712e0942c04cf5535f5b1"
+}

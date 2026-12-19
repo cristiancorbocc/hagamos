@@ -1,0 +1,363 @@
+{
+ "stem": "2026-12-19-6",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Raving Energy",
+  "bpm": 122,
+  "credito": "Música: «Raving Energy», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Raving Energy"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 260,
+ "cola": 1.3,
+ "fuentes": [
+  "https://jardinjapones.org.ar/el-jardin/ (leída 18/12/2026: inaugurado el 17 de mayo de 1967, construido por la colectividad japonesa en 50 días para la visita de los príncipes; puente rojo, faroles de piedra y lago con carpas koi)",
+  "https://jardinjapones.org.ar/ (leída 18/12/2026: ingreso por Av. Casares 3500, subte línea D estación Plaza Italia, el Jardín NO cierra por lluvias)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/jardin-japones (leída 18/12/2026: construido en 1967 por la visita de Akihito y Michiko, el jardín de estilo japonés más grande fuera de Japón; vivero donde se compra alimento para los peces del lago)"
+ ],
+ "fotos": {
+  "fi1": {
+   "file": "Jardín Japonés de Buenos Aires 01.jpg"
+  },
+  "roc": {
+   "file": "Japanese Garden, Buenos Aires, Argentina, 15th. Jan 2011 - Flickr - PhillipC.jpg"
+  },
+  "lag": {
+   "file": "Jardín Japonés de Buenos Aires 03.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Un jardín japonés en pleno Palermo? Lo armaron en cincuenta días, para la visita de Akihito."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: entrá por la Avenida Casares, al tres mil quinientos. Si venís en subte, bajá en Plaza Italia."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: andá aunque llueva. El jardín no cierra por lluvias."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: buscá el puente rojo y el lago de las carpas koi. En el vivero venden alimento para los peces."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "De yapa: abrió en 1967 y es el jardín japonés más grande fuera de Japón."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Mandáselo al que dice que Japón le queda lejos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "salta",
+  "gancho": {
+   "tema": "JARDÍN JAPONÉS",
+   "lineas": [
+    {
+     "t": "JAPÓN",
+     "en": 0
+    },
+    {
+     "t": "EN PALERMO",
+     "en": "@intro:Palermo"
+    }
+   ],
+   "tError": "@intro:Akihito",
+   "sello": [
+    "VISITA DE",
+    "AKIHITO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:fi1",
+     "a": {
+      "x": 0.5,
+      "y": 0.6,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.6,
+      "w": 0.47
+     },
+     "credito": "@credito:fi1"
+    },
+    {
+     "src": "@foto:roc",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:roc"
+    },
+    {
+     "src": "@foto:lag",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:lag"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ENTRÁ POR",
+     "AV. CASARES"
+    ],
+    "tTitulo": "@uno:Casares",
+    "chips": [
+     {
+      "t": "CASARES 3500",
+      "en": "@uno:quinientos"
+     },
+     {
+      "t": "SUBTE D",
+      "en": "@uno:subte"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:lag",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:lag"
+     },
+     {
+      "src": "@foto:fi1",
+      "a": {
+       "x": 0.5,
+       "y": 0.55,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.55,
+       "w": 0.43
+      },
+      "credito": "@credito:fi1"
+     }
+    ],
+    "resumen": "ENTRÁ POR AV. CASARES"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "LLUEVA",
+     "O NO, VA"
+    ],
+    "tTitulo": "@dos:llueva",
+    "chips": [
+     {
+      "t": "NO CIERRA",
+      "en": "@dos:cierra"
+     },
+     {
+      "t": "POR LLUVIAS",
+      "en": "@dos:lluvias"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:lag",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.43,
+       "y": 0.45,
+       "w": 0.34
+      },
+      "credito": "@credito:lag"
+     },
+     {
+      "src": "@foto:roc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.39
+      },
+      "credito": "@credito:roc"
+     }
+    ],
+    "resumen": "NO CIERRA POR LLUVIAS"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "PUENTE ROJO",
+     "Y CARPAS"
+    ],
+    "tTitulo": "@tres:puente",
+    "chips": [
+     {
+      "t": "CARPAS KOI",
+      "en": "@tres:koi"
+     },
+     {
+      "t": "ALIMENTO EN VIVERO",
+      "en": "@tres:vivero"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:fi1",
+      "a": {
+       "x": 0.3,
+       "y": 0.65,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.33,
+       "y": 0.65,
+       "w": 0.39
+      },
+      "credito": "@credito:fi1"
+     },
+     {
+      "src": "@foto:roc",
+      "a": {
+       "x": 0.35,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.38,
+       "y": 0.5,
+       "w": 0.34
+      },
+      "credito": "@credito:roc"
+     }
+    ],
+    "resumen": "PUENTE ROJO Y CARPAS"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "EL MÁS GRANDE",
+    "FUERA DE JAPÓN"
+   ],
+   "tTitulo": "@yapa:grande",
+   "chips": [
+    {
+     "t": "ABRIÓ EN 1967",
+     "en": "@yapa:1967"
+    },
+    {
+     "t": "FUERA DE JAPÓN",
+     "en": "@yapa:Japón"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:roc",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:roc"
+    },
+    {
+     "src": "@foto:lag",
+     "a": {
+      "x": 0.45,
+      "y": 0.45,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.45,
+      "w": 0.34
+     },
+     "credito": "@credito:lag"
+    }
+   ],
+   "resumen": "EL MÁS GRANDE FUERA DE JAPÓN"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO",
+    "AL QUE DICE QUE",
+    "JAPÓN QUEDA LEJOS"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

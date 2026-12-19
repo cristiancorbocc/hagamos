@@ -119,3 +119,12 @@ uno por temporada activa.
 - Al aprobarse: reconectar con `PINTEREST_SANDBOX=false node scripts/social/pinterest-auth.mjs`, actualizar
   `PINTEREST_REFRESH_TOKEN`, borrar la variable `PINTEREST_SANDBOX` y generar un secreto nuevo de la App (el actual
   se vio en pantalla el 09/12) y actualizar `PINTEREST_APP_SECRET`.
+
+## Seguimiento (dueño, 18/12/2026)
+
+- 18/12/2026: «hacele seguimiento para que no vuelva a ocurrir». El robot anota cada corrida fallida en
+  `content/social/pinterest-errores.json`; el parte del orquestador muestra la línea de Pinterest (pines de hoy contra los
+  esperados, hora del último pin) con semáforo (`scripts/lib/pinterest-semaforo.mjs`): rojo con más de 8 h de horario
+  de publicación sin pin o 2 corridas seguidas con error (motivo corto); ámbar si van menos de los esperados.
+  `redes.yml` corre el vigía (`pinterest-vigia.mjs`) al final de cada turno: en rojo falla el paso y la alarma de robots
+  avisa a chehagamos@gmail.com con 2 corridas de Redes seguidas. Si falla por el tablero, se busca de nuevo y se reintenta una vez.

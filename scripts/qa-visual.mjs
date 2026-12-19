@@ -57,6 +57,11 @@ function pages() {
     '/salida-armada?p=l-teatro-colon,l-palacio-barolo,l-caminito',
     '/lugares/malba',
     '/que-plan-va-con-vos',
+    // PRO-07 (12/12/2026): Ideas, Juegos, Guardadas (vacía) y Buscar con resultados también se miran.
+    '/ideas',
+    '/juegos',
+    '/guardadas',
+    '/buscar?q=tango',
     '/blog',
     ...(post ? [`/blog/${post}`] : []),
     ...(event ? [`/agenda/${event}`] : []),
@@ -165,7 +170,7 @@ async function main() {
     await browser.close();
     server?.kill();
   }
-  writeFileSync(`${OUT}/reporte.json`, JSON.stringify({ origin, pages: list, problems }, null, 2));
+  writeFileSync(`${OUT}/reporte.json`, JSON.stringify({ origin, fecha: new Date().toISOString(), pages: list, problems }, null, 2));
   const n = list.length * VIEWPORTS.length * SCHEMES.length;
   if (problems.length) {
     console.error(`✗ revisión visual: ${problems.length} problema(s) en ${n} vistas\n- ${problems.join('\n- ')}`);

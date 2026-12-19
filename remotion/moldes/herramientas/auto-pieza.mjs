@@ -1,0 +1,242 @@
+// Arma el contenido de una pieza de molde sin la compu del dueño (dueño, 18/12/2026: «No debe depender de mí»).
+// Uso (desde la raíz del repo): node remotion/moldes/herramientas/auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json
+//   1. Controla que ningún plan haya salido en los últimos 14 días (dueño, 18/12: «estás repitiendo algo que ya subiste»).
+//   2. Arma remotion/moldes/public/ con la base del molde (fuentes, efectos, cortinas propias, Albus: remotion/moldes/base/).
+//   3. Baja la música (Incompetech o Pixabay sin Content ID; no va al repo), la lleva a cortina (-39 LUFS) y busca el golpe.
+//   4. Baja las fotos de Commons (por scripts/lib/media-safety.mjs) y anota medidas y créditos.
+//   5. Graba la voz de Elena por partes: cada parte arranca en un golpe de la música (vara manifiesto, «todo al golpe»).
+//   6. Resuelve el molde y deja public/auto/corte.json para AutoRoot.tsx.
+//
+// Dos tipos de pieza:
+//   - "dias" (molde Gratis y bueno, componente Gratis o Senior): días anclados a palabras de la voz.
+//   - "segmentos" (los moldes del 17/12 en adelante: guia, duelo, numeros, mito…): el corte del molde se escribe tal cual
+//     con marcadores que se resuelven acá: "@k" (golpe en que arranca la parte k), "@k.voz", "@k.fin",
+//     "@k:palabra", "@k:palabra#2", "@k:palabra+0.2", "@desde" y "@marca" (cierre), "@fin2" (fin del video),
+//     "@foto:clave" (ruta de la foto) y "@credito:clave" («Autor, licencia»).
+import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
+
+const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
+const RAIZ = 'remotion/moldes';
+const PUB = join(RAIZ, 'public');
+const AUTO = join(PUB, 'auto');
+const DIAS_SIN_REPETIR = 14;
+
+// Franja de abajo que tapan Instagram y TikTok (scripts/social/zonas-seguras.json; dueño 18/12: los subtítulos quedaban fuera).
+const ZONA_ABAJO = 420;
+const limpia = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]/g, '').toLowerCase();
+const sinHtml = (s = '') => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const url = (s) => String(s).split(' ')[0].replace(/\/$/, '');
+
+/* ---------- 1. Sin repetir planes ---------- */
+function controlarRepetidos(s) {
+  const hoy = s.stem.slice(0, 10);
+  const desde = new Date(Date.parse(hoy) - DIAS_SIN_REPETIR * 864e5).toISOString().slice(0, 10);
+  const mias = new Set((s.fuentes ?? []).map(url));
+  const choques = [];
+  for (const f of readdirSync('content/social/cola')) {
+    const stem = f.replace(/\.json$/, '');
+    if (!/^\d{4}-\d{2}-\d{2}/.test(stem) || stem === s.stem || stem.slice(0, 10) < desde || stem.slice(0, 10) > hoy) continue;
+    const p = JSON.parse(readFileSync(join('content/social/cola', f), 'utf8'));
+    for (const u of p.sources ?? []) if (mias.has(url(u))) choques.push(`${url(u)} ya salió en ${stem}`);
+  }
+  if (choques.length) throw new Error(`plan repetido en los últimos ${DIAS_SIN_REPETIR} días:\n  ${choques.join('\n  ')}`);
+}
+
+/* ---------- 3. Música ---------- */
+function pcm(archivo, desde, dur, sr) {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(desde), '-t', String(dur), '-i', archivo, '-ac', '1', '-ar', String(sr), '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
+  const b = r.stdout; const out = new Float32Array(b.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = b.readInt16LE(i * 2) / 32768;
+  return out;
+}
+/** Golpe de la música: tempo (si no viene) y fase, salteando la intro tranquila. */
+function golpe(archivo, bpm) {
+  const SR = 11025, HOP = 128, x = pcm(archivo, 0, 90, SR);
+  const env = []; for (let i = 0; i + HOP < x.length; i += HOP) { let e = 0; for (let j = 0; j < HOP; j++) e += x[i + j] * x[i + j]; env.push(Math.sqrt(e / HOP)); }
+  const onset = env.map((v, i) => Math.max(0, v - (env[i - 1] ?? v)));
+  const fps = SR / HOP;
+  // Intro: primer segundo con al menos el 60 % de la energía máxima.
+  const seg = []; for (let i = 0; i < env.length; i += Math.round(fps)) seg.push(env.slice(i, i + Math.round(fps)).reduce((a, b) => a + b, 0));
+  const max = Math.max(...seg); const ini = Math.max(0, seg.findIndex((v) => v >= 0.6 * max));
+  const desde = Math.round(ini * fps), hasta = Math.min(onset.length, desde + Math.round(30 * fps));
+  const score = (B, fase) => { let s = 0; for (let t = fase; t * fps < hasta; t += B) { const k = Math.round(t * fps); if (k >= desde) s += onset[k] + 0.5 * (onset[k - 1] ?? 0) + 0.5 * (onset[k + 1] ?? 0); } return s; };
+  let mejor = { s: -1 };
+  const tempos = bpm ? [bpm] : Array.from({ length: 91 }, (_, i) => 90 + i);
+  for (const t of tempos) { const B = 60 / t; for (let f = 0; f < B; f += 1 / fps) { const s = score(B, f) / (bpm ? 1 : Math.sqrt(30 / B)); if (s > mejor.s) mejor = { s, B, f }; } }
+  const n = Math.ceil((ini - mejor.f) / mejor.B - 1e-6);
+  return { beat: mejor.B, musicaDesde: +(mejor.f + Math.max(0, n) * mejor.B).toFixed(3) };
+}
+async function musica(m) {
+  const nombre = 'auto/' + limpia(m.titulo) + '.mp3';
+  // En Incompetech el archivo no siempre se llama como el tema («Sax, Rock, and Roll» → Sax Rock and Roll.mp3): va en «archivo» si difiere.
+  const u = m.fuente === 'incompetech' ? `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(m.archivo ?? m.titulo)}.mp3` : m.url;
+  const { buf } = await safeDownload(u, { kind: 'audio', headers: UA });
+  writeFileSync(join(PUB, nombre), buf);
+  execFileSync('node', [join(RAIZ, 'herramientas/cortina.mjs'), AUTO, limpia(m.titulo) + '.mp3'], { stdio: 'inherit' });
+  const g = golpe(join(PUB, nombre), m.bpm);
+  console.log(`música: ${m.titulo} · golpe ${(60 / g.beat).toFixed(1)} BPM desde ${g.musicaDesde} s`);
+  return { musica: nombre, ...g };
+}
+
+/* ---------- 4. Fotos ---------- */
+async function fotoCommons(archivo, destino) {
+  const pedir = async (ancho) => {
+    const api = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent('File:' + archivo)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=${ancho}&iiurlheight=2400&format=json`;
+    const r = await (await fetch(api, { headers: UA, signal: AbortSignal.timeout(60000) })).json();
+    return Object.values(r.query.pages)[0].imageinfo?.[0];
+  };
+  let info = await pedir(2400);
+  // Si el original entra en 2400×2400, Commons devuelve el original entero (puede pesar decenas de MB): se pide uno apenas más chico.
+  if (info && info.width <= 2400 && info.height <= 2400) info = await pedir(Math.max(800, info.width - 1));
+  if (!info) throw new Error(`Commons no tiene «${archivo}»`);
+  const md = info.extmetadata ?? {};
+  const lic = sinHtml(md.LicenseShortName?.value);
+  if (!/^(CC0|Public domain|CC BY(-SA)? [\d.]+)/i.test(lic)) throw new Error(`licencia no apta para «${archivo}»: ${lic}`);
+  const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '');
+  // Sin autor no hay crédito limpio (dueño: «© chico» con nombre): esa foto no entra.
+  if (!/^(CC0|Public domain)/i.test(lic) && (!autor || /unknown author|desconocido/i.test(autor))) throw new Error(`«${archivo}» no tiene autor para el crédito`);
+  const { buf } = await safeDownload(info.thumburl ?? info.url, { headers: UA });
+  writeFileSync(destino, buf);
+  return { medida: [info.thumbwidth ?? info.width, info.thumbheight ?? info.height], autor, lic, archivo };
+}
+
+/* ---------- 5. Voz ---------- */
+function voz(texto, salida, rate) {
+  execFileSync('python3', [join(RAIZ, 'herramientas/voz.py'), texto, salida], { env: { ...process.env, RATE: rate }, stdio: 'inherit' });
+  return JSON.parse(readFileSync(salida + '.json', 'utf8'));
+}
+/** Cierre: «chehagamos punto com» queda chehagamos.com (como `unir` en Root.tsx). */
+function cierre(cv, desde) {
+  const out = []; let marca;
+  for (let i = 0; i < cv.length; i++) {
+    const w = cv[i];
+    if (w.w === 'chehagamos' && cv[i + 2]?.w.startsWith('com')) { const e = cv[i + 2]; marca = w.t + desde; out.push({ w: 'chehagamos.com', t: w.t + desde, d: e.t + e.d - w.t }); i += 2; }
+    else out.push({ ...w, t: w.t + desde });
+  }
+  if (marca == null) throw new Error('el cierre tiene que decir «chehagamos punto com»');
+  return { palabras: out, marca };
+}
+const buscar = (pal, w, desde = 0, n = 1) => {
+  let xs = pal.filter((p) => p.t >= desde && limpia(p.w) === limpia(w));
+  if (!xs[n - 1]) xs = pal.filter((p) => p.t >= desde && limpia(p.w).includes(limpia(w)));
+  if (!xs[n - 1]) throw new Error(`la voz no dice «${w}»${n > 1 ? ` (${n}.ª vez)` : ''}${desde ? ` después de ${desde.toFixed(2)} s` : ''}`);
+  return xs[n - 1];
+};
+
+/* ---------- Tipo "segmentos" ---------- */
+function armarSegmentos(s, m, fotos) {
+  const B = m.beat, arriba = (t) => Math.ceil(t / B - 1e-6) * B, rate = s.rate ?? '+12%';
+  const partes = {}, segs = [], palabras = [];
+  let T = s.segmentos[0].at ?? 0, prev = null;
+  for (const seg of s.segmentos) {
+    if (prev) T = arriba(Math.max(prev.fin + (prev.gap ?? 0.35), prev.T + (prev.minBeats ?? 0) * B));
+    const w = voz(seg.texto, join(AUTO, 's-' + seg.k), rate);
+    const at = T + (seg.pad ?? (prev ? 0.1 : 0.02));
+    segs.push({ src: `auto/s-${seg.k}.mp3`, at });
+    const e = w[w.length - 1];
+    if (seg.cierre) { const c = cierre(w, at); palabras.push(...c.palabras); partes.marca = c.marca; partes.desde = T; }
+    else w.forEach((x) => palabras.push({ ...x, t: x.t + at }));
+    partes[seg.k] = { T, at, fin: at + e.t + e.d, w, gap: seg.gap, minBeats: seg.minBeats };
+    prev = partes[seg.k];
+  }
+  const fin2 = prev.fin + (s.cola ?? 1.3);
+  const resolver = (v) => {
+    if (Array.isArray(v)) return v.map(resolver);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, resolver(x)]));
+    if (typeof v !== 'string' || !v.startsWith('@')) return v;
+    if (v === '@desde') return partes.desde;
+    if (v === '@marca') return partes.marca;
+    if (v === '@fin2') return fin2;
+    if (v.startsWith('@foto:')) { const k = v.slice(6); if (!fotos[k]) throw new Error(`falta la foto ${k}`); return `auto/${k}.jpg`; }
+    if (v.startsWith('@credito:')) { const f = fotos[v.slice(9)]; if (!f) throw new Error(`falta la foto ${v.slice(9)}`); return `${f.autor}, ${f.lic}`; }
+    const r = /^@([\w-]+)(?:\.(voz|fin))?(?::([^#+]+?)(?:#(\d+))?)?([+-][\d.]+)?$/.exec(v);
+    if (!r) throw new Error(`marcador inválido: ${v}`);
+    const [, k, prop, palabra, nth, off] = r; const p = partes[k];
+    if (!p) throw new Error(`no hay parte «${k}» (${v})`);
+    let t = prop === 'voz' ? p.at : prop === 'fin' ? p.fin : p.T;
+    if (palabra) {
+      let x = p.w.filter((q) => limpia(q.w) === limpia(palabra))[(Number(nth) || 1) - 1];
+      // La voz a veces pega dos palabras en una («calle Florida») o parte un año: se busca la que la contiene.
+      if (!x) x = p.w.filter((q) => limpia(q.w).includes(limpia(palabra)))[(Number(nth) || 1) - 1];
+      if (!x) throw new Error(`la parte «${k}» no dice «${palabra}» (dice: ${p.w.map((q) => q.w).join(' ')})`);
+      t = p.at + x.t;
+    }
+    return +(t + (off ? Number(off) : 0)).toFixed(3);
+  };
+  const c = { red: s.stem, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO), musica: 'silencio.mp3', musicaDesde: 0, beat: B, segs, palabras, ...resolver(s.corte), fin2 };
+  return { c, fin: fin2, drop: resolver(s.drop) };
+}
+
+/* ---------- Tipo "dias" (Gratis y bueno) ---------- */
+function armarDias(s, m, fotos) {
+  const B = m.beat, arriba = (t) => Math.ceil(t / B - 1e-6) * B, rate = s.rate ?? '+12%';
+  const v = [], partes = []; let t = 0.02;
+  for (const [i, seg] of s.segmentos.entries()) {
+    const w = voz(seg.texto, join(AUTO, 's-' + seg.k), rate);
+    const at = i === 0 ? 0.02 : arriba(t + 0.3);
+    w.forEach((x) => v.push({ ...x, t: x.t + at }));
+    partes.push({ archivo: join(AUTO, 's-' + seg.k + '.mp3'), at });
+    const e = w[w.length - 1]; t = at + e.t + e.d;
+  }
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...partes.flatMap((x) => ['-i', x.archivo]), '-filter_complex',
+    partes.map((x, i) => `[${i}]adelay=${Math.round(x.at * 1000)}:all=1[a${i}]`).join(';') + ';' + partes.map((_, i) => `[a${i}]`).join('') +
+    `amix=inputs=${partes.length}:normalize=0`, '-ar', '48000', join(AUTO, 'voz.mp3')]);
+  const desde = arriba(t + 0.35);
+  const cv = cierre(voz(s.cierre, join(AUTO, 'cierre'), rate), desde);
+  const pal = [...v, ...cv.palabras], ult = pal[pal.length - 1];
+  const g = s.gancho;
+  const dias = s.anclas.dias.map((w) => buscar(v, w).t - 0.1);
+  const tres = buscar(v, s.anclas.tres, dias[2]).t - 0.1;
+  const gratis = buscar(v, s.anclas.gratis, tres).t;
+  const guarda = buscar(v, s.anclas.guarda, gratis).t - 0.1;
+  const DIAS = s.dias.map((d, i) => ({
+    ...d,
+    claves: d.claves.map((w) => buscar(v, w, dias[i]).w), // el molde las busca tal cual
+    planos: d.planos.map((p) => ({ src: `auto/${p.foto}.jpg`, a: p.a, b: p.b, credito: `Foto: ${fotos[p.foto].autor} / Wikimedia Commons, ${fotos[p.foto].lic}` })),
+  }));
+  const fin = ult.t + ult.d + 1.6;
+  const c = {
+    red: s.stem, voz: 'auto/voz.mp3', palabras: pal, musica: 'silencio.mp3', musicaDesde: 0, zonaAbajo: Math.max(s.zonaAbajo ?? 0, ZONA_ABAJO),
+    web: { voz: 'auto/cierre.mp3', desde, lineas: s.web.lineas, marca: cv.marca },
+    gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello: buscar(v, g.enSello).t, fecha: g.fecha },
+    a: { dias, tres, gratis, guarda, fin },
+    guarda: s.guarda, icono: s.icono ?? 'guardar', dias: DIAS,
+  };
+  return { c, fin, drop: dias[1] + 0.1 };
+}
+
+async function main() {
+  const archivo = process.argv[2];
+  if (!archivo || !existsSync(archivo)) throw new Error('uso: auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json');
+  const s = JSON.parse(readFileSync(archivo, 'utf8'));
+  controlarRepetidos(s);
+
+  mkdirSync(AUTO, { recursive: true });
+  cpSync(join(RAIZ, 'base'), PUB, { recursive: true });
+  // Comercial2 y Mito importan las medidas de las fotos del 16 y el 17/12: en la corrida automática van vacías.
+  for (const d of ['p16', 'p17']) { mkdirSync(join(PUB, d), { recursive: true }); writeFileSync(join(PUB, d, 'medidas.json'), '{}'); }
+  // El molde recibe una cortina muda: la música, con su drop, la pone AutoRoot.tsx por fuera.
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', '1', join(PUB, 'silencio-cortina.mp3')]);
+
+  const m = s.musica?.titulo ? await musica(s.musica) : { musica: s.musica, musicaDesde: s.musicaDesde ?? 0, beat: 60 / s.bpm };
+
+  const medidas = {}, fotos = {};
+  for (const [k, f] of Object.entries(s.fotos)) {
+    const src = `auto/${k}.jpg`;
+    const r = await fotoCommons(f.file, join(PUB, src));
+    medidas[src] = r.medida; fotos[k] = r;
+    console.log(`foto ${k}: ${f.file} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
+  }
+
+  const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);
+  console.log('voz:', c.palabras.map((x) => x.w).join(' '));
+  const audio = { drop, beat: m.beat, musica: m.musica, musicaDesde: m.musicaDesde, fin };
+  writeFileSync(join(AUTO, 'corte.json'), JSON.stringify({ componente: s.componente, medidas, c, audio, fin }, null, 1));
+  writeFileSync(join(AUTO, 'creditos.json'), JSON.stringify({ fotos, musica: s.musica }, null, 1));
+  console.log(`listo: ${fin.toFixed(1)} s, drop ${drop.toFixed(2)} s (${Math.round((drop / fin) * 100)} %)`);
+}
+
+main().catch((e) => { console.error('auto-pieza:', e.message); process.exit(1); });

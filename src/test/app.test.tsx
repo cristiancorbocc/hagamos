@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Pruebas funcionales del flujo invitado (05 §3) con catálogo sintético aprobado.
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -141,9 +142,9 @@ describe('flujo invitado completo', () => {
     expect(screen.getByRole('button', { name: /^Guardada/ })).toHaveAttribute('aria-pressed', 'true');
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"status":"saved"');
 
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     // Guardadas se carga aparte (lazy): con toda la suite corriendo, 1 s no alcanza.
-    expect(await screen.findByRole('heading', { level: 1, name: 'Guardadas' }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Mi lista' }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /Para después/ })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('link', { name: title })).toBeInTheDocument();
 
@@ -188,7 +189,7 @@ describe('flujo invitado completo', () => {
     // Ya se vieron todas: vuelve a mostrar, avisa y no aparece el callejón “Ya viste todo”.
     await user.click(screen.getByRole('button', { name: 'Mostrame otros' }));
     expect(screen.getAllByRole('article')).toHaveLength(3);
-    expect(screen.getByText(/Ya te mostramos todos los planes para esta búsqueda/)).toBeInTheDocument();
+    expect(screen.getByText(/Ya te mostramos todas las ideas para esta búsqueda/)).toBeInTheDocument();
     expect(screen.queryByText('Ya viste todo lo que hay para esto')).not.toBeInTheDocument();
   });
 
@@ -227,7 +228,7 @@ describe('menú medido', () => {
     const ideas = within(menu).getByRole('link', { name: 'Ideas' });
     expect(eventFromElement(ideas)).toEqual({ name: 'nav', params: { content_type: undefined, item_id: 'ideas', label: 'menu' } });
     expect(screen.getByRole('link', { name: 'Buscar en el sitio' })).toHaveAttribute('data-ev-id', 'buscar');
-    expect(screen.getByRole('link', { name: /^Guardadas/ })).toHaveAttribute('data-ev-id', 'guardadas');
+    expect(screen.getByRole('link', { name: /^Mi lista/ })).toHaveAttribute('data-ev-id', 'guardadas');
     const pie = screen.getByRole('navigation', { name: 'Planes' });
     for (const a of within(pie).getAllByRole('link')) expect(a).toHaveAttribute('data-ev-label', 'pie');
     expect(within(pie).getByRole('link', { name: 'Planes en casa' })).toHaveAttribute('data-ev-id', 'ideas/en-casa');
@@ -284,7 +285,7 @@ describe('estados y degradación', () => {
     local.setItem(GUEST_STORAGE_KEY, JSON.stringify({ version: 1, items: {}, bookmarks: { [`escapada:${ESCAPADAS[0]!.slug}`]: { kind: 'escapada', id: ESCAPADAS[0]!.slug, savedAt: '2026-12-11T10:00:00.000Z' } } }));
     setup({ local, path: '/guardadas' });
     expect(screen.queryByText('Todavía no guardaste ningún plan.')).not.toBeInTheDocument();
-    expect(screen.getByText('Todavía no tenés planes de Ideas para después.')).toBeInTheDocument();
+    expect(screen.getByText('Todavía no tenés ideas guardadas para después.')).toBeInTheDocument();
   });
 });
 
@@ -292,7 +293,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
   it('quitar se puede deshacer', async () => {
     const { user } = setup({ path: '/idea/casa-arte' });
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     await user.click(screen.getByRole('button', { name: /Quitar “Arte en casa”/ }));
     expect(screen.queryByRole('link', { name: 'Arte en casa' })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Deshacer' }));
@@ -302,7 +303,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
   it('borrar datos pide confirmación, se puede cancelar y luego borra todo', async () => {
     const { user, local } = setup({ path: '/idea/casa-arte' });
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
 
     await user.click(screen.getByRole('button', { name: 'Borrar mis datos de este dispositivo' }));
     expect(screen.getByText(/No se puede deshacer/)).toHaveFocus();
@@ -380,7 +381,7 @@ describe('accesibilidad básica', () => {
     expect(screen.getByRole('link', { name: 'Saltar al contenido' })).toHaveAttribute('href', '#contenido');
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Guardadas/ })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: /Mi lista/ })).toHaveAttribute('aria-current', 'page');
   });
 
   it('las opciones del selector son radios agrupados con leyenda', () => {
@@ -400,7 +401,7 @@ describe('bugs corregidos (iteración 5)', () => {
   it('“← Volver” en el detalle vuelve a la pantalla de origen', async () => {
     const { user } = setup({ path: '/idea/casa-arte' });
     await user.click(screen.getByRole('button', { name: /^Guardar/ }));
-    await user.click(screen.getByRole('link', { name: /Guardadas/ }));
+    await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     await user.click(screen.getByRole('link', { name: 'Arte en casa' }));
     expect(screen.getByRole('link', { name: '← Volver' })).toHaveAttribute('href', '/guardadas');
   });

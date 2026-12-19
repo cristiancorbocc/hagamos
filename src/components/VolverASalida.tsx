@@ -1,5 +1,4 @@
 import { abrirSalida } from '../salida/miSalida';
-import { Link } from '../router';
 import { useMiSalida } from '../salida/useMiSalida';
 
 /**
@@ -11,14 +10,10 @@ export function VolverASalida() {
   if (!stops.length) return null;
   return (
     <p className="hero-saved volver-salida">
-      Tenés {stops.length} {stops.length === 1 ? 'guardada' : 'guardadas'}.{' '}
+      Tenés {stops.length} {stops.length === 1 ? 'plan' : 'planes'} en tu lista.{' '}
       <button type="button" className="link-button" onClick={abrirSalida} data-ev="salida_open" data-ev-label="volver">
-        Armar la salida
-      </button>{' '}
-      ·{' '}
-      <Link to="/guardadas" data-ev="salida_open" data-ev-label="ver_guardadas">
-        Ver guardadas
-      </Link>
+        Mandarla por WhatsApp
+      </button>
     </p>
   );
 }

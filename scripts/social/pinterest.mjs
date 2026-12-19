@@ -26,6 +26,7 @@ import { BRAND, INK, PAPER, SUN, rect, text, wordmarkSvg } from './render.mjs';
 import { findSecrets } from '../security/gate.mjs';
 // Lo que decide si toca un pin (claves, pausa, ventana, cupo y espera) vive en pinterest-turno.mjs, sin paquetes de
 // npm: redes.yml lo consulta antes de instalarlos (09/12/2026). Se re-exporta para seguir importándolo desde acá.
+import { ERRORES, motivoCorto } from '../lib/pinterest-semaforo.mjs';
 import { HISTORIAL, ba, clavesFaltantes, decidir, leerHistorial, pinReady, porDia } from './pinterest-turno.mjs';
 export {
   CLAVES_PINTEREST,
@@ -65,7 +66,9 @@ export const TABLEROS = {
   cafes: { name: 'Cafés notables y bares clásicos de Buenos Aires', description: 'Cafés notables, bares de siempre, cafés de especialidad y heladerías de Buenos Aires, barrio por barrio.' },
   bares: { name: 'Bares, cervecerías y terrazas en Buenos Aires', description: 'Coctelerías, bares escondidos, cervecerías y terrazas de Buenos Aires para salir de noche.' },
   musica: { name: 'Tango y música en vivo en Buenos Aires', description: 'Milongas, peñas y lugares con música en vivo en Buenos Aires, para escuchar o bailar.' },
-  comer: { name: 'Dónde comer en Buenos Aires: bodegones, pizzerías y parrillas', description: 'Bodegones, pizzerías, parrillas y restaurantes de Buenos Aires que vale la pena conocer.' },
+  // Pinterest rechaza nombres de 50 caracteres o más (400 «Name should be less than 50 characters», 16 y 17/12/2026:
+  // 39 h sin pines). El test de pinterest.test.ts mide todos.
+  comer: { name: 'Dónde comer en Buenos Aires: bodegones', description: 'Bodegones, pizzerías, parrillas y restaurantes de Buenos Aires que vale la pena conocer.' },
   planes: { name: 'Planes distintos en Buenos Aires', description: 'Experiencias, juegos y planes fuera de lo común en Buenos Aires, para hacer con amigos, en pareja o con chicos.' },
   barrios: { name: 'Qué hacer en Buenos Aires, barrio por barrio', description: 'Guías de los barrios de Buenos Aires: Palermo, San Telmo, La Boca, Recoleta y más, con lugares para conocer en cada uno.' },
   escapadas: { name: 'Escapadas cerca de Buenos Aires', description: 'Pueblos, lagunas, ríos y paseos a menos de 4 horas en auto de Buenos Aires, para un día o un fin de semana.' },
@@ -631,15 +634,45 @@ async function pinApi(path, { method = 'GET', json, token, env = process.env }) 
   return data;
 }
 
-/** Id del tablero (lo crea público si no existe). */
-export async function tableroId(t, token, env = process.env) {
-  const { items = [] } = await pinApi('/boards?page_size=250', { token, env });
-  const hay = items.find((b) => b.name === t.name);
-  if (hay) return hay.id;
-  return (await pinApi('/boards', { method: 'POST', json: { name: t.name, description: t.description, privacy: 'PUBLIC' }, token, env })).id;
+/** Pinterest rechaza nombres de tablero de 50 caracteres o más (400 «Name should be less than 50 characters»). */
+export const MAX_NOMBRE_TABLERO = 49;
+const COLA_SUELTA = /\s+(?:de|del|en|y|e|o|u|a|con|para|por|la|el|las|los|un|una)$/i;
+const PUNTA = /[\s:,;.\-–—]+$/;
+/** Nombre de tablero que entra en Pinterest: corta en palabra entera, sin «…» ni conectores colgados. */
+export function nombreTablero(name = '') {
+  const n = name.trim().replace(/\s+/g, ' ');
+  if (n.length <= MAX_NOMBRE_TABLERO) return n;
+  // La palabra que se pasa de largo no entra: se vuelve al último espacio.
+  const corte = n.slice(0, MAX_NOMBRE_TABLERO + 1).replace(/\s+\S*$/, '');
+  let out = corte.replace(PUNTA, '');
+  while (COLA_SUELTA.test(out)) out = out.replace(COLA_SUELTA, '').replace(PUNTA, '');
+  return out || n.slice(0, MAX_NOMBRE_TABLERO).trim();
 }
 
+/** Id del tablero (lo crea público si no existe; si ya existe con el nombre recortado, lo reusa). */
+export async function tableroId(t, token, env = process.env) {
+  const name = nombreTablero(t.name);
+  const { items = [] } = await pinApi('/boards?page_size=250', { token, env });
+  const hay = items.find((b) => b.name === name || b.name === t.name);
+  if (hay) return hay.id;
+  return (await pinApi('/boards', { method: 'POST', json: { name, description: t.description, privacy: 'PUBLIC' }, token, env })).id;
+}
+
+/** ¿El error de la API es por el tablero (no existe, id viejo, nombre rechazado)? Se reintenta una vez buscándolo de nuevo. */
+export const errorDeTablero = (e) => /board/i.test(String(e?.message)) && /(404|not found|does not exist|invalid|400)/i.test(String(e?.message));
+
+/** Publica el pin; si falla por el tablero, vuelve a buscarlo por nombre (o lo crea) y reintenta UNA vez (18/12/2026). */
 export async function publicarPin(p, jpg, token, env = process.env) {
+  try {
+    return await publicarPinUna(p, jpg, token, env);
+  } catch (e) {
+    if (!errorDeTablero(e)) throw e;
+    console.log(`::notice::Pinterest: el tablero falló (${String(e.message).slice(0, 80)}); se busca de nuevo y se reintenta una vez.`);
+    return publicarPinUna(p, jpg, token, env);
+  }
+}
+
+async function publicarPinUna(p, jpg, token, env = process.env) {
   const board_id = await tableroId(datosTablero(p), token, env);
   const data = await pinApi('/pins', {
     method: 'POST',
@@ -662,6 +695,19 @@ function anotar(entry) {
   const h = [...leerHistorial(), entry].filter((x) => Date.parse(x.at) >= corte);
   mkdirSync('content/social', { recursive: true });
   writeFileSync(HISTORIAL, JSON.stringify(h, null, 2) + '\n');
+}
+
+/** Una fila por corrida fallida (la leen el semáforo del parte y el vigía de redes.yml). Se queda 30 días. */
+function anotarError(e) {
+  try {
+    const corte = Date.now() - 30 * 864e5;
+    const previo = existsSync(ERRORES) ? JSON.parse(readFileSync(ERRORES, 'utf8')) : [];
+    const h = [...previo, { at: new Date().toISOString(), motivo: motivoCorto(e?.message), mensaje: String(e?.message).slice(0, 200) }].filter((x) => Date.parse(x.at) >= corte);
+    mkdirSync('content/social', { recursive: true });
+    writeFileSync(ERRORES, JSON.stringify(h, null, 2) + '\n');
+  } catch {
+    /* anotar el error nunca rompe el turno */
+  }
 }
 
 // ---------- Fuentes ----------
@@ -801,6 +847,7 @@ if (process.argv[1]?.endsWith('pinterest.mjs')) {
       anotar({ clave: clave(p), path: p.path, tipo: p.tipo, origen: p.origen ?? null, temporada: p.temporada ?? null, tablero: p.tablero, id: r.id, url: r.url, sandbox: process.env.PINTEREST_SANDBOX === 'true', at: new Date().toISOString() });
       console.log(`Pinterest publicado: ${r.url} (${p.tipo}${p.origen ? ' del día' : ''} → ${datosTablero(p).name})`);
     } catch (e) {
+      anotarError(e);
       console.log(`::warning::Pinterest: ${String(e.message).slice(0, 200)}`);
     }
   } else {

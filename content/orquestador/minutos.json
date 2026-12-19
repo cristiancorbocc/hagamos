@@ -1,0 +1,170 @@
+{
+  "generadoEn": "2026-12-19T13:28:49.476Z",
+  "mes": "2026-12",
+  "total": 12019,
+  "corridas": 2396,
+  "proyeccionMes": 19610,
+  "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
+  "porWorkflow": [
+    {
+      "nombre": "CI",
+      "minutos": 5512,
+      "corridas": 793
+    },
+    {
+      "nombre": "Subida a Cloudflare",
+      "minutos": 2432,
+      "corridas": 616
+    },
+    {
+      "nombre": "Redes",
+      "minutos": 1554,
+      "corridas": 415
+    },
+    {
+      "nombre": "Avisar a buscadores",
+      "minutos": 987,
+      "corridas": 243
+    },
+    {
+      "nombre": "Moldes automáticos",
+      "minutos": 433,
+      "corridas": 42
+    },
+    {
+      "nombre": "Voces",
+      "minutos": 419,
+      "corridas": 99
+    },
+    {
+      "nombre": "Guardián del sitio",
+      "minutos": 269,
+      "corridas": 25
+    },
+    {
+      "nombre": "Agenda diaria (03:30)",
+      "minutos": 159,
+      "corridas": 23
+    },
+    {
+      "nombre": "Prueba de video",
+      "minutos": 63,
+      "corridas": 12
+    },
+    {
+      "nombre": "Analytics diario",
+      "minutos": 45,
+      "corridas": 28
+    },
+    {
+      "nombre": "Alarma de robots",
+      "minutos": 36,
+      "corridas": 36
+    },
+    {
+      "nombre": "Pistas de redes",
+      "minutos": 23,
+      "corridas": 14
+    },
+    {
+      "nombre": "Reporte diario",
+      "minutos": 15,
+      "corridas": 14
+    },
+    {
+      "nombre": "Fotos de escena (temporal)",
+      "minutos": 10,
+      "corridas": 3
+    },
+    {
+      "nombre": "Banco sin créditos",
+      "minutos": 7,
+      "corridas": 3
+    },
+    {
+      "nombre": "Worker de fichas",
+      "minutos": 7,
+      "corridas": 7
+    },
+    {
+      "nombre": "Graph Update: pip in /scripts/social #1777334327",
+      "minutos": 6,
+      "corridas": 1
+    },
+    {
+      "nombre": "Retención de YouTube",
+      "minutos": 6,
+      "corridas": 2
+    },
+    {
+      "nombre": "Agenda (lun, mié, vie)",
+      "minutos": 5,
+      "corridas": 2
+    },
+    {
+      "nombre": "Resumen semanal",
+      "minutos": 5,
+      "corridas": 3
+    },
+    {
+      "nombre": "Remotion prueba",
+      "minutos": 3,
+      "corridas": 1
+    },
+    {
+      "nombre": "Reporte semanal",
+      "minutos": 3,
+      "corridas": 3
+    },
+    {
+      "nombre": "Sonda de métricas de Meta",
+      "minutos": 3,
+      "corridas": 1
+    },
+    {
+      "nombre": "Banco de videos",
+      "minutos": 2,
+      "corridas": 2
+    },
+    {
+      "nombre": "Graph Update: pip in /scripts, /scripts/social, /scripts/visual #1774872864",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for semver - Update #1793618329",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for semver - Update #1793974394",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for semver - Update #1795058355",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for ws - Update #1774875240",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for ws - Update #1775200307",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "npm_and_yarn in /remotion for ws - Update #1775243820",
+      "minutos": 2,
+      "corridas": 1
+    },
+    {
+      "nombre": "Prueba de audio de Instagram",
+      "minutos": 1,
+      "corridas": 1
+    }
+  ]
+}

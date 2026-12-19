@@ -1,4 +1,321 @@
 {
   "nota": "Cuentas parecidas para el estudio mensual (skill hagamos-redes-alcance, sección 8). Solo datos públicos, vistos sin iniciar sesión ni seguir cuentas. Cada cuenta: red, cuenta, url, seguidores, observado (AAAA-MM-DD) y de 2 a 5 piezas con url y vistas públicas. Nada inventado: si no se vio, no se carga. Después corré: node scripts/social/benchmark.mjs",
-  "cuentas": []
+  "cuentas": [],
+  "nota_vara": "Vara del dueño (13/12/2026): cuentas grandes de Buenos Aires de planes, comida y viajes. No son referentes para copiar (son influencers con cara y nosotros somos una cuenta sin rostro): sirven de vara para comparar alcance una vez por mes (primer lunes, benchmark.mjs --si-toca). Seguidores y publicaciones salen del og:description público del perfil, sin iniciar sesión (redondeado por Instagram: 2M, 785K). Las piezas con vistas se suman cuando se vean públicas.",
+  "vara": [
+    {
+      "red": "instagram",
+      "cuenta": "buenosaires.laposta",
+      "url": "https://www.instagram.com/buenosaires.laposta/",
+      "seguidores": 592000,
+      "seguidores_visto": "592K",
+      "publicaciones": 497,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "baires.secreta",
+      "url": "https://www.instagram.com/baires.secreta/",
+      "seguidores": 785000,
+      "seguidores_visto": "785K",
+      "publicaciones": 4003,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "turistaenbuenosaires",
+      "url": "https://www.instagram.com/turistaenbuenosaires/",
+      "seguidores": 1000000,
+      "seguidores_visto": "1M",
+      "publicaciones": 2685,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "food_in_ba",
+      "url": "https://www.instagram.com/food_in_ba/",
+      "seguidores": 561000,
+      "seguidores_visto": "561K",
+      "publicaciones": 2853,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "coolbuenosaires",
+      "url": "https://www.instagram.com/coolbuenosaires/",
+      "seguidores": 272000,
+      "seguidores_visto": "272K",
+      "publicaciones": 809,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "cronopio.viajero",
+      "url": "https://www.instagram.com/cronopio.viajero/",
+      "seguidores": 461000,
+      "seguidores_visto": "461K",
+      "publicaciones": 565,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "lachicadelbrunch",
+      "url": "https://www.instagram.com/lachicadelbrunch/",
+      "seguidores": 6000000,
+      "seguidores_visto": "6M",
+      "publicaciones": 1340,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "camaraturista",
+      "url": "https://www.instagram.com/camaraturista/",
+      "seguidores": 401000,
+      "seguidores_visto": "401K",
+      "publicaciones": 624,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "marian0sobico",
+      "url": "https://www.instagram.com/marian0sobico/",
+      "seguidores": 24000,
+      "seguidores_visto": "24K",
+      "publicaciones": 1831,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "luajoajoni",
+      "url": "https://www.instagram.com/luajoajoni/",
+      "seguidores": 244000,
+      "seguidores_visto": "244K",
+      "publicaciones": 484,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "ba.eat",
+      "url": "https://www.instagram.com/ba.eat/",
+      "seguidores": 452000,
+      "seguidores_visto": "452K",
+      "publicaciones": 2319,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "osmi.fernandez",
+      "url": "https://www.instagram.com/osmi.fernandez/",
+      "seguidores": 4343,
+      "seguidores_visto": "4,343",
+      "publicaciones": 115,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "vamos_gratis",
+      "url": "https://www.instagram.com/vamos_gratis/",
+      "seguidores": 455000,
+      "seguidores_visto": "455K",
+      "publicaciones": 911,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "planazo.ok",
+      "url": "https://www.instagram.com/planazo.ok/",
+      "seguidores": 94000,
+      "seguidores_visto": "94K",
+      "publicaciones": 710,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "amartebsas",
+      "url": "https://www.instagram.com/amartebsas/",
+      "seguidores": 119000,
+      "seguidores_visto": "119K",
+      "publicaciones": 2120,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "adondemabydiga",
+      "url": "https://www.instagram.com/adondemabydiga/",
+      "seguidores": 11000,
+      "seguidores_visto": "11K",
+      "publicaciones": 97,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "comemosba",
+      "url": "https://www.instagram.com/comemosba/",
+      "seguidores": 139000,
+      "seguidores_visto": "139K",
+      "publicaciones": 401,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "buenosaires.ar",
+      "url": "https://www.instagram.com/buenosaires.ar/",
+      "seguidores": 2000000,
+      "seguidores_visto": "2M",
+      "publicaciones": 9542,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "malika.viajes",
+      "url": "https://www.instagram.com/malika.viajes/",
+      "seguidores": 492000,
+      "seguidores_visto": "492K",
+      "publicaciones": 899,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "modoturista",
+      "url": "https://www.instagram.com/modoturista/",
+      "seguidores": 765000,
+      "seguidores_visto": "765K",
+      "publicaciones": 1238,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "maxibuono",
+      "url": "https://www.instagram.com/maxibuono/",
+      "seguidores": 337000,
+      "seguidores_visto": "337K",
+      "publicaciones": 1076,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "paseando.en.ba",
+      "url": "https://www.instagram.com/paseando.en.ba/",
+      "seguidores": 374000,
+      "seguidores_visto": "374K",
+      "publicaciones": 188,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "destino.baires",
+      "url": "https://www.instagram.com/destino.baires/",
+      "seguidores": 140000,
+      "seguidores_visto": "140K",
+      "publicaciones": 125,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "todomundosantelmo",
+      "url": "https://www.instagram.com/todomundosantelmo/",
+      "seguidores": 40000,
+      "seguidores_visto": "40K",
+      "publicaciones": 1294,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "vivamosba",
+      "url": "https://www.instagram.com/vivamosba/",
+      "seguidores": 1540995,
+      "seguidores_visto": "1.540.995 (perfil; og:description redondea a 2M)",
+      "publicaciones": 981,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "cuandoenfoco",
+      "url": "https://www.instagram.com/cuandoenfoco/",
+      "seguidores": 86000,
+      "seguidores_visto": "86K",
+      "publicaciones": 1374,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "comeren.ba",
+      "url": "https://www.instagram.com/comeren.ba/",
+      "seguidores": 379000,
+      "seguidores_visto": "379K",
+      "publicaciones": 2601,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "vivoenpalermo_",
+      "url": "https://www.instagram.com/vivoenpalermo_/",
+      "seguidores": 106000,
+      "seguidores_visto": "106K",
+      "publicaciones": 796,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "cadaviajeunmundo",
+      "url": "https://www.instagram.com/cadaviajeunmundo/",
+      "seguidores": 276000,
+      "seguidores_visto": "276K",
+      "publicaciones": 805,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "datagastro.ba",
+      "url": "https://www.instagram.com/datagastro.ba/",
+      "seguidores": 34000,
+      "seguidores_visto": "34K",
+      "publicaciones": 102,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "alecatadoradelujo",
+      "url": "https://www.instagram.com/alecatadoradelujo/",
+      "seguidores": 15000,
+      "seguidores_visto": "15K",
+      "publicaciones": 282,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "valesingluten",
+      "url": "https://www.instagram.com/valesingluten/",
+      "seguidores": 66000,
+      "seguidores_visto": "66K",
+      "publicaciones": 236,
+      "observado": "2026-12-13"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "depaseitook",
+      "url": "https://www.instagram.com/depaseitook/",
+      "seguidores": 136000,
+      "seguidores_visto": "136K",
+      "publicaciones": 229,
+      "observado": "2026-12-13"
+    }
+  ],
+  "pendientes": [
+    {
+      "red": "instagram",
+      "cuenta": "buenisairesrandom",
+      "motivo": "el perfil no existe con ese nombre (13/12/2026): pedir al dueño el usuario exacto"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "visitantopaisajes",
+      "motivo": "el perfil no existe con ese nombre (13/12/2026): pedir al dueño el usuario exacto"
+    },
+    {
+      "red": "instagram",
+      "cuenta": "amanteadelmorfi",
+      "motivo": "el perfil no existe con ese nombre (13/12/2026): pedir al dueño el usuario exacto"
+    }
+  ]
 }

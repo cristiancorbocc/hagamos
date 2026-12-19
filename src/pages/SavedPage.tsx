@@ -10,6 +10,7 @@ import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates } from '../events/agenda';
 import { SITE_URL } from '../config/site';
+import { whatsappHref } from '../domain/shareLinks';
 import { todayInBuenosAires } from '../events/importer';
 import { PLACES } from '../places/places';
 import { ESCAPADAS, escapadaPath } from '../escapadas/escapadas';
@@ -53,7 +54,7 @@ export function SavedPage() {
     ...finde.lugares.slice(0, 6).map((p) => `• ${p.name}, ${p.barrio}: ${SITE_URL}${placePath(p.id)}`),
     ...escapadas.slice(0, 4).map((x) => `• ${x.nombre}: ${SITE_URL}${escapadaPath(x.slug)}`),
   ];
-  const listaUrl = lineas.length ? `https://wa.me/?text=${encodeURIComponent(`Che, ¿hacemos algo de esto?\n${lineas.join('\n')}`)}` : null;
+  const listaUrl = lineas.length ? whatsappHref(`Che, ¿hacemos algo de esto?\n${lineas.join('\n')}`, 'lista') : null;
   const [active, setActive] = useState<ItemStatus>('saved');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -74,7 +75,7 @@ export function SavedPage() {
 
   return (
     <div className="saved">
-      <PageHeading title="Guardadas" />
+      <PageHeading title="Mi lista" />
       <p className="lead lead--small">Se guardan solo en este dispositivo; no se sincronizan.</p>
 
       <section aria-labelledby="mi-finde-title">
@@ -221,13 +222,13 @@ export function SavedPage() {
             <p className="empty-title">
               {active === 'saved'
                 ? hayFinde
-                  ? 'Todavía no tenés planes de Ideas para después.'
+                  ? 'Todavía no tenés ideas guardadas para después.'
                   : 'Todavía no guardaste ningún plan.'
                 : 'Todavía no marcaste ningún plan como hecho.'}
             </p>
             <p>
               {hayFinde
-                ? 'Lo que guardaste de la agenda, los lugares y las escapadas está arriba, en Mi finde. Acá van los planes de Ideas que dejes para después.'
+                ? 'Lo que guardaste de la agenda, los lugares y las escapadas está arriba, en Mi finde. Acá van las ideas que dejes para después.'
                 : 'Cuando un plan te cope, tocá “Guardar” y aparece acá.'}
             </p>
             <Link
@@ -254,8 +255,8 @@ export function SavedPage() {
                 return (
                   <li key={item.id}>
                     <div className="card saved-card">
-                      <h2 className="card-title">Plan no disponible</h2>
-                      <p>Este plan ya no está en el catálogo.</p>
+                      <h2 className="card-title">Idea no disponible</h2>
+                      <p>Esta idea ya no está en el catálogo.</p>
                       <div className="card-actions">
                         <button type="button" className="btn btn--quiet" onClick={() => remove(item.id)}>
                           Quitar de la lista

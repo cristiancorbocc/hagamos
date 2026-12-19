@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { mixAudio, sfxCues, LOUDNORM, DUCK } from '../../scripts/social/audio-mix.mjs';
+import { mixAudio, sfxCues, LOUDNORM, CORTINA, VOZ_NIVEL } from '../../scripts/social/audio-mix.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { generarVoz, quienPara, srtSeconds, srtToVtt, vozProblems, ORDEN_TURNOS } from '../../scripts/social/voz.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
@@ -47,7 +47,7 @@ describe('voz en off porteña (edge-tts)', () => {
   });
 });
 
-describe('mezcla: música, voz con ducking y efectos', () => {
+describe('mezcla: música de cortina, voz y efectos', () => {
   it('sin voz ni efectos queda igual que antes (música con fundidos a -14 LUFS)', () => {
     const a = mixAudio(3, '12.00', { music: 'm.mp3' });
     expect(a.input).toEqual(['-stream_loop', '-1', '-i', 'm.mp3']);
@@ -55,10 +55,12 @@ describe('mezcla: música, voz con ducking y efectos', () => {
     expect(a.filter.endsWith(`${LOUDNORM}[aud]`)).toBe(true);
     expect(mixAudio(2, '5', {}).map).toBe('2:a');
   });
-  it('con voz, la música baja sola mientras habla (sidechain) y los efectos suman pop y whoosh', () => {
+  it('con voz, la música es una cortina fija debajo de la voz (sin subir ni bajar) y los efectos suman pop y whoosh', () => {
     const a = mixAudio(4, '15.00', { music: 'm.mp3', voice: 'v.mp3', sfx: sfxCues([3.2, 7.4], SFX) });
     expect(a.input).toEqual(['-stream_loop', '-1', '-i', 'm.mp3', '-i', 'v.mp3', '-i', SFX.pop, '-i', SFX.whoosh, '-i', SFX.whoosh]);
-    expect(a.filter).toContain(`[mus][key]${DUCK}[musd]`);
+    expect(a.filter).toContain(`[mus]${CORTINA},aresample=44100[musd]`);
+    expect(a.filter).toContain(VOZ_NIVEL);
+    expect(a.filter).not.toContain('sidechaincompress');
     expect(a.filter).toContain('adelay=300|300');
     expect(a.filter).toContain('[musd][vox][fx0][fx1][fx2]amix=inputs=5:duration=first:normalize=0');
     expect(a.filter).toMatch(/\[6:a\].*adelay=150\|150/);

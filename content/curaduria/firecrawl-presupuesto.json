@@ -1,0 +1,8 @@
+{
+  "nota": "Presupuesto de Firecrawl (dueño, 14/12/2026). La base fija el saldo desde el que se reparte parejo hasta el fin del período; en el período siguiente se usa el plan completo. holgura = créditos que se pueden adelantar. altaPorcentaje/altaMinimo = tope diario de la prioridad alta (robot de agenda) como parte del ritmo por día. sinDatoPorDia = cupo diario si no se puede leer el saldo. Lo lee scripts/lib/firecrawl-presupuesto.mjs.",
+  "base": { "desde": "2026-12-14T17:00:00Z", "saldo": 454 },
+  "holgura": 25,
+  "altaPorcentaje": 0.4,
+  "altaMinimo": 3,
+  "sinDatoPorDia": 3
+}

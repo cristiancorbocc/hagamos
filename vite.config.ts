@@ -40,13 +40,16 @@ export default defineConfig(({ command, mode }) => {
     plugins: [react(), catalogPlugin(includeDrafts)],
     define: {
       __INCLUDE_DRAFTS__: JSON.stringify(includeDrafts),
+      // Día del armado en Buenos Aires (AAAA-MM-DD): elige qué anuncios salen, igual en el HTML y en el navegador.
+      __FECHA_ARMADO__: JSON.stringify(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date())),
     },
     build: {
       target: 'es2022',
       sourcemap: false,
     },
     test: {
-      environment: 'jsdom',
+      // Por defecto `node` (rápido). Los tests que necesitan DOM llevan `// @vitest-environment jsdom` en la 1.ª línea.
+      environment: 'node',
       setupFiles: ['./src/test/setup.ts'],
       include: ['src/**/*.test.{ts,tsx}'],
       restoreMocks: true,

@@ -31,10 +31,10 @@ export function MiSalidaAcceso() {
             <path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" />
             <circle cx="12" cy="11" r="2.2" />
           </svg>
-          Guardadas
+          Mi lista
           <span className="salida-fab__n">
             {stops.length}
-            <span className="visually-hidden"> {stops.length === 1 ? 'parada' : 'paradas'}</span>
+            <span className="visually-hidden"> {stops.length === 1 ? 'plan' : 'planes'}</span>
           </span>
         </button>
       )}

@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "18:30",
+  "pillar": "Plan para hoy",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/lugares/los-inmortales",
+  "barrio": "San Nicolás",
+  "formatoEditorial": "mapa-barrio",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#la-opera-corrientes",
+    "src/places/details.ts#la-opera-corrientes",
+    "src/places/places.ts#los-inmortales",
+    "src/places/details.ts#los-inmortales",
+    "src/places/places.ts#gran-rex",
+    "src/places/details.ts#gran-rex",
+    "src/places/places.ts#paseo-la-plaza",
+    "src/places/details.ts#paseo-la-plaza"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "experimento": {
+    "hipotesis": "Un mapa de una sola avenida con cuatro paradas en orden y un gancho que afirma el momento (un lunes a la tarde) se guarda más que un mapa de barrio.",
+    "cambio": "Mapa de la avenida Corrientes un lunes a la tarde: café, pizza, teatro y stand-up en orden, a las 15:30 (sin Las Cuartetas ni Cadore desde el 13/12: ya habían salido en el mes)"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Corrientes un lunes a la tarde, en este orden",
+      "subtitle": "4 paradas sobre la avenida"
+    },
+    {
+      "kind": "item",
+      "title": "La Ópera",
+      "lines": [
+        "Bar Notable de Corrientes desde 2026.",
+        "Un café para arrancar la tarde."
+      ],
+      "grafico": true,
+      "lugar": "la-opera-corrientes",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "item",
+      "title": "Los Inmortales",
+      "lines": [
+        "Pizzería de Corrientes de 1952.",
+        "Pizza a la piedra, finita y crocante."
+      ],
+      "grafico": true,
+      "lugar": "los-inmortales",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "item",
+      "title": "Gran Rex",
+      "lines": [
+        "Joya racionalista de 1937.",
+        "Sala de grandes shows, con más de tres mil lugares."
+      ],
+      "grafico": true,
+      "lugar": "gran-rex",
+      "barrio": "San Nicolás",
+      "evitar": "Ir sin mirar la cartelera"
+    },
+    {
+      "kind": "item",
+      "title": "Paseo La Plaza",
+      "lines": [
+        "Complejo de salas de la calle Corrientes.",
+        "Stand-up desde temprano hasta la trasnoche."
+      ],
+      "grafico": true,
+      "lugar": "paseo-la-plaza",
+      "barrio": "San Nicolás"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próximo lunes",
+      "subtitle": "Más Corrientes en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Corrientes un lunes a la tarde, en este orden: café, pizza y dos salas.\n\nLa Ópera: bar de Corrientes 1799 que la Ciudad sumó en 2026 a Bares Notables\nLos Inmortales: pizzería de 1952 con pizza a la piedra finita y fotos de artistas en las paredes\nGran Rex: joya racionalista de 1937, con más de tres mil lugares\nPaseo La Plaza: salas de la calle Corrientes con stand-up desde temprano hasta la trasnoche\n\nEl orden es una sugerencia de ruta, no el horario de cada lugar: confirmalo en la fuente. Guardalo para tu próximo lunes.\n\nMás Corrientes en chehagamos.com (link en la bio).\n\n#buenosaires #corrientes #quehacerenbuenosaires",
+    "alt": [
+      "Portada: Corrientes un lunes a la tarde, 4 paradas en orden.",
+      "La Ópera, bar notable de Corrientes.",
+      "Los Inmortales, pizzería de Corrientes de 1952.",
+      "Gran Rex, sala de 1937 con más de tres mil lugares.",
+      "Paseo La Plaza, salas de stand-up sobre Corrientes.",
+      "Cierre: guardalo para tu próximo lunes. Más Corrientes en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "photo",
+    "title": "Corrientes un lunes: café, pizza y stand-up",
+    "caption": "Cuatro paradas sobre Corrientes, en orden. Guardalo para tu lunes. Más en chehagamos.com #buenosaires #corrientes #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "4 paradas en Corrientes, Buenos Aires, un lunes a la tarde #Shorts",
+    "description": "Corrientes en orden: La Ópera, Los Inmortales, Gran Rex y Paseo La Plaza. El orden es una sugerencia de ruta. Más: https://www.chehagamos.com/lugares/los-inmortales\n\n#buenosaires #corrientes"
+  },
+  "facebook": {
+    "text": "Corrientes un lunes a la tarde, en este orden: La Ópera (bar notable), Los Inmortales (pizza a la piedra), Gran Rex y Paseo La Plaza (stand-up). El orden es una sugerencia de ruta; confirmá en la fuente cuándo abre cada uno. Más: https://www.chehagamos.com/lugares/los-inmortales"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "charla",
+    "bloques": [
+      "¿Café, pizza o teatro? Corrientes, cuatro paradas en orden.",
+      "Primero, un café en *La Ópera*, bar notable.",
+      "Después, pizza a la piedra en *Los Inmortales*.",
+      "Seguí por el *Gran Rex*, una joya de 1937.",
+      "Y para cerrar, stand-up en el *Paseo La Plaza*."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-14-6",
+      "publishAt": "15:30",
+      "barrio": "Almagro"
+    }
+  },
+  "retirada": {
+    "fecha": "2026-12-14",
+    "motivo": "Turno cedido a un molde aprobado: el dueño pidió el 14/12 «El 100% de los contenidos de hoy tienen que salir con la estrategia de este chat»."
+  }
+}

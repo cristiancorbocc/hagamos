@@ -8,6 +8,8 @@ export interface SeccionIdeas {
 
 export const IDEAS_SECCIONES: readonly SeccionIdeas[] = [
   { to: '/ideas', label: 'A tu medida' },
+  // Armá tu salida es subsección de Ideas (dueño, 18/12/2026); su dirección no cambia (links compartidos y SEO).
+  { to: '/arma-tu-salida', label: 'Armá tu salida' },
   { to: '/ideas/en-casa', label: 'Planes caseros' },
   { to: '/ideas/equipos', label: 'Planes empresariales' },
   { to: '/familia', label: 'Planes familiares' },

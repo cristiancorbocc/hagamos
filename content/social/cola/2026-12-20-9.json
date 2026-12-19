@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-20",
+  "publishAt": "08:00",
+  "pillar": "Marca",
+  "molde": "marca",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/mapa",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-16",
+    "que": "Formato 14, pieza 4 (el Mapa) en versión horizontal 16:9 para YouTube como video normal (no Short). Dueño, 16/12: «Aprobados todos». Mismas voces y escenas que el vertical; cortina re-sincronizada al drop del tema. Va solo a YouTube: sube en el turno de las 08:00 y sale pública a las 08:00.",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://www.chehagamos.com/mapa"
+  ],
+  "slides": [],
+  "youtube": {
+    "formato": "normal",
+    "video": "content/youtube/comercial-mapa-horizontal.mp4",
+    "miniatura": "content/youtube/comercial-mapa-horizontal.jpg",
+    "programar": "08:00",
+    "title": "¿Qué hay para hacer cerca tuyo? El mapa de Buenos Aires | Che, hagamos",
+    "description": "Abrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá cerca mío y ves lo que tenés a unas cuadras. Filtrá por comer, salir o aire libre, y cada punto te lleva a su ficha, con cómo llegar. Sin cuenta y sin vueltas: https://www.chehagamos.com/mapa\n\nFotos (Wikimedia Commons): Roberto Fiadone CC BY-SA 3.0 y 4.0; ProtoplasmaKid, FLfotos, Hersims y Sally V CC BY-SA 4.0; Jorge Láscar CC BY-SA 3.0; Green Mostaza CC BY 4.0; Miguel CC BY-SA 2.0; Liam Quinn CC BY-SA 2.0; Deensel CC BY 2.0. Capturas reales de chehagamos.com; mapa © colaboradores de OpenStreetMap. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacercerca #planes",
+    "sha256": "92d5894d12955624bdc31cc72ac8052f1a09932e59803540b45202c2dda1e89f"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "creditos": "Fotos (Wikimedia Commons): Roberto Fiadone CC BY-SA 3.0 y 4.0; ProtoplasmaKid, FLfotos, Hersims y Sally V CC BY-SA 4.0; Jorge Láscar CC BY-SA 3.0; Green Mostaza CC BY 4.0; Miguel CC BY-SA 2.0; Liam Quinn CC BY-SA 2.0; Deensel CC BY 2.0. Capturas reales de chehagamos.com; mapa © colaboradores de OpenStreetMap. Música: Stylish Beat, prettyjohn1 (Pixabay).",
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "instagram": {
+    "id": "18119609588183070",
+    "permalink": "https://www.instagram.com/reel/Dg8oquPggv_/",
+    "at": "2026-12-14T23:29:43.092Z",
+    "texto_final": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos.\n\nGuardalo para cuando pases por Plaza de Mayo. Un día en el centro histórico, en chehagamos.com\n\n#buenosaires #historia #cabildo #centrohistorico",
+    "link_final": "https://www.chehagamos.com/recorridos/centro-historico"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7719305798794463250",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-14T23:29:46.686Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1142614598610308",
+    "url": "https://www.facebook.com/reel/1142614598610308",
+    "format": "reel",
+    "at": "2026-12-14T23:30:03.286Z",
+    "texto_final": "El Cabildo que ves está incompleto: le faltan arcos. La historia detrás, en 35 segundos. Un día en el centro histórico:\nhttps://www.chehagamos.com/fb/recorridos/centro-historico",
+    "link_final": "https://www.chehagamos.com/fb/recorridos/centro-historico"
+  },
+  "youtube": {
+    "id": "LHr1yjKpL4M",
+    "url": "https://www.youtube.com/shorts/LHr1yjKpL4M",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-14T23:30:08.128Z",
+    "titulo": "El Cabildo de Buenos Aires está incompleto #Shorts",
+    "huella": "chehagamos-2026-12-14-8",
+    "texto_final": "Al Cabildo de Buenos Aires le faltan arcos: la historia detrás. Un día en el centro histórico: https://www.chehagamos.com/recorridos/centro-historico\n\n#buenosaires #historia",
+    "link_final": "https://www.chehagamos.com/recorridos/centro-historico",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "id": "17967488133253201",
+    "permalink": "https://www.threads.com/@chehagamos/post/Dg8ozDKmtib",
+    "mode": "text",
+    "clave": "url:/recorridos/centro-historico",
+    "at": "2026-12-14T23:30:23.796Z",
+    "texto_final": "El Cabildo que ves está incompleto\n\nLa historia completa. El plan completo, en el link de abajo.",
+    "link_final": "https://www.chehagamos.com/recorridos/centro-historico?utm_source=threads&utm_medium=social&utm_campaign=perfil&utm_content=2026-12-14-8"
+  },
+  "stories": {
+    "ids": [
+      "17972787093247654"
+    ],
+    "at": "2026-12-14T23:31:05.757Z"
+  }
+}

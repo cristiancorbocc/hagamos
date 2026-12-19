@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # medidor de minutos de Actions (scripts/minutos-actions.mjs, AUT-09)
 
 concurrency:
   group: analytics
@@ -22,10 +23,10 @@ jobs:
     timeout-minutes: 5
     steps:
       # Sin el token en .git/config (auditoría SEG-02): lo recibe solo el paso que guarda.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
       - name: Bajar reporte de GA4
@@ -33,6 +34,13 @@ jobs:
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
           GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
         run: node scripts/ga-report.mjs
+      - name: Medir los minutos de Actions del mes
+        # AUT-09: suma la duración de las corridas por workflow en content/orquestador/minutos.json (lo lee el parte del
+        # orquestador). Nunca frena el reporte de analytics.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/minutos-actions.mjs
       - name: Guardar si hay reporte nuevo
         # content/analytics entra en el build (src/seo/quickWins.ts): después de subirlo se pide la subida del sitio a
         # Cloudflare, porque lo que sube el token de Actions no dispara el flujo solo (subida-cloudflare.yml).
@@ -40,13 +48,13 @@ jobs:
           GIT_PUSH_TOKEN: ${{ github.token }}
           SUBIDA_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- content/analytics)" ]; then
+          if [ -z "$(git status --porcelain -- content/analytics content/orquestador/minutos.json)" ]; then
             echo "Sin reporte nuevo."
             exit 0
           fi
           git config user.name "hagamos-analytics-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/analytics
+          git add content/analytics content/orquestador/minutos.json
           git commit -m "Analytics: reporte $(date -u +%F)"
           node scripts/lib/git-token.mjs empujar
           node scripts/subida/cloudflare.mjs avisar "analytics diario"

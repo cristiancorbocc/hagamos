@@ -3,7 +3,7 @@ import '../components/MiSalida.css';
 import { Itinerario } from '../components/Itinerario';
 import { PageHeading } from '../components/PageHeading';
 import { SITE_URL } from '../config/site';
-import { addStops, decodeVoto, SALIDA_MAX, salidaArmadaPath, VOTO_MAX, votarPath, type Stop } from '../salida/miSalida';
+import { addStops, decodeVoto, SALIDA_MAX, salidaArmadaPath, type Stop } from '../salida/miSalida';
 import { resolveStop, routeUrl, type ResolvedStop } from '../salida/resolve';
 import { Link } from '../router';
 import { useAnnounce } from '../state/AppState';
@@ -14,8 +14,8 @@ const noSubscribe = () => () => undefined;
 
 /**
  * /salida-armada?p=l-…,e-…,x-… (dueño, 06/12/2026): la salida que alguien armó, en orden, con los minutos a pie y el
- * recorrido en el mapa. Sin backend: el link trae las paradas (hasta 5). Quien la recibe la suma a la suya, la manda a
- * votar o arma otra. noindex: cada link es de una persona; la versión para buscadores son las páginas /hoy/<barrio>.
+ * recorrido en el mapa. Sin backend: el link trae las paradas (hasta 5). Quien la recibe la suma a la suya, la pasa
+ * o arma otra. noindex: cada link es de una persona; la versión para buscadores son las páginas /hoy/<barrio>.
  */
 export function SalidaArmadaPage() {
   const announce = useAnnounce();
@@ -90,11 +90,6 @@ export function SalidaArmadaPage() {
           Pasársela a alguien más<span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
         </a>
         <ShareMenu path={salidaArmadaPath(paradas.map((p) => p.stop))} text="Che, armé esta salida en Buenos Aires" type="salida" id="salida_armada" campaign="salida_armada" />
-        {paradas.length >= 2 && (
-          <Link to={votarPath(paradas.slice(0, VOTO_MAX).map((p) => p.stop))} className="btn btn--quiet">
-            Mejor votar una sola
-          </Link>
-        )}
       </div>
       <p className="agenda-source">
         ¿Querés armar la tuya? Mirá <Link to="/agenda/hoy">qué hay hoy</Link>, los <Link to="/lugares">lugares</Link> o las <Link to="/escapadas">escapadas</Link>.

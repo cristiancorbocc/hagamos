@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect, useRef, useSyncExternalStore, type MouseEvent } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
+import { PUBLICA_EVENTO_PATH } from '../events/publicaEvento';
 import { Albus, Huellitas } from '../components/Albus';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
@@ -20,6 +21,7 @@ import {
   nextDayWithEvents,
   formatDates,
   formatDay,
+  formatDayFrom,
   ultimosDias,
   formatLongDay,
   isPreset,
@@ -40,13 +42,16 @@ import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type Agend
 import { ZONE_SLUG, matchesSearch, tieneResumen, zoneFromSlug, type Landing } from '../events/landings';
 import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
-import { contactLink } from '../config/site';
 import { ssrComponents } from '../ssrComponents';
+import { EspacioEnLista, EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link, escribirDireccion, useEstadoDeLaDireccion, useRouter } from '../router';
 import { PhotoScope, useCardImage } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { FiltroGrupo, FiltrosPanel } from '../components/FiltrosPanel';
 import { FechaCal } from '../components/FechaCal';
+import { fechaChip, fechasCercanas } from '../events/fechas';
+import { MONTHS } from '../events/month';
+import { ResumenAlPasar } from '../components/ResumenAlPasar';
 import { empiezanPronto, faltanLabel, type Pronto } from '../events/pronto';
 
 /** Cuántas actividades se muestran por sección antes de “Ver las N”. */
@@ -151,6 +156,8 @@ function EventCard({
       {(e.venue || e.barrio) && <p className="event-where">{[e.venue, e.barrio].filter(Boolean).join(' · ')}</p>}
       {needsReconfirm(e, today) && <p className="event-reconfirm">Confirmá fecha y horario en la fuente antes de ir.</p>}
       <EventActions event={e} compact />
+      {/* Al final: algunas grillas de tarjeta ubican la foto por ser el primer hijo. */}
+      <ResumenAlPasar obtener={() => e.description} />
     </article>
   );
 }
@@ -291,15 +298,17 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
   // El día elegido siempre queda a la vista en la tira (que se desplaza de costado en el celular).
   const stripRef = useRef<HTMLDivElement>(null);
+  const [verDias, setVerDias] = useState(false);
   useEffect(() => {
     const pressed = stripRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
     const strip = stripRef.current;
-    if (!strip || !pressed || typeof pressed.scrollIntoView !== 'function') return;
+    if (!strip || !pressed) return;
     // Solo se desplaza si el día elegido quedó fuera de la vista (no al abrir en “Hoy”).
+    // Solo de costado (scrollLeft): scrollIntoView también bajaba la página entera hasta la tira.
     const box = strip.getBoundingClientRect();
     const day = pressed.getBoundingClientRect();
-    if (day.left < box.left || day.right > box.right) pressed.scrollIntoView({ inline: 'center', block: 'nearest' });
-  }, [when]);
+    if (day.left < box.left || day.right > box.right) strip.scrollLeft += day.left - box.left - (box.width - day.width) / 2;
+  }, [when, verDias]);
 
   // Al cambiar de categoría se conserva el día elegido; el href queda limpio para buscadores.
   const { navigate } = useRouter();
@@ -313,6 +322,20 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const categories = presentCategories(events.filter((e) => vigente(e, today)));
   const zones = ZONES.filter((z) => scoped.some((e) => zoneOf(e) === z));
   const days = calendarDays(scoped, today);
+  // Fechas especiales dentro de las dos semanas, con nombre corto para la tira ("Navidad", "Fin de año", "Feriado").
+  const especiales = new Map(
+    fechasCercanas(today, 14).map(({ fecha, date }) => {
+      const n = fechaChip(fecha).replace(/^Día de /, '');
+      return [date, /^\d/.test(n) ? (date.endsWith('-12-31') ? 'Fin de año' : 'Feriado') : n] as const;
+    }),
+  );
+  const planes = (n: number) => (n === 1 ? '1 plan' : `${n.toLocaleString('es-AR')} planes`);
+  const atajos = [
+    { id: 'hoy', label: 'Hoy', n: days[0]?.count ?? 0, on: !searching && when === 'today', go: () => setWhen('today') },
+    { id: 'manana', label: 'Mañana', n: days[1]?.count ?? 0, on: !searching && when === days[1]?.iso, go: () => setWhen(days[1]!.iso) },
+    { id: 'finde', label: 'Este finde', n: filterEvents(scoped, 'weekend', today).length, on: !searching && when === 'weekend', go: () => setWhen('weekend') },
+    { id: 'todo', label: 'Todo', n: filterEvents(scoped, 'all', today).length, on: !searching && when === 'all', go: () => setWhen('all') },
+  ];
   // Buscar un nombre mira los 90 días: quien busca “Godot” quiere saber cuándo hay, no si hay hoy.
   const range: When = searching ? 'all' : when;
   // Finde de una página de fecha (sáb y dom de enero): "la próxima función" se mira desde el sábado, no desde hoy.
@@ -362,6 +385,9 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) || isRango(when) ? null : when;
+  // El calendario de dos semanas se abre con "Otro día" (o si ya hay otro día elegido): a la vista, solo los atajos.
+  const otroDia = selectedDay !== null && selectedDay !== today && selectedDay !== days[1]?.iso;
+  const calendarioAbierto = verDias || otroDia;
   // Qué filtros están puestos, a la vista junto al número (07/12/2026): se ve de un golpe por qué hay menos.
   const aplicados = [zone === 'all' ? null : (pickedBarrio ?? zone), onlyFree ? 'Gratis' : null, momento === 'all' ? null : `De ${momento}`].filter(
     (x): x is string => Boolean(x),
@@ -463,29 +489,41 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </button>
         )}
       </div>
+      {/* Una fecha que ya pasó deriva a lo que viene, bien arriba (SEO-01; 17/12/2026: la del 8/12 seguía trayendo clics). */}
+      {landing?.pasada && (
+        <>
+          <p className="notice notice--warn" role="note">
+            <strong>Ya pasó.</strong> Lo que viene:
+          </p>
+          <Suspense fallback={null}>
+            <Fechas today={today} excluir={landing.fecha?.slug} titulo="Las próximas fechas" donde="fecha-pasada" />
+          </Suspense>
+          <p>
+            <Link to="/agenda/este-finde" className="btn btn--primary" data-ev="explore" data-ev-id="este-finde" data-ev-label="fecha-pasada">
+              Planes para este finde
+            </Link>
+          </p>
+        </>
+      )}
       {(conResumen || !landing) && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
-          <Resumen landing={landing} events={events} today={today} parte="compartir" />
         </Suspense>
       )}
-      {/* Una fecha que ya pasó deriva a lo que sigue, bien arriba (SEO-01: la del 8/12 manda a Navidad y Año Nuevo). */}
-      {landing?.pasada && (
-        <Suspense fallback={null}>
-          <Fechas today={today} excluir={landing.fecha?.slug} titulo="Lo que sigue" donde="fecha-pasada" />
-        </Suspense>
-      )}
-      {fechasFila && (
-        <Suspense fallback={null}>
-          <Fechas today={today} fila donde={landing ? 'agenda-atajo' : 'agenda'} />
-        </Suspense>
-      )}
-      <p className="map-cta">
-        <Link to={mapaHref} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
-          {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
-        </Link>
-      </p>
-      {conResumen && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
+      {/* Una sola fila: Mandar al grupo (si hay planes) + mapa + Compartir. Si hay "Mandar al grupo", sobra el otro WhatsApp. */}
+      <div className="acciones-fila">
+        {(conResumen || !landing) && (
+          <Suspense fallback={null}>
+            <Resumen landing={landing} events={events} today={today} parte="compartir" />
+          </Suspense>
+        )}
+        <p className="map-cta">
+          <Link to={mapaHref} className="btn btn--secondary btn--small" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
+            {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
+          </Link>
+        </p>
+        {conResumen && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
+      </div>
       {conResumen && landing?.when === 'weekend' && <CalendarSubscribe />}
 
       {scoped.length === 0 ? (
@@ -519,52 +557,97 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             />
           </div>
 
-          {/* 1 · Cuándo: una sola tira de días que se desliza. */}
-          <ScrollRail scrollerRef={stripRef} railClassName="day-rail" moreLabel="días" role="group" aria-label="¿Cuándo?">
-            <button
-              type="button"
-              className="day day--preset"
-              aria-pressed={!searching && when === 'all'}
-              onClick={() => setWhen('all')}
-            >
-              Todo
-            </button>
-            <button
-              type="button"
-              className="day day--preset"
-              aria-pressed={!searching && when === 'weekend'}
-              onClick={() => setWhen('weekend')}
-            >
-              Este finde
-            </button>
-            {days.map((d, i) => (
+          {/* 1 · Cuándo (dueño, 18/12/2026: "el UX de los días está horrible"). Arriba, cuatro atajos con cuántos planes
+              hay; abajo, el calendario de dos semanas: el finde marcado, las fechas especiales con su nombre, el cambio
+              de mes y, al final, el calendario completo. Nada de puntos sin explicar. */}
+          <div className="cuando" role="group" aria-label="¿Cuándo?">
+            <div className="cuando-atajos">
+              {atajos.slice(0, 3).map((a) => (
+                <button key={a.id} type="button" className="atajo" aria-label={`${a.label}, ${planes(a.n)}`} aria-pressed={a.on} onClick={a.go} data-ev="filtro" data-ev-type="agenda" data-ev-label={`cuando_${a.id}`}>
+                  <span className="atajo-nombre">{a.label}</span>
+                  <span className="atajo-n">{planes(a.n)}</span>
+                </button>
+              ))}
               <button
-                key={d.iso}
                 type="button"
-                className={d.count === 0 ? 'day day--empty' : 'day'}
-                aria-pressed={selectedDay === d.iso}
-                aria-label={`${i === 0 ? 'Hoy, ' : ''}${formatLongDay(d.iso)}: ${d.count === 1 ? '1 actividad' : `${d.count} actividades`}${d.free > 0 && !onlyFree ? `, ${d.free} gratis` : ''}`}
-                onClick={() => setWhen(i === 0 ? 'today' : d.iso)}
+                className="atajo atajo--otro"
+                aria-label={otroDia && selectedDay ? `${formatDayFrom(selectedDay, today)}, ${planes(filterEvents(scoped, selectedDay, today).length)}` : 'Otro día: abrir el calendario'}
+                aria-pressed={otroDia}
+                aria-expanded={calendarioAbierto}
+                aria-controls="agenda-dias"
+                onClick={() => setVerDias((v) => !v || otroDia)}
+                data-ev="filtro"
+                data-ev-type="agenda"
+                data-ev-label="cuando_otro"
               >
-                <span className="day-name">{i === 0 ? 'hoy' : d.weekday}</span>
-                <span className="day-number">{d.day}</span>
-                {d.free > 0 && !onlyFree && <span className="day-free" aria-hidden="true" />}
+                <span className="atajo-nombre">{otroDia && selectedDay ? formatDayFrom(selectedDay, today) : 'Otro día'}</span>
+                <span className="atajo-n">{otroDia && selectedDay ? planes(filterEvents(scoped, selectedDay, today).length) : 'Calendario'}</span>
               </button>
-            ))}
-            <label className={selectedDay && !inStrip ? 'day-other day-other--on' : 'day-other'}>
-              <span>Otra fecha</span>
-              <input
-                type="date"
-                min={today}
-                max={lastSelectableDay(today)}
-                value={selectedDay && !inStrip ? selectedDay : ''}
-                onChange={(ev) => {
-                  const picked = ev.target.value;
-                  if (picked && picked >= today && picked <= lastSelectableDay(today)) setWhen(picked === today ? 'today' : picked);
-                }}
-              />
-            </label>
-          </ScrollRail>
+              {atajos.slice(3).map((a) => (
+                <button key={a.id} type="button" className="atajo" aria-label={`${a.label}, ${planes(a.n)}`} aria-pressed={a.on} onClick={a.go} data-ev="filtro" data-ev-type="agenda" data-ev-label={`cuando_${a.id}`}>
+                  <span className="atajo-nombre">{a.label}</span>
+                  <span className="atajo-n">{planes(a.n)}</span>
+                </button>
+              ))}
+            </div>
+            <div id="agenda-dias" hidden={!calendarioAbierto}>
+            <ScrollRail scrollerRef={stripRef} railClassName="day-rail" moreLabel="días" aria-label="Elegí un día">
+              {days.map((d, i) => {
+                const especial = especiales.get(d.iso);
+                const finde = d.weekday === 'sáb' || d.weekday === 'dom';
+                return (
+                  <Fragment key={d.iso}>
+                    {i > 0 && d.day === '1' && (
+                      <span className="day-mes" aria-hidden="true">
+                        {MONTHS[Number(d.iso.slice(5, 7)) - 1]!.slice(0, 3)}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      className={['day', finde && 'day--finde', d.count === 0 && 'day--empty', especial && 'day--especial'].filter(Boolean).join(' ')}
+                      aria-pressed={selectedDay === d.iso}
+                      aria-label={`${i === 0 ? 'Hoy, ' : ''}${formatLongDay(d.iso)}${especial ? ` (${especial})` : ''}: ${d.count === 1 ? '1 actividad' : `${d.count} actividades`}`}
+                      onClick={() => setWhen(i === 0 ? 'today' : d.iso)}
+                    >
+                      <span className="day-name">{i === 0 ? 'hoy' : d.weekday}</span>
+                      <span className="day-number">{d.day}</span>
+                      <span className="day-tag">{especial ?? (d.count > 0 ? d.count : '–')}</span>
+                    </button>
+                  </Fragment>
+                );
+              })}
+              <label className={selectedDay && !inStrip ? 'day day--otra day-other--on' : 'day day--otra'}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" focusable="false">
+                  <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+                </svg>
+                <span className="day-tag">{selectedDay && !inStrip ? formatDayFrom(selectedDay, today) : 'Otra fecha'}</span>
+                <input
+                  type="date"
+                  aria-label="Elegir otra fecha"
+                  min={today}
+                  max={lastSelectableDay(today)}
+                  value={selectedDay && !inStrip ? selectedDay : ''}
+                  onClick={(ev) => {
+                    try {
+                      ev.currentTarget.showPicker?.();
+                    } catch {
+                      // Navegadores viejos: queda el campo de fecha común.
+                    }
+                  }}
+                  onChange={(ev) => {
+                    const picked = ev.target.value;
+                    if (picked && picked >= today && picked <= lastSelectableDay(today)) setWhen(picked === today ? 'today' : picked);
+                  }}
+                />
+              </label>
+            </ScrollRail>
+            </div>
+          </div>
+          {fechasFila && (
+            <Suspense fallback={null}>
+              <Fechas today={today} fila donde={landing ? 'agenda-atajo' : 'agenda'} />
+            </Suspense>
+          )}
 
           {/* 2 · Qué: categorías como pestañas con ícono, en una fila. */}
           {categories.length > 1 && !landing && (
@@ -595,7 +678,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               <button
                 type="button"
                 className="btn btn--chip"
-                data-ev="filter"
+                data-ev="filtro"
+                data-ev-type="agenda"
                 data-ev-id="seguir_donde_estabas"
                 onClick={() => {
                   setZone(ultimos.zone);
@@ -713,7 +797,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                   <li key={e.id}>
                     <Link to={agendaPath(e.id)} className="city-item" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="ultimos_dias">
                       <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
-                      <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDay(e.end)}`}</span>
+                      <span className="city-when">{e.end === today ? 'Termina hoy' : `Hasta el ${formatDayFrom(e.end, today)}`}</span>
                       <span className="city-title">{displayTitle(e.title)}</span>
                       <span className="city-where">
                         {e.category}
@@ -761,20 +845,40 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
               )}
             </div>
           ) : fixedCategory || searching ? (
-            <ul className="card-list">
-              {visible.map((e) => (
-                <li key={e.id}>
-                  <EventCard event={e} today={today} day={cardDay(e)} headingLevel={2} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="card-list">
+                {visible.map((e, i) => (
+                  <Fragment key={e.id}>
+                    <li>
+                      <EventCard event={e} today={today} day={cardDay(e)} headingLevel={2} />
+                    </li>
+                    {i === 2 && <EspacioEnLista espacio="listado-tarjeta" seccion="agenda" />}
+                    {i === 11 && visible.length > 12 && <EspacioEnLista espacio="listado-banner" seccion="agenda" />}
+                  </Fragment>
+                ))}
+              </ul>
+              <EspacioPublicitario espacio="listado-final" seccion="agenda" />
+            </>
           ) : (
             // Agenda general: separada en secciones por categoría.
             // El destacado ya está arriba: no se repite en su categoría.
-            groupByCategory(visible.filter((e) => e.id !== destacado?.id && !terminan.some((u) => u.id === e.id))).map(({ category, events: list }) => {
+            // Anuncios entre secciones (la fila se desliza en el celular): después del 3.er resultado, después del 12 y al final.
+            (() => {
+              const grupos = groupByCategory(visible.filter((e) => e.id !== destacado?.id && !terminan.some((u) => u.id === e.id)));
+              let acum = 0;
+              let tarjetaEn = -1;
+              let bannerEn = -1;
+              const total = grupos.reduce((n, g) => n + Math.min(g.events.length, SECTION_PREVIEW), 0);
+              grupos.forEach((g, gi) => {
+                acum += Math.min(g.events.length, SECTION_PREVIEW);
+                if (tarjetaEn < 0 && acum >= 3) tarjetaEn = gi;
+                else if (bannerEn < 0 && tarjetaEn >= 0 && acum > 12 && total > 12) bannerEn = gi;
+              });
+              return grupos.map(({ category, events: list }, gi) => {
               const headingId = `cat-${CATEGORY_INFO[category].slug}`;
               return (
-                <section key={category} className="agenda-section" aria-labelledby={headingId}>
+                <Fragment key={category}>
+                <section className="agenda-section" aria-labelledby={headingId}>
                   <div className="section-head">
                     <h2 id={headingId} className="section-title">
                       {CATEGORY_INFO[category].label} <span className="section-count">{list.length}</span>
@@ -802,8 +906,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                     )}
                   </ul>
                 </section>
+                {gi === tarjetaEn && <EspacioPublicitario espacio="listado-tarjeta" seccion="agenda" />}
+                {gi === bannerEn && <EspacioPublicitario espacio="listado-banner" seccion="agenda" />}
+                {gi === grupos.length - 1 && <EspacioPublicitario espacio="listado-final" seccion="agenda" />}
+                </Fragment>
               );
-            })
+              });
+            })()
           )}
           </div>
           </PhotoScope>
@@ -855,9 +964,16 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           Fuente: <a href={SOURCE_URL}>{SOURCE_NAME}</a> ({SOURCE_LICENSE}).
         </p>
       )}
-      <p className="agenda-source">
-        ¿Organizás algo en la ciudad? <a href={contactLink('Quiero sumar mi evento')} data-ev="contact_click" data-ev-label="sumar_evento">Sumá tu evento</a>.
-      </p>
+      {/* Publicá tu evento: subsección de la Agenda (dueño, 17/12/2026). */}
+      <aside className="agenda-publica" aria-labelledby="agenda-publica-titulo">
+        <div>
+          <h2 id="agenda-publica-titulo">¿Organizás un evento en la Ciudad?</h2>
+          <p>Sumalo gratis a la agenda. Lo revisa una persona y los mejores salen también en redes.</p>
+        </div>
+        <Link to={PUBLICA_EVENTO_PATH} className="btn btn--primary" data-ev="select_content" data-ev-type="publica_evento" data-ev-label="agenda">
+          Publicá tu evento
+        </Link>
+      </aside>
     </div>
   );
 }

@@ -6,7 +6,7 @@ description: Use when packaging a Che, hagamos post for each network's internal 
 # Empaquetador SEO para redes
 
 Las redes son buscadores: la gente escribe "qué hacer en Buenos Aires este finde" en TikTok, Instagram y YouTube.
-Lo usa `redes-empaquetado` (las cuatro redes) al empaquetar, después
+Lo usa `redes-empaquetado` (las cinco redes) al empaquetar, después
 de `humanizer-editor`. Manda `docs/REDES_PLAYBOOK.md` §6 (caption) y las reglas de la marca.
 
 ## 1. Palabra clave de la pieza

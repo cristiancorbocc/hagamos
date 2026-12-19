@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "22:00",
+  "pillar": "Plan para hoy",
+  "estilo": "noche",
+  "link": "https://www.chehagamos.com/lugares/el-tropezon",
+  "barrio": "Balvanera",
+  "formatoEditorial": "historia",
+  "motor": {
+    "modo": "exploracion"
+  },
+  "sources": [
+    "src/places/places.ts#el-tropezon",
+    "src/places/details.ts#el-tropezon",
+    "src/places/places.ts#el-tokio",
+    "src/places/details.ts#el-tokio",
+    "src/places/places.ts#salon-marabu",
+    "src/places/details.ts#salon-marabu"
+  ],
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "experimento": {
+    "hipotesis": "Un paseo de fotos reales con un dato de fecha en el gancho retiene más de noche que una lista, como la historia con paseo del 10/12 (IG 123 contra 52).",
+    "cambio": "Historia en paseo de fotos reales: tres lugares con historia y gancho de dato (1896), a las 22:00"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Un puchero desde 1896? Tres lugares con historia",
+      "subtitle": "De Balvanera a Villa Santa Rita"
+    },
+    {
+      "kind": "item",
+      "title": "El Tropezón",
+      "lines": [
+        "Restaurante fundado en 1896.",
+        "Famoso por su puchero de gallina."
+      ],
+      "photo": "/lugares/el-tropezon.webp",
+      "credit": "Foto: Kritzolina / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "El Tokio",
+      "lines": [
+        "Bar de esquina abierto en 1930.",
+        "Conserva su toldo histórico."
+      ],
+      "photo": "/lugares/el-tokio.webp",
+      "credit": "Foto: Sangianense / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "item",
+      "title": "Salón Marabú",
+      "lines": [
+        "Salón histórico del tango sobre la calle Maipú.",
+        "Recibe milongas durante la semana."
+      ],
+      "photo": "/lugares/salon-marabu.webp",
+      "credit": "Foto: Jorge Royan / Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu próxima salida",
+      "subtitle": "Más historia en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Un puchero desde 1896? Tres lugares con historia en Buenos Aires.\n\nEl Tropezón (Balvanera): restaurante fundado en 1896, famoso por su puchero de gallina\nEl Tokio (Villa Santa Rita): bar de esquina abierto en 1930, con su toldo histórico\nSalón Marabú (San Nicolás): salón histórico del tango, con milongas durante la semana\n\nConfirmá días y horarios en la fuente. Guardalo para tu próxima salida.\n\nMás historia en chehagamos.com (link en la bio).\n\n#buenosaires #historia #quehacerenbuenosaires",
+    "alt": [
+      "Portada: tres lugares con historia en Buenos Aires.",
+      "El Tropezón, restaurante de 1896 en Balvanera.",
+      "El Tokio, bar de esquina de 1930 con su toldo histórico.",
+      "Salón Marabú, salón histórico del tango sobre Maipú.",
+      "Cierre: guardalo para tu próxima salida. Más historia en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 lugares con historia en Buenos Aires",
+    "caption": "El Tropezón, El Tokio y el Salón Marabú. Guardalo. Más en chehagamos.com #buenosaires #historia #quehacerenbuenosaires"
+  },
+  "youtube": {
+    "title": "3 lugares con historia en Buenos Aires, desde 1896 #Shorts",
+    "description": "Tres lugares con historia: El Tropezón, El Tokio y Salón Marabú. Más: https://www.chehagamos.com/lugares/el-tropezon\n\n#buenosaires #historia"
+  },
+  "facebook": {
+    "text": "¿Un puchero desde 1896? Tres lugares con historia: El Tropezón (Balvanera), El Tokio (Villa Santa Rita) y Salón Marabú (San Nicolás). Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/el-tropezon"
+  },
+  "voz": {
+    "quien": "elena",
+    "cierre": "innovar",
+    "perfil": "charla",
+    "bloques": [
+      "¿Un puchero de 1896? Existe, y hay más lugares así.",
+      "*El Tropezón*, en Balvanera, abrió en 1896. Famoso por su puchero.",
+      "*El Tokio*, en Villa Santa Rita, es un bar de 1930.",
+      "Y el *Salón Marabú*, un salón del tango sobre la calle Maipú."
+    ]
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 4,
+    "rol": "cierra",
+    "ancla": {
+      "stem": "2026-12-14-3",
+      "publishAt": "08:00",
+      "barrio": "San Telmo"
+    }
+  },
+  "formato": "paseo",
+  "retirada": {
+    "fecha": "2026-12-14",
+    "motivo": "Turno de las 22:00 cedido al manifiesto de marca (formato 14), pedido del dueño el 14/12: \"Este último vídeo quiero que salga mañana\"."
+  }
+}

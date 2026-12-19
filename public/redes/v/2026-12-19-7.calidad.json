@@ -1,0 +1,25 @@
+{
+  "guion": "96c98645c3ff1e9a",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3736048,
+  "seconds": 43.4,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Rocket», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:04:52.373Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "d20fd10d18226f079554c88f3bf7d9e57e59359c90c0132f1e55a929c20b2514"
+}

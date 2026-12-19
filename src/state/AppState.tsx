@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { trackEvent } from '../analytics/analytics';
+import { abrirSalida, LISTA_PRIMERA_VEZ, primeraVezEnLista } from '../salida/miSalida';
 import { getCatalogAll, subscribeCatalogExtra } from '../content/catalogExtra';
 import { personalizationFrom } from '../domain/personalization';
 import { DEFAULT_PREFERENCES, MAX_RESULTS, recommend } from '../domain/recommender';
@@ -294,7 +295,7 @@ export function AppStateProvider({
       const prev = guestRef.current.bookmarks?.[`${kind}:${id}`];
       if (prev) {
         commitGuest((d) => withoutBookmark(d, kind, id));
-        announce('Sacado de guardadas.', {
+        announce('Sacado de tu lista.', {
           label: 'Deshacer',
           run: () => {
             commitGuest((d) => withRestoredBookmark(d, prev));
@@ -306,8 +307,13 @@ export function AppStateProvider({
       if (isBookmarked(guestRef.current, kind, id)) return;
       commitGuest((d) => withBookmark(d, kind, id, now()));
       trackEvent('save_plan', { content_type: kind === 'evento' ? 'event' : 'place', item_id: id });
+      // La primera vez, cómo funciona Mi lista y el atajo para verla (dueño, 15/12/2026).
+      if (primeraVezEnLista()) {
+        announce(LISTA_PRIMERA_VEZ, { label: 'Ver mi lista', run: abrirSalida });
+        return;
+      }
       // Con Deshacer (07/12/2026): un toque de más en la lista no obliga a ir a Guardadas a sacarlo.
-      announce(`Guardado en tu lista (${persistNote}).`, {
+      announce(`Sumado a tu lista (${persistNote}).`, {
         label: 'Deshacer',
         run: () => {
           commitGuest((d) => withoutBookmark(d, kind, id));

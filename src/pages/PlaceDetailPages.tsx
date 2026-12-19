@@ -3,6 +3,7 @@ import { BLOG_TAGS, postPath, postText, visiblePosts, type Post } from '../blog/
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { BookmarkToggle } from '../components/BookmarkToggle';
 import { PedirFoto } from '../components/PedirFoto';
+import { MejorarFicha } from '../components/MejorarFicha';
 import { PageHeading } from '../components/PageHeading';
 import { PlaceCard, PlacePhoto } from '../components/PlaceCard';
 import { PlanThumb } from '../components/PlanThumb';
@@ -15,7 +16,7 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sor
 import { todayInBuenosAires } from '../events/importer';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
-import { selloDeTarjeta, selloInfo, sellosDe } from '../places/gastronomia';
+import { esGastronomia, selloDeTarjeta, selloInfo, sellosDe } from '../places/gastronomia';
 import { barriosVecinos, barrioCentro, barrioIntroDe, barrioPaginaDeSlug, km, kmTexto } from '../places/barrios';
 import { PLACES, PLACES_PATH, barrioPath, placeMapUrl, placePath, type Place } from '../places/places';
 import { EN_PLACE_SLUGS } from '../places/enIds';
@@ -25,6 +26,7 @@ import { TYPE_PAGES, placesOfType, typeGroup, typePageBySlug, typePageOf, typePa
 import { CombineNearby } from '../components/CombineNearby';
 import { nearbyCombos, placeCoords } from '../places/nearby';
 import { INTENCIONES, PLANES_PATH, planPath, planSets } from '../planes/planes';
+import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link } from '../router';
 import { hoyPath, tieneHoy } from '../hoy/paths';
 import { NotFoundPage } from './NotFoundPage';
@@ -95,7 +97,7 @@ function AgendaList({ barrio }: { barrio: string }) {
   );
 }
 
-/** Barrio sin planes con fecha en 30 días: los más cercanos de los barrios vecinos, con el barrio y la distancia. */
+/** Barrio sin actividades con fecha en 30 días: los más cercanos de los barrios vecinos, con el barrio y la distancia. */
 function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
   const c = barrioCentro(barrio);
   const end = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10) + 30)).toISOString().slice(0, 10);
@@ -115,7 +117,7 @@ function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
       <h2 id="agenda-cerca">Planes cerca de {barrio}</h2>
       {cerca.length > 0 ? (
         <>
-          <p>Por ahora no hay planes con fecha en {barrio}. Estos son los más cercanos, en los barrios de al lado:</p>
+          <p>Por ahora no hay actividades con fecha en {barrio}. Estos son los más cercanos, en los barrios de al lado:</p>
           <ul className="link-list">
             {cerca.map(({ e, d }) => (
               <li key={e.id}>
@@ -129,7 +131,7 @@ function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
           </ul>
         </>
       ) : (
-        <p>Por ahora no hay planes con fecha en {barrio} ni en los barrios de al lado. Mirá la agenda de toda la ciudad.</p>
+        <p>Por ahora no hay actividades con fecha en {barrio} ni en los barrios de al lado. Mirá la agenda de toda la ciudad.</p>
       )}
       <p>
         <Link to="/agenda" className="section-link">
@@ -378,7 +380,10 @@ function PlaceDetail({ place: p }: { place: Place }) {
       )}
       {/* Galería de 2 o 3 fotos (dueño, 07/12/2026): exactas de Commons; si faltan, de referencia con "Foto ilustrativa". */}
       <PlaceGallery place={p} />
+      {/* ¿Es tu lugar? (dueño, 15/12/2026): fotos y datos por mail, validados por el mail publicado del lugar. */}
+      {esGastronomia(p) && <MejorarFicha lugar={p} />}
       <QuickActions watch={actionsRef} whatsappHref={`https://wa.me/?text=${encodeURIComponent(placeWhatsappText(p))}`} mapsHref={placeMapUrl(p)} title={p.name} type="place" id={p.id} />
+      <EspacioPublicitario espacio="ficha-banner" seccion="lugares" />
       <p className="agenda-source">
         {p.verified && d?.source && (
           <>
@@ -414,6 +419,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
       )}
       <GuidesList posts={guides} />
       <Faq items={placeFaq(p)} />
+      <EspacioPublicitario espacio="ficha-final" seccion="lugares" />
       </div>
       </div>
     </article>
@@ -502,7 +508,7 @@ function BarrioPage({ barrio }: { barrio: string }) {
         <h2 id="lugares-barrio">Lugares para ir en {barrio}</h2>
         {places.length === 0 && (
           <p>
-            Todavía no sumamos lugares de {barrio} a la guía: los vamos agregando con fuente abierta. Mientras tanto, mirá los planes y los barrios de al lado, o <Link to={PLACES_PATH}>todos los lugares</Link>.
+            Todavía no sumamos lugares de {barrio} a la guía: los vamos agregando con fuente abierta. Mientras tanto, mirá las actividades y los barrios de al lado, o <Link to={PLACES_PATH}>todos los lugares</Link>.
           </p>
         )}
         <ul className="card-list">

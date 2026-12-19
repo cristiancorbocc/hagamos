@@ -1,0 +1,25 @@
+{
+  "guion": "d54abc480f524507",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4934361,
+  "seconds": 40.4,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "mito-o-verdad",
+    "musica": "Música propia (afro groove 100), cortina fija"
+  },
+  "at": "2026-12-14T07:19:48.410Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f721c278ad56e965cba7b3e36fb8bae384605e5a4e1f3e014ea57066239e71f9"
+}

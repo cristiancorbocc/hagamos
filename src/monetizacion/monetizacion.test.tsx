@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { seoPages } from '../seo/meta';
+import { matchRoute } from '../router';
+import { ALL_MISSIONS } from '../content/catalog';
+import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_DESTACADO, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
+import { CONTACT_EMAIL, PUBLICIDAD_ASUNTO, publicidadLink } from '../config/site';
+import { FORMATOS_PUBLICIDAD } from '../pages/LegalPages';
+import { CIVITATIS_AFILIADO, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, urlConUtm } from './config';
+
+const URL_OK = 'https://www.civitatis.com/es/buenos-aires/';
+
+describe('monetización (apagada por defecto)', () => {
+  it('viene apagada', () => {
+    expect(CIVITATIS_AFILIADO).toBe('');
+    expect(civitatisUrl(URL_OK)).toBeNull();
+  });
+
+  it('link apagado no dibuja nada', () => {
+    const { container } = render(<AfiliadoLink url={URL_OK}>Tour</AfiliadoLink>);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('link prendido: etiqueta visible, sponsored y código; no arma links a otros dominios', () => {
+    render(<AfiliadoLink url={URL_OK} codigo="ABC123">Tour</AfiliadoLink>);
+    const a = screen.getByRole('link', { name: 'Tour' });
+    expect(a.getAttribute('rel')).toContain('sponsored');
+    expect(a).toHaveAttribute('target', '_blank');
+    expect(a.getAttribute('href')).toBe(`${URL_OK}?aid=ABC123`);
+    expect(screen.getByText(ETIQUETA_AFILIADO)).toBeInTheDocument();
+    expect(civitatisUrl('https://evil.example/?x=1', 'ABC123')).toBeNull();
+    expect(civitatisUrl('http://www.civitatis.com/', 'ABC123')).toBeNull();
+  });
+
+  it('Destacado: sin datos no se ve; con datos lleva la etiqueta', () => {
+    const vacio = render(<DestacadoCard destacado={null} />);
+    expect(vacio.container).toBeEmptyDOMElement();
+    render(<DestacadoCard destacado={{ nombre: 'Sala X', texto: 'Texto', url: 'https://example.com/' }} />);
+    expect(screen.getByText(ETIQUETA_DESTACADO)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver más' }).getAttribute('rel')).toContain('sponsored');
+  });
+
+  it('la página /como-nos-financiamos existe con título y descripción', () => {
+    expect(matchRoute('/como-nos-financiamos')).toEqual({ name: 'legal', page: 'como-nos-financiamos' });
+    const p = seoPages(ALL_MISSIONS).find((x) => x.path === '/como-nos-financiamos');
+    expect(p?.title).toMatch(/financia/i);
+    expect(p?.description?.length).toBeGreaterThan(50);
+    expect(`${p?.title} ${p?.description}`).not.toMatch(/\bapp\b/i);
+  });
+
+  it('/publicidad (17/12/2026): contacto solo por mail con el asunto que lee el robot, media kit y sin precios', () => {
+    expect(matchRoute('/publicidad')).toEqual({ name: 'legal', page: 'publicidad' });
+    const p = seoPages(ALL_MISSIONS).find((x) => x.path === '/publicidad');
+    expect(p?.title).toMatch(/Publicit/);
+    expect(publicidadLink()).toContain(`subject=${encodeURIComponent(PUBLICIDAD_ASUNTO)}`);
+    expect(publicidadLink().startsWith(`mailto:${CONTACT_EMAIL}?`)).toBe(true);
+    expect(FORMATOS_PUBLICIDAD.length).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('patrocinio de /juegos', () => {
+  it('sin patrocinio no dibuja nada', () => {
+    const { container } = render(<PatrocinioJuegosCard p={null} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('cupón en el texto, sin ticket, etiqueta Patrocinado y link sponsored con las 4 UTMs', () => {
+    render(<PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />);
+    expect(screen.getByText(ETIQUETA_PATROCINADO)).toBeInTheDocument();
+    expect(screen.getByText('CHEHAGAMOS')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).toBeNull();
+    const a = screen.getByRole('link', { name: /Alquilá en Boardbuster/ });
+    expect(a.getAttribute('rel')).toContain('sponsored');
+    const u = new URL(a.getAttribute('href') ?? '');
+    expect(u.hostname).toBe('boardbusterar.com');
+    expect(Object.fromEntries(u.searchParams)).toEqual({ ...UTM_PATROCINIO });
+    expect(urlConUtm('http://boardbusterar.com/')).toBeNull();
+  });
+});

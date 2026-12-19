@@ -47,6 +47,13 @@ export function monthEvents(events: readonly AgendaEvent[], ym: string, today: s
   );
 }
 
+/** Lo que empieza después de ese mes (más próximo primero): se enlaza desde la página del último mes con agenda para que ninguna actividad quede huérfana. */
+export function masAdelante(events: readonly AgendaEvent[], ym: string): AgendaEvent[] {
+  const fin = lastDay(ym);
+  // También entra lo que empezó antes pero tiene días sueltos más adelante (p. ej. una función el 13/12 y otra el 14/02).
+  return events.filter((e) => e.start > fin || (e.days ?? []).some((d) => d > fin)).sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, 'es'));
+}
+
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const join = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`);
 const label = (e: AgendaEvent) => {

@@ -6,7 +6,7 @@ import { ROBOTS } from '../../scripts/lib/alarma.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { pasosDeWorkflow, workflowProblems } from '../../scripts/security/gate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { CODIGO_SITIO, RAMA_PRUEBA, baseDe, commitEnElAire, compuerta, construyeCloudflare, decidir, pendientes, pideDeploy } from '../../scripts/subida/cloudflare.mjs';
+import { CODIGO_SITIO, CRON_DIA_NUEVO, RAMA_PRUEBA, baseDe, commitEnElAire, compuerta, construyeCloudflare, decidir, pendientes, pideDeploy } from '../../scripts/subida/cloudflare.mjs';
 
 const leer = (f: string) => readFileSync(f, 'utf8');
 const proyectoGit = (config: Record<string, unknown>) => ({ source: { type: 'github', config: { production_branch: 'main', ...config } } });
@@ -78,6 +78,19 @@ describe('decidir: ¿subir, y adónde?', () => {
     expect(decidir({ ...base, pendientes: ['Redes: turno [skip ci]'] })).toMatchObject({ subir: false });
     expect(decidir({ ...base, pendientes: ['Redes: turno [skip ci]', 'Agenda: 120'] })).toMatchObject({ subir: true, rama: 'main' });
     expect(decidir({ ...base, pendientes: null })).toMatchObject({ subir: true, rama: 'main' });
+  });
+
+  it('a las 00:01 ART sube siempre, aunque main no tenga nada nuevo: la portada amanece con los 3 de hoy (dueño, 19/12)', () => {
+    const base = { hayLlaves: true, evento: 'schedule', cloudflareConstruye: false, diaNuevo: true };
+    expect(decidir({ ...base, pendientes: [] })).toMatchObject({ subir: true, destino: 'produccion', rama: 'main' });
+    expect(decidir({ ...base, pendientes: ['Redes: turno [skip ci]'] })).toMatchObject({ subir: true, rama: 'main' });
+    // Con la construcción de Cloudflare prendida, sigue publicando Cloudflare.
+    expect(decidir({ ...base, cloudflareConstruye: true })).toMatchObject({ subir: false });
+    // El workflow tiene la corrida, con el mismo texto que el script reconoce, y es la medianoche de Buenos Aires.
+    expect(readFileSync('.github/workflows/subida-cloudflare.yml', 'utf8')).toContain(`- cron: '${CRON_DIA_NUEVO}'`);
+    const [min, hora] = CRON_DIA_NUEVO.split(' ').map(Number);
+    expect((hora - 3 + 24) % 24).toBe(0);
+    expect(min).toBeLessThan(5);
   });
 
   it('se comprueba en el sitio real o en la vista previa de prueba', () => {

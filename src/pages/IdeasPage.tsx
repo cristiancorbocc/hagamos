@@ -1,8 +1,9 @@
-import { useEffect, useRef, type FormEvent } from 'react';
+import { Fragment, useEffect, useRef, type FormEvent } from 'react';
 import { ChoiceGroup, type Choice } from '../components/ChoiceGroup';
 import { ExploreTiles } from '../components/ExploreTiles';
 import { todayInBuenosAires } from '../events/importer';
 import { MissionCard } from '../components/MissionCard';
+import { EspacioEnLista, EspacioPublicitario } from '../monetizacion/Anuncio';
 import { PageHeading } from '../components/PageHeading';
 import { IdeasTabs } from '../components/IdeasTabs';
 import {
@@ -302,7 +303,7 @@ function ResultsView() {
 
       {result.recycled && n > 0 && (
         <p className="notice notice--info">
-          Ya te mostramos todos los planes para esta búsqueda. Acá van de nuevo los que mejor encajan.
+          Ya te mostramos todas las ideas para esta búsqueda. Acá van de nuevo los que mejor encajan.
         </p>
       )}
 
@@ -324,12 +325,17 @@ function ResultsView() {
         <>
           <p className="results-intro">Elegí el que más te cope. Lo podés adaptar o pasar a otro.</p>
           <ul className="card-list">
-            {missions.map((m) => (
-              <li key={m.id}>
-                <MissionCard mission={m} />
-              </li>
+            {missions.map((m, i) => (
+              <Fragment key={m.id}>
+                <li>
+                  <MissionCard mission={m} />
+                </li>
+                {i === 2 && <EspacioEnLista espacio="listado-tarjeta" seccion="ideas" />}
+                {i === 11 && missions.length > 12 && <EspacioEnLista espacio="listado-banner" seccion="ideas" />}
+              </Fragment>
             ))}
           </ul>
+          <EspacioPublicitario espacio="listado-final" seccion="ideas" />
         </>
       )}
 

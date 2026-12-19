@@ -5,14 +5,16 @@
 // el carril de redes: validate.mjs frena la pieza en el turno y reemplazo.mjs la cambia por una reserva en el mismo
 // horario. Acá queda como aviso: una anotación "warning" del test (abajo).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { POSTS } from '../blog/posts';
 import { PLACES } from '../places/places';
 import { matchRoute } from '../router';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { idsDeAgenda, queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
+import { esFormatoViejo, idsDeAgenda, queueStems, validatePost, validateReply } from '../../scripts/social/validate.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytLeft, ytMetadata, ytQuotaDay } from '../../scripts/social/publish.mjs';
+import { YT_DAILY, YT_POR_CORRIDA, esCuotaYoutube, facebookLink, fbText, goesToFacebook, goesToYoutube, igBase, isDue, metaReason, ytArchivo, ytLeft, ytMetadata, ytNormal, ytProgramada, ytQuotaDay, ytUrl } from '../../scripts/social/publish.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { repostIgProblems } from '../../scripts/social/validate.mjs';
 
 const DIR = 'content/social/cola';
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.json')) : [];
@@ -48,7 +50,12 @@ describe('cola de redes', () => {
   it.for(files)('%s pasa el control', async (f, { annotate }) => {
     const post = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
     expect(post.date).toBe(f.slice(0, 10));
-    const forma: string[] = validatePost(post, { sinAgenda: true });
+    // Formato viejo desde el 16/12/2026: no sale (publish.mjs la saltea), así que no se controla (dueño, 14/12).
+    if (esFormatoViejo(post)) {
+      await annotate('formato viejo: no sale');
+      return;
+    }
+    const forma: string[] = validatePost(post, { sinAgenda: true, stem: f.slice(0, -5) });
     expect(forma).toEqual([]);
     if (yaSalio(f)) return;
     expect(linkExists(post.link), post.link).toBe(true);
@@ -111,7 +118,9 @@ describe('video del día (reels y TikTok)', () => {
     expect(slideSeconds({ kind: 'item', title: 'x '.repeat(60) })).toBe(6);
     const slow: string[] = videoArgs(['a.jpg', 'b.jpg'], 'o.mp4', [5, 3]);
     expect(slow[slow.indexOf('-filter_complex') + 1]).toContain('offset=4.60');
-    expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(false);
+    // Desde el 14/12/2026 Instagram es solo reels: un carrusel también lleva video (antes de esa fecha, no).
+    expect(needsVideo({ date: '2026-12-12', instagram: { format: 'carousel' } })).toBe(false);
+    expect(needsVideo({ date: '2099-01-01', instagram: { format: 'carousel' } })).toBe(true);
     expect(needsVideo({ date: '2099-01-01', instagram: { format: 'reel' } })).toBe(true);
     expect(needsVideo({ date: '2099-01-01', tiktok: { format: 'video' } })).toBe(true);
     const args: string[] = videoArgs(['a.jpg', 'b.jpg', 'c.jpg'], 'out.mp4');
@@ -324,6 +333,28 @@ describe('YouTube Shorts', () => {
     expect(ytMetadata(versus, 'cualquiera').status.privacyStatus).toBe('public');
     expect(ytMetadata(versus, 'unlisted').status.privacyStatus).toBe('unlisted');
   });
+  // Formato 15 (dueño, 14/12/2026: «Programa este contenido para el día viernes a las 9am»): el largo horizontal va solo
+  // a YouTube, sin #Shorts, desde content/youtube/ (pesa más que el tope de Cloudflare) y sale a la hora programada.
+  it('el largo horizontal sube solo a YouTube, sin #Shorts, privado y programado para su hora', () => {
+    const largo = { date: '2026-12-18', publishAt: '08:00', slides: [], piezaDelDueno: { aprobada: '2026-12-14' }, facebook: { skip: true }, youtube: { formato: 'normal', video: 'content/youtube/escapadas-5-menos-2h.mp4', programar: '09:00', title: '5 escapadas a menos de 2 horas de Buenos Aires', description: 'Capítulos…' } };
+    expect(ytNormal(largo)).toBe(true);
+    expect(goesToYoutube(largo)).toBe(true);
+    expect(goesToFacebook(largo)).toBe(false);
+    expect(ytArchivo(largo, 'public/redes/v/x.mp4')).toBe('content/youtube/escapadas-5-menos-2h.mp4');
+    expect(ytUrl(largo, 'abc')).toBe('https://www.youtube.com/watch?v=abc');
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-14T12:00:00Z'));
+    expect(ytProgramada(largo)).toBe('2026-12-18T12:00:00.000Z');
+    // Turno atrasado: si la hora ya pasó, sale pública al subir (YouTube rechaza un publishAt en el pasado).
+    expect(ytProgramada(largo, Date.parse('2026-12-18T12:05:00Z'))).toBeNull();
+    const m = ytMetadata(largo);
+    vi.useRealTimers();
+    expect(m.snippet.title).toBe('5 escapadas a menos de 2 horas de Buenos Aires');
+    expect(m.status).toMatchObject({ privacyStatus: 'private', publishAt: '2026-12-18T12:00:00.000Z' });
+    // Sin hora válida no se programa: sale pública al subir, como siempre.
+    expect(ytProgramada({ ...largo, youtube: { ...largo.youtube, programar: '9am' } })).toBeNull();
+    expect(ytNormal({ ...largo, youtube: { ...largo.youtube, video: 'content/otra/x.mp4' } })).toBe(false);
+  });
   // Dueño, 09/12/2026: «quedan horribles las utms». La descripción muestra /yt/<ruta> y el sitio le pone la UTM.
   it('el link de la descripción se lee limpio (www.chehagamos.com/yt/<ruta>) y va una sola vez', async () => {
     // @ts-expect-error script .mjs sin tipos
@@ -407,5 +438,17 @@ describe('youtube: título', () => {
     const { youtubeText } = await import('../../scripts/social/captions.mjs');
     const t = youtubeText({ instagram: { format: 'reel', caption: 'x' }, youtube: { title: 'Un domingo en San Telmo #Shorts' } });
     expect(t?.title).toBe('Un domingo en San Telmo #Shorts');
+  });
+});
+
+describe('repost en Instagram (13/12/2026)', () => {
+  const previos = [{ stem: '2026-12-11-9', linea: 'che, hagamos: qué hacer', at: '2026-12-11T22:42:00Z' }];
+  const post = (extra: object = {}) => ({ instagram: { caption: 'Che, hagamos: qué hacer\nmás' }, ...extra });
+  it('frena la misma primera línea ya publicada en otro turno', () => {
+    expect(repostIgProblems(post(), '2026-12-12-5', previos)).toHaveLength(1);
+  });
+  it('deja pasar el propio turno o el repost declarado', () => {
+    expect(repostIgProblems(post(), '2026-12-10-1', previos)).toEqual([]);
+    expect(repostIgProblems(post({ piezaDelDueno: { repite: true } }), '2026-12-12-5', previos)).toEqual([]);
   });
 });

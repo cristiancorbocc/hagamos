@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "23:00",
+  "pillar": "Plan para hoy",
+  "molde": "marca",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Qué hacemos hoy en Buenos Aires? Che, hagamos #Shorts",
+    "description": "Decí con quién salís y en un toque tenés tres planes en Buenos Aires: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacerenbuenosaires #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-14",
+    "que": "Formato 14 \"Che, hagamos: la marca\" (contenido comercial), pieza 1: el manifiesto (v3, locución corrida y paleta del brandbook). El dueño pidió que salga (14/12: \"Este último vídeo quiero que salga mañana\"). Sale de nuevo el 14/12 a las 23:00 porque a las 22:00 salió con el video equivocado (dueño, 14/12: «El de hoy quiero que salga hoy»).",
+    "musica": "Stylish Beat de prettyjohn1 (Pixabay Music, sin Content ID), cortina fija",
+    "repite": true
+  },
+  "sources": [
+    "https://www.chehagamos.com/",
+    "https://www.chehagamos.com/arma-tu-salida",
+    "https://www.chehagamos.com/agenda",
+    "https://www.chehagamos.com/mapa",
+    "https://www.chehagamos.com/escapadas",
+    "https://www.chehagamos.com/juegos"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Qué hacemos hoy en Buenos Aires?",
+      "subtitle": "Che, hagamos"
+    },
+    {
+      "kind": "closing",
+      "title": "Tu próximo plan, al toque",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca.\n\nCasi mil planes, todo en un mapa, escapadas para el finde y juegos para la mesa. Sin cuenta y sin vueltas.\n\nGuardalo para el próximo finde. Link en la bio 👆\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay).\n\n#buenosaires #quehacerenbuenosaires #planesenbuenosaires #salidas"
+  },
+  "facebook": {
+    "text": "¿Qué hacemos hoy en Buenos Aires? Decí con quién salís y te tiramos tres planes al toque: qué hacer y dónde comer cerca. Casi mil planes, un mapa, escapadas y juegos. Sin cuenta y sin vueltas: https://www.chehagamos.com/\n\nFotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Qué hacemos hoy en Buenos Aires?",
+    "caption": "¿Qué hacemos hoy en Buenos Aires? Te tiramos tres planes al toque.\n¿Con quién salís hoy? Contalo en los comentarios. Más en chehagamos.com #buenosaires #planes #quehacer"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 7,
+    "total": 7,
+    "rol": "cierra"
+  },
+  "creditos": "Fotos (Wikimedia Commons): Deensel CC BY 2.0; amanderson2 CC BY 2.0; Martin St-Amant, Nsimean, TenPinGeek y Leandro Kibisz CC BY-SA 3.0; Pinpa82, Horacio Cambeiro, Leonardovillada, Ka23 13, María Costa, Tadeo GV y Gelpgim22 CC BY-SA 4.0. Música: Stylish Beat, prettyjohn1 (Pixabay)."
+}

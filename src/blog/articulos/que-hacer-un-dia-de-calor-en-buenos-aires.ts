@@ -18,7 +18,11 @@ const post: Post = {
     { type: 'h2', text: '¿A qué hora conviene salir cuando hace calor?' },
     {
       type: 'p',
-      text: 'La regla porteña del verano es simple: el sol fuerte va más o menos del mediodía a las cinco de la tarde, y ahí conviene estar a la sombra o adentro. La mañana temprano y el atardecer son los mejores momentos para caminar. Si el pronóstico anuncia una ola de calor, armá el día al revés de lo habitual: madrugá, pasá la siesta en un lugar fresco y dejá lo más largo para la noche.',
+      text: 'La regla porteña del verano es simple: el sol fuerte va más o menos del mediodía a las cinco de la tarde, y ahí conviene estar a la sombra o adentro. La mañana temprano y el atardecer son los mejores momentos para caminar.',
+    },
+    {
+      type: 'p',
+      text: 'Si el pronóstico anuncia una ola de calor, armá el día al revés de lo habitual: madrugá, pasá la siesta en un lugar fresco y dejá lo más largo para la noche.',
     },
     {
       type: 'table',
@@ -35,13 +39,21 @@ const post: Post = {
     { type: 'h2', text: '¿Dónde hay sombra y verde a la mañana?' },
     {
       type: 'p',
-      text: 'Los parques con árboles grandes son el refugio de las primeras horas. El Jardín Botánico, en Palermo, es el más fresco: senderos angostos y mucha sombra en plena ciudad. El Jardín Japonés tiene agua, puentes y un ritmo tranquilo. Los Bosques de Palermo y el Rosedal son más abiertos, así que conviene ir temprano. La Reserva Ecológica Costanera Sur suma la brisa del río, pero tiene tramos sin sombra: andá con gorra y agua.',
+      text: 'Los parques con árboles grandes son el refugio de las primeras horas. El Jardín Botánico, en Palermo, es el más fresco: senderos angostos y mucha sombra en plena ciudad. El Jardín Japonés tiene agua, puentes y un ritmo tranquilo. Los Bosques de Palermo y el Rosedal son más abiertos, así que conviene ir temprano.',
+    },
+    {
+      type: 'p',
+      text: 'La Reserva Ecológica Costanera Sur suma la brisa del río, pero tiene tramos sin sombra: andá con gorra y agua.',
     },
     { type: 'places', ids: ['jardin-botanico', 'jardin-japones', 'rosedal', 'reserva-costanera-sur'] },
     { type: 'h2', text: '¿Qué hacer bajo techo en las horas de más calor?' },
     {
       type: 'p',
-      text: 'El mediodía es para museos y centros culturales. El MALBA y el Museo Nacional de Bellas Artes son para recorrer sin apuro; el Planetario y el Museo de Ciencias Naturales funcionan muy bien con chicos; la Usina del Arte y la Fundación Proa, en La Boca, combinan muestra y paseo por el barrio cuando baja el sol. Si el plan es con amigos o con chicos más grandes, los escape rooms, el bowling y los parques de camas elásticas son de los pocos planes de acción que se hacen adentro.',
+      text: 'El mediodía es para museos y centros culturales. El MALBA y el Museo Nacional de Bellas Artes son para recorrer sin apuro; el Planetario y el Museo de Ciencias Naturales funcionan muy bien con chicos; la Usina del Arte y la Fundación Proa, en La Boca, combinan muestra y paseo por el barrio cuando baja el sol.',
+    },
+    {
+      type: 'p',
+      text: 'Si el plan es con amigos o con chicos más grandes, los escape rooms, el bowling y los parques de camas elásticas son de los pocos planes de acción que se hacen adentro.',
     },
     { type: 'placesWhere', kinds: ['Museo', 'Cultura'], limit: 6 },
     { type: 'places', ids: ['eureka-escape', 'paloko-bowling', 'altitude-trampoline', 'laser-games'] },

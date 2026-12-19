@@ -7,19 +7,23 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- 👤 **Che, falta sumarle una línea al reloj de Cloudflare** (12/12/2026). Hoy GitHub salteó la agenda (03:30),
-  Analytics (04:30) y el guardián (06:00): la agenda de la mañana quedó con datos de ayer hasta que el orquestador los
-  largó a mano a las 11:40. Ya preparé el código: el mismo Worker que dispara las redes a horario ahora también mira a
-  las 03:45, 04:45 y 06:45 si esos tres robots arrancaron y, si no, los pide (si GitHub igual lo larga tarde, corre dos
-  veces sin daño: los tres son repetibles; costo cero, usa el mismo token). Paso a paso (5 minutos):
-  1) Entrá a dash.cloudflare.com → **Workers & Pages** → tocá **reloj-redes**.
-  2) Arriba a la derecha tocá **Edit code**. En GitHub abrí `infra/reloj-redes/worker.mjs` (github.com/cristiancorbocc/hagamos/blob/main/infra/reloj-redes/worker.mjs),
-     tocá el botón **Copy raw file** (el de los dos cuadraditos), volvé a Cloudflare, borrá todo el código (Ctrl+A, Supr),
-     pegá (Ctrl+V) y tocá **Deploy**.
-  3) Volvé al Worker → pestaña **Settings** → **Trigger Events** → **Add** → **Cron Triggers** → escribí
-     `45 6,7,9 * * *` → **Add** (quedan 5 crons). Si Cloudflare dice que llegaste al límite de crons, avisame y lo junto con otra.
-  Sale bien si mañana a las 03:45 en GitHub → Actions → "Agenda diaria (03:30)" aparece una corrida
-  "workflow_dispatch" (o ninguna, si GitHub ya la había largado sola). El orquestador lo verifica en su parte.
+- 👤 **Che, falta que el link de la bio de Instagram y TikTok lleve a Navidad hasta el 25/12** (19/12/2026). Instagram
+  tuvo 1600 de alcance en la semana y trajo 3 visitas al sitio; desde la cola del 21/12 las piezas cierran con «link en el
+  perfil», y si el perfil lleva a la portada se pierde el motivo para entrar (regla del 11/12, `hagamos-redes-alcance`
+  §4). Lo que propongo: que el link corto de cada red apunte a `/agenda/navidad` hasta el 25/12 y a `/agenda/fin-de-ano`
+  del 26 al 31/12 (sigue limpio, sin UTM: la red la pone `LINKS_BIO`). Paso a paso: 1) en tu sesión de Claude Code en
+  la compu decí «que el link corto de la bio de Instagram y TikTok lleve a /agenda/navidad hasta el 25/12» (toca
+  `functions/_middleware.ts`, por eso necesita tu ok y pasa por `appsec-hardening-guardian`); 2) no hace falta tocar
+  la bio en las redes: el link sigue siendo el mismo; 3) salió bien si al tocar el link de tu perfil de Instagram desde
+  el celular se abre «Navidad en Buenos Aires» en chehagamos.com.
+- 👤 **Che, falta tu ok a los videos de hoy que esperan revisión** (18/12/2026; reemplaza el pedido de moldes del
+  16/12: desde hoy los arma solo `moldes-auto.yml`, gracias). A las 11:37 la cola del viernes tenía 08:00 (salió 10:16,
+  138 min tarde), 18:30 Galería Güemes y el largo de YouTube; **12:30, 15:30, 20:30 y 22:00 seguían sin pieza** y el
+  sábado 08:00 también. Un turno sin tu ok queda vacío (tu regla). Lo que propongo: que la rutina de redes escriba los
+  archivos de contenido un día antes (próximo paso de ESTADO) así el ok lo das la noche anterior y no a la hora del
+  turno. Paso a paso para hoy: 1) en GitHub entrá a `remotion/moldes/auto/salida/` y abrí cada `2026-12-18….hoja.jpg`
+  y su `.mp4`; 2) en tu sesión de Claude Code en la compu decí «ok al video 2026-12-18-X» (o qué cambiar); 3) salió
+  bien si en GitHub → `content/social/cola/` aparece `2026-12-18-X.json` antes de la hora del turno.
 - 👤 **Che, faltan las destacadas de Instagram con Albus** (11/12/2026). Son la vidriera del perfil para quien llega
   por un reel. Instagram no deja crearlas por la API y vos elegiste armarlas desde la app (DECISIONS 11/12). Tapas:
   `content/social/presentacion/albus/destacadas/` (Qué es, Hoy, Gratis, Barrios, Historias, Escapadas). Paso a paso:

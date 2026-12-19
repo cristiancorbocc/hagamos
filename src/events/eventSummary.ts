@@ -3,6 +3,7 @@
 import { displayTitle, formatLongDay } from './agenda';
 import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
+import { timeLabel, timeOn } from './times';
 
 type Ev = Pick<AgendaEvent, 'title' | 'category' | 'venue' | 'address' | 'barrio' | 'start' | 'end' | 'schedule' | 'free' | 'ticketUrl' | 'sourceName' | 'recurring'>;
 
@@ -32,11 +33,15 @@ export function eventSummary(e: Ev, today: string): { text: string; faq: Array<{
   const cat = (CATEGORY_INFO[e.category as Category]?.label ?? e.category).toLowerCase();
   const place = where(e);
   const schedule = e.schedule.trim().replace(/\.$/, '');
+  const hora = !e.recurring && e.start === e.end ? timeOn(e, e.start) : null;
   const text = `${title} es una propuesta de ${cat}${place ? ` en ${place}` : ''}, en la Ciudad de Buenos Aires, ${eventWhen(e, today)}. ${schedule ? `Días y horarios: ${schedule}. ` : ''}${eventPrice(e)}`;
   return {
     text,
     faq: [
       { q: `¿Cuándo es ${title}?`, a: `${eventWhen(e, today).replace(/^./, (c) => c.toUpperCase())}.${schedule ? ` Días y horarios: ${schedule}.` : ''}` },
+      // "¿A qué hora es…?" (18/12/2026): 4 de las 5 búsquedas con más impresiones preguntaban la hora (final de polo).
+      // Solo con un día y una hora que la fuente publica sin ambigüedad (timeOn); si no, la pregunta no va.
+      ...(hora ? [{ q: `¿A qué hora es ${title}?`, a: `${hora.kind === 'range' ? 'Es' : hora.times.length > 1 ? 'Hay funciones a las' : 'Empieza a las'} ${timeLabel(hora)}, según ${e.sourceName}. Antes de ir, confirmá el horario en la fuente.` }] : []),
       ...(place ? [{ q: `¿Dónde es ${title}?`, a: `En ${[e.venue, e.address, e.barrio].filter(Boolean).join(', ')}, Ciudad de Buenos Aires.` }] : []),
       { q: `¿Cuánto cuesta ${title}?`, a: `${eventPrice(e)} Dato de ${e.sourceName}; antes de ir, confirmalo en la fuente.` },
     ],
@@ -48,8 +53,27 @@ export function eventSummary(e: Ev, today: string): { text: string; faq: Array<{
  * Prueba de la más completa a la más corta y, si ninguna entra, devuelve null para que quien llame use el resumen
  * cortado de siempre. Todo sale del dato de la fuente (12/12/2026: 381 descripciones cortadas con "…").
  */
+/**
+ * Versiones más cortas de un título armado por tramos con " | " (salas y boleterías: "Crooners | Sinatra · Nat King
+ * Cole | BA Jazz Experience | …"), de la más larga a la más corta. Sirven para el título y la descripción de Google sin
+ * cortar con "…" (17/12/2026). Un título sin tramos no tiene versiones cortas.
+ */
+export function titulosCortos(title: string): string[] {
+  const tramos = title.split(/\s+\|\s+/).filter(Boolean);
+  const out: string[] = [];
+  for (let n = tramos.length - 1; n >= 1; n--) out.push(tramos.slice(0, n).join(' | '));
+  return out;
+}
+
 export function eventMetaDescription(e: Ev, today: string, max = 160): string | null {
-  const title = displayTitle(e.title);
+  for (const title of [displayTitle(e.title), ...titulosCortos(displayTitle(e.title))]) {
+    const d = metaDescriptionCon(e, title, today, max);
+    if (d) return d;
+  }
+  return null;
+}
+
+function metaDescriptionCon(e: Ev, title: string, today: string, max: number): string | null {
   const cat = (CATEGORY_INFO[e.category as Category]?.label ?? e.category).toLowerCase();
   const price = e.free === true ? ' Entrada gratis según la fuente.' : '';
   const tail = ' Datos y fuente oficial en Che, hagamos.';

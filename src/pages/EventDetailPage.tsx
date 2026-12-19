@@ -8,12 +8,14 @@ import { eventPhoto } from '../photos/eventPhoto';
 import { useCardImage } from '../components/PhotoScope';
 import { PageHeading } from '../components/PageHeading';
 import { eventSummary } from '../events/eventSummary';
-import { AGENDA_EVENTS, displayTitle, eventWhatsappUrl, formatDates, formatDay, mapsUrl, needsReconfirm, nextDate, proximasFunciones } from '../events/agenda';
+import { AGENDA_EVENTS, displayTitle, eventWhatsappText, formatDates, formatDay, mapsUrl, needsReconfirm, nextDate, proximasFunciones } from '../events/agenda';
 import { eventTimeLine, sinHora, timeLabel, timeOn } from '../events/times';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { zoneOf } from '../events/zones';
 import { ENDED_EVENTS, terminada } from '../events/terminadas';
+import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { BackLink } from '../router';
+import { whatsappHref } from '../domain/shareLinks';
 import { DatosRapidos, type Dato } from '../components/DatosRapidos';
 import { MiniMapa, mapaZonaHref } from '../components/MiniMapa';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';
@@ -145,7 +147,8 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
       </aside>
 
       <div className="ficha-resto">
-      <QuickActions watch={actionsRef} whatsappHref={eventWhatsappUrl(e)} mapsHref={mapsUrl(e)} title={displayTitle(e.title)} type="event" id={e.id} />
+      <QuickActions watch={actionsRef} whatsappHref={whatsappHref(eventWhatsappText(e), 'agenda')} mapsHref={mapsUrl(e)} title={displayTitle(e.title)} type="event" id={e.id} />
+      <EspacioPublicitario espacio="ficha-banner" seccion="agenda" />
 
       <p className="event-summary">{summary.text}</p>
       {e.description && <p>{e.description}</p>}
@@ -166,6 +169,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
         </dl>
       </section>
 
+      <EspacioPublicitario espacio="ficha-final" seccion="agenda" />
       <p className="agenda-source">
         Fuente: <a href={e.sourceUrl}>{e.sourceName}</a> ({e.sourceLicense}). Antes de ir, confirmá días, horarios y
         precios en la fuente.

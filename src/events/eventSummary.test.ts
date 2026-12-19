@@ -13,6 +13,18 @@ describe('respuesta primero en la página de cada actividad', () => {
     expect(s.text).toContain('gratis según la fuente');
     expect(s.faq.map((f) => f.q)).toEqual(['¿Cuándo es Feria de Mataderos?', '¿Dónde es Feria de Mataderos?', '¿Cuánto cuesta Feria de Mataderos?']);
   });
+  it('"¿A qué hora es…?" solo con un día y una hora clara de la fuente (18/12/2026)', () => {
+    const dia = { ...base, title: 'Final del Abierto', start: '2026-12-05', end: '2026-12-05' };
+    const una = eventSummary({ ...dia, schedule: 'Sábado, 17 h.' }, '2026-12-02').faq.find((f) => f.q.startsWith('¿A qué hora'));
+    expect(una?.q).toBe('¿A qué hora es Final del Abierto?');
+    expect(una?.a).toBe('Empieza a las 17 h, según Turismo BA. Antes de ir, confirmá el horario en la fuente.');
+    const dos = eventSummary({ ...dia, schedule: 'A las 19 y 21:30 h.' }, '2026-12-02').faq.find((f) => f.q.startsWith('¿A qué hora'));
+    expect(dos?.a).toMatch(/^Hay funciones a las 19 y 21:30 h/);
+    // Sin hora, varios días o en cartelera: no se inventa la pregunta.
+    expect(eventSummary({ ...dia, schedule: '' }, '2026-12-02').faq.some((f) => f.q.startsWith('¿A qué hora'))).toBe(false);
+    expect(eventSummary({ ...base, schedule: 'Domingos, 11 h.' }, '2026-12-02').faq.some((f) => f.q.startsWith('¿A qué hora'))).toBe(false);
+  });
+
   it('fechas: un día, un rango futuro y en curso', () => {
     expect(eventWhen({ ...base, start: '2026-12-05', end: '2026-12-05' }, '2026-12-02')).toBe('el sábado 5 de diciembre de 2026');
     expect(eventWhen({ ...base, start: '2026-12-05', end: '2026-12-06' }, '2026-12-02')).toBe('del sábado 5 de diciembre al domingo 6 de diciembre de 2026');

@@ -1,0 +1,89 @@
+// Monetización APAGADA por defecto (decisión del dueño, 11/12/2026: "Monetización: las 3 decisiones").
+// Para prender los links de Civitatis: pegá el código de afiliado entre las comillas de CIVITATIS_AFILIADO.
+// Vacío = no se ve ningún link de afiliado ni etiqueta en el sitio.
+export const CIVITATIS_AFILIADO = '';
+
+/**
+ * Nombre del parámetro con el que Civitatis identifica al afiliado.
+ * A CONFIRMAR con el panel de afiliados del dueño (no se pudo verificar en una página pública).
+ */
+export const CIVITATIS_PARAM = 'aid';
+
+const CIVITATIS_HOSTS = ['civitatis.com', 'www.civitatis.com'];
+
+export const afiliadoActivo = (codigo: string = CIVITATIS_AFILIADO): boolean => codigo.trim() !== '';
+
+/**
+ * Devuelve el link de Civitatis etiquetado con el código de afiliado, o null si está apagado
+ * o la URL no es de Civitatis (https). Nunca arma links hacia otros dominios.
+ */
+export function civitatisUrl(url: string, codigo: string = CIVITATIS_AFILIADO, param: string = CIVITATIS_PARAM): string | null {
+  const c = codigo.trim();
+  if (!c) return null;
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' || !CIVITATIS_HOSTS.includes(u.hostname)) return null;
+  u.searchParams.set(param, c);
+  return u.toString();
+}
+
+/** Ficha “Destacado”: datos de una sala o lugar que pagó. Vacía = no se muestra nada. */
+export interface Destacado {
+  nombre: string;
+  texto: string;
+  url: string;
+}
+export const DESTACADOS: readonly Destacado[] = [];
+
+/**
+ * Patrocinio de /juegos (dueño, 15/12/2026): tercera tarjeta debajo de los dos juegos, con el look del sitio.
+ * El cupón CHEHAGAMOS es lo principal. UTMs para que el anunciante vea en su Analytics lo que le mandamos:
+ * source = nosotros, medium = banner (GA4 lo cuenta en "Display"), campaign = el cupón, content = dónde estaba.
+ * null = no se ve nada.
+ */
+export interface PatrocinioJuegos {
+  marca: string;
+  rubro: string;
+  titulo: string;
+  tituloAcento: string;
+  cupon: string;
+  descuento: string;
+  texto: string;
+  cta: string;
+  url: string;
+}
+export const UTM_PATROCINIO = {
+  utm_source: 'chehagamos',
+  utm_medium: 'banner',
+  utm_campaign: 'cupon_chehagamos',
+  utm_content: 'juegos_tarjeta',
+} as const;
+
+/** Link del patrocinio con sus UTMs (solo https). */
+export function urlConUtm(url: string, utm: Record<string, string> = UTM_PATROCINIO): string | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:') return null;
+  for (const [k, v] of Object.entries(utm)) u.searchParams.set(k, v);
+  return u.toString();
+}
+
+export const PATROCINIO_JUEGOS: PatrocinioJuegos | null = {
+  marca: 'Boardbuster',
+  rubro: 'Alquiler y venta de juegos de mesa',
+  cupon: 'CHEHAGAMOS',
+  titulo: 'Alquilá',
+  tituloAcento: 'juegos de mesa',
+  descuento: '10% de descuento',
+  texto: 'en el alquiler de juegos de mesa en CABA.',
+  cta: 'Alquilá en Boardbuster',
+  url: 'https://boardbusterar.com/catalogo/',
+};

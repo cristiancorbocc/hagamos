@@ -1,6 +1,95 @@
 # Prioridades de SEO, GEO y AEO
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
+
+## 2026-12-19 (sábado): ronda diaria
+
+**Meta:** 457 sesiones en diciembre al 18/12 (263 de Google, 147 directas, 40 de redes, 7 sin asignar). Ritmo de 7 días: 24 por día; proyección 769 contra la meta de 2.000; faltan unas 119 por día. No está en camino. Search Console (hasta el 17/12) sin cambios de fondo: las páginas con más impresiones siguen siendo eventos terminados (polo 1.553 impr., 2 clics) y fichas de lugar en pos. 8 a 12 con 0 clics (Albamonte 251, Al Fondo Bar 169, Bien être café 89, Bounce Park 69, Blest Palermo 45). Nueva: `/lugares/open-park-land` con 372 impr., 1 clic (pos. 11,6) y sin título propio.
+
+**GEO (WebSearch, 19/12):** para "qué hacer en Buenos Aires Navidad y fin de semana largo 25 al 27 de diciembre 2026" salen Meteored, Forbes Argentina, Time Out, Perfil (último finde largo del año, encendido del árbol en el Obelisco) y la guía oficial de la Ciudad; chehagamos.com no aparece. Casi todo lo que sale es de 2025: la ventaja es nuestra `/agenda/navidad` y `/agenda/fin-de-ano` con fuente y fecha de 2026. Falta confirmar con fuente oficial el encendido del Obelisco (curador, tareas 2 y 11).
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (nada que cerrar; sin huérfanas, cortas ni repetidas). Datos: títulos nuevos en `quickWins.ts` para `open-park-land` (372 impr., pos. 11,6; el plan de calor sube desde el 21/12) y `los-bohemios` ("bodegon de atlanta" pos. 10,6), solo con datos de la ficha y sin precios; se miden desde el 02/01. `npm run check` en verde.
+
+## 2026-12-18 (viernes): ronda diaria
+
+**Meta:** 431 sesiones en diciembre al 17/12 (240 de Google, 145 directas, 37 de redes, 9 sin asignar). Ritmo de 7 días: 23 por día; proyección 753 contra la meta de 2.000; faltan unas 113 por día. No está en camino. Search Console (hasta el 16/12) sin cambios de fondo: `/agenda/fin-de-ano` 121 impr., 12 clics (pos. 6,1); `/agenda/gratis` 229 impr., 10 clics (pos. 8,6); `/agenda/este-finde` 238 impr., 6 clics (pos. 9,4, título con fechas desde el 17/12, se mide el 10/01). Fichas de lugar en pos. 8 a 11 con 0 clics (Albamonte, Al Fondo Bar, Bien être café): se miden el 18/12 y 28/12, sin números nuevos.
+
+**GEO (WebSearch, 18/12):** para "qué hacer en Navidad 25 de diciembre 2026 Buenos Aires" salen Forbes Argentina, Time Out (Parque de la Navidad, cenas), turismo.buenosaires.gob.ar ("Navidad en la Ciudad") e iProfesional (eventos gratuitos); chehagamos.com no aparece. Nadie detalla qué hacer el 25 mismo: nuestra `/agenda/navidad` (20 planes con función confirmada) es la ventaja. Tareas 11 y 16 siguen con el curador.
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos; la tarea 17 (páginas de eventos terminados, como la final de polo con 1.540 impr. y 2 clics) ahora ofrece el botón "Qué hacer este finde" junto a "Ver la agenda" en `FichaTerminada.tsx`, así la visita que llega por una búsqueda vieja pasa a la página que sí rankea. Datos: tarea 18 verificada en el build: `/agenda/navidad` ya recibe links de 22 páginas (portada, `/agenda`, Nochebuena, fin de año), queda por medir (≥ 50 impr. al 27/12). `npm run check` en verde.
+
+**Tarea 19 (Hecha 19/12: la Ciudad sigue sin anunciar la temporada 2026-2027, la guía lo dice con fecha 19/12; sumado link a `/agenda/este-finde`; no se afirma "gratis", las piletas públicas cuestan) (Alta, orquestador 18/12, M-1812): guía de piletas para el arranque del verano.** `/blog/piletas-en-buenos-aires-para-pasar-el-dia` trae 394 impr. y 10 clics (CTR 2,5 %, pos. 8,2) y como landing 17 sesiones con 94 % de interacción: es la guía de temporada que más rinde y la demanda sube desde el 21/12. Hacer: (1) verificar en la fuente oficial la apertura de la temporada 2026-2027 de las piletas de la Ciudad (Parque Sarmiento, Parque Chacabuco, etc.) y de los clubes/parques de la guía, y poner las gratis primero; (2) título y descripción con «verano 2026-2027» y lo que se busca («piletas para pasar el día», «gratis», barrio), sin precios; (3) enlaces internos desde `/agenda/gratis`, `/agenda/este-finde` y la portada en días de calor. Meta: ≥ 20 clics a 28 días al 26/12.
+
+## 2026-12-17 (jueves): segunda ronda diaria
+
+**Meta:** 400 sesiones en diciembre al 16/12 (218 de Google, 141 directas, 33 de redes, 8 sin asignar). Ritmo de 7 días: 21 por día; proyección 715 contra la meta de 5.000; faltan unas 307 por día. No está en camino. Search Console sin clics nuevos: las más vistas siguen siendo eventos terminados (polo 1.525 impr., 2 clics) y fichas de lugar en pos. 8 a 11 con 0 clics (Albamonte 251, Al Fondo Bar 115, Bien être café 83, Bounce Park 50); ya tienen título nuevo y se miden en su fecha (18/12 y 28/12).
+
+**GEO (WebSearch, 17/12):** para "qué hacer este finde en Buenos Aires 19 al 21 de diciembre" salen Revista Gente (LINDA), Time Out, Meteored, El Destape y quehacemos.com.ar; chehagamos.com no aparece. Lo que citan y nuestra agenda no tiene: Historietas Interplanetarias (Planetario, 19 y 20), Sergio Pángaro & Baccarat (Bencich, 20), Mercados Navideños (Parque de los Patricios, 19 y 20) y Feria de la Chinita (Parque Los Andes, 20). Pasan al curador (tarea 2 y 11), solo con fuente oficial.
+
+**Cerré hoy:** técnica: la última descripción repetida (dos funciones de "Esperando a Godot", `ct-12y1eqm` y `ct-1x11g2d`) ahora suma "Función del <fecha>" cuando el título se repite (`descripcionFicha` en `src/seo/meta.ts`). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas. Datos: ritmo y GEO medidos; las fichas de agenda con fecha futura ya tenían título nuevo en la ronda de la mañana, no hay números nuevos para otro cambio. `npm run check` en verde.
+
+## 2026-12-16 (miércoles): ronda diaria
+
+**Meta:** 374 sesiones en diciembre al 15/12 (200 de Google, 138 directas, 27 de redes, 9 sin asignar). Ritmo de 7 días: 22 por día; proyección 726 contra la meta de 5.000; faltan unas 290 por día. No está en camino. Search Console (hasta el 14/12): `/agenda/fin-de-ano` 121 impr., 12 clics (9,9 %, pos. 6,1); `/agenda/gratis` 213 impr., 10 clics (pos. 8,3); `/agenda/este-finde` 237 impr., 6 clics (2,5 %, pos. 9,4); `/agenda/diciembre-2026` 150 impr., 3 clics (2 %, pos. 8,6). Las mayores impresiones siguen siendo eventos terminados (polo, Malika Ayane, Escalandrum): no hay título que tocar. Albamonte (251 impr., pos. 10,5) y los quick wins se miden desde el 28/12.
+
+**GEO (WebSearch, 16/12):** para "qué hacer el 31 de diciembre 2026 en Buenos Aires" salen Time Out, allevents y agendas navideñas (El Enviador, Turismo de Bolsillo, Buenos Aires 123); ninguna confirma fuegos ni cuenta regresiva oficial para 2026. Ventaja nuestra: `/agenda/fin-de-ano` solo lista lo que su fuente confirma, con fecha de verificación. Tareas 9 y 11 siguen con el curador.
+
+**Cerré hoy:** técnica: auditoría con 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas (sin avisos pendientes). Datos: títulos nuevos con artista, lugar y día para dos fichas que vienen y estaban en pos. 8,4 con 0 y 1 clic (Buenos Aires Cumbia, sábado 19; Desfile Mágico Alparamis gratis, domingo 20) en `EVENT_SEO_TITLE_OVERRIDES`; se miden el 30/12. `npm run check` en verde.
+
+## 2026-12-16 (control de calidad del orquestador)
+
+**Las 5 búsquedas con más impresiones (Search Console 16/11 a 14/12).** Search Console no da la página por búsqueda: la asigno por la página que rankea en `pages`.
+
+| Búsqueda | Impr. | Pos. | CTR | Página (inferida) | ¿Responde? |
+|---|---|---|---|---|---|
+| albamonte | 251 | 10,5 | 0 % | ficha del lugar/evento (se mide desde el 28/12) | Es de marca: la ficha existe, falta autoridad interna |
+| al fondo bar | 101 | 8,8 | 0 % | ficha Al Fondo Bar (título nuevo en `quickWins.ts` el 11/12) | Sí, medir el 18/12 |
+| a que hora es la final de polo | 63 | 9,7 | 0 % | `/agenda/tba-qw6co2` (1.517 impr., 2 clics, pos. 9,2) | No sirve: el evento terminó |
+| a que hora se juega la final de polo en palermo | 37 | 9,4 | 0 % | idem | Idem |
+| a que hora es la final del abierto de polo | 32 | 9,2 | 0 % | idem | Idem |
+
+**Causa de la caída de Google.** Cae demanda, no posición: las posiciones se mantienen en 8 a 10 y lo que traía tráfico era puntual. El feriado del 8/12 (`/agenda/feriado-8-de-diciembre`: 70 clics de 1.242 impr.) y la final del polo (4 de las 5 búsquedas top) ya pasaron; las sesiones diarias fueron 62 el 7 y el 8 y desde el 9 oscilan entre 8 y 28. Falta la demanda siguiente (Navidad, 31/12), que recién sube del 20/12.
+
+**GEO/AEO (WebSearch, 16/12): chehagamos.com no aparece en ninguna.**
+- "qué hacer hoy en Buenos Aires": Time Out (`/es/buenos-aires/que-hacer-hoy-en-buenos-aires`) y turismo.buenosaires.gob.ar ("Qué hacer esta semana").
+- "planes para este finde en Buenos Aires": Time Out (`agenda-fin-de-semana`), Meteored (listas por fecha, "12 al 14 de diciembre"), iProfesional, Forbes Argentina. La oficial dice "actualizada el 20/11".
+- "qué hacer en Navidad en Buenos Aires 2026": Forbes Argentina, Time Out (Parque de la Navidad, cenas), turismo.buenosaires.gob.ar ("Navidad en la Ciudad", 12 al 20/12), iProfesional (eventos gratuitos), Fever.
+Qué tienen y nos falta: títulos con la fecha exacta del finde ("del 19 al 21 de diciembre") y la oficial, el programa "Navidad en la Ciudad".
+
+**Tareas nuevas**
+| # | Tarea | Consulta exacta y página | Meta |
+|---|---|---|---|
+| 14 | Título de `/agenda/este-finde` con las fechas del finde (ej. "Planes para este finde en Buenos Aires: 19 al 21 de diciembre") y el primer párrafo con la fecha de verificación | "planes para este finde en buenos aires" / `/agenda/este-finde` (237 impr., pos. 9,4, CTR 2,5 %) | Pos. 5 o mejor y CTR 5 % para el 10/01 | **Hecha 17/12: título SEO "Planes para este finde en Buenos Aires: <fechas>".**
+| 15 | Que `/agenda/hoy` responda "qué hacer hoy en Buenos Aires" con la fecha del día y el conteo de planes en el título | "qué hacer hoy en buenos aires" / `/agenda/hoy` (sin impresiones aún) | Entrar al top 20 antes del 31/12 | **Hecha 17/12: ya llevaba la fecha del día en título y h1; sin conteo para no pasar el largo.**
+| 16 | Sumar "Navidad en la Ciudad" y el concierto gratis de la Banda Sinfónica (Usina del Arte, 18/12) a la curaduría si la fuente oficial lo confirma | "qué hacer en navidad en buenos aires 2026" / `/agenda/navidad` | Pos. 10 o mejor antes del 24/12 |
+| 17 | Redirigir o aclarar las páginas del polo terminado (1.517 impr., 2 clics): ofrecer "qué hacer este finde" como salida | `/agenda/tba-qw6co2` | Recuperar clics de 100 impr. al finde |
+| 18 | **Alta (orquestador, 17/12).** `/agenda/navidad` con 0 impresiones en 28 días: enlaces internos desde la portada, `/agenda`, `/agenda/nochebuena` y `/agenda/fin-de-ano` (que ya rankea, pos. 6,1) y los planes del 25/12 arriba de todo; Navidad es feriado y la demanda sube desde el 20/12 | "qué hacer en navidad en buenos aires" / `/agenda/navidad` | ≥ 50 impresiones al 27/12 (M-1712) |
+
+## 2026-12-15 (martes): ronda diaria
+
+**Meta:** 333 sesiones en diciembre al 14/12 (180 de Google, 131 directas, 17 de redes, 5 sin asignar). Ritmo de 7 días: 25 por día; proyección 758 contra la meta de 5.000; faltan unas 275 por día. No está en camino. Search Console: sin datos nuevos de clics; lo que más muestra (la final de polo, 1.435 impr., 2 clics; Escalandrum; streamers) son eventos ya terminados que redirigen o dicen "ya terminó", así que no hay título para tocar.
+
+**GEO (WebSearch, 15/12):** para "qué hacer en Navidad 24 y 25 en Buenos Aires" salen Time Out (cenas de Nochebuena, Parque de la Navidad), Forbes Argentina, la guía oficial "Navidad en la Ciudad" y Meteored. Las guías son casi todas de 2025: nuestra página `/agenda/navidad` con fuente y fecha de 2026 es la ventaja; tarea 11 sigue con el curador.
+
+**Cerré hoy:** técnica: las 2 descripciones repetidas (Almagna y Felisberto, Almagro; El Método Kairós y El Grito, Palermo) ahora llevan nombre y dirección propios (`PLACE_SEO_DESCRIPTIONS`). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas. Datos: ritmo y GEO medidos; nada que cambiar por números.
+
+## 2026-12-14 (lunes): ronda diaria
+
+**Meta:** 327 sesiones en diciembre al 13/12 (173 de Google, 131 directas, 16 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección 921 contra la meta de 5.000; faltan unas 260 por día. No está en camino. Search Console (hasta el 12/12): `/agenda/feriado-8-de-diciembre` 1.242 impr., 70 clics; `/agenda/fin-de-ano` 82 impr., 10 clics (12,2 %, pos. 5,7); `/agenda/gratis` 167 impr., 10 clics (pos. 8,6); `/agenda/este-finde` 159 impr., 4 clics (pos. 9,5; ya lleva fecha en el título). Sin datos de Search Console, no se tocó ningún título que ya esté midiendo.
+
+**GEO (WebSearch, 14/12):** para "qué hacer el finde del 18 al 20 de diciembre" aparece Prensa Libre (Feria de Agronomía, Floralis, festival de Villa Pueyrredón) y Time Out. Nuestra agenda ya tiene el concierto de la Floralis; la feria de Agronomía y el festival de Villa Pueyrredón no los vimos: queda para el curador (tarea 2 y 11) con su fuente.
+
+**Cerré hoy:** técnica: la última página huérfana (`/agenda/cur-the-jazz-room-nueva-orleans`: función el 13/12 y otra el 14/02) queda enlazada; `masAdelante` ahora suma lo que ya empezó pero tiene días sueltos después del mes (`src/events/month.ts`, con test). Auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas. Datos: títulos y descripciones de Bien être café (30 impr., pos. 9,5) y Albamonte (26 impr., pos. 10,5) en `quickWins.ts`; se miden desde el 28/12.
+
+## 2026-12-13 (domingo): ronda diaria
+
+**Meta:** 306 sesiones en diciembre al 12/12 (158 de Google, 126 directas, 15 de redes, 7 sin asignar). Ritmo de 7 días: 33 por día; proyección 933 contra la meta de 5.000; faltan unas 248 por día. No está en camino. Search Console (hasta el 11/12) no trae datos nuevos para decidir: `/agenda/feriado-8-de-diciembre` 1.241 impr., 70 clics; `/agenda/fin-de-ano` 70 impr., 9 clics (12,9 %, pos. 5,8); `/agenda/gratis` 100 impr., 7 clics (pos. 9,2) ya en primera página. Hormiga Negra y los quick wins siguen sin cumplir 14 días (se miden el 20/12 y el 22/12).
+
+**GEO (WebSearch, 13/12):** para "qué hacer el finde del 19 y 20 de diciembre" salen El Economista, Prensa Libre y Time Out. Lo que citan (Noche de las Librerías el 19, Paseo de Navidad en Plaza Sicilia, Desfile Alparamis del 20) ya está en nuestra agenda curada: no hay hueco que cubrir hoy. Tareas 2, 9 y 11 siguen con el curador.
+
+**Cerré hoy:** técnica: las 2 páginas huérfanas (un evento de febrero y uno de marzo de 2027, que ninguna página mensual enlazaba) quedan enlazadas desde una sección nueva "Más adelante" en la página del mes siguiente (`masAdelante` en `src/events/month.ts`, con test). Datos: ritmo y GEO medidos; sin números nuevos para cambiar títulos.
 
 ## 2026-12-12 (sábado): ronda diaria
 
@@ -27,7 +116,8 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 | 7 | Probar otra variante de título en la guía de pareja (pos. 66,7) | "planes en pareja" | Cambió el 06/12; esperar 14 días (20/12) | Baja | Mejorar | En medición |
 | 8 | 224 textos cortados con "…" (descripciones de agenda con título largo) | `/agenda/ct-*`, `/agenda/cur-*` | Backlog técnico (eran 381 el 11/12 y 253 esta mañana) | Baja | Técnico | En curso: -29 el 12/12 (prueba solo la sala y sin el año antes de cortar); falta acortar títulos largos |
 | 11 | Sumar el Parque de la Navidad (Plaza Seeber) y paseos gratis del 25 si su fuente lo confirma | "qué hacer en navidad en buenos aires" | Aparece en Time Out y Revista Gente | Media | Mejorar | Pendiente (curador) |
-| 12 | Hormiga Negra (Almagro) de pos. 11 a la primera página: ya tiene título nuevo (08/12) y no alcanzó; falta autoridad interna. Enlazarla desde la intro de Almagro (`BARRIO_INTROS`), las guías de cervecerías/after office y 2 fichas vecinas, y sumarle a la ficha lo que su fuente dice (estilos, horario de barrio) | "hormiga negra almagro" (84 impr., pos. 11,7) + 3 variantes (49 impr., pos. 10 a 11) | 133 impr. en 4 búsquedas, 0 clics: la búsqueda de marca más grande que tenemos fuera del top 10 | Alta (orquestador, 12/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Mejorar | Pendiente (rutina mejora diaria / `analista-seo-geo`) |
+| 13 | Título y descripción de 2 fichas de agenda en pos. 8 a 10 que casi no reciben clics: que respondan la búsqueda (artista o concierto, lugar, día, "gratis" si la fuente lo dice); sin precios ni horarios garantizados | `/agenda/cur-margarita-en-vivo-campo-de-polo` (80 impr., 0 clics, pos. 9,7), `/agenda/cur-concierto-de-navidad-floralis-2026` (67 impr., 1 clic, pos. 7,9) | 147 impr. y 1 clic; un concierto de Navidad se busca más en las dos semanas previas | Alta (orquestador, 13/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Mejorar | Hecho (15/12): títulos nuevos con artista, lugar y días en `EVENT_SEO_TITLE_OVERRIDES` (`meta.ts`); se miden el 29/12 |
+| 12 | Hormiga Negra (Almagro) de pos. 11 a la primera página: ya tiene título nuevo (08/12) y no alcanzó; falta autoridad interna. Enlazarla desde la intro de Almagro (`BARRIO_INTROS`), las guías de cervecerías/after office y 2 fichas vecinas, y sumarle a la ficha lo que su fuente dice (estilos, horario de barrio) | "hormiga negra almagro" (84 impr., pos. 11,7) + 3 variantes (49 impr., pos. 10 a 11) | 133 impr. en 4 búsquedas, 0 clics: la búsqueda de marca más grande que tenemos fuera del top 10 | Alta (orquestador, 12/12: palanca del día, meta en `content/orquestador/mejoras.md`) | Mejorar | En curso (13/12): Almagro nombra a Hormiga Negra en su intro; falta enlazar desde guías y fichas vecinas |
 | 9 | Que `/agenda/fin-de-ano` mencione la San Silvestre del 31/12 si la curaduría la tiene verificada | "que hacer el 31 de diciembre en buenos aires" (pos. 3,4) | Fuente: sansilvestrebuenosaires.com | Media | Mejorar | Pendiente (curador) |
 | 10 | Títulos y descripciones de 4 páginas con 0 clics: Lacadé, Al Fondo Bar, cine Parque de la Memoria, festival de streamers | "bodegon de racing" (8,4), "al fondo bar" (10,2), "cine bajo las estrellas parque de la memoria" (9,5), festival de streamers (56 impr., 9,5) | 16 a 56 impr., 0 clics | Baja | Mejorar | Hecho (11/12), medir el 18/12. Lacadé y Al Fondo: título y meta en `quickWins.ts`. Streamers: la descripción ya no dice "otras actividades" (`eventMetaDescription`). Cine: ya terminó y redirige al lugar, no se toca |
 
@@ -62,3 +152,8 @@ La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina di
 - 10/12: Google ya trae 135 de 252 sesiones (54 %), contra 14 % el 08/12.
 - 11/12: abrir la descripción con "qué es, dónde y cuándo" en vez de la frase de relleno liberó 181 de 381 descripciones cortadas sin perder datos; mirar el CTR de las fichas de evento desde el 25/12.
 - 12/12: probar la sala sola y la fecha sin año rescató 29 descripciones más sin perder datos; quedan 224, casi todas de títulos muy largos.
+- 13/12: los eventos que empiezan después del mes siguiente quedaban huérfanos (solo estaban en el sitemap); una sección "Más adelante" en la página del mes los enlaza y la auditoría baja a 0 huérfanas. Google ya trae 158 de 306 sesiones (52 %).
+- 14/12: una función suelta lejana (13/12 y 14/02) dejaba la ficha sin ningún link entrante: la auditoría ya está en 0 avisos. Google trae 173 de 327 sesiones (53 %); el ritmo sigue en 33 por día contra 260 necesarios.
+- 15/12: las fichas de lugar nuevas con la misma frase base ("Sala independiente en X que Time Out…") se repiten; cada una necesita nombre y dirección en la descripción. Las impresiones más altas de la semana (final de polo, 1.435) son de eventos terminados: lo que rinde son las fechas que vienen. Google trae 180 de 333 sesiones (54 %); ritmo 25 por día contra 275 necesarios.
+- 16/12: lo que aparece en pos. 7 a 9 con 0 clics suele ser un evento ya terminado (Malika Ayane, polo, Escalandrum): solo vale tocar el título de fichas con fecha futura (Cumbia el 19, Alparamis el 20). Google trae 200 de 374 sesiones (53 %); ritmo 22 por día contra 290 necesarios.
+- 17/12: dos funciones del mismo título compartían la descripción ("en cartelera" sin fecha); sumar la fecha de inicio solo cuando el título se repite deja la auditoría en 0 repetidas sin tocar las demás. Google trae 218 de 400 sesiones (55 %); ritmo 21 por día contra 307 necesarios. Las guías de agenda del finde de otros medios llevan la fecha exacta; nosotros aún no aparecemos en esa búsqueda.

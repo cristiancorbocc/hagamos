@@ -1,13 +1,9 @@
-import { SITE_URL } from '../config/site';
+import { withShareUtm, type ShareCampaign } from '../domain/shareLinks';
 import { ShareMenu } from './ShareMenu';
 
 /** Link para compartir, con UTM: así GA4 muestra cuántas visitas trae cada guía (o lugar) compartido. */
-export function guideShareUrl(path: string, source: 'whatsapp', campaign: 'guia' | 'lugar' | 'escapada' = 'guia'): string {
-  const u = new URL(`${SITE_URL}${path}`);
-  u.searchParams.set('utm_source', source);
-  u.searchParams.set('utm_medium', 'share');
-  u.searchParams.set('utm_campaign', campaign);
-  return u.toString();
+export function guideShareUrl(path: string, source: 'whatsapp', campaign: ShareCampaign = 'guia'): string {
+  return withShareUtm(path, source, campaign);
 }
 
 /** Mandar una guía por WhatsApp: la persona elige a quién (en Argentina, la forma en que más se comparte). */
@@ -16,7 +12,7 @@ export function ShareGuide({ path, title, en = false }: { path: string; title: s
   return (
     <div className="share-guide card-actions">
       <a
-        className="btn btn--secondary btn--small"
+        className="btn btn--secondary btn--small share-wa"
         href={`https://wa.me/?text=${encodeURIComponent(text)}`}
         target="_blank"
         rel="noopener noreferrer"

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "08:00",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts",
+    "description": "Buenos Aires tiene 48 barrios agrupados en 15 comunas (Ley 1.777, 2005). El último en sumarse fue Parque Chas, aprobado el 6 de diciembre de 2005. https://www.chehagamos.com/lugares\n\nMúsica: «Volatile Reaction», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #barrios\nFotos: Roberto Fiadone (CC BY-SA 4.0), Mercedesquaglia (CC BY-SA 4.0), Banfield (CC BY-SA 3.0), ProtoplasmaKid (CC BY-SA 4.0), Butterfly austral (CC BY-SA 3.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: los 48 barrios de Buenos Aires.",
+    "musica": "Música: «Volatile Reaction», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/gobierno-y-vinculo-ciudadano/gestion-comunal/comunas",
+    "https://www.canal26.com/general/2025/02/20/el-barrio-mas-joven-de-la-ciudad-de-buenos-aires-tiene-20-anos-y-no-es-puerto-madero/",
+    "https://es.wikipedia.org/wiki/Parque_Chas"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "48 barrios",
+      "subtitle": "Buenos Aires"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿En cuántos de los 48 barrios de Buenos Aires estuviste? Cuarenta y ocho, según la Ciudad. Y vos siempre vas a los mismos.\n\n47 ya estaban y el último en sumarse fue Parque Chas, aprobado como barrio el 6 de diciembre de 2005. Contanos cuántos tildaste.\n\nMás en chehagamos.com\n\nMúsica: «Volatile Reaction», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Roberto Fiadone (CC BY-SA 4.0), Mercedesquaglia (CC BY-SA 4.0), Banfield (CC BY-SA 3.0), ProtoplasmaKid (CC BY-SA 4.0), Butterfly austral (CC BY-SA 3.0), Wikimedia Commons.\n\n#buenosaires #barrios #parquechas"
+  },
+  "facebook": {
+    "text": "Buenos Aires tiene 48 barrios agrupados en 15 comunas, y el último en sumarse fue Parque Chas (2005). ¿En cuántos estuviste? https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Los 48 barrios de Buenos Aires",
+    "caption": "48 barrios. ¿En cuántos estuviste? #buenosaires #barrios #parquechas"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 7,
+    "rol": "abre"
+  }
+}

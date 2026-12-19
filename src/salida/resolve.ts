@@ -27,6 +27,12 @@ export interface ResolvedStop {
   path: string;
   /** Cuándo (solo actividades y escapadas): "Sáb 12/12 · 21 h", "1 h 30 min en auto". */
   when: string | null;
+  /**
+   * Solo actividades. `day`: la fecha (ISO) si es de un día puntual, para agrupar la lista por día al mandarla por WhatsApp
+   * (dueño, 15/12/2026: "qué viernes o qué sábado"). `dates`: cuándo, sin la hora ("Hasta el dom 20/12", "En cartelera").
+   */
+  day?: string | null;
+  dates?: string | null;
   free: boolean;
   photo: CardImage | null;
   coords: LatLng | null;
@@ -61,6 +67,10 @@ export function resolveStop(stop: Stop, now: Date = new Date(), events: readonly
     const day = nextDate(e, today);
     const time = eventTimeLine(e, day, today);
     const photo = eventPhoto(e, events);
+    // Puntual: una sola fecha o una lista de días sueltos (se toma la próxima). Lo que está en cartelera o dura varias
+    // semanas va aparte, con su rango ("Hasta el …"), para no ubicarlo en un día que no eligió nadie.
+    const puntual = !e.recurring && (e.start === e.end || (e.days?.length ?? 0) > 1);
+    const dates = formatDates(e, today);
     return {
       stop,
       title: displayTitle(e.title),
@@ -68,7 +78,9 @@ export function resolveStop(stop: Stop, now: Date = new Date(), events: readonly
       clave: e.category,
       where: [e.venue, e.barrio].filter(Boolean).join(' · '),
       path: agendaPath(e.id),
-      when: [formatDates(e, today), time].filter(Boolean).join(' · '),
+      when: [dates, time].filter(Boolean).join(' · '),
+      day: puntual ? day : null,
+      dates,
       free: e.free === true,
       photo: photo ? { src: photo.src, illustrative: photo.illustrative } : null,
       coords: eventCoords(e),
@@ -117,6 +129,8 @@ export function legs(stops: readonly ResolvedStop[]): Leg[] {
 export function legLabel(l: Leg): string {
   if (l.minutes === null) return 'Distancia sin calcular';
   const km = (l.km * 1.3).toLocaleString('es-AR', { maximumFractionDigits: 1 });
+  // Menos de 100 m no se dice "0 km" (18/12/2026): está a la vuelta.
+  if (l.km * 1.3 < 0.1) return `${l.minutes} min a pie (a la vuelta)`;
   if (l.minutes <= WALK_LIMIT_MIN) return `${l.minutes} min a pie (${km} km)`;
   return `${km} km: mejor en bondi, subte o taxi`;
 }

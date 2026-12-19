@@ -1,0 +1,358 @@
+{
+  "at": "2026-12-19T02:25:12.000Z",
+  "instagram": {
+    "cuenta": {
+      "id": "17841440453287173",
+      "followers_count": 75,
+      "follows_count": 2,
+      "media_count": 108
+    },
+    "cuentaDia": {
+      "follower_count": {
+        "error": "(#100) The following metric (follower_count) is incompatible with the metric type (total_value)"
+      },
+      "reach": 3996,
+      "views": 5119,
+      "accounts_engaged": 148,
+      "total_interactions": 185,
+      "profile_links_taps": 0,
+      "follows_and_unfollows": "sin datos",
+      "website_clicks": 3,
+      "profile_views": 24
+    },
+    "piezas": [
+      {
+        "id": "18112180052190654",
+        "tipo": "REELS/VIDEO",
+        "at": "2026-12-19T01:00:57+0000",
+        "metricas": {
+          "views": 122,
+          "reach": 95,
+          "likes": 1,
+          "comments": 0,
+          "saved": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "follows": {
+            "error": "(#100) The Media Insights API does not support the follows metric for this media product type."
+          },
+          "profile_visits": {
+            "error": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+          },
+          "profile_activity": {
+            "error": "(#100) The Media Insights API does not support the profile_activity metric for this media product type."
+          },
+          "ig_reels_avg_watch_time": 4341,
+          "ig_reels_video_view_total_time": 464525,
+          "impressions": {
+            "error": "(#100) The Media Insights API does not support the impressions metric for this media product type."
+          },
+          "plays": {
+            "error": "(#100) metric[0] must be one of the following values: impressions, reach, replies, saved, likes, comments, shares, total_interactions, follows, profile_visits, "
+          },
+          "navigation": {
+            "error": "(#100) The Media Insights API does not support the navigation metric for this media product type."
+          },
+          "replies": {
+            "error": "(#100) The Media Insights API does not support the replies metric for this media product type."
+          }
+        }
+      },
+      {
+        "id": "18130639192687547",
+        "tipo": "REELS/VIDEO",
+        "at": "2026-12-18T23:31:22+0000",
+        "metricas": {
+          "views": 184,
+          "reach": 163,
+          "likes": 2,
+          "comments": 0,
+          "saved": 0,
+          "shares": 0,
+          "total_interactions": 2,
+          "follows": {
+            "error": "(#100) The Media Insights API does not support the follows metric for this media product type."
+          },
+          "profile_visits": {
+            "error": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+          },
+          "profile_activity": {
+            "error": "(#100) The Media Insights API does not support the profile_activity metric for this media product type."
+          },
+          "ig_reels_avg_watch_time": 7679,
+          "ig_reels_video_view_total_time": 1282399,
+          "impressions": {
+            "error": "(#100) The Media Insights API does not support the impressions metric for this media product type."
+          },
+          "plays": {
+            "error": "(#100) metric[0] must be one of the following values: impressions, reach, replies, saved, likes, comments, shares, total_interactions, follows, profile_visits, "
+          },
+          "navigation": {
+            "error": "(#100) The Media Insights API does not support the navigation metric for this media product type."
+          },
+          "replies": {
+            "error": "(#100) The Media Insights API does not support the replies metric for this media product type."
+          }
+        }
+      },
+      {
+        "id": "17918762169592622",
+        "tipo": "REELS/VIDEO",
+        "at": "2026-12-18T21:31:47+0000",
+        "metricas": {
+          "views": 85,
+          "reach": 74,
+          "likes": 1,
+          "comments": 0,
+          "saved": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "follows": {
+            "error": "(#100) The Media Insights API does not support the follows metric for this media product type."
+          },
+          "profile_visits": {
+            "error": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+          },
+          "profile_activity": {
+            "error": "(#100) The Media Insights API does not support the profile_activity metric for this media product type."
+          },
+          "ig_reels_avg_watch_time": 3748,
+          "ig_reels_video_view_total_time": 288663,
+          "impressions": {
+            "error": "(#100) The Media Insights API does not support the impressions metric for this media product type."
+          },
+          "plays": {
+            "error": "(#100) metric[0] must be one of the following values: impressions, reach, replies, saved, likes, comments, shares, total_interactions, follows, profile_visits, "
+          },
+          "navigation": {
+            "error": "(#100) The Media Insights API does not support the navigation metric for this media product type."
+          },
+          "replies": {
+            "error": "(#100) The Media Insights API does not support the replies metric for this media product type."
+          }
+        }
+      },
+      {
+        "id": "18000724497024838",
+        "tipo": "REELS/VIDEO",
+        "at": "2026-12-18T18:33:28+0000",
+        "metricas": {
+          "views": 122,
+          "reach": 102,
+          "likes": 3,
+          "comments": 0,
+          "saved": 0,
+          "shares": 0,
+          "total_interactions": 3,
+          "follows": {
+            "error": "(#100) The Media Insights API does not support the follows metric for this media product type."
+          },
+          "profile_visits": {
+            "error": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+          },
+          "profile_activity": {
+            "error": "(#100) The Media Insights API does not support the profile_activity metric for this media product type."
+          },
+          "ig_reels_avg_watch_time": 4861,
+          "ig_reels_video_view_total_time": 539644,
+          "impressions": {
+            "error": "(#100) The Media Insights API does not support the impressions metric for this media product type."
+          },
+          "plays": {
+            "error": "(#100) metric[0] must be one of the following values: impressions, reach, replies, saved, likes, comments, shares, total_interactions, follows, profile_visits, "
+          },
+          "navigation": {
+            "error": "(#100) The Media Insights API does not support the navigation metric for this media product type."
+          },
+          "replies": {
+            "error": "(#100) The Media Insights API does not support the replies metric for this media product type."
+          }
+        }
+      },
+      {
+        "id": "18255146881311432",
+        "tipo": "REELS/VIDEO",
+        "at": "2026-12-18T15:31:16+0000",
+        "metricas": {
+          "views": 93,
+          "reach": 75,
+          "likes": 0,
+          "comments": 1,
+          "saved": 0,
+          "shares": 0,
+          "total_interactions": 1,
+          "follows": {
+            "error": "(#100) The Media Insights API does not support the follows metric for this media product type."
+          },
+          "profile_visits": {
+            "error": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+          },
+          "profile_activity": {
+            "error": "(#100) The Media Insights API does not support the profile_activity metric for this media product type."
+          },
+          "ig_reels_avg_watch_time": 5776,
+          "ig_reels_video_view_total_time": 479456,
+          "impressions": {
+            "error": "(#100) The Media Insights API does not support the impressions metric for this media product type."
+          },
+          "plays": {
+            "error": "(#100) metric[0] must be one of the following values: impressions, reach, replies, saved, likes, comments, shares, total_interactions, follows, profile_visits, "
+          },
+          "navigation": {
+            "error": "(#100) The Media Insights API does not support the navigation metric for this media product type."
+          },
+          "replies": {
+            "error": "(#100) The Media Insights API does not support the replies metric for this media product type."
+          }
+        }
+      },
+      {
+        "id": "17970273654248600",
+        "tipo": "REELS/VIDEO",
+        "at": "2026-12-18T13:16:18+0000",
+        "metricas": {
+          "views": 1490,
+          "reach": 1282,
+          "likes": 44,
+          "comments": 0,
+          "saved": 16,
+          "shares": 9,
+          "total_interactions": 70,
+          "follows": {
+            "error": "(#100) The Media Insights API does not support the follows metric for this media product type."
+          },
+          "profile_visits": {
+            "error": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+          },
+          "profile_activity": {
+            "error": "(#100) The Media Insights API does not support the profile_activity metric for this media product type."
+          },
+          "ig_reels_avg_watch_time": 6728,
+          "ig_reels_video_view_total_time": 8861855,
+          "impressions": {
+            "error": "(#100) The Media Insights API does not support the impressions metric for this media product type."
+          },
+          "plays": {
+            "error": "(#100) metric[0] must be one of the following values: impressions, reach, replies, saved, likes, comments, shares, total_interactions, follows, profile_visits, "
+          },
+          "navigation": {
+            "error": "(#100) The Media Insights API does not support the navigation metric for this media product type."
+          },
+          "replies": {
+            "error": "(#100) The Media Insights API does not support the replies metric for this media product type."
+          }
+        }
+      }
+    ]
+  },
+  "facebook": {
+    "pagina": {
+      "followers_count": 1,
+      "fan_count": 1,
+      "id": "1483709388158492"
+    },
+    "paginaDia": {
+      "page_follows": 1,
+      "page_daily_follows_unique": 0,
+      "page_daily_unfollows_unique": 0,
+      "page_impressions_unique": {
+        "error": "(#100) The value must be a valid insights metric"
+      },
+      "page_media_view": 0,
+      "page_post_engagements": 0,
+      "page_video_views": 0,
+      "page_views_total": 0
+    },
+    "posts": [
+      {
+        "id": "1483709388158492_122111450787566504",
+        "at": "2026-12-19T01:01:43+0000",
+        "metricas": {
+          "post_impressions_unique": {
+            "error": "(#100) The value must be a valid insights metric"
+          },
+          "post_media_view": 0,
+          "post_clicks": 0,
+          "post_reactions_by_type_total": {},
+          "post_video_views": 0
+        }
+      },
+      {
+        "id": "1483709388158492_122111434107566504",
+        "at": "2026-12-18T23:32:06+0000",
+        "metricas": {
+          "post_impressions_unique": {
+            "error": "(#100) The value must be a valid insights metric"
+          },
+          "post_media_view": 0,
+          "post_clicks": 0,
+          "post_reactions_by_type_total": {},
+          "post_video_views": 0
+        }
+      },
+      {
+        "id": "1483709388158492_122111413809566504",
+        "at": "2026-12-18T21:32:27+0000",
+        "metricas": {
+          "post_impressions_unique": {
+            "error": "(#100) The value must be a valid insights metric"
+          },
+          "post_media_view": 0,
+          "post_clicks": 0,
+          "post_reactions_by_type_total": {},
+          "post_video_views": 0
+        }
+      }
+    ],
+    "reels": [
+      {
+        "id": "1950358692623590",
+        "at": "2026-12-19T01:01:11+0000",
+        "metricas": {
+          "blue_reels_play_count": 0,
+          "fb_reels_total_plays": 0,
+          "fb_reels_replay_count": 0,
+          "post_impressions_unique": {
+            "error": "(#100) The value must be a valid insights metric"
+          },
+          "post_video_avg_time_watched": 0,
+          "post_video_followers": 0,
+          "post_video_social_actions": {},
+          "post_video_likes_by_reaction_type": {}
+        }
+      },
+      {
+        "id": "1052887084517326",
+        "at": "2026-12-18T23:31:36+0000",
+        "metricas": {
+          "blue_reels_play_count": 0,
+          "fb_reels_total_plays": 0,
+          "fb_reels_replay_count": 0,
+          "post_impressions_unique": {
+            "error": "(#100) The value must be a valid insights metric"
+          },
+          "post_video_avg_time_watched": 0,
+          "post_video_followers": 0,
+          "post_video_social_actions": {},
+          "post_video_likes_by_reaction_type": {}
+        }
+      },
+      {
+        "id": "1157660120497316",
+        "at": "2026-12-18T21:31:59+0000",
+        "metricas": {
+          "blue_reels_play_count": 0,
+          "fb_reels_total_plays": 0,
+          "fb_reels_replay_count": 0,
+          "post_impressions_unique": {
+            "error": "(#100) The value must be a valid insights metric"
+          },
+          "post_video_avg_time_watched": 0,
+          "post_video_followers": 0,
+          "post_video_social_actions": {},
+          "post_video_likes_by_reaction_type": {}
+        }
+      }
+    ]
+  }
+}

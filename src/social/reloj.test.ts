@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS sin tipos
-import { CRONS, CRON_DIARIOS, TURNOS_UTC, dispatch, robotDiario } from '../../infra/reloj-redes/worker.mjs';
+import { ALARMA, CRONS, CRON_DIARIOS, TURNOS_UTC, dispatch, robotDiario, turno } from '../../infra/reloj-redes/worker.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { SLOT_STEM } from '../../scripts/social/validate.mjs';
 
@@ -51,12 +51,22 @@ describe('reloj del robot de redes (Cloudflare Worker)', () => {
     await expect(robotDiario(env, Date.parse('2026-12-12T07:45:00Z'), fake(true))).resolves.toBe('ya corrió analytics-diario.yml');
     await expect(robotDiario(env, Date.parse('2026-12-12T09:45:00Z'), fake(false))).resolves.toBe('pedido guardian.yml');
     await expect(robotDiario(env, Date.parse('2026-12-12T13:45:00Z'), fake(false))).resolves.toBe('nada');
+    await expect(robotDiario(env, Date.parse('2026-12-13T03:45:00Z'), fake(true))).resolves.toBe('ya corrió pistas-redes.yml');
     expect(pedidos).toEqual([
       'https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/agenda-diaria.yml/dispatches',
       'https://api.github.com/repos/cristiancorbocc/hagamos/actions/workflows/guardian.yml/dispatches',
     ]);
   });
   it('la cron de los robots diarios coincide con sus horas', () => {
-    expect(CRON_DIARIOS).toBe('45 6,7,9 * * *');
+    expect(CRON_DIARIOS).toBe('45 3,6,7,9 * * *');
+  });
+
+  it('con cada turno pide también la alarma de robots, y si ese pedido falla el turno sale igual', async () => {
+    const pedidos: string[] = [];
+    const ok = (async (url: string) => { pedidos.push(url); return { status: 204 }; }) as unknown as typeof fetch;
+    expect(await turno({ GITHUB_TOKEN: 'x' }, ok)).toContain(ALARMA);
+    expect(pedidos.map((u) => u.split('/workflows/')[1])).toEqual(['redes.yml/dispatches', `${ALARMA}/dispatches`]);
+    const falla = (async (url: string) => ({ status: url.includes(ALARMA) ? 403 : 204 })) as unknown as typeof fetch;
+    expect(await turno({ GITHUB_TOKEN: 'x' }, falla)).toBe('pedido redes.yml');
   });
 });

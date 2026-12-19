@@ -1,6 +1,6 @@
-// Planes cerca tuyo (dueño, 11/12/2026): "pedir acceso a la ubicación para mostrar planes a menos de 2 km, pero no en
-// su primera visita, recién en la segunda". La ubicación se usa una vez, en el navegador, para ordenar la lista: nunca
-// se guarda ni se manda a ningún lado (ni a GA4). Lo único que se guarda es cuántas visitas hubo y si dijo "ahora no".
+// Planes a menos de 2 km (dueño, 11/12/2026; en el Mapa desde el 15/12/2026: "donde hace más sentido que esté"). La
+// ubicación se pide solo al tocar "Cerca mío" o "Ver planes cerca", se usa una vez en el navegador para ordenar la
+// lista y nunca se guarda ni se manda a ningún lado (ni a GA4).
 import { AGENDA_EVENTS, displayTitle, filterEvents } from '../events/agenda';
 import type { AgendaEvent } from '../events/importer';
 import { VENUE_COORDS, venueKey } from '../events/venueCoords';

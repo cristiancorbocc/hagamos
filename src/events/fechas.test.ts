@@ -17,7 +17,14 @@ const FIJAS: Record<string, string> = {
   'dia-de-reyes': '01-06',
   'feriado-24-de-marzo': '03-24',
   'feriado-2-de-abril': '04-02',
+  'san-valentin': '02-14',
+  'feriado-1-de-mayo': '05-01',
+  'feriado-25-de-mayo': '05-25',
+  'feriado-9-de-julio': '07-09',
 };
+
+// Fechas que cambian de día cada año (Pascua): cada fecha tiene que estar en el calendario oficial de feriados.
+const MOVILES: Record<string, string[]> = { carnaval: ['2027-02-08'], 'semana-santa': ['2027-03-26'] };
 
 const ev = (id: string, start: string, end = start, free = true): AgendaEvent =>
   ({
@@ -43,7 +50,8 @@ const ev = (id: string, start: string, end = start, free = true): AgendaEvent =>
 describe('páginas por fecha especial', () => {
   it('la tabla no inventa fechas: cada una cae en su día y mes, en orden y con ruta única', () => {
     expect(new Set(FECHAS.map((f) => f.slug)).size).toBe(FECHAS.length);
-    for (const f of FECHAS.filter((x) => !x.finde)) {
+    for (const f of FECHAS.filter((x) => !x.finde && MOVILES[x.slug])) expect(f.dates).toEqual(MOVILES[f.slug]);
+    for (const f of FECHAS.filter((x) => !x.finde && !MOVILES[x.slug])) {
       expect(FIJAS[f.slug], f.slug).toBeDefined();
       for (const d of f.dates) expect(d.slice(5), `${f.slug} ${d}`).toBe(FIJAS[f.slug]);
       expect([...f.dates].sort()).toEqual(f.dates);
@@ -110,12 +118,12 @@ describe('fechas que pasan y fechas que vienen', () => {
 
   it('la del 8/12 que ya pasó: título sin año, deriva a Navidad y Año Nuevo y muestra la semana', () => {
     const l = landingFromPath('/agenda/feriado-8-de-diciembre', '2026-12-09')!;
-    expect(l.title).toBe('Qué hacer el 8 de diciembre en Buenos Aires');
+    expect(l.title).toBe('8 de diciembre en Buenos Aires: qué se hizo y qué viene');
     expect(l.pasada).toBe('2026-12-08');
     expect(l.when).toBe('week');
     expect(fechasQueSiguen('2026-12-09', 'feriado-8-de-diciembre').map((x) => x.fecha.slug)).toEqual(['nochebuena', 'navidad', 'fin-de-ano', 'ano-nuevo', 'dia-de-reyes']);
     // Sin fechas cerca, igual deriva a las próximas.
-    expect(fechasQueSiguen('2027-01-07', 'dia-de-reyes', 2).map((x) => x.fecha.slug)).toEqual(['feriado-24-de-marzo', 'feriado-2-de-abril']);
+    expect(fechasQueSiguen('2027-01-07', 'dia-de-reyes', 2).map((x) => x.fecha.slug)).toEqual(['carnaval', 'san-valentin']);
     const s = fechaSummary(l, semana, '2026-12-09')!;
     expect(s.text).toMatch(/^El 8 de diciembre de 2026 ya pasó\. La próxima vez es el miércoles 8 de diciembre de 2027 \(feriado nacional\)\. Lo que sigue en Buenos Aires: Nochebuena \(jueves 24 de diciembre\), Navidad \(viernes 25 de diciembre\) y 31 de diciembre \(jueves\)\./);
     expect(s.description!.length).toBeLessThanOrEqual(160);
@@ -127,7 +135,7 @@ describe('fechas que pasan y fechas que vienen', () => {
     const p8 = pages.find((p) => p.path === '/agenda/feriado-8-de-diciembre')!;
     expect(p8.listed).toBe(true);
     expect(p8.noindex).toBeFalsy();
-    expect(p8.title).toMatch(/^Qué hacer el 8 de diciembre en Buenos Aires/);
+    expect(p8.title).toMatch(/^8 de diciembre en Buenos Aires: qué se hizo/);
     expect(JSON.stringify(p8.jsonLd)).toContain('https://www.chehagamos.com/agenda/navidad');
     const p24 = pages.find((p) => p.path === '/agenda/feriado-24-de-marzo')!;
     expect(p24.noindex).toBe(true);
@@ -149,7 +157,7 @@ describe('fechas que pasan y fechas que vienen', () => {
     vi.setSystemTime(new Date('2026-12-09T15:00:00Z'));
     const confirmadas = semana.map((e) => ({ ...e, abre: ['2026-12-24', '2026-12-25'] }));
     const txt = llmsTxt([], confirmadas);
-    expect(txt).toContain('## Fechas especiales en Buenos Aires');
+    expect(txt).toContain('## Fechas que vienen');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/navidad): 8 planes con función confirmada ese día (feriado nacional).');
     expect(txt).toContain('(https://www.chehagamos.com/agenda/dia-de-reyes): 8 actividades ese día.');
     expect(txt).not.toContain('/agenda/fin-de-ano)'); // sin planes confirmados el 31: no se indexa ni se lista
@@ -177,15 +185,18 @@ describe('cuentaRegresiva (portada, #22)', () => {
 });
 
 // #23 (11/12/2026): una página por finde de enero de 2027, indexable solo con MINIMO_ACTIVIDADES planes confirmados.
-describe('findes de enero de 2027', () => {
+describe('findes del verano 2027', () => {
   const findes = FECHAS.filter((f) => f.finde);
   const hoy = '2026-12-11';
 
   it('son cinco, cada uno el sábado y domingo de su finde, con rutas únicas y sin año repetido', () => {
-    expect(findes.map((f) => f.slug)).toEqual(['finde-2-y-3-de-enero', 'finde-9-y-10-de-enero', 'finde-16-y-17-de-enero', 'finde-23-y-24-de-enero', 'finde-30-y-31-de-enero']);
+    expect(findes.map((f) => f.slug)).toEqual([
+      'finde-2-y-3-de-enero', 'finde-9-y-10-de-enero', 'finde-16-y-17-de-enero', 'finde-23-y-24-de-enero', 'finde-30-y-31-de-enero',
+      'finde-6-y-7-de-febrero', 'finde-13-y-14-de-febrero', 'finde-20-y-21-de-febrero', 'finde-27-y-28-de-febrero',
+    ]);
     for (const f of findes) {
       expect(new Date(`${f.dates[0]}T12:00:00Z`).getUTCDay(), f.slug).toBe(6);
-      expect(f.dates[0]!.slice(0, 7)).toBe('2027-01');
+      expect(['2027-01', '2027-02']).toContain(f.dates[0]!.slice(0, 7));
       expect(matchRoute(`/agenda/${f.slug}`)).toEqual({ name: 'landing', path: `/agenda/${f.slug}` });
     }
     expect(cuandoDe(findes[0]!, '2027-01-02')).toBe('2027-01-02..2027-01-03');

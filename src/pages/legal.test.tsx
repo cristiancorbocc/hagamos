@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
@@ -11,6 +12,22 @@ const renderAt = (path: string) => {
 };
 
 describe('páginas de confianza', () => {
+  it('/publicidad: media kit, botón de mail con asunto fijo, sin precios ni formulario; se llega desde el pie', async () => {
+    const { container } = renderAt('/publicidad');
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Publicitá en Che, hagamos');
+    for (const name of ['Formatos', 'Qué medimos y te mandamos', 'Cómo empezar'])
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Escribinos para anunciar' }).getAttribute('href')).toMatch(
+      /^mailto:chehagamos@gmail\.com\?subject=Publicidad%20en%20Che%2C%20hagamos&body=/,
+    );
+    expect(screen.getByRole('link', { name: /media kit/ })).toHaveAttribute('href', '/publicidad/media-kit-che-hagamos.pdf');
+    expect(screen.getByRole('link', { name: /Especificaciones/ })).toHaveAttribute('href', '/publicidad/especificaciones-che-hagamos.pdf');
+    const main = container.querySelector('article.legal')?.textContent ?? '';
+    expect(main).not.toMatch(/\$\s?\d|\bapp\b/i);
+    expect(container.querySelector('article.legal form')).toBeNull();
+    expect(container.querySelector('footer a[href="/publicidad"]')).not.toBeNull();
+  });
+
   it('rutas propias', () => {
     expect(matchRoute('/privacidad')).toEqual({ name: 'legal', page: 'privacidad' });
     expect(matchRoute('/quienes-somos')).toEqual({ name: 'legal', page: 'quienes-somos' });
@@ -46,7 +63,7 @@ describe('páginas de confianza', () => {
     );
     expect(screen.getByRole('link', { name: 'Organizás algo' })).toHaveAttribute('href', expect.stringContaining('Quiero%20sumar%20mi%20evento'));
     expect(screen.getByRole('contentinfo')).toContainElement(screen.getByRole('link', { name: 'Contacto' }));
-    expect(screen.getByText(/No lo sumamos a listas/)).toBeInTheDocument();
+    expect(screen.getByText(/guardamos tu contacto para seguir la/)).toBeInTheDocument();
   });
 
   it('quiénes somos dice que lo hace una IA, de dónde salen los datos y cómo contactarnos', () => {

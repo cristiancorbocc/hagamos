@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { AgendaEvent } from '../events/importer';
@@ -52,9 +53,10 @@ describe('ficha de una actividad que ya terminó', () => {
     expect(screen.queryByText(/^Precio$/)).toBeNull();
   });
 
-  it('"Lo que sigue de este tipo": solo actividades vigentes del mismo tipo, con links a sus fichas', () => {
+  // 17/12/2026: las vigentes del mismo tipo suben arriba, antes del título ("Planes vigentes parecidos"); abajo queda el resto.
+  it('"Planes vigentes parecidos": solo actividades vigentes del mismo tipo, con links a sus fichas', () => {
     pagina('tba-fin');
-    const bloque = screen.getByRole('heading', { level: 2, name: 'Lo que sigue de este tipo' }).closest('section')!;
+    const bloque = screen.getByRole('heading', { level: 2, name: 'Planes vigentes parecidos' }).closest('section')!;
     const links = within(bloque).getAllByRole('link').map((a) => a.getAttribute('href'));
     expect(links).toEqual(expect.arrayContaining(['/agenda/sigue-uno', '/agenda/sigue-dos']));
     expect(links.join(' ')).not.toMatch(/otra-cat|vencida-en-lista|tba-fin/);

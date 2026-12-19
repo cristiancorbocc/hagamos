@@ -8,12 +8,19 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarFuentesAgenda, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
-import { ROBOTS_RELOJ, crones, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
+import { ERRORES, evaluarPinterest } from './lib/pinterest-semaforo.mjs';
+import { lineaSeguidores } from './lib/seguidores.mjs';
+import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
+import { gastoPorQuien, lecturasDe, leerLibro } from './lib/firecrawl-gasto.mjs';
+import { decidir, leerConfig, saldoFirecrawl } from './lib/firecrawl-presupuesto.mjs';
+import { ROBOTS_RELOJ, corridaAMedir, crones, evaluarAgendaPc, evaluarReloj, ultimaProgramada } from './lib/horarios.mjs';
 import { faltantes, reservasFeriados, MIN_RESERVAS_FERIADO } from './social/cobertura.mjs';
 import { DESDE_GRILLA_6, medir, resumir, sumarDias } from './social/puntualidad.mjs';
+import { lineaFallos } from './social/turnos.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
+import { evaluarRepo } from './experimentos.mjs';
 import { fechaBA, horaBA } from '../src/lib/fechaBA.ts';
 
 const SITE = 'https://www.chehagamos.com';
@@ -57,24 +64,56 @@ const edadDe = (s) => {
   const edades = s.rutas.map((r) => edadHoras([r]));
   return edades.some((e) => e == null) ? null : Math.max(...edades);
 };
+const manana = fechaBA(now + 864e5);
+const archivosManana = (() => {
+  try {
+    return readdirSync('content/social/cola').filter((f) => f.startsWith(manana)).length;
+  } catch {
+    return 0;
+  }
+})();
 const senales = SENALES.map((s) =>
-  evaluarSenal(s, { edadHoras: edadDe(s), fechaBit: s.bitacora ? fechaBitacora(leerTexto(s.bitacora)) : null, hoy }),
+  evaluarColaManana(
+    evaluarSenal(s, { edadHoras: edadDe(s), fechaBit: s.bitacora ? fechaBitacora(leerTexto(s.bitacora)) : null, hoy }),
+    { archivosManana, hora: Number(hora.slice(0, 2)), manana },
+  ),
 );
 
 // 1b) Puntualidad de los robots de Actions: el cron (del propio flujo) contra la hora de su último commit en main.
 const relojes = ROBOTS_RELOJ.map((r) => {
   try {
     const prog = ultimaProgramada(now, crones(leerTexto(`.github/workflows/${r.flujo}`)));
-    const ts = Number(git('log', '-1', `--author=${r.autor}`, '--format=%ct'));
-    return evaluarReloj(r, { ahoraMs: now, programadaMs: prog, corridaMs: ts ? ts * 1000 : null });
+    const ts = git('log', '-20', `--author=${r.autor}`, '--format=%ct').split(/\s+/).map((t) => Number(t) * 1000);
+    // Cuándo se tocó por última vez una línea `cron:` del flujo (para no medir una corrida vieja contra el cron nuevo).
+    const cambio = git('log', '-1', '-G', 'cron:', '--format=%ct', '--', `.github/workflows/${r.flujo}`).trim();
+    return evaluarReloj(r, { ahoraMs: now, programadaMs: prog, corridaMs: corridaAMedir(ts, prog), cronCambioMs: cambio ? Number(cambio) * 1000 : null });
   } catch (e) {
     return { id: r.id, nombre: r.nombre, estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` };
   }
 });
 
+// 1c) Agenda desde la PC del dueño (tarea de Windows, sin cron de Actions): por su último commit.
+try {
+  const ultima = git('log', '-1', '--grep=^Agenda desde la PC:', '--format=%ct').trim();
+  relojes.push(evaluarAgendaPc({ ahoraMs: now, ultimaMs: ultima ? Number(ultima) * 1000 : null }));
+} catch (e) {
+  relojes.push({ id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)', estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` });
+}
+
 // 2) Redes: lo que ya tenía que salir hoy y la cola de las próximas 24 h
 const turnosHoy = slotsFor(hoy).map((h) => ({ fecha: hoy, hora: h, stem: `${hoy}${SLOT_STEM[h] ?? ''}` }));
-const turnos = evaluarTurnos(turnosHoy, (stem) => leerJson(`content/social/publicado/${stem}.json`), hora);
+const leerPublicado = (stem) => leerJson(`content/social/publicado/${stem}.json`);
+const turnos = evaluarTurnos(turnosHoy, leerPublicado, hora);
+// Cierre del día anterior (auditoría RED-21): hasta las 08:00 también se evalúan los turnos de ayer, que después de
+// medianoche quedaban sin revisar.
+if (hora < '08:00') {
+  const ayer = sumarDias(hoy, -1);
+  const turnosAyer = slotsFor(ayer).map((h) => ({ fecha: ayer, hora: h, stem: `${ayer}${SLOT_STEM[h] ?? ''}` }));
+  const cierre = evaluarTurnos(turnosAyer, leerPublicado, '23:59');
+  turnos.vencidos += cierre.vencidos;
+  turnos.problemas.push(...cierre.problemas.map((x) => ({ ...x, falta: `${x.falta} (ayer ${x.fecha.slice(8, 10)}/${x.fecha.slice(5, 7)})` })));
+  if (cierre.estado === ROJO || (cierre.estado === AMARILLO && turnos.estado === VERDE)) turnos.estado = cierre.estado;
+}
 // La semana completa anterior (sin hoy), desde que rige la grilla de 6 turnos: en hora por red y la misma pieza dos
 // veces a la vista (auditoría RED-01 y RED-02, 10/12/2026). El detalle, con node scripts/social/puntualidad.mjs.
 let puntualidad = null;
@@ -89,6 +128,24 @@ let puntualidad = null;
       puntualidad = { estado: AMARILLO, nota: `no se pudo medir (${e.message.slice(0, 120)})` };
     }
   }
+}
+// TikTok contado de verdad (dueño, 13/12/2026, CTR-02): lo que el robot dejó en la bandeja contra los videos que la
+// cuenta muestra publicados (content/social/datos/tiktok.json). Los últimos 4 días de envíos.
+let tiktok = null;
+try {
+  const enviados = [];
+  for (let d = -4; d <= 0; d++) {
+    const dia = sumarDias(hoy, d);
+    for (const h of slotsFor(dia)) {
+      const stem = `${dia}${SLOT_STEM[h] ?? ''}`;
+      const t = leerPublicado(stem)?.tiktok;
+      const atMs = Date.parse(t?.at ?? '');
+      if (t && !t.error && t.mode === 'bandeja' && Number.isFinite(atMs)) enviados.push({ stem, atMs });
+    }
+  }
+  tiktok = evaluarTikTok(enviados, leerJson('content/social/datos/tiktok.json'));
+} catch (e) {
+  tiktok = { estado: AMARILLO, nota: `no se pudo medir (${e.message.slice(0, 120)})` };
 }
 const leerCola = (stem) => leerJson(`content/social/cola/${stem}.json`);
 let cobertura;
@@ -131,6 +188,7 @@ try {
 
 // 3) Producción
 let produccion = { estado: VERDE, nota: 'sin revisar (--sin-red)' };
+let piso = null;
 if (!SIN_RED) {
   const rutas = ['/', '/agenda', '/escapadas', '/blog', '/sitemap.xml', '/llms.txt'];
   const malas = [];
@@ -140,6 +198,7 @@ if (!SIN_RED) {
     try {
       const res = await fetch(`${SITE}${r}`, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'chehagamos-orquestador' } });
       if (!res.ok) malas.push(`${r} → ${res.status}`);
+      else if (r === '/') piso = evaluarPisoPlanes(await res.text());
       lenta = Math.max(lenta, Date.now() - t0);
     } catch (e) {
       malas.push(`${r} → ${e.name === 'TimeoutError' ? 'no respondió en 15 s' : e.message}`);
@@ -148,6 +207,11 @@ if (!SIN_RED) {
   produccion = malas.length
     ? { estado: ROJO, nota: `www.chehagamos.com con problemas: ${malas.join(', ')}` }
     : { estado: lenta > 3000 ? AMARILLO : VERDE, nota: `www.chehagamos.com responde (${rutas.length} páginas clave, la más lenta ${lenta} ms)` };
+  // Piso de 1000 planes (dueño, 14/12/2026): el contador de la portada publicada.
+  if (piso) {
+    produccion.estado = peor(produccion.estado, piso.estado);
+    produccion.nota += ` · ${piso.nota}`;
+  }
 }
 const guardian = evaluarGuardian(leerJson('content/guardian/latest.json'));
 const agenda = evaluarAgenda(
@@ -160,10 +224,24 @@ const agenda = evaluarAgenda(
 );
 {
   const ev = leerJson('content/events.json');
-  const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy);
+  const fuentes = evaluarFuentesAgenda(Array.isArray(ev) ? ev : [], hoy, leerJson('content/curaduria/lectura-fuentes.json') ?? {}, (leerJson('content/fuentes-curaduria.json')?.fuentes ?? []).filter((f) => f.estado === 'bloquea').map((f) => f.nombre));
   if (fuentes.nota) {
     agenda.estado = peor(agenda.estado, fuentes.estado);
     agenda.nota += ` · ${fuentes.nota}`;
+  }
+}
+
+// Créditos de Firecrawl (dueño, 14/12/2026): saldo contra el ritmo parejo del período (la consulta no gasta).
+if (!SIN_RED) {
+  const key = loadKey(process.env, archivosEnv());
+  const saldo = key ? await saldoFirecrawl(key) : null;
+  if (saldo) {
+    const p = decidir(saldo, leerConfig());
+    agenda.nota += ` · Firecrawl: quedan ${saldo.restante} de ${saldo.plan} hasta el ${saldo.fin.slice(8, 10)}/${saldo.fin.slice(5, 7)} (${p.porDia} por día)${p.ok ? '' : ', curadores en pausa por ritmo'}`;
+    const porQuien = gastoPorQuien(leerLibro(), saldo.inicio);
+    agenda.nota += ` · gasto del período por quién: ${porQuien.length ? porQuien.map((g) => `${g.quien} ${g.creditos}`).join(', ') : 'sin registros todavía'} · lecturas gratis por el navegador propio: ${lecturasDe(leerLibro(), 'navegador', saldo.inicio)}`;
+    if (saldo.restante < 50) agenda.estado = peor(agenda.estado, ROJO);
+    else if (!p.ok) agenda.estado = peor(agenda.estado, AMARILLO);
   }
 }
 
@@ -186,13 +264,40 @@ const pedidos = pedidosAlDueno(
   ),
 );
 
-const { general, md } = armarParte({ fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, relojes });
+// 6) Experimentos: cuántos hay para leer esta semana y cuántos no tienen dato (content/experimentos.json, LOOP-05)
+let experimentos = null;
+try {
+  experimentos = evaluarRepo({ hoy }).linea;
+} catch (e) {
+  experimentos = `no se pudo evaluar el registro (${e.message.slice(0, 100)})`;
+}
+
+let fallosRedes = null;
+try {
+  fallosRedes = lineaFallos({ hoy, ayer: sumarDias(hoy, -1) });
+} catch (e) {
+  fallosRedes = { estado: AMARILLO, nota: `no se pudo leer (${e.message.slice(0, 100)})` };
+}
+let pinterest = null;
+try {
+  const leerLista = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []);
+  pinterest = evaluarPinterest({ historial: leerLista('content/social/pinterest-historial.json'), errores: leerLista(ERRORES), nowMs: now });
+} catch (e) {
+  pinterest = { estado: AMARILLO, nota: `no se pudo medir (${e.message.slice(0, 100)})` };
+}
+let seguidores = null;
+try {
+  seguidores = lineaSeguidores(leerJson('content/social/datos/seguidores.json'), hoy);
+} catch {
+  seguidores = null;
+}
+const { general, md } = armarParte({ pinterest, seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes, pinterest }, null, 2)}\n`,
 );
-const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda, pinterest].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
 if (rojos && process.argv.includes('--estricto')) process.exit(1);

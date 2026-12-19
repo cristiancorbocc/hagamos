@@ -35,7 +35,7 @@ const gancho = (e: EscapadaAvion) => `${e.lead.split('. ')[0]!.replace(/\.$/, ''
 const fecha = (iso: string) => new Date(`${iso}T12:00:00-03:00`).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 export const avionWhatsapp = (e: EscapadaAvion) =>
-  `Che, ¿nos escapamos a ${e.nombre}? Son ${vueloLabel(e.vueloMin)} y con ${diasLabel(e.dias)} alcanza.\n${guideShareUrl(avionPath(e.slug), 'whatsapp')}`;
+  `Che, ¿nos escapamos a ${e.nombre}? Son ${vueloLabel(e.vueloMin)} y con ${diasLabel(e.dias)} alcanza.\n${guideShareUrl(avionPath(e.slug), 'whatsapp', 'escapada')}`;
 
 function Tarjeta({ e, titulo = 'h2' }: { e: EscapadaAvion; titulo?: 'h2' | 'h3' }) {
   const img = useAvionImage(e);

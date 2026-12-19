@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-20",
+  "publishAt": "22:00",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts",
+    "description": "La avenida Rivadavia mide 35 km, de Plaza de Mayo a Moreno, y cruza diez barrios de la Ciudad. No es la más larga del mundo. https://www.chehagamos.com/lugares\n\nMúsica: «Rhinoceros», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires #rivadavia\nFotos: BugWarp (CC BY 4.0), josesanmartin (CC BY-SA 2.0), Roberto Fiadone (Public domain), Nicolas Solop (CC BY-SA 2.0), Beatrice Murch from Buenos Aires, Argentina (CC BY 2.0), El xeneixe12 (CC BY-SA 3.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: la Avenida Rivadavia en números.",
+    "musica": "Música: «Rhinoceros», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://www.lanacion.com.ar/revista-lugares/rivadavia-del-real-camino-del-oeste-a-la-avenida-mas-larga-del-mundo-nid16092026/",
+    "https://chequeado.com/mitos-y-enganos/ies-rivadavia-la-calle-mas-larga-del-mundo/",
+    "https://www.c5n.com/sociedad/convertir-piedras-esmeraldalos-secretos-las-calles-que-cambian-nombre-buenos-aires-n233062"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La Rivadavia: 35 km",
+      "subtitle": "Buenos Aires"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿La Rivadavia, la más larga del mundo? Mentira. Mide 35 km, de Plaza de Mayo a Moreno, y la más larga es otra, según Guinness.\n\nEn la Ciudad cruza diez barrios, de Monserrat a Liniers, y casi ninguna calle la atraviesa sin cambiar de nombre. ¿En qué barrio de Rivadavia vivís? Contalo abajo.\n\nMás datos en chehagamos.com\n\nMúsica: «Rhinoceros», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: BugWarp (CC BY 4.0), josesanmartin (CC BY-SA 2.0), Roberto Fiadone (Public domain), Nicolas Solop (CC BY-SA 2.0), Beatrice Murch from Buenos Aires, Argentina (CC BY 2.0), El xeneixe12 (CC BY-SA 3.0), Wikimedia Commons.\n\n#buenosaires #rivadavia #historiaporteña"
+  },
+  "facebook": {
+    "text": "La Rivadavia no es la avenida más larga del mundo: mide 35 km, de Plaza de Mayo a Moreno, y en la Ciudad cruza diez barrios. ¿En qué barrio de Rivadavia vivís? https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "La Rivadavia en números",
+    "caption": "35 km y no es la más larga del mundo. ¿En qué barrio de Rivadavia vivís? #buenosaires #rivadavia #datos"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 5,
+    "rol": "cierra"
+  }
+}

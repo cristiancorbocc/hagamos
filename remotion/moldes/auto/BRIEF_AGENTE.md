@@ -1,0 +1,51 @@
+# Brief para armar una pieza de molde automático (Che, hagamos)
+
+Vas a escribir UN archivo de contenido `remotion/moldes/auto/piezas/<stem>.json` que el robot `moldes-auto.yml` convierte
+solo en video. No hagas commit, no pushees, no toques otros archivos salvo el borrador de cola indicado abajo.
+
+## Cómo
+1. Copiá la estructura EXACTA de la pieza modelo del mismo componente (te la indican). Mirá cómo están armados `fotos`,
+   `segmentos`, `drop` y `corte`, y respetá los mismos nombres de campos y la misma cantidad de partes. Leé
+   `remotion/moldes/herramientas/auto-pieza.mjs` (función `armarSegmentos` y el `resolver` de marcas) para entender las
+   marcas `@parte`, `@parte:palabra`, `@parte:palabra#2`, `@parte.fin`, `@foto:k`, `@credito:k`, `@desde`, `@marca`.
+   Cada `@parte:palabra` tiene que ser una palabra que la voz DICE en el `texto` de esa parte (números en letras si
+   así se leen; si el texto dice «1937» la marca puede ser `@parte:1937`).
+2. **Datos:** todo verificado en una fuente abierta y reciente (sitios oficiales primero: turismo.buenosaires.gob.ar,
+   buenosaires.gob.ar, sitio oficial del lugar; diarios grandes como respaldo). En `fuentes` poné la URL y entre paréntesis
+   «leída 18/12/2026: qué dice». Nada inventado. Sin precios ni horarios garantizados (a lo sumo «gratis» si la fuente lo
+   dice). Si un dato no se confirma, sacalo.
+3. **No repetir:** ninguna URL de `fuentes` puede estar en `content/social/cola/*.json` de los últimos 14 días (campo
+   `sources`). Chequealo con grep antes de terminar.
+4. **Fotos:** solo Wikimedia Commons, nombre de archivo exacto (`"file": "Nombre.jpg"`, sin «File:»). Licencia CC0,
+   dominio público, CC BY o CC BY-SA, con autor conocido (no «unknown author»). Verificá con la API:
+   `https://commons.wikimedia.org/w/api.php?action=query&titles=File:<nombre>&prop=imageinfo&iiprop=extmetadata|size&format=json`
+   Que la foto muestre de verdad el lugar, sin gente en primer plano, vertical o recortable a vertical, mínimo 1200 px
+   de lado corto. Nunca IA, Google Maps ni Unsplash.
+5. **Tono (dueño, 18/12):** power, ritmo, energía rockera, algo de rebeldía, motivador; como los comerciales («che,
+   hagamos»). Nada naif. Gancho fuerte con «¿» o «¡» en los primeros 2 segundos. Frases cortas. Cierre que invite a
+   comentar o guardar. Nunca la palabra «app». Español rioplatense (vos).
+6. **Música:** la que te asignan (Incompetech, CC BY 4.0). Comprobá que el mp3 existe:
+   `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Título>.mp3` (si el archivo se llama distinto del
+   título, poné `"archivo"` como en la pieza modelo). Poné `bpm` real si lo sabés (la página del tema lo dice).
+7. **Textos en pantalla:** cortos. Nombres de más de 12 letras o chips de más de 18 caracteres se acortan.
+8. **Borrador de cola:** escribí también `/home/claude/pendiente/<stem>.json` copiando la forma de
+   `/home/claude/pendiente/2026-12-18-7.json` (publishAt, pillar, molde, estilo, portada, link a una página real de
+   chehagamos.com que exista en `src/` o `dist/`, piezaDelDueno, sources = URLs de fuentes, slides, textos de
+   instagram/facebook/tiktok/youtube con la línea de crédito de música y la línea literal
+   «Fotos: Wikimedia Commons (créditos en el video)»; TikTok con 3 a 5 hashtags; título de YouTube con #Shorts).
+   `date` y `publishAt` según tu stem (sufijo -3 = 08:00, sin sufijo = 12:30, -6 = 15:30, -7 = 18:30, -8 = 20:30,
+   -4 = 22:00).
+9. Validá que el JSON parsea (`python3 -c "import json;json.load(open(...))"`).
+
+**A o B, «¿Qué porteño sos?» (dueño 18/12):** la pregunta va a la personalidad o al gusto de la persona, nunca repite el material del lugar («si te gusta descubrir lo nuevo, sos A»; no «si vas por el hormigón»).
+**Zona segura (dueño 18/12):** el armador ya deja libre la franja de abajo; no pongas `zonaAbajo` menor a 420.
+**Ya usados (no repetir música):** Hotrock, Cool Rock, Sax Rock and Roll, Motivator, Power Music, Volatile Reaction, Movement Proposition, Raving Energy, Rocket, Big Rock, Hitman.
+
+**Antes de terminar:** pasá la «Lista de control» de `docs/REDES_MOLDES.md` (fotos reales, créditos limpios, nada repetido, textos cortos).
+
+Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos elegidas, música, y cualquier duda.
+
+## Ajustes de la semana
+Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
+19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.
+- (Primera revisión: lunes 21/12/2026.)

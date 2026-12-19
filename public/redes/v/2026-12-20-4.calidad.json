@@ -1,0 +1,25 @@
+{
+  "guion": "c4f9477119cbc494",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4523401,
+  "seconds": 38.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Rhinoceros», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:07:10.816Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "c74a81e1c81f811fc925d69f825a807c19cbde55c3f101365ee9c717a36d86d5"
+}

@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import {
   DIAS_MISMO_DISENO,
   DIAS_MISMO_LINK,
   ORDEN_DEL_DIA,
+  TABLEROS,
   avisoSinClaves,
   clavesFaltantes,
   creditos,
@@ -11,6 +13,8 @@ import {
   esIngles,
   elegir,
   libre,
+  nombreTablero,
+  tableroId,
   lineas,
   listas,
   pinBase,
@@ -137,6 +141,45 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
   it('lee los créditos del archivo de fotos del sitio', () => {
     const src = `export const PLACE_PHOTOS = {\n  "quinquela": {"file":"Q.jpg","author":"A","license":"CC0","licenseUrl":"","page":"p"},\n};`;
     expect(creditos(src).quinquela.author).toBe('A');
+  });
+});
+
+describe('Pinterest: tableros', () => {
+  it('todos los nombres tienen menos de 50 caracteres (si no, POST /boards da 400 y no sale ningún pin)', () => {
+    for (const t of Object.values(TABLEROS) as Array<{ name: string }>) expect(t.name.length, t.name).toBeLessThan(50);
+  });
+  // 18/12/2026: «Verano en Buenos Aires: piletas, aire libre y noches» (52) frenó Pinterest 63 h; el test solo medía los fijos.
+  it('los tableros de temporada también tienen menos de 50 caracteres', () => {
+    const conf = JSON.parse(readFileSync('content/social/pinterest-temporadas.json', 'utf8')) as { temporadas: Array<{ id: string; tablero?: { name: string } }> };
+    expect(conf.temporadas.length).toBeGreaterThan(0);
+    for (const t of conf.temporadas) if (t.tablero) expect(t.tablero.name.length, `${t.id}: ${t.tablero.name}`).toBeLessThan(50);
+  });
+});
+
+describe('Pinterest: nombre de tablero recortado', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('recorta a menos de 50 en palabra entera, sin «…» ni conectores colgados', () => {
+    const r = nombreTablero('Verano en Buenos Aires: piletas, aire libre y noches');
+    expect(r).toBe('Verano en Buenos Aires: piletas, aire libre');
+    expect(r.length).toBeLessThan(50);
+    expect(r).not.toMatch(/…/);
+    expect(nombreTablero('Qué hacer en Buenos Aires con chicos en las vacaciones de invierno')).toBe('Qué hacer en Buenos Aires con chicos');
+    expect(nombreTablero('Escapadas cerca de Buenos Aires')).toBe('Escapadas cerca de Buenos Aires');
+  });
+  it('POST /boards va con el nombre recortado, y si ya existe recortado lo reusa', async () => {
+    const llamadas: Array<{ body?: any }> = [];
+    let existentes: Array<{ id: string; name: string }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: any) => {
+      llamadas.push({ body: init?.body ? JSON.parse(init.body) : undefined });
+      return { ok: true, json: async () => (init?.method === 'POST' ? { id: 'nuevo' } : { items: existentes }) };
+    }));
+    const t = { name: 'Verano en Buenos Aires: piletas, aire libre y noches', description: 'x' };
+    expect(await tableroId(t, 'tok', {})).toBe('nuevo');
+    expect(llamadas.find((l) => l.body)?.body.name).toBe('Verano en Buenos Aires: piletas, aire libre');
+    llamadas.length = 0;
+    existentes = [{ id: 'ya', name: 'Verano en Buenos Aires: piletas, aire libre' }];
+    expect(await tableroId(t, 'tok', {})).toBe('ya');
+    expect(llamadas.some((l) => l.body)).toBe(false);
   });
 });
 

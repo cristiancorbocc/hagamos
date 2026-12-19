@@ -1,0 +1,25 @@
+{
+  "guion": "8c028a57ef7fe828",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3015099,
+  "seconds": 30.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "«Afro House» (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "at": "2026-12-16T14:22:36.566Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "9cf1d189ad7e6217d0b8d1b7b5b0647918493c3ded7a98b5812483b6608b7676"
+}

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { matchRoute, RouterProvider } from '../router';
@@ -42,5 +43,20 @@ describe('página del mes', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Qué hacer en diciembre 2026 en Buenos Aires');
     expect(screen.getByRole('link', { name: 'Enero 2027' })).toHaveAttribute('href', '/agenda/enero-2027');
     expect(screen.getByRole('link', { name: 'Qué hacer en Navidad y Año Nuevo' })).toBeInTheDocument();
+  });
+});
+
+describe('masAdelante', () => {
+  it('lista lo que empieza después del mes, más próximo primero', async () => {
+    const { masAdelante } = await import('./month');
+    const ev = (id: string, start: string) => ({ id, title: id, start, end: start }) as never;
+    const r = masAdelante([ev('b', '2027-03-01'), ev('a', '2027-02-01'), ev('c', '2027-01-15')], '2027-01');
+    expect(r.map((e) => e.id)).toEqual(['a', 'b']);
+  });
+
+  it('suma lo que ya empezó pero tiene una función suelta más adelante', async () => {
+    const { masAdelante } = await import('./month');
+    const sueltos = { id: 'x', title: 'x', start: '2026-12-13', end: '2027-02-14', days: ['2026-12-13', '2027-02-14'] } as never;
+    expect(masAdelante([sueltos], '2027-01').map((e) => e.id)).toEqual(['x']);
   });
 });

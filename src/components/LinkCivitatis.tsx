@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { CIVITATIS_AID, civitatisUrl, type ProductoCivitatis } from '../config/afiliados';
+import { civitatisUrl, type ProductoCivitatis } from '../config/afiliados';
+import { CIVITATIS_AFILIADO } from '../monetizacion/config';
+import { ETIQUETA_AFILIADO } from '../monetizacion/Afiliado';
 
 type Props = {
   producto: ProductoCivitatis;
@@ -14,10 +16,10 @@ type Props = {
 };
 
 /**
- * Link de afiliado de Civitatis, marcado y medido. Sin código cargado (`CIVITATIS_AID` vacío) no muestra nada.
+ * Link de afiliado de Civitatis, marcado y medido. Sin código cargado (`CIVITATIS_AFILIADO` vacío) no muestra nada.
  * Sin CSS nuevo a propósito (el presupuesto de CSS está al límite): usa `agenda-source` y `<small>`.
  */
-export function LinkCivitatis({ producto, pagina, intro, children, lang = 'es', aid = CIVITATIS_AID }: Props) {
+export function LinkCivitatis({ producto, pagina, intro, children, lang = 'es', aid = CIVITATIS_AFILIADO }: Props) {
   const href = civitatisUrl(producto, aid);
   if (!href) return null;
   const en = lang === 'en';
@@ -28,7 +30,7 @@ export function LinkCivitatis({ producto, pagina, intro, children, lang = 'es', 
       <a
         href={href}
         target="_blank"
-        rel="sponsored noopener"
+        rel="sponsored noopener noreferrer"
         data-ev="affiliate_click"
         data-ev-type="civitatis"
         data-ev-id={producto}
@@ -40,7 +42,7 @@ export function LinkCivitatis({ producto, pagina, intro, children, lang = 'es', 
       <small className="agenda-source">
         {en
           ? '· Affiliate link: if you book through it we earn a commission, at no extra cost to you.'
-          : '· Link de afiliado: si reservás desde acá nos llevamos una comisión y a vos no te cuesta más.'}
+          : `· ${ETIQUETA_AFILIADO}: si reservás desde acá nos llevamos una comisión y a vos no te cuesta más.`}
       </small>
     </p>
   );

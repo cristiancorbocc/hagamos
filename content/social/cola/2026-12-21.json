@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-21",
+  "publishAt": "12:30",
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts",
+    "description": "Dos barcos museo de Puerto Madero, un duelo: la Fragata Sarmiento (1897, 37 viajes alrededor del mundo) contra la Corbeta Uruguay (1874, la nave argentina más antigua que aún flota). ¿A o B? https://www.chehagamos.com/lugares/museo-fragata-sarmiento\n\nMúsica: «Hard Boiled», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #puertomadero\nFotos: Silvinarossello (CC BY-SA 3.0), Banfield (CC BY-SA 3.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/museo-fragata-sarmiento",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde «A o B» (duelo) armado solo en GitHub (19/12/2026): Fragata Sarmiento contra Corbeta Uruguay, en Puerto Madero.",
+    "musica": "Música: «Hard Boiled», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-ara-fragata-sarmiento",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-corbeta-uruguay"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Fragata o Corbeta?",
+      "subtitle": "Puerto Madero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Fragata o Corbeta? Dos barcos de Puerto Madero, cero tibios.\n\nA: la Fragata Sarmiento, botada en 1897, con 37 viajes alrededor del mundo.\nB: la Corbeta Uruguay, de 1874, la nave argentina más antigua que todavía flota.\n\nComentá A o B. Y bancate los comentarios.\n\nCómo llegar y más lugares de Puerto Madero en la guía: link en el perfil.\n\nMúsica: «Hard Boiled», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Silvinarossello (CC BY-SA 3.0), Banfield (CC BY-SA 3.0), Wikimedia Commons.\n\n#buenosaires #puertomadero #quehacer"
+  },
+  "facebook": {
+    "text": "¿Fragata Sarmiento o Corbeta Uruguay? Dos barcos museo de Puerto Madero: uno con 37 viajes alrededor del mundo, el otro la nave argentina más antigua que aún flota. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/museo-fragata-sarmiento\n\nMúsica: «Hard Boiled», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Silvinarossello (CC BY-SA 3.0), Banfield (CC BY-SA 3.0), Wikimedia Commons."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿La Fragata o la Corbeta?",
+    "caption": "Puerto Madero, dos barcos, cero tibios. ¿A o B? Comentá.\nCómo llegar y más lugares de Puerto Madero en la guía: link en el perfil. #buenosaires #puertomadero #quehacer"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-19"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "guion": "2239f6a8372b1ff5",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4765639,
+  "seconds": 28.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "gratis-y-bueno",
+    "musica": "Música propia (RKT 98), cortina fija con drop"
+  },
+  "at": "2026-12-18T13:06:21.354Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "3c1e75d41d6970d5170426b8f836706480a81e743671d90288aebaf0cd346d9b"
+}

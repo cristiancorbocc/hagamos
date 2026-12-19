@@ -1,0 +1,25 @@
+{
+  "guion": "fb1f7a181a6eae87",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3642631,
+  "seconds": 33.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "escapada-sin-auto",
+    "musica": "Pixabay Music, cortina fija"
+  },
+  "at": "2026-12-14T05:03:08.325Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "cee7ff8b608e7beb068317fc8a592cc8e319647ae8c1582eb3401e3ba13dfd68"
+}

@@ -11,7 +11,7 @@ import { descripcionTerminada } from '../events/siguen';
 import { EN_WHATS_ON_PATH, EN_WHATS_ON_TITLE, whatsOnDescription, whatsOnWeek } from '../events/whatsOnEn';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
-import { AGE_BANDS, agesLabel } from '../domain/labels';
+import { AGE_BANDS } from '../domain/labels';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
 import { EN_CASA_FAQ, EN_CASA_PATH, PUBLICOS_CASA, enCasaPath, ideasEnCasa } from '../ideas/enCasa';
 import { EQUIPOS_FAQ, EQUIPOS_PATH, IDEAS_EQUIPOS } from '../ideas/equipos';
@@ -26,9 +26,10 @@ import { PAGINAS_QUE_RESPONDEN } from './respuestas';
 import { landingSummary } from '../events/landingSummary';
 import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { FINDES_LARGOS_PATH, FINDES_LARGOS_TITLE, findesLargos } from '../events/findesLargos';
+import { PUBLICA_EVENTO_DESCRIPCION, PUBLICA_EVENTO_PATH, PUBLICA_EVENTO_TITULO, PUBLICA_EVENTO_VIEJO } from '../events/publicaEvento';
 import { findesLargosResumen } from '../events/findesLargosResumen';
 import { fechaSummary } from '../events/fechaSummary';
-import { eventMetaDescription, eventSummary } from '../events/eventSummary';
+import { eventMetaDescription, titulosCortos, eventSummary } from '../events/eventSummary';
 import { eventPhoto } from '../photos/eventPhoto';
 import { startDateTime } from '../events/times';
 import { filterEvents } from '../events/agenda';
@@ -101,6 +102,13 @@ export function seoTitle(main: string | string[], ...tail: string[]): string {
     if (natural.length >= 15 && titleLen(natural) <= MAX_TITLE) return natural;
     break;
   }
+  // Sin corte natural: quedarse con lo que va antes del último conector (", ", " y ", " con ", " en "…) que entre, sin "…" (12/12/2026).
+  let mejor = '';
+  for (const m of last.matchAll(/,\s|:\s|\s(?:y|e|con|en|de|del|para|por|que)\s/g)) {
+    const pre = last.slice(0, m.index).replace(/[\s,.:;·–-]+$/, '');
+    if (pre.length >= 20 && titleLen(pre) <= MAX_TITLE && pre.length > mejor.length) mejor = pre;
+  }
+  if (mejor) return mejor;
   const cut = last.slice(0, MAX_TITLE - 1);
   const space = cut.lastIndexOf(' ');
   return `${(space > 30 ? cut.slice(0, space) : cut).replace(/[\s,.:;·–-]+$/, '')}…`;
@@ -144,6 +152,18 @@ export function clip(text: string, max = 160): string {
   const window = t.slice(0, max);
   const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '), window.endsWith('.') ? max - 1 : -1);
   if (sentence >= 100) return window.slice(0, sentence + 1);
+  // Una frase completa más corta (desde 60) es mejor que una cláusula a medias o un "…" (12/12/2026).
+  if (sentence >= 60) return window.slice(0, sentence + 1);
+  // Sin frase completa: cortar en la última cláusula natural (coma, punto y coma, dos puntos, raya o "(") sin "…" (12/12/2026).
+  const sinTope = t.slice(0, max);
+  const cortes = [...sinTope.matchAll(/, |; |: | – | \(/g)].map((m) => m.index ?? 0).reverse();
+  for (const corte of cortes) {
+    if (corte < 50) break;
+    const cl = sinTope.slice(0, corte).replace(/[\s,.:;·(–-]+$/, '');
+    const abre = (cl.match(/\(/g) ?? []).length > (cl.match(/\)/g) ?? []).length;
+    const conector = /\s(y|o|e|u|de|del|la|el|los|las|en|con|a|al|para|por|que|sin|su|sus|un|una|entre|más)$/i.test(cl);
+    if (!abre && !conector) return /[.!?)]$/.test(cl) ? cl : `${cl}.`;
+  }
   const words = t.slice(0, max - 1).split(' ');
   if (!t.slice(max - 1).startsWith(' ')) words.pop();
   while (words.length > 1 && /^(y|o|e|u|de|del|la|el|los|las|en|con|a|al|para|por|que|sin|su|sus|un|una|entre|más)$/i.test(words[words.length - 1]!)) words.pop();
@@ -162,10 +182,14 @@ export function websiteLd(): JsonLd {
   };
 }
 
+/** Identificador estable de la organización (GEO-05): todas las páginas la nombran igual. */
+export const ORGANIZATION_ID = 'https://www.chehagamos.com/#organization';
+
 /** La organización detrás del sitio, con sus redes oficiales (sameAs): así buscadores e IAs unen la marca y sus cuentas. */
 export function organizationLd(): Organization {
   return {
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     url: absoluteUrl('/'),
     email: CONTACT_EMAIL,
@@ -203,9 +227,14 @@ function placeDetailPages(): PageMeta[] {
         {
           '@context': 'https://schema.org',
           '@type': 'TouristAttraction',
+          '@id': `${absoluteUrl(placePath(p.id))}#place`,
           name: p.name,
           description: d ? `${p.why} ${d.about}` : p.why,
           url: absoluteUrl(placePath(p.id)),
+          // Solo con coordenadas reales (places/coords.ts); sin ellas, sin geo.
+          ...(PLACE_COORDS[p.id] ? { geo: { '@type': 'GeoCoordinates', latitude: PLACE_COORDS[p.id]![0], longitude: PLACE_COORDS[p.id]![1] } } : {}),
+          // sameAs solo si el dato ya cargado es la página de Wikipedia del lugar (nunca inventado).
+          ...(d?.source && /^https:\/\/[a-z]{2,3}\.wikipedia\.org\/wiki\//.test(d.source) ? { sameAs: [d.source] } : {}),
           ...(p.photo === false || p.photoIllustrative ? {} : { image: absoluteUrl(placePhotoSrc(p.id)) }),
           isAccessibleForFree: p.free === true,
           address: { '@type': 'PostalAddress', addressLocality: p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
@@ -423,12 +452,64 @@ export function escapadaSeoTitles(nombre: string, tiempo: string): string[] {
   ];
 }
 
+/** "2026-12-19" → "19/12": desempata dos fichas con el mismo título (mismo show en dos fechas). */
+const fechaCorta = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+
+/** Títulos de la agenda que se repiten entre fichas: esas llevan la fecha para que cada página tenga título propio. */
+function titulosRepetidos(eventos: readonly AgendaEvent[]): Set<string> {
+  const n = new Map<string, number>();
+  for (const e of eventos) n.set(displayTitle(e.title).toLowerCase(), (n.get(displayTitle(e.title).toLowerCase()) ?? 0) + 1);
+  return new Set([...n].filter(([, k]) => k > 1).map(([t]) => t));
+}
+
+/**
+ * Fichas terminadas sin copias: la misma actividad (título, sala y fechas) cargada con dos ids deja una sola página; la
+ * otra ya redirige a esta por content/curaduria/alias-agenda.json.
+ */
+function terminadasSinCopias(terminadas: readonly AgendaEvent[], vigentes: readonly AgendaEvent[]): AgendaEvent[] {
+  const vistas = new Set<string>();
+  return terminadas
+    .filter((e) => !vigentes.some((x) => x.id === e.id))
+    .filter((e) => {
+      const k = [displayTitle(e.title).toLowerCase(), e.venue ?? '', e.start, e.end].join('|');
+      if (vistas.has(k)) return false;
+      vistas.add(k);
+      return true;
+    });
+}
+
 /** Actividad de la agenda oficial como schema.org Event, con la fuente original como URL. */
 /** "La ratonera en Teatro Liceo: fechas y horarios", del más completo al más corto. */
-export function eventSeoTitles(e: AgendaEvent): string[] {
-  const t = displayTitle(e.title);
+/** Fichas en pos. 8 a 10 con casi 0 clics (prioridad SEO #13, 15/12/2026): el título dice artista, lugar y días; se mide el 29/12. */
+const EVENT_SEO_TITLE_OVERRIDES: Readonly<Record<string, string[]>> = {
+  'cur-margarita-en-vivo-campo-de-polo': ['Margarita en vivo en el Campo Argentino de Polo: 17, 18 y 19 de diciembre', 'Margarita en vivo, Campo de Polo: 17 al 19 de diciembre'],
+  'cur-concierto-de-navidad-floralis-2026': ['Concierto de Navidad gratis en la Floralis: 18 y 19 de diciembre', 'Concierto de Navidad en la Floralis: 18 y 19 de diciembre'],
+  // 16/12/2026: 75 y 59 impr. en pos. 8,4 y 8,4 con 0-1 clics; se miden el 30/12.
+  'cur-buenos-aires-cumbia-club-ciudad-2026': ['Buenos Aires Cumbia en Club Ciudad: sábado 19 de diciembre', 'Buenos Aires Cumbia, Club Ciudad: 19 de diciembre'],
+  'cur-desfile-magico-alparamis-rosedal-2026': ['Desfile Mágico Alparamis gratis en el Rosedal: domingo 20 de diciembre', 'Desfile Alparamis en el Rosedal: 20 de diciembre'],
+};
+
+/** Descripción de la ficha; si el título se repite (varias funciones), suma la fecha de inicio para que no haya dos iguales (17/12/2026). */
+function descripcionFicha(e: AgendaEvent, today: string, repetido: boolean): string {
+  if (!repetido) return eventMetaDescription(e, today) ?? clip(eventSummary(e, today).text);
+  const fecha = ` Función del ${fechaCorta(e.start)}.`;
+  const base = eventMetaDescription(e, today, 160 - fecha.length);
+  return base ? base.replace(/ Datos y fuente oficial en Che, hagamos\.$/, '') + fecha : clip(eventSummary(e, today).text);
+}
+
+export function eventSeoTitles(e: AgendaEvent, conFecha = false): string[] {
+  const over = EVENT_SEO_TITLE_OVERRIDES[e.id];
+  if (over) return over;
+  const base = displayTitle(e.title).replace(/\s*(…|\.\.\.)$/, '');
+  const t = conFecha ? `${base} (${fechaCorta(e.start)})` : base;
   const venue = e.venue ? e.venue.split(' · ')[0]!.trim() : '';
-  return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t];
+  // Títulos por tramos ("A | B | C", 17/12/2026): los primeros tramos que entren, siempre con la fecha.
+  const cortos = titulosCortos(base).map((c) => `${c} (${fechaCorta(e.start)})`);
+  // Último recurso (18/12/2026): título largo cortado en una palabra, con la fecha, para que no se repita ni termine en "…".
+  const palabras = base.split(/\s+/);
+  while (palabras.length > 1 && palabras.join(' ').length > 40) palabras.pop();
+  const corto = `${palabras.join(' ').replace(/[\s,.:;·–|&+-]+$/, '')} (${fechaCorta(e.start)})`;
+  return [...(venue && !t.toLowerCase().includes(venue.toLowerCase()) ? [`${t} en ${venue}: fechas y horarios`] : []), `${t}: fechas y horarios`, t, ...cortos, corto];
 }
 
 export function eventLd(e: AgendaEvent): JsonLd {
@@ -525,7 +606,7 @@ export function postLd(p: Post): JsonLd {
     wordCount: postText(p).split(/\s+/).filter(Boolean).length,
     ...(p.sources?.length ? { citation: p.sources.map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) } : {}),
     author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), description: 'Proyecto hecho por ClaudiA, una inteligencia artificial.' },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/'), logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') } },
+    publisher: organizationLd(),
   };
 }
 
@@ -934,6 +1015,7 @@ export function seoPages(
   today: string = todayInBuenosAires(),
   terminadas: readonly AgendaEvent[] = [],
 ): PageMeta[] {
+  const repetidos = titulosRepetidos([...events, ...terminadasSinCopias(terminadas, events)]);
   return conFechaDeActualizacion([
     {
       path: '/',
@@ -1044,8 +1126,8 @@ export function seoPages(
       path: `/agenda/${e.id}`,
       file: `agenda/${e.id}.html`,
       // Las búsquedas que llegan a una actividad piden sala y horario ("la ratonera teatro liceo horarios").
-      title: seoTitle(eventSeoTitles(e), SITE_NAME),
-      description: eventMetaDescription(e, today) ?? clip(eventSummary(e, today).text),
+      title: seoTitle(eventSeoTitles(e, repetidos.has(displayTitle(e.title).toLowerCase())), SITE_NAME),
+      description: descripcionFicha(e, today, repetidos.has(displayTitle(e.title).toLowerCase())).replace(/\s*(…|\.\.\.)$/, '.'),
       type: 'article',
       jsonLd: [
         eventLd(e),
@@ -1061,12 +1143,12 @@ export function seoPages(
     // Fichas de lo que terminó hace poco (propuesta #14, 11/12/2026): abiertas para quien llega desde un buscador, con el
     // aviso "Ya terminó" y links a lo vigente. Fuera del sitemap y de llms.txt (`listed: false`): Google no recibe
     // eventos terminados como novedad, pero la URL que ya conoce no da 404.
-    ...terminadas
-      .filter((e) => !events.some((x) => x.id === e.id))
-      .map<PageMeta>((e) => ({
+    ...terminadasSinCopias(terminadas, events).map<PageMeta>((e) => {
+      const t = repetidos.has(displayTitle(e.title).toLowerCase()) ? `${displayTitle(e.title)} (${fechaCorta(e.start)})` : displayTitle(e.title);
+      return {
         path: `/agenda/${e.id}`,
         file: `agenda/${e.id}.html`,
-        title: seoTitle([`${displayTitle(e.title)}: ya terminó, mirá qué sigue`, `${displayTitle(e.title)}: ya terminó`, displayTitle(e.title)], SITE_NAME),
+        title: seoTitle([`${t}: ya terminó, mirá qué sigue`, `${t}: ya terminó`, t], SITE_NAME),
         description: descripcionTerminada(e),
         type: 'article',
         jsonLd: [
@@ -1078,7 +1160,8 @@ export function seoPages(
           ]),
         ],
         listed: false,
-      })),
+      };
+    }),
     ...missions.map<PageMeta>((m) => ({
       path: ideaPath(m.id),
       file: `idea/${m.id}.html`,
@@ -1091,7 +1174,7 @@ export function seoPages(
     {
       path: '/guardadas',
       file: 'guardadas.html',
-      title: seoTitle(`Guardadas`, SITE_NAME),
+      title: seoTitle(`Mi lista`, SITE_NAME),
       description: 'Tus planes guardados y hechos, solo en este dispositivo.',
       type: 'website',
       jsonLd: [],
@@ -1170,10 +1253,10 @@ export function seoPages(
     {
       path: '/votar',
       file: 'votar.html',
-      title: seoTitle('¿Cuál hacemos?', SITE_NAME),
-      description: 'Las opciones que te mandaron para salir en Buenos Aires: mirá cuál te tienta y votá en el chat del grupo.',
+      title: seoTitle('Te pasaron estos planes', SITE_NAME),
+      description: 'Los planes que te mandaron para salir en Buenos Aires, con foto y el link a cada ficha.',
       type: 'website',
-      image: { path: VOTAR_OG, alt: '¿Cuál hacemos? Opciones para votar en el chat del grupo' },
+      image: { path: VOTAR_OG, alt: 'Te pasaron estos planes para salir en Buenos Aires' },
       jsonLd: [],
       listed: false,
       noindex: true,
@@ -1185,6 +1268,29 @@ export function seoPages(
       description: 'Una salida en Buenos Aires con las paradas en orden, los minutos a pie entre una y otra y el recorrido en el mapa. Sumala a la tuya o pasala.',
       type: 'website',
       image: { path: SALIDA_ARMADA_OG, alt: 'Te armaron una salida: paradas en orden con el recorrido a pie' },
+      jsonLd: [],
+      listed: false,
+      noindex: true,
+    },
+    // Publicá tu evento: subsección de la Agenda (dueño, 17/12/2026). La dirección del primer día sigue abriendo, sin indexar.
+    {
+      path: PUBLICA_EVENTO_PATH,
+      file: 'agenda/publica-tu-evento.html',
+      title: seoTitle([`${PUBLICA_EVENTO_TITULO} en la agenda de Buenos Aires`, PUBLICA_EVENTO_TITULO], SITE_NAME),
+      description: clip(PUBLICA_EVENTO_DESCRIPCION),
+      type: 'website' as const,
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'WebPage', name: PUBLICA_EVENTO_TITULO, url: absoluteUrl(PUBLICA_EVENTO_PATH), inLanguage: 'es-AR' },
+        crumbsLd([['Agenda', '/agenda'], [PUBLICA_EVENTO_TITULO, PUBLICA_EVENTO_PATH]]),
+      ],
+      listed: true,
+    },
+    {
+      path: PUBLICA_EVENTO_VIEJO,
+      file: 'publica-tu-evento.html',
+      title: seoTitle(PUBLICA_EVENTO_TITULO, SITE_NAME),
+      description: clip(PUBLICA_EVENTO_DESCRIPCION),
+      type: 'website' as const,
       jsonLd: [],
       listed: false,
       noindex: true,
@@ -1655,9 +1761,8 @@ export function robotsTxt(indexing = INDEXING_ENABLED): string {
 
 /** llms.txt: resumen legible para modelos de lenguaje (propuesta llmstxt.org). */
 export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEvent[] = []): string {
-  const line = (m: Mission) => `- [${m.title}](${absoluteUrl(ideaPath(m.id))}): ${m.hook}`;
   const family = familyPlans(missions);
-  const ideas = missions.filter((m) => !family.includes(m)).map(line).join('\n');
+  const ideasCount = missions.filter((m) => !family.includes(m)).length;
   const sources = [...new Set(events.map((e) => `${e.sourceName} (${e.sourceLicense})`))].join('; ');
   const today = todayInBuenosAires();
   const weekend = filterEvents(events, 'weekend', today).slice(0, 25);
@@ -1673,6 +1778,8 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     `# ${SITE_NAME}`,
     '',
     `> ${SITE_DESCRIPTION}`,
+    '',
+    `Actualizado: ${today}`,
     '',
     'Guía de entretenimiento de Buenos Aires para residentes y turistas: agenda diaria con fuentes oficiales, guías con datos verificados, lugares y planes armados. En español rioplatense (es-AR), con una guía para visitantes en inglés (sección "In English", abajo). No requiere registro. Las recomendaciones se eligen con reglas fijas según público (pareja, amigos, grupo o familia con chicos por edad), tiempo, presupuesto, energía y lugar. Ningún plan obliga a gastar salvo que se elija presupuesto flexible.',
     '',
@@ -1750,7 +1857,7 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
       : []),
     ...(fechas.length > 0
       ? [
-          '## Fechas especiales en Buenos Aires',
+          '## Fechas que vienen',
           '',
           'Una página por fecha con los planes de ese día y la fuente oficial de cada uno. En Nochebuena, Navidad, el 31 de diciembre y Año Nuevo muchos museos, teatros y salas cierran o cambian el horario: ahí van solo los planes que su fuente confirma para ese día.',
           '',
@@ -1820,11 +1927,12 @@ export function llmsTxt(missions: readonly Mission[], events: readonly AgendaEve
     ...(categories ? ['## Agenda por categoría', '', categories, ''] : []),
     '## Planes',
     '',
-    ideas,
+    `Cada plan tiene su propia página en /idea/<id>; se llega desde estos índices:`,
     '',
-    ...(family.length > 0
-      ? ['## Planes en familia', '', family.map((m) => `${line(m)} (${agesLabel(m.ages ?? [])})`).join('\n'), '']
-      : []),
+    `- [Buscar un plan](${absoluteUrl('/ideas')}): ${ideasCount} planes con filtros de tiempo, presupuesto, energía y lugar.`,
+    ...(family.length > 0 ? [`- [Planes en familia](${absoluteUrl(FAMILY_PATH)}): ${family.length} planes con chicos, por edad.`] : []),
+    `- [Planes para hacer en casa](${absoluteUrl(EN_CASA_PATH)}): ideas por público.`,
+    '',
   ].join('\n');
 }
 

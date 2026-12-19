@@ -1,0 +1,21 @@
+{
+  "version": "v2-2pasadas-2000k",
+  "width": 1920,
+  "height": 1080,
+  "bitrate": 2150000,
+  "seconds": 221.87,
+  "music": "Road Adventure (51604229) y Afro House (artissizm), Pixabay",
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-14",
+    "video": "YouTube horizontal «5 escapadas a menos de 2 horas» v2 (remotion/moldes/src/Doc2.tsx)",
+    "musica": "Road Adventure (51604229) y Afro House (artissizm), Pixabay, sin Content ID"
+  },
+  "at": "2026-12-14T18:10:00.000Z",
+  "ok": true,
+  "problems": []
+}

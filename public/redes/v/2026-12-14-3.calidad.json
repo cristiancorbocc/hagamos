@@ -1,0 +1,25 @@
+{
+  "guion": "0f506f8f3410a555",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1651052,
+  "seconds": 27.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "Pixabay Music, cortina fija"
+  },
+  "at": "2026-12-14T05:03:04.884Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "e91bb31a9d9ed7fb6fce088fad380aedcd9029ae54064fe77f05d19aa7202684"
+}

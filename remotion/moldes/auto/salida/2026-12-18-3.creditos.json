@@ -1,0 +1,50 @@
+{
+ "ccr2": {
+  "medida": [
+   2400,
+   1800
+  ],
+  "credito": "Foto: Claudio Elias / Wikimedia Commons, Public domain",
+  "archivo": "CCRecoleta001.JPG"
+ },
+ "cor3": {
+  "medida": [
+   2400,
+   3600
+  ],
+  "credito": "Foto: ProtoplasmaKid / Wikimedia Commons, CC BY-SA 4.0",
+  "archivo": "Avenida Corrientes por la noche - 2025 - 03.jpg"
+ },
+ "cor7": {
+  "medida": [
+   2400,
+   3600
+  ],
+  "credito": "Foto: ProtoplasmaKid / Wikimedia Commons, CC BY-SA 4.0",
+  "archivo": "Avenida Corrientes por la noche - 2025 - 07.jpg"
+ },
+ "gandhi": {
+  "medida": [
+   2400,
+   1605
+  ],
+  "credito": "Foto: Roberto Fiadone / Wikimedia Commons, CC BY-SA 3.0",
+  "archivo": "Librería Gandhi Avenida Corrientes.jpg"
+ },
+ "usina1": {
+  "medida": [
+   2400,
+   3200
+  ],
+  "credito": "Foto: Gelpgim22 (Sergio Moises Panei Pitrau) / Wikimedia Commons, CC BY-SA 4.0",
+  "archivo": "Usina del Arte 02.JPG"
+ },
+ "usina2": {
+  "medida": [
+   2400,
+   3200
+  ],
+  "credito": "Foto: Gelpgim22 (Sergio Moises Panei Pitrau) / Wikimedia Commons, CC BY-SA 4.0",
+  "archivo": "Usina del Arte 08.JPG"
+ }
+}

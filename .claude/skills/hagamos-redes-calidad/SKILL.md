@@ -8,10 +8,18 @@ description: Use when producing, reviewing or fixing Che, hagamos social posts (
 Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-media-manager.md`.
 
 ## Reglas
+- **Sale solo el video aprobado (dueño, 14/12/2026: «valides absolutamente todo… un relojito»)**: el 14/12 a las 22:00
+  salió el comercial con el video viejo del puchero (el robot había pisado el .mp4 y el sello seguía diciendo «aprobado»).
+  Cada pieza del dueño lleva en su sello el `sha256` del video aprobado (`pieza-molde.mjs` lo escribe; el horizontal de
+  YouTube, en `youtube.sha256`). `huella-video.mjs` lo controla en `validate.mjs <fecha>` y en `publish.mjs` antes de
+  cada turno: si el archivo no es exactamente ése, la pieza no sale y queda en fallas. Antes de dar un día por listo,
+  además de validar, mirar la hoja de cuadros de cada video con la voz (que imagen y locución vayan juntas).
+- **Todo nuevo (dueño, 14/12/2026: «No lo quiero más. Todo tiene que ser nuevo»)**: nada de piezas retiradas, reservas
+  de formato viejo ni repeticiones vuelve a salir; cada turno lleva una pieza nueva en molde.
 - **En hora y en forma (dueño, 08/12/2026)**: ninguna pieza entra a la cola sin `render.mjs <stem>` y sus placas
   miradas (`cobertura.mjs --sin-placas` vacío; también después de reescribir una pieza). Video con voz cortada no sale. Un turno sale entre 10 min antes y 5 min después; nada del robot puede
   bloquear "Publicar". Auditoría y causas: `docs/AUDITORIA_REDES_PUBLICACION.md`.
-- **Las 4 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts y Facebook; si son placas, se
+- **Las 5 redes siempre**: cada publicación va a Instagram, TikTok, YouTube Shorts, Facebook y Threads (texto con link); si son placas, se
   convierten en video para las redes de video. `validate.mjs` rechaza saltear redes.
 - **Nunca dos veces la misma pieza (09/12/2026, RED-01/RED-02)**: cada red queda en main apenas responde
   (`registro.mjs`); YouTube va en el mismo bucle del turno, sin esperar a otra red, y antes de subir mira registro,
@@ -58,10 +66,15 @@ Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-m
 - **El video se ordena como un todo** (dueño, 11/12/2026): una sola maqueta por escena (`remotion/src/maqueta.ts`), franja de
   subtítulos de 2 renglones reservada, mapa y texto separados, nada dos veces en pantalla, y chequeo automático de choques
   (`node remotion/scripts/choques.mjs --todos`; corre solo antes de cada render). Un video con texto pisado no sale prolijo.
+- **La voz y el número de la placa dicen el mismo puesto** (dueño, 12/12/2026: "en las pizzerías arranca la locución de
+  tercera a primera pero las placas van de 1 a 3. Necesito no vuelva a ocurrir"): un ranking lleva `"numero"` en cada placa
+  (3, 2, 1 en el orden en que lo cuenta la voz); `render.mjs` dibuja ese puesto (03 y "#3") y `puestos.mjs` (en
+  `validate.mjs`) frena la pieza si la voz dice "Tercera" donde la placa muestra otro número. En Remotion el número es el
+  lugar en la fila: la voz cuenta en ese orden.
 - **Sin precios**, sin política, sin sorteos, sin mensajes privados.
-- Entretenimiento primero; historia como mucho una cada 14 días.
+- Entretenimiento primero; historia o "ayer y hoy" hasta 2 por semana, sin lugares repetidos (dueño, 13/12/2026).
 - Música propia de `banco-musical/` (desde 08/12/2026; nunca chiptune ni de videojuego), respaldo con licencia y crédito; video filmado de Pixabay con crédito.
 
 ## Herramientas
 ffmpeg (formatos paseo, versus, adivina, placas animadas: `scripts/social/video.mjs`), resvg/sharp para placas.
-Remotion queda fuera hasta que el dueño confirme si su licencia gratis aplica (`docs/PRINCIPIOS.md`).
+Remotion se usa gratis mientras el equipo sea de 3 personas o menos (OK del dueño, 04/12/2026; `docs/PRINCIPIOS.md`).

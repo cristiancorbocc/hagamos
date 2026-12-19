@@ -29,6 +29,8 @@ const VENUE_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
   [/planetario/, 'sala-planetario'],
   [/museo (de arte )?moderno/, 'sala-moderno'],
   [/movistar arena/, 'sala-movistar'],
+  // La Rural (dueño, 19/12/2026: Hot Wheels llevaba títeres de referencia): su entrada, foto de Commons.
+  [/^(predio ferial )?la rural\b|\bla rural( predio| palermo)?$/, 'sala-la-rural'],
 ];
 
 /** Lo que el reparto de fotos necesita de cada actividad. */

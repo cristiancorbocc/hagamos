@@ -2,6 +2,145 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-19
+
+- Agenda `cur-james-carter-quintet-bebop` (James Carter Quintet): [fecha] ya terminó
+- Agenda `cur-zoe-gotusso-un-dia-de-verano-coliseo` (Zoe Gotusso: Un día de verano): [fecha] ya terminó
+- Agenda `cur-recorrido-rock-casco-historico-2026` (Rock en el Casco Histórico): [fecha] ya terminó
+- Agenda `cur-ccr-los-fantasmas-contraatacan` (Los fantasmas contraatacan (ciclo Viernes de fiesta)): [fecha] ya terminó
+- Agenda `cur-diciembre-negro-malba-2026` (Diciembre negro: cinco policiales en fílmico): [fecha] ya terminó
+- Agenda `cur-final-de-fiesta-atca-niceto-2026` (Final de fiesta (del ATCA)): [fecha] ya terminó
+- Agenda `cur-las-gipsy-swing-y-blues-vinilo-2026` (Las Gipsy: noche de swing y blues): [fecha] ya terminó
+- Agenda `cur-chango-spasiuk-hielo-azul-trastienda` (Chango Spasiuk, Per Einar Watle y Steinar Raknes: Hielo azul, tierra roja): [fecha] ya terminó
+- Agenda `cur-javier-parisi-beatles-in-my-life-roxy-grill` (Javier Parisi: The Beatles in My Life): [fecha] ya terminó
+- Agenda `cur-dante-gebel-superclasico-juventud-velez` (Dante Gebel: Superclásico de la Juventud): [fecha] ya terminó
+- Agenda `cur-virus-auditorio-de-belgrano` (Virus en el Auditorio de Belgrano): [fecha] ya terminó
+- Agenda `cur-los-totora-konex-2026` (Los Totora en el Konex): [fecha] ya terminó
+- Agenda `cur-colapsados-stand-up-paseo-la-plaza` (Colapsados: desconcierto de humor y stand up): [fecha] ya terminó
+- Agenda `cur-fede-simonetti-stand-up-paseo-la-plaza` (Fede Simonetti: stand up en la Terraza Teatro Bar): [fecha] ya terminó
+- Agenda `cur-dm-experience-gran-rex-2026` (DM Experience: homenaje a Depeche Mode en el Gran Rex): [fecha] ya terminó
+- Agenda `cur-fiesta-sweat-navibrat-vorterix-2026` (Fiesta Sweat Navibrat en Teatro Vorterix): [fecha] ya terminó
+- Agenda `cur-johnny-tedesco-cafe-berlin` (Johnny Tedesco en Café Berlín): [fecha] ya terminó
+- Agenda `cur-klan-cafe-berlin` (Klan en Café Berlín): [fecha] ya terminó
+- Agenda `cur-pesto-ccnu` (Pesto en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-banda-sinfonica-navidad-usina-del-arte-2026` (Banda Sinfónica de Buenos Aires con repertorio navideño en la Usina del Arte): [fecha] ya terminó
+- Agenda `cur-navidad-en-el-dorado-casa-de-la-cultura-2026` (Navidad en el Dorado, en la Casa de la Cultura): [fecha] ya terminó
+- Agenda `cur-un-inquilino-muy-particular-paseo-la-plaza-2026` (Un inquilino muy particular en Paseo La Plaza): [fecha] ya terminó
+- Agenda `cur-vino-al-teatro-ix-el-popular-2026` (Vino al teatro, edición IX: monólogos con degustación): [fecha] ya terminó
+- Agenda `cur-fiesta-mermelada-fin-de-ano-humboldt-2026` (Fiesta Mermelada, cierre de año en Humboldt): [fecha] ya terminó
+
+## 2026-12-18
+
+- Agenda `cur-villancicos-palermo-2026` (Villancicos en la Ciudad: coros de chicos en Palermo): [fecha] ya terminó
+- Agenda `cur-villancicos-pilar-recoleta-2026` (Villancicos en la Ciudad: coro de cien voces en el Pilar): [fecha] ya terminó
+- Agenda `cur-el-campo-en-mi-extraordinaria-ccr` (El campo en mí + Extraordinaria): [fecha] ya terminó
+- Agenda `cur-ciclo-shohei-imamura-malba-2026` (Ciclo Shōhei Imamura): [fecha] ya terminó
+- Agenda `cur-reset-timbre4-sala-mexico-2026` (RΞSΞT): [fecha] ya terminó
+- Agenda `cur-candlelight-queen-abba-xirgu` (Candlelight: Queen vs. ABBA): [fecha] ya terminó
+- Agenda `cur-candlelight-hans-zimmer-xirgu` (Candlelight: lo mejor de Hans Zimmer): [fecha] ya terminó
+- Agenda `cur-boite-siciliani-casella-trastienda` (Boite, con Griselda Siciliani y Carlos Casella): [fecha] ya terminó
+- Agenda `cur-catupecu-machu-despide-el-anio-vorterix` (Catupecu Machu despide el año): [fecha] ya terminó
+- Agenda `cur-202-musica-total-roxy-grill` (202 en vivo: Música Total): [fecha] ya terminó
+- Agenda `cur-bom-lali-miranda-movistar-arena` (BOM: Lali + Miranda! en el Movistar Arena): [fecha] ya terminó
+- Agenda `cur-dancing-mood-konex-2026` (Dancing Mood en el patio del Konex): [fecha] ya terminó
+- Agenda `cur-divididos-teatro-flores-diciembre-2026` (Divididos): [fecha] ya terminó
+- Agenda `cur-kevin-johansen-liniers-gran-rex-2026` (Kevin Johansen + Liniers): [fecha] ya terminó
+- Agenda `cur-emmanuel-horvilleur-c-art-media-2026` (Emmanuel Horvilleur): [fecha] ya terminó
+- Agenda `cur-sobredosis-de-soda-cafe-berlin` (Sobredosis de Soda en Café Berlín: íntimo y a la carta, vol. 2): [fecha] ya terminó
+- Agenda `cur-gabriel-carambula-cafe-berlin` (Gabriel Carámbula en Café Berlín): [fecha] ya terminó
+- Agenda `cur-tangology-ccnu` (Tangology en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-massacre-the-roxy-2026` (Massacre en The Roxy): [fecha] ya terminó
+- Agenda `cur-kito-replay-sala-lucida-2026` (Kito Replay: podcast en vivo en Sala Lúcida): [fecha] ya terminó
+- Agenda `cur-mazel-toc-picadero-2026` (Mazel Toc: mi vida con Tourette): [fecha] ya terminó
+- Agenda `cur-lenoise-incidiera-tus-delirios-humboldt-2026` (Lenoise, Incidiera y Tus Delirios en Humboldt): [fecha] ya terminó
+
+## 2026-12-17
+
+- Agenda `cur-k4os-nothing-lasts-4ever-movistar-arena` (K4OS: Nothing Lasts 4Ever): [fecha] ya terminó
+- Agenda `cur-mel-muniz-deluxe-bebop-2026` (Mel Muñiz, edición Deluxe): [fecha] ya terminó
+- Agenda `cur-voces-cruzadas-debussy-martinu-colon-2026` (Voces cruzadas: tríos de Debussy y Martinů): [fecha] ya terminó
+- Agenda `cur-ballet-hispania-teatro-santa-maria` (Ballet Hispania en Teatro Santa María): [fecha] ya terminó
+- Agenda `cur-el-mato-c-art-media-2026` (El Mató a un Policía Motorizado): [fecha] ya terminó
+- Agenda `cur-pablo-renom-cuarteto-ccnu` (Pablo Renom Cuarteto en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-festival-morango-27-cultural-moran-2026` (Festival Morango N.º 27 en Cultural Morán): [fecha] ya terminó
+
+## 2026-12-16
+
+- Agenda `cur-conciertos-barrocos-navidad-colon` (Conciertos barrocos para la Navidad, con el Ensamble Tempo Barroco): [fecha] ya terminó
+- Agenda `cur-visita-villa-devoto-plaza-arenales-2026` (Espacios emblemáticos de Villa Devoto): [fecha] ya terminó
+- Agenda `cur-leo-garcia-mar-25-anos-bebop-2026` (Leo García celebra los 25 años de Mar): [fecha] ya terminó
+- Agenda `cur-corazon-serrano-gran-rex-2026` (Corazón Serrano en el Gran Rex): [fecha] ya terminó
+
+## 2026-12-15
+
+- Agenda `cur-slayer-reign-in-blood-movistar-arena` (Slayer: 40 años de Reign in Blood): [fecha] ya terminó
+- Agenda `cur-fiesta-fa-c-art-media-2026` (Fiesta ¡FA!): [fecha] ya terminó
+- Agenda `cur-las-lobas-astroarmonia-cafe-berlin` (Las Lobas y Astroarmonía en Café Berlín): [fecha] ya terminó
+- Agenda `cur-forever-young-picadero-2026` (Forever Young): [fecha] ya terminó
+
+## 2026-12-14
+
+- Agenda `cur-concierto-entre-almohadones-colon` (Concierto entre almohadones: Cartas que cantan): [fecha] ya terminó
+- Agenda `cur-festival-cartografias-sonoras-vinilo` (Festival Cartografías Sonoras): [fecha] ya terminó
+- Agenda `cur-santos-vega-cervantes` (Santos Vega): [fecha] ya terminó
+- Agenda `cur-el-movimiento-cervantes` (El movimiento): [fecha] ya terminó
+- Agenda `cur-alejo-igoa-rescatando-la-navidad-movistar-arena` (Alejo Igoa: Rescatando la Navidad): [fecha] ya terminó
+- Agenda `cur-generacion-festival-de-streamers-ba-ferial` (Generación: festival de streamers): [fecha] ya terminó
+- Agenda `cur-escalandrum-piazzolla-74-centenario-2026` (Escalandrum presenta Piazzolla 74): [fecha] ya terminó
+- Agenda `cur-planetario-veo-veo-2026` (Veo Veo: experiencia inmersiva en el Planetario): [fecha] ya terminó
+- Agenda `cur-temble-timbre4-2026` (Temblê): [fecha] ya terminó
+- Agenda `cur-festival-plasma-niceto-2026` (Festival Plasma, 4ª edición): [fecha] ya terminó
+- Agenda `cur-trio-oriental-bebop-2026` (Trío Oriental: Fattoruso, Maza y Miodownik): [fecha] ya terminó
+- Agenda `cur-frank-sinatra-experience-bebop-2026` (The Frank Sinatra Experience, por Iván Papetti & Band): [fecha] ya terminó
+- Agenda `cur-petite-suite-filarmonica-colon-2026` (Filarmónica de Buenos Aires: Petite suite): [fecha] ya terminó
+- Agenda `cur-atardecer-teatro-colon-2026` (Atardecer en el Teatro Colón): [fecha] ya terminó
+- Agenda `cur-bingo-drag-binguisima-konex-2026` (Bingo Drag presenta Binguísima): [fecha] ya terminó
+- Agenda `cur-candlelight-coldplay-imagine-dragons-aca` (Candlelight: Coldplay vs. Imagine Dragons): [fecha] ya terminó
+- Agenda `cur-candlelight-calamaro-aca` (Candlelight: tributo a Andrés Calamaro): [fecha] ya terminó
+- Agenda `cur-cerounno-vinyltracker-trastienda` (Cerounno: cierre de año en La Trastienda): [fecha] ya terminó
+- Agenda `cur-genova-amuleto-roxy-live` (Génova presenta "Amuleto"): [fecha] ya terminó
+- Agenda `cur-dillom-la-nueva-violencia-malvinas-argentinas-2026` (Dillom presenta La Nueva Violencia (LNV Club)): [fecha] ya terminó
+- Agenda `cur-el-misterio-de-irma-vap-cervantes-2026` (El misterio de Irma Vap en el Cervantes): [fecha] ya terminó
+- Agenda `cur-visiones-figuras-del-fondo-cervantes-2026` (Visiones: Las Figuras del Fondo): [fecha] ya terminó
+- Agenda `cur-bandalos-chinos-c-art-media-2026` (Bandalos Chinos): [fecha] ya terminó
+- Agenda `cur-leo-simavorian-cafe-berlin` (Leo Simavorian en Café Berlín): [fecha] ya terminó
+- Agenda `cur-mas-musica-cafe-berlin` (Más Música en Café Berlín): [fecha] ya terminó
+- Agenda `cur-plan-vereda-ccnu` (Plan Vereda en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-jazz-legends-ccnu` (Jazz Legends en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-intrusando-decadas-cap-dos-porton-de-sanchez-2026` (Intrusando décadas, capítulo dos, en El Portón de Sánchez): [fecha] ya terminó
+- Agenda `cur-yukai-fest-navidad-adan-buenos-ayres-2026` (Yukai Fest: especial Navidad): [fecha] ya terminó
+
+## 2026-12-13
+
+- Agenda `cur-arbol-konex-2026` (Árbol: último show del año): [fecha] ya terminó
+- Agenda `cur-la-gente-timbre4` (La gente): [fecha] ya terminó
+- Agenda `cur-salon-manuel-belgrano-70-sivori` (70° Salón de Artes Plásticas Manuel Belgrano: inauguración): [fecha] ya terminó
+- Agenda `cur-la-forma-sonambula-cooperacion` (La forma sonámbula): [fecha] ya terminó
+- Agenda `cur-elena-roger-en-concierto-coliseo` (Elena Roger en concierto): [fecha] ya terminó
+- Agenda `cur-festival-la-portena-hipodromo-2026` (Festival La Porteña): [fecha] ya terminó
+- Agenda `cur-visita-casal-de-catalunya-2026` (Casal de Catalunya: visita guiada al edificio modernista): [fecha] ya terminó
+- Agenda `cur-recorrido-futbol-casco-historico-2026` (Casco Histórico en clave futbolera): [fecha] ya terminó
+- Agenda `cur-ccr-el-prisionero-de-zenda` (El prisionero de Zenda): [fecha] ya terminó
+- Agenda `cur-orquesta-del-plata-anfiteatro-centenario-2026` (Orquesta del Plata en el Anfiteatro del Parque Centenario): [fecha] ya terminó
+- Agenda `cur-cuarto-soda-arena-sur-2026` (El Cuarto Soda: tributo a Soda Stereo): [fecha] ya terminó
+- Agenda `cur-la-rolinga-stone-konex-2026` (La Rolinga Stone en Konex): [fecha] ya terminó
+- Agenda `cur-elis-y-tom-bebop-2026` (Elis & Tom, con Josi Dias e Iván Buraschi): [fecha] ya terminó
+- Agenda `cur-prince-experience-bebop-2026` (La Fundación de Funk: Prince Experience): [fecha] ya terminó
+- Agenda `cur-abierto-argentino-polo-palermo-2026` (133° Abierto Argentino de Polo): [fecha] ya terminó
+- Agenda `cur-prisionero-de-zenda-recoleta-2026-12-12` (El prisionero de Zenda en Sábados de superacción): [fecha] ya terminó
+- Agenda `cur-candlelight-juan-luis-guerra-aca` (Candlelight: tributo a Juan Luis Guerra): [fecha] ya terminó
+- Agenda `cur-fiesta-back-to-the-80s-vorterix` (Fiesta Back to the 80s en Teatro Vorterix): [fecha] ya terminó
+- Agenda `cur-marcela-morelo-cumpleanos-trastienda` (Marcela Morelo celebra su cumpleaños): [fecha] ya terminó
+- Agenda `cur-gustavo-cordera-caravana-vorterix` (Gustavo Cordera y La Caravana despiden el año): [fecha] ya terminó
+- Agenda `cur-kurz-y-amigos-roxy-live` (Kurz y amigos en The Roxy Live): [fecha] ya terminó
+- Agenda `cur-de-la-rose-c-art-media` (De La Rose en C Art Media): [fecha] ya terminó
+- Agenda `cur-del-lado-b-10-anios-roxy-grill` (Del Lado B: 10 años de homenaje al rock nacional): [fecha] ya terminó
+- Agenda `cur-fiesta-debar-20-anios-roxy-live` (Fiesta Debar 20 años): [fecha] ya terminó
+- Agenda `cur-cosenza-crobar-2026-12-12` (Cosenza, Fran Tettamanti, Lulù Matheou y Pato Mallet & Tres en Crobar): [fecha] ya terminó
+- Agenda `cur-el-reloj-zabala-frezza-cafe-berlin` (El Reloj, Zabala y Frezza en Café Berlín): [fecha] ya terminó
+- Agenda `cur-zurdo-araoz-cafe-berlin` (Ariel "Zurdo" Araoz en Café Berlín): [fecha] ya terminó
+- Agenda `cur-vale-tubert-ccnu` (Vale Tubert en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+
 ## 2026-12-09
 
 - Agenda `cur-agarrate-catalina-gran-rex-2026` (Agarrate Catalina, 25 años): [fecha] ya terminó

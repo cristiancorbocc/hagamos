@@ -1,0 +1,64 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    1487,
+    2400
+   ],
+   "autor": "Lorena Cacciola",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Kavanagh - Retiro.jpg"
+  },
+  "n2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Jrivell",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Edificio Kavanagh Retiro.JPG"
+  },
+  "n3": {
+   "medida": [
+    1333,
+    1999
+   ],
+   "autor": "Gusbatero",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Kavanagh 01.jpg"
+  },
+  "n4": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Claudia Ortega Spahn",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Kavanagh. Toma contrapicada. Año 2011.jpg"
+  },
+  "n5": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Martín A. Aurand",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Kavanagh 03.jpg"
+  },
+  "n6": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Claudia Ortega Spahn",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio Kavanagh. Detalle.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Kick Shock",
+  "credito": "Música: «Kick Shock», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Kick Shock"
+ }
+}

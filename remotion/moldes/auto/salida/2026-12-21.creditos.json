@@ -1,0 +1,27 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1552
+   ],
+   "autor": "Silvinarossello",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Fragata Sarmiento en Madero.JPG"
+  },
+  "v1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Banfield",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Corbeta Uruguay - Puerto Madero.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hard Boiled",
+  "credito": "Música: «Hard Boiled», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

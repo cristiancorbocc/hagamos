@@ -29,6 +29,9 @@ const APP = /\bapps?\b/i;
 const PRECIO = /\$|\bpesos\b|\busd\b|\bgratis\s*\d/i;
 const COLA = 'content/social/cola';
 
+/**
+ * @param {any} [s]
+ */
 export const norm = (s = '') =>
   s
     .normalize('NFD')
@@ -37,16 +40,36 @@ export const norm = (s = '') =>
     .replace(/[^a-z0-9ñ]+/g, ' ')
     .trim();
 
+/**
+ * @param {any} g
+ */
 export const ganchoDe = (g) => norm([...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? [])].join(' '));
-/** Las tres primeras palabras: "4 planes que", "pov llegas a"... */
+/** Las tres primeras palabras: "4 planes que", "pov llegas a"...
+ * @param {any} g
+ */
 export const aperturaDe = (g) => ganchoDe(g).split(' ').slice(0, 3).join(' ');
-export const lugaresDe = (g) => (g.paradas ?? []).map((p) => norm(p.nombre));
-export const fotosDe = (g) => [...(g.gancho?.fotos ?? []), ...(g.paradas ?? []).flatMap((p) => p.fotos)].map((f) => f.id);
+/**
+ * @param {any} g
+ */
+export const lugaresDe = (g) => (g.paradas ?? []).map((/** @type {any} */ p) => norm(p.nombre));
+/**
+ * @param {any} g
+ */
+export const fotosDe = (g) => [...(g.gancho?.fotos ?? []), ...(g.paradas ?? []).flatMap((/** @type {any} */ p) => p.fotos)].map((f) => f.id);
+/**
+ * @param {any} g
+ */
 export const comboDe = (g) => [g.plantilla ?? 'lista', g.look?.paleta, g.look?.titulo, g.look?.transicion].join('/');
 
+/**
+ * @param {any} a
+ * @param {any} b
+ */
 const dias = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
 
-/** Videos de Remotion de la cola, en orden de publicación: { stem, date, clave, g }. */
+/** Videos de Remotion de la cola, en orden de publicación: { stem, date, clave, g }.
+ * @param {any} [dir]
+ */
 export function historial(dir = COLA) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -57,19 +80,27 @@ export function historial(dir = COLA) {
     .sort((a, b) => a.clave.localeCompare(b.clave));
 }
 
-/** Los videos publicados antes de esta publicación, el más reciente primero. */
-export const anteriores = (post, hist = historial()) => hist.filter((h) => h.clave < `${post.date} ${post.publishAt}`).reverse();
+/** Los videos publicados antes de esta publicación, el más reciente primero.
+ * @param {Post} post
+ * @param {any} [hist]
+ */
+export const anteriores = (post, hist = historial()) => hist.filter((/** @type {any} */ h) => h.clave < `${post.date} ${post.publishAt}`).reverse();
 
-/** Número estable a partir de un texto (desempata sin azar). */
+/** Número estable a partir de un texto (desempata sin azar).
+ * @param {any} s
+ */
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /**
  * Look para el próximo video: distinto del anterior en paleta, título y transición, sin repetir combinación reciente y
  * prefiriendo lo que menos se usó. `previos` = videos anteriores, el más reciente primero.
+ * @param {any} plantilla
+ * @param {any} [previos]
+ * @param {any} [semilla]
  */
 export function elegirLook(plantilla, previos = [], semilla = '') {
-  const ult = previos.slice(0, 8).map((h) => ({ plantilla: h.g.plantilla ?? 'lista', ...h.g.look }));
-  const combos = new Set(previos.slice(0, COMBOS_SIN_REPETIR).map((h) => comboDe(h.g)));
+  const ult = previos.slice(0, 8).map((/** @type {any} */ h) => ({ plantilla: h.g.plantilla ?? 'lista', ...h.g.look }));
+  const combos = new Set(previos.slice(0, COMBOS_SIN_REPETIR).map((/** @type {any} */ h) => comboDe(h.g)));
   let mejor = null;
   for (const paleta of PALETAS)
     for (const titulo of TITULOS)
@@ -79,26 +110,34 @@ export function elegirLook(plantilla, previos = [], semilla = '') {
         if (ult[0]) p += (ult[0].paleta === paleta) * 100 + (ult[0].titulo === titulo) * 100 + (ult[0].transicion === transicion) * 100;
         if (ult[1]) p += (ult[1].paleta === paleta) * 30;
         if (combos.has(comboDe({ plantilla, look }))) p += 500;
-        p += ult.filter((u) => u.paleta === paleta).length * 4 + ult.filter((u) => u.titulo === titulo).length * 3 + ult.filter((u) => u.transicion === transicion).length * 3;
+        p += ult.filter((/** @type {any} */ u) => u.paleta === paleta).length * 4 + ult.filter((/** @type {any} */ u) => u.titulo === titulo).length * 3 + ult.filter((/** @type {any} */ u) => u.transicion === transicion).length * 3;
         p += (hash(`${semilla}${paleta}${titulo}${transicion}`) % 100) / 1000;
         if (!mejor || p < mejor.p) mejor = { p, look };
       }
   return { ...mejor.look, edicion: elegirEdicion(previos, semilla) };
 }
 
-/** Edición para el próximo video: distinta de la anterior y la que menos salió en los últimos 9 (partes iguales). */
+/** Edición para el próximo video: distinta de la anterior y la que menos salió en los últimos 9 (partes iguales).
+ * @param {any} [previos]
+ * @param {any} [semilla]
+ */
 export function elegirEdicion(previos = [], semilla = '') {
-  const ult = previos.slice(0, 9).map((h) => h.g.look?.edicion ?? 'clasica');
-  return EDICIONES.filter((e) => e !== ult[0]).sort((a, b) => ult.filter((u) => u === a).length - ult.filter((u) => u === b).length || (hash(`${semilla}${a}`) % 97) - (hash(`${semilla}${b}`) % 97))[0];
+  const ult = previos.slice(0, 9).map((/** @type {any} */ h) => h.g.look?.edicion ?? 'clasica');
+  return EDICIONES.filter((e) => e !== ult[0]).sort((a, b) => ult.filter((/** @type {any} */ u) => u === a).length - ult.filter((/** @type {any} */ u) => u === b).length || (hash(`${semilla}${a}`) % 97) - (hash(`${semilla}${b}`) % 97))[0];
 }
 
-/** Plantilla que menos se usó últimamente y que no es la del video anterior. */
+/** Plantilla que menos se usó últimamente y que no es la del video anterior.
+ * @param {any} [previos]
+ */
 export function sugerirPlantilla(previos = []) {
-  const ult = previos.slice(0, 6).map((h) => h.g.plantilla ?? 'lista');
-  return PLANTILLAS.filter((p) => !(p === ult[0] && p === ult[1])).sort((a, b) => ult.filter((u) => u === a).length - ult.filter((u) => u === b).length)[0];
+  const ult = previos.slice(0, 6).map((/** @type {any} */ h) => h.g.plantilla ?? 'lista');
+  return PLANTILLAS.filter((p) => !(p === ult[0] && p === ult[1])).sort((a, b) => ult.filter((/** @type {any} */ u) => u === a).length - ult.filter((/** @type {any} */ u) => u === b).length)[0];
 }
 
-/** Errores de forma del guion (vale para la cola y para remotion/guiones/). */
+/** Errores de forma del guion (vale para la cola y para remotion/guiones/).
+ * @param {any} g
+ * @param {Record<string, any>} opts
+ */
 export function estructuraProblems(g, { pexels = aptas(), post = null } = {}) {
   const e = [];
   const plantilla = g.plantilla ?? 'lista';
@@ -130,7 +169,7 @@ export function estructuraProblems(g, { pexels = aptas(), post = null } = {}) {
   for (const l of g.gancho?.remate ?? []) if (l.length > 22) e.push(`gancho: remate de más de 22 caracteres ("${l}")`);
   if (g.cierre?.sitio !== 'chehagamos.com') e.push('cierre.sitio: chehagamos.com');
   for (const l of g.cierre?.lineas ?? []) if (l.length > 18) e.push(`cierre: renglón de más de 18 caracteres ("${l}")`);
-  const ids = new Set(pexels.map((m) => m.id));
+  const ids = new Set(pexels.map((/** @type {any} */ m) => m.id));
   // Dueño, 06/12/2026: la foto real del lugar (Wikimedia Commons, no ilustrativa) también vale en el video, solo en
   // su propia parada ("id" = "lugar") y con el crédito de Commons en una placa (sale en el texto de cada red).
   const reales = conFotoReal();
@@ -148,7 +187,7 @@ export function estructuraProblems(g, { pexels = aptas(), post = null } = {}) {
     // de otro lugar como si fuera este.
     if (!(p.fotos ?? []).length && !['lista', 'ruta'].includes(plantilla) && !grafica) e.push(`parada ${i + 1}: sin fotos (solo listas, rutas o piezas con formato editorial)`);
   }
-  if (!grafica && paradas.some((p) => !(p.fotos ?? []).length) && !(g.gancho?.fotos ?? []).length) e.push('si hay paradas sin foto, el gancho lleva gancho.fotos (escenas de la ciudad del banco)');
+  if (!grafica && paradas.some((/** @type {any} */ p) => !(p.fotos ?? []).length) && !(g.gancho?.fotos ?? []).length) e.push('si hay paradas sin foto, el gancho lleva gancho.fotos (escenas de la ciudad del banco)');
   for (const [i, p] of [...paradas, { fotos: g.gancho?.fotos ?? [] }].entries()) {
     for (const f of p.fotos ?? []) {
       const real = reales.has(f.id) && f.id === p.lugar;
@@ -159,8 +198,8 @@ export function estructuraProblems(g, { pexels = aptas(), post = null } = {}) {
       if (!/^\d{1,3}% \d{1,3}%$/.test(f.foco ?? '')) e.push(`parada ${i + 1}: foco "x% y%" en ${f.id}`);
     }
   }
-  if (commons && post && !(post.slides ?? []).some((s) => /commons/i.test(s.credit ?? ''))) e.push('fotos de Wikimedia Commons en el video: sumá su crédito en las placas ("credit": "Foto: Autor / Wikimedia Commons (licencia)")');
-  const textos = [g.gancho?.etiqueta, ...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? []), ...paradas.flatMap((p) => [p.antes, p.nombre, p.barrio, p.porque, p.evitar]), ...(g.datos ?? []), g.duelo?.pregunta, ...(g.cierre?.lineas ?? [])].filter(Boolean);
+  if (commons && post && !(post.slides ?? []).some((/** @type {any} */ s) => /commons/i.test(s.credit ?? ''))) e.push('fotos de Wikimedia Commons en el video: sumá su crédito en las placas ("credit": "Foto: Autor / Wikimedia Commons (licencia)")');
+  const textos = [g.gancho?.etiqueta, ...(g.gancho?.lineas ?? []), ...(g.gancho?.remate ?? []), ...paradas.flatMap((/** @type {any} */ p) => [p.antes, p.nombre, p.barrio, p.porque, p.evitar]), ...(g.datos ?? []), g.duelo?.pregunta, ...(g.cierre?.lineas ?? [])].filter(Boolean);
   for (const t of textos) {
     if (APP.test(t)) e.push(`dice "app": "${t}"`);
     if (PRECIO.test(t)) e.push(`sin precios en redes: "${t}"`);
@@ -168,7 +207,10 @@ export function estructuraProblems(g, { pexels = aptas(), post = null } = {}) {
   return e;
 }
 
-/** Lo que este video repite de los anteriores (el más reciente primero). */
+/** Lo que este video repite de los anteriores (el más reciente primero).
+ * @param {Post} post
+ * @param {any} previos
+ */
 export function variedadProblems(post, previos) {
   const g = post.remotion;
   const e = [];
@@ -180,7 +222,7 @@ export function variedadProblems(post, previos) {
     for (const k of ['paleta', 'titulo', 'transicion']) if (g.look?.[k] && g.look[k] === ant.look?.[k]) e.push(`${k} "${g.look[k]}" igual al video anterior (${previos[0].stem})`);
     if (norm((g.cierre?.lineas ?? []).join(' ')) === norm((ant.cierre?.lineas ?? []).join(' '))) e.push(`el cierre es el mismo del video anterior (${previos[0].stem})`);
   }
-  if (previos.slice(0, COMBOS_SIN_REPETIR).some((h) => comboDe(h.g) === comboDe(g))) e.push(`la combinación ${comboDe(g)} ya salió en los últimos ${COMBOS_SIN_REPETIR} videos`);
+  if (previos.slice(0, COMBOS_SIN_REPETIR).some((/** @type {any} */ h) => comboDe(h.g) === comboDe(g))) e.push(`la combinación ${comboDe(g)} ya salió en los últimos ${COMBOS_SIN_REPETIR} videos`);
   const lugares = new Set(lugaresDe(g));
   const fotos = new Set(fotosDe(g));
   const gancho = ganchoDe(g);
@@ -195,7 +237,10 @@ export function variedadProblems(post, previos) {
   return [...new Set(e)];
 }
 
-/** Todo lo que impide armar el video de una publicación con bloque remotion. */
+/** Todo lo que impide armar el video de una publicación con bloque remotion.
+ * @param {Post} post
+ * @param {any} [hist]
+ */
 export const remotionProblems = (post, hist = historial()) => [...estructuraProblems(post.remotion, { post }), ...variedadProblems(post, anteriores(post, hist))];
 
 if (process.argv[1]?.endsWith('variedad.mjs')) {
@@ -220,14 +265,14 @@ if (process.argv[1]?.endsWith('variedad.mjs')) {
   const ref = post ?? { date: stem.slice(0, 10), publishAt: '99:99' };
   const previos = anteriores(ref, hist);
   const plantilla = post?.remotion?.plantilla ?? sugerirPlantilla(previos);
-  const cerca = (n) => previos.filter((h) => dias(ref.date, h.date) < n);
+  const cerca = (/** @type {any} */ n) => previos.filter((/** @type {any} */ h) => dias(ref.date, h.date) < n);
   console.log(JSON.stringify({
     plantillaSugerida: plantilla,
     lookSugerido: elegirLook(plantilla, previos, stem),
     anterior: previos[0] ? { stem: previos[0].stem, combo: comboDe(previos[0].g), cierre: previos[0].g.cierre?.lineas } : null,
-    noUsarLugares: [...new Set(cerca(DIAS.lugar).flatMap((h) => lugaresDe(h.g)))],
-    noUsarFotos: [...new Set(cerca(DIAS.foto).flatMap((h) => fotosDe(h.g)))],
-    noArrancarCon: [...new Set(cerca(DIAS.gancho).map((h) => aperturaDe(h.g)))],
+    noUsarLugares: [...new Set(cerca(DIAS.lugar).flatMap((/** @type {any} */ h) => lugaresDe(h.g)))],
+    noUsarFotos: [...new Set(cerca(DIAS.foto).flatMap((/** @type {any} */ h) => fotosDe(h.g)))],
+    noArrancarCon: [...new Set(cerca(DIAS.gancho).map((/** @type {any} */ h) => aperturaDe(h.g)))],
     problemas: post?.remotion ? remotionProblems(post, hist) : [],
   }, null, 2));
 }

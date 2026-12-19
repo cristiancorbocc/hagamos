@@ -18,6 +18,8 @@ export function findJsonLdEvents(html: string): Json[] {
     const obj = node as Json;
     if (isType(obj, 'Event')) found.push(obj);
     if (obj['@graph']) visit(obj['@graph']);
+    // Salas (MusicVenue, TheaterVenue…) que listan sus funciones dentro de la ficha del lugar: { "@type": "MusicVenue", "event": [...] }.
+    if (obj.event) visit(obj.event);
   };
   for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
@@ -38,7 +40,7 @@ export function localDate(value: unknown): string | null {
   return /[zZ]|[+-]\d{2}:?\d{2}$/.test(s) ? todayInBuenosAires(d) : s.slice(0, 10);
 }
 
-function hashId(input: string): string {
+export function hashId(input: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < input.length; i += 1) {
     h ^= input.charCodeAt(i);

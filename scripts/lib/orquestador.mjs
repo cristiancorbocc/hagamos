@@ -2,6 +2,7 @@
 // scripts/orquestador.mjs junta los datos (git, archivos, producción) y acá se decide el semáforo de cada área.
 // Tests: src/content/orquestador.test.ts.
 import { FUENTES, NOMBRE_FUENTE } from './fuentes-trafico.mjs';
+import { lineaMinutos } from './minutos-actions.mjs';
 
 export const VERDE = '🟢';
 export const AMARILLO = '🟡';
@@ -66,6 +67,17 @@ const diasEntre = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.pars
  * Semáforo de una señal. `edadHoras`: horas desde el último commit en sus rutas (null = nunca o sin rutas).
  * `fechaBit`: fecha de su bitácora; `hoy`: fecha de Buenos Aires.
  */
+/**
+ * La rutina de redes (06:00) arma la cola de MAÑANA. Que la carpeta se haya tocado no alcanza (16/12/2026: un arreglo
+ * de los videos de hoy a las 00:29 la dejaba "al día" y la cola del 17/12 no existía). Desde las 10:00 de Buenos Aires,
+ * sin ningún archivo de mañana en la cola, la señal va a rojo.
+ */
+export function evaluarColaManana(senal, { archivosManana, hora, manana }) {
+  if (senal.id !== 'redes-cola' || hora < 10 || archivosManana > 0) return senal;
+  const nota = `la cola de mañana (${manana}) no existe`;
+  return { ...senal, estado: ROJO, nota: senal.nota === 'al día' ? nota : `${senal.nota} · ${nota}` };
+}
+
 export function evaluarSenal(senal, { edadHoras = null, fechaBit = null, hoy }) {
   const notas = [];
   let estado = VERDE;
@@ -120,10 +132,17 @@ export function evaluarTurnos(turnos, publicado, ahora) {
     if (faltan.length) problemas.push({ ...t, grave: faltan.length >= 3, falta: `falta en ${faltan.join(', ')}` });
     // En hora (dueño, 08/12/2026: "en tiempo y en forma, sin ningún retraso"): la primera red sale dentro de
     // TOLERANCIA_TARDE_MIN del turno; más de 30 minutos es grave.
-    const salidas = REDES.map((k) => Date.parse(p[k]?.at ?? '')).filter(Number.isFinite);
-    if (t.fecha && salidas.length) {
-      const tarde = Math.round((Math.min(...salidas) - Date.parse(`${t.fecha}T${t.hora}:00-03:00`)) / 60e3);
-      if (tarde > TOLERANCIA_TARDE_MIN) problemas.push({ ...t, grave: tarde > 30, falta: `salió ${tarde} min tarde` });
+    // Cada red con el mismo umbral (auditoría RED-21, 12/12/2026): antes se miraba solo la primera que salió (Math.min)
+    // y una red atrasada con otra puntual quedaba en verde.
+    if (t.fecha) {
+      const turnoMs = Date.parse(`${t.fecha}T${t.hora}:00-03:00`);
+      const conSalida = REDES.map((k) => ({ k, ms: Date.parse(p[k]?.at ?? '') })).filter((x) => Number.isFinite(x.ms) && !p[x.k]?.error);
+      const tardes = conSalida.map((x) => ({ k: x.k, min: Math.round((x.ms - turnoMs) / 60e3) })).filter((x) => x.min > TOLERANCIA_TARDE_MIN);
+      if (tardes.length) {
+        const peor = Math.max(...tardes.map((x) => x.min));
+        const quienes = tardes.length < conSalida.length ? ` (${tardes.map((x) => x.k).join(', ')})` : '';
+        problemas.push({ ...t, grave: peor > 30, falta: `salió ${peor} min tarde${quienes}` });
+      }
     }
   }
   const estado = problemas.some((x) => x.grave) ? ROJO : problemas.length ? AMARILLO : VERDE;
@@ -154,6 +173,42 @@ export function evaluarPuntualidad(porRed, perdidos = {}, { desde = '', hasta = 
     estado,
     nota: `${rango}: ${Math.round((bien / total) * 100)} % en hora (${bien} de ${total}; ${detalle}). Misma pieza dos veces a la vista: ${repetidos}. En la red sin registro: ${sinRegistro}. Detalle: \`node scripts/social/puntualidad.mjs\`.`,
   };
+}
+
+/** Horas que un video puede esperar en la bandeja de TikTok antes de contarse como perdido. */
+export const TIKTOK_ESPERA_H = 24;
+
+/**
+ * TikTok contado de verdad (dueño, 13/12/2026, CTR-02 opción A): el robot solo deja el video en la bandeja y el dueño lo
+ * publica desde la notificación, así que "salió del robot" no es "está publicado". `enviados`: [{ stem, atMs }] de
+ * content/social/publicado (modo bandeja, sin error); `tt`: content/social/datos/tiktok.json ({ fetchedAt, videos }).
+ * Cada envío se empareja, en orden, con el primer video de la cuenta creado después (sin repetir). Sin pareja: "en
+ * bandeja" hasta TIKTOK_ESPERA_H horas, después "perdido". La lista de la cuenta trae los últimos 20: lo anterior a su
+ * video más viejo no se juzga.
+ */
+export function evaluarTikTok(enviados, tt) {
+  const videos = (tt?.videos ?? []).map((v) => v.create_time * 1000).filter(Number.isFinite).sort((a, b) => a - b);
+  const leidoMs = Date.parse(tt?.fetchedAt ?? '');
+  if (!Number.isFinite(leidoMs)) return { estado: AMARILLO, publicados: 0, enBandeja: 0, perdidos: [], nota: 'sin datos de la cuenta (content/social/datos/tiktok.json): no se puede saber qué se publicó.' };
+  const desdeMs = videos.length >= 20 ? videos[0] : -Infinity;
+  const juzgables = enviados.filter((e) => e.atMs >= desdeMs && e.atMs <= leidoMs).sort((a, b) => a.atMs - b.atMs);
+  const usados = new Set();
+  let publicados = 0;
+  let enBandeja = 0;
+  const perdidos = [];
+  for (const e of juzgables) {
+    const i = videos.findIndex((ms, k) => !usados.has(k) && ms >= e.atMs - 5 * 60e3);
+    if (i >= 0) {
+      usados.add(i);
+      publicados++;
+    } else if (leidoMs - e.atMs < TIKTOK_ESPERA_H * 3600e3) enBandeja++;
+    else perdidos.push(e.stem);
+  }
+  const estado = perdidos.length ? AMARILLO : VERDE;
+  const nota = juzgables.length
+    ? `${publicados} publicados, ${enBandeja} en bandeja, ${perdidos.length} perdidos (más de ${TIKTOK_ESPERA_H} h sin publicar${perdidos.length ? `: ${perdidos.join(', ')}` : ''}) de ${juzgables.length} enviados. Se publican desde la notificación de TikTok.`
+    : 'ningún envío en la ventana que muestra la cuenta.';
+  return { estado, publicados, enBandeja, perdidos, nota };
 }
 
 const pct = (a, b) => (b ? Math.round(((a - b) / b) * 100) : null);
@@ -239,26 +294,55 @@ export function evaluarAgenda(eventos, hoy, bitacora = '') {
 }
 
 /**
+ * Piso de planes (dueño, 14/12/2026: "la web no puede tener menos de 1000 planes"). Lee el contador "en la guía" de
+ * la portada publicada (agenda vigente + lugares + escapadas). Rojo debajo de 1000; amarillo debajo de 1100 (colchón:
+ * la agenda vence sola todos los días). Los curadores suman hasta volver a pasar el colchón.
+ */
+export const PISO_PLANES = 1000;
+export const COLCHON_PLANES = 1100;
+export function evaluarPisoPlanes(htmlPortada) {
+  const m = /([\d.]+)<\/strong>(?:\s|<!--\s*-->)*en la guía/.exec(String(htmlPortada ?? ''));
+  if (!m) return { estado: AMARILLO, nota: 'no encontré el contador "en la guía" en la portada', total: null };
+  const total = Number(m[1].replace(/\./g, ''));
+  if (total < PISO_PLANES) return { estado: ROJO, nota: `${total} planes en la guía, debajo del piso de ${PISO_PLANES}: los curadores suman ya`, total };
+  if (total < COLCHON_PLANES) return { estado: AMARILLO, nota: `${total} planes en la guía (piso ${PISO_PLANES}, colchón ${COLCHON_PLANES}): sumar lugares o agenda`, total };
+  return { estado: VERDE, nota: `${total} planes en la guía (piso ${PISO_PLANES})`, total };
+}
+
+/**
  * Fuentes abiertas de la agenda (content/events.json) que el robot de las 03:30 no pudo leer (09/12/2026: Palacio
  * Libertad y Complejo Teatral responden 403 al robot desde el 07/12 y el parte seguía en verde porque el commit diario
  * salía igual). Cada actividad lleva `fetchedAt`: si la lectura más nueva de una fuente es anterior a hoy, no se leyó.
  * Amarillo desde 1 día; rojo desde 3 (ya no entran actividades nuevas de esa fuente).
  */
-export function evaluarFuentesAgenda(eventos, hoy) {
+export function evaluarFuentesAgenda(eventos, hoy, lecturas = {}, bloqueadas = []) {
+  // `bloqueadas` (estado "bloquea" en content/fuentes-curaduria.json): fuentes que le dan 403 al robot de GitHub y ya
+  // están documentadas como aviso (AllAccess, Teatrina: el curador trae sus funciones desde las fichas). Siguen en la
+  // nota como informativas pero no pintan el parte: marcarlas todos los días era ruido, no una novedad.
+  // `lecturas` (content/curaduria/lectura-fuentes.json, 17/12/2026): el día en que el robot leyó bien cada fuente. Las
+  // boleterías (Livepass, AllAccess) solo estampan `fetchedAt` cuando leen una ficha NUEVA (una vez cada 7 días): sin
+  // esto, con todas las fichas ya leídas el parte las marcaba "sin leer" aunque se abrieran todos los días.
   const ultima = {};
   for (const e of eventos) {
     const f = e.sourceName;
     const d = String(e.fetchedAt ?? '').slice(0, 10);
     if (f && d && (!ultima[f] || d > ultima[f])) ultima[f] = d;
   }
+  for (const [f, d] of Object.entries(lecturas ?? {})) {
+    if (f in ultima && typeof d === 'string' && d > ultima[f]) ultima[f] = d;
+  }
   const dias = (d) => Math.round((Date.parse(`${hoy}T12:00:00Z`) - Date.parse(`${d}T12:00:00Z`)) / 864e5);
-  const viejas = Object.entries(ultima)
+  const conocida = (f) => bloqueadas.some((b) => b === f || b.startsWith(f) || f.startsWith(b));
+  const todas = Object.entries(ultima)
     .map(([fuente, d]) => ({ fuente, desde: d, dias: dias(d) }))
     .filter((x) => x.dias >= 1)
     .sort((a, b) => b.dias - a.dias);
-  if (!viejas.length) return { estado: VERDE, nota: '', viejas };
+  const viejas = todas.filter((x) => !conocida(x.fuente));
+  const bloq = todas.filter((x) => conocida(x.fuente));
+  const infoBloq = bloq.length ? `bloqueadas conocidas (403 al robot, las cubre el curador): ${bloq.map((x) => x.fuente).join(', ')}` : '';
+  if (!viejas.length) return { estado: VERDE, nota: infoBloq, viejas };
   const estado = viejas.some((x) => x.dias >= 3) ? ROJO : AMARILLO;
-  const nota = `fuentes abiertas sin leer: ${viejas.map((x) => `${x.fuente} (desde ${x.desde}, ${x.dias} d)`).join(', ')}; ver el resumen de agenda-diaria.yml`;
+  const nota = `fuentes abiertas sin leer: ${viejas.map((x) => `${x.fuente} (desde ${x.desde}, ${x.dias} d)`).join(', ')}; ver el resumen de agenda-diaria.yml${infoBloq ? `; ${infoBloq}` : ''}`;
   return { estado, nota, viejas };
 }
 
@@ -275,8 +359,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, relojes = [] }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, ...relojes.map((r) => r.estado));
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null, seguidores = null, pinterest = null }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, pinterest?.estado ?? VERDE, fallosRedes?.estado ?? VERDE, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -287,9 +371,13 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     '',
     '## Redes (relojito)',
     '',
-    `- ${turnos.estado} Turnos de hoy ya vencidos: ${turnos.vencidos}${turnos.problemas.length ? '' : ', todos salieron en las 5 redes'}.`,
+    `- ${turnos.estado} Turnos de hoy ya vencidos: ${turnos.vencidos}${turnos.problemas.length ? '' : ', todos salieron en las 5 redes del robot (TikTok, a la bandeja)'}.`,
     ...turnos.problemas.map((p) => `  - ${p.hora} (\`publicado/${p.stem}.json\`): ${p.falta}`),
+    ...(fallosRedes ? [`- ${fallosRedes.estado} Fallos de ayer y hoy (\`content/social/turnos/\`): ${fallosRedes.nota}`] : []),
     ...(puntualidad ? [`- ${puntualidad.estado} Puntualidad de la semana: ${puntualidad.nota}`] : []),
+    ...(pinterest ? [`- ${pinterest.estado} Pinterest (5 pines por día): ${pinterest.nota}`] : []),
+    ...(seguidores ? [`- Seguidores (la meta de las redes): ${seguidores}`] : []),
+    ...(tiktok ? [`- ${tiktok.estado} TikTok (lo publica el dueño desde la bandeja): ${tiktok.nota}`] : []),
     `- ${cobertura.estado} Cola de las próximas 24 h: ${cobertura.nota}`,
     ...(feriados.length ? feriados.map((f) => `  - ${f}`) : []),
     '',
@@ -310,7 +398,9 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
           ...relojes.map((r) => `| ${r.estado} | ${r.nombre} | ${r.nota} |`),
         ]
       : ['- Sin medir.']),
+    ...(lineaMinutos(minutos) ? ['', `- ${lineaMinutos(minutos)}`] : []),
     '',
+    ...(experimentos ? ['## Experimentos (registro único)', '', `- ${experimentos}`, ''] : []),
     '## Sitio en producción',
     '',
     `- ${produccion.estado} ${produccion.nota}`,

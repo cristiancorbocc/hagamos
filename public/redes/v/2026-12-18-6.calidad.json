@@ -1,0 +1,25 @@
+{
+  "guion": "e85ab09ea7aa71f2",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3932765,
+  "seconds": 35.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Cool Rock», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T15:11:20.608Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "3c3767e52df8805670151b36189cc60ddb19280e89ef9e83188f498ca28e9b28"
+}

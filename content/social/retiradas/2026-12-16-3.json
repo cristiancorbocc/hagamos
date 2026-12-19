@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-16",
+  "publishAt": "08:00",
+  "pillar": "Plan para hoy",
+  "estilo": "naranja",
+  "link": "https://www.chehagamos.com/lugares/centro-cultural-de-la-ciencia-c3",
+  "barrio": "Palermo",
+  "formatoEditorial": "micro-itinerario",
+  "motor": {
+    "modo": "explotacion"
+  },
+  "sources": [
+    "src/places/places.ts#pasajes-santa-rosa-rusell-soria",
+    "src/places/details.ts#pasajes-santa-rosa-rusell-soria",
+    "src/places/places.ts#centro-cultural-de-la-ciencia-c3",
+    "src/places/details.ts#centro-cultural-de-la-ciencia-c3",
+    "src/places/places.ts#hipodromo-argentino-de-palermo",
+    "src/places/details.ts#hipodromo-argentino-de-palermo"
+  ],
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "experimento": {
+    "hipotesis": "Una ruta corta de Belgrano con un orden claro invita a guardar el plan.",
+    "cambio": "Gancho de curiosidad (el orden que nadie hace) en un micro-itinerario de tres paradas, a las 08:00 de un miércoles"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Palermo en tres paradas, en este orden",
+      "subtitle": "Un miércoles libre",
+      "lugar": "pasajes-santa-rosa-rusell-soria",
+      "barrio": "Palermo",
+      "credit": "Fotos: Silvanro, Roberto Fiadone, Johannacodutti / Wikimedia Commons (CC BY-SA 4.0)"
+    },
+    {
+      "kind": "closing",
+      "title": "Guardalo para tu día",
+      "subtitle": "Más en chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Palermo en tres paradas, en este orden:\n\n1. Pasajes de Palermo Soho: calles angostas con murales y arte urbano\n2. Centro Cultural de la Ciencia (C3): tres exposiciones permanentes para tocar y jugar\n3. Hipódromo de Palermo: cumplió 150 años en 2026\n\nConfirmá días y horarios en la fuente. Guardalo para tu próximo día libre.\n\nMás en chehagamos.com (link en la bio).\n\n#buenosaires #palermo #quehacerenbuenosaires #planesenbsas",
+    "alt": [
+      "Portada: Palermo en tres paradas, en este orden.",
+      "Cierre: guardalo para tu día. Más en chehagamos.com."
+    ]
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Palermo en 3 paradas, en este orden",
+    "caption": "Pasajes de Palermo Soho, C3 e Hipódromo. Guardalo. Más en chehagamos.com #buenosaires #palermo #quehacerenbuenosaires #planes"
+  },
+  "youtube": {
+    "title": "3 paradas en Palermo, en este orden #Shorts",
+    "description": "Tres paradas en Palermo: los pasajes de Palermo Soho, el Centro Cultural de la Ciencia y el Hipódromo. Más: https://www.chehagamos.com/lugares/centro-cultural-de-la-ciencia-c3\n\n#buenosaires #palermo"
+  },
+  "facebook": {
+    "text": "Tres paradas en Palermo, en este orden: los pasajes de Palermo Soho, el Centro Cultural de la Ciencia y el Hipódromo de Palermo. Confirmá días y horarios en la fuente. Más: https://www.chehagamos.com/lugares/centro-cultural-de-la-ciencia-c3"
+  },
+  "voz": {
+    "quien": "elena",
+    "bloques": [
+      "¿Palermo sin perderte? Tres paradas, en este orden.",
+      "Primero, los *pasajes* con murales de Palermo Soho.",
+      "Después, el *C3*: ciencia para tocar y jugar.",
+      "Y cerrá en el *Hipódromo*: cumplió ciento cincuenta años."
+    ]
+  },
+  "hilo": {
+    "serie": "sin-auto",
+    "nombre": "Sin Auto",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  },
+  "remotion": {
+    "plantilla": "ruta",
+    "formato": "micro-itinerario",
+    "look": {
+      "paleta": "sol",
+      "titulo": "sticker",
+      "transicion": "barrido"
+    },
+    "gancho": {
+      "etiqueta": "Palermo, en orden",
+      "lineas": [
+        "Palermo en orden:",
+        "el que sirve"
+      ],
+      "remate": [
+        "Tres paradas",
+        "a tu ritmo"
+      ],
+      "fotos": []
+    },
+    "paradas": [
+      {
+        "antes": "Pasajes angostos con murales:",
+        "nombre": "Pasajes de Palermo Soho",
+        "barrio": "Palermo",
+        "lugar": "pasajes-santa-rosa-rusell-soria",
+        "hora": "10:00",
+        "fotos": [
+          {
+            "id": "pasajes-santa-rosa-rusell-soria",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Arte urbano para caminar en pocos minutos"
+      },
+      {
+        "antes": "Ciencia para tocar y jugar:",
+        "nombre": "Centro de la Ciencia C3",
+        "barrio": "Palermo",
+        "lugar": "centro-cultural-de-la-ciencia-c3",
+        "hora": "11:30",
+        "fotos": [
+          {
+            "id": "centro-cultural-de-la-ciencia-c3",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Tres exposiciones permanentes interactivas"
+      },
+      {
+        "antes": "Cumplió 150 años en 2026:",
+        "nombre": "Hipódromo de Palermo",
+        "barrio": "Palermo",
+        "lugar": "hipodromo-argentino-de-palermo",
+        "hora": "13:00",
+        "fotos": [
+          {
+            "id": "hipodromo-argentino-de-palermo",
+            "foco": "50% 50%"
+          }
+        ],
+        "porque": "Carreras de caballos y turf de cerca"
+      }
+    ],
+    "cierre": {
+      "lineas": [
+        "Guardalo",
+        "para tu día"
+      ],
+      "sitio": "chehagamos.com"
+    }
+  }
+}

@@ -299,6 +299,11 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   },
 
   // ---------- Experiencias (verificadas el 02/12/2026) ----------
+  'autodromo-galvez': {
+    about: 'El Autódromo Oscar y Juan Gálvez se inauguró el 9 de marzo de 1952 en Villa Riachuelo, en la avenida Coronel Roca, y lleva el nombre de los hermanos que dominaron el Turismo Carretera. Es el circuito más importante del país: recibe al Turismo Carretera, el TC 2000, el Top Race y el Turismo Nacional, y fue sede del Gran Premio de Argentina de Fórmula 1.',
+    tip: 'Se va a ver carreras en fechas puntuales del calendario: mirá la agenda del autódromo antes de salir y confirmá entradas y accesos en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/aut%C3%B3dromo-oscar-y-juan-g%C3%A1lvez',
+  },
   'kartodromo-villa-riachuelo': {
     about: 'Un circuito de karting al aire libre en el sur de la ciudad, con alquiler de karts para correr con amigos y escuela de manejo para quien quiere aprender. Es uno de los pocos lugares para manejar un kart sin salir de la Capital.',
     tip: 'Andá con zapatillas cerradas y ropa cómoda; si van en grupo, consultá por tandas privadas en su sitio oficial.',
@@ -325,7 +330,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.cronista.com/clase/trendy/escapes-room-las-mejores-salas-de-escape-para-disfrutar-con-amigos-este-fin-de-semana',
   },
   'altitude-trampoline': {
-    about: 'Un parque de trampolines junto a la Costanera, con camas elásticas conectadas, pared de escalada, pileta de goma espuma y zona de parkour. Está pensado para chicos y también para adultos que quieran moverse de una forma distinta.',
+    about: 'Un parque de trampolines en Belgrano, con camas elásticas conectadas, pared de escalada, pileta de goma espuma y zona de parkour. Está pensado para chicos y también para adultos que quieran moverse de una forma distinta.',
     tip: 'Se usan medias antideslizantes; confirmá en el sitio oficial los turnos y la edad mínima.',
     source: 'https://bairessecreta.com/en/trampoline-parks-for-kids-buenos-aires/',
   },
@@ -644,6 +649,11 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'Un kartódromo cubierto en San Cristóbal, pensado como una experiencia recreativa y no como una competencia: las vueltas no se cronometran, así que sirve incluso para quienes nunca se subieron a un kart. Tiene también mesas de pool, metegol, juegos de arcade y un bar. Funciona con lluvia y se usa para cumpleaños y salidas de grupo.',
     tip: 'Se reserva con anticipación, hay que ir con calzado cerrado y existe una altura mínima para manejar: confirmalo en su Instagram.',
     source: 'https://www.instagram.com/_gokarts/',
+  },
+  'gridx-kart-lanus': {
+    about: 'Un circuito de karting de 420 metros en Lanús, con sectores bajo techo y al aire libre, chicanes y una recta de largada. Los karts tienen motor de cuatro tiempos y una pantalla en el volante con tus tiempos. Hay dos formatos: Open Track, con 15 vueltas cronometradas, y Sprint Race, con clasificación y carrera de 12 vueltas. No hace falta experiencia: antes de salir hay un briefing de seguridad.',
+    tip: 'Hay que medir al menos 1,55 m, ir con calzado cerrado y llegar 15 minutos antes del turno. Se puede ir sin reserva, pero el finde conviene reservar en su web.',
+    source: 'https://gridxkart.com.ar/',
   },
   'a-racing-quilmes': {
     about: 'Sede de Quilmes de una red de simuladores de automovilismo, en pleno centro de la ciudad. Se juega por hora, solo o en equipo, y la empresa organiza torneos, cumpleaños y eventos privados. Para correr hay que tener al menos 12 años por la distancia entre el asiento y los pedales.',
@@ -1500,6 +1510,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es un barrio residencial: caminalo en silencio y buscá la placa en la casa donde vivió Cortázar, sobre la calle que hoy lleva su nombre.',
     source: 'https://www.canal26.com/turismo/2026/05/25/el-barrio-secreto-de-buenos-aires-donde-vivio-julio-cortazar-casitas-inglesas-gatos-guardianes-y-un-encanto-unico/',
   },
+  'obelisco-de-coghlan': {
+    about: 'Es una torre de ladrillo de unos 35 metros en Washington 2944 que muchos toman por un obelisco. En realidad funciona como faro de ventilación de la segunda cloaca máxima de la Ciudad y se volvió el emblema curioso del barrio, entre casas de estilo inglés.',
+    tip: 'Combinalo con una vuelta por la estación Coghlan, de estilo inglés, y la plazoleta Roosevelt, a pocas cuadras.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/coghlan',
+  },
+  'centro-ana-frank': {
+    about: 'Funciona en Superí 2647, Coghlan, y es la sede argentina del museo de Ana Frank. Muestra una réplica del diario, una recreación del escondite de Ámsterdam y una línea de tiempo sobre el nazismo; en el jardín hay un retoño del castaño que ella nombraba en su diario.',
+    tip: 'La visita se hace con reserva previa: confirmá días, horarios y arancel en la fuente antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-ana-frank',
+  },
   'museo-del-automovil': {
     about: 'Es un museo de Villa Real, en Irigoyen 2265, inaugurado en el año 2000. Reúne autos de época y otros que pertenecieron a pilotos como Juan Manuel Fangio y Oscar Gálvez, con un espacio dedicado a Gálvez y escenas que recrean talleres mecánicos y estaciones de servicio de otras épocas.',
     tip: 'Abre sobre todo los fines de semana: confirmá días en la fuente antes de ir. Un plan ideal para ir con chicos fierreros.',
@@ -1726,6 +1746,46 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'El salón es chico y suele haber espera en la vereda: llegá temprano. Confirmá días y horarios en la fuente.',
     source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pucar%C3%A1',
   },
+  'piegari-ristorante': {
+    about: 'Abrió en 1994 en La Recova, sobre Posadas, y se hizo conocido por la pasta artesanal, los risottos y los pescados de cocina italiana. Es un salón de ambiente familiar, pensado tanto para cenas con amigos como para festejos. La Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Tiene una carnicería hermana, Piegari Carnes, en Posadas 1089, por si preferís carne a las brasas. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/piegari-ristorante',
+  },
+  'estilo-campo': {
+    about: 'Abrió su sede de Puerto Madero en 1998 y se volvió un clásico de la costanera: parrilla a carbón y leña, asador y horno de barro, con carnes maduradas al menos 21 días, achuras, pastas caseras y una cava de vinos argentinos. Mira al río y la Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Tiene salones grandes, así que sirve para grupos; igual conviene reservar y confirmar días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/08/23/carnes-maduradas-y-fuego-lento-la-parrilla-frente-al-rio-que-se-convirtio-en-un-clasico-de-puerto-madero/',
+  },
+  'marcelo-restaurante': {
+    about: 'Lo fundó Marcelo Piegari con sus hermanos y abrió en Puerto Madero a principios de los 2000. Sirve cocina italiana adaptada al gusto porteño: entradas, pastas frescas hechas en la casa, risottos, pescados y milanesa a la italiana, y cierra con un licor casero. Mira al dique y la Ciudad lo distinguió como Restaurante Icónico.',
+    tip: 'Queda sobre el dique, así que sirve para combinar con una caminata por Puerto Madero. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante',
+  },
+  'club-saber-vermuteria': {
+    about: 'Funciona en el buffet de la Sociedad de Fomento Agronomía y Biblioteca El Resplandor, un club fundado en 1926. Después de la pandemia, dos vecinos que lo frecuentaban lo convirtieron en vermutería, con vermut de la casa servido con hielo y pomelo, tortilla de papas y picadas para compartir.',
+    tip: 'Cuando el clima acompaña, las mesas se extienden a la vereda. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/general/una-vermuteria-escondida-en-buenos-aires-es-furor-por-su-tortilla-tapeos-y-picadas-donde-queda-y-cual-es-su-origen--414160',
+  },
+  'bodegon-club-kimberley': {
+    about: 'Ocupa el viejo buffet del Kimberley Atlético Club y abrió en 2016. Tiene cocina porteña casera con foco en la parrilla a carbón (chorizo, morcilla, provoleta, achuras y cortes), además de milanesas con varias guarniciones, pastas caseras y entradas para compartir. El patio es amplio.',
+    tip: 'El patio admite mascotas, así que sirve para ir con perro. Confirmá días y horarios en la fuente.',
+    source: 'https://www.c5n.com/lifestyle/el-bodegon-club-villa-devoto-que-sorprende-parrilla-carbon-y-platos-abundantes-n230726',
+  },
+  'los-campeones-barracas': {
+    about: 'La fundaron en 1954 cuatro amigos hinchas de fútbol que eligieron un nombre con el que todos coincidieran, y hoy es un emblema de Barracas. Prepara pizza artesanal en horno a leña, a la piedra o al molde, y la de provolone es de las más pedidas.',
+    tip: 'Queda a pocas cuadras de La Bombonera, así que muchos hinchas paran antes o después de los partidos. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/los-campeones',
+  },
+  'chichilo-cantina': {
+    about: 'La abrieron en 1956 Francesco Russo y María Rosa, inmigrantes calabreses, y sigue en manos de la familia. Su cocina es de cantina italiana: pastas caseras como los fusillis al fierrito, entradas de la casa y dos platos raros en un bodegón, los caracoles a la bordalesa y las ranas a la provenzal.',
+    tip: 'No toman reservas, así que conviene llegar temprano. Varias notas la ubican en La Paternal, pero queda en el límite con Villa General Mitre. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/sabado/de-1956-la-tradicional-cantina-de-barrio-que-cautivo-a-maradona-nid01082026/',
+  },
+  'la-ochavita-mataderos': {
+    about: 'Funciona desde hace unos diez años en la esquina de Pieres y Bragado, en un edificio de 1938 que antes fue un bar del mercado Demarchi. Es famoso por los sándwiches y las milanesas enormes, y también sirve empanadas fritas, guisos, parrilla y pastas caseras con varias salsas.',
+    tip: 'Las porciones están pensadas para compartir: pedí de a poco y sumá después. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/01/15/bueno-bonito-y-barato-el-bodegon-de-mataderos-con-milanesas-gigantes-y-precios-accesibles-para-toda-la-familia/',
+  },
   tancat: {
     about: 'Es una tasca española en pleno centro, con la barra y las paredes rojas como sello, que ayudó a instalar la cultura de las tapas en Buenos Aires. La idea nació en 1968, cuando su fundador, Jorge Cavaliere, volvió inspirado de Madrid. La Ciudad la distinguió como Restaurante Icónico y una nota de abril de 2026 la sigue contando entre los clásicos.',
     tip: 'Queda a pocas cuadras de la Plaza San Martín: sirve para picar algo antes de una función o después de caminar el centro. Confirmá días y horarios en la fuente.',
@@ -1872,9 +1932,9 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     source: 'https://www.ferrocarriloeste.org.ar/natacion/disfruta-la-pileta-en-ferro-ya-esta-en-marcha-la-temporada-2026-27/',
   },
   'hacoaj-tigre-maliar': {
-    about: 'El Club Náutico Hacoaj vende en su sitio el carnet diario de pileta con una categoría "no socios", además del carnet de temporada, para el verano que va del 15 de noviembre de 2026 al 28 de marzo de 2027. Su propuesta de verano con amigos no socios es en la sede de Tigre Maliar, en el partido de Tigre.',
-    tip: 'La página del carnet no aclara la sede: confirmá en Hacoaj que el carnet diario vale en Tigre Maliar antes de ir. Queda en Tigre, así que se combina con un día de Delta.',
-    source: 'https://hacoaj.org.ar/ponete-en-modo-verano-hacoaj/',
+    about: 'El Club Náutico Hacoaj tiene su sede de Tigre Maliar, en el partido de Tigre, con pileta para la temporada de verano 2026/27. Quien no es socio entra a la pileta como invitado de un socio con carnet de pileta vigente, con la promoción "Amigos a la pile" para jóvenes de 12 a 17 y de 18 a 30 años.',
+    tip: 'Para ir sin ser socio hace falta un socio anfitrión con carnet de pileta de Tigre Maliar; los menores necesitan autorización de un adulto responsable. Queda en Tigre, así que se combina con un día de Delta. Confirmá condiciones en la fuente.',
+    source: 'https://hacoaj.org.ar/amigos-a-la-pile/',
   },
   'club-lanus-pileta': {
     about: 'El polideportivo del Club Atlético Lanús, en Ramón Cabrero 2007 y Héctor Guidi, abrió su temporada de pileta 2026/27 el 5 de diciembre. El club publicó tarifa para invitados no socios todos los días de la semana, más la entrada general al complejo, y alquila sombrillas y sillas dentro del predio.',
@@ -1981,10 +2041,1723 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es un plan bajo techo para los días de calor o de lluvia. Llevá medias gruesas y confirmá turnos, reservas y horarios en el sitio oficial.',
     source: 'https://www.fantasyskate.com.ar',
   },
+  'la-pulperia-del-cotorro': {
+    about: 'Funciona en Pepirí 320, en un local que fue establo a principios del 1900 y después fábrica, y que hoy está lleno de objetos antiguos que aportaron vecinos y clientes. Abrió en 2011 y se hizo conocido por sus porciones abundantes, como la milanesa «Endemoniada» y «El nido del cotorro», y por el pizarrón de la entrada con una frase nueva cada día.',
+    tip: 'Queda a pocas cuadras del Parque de los Patricios: sirve para ir en grupo y pedir para compartir. Confirmá días, horarios y si conviene reservar en la fuente.',
+    source: 'https://www.c5n.com/lifestyle/el-bodegon-barato-buenos-aires-que-vende-una-milanesa-endemoniada-n196387',
+  },
+  'il-ombu': {
+    about: 'Il Ombú es una trattoria italiana de estética de bodegón sobre Patagones 2976, en Parque Patricios. Según una nota de La Nación, abrió en 2020 y su fuerte son las pastas y los risottos; en la entrada hay una foto de Perón y Balbín, y lo eligen vecinos, hinchas y figuras del fútbol y la música.',
+    tip: 'Queda a pocos pasos de El Globito y cerca de la cancha de Huracán, así que se puede armar una vuelta por los clásicos del barrio. Confirmá días, horarios y reserva en la fuente.',
+    source: 'https://www.lanacion.com.ar/sabado/lo-visitan-tinelli-y-calamaro-el-neobodegon-de-parque-patricios-que-eligen-los-famosos-nid10022025/',
+  },
+  'bar-el-progreso': {
+    about: 'Bar El Progreso ocupa la esquina de Montes de Oca y California, en un edificio de 1911, y es lugar de encuentro de Barracas desde 1942. Conserva mesas y barra de madera, piso damero, fotos antiguas del barrio y objetos como molinillos de café, una balanza y sifones. Es Bar Notable de la Ciudad y aparece en películas como «Puán».',
+    tip: 'Es un bar de barrio para un café o una charla tranquila; a veces tiene shows y exposiciones. Confirmá días y horarios en la fuente antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/confiter%C3%ADa-el-progreso',
+  },
+  'la-farmacia-flores': {
+    about: 'La Farmacia funciona en la esquina de Directorio y Rivera Indarte, donde desde 1910 y por décadas estuvo la farmacia Santa Elena, y es el primer Bar Notable de Flores. Conserva las vitrinas y estanterías de madera de la botica y el piso de mosaico, y en la carta hay picadas, panqueques y fondue.',
+    tip: 'Está a pocas cuadras de la Plaza Pueyrredón, la de Flores. A veces hay shows en vivo, algunos con reserva: confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-farmacia-bar-caf%C3%A9',
+  },
+  'ahora-buenos-aires': {
+    about: 'Ahora es un restaurante de Coghlan, en Ñuñez 3802, que abrió a fines de 2023 de la mano de cuatro amigos. Propone comfort food casero y abundante, con la milanesa de ojo de bife con conchiglie como plato insignia, y un ambiente con música, discos y libros. Time Out lo recomienda en su guía del barrio de febrero de 2026.',
+    tip: 'Tiene patio y también opciones vegetarianas y veganas. Confirmá días, horarios y si conviene reservar en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-coghlan-barrio-estacion-restaurantes-plazas-centros-culturales-museos',
+  },
+  'la-pipeta': {
+    about: 'La Pipeta funciona en San Martín 498, en pleno microcentro, y Time Out la incluye entre los bodegones porteños para comer abundante. Según esa guía, nació en 1961, así que tiene más de seis décadas de oficio. Es una casa pensada para el almuerzo de la zona.',
+    tip: 'Combinala con una caminata por la peatonal San Martín o por Plaza de Mayo, a pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://www.iprofesional.com/recreo/446966-uno-por-uno-los-10-mejores-bodegones-de-buenos-aires',
+  },
+  'restaurante-norte': {
+    about: 'Restaurante Norte está en Arenales 2600, en Recoleta, y fue fundado en 1975. Time Out lo cuenta entre los bodegones de la ciudad por su cocina casera y de porciones generosas. Es un lugar de barrio, con clientela fiel y carta de platos clásicos de la gastronomía porteña.',
+    tip: 'Queda cerca de la Plaza Vicente López y del Museo Nacional de Bellas Artes, ideal para un almuerzo antes o después. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/12/04/tiene-mas-de-50-anos-llego-a-ofrecer-26-salsas-para-pastas-y-tiene-su-menu-pintado-a-mano-el-historico-bodegon-de-caba/',
+  },
+  'el-aleman-devoto': {
+    about: 'El Alemán está en la Avenida San Martín 5992, en Villa Devoto. Time Out lo destaca como un bodegón centenario: la guía cuenta que celebra 116 años de historia, lo que lo ubica entre los locales gastronómicos más antiguos del barrio. Es una casa de comida tradicional.',
+    tip: 'Villa Devoto es de los barrios más lindos para caminar: pasá por la Plaza Arenales, que ya está en la guía, antes o después de comer. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/general/2025/11/02/el-bodegon-de-villa-devoto-que-mantiene-viva-la-gastronomia-alemana-con-recetas-autenticas-y-porciones-abundantes/',
+  },
+  'montanese': {
+    about: 'Montañeses funciona dentro del Club Montañeses, en Avenida Jorge Newbery 2818, en Colegiales. Time Out señala que el club tiene más de 100 años de historia y lo incluye entre los bodegones para comer rico. Es una cocina de club social, abierta a quienes quieran comer ahí.',
+    tip: 'Combinalo con una vuelta por Colegiales y su circuito de bares, a pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://noticias.perfil.com/noticias/costumbres/circuito-gourmet-los-mejores-restaurantes-en-clubes.phtml',
+  },
+  'mamuschka': {
+    about: 'Mamuschka tiene local en Honduras 4658, en Palermo, y otro en Vicente López 2050, en Recoleta. Time Out la presenta como pionera del bean to bar en Argentina: es decir que elabora su chocolate desde el grano de cacao y lo lleva también a la heladería. Es una parada distinta para quien busca helado de autor y chocolatería artesanal.',
+    tip: 'Palermo Soho queda a pocas cuadras: va bien como postre de una caminata por Plaza Serrano. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'tino-helados': {
+    about: 'Tino queda en Díaz Vélez 4520, en el límite de Almagro con Caballito. Abrió en 1965 y, según Time Out, elabora sus helados sin conservantes ni colorantes. Es una heladería de barrio de las que atraviesan generaciones, de elaboración artesanal.',
+    tip: 'Va bien después de caminar por el Parque Centenario, a unas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'el-ciervo-helados': {
+    about: 'El Ciervo está en Albariño 115, en Villa Luro. Time Out cuenta que la fundó Francisco Maccarrone, un heladero formado en Italia, y la incluye en su lista de heladerías porteñas que respetan lo artesanal. Es un lugar de barrio, al oeste, lejos del circuito turístico, de elaboración artesanal.',
+    tip: 'Villa Luro tiene pocas opciones en la guía: combinalo con una vuelta por el Bodegón de Villa Luro, que ya está en la lista. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'podio-almagro': {
+    about: 'Podio tiene un local en Avenida Rivadavia 3778, en Almagro, y otro en Austria 2289, en Recoleta. Time Out la destaca por trabajar con frutas frescas e ingredientes naturales en sus helados. Es una opción de cadena chica porteña, con helados a base de fruta fresca.',
+    tip: 'El local de Almagro queda sobre Rivadavia, cerca de Las Violetas, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'finde-helados': {
+    about: 'Finde tiene dos locales: Ravignani 1949, en Palermo, y Capitán General Ramón Freire 1424, en Colegiales. Time Out cuenta que nació durante la pandemia y la incluye entre las heladerías porteñas de elaboración artesanal. Representa la camada más nueva de heladerías, con propuesta de sabores de autor.',
+    tip: 'Si vas al local de Palermo, podés seguir caminando por el barrio y sumar un café de especialidad. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'la-flor-de-almagro': {
+    about: 'La Flor de Almagro está en Estado de Israel 4727, en el límite de Almagro con Villa Crespo. Abrió en 1933, la fundó Salvador Di Lieto y hoy la lleva su nieto, Salvador Palazzo, según el proyecto de la Legislatura porteña que la declaró de interés cultural; Time Out la suma entre las heladerías artesanales de la ciudad. Es una heladería con casi un siglo de historia, de las que atraviesan generaciones.',
+    tip: 'Queda cerca del Mercado de Pulgas y del Abasto, así que se puede sumar a una tarde por el barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'gruta-helados': {
+    about: 'Gruta está en Mariscal Sucre 2356, en Belgrano, y es un emprendimiento familiar desde 1977. Según Time Out, ofrece unos 50 sabores y la mitad son cremas clásicas como kinotos al whisky, nocciola y café. Sus sambayones tienen fama mundial y cada día preparan almendras caramelizadas a la antigua, con poca azúcar, en cucharón de cobre hasta que quedan crocantes.',
+    tip: 'Está a pocas cuadras de las Barrancas de Belgrano y de Plaza Belgrano. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'cadore-villa-del-parque': {
+    about: 'Esta Cadore queda en Cuenca 2977, en Villa del Parque. Time Out aclara que no es sucursal de la Cadore de la Avenida Corrientes, que ya está en la guía: es otra heladería, con su propia historia de barrio. La incluye entre las heladerías porteñas de elaboración artesanal.',
+    tip: 'Villa del Parque es una zona con pocas opciones en la guía: sumala a una tarde por el barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'obrador-florida': {
+    about: 'Obrador Florida está en Soler 5063, en Palermo, y nació como un proyecto de jóvenes heladeros con espíritu experimental. Según Time Out, trabaja en lotes pequeños con materias primas de estación, así que los sabores cambian con la temporada, con propuestas como dulce de leche perfumado y queso con membrillo. Además elabora golosinas caseras, desde gomitas hasta chocolates.',
+    tip: 'Queda cerca de Plaza Italia y del Jardín Botánico, que ya están en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'cimino-r': {
+    about: 'Cimino R está en Rómulo Naón 2186, en Villa Urquiza. Time Out cuenta que su fundadora, Belén Cimino, se formó en Bolonia, y por eso la heladería trae la técnica italiana a un barrio del noroeste porteño. Es una propuesta de helado de autor, para quien quiere salir del circuito de siempre.',
+    tip: 'Villa Urquiza tiene su propia vida de bares: sumalo a una caminata por la zona de Plaza Echeverría. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'don-antonio-helados': {
+    about: 'Don Antonio está en Avenida Emilio Castro 7298, en Mataderos. Time Out cuenta que su caramelo salado obtuvo una medalla como Mejor Helado de Latinoamérica. Es una heladería de barrio, al oeste de la ciudad, con propuesta artesanal que vale el viaje si estás por la zona de la Feria.',
+    tip: 'Va muy bien junto a la Feria de Mataderos, que ya está en la guía; confirmá si abre en los días de feria. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'buffala': {
+    about: 'Búffala está en Avenida Pueyrredón 2100, en Recoleta. Time Out la destaca porque muchas de sus cremas se elaboran con leche de búfala, lo que la distingue de la heladería tradicional. Es una opción de autor en una zona de mucho tránsito, a pasos de la Facultad de Medicina y del Cementerio.',
+    tip: 'Queda cerca del Cementerio de la Recoleta y del Centro Cultural Recoleta, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'san-remo-helados': {
+    about: 'San Remo está en Avenida Sáenz 1116, en Nueva Pompeya. Según Time Out, se fundó en 1964 y trabaja con tubos de helado Pozzeto, un sistema que hoy casi no se ve. Es una heladería de barrio, de las más tradicionales del sur de la ciudad, de elaboración artesanal.',
+    tip: 'Pompeya es el barrio del tango: sumalo a una visita a la Esquina Homero Manzi, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/comer-y-beber/mejores-heladerias',
+  },
+  'cochinchina': {
+    about: 'Cochinchina está en Armenia 1540, en Palermo, y aparece en la lista de mejores bares de Buenos Aires de Time Out. Es un bar de coctelería de autor, con carta propia y barra como protagonista. Funciona como una de las paradas para salir de noche en Palermo, con trago de autor.',
+    tip: 'Está en pleno Palermo Soho: podés combinarlo con una cena en la zona antes de ir. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'kona-corner': {
+    about: 'Kōnā Corner está en Castañeda 1899, en Belgrano. Time Out cuenta que ofrece un omakase de cócteles: una secuencia de siete tragos pensada como una degustación, al estilo de los restaurantes japoneses. Es una propuesta de coctelería de autor más íntima y pensada para quien quiere probar sin elegir.',
+    tip: 'Conviene reservar si querés el recorrido completo de tragos. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'elepeve': {
+    about: 'ElePeVe está en Paunero 2880, en Palermo Chico. Time Out lo incluye entre los mejores bares de la ciudad y cuenta que ofrece música en vivo los martes y miércoles. Es una opción de coctelería para salir de noche en una zona más tranquila de Palermo, con propuesta de tragos y espectáculo.',
+    tip: 'Chequeá la programación de música en vivo antes de ir, porque cambia por semana. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'sofa-bar': {
+    about: 'Sofá está en Avenida Dorrego 1301, en Chacarita. Time Out lo incluye entre los mejores bares de Buenos Aires y destaca que los bartenders también sirven en las mesas, un trato cercano poco habitual. Los mismos coctelistas abrieron después Secuaz, en Devoto. Es una buena parada para una noche sin apuro.',
+    tip: 'Chacarita y Colegiales concentran muchos bares: podés sumar una caminata por la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'le-club-bacan': {
+    about: 'Le Club Bacán funciona en el hotel Casa Lucía, en Arroyo 841, en Retiro. Time Out cuenta que su menú de tragos está inspirado en el tango, el rock y el folklore. Es un bar de hotel con carácter, para tomar algo antes o después de cenar en la zona, con una propuesta de coctelería temática.',
+    tip: 'Queda a metros de Florería Atlántico, que ya está en la guía: podés hacer un recorrido de bares por Arroyo. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'casa-cavia': {
+    about: 'Casa Cavia está en Cavia 2985, junto a la Plaza Alemania, en Palermo. Time Out cuenta que la casa fue construida como palacete en 1920 y hoy funciona como bar y restaurante con coctelería de autor. Es un lugar para tomar un trago en una casa con historia.',
+    tip: 'Queda cerca del MALBA y del Rosedal, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'milion': {
+    about: 'Milión está en Paraná 1048, en Recoleta, dentro de una mansión histórica. Time Out cuenta que tiene casi 25 años y lo incluye entre los mejores bares de la ciudad. Es un clásico de la noche porteña: una casona con coctelería.',
+    tip: 'Queda cerca de Plaza Vicente López y la Avenida Santa Fe. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'trade-sky-bar': {
+    about: 'Trade Sky Bar funciona en el piso 19 del edificio Comega, en Avenida Corrientes 222, en el centro. Time Out cuenta que está a 88 metros de altura y que tiene tres niveles. Es de las terrazas con mejor vista del microcentro, para tomar algo mirando los techos del centro porteño y el río.',
+    tip: 'Conviene reservar, sobre todo en la hora del atardecer y los fines de semana. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'secuaz': {
+    about: 'Secuaz está en Pedro Morán 3782, en Villa Devoto, y lo abrió el dúo de coctelería que está detrás de Sofá. Time Out lo cuenta tanto entre los mejores bares como entre los lugares con espacio al aire libre. Tiene música en vivo y opciones vegetarianas, veganas y sin TACC.',
+    tip: 'Villa Devoto tiene pocos bares de autor: va bien para una noche lejos del centro. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'el-limon': {
+    about: 'El Limón está en Castillo 590, en Villa Crespo, en el límite con Chacarita. Time Out lo incluye entre los mejores bares de la ciudad y destaca que sus cócteles usan perfumes en lugar de la guarnición clásica. Es una coctelería de autor con una idea sensorial.',
+    tip: 'La zona del Mercado Villa Crespo y de Chacarita queda a pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'rey-de-copas': {
+    about: 'Rey de Copas está en Gorriti 5176, en Palermo. Time Out cuenta que exhibe más de 100 obras de arte y lo incluye entre los mejores bares de Buenos Aires. Es un bar para tomar un trago entre cuadros, en una zona de bares y restaurantes de Palermo Hollywood.',
+    tip: 'Está a pasos de Las Flores y otros locales de Gorriti, ideal para un recorrido. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'mixtape': {
+    about: 'Mixtape está en Roosevelt 1806, en Belgrano, muy cerca del Barrio Chino. Time Out lo presenta como el primer listening bar de Buenos Aires: un lugar pensado para escuchar música con buena calidad de sonido mientras se toma una copa. Es una propuesta para los amantes de la música. Roosevelt 1806, Belgrano.',
+    tip: 'Queda cerca del Barrio Chino, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'boticario': {
+    about: 'Boticario está en Honduras 5207, en Palermo. Time Out cuenta que su menú está armado alrededor de los siete pecados capitales, con coctelería de autor temática. Es una opción para una salida de noche en Palermo Soho, con tragos de concepto.',
+    tip: 'Podés combinarlo con una cena por las calles de Honduras, muy cerca de Plaza Serrano. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'verne': {
+    about: 'Verne Cocktail Club está en Medrano 1475, en el límite entre Palermo y Almagro. Time Out lo incluye entre los mejores bares de Buenos Aires y destaca que sus cócteles no llevan azúcar agregada. Es una opción de coctelería de autor para una noche cerca de Plaza Italia.',
+    tip: 'Queda cerca del Jardín Botánico y de Plaza Italia, que ya están en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'brukbar': {
+    about: 'Brukbar está en Fray Justo Santa María de Oro 1801, en Palermo. Time Out cuenta que el concepto del bar nació en Noruega y lo incluye entre los mejores bares de la ciudad. Es una coctelería de autor con perfil internacional, en una zona de bares de Palermo Hollywood.',
+    tip: 'Está cerca de Plaza Italia y del Jardín Botánico, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'pony-line': {
+    about: 'Pony Line está dentro del hotel Four Seasons, en Posadas 1086, en Retiro. Time Out lo incluye entre los mejores bares de Buenos Aires. Es un bar de hotel de alto nivel, con coctelería de autor, para tomar algo en un ambiente sofisticado de la zona de la Recoleta.',
+    tip: 'El hotel queda a pocas cuadras de la Plaza San Martín, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'gran-bar-danzon': {
+    about: 'Gran Bar Danzón está en Libertad 1161, en Barrio Norte. Time Out lo incluye entre los mejores bares de la ciudad y cuenta que lleva 27 años funcionando. Es un clásico de la noche del centro-norte porteño, con propuesta de cócteles.',
+    tip: 'Queda cerca del Teatro Colón y de la Avenida Santa Fe, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'punto-mona': {
+    about: 'Punto Mona está en Fraga 93, en Chacarita. Time Out lo presenta como el primer sound lounge bar de Buenos Aires: un espacio donde la música y la coctelería se piensan juntas. Es una opción para salir de noche en el circuito de Chacarita, con propuesta sonora cuidada.',
+    tip: 'La zona de Chacarita y Villa Crespo tiene muchos bares cerca para seguir la noche. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'napoles-bar': {
+    about: 'Nápoles está en Avenida Caseros 449, en San Telmo. Time Out cuenta que ocupa las antiguas caballerizas de un edificio, y lo incluye entre los mejores bares de la ciudad. Es un bar de coctelería con arquitectura histórica, en la zona del Parque Lezama.',
+    tip: 'Queda cerca del Parque Lezama y del Bar Británico, que ya están en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'oak-bar': {
+    about: 'Oak Bar está en Avenida Alvear 1661, en Recoleta. Time Out cuenta que su ambientación incluye paneles de madera del siglo XVII traídos de un castillo de Normandía. Es un bar de hotel clásico, para tomar un trago en uno de los salones más elegantes de Recoleta.',
+    tip: 'Queda en la zona de Alvear, a pocas cuadras del Cementerio de la Recoleta. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'felicia': {
+    about: 'Felicia funciona en el hotel Sofitel, en Posadas 1232, en Retiro. Time Out cuenta que fue diseñado por Mona Gallosi y lo incluye entre los mejores bares de la ciudad. Es un bar de hotel con diseño, para tomar un trago de autor en la zona de Recoleta.',
+    tip: 'Está cerca de la Plaza San Martín y de la Avenida Alvear. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'chabres': {
+    about: 'Chabrés está en Marcelo T. de Alvear 554, en Retiro, cerca de la Plaza San Martín. Time Out cuenta que está a cargo de Oscar Chabrés, quien fue barman del hotel Claridge. Es un bar de coctelería clásica, de los que trabajan el trago de oficio .',
+    tip: 'Combinalo con una caminata por la Plaza San Martín, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
+  },
+  'lo-de-jesus': {
+    about: 'Lo de Jesús está en Gurruchaga 1406, en Palermo. Time Out cuenta que empezó en 1953 como almacén y bodegón español, y que hoy sus carnes maduran entre 15 y 21 días. Es una parrilla clásica, que combina historia de barrio con asado de calidad.',
+    tip: 'Queda cerca de la zona de Plaza Serrano, ideal para una caminata antes o después. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/lo-de-jes%C3%BAs',
+  },
+  'cauce-de-los-fuegos': {
+    about: 'Cauce de los Fuegos está en Alicia Moreau de Justo 440, en Puerto Madero. Time Out cuenta que su Asado Emperador es una costilla entera asada durante unas seis horas. Es una parrilla de autor frente a los diques, para quien quiere probar un asado de cocción lenta con vista al puerto.',
+    tip: 'Va bien con un paseo por los Diques de Puerto Madero y el Puente de la Mujer, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/general/2025/05/07/no-es-don-julio-cuanto-sale-el-ojo-de-bife-en-la-parrilla-de-buenos-aires-recomendada-por-la-guia-michelin/',
+  },
+  'el-pobre-luis': {
+    about: 'El Pobre Luis está en Arribeños 2393, en Belgrano. Time Out cuenta que su parrilla tiene un piso de arena y tierra en lugar de ladrillos refractarios, y que ese piso se renueva cada enero. Es un detalle de oficio que define el estilo de la casa: carne a las brasas, en la zona de Arribeños.',
+    tip: 'Queda cerca del Barrio Chino y de las Barrancas de Belgrano, que ya están en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-pobre-luis',
+  },
+  'corte-comedor': {
+    about: 'Corte Comedor está en Olazábal 1391, en Belgrano. Time Out cuenta que tiene carnicería propia y una amplia variedad de chorizos elaborados en la casa. Es una parrilla de barrio con cortes de carnicero, para quien disfruta del asado bien trabajado desde la carne.',
+    tip: 'Queda cerca del Barrio Chino y de las Barrancas de Belgrano. Confirmá días y horarios en la fuente.',
+    source: 'https://guide.michelin.com/en/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurant/corte-comedor',
+  },
+  'la-carniceria': {
+    about: 'La Carnicería está en Thames 2317, en Palermo. Time Out cuenta que es muy chiquita, que suele tener fila para entrar y que sirve carne de animales criados por el chef Germán Sitz. Es una parrilla de propuesta de autor, con la carne como protagonista.',
+    tip: 'Conviene llegar temprano o reservar si se puede, por la poca capacidad del salón. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-carnicer%C3%ADa',
+  },
+  'la-glorieta-de-quique': {
+    about: 'La Glorieta de Quique está en Brandsen 810, en La Boca, frente a la Bombonera. Así lo cuenta Time Out, que la incluye entre las parrillas de la ciudad. Es una parrilla de barrio futbolero, para comer cerca de la cancha.',
+    tip: 'Combinala con La Bombonera y su museo, que ya están en la guía. En día de partido, conviene ir con tiempo. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/sabado/fue-creada-por-quique-el-carnicero-cuando-se-alejo-de-la-hinchada-de-boca-juniors-hoy-52-anos-nid31102025/',
+  },
+  'el-secretito': {
+    about: 'El Secretito está en Dorrego 2720, en el límite entre Colegiales y Palermo. Time Out cuenta que no tiene cartel, que se entra con reserva y que es conocida por su ojo de bife de un kilo. Es una parrilla de culto, de culto.',
+    tip: 'Conviene reservar con anticipación. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-secretito',
+  },
+  'don-zoilo': {
+    about: 'Don Zoilo está en Avenida Honorio Pueyrredón 1406, en Caballito. Time Out cuenta que sus carnes maduran entre 45 y 60 días a la vista de los comensales, a la vista. Es una parrilla para quien quiere probar carne madurada, en un salón de barrio.',
+    tip: 'Queda cerca del Parque Centenario, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/don-zoilo',
+  },
+  'madre-rojas': {
+    about: 'Madre Rojas está en Rojas 1600, en Villa Crespo. Time Out cuenta que se especializa en carne Wagyu. Es una parrilla de autor, distinta del asado clásico, para quien busca probar otro tipo de corte en una esquina del barrio.',
+    tip: 'Está cerca del Mercado Villa Crespo y de Chacarita. Confirmá días y horarios en la fuente.',
+    source: 'https://www.infobae.com/tendencias/2026/03/25/la-gastronomia-argentina-en-lo-mas-alto-que-parrillas-de-buenos-aires-estan-entre-las-101-mejores-del-mundo/',
+  },
+  'cabana-las-lilas': {
+    about: 'Cabaña Las Lilas está en Alicia Moreau de Justo 516, en Puerto Madero. Time Out cuenta que es conocida por su picaña y que produce su propia carne en campos familiares. Es una de las parrillas clásicas de los diques, frente al agua.',
+    tip: 'Va bien con un paseo por los Diques de Puerto Madero, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/sociedad/5-lugares-para-comer-un-buen-asado-nid16102026/',
+  },
+  'el-trebol-1969': {
+    about: 'Nació en septiembre de 1969 en la esquina de Corrientes y Ángel Gallardo, donde la familia fundadora trabajaba desde principios del siglo XX con una lotería: de ahí el trébol del nombre. Es una pizzería de barrio con horno a la vista, y en 2026 figuró entre las diez pizzerías emblemáticas que sumó la lista de la asociación del rubro.',
+    tip: 'Queda justo en el límite entre Villa Crespo y Almagro, cerca de Corrientes; sirve para una pizza antes o después de una función. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol',
+  },
+  'torino-norte': {
+    about: 'Funciona desde 1968 en la esquina de Juan B. Justo y San Martín y es punto de encuentro del barrio. Hace pizza al molde y a la piedra, con muzzarella abundante, fugazzetas rellenas y variedades gourmet. En 2026 la asociación de pizzerías la incluyó entre las diez emblemáticas de la Ciudad.',
+    tip: 'Las notas la ubican en La Paternal, pero OpenStreetMap la pone del lado de Villa Crespo: es la esquina de los dos barrios. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/sabado/cuales-son-las-10-que-se-suman-a-la-lista-de-pizzerias-emblematicas-de-buenos-aires-nid26052026/',
+  },
+  'cantina-pierino': {
+    about: 'Se inauguró en 1909 en Lavalle 3499, a pocas cuadras del Abasto, y fue de la familia Capalbo. La Legislatura porteña la declaró Sitio de Interés Histórico y sus dueños la describen como la última cantina italiana de Buenos Aires. Las pastas, como sorrentinos y ravioles, son lo más pedido.',
+    tip: 'Queda a pocas cuadras del Abasto Shopping, así que sirve para una cena de barrio antes de una función. Los horarios varían según la fuente: confirmalos antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/pierino',
+  },
+  'narda-comedor': {
+    about: 'Comedor de la chef Narda Lepes en Belgrano, sobre la calle Mariscal Antonio José de Sucre. Su propuesta pone los vegetales y los productos de estación en el centro, con platos inspirados en viajes y pan de masa madre horneado en el local, aunque no es exclusivamente vegetariano. Figura entre los recomendados de la Guía Michelin 2026.',
+    tip: 'Sirve desayuno, almuerzo y cena, así que sirve para un brunch largo o para una cena tranquila en Belgrano. Los horarios varían según la fuente: confirmalos antes de ir.',
+    source: 'https://vidrierabuenosaires.com/gastronomia/narda-comedor',
+  },
+  'nino-gordo': {
+    about: 'Parrilla asiática de Palermo Soho que abrió a fines de 2017 en la calle Thames. Cocina con fuego y ingredientes argentinos, con sabores y técnicas de Japón, Corea, Vietnam y Tailandia, a cargo de los chefs Pedro Peña y Germán Sitz. Figura entre los recomendados de la Guía Michelin 2026.',
+    tip: 'Es un lugar de moda en Palermo Soho y suele llenarse de noche: reservá con tiempo. Los horarios cambian según la fuente: confirmalos antes de ir.',
+    source: 'https://www.c5n.com/lifestyle/el-espectacular-restaurante-buenos-aires-que-ofrece-un-menu-exquisito-n113441',
+  },
+  'mishiguene': {
+    about: 'Restaurante de cocina argentino-judía e israelí en Lafinur, en Palermo Botánico. Combina tradiciones sefardíes, israelíes y de Medio Oriente en una carta de platos para compartir. Figura entre los recomendados de la Guía Michelin 2026 y venía con el mismo reconocimiento en ediciones anteriores.',
+    tip: 'Queda a pocas cuadras de los Bosques de Palermo, ideal para una cena después de caminar por el parque. Confirmá horarios y reservas en la fuente antes de ir.',
+    source: 'https://joinpearl.co/restaurants/buenos-aires/mishiguene',
+  },
+  'casa-veltri': {
+    about: 'Casa Veltri funciona en una mansión de Juncal 1642, en Recoleta. Reúne restaurante, café, pastificio y mercato, con una carta ítalo-porteña pensada por el chef boloñés Sebastián Raggiante, que abre durante todo el día. Figura entre los recomendados de la Guía Michelin 2026.',
+    tip: 'Sirve todo el día y tiene pastas frescas: Time Out destaca los agnolotti del plin y el risotto. Confirmá horarios y reservas en la fuente antes de ir.',
+    source: 'https://www.timeout.com/buenos-aires/best-restaurants-to-eat-pasta-evelia-raggio-osteria-hierro-bodegon',
+  },
+  'casa-palanti': {
+    about: 'Casa Palanti funciona en la Casa Redonda, una residencia de 1922 que diseñó el arquitecto Mario Palanti, el del Palacio Barolo, en Ortiz de Ocampo 2901, Barrio Parque. Cocina argentina con toques italianos, a cargo del chef Juan Ventureyra. Recomendado por la Guía Michelin 2026.',
+    tip: 'Es un buen plan para ver por dentro una casa de autor de Barrio Parque. Parte del menú es sin gluten y hay opciones veganas; confirmá horarios y reservas en la fuente.',
+    source: 'https://www.forbesargentina.com/lifestyle/el-chef-argentino-estrella-michelin-transformo-una-mansion-culto-italiana-nuevo-iman-barrio-parque-n92174',
+  },
+  'ness': {
+    about: 'Ness está en Grecia 3691, Núñez, en un antiguo taller de reparación de una sodería con salón de varias alturas. El chef Leo Lanussol y Esteban Cigliutti lo abrieron en octubre de 2024. Figura entre los recomendados de la Guía Michelin 2026.',
+    tip: 'Tiene una barra al frente donde, según la guía 50 Best, se puede pasar a tomar algo y comer rápido sin reserva. Confirmá días y horarios en la fuente.',
+    source: 'https://www.the50.com/discovery/Establishments/Argentina/Buenos-Aires/Ness.html',
+  },
+  'presencia': {
+    about: 'Presencia queda en Montevideo 1789, sobre la esquina con Avenida Alvear. Lo abrió en 2025 una familia holandesa con el chef Rodrigo Da Costa: cocina francesa clásica con toques actuales, en un salón arriba y un café abajo. Recomendado por la Guía Michelin 2026.',
+    tip: 'Es una salida de ocasión: el salón principal está en el primer piso y la planta baja funciona como café. Confirmá horarios y reservas en la fuente antes de ir.',
+    source: 'https://caras.perfil.com/noticias/gourmet/mesa-caras-presencia-salon-parisino.phtml',
+  },
+  'sorrento': {
+    about: 'Sorrento es un restaurante de cocina mediterránea, con pescados, mariscos y pastas frescas, frente a la dársena de Puerto Madero, sobre Alicia Moreau de Justo. Figura entre los Restaurantes Icónicos de la Ciudad. Las fuentes no coinciden en el número de la puerta ni en el año de apertura.',
+    tip: 'Tiene terraza sobre el dique y salones; el sitio oficial permite reservar. La numeración difiere entre fuentes: confirmá la dirección antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/sorrento-0',
+  },
+  'pizzeria-san-antonio': {
+    about: 'San Antonio está en Avenida Juan de Garay 3602, en Boedo. Time Out cuenta que su pizza tiene casi 5 centímetros de altura y que la de jamón y morrones lleva aceitunas bajo el queso. Es una pizzería de barrio, de masa alta.',
+    tip: 'Boedo tiene muchos cafés notables cerca: podés combinar la pizza con una vuelta por el barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/san-antonio',
+  },
+  'imperial-beerhouse': {
+    about: 'Imperial Beerhouse está en Avenida del Libertador 4096, frente al Campo Argentino de Polo, en Palermo. Time Out cuenta que tiene una terraza con vista al campo y eventos al atardecer con música en vivo y DJ. Es una propuesta para tomar cerveza al aire libre, con buen plan para el verano.',
+    tip: 'Chequeá la agenda de eventos antes de ir. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'jerome': {
+    about: 'Jerome tiene local en Malabia 1401, en Palermo. Time Out la presenta como una cervecería con más de diez años en el circuito gastronómico porteño y cuenta que en la sucursal de Malabia hay DJ en vivo jueves, viernes y sábados. Es una opción de pub con cerveza tirada, para salir en Palermo.',
+    tip: 'Queda cerca de Plaza Serrano y de la zona de Palermo Soho. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'blest-palermo': {
+    about: 'Blest tiene locales en Gorriti 4857 (Palermo), Presidente Manuel Ortiz 1827 (Recoleta) y Arribeños 3302 (Núñez). Time Out cuenta que fue fundada en 1989 y que tiene 28 canillas. Es una cervecería de tradición, con muchas variedades de cerveza tirada, en un ambiente de pub.',
+    tip: 'Elegí el local según la zona: el de Palermo queda sobre Gorriti, en pleno Palermo Hollywood. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  '70-30-bar': {
+    about: '70 30 Bar está en Vicente López 2116, en Recoleta, y tiene otro local en Arribeños 3486, en Núñez. Time Out cuenta que el nombre sale de la proporción del fernet con Coca y que empezó a elaborar su propia cerveza en 2017. Es una cervecería de barrio, con identidad bien porteña.',
+    tip: 'Queda cerca del Cementerio de la Recoleta, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'darsena-cerveceria': {
+    about: 'Dársena está en José A. Cabrera 4354, en Palermo. Time Out cuenta que tiene un container volador como símbolo del lugar y un patio amplio. Es una cervecería con patio y perfil informal, en una zona de bares de Palermo. Cabrera 4354, Palermo.',
+    tip: 'Va bien en tardes de buen clima, por el patio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'club-de-la-birra': {
+    about: 'Club de la Birra tiene local en Zapiola 131, en Colegiales, y otro en la Avenida Pedro Goyena 60, en Caballito. Time Out cuenta que nació en 2015 como una página en redes sociales. Es una propuesta de cerveza artesanal de barrio con carta variada y ambiente de grupo.',
+    tip: 'Colegiales tiene varios bares cerca para seguir la noche. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cervecerias-donde-tomar-cerveza',
+  },
+  'somma': {
+    about: 'SOMMA está en Avenida Dorrego 3550, en Palermo. Time Out cuenta que su terraza ofrece vista de 360 grados de la ciudad, y por eso la incluye entre los lugares con espacio al aire libre. Es una buena opción para tomar algo con vista en un día de buen clima, entre techos de Palermo.',
+    tip: 'Conviene ir con buen clima y consultar la reserva. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-aire-libre-terrazas-patios-rooftops-restaurantes-bares-almuerzos-cenas',
+  },
+  'cielo-sky-bar': {
+    about: 'Cielo Sky Bar está en el piso 13 del Hotel Grand Brizo, en Cerrito 180, en el centro. Time Out lo incluye entre los lugares con aire libre y terrazas. Tiene vista directa del Obelisco y del centro, y es una buena parada para tomar algo con panorama al atardecer.',
+    tip: 'Queda a pasos del Obelisco y de la Avenida 9 de Julio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-aire-libre-terrazas-patios-rooftops-restaurantes-bares-almuerzos-cenas',
+  },
+  'salon-1923': {
+    about: 'Salón 1923 está en el piso 16 del Palacio Barolo, en Avenida de Mayo 1370, en Monserrat. Time Out lo incluye entre las terrazas y rooftops de la ciudad. Es una terraza con vista a la Avenida de Mayo y al Congreso, dentro de uno de los edificios más fotografiados del centro.',
+    tip: 'Combinalo con una visita al Palacio Barolo, que ya está en la guía; confirmá si hay reserva. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-aire-libre-terrazas-patios-rooftops-restaurantes-bares-almuerzos-cenas',
+  },
+  'chill-garden': {
+    about: 'Chill Garden está en Pujol 935, en Caballito. Time Out cuenta que tiene más de 120 plantas y que acepta mascotas, y lo incluye entre los lugares con patio y aire libre. Es un espacio verde para comer o tomar algo, con muchas plantas.',
+    tip: 'Sirve para ir en días de buen clima, con amigos o con tu perro. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-aire-libre-terrazas-patios-rooftops-restaurantes-bares-almuerzos-cenas',
+  },
+  'las-flores': {
+    about: 'Las Flores está en Gorriti 5870, en Palermo. Time Out cuenta que ocupa un antiguo taller de locomotoras y lo incluye entre los lugares con espacio al aire libre. Es un restaurante amplio, con patio, para comer o tomar algo en un edificio con pasado ferroviario.',
+    tip: 'Queda en una zona de varios bares y restaurantes de Gorriti: podés caminar el barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-aire-libre-terrazas-patios-rooftops-restaurantes-bares-almuerzos-cenas',
+  },
+  'ambrosia': {
+    about: 'Ambrosía está en Pierina Dealessi 1320, en Puerto Madero. Time Out cuenta que sirve cocina del sur de Italia y que su carbonara lleva guanciale y pecorino. Es un restaurante con espacio al aire libre, junto a los diques, para una comida italiana con vista.',
+    tip: 'Va bien después de un paseo por los diques. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-aire-libre-terrazas-patios-rooftops-restaurantes-bares-almuerzos-cenas',
+  },
+  'casa-chillado-biaus': {
+    about: 'La Casa de los Chillado Biaus está en Rodríguez Peña 1224, en Recoleta. Según La Nación, tiene 24 años y fue declarada sitio de Interés Cultural. Su fundador es Juan Chillado Biaus, y la propuesta es folklore durante toda la noche, con vino, empanadas y clases de baile.',
+    tip: 'Conviene confirmar la programación y reservar si vas en grupo. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/que-sale/el-folklore-inunda-el-after-porteno-con-penas-empanadas-y-cachengue-nid28072025/',
+  },
+  'tamarisco': {
+    about: 'Tamarisco está en Uriburu 1073, en Recoleta. La Nación cuenta que su peña abrió hace más de 14 años, cuando estudiantes de Agronomía de la UBA buscaban fondos, y que su fundador es Juan Marcenac. El bar ofrece su espacio a grupos que quieren organizar peñas propias.',
+    tip: 'Revisá la programación en las redes del lugar, porque las peñas cambian según el grupo que las organice. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/que-sale/el-folklore-inunda-el-after-porteno-con-penas-empanadas-y-cachengue-nid28072025/',
+  },
+  'pal-que-guste': {
+    about: 'Pal Que Guste está en Talcahuano 949, en el centro. La Nación cuenta que los jueves funciona ahí la Peña de Pancho Guevara. Es una opción de folklore en vivo en el centro, para quien quiere salir de noche con guitarra y música argentina.',
+    tip: 'La peña va los jueves según la nota; confirmá la programación vigente antes de ir. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/que-sale/el-folklore-inunda-el-after-porteno-con-penas-empanadas-y-cachengue-nid28072025/',
+  },
+  'la-poesia': {
+    about: 'La Poesía está en Chile 502, en la esquina con Bolívar, en San Telmo. El sitio de turismo de la Ciudad cuenta que su historia empieza en 1982, cuando el poeta Rubén Derlis abrió el café. Es un bar notable de ambiente literario, de ambiente literario.',
+    tip: 'Queda a pocas cuadras de Plaza Dorrego y de la Feria de San Telmo, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-poes%C3%ADa',
+  },
+  'la-puerto-rico': {
+    about: 'La Puerto Rico está en Adolfo Alsina 416, en Monserrat, a una cuadra al sur de la Plaza de Mayo. El sitio de turismo de la Ciudad cuenta que abrió en 1887, con lo que es uno de los cafés más antiguos de Buenos Aires. Es un bar notable de salón con historia y clima de otra época.',
+    tip: 'Combinalo con una caminata por Plaza de Mayo y la Manzana de las Luces, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/la-puerto-rico',
+  },
+  'thibon': {
+    about: 'Thibon está en Montevideo 723. Time Out cuenta que su origen se remonta a 1938 y que fue restaurado por los dueños de Gato Negro tras una amenaza de cierre en 2023. Es un bar notable que sigue abierto y conserva su espíritu, en una zona de teatros y de la Avenida Corrientes.',
+    tip: 'Queda cerca de la Avenida Corrientes, ya en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-notables-de-buenos-aires-que-tenes-que-conocer-las-violetas-confiteria-ideal-bar-britanico',
+  },
+  'don-victoriano': {
+    about: 'Don Victoriano funciona en el primer piso de Gato Negro, en Avenida Corrientes 1669. Time Out cuenta que Gato Negro fue fundada en 1927 como casa de tés y especias. Es un café con historia para una pausa en pleno centro, con un negocio de especias y un salón con ventanal.',
+    tip: 'Combinalo con una vuelta por la Avenida Corrientes, que concentra teatros y librerías. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-notables-de-buenos-aires-que-tenes-que-conocer-las-violetas-confiteria-ideal-bar-britanico',
+  },
+  'la-perla-boca': {
+    about: 'La Perla está en Avenida Pedro de Mendoza 1899, en La Boca. Time Out cuenta que tiene más de 80 años y que Bill Clinton la visitó en 1997. Es un bar notable que abre la entrada a Caminito, con historia.',
+    tip: 'Combinala con Caminito, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-notables-de-buenos-aires-que-tenes-que-conocer-las-violetas-confiteria-ideal-bar-britanico',
+  },
+  'montecarlo-bar': {
+    about: 'Montecarlo está en Paraguay 5499, en Palermo. Time Out cuenta que Che Guevara era cliente frecuente y que reabrió a fines de 2021. Es un bar notable de esquina, en una zona residencial de Palermo, con historia que se remonta a 1922.',
+    tip: 'Queda cerca de la Plaza Güemes y de Plaza Italia. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-notables-de-buenos-aires-que-tenes-que-conocer-las-violetas-confiteria-ideal-bar-britanico',
+  },
+  'shelter-coffee': {
+    about: 'Shelter Coffee tiene local en Virrey Loreto 2035, en Belgrano, y otros en Balvanera, Recoleta y Martínez. Time Out destaca que en el local de Belgrano sirven scones y tortas caseras. Es una opción de café de especialidad, con propuesta de desayuno y merienda.',
+    tip: 'Va bien para una pausa después de caminar por las Barrancas de Belgrano. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'hobby-cafe': {
+    about: 'Hobby Café tiene local en Malabia 1343, en Palermo, y otro en Guevara 91, en Chacarita. Time Out cuenta que es popular para el brunch y para trabajar un rato. Es una opción de café de especialidad, con propuesta de desayuno y brunch.',
+    tip: 'Sirve para un brunch o una tarde tranquila en Palermo. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'la-kitchen': {
+    about: 'La Kitchen está en Roseti 1360, en Villa Ortúzar, en el límite con Chacarita. Time Out cuenta que prepara cold brew, un café frío más suave y de menor acidez. Es una buena opción de café de especialidad en una esquina del barrio, para quien busca algo fresco.',
+    tip: 'Queda cerca del Parque Los Andes y de la zona de Chacarita. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'clorindo': {
+    about: 'Clorindo está en Talcahuano 1261, en Retiro, dentro de la biblioteca Ricardo Güiraldes, y tiene otro local en La Pampa 2215, en Belgrano. Time Out cuenta que su nombre rinde homenaje al arquitecto Clorindo Testa. Es un café de especialidad entre libros, para una pausa tranquila.',
+    tip: 'Combinalo con una visita a la biblioteca y un paseo por la Plaza Vicente López. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'blanca-cafe': {
+    about: 'Blanca está en Avenida Álvarez Thomas 758, en el límite entre Chacarita y Colegiales. Time Out cuenta que es chiquito, con lugar para unas ocho personas, y que pasan música en vinilos. Es un café de especialidad con ambiente íntimo, para tomar un café con calma.',
+    tip: 'Es chico: conviene ir en horarios tranquilos. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'cuadra-cafe': {
+    about: 'Cuadra tiene su local original en O\'Higgins 3202, en Núñez, y otros en San Isidro y Colegiales. Time Out cuenta que arrancó en una esquina de Núñez. Es una opción de café de especialidad de barrio, con propuesta de desayuno y merienda.',
+    tip: 'Queda en una zona tranquila de Núñez, cerca del Parque Sarmiento. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'lab-tostadores': {
+    about: 'Lab Tostadores está en Humboldt 1542, en Palermo. Time Out cuenta que tuesta sus propios granos, hace su propio chocolate y ofrece cursos de café. Es una opción de café de especialidad con mirada de tostador, para quien quiere aprender o probar variedades.',
+    tip: 'Podés combinarlo con una caminata por Palermo Hollywood. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'malcriada': {
+    about: 'Malcriada está en Emilio Ravignani 1338, en Palermo. Time Out cuenta que se mudó a un local más grande sobre Ravignani aproximadamente un año antes de su nota. Es una opción de café de especialidad en una zona de varias cafeterías y de fácil caminata.',
+    tip: 'Queda cerca de Finde y de Plaza Italia: podés seguir con un helado. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-cafeterias-de-especialidad',
+  },
+  'basilio-mataderos': {
+    about: 'Basilio está en la Avenida Juan Bautista Alberdi 6402, en Mataderos. Canal26 lo presenta como un bodegón clásico del barrio, de cocina casera y platos para compartir: parrilladas, pastas caseras, milanesas grandes y guarniciones tradicionales. Tiene mesas en el salón y en un espacio exterior, y sirve platos como la bondiola braseada, las mollejas al verdeo y el matambre a la bartola.',
+    tip: 'Queda en el oeste de la ciudad: combinalo con la Feria de Mataderos, que ya está en la guía. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/05/07/los-mejores-platos-abundantes-estan-en-mataderos-cual-es-el-bodegon-reconocido-por-su-exquisito-matambre-a-la-bartola/',
+  },
+  'museo-casa-rogelio-yrurtia': {
+    about: 'Era la casa y el taller del escultor Rogelio Yrurtia y de su esposa, la pintora Lía Correa Morales. Ambos donaron la casa y su colección a la Ciudad en 1942. Se ven bocetos y estudios, obras en bronce y yeso, pinturas y mobiliario, en una casona de estilo neocolonial en Belgrano.',
+    tip: 'Queda a pasos de la barranca de Belgrano: combinalo con una vuelta por el barrio y un café en la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-casa-de-rogelio-yrurtia',
+  },
+  'museo-marq-arquitectura-y-diseno': {
+    about: 'La Sociedad Central de Arquitectos lo creó a fines del año 2000 para preservar y difundir el patrimonio arquitectónico y urbano nacional e internacional. Funciona en el antiguo tanque de agua del complejo ferroviario de Retiro, un edificio de 1915, con 280 m² de exhibición repartidos en cuatro pisos.',
+    tip: 'Está al lado del complejo de Retiro: sumalo a un paseo por la plaza y las estaciones históricas. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arquitectura-y-dise%C3%B1o-marq',
+  },
+  'museo-de-la-casa-rosada': {
+    about: 'Ocupa el lugar del fuerte de Buenos Aires del siglo XVIII y de la Aduana Taylor, y conserva muros de ladrillo de un edificio de 1855. Sus salas repasan unos 200 años de historia argentina, de la Revolución de Mayo de 1810 a la actualidad. Un sector de arte exhibe el mural "Ejercicio Plástico" de David Alfaro Siqueiros.',
+    tip: 'Queda pegado a Plaza de Mayo: se combina fácil con el Cabildo y la Catedral. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-la-casa-rosada',
+  },
+  'museo-legislatura-portena': {
+    about: 'Abrió el 2 de diciembre de 2015, después de más de un año de investigación y restauración de las galerías altas de los salones Dorado y San Martín. Guarda actas del Concejo Deliberante desde 1856, obras de Facio Hebequer, Basaldúa y Larrañaga, esculturas y mobiliario del arquitecto Ayerza, con presentaciones multimedia.',
+    tip: 'Está a media cuadra de la Manzana de las Luces: se pueden hacer juntos en una misma salida por el casco histórico. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-la-legislatura-porte%C3%B1a',
+  },
+  'museo-automovil-club-argentino': {
+    about: 'Muestra piezas del patrimonio del Automóvil Club Argentino que homenajean a los pioneros del automovilismo deportivo y del turismo en auto. Entre ellas, un Daimler de 1892, un eléctrico Krieger de 1898, un Peugeot de 1903, el Ferrari 166 de Fangio y un Brabham BT 36 de Reutemann de 1971, además de fotos y documentos.',
+    tip: 'Si te gustan los fierros, combinalo con los otros museos de la zona de Libertador. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-autom%C3%B3vil-club-argentino',
+  },
+  'museo-convento-franciscano': {
+    about: 'Funciona dentro del Convento de San Francisco de Asís, en la Manzana Franciscana, entre Alsina, Balcarce, Moreno y Defensa. Presenta la historia de la orden franciscana y su papel en la evangelización, la cultura y la historia argentina, con piezas artísticas y objetos históricos que documentan el arte franciscano a lo largo de los siglos.',
+    tip: 'Está en el casco histórico: va bien con una caminata por Defensa y la Manzana de las Luces. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-convento-franciscano',
+  },
+  'museo-del-mate': {
+    about: 'Ocupa el edificio donde funcionaba el Bazar Inglés, sobre Avenida de Mayo, junto al Café Tortoni. Reúne más de 10.000 mates, desde los siglos XVIII y XIX hasta diseños actuales, con yerberas, pavas e historia comercial y cultural de la yerba mate, desde los pueblos originarios y las misiones jesuítico-guaraníes hasta hoy.',
+    tip: 'Queda pegado al Tortoni y a unas cuadras de Plaza de Mayo: arma una salida corta por Avenida de Mayo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-mate',
+  },
+  'museo-etnografico-ambrosetti': {
+    about: 'Lo creó en 1904 la Facultad de Filosofía y Letras de la UBA y la Legislatura porteña lo declaró sitio de interés cultural. Sus colecciones arqueológicas y antropológicas van del pasado prehispánico a la Argentina actual, con piezas de otras regiones: arte plumario del Chaco, tejidos andinos, tallas africanas y un ataúd egipcio.',
+    tip: 'Está en el casco histórico, a pasos de la Manzana de las Luces: se combina fácil en una misma vuelta. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-etnogr%C3%A1fico-juan-b-ambrosetti',
+  },
+  'museo-fotografico-simik': {
+    about: 'Abrió al público en febrero de 2002, cuando se inauguró su primera vitrina. Su colección recorre la evolución de la fotografía y de las cámaras desde sus orígenes, con una mirada educativa, visual y técnica. Se ven vitrinas de cámaras y equipos históricos en Chacarita, sobre Federico Lacroze.',
+    tip: 'Sirve para sumar un plan distinto en Chacarita, cerca del Teatro Vorterix y de la zona de Colegiales. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-fotogr%C3%A1fico-simik',
+  },
+  'museo-historico-de-cera': {
+    about: 'Funciona en una de las primeras casas de cemento de la Vuelta de Rocha, en Caminito: el edificio es de 1902 y el museo abrió en 1980. Muestra figuras de cera a escala humana de personajes y escenas del sur porteño, como Pedro de Mendoza, Juan de Garay y Juan Manuel de Rosas, y tradiciones como el candombe y el tango.',
+    tip: 'Queda a metros de Caminito: combinalo con una caminata por la Vuelta de Rocha. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-historico-de-cera',
+  },
+  'museo-historico-sarmiento': {
+    about: 'El edificio lo diseñó Juan A. Buschiazzo y se construyó entre 1869 y 1874; se inauguró en 1871 como sede de la municipalidad de Belgrano. El museo se creó en 1938 en homenaje a Domingo Faustino Sarmiento y guarda sus objetos personales, su biblioteca, su archivo de prensa y sus papeles. Es Monumento Histórico Nacional.',
+    tip: 'Queda frente a la plaza de Belgrano: se combina con una vuelta por la zona de Juramento y Cuba. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-hist%C3%B3rico-sarmiento',
+  },
+  'museo-historico-numismatico-janson': {
+    about: 'Reúne más de 15.000 piezas entre monedas, billetes y documentos. Muestra el dinero emitido en Argentina, entre ellos el primer escudo de oro de las Provincias Unidas del Río de la Plata, acuñado por la Asamblea del Año XIII, y monedas de oro y plata de La Rioja, de la Casa de Moneda y de la Confederación Argentina.',
+    tip: 'Está en pleno microcentro: va bien con una caminata por la City porteña. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-hist%C3%B3rico-y-numism%C3%A1tico',
+  },
+  'museo-jacobo-urso-san-lorenzo': {
+    about: 'Funciona en el estadio del Club Atlético San Lorenzo de Almagro y se inauguró en 2003. Reúne trofeos, camisetas, medallas, banderas, fotos y recortes de diario de jugadores del club, además de una imagen del Papa Francisco y los meniscos de Sergio Villar conservados en formol. La recorrida suele ser con anécdotas de hinchas y exjugadores.',
+    tip: 'Si sos del Ciclón o te gusta el fútbol, es un plan de tarde en el sur de la ciudad. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-jacobo-urso',
+  },
+  'museo-monte-de-piedad': {
+    about: 'Se inauguró en agosto de 2003 y está ligado al antecedente histórico del Banco Ciudad. Su colección incluye fotografías y documentos históricos, libros y objetos de época que muestran la vida cotidiana de los porteños. Tiene además material didáctico y un auditorio donde se hacen capacitaciones, muestras y eventos culturales.',
+    tip: 'Queda sobre Avenida Boedo: se combina con una vuelta por los cafés y bares tradicionales del barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-monte-de-piedad',
+  },
+  'museo-mundial-del-tango': {
+    about: 'Ocupa gran parte del Palacio Carlos Gardel y es sede de la Academia Nacional del Tango. Sus salas siguen la historia del tango desde alrededor de 1850 hasta hoy, con una tienda de discos y objetos tangueros. También presenta una muestra fotográfica de Annemarie Heinrich con figuras del tango y del cine.',
+    tip: 'Queda sobre Rivadavia, cerca de Avenida de Mayo: combinalo con el Tortoni o una milonga. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-mundial-del-tango',
+  },
+  'museo-nacional-historia-del-traje': {
+    about: 'Funciona en una casona del siglo XIX y conserva unas 8.500 piezas, de fines del siglo XVIII a la actualidad, que muestran la moda y las costumbres de la Argentina, sobre todo de Buenos Aires; la mayoría integra el patrimonio nacional. Tiene salas de exhibición, auditorio, biblioteca, espacio de descanso, tienda y cafetería.',
+    tip: 'Está en Monserrat: se puede unir con San Telmo caminando unas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-nacional-de-la-historia-del-traje',
+  },
+  'museo-nacional-ferroviario': {
+    about: 'Abrió en 1971 y se renovó entre 2017 y 2019, cuando se modernizó el hall y se sumó un gran entrepiso. Su colección incluye la locomotora a vapor "Patria" de 1896 y una Hunslet de trocha angosta de 1919, además de teléfonos magnéticos, telégrafo Morse, relojes de péndulo y objetos de 160 años de ferrocarril.',
+    tip: 'Está al lado de Retiro: combinalo con el MARQ o con la plaza frente a las estaciones. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-nacional-ferroviario-ra%C3%BAl-scalabrini-ortiz',
+  },
+  'museo-roca': {
+    about: 'Se inauguró formalmente en 1964 y está dedicado a la vida de Julio Argentino Roca. Funciona en una casona neoclásica que fue residencia del médico y diplomático José Arce, quien donó el edificio y una colección de documentos y objetos de Roca al Estado. Se recorren sus salas, el jardín y una biblioteca de unos 3.000 ejemplares.',
+    tip: 'Queda en Recoleta, a pocas cuadras del cementerio y el Centro Cultural: arma un día de museos por la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-roca',
+  },
+  'museo-judio-templo-libertad': {
+    about: 'Lo fundó en 1967 el doctor Salvador Kibrick y fue el primer museo judío de Latinoamérica. Guarda rollos de la Torá, objetos rituales, pinturas, libros antiguos y monedas, con un área testimonial, una galería de arte y una biblioteca; hay visitas guiadas. Está junto al Templo Libertad, la primera sinagoga del país, Monumento Histórico Nacional desde 2000.',
+    tip: 'Queda cerca del Teatro Colón: se combina con una vuelta por la zona de Libertad y Tribunales. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-judio-buenos-aires',
+  },
+  'centro-cultural-de-la-ciencia-c3': {
+    about: 'Invita a los chicos a explorar la ciencia tocando objetos y jugando. Su espacio Lugar a Dudas tiene tres exposiciones permanentes, El Azar, El Tiempo y La Información, con módulos interactivos de física, química, biología, computación y matemática. Los fines de semana hay talleres, como club de científicos, programación de videojuegos y paleontología.',
+    tip: 'Es un plan de fin de semana con chicos: combinalo con una vuelta por el Parque Centenario o por Palermo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-de-la-ciencia-c3',
+  },
+  'arthaus-central': {
+    about: 'Ocupa el edificio que fue del Banco de Italia y Río de la Plata y luego del Banco Supervielle, remodelado entre 2021 y 2023 por Berdichevsky & Asociados. No tiene colección permanente: es un centro de creación contemporánea con auditorio, salas de exposición, café y terraza en el séptimo piso, con la fachada restaurada y un atrio central.',
+    tip: 'Está a pocos pasos de la Catedral y Plaza de Mayo: va bien al final de una caminata por el centro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/arthaus',
+  },
+  'buenos-aires-museo-bam': {
+    about: 'Ocupa edificios patrimoniales como la Casa de los Altos de Elorriaga y la Casa de los Querubines. Su colección incluye objetos cotidianos como postales, afiches, juguetes, radios y cámaras, y un archivo de más de 8.000 fotografías de la ciudad y unos 35.000 negativos. Hay una muestra permanente y exposiciones temporarias, y un mapa táctil con Braille.',
+    tip: 'Queda sobre Defensa, en pleno San Telmo histórico: combinalo con una caminata hasta Plaza Dorrego. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buenos-aires-museo-bam',
+  },
+  'museo-fragata-sarmiento': {
+    about: 'La fragata fue botada en 1897 y se la considera una de las más avanzadas de su época. Realizó 37 viajes alrededor del mundo y en 1962 fue declarada Monumento Histórico Nacional y museo de sus viajes y misiones. Se ven su casco de acero forrado en madera y cobre, sus tres mástiles y un gran mascarón de proa.',
+    tip: 'Está en el dique de Puerto Madero: se combina con la Corbeta Uruguay y un paseo por la costanera. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-ara-fragata-sarmiento',
+  },
+  'museo-corbeta-uruguay': {
+    about: 'Fue construida en Inglaterra en 1874 y es la nave argentina más antigua que aún flota. Fue buque escuela de la Armada entre 1877 y 1880 y se convirtió en museo en 1960. Los visitantes recorren camarotes y salas para conocer cómo era la vida de un marinero en alta mar.',
+    tip: 'Combinala con la Fragata Sarmiento y una caminata por los diques de Puerto Madero. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/buque-museo-corbeta-uruguay',
+  },
+  'centro-metropolitano-de-diseno': {
+    about: 'Se creó en 2001 como institución de gobierno que promueve el diseño y desde 2010 ocupa el ex Mercado del Pescado, un edificio de 14.000 m². Tiene un museo de sitio, un centro de interpretación y pequeños locales con productos nuevos. Se hacen visitas guiadas y se puede ver la muestra que esté en cartel.',
+    tip: 'Está en Barracas: combinalo con el circuito de galerías y murales del barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-metropolitano-de-dise%C3%B1o',
+  },
+  'museo-nacional-del-cabildo': {
+    about: 'El edificio ocupa el mismo lugar desde 1580 y fue sede de la administración colonial. Su museo abrió al público en 1939 y guarda documentos, pinturas y objetos de los siglos XVII al XX. Se ven el Estandarte Real, el Arca de Caudales y el Reglamento de Milicias de 1801, y dos pantallas táctiles muestran Buenos Aires en 1810 y en 2010.',
+    tip: 'Está sobre Plaza de Mayo: combinalo con la Casa Rosada y la Catedral en una misma recorrida. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cabildo',
+  },
+  'margen-del-mundo-museo-periodismo': {
+    about: 'Es un museo dedicado exclusivamente al periodismo argentino, creado por iniciativa del periodista Luis Majul. Incluye proyecciones sobre hitos de los últimos 40 años, pantallas táctiles con biografías de 40 periodistas influyentes y un salón con teleprompter para simular que leés las noticias, además de una biblioteca de crónicas y reportajes.',
+    tip: 'Queda en Chacarita: se combina con una vuelta por Villa Crespo o Colegiales. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/margen-del-mundo',
+  },
+  'centro-cultural-borges': {
+    about: 'Se inauguró en 1995, lleva el nombre del escritor Jorge Luis Borges y ocupa más de 10.000 m² dentro de Galerías Pacífico. Hace exposiciones, espectáculos, seminarios, charlas y talleres, además de tener un cine y muestras itinerantes que van de las artes visuales al tango.',
+    tip: 'Está en plena peatonal Florida: combinalo con las Galerías Pacífico y el centro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-borges',
+  },
+  'centro-cultural-de-la-cooperacion': {
+    about: 'Es un espacio de encuentro cultural, social y político con orientación de izquierda, que lleva el nombre de una figura central del cooperativismo argentino. Tiene una biblioteca y ofrece talleres y cursos. Está sobre Avenida Corrientes, en el corredor de teatros y librerías del centro.',
+    tip: 'Queda sobre Corrientes: combinalo con una función de teatro o una vuelta por las librerías. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-de-la-cooperaci%C3%B3n',
+  },
+  'centro-cultural-luzuriaga': {
+    about: 'Está en Barracas y funciona como punto de encuentro para celebrar la cultura nacional, con noches de tango, folklore y jazz, y talleres de artes visuales, teatro y música. Los visitantes pueden disfrutar de las actividades con empanadas calientes y bebidas del bar del lugar.',
+    tip: 'Sirve para una noche de música en el sur: mirá la cartelera antes de ir. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-luzuriaga',
+  },
+  'museo-el-angel': {
+    about: 'Es un espacio de arte que presenta pinturas de grandes maestros en formatos multimedia y digitales. Sus 50 pantallas de alta definición son el eje de las visitas guiadas. También recibe exposiciones y eventos de pintura, escultura, literatura y música.',
+    tip: 'Queda sobre Perú, entre San Telmo y Monserrat: combinalo con Plaza Dorrego. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-el-angel',
+  },
+  'marco-museo-arte-contemporaneo-la-boca': {
+    about: 'Lo fundó en 2014 la Fundación Tres Pinos. Reúne unas 800 obras de arte contemporáneo en dos salas de exposición que suman 700 m². El edificio es una construcción protegida de 1913, de estilo art nouveau con elementos art déco, sobre la Avenida Almirante Brown, en La Boca.',
+    tip: 'Combinalo con Fundación Proa y la Vuelta de Rocha en la misma tarde. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/marco-museo-de-arte-contemporaneo-de-la-boca',
+  },
+  'miju-museo-imaginacion-y-juego': {
+    about: 'Es el primer espacio lúdico de la ciudad pensado para tres grupos de edad infantil (0 a 3, 4 a 7 y 8 a 12 años), repartido en tres pisos. Funciona en el edificio de la ex Cervecería Munich, sobre la Costanera Sur, en Puerto Madero.',
+    tip: 'Está al lado de la Reserva Ecológica: arma un día de aire libre y juego con chicos. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego',
+  },
+  'macba-museo-arte-contemporaneo': {
+    about: 'Se fundó el 1 de septiembre de 2012 para mostrar la expresión artística actual de Argentina y del exterior. Su colección explora nuevos lenguajes visuales, en especial la abstracción geométrica latinoamericana, y busca generar espacios de diálogo sobre el arte contemporáneo.',
+    tip: 'Queda sobre Avenida San Juan: combinalo con el Museo Moderno y San Telmo a pie. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arte-contempor%C3%A1neo',
+  },
+  'auditorio-de-belgrano': {
+    about: 'Se construyó en 1965, obra del arquitecto Eduardo Lagos, como salón de actos del colegio La Misericordia; se rediseñó a comienzos de los años 80 y se renovó en 2014. Tiene 1.087 butacas y es conocido por tener una de las mejores acústicas de Buenos Aires. Recibe obras de teatro y grandes espectáculos musicales.',
+    tip: 'Está en Belgrano: se arma bien con una cena o un café antes de la función. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/auditorio-de-belgrano',
+  },
+  'el-camarin-de-las-musas': {
+    about: 'Lo fundaron en 2001 los primos Emilio Gutierez y Daniel Genaud y lleva casi dos décadas en funcionamiento. Combina una cartelera activa de obras con una escuela de actuación, salas de ensayo, talleres, shows, exposiciones y un bar que sirve de punto de encuentro después de las funciones.',
+    tip: 'Quedate en el bar después de la función: es parte del plan. Está cerca del Abasto. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-camar%C3%ADn-de-las-musas',
+  },
+  'nd-ateneo-teatro': {
+    about: 'ND Ateneo abrió en 2002, en plena crisis económica y política del país, y está en Paraguay 918, cerca del Obelisco y de las avenidas 9 de Julio y Corrientes. Es una sala de música con escenario y platea donde tocan artistas consagrados y emergentes. Según la Ciudad, por su escenario pasaron Spinetta, Pablo Milanés, Gilberto Gil, Divididos, Mercedes Sosa, León Gieco, Pedro Aznar y Jorge Drexler.',
+    tip: 'Queda en pleno centro: combinalo con una cena en el área de Corrientes. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/nd-ateneo',
+  },
+  'teatro-coliseo': {
+    about: 'Quedó inaugurado con su estructura actual en 1961, tras una obra larga. Tiene un amplio foso orquestal, apto para óperas, y capacidad para unas 1.700 personas. Es conocido además por la primera transmisión de radio de Argentina, hecha desde su terraza en 1920, y está frente a la Plaza Libertad.',
+    tip: 'Queda en Retiro, cerca de Recoleta: puede ser un plan de noche con cena antes. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-coliseo',
+  },
+  'teatro-de-la-ribera': {
+    about: 'Se inauguró en 1971 y forma parte del Complejo Teatral de Buenos Aires. Es un centro cultural multidisciplinario con obras para adultos e infantiles; su Espacio Fotográfico es conocido por sus muestras. Se pueden ver murales de Benito Quinquela Martín en el hall y, en su programación, milongas y shows de tango.',
+    tip: 'Combinalo con el Museo Quinquela Martín y la Fundación Proa, todos sobre la ribera. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-de-la-ribera',
+  },
+  'teatro-gran-rivadavia': {
+    about: 'El Gran Rivadavia se inauguró el 12 de mayo de 1949, con diseño del arquitecto Alberto Prebisch, el mismo del Obelisco y del Gran Rex; su estilo racionalista se nota en el hall, las escalinatas y la fachada. Cerró en 2004 y reabrió el 22 de abril de 2015, con unas 1.500 butacas. Está en Avenida Rivadavia 8636 y programa música, teatro, cine y espectáculos infantiles.',
+    tip: 'Es una de las salas del oeste: combinalo con una cena en Liniers o Vélez. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-gran-rivadavia',
+  },
+  'teatro-liceo': {
+    about: 'Se inauguró en 1872 con el nombre de El Dorado y es la sala teatral más antigua de la ciudad que se mantiene en pie. Una restauración de 2006 recuperó su estructura y sus materiales originales y en 1986 fue reconocido como testimonio vivo de la memoria porteña. Se va a ver las obras en cartel.',
+    tip: 'Está frente al Congreso: se combina con una vuelta por la Avenida de Mayo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-liceo',
+  },
+  'chacarerean-teatre': {
+    about: 'Nació en 2003 como teatro bar en una ex carpintería, de la mano de la productora Sin Contactos. En 2012 se sumó Marcelo Zitelli a la sociedad y la sala se remodeló y se amplió. Hoy ofrece teatro y música para artistas consagrados y emergentes, y ayudó a lanzar la zona de Palermo Hollywood.',
+    tip: 'Queda en Palermo Hollywood: se combina con una cena o un trago en la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/chacarerean-teatre',
+  },
+  'teatro-multiescena-cpm': {
+    about: 'Abrió en 1947 como Cine Los Ángeles, con 1.400 butacas, y más tarde se dividió en varias salas de cine. Después de un período cerrado, CPM Cinemas lo renovó como un complejo de tres salas teatrales de 90, 220 y 370 butacas, con un living bar.',
+    tip: 'Queda en el corredor de Corrientes: combinalo con una pizza en la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-multiescena-cpm',
+  },
+  'teatro-multitabaris': {
+    about: 'Desde fines de 2019 funciona como un complejo de tres salas con capacidad para casi 1.200 espectadores, tras una renovación integral. El edificio empezó como cabaret a principios del siglo XX, reabrió en 1924 como Ta-Ba-Rís y volvió a ser teatro en 2005. Su fachada recupera el estilo art déco original.',
+    tip: 'Está sobre Corrientes: combinalo con una caminata por la calle de los teatros. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-multitabar%C3%ADs',
+  },
+  'teatro-premier': {
+    about: 'Se inauguró en 1944 y en 1980 recibió un match de ajedrez entre Korchnoi y Polugayevski, para el cual se adaptó toda la sala. Conserva la decoración original del foyer y un estilo art déco en sus líneas y materiales; su última renovación recuperó las arañas originales y sumó un techo LED bajo la marquesina.',
+    tip: 'Queda en el corazón de Corrientes: sumalo a una salida de teatro y cena. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-premier',
+  },
+  'teatro-regina': {
+    about: 'Fue fundado en 1938 según un proyecto del arquitecto Alejandro Virasoro y funciona en el segundo piso de la Casa del Teatro. En 2022 tuvo una puesta en valor con nuevo escenario y telón y la renovación de sus 350 butacas. En el hall se conservan dos murales de Benito Quinquela Martín, de 1928.',
+    tip: 'Está sobre Santa Fe: se combina con una vuelta por la zona de Retiro. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-regina',
+  },
+  'teatro-regio': {
+    about: 'Abrió sus puertas el 24 de mayo de 1929 por iniciativa de un empresario de la zona. Su edificio conserva un estilo barroco español y un techo corredizo, y su cúpula tiene un mural de 2009, "La Bienvenida", del artista Ariel Mlynarzewicz. La sala está abierta y su cartelera se renueva constantemente.',
+    tip: 'Queda sobre Córdoba, cerca de Chacarita y Villa Crespo: sirve para un plan de noche en la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-regio',
+  },
+  'teatro-sarmiento': {
+    about: 'Funcionó durante años como depósito de alimento para animales de un antiguo zoológico; la Municipalidad lo reacondicionó en 1955 y volvió a ser sala de arte. Reabrió en el año 2000 tras una reconstrucción integral, con una propuesta centrada en la investigación y la creación experimental.',
+    tip: 'Queda en los bosques de Palermo: combinalo con una caminata por el Rosedal. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-sarmiento',
+  },
+  'el-emergente-balvanera': {
+    about: 'Time Out lo incluye entre los mejores lugares de música emergente de Buenos Aires. Es un espacio autogestionado, con capacidad para 150 personas, que forma parte de un polo cultural en la zona de Almagro. Está en Gallo 333 y sirve para ver bandas nuevas en un formato chico.',
+    tip: 'Revisá la agenda de bandas antes de ir: es una sala chica y sale por función. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'humboldt-sala-palermo': {
+    about: 'Time Out la ubica entre los mejores lugares de música emergente de Buenos Aires. Funciona detrás de Niceto y está conectada con ese club por un pasillo. Queda en Humboldt 1358, en el circuito nocturno de Palermo, y se usa para ver bandas y artistas que están empezando.',
+    tip: 'Armá la noche junto con Niceto: están conectados y comparten la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'galpon-b-san-cristobal': {
+    about: 'Time Out lo cita entre los mejores lugares de música emergente de la ciudad. Lo gestiona como cooperativa cultural la Orquesta Típica Ciudad Baigón y funciona en Cochabamba 2536, en San Cristóbal. Es un espacio independiente para ver bandas y propuestas de música en vivo fuera del circuito grande.',
+    tip: 'Es un plan de barrio, lejos del circuito de Palermo: revisá qué hay en la agenda. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'uniclub-balvanera': {
+    about: 'Time Out lo incluye entre los mejores lugares de música emergente de Buenos Aires. Tiene capacidad para más de 600 personas y está en Guardia Vieja 3360, en Balvanera. Es una de las salas intermedias del circuito de recitales, un escalón arriba de los clubes chicos.',
+    tip: 'Revisá la banda y el horario de puertas antes de ir, porque varía con cada show. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'la-tangente-palermo': {
+    about: 'La Tangente está en Honduras 5317, en Palermo, y la fundó Kevin Johansen. Es un espacio íntimo, con capacidad para algunas centenas de personas según el armado, y su acústica es un rasgo distintivo. Time Out la ubica entre los mejores lugares de música emergente. Además de conciertos, programa stand-up, obras de teatro y charlas, y tiene barra de bebidas.',
+    tip: 'Combinala con una cena en Palermo Hollywood; mirá la cartelera de cada noche. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'el-teatrito-san-nicolas': {
+    about: 'El Teatrito está en Sarmiento 1752, en San Nicolás, entre Rodríguez Peña y Callao, a pocos metros de Corrientes. Es el hermano menor de El Teatro, en Flores, y Time Out lo cuenta entre los mejores lugares de música emergente. Con el tiempo se sumó al circuito de música independiente y pesada: rock, metal, punk y hardcore, con bandas internacionales de gira por Sudamérica.',
+    tip: 'Está en pleno centro: se combina bien con una cena antes del show. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'the-roxy-live-palermo': {
+    about: 'Time Out lo incluye entre los lugares para escuchar música emergente. Se inauguró en los años 90 en Balvanera y tuvo cierres y reaperturas, y hoy funciona en Niceto Vega 5542, en Palermo. Es una sala de shows en vivo del circuito nocturno de la zona.',
+    tip: 'Queda al lado de Niceto y Humboldt: se puede encadenar una noche de bandas. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'lucille-palermo': {
+    about: 'Lucille queda en Gorriti 5520, en Palermo, a pocos pasos de Makena, y lo manejan los mismos dueños, Pitu Ruso y Mati Ramos. Es un bar con escenario, un miniteatro y buen sonido, con jazz, blues y música afro, además de whisky y tablas de mar. Según La Nación, apunta a espectáculos más sofisticados y menos concurridos que los de Makena. Charly García lo eligió para sus aniversarios.',
+    tip: 'Queda cerca de Makena y de otros bares de Palermo: se arma una noche por la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'marquee-session-live-villa-crespo': {
+    about: 'Time Out lo incluye entre los mejores lugares de música emergente. Queda en Avenida Raúl Scalabrini Ortiz 666, en Villa Crespo, y organiza una convocatoria abierta anual para bandas, algo útil para quienes quieren ver artistas que recién salen al circuito.',
+    tip: 'Revisá la cartelera de cada semana: la programación cambia. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/musica-emergente-mejores-lugares',
+  },
+  'teatro-flores-el-teatro': {
+    about: 'Abrió como Cine-Teatro Fénix en 1927 y tiene capacidad para hasta 1.874 personas. Time Out lo incluye entre los lugares para escuchar rock en Buenos Aires. Queda sobre Avenida Rivadavia 7806, en Floresta, y recibe recitales de bandas de rock y metal.',
+    tip: 'Fijate el horario de puertas del show y llegá con tiempo: es una sala grande. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/notas/donde-escuchar-rock-buenos-aires-makena-cafe-berlin-strummer-bar-071024',
+  },
+  'strummer-bar-palermo': {
+    about: 'Strummer Bar abrió en 2018, en Godoy Cruz 1631, Palermo, fundado por dos integrantes de Attaque 77 como club para bandas underground y consagradas. Time Out lo incluye entre los lugares para escuchar rock e Indie Hoy lo define como referente del under porteño: ambiente de dive bar, rock clásico, punk y música independiente, con cerveza artesanal, tragos de autor y tapas, y shows en vivo.',
+    tip: 'Mirá la agenda de bandas y combinalo con una cena en Palermo. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/notas/donde-escuchar-rock-buenos-aires-makena-cafe-berlin-strummer-bar-071024',
+  },
+  'makena-palermo': {
+    about: 'Makena Cantina Club nació en 2007, después de un asado, y abrió un mes más tarde. Lo manejan Fernando Pitu Ruso y su socio Matías Ramos. Es una cantina y bar de estilo honky tonk, con música en vivo todos los días, tragos y comida. Time Out lo incluye entre los lugares para escuchar rock; según La Nación, es refugio de músicos del rock nacional y sus paredes muestran fotos de conciertos que pasaron por ahí.',
+    tip: 'Combinalo con Lucille: pertenecen a los mismos dueños y quedan cerca. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/notas/donde-escuchar-rock-buenos-aires-makena-cafe-berlin-strummer-bar-071024',
+  },
+  'moscu-teatro-escuela': {
+    about: 'Time Out la incluye en su selección de teatros alternativos de Buenos Aires. Queda en Ramírez de Velasco 535, en Villa Crespo, y combina la cartelera con la formación en teatro, como indica su nombre. Es una sala independiente de barrio.',
+    tip: 'Revisá la cartelera: las obras independientes suelen programarse por temporada. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'espacio-callejon-almagro': {
+    about: 'Espacio Callejón está en Humahuaca 3759, en Almagro, un barrio con mucha oferta de teatro independiente. Time Out la incluyó en su selección de teatros alternativos de noviembre de 2026, con la obra Delfina, de Cecilia Gamboa, dirigida por Pilar Fridman y Guido Turtula: una aventura poética que cruza la selva amazónica en busca de un reencuentro con un padre en los Alpes suizos.',
+    tip: 'Se combina con un café o una cena por Almagro; mirá antes la cartelera. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'teatro-border-palermo': {
+    about: 'Teatro Border queda en Godoy Cruz 1838, en Palermo. En su selección de teatros alternativos de noviembre de 2026, Time Out destacó Café Japón, dirigida por Lucien Gilabert: una artista con bloqueo creativo que intenta adaptar Hamlet y viaja con sus Musas. Es teatro musical contemporáneo que mezcla música argentina con poesía japonesa, con una banda en vivo que acompaña el montaje.',
+    tip: 'Combinalo con una cena o un trago por Palermo antes o después de la función. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'el-excentrico-de-la-18': {
+    about: 'El Excéntrico de la 18 está en Lerma 420, en Villa Crespo, un barrio con varias salas independientes. En su selección de teatros alternativos de noviembre de 2026, Time Out destacó Los Acantilados, dirigida por Ignacio Apolo: una familia atravesada por secretos en la Argentina de los años 80, con una herencia por dividir y dos hermanos enfrentados en un partido de tenis.',
+    tip: 'Villa Crespo tiene buena oferta de bares: armá la salida completa por la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'almagna-teatro': {
+    about: 'Almagna Teatro queda en Guardia Vieja 3783, en Almagro, cerca del Abasto. Time Out lo incluyó en noviembre de 2026 entre los teatros alternativos con La lengua es un músculo, pero el lenguaje es un virus, dirigida por Leandro Aita y con Diego Carreño: un experimento teatral humorístico sobre un hombre que lleva 24 años escribiendo una tesis sobre la idea de Burroughs de que el lenguaje es un virus.',
+    tip: 'Está cerca del Abasto: combinalo con una cena en el barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'el-porton-de-sanchez': {
+    about: 'El Portón de Sánchez queda en Sánchez de Bustamante 1034, a pocas cuadras del Abasto. Time Out lo incluyó en su selección de teatros alternativos de noviembre de 2026 con La máquina electoral, dirigida por Cintia Miraglia: una comedia absurda ambientada en el día de elecciones de la ciudad de Nueva Armilla, con conspiraciones, supersticiones y rumores en el equipo de campaña.',
+    tip: 'Está a pocas cuadras del Abasto: combinalo con un paseo por la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'area-623-teatro': {
+    about: 'Área 623 queda en Pasco 623, cerca del Congreso. Time Out la incluyó en su selección de teatros alternativos de noviembre de 2026 con Paseo, dirigida por Maga Rosu: dos amigas, Martina y Luisa, se reencuentran en Pueblo Infinito, una ciudad costera, y una amistad que parecía terminada empieza a mostrar lo que quedó sin resolver. El mar y el calor son el telón del drama.',
+    tip: 'Queda cerca del Congreso: se arma bien con una cena en la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'el-metodo-kairos': {
+    about: 'El Método Kairós está en El Salvador 4530, en Palermo. Time Out lo incluyó en su selección de teatros alternativos de noviembre de 2026 con J+R+E, Historia de un trío, dirigida por Joaquín Ochoa: una mujer cercana a los 40 y dos hombres de 25 forman un vínculo que parece basarse solo en el deseo, hasta que los celos y los secretos lo ponen en duda. Mira de frente las presiones sobre la masculinidad.',
+    tip: 'Combinalo con una cena en Palermo Soho; mirá antes qué obras hay en cartel. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'felisberto-teatro': {
+    about: 'Felisberto Teatro queda en Yatay 112, en Almagro. Time Out lo incluyó en su selección de teatros alternativos de noviembre de 2026 con La imagen presunta, dirigida por Adriana Garibaldi: un homenaje a la fotografía analógica con tres episodios, en los años 70, los 90 y el presente, en un mismo escenario y unidos por la lluvia, cada uno con técnicas escénicas distintas.',
+    tip: 'Almagro tiene varias salas cerca: podés ver qué más hay en cartel en la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'teatro-fandango': {
+    about: 'Teatro Fandango queda en Luis Viale 108. Time Out lo incluyó en su selección de teatros alternativos de noviembre de 2026 con Soñando que sueño la muerte, dirigida por Malena Tobal: un hombre despierta en un hospital sin saber cómo llegó y, mientras reconstruye lo ocurrido, emergen su pasado siniestro y los traumas que lo marcaron, con el tiempo fuera de orden y límites difusos entre sueño y realidad.',
+    tip: 'Está en una zona con varios bares: armá la salida completa por el barrio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'codigo-montesco-teatro': {
+    about: 'Código Montesco Teatro queda en Gorriti 3956. Time Out lo incluyó en su selección de teatros alternativos de noviembre de 2026 con La muerte ya no es noticia, dirigida por Alejandro Stilman: un periodista de policiales debe reunir a una directora de teatro con el crítico que destroza sus obras, o vuelve a la sección de crímenes. Une periodismo, teatro, crítica y ficción.',
+    tip: 'Revisá la cartelera de la semana y combinalo con una cena en la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'teatro-arriba-palermo': {
+    about: 'Teatro Arriba queda en Honduras 4753, en Palermo. Time Out lo incluyó en su selección de noviembre de 2026 con Estela de madrugada, dirigida por Lizardo Laphitz: una obra de Ricardo Halac estrenada en 1965, referente del realismo de la generación de los 60, que vuelve a escena más de seis décadas después con siete personajes de una casa de clase media y sus deseos ocultos.',
+    tip: 'Combinalo con una cena en Palermo Soho antes de la función. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'teatro-el-grito-palermo': {
+    about: 'Teatro El Grito queda en Costa Rica 5459, en Palermo Hollywood. Time Out lo incluyó en su selección de noviembre de 2026 con Lo Posible, dirigida por Sol Cintas y Elena Acuña: a partir de un accidente trágico, Sofía recrea escenas de una vida imaginada junto a un elenco que rompe la ilusión teatral. Mezcla teatro documental y ficción, con equilibrio entre dolor y humor.',
+    tip: 'Está en Palermo Hollywood: se combina con un trago o una cena por la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/buenos-aires/alternative-theatre-plays-to-see-in-buenos-aires',
+  },
+  'cc-alberto-olmedo': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Luis Viale 1052, en Caballito. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Caballito. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-alfonsina-storni': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Tucumán 3233, en Balvanera. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Balvanera. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-anibal-troilo': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Gorriti 5740, en Palermo. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Palermo. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-artes-del-parque-chacabuco': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Cachimayo 1657, en Parque Chacabuco. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Parque Chacabuco. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-baldomero-f-moreno': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Mercedes 1405, en Floresta. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Floresta. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-belgrano-r': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en La Pampa 3855, en Villa Urquiza. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Urquiza. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-cepna': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Murguiondo 3915, en Villa Lugano. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Lugano. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-colegiales': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Conde 943, en Colegiales. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Colegiales. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-del-bajo-flores': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Av. Riestra 1650, en Nueva Pompeya. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Nueva Pompeya. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-villa-devoto': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Nueva York 4169, en Villa Devoto. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Devoto. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-discepolin': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Tronador 4134, en Saavedra. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Saavedra. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-el-eternauta': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Eleodoro Lobos 437, en Caballito. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Caballito. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-el-taller': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Elpidio González 4967, en Monte Castro. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Monte Castro. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-eladia-blazquez': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Av. Rabanal 2275, en Villa Soldati. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Soldati. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-elias-castelnuovo': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Montiel 1041, en Liniers. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Liniers. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-fortunato-lacamera': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Av. San Juan 353, en San Telmo. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por San Telmo. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-homero-manzi': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Tilcara 3365, en Nueva Pompeya. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Nueva Pompeya. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-juan-carlos-castagnino': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Av. General Paz y 2 de Abril, en Villa Lugano. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Lugano. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-julio-cortazar': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en O\'Higgins 3050, en Núñez. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Núñez. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-la-casita-de-la-selva': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en La Selva 4022, en Vélez Sarsfield. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Vélez Sarsfield. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-la-paternal': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Caracas 1249, en Villa General Mitre. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa General Mitre. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-la-usina': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Santo Domingo 2752, en Barracas. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Barracas. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-lino-spilimbergo': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Roque Pérez 3545, en Saavedra. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Saavedra. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-lola-mora': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Río de Janeiro 986, en Caballito. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Caballito. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-macedonio-fernandez': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Martiniano Leguizamón 1470, en Mataderos. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Mataderos. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-nicolas-olivari': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Castro 954, en Boedo. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Boedo. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-osvaldo-pugliese': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Aráoz 234, en Villa Crespo. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Crespo. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-roberto-arlt': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Av. Avellaneda 2547, en Flores. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Flores. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-roberto-santoro': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Giribone 1961, en Villa Ortúzar. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Ortúzar. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-saladiyo': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Berón de Astrada 5920, en Villa Lugano. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Villa Lugano. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-sebastian-piana': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Puán 360, en Caballito. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Caballito. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-tato-bores': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Soler 3929, en Palermo. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Palermo. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'cc-versalles': {
+    about: 'Es uno de los centros culturales de la red de la Ciudad de Buenos Aires, que el Gobierno porteño lista con su dirección, barrio y días de atención. Este queda en Bruselas 785, en Versalles. Son espacios de cercanía donde se dan talleres, se arman muestras y se programan espectáculos para vecinos y visitantes.',
+    tip: 'Mirá la agenda del centro antes de ir y aprovechá para dar una vuelta por Versalles. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/cultura/conoce-los-centros-culturales',
+  },
+  'parque-rivadavia': {
+    about: 'Se inauguró en 1928 sobre terrenos de la antigua finca de la familia Lezica y lo diseñó el paisajista Carlos Thays. Tiene unas 6 hectáreas, un pequeño lago artificial con anfiteatro, la noria original que hoy funciona como fuente y el Monumento a la Madre de Luis Perlotti. Todos los días hay feria de libros, revistas y discos usados, y los domingos la de sellos y monedas.',
+    tip: 'Combinalo con el Parque Centenario, que queda a pocos minutos, y buscá la feria de filatelia un domingo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-rivadavia-0',
+  },
+  'parque-los-andes': {
+    about: 'Ocupa la manzana entre Corrientes, Dorrego, Jorge Newbery y Guzmán. Fue cementerio tras la fiebre amarilla de 1871, se cerró en 1886 y recibió su nombre actual en 1904. Tiene jacarandás, tipas, plátanos y arces, la escultura de bronce de Luis Perlotti sobre Corrientes, un santuario de la Virgen y un templete de la Difunta Correa. Enfrente está el Barrio Parque Los Andes, de 1928.',
+    tip: 'Los fines de semana suele haber feria en el parque; después caminá hasta el Mercado de Pulgas o el Cementerio de la Chacarita. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-los-andes',
+  },
+  'parque-roca': {
+    about: 'La Municipalidad lo creó en 1978 sobre terrenos de la vieja Quinta del Molino. Tiene escuelas y canchas de tenis, una escuela de sófbol, canchas de fútbol, básquet y vóley, una pileta y una pista de atletismo. En 2006 se inauguró el estadio Mary Terán de Weiss y en 2018 se sumó el complejo de alto rendimiento de los Juegos Olímpicos de la Juventud.',
+    tip: 'Si hay un partido o torneo en el estadio, la zona se anima mucho: sumalo a una vuelta por el sur de la Ciudad. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-roca',
+  },
+  'plaza-clemente': {
+    about: 'Lleva el nombre del personaje de Caloi y nació tras años de pedidos de los vecinos para convertir un baldío en espacio público. Tiene forma de gota y está pensada con criterios de sustentabilidad. Se puede descansar en el anfiteatro y las mesas, mirar el observatorio de mariposas, usar el patio de juegos inclusivo y recorrer una senda con vegetación educativa.',
+    tip: 'Queda justo enfrente de la Plaza Mafalda y cerca del Mercado de Pulgas: se arma una tarde de plazas y feria. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/plaza-clemente',
+  },
+  'parque-de-innovacion': {
+    about: 'Combina espacios verdes al aire libre con un nodo tecnológico, educativo y científico, y está abierto de día y de noche. Su símbolo es Arbórea Magna, una escultura de 34 metros de Nicola Costantino hecha con cerámica Nerikomi, que se ilumina con LED y se ve de cerca desde un mirador al que se llega por pasarelas curvas. También funciona el Centro de Inmersividad, con un domo de 20 metros para proyecciones de 360 grados.',
+    tip: 'Conviene ir al atardecer para ver la escultura iluminada y seguir con una caminata hacia la costanera. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-de-innovacion',
+  },
+  'parque-micaela-bastidas': {
+    about: 'Se inauguró en enero de 2003 y lo diseñaron los arquitectos Néstor Magariños, Irene Joselevich y Graciela Novoa. Ocupa 5,4 hectáreas y sus sectores se conectan por caminos y escaleras. Se recorre pasando por la Plaza del Huerto, la Plaza de los Niños y la Plaza del Sol, a pocas cuadras de los diques y de la Reserva Ecológica Costanera Sur.',
+    tip: 'Es un buen respiro verde para después de caminar por los diques; llevá algo para tomar, porque dentro hay poco. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas',
+  },
+  'parque-carlos-thays': {
+    about: 'Ocupa más de cuatro hectáreas sobre Libertador y Callao, donde funcionó el parque de diversiones Italpark hasta 1990. Entre sus esculturas están la de Marta Minujín dedicada a las Naciones Unidas, el Torso Masculino de Fernando Botero y El Árbol de Néstor Basterretxea. En la esquina está la antigua torre de agua de 1915, hoy sede del Museo de Arquitectura.',
+    tip: 'Queda a pasos de la Plaza Francia y de la Floralis Genérica, así que entra bien en un recorrido por Recoleta. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-carlos-thays',
+  },
+  'parque-indoamericano': {
+    about: 'Es uno de los grandes espacios verdes del sur. La Ciudad le sumó en 2025 un circuito de futgolf entre la avenida Escalada y Batlle y Ordóñez, en un terreno que estaba en desuso, y un patio de juegos con temática de playa. Tiene canchas deportivas, postas aeróbicas y pista de atletismo, y hay clases gratuitas de gimnasia y ritmos con inscripción.',
+    tip: 'Probá el futgolf, que mezcla fútbol y golf y se juega con una pelota común. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/comuna-8/noticias',
+  },
+  'parque-rabanal': {
+    about: 'Se inauguró en 2023 a lo largo de 13 cuadras del bulevar Francisco Rabanal. La Ciudad lo presenta con un puente colgante y el patio de juegos más grande de Buenos Aires. En diciembre de 2025 se sumó un circuito deportivo y recreativo, y el sector tiene calistenia, canchas de fútbol tenis, mesas de ping pong y postas aeróbicas.',
+    tip: 'Es un plan de tarde para ir con chicos o con la pelota: llevá agua y sombrero, porque es un espacio abierto. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/comuna-8/noticias',
+  },
+  'plaza-nicolas-granada': {
+    about: 'El Gobierno de la Ciudad la renovó por completo en marzo de 2025, en Zelarrayán y Murguiondo. Sumó un patio de juegos para chicos con mejor seguridad, estaciones de ejercicio al aire libre, una cancha de básquet informal para jóvenes y adultos, nuevos caminos y más vegetación con sectores de descanso.',
+    tip: 'Es una plaza barrial para ir con chicos; si venís al sur, combinala con el Parque de la Ciudad. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/un-espacio-renovado-para-el-juego-y-el-deporte-en-plaza-nicolas-granada',
+  },
+  'reserva-ciudad-universitaria-costanera-norte': {
+    about: 'Cogestionada por la UBA y la Ciudad, abrió al público en 2022. Ocupa 23 hectáreas ganadas al río con escombros en los años 60 y 70, y tiene un golfo artificial al que los estudiantes llaman el pantano. Hay ceibos, sauces criollos, alisos de río y talas, y se ven patos, garzas y coipos. Se entra por detrás del Pabellón 3 de Ciudad Universitaria.',
+    tip: 'Llevá agua y repelente en verano; combinala con el Parque de la Memoria, que queda al lado. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/reserva-ecologica-costanera-norte',
+  },
+  'parque-salguero': {
+    about: 'Está en el cruce de Salguero y la avenida Costanera, frente al Aeroparque Jorge Newbery, donde antes funcionaba un club de golf privado. Tiene 14,3 hectáreas con canchas de básquet, mesas de ping pong, pista de patinaje y aparatos de gimnasia. Se camina, se corre o se anda en bici con vista al río, y también se puede pescar o mirar los aviones.',
+    tip: 'Se puede seguir caminando hasta el Parque Carrasco, que está pegado, y volver por la costanera. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/como-disfrutar-de-la-nueva-costa-de-la-ciudad-de-la-buenos-aires',
+  },
+  'parque-carrasco': {
+    about: 'Es un espacio costero de 9 hectáreas, vecino del Parque Salguero y frente al Aeroparque, donde antes había boliches. Tiene lugar para jugar al fútbol y andar en skate. El Patio del Hornero Gigante está inspirado en el ave nacional y la fauna del río, con un mangrullo en forma de nido, hamacas, vegetación nativa y una zona para los más chicos.',
+    tip: 'Llevá mate y una pelota; en días de viento puede refrescar mucho a la orilla del río. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'parque-del-vega': {
+    about: 'Está unos 3 kilómetros al norte del Parque Carrasco, sobre la avenida Rafael Obligado. Son 9 hectáreas de tierras ganadas al río con zonas para picnic, bicisendas y espacio para skate. Tiene una colina desde donde se ven la ciudad, el río y los aviones, y se une con el Parque Costero, que suma senderos y un paseo costero de 900 metros con escalinatas junto al agua.',
+    tip: 'Ideal para ver el atardecer desde la colina; sumá una vuelta en bici por la costanera. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/como-disfrutar-de-la-nueva-costa-de-la-ciudad-de-la-buenos-aires',
+  },
+  'parque-norte': {
+    about: 'Queda en Cantilo y Güiraldes, frente a Ciudad Universitaria. Según Time Out tiene tres piletas grandes, un sector para chicos, una pileta para adultos, espacios verdes y canchas. Es uno de los planes de verano más buscados de la Ciudad para pasar el día al aire libre. Figura en una guía de Time Out Buenos Aires.',
+    tip: 'En los días de calor conviene llegar temprano para conseguir lugar a la sombra. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/piletas-para-disfrutar-verano-open-land-park-parque-norte-parque-chacabuco',
+  },
+  'parque-manuel-belgrano-kdt': {
+    about: 'Funciona en Salguero 3450, en el predio que se conocía como KDT. Time Out destaca sus circuitos de ciclismo y su playón de patín, y la Ciudad lo incluye entre las sedes de las piletas públicas de verano, junto con los polideportivos. Es un espacio pensado para hacer deporte al aire libre en el corazón de Palermo.',
+    tip: 'Llevá patines o bici y fijate si la pileta está habilitada en la temporada. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'plaza-armenia': {
+    about: 'Está entre Armenia, Costa Rica, Nicaragua y Malabia. Es un espacio verde tranquilo, rodeado de calles adoquinadas, con una fuente donde sentarse. El patio de juegos tiene dos sectores unidos por un puente y una temática de mar y tierra, y los fines de semana hay una feria de artesanías.',
+    tip: 'Va bien después de un café en Palermo Soho; los chicos aprovechan el puente de juegos. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/lugares-ideales-para-tomar-mate-al-aire-libre-en-buenos-aires',
+  },
+  'plaza-irlanda': {
+    about: 'Se extiende entre Gaona, Donato Álvarez, Neuquén y Seguí, en el límite con Flores. Tiene mesas de ping pong, una cancha de básquet, una de fútbol, calistenia y pista de atletismo. La Ciudad dicta ahí clases gratuitas de gimnasia, ritmos y entrenamiento funcional con inscripción previa. Al frente hay un castillo que hoy funciona como escuela.',
+    tip: 'Es un buen plan de domingo con mate y pelota; las clases de la Ciudad piden inscripción previa. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/lugares-ideales-para-tomar-mate-al-aire-libre-en-buenos-aires',
+  },
+  'parque-espana-plaza-portuaria': {
+    about: 'En Amancio Alcorta y Baigorri, dentro del Parque España, la Plaza Portuaria recrea el puerto: hay dos grúas para trepar y bajar por toboganes, un resorte en forma de velero, containers de madera, hamacas, un arenero y zonas de descanso. Time Out la incluyó en su lista de mejores plazas para chicos de la Ciudad.',
+    tip: 'Llevá agua y algo de comer; cerca hay poco comercio. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-mafalda': {
+    about: 'Queda en Conde 145, cerca del Mercado de Pulgas. Tiene un mangrullo hecho con cubos multicolores apilados, con toboganes altos para chicos más grandes, un sector para bebés, hamacas, trepadores y desafíos inspirados en la tira de Quino. Está justo enfrente de la Plaza Clemente, del personaje de Caloi.',
+    tip: 'Hacé el combo con la Plaza Clemente y el Mercado de Pulgas, todo en pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-flor-de-loto': {
+    about: 'Funciona en la Plaza Zapiola, en Mariano Acha 2001. Time Out destaca su mangrullo con forma de flor, los paneles sensoriales, las pizarras, los túneles, los resortes y un bosque de palos, con sombra para el verano. Es una de las plazas de juegos más originales del norte de la Ciudad.',
+    tip: 'Los paneles sensoriales son para los más chicos; llevá agua en verano. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-lunar': {
+    about: 'Está dentro de la Plazoleta García Lorca, en Av. Lincoln 4351. Time Out destaca su laberinto multisensorial, una luna con constelaciones, juegos integradores accesibles, textos en lengua de señas y una pista de autos. Es una plaza pensada para que chicos con y sin discapacidad jueguen juntos.',
+    tip: 'Cerca hay varios cafés de Devoto para los adultos. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-olivera': {
+    about: 'Se ubica en Remedios 4364. Tiene temática medieval, con un mangrullo tipo castillo, un mirador, un xilofón y un tobogán, y un sector para los más chicos con diseño botánico. Time Out la destaca entre las mejores plazas para chicos. Queda cerca del Parque Avellaneda, la antigua finca de los Olivera.',
+    tip: 'Combinala con el Parque Avellaneda y su trencito. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-de-la-estacion-villa-pueyrredon': {
+    about: 'Está en Obispo San Alberto al 2600. Combina juegos y deporte: un gusano gigante para recorrer, un tobogán, una tirolesa, canchas de fútbol tenis y básquet, mesas de ping pong y estaciones de calistenia, con iluminación LED. Time Out la menciona entre las plazas más completas para chicos.',
+    tip: 'Ideal para ir en familia con pelotas y raquetas. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-de-la-television': {
+    about: 'Está en Teniente Benjamín Matienzo y Conesa. El juego central es una gran caja de televisión para trepar, acompañada por una estación de radio, un camión movilero, hamacas y redes. Hay carteles con la historia de los medios. Time Out la incluye entre las plazas más divertidas para chicos de la Ciudad.',
+    tip: 'Queda cerca de la Plaza Mafalda y la Plaza Clemente. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-mundialista': {
+    about: 'Se encuentra en Nicolás Descalzi y la avenida Soldado de la Frontera. Time Out la describe con estrellas gigantes en las que se puede entrar, toboganes, un piso que reproduce la camiseta de Argentina, un domo para escalar, una calesita y una pelota gigante para trepar.',
+    tip: 'Combinala con el Parque de la Ciudad, que queda cerca. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-del-castillo-onega': {
+    about: 'Está en la avenida Mosconi y Bahía Blanca, dentro del polideportivo Onega. Tiene un castillo gigante con toboganes y hamacas, un espacio cercado para que los chicos jueguen sin riesgo, una zona de descanso para adultos y juegos dentro del propio castillo. El parque también suma un mini circuito de futgolf.',
+    tip: 'Es un plan cómodo para ir con chicos: el cerco permite relajarse. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-el-principito': {
+    about: 'Está en Zuviría entre Senillosa y Doblas y hace honor a Saint-Exupéry, cuyo nombre lleva. Tiene una avioneta gigante con toboganes, hamacas, montañas para trepar, un mini anfiteatro y un mural de El Principito que se usa para sacar fotos. Time Out la ubica entre las mejores plazas para chicos.',
+    tip: 'Se arma un buen día con el Parque Chacabuco, a pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plazoleta-ludica-villa-urquiza': {
+    about: 'Está en Nahuel Huapí y Holmberg. Tiene un mangrullo de madera de dos pisos de poca altura, una girósfera, redes, una palestra para escalar, un panel sensorial, un pizarrón, hamacas y un tobogán, todo sobre piso antigolpes. Es una plazoleta para los más chicos, según la lista de Time Out.',
+    tip: 'El piso antigolpes y la baja altura la hacen cómoda para bebés y nenes chicos. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'feria-artesanal-plaza-manuel-belgrano': {
+    about: 'Funciona en la Plaza Manuel Belgrano, cerca de Cabildo y Juramento, y es la única feria artesanal histórica del barrio: arrancó en 1984. Se la conoce por la calidad y el detalle de los artesanos, que trabajan oficios tradicionales y urbanos como cuero, metal, madera, telar, textiles, cerámica, vitrofusión y orfebrería. Abre sábados, domingos y feriados.',
+    tip: 'Sumala a un paseo por las Barrancas de Belgrano y el Barrio Chino, que están a pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/feria-artesanal-plaza-manuel-belgrano',
+  },
+  'feria-plaza-houssay': {
+    about: 'Está en la Plaza Houssay, en Córdoba y Junín, junto a las facultades de Medicina, Farmacia, Odontología y Económicas de la UBA. Reúne unos 40 puestos de objetos de diseño y artesanías, y en algunos hay talleres donde los artesanos enseñan su oficio. Debajo del nivel de la calle funciona un patio gastronómico con varias opciones. Abre de martes a viernes.',
+    tip: 'Como funciona entre semana, es una de las pocas ferias para ir un día de trabajo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-houssay',
+  },
+  'feria-plaza-julio-cortazar': {
+    about: 'Funciona en la Plaza Julio Cortázar, en el cruce de Honduras y Serrano. Más de 40 artistas visuales exponen y venden sus trabajos en puestos, y se puede charlar con ellos sobre sus técnicas y disciplinas. La organiza la Sociedad de Fomento de Palermo Viejo y es una opción más moderna que las ferias tradicionales de artesanías. Abre viernes, sábados, domingos y feriados.',
+    tip: 'Rodeada de bares y locales de diseño, va bien para armar una tarde de Palermo Soho. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-plaza-julio-cortázar',
+  },
+  'feria-de-agronomia': {
+    about: 'Time Out la incluye en su guía de ferias de enero de 2026. Funciona en Av. San Martín 4453, en Agronomía, el segundo fin de semana de cada mes. Reúne a más de 180 productores de alimentos agroecológicos, además de artesanías y yerba mate. Es una feria grande, pensada para hacer la compra de la semana y pasear.',
+    tip: 'Como es mensual, chequeá en la fuente si ese fin de semana se arma. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer/ferias-mercados-buenos-aires-compras-artesanias',
+  },
+  'feria-plaza-italia-libros': {
+    about: 'Está sobre la avenida Santa Fe, entre Uriarte y Thames, en el borde de Plaza Italia. Existe desde 1978 y reúne unos 40 puestos de libros nuevos y usados. Además de comprar, se puede llevar libros propios para vender. Según Time Out funciona todos los días, y queda a pasos del Jardín Botánico y de los Bosques de Palermo.',
+    tip: 'Vale combinarla con una caminata por el Jardín Botánico, que está al lado. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer/ferias-mercados-buenos-aires-compras-artesanias',
+  },
+  'mercado-bonpland': {
+    about: 'Funciona en Bonpland 1660, en Palermo Hollywood. Time Out lo describe como un mercado cooperativo enfocado en el comercio justo, los productos sustentables y los productores locales, y abre martes, miércoles, viernes y sábados. Es una alternativa a las ferias de diseño, con foco en el consumo responsable.',
+    tip: 'Se combina con un café en Palermo Hollywood; llevá bolsa propia. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer/ferias-mercados-buenos-aires-compras-artesanias',
+  },
+  'mercado-de-belgrano': {
+    about: 'Queda en Av. Juramento 2527. Sus terrenos fueron cedidos por los herederos del escritor José Hernández en 1875, y hoy es un mercado emblemático, completamente renovado, con comercios de productos frescos y un patio exterior con terraza. Es de los mercados de barrio más visitados de la zona norte. La web de turismo de la Ciudad lo incluye en su guía de atractivos.',
+    tip: 'Combinalo con las Barrancas de Belgrano y el Barrio Chino, a pocas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-de-belgrano',
+  },
+  'galeria-solar-de-french': {
+    about: 'Está en Defensa 1066, en San Telmo. La ciudad lo destaca como un edificio de estilo neocolonial que alberga tiendas de antigüedades y arte, con un restaurante en el piso superior. Funciona como complemento del paseo de la Feria de San Telmo y de la calle Defensa. La web de turismo de la Ciudad lo incluye en su guía de atractivos.',
+    tip: 'Los domingos de feria queda muy cerca de Plaza Dorrego, así que se recorre a pie. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/bapictour/selfies-imperdibles',
+  },
+  'pasajes-santa-rosa-rusell-soria': {
+    about: 'La Ciudad los incluye entre los lugares para sacar fotos: son pasajes angostos de Palermo, a pocos metros de la Plaza Julio Cortázar, con calles de poco tránsito, murales y arte urbano en las fachadas. Se recorren caminando, en pocos minutos, entre las calles de Palermo Soho.',
+    tip: 'Hacelos antes de entrar a la feria de la Plaza Cortázar. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/bapictour/selfies-imperdibles',
+  },
+  'mural-frida-kahlo-palermo': {
+    about: 'Está en Av. Dorrego 1735, sobre la medianera de una casa y un local antiguos. Es un mural enorme de Frida Kahlo pintado en agosto de 2015 que la Ciudad incluye entre las atracciones gratuitas. Queda a pocas cuadras del Mercado de Pulgas, así que es parada obligada para fotos si estás por ahí.',
+    tip: 'Mejor de día para fotos; combinalo con el Mercado de Pulgas y las plazas de Colegiales. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/article/atracciones-gratuitas-circuito-emergente',
+  },
+  'fileteado-porteno-abasto': {
+    about: 'En la esquina de Jean Jaurès y Zelaya, en la zona del Abasto, hay fileteado porteño, la técnica ornamental típica de Buenos Aires con flores, volutas y marcos. La Ciudad lo incluye entre las atracciones gratuitas. Es un recorrido corto, ideal para ver de cerca el estilo que decoró colectivos y carros.',
+    tip: 'Armalo junto al Museo de los Niños del Abasto y la casa de Carlos Gardel, que quedan a pasos. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/article/atracciones-gratuitas-circuito-emergente',
+  },
+  'avenida-melian-belgrano-r': {
+    about: 'La calle Melián, entre Olazábal y La Pampa, está sombreada por tipas altas y flanqueada por mansiones de estilo inglés. En sus comienzos fue sede de un antiguo hipódromo. La Ciudad la incluye entre los paseos gratuitos para caminar sin apuro por Belgrano R.',
+    tip: 'Va bien a pie o en bici; cerca hay cafés y la Barranca. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/article/atracciones-gratuitas-circuito-emergente',
+  },
+  'tranvia-historico-de-caballito': {
+    about: 'Los tranvías fueron transporte urbano durante unos 100 años en Buenos Aires, hasta que desaparecieron en 1963. En los años 80 volvieron de la mano de la Asociación Amigos del Tranvía como paseo turístico. El circuito dura unos 20 minutos, sale de Emilio Mitre 500 y recorre Caballito en un tranvía real; se suspende por lluvia.',
+    tip: 'Funciona sábados, domingos y feriados con salidas frecuentes; conviene sumar el Barrio Inglés cercano. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito',
+  },
+  'torre-monumental': {
+    about: 'Se inauguró en 1916 en el sitio de la antigua usina de gas de Retiro, y se la conoció como Torre de los Ingleses porque fue un regalo de la comunidad británica por el centenario del primer gobierno patrio. Reabrió en 2001. Sube a un mirador que domina Retiro, la estación de trenes y el puerto, y en el piso 7 se ve el reloj con péndulo de más de 4 metros.',
+    tip: 'Hay días con entrada gratuita, así que fijate en la fuente. Combinala con la Plaza San Martín. Confirmá días y horarios en la fuente.',
+    source: 'https://www.iprofesional.com/recreo/438225-buenos-aires-desde-arriba-los-mejores-miradores-para-observar-la-capital-federal',
+  },
+  'mirador-galeria-guemes': {
+    about: 'La Galería Güemes une Florida con San Martín y es un edificio art nouveau de fines del siglo XIX. Su mirador está en el piso 14, a unos 87 metros de altura, y reabrió al público en 2013. Ofrece una vista de 360 grados que incluye el Río de la Plata y, en días despejados, la costa uruguaya. Hoy se visita con recorrido guiado y registro previo.',
+    tip: 'Elegí un día despejado para ver el río; combinalo con una caminata por Florida. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/lifestyle/los-5-mejores-lugares-para-conocer-a-buenos-aires-desde-arriba-nid09112025/',
+  },
+  'hipodromo-argentino-de-palermo': {
+    about: 'El Hipódromo de Palermo cumplió 150 años en 2026. Con motivo del aniversario hubo jornadas abiertas con shows musicales, actividades para los chicos y puestos de comida durante el Gran Premio República Argentina, del 1 de mayo, con las tribunas llenas. Es un clásico de la ciudad para ver carreras de caballos y vivir el turf de cerca.',
+    tip: 'Fijate el calendario de reuniones antes de ir y llevá ropa cómoda para las tribunas. Confirmá días y horarios en la fuente.',
+    source: 'https://lanacion.com.ar/deportes/turf/need-you-tonight-tiene-muy-buena-memoria-gano-el-gran-premio-republica-argentina-por-segunda-vez-nid01052026/',
+  },
+  'experiencia-molino-confiteria': {
+    about: 'La Confitería El Molino abrió el 9 de julio de 1916, por el centenario de la Independencia, y cerró en 1997. Pasó más de 25 años cerrada hasta que en 2014 empezó su restauración. La Experiencia Molino es una visita guiada gratuita con cupos limitados y registro previo en la web, que recorre el edificio frente al Congreso.',
+    tip: 'Reservá con anticipación porque los cupos son limitados. Confirmá días y horarios en la fuente.',
+    source: 'https://www.lanacion.com.ar/lifestyle/los-5-mejores-lugares-para-conocer-a-buenos-aires-desde-arriba-nid09112025/',
+  },
+  'parque-deportivo-costanera-norte': {
+    about: 'El Gobierno de la Ciudad lo hizo para reunir los deportes extremos en un solo lugar. Tiene un skatepark de 2.500 m², una pista de longboard de 500 metros, una snakebowl de 50 metros y dos bowls, área de hockey en línea y de slalom, un circuito de mountain bike de 500 metros, espacio de slackline y varias paredes de escalada. También hay un sector para eventos y conciertos y más de 200 árboles.',
+    tip: 'Llevá casco y protecciones si vas a patinar o a andar en bici. Queda sobre la costanera, cerca del Aeroparque. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-deportivo-costanera-norte',
+  },
+  'polideportivo-colegiales': {
+    about: 'Es uno de los polideportivos del Gobierno de la Ciudad y funciona en Freire 120. La Ciudad lo incluye entre las sedes de las piletas públicas que abren cada verano, junto con otros polideportivos y parques de Buenos Aires. Además, la Secretaría de Deportes ofrece actividades en estos espacios con inscripción previa.',
+    tip: 'En verano conviene ir temprano: las piletas públicas se llenan los fines de semana. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'polideportivo-costa-rica': {
+    about: 'Es uno de los polideportivos del Gobierno de la Ciudad y está en la avenida de los Constituyentes y Chorroarín. Forma parte de las sedes de las piletas públicas que abren en verano y de la red donde la Secretaría de Deportes dicta actividades con inscripción previa. Queda en el límite entre La Paternal, Villa Pueyrredón y Villa Urquiza.',
+    tip: 'Preguntá por las clases abiertas de la Ciudad antes de ir, porque piden inscripción. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'polideportivo-pomar': {
+    about: 'Es un polideportivo del Gobierno de la Ciudad ubicado en Mercedes 1300. La Ciudad lo incluye entre las sedes de las piletas públicas de verano, que se suman a las de los grandes parques. Es una opción del oeste porteño para pasar el día al aire libre sin ir a un club.',
+    tip: 'Llevá ojotas, gorra y repelente; es un espacio abierto. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'polideportivo-santojanni': {
+    about: 'Funciona en Patrón 6222 y es una de las sedes de las piletas públicas de verano de la Ciudad. Según el comunicado oficial, para entrar a la pileta de Martín Fierro, Santojanni y Pereyra hace falta reservar un turno. Es una de las alternativas del oeste para refrescarse en los meses de calor.',
+    tip: 'Sacá el turno antes de ir: sin reserva no se puede entrar a la pileta. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'polideportivo-dorrego': {
+    about: 'Está en Lisandro de la Torre y Monte y es una de las sedes de las piletas públicas que habilita la Ciudad en verano. Se suma a la red de polideportivos de Buenos Aires donde la Secretaría de Deportes ofrece actividades con inscripción previa.',
+    tip: 'Puede combinarse con una vuelta por la Feria de Mataderos, que queda cerca. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'polideportivo-martin-fierro': {
+    about: 'Funciona en Oruro 1300 y es una de las sedes de las piletas públicas de verano de la Ciudad. El comunicado oficial aclara que para ingresar a la pileta de Martín Fierro hace falta reservar un turno, igual que en Santojanni y Pereyra. Queda en San Cristóbal, cerca del límite con Parque Patricios.',
+    tip: 'Reservá el turno con anticipación. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'polideportivo-pereyra': {
+    about: 'Está en Vélez Sarsfield 1271 y es una de las sedes de las piletas públicas que abre la Ciudad en verano. Para ingresar a la pileta de Pereyra, Martín Fierro y Santojanni se necesita un turno reservado, según el comunicado oficial. Es una de las opciones del sur de Buenos Aires para pasar un día de calor.',
+    tip: 'Reservá con tiempo: los cupos son limitados. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/las-piletas-publicas-portenas-extienden-su-horario',
+  },
+  'skatepark-plaza-haiti': {
+    about: 'Es uno de los 16 skateparks públicos que construyó la Ciudad, en la Plaza República de Haití, en Palermo. En mayo de 2026 fue sede de un evento abierto de la Liga de Deportes Urbanos, con competencias y demostraciones de skate, básquet 3x3, parkour, tricking y breaking, con más de 300 deportistas esperados. Es un espacio de acceso libre.',
+    tip: 'Mirá la agenda del Gobierno de la Ciudad por si hay una fecha de la liga. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/llega-la-liga-de-deportes-urbanos-palermo-y-mas-de-300-deportistas',
+  },
+  'circuito-ex-velodromo-bowl': {
+    about: 'La Ciudad restauró el circuito del ex Velódromo Belisario Roldán, dentro del Parque Tres de Febrero, en Palermo. La obra incluyó un bowl de hormigón de 500 m² pensado para andar en skate. Se suma a la red de skateparks y espacios deportivos de la Ciudad.',
+    tip: 'Aprovechá para recorrer los Bosques de Palermo antes o después. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/llega-la-liga-de-deportes-urbanos-palermo-y-mas-de-300-deportistas',
+  },
+  'skatepark-figueroa-alcorta-juramento': {
+    about: 'Figura entre los espacios deportivos públicos de la Ciudad como skatepark en el cruce de la avenida Figueroa Alcorta y la avenida Juramento, en Belgrano. Forma parte de la red de skateparks que el Gobierno porteño fue sumando en distintos barrios, junto con el de Núñez y el de Palermo.',
+    tip: 'Llevá casco y protecciones; el lugar está sobre una avenida con mucho tránsito. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
+  },
+  'skatepark-villa-luro': {
+    about: 'Se inauguró el 16 de septiembre de 2023 bajo la autopista, en Rivadavia y Cervantes. Tiene tres pistas: Bowl Pro, Street y una adaptada. En la apertura hubo un sector de comidas con food trucks, música en vivo, demostraciones de skate y skate adaptado, y clases de skate y roller freestyle.',
+    tip: 'La pista adaptada lo hace más inclusivo que otros skateparks. Confirmá días y horarios en la fuente.',
+    source: 'https://www.buenosaires.gob.ar/noticias/veni-descubrir-el-nuevo-skatepark-de-villa-luro',
+  },
+  'skatepark-mataderos': {
+    about: 'Según la lista oficial de espacios deportivos de la Ciudad, en Av. Directorio 6250, en Mataderos, hay un skatepark acompañado por postas aeróbicas. Es uno de los pocos espacios deportivos con pista de skate en el oeste porteño. Figura en la lista oficial de espacios deportivos al aire libre de la Ciudad.',
+    tip: 'Combinalo con una vuelta por la Feria de Mataderos, que queda cerca. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
+  },
+  'skatepark-villa-devoto': {
+    about: 'Aparece en la lista oficial de espacios deportivos de la Ciudad: un skatepark en la avenida Francisco Beiró y San Nicolás, en Villa del Parque. Es parte de la red de skateparks públicos distribuidos por los barrios, en este caso en el oeste porteño. Figura en la lista oficial de espacios deportivos al aire libre de la Ciudad.',
+    tip: 'Podés sumar un café en Devoto después de patinar. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
+  },
+  'skatepark-nunez-manuela-pedraza': {
+    about: 'Según la lista oficial de la Ciudad, en Manuela Pedraza 2760, en Núñez, hay un skatepark y un playón deportivo. Es uno de los espacios de skate públicos del norte porteño, cercano al polideportivo Manuela Pedraza. Figura en la lista oficial de espacios deportivos al aire libre de la Ciudad.',
+    tip: 'Podés combinarlo con el Parque Sarmiento, que está a unas cuadras. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
+  },
+  'skatepark-villa-lugano': {
+    about: 'En el Barrio Lugano I y II, en Villa Lugano, la Ciudad suma un skatepark en un espacio deportivo que también tiene canchas de fútbol tenis, calistenia y mesas de ping pong. Es parte de la red de espacios deportivos públicos del sur de Buenos Aires.',
+    tip: 'Va bien un fin de semana con mate, pelota y tabla. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
+  },
+  'jobs-bar-palermo': {
+    about: 'Está en El Salvador 4139, en Palermo. Time Out lo incluye entre los bares con juegos de la Ciudad: tiene flippers, arcades como Daytona, máquinas de baile y tejos. Es la sede de Palermo de una cadena de bares de juegos que también tiene locales en Boedo y Núñez. Figura en una guía de Time Out Buenos Aires.',
+    tip: 'Funciona mejor en grupo; ir temprano ayuda a conseguir máquinas libres. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-juegos-arcade-maquinitas-pinball-bowling-juegos-mesa',
+  },
+  'volteretas-circo': {
+    about: 'Funciona en Nicasio Oroño 566. Time Out la destaca en su guía de planes con chicos de diciembre de 2025: ofrece clases de circo, con telas, trapecio y equilibrio, y también juego libre para chicos de 1 a 13 años. Es una propuesta distinta de las colonias deportivas clásicas. Figura en una guía de Time Out Buenos Aires.',
+    tip: 'Consultá en la fuente qué clases hay por edad. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-con-chicos-verano-ninos-planes-actividades-piletas-parques-diversion',
+  },
+  'plaza-aristobulo-del-valle': {
+    about: 'Es una de las plazas deportivas del oeste: según la lista oficial de la Ciudad tiene calistenia, canchas de fútbol y fútbol tenis y un playón deportivo, y también mesas de ping pong. El programa Plazas Activas dicta ahí clases gratuitas de gimnasia y ritmos, con inscripción previa, con punto de encuentro en Campana y Marcos Sastre.',
+    tip: 'Llevá raquetas y pelota; los fines de semana se arma mucho movimiento. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
+  },
+  'plaza-las-toscaneras': {
+    about: 'Está en Villa Real y es una de las sedes del programa Plazas Activas de la Ciudad, que ofrece clases gratuitas de gimnasia y Newcom con inscripción previa. Time Out la menciona como uno de los espacios donde, de manera ocasional, el club Newbery Combate Medieval entrena en la vía pública.',
+    tip: 'Mirá antes si hay entrenamiento de combate medieval, que se ve de afuera. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-plazas-actividades-combate-medieval-voguing-talleres-slackline',
+  },
+  'estadio-islas-malvinas': {
+    about: 'Es el estadio de Club Atlético All Boys, en Monte Castro: el club recibió el terreno en 1959 entre Mercedes, Miranda, Chivilcoy y Álvarez Jonte, y lo inauguró el 28 de septiembre de 1963. Desde 1982 lleva el nombre Islas Malvinas. Además de partidos, es escenario recurrente de recitales.',
+    tip: 'Mirá el fixture de All Boys o la cartelera de recitales antes de ir; fuera de esos días es una cancha de barrio para ver desde afuera. Confirmá fechas en la fuente.',
+    source: 'https://es.wikipedia.org/wiki/Estadio_Islas_Malvinas',
+  },
+  'plaza-don-bosco': {
+    about: 'Es una plaza de Monte Castro que Billiken cita entre los puntos más representativos del barrio, y como uno de sus espacios verdes más antiguos y renovados. Queda cerca de la zona de Elpidio González, donde también está el Centro Cultural El Taller.',
+    tip: 'Combinala con el Centro Cultural El Taller y una pizza de El Fortín para armar una tarde de barrio en Monte Castro.',
+    source: 'https://billiken.lat/historia/por-que-el-barrio-de-monte-castro-se-llama-asi/',
+  },
+  'iglesia-transparente': {
+    about: 'Es un templo de la Iglesia Cristiana Evangélica en Tinogasta 5850, Villa Real, obra del arquitecto Murillo Luque, construida entre 1969 y 1970. Tiene arquitectura moderna con hormigón a la vista y recibe su nombre porque sus ventanales de acrílico de colores dejan ver el interior desde la calle.',
+    tip: 'Se disfruta desde la vereda, sobre todo con luz natural; es un templo en funcionamiento, así que respetá los cultos y consultá en la fuente.',
+    source: 'https://buenosaires.gob.ar/gcaba_historico/noticias/historias-de-mi-comuna-la-iglesia-transparente',
+  },
+  'plaza-juan-b-teran': {
+    about: 'Es la plaza más grande de Villa Real: ocupa más de 21.000 m² entre las calles Nogoyá, Gordillo, Melincué y Juan E. Martínez. Lleva el nombre de Juan B. Terán, fundador y primer rector de la Universidad de Tucumán.',
+    tip: 'Es un buen punto de partida para caminar el barrio: de ahí se llega a pie al Museo del Automóvil y a la Plaza Las Toscaneras.',
+    source: 'https://es.wikipedia.org/wiki/Villa_Real_(Buenos_Aires)',
+  },
+  'plaza-de-la-bandera-velez': {
+    about: 'Es una plaza de Vélez Sarsfield ubicada entre las avenidas Juan B. Justo y Gaona y la calle Belén, según la lista de lugares de interés del barrio. Es un espacio verde de escala barrial, ideal para una pausa en una zona de casas bajas.',
+    tip: 'Sumala a una vuelta por Vélez Sarsfield junto al Teatro Gran Rivadavia o al Centro Cultural La Casita de la Selva.',
+    source: 'https://es.wikipedia.org/wiki/V%C3%A9lez_S%C3%A1rsfield_(Buenos_Aires)',
+  },
+  'plaza-lavalle': {
+    about: 'Está entre Talcahuano y Viamonte, frente al Palacio de Tribunales. Según la lista oficial de la Ciudad tiene calistenia, cancha de fútbol tenis y mesas de teqball, y el patio de juegos incluye hamacas con forma de bailarinas. Es una plaza céntrica donde se mezclan empleados, estudiantes y chicos.',
+    tip: 'Va bien después de ver el Teatro Colón, que queda a una cuadra. Confirmá días y horarios en la fuente.',
+    source: 'https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos',
+  },
+  'parque-de-la-estacion-balvanera': {
+    about: 'Está en Perón y Gallo, cerca de la estación Once. La lista oficial de espacios deportivos de la Ciudad le asigna un playón deportivo, y según Time Out en la plaza se practican voguing y ajedrez. Es un espacio verde en un barrio muy comercial, que se usa para actividades al aire libre.',
+    tip: 'Combinalo con una vuelta por el Abasto o Once. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-plazas-actividades-combate-medieval-voguing-talleres-slackline',
+  },
+  'plaza-rusia': {
+    about: 'Está en La Pampa y Dragones, cerca del Lago de Regatas. Time Out destaca sus mangrullos de tres torres, las hamacas, las lomadas y los toboganes, con piso antigolpes y zonas separadas por edades. Es una de las plazas de juegos más completas de la zona norte.',
+    tip: 'Combinala con el Lago de Regatas o el Parque Saint Tropez. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'plaza-las-canitas': {
+    about: 'Está en Báez y la avenida Dorrego, en Las Cañitas. Time Out destaca sus montañitas, túneles, juegos de equilibrio, toboganes y hamacas, y su amplio espacio verde para andar en bici, patines o jugar a la pelota. Es un buen punto para una tarde con chicos en la zona.',
+    tip: 'Tiene mucho espacio libre para correr; llevá pelota o bici. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles',
+  },
+  'casa-gerbera': {
+    about: 'Está en Estados Unidos 4167, en Boedo. Time Out la recomendó en su guía de planes con chicos para el verano: ofrece cine club infantil, talleres de teatro y juegos con palabras y cuentos, con actividades para chicos desde los 4 años y con inscripción previa. Es una propuesta chica y barrial, lejos de las colonias grandes.',
+    tip: 'Consultá la programación y las vacantes con anticipación, porque la inscripción es previa. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-con-chicos-verano-ninos-planes-actividades-piletas-parques-diversion',
+  },
+  'plaza-unidad-latinoamericana': {
+    about: 'Time Out la incluye en su nota de actividades originales en plazas porteñas porque es uno de los espacios donde ensayan murgas y batucadas. Sirve para cruzarse con grupos barriales que practican percusión y baile al aire libre, algo muy porteño que no figura en las guías clásicas.',
+    tip: 'Los ensayos suelen verse mejor a la tarde; llevá mate y paciencia, porque los horarios cambian. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/que-hacer-plazas-actividades-combate-medieval-voguing-talleres-slackline',
+  },
+  'parque-las-heras': {
+    about: 'Ocupa el espacio entre las avenidas Las Heras y Coronel Díaz, y las calles Salguero y Juncal. Time Out lo recomienda por sus grandes zonas de césped, las panaderías cercanas y un banco de respaldo muy alto que se volvió punto de fotos. La Ciudad también lo lista entre los espacios con mesas de ping pong.',
+    tip: 'Armá un picnic con algo de las panaderías de la zona. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/lugares-ideales-para-tomar-mate-al-aire-libre-en-buenos-aires',
+  },
+  'parque-naciones-unidas': {
+    about: 'Está entre Figueroa Alcorta, las vías del ferrocarril, la Facultad de Derecho y Brigadier General Juan Facundo Quiroga. Time Out lo recomienda como un espacio abierto frente a la escultura de la Floralis Genérica, buen lugar para tomar mate al aire libre y mirar la flor de acero que cambia con la luz.',
+    tip: 'Ideal al atardecer, cuando la flor refleja el cielo. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/lugares-ideales-para-tomar-mate-al-aire-libre-en-buenos-aires',
+  },
+  'plaza-sucre-parques-nacionales': {
+    about: 'Está entre Sucre, la avenida Figueroa Alcorta, Echeverría y Castañeda. Time Out la describe como una plaza de tamaño mediano, buena para chicos y con bares alrededor. En el centro tiene una escultura inconclusa, El sueño del lector, que le da identidad al lugar.',
+    tip: 'Aprovechá los bares de la zona para hacer una pausa. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/lugares-ideales-para-tomar-mate-al-aire-libre-en-buenos-aires',
+  },
+  'plaza-primero-de-mayo': {
+    about: 'Está en la avenida Hipólito Yrigoyen y Pasco, en Balvanera. La lista oficial de espacios deportivos de la Ciudad le asigna un playón deportivo y postas aeróbicas, y es sede de Plazas Activas, con clases gratuitas para personas mayores de 50 con inscripción previa. Es un espacio verde cerca del Congreso y del barrio de Once.',
+    tip: 'Llevá ropa cómoda si querés sumarte a una clase; piden inscripción antes. Confirmá días y horarios en la fuente.',
+    source: 'https://www.iprofesional.com/recreo/405798-en-que-lugares-de-la-ciudad-puedo-hacer-deportes-gratis',
+  },
+
+  'rojo-tango': {
+    about: 'Espectáculo de tango en Puerto Madero, con propuesta gastronómica propia en el mismo lugar. Queda en Martha Salotti 445, en Puerto Madero. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'Combinalo con una caminata por los diques de Puerto Madero, que ya está en la guía.',
+    source: 'https://www.rojotango.com/',
+  },
+  'gala-tango': {
+    about: 'Show de tango tradicional con cena y clases de tango, en pleno centro porteño. Queda en 5 de Julio 434, en Monserrat. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'Queda a unas cinco cuadras de Plaza de Mayo: sirve para armar una noche de tango después de caminar el centro histórico.',
+    source: 'https://galatango.com/',
+  },
+  'casa-sofia': {
+    about: 'Casa de cultura y política de Palermo, sobre la calle Fitz Roy. Queda en Fitz Roy 1327, en Palermo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Antes de ir, mirá en su sitio qué actividad hay ese día: el espacio funciona por propuestas.',
+    source: 'https://casasofia.org.ar/',
+  },
+  'centro-cultural-rojas': {
+    about: 'Centro cultural de la UBA sobre Corrientes, con espacio escénico, sala de cine y talleres. Queda en Av. Corrientes 2038, en Balvanera. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Es un plan para armar sobre Corrientes: después podés seguir por las librerías y teatros de la avenida.',
+    source: 'https://www.rojas.uba.ar/',
+  },
+  'emergente-club-almagro': {
+    about: 'Centro cultural con tres sedes: shows, fiestas, teatro y comunidad, con base en Almagro. Queda en Francisco Acuña de Figueroa 1030, en Almagro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Tiene más de una sede: confirmá en su sitio cuál es la de la actividad que te interesa.',
+    source: 'https://elemergente.com.ar/',
+  },
+  'congo-club-cultural': {
+    about: 'Club cultural con salón grande, jardín arbolado y patio techado: bar con música en vivo y espacio al aire libre. Queda en Honduras 5329, en Palermo. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'El jardín lo hace buen plan de noche templada; mirá la agenda de shows en su sitio antes de ir.',
+    source: 'https://congoclubcultural.com.ar/',
+  },
+  'chela-parque-patricios': {
+    about: 'Espacio de cultura, comunidad y tecnología en Parque Patricios, con música y propuestas colectivas. Queda en Iguazú 451, en Parque Patricios. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Parque Patricios es el barrio del Distrito Tecnológico: podés sumar una vuelta por el parque.',
+    source: 'https://chela.org.ar/',
+  },
+  'centro-cultural-espana-buenos-aires': {
+    about: 'Centro cultural con programación de cine, diversidad y géneros, y otras propuestas que se consultan por fecha. Queda en Paraná 1159, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Su agenda se filtra por fecha en el sitio oficial: elegí el día y mirá qué hay antes de ir.',
+    source: 'https://cceba.aecid.es/',
+  },
+  'panda-rojo-espacio-cultural': {
+    about: 'Espacio cultural cerca de la estación Once, con talleres, clases, seminarios y festivales. Queda en Sarmiento 3096, en Balvanera. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Está a metros de la línea Sarmiento: llegar en tren o subte es lo más fácil.',
+    source: 'https://pandarojo.com.ar/',
+  },
+  'sociedad-luz': {
+    about: 'Espacio de Barracas con biblioteca y sala escénica, que organiza ciclos de cine y encuentros. Queda en Suárez 1301, en Barracas. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá si hay ciclo de cine esa semana y combinalo con una vuelta por Barracas.',
+    source: 'https://sociedadluz.org.ar/',
+  },
+  'calvaresi-contemporaneo': {
+    about: 'Galería de arte contemporáneo en San Telmo: un espacio de encuentro entre distintos lenguajes artísticos. Queda en Defensa 1136, en San Telmo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda sobre Defensa: sumala a la vuelta por la feria y los anticuarios de San Telmo.',
+    source: 'https://www.calvaresicontemporaneo.com/',
+  },
+  'fundacion-beethoven': {
+    about: 'Fundación con auditorio que ofrece espectáculos, talleres, muestras y festivales. Queda en Av. Santa Fe 1452, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Revisá su cartelera: los conciertos y ciclos cambian cada semana.',
+    source: 'https://fundacionbeethoven.com.ar/',
+  },
+  'barro-arte-contemporaneo': {
+    about: 'Galería de arte contemporáneo en La Boca, con muestras con curaduría que cambian durante el año. Queda en Caboto 531, en La Boca. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Combinala con Caminito, la Fundación Proa y la Usina del Arte, que están cerca.',
+    source: 'https://www.barro.cc/',
+  },
+  'cafe-vinilo': {
+    about: 'Café concert de Palermo con shows de música en vivo de distintos géneros todas las noches. Queda en Gorriti 3780, en Palermo. La programación cambia seguido: confirmala en su sitio oficial antes de ir.',
+    tip: 'Mirá la programación y comprá la entrada en su sitio oficial antes de ir.',
+    source: 'https://cafevinilo.com.ar/',
+  },
+  'fundacion-klemm': {
+    about: 'Fundación de arte en Retiro que organiza muestras y el Premio Klemm. Queda en Av. Marcelo T. de Alvear 626, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda a pasos de la Plaza San Martín: se combina bien con un paseo por Retiro.',
+    source: 'https://www.klemm.org.ar/',
+  },
+  'artexarte': {
+    about: 'Espacio de exposiciones de Villa Crespo, con muestras y el Premio ArtexArte. Queda en Lavalleja 1062, en Villa Crespo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá la muestra actual en su sitio y seguí la tarde por las calles de Villa Crespo.',
+    source: 'https://artexarte.com.ar/',
+  },
+  'galeria-jorge-mara-la-ruche': {
+    about: 'Galería de arte de Recoleta con exposición actual, artistas representados y ferias. Queda en Paraná 1133, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Sobre la calle Paraná hay otras galerías: Otto está en la misma cuadra.',
+    source: 'https://www.jorgemaralaruche.com.ar/',
+  },
+  'galeria-rolf-art': {
+    about: 'Galería de arte de Retiro con muestras individuales y presencia en ferias internacionales. Queda en Esmeralda 1353, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Esmeralda 1357 es la galería Vasari: dos galerías en una misma vereda.',
+    source: 'https://rolfart.com.ar/',
+  },
+  'galeria-vasari': {
+    about: 'Galería que exhibe artistas argentinos desde las vanguardias de 1960 hasta la actualidad. Queda en Esmeralda 1357, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda pegada a Rolf Art: se pueden recorrer las dos en la misma visita.',
+    source: 'https://www.galeriavasari.com.ar/',
+  },
+  'galeria-otto': {
+    about: 'Galería de arte de Recoleta sobre la calle Paraná, con muestras de artistas actuales. Queda en Paraná 1158, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda a pocos metros de Jorge Mara - La Ruche: podés ver las dos en la misma recorrida.',
+    source: 'https://ottogaleria.com/',
+  },
+  'galeria-praxis': {
+    about: 'Galería fundada en 1977 por Miguel Kehayoglu, con sede en Buenos Aires y Nueva York. Queda en Arenales 1311, en Retiro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda cerca de la Plaza San Martín y de las galerías de Esmeralda.',
+    source: 'https://www.praxis-art.com/',
+  },
+  'galeria-ruth-benzacar': {
+    about: 'Galería fundada en 1965 por Ruth Benzacar, comprometida con el arte contemporáneo argentino. Queda en Juan Ramírez de Velasco 1287, en Villa Crespo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Revisá su sitio: muestra la exposición actual y las próximas.',
+    source: 'https://ruthbenzacar.com/',
+  },
+  'mcmc-galeria': {
+    about: 'Galería de Palermo, sobre Figueroa Alcorta, que participa en ferias de arte como arteba. Queda en Av. Figueroa Alcorta 3032, en Palermo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda sobre Figueroa Alcorta, cerca del MALBA, que está en la guía.',
+    source: 'https://mcmcgaleria.com/',
+  },
+  'galerias-witcomb': {
+    about: 'Galería de arte argentino y latinoamericano que además convoca el Premio Witcomb de las Artes Visuales. Queda en Rodríguez Peña 1050, en Recoleta. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Está cerca de Santa Fe y Callao: podés sumarla a una tarde por Recoleta.',
+    source: 'https://galeriaswitcomb.com.ar/',
+  },
+  'museo-barrio-de-flores': {
+    about: 'El primer museo dedicado a un barrio de Buenos Aires: historia, objetos y patrimonio de San José de Flores. Queda en Coronel Ramón L. Falcón 1893, en Flores. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Combinalo con la Plaza Flores y la Basílica de San José de Flores, que están en la guía.',
+    source: 'https://museobarriodeflores.com.ar/',
+  },
+  'museo-casa-ricardo-rojas': {
+    about: 'Casa del escritor Ricardo Rojas convertida en museo, con ciclos de lectura y actividades. Queda en Charcas 2837, en Recoleta. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Fijate si hay ciclos de lectura o actividades especiales el día que querés ir.',
+    source: 'https://museorojas.cultura.gob.ar/',
+  },
+  'museo-emigracion-gallega': {
+    about: 'Museo de la Federación de Asociaciones Gallegas sobre la historia de la emigración gallega a la Argentina. Queda en Chacabuco 955, en San Telmo. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en San Telmo: sumalo a la vuelta por el barrio.',
+    source: 'https://www.fsgallegas.org.ar/',
+  },
+  'museo-del-holocausto': {
+    about: 'Museo que recuerda el Holocausto y trabaja la memoria y la educación, con visitas individuales y grupales. Queda en Montevideo 919, en Recoleta. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Mirá en su sitio cómo se coordinan las visitas antes de ir.',
+    source: 'https://www.museodelholocausto.org.ar/',
+  },
+  'museo-kosice': {
+    about: 'Taller del artista de vanguardia Gyula Kosice, con más de 200 obras originales de escultura cinética y arte con agua. Queda en Humahuaca 4662, en Almagro. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en Almagro: sumalo a una vuelta por el Abasto y Palermo.',
+    source: 'https://www.kosice.com.ar/',
+  },
+  'museo-malvinas': {
+    about: 'Museo sobre la historia y la causa de Malvinas, con actividades especiales en vacaciones de invierno. Queda en Núñez. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en el predio de la ex ESMA, donde también está el Espacio Memoria: hay más para ver en la misma zona.',
+    source: 'https://museomalvinas.cultura.gob.ar/',
+  },
+  'museo-mitre': {
+    about: 'Casona colonial de 1785 donde vivió Bartolomé Mitre, convertida en museo con su colección. Queda en San Martín 336, en San Nicolás. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda en el microcentro: combinalo con la Manzana de las Luces y la Plaza de Mayo.',
+    source: 'https://museomitre.cultura.gob.ar/',
+  },
+  'cinema-devoto': {
+    about: 'Cine de barrio en Villa Devoto, con cartelera de estrenos y venta de entradas por internet. Queda en Pedro Varela 4866, en Villa Devoto. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Un plan fácil para completar una tarde por Villa Devoto y la Plaza Arenales.',
+    source: 'https://web.cinemadevoto.com.ar/',
+  },
+  'espacio-aguirre': {
+    about: 'Sala de teatro y escuela de clown en Villa Crespo, con bar, funciones y muestras. Queda en Aguirre 1270, en Villa Crespo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Mirá en su sitio la cartelera y las muestras antes de ir.',
+    source: 'https://www.espacioaguirre.com.ar/',
+  },
+  'teatro-el-alambique': {
+    about: 'Centro cultural con teatro y espacio de formación, en Villa Pueyrredón. Queda en Griveo 2350, en Villa Pueyrredón. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Está en el noroeste de la Ciudad: confirmá el cómo llegar con el mapa antes de ir.',
+    source: 'https://teatroelalambique.com/',
+  },
+  'hasta-trilce': {
+    about: 'Sala teatral de Almagro con bar, formación y radio, que también organiza ciclos de tango. Queda en Maza 177, en Almagro. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'El bar sirve para llegar antes de la función; mirá la programación en su sitio.',
+    source: 'https://hastatrilce.com.ar/',
+  },
+  'tadron-teatro': {
+    about: 'Sala de teatro de Palermo con cartelera de espectáculos, cursos y talleres. Queda en Coronel Niceto Vega 4802, en Palermo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Hay ciclos con entrada libre y gratuita: mirá en su sitio cuáles son.',
+    source: 'https://www.tadronteatro.com.ar/',
+  },
+  'microteatro-buenos-aires': {
+    about: 'Obras de 15 minutos para unas 20 personas en salas muy chicas, un formato teatral íntimo. Queda en Serrano 1139, en Villa Crespo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Como cada obra dura poco, se pueden ver varias en una misma noche.',
+    source: 'https://www.microteatro.com.ar/',
+  },
+  'teatro-picadero': {
+    about: 'Teatro de Balvanera con bar, en una calle que lleva el nombre del autor de tangos. Queda en Enrique Santos Discépolo 1857, en Balvanera. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Mirá la cartelera en su sitio: cambia de una temporada a otra.',
+    source: 'https://www.teatropicadero.com.ar/',
+  },
+  'casa-brandon': {
+    about: 'Espacio cultural de Villa Crespo con proyecciones y actividades por la igualdad de derechos. Queda en Luis María Drago 236, en Villa Crespo. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá la programación del día en su sitio: algunas propuestas son a colaboración.',
+    source: 'https://brandon.org.ar/',
+  },
+  'espacio-cultural-san-andres': {
+    about: 'Espacio cultural de la Iglesia Presbiteriana San Andrés, en Monserrat, con calendario de eventos. Queda en Perú 352, en Monserrat. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Queda cerca de la Manzana de las Luces: se combina con una vuelta por Monserrat.',
+    source: 'https://sanandres.org.ar/',
+  },
+  'archibrazo': {
+    about: 'Centro cultural de Almagro que cuenta 60 años de imprenta, de 1966 a 2026. Queda en Mario Bravo 441, en Almagro. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Revisá en su sitio la actividad del día antes de ir.',
+    source: 'https://www.archibrazo.org/',
+  },
+  'la-galera-encantada': {
+    about: 'Sala de teatro de Palermo con funciones para escuelas y cursos durante el año. Queda en Humboldt 1591, en Palermo. La cartelera cambia seguido: mirá qué hay en su sitio oficial antes de ir.',
+    tip: 'Mirá en su sitio qué funciones hay antes de ir; algunas son pensadas para chicos.',
+    source: 'https://www.lagaleraencantada.com.ar/',
+  },
+  'museo-notarial': {
+    about: 'Museo del notariado argentino en Recoleta, que participa de la Noche de los Museos. Queda en Av. Callao 1542, en Recoleta. Antes de ir, mirá en su sitio oficial cómo organizar la visita.',
+    tip: 'Queda sobre Callao, a pasos del Cementerio de la Recoleta.',
+    source: 'https://www.museonotarial.org.ar/',
+  },
+  'cine-gaumont': {
+    about: 'Sala de cine del INCAA, a pocas cuadras del Congreso, con ciclos de cine argentino. Queda en Av. Rivadavia 1635, en San Nicolás. Lo que se ve y se hace cambia con el tiempo: mirá la programación actual en su sitio oficial antes de ir.',
+    tip: 'Mirá los ciclos y funciones en el sitio del INCAA antes de ir.',
+    source: 'https://www.incaa.gob.ar/',
+  },
+  'plaza-canada': {
+    about: 'Plaza Canadá es una plaza de 1,0 hectáreas en Retiro, registrado en el catastro de espacios verdes públicos de la Ciudad. Queda junto a la estación Retiro, a pasos de las terminales de trenes.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-de-las-victorias': {
+    about: 'Parque de las Victorias es un parque de 74,9 hectáreas en Villa Lugano, registrado en el catastro de espacios verdes públicos de la Ciudad. Es uno de los espacios verdes más extensos del sur de la Ciudad.',
+    tip: 'Es grande: mirá el mapa para elegir por qué entrada ir y llevá agua y mate.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'plaza-republica-oriental-del-uruguay': {
+    about: 'Plaza República Oriental del Uruguay es una plaza de 3,0 hectáreas en Recoleta, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-pioneros-de-la-antartida-argentina': {
+    about: 'Parque Pioneros de la Antártida Argentina es un parque de 4,1 hectáreas en Saavedra, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-de-flora-nativa-benito-quinquela-martin': {
+    about: 'Parque de Flora Nativa Benito Quinquela Martín es un parque de 2,4 hectáreas en La Boca, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-eva-duarte-de-peron': {
+    about: 'Parque Eva Duarte de Perón es un parque de 2,3 hectáreas en Puerto Madero, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'parque-padre-carlos-mugica': {
+    about: 'Parque Padre Carlos Mugica es un parque de 4,4 hectáreas en Saavedra, registrado en el catastro de espacios verdes públicos de la Ciudad. Es un espacio verde de barrio, para una pausa al aire libre.',
+    tip: 'Va bien para una pausa corta: llevá mate y combinala con otros planes del barrio.',
+    source: 'https://data.buenosaires.gob.ar/dataset/espacios-verdes',
+  },
+  'london-city': {
+    about: 'El edificio se levantó en 1890 para una sastrería y en 1910 lo reformaron con una fachada de hierro y vidrio y una gran cúpula. Funciona como café desde 1954 y fue punto de encuentro de poetas, artistas, políticos y periodistas. Según la ficha de la Ciudad, Julio Cortázar escribió acá la novela Los Premios.',
+    tip: 'Queda en la esquina de Avenida de Mayo y Perú, a pocos pasos de Plaza de Mayo: sirve de parada en un paseo por el Centro histórico. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/london-city',
+  },
+  'cafe-roma-la-boca': {
+    about: 'Abrió a principios del siglo XX (la ficha de la Ciudad lo fecha en 1905) como anexo de un almacén de ramos generales, y desde los años 50 funciona solo como bar. Estuvo cerrado entre 1998 y 2000. Conserva barra y vitrinas de madera, piso damero y ladrillo a la vista, y sus ventanales dan al barrio.',
+    tip: 'Es lugar de desayunos y meriendas, con medialunas y tostados: sirve para una pausa en un paseo por La Boca. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-la-boca',
+  },
+  'la-giralda': {
+    about: 'Abrió en 1930 como una pequeña lechería en el edificio Nordmann y su nombre homenajea a la torre de Sevilla. Cerró a fines de 2018 y, tras una restauración, volvió a abrir el 25 de agosto de 2021. Su producto emblemático es el chocolate caliente con churros, y la carta suma opciones para almorzar y cenar.',
+    tip: 'Fue punto de encuentro de artistas y de gente de teatro: sirve para un chocolate antes o después de una función sobre Corrientes. Confirmá días y horarios en la fuente.',
+    source: 'https://www.canal26.com/turismo/2026/09/21/abrio-en-1930-marco-las-noches-de-corrientes-y-hoy-es-una-institucion-el-bar-notable-famoso-por-sus-churros/',
+  },
+  'antonito-boedo': {
+    about: 'Antonito es una pizzería de Boedo que nació en los años 70 y era parada obligada de los hinchas después de los partidos de San Lorenzo. Cerró durante décadas y reabrió en abril de 2026 en la misma esquina de Carlos Calvo y avenida La Plata, con una carta corta y pizza al molde.',
+    tip: 'Pedí la fugazzeta rellena, que es de lo más destacado de la carta. Confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://www.canal26.com/historia/2026/04/27/boedo-vuelve-a-oler-a-pizza-la-mitica-pizzeria-de-los-anos-70-que-reabrio-y-revive-la-memoria-del-barrio/',
+  },
+  'bodegon-caballito': {
+    about: 'Funciona dentro de las instalaciones del Club Caballito Juniors, sobre Nicasio Oroño, a pocos metros del Parque Centenario. Es un bodegón de comida casera y tradicional: vacío, tortilla de papas, milanesas, ñoquis, rabas y postres caseros.',
+    tip: 'Se llena: reservá por teléfono o por sus redes. Después podés caminar al Parque Centenario, que queda cerca. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/mejores-bodegones-mengano-puchero-abreboca-el-globo',
+  },
+  'del-rio-cantina': {
+    about: 'Del Río Cantina está sobre el bulevar de la avenida García del Río, a dos cuadras del Parque Saavedra. Su carta se inspira en los bodegones con acento italiano: provoleta con tomates y nueces, pastas artesanales y un menú de mediodía.',
+    tip: 'Sirve para combinar con una vuelta por el Parque Saavedra. Reservá y confirmá días y horarios en su Instagram.',
+    source: 'https://www.c5n.com/lifestyle/la-cantina-que-conquisto-saavedra-y-sigue-sumando-platos-emblematicos-n229990',
+  },
+  'umbral-devoto': {
+    about: 'Umbral es una sandwichería de inspiración francesa que abrió a fines de julio de 2026 en Seis Esquinas, a tres cuadras de la Plaza Arenales. Tiene fachada bordó y mesas de madera, sándwiches artesanales con opción sin gluten y mucho pedido para llevar.',
+    tip: 'Combinalo con una caminata por las calles arboladas de Villa Devoto. Confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://www.c5n.com/lifestyle/donde-comer-sandwiches-artesanales-inspiracion-francesa-devoto-n251771',
+  },
+  'el-boliche-de-nico': {
+    about: 'Parrilla de barrio sobre la avenida de los Incas, cerca de la estación De los Incas - Parque Chas de la línea B. Su plato estrella es el bife de chorizo mariposa, y también hay matambre a la pizza, milanesas, sándwiches y pastas en porciones grandes, pensadas para compartir.',
+    tip: 'Se llena al mediodía y a la noche: reservá por WhatsApp. Confirmá días y horarios en la fuente.',
+    source: 'https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
 export const BARRIO_INTROS: Readonly<Record<string, string>> = {
+  Coghlan:
+    'Coghlan es un barrio chico de casas de estilo inglés alrededor de su estación del tren Mitre. Tiene una torre de ladrillo que parece un obelisco, el Centro Ana Frank y el bodegón de club El Tábano, todo a pasos de plazoletas y calles tranquilas.',
   Palermo:
     'Palermo es el barrio más grande de Buenos Aires y el más verde: los Bosques, el Rosedal, el Jardín Japonés y el Botánico conviven con museos como el MALBA y el Planetario, y con Palermo Soho, el centro del diseño y la noche porteña.',
   'La Boca':
@@ -2004,7 +3777,7 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   'Puerto Madero':
     'Puerto Madero es el antiguo puerto reciclado: diques, docks de ladrillo, el Puente de la Mujer y, al lado, la Reserva Ecológica Costanera Sur, el mejor lugar para caminar junto al río.',
   Almagro:
-    'Almagro es barrio de cafés y de tango: la Confitería Las Violetas, el bar El Banderín con sus banderines de fútbol, La Catedral Club para bailar, la sala Timbre 4 y cervecerías para el after office.',
+    'Almagro es barrio de cafés y de tango: la Confitería Las Violetas, el bar El Banderín con sus banderines de fútbol, La Catedral Club para bailar, la sala Timbre 4 y cervecerías para el after office, como Hormiga Negra, sobre Lavalle.',
   Boedo:
     'Boedo es el barrio del tango Sur: la Esquina Homero Manzi en San Juan y Boedo, el Café Margot y, a pasos, Timbre 4, una de las grandes salas del teatro independiente.',
   Mataderos:
@@ -2055,6 +3828,28 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
     'Villa Pueyrredón queda en el límite con Villa Urquiza y Saavedra, y suma propuestas de barrio como el Bodegón 17 de Agosto y la pizzería a leña La Casa Blanca de Habana, en la esquina de Nazca y Habana.',
   'Villa Soldati':
     'Villa Soldati es el barrio del Parque de la Ciudad, con la Torre Espacial y entrada libre, y de la Reserva Ecológica Lago Lugano, con senderos, miradores y más de 150 especies de aves: dos paseos al aire libre para ir con chicos.',
+  'Villa Riachuelo':
+    'Villa Riachuelo es el barrio más austral de la ciudad, sobre el Riachuelo: el Autódromo Oscar y Juan Gálvez, inaugurado en 1952, y el Kartódromo, un circuito para manejar un kart sin salir de la Capital.',
   'Nueva Pompeya':
     'Nueva Pompeya es el barrio del tango: el santuario, las esquinas que nombran las letras y bares de barrio como El Buzón.',
+  Retiro:
+    'Retiro es la puerta del centro y de los trenes: la Plaza San Martín en barranca, el Museo Fernández Blanco en el Palacio Noel, el Museo de la Inmigración, cafés de especialidad y coctelerías como Florería Atlántico o el Sky Bar del Pulitzer.',
+  'San Nicolás':
+    'San Nicolás es el barrio del teatro y de la noche del centro: el Teatro Colón, los teatros de Corrientes como el Gran Rex y el Maipo, pizzerías de siempre como Güerrín y Las Cuartetas, y bares notables como La Ideal.',
+  'San Cristóbal':
+    'San Cristóbal es un barrio de bodegones y esquinas con historia: la heladería Saverio, abierta desde 1909, el Bar de Cao, Miramar sobre la avenida San Juan y el Club Gricel, con milongas durante la semana.',
+  Constitución:
+    'Constitución es el portal del sur: la estación y la Plaza Constitución, terminal del tren Roca, y el bodegón El Nuevo Castel\'s sobre la avenida Entre Ríos, con porciones para compartir.',
+  Agronomía:
+    'Agronomía es un barrio tranquilo del oeste con dos planes muy distintos: el Barrio Rawson, el rincón de Cortázar, con sus casitas de los años treinta y calles curvas, y el parque acuático del Club Comunicaciones.',
+  'Villa General Mitre':
+    'Villa General Mitre es un barrio de pizzerías y cantinas de toda la vida: Gino, con su torta de ricota desde 1943, Chichilo, la cantina italiana de 1956 sobre la calle Camarones, y el Centro Cultural La Paternal, sobre Caracas.',
+  'Monte Castro':
+    'Monte Castro es un barrio de casas bajas del oeste porteño con varios planes de cercanía: El Fortín, la pizzería familiar de 1962 en Álvarez Jonte y Lope de Vega, famosa por su torta de ricota al horno de leña, el Centro Cultural El Taller, de la red de centros culturales de la Ciudad, sobre Elpidio González, la Plaza Don Bosco y el Estadio Islas Malvinas de All Boys, inaugurado en 1963.',
+  'Vélez Sarsfield':
+    'Vélez Sarsfield es un barrio del oeste con una sala de teatro de las grandes, un centro cultural y una plaza de barrio: el Teatro Gran Rivadavia, cine teatro de 1949 reabierto en 2015 sobre la avenida Rivadavia, el Centro Cultural La Casita de la Selva, sobre la calle La Selva y la Plaza de la Bandera.',
+  'Villa Lugano':
+    'Villa Lugano es un barrio del sur porteño de plazas y centros culturales: la Plaza Mundialista, con estrellas gigantes y calesita, la Plaza Nicolás Granada, el skatepark del Barrio Lugano I y II y tres centros culturales de la Ciudad, CEPNA, Castagnino y Saladiyo.',
+  'Villa Real':
+    'Villa Real es un barrio tranquilo del oeste con planes muy distintos: el Museo del Automóvil, en Irigoyen 2265, con coches de época y los de Fangio y Oscar Gálvez, la Plaza Las Toscaneras, sede de Plazas Activas con clases gratuitas al aire libre, la Plaza Juan B. Terán, la más grande del barrio, y la Iglesia Transparente, de hormigón a la vista y ventanales de colores, en Tinogasta 5850.',
 };

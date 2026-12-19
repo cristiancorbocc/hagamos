@@ -6,17 +6,15 @@ import { CardPhoto } from "../components/CardPhoto";
 import { PageHeading } from "../components/PageHeading";
 import { useCardImage } from "../components/PhotoScope";
 import { SumarASalida } from "../components/SumarASalida";
-import { decodeVoto, votarShareUrl } from "../salida/miSalida";
+import { decodeVoto } from "../salida/miSalida";
 import { resolveStop, type ResolvedStop } from "../salida/resolve";
 import { Link } from "../router";
-import { SITE_URL } from "../config/site";
 
 const noSubscribe = () => () => undefined;
 
-/** Una opción de la votación: foto, tipo, barrio, cuándo y "Voto por esta". */
-function Opcion({ r, n, url }: { r: ResolvedStop; n: number; url: string }) {
+/** Un plan de la lista recibida: foto, tipo, barrio, cuándo y "+ Mi lista". */
+function Opcion({ r, n }: { r: ResolvedStop; n: number }) {
   const img = useCardImage(`${r.stop.k}-${r.stop.id}`, r.clave, r.photo);
-  const voto = `Voto por la ${n}: ${r.title}.\n${url}`;
   return (
     <li>
       <article className="card voto-opcion" aria-labelledby={`voto-${n}`}>
@@ -43,20 +41,6 @@ function Opcion({ r, n, url }: { r: ResolvedStop; n: number; url: string }) {
         <p className="event-where">{r.where}</p>
         {r.when && <p className="event-when">{r.when}</p>}
         <div className="card-actions">
-          <a
-            className="btn btn--primary btn--small"
-            href={`https://wa.me/?text=${encodeURIComponent(voto)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-ev="vote"
-            data-ev-type={r.stop.k}
-            data-ev-id={r.stop.id}
-          >
-            Voto por esta
-            <span className="visually-hidden">
-              : {r.title}, responder por WhatsApp (se abre en otra pestaña)
-            </span>
-          </a>
           <SumarASalida kind={r.stop.k} id={r.stop.id} title={r.title} small />
         </div>
       </article>
@@ -65,8 +49,9 @@ function Opcion({ r, n, url }: { r: ResolvedStop; n: number; url: string }) {
 }
 
 /**
- * /votar?p=l-…,e-…,x-… (dueño, 06/12/2026): "¿Cuál hacemos?". Sin backend ni base de datos: el link trae las 2 a 4
- * opciones y cada amigo vota contestando en el chat del grupo. Los ids que no existen se ignoran.
+ * /votar?p=l-…,e-…,x-… (06/12/2026): nació como votación. Desde el 16/12/2026 ya no se vota (dueño: "no los hagas votar,
+ * solo que quede mandar la lista por WhatsApp"): los links que ya circulan muestran los planes recibidos, cada uno con su
+ * ficha y "+ Mi lista". Los ids que no existen se ignoran.
  */
 export function VotarPage() {
   // En el HTML pre-armado no hay opciones (no tiene ?p=): se leen después de hidratar, así no hay desfase.
@@ -79,26 +64,25 @@ export function VotarPage() {
   const stops: Stop[] = ready
     ? decodeVoto(new URLSearchParams(search).get("p"))
     : [];
-  const url = stops.length ? votarShareUrl(stops, SITE_URL) : "";
   const opciones = stops
     .map((s) => resolveStop(s))
     .filter((r): r is ResolvedStop => r !== null);
   if (!ready)
     return (
       <div className="votar">
-        <PageHeading title="¿Cuál hacemos?" />
+        <PageHeading title="Te pasaron estos planes" />
         <p role="status">Cargando las opciones…</p>
       </div>
     );
   return (
     <div className="votar">
-      <PageHeading title="¿Cuál hacemos?" />
-      {opciones.length >= 2 ? (
+      <PageHeading title="Te pasaron estos planes" />
+      {opciones.length >= 1 ? (
         <>
           <p className="lead lead--small">
-            Te mandaron {opciones.length} opciones para salir. Mirá cuál te
-            tienta y votá: el voto vuelve al chat del grupo. Horarios y
-            entradas, siempre en la fuente de cada una.
+            Tocá cada uno para ver la ficha. Si te copa, sumalo a tu lista y
+            mandá la tuya al grupo. Horarios y entradas, siempre en la fuente de
+            cada uno.
           </p>
           <ul className="card-list voto-lista">
             {opciones.map((r, i) => (
@@ -106,25 +90,23 @@ export function VotarPage() {
                 key={`${r.stop.k}:${r.stop.id}`}
                 r={r}
                 n={i + 1}
-                url={url}
               />
             ))}
           </ul>
           <p className="agenda-source">
-            ¿Querés armar la tuya? Tocá “+ Sumar a mi salida” en los{" "}
+            ¿Querés armar la tuya? Tocá “+ Mi lista” en los{" "}
             <Link to="/lugares">lugares</Link>, la{" "}
             <Link to="/agenda">agenda</Link> o las{" "}
-            <Link to="/escapadas">escapadas</Link> y mandala a votar.
+            <Link to="/escapadas">escapadas</Link> y mandala por WhatsApp.
           </p>
         </>
       ) : (
         <>
           <p className="lead lead--small">
             {stops.length
-              ? "Algunas de las opciones de este link ya no están en la guía (puede que hayan terminado)."
-              : "Este link no trae opciones para votar."}{" "}
-            Armá tu propia salida con hasta 5 paradas y mandala a votar al grupo
-            por WhatsApp.
+              ? "Los planes de este link ya no están en la guía (puede que hayan terminado)."
+              : "Este link no trae planes."}{" "}
+            Armá tu propia lista y mandala al grupo por WhatsApp.
           </p>
           <p className="hero-more">
             <Link to="/agenda?cuando=hoy" className="btn btn--primary">

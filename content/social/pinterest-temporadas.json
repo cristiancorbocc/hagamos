@@ -12,7 +12,7 @@
       "id": "verano",
       "desde": "11-01",
       "hasta": "03-10",
-      "tablero": { "name": "Verano en Buenos Aires: piletas, aire libre y noches", "description": "Planes para el verano en Buenos Aires: piletas para pasar el día, qué hacer con calor, terrazas, cine al aire libre y noches largas." },
+      "tablero": { "name": "Verano en Buenos Aires: piletas y aire libre", "description": "Planes para el verano en Buenos Aires: piletas para pasar el día, qué hacer con calor, terrazas, cine al aire libre y noches largas." },
       "guias": ["que-hacer-en-verano-en-buenos-aires", "piletas-en-buenos-aires-para-pasar-el-dia", "que-hacer-un-dia-de-calor-en-buenos-aires"]
     },
     {

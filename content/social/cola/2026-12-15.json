@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "12:30",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad? 3 datos de Buenos Aires #Shorts",
+    "description": "La Casa Rosada, el Puente de la Mujer y el Palacio Barolo: ¿cuántas sacás? Más juegos de Buenos Aires: https://www.chehagamos.com/juegos\n\n#buenosaires #mitooverdad"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño el 13/12/2026 con esta misma pieza: la Casa Rosada, el Puente de la Mujer y el Palacio Barolo.",
+    "musica": "Música propia (afro groove 100), cortina fija"
+  },
+  "sources": [
+    "https://www.casarosada.gob.ar/",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/puente-de-la-mujer",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/palacio-barolo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad porteño?",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres datos porteños: ¿mito o verdad? La Casa Rosada, el Puente de la Mujer y el Barolo. Contá cuántas acertás.\n\nMás para jugar en la mesa: chehagamos.com\n\n#buenosaires #mitooverdad #casarosada #barolo"
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? Tres datos porteños: la Casa Rosada, el Puente de la Mujer y el Palacio Barolo. ¿Cuántas sacaste? Más juegos de Buenos Aires: https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad porteño?",
+    "caption": "¿Mito o verdad? Tres datos porteños. ¿Cuántas sacaste? #buenosaires #mitooverdad #porteños"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

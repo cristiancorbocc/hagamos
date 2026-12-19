@@ -23,9 +23,14 @@ export const PAUSA_SI_RECHAZA_DIAS = 7;
  */
 export const SEGUIDORES_MINIMOS = 200;
 
+/**
+ * @param {any} [env]
+ */
 export const pruebaActiva = (env = process.env) => env.IG_PRUEBA !== 'off';
 
-/** Seguidores de la cuenta según el último dato del robot (content/social/datos/instagram.json), o null sin dato. */
+/** Seguidores de la cuenta según el último dato del robot (content/social/datos/instagram.json), o null sin dato.
+ * @param {any} [f]
+ */
 export function seguidoresInstagram(f = 'content/social/datos/instagram.json') {
   try {
     const n = JSON.parse(readFileSync(f, 'utf8')).account?.followers_count;
@@ -39,6 +44,8 @@ export function seguidoresInstagram(f = 'content/social/datos/instagram.json') {
  * ¿Este reel sale como prueba? `eventos` = cuántos eventos con fecha nombra (vigencia de threads.mjs);
  * `pruebasHoy` = cuántos reels de prueba salieron hoy; `state` = estado del robot (rechazos anteriores);
  * `seguidores` = de la cuenta (sin dato, no se prueba).
+ * @param {Post} post
+ * @param {Record<string, any>} opts
  */
 export function esPrueba(post, { eventos = 0, pruebasHoy = 0, state = {}, nowMs = Date.now(), env = process.env, seguidores = null } = {}) {
   if (!pruebaActiva(env) || post?.instagram?.format !== 'reel') return false;
@@ -52,25 +59,37 @@ export function esPrueba(post, { eventos = 0, pruebasHoy = 0, state = {}, nowMs 
 /** ¿El error de Instagram es por la prueba (y conviene reintentar como reel normal)? Solo se mira cuando el pedido
  * llevaba trial_params. 09/12/2026, 20:30: la primera prueba real volvió con "Application does not have permission for
  * this action" (sin la palabra trial), no se reintentó como reel normal y la pieza no salió en Instagram. La cuenta
- * tenía 11 seguidores y el motivo de Meta no quedó guardado (desde entonces sí: meta-errores.mjs). */
+ * tenía 11 seguidores y el motivo de Meta no quedó guardado (desde entonces sí: meta-errores.mjs).
+ * @param {any} [msg]
+ */
 export const rechazoDePrueba = (msg = '') => /trial|permission/i.test(msg);
 
-const prom = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+/**
+ * @param {any} xs
+ */
+const prom = (xs) => (xs.length ? xs.reduce((/** @type {any} */ a, /** @type {any} */ b) => a + b, 0) / xs.length : null);
+/**
+ * @param {any} n
+ * @param {any} [d]
+ */
 const fmt = (n, d = 0) => (n === null ? '–' : n.toFixed(d).replace('.', ','));
 
 /**
  * Compara reels de prueba contra reels normales publicados en la misma ventana. `media` = instagram.json (media con
  * insights); `pruebas` = ids de reels de prueba. Devuelve filas y el veredicto (con n mínimo para no concluir de más).
+ * @param {any} media
+ * @param {any} pruebas
+ * @param {Record<string, any>} opts
  */
 export function comparar(media, pruebas, { minN = 5 } = {}) {
-  const reels = media.filter((m) => m.media_type === 'VIDEO' && m.insights && !m.insights.error);
-  const grupo = (esP) => reels.filter((m) => pruebas.has(m.id) === esP);
-  const resumen = (g) => ({
+  const reels = media.filter((/** @type {any} */ m) => m.media_type === 'VIDEO' && m.insights && !m.insights.error);
+  const grupo = (/** @type {any} */ esP) => reels.filter((/** @type {any} */ m) => pruebas.has(m.id) === esP);
+  const resumen = (/** @type {any} */ g) => ({
     n: g.length,
-    alcance: prom(g.map((m) => m.insights.reach ?? 0)),
-    vistas: prom(g.map((m) => m.insights.views ?? 0)),
-    guardados: prom(g.map((m) => m.insights.saved ?? 0)),
-    compartidos: prom(g.map((m) => m.insights.shares ?? 0)),
+    alcance: prom(g.map((/** @type {any} */ m) => m.insights.reach ?? 0)),
+    vistas: prom(g.map((/** @type {any} */ m) => m.insights.views ?? 0)),
+    guardados: prom(g.map((/** @type {any} */ m) => m.insights.saved ?? 0)),
+    compartidos: prom(g.map((/** @type {any} */ m) => m.insights.shares ?? 0)),
   });
   const p = resumen(grupo(true));
   const n = resumen(grupo(false));
@@ -87,8 +106,13 @@ export function comparar(media, pruebas, { minN = 5 } = {}) {
   return { prueba: p, normal: n, veredicto };
 }
 
+/**
+ * @param {Record<string, any>} opts
+ * @param {any} fecha
+ * @param {Record<string, any>} opts
+ */
 export function informe({ prueba, normal, veredicto }, fecha, { seguidores = null } = {}) {
-  const fila = (nombre, r) => `| ${nombre} | ${r.n} | ${fmt(r.alcance)} | ${fmt(r.vistas)} | ${fmt(r.guardados, 1)} | ${fmt(r.compartidos, 1)} |`;
+  const fila = (/** @type {any} */ nombre, /** @type {any} */ r) => `| ${nombre} | ${r.n} | ${fmt(r.alcance)} | ${fmt(r.vistas)} | ${fmt(r.guardados, 1)} | ${fmt(r.compartidos, 1)} |`;
   const espera = !(seguidores >= SEGUIDORES_MINIMOS)
     ? [`**En espera:** Instagram pide ${SEGUIDORES_MINIMOS} seguidores para reels de prueba y la cuenta tiene ${seguidores ?? 'sin dato'}. Hasta entonces salen todos normales; la prueba arranca sola al llegar.`, '']
     : [];
@@ -108,7 +132,9 @@ export function informe({ prueba, normal, veredicto }, fecha, { seguidores = nul
   ].join('\n');
 }
 
-/** Ids de reels de prueba según content/social/publicado/. */
+/** Ids de reels de prueba según content/social/publicado/.
+ * @param {any} [dir]
+ */
 export function idsDePrueba(dir = 'content/social/publicado') {
   const ids = new Set();
   if (!existsSync(dir)) return ids;

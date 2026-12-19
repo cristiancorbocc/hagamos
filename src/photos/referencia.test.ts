@@ -8,7 +8,7 @@ import { allocateEventPhotos } from './eventPhoto';
 import { FOTOS_REVISADAS, personaSinRevisar, senalesDePersona } from './personas';
 import { POOL_CREDITS } from './poolCredits';
 import { POOL_INDEX, REAL_POOLS } from './poolIndex';
-import { CATEGORY_POOL, FAMILY_POOLS, candidatos, crearAsignador, familiaDe } from './referencia';
+import { CATEGORY_POOL, FAMILY_POOLS, candidatos, crearAsignador, VENTANA_SIN_REPETIR, familiaDe } from './referencia';
 
 describe('fotos de referencia por categoría (dueño, 06/12/2026)', () => {
   it('cada tipo de plan cae en su familia', () => {
@@ -69,7 +69,11 @@ describe('fotos de referencia por categoría (dueño, 06/12/2026)', () => {
       const a = crearAsignador();
       const srcs = list.map((e) => exact.get(e.id)?.src ?? a.tomar(e.id, e.category)?.src);
       expect(srcs.filter((s) => !s)).toEqual([]);
-      expect(new Set(srcs).size).toBe(srcs.length);
+      // Sin repetir en pantalla: entre dos tarjetas con la misma foto hay al menos 48 (17/12/2026, agenda de +800).
+      for (let i = 0; i < srcs.length; i++) {
+        const otra = srcs.indexOf(srcs[i], i + 1);
+        if (otra !== -1) expect(otra - i).toBeGreaterThanOrEqual(VENTANA_SIN_REPETIR);
+      }
     }
     // Todos los lugares en una sola pantalla (/lugares).
     const a = crearAsignador();

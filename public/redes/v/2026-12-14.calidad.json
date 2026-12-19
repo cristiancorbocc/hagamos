@@ -1,0 +1,25 @@
+{
+  "guion": "5deda524577e1dcd",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 6486517,
+  "seconds": 26.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "plan-segun-el-cielo",
+    "musica": "propia (groove-house-tiktok-122, MusicGen)"
+  },
+  "at": "2026-12-13T20:10:09.131Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "c4d1d72fa98b16c3cc11d6dceaa14653f12595a466dd63924ee04e241fc72b1d"
+}

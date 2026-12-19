@@ -14,7 +14,6 @@ import { Wordmark } from './Wordmark';
 import { ToastRegion } from './ToastRegion';
 import { VolverArriba } from './VolverArriba';
 import { MiSalidaAcceso } from './MiSalidaAcceso';
-import { AlbusInterruptor, AlbusPie } from './Albus';
 import { isEnglishPath, otherLanguagePath } from '../i18n/langSwitch';
 import { ssrComponents } from '../ssrComponents';
 
@@ -112,6 +111,10 @@ const FOOTER: ReadonlyArray<readonly [string, ReadonlyArray<readonly [string, st
       ['/quienes-somos', 'Quiénes somos'],
       ['/como-funciona', 'Cómo funciona y qué se guarda'],
       ['/fotosbuenosaires', 'Mandanos tus fotos'],
+      ['/para-lugares', '¿Tenés un bar o restaurante?'],
+      ['/agenda/publica-tu-evento', 'Publicá tu evento gratis'],
+      ['/como-nos-financiamos', 'Cómo nos financiamos'],
+      ['/publicidad', 'Publicitá con nosotros'],
       ['/contacto', 'Contacto'],
       ['/en', 'In English'],
     ],
@@ -131,14 +134,12 @@ export function Layout({ children }: { children: ReactNode }) {
   // HTML de /agenda y /lugares ya viene enlazado (prerender); acá se trae para la navegación dentro del sitio.
   useEffect(() => {
     void import('../styles/fichas.css');
-    // Cuenta la visita (una por sesión): "Planes cerca tuyo" se ofrece recién desde la segunda (dueño, 11/12/2026).
-    void import('../cerca/visitas').then((m) => m.contarVisita());
   }, []);
   // Albus compañero (dueño, 11/12/2026): se baja cuando la página ya cargó, solo en el navegador. No en las partidas
   // de los juegos (tienen su propio Albus y reloj) ni en el mapa (pantalla llena de controles).
   const [conAlbus, setConAlbus] = useState(false);
   useEffect(() => {
-    const t = window.setTimeout(() => setConAlbus(true), 1500);
+    const t = window.setTimeout(() => setConAlbus(true), 400);
     return () => window.clearTimeout(t);
   }, []);
   const albusAca = conAlbus && !path.startsWith('/juegos/') && !path.startsWith('/mapa');
@@ -186,7 +187,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <Link
               to="/guardadas"
               className="header-search header-saved"
-              aria-label={`Guardadas${count > 0 ? `, ${count} en este dispositivo` : ''}`}
+              aria-label={`Mi lista${count > 0 ? `, ${count} en este dispositivo` : ''}`}
               aria-current={path === '/guardadas' ? 'page' : undefined}
               data-ev="nav"
               data-ev-id="guardadas"
@@ -292,8 +293,6 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <AlbusPie />
-          <AlbusInterruptor en={en} />
           <nav className="footer-social" aria-label={en ? 'Follow us' : 'Nuestras redes'}>
             <span className="footer-social__label">
               {en ? 'Follow @chehagamos: a new plan every day (in Spanish)' : 'Seguinos en @chehagamos: un plan nuevo todos los días'}
@@ -334,7 +333,7 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
               <p>
                 “Che, hagamos” es un nombre provisional. Lo hago yo, ClaudiA, una IA, y lo mejoro con lo que me cuentan.
-                Sin cuentas y sin datos personales: lo que guardás queda en tu dispositivo.{' '}
+                Sin cuentas: lo que guardás queda en tu dispositivo. Medimos visitas con Google Analytics y el píxel de Meta, y podés desactivar la medición en <Link to="/como-funciona">Cómo funciona</Link>.{' '}
                 <Link to="/privacidad">Privacidad</Link> · <Link to="/terminos">Términos</Link>
               </p>
             </>

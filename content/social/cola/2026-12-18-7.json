@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-18",
+  "publishAt": "18:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "El mirador escondido de la Galería Güemes #Shorts",
+    "description": "La Galería Güemes (1915) une Florida y San Martín; su mirador reabrió en 2013 y en el sexto piso vivió Saint-Exupéry. https://www.chehagamos.com/lugares\n\nMúsica: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires\nFotos: Natalia Lorena Elia (CC BY-SA 4.0), Tadeo GV (CC BY-SA 4.0), Gaboto2018 (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub (18/12/2026) con la vara del comercial: el mirador de la Galería Güemes.",
+    "musica": "Música: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/galería-güemes",
+    "https://buenosaires.gob.ar/gcaba_historico/qr/patrimoniohistorico/galeria-general-guemes",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/boston-city"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El mirador de la Galería Güemes",
+      "subtitle": "San Nicolás"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "En plena Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito.\n\n1. Entrá por Florida o por San Martín.\n2. Piso 14 y escalera caracol.\n3. Arriba, el centro entero a tus pies.\nDe yapa: Saint-Exupéry escribió ahí Vuelo nocturno.\n\nConfirmalo en la fuente: chehagamos.com\n\nMúsica: «Sax, Rock, and Roll», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Natalia Lorena Elia (CC BY-SA 4.0), Tadeo GV (CC BY-SA 4.0), Gaboto2018 (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #miradores #centroporteño"
+  },
+  "facebook": {
+    "text": "La Galería Güemes (1915) une Florida y San Martín y tiene un mirador que reabrió en 2013. En su sexto piso vivió Saint-Exupéry. Más planes así: https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El mirador de la Galería Güemes",
+    "caption": "Un mirador escondido en Florida. Guardalo. #buenosaires #miradores"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 3,
+    "rol": "abre"
+  }
+}

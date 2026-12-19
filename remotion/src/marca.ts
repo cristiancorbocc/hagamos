@@ -52,7 +52,7 @@ export type Gasto = 'gratis' | 'bajo' | 'medio' | 'alto';
  * - lista: gancho + 3 a 5 paradas + cierre.
  * - versus: dos lugares, uno contra otro, y la pregunta.
  * - foco: un lugar, cuatro fotos y tres datos.
- * - ruta: micro-itinerario de 3 paradas con hora, mini-mapa y gasto estimado (06/12/2026).
+ * - ruta: micro-itinerario de 3 paradas con hora y mini-mapa (06/12/2026); desde el 14/12 sin gasto estimado, solo GRATIS con fuente.
  */
 export type Plantilla = 'lista' | 'versus' | 'foco' | 'ruta';
 /** Mapa real de OpenStreetMap (scripts/social/mapa-real.mjs): recuadro [sur, oeste, norte, este] y tramos [lat, lon]. */

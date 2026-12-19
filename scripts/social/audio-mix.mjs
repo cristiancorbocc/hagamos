@@ -1,10 +1,13 @@
 // Mezcla de audio de los videos (skill local-audio-engineer): música + voz en off + efectos.
-// - Música con fundidos. Si hay voz, la música baja sola mientras habla (sidechain ducking) y vuelve al terminar.
+// - Música con fundidos. Si hay voz, la música es una CORTINA fija: siempre ~22 dB debajo de la voz, sin subir ni bajar
+//   cuando habla (dueño, 13/12/2026: "La música tiene que ser una cortina… que no vuelva a ocurrir en ningún video").
 // - Voz con 0,3 s de entrada para que el primer cuadro respire.
 // - Efectos (assets/sfx): pop en el gancho y whoosh en cada cambio de plan, a volumen bajo.
 // - Todo termina en -14 LUFS (LOUDNORM), el volumen que esperan las redes.
 export const LOUDNORM = 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100';
-export const DUCK = 'sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300';
+/** Voz y música se nivelan antes de mezclar: voz a -20 LUFS y música a -39 LUFS (cortina, ~19 dB abajo; dueño 13/12: "subile levemente"), siempre la misma distancia. */
+export const VOZ_NIVEL = 'loudnorm=I=-20:TP=-2:LRA=11';
+export const CORTINA = 'loudnorm=I=-39:TP=-9:LRA=7';
 export const VOICE_DELAY = 0.3;
 
 /**
@@ -34,12 +37,12 @@ export function mixAudio(n, total, { music = null, voice = null, sfx = [] } = {}
   if (voice) {
     input.push('-i', voice);
     const ms = Math.round(VOICE_DELAY * 1000);
-    parts.push(`[${k}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay=${ms}|${ms},${fit},asplit=2[vox][key]`);
+    parts.push(`[${k}:a]aformat=sample_rates=44100:channel_layouts=stereo,${VOZ_NIVEL},aresample=44100,adelay=${ms}|${ms},${fit}[vox]`);
     k++;
     if (mus) {
-      parts.push(`[mus][key]${DUCK}[musd]`);
+      parts.push(`[mus]${CORTINA},aresample=44100[musd]`);
       mix.push('[musd]');
-    } else parts.push('[key]anullsink');
+    }
     mix.push('[vox]');
   } else if (mus) mix.push('[mus]');
   sfx.forEach((s, i) => {
@@ -56,5 +59,5 @@ export function mixAudio(n, total, { music = null, voice = null, sfx = [] } = {}
 /** Dónde van los efectos: pop a 0,15 s (gancho) y whoosh un poco antes de cada cambio de plan. */
 export function sfxCues(cuts, files, max = 6) {
   if (!files) return [];
-  return [{ file: files.pop, at: 0.15, volume: 0.4 }, ...cuts.slice(0, max).map((t) => ({ file: files.whoosh, at: Math.max(0, t - 0.15), volume: 0.3 }))];
+  return [{ file: files.pop, at: 0.15, volume: 0.15 }, ...cuts.slice(0, max).map((t) => ({ file: files.whoosh, at: Math.max(0, t - 0.15), volume: 0.12 }))];
 }

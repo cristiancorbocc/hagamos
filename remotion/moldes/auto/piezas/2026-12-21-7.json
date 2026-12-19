@@ -1,0 +1,363 @@
+{
+ "stem": "2026-12-21-7",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Fast Talkin",
+  "credito": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas (leída 19/12/2026: inaugurado en enero de 2003, 5,4 hectáreas, tres espacios unidos por caminos y escaleras: Plaza del Huerto, Plaza de los Niños y Plaza del Sol; lo diseñó el estudio de Néstor Magariños, Irene Joselevich y Graciela Novoa; en el recorrido de Puerto Madero)",
+  "https://turismo.buenosaires.gob.ar/en/atractivo/parque-micaela-bastidas (leída 19/12/2026: parque urbano moderno de sectores unidos por escaleras y senderos; acceso por Vera Peñaloza, Rosario y Av. Calabria; inaugurado en 2003)"
+ ],
+ "fotos": {
+  "fre": {
+   "file": "Parque Micaela Bastidas - Frente al Château Puerto Madero.jpg"
+  },
+  "ver": {
+   "file": "Parque Micaela Bastidas 2.jpg"
+  },
+  "sen": {
+   "file": "Parque Micaela Bastidas 3.jpg"
+  },
+  "esc": {
+   "file": "Parque Micaela Bastidas 1.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Lunes pesado? Cortalo en Puerto Madero, en el parque Micaela Bastidas, de 2003."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: andá al parque Micaela Bastidas, en Puerto Madero, por Vera Peñaloza."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: recorré las tres plazas: la del Huerto, la de los Niños y la del Sol."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: subí y bajá por las escaleras y los caminos que unen cada sector."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "De yapa: lo diseñaron Néstor Magariños, Irene Joselevich y Graciela Novoa."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Guardalo y mandáselo a tu compañero de oficina."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "MICAELA BASTIDAS",
+   "lineas": [
+    {
+     "t": "LUNES PESADO",
+     "en": 0
+    },
+    {
+     "t": "PUERTO MADERO",
+     "en": "@intro:Madero"
+    }
+   ],
+   "tError": "@intro:2003",
+   "sello": [
+    "DESDE",
+    "2003"
+   ],
+   "planos": [
+    {
+     "src": "@foto:fre",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.48
+     },
+     "credito": "@credito:fre"
+    },
+    {
+     "src": "@foto:ver",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:ver"
+    },
+    {
+     "src": "@foto:esc",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:esc"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ANDÁ AL",
+     "PARQUE"
+    ],
+    "tTitulo": "@uno:parque",
+    "chips": [
+     {
+      "t": "VERA PEÑALOZA",
+      "en": "@uno:Peñaloza"
+     },
+     {
+      "t": "PUERTO MADERO",
+      "en": "@uno:Madero"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:esc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.43
+      },
+      "credito": "@credito:esc"
+     },
+     {
+      "src": "@foto:fre",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:fre"
+     }
+    ],
+    "resumen": "PUERTO MADERO"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "RECORRÉ",
+     "LAS TRES"
+    ],
+    "tTitulo": "@dos:tres",
+    "chips": [
+     {
+      "t": "PLAZA DEL HUERTO",
+      "en": "@dos:Huerto"
+     },
+     {
+      "t": "PLAZA DEL SOL",
+      "en": "@dos:Sol"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:ver",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:ver"
+     },
+     {
+      "src": "@foto:sen",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:sen"
+     }
+    ],
+    "resumen": "TRES PLAZAS"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "SUBÍ Y",
+     "BAJÁ"
+    ],
+    "tTitulo": "@tres:bajá",
+    "chips": [
+     {
+      "t": "ESCALERAS",
+      "en": "@tres:escaleras"
+     },
+     {
+      "t": "CAMINOS",
+      "en": "@tres:caminos"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:esc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.33
+      },
+      "credito": "@credito:esc"
+     },
+     {
+      "src": "@foto:sen",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.33
+      },
+      "credito": "@credito:sen"
+     }
+    ],
+    "resumen": "ESCALERAS Y CAMINOS"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "DISEÑADO",
+    "POR TRES"
+   ],
+   "tTitulo": "@yapa:diseñaron",
+   "chips": [
+    {
+     "t": "NÉSTOR MAGARIÑOS",
+     "en": "@yapa:Magariños"
+    },
+    {
+     "t": "IRENE JOSELEVICH",
+     "en": "@yapa:Joselevich"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:fre",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.33
+     },
+     "credito": "@credito:fre"
+    },
+    {
+     "src": "@foto:ver",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.33
+     },
+     "credito": "@credito:ver"
+    }
+   ],
+   "resumen": "DISEÑO DE 2003"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO A",
+    "TU OFICINA"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

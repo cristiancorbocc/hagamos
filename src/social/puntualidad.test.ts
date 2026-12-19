@@ -131,6 +131,16 @@ describe('registros perdidos (RED-01)', () => {
     expect(p.instagramRepetidos).toEqual([{ linea: 'Junto al Rosedal, un museo.', ids: ['10', '11'] }]);
   });
 
+  it('un repost que pidió el dueño (piezaDelDueno.repite) no cuenta como la misma pieza dos veces', () => {
+    const media = [
+      { id: '10', timestamp: '2026-12-11T22:42:00+0000', caption: 'Che, hagamos: qué hacer hoy.' },
+      { id: '11', timestamp: '2026-12-12T23:30:00+0000', caption: 'Che, hagamos: qué hacer hoy.' },
+    ];
+    const publicados = { a: { instagram: { id: '10' } }, b: { instagram: { id: '11' } } };
+    expect(perdidos({ instagram: { media } }, publicados, '2026-12-11').instagramRepetidos).toHaveLength(1);
+    expect(perdidos({ instagram: { media } }, publicados, '2026-12-11', new Set(['11'])).instagramRepetidos).toEqual([]);
+  });
+
   it('una copia borrada a mano deja la otra sin registro, pero ya no está dos veces a la vista', () => {
     const p = perdidos({ instagram: { media: [{ id: '10', timestamp: '2026-12-09T15:40:37+0000', caption: 'Junto al Rosedal.' }] } }, { x: { instagram: { id: '11' } } }, '2026-12-09');
     expect(p.instagramSinRegistro).toHaveLength(1);

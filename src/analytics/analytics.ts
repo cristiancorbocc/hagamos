@@ -79,7 +79,7 @@ export function saveConsent(store: Pick<Storage, 'setItem'> | null, consent: Con
 }
 
 /**
- * ¿Este navegador es del equipo? Abrir una vez el sitio con ?equipo=1 lo marca para siempre; ?equipo=0 lo desmarca.
+ * ¿Este navegador es del equipo? Abrir una vez el sitio con el parámetro de equipo lo marca; con el valor opuesto lo desmarca.
  * Marcado: no se cargan ni GA ni el píxel de Meta (11/12/2026: con traffic_type=internal las visitas marcadas seguían
  * contando en GA). Así no cuentan las visitas del dueño ni las revisiones de Claude en producción.
  */
@@ -174,11 +174,12 @@ export type EventName =
   | 'generate_plans' // pidió planes en Ideas
   | 'no_results' // una búsqueda de planes o de agenda quedó vacía (señal de UX)
   | 'save_plan' // guardó un plan para después
-  | 'share' // compartió (WhatsApp o el botón Compartir)
+  | 'share' // compartió (WhatsApp, copiar, hoja del celular o red; label = canal; el link va con utm_source/utm_medium=share/utm_campaign: shareLinks.ts)
   | 'ticket_click' // fue a entradas o a la fuente de una actividad (clave)
   | 'add_to_calendar' // agendó una actividad (clave)
   | 'directions_click' // tocó Cómo llegar (clave)
-  | 'agenda_filter' // (hasta el 07/12/2026) usó un filtro de la agenda; desde entonces, 'filtro'
+  | 'mejorar_ficha' // formulario "¿Es tu lugar? Mejorar mi ficha": abrir, enviado o error_<código> (item_id = lugar)
+  | 'publica_evento' // formulario "Publicá tu evento gratis": enviado o error_<código>
   | 'filtro' // cambió un filtro en agenda, lugares, mapa o escapadas (content_type = página; when, momento, where, tipo, free, abierto, results)
   | 'blog_cta' // desde un artículo, fue a otra parte del sitio
   | 'blog_read_50' // leyó la mitad de una guía (item_id = guía, label = temas)
@@ -188,19 +189,33 @@ export type EventName =
   | 'blog_related' // fue a otra guía desde “Seguí leyendo”
   | 'site_search' // buscó en el buscador general y hubo resultados (nunca el texto)
   | 'install_app' // agregó el acceso directo a la pantalla de inicio
+  | 'affiliate_click' // tocó un link de afiliado, un Destacado o un patrocinio (type = civitatis, destacado o patrocinio; en Civitatis item_id = producto y label = página)
   | 'contact_click' // tocó un link de contacto
   | 'juego' // juegos en grupo (item_id = juego; label = inicio, ronda_N o fin; equipos, preguntas, tiempo; nunca nombres de equipo)
   | 'desafio_inicio' // empezó el Desafío del día (item_id = desafio-del-dia; fecha)
   | 'desafio_fin' // terminó el Desafío del día (fecha, aciertos de 0 a 5, segundos, racha; nunca las respuestas)
   | 'quiz' // usó el test “¿Qué plan va con vos?” (label = respuesta o resultado; nunca datos personales)
   | 'weather_pick' // usó el bloque del clima de la portada (label = tipo de día; type = chip, place o guide)
-  | 'cerca' // planes cerca tuyo (label = ofrecido, permitido, denegado, ahora_no, resultados; results = cuántos; nunca la ubicación)
+  | 'cerca' // planes a menos de 2 km, en el Mapa (label = permitido, denegado, error, resultados; results = cuántos; nunca la ubicación)
   | 'explore' // tocó una tarjeta de “Explorá Buenos Aires” (item_id = mapa, recorridos, escapadas, test, mes, en-casa o equipos; label = dónde estaba)
   | 'select_content' // abrió una ficha desde una tarjeta (paso 2 del embudo; type = event o place, label = de dónde)
   | 'albus' // Albus compañero (label = aparece, toque o festeja; item_id = escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar)
   | 'nav' // tocó un link del menú, de la cabecera o del pie (item_id = sección: inicio, ideas, agenda…; label = menu o pie). PRO-02: el menú se decide con datos
   | 'map_pick' // abrió una ficha desde un pop-up del mapa (item_id = lugar o actividad; type = place o event)
-  | 'affiliate_click'; // tocó un link de afiliado (content_type = programa: civitatis; item_id = producto; label = página). Ver docs/AFILIADOS.md
+  | 'salida_toggle' // sumó o quitó una parada de Mi salida (content_type = lugar, evento o escapada; label = sumar, quitar o salida_armada)
+  | 'salida_open' // abrió el panel Mi salida (label = cantidad de paradas, volver, ver_guardadas o desde_guardadas)
+  | 'vote' // "Voto por esta" en /votar (content_type, item_id; clave)
+  | 'decisor' // "Elegí por mí" (label = barrio o cualquiera)
+  | 'decisor_sumar' // sumó las dos paradas que eligió "Elegí por mí" (label = hoy_<franja> si viene de /hoy)
+  | 'decisor_otra' // pidió otra opción en "Elegí por mí"
+  | 'load_more' // "Mostrar más lugares" (label = lugares)
+  | 'gallery_open' // abrió una foto de la galería de un lugar (item_id = lugar)
+  | 'calendar_subscribe' // se suscribió al calendario de la agenda (label = google o webcal)
+  // Publicidad directa (17/12/2026; item_id = anuncio, content_type = formato, label = espacio, where = sección):
+  | 'anuncio_impresion' // el anuncio se dibujó en la página
+  | 'anuncio_visible' // ≥ 50 % en pantalla 1 s seguido (video 2 s; anuncios grandes 30 %), estándar IAB/MRC
+  | 'anuncio_clic' // tocó el anuncio
+  | 'anuncio_video'; // video: tipo = inicio, 25, 50, 75 o 100
 
 export type EventParams = Record<string, string | number | boolean | undefined>;
 

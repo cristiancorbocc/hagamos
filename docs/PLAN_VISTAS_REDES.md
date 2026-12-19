@@ -1,6 +1,6 @@
 # Plan de vistas por red (07/12/2026, aprobado por el dueño: "Aprobados todos los planes")
 
-Objetivo: más vistas y, sobre todo, más visitas al sitio (meta de diciembre: 5.000 sesiones desde el 11/12/2026; antes 10.000 y 100.000). Base: tablero e
+Objetivo: más vistas y, sobre todo, más visitas al sitio (meta de diciembre: 2.000 sesiones desde el 17/12/2026; antes 5.000, 10.000 y 100.000). Base: tablero e
 informe de datos del 07/12 (`content/social/tablero.md`, `content/social/datos/informe.md`). Las cuentas tienen
 4 a 8 seguidores: todo lo que sigue es **exploración**. Se revisa cada lunes con el informe de datos y se corrige con
 números, no con gustos. 🤖 = lo hace el robot o el equipo de redes solo. 👤 = necesita al dueño.
@@ -20,7 +20,7 @@ tarde"), duración de 15 a 25 s y un barrio concreto. Perdedores: adivina, paseo
 
 ## Reglas para todas las redes
 
-1. **Gancho con número y momento** en el primer segundo y en la portada ("Hoy sábado: 3 planes gratis").
+1. **Gancho con número y momento** en el primer segundo y en la portada ("3 planes gratis en Palermo", sin "hoy" ni día de la semana).
 2. **15 a 25 segundos**. Más largo solo si el formato lo gana con datos.
 3. **Un barrio concreto** siempre que se pueda (La Boca y Belgrano encabezan el índice; "sin barrio" queda último).
 4. **Link medido** (UTM por red) a páginas que retienen: `/lugares/tipo/...`, `/agenda/gratis` y guías del blog del finde.

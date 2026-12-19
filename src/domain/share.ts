@@ -2,6 +2,7 @@
 // El contenido compartido es solo la idea pública: nada de preferencias, historial ni IDs persistentes.
 
 import type { Mission } from './types';
+import { whatsappHref } from './shareLinks';
 
 export interface ShareData {
   title: string;
@@ -31,7 +32,7 @@ export function shareText(data: ShareData): string {
 /** Enlace a WhatsApp con el mensaje armado. Solo la idea pública; WhatsApp elige el destinatario. */
 export function whatsappUrl(data: ShareData): string {
   const message = `Che, ¿hagamos esto? ${data.text}\n${data.url}`;
-  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+  return whatsappHref(message, 'idea');
 }
 
 interface ShareCapableNavigator {

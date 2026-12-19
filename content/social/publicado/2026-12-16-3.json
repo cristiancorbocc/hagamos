@@ -1,0 +1,48 @@
+{
+  "instagram": {
+    "id": "18114568169253506",
+    "permalink": "https://www.instagram.com/reel/DhAcWiRx_TR/",
+    "at": "2026-12-16T10:59:04.262Z",
+    "texto_final": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\n\nMandáselo a quien va a errar en todas. Más juegos en chehagamos.com\n\n#buenosaires #barriosporteños #retiro #abasto",
+    "link_final": "https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7719854395411974164",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-16T10:59:09.477Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1702061927985497",
+    "url": "https://www.facebook.com/reel/1702061927985497",
+    "format": "reel",
+    "at": "2026-12-16T10:59:23.397Z",
+    "texto_final": "¿De qué barrio es? El ex Correo Central, el Abasto y la Torre de los Ingleses. ¿Qué tanta cultura porteña tenés?\nMandáselo a quien va a errar en todas. Más juegos porteños: https://www.chehagamos.com/fb/juegos",
+    "link_final": "https://www.chehagamos.com/fb/juegos"
+  },
+  "youtube": {
+    "id": "fvIY4cFRRlU",
+    "url": "https://www.youtube.com/shorts/fvIY4cFRRlU",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-16T10:59:27.781Z",
+    "titulo": "¿De qué barrio es? 3 lugares de Buenos Aires #Shorts",
+    "huella": "chehagamos-2026-12-16-3",
+    "texto_final": "El ex Correo Central, el Abasto y la Torre de los Ingleses: ¿sabés en qué barrio está cada uno? Más juegos porteños: https://www.chehagamos.com/juegos\n\n#buenosaires #barriosporteños #juego",
+    "link_final": "https://www.chehagamos.com/juegos",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-15 (2026-12-15)",
+    "at": "2026-12-16T10:59:32.451Z"
+  },
+  "stories": {
+    "ids": [
+      "18116330186276442"
+    ],
+    "at": "2026-12-16T11:00:11.407Z"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-15",
+  "publishAt": "15:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Esto es Londres? No, es Caballito #Shorts",
+    "description": "El Barrio Inglés de Caballito, Área de Protección Histórica desde 2007. El barrio en el sitio: https://www.chehagamos.com/barrios/caballito\n\n#buenosaires #caballito"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/barrios/caballito",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 9 «El barrio que no te contaron» aprobado por el dueño el 13/12/2026 con esta misma pieza: el Barrio Inglés de Caballito (APH 46, Ley 2294 de 2007).",
+    "musica": "Música propia (folk de paseo 113), cortina fija"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/",
+    "src/places/details.ts#BARRIO_INTROS"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Esto es Londres? No. Es Caballito",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Más planes así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Esto es Londres?\nNo. Es Caballito. Le dicen Barrio Inglés por sus casas grandes de estilo inglés, y desde 2007 la Ciudad lo protege como Área de Protección Histórica. A pocas cuadras, el tranvía histórico.\n\nGuardalo para el finde. Caballito, en chehagamos.com\n\n#buenosaires #caballito #barrioingles #paseos"
+  },
+  "facebook": {
+    "text": "¿Esto es Londres? No: es el Barrio Inglés de Caballito, protegido por la Ciudad desde 2007. Y a pocas cuadras, el tranvía histórico. Caballito en el sitio: https://www.chehagamos.com/barrios/caballito"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Esto es Londres? No. Es Caballito",
+    "caption": "¿Esto es Londres? No. Es Caballito. ¿Lo conocías? Más en chehagamos.com #buenosaires #caballito #barrioingles"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "barrio": "Caballito"
+}

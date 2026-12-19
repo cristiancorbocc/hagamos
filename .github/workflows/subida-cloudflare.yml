@@ -21,6 +21,10 @@ on:
   # Red de seguridad: sube si main tiene un commit sin [skip ci] que no está en el aire (un aviso que se perdió).
   schedule:
     - cron: '12,42 * * * *'
+    # Día nuevo (dueño, 19/12/2026): a las 00:01 ART (03:01 UTC) sube siempre, aunque main no tenga nada nuevo, para
+    # que la portada amanezca con "Los 3 de hoy" del día (el HTML se arma con la fecha del build). Tiene que ser igual
+    # a CRON_DIA_NUEVO de scripts/subida/cloudflare.mjs: con ese texto el script sabe que es la corrida del día nuevo.
+    - cron: '1 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -42,14 +46,14 @@ jobs:
       base: ${{ steps.decidir.outputs.base }}
       vivo: ${{ steps.decidir.outputs.vivo }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
           sparse-checkout: |
             .nvmrc
             scripts/subida/
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
       - id: decidir
@@ -67,11 +71,11 @@ jobs:
     timeout-minutes: 25
     steps:
       # El main de AHORA, no el del momento del disparo: si esta corrida esperó a otra, sube lo último.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -90,6 +94,15 @@ jobs:
         run: |
           npm run lint
           npm test
+      # Medios vivos (fase A de medios fuera de git, 12/12/2026; docs/MEDIOS_FUERA_DE_GIT.md): baja del Release medios-vivos los
+      # binarios de redes que no estén en el árbol (sin pisar nada) para que el sitio sirva la ventana viva aunque el
+      # binario no esté en git. Hoy git los tiene todos, así que casi no baja nada. Si el Release falla, sale un aviso y la
+      # subida sigue igual con lo que hay en git. Solo lectura: el permiso del workflow (contents: read) alcanza.
+      - name: Bajar los medios vivos de redes (Release medios-vivos)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/social/medios-vivos.mjs bajar
       # El mismo build que corría Cloudflare (tsc + vite + SSR + prerender). Si falla, no se sube nada y queda en el aire
       # la versión anterior, igual que antes.
       - run: npm run build

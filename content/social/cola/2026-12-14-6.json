@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "15:30",
+  "pillar": "Plan para hoy",
+  "molde": "sin-sufrir",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Cómo ir a la Feria de San Telmo sin sufrir #Shorts",
+    "description": "Abre un solo día por semana: 3 pasos y una yapa para disfrutarla. La feria en el sitio: https://www.chehagamos.com/lugares/feria-san-telmo\n\n#buenosaires #santelmo #feria"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/feria-san-telmo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026 con esta misma pieza: la Feria de San Telmo en 3 pasos más la yapa.",
+    "musica": "Pixabay Music, cortina fija"
+  },
+  "sources": [
+    "src/places/places.ts#feria-san-telmo",
+    "src/blog/articulos/que-hacer-en-san-telmo.ts"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La Feria de San Telmo sin sufrir",
+      "subtitle": "Cómo hacer X sin sufrir"
+    },
+    {
+      "kind": "closing",
+      "title": "Más datos así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Hay una feria que abre un solo día por semana: la de San Telmo. Cómo ir sin sufrir, en 3 pasos y una yapa.\n\nGuardalo para el domingo. Todo San Telmo, en chehagamos.com\n\n#buenosaires #santelmo #feriadesantelmo #domingo"
+  },
+  "facebook": {
+    "text": "La Feria de San Telmo abre un solo día por semana. Cómo ir sin sufrir, en 3 pasos y una yapa. Guardalo para el domingo: https://www.chehagamos.com/lugares/feria-san-telmo"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "La Feria de San Telmo sin sufrir",
+    "caption": "La Feria de San Telmo abre un solo día por semana.\n¿Fuiste alguna vez? Contalo en los comentarios. Más en chehagamos.com #buenosaires #santelmo #feria"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

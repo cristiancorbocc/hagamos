@@ -10,8 +10,9 @@ import { WhatsAppButton } from './WhatsAppButton';
 import { ShareMenu } from './ShareMenu';
 
 /** Foto de una idea: siempre de referencia ("Foto ilustrativa"), del banco de su tipo y sin repetir en la pantalla. */
-function MissionPhoto({ mission }: { mission: Mission }) {
-  const img = useCardImage(mission.id, claveDeIdea(mission), null);
+function MissionPhoto({ mission, idPrefix = '' }: { mission: Mission; idPrefix?: string }) {
+  // Con prefijo: el mismo plan en dos bloques de una guía toma fotos distintas (nunca repetida en la pantalla).
+  const img = useCardImage(`${idPrefix}${mission.id}`, claveDeIdea(mission), null);
   if (!img) return null;
   return <CardPhoto src={img.src} illustrative={img.illustrative} alt="" />;
 }
@@ -29,7 +30,7 @@ export function MissionCard({ mission, headingLevel = 2, actions = true, idPrefi
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <article className="card mission-card photo-card" aria-labelledby={headingId}>
-      <MissionPhoto mission={mission} />
+      <MissionPhoto mission={mission} idPrefix={idPrefix} />
       <div className="card-top">
         <DraftBadge mission={mission} />
       </div>

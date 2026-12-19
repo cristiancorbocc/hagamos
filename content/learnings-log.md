@@ -1,5 +1,7 @@
 # Log compartido de aprendizajes
 
+> Desde 12/12/2026 los experimentos viven en `content/experimentos.json` (umbral, fecha de lectura y decisión escrita; reporte semanal en `content/experimentos.md`). Este archivo guarda solo la historia.
+
 Lo leen **todos los agentes** antes de trabajar y lo escriben al terminar, solo con lo que sirve **fuera de su área**
 (una línea por aprendizaje, con fecha, quién y el dato que lo respalda). El detalle de cada área sigue en su bitácora:
 
@@ -85,3 +87,23 @@ Formato: `- AAAA-MM-DD · agente · aprendizaje (dato que lo respalda) → qué 
 - 09/12/2026 · curador-agenda: la hora de las fichas de AllAccess está en el HTML (`startDateString`, se lee con curl, sin JavaScript); Ticketek por Firecrawl da "Próxima Fecha" con hora pero devuelve 429 si se piden fichas en paralelo (espaciar 6 s).
 
 - 09/12/2026 (revisión rotativa): sin confirmar en fuente y por eso sacado: 'feria de plaza' (Plaza Flores) y 'esculturas' en terrazas (Quinquela). Teatro Colón y Rosedal: horarios y botes sin fuente coincidente, sin cambios.
+
+- 14/12/2026 · piso de 1000 planes (Claude): para LUGARES rindieron turismo.buenosaires.gob.ar (fichas de museos, teatros, bares notables, parques), buenosaires.gob.ar/cultura/conoce-los-centros-culturales (36 centros barriales con dirección) y las guías de Time Out con dateModified 2025-2026 (leer la fecha con curl: `"dateModified"`; las de bodegones y pizzerías son de 2024 y no alcanzan). Nominatim bloquea (error 429/629) a las ~30 consultas: usar USIG (servicios.usig.buenosaires.gob.ar/normalizar?geocodificar=TRUE&srid=4326) para coordenadas y ws.usig.buenosaires.gob.ar/datos_utiles?x=&y= para controlar el barrio (corrigió 14 de 262). El banco de fotos ilustrativas se llena de basura con búsquedas genéricas en inglés (kayak, bowling): mirar la hoja siempre.
+- 14/12/2026 · ciclo semanal (P1, N2): SE DESCARTA (14/12/2026): dato 8,2 (impresiones 391) contra línea base 8,2 y umbral ≤ 7 con impresiones ≥ 391; fuente: Search Console 2026-11-14 a 2026-12-12
+- 15/12/2026 · redes-datos: el informe de datos pasó 53 h sin correr porque 'llamar a redes-datos' era una línea suelta en social-8x4.md; ahora es PASO 0 con control de fecha. Con 333 sesiones al 14/12 (25/día) y 3 personas argentinas desde redes en 28 días, la vara 'visitas que se quedan' sigue sin medirse.
+
+- 17/12/2026 · redes-datos: sin `utm_content` en los links de redes no se atribuye ninguna visita a una publicación (IG 15/12: 1347 de alcance, 0 sesiones atribuibles; sitio 400 sesiones hasta el 16/12, 8 % de la meta). Fuente: content/analytics/latest.json y content/social/datos/informe.md.
+- 18/12 revisión: 9 guías y Altitude Trampoline revisados; en Altitude se sacó 'junto a la Costanera' (la búsqueda no lo confirma; sí Belgrano). Resto sin precios ni datos puntuales; fecha actualizada.
+- 18/12 'planes-con-amigos-sin-gastar' (452 palabras) revisada pero sin fecha nueva: para marcarla actualizada hay que ampliarla a 600+ palabras (quality.test.ts). Pendiente de ampliar con datos del sitio.
+- 18/12 'que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-palermo' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-con-chicos-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-buenos-aires-con-lluvia' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-pareja-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-san-telmo' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-en-verano-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12 'que-hacer-gratis-en-buenos-aires' revisada sin fecha nueva: menos de 600 palabras; ampliar con datos del sitio.
+- 18/12/2026 · ciclo semanal (P2, N5): SE REPITE una semana más: 6 compartir_whatsapp (28 días) contra umbral ≥ 10; cierre 25/12.
+- 18/12/2026 · ciclo semanal (P4, N3): SE REPITE una semana más: 11 personas desde redes por semana contra línea base 10 y umbral ≥ 25; cierre 25/12.
+- 19/12/2026 · piletas: la Ciudad sigue sin anunciar la temporada 2026-2027 (búsqueda 19/12); la guía lo dice. Sin cambio de datos.
+- 19/12/2026 · revisión rotativa: 9 guías (chicos, lluvia, pareja, San Telmo, verano, gratis, amigos sin gastar, Navidad/Año Nuevo, Palermo) revisadas por estructura (H2 en pregunta, respuestas, links internos, ids de lugares, sin precios); los datos externos de cada lugar no se re-verificaron uno por uno. Sin `updated` nuevo: ponerlo activa el piso best-in-class (600 palabras) y esas 9 guías son más cortas; ampliar con datos del sitio antes de fecharlas. Borges 1975 confirmado activo (Time Out, National Geographic ene/2026: librería, café y jazz; horarios varían, sin dirección exacta en las fuentes).

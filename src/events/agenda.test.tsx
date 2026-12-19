@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -103,20 +104,22 @@ describe('página Agenda', () => {
     const user = userEvent.setup();
     renderAgenda(EVENTS);
     // Arranca en “Hoy” porque hay una función hoy.
-    expect(screen.getByRole('button', { name: /^Hoy, / })).toHaveAttribute('aria-pressed', 'true');
-    await user.click(screen.getByRole('button', { name: 'Todo' }));
+    expect(screen.getByRole('button', { name: /^Hoy, \d+ plan(es)?$/ })).toHaveAttribute('aria-pressed', 'true');
+    // Los días sueltos van en el calendario, que se abre con "Otro día" (18/12/2026).
+    expect(screen.queryByRole('button', { name: /^Hoy, [a-zé]+ \d/ })).toBeNull();
+    await user.click(screen.getByRole('button', { name: /^Todo, \d+ planes$/ }));
     // Separada por categorías: hasta 4 por sección y “Ver las N” lleva a la página de la categoría.
     expect(screen.getByRole('heading', { level: 2, name: /Música en vivo/ })).toBeInTheDocument();
     expect(screen.getAllByRole('article')).toHaveLength(4);
     expect(screen.getByRole('link', { name: /Ver las 5/ })).toHaveAttribute('href', '/agenda/categoria/musica');
-    await user.click(screen.getByRole('button', { name: 'Este finde' }));
+    await user.click(screen.getByRole('button', { name: /^Este finde, \d+ plan(es)?$/ }));
     const cards = screen.getAllByRole('article');
     expect(cards).toHaveLength(1);
     expect(within(cards[0]!).getByText('Gratis')).toBeInTheDocument();
     // Tarjeta compacta (07/12/2026): la fuente vive en la ficha; en la tarjeta, mandar y guardar con íconos.
     expect(within(cards[0]!).queryByRole('link', { name: /fuente/i })).toBeNull();
     expect(within(cards[0]!).getByRole('link', { name: /Mandar por WhatsApp/ })).toHaveAttribute('href', expect.stringContaining('https://wa.me/'));
-    await user.click(screen.getByRole('button', { name: /^Hoy, / }));
+    await user.click(screen.getByRole('button', { name: /^Hoy, \d+ plan(es)?$/ }));
     // Hoy no hay nada gratis: el filtro avisa (0) y no deja llegar a una lista vacía.
     expect(screen.getByRole('switch', { name: 'Solo gratis' })).toBeDisabled();
   });
@@ -138,7 +141,7 @@ describe('agenda con varias fuentes', () => {
     expect(screen.getByText('Con entrada')).toBeInTheDocument();
     expect(screen.getByText(/^Fuentes \(\d+\)$/)).toBeInTheDocument();
     expect(screen.getByText(/Complejo Teatral de Buenos Aires.*\.$/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Todo' }));
+    await user.click(screen.getByRole('button', { name: /^Todo, \d+ planes$/ }));
     const cats = screen.getByRole('navigation', { name: 'Categorías' });
     expect(within(cats).getByRole('link', { name: 'Música en vivo' })).toHaveAttribute('href', '/agenda/categoria/musica');
     expect(screen.getByRole('heading', { level: 2, name: /Teatro/ })).toBeInTheDocument();
@@ -187,7 +190,10 @@ describe('calendario: elegir el día', () => {
     const user = userEvent.setup();
     renderAt('/agenda');
     expect(window.location.search).toBe(''); // sin tocar nada, la dirección queda limpia
+    await user.click(screen.getByRole('button', { name: /^Otro día/ }));
     await user.click(screen.getByRole('button', { name: /sábado 14 de noviembre: 1 actividad/ }));
+    // El atajo dice qué día quedó elegido.
+    expect(screen.getByRole('button', { name: /^sáb.*, 1 plan$/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(screen.getByRole('status')).toHaveTextContent('1 actividad · sábado 14 de noviembre');
     expect(window.location.search).toBe('?fecha=2026-11-14');
@@ -200,7 +206,7 @@ describe('calendario: elegir el día', () => {
     renderAt('/agenda?fecha=2026-11-12');
     expect(screen.getByRole('button', { name: /jueves 12 de noviembre/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getAllByRole('article')).toHaveLength(1);
-    const input = screen.getByLabelText('Otra fecha');
+    const input = screen.getByLabelText('Elegir otra fecha');
     expect(input).toHaveAttribute('min', TODAY);
     expect(input).toHaveAttribute('max', '2027-02-08');
     await user.type(input, '2026-12-05');

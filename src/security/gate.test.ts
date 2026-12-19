@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { FORBIDDEN_FILES, envExampleProblems, findSecrets, headerProblems, historySecrets, pasosDeWorkflow, securityTxtProblems, workflowProblems } from '../../scripts/security/gate.mjs';
 import { headersFile, securityTxt } from '../seo/meta';
@@ -58,11 +60,17 @@ describe('control de seguridad (pre-deploy-security-gate)', () => {
     expect(pasos[2]).toContain('echo chau');
   });
 
+  it('frena acciones sin fijar por SHA (SEG-10)', () => {
+    const base = 'permissions:\n  contents: read\njobs:\n  x:\n    runs-on: ubuntu-latest\n    steps:\n';
+    expect(workflowProblems(base + '      - uses: actions/setup-node@v5\n')[0]).toMatch(/sin fijar por SHA/);
+    expect(workflowProblems(base + '      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5\n')).toEqual([]);
+  });
+
   it('frena el token en disco o junto a paquetes de terceros, y pip sin versión fija (SEG-02)', () => {
     const base = 'permissions:\n  contents: write\njobs:\n  x:\n    runs-on: ubuntu-latest\n    steps:\n';
-    const checkout = '      - uses: actions/checkout@v5\n        with:\n          persist-credentials: false\n';
+    const checkout = '      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09\n        with:\n          persist-credentials: false\n';
     expect(workflowProblems(base + checkout)).toEqual([]);
-    expect(workflowProblems(base + '      - uses: actions/checkout@v5\n')[0]).toMatch(/persist-credentials: false/);
+    expect(workflowProblems(base + '      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09\n')[0]).toMatch(/persist-credentials: false/);
     // El token de Actions solo en el paso que guarda; si ese paso también instala paquetes, frena.
     const guarda = '      - name: Guardar\n        env:\n          GIT_PUSH_TOKEN: ${{ github.token }}\n        run: node scripts/lib/git-token.mjs push\n';
     expect(workflowProblems(base + checkout + guarda)).toEqual([]);
@@ -114,5 +122,28 @@ describe('control de seguridad (pre-deploy-security-gate)', () => {
     expect(securityTxtProblems('Contact: mailto:a@b.com\nExpires: 2027-06-01T00:00:00Z', now)).toEqual([]);
     expect(securityTxtProblems('Expires: 2026-01-01T00:00:00Z', now).join(' ')).toMatch(/Contact.*vencido|vencido/);
     expect(securityTxtProblems('Contact: mailto:a@b.com\nExpires: 2029-01-01T00:00:00Z', now).join(' ')).toMatch(/más de un año/);
+  });
+});
+
+describe('manejo de secretos (SEG-11)', () => {
+  it('frena el valor pegado al nombre de claves sin prefijo propio, y no el uso normal', () => {
+    for (const n of ['CLOUDFLARE_API_TOKEN', 'GH_SECRETS_TOKEN', 'FB_TOKEN', 'YT_REFRESH_TOKEN', 'THREADS_ACCESS_TOKEN'])
+      expect(findSecrets(`${n}=` + 'a1B2c3D4'.repeat(5))[0].name, n).toBe('Clave de los robots junto a su nombre');
+    expect(findSecrets('CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}')).toEqual([]);
+    expect(findSecrets('CLOUDFLARE_API_TOKEN=$CLOUDFLARE_API_TOKEN')).toEqual([]);
+    expect(findSecrets('FIRECRAWL_API_KEY=')).toEqual([]);
+  });
+
+  it('.env.example lista todos los secretos que usan los workflows, vacíos', () => {
+    const ejemplo = readFileSync(join(process.cwd(), '.env.example'), 'utf8');
+    const nombres = new Set([...ejemplo.matchAll(/^([A-Z][A-Z0-9_]*)=$/gm)].map((m) => m[1]!));
+    const usados = new Set<string>();
+    for (const f of readdirSync(join(process.cwd(), '.github/workflows'))) {
+      if (!/\.ya?ml$/.test(f)) continue;
+      for (const m of readFileSync(join(process.cwd(), '.github/workflows', f), 'utf8').matchAll(/secrets\.([A-Z][A-Z0-9_]*)/g)) usados.add(m[1]!);
+    }
+    // GITHUB_TOKEN lo pone GitHub solo; no se carga a mano.
+    usados.delete('GITHUB_TOKEN');
+    expect([...usados].filter((n) => !nombres.has(n)).sort()).toEqual([]);
   });
 });

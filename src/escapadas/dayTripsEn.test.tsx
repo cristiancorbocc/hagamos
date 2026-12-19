@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Test de calidad de /en/day-trips (auditoría PRO-04, 10/12/2026): todas las escapadas, de la más cerca a la más lejos,
 // armadas solo con sus datos (tiempo y distancia en auto, para qué sirve, laguna o río, si se llega sin auto, partido y
 // provincia) y el link a su ficha en castellano. Nada traducido a mano: si el curador suma una escapada, aparece sola.

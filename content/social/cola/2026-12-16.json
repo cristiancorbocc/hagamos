@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-16",
+  "publishAt": "12:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Más de 300 salas de teatro en Buenos Aires #Shorts",
+    "description": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad. En su registro oficial hay 311, y casi la mitad (150) está en solo 4 barrios: San Nicolás (42, el de la calle Corrientes), Almagro (39), Balvanera (36) y Palermo (33). Le sigue Villa Crespo, con 29. Teatros en Buenos Aires: https://www.chehagamos.com/lugares/tipo/teatros\n\nFuente: Gobierno de la Ciudad, BA Data «Espacios culturales» (2023) y turismo.buenosaires.gob.ar.\nFotos: Roberto Fiadone (CC BY-SA 3.0), ProtoplasmaKid (CC BY-SA 4.0), FLfotos (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #teatro #corrientes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/tipo/teatros",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026. Esta pieza (dueño 15/12 noche: todo sobre el dato oficial, nada de la guía): más de 300 salas (turismo.buenosaires.gob.ar); BA Data «Espacios culturales» (archivo del 04/10/2023): 311 salas de teatro, 150 en San Nicolás 42, Almagro 39, Balvanera 36 y Palermo 33; Villa Crespo 29.",
+    "musica": "«Elegant Music» (Pixabay Music, sin Content ID), cortina fija"
+  },
+  "sources": [
+    "https://data.buenosaires.gob.ar/dataset/espacios-culturales",
+    "https://turismo.buenosaires.gob.ar/es/article/teatros",
+    "https://www.chehagamos.com/lugares/tipo/teatros"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Más de 300 salas de teatro",
+      "subtitle": ""
+    },
+    {
+      "kind": "closing",
+      "title": "Más datos así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad.\n\nY casi la mitad está en solo 4 barrios: San Nicolás (42, el de la calle Corrientes), Almagro (39), Balvanera (36) y Palermo (33).\n\n¿Cuántos pisaste? Teatros en chehagamos.com\n\nFuente: BA Data, Gobierno de la Ciudad. Fotos: Roberto Fiadone, ProtoplasmaKid y FLfotos (Wikimedia Commons, CC BY-SA)\n\n#buenosaires #teatro #corrientes #teatroporteño"
+  },
+  "facebook": {
+    "text": "Buenos Aires tiene más de 300 salas de teatro, según la Ciudad. Casi la mitad está en solo 4 barrios: San Nicolás (42), Almagro (39), Balvanera (36) y Palermo (33). ¿Cuántos pisaste? Teatros acá: https://www.chehagamos.com/lugares/tipo/teatros"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Más de 300 salas de teatro",
+    "caption": "Más de 300 salas de teatro en Buenos Aires, según la Ciudad, y casi la mitad en 4 barrios. ¿Cuántos pisaste? #buenosaires #teatro #corrientes"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

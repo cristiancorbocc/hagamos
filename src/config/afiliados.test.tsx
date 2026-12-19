@@ -1,13 +1,14 @@
+// @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LinkCivitatis } from '../components/LinkCivitatis';
-import { CIVITATIS_AID, CIVITATIS_ESCAPADAS, CIVITATIS_PRODUCTOS, civitatisActivo, civitatisUrl } from './afiliados';
+import { CIVITATIS_AFILIADO } from '../monetizacion/config';
+import { CIVITATIS_ESCAPADAS, CIVITATIS_PRODUCTOS, civitatisActivo, civitatisUrl } from './afiliados';
 
 describe('afiliados: Civitatis', () => {
   it('sin código no hay link ni párrafo de privacidad', () => {
     expect(civitatisActivo('')).toBe(false);
     expect(civitatisUrl('buenos-aires', '')).toBeNull();
-    expect(civitatisUrl('buenos-aires', 'abc')).toBeNull();
     const { container } = render(
       <LinkCivitatis producto="buenos-aires" pagina="de-visita" aid="">
         Ver tours
@@ -16,8 +17,8 @@ describe('afiliados: Civitatis', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('el código cargado es un número (o está vacío)', () => {
-    expect(CIVITATIS_AID === '' || civitatisActivo(CIVITATIS_AID)).toBe(true);
+  it('usa el mismo interruptor que el resto de la monetización', () => {
+    expect(civitatisActivo()).toBe(CIVITATIS_AFILIADO.trim() !== '');
   });
 
   it('con código, agrega aid a la página verificada de Civitatis', () => {
@@ -39,7 +40,7 @@ describe('afiliados: Civitatis', () => {
     expect(a).toHaveAttribute('data-ev-type', 'civitatis');
     expect(a).toHaveAttribute('data-ev-id', 'buenos-aires');
     expect(a).toHaveAttribute('data-ev-label', 'de-visita');
-    expect(screen.getByText(/Link de afiliado/)).toBeInTheDocument();
+    expect(screen.getByText(/Enlace de afiliado/)).toBeInTheDocument();
   });
 
   it('en inglés dice Affiliate link', () => {

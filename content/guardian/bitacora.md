@@ -2,6 +2,44 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-19) — sábado (nube)
+- Reporte del robot (18/12): 2000 páginas, 3 problemas: "dice app" en /agenda/diciembre-2026, /agenda/teatrina-km8h1w y /planes/palermo-lluvia. Causa: falso positivo, "After Apps" es el nombre real de una obra (Teatrina, Gorriti Art Center, 23/12) importada en `content/events.json`; no es texto nuestro. Arreglo pensado: excluir "after apps" del chequeo en `scripts/guardian.mjs`. NO publicado (ver abajo).
+- 28 fuentes sin responder (ETIMEDOUT / UND_ERR_CONNECT_TIMEOUT, casi todas bebopclub y ticketera): red, no 404; no se saca nada.
+- `npm run check` en rojo SIN mis cambios: falla `src/events/redes-pistas.test.ts` ("si Meta niega el permiso, sigue con Firecrawl…": esperaba via 'Firecrawl', dio 'sin leer'). Viene de `main` (probable efecto de que el lector de navegador propio vaya primero desde el 19/12, commit 1b1c288). Descarté mi cambio según la regla de las tres corridas.
+- Sábado: `visual.json`/`flujos.json` no revisados a fondo; `qa:visual` no corrido (sin Chromium/red).
+- ✅ Resuelto (orquestador, 19/12): el test quedó hermético con la mejora diaria (25bb45f2) y "after apps" ya es excepción en `scripts/guardian.mjs` (test en `guardian.test.ts`).
+
+## Guardián (2026-12-18) — viernes (nube)
+- Reporte del robot (17/12): 1557 páginas, 0 problemas. 4 fuentes sin responder (virasoro-bar ETIMEDOUT; 3 de movistararena.com.ar TypeError): red, no 404; no se saca nada.
+- `npm run check` fallaba por dos cosas de la agenda importada hoy: (1) 13 palabras fuera del diccionario (nombres propios/inglés) → sumadas a `.cspell/palabras.txt`; (2) SEO: 6 títulos/descripciones cortados con "…" y 3 títulos repetidos (bebop-club, alpogo) → `src/seo/meta.ts` ahora quita el "…" de origen y suma un título corto con la fecha como último recurso. Check en verde.
+- Volátiles: lo más viejo es del 02/12 (16 días, tope 25). Viernes: fotos de lugares con `fotos-cobertura` corrido; coords en `coords.ts` sin cambios. `qa:visual` no corrido (sin Chromium/red).
+
+## Guardián (2026-12-17) — jueves (nube)
+- Reporte del robot (16/12): 1555 páginas, 0 problemas. 4 fuentes sin responder (paseo-de-la-historieta timeout; 3 de movistararena.com.ar TypeError, repetidas varios días): errores de red del entorno, no 404; no se saca nada.
+- `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (15 días, tope 25); nada que re-verificar.
+- Jueves: llms.txt (actualizado 17/12) y llms-full.txt generados en el build al día. `qa:visual` no corrido (sin Chromium/red).
+
+## Guardián (2026-12-16) — miércoles (nube)
+- Reporte del robot (16/12): 1546 páginas, 1 problema: fuente 404 de `hacoaj-tigre-maliar` (la página del carnet diario ya no existe). Re-verificado en hacoaj.org.ar: hoy ofrece "Amigos a la pile" (invitado de socio con carnet de pileta, Tigre Maliar, 2026/27). Reescribí ficha, fuente y las menciones del blog de piletas (ya no dice "carnet diario para no socios"); `verified` 16/12.
+- 14 fuentes sin responder (11 de turismo.buenosaires.gob.ar TimeoutError, 3 de movistararena.com.ar TypeError): red, no 404; no se saca nada.
+- `npm run check` en verde. Volátiles: lo más viejo es del 02/12 (14 días, tope 25). Miércoles (JSON-LD): 5520 bloques en 1601 páginas, check de datos estructurados ok. `qa:visual` no corrido (sin Chromium/red).
+
+## Guardián (2026-12-15) — martes (nube)
+- Reporte del robot (15/12): 1522 páginas, 0 problemas. 4 fuentes sin responder (virasoro-bar ETIMEDOUT; 3 de movistararena.com.ar TypeError): errores de red, no 404; no se saca nada.
+- `npm run check` en verde sin cambios (SEO: 0 imágenes sin alt). Volátiles: lo más viejo es del 02/12 (13 días, tope 25); nada que re-verificar.
+- Martes: alts de fotos sin problemas en el control de SEO. `qa:visual` no corrido (sin Chromium/red en la sesión).
+
+## Guardián (2026-12-14) — lunes (nube)
+- Reporte del robot (14/12): 1265 páginas, 0 problemas. 6 fuentes sin responder (3 de turismo.buenosaires.gob.ar TimeoutError, virasoro-bar timeout, 3 de movistararena.com.ar TypeError): errores de red, no 404; no se saca nada.
+- `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (12 días, tope 25); nada que re-verificar.
+- Lunes: agenda con 72 ítems y `fetchedAt` del 13 y 14/12 (importador sano). Fotos: 137/407 lugares sin foto propia (van con referencia), 285/317 salas de agenda con referencia, 9 fotos >80 KB. `seguridad --prod` y `qa:visual` no corridos (sin red/Chromium en la sesión); el gate sin red pasó.
+
+## Guardián (2026-12-13) — domingo (nube)
+- Reporte del robot (13/12): 1246 páginas, 0 problemas. 5 fuentes sin responder (virasoro-bar ETIMEDOUT; centroculturalrecoleta.org ERR_SSL_WRONG_VERSION_NUMBER por sexto día seguido; 3 de movistararena.com.ar TypeError/ETIMEDOUT): errores de red, no 404; no se saca nada.
+- `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (11 días); nada que re-verificar.
+- Domingo: `src/photos/*.test.ts` 41/41 (sin fotos repetidas ni sin crédito).
+- `qa:visual` y `seguridad --prod` no corridos (sin Chromium/red en la sesión).
+
 ## Guardián (2026-12-12) — sábado (nube)
 - Reporte del robot (11/12): 1033 páginas, 0 problemas. 13 fuentes sin responder (9 de turismo.buenosaires.gob.ar con TimeoutError, 2 de centroculturalrecoleta.org con ERR_SSL_WRONG_VERSION_NUMBER por quinto día seguido, 2 de movistararena.com.ar con TypeError): errores de red, no 404; no se saca nada.
 - `npm run check` en verde sin cambios. Volátiles: lo más viejo es del 02/12 (10 días); nada que re-verificar.

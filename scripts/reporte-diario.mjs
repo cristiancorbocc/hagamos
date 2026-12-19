@@ -8,7 +8,9 @@ import { accessToken, gaReport, gscQuery } from './lib/ga.mjs';
 import { SOLO_PERSONAS } from './lib/ga-limpio.mjs';
 import { finDeMes, metaConGa, metaDelMes } from './lib/goal.mjs';
 import { armarReporte } from './lib/reporte-formato.mjs';
+import { planesNuevosDelDia } from './lib/planes-nuevos.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
+import { PATROCINIO_JUEGOS } from '../src/monetizacion/config.ts';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
 const KEY_JSON = process.env.GA_SA_KEY?.trim();
@@ -40,7 +42,7 @@ const ayer = new Date(Date.parse(`${hoyBA}T12:00:00Z`) - 86400000).toISOString()
 const mesMeta = ayer.slice(0, 7);
 
 const IA = 'chatgpt|openai|perplexity|gemini|bard|copilot|claude';
-const [totales, eventos, canales, organicas, ia, mes] = await Promise.all([
+const [totales, eventos, canales, organicas, ia, mes, patroClicks, patroVistas] = await Promise.all([
   ga({ dateRanges: RANGOS, dimensionFilter: HOST, metrics: [{ name: 'sessions' }, { name: 'engagedSessions' }, { name: 'totalUsers' }] }),
   ga({
     dateRanges: RANGOS,
@@ -62,6 +64,21 @@ const [totales, eventos, canales, organicas, ia, mes] = await Promise.all([
     dimensionFilter: y({ filter: { fieldName: 'sessionSource', stringFilter: { matchType: 'PARTIAL_REGEXP', value: IA, caseSensitive: false } } }),
   }),
   ga({ dateRanges: [{ startDate: `${mesMeta}-01`, endDate: 'yesterday' }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }),
+  // Patrocinio de /juegos (dueño, 16/12/2026): clicks en la tarjeta (affiliate_click con content_type = patrocinio)
+  // y vistas de /juegos, para el porcentaje de clicks.
+  ga({
+    dateRanges: RANGOS,
+    metrics: [{ name: 'eventCount' }, { name: 'totalUsers' }],
+    dimensionFilter: y(
+      { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'affiliate_click' } } },
+      { filter: { fieldName: 'customEvent:content_type', stringFilter: { matchType: 'EXACT', value: 'patrocinio' } } },
+    ),
+  }),
+  ga({
+    dateRanges: RANGOS,
+    metrics: [{ name: 'screenPageViews' }],
+    dimensionFilter: y({ filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: '/juegos/?' } } }),
+  }),
 ]);
 
 // Con un solo rango GA no agrega la dimensión dateRange: se completa a mano.
@@ -119,12 +136,18 @@ try {
 
 const finMes = finDeMes(mesMeta);
 const diasRestantes = Math.max(0, Math.round((Date.parse(finMes) - Date.parse(ayer)) / 86400000));
-// Meta del mes del reporte (5.000 en diciembre; desde enero, el mes anterior + 20 %), con la misma regla y el mismo
+// Meta del mes del reporte (2.000 en diciembre; desde enero, el mes anterior + 20 %), con la misma regla y el mismo
 // filtro de personas que ga-report.mjs (goal.mjs): así el reporte del día 1, que cierra el mes, también la muestra.
 const objetivo = await metaConGa(mesMeta, async (startDate, endDate) =>
   (await ga({ dateRanges: [{ startDate, endDate }], dimensionFilter: HOST, metrics: [{ name: 'sessions' }] }))[0]?.sessions ?? 0,
 ).then((m) => m.sessions, () => metaDelMes(mesMeta).sessions);
 const meta = objetivo ? { mes: mes[0]?.sessions ?? 0, objetivo, diasRestantes } : null;
+
+const pc = porRango(patroClicks, 'eventCount');
+const pp = porRango(patroClicks, 'totalUsers');
+const pv = porRango(patroVistas, 'screenPageViews');
+const patroPor = (a, p) => ({ clicks: par(pc, a, p), personas: par(pp, a, p), vistas: par(pv, a, p) });
+const patrocinio = PATROCINIO_JUEGOS ? { marca: PATROCINIO_JUEGOS.marca, dia: patroPor('ayer', 'anteayer'), semana: patroPor('semana', 'semanaPrevia') } : null;
 
 const md = armarReporte({
   fecha: ayer,
@@ -135,6 +158,8 @@ const md = armarReporte({
   seo: { organicas: { dia: par(google, 'ayer', 'anteayer'), semana: par(google, 'semana', 'semanaPrevia') }, gsc },
   geo: { ia: { ...par(iaRango, 'semana', 'semanaPrevia'), fuentes: iaFuentes }, bing: par(bing, 'semana', 'semanaPrevia') },
   meta,
+  planesNuevos: planesNuevosDelDia(ayer),
+  patrocinio,
 });
 writeFileSync(OUT, md);
 writeFileSync(`${OUT}.titulo`, `📊 Reporte diario · ${ayer}`);

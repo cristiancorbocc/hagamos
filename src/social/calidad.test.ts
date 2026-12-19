@@ -59,6 +59,12 @@ describe('Control de calidad antes de publicar', () => {
     expect(videoProblems({ ...okVideo, width: 720, height: 1280 }).join()).toMatch(/1080×1920/);
     expect(videoProblems({ ...okVideo, bitrate: 150_000 }).join()).toMatch(/comprimido/);
   });
+  it('RED-14: un reel que pide voz y salió sin voz no se publica; con voz o sin pedirla, sí', () => {
+    const conVoz = { ...reel, voz: { texto: 'hola' } };
+    expect(qualityProblems('d', conVoz, fixture({ video: { ...okVideo, voz: null } })).join()).toMatch(/sin voz/);
+    expect(qualityProblems('d', conVoz, fixture({ video: { ...okVideo, voz: 'Elena' } }))).toEqual([]);
+    expect(qualityProblems('d', reel, fixture({ video: { ...okVideo, voz: null } }))).toEqual([]);
+  });
   it('un carrusel de fotos no necesita video', () => {
     expect(qualityProblems('d', { instagram: { format: 'carousel' }, tiktok: { format: 'photo' } }, fixture({ video: null }))).toEqual([]);
   });

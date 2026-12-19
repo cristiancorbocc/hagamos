@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { render, screen, within } from '@testing-library/react';
 import { looseAll } from '../test/ld';
 import { describe, expect, it } from 'vitest';

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -155,8 +156,8 @@ describe('Volver a tu salida', () => {
     );
     expect(container).toBeEmptyDOMElement();
     writeSalida([{ k: 'lugar', id: a!.id }]);
-    expect(await screen.findByText(/Tenés 1 guardada/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Armar la salida' }));
+    expect(await screen.findByText(/Tenés 1 plan en tu lista/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Mandarla por WhatsApp' }));
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
 });

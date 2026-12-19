@@ -1,0 +1,25 @@
+{
+  "guion": "db64c921907c20f0",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3031373,
+  "seconds": 46,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-18T19:07:07.421Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "87cb32d58bf29f66b98ed91971e00e652e988b03e429d12308b9a1eba99c8a50"
+}

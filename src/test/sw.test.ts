@@ -64,7 +64,7 @@ describe('service worker (public/sw.js)', () => {
   it('al instalar guarda las pantallas principales', async () => {
     const h = harness({ value: true });
     await h.run('install');
-    expect([...h.store.get('pages-v1')!.keys()].map((k) => new URL(k).pathname).sort()).toEqual(['/', '/agenda', '/guardadas', '/ideas']);
+    expect([...h.store.get('pages-v2')!.keys()].map((k) => new URL(k).pathname).sort()).toEqual(['/', '/agenda', '/guardadas', '/ideas']);
   });
 
   it('con red, las páginas se piden a la red (nunca una versión vieja)', async () => {
@@ -104,7 +104,7 @@ describe('service worker (public/sw.js)', () => {
     h.store.set('pages-v0', new Map());
     await h.run('install');
     await h.run('activate');
-    expect([...h.store.keys()]).toEqual(['pages-v1']);
+    expect([...h.store.keys()]).toEqual(['pages-v2']);
   });
 });
 

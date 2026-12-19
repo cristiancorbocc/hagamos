@@ -16,6 +16,7 @@ import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
 import { medirPorPieza, renglones } from './por-pieza.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
+import { aprenderSeguidores } from './aprender-seguidores.mjs';
 
 export const SALIDA = 'content/social/datos/LEARNINGS.md';
 export const PESOS = { guardados: 3, compartidos: 4, comentarios: 2, retencion: 10 };
@@ -96,7 +97,9 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
       return {
         stem,
         gancho: ganchoDe(post),
-        dims: { formato: formatoDe(post), gancho: tipoDeGancho(ganchoDe(post)), barrio: barrioDe(post), duracion: franjaDuracion(seg), horario: post.publishAt ?? '?', cierre: conVoz ? (post.voz?.cierre ?? cal.vozCierre ?? '(sin dato)') : '(sin voz)', perfil: conVoz ? (post.voz?.perfil ?? cal.vozPerfil ?? '(sin dato)') : '(sin voz)', locutor: conVoz ? (cal.vozLocutor ?? post.voz?.locutor ?? '(sin dato)') : '(sin voz)' },
+        fecha: stem.slice(0, 10),
+        alcance: n(i?.insights?.reach),
+        dims: { molde: post.molde ?? '(sin molde)', formato: formatoDe(post), gancho: tipoDeGancho(ganchoDe(post)), barrio: barrioDe(post), duracion: franjaDuracion(seg), horario: post.publishAt ?? '?', cierre: conVoz ? (post.voz?.cierre ?? cal.vozCierre ?? '(sin dato)') : '(sin voz)', perfil: conVoz ? (post.voz?.perfil ?? cal.vozPerfil ?? '(sin dato)') : '(sin voz)', locutor: conVoz ? (cal.vozLocutor ?? post.voz?.locutor ?? '(sin dato)') : '(sin voz)' },
         guardados,
         compartidos,
         comentarios,
@@ -106,6 +109,37 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
       };
     })
     .filter(Boolean);
+}
+
+/**
+ * Semana contra semana (dueño, 19/12/2026: «usemos eso para ir mejorando el contenido semanalmente con los
+ * aprendizajes»). Semana = piezas de hace 2 a 8 días (ya con 48 h de números); anterior = de hace 9 a 15.
+ * @param {any[]} obs @param {string} fecha AAAA-MM-DD
+ */
+export function semanaContraSemana(obs, fecha) {
+  const dias = (/** @type {string} */ f) => Math.round((Date.parse(`${fecha}T12:00:00Z`) - Date.parse(`${f}T12:00:00Z`)) / 864e5);
+  const resumen = (/** @type {any[]} */ xs) => {
+    const ret = xs.filter((x) => x.retencion != null);
+    const vistas = xs.reduce((s, x) => s + x.vistas, 0);
+    const fuertes = xs.reduce((s, x) => s + x.guardados + x.compartidos + x.comentarios, 0);
+    return {
+      n: xs.length,
+      vistas: xs.length ? Math.round(vistas / xs.length) : 0,
+      alcance: xs.length ? Math.round(xs.reduce((s, x) => s + (x.alcance ?? 0), 0) / xs.length) : 0,
+      retencion: ret.length ? Math.round((ret.reduce((s, x) => s + x.retencion, 0) / ret.length) * 100) : null,
+      fuertes1000: vistas ? Math.round((fuertes / vistas) * 10000) / 10 : 0,
+      indice: promedioGlobal(xs),
+    };
+  };
+  const esta = resumen(obs.filter((o) => o.fecha && dias(o.fecha) >= 2 && dias(o.fecha) <= 8));
+  const antes = resumen(obs.filter((o) => o.fecha && dias(o.fecha) >= 9 && dias(o.fecha) <= 15));
+  const fl = (/** @type {number|null} */ a, /** @type {number|null} */ b) => (a == null || b == null || !antes.n ? '' : a > b ? ' ↑' : a < b ? ' ↓' : ' =');
+  const L = ['## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)'];
+  if (!esta.n) return [...L, '- Todavía no hay piezas de esta semana con 48 h de números.'];
+  const fila = (/** @type {string} */ nombre, /** @type {keyof typeof esta} */ k, suf = '') => `- ${nombre}: **${esta[k] ?? 's/d'}${esta[k] == null ? '' : suf}**${antes.n ? ` (antes ${antes[k] ?? 's/d'}${antes[k] == null ? '' : suf})` : ''}${fl(/** @type {any} */ (esta[k]), /** @type {any} */ (antes[k]))}`;
+  L.push(`- Piezas: ${esta.n}${antes.n ? ` (antes ${antes.n})` : ''}.`, fila('Vistas por pieza', 'vistas'), fila('Alcance por pieza (cuentas únicas, Instagram)', 'alcance'), fila('Retención media', 'retencion', ' %'), fila('Guardados + compartidos + comentarios cada 1.000 vistas', 'fuertes1000'), fila('Índice medio', 'indice'));
+  L.push('- La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.');
+  return L;
 }
 
 /** Por dimensión: grupos con su índice medio, de mejor a peor. */
@@ -143,7 +177,7 @@ export function actualizarRegistro(reg, obs, hoy) {
   return reg;
 }
 
-const DIMS = { formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario', cierre: 'Cierre de la voz', perfil: 'Perfil de voz', locutor: 'Voz (quién habla)' };
+const DIMS = { molde: 'Molde', formato: 'Formato', gancho: 'Tipo de gancho', barrio: 'Barrio', duracion: 'Duración', horario: 'Horario', cierre: 'Cierre de la voz', perfil: 'Perfil de voz', locutor: 'Voz (quién habla)' };
 
 /**
  * LEARNINGS.md (máximo 80 líneas). `sitio`: los renglones de personas al sitio por pieza (por-pieza.mjs, auditoría
@@ -187,6 +221,7 @@ export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? l
   L.push(`- Muestra: ${obs.length} publicaciones; ${conRet} con dato de retención${conRet ? '' : ' (las redes todavía no lo dan por API: cuenta 0)'}; ${conDatos} con datos reales (retención o alguna interacción).${chica ? ' **Muestra chica: tomalo como pista, no como ley.**' : ''}`);
   L.push(`- Índice promedio de la cuenta: **${promedioGlobal(obs)}** (vara del lunes: un formato en prueba con ${MIN_PIEZAS_CON_DATOS} piezas con datos reales se gradúa si la supera en un 15 %).`);
   if (sitio.length) L.push('', ...sitio);
+  L.push('', ...semanaContraSemana(obs, hoy));
   L.push('');
   L.push('## Reglas para el próximo guion');
   const reglas = [];
@@ -224,7 +259,14 @@ export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro 
     if (existsSync(registro)) guardarRegistro(reg, registro);
     if (existsSync(REGISTRO_VOZ)) guardarRegistroVoz(actualizarRegistroVoz(leerRegistroVoz(), obs, fecha));
     const pp = medirPorPieza();
-    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango })));
+    // Seguidores (dueño 18/12/2026): foto diaria, pesos de moldes y su resumen al pie. Si falla, LEARNINGS sale igual.
+    let seg = '';
+    try {
+      seg = `\n${aprenderSeguidores({ hoy: fecha }).md}`;
+    } catch (e) {
+      console.warn(`seguidores: no se pudo aprender (${String(e.message).slice(0, 120)})`);
+    }
+    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango })) + seg);
   }
   return obs;
 }

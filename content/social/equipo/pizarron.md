@@ -188,3 +188,29 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 - Placas: índice 0,7 (n=6) contra 0 del resto; YouTube placas 225 vistas (n=5) contra lista 122 (n=2).
 - 08:00 en TikTok promedia 82 vistas (n=3), -36 % contra 129 de la cuenta. Decidir anti-plan a las 48 h.
 - Sitio: 2 de 166 sesiones argentinas vienen de redes (1 %); proyección 2.420 contra 100.000. Sin datos del 08/12 y sin utm en IG, TikTok y YouTube.
+
+## 2026-12-16
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico).
+1. San Telmo 14/12 15:30: IG 148 (4 guardados), TikTok 310, YouTube 151; sobre la vara en las tres (119 / 137 / 40).
+2. Michelin 08:00: TikTok 442 (3,2x la vara), IG 138. "¿Hoy llueve?" 12:30: IG 29 (-76 %).
+3. Sitio: 374 sesiones en 15 días (7,5 % de 5.000; proyección 726); Organic Social 27 y casi nada se queda.
+
+## 2026-12-17 (redes-datos, jueves)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico).
+1. 15/12 20:30 "3 planes gratis este finde": IG 1347 de alcance (1590 vistas, 18 guardados, 19 compartidos) con 39 seguidores. Sin confirmar impulso pagado: no lo cuento como orgánico.
+2. 15/12 15:30 "¿Esto es Londres?": TikTok 407 (14 likes, vara 137, +143 %); IG 75 de alcance.
+3. Sitio: 400 sesiones hasta el 16/12 (8 % de 5.000; proyección 715). Organic Social 33; 0 a 1 visita que se queda por publicación.
+
+**Propuestas para la reunión (redes-datos, con número):**
+- Repetir "planes gratis con fecha y finde" a las 20:30 del 18 o 19/12, cambiando solo la fecha en el gancho. Respalda: el caso del 15/12 (n=1, con impulso sin confirmar).
+- Probar papel en 15:30 y 22:00 y no repetir naranja ni noche esta semana (-25 % y -34 %, n=3 cada uno). Pista.
+- Poner `utm_content=<id de la pieza>` en el link de bio y en la próxima publicación con link. Respalda: 0 sesiones atribuibles a IG el 15/12 con 1347 de alcance. Pido OK a social-media-manager o a quien arme el link antes de tocar la cola.
+
+## 2026-12-18 (redes-datos, viernes)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico).
+1. IG: "3 planes gratis este finde" 1604 vistas (+416 %, 114 interacciones) y "3 planes de Navidad gratis" 1520 (+389 %); prom. 311. Impulso pagado sin confirmar.
+2. TikTok: estilo noche 130 vistas (n=5, -26 %), "Plan para hoy" 112 (n=3, -37 %); naranja 320 (n=2).
+3. Sitio: 431 sesiones en 17 días (21,6 % de 2.000; proyección 753). Organic Social 37; IG trajo 2 sesiones con ~1600 de alcance. Falta `utm_content`.

@@ -43,6 +43,9 @@ describe('hora de inicio desde el texto de la fuente', () => {
     expect(on('Jueves, viernes y sábados', '2026-11-14')).toBeNull();
     expect(on('Del 15 de septiembre al 28 de noviembre, de lunes a sábados de 11 a 20 horas', '2026-11-14')).toBe('de 11 a 20 h');
     expect(scheduleSegments('A partir del 5 de noviembre')).toEqual([]);
+    // Fecha numérica de la fuente (AllAccess): el mes no es una hora.
+    expect(on('jue 11/03, 21:00 h. Entradas en AllAccess.', '2027-03-11')).toBe('21 h');
+    expect(on('Sábado 14/11/2026 a las 20 h', '2026-11-14')).toBe('20 h');
   });
 
   it('datos estructurados: fecha con hora solo si hay una única función ese día', () => {
@@ -54,16 +57,18 @@ describe('hora de inicio desde el texto de la fuente', () => {
 
   it('agenda real: ninguna hora imposible y buena cobertura', () => {
     let withTime = 0;
+    // Teatrina y Bebop publican solo el día en lo que leemos: salen igual con el día (dueño, 09/12/2026) y no cuentan acá.
+    const conHoraEnLaFuente = AGENDA_EVENTS.filter((e) => !/^(teatrina|bebop)-/.test(e.id));
     for (const e of AGENDA_EVENTS) {
       const segments = scheduleSegments(e.schedule);
-      if (segments.length > 0) withTime += 1;
+      if (segments.length > 0 && conHoraEnLaFuente.includes(e)) withTime += 1;
       for (const s of segments) {
         const all = s.info.kind === 'times' ? s.info.times : [s.info.from, s.info.to];
         for (const t of all) expect(t).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/);
       }
     }
     // Al menos la mitad de la agenda trae hora legible (hoy son bastantes más).
-    expect(withTime / Math.max(AGENDA_EVENTS.length, 1)).toBeGreaterThan(0.5);
+    expect(withTime / Math.max(conHoraEnLaFuente.length, 1)).toBeGreaterThan(0.5);
   });
 });
 
