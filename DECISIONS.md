@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Un solo Albus a la vista (19/12/2026, dueño: «Albus aparece con dos colas… No quiero que vuelva a pasar»)
+
+- Cada dibujo de Albus tiene una sola cola; las "dos colas" eran el Albus que se asoma encimado con un Albus fijo de la página.
+- Regla: si hay un Albus fijo en pantalla, el que se asoma espera (`hayAlbusALaVista`, test en `src/albus/una-cola.test.tsx`; `docs/ALBUS_PERSONAJE.md`).
+- La Rural tiene banco de sala propio (`sala-la-rural`, 4 fotos de Commons miradas): Hot Wheels dejó la foto de títeres.
+
 ## Portada: "Los 3 de hoy", Armá tu salida visible y nuevo "¿Cuándo?" de la Agenda (18/12/2026, dueño)
 
 - El dueño pidió tres destacados por día debajo del hero: el más esperado, medido por interacciones en redes; uno gratis pero con demanda; y uno innovador. La regla es la verdad: la etiqueta dice de dónde sale la elección. Las interacciones son me gusta + comentarios de las 27 cuentas de planes de BA que ya lee el robot de pistas (Meta, gratis), solo de los posts que nombran la actividad, y no se guardan textos de terceros. Sin esos datos se usa "lo más visto en la guía" (GA4), y sin ninguna de las dos señales nunca se dice "esperado". "Innovador" = anunciado como inmersivo, a oscuras, estreno, con realidad virtual o interactivo; si no hay nada así, la categoría menos común del día.
