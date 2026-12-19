@@ -3814,5 +3814,26 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Entrada_trasera_a_la_Rural.jpg"
+ },
+ "sala-la-rural-02": {
+  "file": "Argentina 2010 17.jpg",
+  "author": "FranHogan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Argentina_2010_17.jpg"
+ },
+ "sala-la-rural-03": {
+  "file": "Monumentoaltoro.jpg",
+  "author": "Isidore Bonheur",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Monumentoaltoro.jpg"
+ },
+ "sala-la-rural-04": {
+  "file": "Rural Society Argentina.jpg",
+  "author": "Mushii",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Rural_Society_Argentina.jpg"
  }
 };
