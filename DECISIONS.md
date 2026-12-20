@@ -1,5 +1,18 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: bio de Instagram y TikTok a la página de la fecha (20/12/2026, propuesta del orquestador del 19/12)
+
+- **Por qué:** desde la cola del 21/12 las piezas de Instagram y TikTok cierran con «link en el perfil»; si el perfil
+  lleva a la portada se pierde el motivo para entrar (regla del 11/12, `hagamos-redes-alcance` §4). Instagram tuvo
+  1600 de alcance en la semana y trajo 3 visitas (según el pendiente del orquestador).
+- **Elegido:** `/ig` y `/tt` van a `/agenda/navidad` hasta el 25/12, a `/agenda/fin-de-ano` del 26 al 31/12 y a
+  `/agenda/ano-nuevo` el 1/1; el 2/1 vuelven solas a la portada. Misma UTM de cada red; YouTube, Facebook y Threads
+  siguen a la portada (sus posts tienen link que se toca). El día se cuenta en hora de Buenos Aires.
+- **Seguridad** (`appsec-hardening-guardian`): lista cerrada `BIO_DE_FIESTAS` con fecha de fin; el destino sale de ahí,
+  tiene que ser `/agenda/<fecha>` del mismo sitio y si no cierra va a la portada. Tests en `src/seo/redirect.test.ts`
+  (fechas límite, hora de Buenos Aires, vista previa y destinos maliciosos).
+- Las páginas se comprobaron el 20/12: Navidad con 20 planes y el 31 con 27.
+
 ## Redes: aprender, rotar y una versión por red (19/12/2026, dueño: «Que haya un aprendizaje y un conocimiento acumulativo de nuestra audiencia», «No quiero que tengas reglas sobre qué poner… quiero que aprendas» y «una forma diferente de armar el mismo contenido para TikTok, para Instagram y para YouTube»)
 
 - Cada día 6 moldes distintos; sin topes semanales (A o B puede salir todos los días). Primero se exploran los moldes
