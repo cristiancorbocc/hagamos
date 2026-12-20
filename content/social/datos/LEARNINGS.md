@@ -13,7 +13,7 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 10.
-- Vistas por pieza: **632**
+- Vistas por pieza: **633**
 - Alcance por pieza (cuentas únicas, Instagram): **256**
 - Retención media: **18 %**
 - Guardados + compartidos + comentarios cada 1.000 vistas: **9.3**
@@ -31,8 +31,8 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1707 |
 | 2026-12-16-4 | render: placas | Che, hagamos: la agenda | 22.4 | 4 | 2 | 0 | 696 |
-| 2026-12-17-8 | render: placas | ¿Esto es París? | 8.2 | 1 | 1 | 0 | 493 |
-| 2026-12-17-3 | render: placas | La Plata en tren | 5.7 | 0 | 1 | 0 | 466 |
+| 2026-12-17-8 | render: placas | ¿Esto es París? | 8.2 | 1 | 1 | 0 | 495 |
+| 2026-12-17-3 | render: placas | La Plata en tren | 5.7 | 0 | 1 | 0 | 467 |
 | 2026-12-17-6 | render: placas | El Obelisco tiene mirador | 4.3 | 1 | 0 | 0 | 1146 |
 
 ## Las 3 de menor impacto (no repetir el enfoque)
