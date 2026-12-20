@@ -1,0 +1,54 @@
+{
+ "fotos": {
+  "b1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Federico Gomez Aghetta",
+   "lic": "Public domain",
+   "archivo": "Basílica de Nuestra Señora de Luján (Fachada).JPG"
+  },
+  "b2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Federico Gomez Aghetta",
+   "lic": "Public domain",
+   "archivo": "Fachada y torres de la Basílica de Nuestra Señora de Luján.JPG"
+  },
+  "c1": {
+   "medida": [
+    2400,
+    1432
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cabildo Luján 01.jpg"
+  },
+  "v1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Biruma",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Casa del virrey Sobremonte Luján Argentina.JPG"
+  },
+  "p1": {
+   "medida": [
+    1634,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Ferrocarriles Argentinos, La Porteña, Museo Enrique Udaondo.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Mechanolith",
+  "credito": "Música: «Mechanolith», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
