@@ -1,0 +1,90 @@
+{
+ "fotos": {
+  "pi1": {
+   "medida": [
+    1400,
+    2400
+   ],
+   "autor": "Stch2022",
+   "lic": "CC0",
+   "archivo": "The Pirámide de Mayo (2024).jpg"
+  },
+  "pi2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Bernard Gagnon",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pirámide de Mayo, Buenos Aires 02.jpg"
+  },
+  "pi3": {
+   "medida": [
+    2400,
+    1768
+   ],
+   "autor": "Green Mostaza",
+   "lic": "CC BY 4.0",
+   "archivo": "Pirámide de Mayo, AA 2014.jpg"
+  },
+  "re1": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La Libertad de Joseph Dubourdieu, Pirámide de Mayo.jpg"
+  },
+  "re2": {
+   "medida": [
+    1517,
+    2400
+   ],
+   "autor": "Bernard Gagnon",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pirámide de Mayo, Buenos Aires 01.jpg"
+  },
+  "re3": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Bernard Gagnon",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pirámide de Mayo, Buenos Aires 03.jpg"
+  },
+  "tr1": {
+   "medida": [
+    2400,
+    1424
+   ],
+   "autor": "Lorena Cacciola",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Plaza de Mayo y Pirámide de Mayo.jpg"
+  },
+  "tr2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Bernard Gagnon",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pirámide de Mayo, Buenos Aires 02.jpg"
+  },
+  "tr3": {
+   "medida": [
+    1400,
+    2400
+   ],
+   "autor": "Stch2022",
+   "lic": "CC0",
+   "archivo": "The Pirámide de Mayo (2024).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rollin at 5",
+  "credito": "Música: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
