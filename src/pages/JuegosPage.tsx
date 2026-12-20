@@ -1,4 +1,5 @@
 import "./JuegosPage.css";
+import "../monetizacion/Patrocinio.css";
 import { Albus } from "../components/Albus";
 import { PageHeading } from "../components/PageHeading";
 import { Breadcrumbs } from "../components/Breadcrumbs";

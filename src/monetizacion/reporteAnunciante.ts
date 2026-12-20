@@ -21,6 +21,8 @@ export interface DatosReporte {
   personas: number;
   canales: { nombre: string; sesiones: number }[];
   dispositivos: { nombre: string; personas: number }[];
+  /** Vistas y clics por lugar donde está la pieza (dueño 20/12/2026: Juegos, Planes caseros, guía). */
+  porUbicacion?: { nombre: string; vistas: number; clics: number }[];
 }
 export interface Analisis {
   funciono: string[];
@@ -276,6 +278,9 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
     `</td></tr></table></td></tr>` +
     resumen +
     seccion('Cómo fue el período', grafico) +
+    (d.porUbicacion && d.porUbicacion.length > 1
+      ? seccion('Dónde se vio tu pieza', listaTabla('', d.porUbicacion.map((u) => [u.nombre, `${fmtNum(u.vistas)} ${u.vistas === 1 ? 'vista' : 'vistas'} · ${fmtNum(u.clics)} ${u.clics === 1 ? 'clic' : 'clics'}`]), 'Todavía sin datos.'))
+      : '') +
     seccion('Quiénes entraron y desde dónde', origen) +
     seccion('Qué hicimos', bullets(hicimos)) +
     seccion('Qué funcionó', bullets(an.funciono)) +

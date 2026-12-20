@@ -1,0 +1,142 @@
+/* Tarjeta de patrocinio (Boardbuster, dueño 15/12/2026): la usan /juegos, Planes caseros y la guía de alquiler de
+   juegos (dueño 20/12/2026). Las reglas base de .juegos-caja van acá acotadas a la tarjeta para no cargar JuegosPage.css
+   en otras páginas. Siempre marcada "Patrocinado" y con rel="sponsored". */
+.juegos-caja--patrocinio {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-dialog);
+  box-shadow: 4px 4px 0 var(--ink);
+  text-decoration: none;
+  transition: transform var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
+}
+.juegos-caja--patrocinio:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.juegos-caja--patrocinio .juegos-caja-arriba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.juegos-caja--patrocinio .juegos-caja-tipo {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.juegos-caja--patrocinio .juegos-pronto {
+  align-self: flex-start;
+  padding: var(--s1) var(--s3);
+  border: 2px solid #121212;
+  border-radius: 999px;
+  background: #fff;
+  color: #121212;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.juegos-caja--patrocinio .juegos-caja-titulo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.juegos-caja--patrocinio .juegos-caja-texto {
+  line-height: 1.35;
+}
+.juegos-caja--patrocinio .juegos-caja-cta {
+  align-self: flex-start;
+  margin-top: var(--s1);
+  padding: var(--s2) var(--s4);
+  border-radius: 999px;
+  font-weight: 800;
+}
+@media (prefers-color-scheme: dark) {
+  .juegos-caja--patrocinio,
+  .juegos-caja--patrocinio:active {
+    border-color: #000;
+    box-shadow: 4px 4px 0 #000;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .juegos-caja--patrocinio {
+    transition: none;
+  }
+}
+.juegos-caja--patrocinio {
+  --patro-violeta: #6a45b0;
+  --patro-lima: #b4f03c;
+  height: auto;
+  gap: var(--s3);
+  margin: calc(-1 * var(--s2)) 0 var(--s6);
+  padding: var(--s4) var(--s4) var(--s5);
+  background: var(--patro-violeta);
+  color: #fff;
+}
+.juegos-patro-marca,
+.juegos-patro-acento,
+.juegos-caja--patrocinio .juegos-caja-texto strong {
+  color: var(--patro-lima);
+}
+.juegos-patro-titulo {
+  font-size: clamp(1.75rem, 8.2vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.juegos-patro-acento {
+  display: block;
+}
+.juegos-patro-pie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.juegos-caja--patrocinio .juegos-caja-texto {
+  font-size: 1.0625rem;
+}
+.juegos-caja--patrocinio .juegos-caja-cta {
+  background: #121212;
+  color: #fff;
+  text-decoration: none;
+}
+@media (min-width: 48rem) {
+  .juegos-patro-pie {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+  }
+  .juegos-caja--patrocinio .juegos-caja-texto {
+    max-width: 26rem;
+  }
+  .juegos-caja--patrocinio .juegos-caja-cta {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+/* Toda la tarjeta lleva a Boardbuster (dueño, 15/12/2026): el link del botón se estira sobre la tarjeta entera.
+   Sigue siendo un solo link (lectores de pantalla y teclado), y el toque en cualquier parte cuenta en affiliate_click. */
+.juegos-caja--patrocinio {
+  position: relative;
+  cursor: pointer;
+}
+.juegos-caja--patrocinio .juegos-caja-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-dialog);
+}
+.juegos-caja--patrocinio .juegos-caja-cta:focus-visible {
+  outline: 3px solid var(--patro-lima);
+  outline-offset: 2px;
+}
+.juegos-caja--patrocinio:has(.juegos-caja-cta:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+/* Fuera de /juegos (Planes caseros, guías) va con aire propio. */
+.juegos-caja--patrocinio.patro-fuera {
+  margin: var(--s5) 0 var(--s6);
+}

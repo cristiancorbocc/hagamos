@@ -12,6 +12,9 @@ import { CardPhoto } from '../components/CardPhoto';
 import { useCardImage } from '../components/PhotoScope';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
+import { PatrocinioJuegosCard } from '../monetizacion/Afiliado';
+import { PATROCINIO_JUEGOS } from '../monetizacion/config';
+import '../monetizacion/Patrocinio.css';
 
 function Faq({ items, id }: { items: ReadonlyArray<{ question: string; answer: string }>; id: string }) {
   return (
@@ -36,6 +39,8 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
   const { catalog } = useAppState();
   const ideas = ideasEnCasa(catalog, publico?.audience);
   const grupos = gruposEnCasa(ideas);
+  // Patrocinio (dueño, 20/12/2026): la tarjeta de Boardbuster va después de "Para jugar y competir" (o del primer grupo).
+  const tras = grupos.find((g) => g.id === 'jugar')?.id ?? grupos[0]?.id;
   return (
     <div className="family coleccion">
       <Breadcrumbs trail={[['Ideas', '/ideas'], ['Planes caseros', EN_CASA_PATH], ...(publico ? [[publico.label, enCasaPath(publico)] as [string, string]] : [])]} />
@@ -79,6 +84,7 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
               </li>
             ))}
           </ul>
+          {g.id === tras && <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} ubicacion="en_casa" />}
         </section>
       ))}
       <p className="hero-more">

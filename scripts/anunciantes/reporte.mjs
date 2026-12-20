@@ -74,13 +74,24 @@ async function datosGA() {
     ...(anunciante.clic.contentType ? [{ filter: { fieldName: 'customEvent:content_type', stringFilter: { matchType: 'EXACT', value: anunciante.clic.contentType } } }] : []),
   ];
   const ga = (body) => gaReport(token, property, { dateRanges: rango, ...body });
-  const [vistasDia, personas, clicsDia, canales, dispositivos] = await Promise.all([
+  const [vistasDia, personas, clicsDia, canales, dispositivos, vistasRuta, clicsLabel] = await Promise.all([
     ga({ dimensions: [{ name: 'date' }], metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas), limit: 400 }),
     ga({ metrics: [{ name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas) }),
     ga({ dimensions: [{ name: 'date' }], metrics: [{ name: 'eventCount' }], dimensionFilter: conLimpio(...clic), limit: 400 }),
     ga({ dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }], dimensionFilter: conLimpio(enRutas), limit: 20 }),
     ga({ dimensions: [{ name: 'deviceCategory' }], metrics: [{ name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas), limit: 10 }),
+    ga({ dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(enRutas), limit: 200 }),
+    ga({ dimensions: [{ name: 'customEvent:label' }], metrics: [{ name: 'eventCount' }], dimensionFilter: conLimpio(...clic), limit: 20 }),
   ]);
+  // Por ubicación: vistas de sus rutas y clics con su label (los clics sin label son de antes del 20/12: Juegos).
+  const porUbicacion = (anunciante.ubicaciones ?? []).map((u, i) => {
+    const re = new RegExp(rutasARegex(u.rutas));
+    const vistas = vistasRuta.filter((r) => re.test(r.pagePath)).reduce((sum, r) => sum + r.screenPageViews, 0);
+    const clicsU = clicsLabel
+      .filter((r) => r['customEvent:label'] === u.id || (i === 0 && (!r['customEvent:label'] || r['customEvent:label'] === '(not set)')))
+      .reduce((sum, r) => sum + r.eventCount, 0);
+    return { nombre: u.nombre, vistas, clics: clicsU };
+  });
   const f = (s) => `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
   const clics = new Map(clicsDia.map((r) => [f(r.date), r.eventCount]));
   const porDia = completarDias(desde, hasta, vistasDia.map((r) => ({ fecha: f(r.date), vistas: r.screenPageViews, personas: r.activeUsers, clics: clics.get(f(r.date)) ?? 0 })));
@@ -94,6 +105,7 @@ async function datosGA() {
     personas: personas[0]?.activeUsers ?? 0,
     canales: canales.map((r) => ({ nombre: r.sessionDefaultChannelGroup, sesiones: r.sessions })),
     dispositivos: dispositivos.map((r) => ({ nombre: r.deviceCategory, personas: r.activeUsers })),
+    porUbicacion,
   };
 }
 
@@ -108,6 +120,7 @@ function datosDemo() {
     desde, hasta, porDia, personas: Math.max(1, Math.round(porDia.reduce((s, x) => s + x.vistas, 0) * 0.7)),
     canales: [{ nombre: 'Direct', sesiones: 21 }, { nombre: 'Organic Search', sesiones: 14 }, { nombre: 'Social', sesiones: 9 }],
     dispositivos: [{ nombre: 'mobile', personas: 31 }, { nombre: 'desktop', personas: 12 }],
+    porUbicacion: [{ nombre: 'Juegos', vistas: 14, clics: 1 }, { nombre: 'Planes caseros', vistas: 8, clics: 0 }],
   };
 }
 

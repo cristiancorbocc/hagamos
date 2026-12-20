@@ -1,4 +1,4 @@
-import { CIVITATIS_AFILIADO, GETYOURGUIDE_AFILIADO, civitatisUrl, getYourGuideUrl, urlConUtm, type Destacado, type PatrocinioJuegos } from './config';
+import { CIVITATIS_AFILIADO, GETYOURGUIDE_AFILIADO, civitatisUrl, getYourGuideUrl, urlConUtm, UTM_PATROCINIO, type Destacado, type PatrocinioJuegos } from './config';
 
 export const ETIQUETA_AFILIADO = 'Enlace de afiliado';
 export const ETIQUETA_DESTACADO = 'Destacado · patrocinado';
@@ -72,12 +72,16 @@ export const ETIQUETA_PATROCINADO = 'Patrocinado';
  * del sitio y los colores del anunciante (versión A elegida por el dueño: violeta y lima). El cupón va en el texto,
  * sin ticket para copiar. Sin patrocinio no dibuja nada.
  */
-export function PatrocinioJuegosCard({ p }: { p: PatrocinioJuegos | null }) {
+/** Dónde está la tarjeta: va en utm_content (lo ve el anunciante en su GA4) y en el evento (nuestro reporte por
+ * ubicación). Dueño 20/12/2026: además de /juegos, en Planes caseros y en la guía de alquiler de juegos. */
+export type UbicacionPatrocinio = 'juegos' | 'en_casa' | 'guia_alquiler';
+
+export function PatrocinioJuegosCard({ p, ubicacion = 'juegos' }: { p: PatrocinioJuegos | null; ubicacion?: UbicacionPatrocinio }) {
   if (!p) return null;
-  const href = urlConUtm(p.url);
+  const href = urlConUtm(p.url, { ...UTM_PATROCINIO, utm_content: `${ubicacion}_tarjeta` });
   if (!href) return null;
   return (
-    <aside className="juegos-caja juegos-caja--patrocinio" aria-label={`${ETIQUETA_PATROCINADO}: ${p.marca}`}>
+    <aside className={`juegos-caja juegos-caja--patrocinio${ubicacion === 'juegos' ? '' : ' patro-fuera'}`} aria-label={`${ETIQUETA_PATROCINADO}: ${p.marca}`}>
       <span className="juegos-caja-arriba">
         <span className="juegos-caja-tipo">
           <span className="juegos-patro-marca">{p.marca}</span> · {p.rubro}
@@ -99,6 +103,7 @@ export function PatrocinioJuegosCard({ p }: { p: PatrocinioJuegos | null }) {
           data-ev="affiliate_click"
           data-ev-type="patrocinio"
           data-ev-id={p.marca}
+          data-ev-label={ubicacion}
         >
           {p.cta} →
         </a>

@@ -21,6 +21,8 @@ export interface Anunciante {
   colores?: { principal: string; texto?: string };
   /** Páginas donde aparece su pieza, como patrones: `/juegos` exacta o `/juegos/*` (todo lo que cuelga de ahí). */
   rutas: string[];
+  /** Lugares donde está la pieza: el reporte da vistas y clics de cada uno. `id` = `label` del clic en GA4. */
+  ubicaciones?: { id: string; nombre: string; rutas: string[] }[];
   /** Nombre humano de la pieza, para el texto del reporte. */
   pieza: string;
   clic: ClicAnunciante;
@@ -39,8 +41,13 @@ export const ANUNCIANTES: Anunciante[] = [
     id: 'boardbuster',
     marca: 'Boardbuster',
     rubro: 'Alquiler y venta de juegos de mesa',
-    rutas: ['/juegos', '/juegos/*'],
-    pieza: 'la tarjeta de patrocinio en Juegos',
+    rutas: ['/juegos', '/juegos/*', '/ideas/en-casa', '/ideas/en-casa/*'],
+    // Dueño 20/12/2026: además de Juegos, en Planes caseros y en la guía de alquiler de juegos (SEO/GEO).
+    ubicaciones: [
+      { id: 'juegos', nombre: 'Juegos', rutas: ['/juegos', '/juegos/*'] },
+      { id: 'en_casa', nombre: 'Planes caseros', rutas: ['/ideas/en-casa', '/ideas/en-casa/*'] },
+    ],
+    pieza: 'la tarjeta de patrocinio con el cupón',
     clic: { evento: 'affiliate_click', contentType: 'patrocinio' },
     inicio: '2026-12-16',
     cupon: 'CHEHAGAMOS',
