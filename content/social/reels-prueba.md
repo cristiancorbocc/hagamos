@@ -5,7 +5,7 @@ Lo escribe el robot (scripts/social/reels-prueba.mjs); datos al 2026-12-19. Prue
 | Grupo | Reels | Alcance prom. | Vistas prom. | Guardados prom. | Compartidos prom. |
 |---|---|---|---|---|---|
 | De prueba | 0 | – | – | – | – |
-| Normales | 20 | 278 | 313 | 2,5 | 1,9 |
+| Normales | 20 | 281 | 318 | 2,6 | 1,9 |
 
 **Veredicto:** Todavía no alcanza: hacen falta 5 reels de cada lado (hay 0 de prueba y 20 normales).
 

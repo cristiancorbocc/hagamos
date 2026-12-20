@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T01:22:38.726Z",
+  "fetchedAt": "2026-12-20T01:57:49.290Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 80,
@@ -11,18 +11,18 @@
       "id": "18007047765041678",
       "caption": "¡Domingo a la mañana y sin plan! En Palermo hay ocho mil rosales. Y un patio que regaló Sevilla.\n\n1. Entrá al Rosedal, en el Parque Tres de Febrero.\n2. Caminá h",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 0,
-        "views": 4,
-        "saved": 0,
+        "reach": 32,
+        "views": 82,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 2821,
+        "ig_reels_video_view_total_time": 90296
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhJg3ofizae/",
       "timestamp": "2026-12-19T23:31:32+0000",
       "insights": {
-        "reach": 33,
-        "views": 52,
-        "saved": 0,
+        "reach": 52,
+        "views": 70,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 2677,
-        "ig_reels_video_view_total_time": 91036
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 3515,
+        "ig_reels_video_view_total_time": 182797
       }
     },
     {
@@ -53,7 +53,7 @@
       "timestamp": "2026-12-19T21:30:56+0000",
       "insights": {
         "reach": 107,
-        "views": 123,
+        "views": 124,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 107,
-        "views": 123,
+        "reach": 110,
+        "views": 125,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 9473,
-        "ig_reels_video_view_total_time": 1051576
+        "ig_reels_avg_watch_time": 9267,
+        "ig_reels_video_view_total_time": 1056451
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 136,
-        "views": 150,
+        "reach": 137,
+        "views": 151,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9201,
-        "ig_reels_video_view_total_time": 1288201
+        "ig_reels_avg_watch_time": 9389,
+        "ig_reels_video_view_total_time": 1323886
       }
     },
     {
@@ -143,12 +143,12 @@
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
         "reach": 669,
-        "views": 764,
+        "views": 766,
         "saved": 0,
         "shares": 2,
         "total_interactions": 27,
-        "ig_reels_avg_watch_time": 11261,
-        "ig_reels_video_view_total_time": 7725569
+        "ig_reels_avg_watch_time": 11263,
+        "ig_reels_video_view_total_time": 7737843
       },
       "comments": [
         {
@@ -332,13 +332,13 @@
       "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
-        "reach": 126,
+        "reach": 127,
         "views": 103,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 4338,
-        "ig_reels_video_view_total_time": 438168
+        "ig_reels_avg_watch_time": 4325,
+        "ig_reels_video_view_total_time": 441157
       }
     },
     {
