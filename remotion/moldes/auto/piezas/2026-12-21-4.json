@@ -1,73 +1,103 @@
 {
  "stem": "2026-12-21-4",
- "molde": "ciudad-numeros",
+ "molde": "mito-o-verdad",
  "tipo": "segmentos",
- "componente": "numeros",
+ "componente": "mito",
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Aggressor",
-  "credito": "Música: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Hep Cats",
+  "credito": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+14%",
+ "rate": "+12%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
-  "https://www.argentina.gob.ar/node/413968 (leída 19/12/2026: Palacio de Aguas Corrientes, obra de 1887 a 1894; fachada con 170 mil piezas de cerámica y más de 130 mil ladrillos esmaltados; doce tanques en tres pisos con capacidad total de 72 millones de litros de agua potable; Monumento Histórico Nacional por Decreto 325/1989; Av. Córdoba 1950)",
-  "https://turismo.buenosaires.gob.ar/en/atractivo/palacio-de-aguas-corrientes (leída 19/12/2026, página de turismo de la Ciudad: ocupa una manzana entera; construido entre 1887 y 1894; fachada de 170.000 piezas esmaltadas y 130.000 ladrillos esmaltados; 12 tanques de hierro de 6.000 m3 en tres pisos)"
+  "https://www.lanacion.com.ar/sociedad/dia-del-colectivero-como-fue-el-primer-viaje-de-la-historia-y-cuanto-costaba-nid24092022/ (leída 19/12/2026: el 24/9/1928 un grupo de taxistas hizo el primer viaje en colectivo, desde Primera Junta)",
+  "https://www.rionegro.com.ar/?p=763802 (leída 19/12/2026: el historiador Daniel Balmaceda encontró una carta de 1814 que ya pedía dulce de leche, antes de la leyenda de Cañuelas de 1829)",
+  "https://asme.org/about-asme/engineering-history/landmarks/236-birome-ballpoint-pen-collection (leída 19/12/2026: Biro patentó la birome en Hungría en 1938 y la resolvió en 1943 en Argentina, donde se vendió desde 1944)"
  ],
  "fotos": {
-  "tor": {
-   "file": "Palacio de Aguas Corrientes, Buenos Aires - 15.jpg"
+  "co1": {
+   "file": "Colectivo Buenos Aires 1930.jpg"
   },
-  "fro": {
-   "file": "Palacio de Aguas Corrientes, Buenos Aires - 08.jpg"
+  "co2": {
+   "file": "Buenos Aires - Colectivo 92 - 120209 153806.jpg"
   },
-  "esq": {
-   "file": "Palacio de Aguas Corrientes, Buenos Aires - 12.jpg"
+  "co3": {
+   "file": "Buenos-Aires-Colectivo 1030969.jpg"
   },
-  "cer": {
-   "file": "Palacio de Aguas Corrientes, Buenos Aires - 21.jpg"
+  "dl1": {
+   "file": "DulceDeLeche.jpg"
   },
-  "lat": {
-   "file": "Palacio de Aguas Corrientes, Buenos Aires - 04.jpg"
+  "dl2": {
+   "file": "Dulce de leche cuchareado.jpg"
   },
-  "lar": {
-   "file": "Palacio de Aguas Corrientes, Buenos Aires - 17.jpg"
+  "dl3": {
+   "file": "Flan con dulce de leche y crema.jpg"
   },
-  "far": {
-   "file": "Palacio de Aguas Corrientes, Buenos Aires - 10.jpg"
+  "bi1": {
+   "file": "Bolígrafo marca birome I.jpg"
+  },
+  "bi2": {
+   "file": "Macro Biro writing2.jpg"
+  },
+  "bi3": {
+   "file": "Biromes - bolígrafos - ballpens diversos.jpg"
   }
  },
  "segmentos": [
   {
    "k": "intro",
-   "at": 0,
-   "pad": 0.02,
-   "gap": 0.25,
-   "texto": "¿Un palacio con capacidad para setenta y dos millones de litros de agua? Existe. Está sobre la Avenida Córdoba y es un tanque disfrazado."
-  },
-  {
-   "k": "desg",
+   "at": 0.05,
+   "pad": 0.05,
    "gap": 0.3,
-   "texto": "La fachada: ciento setenta mil piezas de cerámica y más de ciento treinta mil ladrillos esmaltados. Una locura."
+   "texto": "Tres cosas que juraste que eran porteñas. Contá cuántas acertás."
   },
   {
-   "k": "dato",
+   "k": "c1",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "El colectivo lo inventaron acá. ¿Mito o verdad?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "¿Y qué hay adentro? Doce tanques de hierro, repartidos en tres pisos. Un edificio entero, hecho para guardar agua."
+   "texto": "Verdad. En 1928 unos taxistas en crisis llenaron el auto y salieron de Primera Junta. Así nació el bondi."
   },
   {
-   "k": "otras",
-   "gap": 0.3,
-   "texto": "Siete años de obra. Arrancó en 1887, terminó en 1894 y desde 1989 es Monumento Histórico Nacional."
+   "k": "c2",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "El dulce de leche se inventó en Cañuelas, en 1829. ¿Mito o verdad?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Mito. Una carta de 1814 ya pedía dulce de leche. La olla quemada de Cañuelas es leyenda."
+  },
+  {
+   "k": "c3",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "La birome es un invento argentino. ¿Mito o verdad?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Ni uno ni otro. Biro era húngaro y la patentó allá en 1938, pero la terminó en Buenos Aires en 1943."
   },
   {
    "k": "fin",
-   "pad": 0.1,
+   "pad": 0.15,
    "gap": 0.35,
-   "minBeats": 6,
-   "texto": "¿La conocías por dentro o solo por fuera? Contalo abajo. Che, hagamos la vuelta."
+   "minBeats": 5,
+   "texto": "Guardalo para ganar la próxima sobremesa."
   },
   {
    "k": "cierre",
@@ -76,222 +106,276 @@
    "texto": "Más datos así, en un toque. chehagamos punto com"
   }
  ],
- "drop": "@dato",
+ "drop": "@v1",
  "corte": {
-  "fuente": "Ciudad de Buenos Aires y Argentina.gob.ar",
-  "pieFoto": "Fotos: ",
-  "gancho": {
-   "numero": 72,
-   "arriba": "EL PALACIO DEL AGUA",
-   "tFin": "@intro:dos",
-   "abajo": {
-    "t": "MILLONES DE LITROS",
-    "en": "@intro:litros"
-   },
-   "chip": {
-    "t": "AV. CÓRDOBA",
-    "en": "@intro:Córdoba"
-   },
-   "planos": [
-    {
-     "src": "@foto:tor",
-     "a": {
-      "x": 0.5,
-      "y": 0.45,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.52,
-      "y": 0.5,
-      "w": 0.44
-     },
-     "credito": "@credito:tor"
-    },
-    {
-     "src": "@foto:fro",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:fro"
-    },
-    {
-     "src": "@foto:esq",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.55,
-      "w": 0.44
-     },
-     "credito": "@credito:esq"
-    }
-   ]
-  },
-  "desg": {
-   "t": "@desg",
-   "total": 30,
-   "titulo": "CADA PUNTO: 10 MIL",
-   "col": 8,
-   "p": 76,
-   "g": 14,
-   "partes": [
-    {
-     "n": 17,
-     "label": "CERÁMICAS",
-     "en": "@desg:ciento",
-     "color": "#ffffff"
-    },
-    {
-     "n": 13,
-     "label": "LADRILLOS",
-     "en": "@desg:ciento#2",
-     "color": "#ffc21a"
-    }
-   ]
-  },
-  "dato": {
-   "t": "@dato",
+  "loop": 8,
+  "albus": "salta",
+  "intro": {
    "lineas": [
-    {
-     "t": "12 TANQUES",
-     "en": "@dato:doce"
-    },
-    {
-     "t": "EN 3 PISOS",
-     "en": "@dato:pisos"
-    }
+    "3 DATOS PORTEÑOS",
+    "¿CUÁNTAS ACERTÁS?"
    ],
-   "sello": {
-    "t": "DE HIERRO",
-    "en": "@dato:hierro"
-   },
-   "nombre": {
-    "t": "ADENTRO",
-    "en": "@dato:adentro"
-   },
-   "planos": [
-    {
-     "src": "@foto:cer",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.43
-     },
-     "credito": "@credito:cer"
-    },
-    {
-     "src": "@foto:lat",
-     "a": {
-      "x": 0.45,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.48,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:lat"
-    }
+   "tiempos": [
+    "@intro:Tres",
+    "@intro:Contá"
    ]
   },
-  "lista": {
-   "t": "@otras",
-   "titulo": "LA OBRA",
-   "nombres": [
-    {
-     "t": "1887",
-     "en": "@otras:1887",
-     "chip": {
-      "t": "ARRANCÓ",
-      "en": "@otras:Arrancó"
+  "items": [
+   {
+    "titular": [
+     "EL COLECTIVO",
+     "LO INVENTAMOS",
+     "ACÁ"
+    ],
+    "veredicto": "VERDAD",
+    "prueba": "filas",
+    "filas": [
+     [
+      "24/9/1928",
+      "1.º VIAJE"
+     ],
+     [
+      "TAXISTAS",
+      "EN CRISIS"
+     ]
+    ],
+    "sello": "NACIÓ ACÁ",
+    "planos": [
+     {
+      "src": "@foto:co1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.41
+      },
+      "credito": "@credito:co1"
+     },
+     {
+      "src": "@foto:co2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:co2"
+     },
+     {
+      "src": "@foto:co3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:co3"
+     },
+     {
+      "src": "@foto:co1",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.41000000000000003,
+       "w": 0.29
+      },
+      "credito": "@credito:co1"
      }
-    },
-    {
-     "t": "1894",
-     "en": "@otras:1894",
-     "chip": {
-      "t": "TERMINÓ",
-      "en": "@otras:terminó"
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1:Verdad-1.95",
+    "tVer": "@v1",
+    "tClave": "@v1:1928",
+    "tFin": "@c2"
+   },
+   {
+    "titular": [
+     "DULCE DE LECHE:",
+     "CAÑUELAS,",
+     "1829"
+    ],
+    "veredicto": "MITO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1814",
+      "YA SE PEDÍA"
+     ],
+     [
+      "1829",
+      "LA LEYENDA"
+     ]
+    ],
+    "sello": "ANTES DE 1829",
+    "planos": [
+     {
+      "src": "@foto:dl1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:dl1"
+     },
+     {
+      "src": "@foto:dl2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:dl2"
+     },
+     {
+      "src": "@foto:dl3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:dl3"
+     },
+     {
+      "src": "@foto:dl1",
+      "a": {
+       "x": 0.45,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.41000000000000003,
+       "w": 0.29
+      },
+      "credito": "@credito:dl1"
      }
-    },
-    {
-     "t": "1989",
-     "en": "@otras:1989",
-     "chip": {
-      "t": "MONUMENTO",
-      "en": "@otras:Monumento"
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2:Mito-1.95",
+    "tVer": "@v2",
+    "tClave": "@v2:1814",
+    "tFin": "@c3"
+   },
+   {
+    "titular": [
+     "LA BIROME",
+     "ES ARGENTINA"
+    ],
+    "veredicto": "NI UNO NI OTRO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1938",
+      "HUNGRÍA"
+     ],
+     [
+      "1943",
+      "BUENOS AIRES"
+     ]
+    ],
+    "sello": "LAS DOS",
+    "planos": [
+     {
+      "src": "@foto:bi1",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.36000000000000004,
+       "w": 0.41
+      },
+      "credito": "@credito:bi1"
+     },
+     {
+      "src": "@foto:bi2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:bi2"
+     },
+     {
+      "src": "@foto:bi3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:bi3"
+     },
+     {
+      "src": "@foto:bi1",
+      "a": {
+       "x": 0.5,
+       "y": 0.6,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5599999999999999,
+       "w": 0.29
+      },
+      "credito": "@credito:bi1"
      }
-    }
-   ],
-   "planos": [
-    {
-     "src": "@foto:lar",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.45
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.39
-     },
-     "credito": "@credito:lar"
-    },
-    {
-     "src": "@foto:far",
-     "a": {
-      "x": 0.4,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.43,
-      "y": 0.5,
-      "w": 0.34
-     },
-     "credito": "@credito:far"
-    },
-    {
-     "src": "@foto:tor",
-     "a": {
-      "x": 0.5,
-      "y": 0.6,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.6,
-      "w": 0.34
-     },
-     "credito": "@credito:tor"
-    }
-   ]
-  },
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3:Ni-1.95",
+    "tVer": "@v3",
+    "tClave": "@v3:1943",
+    "tFin": "@fin"
+   }
+  ],
   "fin": {
    "t": "@fin",
    "lineas": [
-    "¿LA CONOCÍAS",
-    "POR DENTRO",
-    "O POR FUERA?"
-   ],
-   "chip": null
+    "GUARDALO PARA",
+    "LA SOBREMESA"
+   ]
   },
   "web": {
    "voz": "",
@@ -301,7 +385,6 @@
     "en un toque"
    ],
    "marca": "@marca"
-  },
-  "icono": "estrella"
+  }
  }
 }

@@ -30,8 +30,10 @@ export const FOTOS_M: Record<string, [number, number]> = { 'p16/torre1.jpg': [38
 type Enc = { x: number; y: number; w: number };
 export type Plano = { src: string; a: Enc; b: Enc; credito: string };
 export type Veredicto = 'MITO' | 'VERDAD' | 'NI UNO NI OTRO';
-export type Prueba = 'colores' | 'puente' | 'dante';
-export type Item = { titular: string[]; veredicto: Veredicto; prueba: Prueba; planos: Plano[]; tClaim: number; tCount: number; tVer: number; tClave: number; tFin: number };
+export type Prueba = 'colores' | 'puente' | 'dante' | 'filas';
+export type Item = { titular: string[]; veredicto: Veredicto; prueba: Prueba; planos: Plano[];
+  /** Prueba genérica para el armado automático (19/12): filas «dato → lo que prueba» y un sello. */
+  filas?: [string, string][]; sello?: string; tClaim: number; tCount: number; tVer: number; tClave: number; tFin: number };
 export type CorteM = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; loop: number;
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
@@ -136,7 +138,7 @@ const Op: React.FC<{ s: string; a: number; tachado?: number }> = ({ s, a, tachad
   </div>
 );
 
-const Prueba: React.FC<{ tipo: Prueba; p: number; clave: number }> = ({ tipo, p, clave }) => {
+const Prueba: React.FC<{ tipo: Prueba; p: number; clave: number; it?: Item }> = ({ tipo, p, clave, it }) => {
   const ap = (d: number) => interpolate(p, [d, d + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.8)) });
   const k = p - clave;
   if (tipo === 'colores') {
@@ -182,19 +184,18 @@ const Prueba: React.FC<{ tipo: Prueba; p: number; clave: number }> = ({ tipo, p,
     const l = interpolate(p, [i * 8 + 4, i * 8 + 14], [0, 1], clamp);
     return (
       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 20, marginBottom: 34, opacity: k > 0 ? interpolate(k, [0, 8], [1, 0.35], clamp) : 1 }}>
-        <div style={{ width: 380, textAlign: 'right', whiteSpace: 'nowrap', fontFamily: F, fontWeight: 900, fontSize: 64, color: '#fff', transform: `scale(${q})` }}>{a}</div>
+        <div style={{ width: 380, textAlign: 'right', whiteSpace: 'nowrap', fontFamily: F, fontWeight: 900, fontSize: Math.min(64, Math.round(620 / a.length)), color: '#fff', transform: `scale(${q})` }}>{a}</div>
         <svg width={120} height={20}><line x1={0} x2={120 * l} y1={10} y2={10} stroke={SOL} strokeWidth={8} strokeLinecap="round" /></svg>
-        <div style={{ width: 380, whiteSpace: 'nowrap', fontFamily: F, fontWeight: 900, fontSize: 64, color: SOL, opacity: l }}>{b}</div>
+        <div style={{ width: 380, whiteSpace: 'nowrap', fontFamily: F, fontWeight: 900, fontSize: Math.min(64, Math.round(620 / b.length)), color: SOL, opacity: l }}>{b}</div>
       </div>
     );
   };
   const sello = interpolate(k, [0, 6], [2.2, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <div style={{ position: 'relative', paddingTop: 30 }}>
-      {fila(0, '100 m', '100 cantos')}
-      {fila(1, '9 bóvedas', '9 círculos')}
+      {(tipo === 'filas' && it?.filas ? it.filas : [['100 m', '100 cantos'], ['9 bóvedas', '9 círculos']] as [string, string][]).map(([a, b], i) => fila(i, a, b))}
       {k >= 0 && <div style={{ position: 'absolute', left: 0, right: 0, top: 40, textAlign: 'center' }}>
-        <span style={{ display: 'inline-block', transform: `rotate(-5deg) scale(${sello})`, fontFamily: F, fontWeight: 900, fontSize: 76, whiteSpace: 'nowrap', color: TIN, background: PAP, padding: '6px 34px 16px', borderRadius: 16, boxShadow: '0 16px 50px rgba(0,0,0,0.6)' }}>PRUEBAS EN DUDA</span>
+        <span style={{ display: 'inline-block', transform: `rotate(-5deg) scale(${sello})`, fontFamily: F, fontWeight: 900, fontSize: 76, whiteSpace: 'nowrap', color: TIN, background: PAP, padding: '6px 34px 16px', borderRadius: 16, boxShadow: '0 16px 50px rgba(0,0,0,0.6)' }}>{tipo === 'filas' && it?.sello ? it.sello : 'PRUEBAS EN DUDA'}</span>
       </div>}
     </div>
   );
@@ -265,7 +266,7 @@ const Dato: React.FC<{ c: CorteM; it: Item; i: number; dur: number }> = ({ c, it
               color: dv < 14 ? TIN : col, border: `14px solid ${dv < 14 ? TIN : col}`, borderRadius: 30, padding: '0 44px 22px',
               textShadow: rgb ? `${rgb}px 0 0 rgba(255,0,60,0.6), ${-rgb}px 0 0 rgba(0,200,255,0.6)` : undefined }}>{it.veredicto}</div>
           </div>
-          {dv >= 20 && <div style={{ position: 'absolute', top: 640, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}><Prueba tipo={it.prueba} p={dv - 20} clave={clave - ver - 20} /></div>}
+          {dv >= 20 && <div style={{ position: 'absolute', top: 640, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}><Prueba tipo={it.prueba} p={dv - 20} clave={clave - ver - 20} it={it} /></div>}
           <AbsoluteFill style={{ background: '#fff', opacity: flash }} />
         </>
       )}
@@ -293,7 +294,7 @@ export const Puntaje: React.FC<{ c: CorteM; dur: number }> = ({ c, dur }) => {
             fontFamily: F, fontWeight: 900, fontSize: 130, color: n === 3 ? TIN : PAP, background: n === 3 ? SOL : 'transparent', transform: `rotateX(${g}deg) scale(${brillo})`, opacity: f >= d ? 1 : 0 }}>{n}</div>;
         })}
       </div>
-      <div style={{ position: 'absolute', left: 0, top: 880 }}><AlbusAccion accion={c.albus} W={1080} H={560} S={340} desde={4} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 620 }}><AlbusAccion accion={c.albus} W={1080} H={560} S={340} desde={4} /></div>
     </AbsoluteFill>
   );
 };
