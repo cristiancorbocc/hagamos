@@ -44,9 +44,9 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
   const t0 = 0.15, t1 = Math.max(t0 + 0.6, g.tSello - 0.25);
   const filas: React.ReactNode[] = [
     <div key="h" style={{ textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 62, color: TIN }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>,
-    <div key="f" style={{ textAlign: 'center', fontFamily: F, fontWeight: 700, fontSize: 30, letterSpacing: '0.16em', color: TIN, opacity: 0.7 }}>FINDE · 18 AL 20 DE DICIEMBRE</div>,
+    <div key="f" style={{ textAlign: 'center', fontFamily: F, fontWeight: 700, fontSize: 30, letterSpacing: '0.16em', color: TIN, opacity: 0.7 }}>{g.fecha ?? 'FINDE · 18 AL 20 DE DICIEMBRE'}</div>,
     <div key="s1" style={{ borderTop: `4px dashed ${TIN}`, opacity: 0.35, margin: '6px 0' }} />,
-    ...c.dias.map((d) => <Puntos key={d.corto} izq={`${d.corto} ${d.num} · ${d.lugar}`} der="GRATIS" tam={d.lugar.length > 16 ? 34 : 38} />),
+    ...c.dias.map((d) => { const l = d.lugar.replace(/ \/ /g, ' '); return <Puntos key={d.corto} izq={`${d.corto} ${d.num} · ${l}`} der="GRATIS" tam={l.length > 26 ? 28 : l.length > 16 ? 34 : 38} />; }),
     <div key="s2" style={{ borderTop: `4px dashed ${TIN}`, opacity: 0.35, margin: '6px 0' }} />,
     <Puntos key="t" izq="TOTAL" der="GRATIS" fuerte tam={56} />,
   ];
@@ -218,10 +218,10 @@ const Guarda: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
           <Cromatico fuerza={16}><Letras texto={c.guarda[0]} size={tam} color={TIN} paso={0.8} sombra={false} /></Cromatico>
           <div style={{ marginTop: 20 }}>{c.guarda[1].split(' / ').map((l, i) => <div key={i}><Letras texto={l} desde={8 + i * 6} size={96} color="#fff" paso={0.5} sombra={false} /></div>)}</div>
         </div>
-        <div style={{ position: 'absolute', left: 30, top: 1040 + (1 - al) * 420, width: 380, height: 380 }}>
+        <div style={{ position: 'absolute', left: 30, top: 820 + (1 - al) * 420, width: 380, height: 380 }}>
           <Img src={staticFile(c.icono === 'guardar' ? 'albus-senala.png' : 'albus-guino.png')} style={{ width: 380, height: 380 }} />
         </div>
-        <div style={{ position: 'absolute', top: 1060, left: 400, right: 60, display: 'flex', justifyContent: 'center', transform: `scale(${ic}) rotate(${(1 - ic) * -30}deg)` }}>
+        <div style={{ position: 'absolute', top: 840, left: 400, right: 60, display: 'flex', justifyContent: 'center', transform: `scale(${ic}) rotate(${(1 - ic) * -30}deg)` }}>
           {c.icono === 'guardar' ? (
             <svg width={240} height={300} viewBox="0 0 24 30"><path d="M3 2h18v26l-9-7-9 7z" fill={llena > 0.5 ? TIN : 'none'} stroke={TIN} strokeWidth={2.4} strokeLinejoin="round" /></svg>
           ) : (
