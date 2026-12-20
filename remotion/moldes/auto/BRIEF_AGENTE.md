@@ -38,7 +38,7 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 9. Validá que el JSON parsea (`python3 -c "import json;json.load(open(...))"`).
 
 **A o B, «¿Qué porteño sos?» (dueño 18/12):** la pregunta va a la personalidad o al gusto de la persona, nunca repite el material del lugar («si te gusta descubrir lo nuevo, sos A»; no «si vas por el hormigón»).
-**Rotación (dueño 19/12):** un molde no se repite en el día y A o B como mucho 2 por semana.
+**Rotación (dueño 19/12):** cada día 6 moldes distintos y A o B solo 2 días por semana (`docs/REDES_MOLDES.md`, «Rotación de moldes»).
 **Zona segura (dueño 18/12):** el armador ya deja libre la franja de abajo; no pongas `zonaAbajo` menor a 420.
 **Ya usados (no repetir música):** Hotrock, Cool Rock, Sax Rock and Roll, Motivator, Power Music, Volatile Reaction, Movement Proposition, Raving Energy, Rocket, Big Rock, Hitman.
 
