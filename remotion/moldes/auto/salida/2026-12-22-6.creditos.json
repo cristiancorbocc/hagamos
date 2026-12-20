@@ -1,0 +1,64 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    2400,
+    1745
+   ],
+   "autor": "HalloweenHJB (photo)Carl Nyströmer (1856–1913) and Olaf Boye (1864–1933) (building)",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Aguas Corrientes-2011-TM.jpg"
+  },
+  "n2": {
+   "medida": [
+    2400,
+    1778
+   ],
+   "autor": "Beatrice Murch",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Palacio de aguas corrientes.jpg"
+  },
+  "n3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Palacio de Aguas Corrientes Cerámica I.jpg"
+  },
+  "n4": {
+   "medida": [
+    2349,
+    1564
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Palacio de Aguas Corrientes Cerámica II.jpg"
+  },
+  "n5": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Beatrice Murch",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Pipes in Palacio de Aguas Corrientes.jpg"
+  },
+  "n6": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "LauraAstiz",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Luz vs Oscuridad.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Impact Prelude",
+  "credito": "Música: «Impact Prelude», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Impact Prelude"
+ }
+}
