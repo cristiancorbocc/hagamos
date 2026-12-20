@@ -85,7 +85,7 @@
  "temas": {
   "Paseos": {
    "n": 5,
-   "seguidores": 1.5,
+   "seguidores": 2.5,
    "indice": 1
   },
   "Marca": {
@@ -97,7 +97,7 @@
  "turnos": {
   "mañana": {
    "n": 6,
-   "seguidores": 2,
+   "seguidores": 3,
    "indice": 1
   }
  }

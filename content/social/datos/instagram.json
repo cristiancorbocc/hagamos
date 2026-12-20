@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-20T11:15:20.911Z",
+  "fetchedAt": "2026-12-20T13:30:04.455Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 80,
+    "followers_count": 81,
     "follows_count": 2,
     "media_count": 115
   },
@@ -11,36 +11,36 @@
       "id": "18122006264026120",
       "caption": "¿Domingo sin plan? En Recoleta hay una feria de artesanos que la Legislatura declaró Hito Cultural y Turístico.\n\n1. Andá en fin de semana: sábados, domingos y f",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 96,
+        "views": 121,
         "saved": 0,
-        "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "shares": 1,
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 4379,
+        "ig_reels_video_view_total_time": 433525
       }
     },
     {
       "id": "18007047765041678",
       "caption": "¡Domingo a la mañana y sin plan! En Palermo hay ocho mil rosales. Y un patio que regaló Sevilla.\n\n1. Entrá al Rosedal, en el Parque Tres de Febrero.\n2. Caminá h",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 209,
-        "views": 234,
-        "saved": 1,
+        "reach": 219,
+        "views": 251,
+        "saved": 2,
         "shares": 0,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 6686,
-        "ig_reels_video_view_total_time": 1417552
+        "total_interactions": 6,
+        "ig_reels_avg_watch_time": 6829,
+        "ig_reels_video_view_total_time": 1536555
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhJg3ofizae/",
       "timestamp": "2026-12-19T23:31:32+0000",
       "insights": {
-        "reach": 110,
-        "views": 127,
+        "reach": 111,
+        "views": 128,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 3129,
-        "ig_reels_video_view_total_time": 344256
+        "ig_reels_avg_watch_time": 3106,
+        "ig_reels_video_view_total_time": 344771
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 123,
-        "views": 147,
-        "saved": 0,
+        "reach": 129,
+        "views": 153,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 8669,
-        "ig_reels_video_view_total_time": 1109737
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 8562,
+        "ig_reels_video_view_total_time": 1147340
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
-        "reach": 111,
-        "views": 131,
+        "reach": 112,
+        "views": 132,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3925,
-        "ig_reels_video_view_total_time": 447541
+        "ig_reels_avg_watch_time": 4160,
+        "ig_reels_video_view_total_time": 478441
       }
     },
     {
