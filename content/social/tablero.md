@@ -1,14 +1,14 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 01:00 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 01:14 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 23 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 26 | 0 / 0 / 0 | 3.8 % | – | – | – |
 | 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 107 | 0 / 0 / 0 | 2.8 % | – | – | – |
-| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 98 | 0 / 0 / 0 | 1.0 % | – | – | – |
-| 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 107 | 0 / 0 / 0 | 0.9 % | – | – | – |
+| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 101 | 0 / 0 / 0 | 3.0 % | – | – | – |
+| 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 108 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | 136 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
@@ -27,7 +27,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-16 22:00 | Che, hagamos: la agenda | – | 526 | 4 / 2 / 0 | 3.6 % | – | – | – |
 | 2026-12-16 20:30 | 3 planes de Navidad gratis | – | 1359 | 24 / 24 / 0 | 5.4 % | – | – | – |
-| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | 114 | 2 / 3 / 0 | 4.4 % | – | – | – |
+| 2026-12-16 18:30 | Peñón del Águila o Untertürkheim | – | – | – | – | – | – | – |
 | 2026-12-16 15:30 | La Noche de las Librerías sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-16 12:30 | Más de 300 salas de teatro | – | – | – | – | – | – | – |
 | 2026-12-16 08:00 | ¿De qué barrio es? | – | – | – | – | – | – | – |

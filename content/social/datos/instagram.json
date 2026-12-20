@@ -1,28 +1,46 @@
 {
-  "fetchedAt": "2026-12-20T01:00:28.266Z",
+  "fetchedAt": "2026-12-20T01:14:53.689Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 79,
+    "followers_count": 80,
     "follows_count": 2,
-    "media_count": 113
+    "media_count": 114
   },
   "media": [
+    {
+      "id": "18007047765041678",
+      "caption": "¡Domingo a la mañana y sin plan! En Palermo hay ocho mil rosales. Y un patio que regaló Sevilla.\n\n1. Entrá al Rosedal, en el Parque Tres de Febrero.\n2. Caminá h",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
+      "timestamp": "2026-12-20T01:01:57+0000",
+      "insights": {
+        "reach": 0,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18051772919826493",
       "caption": "¿Teatro Colón o Teatro Cervantes? Sábado a la noche, elegí bando. Sin tibios.\n\nA: El Colón, inaugurado en 1908, con visitas guiadas y una acústica famosa en tod",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhJg3ofizae/",
       "timestamp": "2026-12-19T23:31:32+0000",
       "insights": {
-        "reach": 23,
-        "views": 42,
+        "reach": 26,
+        "views": 50,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 2796,
-        "ig_reels_video_view_total_time": 67109
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 2909,
+        "ig_reels_video_view_total_time": 78566
       }
     },
     {
@@ -35,30 +53,30 @@
       "timestamp": "2026-12-19T21:30:56+0000",
       "insights": {
         "reach": 107,
-        "views": 122,
+        "views": 123,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5487,
-        "ig_reels_video_view_total_time": 614564
+        "ig_reels_avg_watch_time": 5457,
+        "ig_reels_video_view_total_time": 616731
       }
     },
     {
       "id": "18130624357903435",
       "caption": "¿Un jardín japonés en pleno Palermo? Lo armaron en 50 días, para la visita de Akihito.\n\n1. Entrá por la Av. Casares 3500 (subte D, Plaza Italia).\n2. Andá aunque",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 98,
-        "views": 114,
+        "reach": 101,
+        "views": 123,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 10303,
-        "ig_reels_video_view_total_time": 1030300
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 9989,
+        "ig_reels_video_view_total_time": 1038928
       }
     },
     {
@@ -70,8 +88,8 @@
       "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
-        "reach": 107,
-        "views": 124,
+        "reach": 108,
+        "views": 125,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
@@ -125,7 +143,7 @@
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
         "reach": 668,
-        "views": 763,
+        "views": 764,
         "saved": 0,
         "shares": 2,
         "total_interactions": 27,
@@ -265,8 +283,8 @@
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6755,
-        "ig_reels_video_view_total_time": 9768019
+        "ig_reels_avg_watch_time": 6751,
+        "ig_reels_video_view_total_time": 9769972
       }
     },
     {
@@ -411,24 +429,6 @@
         "total_interactions": 73,
         "ig_reels_avg_watch_time": 7432,
         "ig_reels_video_view_total_time": 10197955
-      }
-    },
-    {
-      "id": "18136383563503930",
-      "caption": "¿Birra con vista al Puente de la Mujer o birra alemana en San Telmo? Sin tibios.\n\nA: Peñón del Águila, nacida en La Cumbrecita, sobre el agua en Puerto Madero. ",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhBkuNHuY3P/",
-      "timestamp": "2026-12-16T21:31:22+0000",
-      "insights": {
-        "reach": 114,
-        "views": 135,
-        "saved": 2,
-        "shares": 3,
-        "total_interactions": 5,
-        "ig_reels_avg_watch_time": 5387,
-        "ig_reels_video_view_total_time": 646532
       }
     }
   ]
