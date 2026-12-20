@@ -43,13 +43,13 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
   const { fps } = useVideoConfig();
   const fin = c.a.dias[0];
   const g = c.gancho;
-  // El ticket se imprime rápido, a ritmo (dueño 19/12: «al principio va muy lento, el tic, tic, tic»).
-  const t0 = 0.1, t1 = Math.min(t0 + 1.1, Math.max(t0 + 0.6, g.tSello - 0.25));
+  const t0 = T0_TICKET, t1 = t1Ticket(g.tSello);
   const filas: React.ReactNode[] = [
     <div key="h" style={{ textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 62, color: TIN }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>,
     <div key="f" style={{ textAlign: 'center', fontFamily: F, fontWeight: 700, fontSize: 30, letterSpacing: '0.16em', color: TIN, opacity: 0.7 }}>{g.fecha ?? 'FINDE · 18 AL 20 DE DICIEMBRE'}</div>,
     <div key="s1" style={{ borderTop: `4px dashed ${TIN}`, opacity: 0.35, margin: '6px 0' }} />,
-    ...c.dias.map((d) => { const l = d.lugar.replace(/ \/ /g, ' '); return <Puntos key={d.corto} izq={`${d.corto} ${d.num} · ${l}`} der={c.etiqueta ?? 'GRATIS'} tam={l.length > 26 ? 28 : l.length > 16 ? 34 : 38} />; }),
+    // Las tres filas con la misma letra (dueño 20/12: «te quedaron de tamaños diferentes»).
+    ...c.dias.map((d) => { const l = d.lugar.replace(/ \/ /g, ' '); const largo = Math.max(...c.dias.map((x) => x.lugar.replace(/ \/ /g, ' ').length)); return <Puntos key={d.corto} izq={`${d.corto} ${d.num} · ${l}`} der={c.etiqueta ?? 'GRATIS'} tam={largo > 26 ? 28 : largo > 16 ? 34 : 38} />; }),
     <div key="s2" style={{ borderTop: `4px dashed ${TIN}`, opacity: 0.35, margin: '6px 0' }} />,
     <Puntos key="t" izq={c.total?.[0] ?? 'TOTAL'} der={c.total?.[1] ?? 'GRATIS'} fuerte tam={56} />,
   ];
@@ -236,6 +236,12 @@ const Guarda: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
   );
 };
 
+/* ---------- Tiempos del ticket: los usan la imagen y el tic, así quedan en sync ---------- */
+// El ticket se imprime rápido, a ritmo (dueño 19/12: «al principio va muy lento, el tic, tic, tic»).
+const T0_TICKET = 0.1;
+const t1Ticket = (tSello: number) => Math.min(T0_TICKET + 1.1, Math.max(T0_TICKET + 0.6, tSello - 0.25));
+const tTicket = (tSello: number, i: number, n: number) => T0_TICKET + (i * (t1Ticket(tSello) - T0_TICKET)) / (n - 1);
+
 /* ---------- Montaje ---------- */
 export const Gratis: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
   const { fps } = useVideoConfig();
@@ -265,7 +271,8 @@ export const Gratis: React.FC<{ c: CorteG; mapa: MapaG }> = ({ c, mapa }) => {
       <Sequence from={fr(c.web.desde)}><Audio src={staticFile(c.web.voz)} /></Sequence>
       <Audio src={staticFile(cortinaDe(c.musica))} startFrom={fr(c.musicaDesde)}
         volume={(f) => { const t = f / fps; const base = 1; /* cortina fija (dueño 13/12) */ return t > A.fin - 0.8 ? base * Math.max(0, (A.fin - t) / 0.8) : base; }} />
-      {Array.from({ length: lineas }, (_, i) => <Sequence key={'t' + i} from={fr(0.15 + (i * (t1 - 0.15)) / (lineas - 1))}><Audio src={staticFile('tic.wav')} volume={0.55} /></Sequence>)}
+      {/* Un tic por fila, en el mismo cuadro en que aparece (dueño 20/12: «el sonido debería estar en sync»). */}
+      {Array.from({ length: lineas }, (_, i) => <Sequence key={'t' + i} from={fr(tTicket(c.gancho.tSello, i, lineas))}><Audio src={staticFile('tic.wav')} volume={0.55} /></Sequence>)}
       <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('sello.wav')} volume={0.95} /></Sequence>
       <Sequence from={fr(c.gancho.tSello)}><Audio src={staticFile('golpe.wav')} volume={0.6} /></Sequence>
       {A.dias.map((d, i) => <Sequence key={'b' + i} from={fr(d) - 2}><Audio src={staticFile('barrido.wav')} volume={0.6} /></Sequence>)}

@@ -163,6 +163,10 @@
       "en": "@uno:sábados"
      },
      {
+      "t": "DOMINGOS",
+      "en": "@uno:domingos"
+     },
+     {
       "t": "FERIADOS",
       "en": "@uno:feriados"
      }
