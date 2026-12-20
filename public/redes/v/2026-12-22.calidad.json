@@ -1,0 +1,25 @@
+{
+  "guion": "3afe2a98235e1f2d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2703224,
+  "seconds": 54.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "mito-o-verdad",
+    "musica": "Música: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-20T18:01:39.906Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "4c366e097867a114a76ae4f0bc29eccdb63cd653d365b3cd013a42329882ed9f"
+}

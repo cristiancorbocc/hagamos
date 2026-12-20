@@ -3,7 +3,7 @@
   "publishAt": "12:30",
   "pillar": "Historia y datos",
   "molde": "mito-o-verdad",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "¿Mito o verdad? 3 datos de la Pirámide de Mayo, Buenos Aires #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares/plaza-de-mayo",
   "piezaDelDueno": {
@@ -71,5 +71,12 @@
   "revision": {
     "por": "robot",
     "fecha": "2026-12-20"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
   }
 }
