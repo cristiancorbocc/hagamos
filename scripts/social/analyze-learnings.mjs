@@ -17,6 +17,8 @@ import { matchByTime } from './postmortem.mjs';
 import { medirPorPieza, renglones } from './por-pieza.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { aprenderSeguidores } from './aprender-seguidores.mjs';
+import { topPorIndice } from '../lib/pesos-por-red.mjs';
+import { franjaDe } from '../lib/pesos-seguidores.mjs';
 
 export const SALIDA = 'content/social/datos/LEARNINGS.md';
 export const PESOS = { guardados: 3, compartidos: 4, comentarios: 2, retencion: 10 };
@@ -118,6 +120,8 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
 export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, datos = DATOS } = {}) {
   const tt = leer(`${datos}/tiktok.json`, {}).videos ?? [];
   const yt = leer(`${datos}/youtube.json`, {}).videos ?? [];
+  const ig = leer(`${datos}/instagram.json`, {}).media ?? [];
+  const fb = leer(`${datos}/facebook.json`, {}).posts ?? [];
   const corte = hoy.getTime() - 48 * 3600e3;
   if (!existsSync(cola)) return [];
   const filas = [];
@@ -128,8 +132,14 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
     const p = leer(`${pub}/${stem}.json`, {});
     const t = p.tiktok && post.tiktok ? (matchTikTok(post, tt) ?? matchByTime(post, tt)) : null;
     const y = p.youtube?.id ? yt.find((v) => v.id === p.youtube.id) : null;
-    if (t) filas.push({ stem, red: 'tiktok', corte: p.tiktok.corte ?? 'principal', vistas: n(t.view_count) });
-    if (y) filas.push({ stem, red: 'youtube', corte: p.youtube.corte ?? 'principal', vistas: n(y.viewCount) });
+    const i = p.instagram?.id ? ig.find((m) => String(m.id) === String(p.instagram.id)) : null;
+    const b = p.facebook?.id ? fb.find((x) => String(x.id) === String(p.facebook.id) || String(x.id).endsWith(`_${p.facebook.id}`)) : null;
+    // Dimensiones para aprender por red (dueño 20/12/2026): molde, tema, turno y tipo de gancho de la pieza.
+    const dims = { molde: post.molde ?? 'sin-molde', tema: post.barrio ?? post.tema ?? post.pillar ?? '(sin tema)', turno: franjaDe(post.publishAt), gancho: tipoDeGancho(ganchoDe(post)) };
+    if (t) filas.push({ stem, red: 'tiktok', corte: p.tiktok.corte ?? 'principal', vistas: n(t.view_count), retencion: retencionDe([t]), ...dims });
+    if (y) filas.push({ stem, red: 'youtube', corte: p.youtube.corte ?? 'principal', vistas: n(y.viewCount), retencion: retencionDe([y]), ...dims });
+    if (i) filas.push({ stem, red: 'instagram', corte: 'principal', vistas: n(i.insights?.views ?? i.insights?.reach), retencion: retencionDe([i.insights]), ...dims });
+    if (b) filas.push({ stem, red: 'facebook', corte: 'principal', vistas: n(b.reactions) + n(b.comments) + n(b.shares), unidad: 'interacciones', ...dims });
   }
   return filas;
 }
@@ -146,6 +156,44 @@ export function cortesPorRed(filas = []) {
       L.push(`| ${red} | ${corte === 'principal' ? 'principal' : `propio (${corte})`} | ${g.length} | ${g.length ? Math.round(g.reduce((a, x) => a + x.vistas, 0) / g.length) : 'sin datos'} |`);
     }
   }
+  return L;
+}
+
+const NOMBRE_RED = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', threads: 'Threads' };
+const promedio = (xs) => (xs.length ? Math.round(xs.reduce((a, x) => a + x, 0) / xs.length) : null);
+
+/**
+ * Qué rinde en cada red (dueño, 20/12/2026: aprender e iterar POR RED): por red, qué molde/tema/turno/gancho rinde mejor,
+ * qué repetir y qué cambiar, y los «Ajustes de la semana por red» que lee la rutina de los lunes. Sin datos: «explorar».
+ * @param {any} porRed salida de pesosPorRed (content/social/datos/pesos-por-red.json) @param {any[]} filas observacionesPorRed
+ */
+export function seccionesPorRed(porRed, filas = []) {
+  const L = ['## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)'];
+  const ajustes = [];
+  for (const red of Object.keys(NOMBRE_RED)) {
+    const r = porRed?.redes?.[red];
+    const nombre = NOMBRE_RED[red];
+    if (!r || !r.observaciones) {
+      L.push(`- **${nombre}**: sin datos medidos (métrica ${r?.metrica ?? 'sin datos'}) → explorar: moldes y ganchos distintos, sin descartar nada.`);
+      ajustes.push(`- ${nombre}: explorar (sin datos); ${red === 'tiktok' ? 'lo publica el dueño desde la bandeja, el corte se arma igual' : 'seguir con el corte de su ficha'}.`);
+      continue;
+    }
+    const f = (xs) => xs.map(([c, v]) => `${c} (${v.indice}, n=${v.n})`).join(' · ') || 'nada claro todavía';
+    const m = topPorIndice(r.moldeTema), mo = topPorIndice(Object.fromEntries(Object.entries(r.moldes).map(([k, v]) => [k, v]).filter(([, v]) => v.indice != null)));
+    const t = topPorIndice(r.temas), u = topPorIndice(r.turnos);
+    const rf = filas.filter((x) => x.red === red);
+    const ganchos = {};
+    for (const x of rf) (ganchos[x.gancho ?? '(sin dato)'] ??= []).push(x.vistas);
+    const gTop = Object.entries(ganchos).filter(([, v]) => v.length >= 2).map(([k, v]) => [k, promedio(v)]).sort((a, b) => b[1] - a[1]);
+    L.push(`- **${nombre}** · métrica ${r.metrica} · n=${r.observaciones}`);
+    L.push(`  - Rinde: moldes ${f(mo.mejores)}; temas ${f(t.mejores)}; turnos ${f(u.mejores)}; gancho ${gTop.length ? `${gTop[0][0]} (~${gTop[0][1]})` : 'sin comparar'}.`);
+    L.push(`  - Cambiar: moldes ${f(mo.peores)}; temas ${f(t.peores)}; molde × tema a evitar ${f(m.peores.slice(0, 1))}.`);
+    const prop = rf.filter((x) => x.corte === red), prin = rf.filter((x) => x.corte === 'principal');
+    let corte = 'sin corte propio medido';
+    if (['tiktok', 'youtube'].includes(red) && prop.length >= 2 && prin.length >= 2) corte = promedio(prop.map((x) => x.vistas)) >= promedio(prin.map((x) => x.vistas)) ? 'el corte propio rinde igual o más: mantenerlo' : 'el corte propio rinde menos que el principal: revisar gancho, largo y cierre';
+    ajustes.push(`- ${nombre}: repetir ${mo.mejores[0]?.[0] ?? 'lo que sale (sin ganador claro)'}; cambiar ${mo.peores[0]?.[0] ?? 'nada todavía'}; ${gTop.length ? `gancho ${gTop[0][0]}; ` : ''}${corte}.`);
+  }
+  L.push('', '## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)', ...ajustes);
   return L;
 }
 
@@ -221,7 +269,7 @@ const DIMS = { molde: 'Molde', formato: 'Formato', gancho: 'Tipo de gancho', bar
  * LEARNINGS.md (máximo 80 líneas). `sitio`: los renglones de personas al sitio por pieza (por-pieza.mjs, auditoría
  * RED-30); van arriba para que el corte de 80 líneas no los saque.
  */
-export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }, sitio = [], cortes = []) {
+export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }, sitio = [], cortes = [], porRed = null) {
   const L = [
     `# LEARNINGS — redes de Che, hagamos (${hoy})`,
     '',
@@ -250,6 +298,7 @@ export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? l
     L.push('- Todavía no hay publicaciones con números de 48 h o más. Seguí la grilla editorial y el manual de voz.');
     L.push('- Índice promedio de la cuenta: **0**');
     if (sitio.length) L.push('', ...sitio);
+    if (porRed) L.push('', ...seccionesPorRed(porRed, cortes));
     L.push(...motor());
     return `${L.join('\n')}\n`;
   }
@@ -286,7 +335,8 @@ export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? l
     L.push('', `## ${nombre}`, '| Valor | n | Índice medio | Índice c/1.000 vistas |', '|---|---|---|---|');
     for (const x of g) L.push(`| ${x.valor} | ${x.n} | ${x.indice} | ${x.cada1000} |`);
   }
-  return `${L.slice(0, MAX_LINEAS).join('\n')}\n`;
+  // Las secciones por red van aparte del tope de 80 líneas de las tablas (dueño 20/12/2026): siempre salen completas.
+  return `${[...L.slice(0, MAX_LINEAS), ...(porRed ? ['', ...seccionesPorRed(porRed, cortes)] : [])].join('\n')}\n`;
 }
 
 /** Escribe LEARNINGS.md y devuelve las observaciones (lo usa semanal.mjs). */
@@ -299,13 +349,16 @@ export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro 
     if (existsSync(REGISTRO_VOZ)) guardarRegistroVoz(actualizarRegistroVoz(leerRegistroVoz(), obs, fecha));
     const pp = medirPorPieza();
     // Seguidores (dueño 18/12/2026): foto diaria, pesos de moldes y su resumen al pie. Si falla, LEARNINGS sale igual.
-    let seg = '';
+    let seg = '', porRed = null;
+    const filas = observacionesPorRed({ hoy });
     try {
-      seg = `\n${aprenderSeguidores({ hoy: fecha }).md}`;
+      const a = aprenderSeguidores({ hoy: fecha, filas });
+      seg = `\n${a.md}`;
+      porRed = a.porRed;
     } catch (e) {
       console.warn(`seguidores: no se pudo aprender (${String(e.message).slice(0, 120)})`);
     }
-    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango }), observacionesPorRed({ hoy })) + seg);
+    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango }), filas, porRed) + seg);
   }
   return obs;
 }

@@ -3,11 +3,14 @@
 // 1) Foto diaria de seguidores por red → content/social/datos/seguidores.json (con lo que ya bajan los robots).
 // 2) Atribuye el aumento a las piezas (follows propios de Instagram o el delta del día repartido) y puntúa
 //    molde × tema × turno con shrinkage → content/social/datos/moldes-pesos.json (lo lee quien elige el molde).
+// 3) Por red (dueño 20/12/2026): content/social/datos/pesos-por-red.json, pesos molde × tema de CADA red con la mejor métrica que
+//    tenga (seguidores; si no, vistas retenidas, vistas o interacciones; ver scripts/lib/pesos-por-red.mjs).
 // Lo llama analyze-learnings.mjs (la rutina de redes ya lo corre antes de escribir las piezas); también anda solo:
 //   node scripts/social/aprender-seguidores.mjs [--hoy AAAA-MM-DD] [--dry-run]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { fotoSeguidores, registrarFoto, valorA } from '../lib/seguidores.mjs';
+import { pesosPorRed } from '../lib/pesos-por-red.mjs';
 import { indicePorDim, observar, pesosDeMoldes, resumenMd } from '../lib/pesos-seguidores.mjs';
 import { MOLDES } from './pieza-molde.mjs';
 import { piezasPublicadas } from './por-pieza.mjs';
@@ -15,6 +18,7 @@ import { piezasPublicadas } from './por-pieza.mjs';
 export const DATOS = 'content/social/datos';
 export const HISTORIAL = `${DATOS}/seguidores.json`;
 export const PESOS_MOLDES = `${DATOS}/moldes-pesos.json`;
+export const PESOS_POR_RED = `${DATOS}/pesos-por-red.json`;
 const leer = (f, d = null) => {
   try {
     return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
@@ -50,23 +54,27 @@ export function aprender({ hist, piezas, hoy, moldes = MOLDES }) {
   const temas = indicePorDim(obs, 'tema');
   const turnos = indicePorDim(obs, 'turno');
   const pesos = pesosDeMoldes(moldes, indMoldes);
-  return { obs: obs.length, salida: { generado: hoy, observaciones: obs.length, directas: obs.filter((o) => o.directo).length, moldes: pesos, temas, turnos }, md: resumenMd({ fecha: hoy, moldes: pesos, temas, turnos, nObs: obs.length }) };
+  return { obs: obs.length, obsLista: obs, salida: { generado: hoy, observaciones: obs.length, directas: obs.filter((o) => o.directo).length, moldes: pesos, temas, turnos }, md: resumenMd({ fecha: hoy, moldes: pesos, temas, turnos, nObs: obs.length }) };
 }
 
 /** Escribe la foto del día, los pesos y devuelve el resumen en Markdown. */
-export function aprenderSeguidores({ hoy = fechaBA(), dryRun = false } = {}) {
+/** @param {{ hoy?: string, dryRun?: boolean, filas?: any[] }} [o] filas: rendimiento por pieza y red (analyze-learnings.observacionesPorRed) */
+export function aprenderSeguidores({ hoy = fechaBA(), dryRun = false, filas = [] } = {}) {
   const datos = Object.fromEntries(['instagram', 'facebook', 'youtube', 'threads', 'tiktok', 'pinterest'].map((r) => [r, leer(`${DATOS}/${r}.json`)]));
   const hist = registrarFoto(leer(HISTORIAL, { fechas: {} }), hoy, fotoSeguidores(datos));
-  const { salida, md } = aprender({ hist, piezas: piezasConDatos({ ig: datos.instagram }), hoy });
+  const { salida, md, obsLista } = aprender({ hist, piezas: piezasConDatos({ ig: datos.instagram }), hoy });
+  const porRed = pesosPorRed({ obsSeguidores: obsLista, filas, moldes: MOLDES, hoy });
   if (!dryRun) {
     writeFileSync(HISTORIAL, `${JSON.stringify(hist, null, 1)}\n`);
     writeFileSync(PESOS_MOLDES, `${JSON.stringify(salida, null, 1)}\n`);
+    writeFileSync(PESOS_POR_RED, `${JSON.stringify(porRed, null, 1)}\n`);
   }
-  return { hist, salida, md };
+  return { hist, salida, md, porRed };
 }
 
 if (process.argv[1]?.endsWith('aprender-seguidores.mjs')) {
   const i = process.argv.indexOf('--hoy');
-  const { salida } = aprenderSeguidores({ hoy: i > 0 ? process.argv[i + 1] : fechaBA(), dryRun: process.argv.includes('--dry-run') });
+  const { observacionesPorRed } = await import('./analyze-learnings.mjs');
+  const { salida } = aprenderSeguidores({ hoy: i > 0 ? process.argv[i + 1] : fechaBA(), dryRun: process.argv.includes('--dry-run'), filas: observacionesPorRed({ hoy: new Date() }) });
   console.log(`${PESOS_MOLDES}: ${salida.observaciones} observaciones (${salida.directas} con follows propios)`);
 }
