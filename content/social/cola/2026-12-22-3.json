@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "08:00",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Un parque en Puerto Madero para cortar el martes #Shorts",
+    "description": "El parque Micaela Bastidas (2003), en Puerto Madero: tres plazas unidas por escaleras y caminos. https://www.chehagamos.com/lugares/parque-micaela-bastidas\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-micaela-bastidas",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el parque Micaela Bastidas, en Puerto Madero.",
+    "musica": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas",
+    "https://turismo.buenosaires.gob.ar/en/atractivo/parque-micaela-bastidas"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Micaela Bastidas sin sufrir",
+      "subtitle": "Puerto Madero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Martes pesado? Cortalo en Puerto Madero, en el parque Micaela Bastidas, de 2003.\n\n1. Entrá por Vera Peñaloza.\n2. Recorré las tres plazas: la del Huerto, la de los Niños y la del Sol.\n3. Subí y bajá por las escaleras y los caminos que unen cada sector.\n\nLo diseñaron Néstor Magariños, Irene Joselevich y Graciela Novoa. Guardalo y mandáselo a tu compañero de oficina. Cómo llegar y otros 19 lugares de Puerto Madero en la guía: link en el perfil.\n\n#buenosaires #puertomadero #parques\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Un parque para cortar el martes en Puerto Madero: el Micaela Bastidas, de 2003, con tres plazas unidas por escaleras y caminos. Más planes así: https://www.chehagamos.com/lugares/parque-micaela-bastidas\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Micaela Bastidas sin sufrir",
+    "caption": "¿Martes pesado? Parque en Madero. Cómo llegar y otros 19 lugares de Puerto Madero: link en el perfil. #buenosaires #puertomadero #parques\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 6,
+    "rol": "abre"
+  }
+}

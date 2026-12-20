@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "12:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Un palacio porteño con 72 millones de litros de agua #Shorts",
+    "description": "El Palacio de Aguas Corrientes (1887-1894), en Avenida Córdoba: 170.000 piezas de cerámica y doce tanques de hierro. https://www.chehagamos.com/mapa\n\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/mapa",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el Palacio de Aguas Corrientes.",
+    "musica": "Música: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/node/413968",
+    "https://turismo.buenosaires.gob.ar/en/atractivo/palacio-de-aguas-corrientes"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "72 millones de litros",
+      "subtitle": "Palacio de Aguas"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Un palacio con capacidad para 72 millones de litros de agua? Existe, y está sobre la Avenida Córdoba.\n\nLa fachada: 170.000 piezas de cerámica y más de 130.000 ladrillos esmaltados. Adentro, doce tanques de hierro en tres pisos. Obra de 1887 a 1894; Monumento Histórico Nacional desde 1989.\n\n¿La conocías por dentro o solo por fuera? Contalo abajo. Los 751 lugares de la guía en un mapa: link en el perfil.\n\n#buenosaires #balvanera #datos\n\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "El Palacio de Aguas Corrientes, sobre Avenida Córdoba, es un tanque disfrazado: 72 millones de litros, 170.000 piezas de cerámica en la fachada y doce tanques de hierro en tres pisos. Más datos así: https://www.chehagamos.com/mapa\n\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "72 millones de litros",
+    "caption": "Un palacio que es un tanque disfrazado. ¿Lo conocías? Los 751 lugares de la guía en un mapa: link en el perfil. #buenosaires #datos #balvanera\n\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

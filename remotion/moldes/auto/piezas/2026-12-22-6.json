@@ -1,0 +1,389 @@
+{
+ "stem": "2026-12-22-6",
+ "molde": "mito-o-verdad",
+ "tipo": "segmentos",
+ "componente": "mito",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Eighties Action",
+  "bpm": 132,
+  "credito": "Música: «Eighties Action», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://www.buenosaires.gob.ar/subte/nuestra-historia/linea-a (leída 20/12/2026, Ciudad: la Línea A se inauguró el 1 de diciembre de 1913, de Plaza de Mayo a Plaza 11 de Septiembre, hoy Plaza Miserere, y fue la primera de Latinoamérica)",
+  "https://turismo.buenosaires.gob.ar/es/article/la-verdad-de-la-milanesa (leída 20/12/2026, Turismo de la Ciudad: la milanesa a la napolitana nació en los años 40 en el restaurante Nápoli, frente al Luna Park, sobre Corrientes; el cocinero tapó una milanesa quemada con jamón, queso y tomate)",
+  "https://buenosaires.gob.ar/filete-porteno/de-la-prohibicion-la-representacion-mundial (leída 20/12/2026, Ciudad: la UNESCO reconoció el filete porteño en diciembre de 2015; la ordenanza 1606/75 de la SETOP prohibía decorar los colectivos, derogada en 2006)"
+ ],
+ "fotos": {
+  "su1": {
+   "file": "CABA - Monserrat - Estación Plaza de Mayo - Línea A - Subte de Buenos Aires 01.JPG"
+  },
+  "su2": {
+   "file": "Subterraneo de Buenos Aires tunel Linea A.jpg"
+  },
+  "su3": {
+   "file": "Entrada a Estación Perú - Línea A - Subte de Buenos Aires.jpg"
+  },
+  "mi1": {
+   "file": "Milanesa napolitana argentina.jpg"
+  },
+  "mi2": {
+   "file": "Milanesa a la napolitana con tomate y queso cremoso derretido en sartén.jpg"
+  },
+  "mi3": {
+   "file": "Milanesa napolitana hecha en Argentina.jpg"
+  },
+  "fi1": {
+   "file": "Fileteado Jean Jaures Mariano Miguel Capiello.jpg"
+  },
+  "fi2": {
+   "file": "Fileteado casa Colegiales.JPG"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¡Tres datos que repetís de memoria! Contá cuántas acertás."
+  },
+  {
+   "k": "c1",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "El subte porteño fue el primero de Latinoamérica. ¿Mito o verdad?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Verdad. La línea A abrió en 1913, de Plaza de Mayo a Plaza Miserere."
+  },
+  {
+   "k": "c2",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "La milanesa a la napolitana viene de Nápoles. ¿Mito o verdad?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mito. Nació en los años 40 en el Nápoli, frente al Luna Park. Taparon una milanesa quemada con jamón, queso y tomate."
+  },
+  {
+   "k": "c3",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "El fileteado porteño es Patrimonio de la Humanidad. ¿Mito o verdad?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Verdad. La UNESCO lo reconoció en 2015. Y pensar que una ordenanza lo había prohibido en los colectivos."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "¿Cuántas acertaste? Contalo en los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 8,
+  "albus": "salta",
+  "intro": {
+   "lineas": [
+    "3 DATOS PORTEÑOS",
+    "¿CUÁNTAS ACERTÁS?"
+   ],
+   "tiempos": [
+    "@intro:Tres",
+    "@intro:Contá"
+   ]
+  },
+  "items": [
+   {
+    "titular": [
+     "EL SUBTE,",
+     "PRIMERO DE",
+     "LATINOAMÉRICA"
+    ],
+    "veredicto": "VERDAD",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1913",
+      "LÍNEA A"
+     ],
+     [
+      "PLAZA DE MAYO",
+      "A MISERERE"
+     ]
+    ],
+    "sello": "EL PRIMERO",
+    "planos": [
+     {
+      "src": "@foto:su1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.41
+      },
+      "credito": "@credito:su1"
+     },
+     {
+      "src": "@foto:su2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.37
+      },
+      "credito": "@credito:su2"
+     },
+     {
+      "src": "@foto:su3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.37
+      },
+      "credito": "@credito:su3"
+     },
+     {
+      "src": "@foto:su1",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.29
+      },
+      "credito": "@credito:su1"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1:Verdad-1.95",
+    "tVer": "@v1",
+    "tClave": "@v1:1913",
+    "tFin": "@c2"
+   },
+   {
+    "titular": [
+     "LA NAPOLITANA",
+     "VIENE DE",
+     "NÁPOLES"
+    ],
+    "veredicto": "MITO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "AÑOS 40",
+      "EN EL NÁPOLI"
+     ],
+     [
+      "FRENTE AL",
+      "LUNA PARK"
+     ]
+    ],
+    "sello": "NACIÓ ACÁ",
+    "planos": [
+     {
+      "src": "@foto:mi1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.37
+      },
+      "credito": "@credito:mi1"
+     },
+     {
+      "src": "@foto:mi2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.37
+      },
+      "credito": "@credito:mi2"
+     },
+     {
+      "src": "@foto:mi3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.37
+      },
+      "credito": "@credito:mi3"
+     },
+     {
+      "src": "@foto:mi1",
+      "a": {
+       "x": 0.45,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.45,
+       "w": 0.29
+      },
+      "credito": "@credito:mi1"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2:Mito-1.95",
+    "tVer": "@v2",
+    "tClave": "@v2:Nápoli",
+    "tFin": "@c3"
+   },
+   {
+    "titular": [
+     "EL FILETE ES",
+     "PATRIMONIO DE",
+     "LA HUMANIDAD"
+    ],
+    "veredicto": "VERDAD",
+    "prueba": "filas",
+    "filas": [
+     [
+      "2015",
+      "UNESCO"
+     ],
+     [
+      "ANTES",
+      "PROHIBIDO"
+     ]
+    ],
+    "sello": "PATRIMONIO",
+    "planos": [
+     {
+      "src": "@foto:fi1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.37
+      },
+      "credito": "@credito:fi1"
+     },
+     {
+      "src": "@foto:fi2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.37
+      },
+      "credito": "@credito:fi2"
+     },
+     {
+      "src": "@foto:fi1",
+      "a": {
+       "x": 0.35,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.35,
+       "y": 0.45,
+       "w": 0.29
+      },
+      "credito": "@credito:fi1"
+     },
+     {
+      "src": "@foto:fi2",
+      "a": {
+       "x": 0.6,
+       "y": 0.55,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.6,
+       "y": 0.55,
+       "w": 0.29
+      },
+      "credito": "@credito:fi2"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3:Verdad-1.95",
+    "tVer": "@v3",
+    "tClave": "@v3:2015",
+    "tFin": "@fin"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿CUÁNTAS",
+    "ACERTASTE?"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ }
+}

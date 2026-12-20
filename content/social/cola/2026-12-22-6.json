@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "15:30",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad porteño? Subte, milanesa y fileteado #Shorts",
+    "description": "Subte, milanesa a la napolitana y fileteado: qué es verdad y qué es mito. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Eighties Action», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, armado solo en GitHub: subte, milanesa a la napolitana y fileteado.",
+    "musica": "Música: «Eighties Action», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "sources": [
+    "https://www.buenosaires.gob.ar/subte/nuestra-historia/linea-a",
+    "https://turismo.buenosaires.gob.ar/es/article/la-verdad-de-la-milanesa",
+    "https://buenosaires.gob.ar/filete-porteno/de-la-prohibicion-la-representacion-mundial"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "3 datos porteños"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¡Tres datos que repetís de memoria! ¿Cuántas acertás?\n\n1. El subte porteño fue el primero de Latinoamérica: VERDAD (línea A, 1913).\n2. La milanesa a la napolitana viene de Nápoles: MITO (nació en los años 40 en el Nápoli, frente al Luna Park).\n3. El fileteado porteño es Patrimonio de la Humanidad: VERDAD (UNESCO, 2015).\n\nContá cuántas acertaste en los comentarios. Los 20 planes para Navidad, con horario y lugar: link en el perfil.\n\n#buenosaires #mitooverdad #datos\n\nMúsica: «Eighties Action», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? Tres datos porteños. El subte porteño fue el primero de Latinoamérica (verdad, 1913), la milanesa a la napolitana viene de Nápoles (mito: nació en Buenos Aires) y el fileteado es Patrimonio de la Humanidad (verdad, 2015). https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Eighties Action», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad?",
+    "caption": "¿Mito o verdad? Contá cuántas acertás. Los 20 planes para Navidad, con horario y lugar: link en el perfil. #buenosaires #mitooverdad #datos\n\nMúsica: «Eighties Action», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
