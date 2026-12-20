@@ -37,8 +37,12 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    -4 = 22:00).
 9. **Cortes por red (dueño 19/12; desde 20/12 TODA pieza nueva los lleva):** agregá a la pieza `"cortes": { "tiktok": {…}, "youtube": {…} }`.
    Instagram, Facebook y Threads usan el guion principal. Los mismos datos verificados: **nada nuevo inventado**.
-   - **TikTok:** gancho en el primer segundo, 2 o 3 bloques menos que el principal, `"rate": "+20%"`, duración ≤ 20 s.
-   - **YouTube Shorts:** un bloque más de contexto útil o de por qué ir (con dato de la misma fuente), `"rate": "+8%"`, ≤ 50 s.
+   - **Las prácticas de video de cada red están en `scripts/social/video-por-red.json`** (fuente única; leelo): gancho, ritmo, voz, cierre, zona segura y duración (objetivo y máximo). Un corte que pasa el máximo de su red NO sale: `validate.mjs` y `auto-pieza.mjs` lo frenan con el motivo (recortá bloques del final). Desde el 22/12, una pieza sin `cortes.tiktok` y `cortes.youtube` no valida.
+   - **TikTok:** gancho en el primer segundo y medio, 2 o 3 bloques menos que el principal, `"rate": "+20%"`, objetivo ≈ 22 s, máx. 35 s; cierre en loop natural (una línea que vuelve al gancho + «chehagamos punto com», sin CTA largo). Lo publica el dueño desde la bandeja de TikTok (notificación).
+   - **YouTube Shorts:** un bloque más de contexto útil o de por qué ir (con dato de la misma fuente), `"rate": "+8%"`, objetivo ≈ 30 s, máx. 45 s; cierre «suscribite / mirá el próximo» + web; la búsqueda va en el título.
+   - **Instagram, Facebook y Threads** (el principal): cierre «link en el perfil» + guardar o compartir con alguien; máx. 45 s.
+   - **Elegí cada corte con lo que rinde en ESA red:** `content/social/datos/pesos-por-red.json` y las secciones «Aprendizaje por red» y «Ajustes de la semana por red» de `LEARNINGS.md` (molde, tema, turno y gancho que más rinde en TikTok, YouTube, Instagram, Facebook). El molde y el tema del día los fija el principal; el corte adapta gancho, largo y cierre con lo que funciona en su red.
+   - **Comercial (molde `marca`, formato 14):** además sale en 16:9 para YouTube como video normal (no Short) con su miniatura (`MarcaH2/3/4.tsx`, `MiniaturasH.tsx`; skill `hagamos-video-comercial`); `validate.mjs` avisa si falta.
    - Forma: `"bloques": ["…", "…"]` = un texto por segmento, en el mismo orden y cantidad que `segmentos` de la pieza; o
      `"segmentos": [{ "k": "a", "texto": "…" }]` para cambiar solo algunos (por `k`). Los textos de pantalla y las
      fotos son los mismos, así que la voz no puede nombrar algo que la pantalla no muestre. Sin guion alternativo, el

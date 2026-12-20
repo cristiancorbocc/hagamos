@@ -35,7 +35,7 @@ el 04/12/2026.
 >    (skill `hagamos-redes-alcance`).
 > 3a. **Un corte de video por red y reservas molde (dueño 19–20/12/2026).** Toda pieza nueva lleva `cortes` (`tiktok` más
 >    corto y rápido, `youtube` más explicativo; Instagram, Facebook y Threads usan el principal): cómo escribirlos, en
->    `BRIEF_AGENTE.md` (punto 9). Si `cobertura.md` dice «Reservas que sirven: N de 4» con N < 4, escribí HOY esa cantidad de
+>    `BRIEF_AGENTE.md` (punto 9) y con las prácticas de video de cada red de `scripts/social/video-por-red.json`; **cada corte se escribe con los pesos de ESA red** (`pesos-por-red.json`, secciones por red de `LEARNINGS.md`; el molde y el tema del día los fija el principal; los lunes, «Ajustes de la semana por red»). TikTok sigue en la bandeja y lo publica el dueño desde la notificación. Una pieza comercial nueva sale además en 16:9 para YouTube (video normal, con miniatura). Si `cobertura.md` dice «Reservas que sirven: N de 4» con N < 4, escribí HOY esa cantidad de
 >    reservas con `BRIEF_AGENTE.md`: stem `reserva-<slug>` (pieza en `remotion/moldes/auto/piezas/reserva-<slug>.json` y su
 >    cola en `content/social/reserva/<slug>.json` con `molde`, `piezaDelDueno`, `revision` y `"atemporal": true`; nada de
 >    hoy, mañana ni eventos con fecha), nada repetido en 45 días; si viene un feriado, al aire libre o con `abreFeriado`.

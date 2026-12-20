@@ -20,6 +20,7 @@ que tener esa vibra» y, sobre su versión horizontal, «El vídeo quedó perfec
 Todo comercial (y de a poco todo lo de redes) se mide contra él: grilla al beat, golpes de texto, celular real, fotos al
 golpe, voz corrida que nombra Buenos Aires, cierre con la web que se escribe. Versión horizontal 16:9 para YouTube:
 `remotion/moldes/src/MarcaH.tsx` (texto a la izquierda, celular a la derecha, mismo audio), salió el 15/12 a las 08:00.
+**Regla permanente (dueño, 20/12/2026): toda pieza comercial NUEVA sale también en 16:9 para YouTube como video normal (no Short), con su miniatura.** Campos de la pieza: `youtube.formato = "normal"` y `youtube.video = public/redes/v/<nombre>.mp4`; `validate.mjs` avisa si falta (`avisoComercialHorizontal`). Prácticas de cada red: `scripts/social/video-por-red.json`.
 **Todo comercial sale también en 16:9 para YouTube (dueño, 16/12/2026: «Aprobados todos»)**, rearmado de verdad
 (`MarcaH2/3/4.tsx`: nada importante debajo de y=880, subtítulos abajo) y con miniatura propia (`MiniaturasH.tsx`).
 **La cortina acompaña el movimiento (dueño, 16/12: «prestá atención a la cortina… para que haga sentido con los recursos y

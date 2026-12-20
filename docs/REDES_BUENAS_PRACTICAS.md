@@ -94,6 +94,8 @@ mapa; nunca un esquema de referencia.
 
 ## 2. Buenas prácticas por red
 
+> **Video por red (dueño, 20/12/2026).** Las prácticas del VIDEO de cada red (duración objetivo y máxima, gancho, ritmo, voz, subtítulos en su zona segura, cierre/CTA, música, 9:16 y el 16:9 comercial de YouTube) están como datos en `scripts/social/video-por-red.json` (fuente única; los números son nuestra regla de trabajo, no datos de la plataforma). Instagram/Facebook/Threads usan el video principal; TikTok y YouTube, su corte (`cortes.tiktok`, `cortes.youtube`). `scripts/social/video-por-red.mjs` frena un corte más largo que el máximo y, desde el 22/12, una pieza nueva sin cortes. Los textos (captions, títulos, hashtags) siguen en `buenas-practicas.mjs`. TikTok se publica desde la bandeja, lo hace el dueño.
+
 `scripts/social/buenas-practicas.mjs` (`SPECS`) aplica estas reglas de tres maneras:
 - **Auto:** se corrige solo al publicar.
 - **Aviso:** sale como "⚠" en `validate.mjs`. Se corrige al producir y no frena la publicación.
