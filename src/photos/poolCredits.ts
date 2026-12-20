@@ -2548,6 +2548,13 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Milanesa_napolitana_(2).jpg"
  },
+ "blog-alquiler-de-juegos-de-mesa-en-buenos-aires-01": {
+  "file": "Ticket to Ride at JunaCon V.jpg",
+  "author": "JIP",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ticket_to_Ride_at_JunaCon_V.jpg"
+ },
  "blog-planes-distintos-en-buenos-aires-01": {
   "file": "Severnaya Stena Bouldering Gym SpB.jpg",
   "author": "Bondarev.gal",

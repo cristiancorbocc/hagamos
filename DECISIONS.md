@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Boardbuster: ganar el SEO/GEO del alquiler de juegos (20/12/2026, dueño: «intentemos ganarle el SEO y el GEO, llevando adelante el 10 % de descuento»)
+
+- La tarjeta patrocinada va en /juegos, Planes caseros y la guía `/blog/alquiler-de-juegos-de-mesa-en-buenos-aires`; siempre "Patrocinado", `rel=sponsored`, y el patrocinio no cambia el orden ni las recomendaciones de la guía.
+- Cada lugar se mide por separado y el reporte al anunciante lo muestra. Las piezas de anunciantes no salen en nuestras redes (dueño, 20/12).
+
 ## Video y aprendizaje por red; reportes a anunciantes (20/12/2026, dueño: «las buenas prácticas de cada red… el aprendizaje del rendimiento para ir iterando tiene que ser por red» y «cada vez que tengamos un anunciante… un reporte bien brandeado»)
 
 - Desde las piezas del 22/12 (lo ya aprobado no se toca): cada pieza trae su corte para TikTok y para YouTube con las prácticas de `scripts/social/video-por-red.json` (duración, gancho, ritmo, voz, subtítulos en la zona segura de cada red, cierre); Instagram y Facebook usan el principal con sus prácticas. `validate.mjs` frena una pieza nueva sin cortes o con un corte más largo que el tope de su red.
