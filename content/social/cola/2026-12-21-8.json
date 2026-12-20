@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Paseos",
   "molde": "a-o-b",
-  "estilo": "noche",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "¿La locomotora Patria o el tanque de agua? #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares/museo-nacional-ferroviario",
   "piezaDelDueno": {
@@ -56,5 +56,12 @@
   "revision": {
     "por": "robot",
     "fecha": "2026-12-19"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 4,
+    "rol": "cierra"
   }
 }
