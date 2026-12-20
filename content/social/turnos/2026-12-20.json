@@ -17,11 +17,6 @@
       }
     },
     "2026-12-20-3": {
-      "general": {
-        "estado": "fallo",
-        "motivo": "falta el video public/redes/v/2026-12-20-3.mp4",
-        "hora": "00:30"
-      },
       "instagram": {
         "estado": "publicado",
         "hora": "08:00"

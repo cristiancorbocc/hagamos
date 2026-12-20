@@ -1,119 +1,117 @@
 # Post-mortem de redes
 
-Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-18. 10 publicaciones con 48 h o más; promedio en TikTok: 177 vistas y 3.3 interacciones (likes + comentarios + compartidos).
+Lo arma scripts/social/postmortem.mjs (skill analytics-postmortem) el 2026-12-20. 10 publicaciones con 48 h o más; promedio en TikTok: 169 vistas y 3.4 interacciones (likes + comentarios + compartidos).
 
 ## Formato creativo (F01–F20)
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| – | 10 | 177 | 3.3 | +0 % | empata |
+| – | 10 | 169 | 3.4 | +0 % | empata |
 
 ## Formato
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| placas | 10 | 177 | 3.3 | +0 % | empata |
+| placas | 10 | 169 | 3.4 | +0 % | empata |
 
 ## Horario
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| 15:30 | 1 | 488 | 16.0 | +175 % | pista (pocas publicaciones) |
-| 12:30 | 1 | 249 | 4.0 | +40 % | pista (pocas publicaciones) |
-| 18:30 | 2 | 222 | 4.0 | +25 % | pista (pocas publicaciones) |
-| 20:30 | 2 | 124 | 2.0 | -30 % | pista (pocas publicaciones) |
-| 08:00 | 1 | 122 | 1.0 | -31 % | pista (pocas publicaciones) |
-| 23:00 | 1 | 107 | 0.0 | -40 % | pista (pocas publicaciones) |
-| 22:00 | 2 | 58 | 0.0 | -67 % | pista (pocas publicaciones) |
+| 12:30 | 1 | 234 | 3.0 | +38 % | pista (pocas publicaciones) |
+| 08:00 | 2 | 231 | 4.5 | +37 % | pista (pocas publicaciones) |
+| 18:30 | 2 | 196 | 3.5 | +16 % | pista (pocas publicaciones) |
+| 20:30 | 2 | 160 | 5.0 | -5 % | pista (pocas publicaciones) |
+| 15:30 | 1 | 118 | 4.0 | -30 % | pista (pocas publicaciones) |
+| 22:00 | 2 | 83 | 0.5 | -51 % | pista (pocas publicaciones) |
 
 ## Pilar
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| Barrios | 1 | 488 | 16.0 | +175 % | pista (pocas publicaciones) |
-| Escapadas | 1 | 263 | 7.0 | +48 % | pista (pocas publicaciones) |
-| Historia y datos | 1 | 249 | 4.0 | +40 % | pista (pocas publicaciones) |
-| Comer y beber | 1 | 180 | 1.0 | +2 % | pista (pocas publicaciones) |
-| Historia | 1 | 151 | 2.0 | -15 % | pista (pocas publicaciones) |
-| Plan para hoy | 3 | 112 | 0.3 | -37 % | pierde: probar otra cosa |
-| Gratis | 1 | 97 | 2.0 | -45 % | pista (pocas publicaciones) |
-| Marca | 1 | 9 | 0.0 | -95 % | pista (pocas publicaciones) |
+| Escapadas | 1 | 331 | 9.0 | +96 % | pista (pocas publicaciones) |
+| Comer y beber | 2 | 210 | 3.5 | +24 % | pista (pocas publicaciones) |
+| Historia y datos | 1 | 207 | 3.0 | +22 % | pista (pocas publicaciones) |
+| Gratis | 2 | 158 | 2.0 | -7 % | pista (pocas publicaciones) |
+| Barrios | 1 | 135 | 6.0 | -20 % | pista (pocas publicaciones) |
+| Paseos | 1 | 118 | 4.0 | -30 % | pista (pocas publicaciones) |
+| Marca | 2 | 83 | 0.5 | -51 % | pista (pocas publicaciones) |
 
 ## Estilo
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| naranja | 2 | 320 | 9.0 | +80 % | pista (pocas publicaciones) |
-| papel | 3 | 161 | 3.3 | -9 % | empata |
-| noche | 5 | 130 | 1.0 | -26 % | pierde: probar otra cosa |
+| noche | 5 | 180 | 4.6 | +6 % | empata |
+| naranja | 3 | 168 | 2.7 | -1 % | empata |
+| papel | 2 | 145 | 1.5 | -15 % | pista (pocas publicaciones) |
 
 ## Música
 
 | Valor | Publicaciones | Vistas (prom.) | Interacciones (prom.) | Contra el promedio | Lectura |
 |---|---|---|---|---|---|
-| ninguna | 10 | 177 | 3.3 | +0 % | empata |
+| ninguna | 10 | 169 | 3.4 | +0 % | empata |
 
 ## Tablero diario por red
 
 Cada publicación contra el promedio de su red (desde 24 h; "parcial" hasta las 48 h). Lo lee `redes-empaquetado` cada mañana para decidir un cambio por red.
 
-### Instagram · promedio 311 vistas (18 publicaciones)
+### Instagram · promedio 384 vistas (18 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | 1520 | 97 | +389 % |
-| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | 131 | 7 | -58 % |
-| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | 121 | 4 | -61 % |
-| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | 610 | 23 | +96 % |
-| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | 136 | 2 | -56 % |
-| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | 135 | 5 | -57 % |
-| 2026-12-15-9 · 2026-12-15-9 | placas | 173 | 7 | -44 % |
-| 2026-12-15-8 · 3 planes gratis este finde | placas | 1604 | 114 | +416 % |
+| 2026-12-19-9 (parcial) · 2026-12-19-9 | placas | 191 | 0 | -50 % |
+| 2026-12-19-3 (parcial) · 48 barrios | placas | 191 | 0 | -50 % |
+| 2026-12-18-9 · 2026-12-18-9 | placas | 1616 | 93 | +320 % |
+| 2026-12-18-8 (parcial) · ¿Bombonera o Monumental? | placas | 772 | 27 | +101 % |
+| 2026-12-18-7 (parcial) · El mirador de la Galería Güemes | placas | 130 | 11 | -66 % |
+| 2026-12-18-6 (parcial) · 90 Bares Notables | placas | 129 | 3 | -66 % |
+| 2026-12-18-4 (parcial) · La 9 de Julio: 140 metros | placas | 145 | 1 | -62 % |
+| 2026-12-18-3 · 3 planes culturales gratis | placas | 1616 | 93 | +320 % |
 
-Mejor: 2026-12-15-8 (+416 %). Peor: 2026-12-15-7 (-81 %).
+Mejor: 2026-12-18-9 (+320 %). Peor: 2026-12-17-8 (-82 %).
 
-### TikTok · promedio 172 vistas (18 publicaciones)
-
-| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
-|---|---|---|---|---|
-| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | 185 | 4 | +8 % |
-| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | 116 | 1 | -32 % |
-| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | 131 | 10 | -24 % |
-| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | 80 | 0 | -53 % |
-| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | 174 | 2 | +1 % |
-| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | 261 | 5 | +52 % |
-| 2026-12-15-9 · 2026-12-15-9 | placas | 122 | 1 | -29 % |
-| 2026-12-15-8 · 3 planes gratis este finde | placas | 97 | 2 | -44 % |
-
-Mejor: 2026-12-15-6 (+184 %). Peor: 2026-12-15-4 (-95 %).
-
-### YouTube · promedio 32 vistas (14 publicaciones)
+### TikTok · promedio 204 vistas (19 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | 38 | 0 | +18 % |
-| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | 16 | 0 | -50 % |
-| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | 22 | 0 | -32 % |
-| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | 24 | 0 | -26 % |
-| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | 4 | 0 | -88 % |
-| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | 18 | 0 | -44 % |
-| 2026-12-15-9 · 2026-12-15-9 | placas | 26 | 1 | -19 % |
-| 2026-12-15-8 · 3 planes gratis este finde | placas | 32 | 0 | -1 % |
+| 2026-12-19-9 (parcial) · 2026-12-19-9 | placas | 3 | 0 | -99 % |
+| 2026-12-19-3 (parcial) · 48 barrios | placas | 3 | 0 | -99 % |
+| 2026-12-18-9 · 2026-12-18-9 | placas | 131 | 0 | -36 % |
+| 2026-12-18-8 (parcial) · ¿Bombonera o Monumental? | placas | 394 | 10 | +93 % |
+| 2026-12-18-7 (parcial) · El mirador de la Galería Güemes | placas | 199 | 2 | -2 % |
+| 2026-12-18-6 (parcial) · 90 Bares Notables | placas | 211 | 3 | +4 % |
+| 2026-12-18-4 (parcial) · La 9 de Julio: 140 metros | placas | 452 | 8 | +122 % |
+| 2026-12-18-3 · 3 planes culturales gratis | placas | 131 | 0 | -36 % |
 
-Mejor: 2026-12-15-7 (+365 %). Peor: 2026-12-16-3 (-88 %).
+Mejor: 2026-12-18 (+122 %). Peor: 2026-12-19-9 (-99 %).
+
+### YouTube · promedio 282 vistas (13 publicaciones)
+
+| Publicación | Formato | Vistas | Interacciones | Contra el promedio |
+|---|---|---|---|---|
+| 2026-12-19-9 (parcial) · 2026-12-19-9 | placas | 255 | 3 | -10 % |
+| 2026-12-19-3 (parcial) · 48 barrios | placas | 255 | 3 | -10 % |
+| 2026-12-18-9 · 2026-12-18-9 | placas | 3 | 0 | -99 % |
+| 2026-12-18-8 (parcial) · ¿Bombonera o Monumental? | placas | 870 | 20 | +208 % |
+| 2026-12-18-7 (parcial) · El mirador de la Galería Güemes | placas | 67 | 0 | -76 % |
+| 2026-12-18-6 (parcial) · 90 Bares Notables | placas | 66 | 1 | -77 % |
+| 2026-12-18-4 (parcial) · La 9 de Julio: 140 metros | placas | 41 | 0 | -85 % |
+| 2026-12-18-3 · 3 planes culturales gratis | placas | 3 | 0 | -99 % |
+
+Mejor: 2026-12-17-6 (+220 %). Peor: 2026-12-18-9 (-99 %).
 
 ### Facebook · promedio 0 interacciones (18 publicaciones)
 
 | Publicación | Formato | Vistas | Interacciones | Contra el promedio |
 |---|---|---|---|---|
-| 2026-12-16-8 (parcial) · 3 planes de Navidad gratis | placas | — | 0 | +0 % |
-| 2026-12-16-7 (parcial) · Peñón del Águila o Untertürkheim | placas | — | 0 | +0 % |
-| 2026-12-16-6 (parcial) · La Noche de las Librerías sin sufrir | placas | — | 0 | +0 % |
-| 2026-12-16-4 (parcial) · Che, hagamos: la agenda | placas | — | 0 | +0 % |
-| 2026-12-16-3 (parcial) · ¿De qué barrio es? | placas | — | 0 | +0 % |
-| 2026-12-16 (parcial) · Más de 300 salas de teatro | placas | — | 0 | +0 % |
-| 2026-12-15-9 · 2026-12-15-9 | placas | — | 0 | +0 % |
-| 2026-12-15-8 · 3 planes gratis este finde | placas | — | 0 | +0 % |
+| 2026-12-19-9 (parcial) · 2026-12-19-9 | placas | — | 0 | +0 % |
+| 2026-12-19-3 (parcial) · 48 barrios | placas | — | 0 | +0 % |
+| 2026-12-18-9 · 2026-12-18-9 | placas | — | 0 | +0 % |
+| 2026-12-18-8 (parcial) · ¿Bombonera o Monumental? | placas | — | 0 | +0 % |
+| 2026-12-18-7 (parcial) · El mirador de la Galería Güemes | placas | — | 0 | +0 % |
+| 2026-12-18-6 (parcial) · 90 Bares Notables | placas | — | 0 | +0 % |
+| 2026-12-18-4 (parcial) · La 9 de Julio: 140 metros | placas | — | 0 | +0 % |
+| 2026-12-18-3 · 3 planes culturales gratis | placas | — | 0 | +0 % |
 
-Mejor: 2026-12-16-8 (+0 %). Peor: 2026-12-16-8 (+0 %).
+Mejor: 2026-12-19-9 (+0 %). Peor: 2026-12-19-9 (+0 %).
 

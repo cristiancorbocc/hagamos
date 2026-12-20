@@ -97,6 +97,8 @@ export function registrarTurno({ fecha, hora, piezas, dir = TURNOS_DIR, redesBas
     const nuevo = estadosDePieza({ pub: p.pub, fallos: p.fallos, hora, redesBase });
     const actual = { ...(piezasOut[p.stem] ?? {}) };
     for (const [red, est] of Object.entries(nuevo)) if (est.estado !== 'pendiente' || !actual[red]) actual[red] = est;
+    // Un fallo "general" (p. ej. falta el video) de una corrida anterior se da por recuperado cuando esta corrida ya no lo repite.
+    if (actual.general?.estado === 'fallo' && !nuevo.general) delete actual.general;
     if (Object.keys(actual).length) piezasOut[p.stem] = actual;
   }
   writeFileSync(ruta, `${JSON.stringify({ fecha, actualizado: hora, piezas: piezasOut }, null, 2)}\n`);

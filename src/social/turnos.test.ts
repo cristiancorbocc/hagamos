@@ -55,6 +55,14 @@ describe('registro por turno', () => {
     expect(leer('2026-12-16').piezas.a.instagram.estado).toBe('publicado');
   });
 
+  it('un fallo general (falta el video) se da por recuperado cuando la corrida siguiente ya no lo repite', () => {
+    const base = { dir, fecha: '2026-12-16' };
+    registrarTurno({ ...base, hora: '00:30', piezas: [{ stem: 'a', pub: {}, fallos: ['2026-12-16: falta el video public/redes/v/a.mp4'] }] });
+    expect(leer('2026-12-16').piezas.a.general.estado).toBe('fallo');
+    registrarTurno({ ...base, hora: '11:00', piezas: [{ stem: 'a', pub: { instagram: { id: '9', at: '2026-12-16T14:00:00Z' } } }] });
+    expect(leer('2026-12-16').piezas.a.general).toBeUndefined();
+  });
+
   it('un fallo de la corrida no pisa lo que ya salió', () => {
     const e = estadosDePieza({ pub: { facebook: { id: '1' } }, fallos: ['Facebook: algo'], hora: '10:00' });
     expect(e.facebook.estado).toBe('publicado');
