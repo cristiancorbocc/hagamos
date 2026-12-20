@@ -27,6 +27,7 @@ import { xLinkMode, xProblems, xText } from './x.mjs';
 import { calendarioProblems } from './contexto-temporal.mjs';
 import { FEED_DESDE, guardiaArmonia, hiloProblems, portadaProblems } from './feed-armonia.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
+import { avisoComercialHorizontal, problemasDeCortes } from './video-por-red.mjs';
 import { motivoDiaProblems, motivoPiezaProblems } from './motivo-fecha.mjs';
 
 const APP = /\bapps?\b/i; // somos un sitio web, nunca “app”
@@ -511,6 +512,9 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
   const { readdirSync, writeFileSync } = await import('node:fs');
   // Video aprobado (dueño, 14/12/2026): la validación del día también mira que cada pieza del dueño tenga su video exacto.
   const { problemasDeVideo } = await import('./huella-video.mjs');
+  const { conCorte } = await import('../../remotion/moldes/herramientas/cortes.mjs');
+  // Cortes por red (dueño 20/12/2026): una pieza nueva sin cortes de TikTok y YouTube, o con uno más largo que el máximo de su red, no pasa.
+  const cortesProblems = (/** @type {string} */ stem) => (existsSync(`remotion/moldes/auto/piezas/${stem}.json`) ? problemasDeCortes(stem, JSON.parse(readFileSync(`remotion/moldes/auto/piezas/${stem}.json`, 'utf8')), conCorte) : []);
   const fecha = process.argv[2];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha ?? '')) throw new Error('Uso: node scripts/social/validate.mjs <AAAA-MM-DD> [--armonizar]');
   const dir = 'content/social/cola';
@@ -537,13 +541,14 @@ if (process.argv[1]?.endsWith('validate.mjs')) {
       }
       post = g.post;
     }
-    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : [...validatePost(post, { stem }), ...problemasDeVideo(stem, post), ...tituloYoutubeRepetido(post, stem, publicados)];
+    const e = esFormatoViejo(post) ? [FORMATO_VIEJO] : [...validatePost(post, { stem }), ...problemasDeVideo(stem, post), ...cortesProblems(stem), ...tituloYoutubeRepetido(post, stem, publicados)];
     if (e.length) mal++;
     console.log(e.length ? [`✗ ${stem}`, ...e.map((x) => `  - ${x}`)].join('\n') : `✓ ${stem}`);
     // Buenas prácticas de cada red (08/12/2026): avisos para corregir al producir; no frenan la publicación.
     for (const a of avisosBuenasPracticas(post)) console.log(`  ⚠ ${a}`);
     // Motivo para entrar (M-1912, 19/12/2026): aviso, no frena la publicación (un turno vacío es peor que un cierre flojo).
     // Lo aplica solo `motivo-fecha.mjs --aplicar` en moldes-auto.yml.
+    for (const a of avisoComercialHorizontal(stem, post)) console.log(`  ⚠ ${a}`);
     for (const a of motivoPiezaProblems(post)) console.log(`  ⚠ ${a}`);
   }
   // Del día entero: al menos 2 piezas a la página de la fecha especial (M-1912).

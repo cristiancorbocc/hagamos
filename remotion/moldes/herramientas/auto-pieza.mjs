@@ -18,6 +18,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
+import { errorDeDuracion, problemasDeCortes } from '../../../scripts/social/video-por-red.mjs';
 
 const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
 const RAIZ = 'remotion/moldes';
@@ -246,6 +247,9 @@ async function main() {
   const s = corte ? conCorte(principal, corte) : principal;
   // Los controles de repetidos ya los pasó el video principal (y la pieza ya puede estar en la cola).
   if (!corte) {
+    // Control previo (dueño 20/12/2026): pieza nueva sin cortes de TikTok y YouTube, o con un corte más largo que el máximo de su red.
+    const malos = problemasDeCortes(principal.stem, principal, conCorte);
+    if (malos.length) throw new Error(`cortes por red:\n  ${malos.join('\n  ')}`);
     controlarRepetidos(s);
     controlarRotacion(s);
   }
@@ -268,6 +272,9 @@ async function main() {
   }
 
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);
+  // Tope de duración de la red (video-por-red.json): un corte largo nunca se publica; el control mide el audio ya armado.
+  const largo = corte ? errorDeDuracion(corte, fin) : null;
+  if (largo) throw new Error(largo);
   console.log('voz:', c.palabras.map((x) => x.w).join(' '));
   const audio = { drop, beat: m.beat, musica: m.musica, musicaDesde: m.musicaDesde, fin };
   writeFileSync(join(AUTO, 'corte.json'), JSON.stringify({ componente: s.componente, medidas, c, audio, fin }, null, 1));
