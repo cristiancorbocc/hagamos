@@ -10,7 +10,8 @@
     "publish_id": "v_inbox_url~v2.7721339318056339508",
     "mode": "bandeja",
     "format": "video",
-    "at": "2026-12-20T11:00:11.287Z"
+    "at": "2026-12-20T11:00:11.287Z",
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1757053882703201",
@@ -30,6 +31,8 @@
     "titulo": "La feria de Plaza Francia, sin sufrir #Shorts",
     "huella": "chehagamos-2026-12-20-3",
     "texto_final": "La Feria Artesanal de Recoleta funciona sábados, domingos y feriados; confirmalo en la fuente. https://www.chehagamos.com/lugares/feria-plaza-francia\n\nMúsica: «Exhilarate», Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#buenosaires\nFotos: Liam Quinn from Canada (CC BY-SA 2.0), Rcidte (Public domain), Beatrice Murch (CC BY 2.0), Roberto Fiadone (CC BY-SA 3.0), Gelpgim22 (Sergio Panei Pitrau) (CC BY-SA 3.0), Wikimedia Commons.",
-    "link_final": "https://www.chehagamos.com/lugares/feria-plaza-francia"
+    "link_final": "https://www.chehagamos.com/lugares/feria-plaza-francia",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
