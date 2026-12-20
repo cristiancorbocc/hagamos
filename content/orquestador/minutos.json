@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-19T13:28:49.476Z",
+  "generadoEn": "2026-12-20T07:48:11.695Z",
   "mes": "2026-12",
-  "total": 12019,
-  "corridas": 2396,
-  "proyeccionMes": 19610,
+  "total": 13251,
+  "corridas": 2561,
+  "proyeccionMes": 20539,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 5512,
-      "corridas": 793
+      "minutos": 5857,
+      "corridas": 823
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 2432,
-      "corridas": 616
+      "minutos": 2708,
+      "corridas": 667
     },
     {
       "nombre": "Redes",
-      "minutos": 1554,
-      "corridas": 415
+      "minutos": 1703,
+      "corridas": 439
     },
     {
       "nombre": "Avisar a buscadores",
@@ -28,23 +28,23 @@
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 433,
-      "corridas": 42
+      "minutos": 785,
+      "corridas": 67
     },
     {
       "nombre": "Voces",
-      "minutos": 419,
-      "corridas": 99
+      "minutos": 475,
+      "corridas": 112
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 269,
-      "corridas": 25
+      "minutos": 285,
+      "corridas": 26
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 159,
-      "corridas": 23
+      "minutos": 173,
+      "corridas": 24
     },
     {
       "nombre": "Prueba de video",
@@ -52,24 +52,24 @@
       "corridas": 12
     },
     {
-      "nombre": "Analytics diario",
-      "minutos": 45,
-      "corridas": 28
+      "nombre": "Alarma de robots",
+      "minutos": 53,
+      "corridas": 53
     },
     {
-      "nombre": "Alarma de robots",
-      "minutos": 36,
-      "corridas": 36
+      "nombre": "Analytics diario",
+      "minutos": 47,
+      "corridas": 29
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 23,
-      "corridas": 14
+      "minutos": 26,
+      "corridas": 15
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 15,
-      "corridas": 14
+      "minutos": 17,
+      "corridas": 15
     },
     {
       "nombre": "Fotos de escena (temporal)",
