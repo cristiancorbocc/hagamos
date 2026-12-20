@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T18:51:47.830Z",
+  "fetchedAt": "2026-12-20T20:19:04.848Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 82,
@@ -11,18 +11,18 @@
       "id": "18121795591821098",
       "caption": "¿Cuánto mide el Puente de la Mujer? 170 metros de largo. ¡Y gira!\n\nLo diseñó Santiago Calatrava y se inauguró en diciembre de 2001. Tiene tres tramos: dos fijos",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 5,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 0,
-        "views": 3,
+        "reach": 124,
+        "views": 135,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 5,
+        "ig_reels_avg_watch_time": 6365,
+        "ig_reels_video_view_total_time": 789267
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 140,
-        "views": 155,
+        "reach": 146,
+        "views": 157,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5217,
-        "ig_reels_video_view_total_time": 730475
+        "ig_reels_avg_watch_time": 5170,
+        "ig_reels_video_view_total_time": 754857
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 136,
-        "views": 157,
+        "reach": 143,
+        "views": 162,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5177,
-        "ig_reels_video_view_total_time": 745532
+        "ig_reels_avg_watch_time": 5335,
+        "ig_reels_video_view_total_time": 800342
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 259,
-        "views": 289,
+        "reach": 261,
+        "views": 290,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6368,
-        "ig_reels_video_view_total_time": 1706803
+        "ig_reels_avg_watch_time": 6364,
+        "ig_reels_video_view_total_time": 1718345
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhJTEYmIiR_/",
       "timestamp": "2026-12-19T21:30:56+0000",
       "insights": {
-        "reach": 109,
+        "reach": 110,
         "views": 126,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5341,
-        "ig_reels_video_view_total_time": 619619
+        "ig_reels_avg_watch_time": 5301,
+        "ig_reels_video_view_total_time": 620307
       }
     },
     {
@@ -160,7 +160,7 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 171,
+        "reach": 172,
         "views": 191,
         "saved": 0,
         "shares": 0,
@@ -196,13 +196,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 675,
-        "views": 775,
+        "reach": 676,
+        "views": 780,
         "saved": 0,
         "shares": 2,
         "total_interactions": 27,
-        "ig_reels_avg_watch_time": 11199,
-        "ig_reels_video_view_total_time": 7761153
+        "ig_reels_avg_watch_time": 11192,
+        "ig_reels_video_view_total_time": 7767907
       },
       "comments": [
         {
@@ -305,8 +305,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 6204,
-        "ig_reels_video_view_total_time": 725894
+        "ig_reels_avg_watch_time": 6156,
+        "ig_reels_video_view_total_time": 726425
       },
       "comments": [
         {
@@ -333,12 +333,12 @@
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
         "reach": 1402,
-        "views": 1618,
+        "views": 1619,
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6764,
-        "ig_reels_video_view_total_time": 9808604
+        "ig_reels_avg_watch_time": 6761,
+        "ig_reels_video_view_total_time": 9810635
       }
     },
     {
@@ -350,13 +350,13 @@
       "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
-        "reach": 99,
+        "reach": 100,
         "views": 74,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 4361,
-        "ig_reels_video_view_total_time": 305316
+        "ig_reels_avg_watch_time": 4312,
+        "ig_reels_video_view_total_time": 306216
       }
     },
     {
