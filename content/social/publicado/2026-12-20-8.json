@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-20T23:31:28.385Z",
-    "corte": "principal"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2268524787061576",
