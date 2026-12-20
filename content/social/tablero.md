@@ -1,11 +1,11 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 21:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 22:01 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-20 18:30 | El Planetario sin sufrir | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 134 | 0 / 0 / 0 | 3.7 % | – | – | – |
+| 2026-12-20 18:30 | El Planetario sin sufrir | – | 3 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 135 | 0 / 0 / 0 | 3.7 % | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 147 | 0 / 1 / 0 | 2.0 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 145 | 0 / 1 / 0 | 2.8 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |
