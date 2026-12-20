@@ -17,7 +17,7 @@ import { SOLO_PERSONAS } from '../lib/ga-limpio.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { ANUNCIANTES, anunciantePorId } from '../../src/monetizacion/anunciantes.ts';
 import {
-  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, periodoPorDefecto, renderHtml, renderOnePager, rutasARegex, sumarDias,
+  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, mtdDesde, periodoPorDefecto, renderHtml, renderOnePager, rutasARegex, semanasHasta, sumarDias,
 } from '../../src/monetizacion/reporteAnunciante.ts';
 
 const args = process.argv.slice(2);
@@ -35,7 +35,13 @@ if (!anunciante) {
 
 const VISIBLES_DESDE = '2026-12-21';
 const hoy = fechaBA();
-const porDefecto = periodoPorDefecto(anunciante, hoy);
+const privadoDir = process.env.PUBLICIDAD_PRIVADO || join(homedir(), 'HAGAMOS_privado', 'publicidad');
+let privados = {};
+try { privados = JSON.parse(readFileSync(join(privadoDir, 'anunciantes.json'), 'utf8'))[anunciante.id] ?? {}; } catch { /* sin archivo privado: el .txt dice que falta el destinatario */ }
+const onepager = flag('onepager') || privados.formato === 'onepager';
+// One-pager semanal: los 7 días que terminan ayer (el lunes, de lunes a domingo).
+const semanaDesde = sumarDias(hoy, -7);
+const porDefecto = onepager ? { desde: semanaDesde < anunciante.inicio ? anunciante.inicio : semanaDesde, hasta: sumarDias(hoy, -1) } : periodoPorDefecto(anunciante, hoy);
 const desde = opt('desde') ?? porDefecto.desde;
 const hasta = opt('hasta') ?? porDefecto.hasta;
 if (!esFecha(desde) || !esFecha(hasta) || desde > hasta) {
@@ -112,6 +118,33 @@ async function datosGA() {
     const d = porDia.find((x) => x.fecha === fecha);
     if (d && d.clics === 0) d.clics = n;
   }
+  // One-pager: acumulado del mes y visitas semanales a las páginas con la tarjeta.
+  let mtd;
+  let semanas;
+  if (onepager) {
+    const mDesde = mtdDesde(anunciante.inicio, hasta);
+    const mTipo = mDesde >= VISIBLES_DESDE ? 'visibles' : 'paginas';
+    const gaR = (a, b, body) => gaReport(token, property, { dateRanges: [{ startDate: a, endDate: b }], ...body });
+    const visibleFiltro = conLimpio(
+      { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'anuncio_visible' } } },
+      { filter: { fieldName: 'customEvent:item_id', stringFilter: { matchType: 'EXACT', value: anunciante.marca } } },
+    );
+    const sem = semanasHasta(anunciante.inicio, hasta);
+    const [mV, mC, diarias] = await Promise.all([
+      mTipo === 'visibles'
+        ? gaR(mDesde, hasta, { metrics: [{ name: 'eventCount' }], dimensionFilter: visibleFiltro })
+        : gaR(mDesde, hasta, { metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(enRutas) }),
+      gaR(mDesde, hasta, { metrics: [{ name: 'eventCount' }], dimensionFilter: conLimpio(...clic) }),
+      gaR(sem[0]?.desde ?? desde, hasta, { dimensions: [{ name: 'date' }], metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(enRutas), limit: 400 }),
+    ]);
+    mtd = { desde: mDesde, hasta, vistasTipo: mTipo, vistas: (mTipo === 'visibles' ? mV[0]?.eventCount : mV[0]?.screenPageViews) ?? 0, clics: mC[0]?.eventCount ?? 0 };
+    const porFecha = new Map(diarias.map((r) => [f(r.date), r.screenPageViews]));
+    semanas = sem.map((w) => {
+      let v = 0;
+      for (let x = w.desde; x <= w.hasta; x = sumarDias(x, 1)) v += porFecha.get(x) ?? 0;
+      return { ...w, vistas: v };
+    });
+  }
   // Guías del rubro en Google (Search Console). Si falla, el reporte sale igual sin esa parte.
   const enGoogle = [];
   for (const g of anunciante.guias ?? []) {
@@ -130,7 +163,7 @@ async function datosGA() {
     }
   }
   return {
-    desde, hasta, porDia, enGoogle, vistasTipo,
+    desde, hasta, porDia, enGoogle, vistasTipo, mtd, semanas,
     personas: personas[0]?.activeUsers ?? 0,
     canales: canales.map((r) => ({ nombre: r.sessionDefaultChannelGroup, sesiones: r.sessions })),
     dispositivos: dispositivos.map((r) => ({ nombre: r.deviceCategory, personas: r.activeUsers })),
@@ -151,6 +184,8 @@ function datosDemo() {
     dispositivos: [{ nombre: 'mobile', personas: 31 }, { nombre: 'desktop', personas: 12 }],
     porUbicacion: (anunciante.ubicaciones ?? []).map((u, i) => ({ nombre: u.nombre, ruta: u.rutas[0].replace('/*', ''), vistas: [14, 8, 6][i] ?? 3, clics: [1, 0, 1][i] ?? 0 })),
     enGoogle: (anunciante.guias ?? []).map((g) => ({ ...g, impresiones: 120, clics: 4, posicion: 14.3 })),
+    mtd: { desde: mtdDesde(anunciante.inicio, hasta), hasta, vistas: 61, clics: 3, vistasTipo: 'paginas' },
+    semanas: semanasHasta(anunciante.inicio, hasta).map((w, i) => ({ ...w, vistas: [9, 14, 22, 28][i] ?? 12 })),
   };
 }
 
@@ -158,15 +193,11 @@ function datosDemo() {
 // ---- salida (fuera del repo) ----
 const datos = flag('demo') ? datosDemo() : await datosGA();
 
-const privado = process.env.PUBLICIDAD_PRIVADO || join(homedir(), 'HAGAMOS_privado', 'publicidad');
-const carpeta = join(privado, 'reportes');
+const carpeta = join(privadoDir, 'reportes');
 mkdirSync(carpeta, { recursive: true });
-let privados = {};
-try { privados = JSON.parse(readFileSync(join(privado, 'anunciantes.json'), 'utf8'))[anunciante.id] ?? {}; } catch { /* sin archivo privado: el .txt dice que falta el destinatario */ }
 
-const base = join(carpeta, `${anunciante.id}-${hasta}${flag('onepager') || privados.formato === 'onepager' ? '-semanal' : ''}${flag('demo') ? '-demo' : ''}`);
+const base = join(carpeta, `${anunciante.id}-${hasta}${onepager ? '-semanal' : ''}${flag('demo') ? '-demo' : ''}`);
 const logoPng = join(carpeta, 'logo-che-hagamos.png');
-const onepager = flag('onepager') || privados.formato === 'onepager';
 const html = (logoSrc) => (onepager ? renderOnePager : renderHtml)(datos, anunciante, { logoSrc, generado: hoy });
 
 let chromium = null;

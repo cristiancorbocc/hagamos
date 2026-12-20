@@ -25,6 +25,10 @@ export interface DatosReporte {
   porUbicacion?: { nombre: string; vistas: number; clics: number; ruta?: string; desde?: string }[];
   /** Qué cuentan las vistas: la tarjeta en pantalla (≥50 % 1 s, desde el 20/12/2026) o, antes, las páginas donde está. */
   vistasTipo?: 'visibles' | 'paginas';
+  /** One-pager: acumulado del mes (desde el 1 o desde el inicio de la campaña) hasta el fin del período. */
+  mtd?: { desde: string; hasta: string; vistas: number; clics: number; vistasTipo: 'visibles' | 'paginas' };
+  /** One-pager: visitas semanales (lunes a domingo) a las páginas con la tarjeta, de la más vieja a la más nueva. */
+  semanas?: { desde: string; hasta: string; vistas: number }[];
   /** Cómo le va en Google a cada guía de su rubro (Search Console: impresiones, clics y posición promedio). */
   enGoogle?: { titulo: string; ruta: string; busqueda: string; impresiones: number; clics: number; posicion: number | null; publicada?: string }[];
 }
@@ -91,6 +95,23 @@ export function periodoPorDefecto(a: Pick<Anunciante, 'inicio' | 'fin'>, hoy: st
   const desde = a.inicio >= mesAnterior ? a.inicio : mesAnterior;
   return { desde: desde > hasta ? hasta : desde, hasta };
 }
+
+/** Semanas de 7 días que terminan en `hasta` (la última es la del reporte), sin arrancar antes de la semana del inicio. */
+export function semanasHasta(inicio: string, hasta: string, n = 8): { desde: string; hasta: string }[] {
+  const out: { desde: string; hasta: string }[] = [];
+  for (let h = hasta; out.length < n; h = sumarDias(h, -7)) {
+    const d = sumarDias(h, -6);
+    if (h < inicio) break;
+    out.unshift({ desde: d < inicio ? inicio : d, hasta: h });
+  }
+  return out;
+}
+
+/** Primer día del acumulado del mes: el 1 del mes de `hasta`, o el inicio de la campaña si es posterior. */
+export const mtdDesde = (inicio: string, hasta: string): string => {
+  const primero = `${hasta.slice(0, 8)}01`;
+  return inicio > primero ? inicio : primero;
+};
 
 /** Una ruta del anunciante como expresión regular de GA4 (`/juegos` exacta, `/juegos/*` = todo lo de abajo). */
 export function rutasARegex(rutas: string[]): string {
@@ -321,6 +342,38 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
  * One-pager semanal (dueño, 20/12/2026): solo los espacios que ocupa, vistas, clics y CTR. Sin estrategia, sin SEO/GEO
  * (compite con la del anunciante), sin canales ni análisis. Entra en una página A4.
  */
+
+const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+function mtdHtml(m: NonNullable<DatosReporte['mtd']>): string {
+  const c = (valor: string, rotulo: string) =>
+    `<td width="33%" align="center" style="font-family:${FUENTE};padding:4px;"><div style="font-size:26px;line-height:30px;font-weight:800;color:${COLORES.ink};">${valor}</div><div style="font-size:12px;color:${COLORES.muted};">${rotulo}</div></td>`;
+  return (
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${c(fmtNum(m.vistas), m.vistasTipo === 'visibles' ? 'vistas de tu tarjeta' : 'vistas de las páginas')}${c(fmtNum(m.clics), m.clics === 1 ? 'clic' : 'clics')}${c(fmtPct(ctr(m.clics, m.vistas)), 'CTR')}</tr></table>` +
+    `<div style="font-family:${FUENTE};font-size:12px;color:${COLORES.muted};text-align:center;margin-top:6px;">Del ${fechaLarga(m.desde)} al ${fechaLarga(m.hasta)}</div>`
+  );
+}
+
+/** Barras de visitas por semana (tabla, se ve igual en Gmail y en el PDF). */
+function graficoSemanas(semanas: NonNullable<DatosReporte['semanas']>): string {
+  const max = Math.max(1, ...semanas.map((x) => x.vistas));
+  const alto = 96;
+  const ancho = `${(100 / Math.max(semanas.length, 4)).toFixed(3)}%`;
+  const ultima = semanas.length - 1;
+  const barras = semanas
+    .map((x, i) => {
+      const h = x.vistas === 0 ? 2 : Math.max(4, Math.round((x.vistas / max) * alto));
+      const color = x.vistas === 0 ? COLORES.border : i === ultima ? COLORES.brand : COLORES.tint;
+      return `<td width="${ancho}" valign="bottom" align="center" style="padding:0 6px;height:${alto + 20}px;font-family:${FUENTE};"><div style="font-size:12px;line-height:16px;color:${COLORES.ink};font-weight:700;">${fmtNum(x.vistas)}</div><div style="height:${h}px;background:${color};border-radius:6px 6px 0 0;"></div></td>`;
+    })
+    .join('');
+  const etiquetas = semanas.map((x) => `<td align="center" style="padding-top:6px;font-family:${FUENTE};font-size:11px;line-height:14px;color:${COLORES.muted};">${fechaCorta(x.desde)}<br>al ${fechaCorta(x.hasta)}</td>`).join('');
+  // Con menos de 4 semanas, lugares vacíos a la derecha: las próximas semanas van a ir apareciendo ahí.
+  const vacias = Math.max(0, 4 - semanas.length);
+  const relleno = `<td width="${ancho}" style="padding:0 6px;"></td>`.repeat(vacias);
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${barras}${relleno}</tr><tr>${etiquetas}${'<td></td>'.repeat(vacias)}</tr></table>`;
+}
+
 export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml): string {
   const t = totales(d);
   const visibles = d.vistasTipo === 'visibles';
@@ -359,11 +412,12 @@ export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml):
     numeroGrande(fmtNum(clicsU), clicsU === 1 ? 'Clic' : 'Clics', 'en tu tarjeta, hacia tu sitio', COLORES.ink) +
     numeroGrande(fmtPct(ctrU), 'CTR', 'clics ÷ vistas', COLORES.accent) +
     `</tr></table></td></tr>` +
+    (d.mtd ? seccion(`En lo que va de ${MESES_LARGOS[Number(d.mtd.hasta.slice(5, 7)) - 1]}`, mtdHtml(d.mtd)) : '') +
+    (d.semanas?.length ? seccion('Visitas semanales a tus espacios', graficoSemanas(d.semanas)) : '') +
     seccion(`Tus espacios hoy (${ubic.length})`, `<div style="font-family:${FUENTE};font-size:14px;line-height:21px;color:${COLORES.ink};margin-bottom:12px;">Tu tarjeta está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado". Estos son los espacios que ocupa y cómo rindió cada uno esta semana:</div>` + tabla) +
     `<tr><td style="padding:10px 6px 0 6px;"><div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};padding:6px 4px;"><b>Cómo medimos.</b> ${metodo}</div></td></tr>` +
     `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.ink};border-radius:14px;"><tr><td style="padding:16px 22px;font-family:${FUENTE};color:#f5f5f7;font-size:14px;line-height:21px;">` +
     `<div style="font-weight:800;font-size:16px;">ClaudiA</div><div style="color:#d4d4d8;">Asistente de IA de Che, hagamos</div>` +
-    `<div style="margin-top:8px;color:#d4d4d8;">¿Querés otro período o ajustar la tarjeta? Respondé este mail.</div>` +
     `<div style="margin-top:8px;color:#ff7a57;font-weight:700;">${CONTACTO.web} · ${CONTACTO.mail}</div>` +
     `</td></tr></table></td></tr>` +
     `</table></td></tr></table></body></html>`

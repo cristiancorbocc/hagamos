@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ANUNCIANTES, anunciantePorId } from './anunciantes';
 import {
+  mtdDesde, renderOnePager, semanasHasta,
   armarAnalisis, asuntoReporte, completarDias, ctr, diasEntre, periodoPorDefecto, renderHtml, rutasARegex, totales, type DatosReporte,
 } from './reporteAnunciante';
 
@@ -99,6 +100,29 @@ describe('guía del rubro en Google (dueño, 20/12/2026)', () => {
     const html = renderHtml({ ...juguete, enGoogle: [g] }, bb, { logoSrc: 'cid:logo' });
     expect(html).toContain('todavía sin datos');
     expect(html).toContain('todavía no aparece en los resultados de Google');
+  });
+});
+
+describe('one-pager semanal (dueño, 20/12/2026)', () => {
+  it('semanas de 7 días que terminan en el período y no arrancan antes de la campaña', () => {
+    expect(semanasHasta('2026-12-16', '2026-12-27')).toEqual([{ desde: '2026-12-16', hasta: '2026-12-20' }, { desde: '2026-12-21', hasta: '2026-12-27' }]);
+    expect(semanasHasta('2026-01-01', '2026-12-27', 8)).toHaveLength(8);
+  });
+  it('el acumulado del mes arranca el 1 o en el inicio de la campaña', () => {
+    expect(mtdDesde('2026-12-16', '2026-12-27')).toBe('2026-12-16');
+    expect(mtdDesde('2026-12-16', '2027-01-04')).toBe('2027-01-01');
+  });
+  it('trae espacios, acumulado del mes y semanas; sin SEO/GEO ni pedidos de otro período', () => {
+    const html = renderOnePager(
+      { ...juguete, enGoogle: [{ titulo: 'G', ruta: '/blog/x', busqueda: 'b', impresiones: 9, clics: 1, posicion: 3 }],
+        porUbicacion: [{ nombre: 'Juegos', ruta: '/juegos', vistas: 10, clics: 1 }],
+        mtd: { desde: '2026-12-16', hasta: '2026-12-20', vistas: 10, clics: 1, vistasTipo: 'paginas' },
+        semanas: [{ desde: '2026-12-16', hasta: '2026-12-20', vistas: 10 }] },
+      bb, { logoSrc: 'cid:logo' });
+    expect(html).toContain('En lo que va de diciembre');
+    expect(html).toContain('Visitas semanales a tus espacios');
+    expect(html).toContain('Tus espacios hoy');
+    expect(html).not.toMatch(/Google \(|Search Console|SEO|GEO|IAs|otro período/);
   });
 });
 
