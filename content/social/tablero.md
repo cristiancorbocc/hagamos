@@ -1,10 +1,10 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 18:32 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 18:46 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-20 15:30 | El Puente de la Mujer en números | – | – | – | – | – | – | – |
+| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 140 | 0 / 1 / 0 | 2.1 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 134 | 0 / 1 / 0 | 2.2 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |
@@ -15,7 +15,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 113 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | 171 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
+| 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 125 | 0 / 0 / 0 | 0.8 % | – | – | – |
 | 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 675 | 0 / 2 / 8 | 4.0 % | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 110 | 2 / 1 / 0 | 7.3 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 106 | 0 / 0 / 0 | 2.8 % | – | – | – |
@@ -27,7 +27,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 127 | 0 / 0 / 0 | 3.9 % | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | 112 | 1 / 0 / 0 | 2.7 % | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 114 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-17 08:00 | La Plata en tren | – | 122 | 0 / 0 / 0 | 2.5 % | – | – | – |
+| 2026-12-17 08:00 | La Plata en tren | – | – | – | – | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-16 22:00 | Che, hagamos: la agenda | – | – | – | – | – | – | – |
 | 2026-12-16 20:30 | 3 planes de Navidad gratis | – | – | – | – | – | – | – |

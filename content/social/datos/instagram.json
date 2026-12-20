@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-20T18:32:07.113Z",
+  "fetchedAt": "2026-12-20T18:46:06.798Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 82,
     "follows_count": 2,
-    "media_count": 116
+    "media_count": 117
   },
   "media": [
+    {
+      "id": "18121795591821098",
+      "caption": "¿Cuánto mide el Puente de la Mujer? 170 metros de largo. ¡Y gira!\n\nLo diseñó Santiago Calatrava y se inauguró en diciembre de 2001. Tiene tres tramos: dos fijos",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
+      "timestamp": "2026-12-20T18:33:04+0000",
+      "insights": {
+        "reach": 0,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18490657069119733",
       "caption": "¿Centenario o Rivadavia? Dos parques en Caballito, cero tibios.\n\nA: Centenario, con lago, anfiteatro a cielo abierto y observatorio.\nB: Rivadavia, con feria de ",
@@ -17,7 +35,7 @@
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
         "reach": 140,
-        "views": 151,
+        "views": 154,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
@@ -35,12 +53,12 @@
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
         "reach": 134,
-        "views": 155,
+        "views": 156,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5258,
-        "ig_reels_video_view_total_time": 741427
+        "ig_reels_avg_watch_time": 5177,
+        "ig_reels_video_view_total_time": 745532
       }
     },
     {
@@ -53,12 +71,12 @@
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
         "reach": 259,
-        "views": 288,
+        "views": 289,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6389,
-        "ig_reels_video_view_total_time": 1705896
+        "ig_reels_avg_watch_time": 6368,
+        "ig_reels_video_view_total_time": 1706803
       }
     },
     {
@@ -89,12 +107,12 @@
       "timestamp": "2026-12-19T21:30:56+0000",
       "insights": {
         "reach": 109,
-        "views": 125,
+        "views": 126,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5379,
-        "ig_reels_video_view_total_time": 618650
+        "ig_reels_avg_watch_time": 5341,
+        "ig_reels_video_view_total_time": 619619
       }
     },
     {
@@ -111,8 +129,8 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 7940,
-        "ig_reels_video_view_total_time": 1183112
+        "ig_reels_avg_watch_time": 7894,
+        "ig_reels_video_view_total_time": 1184147
       }
     },
     {
@@ -129,8 +147,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4137,
-        "ig_reels_video_view_total_time": 479971
+        "ig_reels_avg_watch_time": 4132,
+        "ig_reels_video_view_total_time": 483480
       }
     },
     {
@@ -160,13 +178,13 @@
       "permalink": "https://www.instagram.com/reel/DhHGT1kNrG9/",
       "timestamp": "2026-12-19T01:00:57+0000",
       "insights": {
-        "reach": 124,
-        "views": 146,
+        "reach": 125,
+        "views": 147,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5065,
-        "ig_reels_video_view_total_time": 653432
+        "ig_reels_avg_watch_time": 5043,
+        "ig_reels_video_view_total_time": 655593
       }
     },
     {
@@ -251,8 +269,8 @@
         "saved": 2,
         "shares": 1,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5063,
-        "ig_reels_video_view_total_time": 582347
+        "ig_reels_avg_watch_time": 5038,
+        "ig_reels_video_view_total_time": 584480
       }
     },
     {
@@ -283,7 +301,7 @@
       "timestamp": "2026-12-18T15:31:16+0000",
       "insights": {
         "reach": 103,
-        "views": 131,
+        "views": 132,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
@@ -333,7 +351,7 @@
       "timestamp": "2026-12-18T00:59:37+0000",
       "insights": {
         "reach": 99,
-        "views": 72,
+        "views": 73,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
@@ -411,24 +429,6 @@
         "total_interactions": 0,
         "ig_reels_avg_watch_time": 7595,
         "ig_reels_video_view_total_time": 903810
-      }
-    },
-    {
-      "id": "18655524733041117",
-      "caption": "¿Sabías que desde Constitución llegás en tren a una ciudad planificada de 1882? Es La Plata: una hora y pico en el Roca.\n\n1. La Catedral, neogótica, con torres ",
-      "comments_count": 0,
-      "like_count": 3,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhDBP7rIpt9/",
-      "timestamp": "2026-12-17T11:00:10+0000",
-      "insights": {
-        "reach": 122,
-        "views": 136,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 6763,
-        "ig_reels_video_view_total_time": 831897
       }
     }
   ]
