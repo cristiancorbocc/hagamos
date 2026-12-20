@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { PublicaEvento } from '../components/PublicaEvento';
 import { RouterProvider } from '../router';
-import { fechaLarga, largoDescripcion, pareceLinkPublico } from './publicaEvento';
+import { DESTACAR_EVENTO_ACTIVO, fechaLarga, largoDescripcion, pareceLinkPublico } from './publicaEvento';
 
 // "Publicá tu evento gratis" (dueño, 17/12/2026): tres pasos, descripción larga, de 3 a 6 fotos y convocatoria.
 // Las fotos se achican con canvas (no hay en jsdom): en el test, cada archivo da una foto lista.
@@ -131,7 +131,8 @@ describe('Publicá tu evento gratis (dueño, 17/12/2026)', () => {
     expect(body.getAll('fotos')).toHaveLength(3);
   });
 
-  it('"Quiero destacarlo": opcional, explica que es pago sin montos y manda el campo', async () => {
+  // Apagado hasta 100 visitas por día (dueño, 20/12/2026): cuando DESTACAR_EVENTO_ACTIVO sea true, corre el caso de abajo.
+  it.skipIf(!DESTACAR_EVENTO_ACTIVO)('"Quiero destacarlo": opcional, explica que es pago sin montos y manda el campo', async () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
     abrir();
@@ -146,6 +147,14 @@ describe('Publicá tu evento gratis (dueño, 17/12/2026)', () => {
     expect(await screen.findByRole('heading', { name: /Recibimos/ })).toBeInTheDocument();
     expect(screen.getByText(/Pediste destacarlo/)).toBeInTheDocument();
     expect(((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as FormData).get('destacar')).toBe('si');
+  });
+
+  it.skipIf(DESTACAR_EVENTO_ACTIVO)('con la llave apagada no se ofrece destacar ni se dice que es pago', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 })));
+    abrir();
+    await hastaElFinal();
+    expect(screen.queryByRole('checkbox', { name: /Quiero destacarlo/ })).toBeNull();
+    expect(document.body.textContent).not.toMatch(/es pago|link de pago/);
   });
 
   it('sin tildar destacar manda "no"', async () => {

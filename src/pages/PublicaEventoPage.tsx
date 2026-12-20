@@ -3,7 +3,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
 import { PublicaEvento } from '../components/PublicaEvento';
 import { CONTACT_EMAIL } from '../config/site';
-import { PUBLICA_EVENTO_PATH, PUBLICA_EVENTO_TITULO } from '../events/publicaEvento';
+import { DESTACAR_EVENTO_ACTIVO, PUBLICA_EVENTO_PATH, PUBLICA_EVENTO_TITULO } from '../events/publicaEvento';
 import { Link } from '../router';
 
 /**
@@ -23,7 +23,9 @@ const PROMESAS: readonly { icono: ReactNode; titulo: string; texto: string }[] =
   {
     icono: icono(<path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z" />),
     titulo: 'Gratis, siempre',
-    texto: 'Publicar en la agenda no cuesta nada. Destacarlo arriba, con la marca «Destacado», es opcional y pago.',
+    texto: DESTACAR_EVENTO_ACTIVO
+      ? 'Publicar en la agenda no cuesta nada. Destacarlo arriba, con la marca «Destacado», es opcional y pago.'
+      : 'Publicar en la agenda no cuesta nada.',
   },
   {
     icono: icono(

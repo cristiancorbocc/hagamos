@@ -6,6 +6,7 @@ import {
   BARRIOS_CABA,
   CONVOCATORIAS,
   DESTACAR_AVISO,
+  DESTACAR_EVENTO_ACTIVO,
   DESTACAR_INCLUYE,
   DESTACAR_TITULO,
   ENTRADAS,
@@ -540,6 +541,7 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
               {vista}
             </div>
 
+            {DESTACAR_EVENTO_ACTIVO && (
             <div className="pe__campo">
               <label className="pe__permiso pe__destacar">
                 <input type="checkbox" checked={destacar} data-campo="destacar" aria-describedby={`${uid}-destacar-ayuda`} onChange={(e) => setDestacar(e.currentTarget.checked)} />
@@ -557,6 +559,7 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
                 <p>{DESTACAR_AVISO}</p>
               </div>
             </div>
+            )}
 
             <div className="pe__campo">
               <label className="pe__permiso">

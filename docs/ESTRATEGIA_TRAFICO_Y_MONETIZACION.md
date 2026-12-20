@@ -78,6 +78,8 @@ Ya está todo armado: espacios, media kit, tarifas privadas, reporte semanal. Fa
 - Patrocinio de sección por mes, con nombre: "El finde, presentado por X" o "Escapadas de verano con X".
 
 ### 2.2 Destacados pagos en "Publicá tu evento" 👤
+**Dueño, 20/12/2026:** construido y APAGADO hasta promediar 100 visitas por día; todo lo monetizable nuevo se
+anota en `docs/MONETIZAR_DESDE_100.md`.
 El formulario ya recibe eventos de 100+ personas. Sumar un **"Destacar mi evento"** (arriba en la agenda del día,
 marcado "Destacado", en el post del finde) con cobro por link de Mercado Pago. Lo cobra el dueño; Claude arma la
 página y el marcado. Necesita: ok del dueño, cuenta de cobro y criterio de precio.

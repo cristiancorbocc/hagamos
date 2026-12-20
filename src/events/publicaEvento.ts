@@ -50,6 +50,12 @@ export const BARRIOS_CABA = [
 
 /** "Destacar mi evento" (dueño, 20/12/2026): opcional y pago. Sin montos acá: el precio y el link de pago llegan por mail. */
 export const DESTACAR_VALORES = ['si', 'no'] as const;
+/**
+ * Llave de «Destacar mi evento» (dueño, 20/12/2026): queda construido pero APAGADO hasta que el sitio promedie
+ * 100 visitas por día (docs/MONETIZAR_DESDE_100.md). Con false no se ve la opción ni se menciona que es pago.
+ */
+export const DESTACAR_EVENTO_ACTIVO = false;
+
 export const DESTACAR_TITULO = 'Quiero destacarlo';
 export const DESTACAR_INCLUYE = [
   'Arriba en la agenda del día y en la página del finde, con la marca «Destacado».',

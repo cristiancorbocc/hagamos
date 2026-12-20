@@ -23,6 +23,10 @@ Abrí `context/scorecard.md` (12 aspectos de 1 a 10). Con los datos de la foto d
 leíste, cambiá solo las notas que tengan un **dato nuevo** (nunca subir sin dato), actualizá la columna "Dato de hoy",
 el promedio y, si alguna nota cambió, una línea en el historial. Sin red ni dato: la nota queda como está.
 
+**Monetización (dueño, 20/12/2026):** hasta que la foto del día marque el umbral de 100 visitas por día (promedio de
+28 días) cumplido, ninguna mejora propone cobrar algo nuevo: la idea se anota en `docs/MONETIZAR_DESDE_100.md`. Con el
+umbral cumplido, se le avisa al dueño con esa lista.
+
 ## 2. Proponer 3 mejoras de alto impacto, guiadas por el Scorecard
 Las 3 propuestas del día salen del Scorecard (dueño, 11/12/2026: "propuestas de mejoras en todos los aspectos"):
 1. Una para **el aspecto con la nota más baja**.

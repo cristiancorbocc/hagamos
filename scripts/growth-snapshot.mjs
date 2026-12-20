@@ -32,6 +32,21 @@ export function socialSummary(data) {
   };
 }
 
+/** Umbral de monetización (dueño, 20/12/2026): promedio de 28 días >= 100 sesiones por día. docs/MONETIZAR_DESDE_100.md */
+export const UMBRAL_MONETIZAR = 100;
+export function umbralMonetizacion(last28) {
+  const sesiones = n(last28?.sessions);
+  const promedio = Math.round(sesiones / 28);
+  const cumplido = promedio >= UMBRAL_MONETIZAR;
+  return {
+    promedio,
+    cumplido,
+    texto: cumplido
+      ? `- **Umbral de monetización CUMPLIDO:** ${promedio} sesiones por día (promedio de 28 días, meta ${UMBRAL_MONETIZAR}). Avisarle al dueño con la lista de \`docs/MONETIZAR_DESDE_100.md\` para que elija qué se prende.`
+      : `- Umbral de monetización: ${promedio} de ${UMBRAL_MONETIZAR} sesiones por día (promedio de 28 días). Hasta llegar, lo monetizable nuevo se anota en \`docs/MONETIZAR_DESDE_100.md\` y no se prende.`,
+  };
+}
+
 export function snapshotMarkdown(s) {
   const g = s.analytics?.goal ?? {};
   const lines = [
@@ -41,6 +56,7 @@ export function snapshotMarkdown(s) {
     '',
     '## Meta de visitas',
     `- ${n(g.sessions)} sesiones en ${g.month ?? 'el mes'} (${g.target == null ? 'meta sin calcular' : `${g.pct ?? 0} % de ${n(g.target)}`}${g.regla ? `, regla: ${g.regla}` : ''}); ritmo de 7 días: ${n(g.pace7)} por día; hacen falta ${n(g.neededPerDay)} por día. Proyección: ${n(g.projection)}.`,
+    umbralMonetizacion(s.analytics?.last28).texto,
     `- Por canal: ${Object.entries(g.byChannel ?? {}).map(([k, v]) => `${k} ${v}`).join(' · ') || 'sin datos'}.`,
     `- Entradas principales: ${(s.analytics?.landings ?? []).slice(0, 5).map((l) => `${l.landingPage} (${l.sessions})`).join(' · ') || 'sin datos'}.`,
     `- Búsquedas internas sin resultado: ${(s.analytics?.noResults ?? []).length}.`,
