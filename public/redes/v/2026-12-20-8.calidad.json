@@ -1,0 +1,25 @@
+{
+  "guion": "2013d68c7c9c9346",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4556026,
+  "seconds": 30.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Hustle», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-20T03:27:53.390Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "c2d2cb6d89cb59ca4a066abb792ee7fc2c325e400b22e697dacdc6acd2ecc9e8"
+}
