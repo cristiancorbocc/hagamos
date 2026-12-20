@@ -322,5 +322,17 @@
     "url": "https://www.pinterest.com/pin/222787512813902105/",
     "sandbox": true,
     "at": "2026-12-20T15:33:53.512Z"
+  },
+  {
+    "clave": "/lugares/mercado-de-pulgas#a",
+    "path": "/lugares/mercado-de-pulgas",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "paseos",
+    "id": "222787512813904126",
+    "url": "https://www.pinterest.com/pin/222787512813904126/",
+    "sandbox": true,
+    "at": "2026-12-20T17:53:53.598Z"
   }
 ]

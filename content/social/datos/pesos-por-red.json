@@ -1,0 +1,595 @@
+{
+ "generado": "2026-12-20",
+ "nota": "Pesos por red (dueño 20/12/2026). Métrica por red en \"metrica\"; índice 1 = promedio de ESA red; sin datos = reparto parejo. El molde y el tema del día los fija el principal: el corte de cada red adapta gancho, largo y cierre con estos pesos.",
+ "redes": {
+  "instagram": {
+   "metrica": "seguidores",
+   "observaciones": 2,
+   "moldes": {
+    "se-termina": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "gratis-y-bueno": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "historia-detras": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "mito-o-verdad": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "de-que-barrio": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "plan-segun-el-cielo": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "arma-tu-salida": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "a-o-b": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 1,
+     "estado": "explorar (pocos datos)"
+    },
+    "barrio-que-no": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "sin-sufrir": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 1,
+     "estado": "explorar (pocos datos)"
+    },
+    "ciudad-numeros": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "escapada-sin-auto": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "marca": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    }
+   },
+   "temas": {
+    "Paseos": {
+     "n": 2,
+     "seguidores": 3,
+     "indice": 1
+    }
+   },
+   "turnos": {
+    "mañana": {
+     "n": 1,
+     "seguidores": 1.5,
+     "indice": 1
+    },
+    "tarde": {
+     "n": 1,
+     "seguidores": 1.5,
+     "indice": 1
+    }
+   },
+   "moldeTema": {
+    "sin-sufrir × Paseos": {
+     "n": 1,
+     "seguidores": 1.5,
+     "indice": 1
+    },
+    "a-o-b × Paseos": {
+     "n": 1,
+     "seguidores": 1.5,
+     "indice": 1
+    }
+   }
+  },
+  "facebook": {
+   "metrica": "sin datos",
+   "observaciones": 0,
+   "moldes": {
+    "se-termina": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "gratis-y-bueno": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "historia-detras": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "mito-o-verdad": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "de-que-barrio": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "plan-segun-el-cielo": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "arma-tu-salida": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "a-o-b": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "barrio-que-no": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "sin-sufrir": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "ciudad-numeros": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "escapada-sin-auto": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "marca": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    }
+   },
+   "temas": {},
+   "turnos": {},
+   "moldeTema": {}
+  },
+  "tiktok": {
+   "metrica": "vistas",
+   "observaciones": 10,
+   "moldes": {
+    "se-termina": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "gratis-y-bueno": {
+     "peso": 0.077,
+     "n": 2,
+     "indice": 0.83,
+     "estado": "explorar (pocos datos)"
+    },
+    "historia-detras": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "mito-o-verdad": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "de-que-barrio": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "plan-segun-el-cielo": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "arma-tu-salida": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "a-o-b": {
+     "peso": 0.077,
+     "n": 2,
+     "indice": 1.34,
+     "estado": "explorar (pocos datos)"
+    },
+    "barrio-que-no": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 0.93,
+     "estado": "explorar (pocos datos)"
+    },
+    "sin-sufrir": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 0.91,
+     "estado": "explorar (pocos datos)"
+    },
+    "ciudad-numeros": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 1.03,
+     "estado": "explorar (pocos datos)"
+    },
+    "escapada-sin-auto": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 1.19,
+     "estado": "explorar (pocos datos)"
+    },
+    "marca": {
+     "peso": 0.077,
+     "n": 2,
+     "indice": 0.78,
+     "estado": "explorar (pocos datos)"
+    }
+   },
+   "temas": {
+    "Marca": {
+     "n": 2,
+     "seguidores": 167,
+     "indice": 0.78
+    },
+    "Gratis": {
+     "n": 2,
+     "seguidores": 214,
+     "indice": 0.83
+    },
+    "Escapadas": {
+     "n": 1,
+     "seguidores": 331,
+     "indice": 1.19
+    },
+    "Paseos": {
+     "n": 1,
+     "seguidores": 118,
+     "indice": 0.91
+    },
+    "Historia y datos": {
+     "n": 1,
+     "seguidores": 207,
+     "indice": 1.03
+    },
+    "Barrios": {
+     "n": 1,
+     "seguidores": 135,
+     "indice": 0.93
+    },
+    "Comer y beber": {
+     "n": 2,
+     "seguidores": 688,
+     "indice": 1.34
+    }
+   },
+   "turnos": {
+    "noche": {
+     "n": 5,
+     "seguidores": 592,
+     "indice": 0.77
+    },
+    "mañana": {
+     "n": 2,
+     "seguidores": 462,
+     "indice": 1.1
+    },
+    "tarde": {
+     "n": 3,
+     "seguidores": 806,
+     "indice": 1.22
+    }
+   },
+   "moldeTema": {
+    "marca × Marca": {
+     "n": 2,
+     "seguidores": 167,
+     "indice": 0.78
+    },
+    "gratis-y-bueno × Gratis": {
+     "n": 2,
+     "seguidores": 214,
+     "indice": 0.83
+    },
+    "escapada-sin-auto × Escapadas": {
+     "n": 1,
+     "seguidores": 331,
+     "indice": 1.19
+    },
+    "sin-sufrir × Paseos": {
+     "n": 1,
+     "seguidores": 118,
+     "indice": 0.91
+    },
+    "ciudad-numeros × Historia y datos": {
+     "n": 1,
+     "seguidores": 207,
+     "indice": 1.03
+    },
+    "barrio-que-no × Barrios": {
+     "n": 1,
+     "seguidores": 135,
+     "indice": 0.93
+    },
+    "a-o-b × Comer y beber": {
+     "n": 2,
+     "seguidores": 688,
+     "indice": 1.34
+    }
+   }
+  },
+  "youtube": {
+   "metrica": "seguidores",
+   "observaciones": 3,
+   "moldes": {
+    "se-termina": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "gratis-y-bueno": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "historia-detras": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "mito-o-verdad": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "de-que-barrio": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "plan-segun-el-cielo": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "arma-tu-salida": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "a-o-b": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 1,
+     "estado": "explorar (pocos datos)"
+    },
+    "barrio-que-no": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "sin-sufrir": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 1,
+     "estado": "explorar (pocos datos)"
+    },
+    "ciudad-numeros": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "escapada-sin-auto": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "marca": {
+     "peso": 0.077,
+     "n": 1,
+     "indice": 1,
+     "estado": "explorar (pocos datos)"
+    }
+   },
+   "temas": {
+    "Paseos": {
+     "n": 2,
+     "seguidores": 0.7,
+     "indice": 1
+    },
+    "Marca": {
+     "n": 1,
+     "seguidores": 0.3,
+     "indice": 1
+    }
+   },
+   "turnos": {
+    "mañana": {
+     "n": 2,
+     "seguidores": 0.7,
+     "indice": 1
+    },
+    "tarde": {
+     "n": 1,
+     "seguidores": 0.3,
+     "indice": 1
+    }
+   },
+   "moldeTema": {
+    "sin-sufrir × Paseos": {
+     "n": 1,
+     "seguidores": 0.3,
+     "indice": 1
+    },
+    "marca × Marca": {
+     "n": 1,
+     "seguidores": 0.3,
+     "indice": 1
+    },
+    "a-o-b × Paseos": {
+     "n": 1,
+     "seguidores": 0.3,
+     "indice": 1
+    }
+   }
+  },
+  "threads": {
+   "metrica": "sin datos",
+   "observaciones": 0,
+   "moldes": {
+    "se-termina": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "gratis-y-bueno": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "historia-detras": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "mito-o-verdad": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "de-que-barrio": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "plan-segun-el-cielo": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "arma-tu-salida": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "a-o-b": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "barrio-que-no": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "sin-sufrir": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "ciudad-numeros": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "escapada-sin-auto": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    },
+    "marca": {
+     "peso": 0.077,
+     "n": 0,
+     "indice": null,
+     "estado": "explorar (pocos datos)"
+    }
+   },
+   "temas": {},
+   "turnos": {},
+   "moldeTema": {}
+  }
+ }
+}

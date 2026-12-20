@@ -29,8 +29,8 @@
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
-| 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1793 |
-| 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.4 | 0 | 1 | 4 | 669 |
+| 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1796 |
+| 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.4 | 0 | 1 | 4 | 670 |
 | 2026-12-17-8 | render: placas | ¿Esto es París? | 8.2 | 1 | 1 | 0 | 495 |
 | 2026-12-17-3 | render: placas | La Plata en tren | 5.7 | 0 | 1 | 0 | 467 |
 | 2026-12-17-6 | render: placas | El Obelisco tiene mirador | 4.3 | 1 | 0 | 0 | 243 |
@@ -74,12 +74,32 @@
 | tiktok | propio (tiktok) | 0 | sin datos |
 | tiktok | principal | 10 | 186 |
 | youtube | propio (youtube) | 0 | sin datos |
-| youtube | principal | 6 | 209 |
+| youtube | principal | 6 | 210 |
+
+## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
+- **Instagram** · métrica seguidores · n=2
+  - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho afirmación (~113).
+  - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
+- **Facebook**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
+- **TikTok** · métrica vistas · n=10
+  - Rinde: moldes a-o-b (1.34, n=2); temas Comer y beber (1.34, n=2); turnos tarde (1.22, n=3) · mañana (1.1, n=2); gancho afirmación (~176).
+  - Cambiar: moldes marca (0.78, n=2) · gratis-y-bueno (0.83, n=2); temas Marca (0.78, n=2) · Gratis (0.83, n=2); molde × tema a evitar marca × Marca (0.78, n=2).
+- **YouTube** · métrica seguidores · n=3
+  - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho afirmación (~417).
+  - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
+- **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
+
+## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
+- Instagram: repetir lo que sale (sin ganador claro); cambiar nada todavía; gancho afirmación; sin corte propio medido.
+- Facebook: explorar (sin datos); seguir con el corte de su ficha.
+- TikTok: repetir a-o-b; cambiar marca; gancho afirmación; sin corte propio medido.
+- YouTube: repetir lo que sale (sin ganador claro); cambiar nada todavía; gancho afirmación; sin corte propio medido.
+- Threads: explorar (sin datos); seguir con el corte de su ficha.
 
 ## Seguidores: qué piezas los traen (2026-12-20)
 
 - 11 observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): sin-sufrir 72 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · a-o-b 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
+- Moldes (peso para elegir el próximo): se-termina 8 % · gratis-y-bueno 8 % · historia-detras 8 % · mito-o-verdad 8 % · de-que-barrio 8 % · plan-segun-el-cielo 8 % · arma-tu-salida 8 % · a-o-b 8 % · barrio-que-no 8 % · sin-sufrir 8 % · ciudad-numeros 8 % · escapada-sin-auto 8 % · marca 8 %.
 - Temas que más traen: Paseos (índice 1, n=10).
-- Turnos que más traen: mañana (índice 1.09, n=6) · tarde (índice 0.9, n=5).
+- Turnos que más traen: mañana (índice 1, n=6) · tarde (índice 1, n=5).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

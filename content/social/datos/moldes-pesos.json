@@ -4,79 +4,79 @@
  "directas": 0,
  "moldes": {
   "se-termina": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "historia-detras": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "mito-o-verdad": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "de-que-barrio": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "plan-segun-el-cielo": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "arma-tu-salida": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 5,
-   "indice": 0.9,
+   "indice": 1,
    "estado": "explorar (rinde menos)"
   },
   "barrio-que-no": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.723,
+   "peso": 0.077,
    "n": 5,
-   "indice": 1.1,
-   "estado": "explotar"
+   "indice": 1,
+   "estado": "explorar (rinde menos)"
   },
   "ciudad-numeros": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "escapada-sin-auto": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 0,
    "indice": null,
    "estado": "explorar (pocos datos)"
   },
   "marca": {
-   "peso": 0.023,
+   "peso": 0.077,
    "n": 1,
    "indice": 1,
    "estado": "explorar (pocos datos)"
@@ -97,13 +97,13 @@
  "turnos": {
   "mañana": {
    "n": 6,
-   "seguidores": 3.3,
-   "indice": 1.09
+   "seguidores": 2.2,
+   "indice": 1
   },
   "tarde": {
    "n": 5,
-   "seguidores": 0.7,
-   "indice": 0.9
+   "seguidores": 1.8,
+   "indice": 1
   }
  }
 }
