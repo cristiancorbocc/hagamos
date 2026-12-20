@@ -215,6 +215,9 @@ function EnPlaceDetail({ id }: { id: string }) {
           Leer en español
         </Link>
       </p>
+      {GYG_POR_LUGAR[p.id] && (
+        <ToursGuiados id={p.id} tour={GYG_POR_LUGAR[p.id]!} />
+      )}
       <p className="agenda-source">Opening hours and prices change often: check the official website before you go.</p>
       {extra && (
         <p className="agenda-source">
@@ -232,9 +235,6 @@ function EnPlaceDetail({ id }: { id: string }) {
             ))}
           </ul>
         </section>
-      )}
-      {GYG_POR_LUGAR[p.id] && (
-        <ToursGuiados id={p.id} tour={GYG_POR_LUGAR[p.id]!} />
       )}
       {more.length > 0 && (
         <section className="detail-section" aria-labelledby="en-more">
