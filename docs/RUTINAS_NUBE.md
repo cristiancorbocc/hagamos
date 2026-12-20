@@ -167,6 +167,12 @@ Sos el ANALISTA DE SEO Y GEO de Che, hagamos (https://www.chehagamos.com), un si
 Terminá con un resumen de 3 líneas: qué cerraste hoy, las 3 prioridades siguientes y cómo viene la meta orgánica.
 ````
 
+## 12:30 — contenido nuevo SEO/GEO (nube)
+
+Cron `30 15 * * *` (UTC) · modelo `claude-sonnet-5-5` · `trig_012zkMvzRxKD1jazHeT8UGnQ` · creada el 20/12/2026 (dueño: «Todo lo que es SEO y GEO debería estar automatizado. Todos los días deberíamos estar creando contenido nuevo»). Sin conectores.
+
+Resumen del prompt (el texto completo está en la rutina): 1 página nueva por día (primero la tarea «crear» de `content/seo/prioridades.md`; si no hay, la búsqueda con demanda real que ninguna página responde, sin canibalizar), con el estándar best-in-class y `src/blog/quality.test.ts`; 5 lugares por día en inglés (`src/places/en.ts`, `enIds.ts`) o una guía EN cada 3 días; `npm run check`, bitácora en `content/seo/contenido-nuevo.md`, push a main y `cloudflare.mjs avisar`.
+
 ## 11:30 — orquestador / COO (11:30, corrida completa)
 
 Cron `30 14 * * *` (UTC) · modelo `claude-opus-5-5` · `trig_01QtiEXT7aiEsLT9WwvieiR6`

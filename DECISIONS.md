@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Más automatización: contenido SEO/GEO diario, fotos, parte y redes 48 h (20/12/2026, dueño: «Todo lo que es SEO y GEO debería estar automatizado. Todos los días deberíamos estar creando contenido nuevo»)
+
+- Rutina nube nueva «contenido nuevo SEO/GEO» (`trig_012zkMvzRxKD1jazHeT8UGnQ`, 12:30): 1 página nueva por día por demanda + 5 lugares en inglés. La mejora diaria tenía las guías como paso 7 de 11 y no llegaba (última guía nueva: 13/12).
+- Robot de fotos `fotos-lugares.yml`: candidatas de Commons a las 04:40, revisión visual en la mejora diaria (`content/fotos/aprobadas.json`) y aplicación automática. Nada se publica sin que alguien mire la foto.
+- Redes: `cobertura.mjs` lista «Para escribir HOY» (pasado mañana); la rutina no termina mientras exista.
+- Parte del orquestador: mediciones con fecha, vencimientos de tokens y tamaño de ESTADO.md. Firecrawl: 402 corta, 429 reintenta.
+
 ## Redes: bio de Instagram y TikTok a la página de la fecha (20/12/2026, propuesta del orquestador del 19/12)
 
 - **Por qué:** desde la cola del 21/12 las piezas de Instagram y TikTok cierran con «link en el perfil»; si el perfil
