@@ -225,7 +225,7 @@ const Dato: React.FC<{ c: CorteM; it: Item; i: number; dur: number }> = ({ c, it
   const subeSello = interpolate(dv, [12, 22], [0, 1], { ...clamp, easing: EXPO });
   const selloEsc = interpolate(dv, [0, 6], [2.4, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) * interpolate(subeSello, [0, 1], [1, 0.62]);
   const selloTop = interpolate(subeSello, [0, 1], [760, 300]);
-  const tamV = it.veredicto === 'NI UNO NI OTRO' ? 120 : 200;
+  const tamV = it.veredicto === 'NI UNO NI OTRO' ? 92 : 200;
   const tamT = Math.min(118, Math.round(1280 / Math.max(...it.titular.map((l) => l.length))));
   return (
     <AbsoluteFill style={{ transform: `translate(${(random('sx' + f) - 0.5) * shake}px, ${(random('sy' + f) - 0.5) * shake}px)` }}>
@@ -282,7 +282,7 @@ export const Puntaje: React.FC<{ c: CorteM; dur: number }> = ({ c, dur }) => {
     <AbsoluteFill style={{ background: TIN }}>
       <div style={{ position: 'absolute', top: 260, left: M, right: M }}>
         {c.fin.lineas.map((l, i) => (
-          <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(126, Math.round(1450 / Math.max(...c.fin.lineas.map((x) => x.length)))) /* entra siempre (dueño 15/12/2026) */, lineHeight: 0.95, letterSpacing: -5, color: i ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
+          <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(126, Math.round(1250 / Math.max(...c.fin.lineas.map((x) => x.length)))) /* entra siempre (dueño 15/12/2026) */, lineHeight: 0.95, letterSpacing: -5, color: i ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
         ))}
       </div>
       <div style={{ position: 'absolute', top: 600, left: M, right: M, display: 'flex', gap: 26, perspective: 900 }}>

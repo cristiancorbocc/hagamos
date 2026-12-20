@@ -441,7 +441,7 @@ export const Web: React.FC<{ c: Corte2; dur: number }> = ({ c, dur }) => {
       <div style={{ position: 'absolute', top: 940, width: '100%', textAlign: 'center', opacity: logo, transform: `translateY(${(1 - logo) * 30}px)` }}>
         <div style={{ fontFamily: F, fontWeight: 900, fontSize: 64, letterSpacing: -2, color: '#fff' }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>
       </div>
-      <div style={{ position: 'absolute', left: 0, top: 760 }}><AlbusAccion accion="pelotita" W={1080} H={450} S={320} desde={4} /></div>
+      <div style={{ position: 'absolute', left: 0, top: 900 }}><AlbusAccion accion="pelotita" W={1080} H={450} S={320} desde={4} /></div>
       <AbsoluteFill style={{ background: '#000', opacity: interpolate(f, [dur - 10, dur], [0, 1], clamp) }} />
     </AbsoluteFill>
   );
