@@ -1,13 +1,13 @@
 {
   "date": "2026-12-21",
   "publishAt": "20:30",
-  "pillar": "Paseos",
-  "molde": "a-o-b",
-  "estilo": "naranja",
+  "pillar": "Escapadas",
+  "molde": "escapada-sin-auto",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
-    "title": "¿La locomotora Patria o el tanque de agua? #Shorts",
-    "description": "Dos museos de Retiro, un duelo: el Museo Ferroviario (abrió en 1971, con la locomotora a vapor «Patria» de 1896) contra el tanque de agua de 1915 que hoy es el Museo de Arquitectura y Diseño. ¿A o B? https://www.chehagamos.com/lugares/museo-nacional-ferroviario\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #retiro\nFotos: Jrivell (CC BY-SA 3.0), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Wikimedia Commons."
+    "title": "San Isidro sin auto: 3 planes en tren desde Retiro #Shorts",
+    "description": "Escapada sin auto a San Isidro con el tren Mitre: Catedral, plaza Mitre y Villa Ocampo. https://www.chehagamos.com/escapadas\n\nMúsica: «Malt Shop Bop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Carolina Martello (my daughter) (CC BY-SA 4.0), Mariaemiliagaton (CC BY-SA 4.0), Beatrice Murch (CC BY 2.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
   },
   "pinterest": {
     "skip": true
@@ -16,24 +16,26 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
-  "link": "https://www.chehagamos.com/lugares/museo-nacional-ferroviario",
+  "link": "https://www.chehagamos.com/escapadas",
   "piezaDelDueno": {
-    "aprobada": "2026-12-19",
-    "que": "Molde «A o B» (duelo) armado solo en GitHub (19/12/2026): Museo Ferroviario contra el tanque de agua (Museo MARQ), en Retiro. Reemplaza al duelo de la Torre Monumental, que repetía la Torre del 16/12.",
-    "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "aprobada": "2026-12-13",
+    "que": "Molde 12 «Escapada sin auto alquilado» aprobado por el dueño, armado solo en GitHub con la vara del comercial: San Isidro en el tren Mitre.",
+    "musica": "Música: «Malt Shop Bop», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
   },
   "sources": [
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arquitectura-y-dise%C3%B1o-marq",
-    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-nacional-ferroviario-ra%C3%BAl-scalabrini-ortiz"
+    "https://www.lanacion.com.ar/sociedad/el-tren-mitre-interrumpira-el-ramal-tigre-del-21-al-24-de-noviembre-por-obras-de-renovacion-nid07112025/",
+    "https://www.canal26.com/turismo/2025/05/19/tren-de-la-costa-un-paseo-economico-y-con-muchas-opciones-para-vivir-un-fin-de-semana-diferente/",
+    "https://www.sanisidro.gob.ar/san-isidro/turismo/circuitos-turisticos"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "¿Tren o tanque?",
-      "subtitle": "Retiro"
+      "title": "San Isidro sin auto",
+      "subtitle": "Escapada en tren"
     },
     {
       "kind": "closing",
@@ -43,25 +45,21 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿Tren o tanque? Dos museos de Retiro, cero tibios.\n\nA: el Museo Ferroviario, abierto en 1971, con la locomotora a vapor «Patria» de 1896.\nB: el tanque de agua de 1915 que hoy es el Museo de Arquitectura y Diseño.\n\nComentá A o B. Y bancate los comentarios.\n\nCómo llegar y más lugares de Retiro en la guía: link en el perfil.\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Jrivell (CC BY-SA 3.0), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Wikimedia Commons.\n\n#buenosaires #retiro #quehacer"
+    "caption": "¿Sin auto y con ganas de rajar? Desde Retiro, el ramal Tigre del Mitre te deja en San Isidro y el casco histórico está a una cuadra.\n\n1. La Catedral neogótica, de 1898.\n2. La plaza Mitre, en dos niveles sobre la barranca.\n3. Villa Ocampo, la casa de Victoria Ocampo, hoy de la UNESCO.\n\nAntes de salir, mirá si el ramal anda: cada tanto tiene obras. Más escapadas en chehagamos.com\n\n#sanisidro #escapadas #buenosaires #trenmitre\n\nMúsica: «Malt Shop Bop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Carolina Martello (my daughter) (CC BY-SA 4.0), Mariaemiliagaton (CC BY-SA 4.0), Beatrice Murch (CC BY 2.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
   },
   "facebook": {
-    "text": "¿La locomotora Patria o el tanque de agua? Dos museos de Retiro: el Ferroviario, con una locomotora a vapor de 1896, y un edificio de 1915 que hoy es el museo de arquitectura. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/museo-nacional-ferroviario\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Jrivell (CC BY-SA 3.0), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Wikimedia Commons."
+    "text": "Escapada sin auto: San Isidro en el tren Mitre (ramal Tigre). La Catedral de 1898, la plaza Mitre sobre la barranca y Villa Ocampo. Antes de salir, mirá si el ramal anda. https://www.chehagamos.com/escapadas"
   },
   "tiktok": {
     "format": "video",
-    "title": "¿El tren o el tanque?",
-    "caption": "Retiro, dos museos, cero tibios. ¿A o B? Comentá.\nCómo llegar y más lugares de Retiro en la guía: link en el perfil. #buenosaires #retiro #quehacer #museos"
-  },
-  "revision": {
-    "por": "robot",
-    "fecha": "2026-12-19"
+    "title": "San Isidro sin auto",
+    "caption": "San Isidro sin auto, en el Mitre. Guardalo. #sanisidro #escapadas #buenosaires"
   },
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 4,
-    "total": 4,
-    "rol": "cierra"
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
   }
 }
