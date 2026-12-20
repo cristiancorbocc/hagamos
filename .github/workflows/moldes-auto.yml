@@ -14,6 +14,7 @@ on:
       - 'remotion/moldes/auto/piezas/*.json'
       - 'remotion/moldes/auto/salida/**'
       - 'content/social/cola/*.json'
+      - 'content/social/reserva/*.json'
       - 'remotion/moldes/herramientas/auto-pieza.mjs'
       - 'remotion/moldes/src/**'
       - '.github/workflows/moldes-auto.yml'
@@ -40,19 +41,35 @@ jobs:
       - name: Ver qué piezas faltan y cuáles están aprobadas
         id: ver
         run: |
+          # Stems válidos: AAAA-MM-DD[-N] (piezas del día) o reserva-<slug> (reservas, dueño 20/12/2026).
+          valido() { case "$1" in reserva-*) case "${1#reserva-}" in ''|*[!a-z0-9-]*) return 1;; esac;; *[!0-9-]*|'') return 1;; esac; }
+          # La pieza lista: la del día vive en la cola; una reserva, en content/social/reserva/ (nunca pasa a la cola).
+          lista() { case "$1" in reserva-*) echo "content/social/reserva/${1#reserva-}.json";; *) echo "content/social/cola/$1.json";; esac; }
+          # Cortes por red de una pieza (campo "cortes": tiktok y youtube, dueño 19/12/2026).
+          cortes() { node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(["tiktok","youtube"].filter((c)=>p.cortes&&p.cortes[c]).join(" "))' "$1"; }
           faltan=""
           for f in remotion/moldes/auto/piezas/*.json; do
             stem=$(basename "$f" .json)
-            case "$stem" in *[!0-9-]*) echo "nombre inválido: $stem"; exit 1;; esac
+            valido "$stem" || { echo "nombre inválido: $stem"; exit 1; }
             [ -f "remotion/moldes/auto/salida/$stem.mp4" ] || faltan="$faltan $stem"
+            for c in $(cortes "$f"); do
+              [ -f "remotion/moldes/auto/salida/$stem.$c.mp4" ] || faltan="$faltan $stem.$c"
+            done
           done
-          # Aprobadas: el video ya está armado y su pieza ya está en la cola (se sube con el ok), pero todavía no se pasó.
+          # Aprobadas: el video ya está armado y su pieza ya está en la cola (o la reserva en su carpeta), pero todavía no se pasó
+          # (o falta pasar un corte que se armó después).
           aprobadas=""
           for f in remotion/moldes/auto/salida/*.mp4; do
             [ -f "$f" ] || continue
             stem=$(basename "$f" .mp4)
-            case "$stem" in *[!0-9-]*) continue;; esac
-            [ -f "content/social/cola/$stem.json" ] && [ ! -f "public/redes/v/$stem.mp4" ] && aprobadas="$aprobadas $stem"
+            valido "$stem" || continue
+            [ -f "$(lista "$stem")" ] || continue
+            pendiente=""
+            [ -f "public/redes/v/$stem.mp4" ] || pendiente=1
+            for c in tiktok youtube; do
+              [ -f "remotion/moldes/auto/salida/$stem.$c.mp4" ] && [ ! -f "public/redes/v/$stem.$c.mp4" ] && pendiente=1
+            done
+            [ -n "$pendiente" ] && aprobadas="$aprobadas $stem"
           done
           echo "faltan=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' $faltan)" >> "$GITHUB_OUTPUT"
           echo "aprobadas=$aprobadas" >> "$GITHUB_OUTPUT"
@@ -92,25 +109,34 @@ jobs:
         env:
           STEM: ${{ matrix.stem }}
         run: |
-          case "$STEM" in *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
-          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$STEM.json"
+          # STEM puede ser "<pieza>" o "<pieza>.tiktok" / "<pieza>.youtube" (un corte de video por red, dueño 19/12/2026):
+          # misma composición, otra voz (auto-pieza.mjs aplica "cortes.<red>" de la pieza).
+          BASE="${STEM%%.*}"; CORTE=""
+          [ "$BASE" != "$STEM" ] && CORTE="${STEM#*.}"
+          case "$CORTE" in ''|tiktok|youtube) ;; *) echo "corte inválido"; exit 1;; esac
+          case "$BASE" in reserva-*) case "${BASE#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
+          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$BASE.json" $CORTE
           (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
-          cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$STEM.creditos.json"
-          # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
-          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$STEM.mp4")
-          ffmpeg -v error -y -i "remotion/moldes/auto/salida/$STEM.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
+          # Créditos y hoja de cuadros: solo del video principal (los cortes usan las mismas fotos y música).
+          if [ -z "$CORTE" ]; then
+            cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$STEM.creditos.json"
+            # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$STEM.mp4")
+            ffmpeg -v error -y -i "remotion/moldes/auto/salida/$STEM.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
+          fi
       - name: Guardar el video para revisar
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
           STEM: ${{ matrix.stem }}
         run: |
+          BASE="${STEM%%.*}"
           # Si mientras se armaba cambió la pieza o el molde en main, este video ya es viejo: no se sube
           # (la corrida que dispara ese cambio lo arma de nuevo; dueño 19/12, salían versiones viejas).
           node scripts/lib/git-token.mjs fetch -q origin main
-          if ! git diff --quiet HEAD origin/main -- "remotion/moldes/auto/piezas/$STEM.json" remotion/moldes/src remotion/moldes/herramientas remotion/moldes/base; then
+          if ! git diff --quiet HEAD origin/main -- "remotion/moldes/auto/piezas/$BASE.json" remotion/moldes/src remotion/moldes/herramientas remotion/moldes/base; then
             echo "La pieza o el molde cambió mientras se armaba: este video no se sube."; exit 0
           fi
-          if ! git cat-file -e "origin/main:remotion/moldes/auto/piezas/$STEM.json" 2>/dev/null; then echo "La pieza ya no está en main."; exit 0; fi
+          if ! git cat-file -e "origin/main:remotion/moldes/auto/piezas/$BASE.json" 2>/dev/null; then echo "La pieza ya no está en main."; exit 0; fi
           git add -- remotion/moldes/auto/salida
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -153,19 +179,30 @@ jobs:
         run: |
           set -e
           dias=""
-          for stem in $APROBADAS; do
-            case "$stem" in *[!0-9-]*) echo "nombre inválido"; exit 1;; esac
-            src="remotion/moldes/auto/salida/$stem.mp4"
-            # Tope de Cloudflare: 25 MiB por archivo. Si pasa de 23 MiB se recomprime (misma imagen, menos bits).
+          # Tope de Cloudflare: 25 MiB por archivo. Si pasa de 23 MiB se recomprime (misma imagen, menos bits).
+          # Vale para el video principal y para cada corte por red.
+          comprimir() {
+            src="$1"; nombre="$2"
             if [ "$(stat -c %s "$src")" -gt 24117248 ]; then
               dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$src")
               kb=$(python3 -c "print(int(22*8*1024/$dur - 160))")
-              ffmpeg -v error -y -i "$src" -c:v libx264 -preset slow -b:v ${kb}k -maxrate $((kb*2))k -bufsize $((kb*2))k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "/tmp/$stem.mp4"
-              src="/tmp/$stem.mp4"
-              echo "$stem: recomprimido a $(($(stat -c %s "$src")/1048576)) MiB"
+              ffmpeg -v error -y -i "$src" -c:v libx264 -preset slow -b:v ${kb}k -maxrate $((kb*2))k -bufsize $((kb*2))k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "/tmp/$nombre.mp4"
+              src="/tmp/$nombre.mp4"
+              echo "$nombre: recomprimido a $(($(stat -c %s "$src")/1048576)) MiB" >&2
             fi
-            node scripts/social/pieza-molde.mjs "$stem" "$src"
-            dias="$dias ${stem:0:10}"
+            echo "$src"
+          }
+          for stem in $APROBADAS; do
+            # AAAA-MM-DD[-N] (pieza del día) o reserva-<slug> (reserva: su video queda en public/redes/v, la pieza no pasa a la cola).
+            case "$stem" in reserva-*) case "${stem#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
+            src=$(comprimir "remotion/moldes/auto/salida/$stem.mp4" "$stem")
+            extra=""
+            for c in tiktok youtube; do
+              corte="remotion/moldes/auto/salida/$stem.$c.mp4"
+              [ -f "$corte" ] && extra="$extra --$c=$(comprimir "$corte" "$stem.$c")"
+            done
+            node scripts/social/pieza-molde.mjs "$stem" "$src" $extra
+            case "$stem" in reserva-*) ;; *) dias="$dias ${stem:0:10}";; esac
           done
           # Se valida al final: validar a mitad del lote frena por las piezas que todavía no se copiaron.
           # Una pieza del mismo día que todavía se está armando (FALTAN) puede no tener video aún: eso solo no frena.

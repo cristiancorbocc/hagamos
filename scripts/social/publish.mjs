@@ -774,6 +774,19 @@ export const ytProgramada = (post, ahora = Date.now()) => {
  */
 export const ytArchivo = (post, videoFile) => (ytNormal(post) ? post.youtube.video : videoFile);
 /**
+ * Un corte de video por red (dueño 19/12/2026): TikTok usa `<stem>.tiktok.mp4` y YouTube Shorts `<stem>.youtube.mp4` si
+ * existen; si no (o en las demás redes), el video de siempre. Nunca frena un turno por falta de corte.
+ * @param {string} stem
+ * @param {string} red
+ * @param {{ existe?: (f: string) => boolean, site?: string }} [o]
+ * @returns {{ url: string, file: string, corte: 'tiktok' | 'youtube' | 'principal' }}
+ */
+export function videoDeRed(stem, red, { existe = existsSync, site = SITE } = {}) {
+  const corte = red === 'tiktok' || red === 'youtube' ? red : null;
+  if (corte && existe(`public/redes/v/${stem}.${corte}.mp4`)) return { url: `${site}/redes/v/${stem}.${corte}.mp4`, file: `public/redes/v/${stem}.${corte}.mp4`, corte };
+  return { url: `${site}/redes/v/${stem}.mp4`, file: `public/redes/v/${stem}.mp4`, corte: 'principal' };
+}
+/**
  * @param {Post} post
  * @param {any} id
  */
@@ -1269,7 +1282,9 @@ export async function main() {
     const images = post.slides.map((/** @type {any} */ _, /** @type {any} */ i) => `${SITE}/redes/p/${stem}/${String(i + 1).padStart(2, '0')}.jpg`);
     const videoUrl = `${SITE}/redes/v/${stem}.mp4`;
     const videoFile = `public/redes/v/${stem}.mp4`;
-    const tamVideo = existsSync(videoFile) ? { [videoUrl]: statSync(videoFile).size } : {};
+    const vTT = videoDeRed(stem, 'tiktok');
+    const vYT = videoDeRed(stem, 'youtube');
+    const tamVideo = Object.fromEntries([[videoUrl, videoFile], [vTT.url, vTT.file]].filter(([, f]) => existsSync(f)).map(([u, f]) => [u, statSync(f).size]));
     if (post.instagram && !post.instagram.manual && dueRed(post, 'instagram', published.instagram) && igReady()) {
       const reel = post.instagram.format === 'reel';
       if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);
@@ -1307,13 +1322,13 @@ export async function main() {
       let motivoDirecto = null;
       if (DRY) {
         log(`[prueba] publicaría en TikTok ${video ? 'un video' : `${images.length} fotos`} (${tiktok.modo === 'directo' ? 'directo, por la API de TikTok para empresas' : 'a la bandeja'})`);
-        if (String(env.TIKTOK_MODE ?? '').trim().toLowerCase() === 'directo') log(JSON.stringify(cuerpoDePrueba({ post, images, videoUrl, videoFile, env }), null, 2));
+        if (String(env.TIKTOK_MODE ?? '').trim().toLowerCase() === 'directo') log(JSON.stringify(cuerpoDePrueba({ post, images, videoUrl: vTT.url, videoFile: vTT.file, env }), null, 2));
       } else if (tiktok.modo === 'directo') {
         try {
           const tok = (ttEmpresaTok ??= await ttEmpresaTokenGuardado());
-          if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
-          await waitForUrls(video ? [videoUrl] : images, tamVideo);
-          anotar('tiktok', await publicarEmpresa({ post, images, videoUrl, videoFile, token: tok.access_token, businessId: tok.open_id, env, dormir: sleep }));
+          if (video && !existsSync(vTT.file)) throw new Error('falta el video del día');
+          await waitForUrls(video ? [vTT.url] : images, tamVideo);
+          anotar('tiktok', { ...(await publicarEmpresa({ post, images, videoUrl: vTT.url, videoFile: vTT.file, token: tok.access_token, businessId: tok.open_id, env, dormir: sleep })), corte: vTT.corte });
           const et = published.tiktok.etiquetas;
           report.push(`TikTok publicado solo (${published.tiktok.estado}${et.ia ? ', etiqueta de IA' : ''}${et.pagado ? ', colaboración pagada' : et.promocional ? ', contenido promocional' : ''})`);
         } catch (e) {
@@ -1331,10 +1346,10 @@ export async function main() {
       if (!DRY && !published.tiktok && (tiktok.modo === 'bandeja' || ttReady())) {
         try {
           const tok = (ttTok ??= await ttTokenGuardado());
-          if (video && !existsSync(videoFile)) throw new Error('falta el video del día');
-          await waitForUrls(video ? [videoUrl] : images, tamVideo);
-          const envio = await ttPublish(post, images, tok.access_token, videoUrl);
-          anotar('tiktok', envio);
+          if (video && !existsSync(vTT.file)) throw new Error('falta el video del día');
+          await waitForUrls(video ? [vTT.url] : images, tamVideo);
+          const envio = await ttPublish(post, images, tok.access_token, vTT.url);
+          anotar('tiktok', { ...envio, corte: vTT.corte });
           writeJson('content/social/datos/tiktok.json', await ttSync(tok.access_token));
           report.push(`TikTok enviado (a la bandeja: falta tocar Publicar desde la notificación de TikTok)${motivoDirecto ? `; el directo falló: ${motivoDirecto}` : ''}`);
           const que = video ? 'el video' : 'las fotos';
@@ -1375,7 +1390,7 @@ export async function main() {
       anotar('youtube', { omitido: perdidaYt, recuperable: true, at: new Date().toISOString() });
       failures.push(`YouTube (${stem}): ${perdidaYt}`);
     }
-    const dYt = soloRed && soloRed !== 'youtube' ? null : decidirYoutube(post, published, now, { reintento: soloRed === 'youtube', hayVideo: existsSync(ytArchivo(post, videoFile)), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
+    const dYt = soloRed && soloRed !== 'youtube' ? null : decidirYoutube(post, published, now, { reintento: soloRed === 'youtube', hayVideo: existsSync(ytArchivo(post, vYT.file)), atrasadasEnCorrida: ytAtrasadas, quedanHoy: ytLeft(state, ytQuotaDay()), esperandoAuditoria: Boolean(state.ytLocked) });
     if (dYt?.sube && ytCortado) report.push(`YouTube (${stem}): queda para la corrida siguiente (YouTube cortó las subidas en esta)`);
     else if (dYt && !DRY && !ytReady()) report.push(`YouTube (${stem}): faltan las credenciales (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)`);
     else if (dYt && !dYt.sube) (dYt.falla ? failures : report).push(`YouTube (${stem}): ${dYt.motivo}`);
@@ -1390,10 +1405,10 @@ export async function main() {
             post,
             published,
             canal: async () => (ytVideos ??= await ytCanal(tok).catch((e) => (report.push(`Aviso: YouTube sin la lista del canal (${String(e.message).slice(0, 120)}): se compara por título con los datos de la corrida anterior`), ytCanalDeDatos()))),
-            subir: () => ytUpload(post, ytArchivo(post, videoFile), tok, stem),
+            subir: () => ytUpload(post, ytArchivo(post, vYT.file), tok, stem),
             ajenos: (ytAjenos ??= youtubeDeRegistros()),
           });
-          anotar('youtube', yt.subio && salio(yt.registro) ? conTextoFinal(yt.registro, youtubeText(post)?.description) : yt.registro);
+          anotar('youtube', yt.subio && salio(yt.registro) ? { ...conTextoFinal(yt.registro, youtubeText(post)?.description), corte: vYT.corte } : yt.registro);
           if (!yt.subio) report.push(`YouTube (${stem}): ${yt.motivo}`);
           else {
             const up = yt.registro;

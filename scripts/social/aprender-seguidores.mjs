@@ -32,7 +32,7 @@ export function piezasConDatos({ ig = leer(`${DATOS}/instagram.json`) } = {}) {
   return piezasPublicadas().map((p) => {
     const post = leer(`content/social/cola/${p.stem}.json`, {}) ?? {};
     const reg = leer(`content/social/publicado/${p.stem}.json`, {}) ?? {};
-    const redes = Object.fromEntries(Object.entries(p.redes).map(([red, fecha]) => [red, { fecha, follows: red === 'instagram' ? (followsIg.get(String(reg.instagram?.id)) ?? null) : null, alcance: red === 'instagram' ? (alcanceIg.get(String(reg.instagram?.id)) ?? null) : null }]));
+    const redes = Object.fromEntries(Object.entries(p.redes).map(([red, fecha]) => [red, { fecha, follows: red === 'instagram' ? (followsIg.get(String(reg.instagram?.id)) ?? null) : null, alcance: red === 'instagram' ? (alcanceIg.get(String(reg.instagram?.id)) ?? null) : null, corte: reg[red]?.corte ?? 'principal' }]));
     return { stem: p.stem, molde: post.molde, tema: post.barrio ?? post.tema ?? post.pillar, publishAt: post.publishAt, redes };
   });
 }

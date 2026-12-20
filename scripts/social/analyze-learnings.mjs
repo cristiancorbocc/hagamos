@@ -112,6 +112,44 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
 }
 
 /**
+ * Una fila por pieza y red (TikTok y YouTube) con el corte que salió ('tiktok' | 'youtube' | 'principal') y sus vistas.
+ * Dueño, 19/12/2026: un corte de video por red, medidos por separado. Un registro sin "corte" salió con el principal.
+ */
+export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, datos = DATOS } = {}) {
+  const tt = leer(`${datos}/tiktok.json`, {}).videos ?? [];
+  const yt = leer(`${datos}/youtube.json`, {}).videos ?? [];
+  const corte = hoy.getTime() - 48 * 3600e3;
+  if (!existsSync(cola)) return [];
+  const filas = [];
+  for (const f of readdirSync(cola).filter((x) => QUEUE.test(x))) {
+    const stem = f.slice(0, -5);
+    const post = leer(`${cola}/${f}`, {});
+    if (post.borrado || Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`) > corte) continue;
+    const p = leer(`${pub}/${stem}.json`, {});
+    const t = p.tiktok && post.tiktok ? (matchTikTok(post, tt) ?? matchByTime(post, tt)) : null;
+    const y = p.youtube?.id ? yt.find((v) => v.id === p.youtube.id) : null;
+    if (t) filas.push({ stem, red: 'tiktok', corte: p.tiktok.corte ?? 'principal', vistas: n(t.view_count) });
+    if (y) filas.push({ stem, red: 'youtube', corte: p.youtube.corte ?? 'principal', vistas: n(y.viewCount) });
+  }
+  return filas;
+}
+
+/**
+ * Sección «Cortes por red»: por red, las piezas con corte propio contra las del principal (vistas medias). Con "sin
+ * datos" donde todavía no hay piezas medidas. @param {{ stem: string, red: string, corte: string, vistas: number }[]} filas
+ */
+export function cortesPorRed(filas = []) {
+  const L = ['## Cortes por red (corte propio contra principal; vistas medias, piezas con 48 h o más)', '| Red | Corte | n | Vistas medias |', '|---|---|---|---|'];
+  for (const red of ['tiktok', 'youtube']) {
+    for (const corte of [red, 'principal']) {
+      const g = filas.filter((x) => x.red === red && x.corte === corte);
+      L.push(`| ${red} | ${corte === 'principal' ? 'principal' : `propio (${corte})`} | ${g.length} | ${g.length ? Math.round(g.reduce((a, x) => a + x.vistas, 0) / g.length) : 'sin datos'} |`);
+    }
+  }
+  return L;
+}
+
+/**
  * Semana contra semana (dueño, 19/12/2026: «usemos eso para ir mejorando el contenido semanalmente con los
  * aprendizajes»). Semana = piezas de hace 2 a 8 días (ya con 48 h de números); anterior = de hace 9 a 15.
  * @param {any[]} obs @param {string} fecha AAAA-MM-DD
@@ -183,7 +221,7 @@ const DIMS = { molde: 'Molde', formato: 'Formato', gancho: 'Tipo de gancho', bar
  * LEARNINGS.md (máximo 80 líneas). `sitio`: los renglones de personas al sitio por pieza (por-pieza.mjs, auditoría
  * RED-30); van arriba para que el corte de 80 líneas no los saque.
  */
-export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }, sitio = []) {
+export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? leerRegistro() : { formatos: [] }, sitio = [], cortes = []) {
   const L = [
     `# LEARNINGS — redes de Che, hagamos (${hoy})`,
     '',
@@ -241,6 +279,7 @@ export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? l
   L.push('## Las 3 de menor impacto (no repetir el enfoque)');
   for (const o of [...obs].sort((a, b) => a.indice - b.indice || a.vistas - b.vistas).slice(0, 3)) L.push(`- ${o.stem} · ${o.dims.formato} · "${o.gancho.slice(0, 60)}" · índice ${o.indice}, ${o.vistas} vistas`);
   L.push(...motor());
+  L.push('', ...cortesPorRed(cortes));
   for (const [dim, nombre] of Object.entries(DIMS)) {
     const g = agrupar(obs, dim).slice(0, 6);
     if (L.length + g.length + 4 > MAX_LINEAS) break;
@@ -266,7 +305,7 @@ export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro 
     } catch (e) {
       console.warn(`seguidores: no se pudo aprender (${String(e.message).slice(0, 120)})`);
     }
-    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango })) + seg);
+    writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango }), observacionesPorRed({ hoy })) + seg);
   }
   return obs;
 }

@@ -33,6 +33,13 @@ el 04/12/2026.
 >    flojean (gancho, ritmo, duración) y proponé o armá moldes nuevos a partir de lo que funcionó (`docs/REDES_MOLDES.md`,
 >    «Aprender y rotar»). La meta de cada pieza es que la vea y la siga gente que todavía no nos sigue
 >    (skill `hagamos-redes-alcance`).
+> 3a. **Un corte de video por red y reservas molde (dueño 19–20/12/2026).** Toda pieza nueva lleva `cortes` (`tiktok` más
+>    corto y rápido, `youtube` más explicativo; Instagram, Facebook y Threads usan el principal): cómo escribirlos, en
+>    `BRIEF_AGENTE.md` (punto 9). Si `cobertura.md` dice «Reservas que sirven: N de 4» con N < 4, escribí HOY esa cantidad de
+>    reservas con `BRIEF_AGENTE.md`: stem `reserva-<slug>` (pieza en `remotion/moldes/auto/piezas/reserva-<slug>.json` y su
+>    cola en `content/social/reserva/<slug>.json` con `molde`, `piezaDelDueno`, `revision` y `"atemporal": true`; nada de
+>    hoy, mañana ni eventos con fecha), nada repetido en 45 días; si viene un feriado, al aire libre o con `abreFeriado`.
+>    El robot arma su video en `public/redes/v/reserva-<slug>.mp4`; una reserva sin video no sirve.
 > 3b. **Mejora semanal (dueño, 19/12/2026: «usemos eso para ir mejorando el contenido semanalmente con los aprendizajes»).**
 >    Antes de escribir, leé `content/social/datos/LEARNINGS.md` (se actualiza en cada turno): «Semana contra semana»,
 >    «Reglas para el próximo guion» y la tabla «Molde». **Los lunes en la corrida de las 06:00**, reemplazá la sección

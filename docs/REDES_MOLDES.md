@@ -272,8 +272,12 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   - **Instagram:** la versión actual (la que viene funcionando), portada cuidada para el feed y cierre para guardar.
   - **YouTube Shorts:** un poco más larga y explicativa (35–50 s), título que se busca, un dato extra y cierre que
     invite a suscribirse.
-  - Cómo se arma: una pieza de contenido, tres cortes (`variantes` por red en la pieza; el robot renderiza los tres y
-    `publish.mjs` sube a cada red el suyo). Hasta que esté, todas usan el mismo video.
+  - **Cómo funciona (20/12/2026):** la pieza lleva `cortes` (`tiktok` y `youtube`, cada uno con `rate` y un guion
+    alternativo en `bloques` o `segmentos`). `moldes-auto.yml` renderiza también `salida/<stem>.tiktok.mp4` y
+    `.youtube.mp4` (misma composición, otra voz); `pieza-molde.mjs` los copia a `public/redes/v/` y `publish.mjs`
+    sube a TikTok el suyo y a YouTube Shorts el suyo (si falta, cae al principal y el turno sale igual). Instagram,
+    Facebook y Threads usan el principal. Cada publicación anota `corte` en su registro y `LEARNINGS.md` («Cortes
+    por red») compara los cortes propios contra el principal, por red. Cómo escribirlos: `BRIEF_AGENTE.md`.
 
 ## Lista de control de cada video (la pasa la rutina desde el 21/12; 18/12/2026, dueño: «Documentá todo… para no tener yo que corregir otra vez los mismos puntos»)
 

@@ -1,5 +1,5 @@
 // Arma el contenido de una pieza de molde sin la compu del dueño (dueño, 18/12/2026: «No debe depender de mí»).
-// Uso (desde la raíz del repo): node remotion/moldes/herramientas/auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json
+// Uso (desde la raíz del repo): node remotion/moldes/herramientas/auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json [tiktok|youtube]
 //   1. Controla que ningún plan haya salido en los últimos 14 días (dueño, 18/12: «estás repitiendo algo que ya subiste»).
 //   2. Arma remotion/moldes/public/ con la base del molde (fuentes, efectos, cortinas propias, Albus: remotion/moldes/base/).
 //   3. Baja la música (Incompetech o Pixabay sin Content ID; no va al repo), la lleva a cortina (-39 LUFS) y busca el golpe.
@@ -17,6 +17,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync
 import { execFileSync, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
+import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
 
 const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
 const RAIZ = 'remotion/moldes';
@@ -156,7 +157,7 @@ const buscar = (pal, w, desde = 0, n = 1) => {
 
 /* ---------- Tipo "segmentos" ---------- */
 function armarSegmentos(s, m, fotos) {
-  const B = m.beat, arriba = (t) => Math.ceil(t / B - 1e-6) * B, rate = s.rate ?? '+12%';
+  const B = m.beat, arriba = (t) => Math.ceil(t / B - 1e-6) * B, rate = s.rate ?? RATE_PRINCIPAL;
   const partes = {}, segs = [], palabras = [];
   let T = s.segmentos[0].at ?? 0, prev = null;
   for (const seg of s.segmentos) {
@@ -200,7 +201,7 @@ function armarSegmentos(s, m, fotos) {
 
 /* ---------- Tipo "dias" (Gratis y bueno) ---------- */
 function armarDias(s, m, fotos) {
-  const B = m.beat, arriba = (t) => Math.ceil(t / B - 1e-6) * B, rate = s.rate ?? '+12%';
+  const B = m.beat, arriba = (t) => Math.ceil(t / B - 1e-6) * B, rate = s.rate ?? RATE_PRINCIPAL;
   const v = [], partes = []; let t = 0.02;
   for (const [i, seg] of s.segmentos.entries()) {
     const w = voz(seg.texto, join(AUTO, 's-' + seg.k), rate);
@@ -239,9 +240,15 @@ function armarDias(s, m, fotos) {
 async function main() {
   const archivo = process.argv[2];
   if (!archivo || !existsSync(archivo)) throw new Error('uso: auto-pieza.mjs remotion/moldes/auto/piezas/<stem>.json');
-  const s = JSON.parse(readFileSync(archivo, 'utf8'));
-  controlarRepetidos(s);
-  controlarRotacion(s);
+  const principal = JSON.parse(readFileSync(archivo, 'utf8'));
+  // Tercer argumento opcional: el corte por red a armar (tiktok | youtube; moldes-auto.yml). Ver cortes.mjs.
+  const corte = process.argv[3];
+  const s = corte ? conCorte(principal, corte) : principal;
+  // Los controles de repetidos ya los pasó el video principal (y la pieza ya puede estar en la cola).
+  if (!corte) {
+    controlarRepetidos(s);
+    controlarRotacion(s);
+  }
 
   mkdirSync(AUTO, { recursive: true });
   cpSync(join(RAIZ, 'base'), PUB, { recursive: true });

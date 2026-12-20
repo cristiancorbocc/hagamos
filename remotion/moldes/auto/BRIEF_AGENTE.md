@@ -35,10 +35,18 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    «Fotos: Wikimedia Commons (créditos en el video)»; TikTok con 3 a 5 hashtags; título de YouTube con #Shorts).
    `date` y `publishAt` según tu stem (sufijo -3 = 08:00, sin sufijo = 12:30, -6 = 15:30, -7 = 18:30, -8 = 20:30,
    -4 = 22:00).
-9. Validá que el JSON parsea (`python3 -c "import json;json.load(open(...))"`).
+9. **Cortes por red (dueño 19/12; desde 20/12 TODA pieza nueva los lleva):** agregá a la pieza `"cortes": { "tiktok": {…}, "youtube": {…} }`.
+   Instagram, Facebook y Threads usan el guion principal. Los mismos datos verificados: **nada nuevo inventado**.
+   - **TikTok:** gancho en el primer segundo, 2 o 3 bloques menos que el principal, `"rate": "+20%"`, duración ≤ 20 s.
+   - **YouTube Shorts:** un bloque más de contexto útil o de por qué ir (con dato de la misma fuente), `"rate": "+8%"`, ≤ 50 s.
+   - Forma: `"bloques": ["…", "…"]` = un texto por segmento, en el mismo orden y cantidad que `segmentos` de la pieza; o
+     `"segmentos": [{ "k": "a", "texto": "…" }]` para cambiar solo algunos (por `k`). Los textos de pantalla y las
+     fotos son los mismos, así que la voz no puede nombrar algo que la pantalla no muestre. Sin guion alternativo, el
+     corte usa el principal con otro `rate`. El robot arma `salida/<stem>.tiktok.mp4` y `.youtube.mp4`.
+10. Validá que el JSON parsea (`python3 -c "import json;json.load(open(...))"`).
 
 **A o B, «¿Qué porteño sos?» (dueño 18/12):** la pregunta va a la personalidad o al gusto de la persona, nunca repite el material del lugar («si te gusta descubrir lo nuevo, sos A»; no «si vas por el hormigón»).
-**Rotación (dueño 19/12):** cada día 6 moldes distintos, explorando primero los que tienen menos datos (`docs/REDES_MOLDES.md`, «Aprender y rotar»). Voz a +18 % y nada lento al arranque.
+**Rotación (dueño 19/12):** cada día 6 moldes distintos, explorando primero los que tienen menos datos (`docs/REDES_MOLDES.md`, «Aprender y rotar»). Voz a +18 % (es el valor por defecto del armador) y nada lento al arranque.
 **Zona segura (dueño 18/12):** el armador ya deja libre la franja de abajo; no pongas `zonaAbajo` menor a 420.
 **Ya usados (no repetir música):** Hotrock, Cool Rock, Sax Rock and Roll, Motivator, Power Music, Volatile Reaction, Movement Proposition, Raving Energy, Rocket, Big Rock, Hitman.
 

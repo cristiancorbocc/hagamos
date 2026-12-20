@@ -41,6 +41,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
 
+- **20/12 Redes (reservas y cortes por red):** una reserva es un molde `reserva-<slug>` con video propio (`public/redes/v/reserva-<slug>.mp4`) y atemporal; las 12 viejas están en `content/social/reserva/viejas/`; `cobertura.md` dice «Reservas que sirven: N de 4» y la rutina de las 06:00 escribe las que faltan (hoy hay 0 de 4). Toda pieza nueva lleva `cortes` (tiktok +20 %, youtube +8 %): `moldes-auto.yml` arma `.tiktok.mp4`/`.youtube.mp4` y `publish.mjs` usa el suyo en TikTok y YouTube (si falta, el principal); `LEARNINGS.md` compara «Cortes por red». Sin probar aún el render real en GitHub. Voz por defecto del armador: +18 %.
 - **20/12 Redes:** `scripts/social/cobertura.mjs` ahora lista «Para escribir HOY» (pasado mañana sin pieza): la rutina de las 06:00 del 20/12 había dicho OK sin escribir el martes 22. El lunes 21 tiene sus 6 piezas con video.
 - **20/12 Rutina nueva «contenido nuevo SEO/GEO»** `trig_012zkMvzRxKD1jazHeT8UGnQ` (12:30, 1 página nueva por día + 5 lugares en inglés): la mejora diaria no venía creando guías, la última nueva fue el 13/12.
 - **20/12 Robot de fotos de lugares** `fotos-lugares.yml` (04:40, ver tabla): 405 de 752 lugares sin foto propia.

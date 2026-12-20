@@ -82,24 +82,43 @@ export function selloDeMolde(post, medida, { musica, at = new Date().toISOString
   };
 }
 
-if (process.argv[1]?.endsWith('pieza-molde.mjs')) {
-  const [stem, video] = process.argv.slice(2);
-  if (!/^\d{4}-\d{2}-\d{2}(-[2-9])?$/.test(stem ?? '') || !video) throw new Error('Uso: node scripts/social/pieza-molde.mjs AAAA-MM-DD[-N] video.mp4');
-  const post = JSON.parse(readFileSync(`content/social/cola/${stem}.json`, 'utf8'));
-  const problemas = problemasDeMolde(post);
-  if (problemas.length) throw new Error(`${stem}: ${problemas.join('; ')}`);
-  mkdirSync('public/redes/v', { recursive: true });
-  const destino = `public/redes/v/${stem}.mp4`;
+/** Stem de una pieza molde: la del día (AAAA-MM-DD[-2..-9]) o una reserva (reserva-<slug>, dueño 20/12/2026). */
+export const STEM_MOLDE = /^(\d{4}-\d{2}-\d{2}(-[2-9])?|reserva-[a-z0-9]+(-[a-z0-9]+)*)$/;
+export const esStemReserva = (stem) => /^reserva-[a-z0-9]+(-[a-z0-9]+)*$/.test(stem ?? '');
+/** Dónde está la pieza: las del día en la cola, las reservas en content/social/reserva/ (nunca pasan a la cola). */
+export const archivoDePieza = (stem) => (esStemReserva(stem) ? `content/social/reserva/${stem.slice('reserva-'.length)}.json` : `content/social/cola/${stem}.json`);
+/** Una reserva tiene que ser atemporal: sin "hoy", "mañana" ni eventos con fecha. */
+export const problemasDeReserva = (post) => (post?.atemporal === true ? [] : ['una reserva lleva "atemporal": true (nada de hoy, mañana ni eventos con fecha)']);
+/** Los cortes por red que se copian junto al video principal (dueño 19/12/2026). */
+export const CORTES_RED = ['tiktok', 'youtube'];
+
+/** Copia un video a su destino llevándolo a -14 LUFS si hace falta (los comerciales van tal cual). */
+export function copiarConVolumen(video, destino, post, etiqueta) {
   const antes = medirVolumen(video);
   if (!antes || !ajustaVolumen(post, Number(antes.input_i))) copyFileSync(video, destino);
   else {
     execFileSync(ffmpegBin(), ['-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-c:v', 'copy', '-af', filtroDeVolumen(antes), '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', destino]);
-    console.log(`${stem}: volumen ${antes.input_i} → ${medirVolumen(destino)?.input_i ?? '?'} LUFS`);
+    console.log(`${etiqueta}: volumen ${antes.input_i} → ${medirVolumen(destino)?.input_i ?? '?'} LUFS`);
   }
+}
+
+if (process.argv[1]?.endsWith('pieza-molde.mjs')) {
+  const args = process.argv.slice(2);
+  const [stem, video] = args.filter((a) => !a.startsWith('--'));
+  const cortes = Object.fromEntries(args.filter((a) => /^--(tiktok|youtube)=/.test(a)).map((a) => [a.slice(2, a.indexOf('=')), a.slice(a.indexOf('=') + 1)]));
+  if (!STEM_MOLDE.test(stem ?? '') || !video) throw new Error('Uso: node scripts/social/pieza-molde.mjs AAAA-MM-DD[-N]|reserva-<slug> video.mp4 [--tiktok=corte.mp4] [--youtube=corte.mp4]');
+  const reserva = esStemReserva(stem);
+  const post = JSON.parse(readFileSync(archivoDePieza(stem), 'utf8'));
+  const problemas = [...problemasDeMolde(post), ...(reserva ? problemasDeReserva(post) : [])];
+  if (problemas.length) throw new Error(`${stem}: ${problemas.join('; ')}`);
+  mkdirSync('public/redes/v', { recursive: true });
+  copiarConVolumen(video, `public/redes/v/${stem}.mp4`, post, stem);
+  for (const [red, archivo] of Object.entries(cortes)) copiarConVolumen(archivo, `public/redes/v/${stem}.${red}.mp4`, post, `${stem} (corte ${red})`);
   // Placas primero: el sello del video tiene que ser posterior (si no, video.mjs lo rearma por "redibujado después").
-  execFileSync(process.execPath, ['scripts/social/render.mjs', stem], { stdio: 'inherit' });
+  // Una reserva no tiene placas propias: se dibujan cuando entra a la cola con su fecha (render.mjs lee la cola).
+  if (!reserva) execFileSync(process.execPath, ['scripts/social/render.mjs', stem], { stdio: 'inherit' });
   const medida = probe(`public/redes/v/${stem}.mp4`);
   const sello = { ...selloDeMolde(post, medida, { musica: post.piezaDelDueno.musica }), sha256: sha256(`public/redes/v/${stem}.mp4`) };
   writeFileSync(`public/redes/v/${stem}.calidad.json`, `${JSON.stringify(sello, null, 2)}\n`);
-  console.log(`${stem}: molde ${post.molde}, ${medida.seconds} s, ${Math.round(medida.bitrate / 1000)} kb/s, ${medida.width}×${medida.height}`);
+  console.log(`${stem}: molde ${post.molde}, ${medida.seconds} s, ${Math.round(medida.bitrate / 1000)} kb/s, ${medida.width}×${medida.height}${Object.keys(cortes).length ? `, cortes: ${Object.keys(cortes).join(', ')}` : ''}`);
 }
