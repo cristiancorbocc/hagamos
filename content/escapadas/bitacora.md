@@ -215,3 +215,12 @@ Re-verificada: Posadas (Wikipedia confirma San Ignacio Miní, misión jesuítica
 
 Nota: `npm run check` falló por una prueba ajena a Escapadas (`src/events/redes-pistas.test.ts`, "sigue con Firecrawl": esperaba 'Firecrawl' y dio 'sin leer'; probablemente el lector de navegador del entorno de la nube). Descarté las fechas `verified` y dejo solo la bitácora.
 ✅ Resuelto (orquestador, 19/12): la mejora diaria dejó el test hermético (commit 25bb45f2); 2396/2396 en verde.
+
+## 2026-12-20
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato y foto verificadas. Mejor ninguna que una dudosa.
+
+Re-verificadas (en auto): Punta Indio (Canal26 y Infobae 2026 confirman playas, UNESCO, aves, kitesurf, ruinas del Hotel Argentino, camping El Sarandí; saqué "ruta provincial 11" porque ninguna fuente la dice) y Dolores (dolores.gob.ar confirma 44 ha, agua dulce y salada, viernes a domingo y feriados, parrilla y restaurante; cambié "patio de comidas" por "restaurante"). verified 20/12.
+
+### En avión
+Re-verificada: El Chaltén (Wikipedia confirma Capital Nacional del Trekking, Fitz Roy 3.405 m, Laguna de los Tres, Chorrillo del Salto, Laguna Capri, glaciar Viedma, 220 km a El Calafate); saqué "unas tres horas" de `llegar` (no confirmado). verified 20/12. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía, Altamirano.

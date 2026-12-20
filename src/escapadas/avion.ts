@@ -649,7 +649,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
       { titulo: 'Laguna Capri y glaciares', texto: 'Entre los atractivos de la zona figuran la laguna Capri, el glaciar Viedma y el glaciar Piedras Blancas, además de los lagos Viedma y Argentino.' },
     ],
     comer: 'Cordero patagónico y trucha, típicos de la Patagonia. Preguntá en el pueblo por lo del día.',
-    llegar: 'El vuelo llega a El Calafate (FTE) y de ahí a El Chaltén son 220 km por ruta, unas tres horas: reservá traslado o alquilá auto.',
+    llegar: 'El vuelo llega a El Calafate (FTE) y de ahí a El Chaltén son 220 km por ruta: reservá traslado o alquilá auto.',
     tips: [
       'El clima cambia rápido y hay viento: vestite en capas y llevá cortaviento.',
       'Si querés ver también el Perito Moreno, mirá la ficha de El Calafate: con 4 días se combinan.',
@@ -657,7 +657,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-49.332, -72.886],
     fuentes: ['https://es.wikipedia.org/wiki/El_Chaltén', 'https://www.argentina.gob.ar/parquesnacionales/losglaciares', VUELOS_AEROLINEAS, FRECUENCIAS_VERANO],
-    verified: '2026-12-11',
+    verified: '2026-12-20',
   },
   {
     slug: 'ushuaia',
