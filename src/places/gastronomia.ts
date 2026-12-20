@@ -137,6 +137,8 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   // Bares Notables que en la guía son de otro tipo.
   'cafe-tortoni': [notable],
   'homero-manzi': [notable],
+  'el-viejo-buzon': [notable],
+  'cafe-roma-balvanera': [{ ...notable, fuente: 'https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-balvanera' }],
 };
 
 /** Sellos de un lugar, del más pesado al más liviano. */

@@ -755,4 +755,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'del-rio-cantina': [-34.54944, -58.47487],
   'umbral-devoto': [-34.5988, -58.51843],
   'el-boliche-de-nico': [-34.57975, -58.47188],
+  'el-viejo-buzon': [-34.6159652, -58.449008],
+  'cafe-roma-balvanera': [-34.5993646, -58.4088163],
+  paulin: [-34.6045348, -58.3755997],
+  'el-simbolo': [-34.6033589, -58.4177759],
 };

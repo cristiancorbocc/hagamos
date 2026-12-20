@@ -3727,6 +3727,26 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Fue punto de encuentro de artistas y de gente de teatro: sirve para un chocolate antes o después de una función sobre Corrientes. Confirmá días y horarios en la fuente.',
     source: 'https://www.canal26.com/turismo/2026/09/21/abrio-en-1930-marco-las-noches-de-corrientes-y-hoy-es-una-institucion-el-bar-notable-famoso-por-sus-churros/',
   },
+  'el-viejo-buzon': {
+    about: 'Café y bodegón de barrio en Neuquén 1100, Caballito, reconocido como Bar Notable por la Ciudad. Según el Gobierno porteño nació como panadería hace más de un siglo y se volvió punto de poetas, bohemios y vecinos; una nota de 2025 lo ubica en funcionamiento desde 1987. Su especialidad son los platos a la olla, como el guiso de lentejas, el mondongo y el locro, y su nombre viene de un antiguo buzón rojo en la entrada.',
+    tip: 'Sirve para un almuerzo de olla un día de frío, o para mirar las fotos y camisetas de Ferro que cubren las paredes. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-viejo-buzon',
+  },
+  'cafe-roma-balvanera': {
+    about: 'Café Roma, también llamado Roma Bar, abrió en 1927 como almacén-bar en Anchorena y San Luis, en Balvanera. La Ciudad lo distinguió como Bar Notable en 2014 y desde la restauración de 2019 sirve pizzas de media masa al molde, con fermentación natural, cocidas en horno a gas y a leña, además de vermú de elaboración propia que se sirve tirado.',
+    tip: 'Queda a pocos metros del Museo Casa Carlos Gardel y del Abasto: sirve para una pizza con vermú antes o después de ese paseo. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-balvanera',
+  },
+  paulin: {
+    about: 'Paulín es un bar histórico del Microcentro, en Sarmiento 635, que funciona desde 1988. Lo fundó un gallego y se hizo conocido por sus sándwiches abundantes de peceto, milanesa, lomito y tortilla. En la hora pico del almuerzo los platos empezaron a pasar sobre la barra para agilizar el servicio, y esa práctica se volvió su marca registrada.',
+    tip: 'Es un almuerzo de oficina clásico del centro: conviene ir fuera del pico para no esperar. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/paul%C3%ADn',
+  },
+  'el-simbolo': {
+    about: 'El Símbolo es un café bar de la avenida Corrientes 3787, en Almagro, a pocas cuadras del Abasto. Según una nota de Canal26 de 2026, abrió en 1954 como lechería y heladería del barrio, y con los años pasó a cafetería. Conserva la barra, las mesas, un espejo de tres caras y un reloj con números romanos, al estilo de los bares clásicos porteños.',
+    tip: 'Va bien para un café de barra sobre Corrientes, de camino al Abasto o a una función. Confirmá días y horarios en la fuente.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-s%C3%ADmbolo',
+  },
   'antonito-boedo': {
     about: 'Antonito es una pizzería de Boedo que nació en los años 70 y era parada obligada de los hinchas después de los partidos de San Lorenzo. Cerró durante décadas y reabrió en abril de 2026 en la misma esquina de Carlos Calvo y avenida La Plata, con una carta corta y pizza al molde.',
     tip: 'Pedí la fugazzeta rellena, que es de lo más destacado de la carta. Confirmá días y horarios en su Instagram antes de ir.',

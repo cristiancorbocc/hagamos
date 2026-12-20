@@ -15,58 +15,6 @@
       "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
     },
     {
-      "id": "el-viejo-buzon",
-      "nombre": "El Viejo Buzón",
-      "rubro": "cafes",
-      "barrio": "Caballito",
-      "direccion": "Neuquén 1100",
-      "sello": "notable",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-viejo-buzon",
-        "https://www.canal26.com/general/2025/08/22/el-bodegon-porteno-que-ofrece-un-menu-increible-a-un-bajo-precio-empanada-milanesa-papas-fritas-y-bebida-por-9000/"
-      ],
-      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
-    },
-    {
-      "id": "cafe-roma-balvanera",
-      "nombre": "Café Roma (Balvanera)",
-      "rubro": "pizzerias",
-      "barrio": "Balvanera",
-      "direccion": "Tomás Manuel de Anchorena 806",
-      "sello": "notable",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-balvanera",
-        "https://www.interpatagonia.com/buenosaires/cafe-roma-balvanera_i.html"
-      ],
-      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
-    },
-    {
-      "id": "paulin",
-      "nombre": "Paulín",
-      "rubro": "cafes",
-      "barrio": "San Nicolás",
-      "direccion": "Sarmiento 635",
-      "sello": "notable",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/paul%C3%ADn",
-        "https://www.canal26.com/turismo/2026/08/01/sandwiches-y-cafes-en-buenos-aires-un-recorrido-por-los-bares-historicos-donde-todavia-se-sirve-la-memoria-portena/"
-      ],
-      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
-    },
-    {
-      "id": "el-simbolo",
-      "nombre": "El Símbolo",
-      "rubro": "cafes",
-      "barrio": "Almagro",
-      "direccion": "Av. Corrientes 3787",
-      "sello": "notable",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/el-s%C3%ADmbolo",
-        "https://www.canal26.com/historia/2026/05/06/mesa-de-madera-mozo-serio-y-diario-en-papel-los-bares-de-caba-que-desafian-el-paso-del-tiempo/"
-      ],
-      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
-    },
-    {
       "id": "jose-el-carnicero",
       "nombre": "José El Carnicero",
       "rubro": "restaurantes",

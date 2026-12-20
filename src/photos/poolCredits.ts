@@ -3849,5 +3849,47 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Atardecer_en_Puerto_Madero_desde_la_reserva_ecol%C3%B3gica.jpg"
+ },
+ "ref-gastronomia-42": {
+  "file": "Latte and dark coffee.jpg",
+  "author": "Bex Walton",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Latte_and_dark_coffee.jpg"
+ },
+ "ref-gastronomia-44": {
+  "file": "Traditional fried empanadas from Argentina.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_fried_empanadas_from_Argentina.jpg"
+ },
+ "ref-gastronomia-47": {
+  "file": "Sylvarum-Cocktail-Bar-Alicante-barra.jpg",
+  "author": "SYLVARUM Cocktail Bar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sylvarum-Cocktail-Bar-Alicante-barra.jpg"
+ },
+ "ref-gastronomia-50": {
+  "file": "Rimmed cocktail glass.jpg",
+  "author": "Dinner Series",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rimmed_cocktail_glass.jpg"
+ },
+ "ref-gastronomia-51": {
+  "file": "GuinnessPint.jpg",
+  "author": "Autor desconocido",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:GuinnessPint.jpg"
+ },
+ "ref-gastronomia-52": {
+  "file": "Polenta con salsa de tomate, cebolla, bife y chorizo (Argentina).jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Polenta_con_salsa_de_tomate,_cebolla,_bife_y_chorizo_(Argentina).jpg"
  }
 };

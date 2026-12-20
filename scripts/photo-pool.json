@@ -1330,9 +1330,17 @@
     "bar Buenos Aires interior",
     "rooftop bar",
     "restaurant table setting",
-    "empanadas horno"
+    "empanadas horno",
+    "coffee and croissant",
+    "sandwich de miga",
+    "café cortado mesa",
+    "bar counter bottles",
+    "tostado jamón queso",
+    "tapas bar",
+    "dulce de leche postre",
+    "café con churros"
    ],
-   "count": 41,
+   "count": 47,
    "maxPorConsulta": 1,
    "exclude": [
     "Pizza Sbarro, a una cuadra del Obelisco, Buenos Aires (Argentina).jpg",
@@ -1372,7 +1380,12 @@
     "Gowanus23.JPG",
     "Alpine beer (14685013808).jpg",
     "DefPuebloCABA - Cafe Roma Bar Notable.jpg",
-    "Fugazzetta pizza served at \"El Cuartito\" Pizzería (Buenos Aires, Argentina).jpg"
+    "Fugazzetta pizza served at \"El Cuartito\" Pizzería (Buenos Aires, Argentina).jpg",
+    "DSC 7076 A group of friends enjoy dinner and conversation around a table at a cozy restaurant with wine glasses plates and a wall-mounted wine rack in the background.jpg",
+    "Carbón vegetal para chorizos a la parrilla en asado argentino.jpg",
+    "El Viejo Buzón, Buenos Aires (2026).jpg",
+    "Ice cream in cones.jpg",
+    "Freddo helados y bar en saavedra.jpg"
    ],
    "elegidas": [
     "Asado argentino a la parrilla con chorizos y achuras.jpg",
@@ -1886,6 +1899,15 @@
     "Parque Tres de Febrero Palermo verano"
    ],
    "count": 1
+  },
+  "blog-alquiler-de-juegos-de-mesa-en-buenos-aires": {
+   "queries": [
+    "Ticket to Ride board game"
+   ],
+   "count": 1,
+   "elegidas": [
+    "Ticket to Ride at JunaCon V.jpg"
+   ]
   }
  }
 }

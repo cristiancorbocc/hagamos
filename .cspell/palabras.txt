@@ -915,3 +915,5 @@ montos
 despejá
 tené
 sacales
+peceto
+lomito

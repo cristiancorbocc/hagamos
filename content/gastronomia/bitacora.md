@@ -3,6 +3,14 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-20 — curador gastronómico (corrida diaria)
+
+- **Sumados (4):** El Viejo Buzón (Caballito, café y bar, Bar Notable, foto exacta de Commons CC BY-SA), Café Roma (Balvanera, pizzería, Bar Notable), Paulín (San Nicolás, café y bar, abierto desde 1988) y El Símbolo (Almagro, café y bar, sin sello; la fecha de 1954 sale solo de Canal26 y el texto lo dice así). Total: 756. Fuentes abiertas hoy: Turismo BA de los cuatro; Canal26 (22/08/2025) Viejo Buzón, Interpatagonia Café Roma, Canal26 (01/08/2026) Paulín y Canal26 (06/05/2026) El Símbolo. Coordenadas de Nominatim. Discrepancia sin afirmar: origen del Viejo Buzón (panadería de hace más de un siglo vs. 1987).
+- **Banco de referencia ampliado:** `ref-gastronomia` pasa de 41 a 47 fotos (se descartaron una con gente, una de un local puntual y una de otro Viejo Buzón usada como foto exacta). Con eso `referencia.test.ts` vuelve a pasar. Se repuso en `photo-pool.json` el banco del blog de juegos de mesa, que faltaba en el archivo y rompía el test de portadas al regenerar.
+- **Re-verificados (3):** Acuario Bar (Time Out 21/01/2026 y Culinary Backstreets 22/09/2025), Bocanada (Time Out 21/01/2026 y La Nación 06/10/2025; esta no aclara si sigue abierto) y Café Cortázar (Gobierno de la Ciudad 13/08/2026 e Infobae 02/11/2025).
+- **Salió:** nadie.
+- **Candidatos para mañana (24):** José El Carnicero, Nika, Osaka, Uni Omakase, Gardiner, Los Maestros, Kalis Pizza, Nuvola, Café Ocho Esquinas (falta fuente reciente) y los barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati). Hoy no se buscó en esos barrios: la tanda fue de 4 por tiempo.
+
 ## 2026-12-19 — curador gastronómico
 
 - **Sumados (0):** `npm run check` falló por `referencia.test.ts` (752 fotos distintas de 756 lugares): el banco de referencia de comer (`ref-gastronomia`, 41 fotos) no alcanza para 4 lugares más con `photo: false`, y Wikimedia Commons no respondió hoy para buscar fotos exactas. Se descartaron los cambios de código. Estaban listos y con fuentes abiertas hoy: El Viejo Buzón (Caballito, Bar Notable), Café Roma (Balvanera, Bar Notable), Paulín (San Nicolás, abierto desde 1988) y El Símbolo (Almagro, desde 1954 según Canal26).
