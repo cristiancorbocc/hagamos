@@ -1,0 +1,436 @@
+{
+ "stem": "reserva-mito-parque-las-heras",
+ "molde": "mito-o-verdad",
+ "tipo": "segmentos",
+ "componente": "mito",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Heavy Interlude",
+  "credito": "Música: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/article/3-secretos-que-esconde-la-ciudad-de-buenos-aires (leída 20/12/2026: la Penitenciaría Nacional se inauguró el 28/5/1877 con 300 presos del Cabildo; modelo panóptico y sistema auburniano: presos con número, celdas individuales, trabajo de día sin hablar entre sí; el 5/2/1962 se izó la bandera entre los escombros; el parque Las Heras se construyó sobre los escombros de la penitenciaría)",
+  "https://www.canal26.com/historia/2026/01/09/de-un-tenebroso-pasado-a-convertirse-en-el-pulmon-verde-de-palermo-el-gigante-parque-que-supo-ser-una-carcel-de-maxima-seguridad/ (leída 20/12/2026: en 1983 la zona se declaró oficialmente parque urbano y después vinieron las obras de parquización; fuente secundaria, coincide con el trabajo académico de la FADU-UBA que ubica el parque en los años 80)"
+ ],
+ "fotos": {
+  "pa": {
+   "file": "ParqueLasHeras-BuenosAires.jpg"
+  },
+  "pb": {
+   "file": "Las Heras Park 1000540.jpg"
+  },
+  "pc": {
+   "file": "Parque Las Heras (Las Heras y Cnel. Díaz).JPG"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿Cuánto sabés del Parque Las Heras, en Palermo? Tres frases. Contá cuántas acertás."
+  },
+  {
+   "k": "c1",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "El Parque Las Heras fue una cárcel. ¿Mito o verdad?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Verdad. Ahí funcionó la Penitenciaría Nacional, inaugurada en 1877. La derribaron en 1962."
+  },
+  {
+   "k": "c2",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "Los presos charlaban todo el día. ¿Mito o verdad?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mito. Celda individual, un número en vez de nombre y trabajo de día sin hablar con nadie."
+  },
+  {
+   "k": "c3",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "La derribaron y ahí mismo nació el parque. ¿Mito o verdad?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mito. Recién en 1983 lo declararon parque urbano. Veintiún años después."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y comentá cuántas acertaste."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más lugares así, link en el perfil. chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 8,
+  "albus": "salta",
+  "intro": {
+   "lineas": [
+    "PARQUE LAS HERAS",
+    "¿CUÁNTAS ACERTÁS?"
+   ],
+   "tiempos": [
+    "@intro:Parque",
+    "@intro:Contá"
+   ]
+  },
+  "items": [
+   {
+    "titular": [
+     "EL PARQUE",
+     "FUE UNA",
+     "CÁRCEL"
+    ],
+    "veredicto": "VERDAD",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1877",
+      "PENITENCIARÍA"
+     ],
+     [
+      "1962",
+      "LA DERRIBAN"
+     ]
+    ],
+    "sello": "FUE UN PENAL",
+    "planos": [
+     {
+      "src": "@foto:pa",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.41
+      },
+      "credito": "@credito:pa"
+     },
+     {
+      "src": "@foto:pb",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pb"
+     },
+     {
+      "src": "@foto:pc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pc"
+     },
+     {
+      "src": "@foto:pa",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.41,
+       "w": 0.29
+      },
+      "credito": "@credito:pa"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1:Verdad-1.95",
+    "tVer": "@v1",
+    "tClave": "@v1:1877",
+    "tFin": "@c2"
+   },
+   {
+    "titular": [
+     "LOS PRESOS",
+     "CHARLABAN",
+     "TODO EL DÍA"
+    ],
+    "veredicto": "MITO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "CELDA",
+      "INDIVIDUAL"
+     ],
+     [
+      "PRESO",
+      "UN NÚMERO"
+     ]
+    ],
+    "sello": "SIN HABLAR",
+    "planos": [
+     {
+      "src": "@foto:pb",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.41
+      },
+      "credito": "@credito:pb"
+     },
+     {
+      "src": "@foto:pa",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pa"
+     },
+     {
+      "src": "@foto:pc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pc"
+     },
+     {
+      "src": "@foto:pb",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.41,
+       "w": 0.29
+      },
+      "credito": "@credito:pb"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2:Mito-1.95",
+    "tVer": "@v2",
+    "tClave": "@v2:número",
+    "tFin": "@c3"
+   },
+   {
+    "titular": [
+     "PARQUE",
+     "APENAS LA",
+     "DERRIBAN"
+    ],
+    "veredicto": "MITO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1962",
+      "LA DERRIBAN"
+     ],
+     [
+      "1983",
+      "PARQUE URBANO"
+     ]
+    ],
+    "sello": "21 AÑOS DESPUÉS",
+    "planos": [
+     {
+      "src": "@foto:pc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.41
+      },
+      "credito": "@credito:pc"
+     },
+     {
+      "src": "@foto:pb",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pb"
+     },
+     {
+      "src": "@foto:pa",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pa"
+     },
+     {
+      "src": "@foto:pc",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.41,
+       "w": 0.29
+      },
+      "credito": "@credito:pc"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3:Mito-1.95",
+    "tVer": "@v3",
+    "tClave": "@v3:1983",
+    "tFin": "@fin"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO Y",
+    "COMENTÁ"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más lugares así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Sabías que el Parque Las Heras fue una cárcel? Contá cuántas acertás."
+    },
+    {
+     "k": "c1",
+     "texto": "¿Fue una cárcel?"
+    },
+    {
+     "k": "v1",
+     "texto": "Verdad. Desde 1877 hasta 1962."
+    },
+    {
+     "k": "c2",
+     "texto": "¿Los presos charlaban?"
+    },
+    {
+     "k": "v2",
+     "texto": "Mito. Silencio total, solo un número."
+    },
+    {
+     "k": "c3",
+     "texto": "¿Parque apenas la derribaron?"
+    },
+    {
+     "k": "v3",
+     "texto": "Mito. Tardó hasta 1983."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Cuántas acertaste?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Parque Las Heras. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "v1",
+     "texto": "Verdad. La Penitenciaría Nacional se inauguró en 1877 con trescientos presos que venían del Cabildo. La derribaron en 1962."
+    },
+    {
+     "k": "v2",
+     "texto": "Mito. Seguía el modelo panóptico: celda individual, un número en vez de nombre y trabajo de día sin poder hablar entre ellos."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo y contá en comentarios cuántas acertaste. Suscribite y mirá el próximo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

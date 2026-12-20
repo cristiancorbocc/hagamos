@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-23",
+  "publishAt": "12:30",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "papel",
+  "music": "ninguna",
+  "atemporal": true,
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "youtube": {
+    "title": "¿Mito o verdad? El Parque Las Heras fue una cárcel #Shorts",
+    "description": "Parque Las Heras, en Palermo: qué es verdad y qué es mito de su pasado como cárcel. Ficha del lugar: https://www.chehagamos.com/lugares/parque-las-heras\n\nMúsica: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-las-heras",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, armado solo en GitHub: Parque Las Heras, de cárcel a parque.",
+    "musica": "Música: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/article/3-secretos-que-esconde-la-ciudad-de-buenos-aires",
+    "https://www.canal26.com/historia/2026/01/09/de-un-tenebroso-pasado-a-convertirse-en-el-pulmon-verde-de-palermo-el-gigante-parque-que-supo-ser-una-carcel-de-maxima-seguridad/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "Parque Las Heras"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuánto sabés del Parque Las Heras, en Palermo? Tres frases, contá cuántas acertás.\n\n1. Fue una cárcel: VERDAD (la Penitenciaría Nacional, inaugurada en 1877, derribada en 1962).\n2. Los presos charlaban todo el día: MITO (celda individual, un número y trabajo de día sin hablar).\n3. Lo hicieron parque apenas la derribaron: MITO (se declaró parque urbano en 1983).\n\nGuardalo y comentá cuántas acertaste. Link en el perfil: la ficha del lugar y más ideas en la web.\n\n#buenosaires #palermo #mitooverdad #parquelasheras\n\nMúsica: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "El Parque Las Heras fue una cárcel. Verdad: ahí funcionó la Penitenciaría Nacional, inaugurada en 1877 y derribada en 1962. Los presos no charlaban: celda individual, un número y trabajo sin hablar. Y no fue parque enseguida: recién en 1983 se declaró parque urbano. Ficha del lugar: https://www.chehagamos.com/lugares/parque-las-heras\n\nMúsica: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad? El Parque Las Heras",
+    "caption": "¿Sabías que el Parque Las Heras fue una cárcel? Contá cuántas acertás. Link en el perfil: la ficha del lugar y más planes en la web. #buenosaires #palermo #mitooverdad\n\nMúsica: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  }
+}
