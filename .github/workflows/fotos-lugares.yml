@@ -1,0 +1,87 @@
+# Robot de fotos de lugares (Commons) en dos pasos. Los agentes de la nube no llegan a Commons; GitHub Actions sí.
+#  A) Todos los días 07:40 UTC (04:40 de Buenos Aires): busca hasta 15 lugares sin foto propia y deja hasta 3 candidatas
+#     de Commons por lugar en content/fotos/candidatas.json + la hoja content/fotos/hoja-<fecha>.jpg (scripts/fotos-candidatas.mjs).
+#  B) Cuando entra a main un cambio en content/fotos/aprobadas.json (lo escribe quien MIRÓ la hoja: la rutina de mejora
+#     diaria de las 09:00): baja las elegidas, corre `npm run check`, commitea, pushea y pide la subida a Cloudflare.
+# Solo toca content/fotos en el paso A. Sin secretos: usa el GITHUB_TOKEN del repo. Criterio en docs/RUTINAS_NUBE.md.
+# Para apagarlo: GitHub → Actions → "Fotos de lugares" → "Disable workflow".
+name: Fotos de lugares
+
+on:
+  schedule:
+    - cron: '40 7 * * *'
+  push:
+    branches: [main]
+    paths:
+      - content/fotos/aprobadas.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotos-lugares
+  cancel-in-progress: false
+
+jobs:
+  candidatas:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Buscar candidatas en Commons
+        run: node scripts/fotos-candidatas.mjs
+      - name: Guardar si hay candidatas nuevas
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- content/fotos
+          if git diff --cached --quiet; then
+            echo "Sin candidatas nuevas."
+            exit 0
+          fi
+          git config user.name "hagamos-fotos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fotos: candidatas del día [skip ci]"
+          node scripts/lib/git-token.mjs empujar
+
+  aplicar:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Aplicar las fotos aprobadas
+        run: node scripts/fotos-aplicar.mjs
+      - name: Verificar (npm run check)
+        run: npm run check
+      - name: Guardar y pedir la subida
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+          SUBIDA_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- content/fotos scripts/place-photos.json src/places/photos.ts public/lugares
+          if git diff --cached --quiet; then
+            echo "Nada que guardar."
+            exit 0
+          fi
+          git config user.name "hagamos-fotos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fotos: aprobadas aplicadas a los lugares"
+          node scripts/lib/git-token.mjs empujar
+          node scripts/subida/cloudflare.mjs avisar "fotos de lugares"
