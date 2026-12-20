@@ -1,0 +1,90 @@
+{
+ "fotos": {
+  "co1": {
+   "medida": [
+    874,
+    596
+   ],
+   "autor": "Desconocido",
+   "lic": "Public domain",
+   "archivo": "Colectivo Buenos Aires 1930.jpg"
+  },
+  "co2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Colectivo 92 - 120209 153806.jpg"
+  },
+  "co3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Ermell",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Buenos-Aires-Colectivo 1030969.jpg"
+  },
+  "dl1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "audinou from Paris, France",
+   "lic": "CC BY 2.0",
+   "archivo": "DulceDeLeche.jpg"
+  },
+  "dl2": {
+   "medida": [
+    800,
+    600
+   ],
+   "autor": "Joy",
+   "lic": "CC BY 2.0",
+   "archivo": "Dulce de leche cuchareado.jpg"
+  },
+  "dl3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Pequeño mar",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Flan con dulce de leche y crema.jpg"
+  },
+  "bi1": {
+   "medida": [
+    1659,
+    2191
+   ],
+   "autor": "Unknown authorUnknown author",
+   "lic": "Public domain",
+   "archivo": "Bolígrafo marca birome I.jpg"
+  },
+  "bi2": {
+   "medida": [
+    2001,
+    1412
+   ],
+   "autor": "Daniel Schwen",
+   "lic": "CC BY-SA 2.5",
+   "archivo": "Macro Biro writing2.jpg"
+  },
+  "bi3": {
+   "medida": [
+    1488,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Biromes - bolígrafos - ballpens diversos.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hep Cats",
+  "credito": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
