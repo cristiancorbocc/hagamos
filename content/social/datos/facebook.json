@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-20T18:05:22.423Z",
+  "fetchedAt": "2026-12-20T18:34:30.206Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112086937566504",
+      "createdAt": "2026-12-20T18:34:02+0000",
+      "url": "https://www.facebook.com/reel/1962815638032443/",
+      "text": "El Puente de la Mujer, de Santiago Calatrava, se inauguró en diciembre de 2001 en Puerto Madero:\n170 metros de largo y una parte central que gira 90 grados para",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112032805566504",
       "createdAt": "2026-12-20T15:32:19+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-17T15:30:51+0000",
       "url": "https://www.facebook.com/reel/1180623851186746/",
       "text": "¿Helado de 1933 o de 1965? A: La Flor de Almagro, de interés cultural. B: Tino, en el mismo local de Díaz Vélez desde 1965.\nComentá A o B. Las dos acá: https://",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110877895566504",
-      "createdAt": "2026-12-17T11:00:50+0000",
-      "url": "https://www.facebook.com/reel/1728340972142029/",
-      "text": "Desde Constitución llegás en tren a La Plata, la ciudad planificada de 1882:\nla Catedral neogótica, el Museo de La Plata en el Paseo del Bosque y la Casa Curutc",
       "reactions": 0,
       "comments": 0,
       "shares": 0

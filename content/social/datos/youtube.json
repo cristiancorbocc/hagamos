@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-20T18:05:22.877Z",
+  "fetchedAt": "2026-12-20T18:34:30.680Z",
   "account": {
     "viewCount": "13689",
     "subscriberCount": "15",
     "hiddenSubscriberCount": false,
-    "videoCount": "109"
+    "videoCount": "110"
   },
   "videos": [
+    {
+      "id": "zAw-tjWEhs8",
+      "title": "El Puente de la Mujer en números: 170 metros y gira 90 grados #Shorts",
+      "publishedAt": "2026-12-20T18:33:48Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "ZsosOFBN9Gs",
       "title": "¿Parque Centenario o Parque Rivadavia? #Shorts",
       "publishedAt": "2026-12-20T15:32:05Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "8",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "1913: el primer subte de Latinoamérica ya era porteño #Shorts",
       "publishedAt": "2026-12-19T21:31:56Z",
       "privacy": "public",
-      "viewCount": "175",
+      "viewCount": "178",
       "likeCount": "6",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "¿Qué hay para hacer hoy en Buenos Aires? La agenda | Che, hagamos",
       "publishedAt": "2026-12-19T11:02:06Z",
       "privacy": "public",
-      "viewCount": "2",
+      "viewCount": "3",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -244,17 +255,6 @@
       "privacy": "public",
       "viewCount": "290",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "zTqD-zcFtiU",
-      "title": "Buenos Aires tiene más de 19 mil jacarandás #Shorts",
-      "publishedAt": "2026-12-17T21:30:17Z",
-      "privacy": "public",
-      "viewCount": "781",
-      "likeCount": "12",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
