@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-20T13:45:19.390Z",
+  "fetchedAt": "2026-12-20T15:33:18.091Z",
   "account": {
-    "viewCount": "13169",
+    "viewCount": "13689",
     "subscriberCount": "15",
     "hiddenSubscriberCount": false,
-    "videoCount": "108"
+    "videoCount": "109"
   },
   "videos": [
+    {
+      "id": "ZsosOFBN9Gs",
+      "title": "¿Parque Centenario o Parque Rivadavia? #Shorts",
+      "publishedAt": "2026-12-20T15:32:05Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "pGKZ1NCEpKM",
       "title": "¿Qué hay para hacer cerca tuyo? El mapa de Buenos Aires | Che, hagamos",
@@ -34,7 +45,7 @@
       "title": "El Rosedal un domingo, sin sufrir #Shorts",
       "publishedAt": "2026-12-20T01:02:47Z",
       "privacy": "public",
-      "viewCount": "59",
+      "viewCount": "57",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "1913: el primer subte de Latinoamérica ya era porteño #Shorts",
       "publishedAt": "2026-12-19T21:31:56Z",
       "privacy": "public",
-      "viewCount": "126",
+      "viewCount": "124",
       "likeCount": "5",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "El Jardín Japonés sin sufrir #Shorts",
       "publishedAt": "2026-12-19T18:31:39Z",
       "privacy": "public",
-      "viewCount": "104",
+      "viewCount": "100",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts",
       "publishedAt": "2026-12-19T11:01:13Z",
       "privacy": "public",
-      "viewCount": "255",
+      "viewCount": "274",
       "likeCount": "3",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -122,7 +133,7 @@
       "title": "¿Bombonera o Monumental? Sin tibios #Shorts",
       "publishedAt": "2026-12-18T23:32:07Z",
       "privacy": "public",
-      "viewCount": "870",
+      "viewCount": "867",
       "likeCount": "15",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -244,17 +255,6 @@
       "privacy": "public",
       "viewCount": "781",
       "likeCount": "12",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "OFzsr5YFaDs",
-      "title": "Cómo subir al Mirador del Obelisco sin sufrir #Shorts",
-      "publishedAt": "2026-12-17T18:31:38Z",
-      "privacy": "public",
-      "viewCount": "903",
-      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

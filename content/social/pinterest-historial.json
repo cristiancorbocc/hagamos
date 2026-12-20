@@ -310,5 +310,17 @@
     "url": "https://www.pinterest.com/pin/222787512813900352/",
     "sandbox": true,
     "at": "2026-12-20T13:30:48.468Z"
+  },
+  {
+    "clave": "/lugares/tipo/pizzerias#a",
+    "path": "/lugares/tipo/pizzerias",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "comer",
+    "id": "222787512813902105",
+    "url": "https://www.pinterest.com/pin/222787512813902105/",
+    "sandbox": true,
+    "at": "2026-12-20T15:33:53.512Z"
   }
 ]

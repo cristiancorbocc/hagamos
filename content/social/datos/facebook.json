@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-20T13:45:18.715Z",
+  "fetchedAt": "2026-12-20T15:33:17.512Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112032805566504",
+      "createdAt": "2026-12-20T15:32:19+0000",
+      "url": "https://www.facebook.com/reel/29477302745212388/",
+      "text": "¿Parque Centenario o Parque Rivadavia? Lago, anfiteatro y observatorio contra feria de libros y discos usados. Contanos:\n¿A o B? Más planes así: https://www.che",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111958909566504",
       "createdAt": "2026-12-20T11:00:50+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-17T11:00:50+0000",
       "url": "https://www.facebook.com/reel/1728340972142029/",
       "text": "Desde Constitución llegás en tren a La Plata, la ciudad planificada de 1882:\nla Catedral neogótica, el Museo de La Plata en el Paseo del Bosque y la Casa Curutc",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110716291566504",
-      "createdAt": "2026-12-17T01:00:07+0000",
-      "url": "https://www.facebook.com/reel/1544320207559066/",
-      "text": "¿Qué hay para hacer hoy en Buenos Aires?\nTeatro, música en vivo, cine, ferias y planes gratis, con dónde es y de dónde sale cada dato. Se actualiza todos los dí",
       "reactions": 0,
       "comments": 0,
       "shares": 0

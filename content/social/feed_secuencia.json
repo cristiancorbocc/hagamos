@@ -3,20 +3,6 @@
  "actualizado": "2026-12-20",
  "entradas": [
   {
-   "stem": "2026-12-10-7",
-   "date": "2026-12-10",
-   "publishAt": "18:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "Monserrat",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-11T01:13:56.237Z"
-  },
-  {
    "stem": "2026-12-10-8",
    "date": "2026-12-10",
    "publishAt": "20:30",
@@ -952,7 +938,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T13:45:16.475Z"
+   "at": "2026-12-20T15:33:16.609Z"
   },
   {
    "stem": "2026-12-20-9",
@@ -967,6 +953,20 @@
    "serie": "finde-en-caba",
    "estado": "planificada",
    "at": "2026-12-20T03:30:31.590Z"
+  },
+  {
+   "stem": "2026-12-20",
+   "date": "2026-12-20",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-20T15:33:16.577Z"
   },
   {
    "stem": "2026-12-20-6",
