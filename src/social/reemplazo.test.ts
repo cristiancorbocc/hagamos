@@ -121,7 +121,7 @@ describe('pieza pendiente que cita un evento que ya no está en la agenda', () =
       escribir(join(dirs.publicado, '2026-12-11-3.json'), { instagram: { id: '1' } });
       escribir(join(dirs.reserva, 'duelo-pizza.json'), { reserva: 'Duelo de pizzerías', link: 'https://www.chehagamos.com/lugares', voz: { bloques: ['¡Fugazzeta o muzza!'] } });
       escribir(join(dirs.reserva, 'museos-lluvia.json'), { reserva: 'Si llueve', link: 'https://www.chehagamos.com/lugares' });
-      const opciones = (log: string[], prueba = false) => ({ dirs, prueba, agenda: [], hoy: '2026-12-10', validar: () => [], contexto: () => ({}), log: (m: string) => log.push(m) });
+      const opciones = (log: string[], prueba = false) => ({ dirs, prueba, agenda: [], hoy: '2026-12-10', validar: () => [], sirve: () => true, contexto: () => ({}), log: (m: string) => log.push(m) });
 
       // --prueba: informa sin escribir.
       expect(reemplazarDia('2026-12-11', opciones([], true)).hechos).toEqual(['2026-12-11']);

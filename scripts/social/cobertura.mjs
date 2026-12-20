@@ -13,7 +13,7 @@ import { placasAlDia } from './calidad.mjs';
 import { ZONAS_VERSION, yaPublicada } from './zonas-seguras.mjs';
 import { mapaRealSvg } from './mapa-real.mjs';
 import { leerFeriados } from './contexto-temporal.mjs';
-import { leerReservas, piezaDeReserva } from './reemplazo.mjs';
+import { MINIMO_RESERVAS, leerReservas, piezaDeReserva, reservaSirve, reservasQueSirven } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
 
 export const ANTICIPACION_HORAS = 24;
@@ -130,7 +130,7 @@ export function zonasViejas(nowMs, { stems, leer, vieja = placasZonasViejas, pub
  */
 export const DIAS_AVISO_FERIADO = 30;
 export const MIN_RESERVAS_FERIADO = 2;
-export function reservasFeriados(nowMs, { feriados = leerFeriados(), reservas = leerReservas(), validar = validatePost, dias = DIAS_AVISO_FERIADO } = {}) {
+export function reservasFeriados(nowMs, { feriados = leerFeriados(), reservas = leerReservas().filter((r) => reservaSirve(r)), validar = validatePost, dias = DIAS_AVISO_FERIADO } = {}) {
   const hoy = enBA(nowMs).fecha;
   const hasta = sumarDia(hoy, dias);
   return Object.keys(feriados)
@@ -143,7 +143,10 @@ export function reservasFeriados(nowMs, { feriados = leerFeriados(), reservas = 
     });
 }
 
-export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes = [], pasado = []) {
+/** Qué pedirle a la rutina cuando hay menos de MINIMO_RESERVAS reservas que sirven. */
+export const faltanReservas = (n) => `Escribí HOY ${Math.max(MINIMO_RESERVAS - n, 0)} reservas (molde, atemporales, al aire libre o con abreFeriado si viene un feriado)`;
+
+export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes = [], pasado = [], reservas = null) {
   const { fecha, hora } = enBA(nowMs);
   const total = turnosEnVentana(nowMs, horas).length;
   const L = [`# Cobertura de la cola (${fecha} ${hora} de Buenos Aires)`, '', `> Lo escribe \`node scripts/social/cobertura.mjs\`. Regla del dueño (07/12/2026): todo turno de las próximas ${horas} h tiene su pieza lista y validada.`, ''];
@@ -155,6 +158,11 @@ export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes 
   if (pasado.length) {
     L.push('', `## Para escribir HOY: pasado mañana (${pasado[0].fecha}) tiene ${pasado.length} turnos sin pieza`, '', 'Escribilos en esta corrida con `remotion/moldes/auto/BRIEF_AGENTE.md` (pieza + cola en el mismo commit):', '');
     for (const t of pasado) L.push(`- ${t.hora} → cola/${t.stem}.json`);
+  }
+  if (reservas) {
+    L.push('', `## Reservas que sirven: ${reservas.length} de ${MINIMO_RESERVAS}`, '');
+    L.push(reservas.length ? `Listas: ${reservas.map((r) => r.id).join(', ')}.` : 'No hay ninguna lista.');
+    if (reservas.length < MINIMO_RESERVAS) L.push('', `**${faltanReservas(reservas.length)}**`);
   }
   if (feriadosRes.length) {
     L.push('', `## Reservas para feriados (próximos ${DIAS_AVISO_FERIADO} días; mínimo ${MIN_RESERVAS_FERIADO} que validen)`, '');
@@ -181,7 +189,9 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
   const falta = faltantes(now, { horas, leer, placas: tienePlacas });
   const fer = reservasFeriados(now);
   const pasado = pasadoMananaSinPieza(now, leer);
-  writeFileSync(REPORTE, reporteMd(now, falta, horas, fer, pasado));
+  const reservas = reservasQueSirven(now);
+  writeFileSync(REPORTE, reporteMd(now, falta, horas, fer, pasado, reservas));
+  if (reservas.length < MINIMO_RESERVAS) console.log(`::warning::Reservas que sirven: ${reservas.length} de ${MINIMO_RESERVAS}. ${faltanReservas(reservas.length)}`);
   if (pasado.length) console.log(`::warning::pasado mañana (${pasado[0].fecha}) tiene ${pasado.length} turnos sin pieza: escribilos hoy (${pasado.map((t) => t.hora).join(', ')})`);
   for (const x of fer.filter((y) => y.sirven.length < MIN_RESERVAS_FERIADO)) console.log(`::warning::feriado ${x.fecha} (${x.nombre}): solo ${x.sirven.length} reservas validan; escribí reservas al aire libre o con "abreFeriado" en content/social/reserva/`);
   for (const f of falta) console.log(`::warning::cola a menos de ${horas} h sin pieza lista: ${f.fecha} ${f.hora} (${f.stem}) ${f.problema}`);

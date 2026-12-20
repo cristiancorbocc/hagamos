@@ -108,7 +108,7 @@ describe('las redes usan la agenda que muestra el sitio', () => {
       escribir(join(dirs.cola, '2026-12-11-6.json'), { ...pieza('cur-jazz-terraza'), publishAt: '15:30' });
       escribir(join(dirs.reserva, 'duelo-pizza.json'), { reserva: 'Duelo de pizzerías', link: 'https://www.chehagamos.com/lugares', voz: { bloques: ['¡Fugazzeta o muzza!'] } });
       const log: string[] = [];
-      const { hechos } = reemplazarDia('2026-12-11', { dirs, agenda, hoy: '2026-12-10', validar: () => [], contexto: () => ({}), log: (m: string) => log.push(m) });
+      const { hechos } = reemplazarDia('2026-12-11', { dirs, agenda, hoy: '2026-12-10', validar: () => [], sirve: () => true, contexto: () => ({}), log: (m: string) => log.push(m) });
       expect(hechos).toEqual(['2026-12-11']);
       expect(leer(join(dirs.cola, '2026-12-11.json'))).toMatchObject({ date: '2026-12-11', publishAt: '12:30', link: 'https://www.chehagamos.com/lugares', reemplazo: { reserva: 'duelo-pizza' } });
       expect(leer(join(dirs.reemplazadas, '2026-12-11.json')).motivoReemplazo).toBe(MOTIVO);

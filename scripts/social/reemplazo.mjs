@@ -12,7 +12,7 @@
 // Desde el 09/12/2026 (auditoría, CUR-01/ING-01/AUT-07/RED-17) el evento que desaparece de la agenda lo resuelve este
 // paso y no src/social/cola.test.ts, que rompía el check de todo el repo.
 //   node scripts/social/reemplazo.mjs hoy|AAAA-MM-DD [--prueba]   → imprime los stems reemplazados (uno por línea)
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { contextoTemporal } from './contexto-temporal.mjs';
 import { baEpoch, copiaQueSeVe, leerAgenda, vigencia } from './threads.mjs';
 import { SLOT_STEM, esPiezaDelDueno, faltantesEnAgenda, queueStems, slotsFor, validatePost } from './validate.mjs';
@@ -26,6 +26,10 @@ export const USADAS = `${RESERVA}/usadas.json`;
 export const REEMPLAZADAS = 'content/social/reemplazadas';
 export const COLA = 'content/social/cola';
 export const PUBLICADO = 'content/social/publicado';
+/** Dónde viven los videos (de las reservas y de las piezas del día). */
+export const VIDEOS = 'public/redes/v';
+/** Los cortes por red que acompañan al video principal (dueño 19/12/2026). */
+export const CORTES = ['tiktok', 'youtube'];
 /** Una reserva no se repite antes de estos días (misma vara que los visuales). */
 export const DIAS_SIN_REPETIR_RESERVA = 45;
 /** Mínimo de reservas listas: por debajo, el guardián y la rutina de redes avisan para escribir más. */
@@ -64,6 +68,22 @@ export function motivoReemplazo(post, agenda, { stem, cola } = {}) {
   return motivos.length ? motivos.join(' · ') : null;
 }
 
+/** El stem del video de una reserva: `reserva-<slug>` (el mismo que su pieza en remotion/moldes/auto/piezas/). */
+export const stemDeReserva = (id) => `reserva-${id}`;
+
+/**
+ * ¿La reserva es un molde? (dueño 20/12/2026: las reservas sirven si son moldes con su video). Lleva "molde" y
+ * "piezaDelDueno" como cualquier pieza molde; una de formato viejo (sin molde) no sirve: validatePost no la frena y
+ * después rompía en la cola. @param {any} r
+ */
+export const esReservaMolde = (r) => typeof r?.molde === 'string' && r.molde !== '' && esPiezaDelDueno(r);
+
+/** ¿Tiene su video armado en public/redes/v/reserva-<slug>.mp4? Una reserva sin video no sirve. */
+export const reservaTieneVideo = (r, { videos = VIDEOS, existe = existsSync } = {}) => existe(`${videos}/${stemDeReserva(r.id)}.mp4`);
+
+/** Reserva que sirve: molde (no formato viejo) + con video. Lo demás (validatePost del turno, 45 días) lo ve elegirReserva. */
+export const reservaSirve = (r, o = {}) => esReservaMolde(r) && reservaTieneVideo(r, o);
+
 /** Reservas disponibles (no usadas en 45 días), en orden: las menos usadas y más viejas primero. */
 export function reservasDisponibles(reservas, usadas, dia) {
   const limite = new Date(Date.parse(`${dia}T12:00:00Z`) - DIAS_SIN_REPETIR_RESERVA * 864e5).toISOString().slice(0, 10);
@@ -87,13 +107,41 @@ export function piezaDeReserva(r, original, contexto = (o) => contextoTemporal({
 }
 
 /** Elige la primera reserva que valida para ese turno (contexto calendario, voz, rotación, repetidos). */
-export function elegirReserva(original, stem, { reservas, usadas, validar = validatePost, contexto }) {
-  for (const r of reservasDisponibles(reservas, usadas, original.date)) {
+export function elegirReserva(original, stem, { reservas, usadas, validar = validatePost, contexto, sirve = () => true }) {
+  for (const r of reservasDisponibles(reservas, usadas, original.date).filter((x) => sirve(x))) {
     const pieza = piezaDeReserva(r, original, contexto);
     const e = validar(pieza, { stem });
     if (!e.length) return { reserva: r, pieza };
   }
   return null;
+}
+
+/**
+ * Copia el video de la reserva (y su sello de calidad y los cortes por red si existen) al stem de la pieza del día:
+ * publish.mjs busca public/redes/v/<stem>.mp4. Devuelve los archivos copiados.
+ */
+export function copiarVideoDeReserva(id, stem, { videos = VIDEOS } = {}) {
+  const origen = stemDeReserva(id);
+  const copiados = [];
+  for (const ext of ['mp4', 'calidad.json', ...CORTES.map((c) => `${c}.mp4`)]) {
+    const de = `${videos}/${origen}.${ext}`;
+    if (!existsSync(de)) continue;
+    mkdirSync(videos, { recursive: true });
+    copyFileSync(de, `${videos}/${stem}.${ext}`);
+    copiados.push(`${stem}.${ext}`);
+  }
+  return copiados;
+}
+
+/**
+ * Reservas que sirven hoy (para la cobertura): molde con video y sin usar en 45 días. `nowMs` = instante.
+ * Para tests: dirs { reserva, usadas, videos }.
+ */
+export function reservasQueSirven(nowMs = Date.now(), { dirs = {} } = {}) {
+  const d = { reserva: RESERVA, usadas: USADAS, videos: VIDEOS, ...dirs };
+  const dia = new Date(nowMs - 3 * 3600e3).toISOString().slice(0, 10);
+  const todas = leerReservas(d.reserva).filter((r) => reservaSirve(r, { videos: d.videos }));
+  return reservasDisponibles(todas, leer(d.usadas, []), dia);
 }
 
 /** Minutos antes de un turno en que, si su pieza no existe (la rutina no la escribió), entra una reserva. */
@@ -127,8 +175,9 @@ export const leerReservas = (dir = RESERVA) =>
  * por `log` (stderr en el robot) y devuelve los stems cambiados y cuántas reservas quedan libres.
  * Para tests: dirs { cola, publicado, reemplazadas, reserva, usadas }, agenda, hoy y ahora (Buenos Aires), validar.
  */
-export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAgenda(), hoy, ahora, validar = validatePost, contexto, log = (m) => console.error(m) } = {}) {
-  const d = { cola: COLA, publicado: PUBLICADO, reemplazadas: REEMPLAZADAS, reserva: RESERVA, usadas: USADAS, ...dirs };
+export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAgenda(), hoy, ahora, validar = validatePost, contexto, sirve, log = (m) => console.error(m) } = {}) {
+  const d = { cola: COLA, publicado: PUBLICADO, reemplazadas: REEMPLAZADAS, reserva: RESERVA, usadas: USADAS, videos: VIDEOS, ...dirs };
+  sirve ??= (r) => reservaSirve(r, { videos: d.videos });
   const [hoyBA, ahoraBA] = ahoraEnBA();
   const reservas = leerReservas(d.reserva);
   const usadas = leer(d.usadas, []);
@@ -144,13 +193,16 @@ export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAge
     for (const { hora, stem } of turnosVacios(dia, queueStems(readdirSync(d.cola), dia), ahora ?? ahoraBA)) {
       if (yaResuelta(stem)) continue;
       const vacio = { date: dia, publishAt: hora, voz: { bloques: ['(turno sin pieza: la rutina no la escribió)'] } };
-      const elegido = elegirReserva(vacio, stem, { reservas, usadas, validar, contexto });
+      const elegido = elegirReserva(vacio, stem, { reservas, usadas, validar, contexto, sirve });
       if (!elegido) {
         log(`::error::el turno de las ${hora} (${stem}) no tiene pieza y ninguna reserva valida: escribí más en ${d.reserva}/`);
         continue;
       }
       log(`${stem} (${hora}): turno sin pieza → reserva ${elegido.reserva.id}`);
-      if (!prueba) writeFileSync(`${d.cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
+      if (!prueba) {
+        writeFileSync(`${d.cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
+        copiarVideoDeReserva(elegido.reserva.id, stem, { videos: d.videos });
+      }
       anotar(elegido.reserva, stem);
       hechos.push(stem);
     }
@@ -160,7 +212,7 @@ export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAge
     if (!post || post.reemplazo || yaResuelta(stem)) continue;
     const motivo = motivoReemplazo(post, agenda, { stem, cola: colaOrdenada(d.cola) });
     if (!motivo) continue;
-    const elegido = elegirReserva(post, stem, { reservas, usadas, validar, contexto });
+    const elegido = elegirReserva(post, stem, { reservas, usadas, validar, contexto, sirve });
     if (!elegido) {
       log(`::error::${stem} (${post.publishAt}) no llega (${motivo}) y no hay reserva que valide: escribí más en ${d.reserva}/`);
       continue;
@@ -170,11 +222,12 @@ export function reemplazarDia(dia, { prueba = false, dirs = {}, agenda = leerAge
       mkdirSync(d.reemplazadas, { recursive: true });
       writeFileSync(`${d.reemplazadas}/${stem}.json`, `${JSON.stringify({ ...post, motivoReemplazo: motivo }, null, 2)}\n`);
       writeFileSync(`${d.cola}/${stem}.json`, `${JSON.stringify(elegido.pieza, null, 2)}\n`);
+      copiarVideoDeReserva(elegido.reserva.id, stem, { videos: d.videos });
     }
     anotar(elegido.reserva, stem);
     hechos.push(stem);
   }
-  const libres = reservasDisponibles(reservas, usadas, dia).length;
+  const libres = reservasDisponibles(reservas.filter((r) => sirve(r)), usadas, dia).length;
   if (libres < MINIMO_RESERVAS) log(`::warning::quedan ${libres} reservas disponibles (mínimo ${MINIMO_RESERVAS}): escribí más en ${d.reserva}/`);
   return { hechos, libres };
 }

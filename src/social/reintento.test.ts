@@ -146,7 +146,7 @@ describe('reintento: la pieza ya no vale → reserva en ese turno extra', () => 
     const { dirs } = armar();
     const now = { date: '2026-12-12', time: '20:44' };
     const plan = planDelReintento({ now, ahoraMs: ms('2026-12-12', '20:44'), dirs, validar: nadaValido });
-    const nuevo = prepararReserva(plan, { now, dirs, validar: valida, contexto: () => ({}), log: () => {} });
+    const nuevo = prepararReserva(plan, { now, dirs, sirve: () => true, validar: valida, contexto: () => ({}), log: () => {} });
     expect(nuevo).toBe('2026-12-12-2');
     const pieza = JSON.parse(readFileSync(join(dirs.cola, '2026-12-12-2.json'), 'utf8'));
     expect(pieza).toMatchObject({ date: '2026-12-12', publishAt: '20:30', reemplazo: { reserva: 'museos-lluvia' } });
@@ -170,7 +170,7 @@ describe('reintento: la pieza ya no vale → reserva en ese turno extra', () => 
     expect(prepararReserva(plan, { now, dirs, validar: nadaValido, contexto: () => ({}), log: () => {} })).toBeNull();
     expect(existsSync(join(dirs.cola, '2026-12-12-2.json'))).toBe(false);
     for (const s of ['-2', '-5', '-9']) writeFileSync(join(dirs.cola, `2026-12-12${s}.json`), '{}');
-    expect(prepararReserva(plan, { now, dirs, validar: valida, contexto: () => ({}), log: () => {} })).toBeNull();
+    expect(prepararReserva(plan, { now, dirs, sirve: () => true, validar: valida, contexto: () => ({}), log: () => {} })).toBeNull();
     expect(pendientes({ now, ahoraMs: ms('2026-12-12', '20:44'), dirs }).map((p: { stem: string }) => p.stem)).toEqual(['2026-12-12']);
   });
 });
@@ -224,7 +224,7 @@ describe('reintento de YouTube y Threads (12/12/2026)', () => {
     const now = tarde;
     const plan = planDelReintento({ now, ahoraMs: ms('2026-12-12', '20:44'), dirs, validar: nadaValido, redes: TODAS });
     expect(plan).toMatchObject({ accion: 'reserva', red: 'youtube', problemas: ['evento vencido'] });
-    expect(prepararReserva(plan, { now, dirs, validar: valida, contexto: () => ({}), log: () => {} })).toBe('2026-12-12-2');
+    expect(prepararReserva(plan, { now, dirs, sirve: () => true, validar: valida, contexto: () => ({}), log: () => {} })).toBe('2026-12-12-2');
     const reg = JSON.parse(readFileSync(join(dirs.publicado, '2026-12-12-2.json'), 'utf8'));
     expect(reg.youtube).toBeUndefined();
     expect(reg.threads.omitido).toMatch(/solo en youtube/);

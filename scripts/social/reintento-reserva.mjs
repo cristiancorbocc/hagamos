@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { leerAgenda } from './threads.mjs';
 import { validatePost } from './validate.mjs';
-import { RESERVA, USADAS, elegirReserva, leerReservas } from './reemplazo.mjs';
+import { RESERVA, USADAS, VIDEOS, copiarVideoDeReserva, elegirReserva, leerReservas, reservaSirve } from './reemplazo.mjs';
 import { COLA, PUBLICADO, REINTENTO, STEMS_LIBRES, anotarReintento, pendientes, planDelReintento, redesListas } from './reintento.mjs';
 import { fechaBA, horaBA } from '../../src/lib/fechaBA.ts';
 
@@ -25,11 +25,12 @@ const escribir = (f, v) => {
  * Reemplaza la pieza pendiente por una reserva válida en este turno: la escribe en la cola con un archivo libre, deja
  * su registro marcado "omitido" en todas las redes menos la que faltaba y cierra la red de la original.
  * @param {any} plan acción 'reserva' de planDelReintento
- * @param {{ now: { date: string, time: string }, dirs?: Record<string, string>, prueba?: boolean, validar?: Function, contexto?: Function, log?: Function, reservas?: any[], usadas?: any[] }} o
+ * @param {{ now: { date: string, time: string }, dirs?: Record<string, string>, prueba?: boolean, validar?: Function, sirve?: Function, contexto?: Function, log?: Function, reservas?: any[], usadas?: any[] }} o
  * @returns {string | null} el stem nuevo, o null si no se pudo (la pieza sigue pendiente)
  */
-export function prepararReserva(plan, { now, dirs = {}, prueba = false, validar = validatePost, contexto, log = (/** @type {string} */ m) => console.error(m), reservas, usadas }) {
-  const d = { cola: COLA, publicado: PUBLICADO, reserva: RESERVA, usadas: USADAS, estado: REINTENTO, ...dirs };
+export function prepararReserva(plan, { now, dirs = {}, prueba = false, validar = validatePost, contexto, sirve, log = (/** @type {string} */ m) => console.error(m), reservas, usadas }) {
+  const d = { cola: COLA, publicado: PUBLICADO, reserva: RESERVA, usadas: USADAS, estado: REINTENTO, videos: VIDEOS, ...dirs };
+  sirve ??= (/** @type {any} */ r) => reservaSirve(r, { videos: d.videos });
   const libre = STEMS_LIBRES.map((s) => `${now.date}${s}`).find((s) => !existsSync(`${d.cola}/${s}.json`) && !existsSync(`${d.publicado}/${s}.json`));
   if (!libre) {
     log(`::warning::reintento de ${plan.stem} (${plan.red}): ya no vale (${plan.problemas.slice(0, 2).join(' · ')}) y no hay un archivo libre en la cola de hoy para una reserva; sigue pendiente`);
@@ -38,7 +39,7 @@ export function prepararReserva(plan, { now, dirs = {}, prueba = false, validar 
   const lista = reservas ?? leerReservas(d.reserva);
   const hechas = usadas ?? leer(d.usadas, []);
   const hueco = { date: now.date, publishAt: plan.turno.slice(11), voz: { bloques: [`(reintento de ${plan.stem} en ${plan.red})`] } };
-  const elegido = elegirReserva(hueco, libre, { reservas: lista, usadas: hechas, validar, contexto });
+  const elegido = elegirReserva(hueco, libre, { reservas: lista, usadas: hechas, validar, contexto, sirve });
   if (!elegido) {
     log(`::error::reintento de ${plan.stem} (${plan.red}): ya no vale (${plan.problemas.slice(0, 2).join(' · ')}) y ninguna reserva valida: escribí más en ${d.reserva}/`);
     return null;
@@ -47,6 +48,7 @@ export function prepararReserva(plan, { now, dirs = {}, prueba = false, validar 
   log(`${plan.stem} (${plan.red}): ya no vale (${plan.problemas.slice(0, 2).join(' · ')}) → reserva ${elegido.reserva.id} en ${libre}`);
   if (prueba) return libre;
   escribir(`${d.cola}/${libre}.json`, elegido.pieza);
+  copiarVideoDeReserva(elegido.reserva.id, libre, { videos: d.videos });
   const registro = Object.fromEntries(['instagram', 'facebook', 'tiktok', 'youtube', 'threads', 'x'].filter((r) => r !== plan.red).map((r) => [r, { omitido: `reintento de ${plan.stem}: esta reserva sale solo en ${plan.red}`, at }]));
   escribir(`${d.publicado}/${libre}.json`, registro);
   const original = leer(`${d.publicado}/${plan.stem}.json`, {});
