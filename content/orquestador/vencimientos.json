@@ -1,0 +1,5 @@
+{
+  "_como": "Solo nombres y fechas de vencimiento (AAAA-MM-DD), nunca valores. El parte avisa en ámbar a 30 días o menos y en rojo a 7 o vencido: avisar al dueño para renovarlo.",
+  "GH_SECRETS_TOKEN": "2027-12-06",
+  "Token del Worker reloj-redes": "2027-12-03"
+}

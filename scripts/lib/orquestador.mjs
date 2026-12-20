@@ -359,8 +359,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null, seguidores = null, pinterest = null }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, pinterest?.estado ?? VERDE, fallosRedes?.estado ?? VERDE, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, ...relojes.map((r) => r.estado));
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null, seguidores = null, pinterest = null, mediciones = null, vencimientos = null, estadoMd = null }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, pinterest?.estado ?? VERDE, fallosRedes?.estado ?? VERDE, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, mediciones?.estado ?? VERDE, vencimientos?.estado ?? VERDE, estadoMd?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -416,6 +416,10 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     ...kpi.filas.map(([k, v]) => `| ${k} | ${v} |`),
     ...(kpi.alertas.length ? ['', ...kpi.alertas.map((a) => `- ${AMARILLO} ${a}`)] : []),
     '',
+    ...(mediciones ? ['## Mediciones de hoy y vencidas', '', `- ${mediciones.estado} ${mediciones.nota}`, ...mediciones.filas.map((f) => `  - ${f}`), ''] : []),
+    ...(vencimientos || estadoMd
+      ? ['## Vencimientos y orden', '', ...(vencimientos ? [`- ${vencimientos.estado} Vencimiento de tokens: ${vencimientos.nota}`, ...vencimientos.filas.map((f) => `  - ${f}`)] : []), ...(estadoMd ? [`- ${estadoMd.estado} ESTADO.md: ${estadoMd.nota}`] : []), '']
+      : []),
     '## 👤 Para charlar con el dueño',
     '',
     ...(pedidos.length ? pedidos.map((p) => `- ${p}`) : ['- Nada pendiente que dependa del dueño.']),
@@ -423,4 +427,61 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
     '',
   ];
   return { general, md: L.join('\n') };
+}
+
+// Mediciones con fecha (content/orquestador/mediciones.json): lo que hay que mirar un día puntual y no se debe
+// olvidar. Ámbar el día que toca (y hasta 3 días después); rojo si lleva más de 3 días vencida.
+const sumarDiasISO = (f, n) => new Date(Date.parse(`${f}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+export const MEDICION_ROJO_DIAS = 3;
+
+export function evaluarMediciones(lista, hoy) {
+  const items = Array.isArray(lista) ? lista : (lista?.mediciones ?? []);
+  const toca = items.filter((m) => m && !m.hecha && m.fecha <= hoy);
+  const filas = toca.map((m) => {
+    const atraso = diasEntre(m.fecha, hoy);
+    const marca = atraso > MEDICION_ROJO_DIAS ? ROJO : AMARILLO;
+    return { marca, atraso, txt: `${marca} \`${m.id}\` (${m.fecha.slice(8, 10)}/${m.fecha.slice(5, 7)}${atraso > 0 ? `, vencida hace ${atraso} d` : ', es hoy'}): ${m.que} → ${m.como}` };
+  });
+  const estado = filas.length ? peor(...filas.map((f) => f.marca)) : VERDE;
+  return {
+    estado,
+    nota: filas.length ? `${filas.length} para mirar hoy o vencidas.` : 'ninguna para hoy ni vencida.',
+    filas: filas.map((f) => f.txt),
+  };
+}
+
+/** Cierra una medición: hecha + resultado. Si tiene cadaDias, no se cierra: la fecha avanza y vuelve a quedar pendiente. */
+export function cerrarMedicion(m, resultado) {
+  if (m.cadaDias) return { ...m, fecha: sumarDiasISO(m.fecha, m.cadaDias), hecha: false, resultado: null, ultimoResultado: resultado };
+  return { ...m, hecha: true, resultado };
+}
+
+// Vencimiento de tokens (content/orquestador/vencimientos.json): solo nombres y fechas, nunca valores.
+export const TOKEN_AMARILLO_DIAS = 30;
+export const TOKEN_ROJO_DIAS = 7;
+
+export function evaluarVencimientos(obj, hoy) {
+  const entradas = Object.entries(obj ?? {}).filter(([k, v]) => !k.startsWith('_') && typeof v === 'string');
+  const evaluadas = entradas.map(([nombre, fecha]) => {
+    const dias = diasEntre(hoy, fecha);
+    const marca = dias <= TOKEN_ROJO_DIAS ? ROJO : dias <= TOKEN_AMARILLO_DIAS ? AMARILLO : VERDE;
+    const cuando = dias < 0 ? `venció hace ${-dias} d` : dias === 0 ? 'vence hoy' : `vence en ${dias} d`;
+    return { marca, nombre, txt: `${marca} ${nombre}: ${cuando} (${fecha.slice(8, 10)}/${fecha.slice(5, 7)}/${fecha.slice(0, 4)})${marca === VERDE ? '' : ' → avisar al dueño para renovarlo (paso a paso en docs/RUTINAS_NUBE.md o con el skill security-audit)'}` };
+  });
+  const estado = evaluadas.length ? peor(...evaluadas.map((e) => e.marca)) : VERDE;
+  const aviso = evaluadas.filter((e) => e.marca !== VERDE);
+  return {
+    estado,
+    nota: aviso.length ? `${aviso.length} por renovar.` : `${evaluadas.length} al día.`,
+    filas: aviso.map((e) => e.txt),
+  };
+}
+
+// ESTADO.md tiene que quedar en ~120 líneas (regla de CLAUDE.md): ámbar si pasa de 130.
+export const ESTADO_MAX_LINEAS = 130;
+export function evaluarEstadoMd(texto) {
+  const n = texto ? texto.replace(/\n$/, '').split('\n').length : 0;
+  return n > ESTADO_MAX_LINEAS
+    ? { estado: AMARILLO, lineas: n, nota: `${n} líneas (la regla es ~120): condensar ESTADO.md.` }
+    : { estado: VERDE, lineas: n, nota: `${n} líneas, dentro de la regla.` };
 }

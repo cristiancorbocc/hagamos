@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { ERRORES, evaluarPinterest } from './lib/pinterest-semaforo.mjs';
 import { lineaSeguidores } from './lib/seguidores.mjs';
@@ -22,6 +22,21 @@ import { lineaFallos } from './social/turnos.mjs';
 import { SLOT_STEM, slotsFor } from './social/validate.mjs';
 import { evaluarRepo } from './experimentos.mjs';
 import { fechaBA, horaBA } from '../src/lib/fechaBA.ts';
+
+// Cerrar una medición: node scripts/orquestador.mjs --cerrar <id> "<resultado>"  (con cadaDias, la fecha avanza)
+{
+  const i = process.argv.indexOf('--cerrar');
+  if (i > 0) {
+    const f = 'content/orquestador/mediciones.json';
+    const j = JSON.parse(readFileSync(f, 'utf8'));
+    const k = j.mediciones.findIndex((m) => m.id === process.argv[i + 1]);
+    if (k < 0) throw new Error(`No hay una medición con id ${process.argv[i + 1]}`);
+    j.mediciones[k] = cerrarMedicion(j.mediciones[k], process.argv[i + 2] ?? '');
+    writeFileSync(f, `${JSON.stringify(j, null, 2)}\n`);
+    console.log(`Medición ${j.mediciones[k].id} cerrada${j.mediciones[k].cadaDias ? `; próxima ${j.mediciones[k].fecha}` : ''}.`);
+    process.exit(0);
+  }
+}
 
 const SITE = 'https://www.chehagamos.com';
 const SIN_RED = process.argv.includes('--sin-red');
@@ -291,13 +306,16 @@ try {
 } catch {
   seguidores = null;
 }
-const { general, md } = armarParte({ pinterest, seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
+const mediciones = evaluarMediciones(leerJson('content/orquestador/mediciones.json'), hoy);
+const vencimientos = evaluarVencimientos(leerJson('content/orquestador/vencimientos.json'), hoy);
+const estadoMd = evaluarEstadoMd(leerTexto('ESTADO.md'));
+const { general, md } = armarParte({ mediciones, vencimientos, estadoMd, pinterest, seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes, pinterest }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes, pinterest, mediciones, vencimientos, estadoMd }, null, 2)}\n`,
 );
-const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda, pinterest].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda, pinterest, mediciones, vencimientos].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
 if (rojos && process.argv.includes('--estricto')) process.exit(1);

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarFuentesAgenda, evaluarGuardian, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarFuentesAgenda, evaluarGuardian, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -303,5 +303,67 @@ describe('cola de mañana', () => {
     expect(evaluarColaManana(al, { archivosManana: 0, hora: 8, manana: 'x' }).estado).toBe(VERDE);
     expect(evaluarColaManana(al, { archivosManana: 6, hora: 11, manana: 'x' }).estado).toBe(VERDE);
     expect(evaluarColaManana({ ...al, id: 'pinterest' }, { archivosManana: 0, hora: 11, manana: 'x' }).estado).toBe(VERDE);
+  });
+});
+
+describe('mediciones, vencimientos y tamaño de ESTADO.md', () => {
+  const med = (o: object) => ({ id: 'x', fecha: '2026-12-21', que: 'q', como: 'c', hecha: false, resultado: null, ...o });
+
+  it('mediciones: verde si falta, ámbar el día, rojo a más de 3 días, ignora las hechas', () => {
+    expect(evaluarMediciones([med({})], '2026-12-20').estado).toBe(VERDE);
+    const hoyM = evaluarMediciones([med({})], '2026-12-21');
+    expect(hoyM.estado).toBe(AMARILLO);
+    expect(hoyM.filas[0]).toContain('es hoy');
+    expect(evaluarMediciones([med({})], '2026-12-24').estado).toBe(AMARILLO);
+    const roja = evaluarMediciones([med({})], '2026-12-25');
+    expect(roja.estado).toBe(ROJO);
+    expect(roja.filas[0]).toContain('vencida hace 4 d');
+    expect(evaluarMediciones([med({ hecha: true, resultado: 'ok' })], '2027-01-30').estado).toBe(VERDE);
+    expect(evaluarMediciones({ _como: 'x', mediciones: [med({})] }, '2026-12-21').estado).toBe(AMARILLO);
+  });
+
+  it('cerrar: hecha con resultado; con cadaDias la fecha avanza y vuelve a pendiente', () => {
+    expect(cerrarMedicion(med({}), '3 clics')).toMatchObject({ hecha: true, resultado: '3 clics' });
+    const c = cerrarMedicion(med({ cadaDias: 7 }), '2 citas');
+    expect(c).toMatchObject({ fecha: '2026-12-28', hecha: false, resultado: null, ultimoResultado: '2 citas' });
+  });
+
+  it('vencimientos: verde, ámbar a 30 días, rojo a 7 o vencido, con el paso para renovar', () => {
+    expect(evaluarVencimientos({ _como: 'x', T: '2027-12-06' }, '2026-12-20').estado).toBe(VERDE);
+    expect(evaluarVencimientos({ T: '2027-01-19' }, '2026-12-20').estado).toBe(AMARILLO);
+    expect(evaluarVencimientos({ T: '2027-01-20' }, '2026-12-20').estado).toBe(VERDE);
+    expect(evaluarVencimientos({ T: '2026-12-27' }, '2026-12-20').estado).toBe(ROJO);
+    const v = evaluarVencimientos({ T: '2026-12-19' }, '2026-12-20');
+    expect(v.estado).toBe(ROJO);
+    expect(v.filas[0]).toContain('avisar al dueño');
+    expect(v.filas[0]).toContain('venció hace 1 d');
+  });
+
+  it('ESTADO.md: ámbar si pasa de 130 líneas', () => {
+    const lineas = (n: number) => `${Array.from({ length: n }, (_, i) => `l${i}`).join('\n')}\n`;
+    expect(evaluarEstadoMd(lineas(130)).estado).toBe(VERDE);
+    const e = evaluarEstadoMd(lineas(131));
+    expect(e.estado).toBe(AMARILLO);
+    expect(e.nota).toContain('condensar ESTADO.md');
+  });
+
+  it('el parte suma las tres secciones y su peor estado', () => {
+    const base = {
+      fecha: '2026-12-21', hora: '11:30', senales: [], turnos: { estado: VERDE, vencidos: 0, problemas: [] },
+      cobertura: { estado: VERDE, nota: 'ok' }, feriados: [], guardian: { estado: VERDE, nota: 'ok' },
+      kpi: { estado: VERDE, filas: [], alertas: [] }, produccion: { estado: VERDE, nota: 'ok' }, pedidos: [],
+    };
+    const sin = armarParte(base);
+    expect(sin.md).not.toContain('Mediciones de hoy y vencidas');
+    const { general, md } = armarParte({
+      ...base,
+      mediciones: evaluarMediciones([med({})], '2026-12-21'),
+      vencimientos: evaluarVencimientos({ T: '2026-12-25' }, '2026-12-21'),
+      estadoMd: evaluarEstadoMd('a\n'.repeat(140)),
+    });
+    expect(md).toContain('## Mediciones de hoy y vencidas');
+    expect(md).toContain('condensar ESTADO.md');
+    expect(md).toContain('Vencimiento de tokens');
+    expect(general).toBe(ROJO);
   });
 });

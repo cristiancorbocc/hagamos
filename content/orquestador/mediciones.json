@@ -1,0 +1,14 @@
+{
+  "_como": "Mediciones con fecha. El parte las marca en ámbar desde el día indicado (rojo si pasaron más de 3 días). Para cerrar una: mirar el dato en 'como', anotar el número y correr & \"C:\\Users\\ACER\\.local\\node\\node.exe\" scripts/orquestador.mjs --cerrar <id> \"resultado\" (o editar a mano: hecha=true y resultado=texto). Si tiene cadaDias, no se cierra: la fecha avanza esa cantidad de días y el resultado queda en ultimoResultado. Campos: id, fecha (AAAA-MM-DD), que, como, hecha, resultado, cadaDias (opcional).",
+  "mediciones": [
+    { "id": "citas-ias-lunes", "fecha": "2026-12-21", "que": "Citas de IAs del lunes (se salteó el 14/12)", "como": "content/seo/citas-ias.md", "hecha": false, "resultado": null, "cadaDias": 7 },
+    { "id": "clics-fichas-titulos", "fecha": "2026-12-23", "que": "Clics de las 5 fichas con títulos nuevos + Hormiga Negra y Café Plaza Caballito", "como": "Search Console (Rendimiento, por página)", "hecha": false, "resultado": null },
+    { "id": "fichas-vencidas-colon-bib", "fecha": "2026-12-25", "que": "Fichas vencidas (#14), Teatro Colón EN (#11), Bib Gourmand EN (#20)", "como": "Search Console / Analytics", "hecha": false, "resultado": null },
+    { "id": "pruebas-p2-p4", "fecha": "2026-12-25", "que": "Pruebas P2 y P4 del ciclo semanal", "como": "content/experimentos.json y Search Console / Analytics", "hecha": false, "resultado": null },
+    { "id": "google-fechas-1", "fecha": "2026-12-26", "que": "Google por fecha (páginas de fechas especiales), primera lectura", "como": "Search Console (páginas de fechas especiales)", "hecha": false, "resultado": null },
+    { "id": "google-fechas-2", "fecha": "2027-01-02", "que": "Google por fecha (páginas de fechas especiales), segunda lectura", "como": "Search Console (páginas de fechas especiales)", "hecha": false, "resultado": null },
+    { "id": "google-fechas-3", "fecha": "2027-01-07", "que": "Google por fecha (páginas de fechas especiales), tercera lectura", "como": "Search Console (páginas de fechas especiales)", "hecha": false, "resultado": null },
+    { "id": "evento-filtro-embudo", "fecha": "2026-12-28", "que": "Evento `filtro` y embudo de GA4", "como": "Google Analytics 4 (Eventos y Exploración de embudo)", "hecha": false, "resultado": null },
+    { "id": "menu-nav", "fecha": "2026-12-31", "que": "Menú con `nav` (PRO-01, PRO-02)", "como": "Google Analytics 4 (evento nav)", "hecha": false, "resultado": null }
+  ]
+}
