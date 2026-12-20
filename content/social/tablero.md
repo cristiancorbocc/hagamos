@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 21:29 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 21:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-20 18:30 | El Planetario sin sufrir | – | – | – | – | – | – | – |
-| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 133 | 0 / 0 / 0 | 3.8 % | – | – | – |
+| 2026-12-20 18:30 | El Planetario sin sufrir | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 134 | 0 / 0 / 0 | 3.7 % | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 147 | 0 / 1 / 0 | 2.0 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 145 | 0 / 1 / 0 | 2.8 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 262 | 2 / 0 / 0 | 2.3 % | – | – | – |
+| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 263 | 2 / 0 / 0 | 2.3 % | – | – | – |
 | 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 113 | 1 / 0 / 0 | 2.7 % | – | – | – |
 | 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 110 | 0 / 0 / 0 | 2.7 % | – | – | – |
 | 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 143 | 1 / 0 / 0 | 2.8 % | – | – | – |
@@ -27,7 +27,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-17 20:30 | ¿Esto es París? | – | 107 | 1 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-17 18:30 | Más de 19 mil jacarandás | – | 127 | 0 / 0 / 0 | 3.9 % | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | 112 | 1 / 0 / 0 | 2.7 % | – | – | – |
-| 2026-12-17 12:30 | La Flor de Almagro o Tino | – | 114 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-17 12:30 | La Flor de Almagro o Tino | – | – | – | – | – | – | – |
 | 2026-12-17 08:00 | La Plata en tren | – | – | – | – | – | – | – |
 | 2026-12-17 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-16 22:00 | Che, hagamos: la agenda | – | – | – | – | – | – | – |

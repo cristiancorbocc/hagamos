@@ -3,8 +3,8 @@
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
-- Muestra: 10 publicaciones; 9 con dato de retención; 9 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
-- Índice promedio de la cuenta: **13.54** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
+- Muestra: 10 publicaciones; 8 con dato de retención; 8 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
+- Índice promedio de la cuenta: **13.37** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
@@ -13,17 +13,17 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 10.
-- Vistas por pieza: **463**
-- Alcance por pieza (cuentas únicas, Instagram): **228**
+- Vistas por pieza: **450**
+- Alcance por pieza (cuentas únicas, Instagram): **217**
 - Retención media: **15 %**
-- Guardados + compartidos + comentarios cada 1.000 vistas: **8.2**
-- Índice medio: **13.54**
+- Guardados + compartidos + comentarios cada 1.000 vistas: **8.4**
+- Índice medio: **13.37**
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
 - Molde: más **gratis-y-bueno** (índice 92.4, n=1); menos **ciudad-numeros** (índice 1.4, n=2).
 - Tipo de gancho: más **número / lista** (índice 46.9, n=2); menos **sin gancho** (índice 0, n=1).
-- Duración: más **25 a 40 s** (índice 21, n=5); menos **40 s o más** (índice 7.6, n=4).
+- Duración: más **25 a 40 s** (índice 21, n=5); menos **40 s o más** (índice 7.2, n=4).
 - Horario: más **08:00** (índice 46.2, n=2); menos **22:00** (índice 1.6, n=1).
 
 ## Las 5 de mayor impacto
@@ -37,8 +37,8 @@
 
 ## Las 3 de menor impacto (no repetir el enfoque)
 - 2026-12-18-9 · render: placas · "" · índice 0, 3 vistas
+- 2026-12-17 · render: placas · "La Flor de Almagro o Tino" · índice 0, 234 vistas
 - 2026-12-18-6 · render: placas · "90 Bares Notables" · índice 1.3, 410 vistas
-- 2026-12-17-7 · render: placas · "Más de 19 mil jacarandás" · índice 1.4, 310 vistas
 
 ## Motor de formatos (content/social/formatos_activos.json; decide con 6 piezas con datos reales, antes solo informa)
 - duelo · ALWAYS_ON · pruebas 0 · con datos reales 0 · score 0
@@ -63,7 +63,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 9 · score 15.04
+- voz elena · ALWAYS_ON · pruebas 9 · score 14.86
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0

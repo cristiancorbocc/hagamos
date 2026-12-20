@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-20T21:29:54.297Z",
+  "fetchedAt": "2026-12-20T21:44:18.085Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 82,
     "follows_count": 2,
-    "media_count": 117
+    "media_count": 118
   },
   "media": [
+    {
+      "id": "18035718737870762",
+      "caption": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966.\n\n1. Andá al Parque Tres de Febrero, sobre Av. Sarmiento y Belisario Roldán.",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
+      "timestamp": "2026-12-20T21:31:02+0000",
+      "insights": {
+        "reach": 0,
+        "views": 5,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18121795591821098",
       "caption": "¿Cuánto mide el Puente de la Mujer? 170 metros de largo. ¡Y gira!\n\nLo diseñó Santiago Calatrava y se inauguró en diciembre de 2001. Tiene tres tramos: dos fijos",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 133,
-        "views": 145,
+        "reach": 134,
+        "views": 147,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 6461,
-        "ig_reels_video_view_total_time": 859331
+        "ig_reels_avg_watch_time": 6451,
+        "ig_reels_video_view_total_time": 864525
       }
     },
     {
@@ -70,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 262,
+        "reach": 263,
         "views": 292,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6348,
-        "ig_reels_video_view_total_time": 1720404
+        "ig_reels_avg_watch_time": 6371,
+        "ig_reels_video_view_total_time": 1732924
       }
     },
     {
@@ -161,7 +179,7 @@
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
         "reach": 172,
-        "views": 191,
+        "views": 192,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
@@ -411,24 +429,6 @@
         "total_interactions": 3,
         "ig_reels_avg_watch_time": 5312,
         "ig_reels_video_view_total_time": 610937
-      }
-    },
-    {
-      "id": "17948595141367505",
-      "caption": "¿Helado de 1933 o de 1965? Con 34 grados, sin tibios.\n\nA: La Flor de Almagro, desde 1933, de interés cultural y con más de cincuenta sabores. B: Tino, desde 196",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhDgKlTiT5V/",
-      "timestamp": "2026-12-17T15:30:04+0000",
-      "insights": {
-        "reach": 114,
-        "views": 131,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 7595,
-        "ig_reels_video_view_total_time": 903810
       }
     }
   ]
