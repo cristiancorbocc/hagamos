@@ -21,8 +21,6 @@ export interface DatosReporte {
   personas: number;
   canales: { nombre: string; sesiones: number }[];
   dispositivos: { nombre: string; personas: number }[];
-  /** Piezas de redes que lo nombran (opcional). */
-  menciones?: { fecha: string; red: string }[];
 }
 export interface Analisis {
   funciono: string[];
@@ -125,7 +123,7 @@ export function armarAnalisis(d: DatosReporte, a: Anunciante): Analisis {
   const dias = d.porDia.length;
   if (t.vistas === 0) {
     funciono.push(`Todavía no registramos visitas en las páginas donde está ${a.pieza} en este período (${dias} ${dias === 1 ? 'día' : 'días'}).`);
-    haremos.push('Revisar que la medición esté bien y llevar gente a Juegos desde la portada, la guía y las redes de Che, hagamos.');
+    haremos.push('Revisar que la medición esté bien y llevar gente a Juegos desde la portada y las guías del sitio.');
   } else {
     funciono.push(`${mayus(a.pieza)} se mostró ${fmtNum(t.vistas)} ${t.vistas === 1 ? 'vez' : 'veces'} a ${fmtNum(t.personas)} ${t.personas === 1 ? 'persona' : 'personas'} (vistas de las páginas donde vive; es una aproximación a las impresiones).`);
     if (t.vistas < MUESTRA_CHICA) funciono.push(`Es una muestra todavía chica: con ${fmtNum(t.vistas)} vistas no se puede hablar de rendimiento, y los porcentajes de este reporte son solo orientativos.`);
@@ -135,11 +133,10 @@ export function armarAnalisis(d: DatosReporte, a: Anunciante): Analisis {
     if (canal && canal.sesiones > 0) funciono.push(`La mayor parte de la gente llegó por "${nombreCanal(canal.nombre)}" (${fmtNum(canal.sesiones)} ${canal.sesiones === 1 ? 'visita' : 'visitas'}).`);
     if (t.clics === 0) funciono.push('Todavía no hubo clics en el botón. Con tan pocas visitas es normal, pero no lo vamos a maquillar: lo seguimos de cerca.');
     else funciono.push(`Hubo ${fmtNum(t.clics)} ${t.clics === 1 ? 'clic' : 'clics'} en el botón (${fmtPct(t.ctr)} de las vistas).`);
-    if (t.vistas < MUESTRA_CHICA) haremos.push('Sumar tráfico a Juegos: piezas en redes con los juegos, mención en la portada y en las guías de planes caseros.');
+    if (t.vistas < MUESTRA_CHICA) haremos.push('Sumar tráfico a Juegos desde el sitio: mención en la portada y en las guías de planes caseros.');
     if (t.clics === 0) haremos.push('Probar con el texto y el lugar del botón si el comportamiento sigue igual la semana próxima.');
     else haremos.push('Mantener la tarjeta donde está y repetir lo que trajo clics.');
   }
-  if (d.menciones?.length) funciono.push(`${d.menciones.length === 1 ? '1 pieza de redes de Che, hagamos nombró' : `${d.menciones.length} piezas de redes de Che, hagamos nombraron`} a ${a.marca} en el período.`);
   haremos.push('Mandarte el próximo reporte con los mismos números para comparar período contra período.');
   return { funciono, haremos };
 }
@@ -254,7 +251,6 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
   const hicimos = [
     `${mayus(a.pieza)} está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado" y con link ${a.cupon ? `y cupón ${a.cupon} ` : ''}hacia ${a.marca}.`,
     'Medimos cada clic del botón con Google Analytics 4, sin datos personales y sin contar robots ni pruebas internas.',
-    ...(d.menciones?.length ? [`En nuestras redes ${d.menciones.length === 1 ? 'se publicó 1 pieza que nombra' : `se publicaron ${d.menciones.length} piezas que nombran`} a ${a.marca}.`] : []),
   ];
 
   const metodo =

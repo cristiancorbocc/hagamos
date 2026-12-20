@@ -7,7 +7,7 @@
 // (o PUBLICIDAD_PRIVADO/reportes). Nunca manda nada: el .txt trae asunto y destinatario para crear el borrador de Gmail.
 // Credenciales: GA_PROPERTY_ID y GA_SA_KEY, del entorno o de un .env.local (se busca hacia arriba desde la carpeta actual).
 // --demo usa datos de juguete (sin red).
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { accessToken, gaReport } from '../lib/ga.mjs';
@@ -108,36 +108,13 @@ function datosDemo() {
     desde, hasta, porDia, personas: Math.max(1, Math.round(porDia.reduce((s, x) => s + x.vistas, 0) * 0.7)),
     canales: [{ nombre: 'Direct', sesiones: 21 }, { nombre: 'Organic Search', sesiones: 14 }, { nombre: 'Social', sesiones: 9 }],
     dispositivos: [{ nombre: 'mobile', personas: 31 }, { nombre: 'desktop', personas: 12 }],
-    menciones: [{ fecha: desde, red: 'instagram' }],
   };
 }
 
-/** Piezas de redes que nombran al anunciante (opcional; mira la cola y lo publicado). */
-function mencionesEnRedes() {
-  const nombres = (anunciante.menciones ?? []).map((n) => n.toLowerCase());
-  if (!nombres.length) return [];
-  const out = [];
-  try {
-    for (const f of readdirSync('content/social/cola')) {
-      const fecha = f.slice(0, 10);
-      if (!f.endsWith('.json') || fecha < desde || fecha > hasta) continue;
-      const txt = readFileSync(join('content/social/cola', f), 'utf8').toLowerCase();
-      if (!nombres.some((n) => txt.includes(n))) continue;
-      let red = 'redes';
-      try {
-        const pub = JSON.parse(readFileSync(join('content/social/publicado', f), 'utf8'));
-        red = Object.keys(pub).filter((k) => pub[k]?.at).join(', ') || red;
-      } catch { /* sin registro de publicación: queda "redes" */ }
-      out.push({ fecha, red });
-    }
-  } catch { /* sin carpeta de cola: sin menciones */ }
-  return out;
-}
-
-const datos = flag('demo') ? datosDemo() : await datosGA();
-if (!flag('demo')) datos.menciones = mencionesEnRedes();
 
 // ---- salida (fuera del repo) ----
+const datos = flag('demo') ? datosDemo() : await datosGA();
+
 const privado = process.env.PUBLICIDAD_PRIVADO || join(homedir(), 'HAGAMOS_privado', 'publicidad');
 const carpeta = join(privado, 'reportes');
 mkdirSync(carpeta, { recursive: true });

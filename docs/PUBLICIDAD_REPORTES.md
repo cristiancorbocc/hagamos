@@ -37,8 +37,8 @@ sale. Genera `<id>-<hasta>.html` (para abrir y revisar), `-correo.html` (cuerpo 
 el conector de Gmail crea el borrador con el cuerpo HTML y el PDF adjunto.
 
 Qué mide: vistas de las rutas del anunciante (aproximación a impresiones), personas, clics en su pieza (evento y
-`content_type` en `anunciantes.ts`), CTR, días con más vistas, canal y dispositivo. Menciones en redes: busca el nombre
-de la marca en `content/social/cola/` del período. Las frases de "Qué funcionó" y "Qué vamos a hacer" las arma el
+`content_type` en `anunciantes.ts`), CTR, días con más vistas, canal y dispositivo. El reporte habla solo del sitio: las
+piezas de los anunciantes no salen en nuestras redes (dueño, 20/12/2026). Las frases de "Qué funcionó" y "Qué vamos a hacer" las arma el
 script con reglas simples (`armarAnalisis`): es un borrador, editalo en el `-correo.html` antes de mandar.
 
 ## Anunciante nuevo
