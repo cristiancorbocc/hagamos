@@ -2,6 +2,11 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-20) — domingo (nube)
+- Reporte del robot (19/12): 3 problemas "dice app" = falso positivo "After Apps" (obra de Teatrina), ya excepción en `scripts/guardian.mjs` desde el 19/12; no queda nada por arreglar. 3 fuentes sin responder (virasoro-bar timeout; 2 de movistararena.com.ar TypeError, repetidas): red, no 404; no se saca nada.
+- `npm run check` en verde sin cambios. Domingo: `src/photos/*.test.ts` en verde (sin fotos repetidas ni sin crédito).
+- Volátiles: lo más viejo es del 02/12 (18 días, tope 25); mañana-pasado conviene re-verificar los 16 de esa fecha. `qa:visual` no corrido (sin Chromium/red).
+
 ## Guardián (2026-12-19) — sábado (nube)
 - Reporte del robot (18/12): 2000 páginas, 3 problemas: "dice app" en /agenda/diciembre-2026, /agenda/teatrina-km8h1w y /planes/palermo-lluvia. Causa: falso positivo, "After Apps" es el nombre real de una obra (Teatrina, Gorriti Art Center, 23/12) importada en `content/events.json`; no es texto nuestro. Arreglo pensado: excluir "after apps" del chequeo en `scripts/guardian.mjs`. NO publicado (ver abajo).
 - 28 fuentes sin responder (ETIMEDOUT / UND_ERR_CONNECT_TIMEOUT, casi todas bebopclub y ticketera): red, no 404; no se saca nada.
