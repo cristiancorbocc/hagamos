@@ -26,7 +26,7 @@ const opt = (n) => {
   const i = args.indexOf(`--${n}`);
   return i > -1 ? args[i + 1] : undefined;
 };
-const id = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && ['desde', 'hasta'].includes(args[i - 1].slice(2))));
+const id = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && ['desde', 'hasta', 'datos'].includes(args[i - 1].slice(2))));
 const anunciante = id ? anunciantePorId(id) : undefined;
 if (!anunciante) {
   console.log(`Uso: node scripts/anunciantes/reporte.mjs <anuncianteId> [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD] [--demo] [--borrador]\nAnunciantes: ${ANUNCIANTES.map((a) => a.id).join(', ')}`);
@@ -190,8 +190,45 @@ function datosDemo() {
 }
 
 
+/**
+ * Sin la clave de GA en la compu (vive solo en GitHub), la tarea de los lunes pide los números con el conector de
+ * Analytics. `--plan` dice qué consultar; `--datos <archivo.json>` arma el one-pager con lo que volvió:
+ * { "ubicaciones": { "<id>": { "vistas": n, "clics": n } }, "mtd": { "vistas": n, "clics": n }, "semanas": [n, …] }
+ */
+function planConsultas() {
+  const vistasTipo = desde >= VISIBLES_DESDE ? 'visibles' : 'paginas';
+  const mDesde = mtdDesde(anunciante.inicio, hasta);
+  return {
+    periodo: { desde, hasta, vistas: vistasTipo === 'visibles' ? 'evento anuncio_visible, item_id = ' + anunciante.marca + ', contado por customEvent:label' : 'screenPageViews de las rutas de cada ubicación' },
+    ubicaciones: (anunciante.ubicaciones ?? []).map((u, i) => ({ id: u.id, nombre: u.nombre, regexRutas: rutasARegex(u.rutas), clicsSinLabelCuentanAca: i === 0 })),
+    clics: { evento: anunciante.clic.evento, contentType: anunciante.clic.contentType ?? null, porDimension: 'customEvent:label (id de la ubicación)' },
+    mtd: { desde: mDesde, hasta, vistas: mDesde >= VISIBLES_DESDE ? 'anuncio_visible (item_id = marca)' : 'screenPageViews de todas las rutas', regexRutas: rutasARegex(anunciante.rutas) },
+    semanas: semanasHasta(anunciante.inicio, hasta).map((w) => ({ ...w, vistas: 'screenPageViews de todas las rutas' })),
+    filtroSoloPersonas: SOLO_PERSONAS,
+  };
+}
+function datosDeArchivo(archivo) {
+  const j = JSON.parse(readFileSync(archivo, 'utf8'));
+  const n = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
+  const plan = planConsultas();
+  const vistasTipo = desde >= VISIBLES_DESDE ? 'visibles' : 'paginas';
+  const porUbicacion = (anunciante.ubicaciones ?? []).map((u) => ({
+    nombre: u.nombre, ruta: u.rutas[0].replace('/*', ''), desde: u.desde,
+    vistas: n(j.ubicaciones?.[u.id]?.vistas), clics: n(j.ubicaciones?.[u.id]?.clics),
+  }));
+  return {
+    desde, hasta, porDia: completarDias(desde, hasta, []), personas: 0, canales: [], dispositivos: [], vistasTipo, porUbicacion,
+    mtd: { desde: plan.mtd.desde, hasta, vistas: n(j.mtd?.vistas), clics: n(j.mtd?.clics), vistasTipo: plan.mtd.desde >= VISIBLES_DESDE ? 'visibles' : 'paginas' },
+    semanas: plan.semanas.map((w, i) => ({ desde: w.desde, hasta: w.hasta, vistas: n(j.semanas?.[i]) })),
+  };
+}
+if (flag('plan')) {
+  console.log(JSON.stringify(planConsultas(), null, 2));
+  process.exit(0);
+}
+
 // ---- salida (fuera del repo) ----
-const datos = flag('demo') ? datosDemo() : await datosGA();
+const datos = flag('demo') ? datosDemo() : opt('datos') ? datosDeArchivo(opt('datos')) : await datosGA();
 
 const carpeta = join(privadoDir, 'reportes');
 mkdirSync(carpeta, { recursive: true });
