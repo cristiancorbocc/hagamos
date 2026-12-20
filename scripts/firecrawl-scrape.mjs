@@ -114,18 +114,60 @@ export function pickRawHtml(json) {
   return { html };
 }
 
+/** Error de Firecrawl sin créditos (HTTP 402): no se reintenta, el caller sigue con el plan B (navegador propio). */
+export class SinCreditosError extends Error {
+  constructor() {
+    super('Firecrawl sin créditos (402)');
+    this.name = 'SinCreditosError';
+    this.status = 402;
+  }
+}
+
+export const REINTENTOS_429 = 3;
+export const ESPERAS_429_MS = [5_000, 15_000, 45_000];
+export const PAUSA_ENTRE_PEDIDOS_MS = 1_000;
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+let ultimoPedido = 0;
+
+/** Segundos o fecha HTTP de Retry-After → milisegundos (null si no viene o no se entiende; tope 120 s). */
+export function esperaRetryAfter(valor, ahora = Date.now()) {
+  if (valor === null || valor === undefined || valor === '') return null;
+  const n = Number(valor);
+  const ms = Number.isFinite(n) ? n * 1000 : Date.parse(String(valor)) - ahora;
+  return Number.isFinite(ms) && ms >= 0 ? Math.min(ms, 120_000) : null;
+}
+
+/**
+ * POST a Firecrawl separando los dos errores de cuota: 402 (sin créditos) corta enseguida con SinCreditosError, sin
+ * reintentar; 429 (límite de pedidos) espera (Retry-After, o 5 s, 15 s, 45 s) y reintenta hasta 3 veces. Los pedidos van
+ * de a uno, con una pausa corta entre uno y otro. Devuelve la Response; el caller maneja el resto de los códigos.
+ */
+export async function pedirFirecrawl(body, key, { fetchImpl = fetch, esperar = dormir, pausa = PAUSA_ENTRE_PEDIDOS_MS } = {}) {
+  for (let intento = 0; ; intento++) {
+    const falta = ultimoPedido + pausa - Date.now();
+    if (falta > 0) await esperar(falta);
+    ultimoPedido = Date.now();
+    const res = await fetchImpl(ENDPOINT, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(90_000),
+    });
+    if (res.status === 402) throw new SinCreditosError();
+    if (res.status !== 429) return res;
+    if (intento >= REINTENTOS_429) throw new Error(`Firecrawl: límite de pedidos (HTTP 429) después de ${REINTENTOS_429} reintentos`);
+    const espera = esperaRetryAfter(res.headers?.get?.('retry-after')) ?? ESPERAS_429_MS[intento];
+    console.error(`firecrawl: límite de pedidos (429), espero ${Math.round(espera / 1000)} s y reintento (${intento + 1}/${REINTENTOS_429})`);
+    await esperar(espera);
+  }
+}
+
 /** Pide el HTML crudo a Firecrawl. Lanza un error claro si no se puede (sin créditos, clave rechazada, vacío). */
 export async function fetchRawHtml(url, key, fetchImpl = fetch) {
   const bad = urlProblem(url);
   if (bad) throw new Error(`Firecrawl: ${bad}`);
-  const res = await fetchImpl(ENDPOINT, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(rawHtmlBody(url)),
-    signal: AbortSignal.timeout(90_000),
-  });
+  const res = await pedirFirecrawl(rawHtmlBody(url), key, { fetchImpl });
   if (res.status === 401 || res.status === 403) throw new Error('Firecrawl: clave rechazada (revisá FIRECRAWL_API_KEY)');
-  if (res.status === 402 || res.status === 429) throw new Error(`Firecrawl: sin créditos o límite de uso (HTTP ${res.status})`);
   const out = pickRawHtml(await res.json().catch(() => null));
   if (out.error) throw new Error(`Firecrawl: ${out.error}`);
   return out.html;
@@ -251,14 +293,8 @@ if (process.argv[1]?.endsWith('firecrawl-scrape.mjs')) {
     process.exit(3);
   }
   try {
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(scrapeBody(url, waitFor)),
-      signal: AbortSignal.timeout(90_000),
-    });
+    const res = await pedirFirecrawl(scrapeBody(url, waitFor), key);
     if (res.status === 401 || res.status === 403) throw new Error('clave rechazada (revisá FIRECRAWL_API_KEY)');
-    if (res.status === 402 || res.status === 429) throw new Error(`sin créditos o límite de uso (HTTP ${res.status})`);
     if (res.status === 410) throw new Error('Firecrawl apagó esta versión de la API (HTTP 410): actualizá ENDPOINT');
     const json = await res.json().catch(() => null);
     registrarGasto({ quien: process.env.FIRECRAWL_QUIEN || 'curador', url, creditos: Number(json?.creditsUsed ?? json?.data?.metadata?.creditsUsed ?? 1) || 1 });
