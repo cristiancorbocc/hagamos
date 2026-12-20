@@ -85,6 +85,23 @@ describe('HTML del reporte', () => {
   });
 });
 
+describe('guía del rubro en Google (dueño, 20/12/2026)', () => {
+  it('muestra la sección con la búsqueda y los números de Search Console, y lo cuenta en Qué hicimos', () => {
+    const g = { titulo: 'Guía de prueba', ruta: '/blog/x', busqueda: 'alquiler de juegos', impresiones: 120, clics: 4, posicion: 14.3 };
+    const html = renderHtml({ ...juguete, enGoogle: [g] }, bb, { logoSrc: 'cid:logo' });
+    expect(html).toContain('Tu rubro en Google y en las IAs');
+    expect(html).toContain('alquiler de juegos');
+    expect(html).toContain('14,3');
+    expect(html).toContain('Search Console');
+  });
+  it('sin datos de Google no inventa números', () => {
+    const g = { titulo: 'Guía nueva', ruta: '/blog/x', busqueda: 'algo', impresiones: 0, clics: 0, posicion: null };
+    const html = renderHtml({ ...juguete, enGoogle: [g] }, bb, { logoSrc: 'cid:logo' });
+    expect(html).toContain('todavía sin datos');
+    expect(html).toContain('todavía no aparece en los resultados de Google');
+  });
+});
+
 describe('configuración de anunciantes', () => {
   it('es pública: sin mails, sin precios, con rutas y fecha de inicio', () => {
     const txt = readFileSync(new URL('./anunciantes.ts', import.meta.url), 'utf8') + JSON.stringify(ANUNCIANTES);

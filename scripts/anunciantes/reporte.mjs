@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { accessToken, gaReport } from '../lib/ga.mjs';
+import { accessToken, gaReport, gscQuery } from '../lib/ga.mjs';
 import { SOLO_PERSONAS } from '../lib/ga-limpio.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { ANUNCIANTES, anunciantePorId } from '../../src/monetizacion/anunciantes.ts';
@@ -100,8 +100,25 @@ async function datosGA() {
     const d = porDia.find((x) => x.fecha === fecha);
     if (d && d.clics === 0) d.clics = n;
   }
+  // Guías del rubro en Google (Search Console). Si falla, el reporte sale igual sin esa parte.
+  const enGoogle = [];
+  for (const g of anunciante.guias ?? []) {
+    try {
+      const filas = await gscQuery(token, {
+        startDate: desde, endDate: hasta, dimensions: ['page'], rowLimit: 5,
+        dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'contains', expression: g.ruta }] }],
+      });
+      const r = filas;
+      const impresiones = r.reduce((s, x) => s + (x.impressions ?? 0), 0);
+      const clicsG = r.reduce((s, x) => s + (x.clicks ?? 0), 0);
+      const posicion = impresiones ? r.reduce((s, x) => s + (x.position ?? 0) * (x.impressions ?? 0), 0) / impresiones : null;
+      enGoogle.push({ titulo: g.titulo, ruta: g.ruta, busqueda: g.busqueda, impresiones, clics: clicsG, posicion });
+    } catch (e) {
+      console.log(`Search Console no respondió para ${g.ruta}: ${e.message.slice(0, 120)}`);
+    }
+  }
   return {
-    desde, hasta, porDia,
+    desde, hasta, porDia, enGoogle,
     personas: personas[0]?.activeUsers ?? 0,
     canales: canales.map((r) => ({ nombre: r.sessionDefaultChannelGroup, sesiones: r.sessions })),
     dispositivos: dispositivos.map((r) => ({ nombre: r.deviceCategory, personas: r.activeUsers })),
@@ -120,7 +137,8 @@ function datosDemo() {
     desde, hasta, porDia, personas: Math.max(1, Math.round(porDia.reduce((s, x) => s + x.vistas, 0) * 0.7)),
     canales: [{ nombre: 'Direct', sesiones: 21 }, { nombre: 'Organic Search', sesiones: 14 }, { nombre: 'Social', sesiones: 9 }],
     dispositivos: [{ nombre: 'mobile', personas: 31 }, { nombre: 'desktop', personas: 12 }],
-    porUbicacion: [{ nombre: 'Juegos', vistas: 14, clics: 1 }, { nombre: 'Planes caseros', vistas: 8, clics: 0 }],
+    porUbicacion: [{ nombre: 'Juegos', vistas: 14, clics: 1 }, { nombre: 'Planes caseros', vistas: 8, clics: 0 }, { nombre: 'Guía de alquiler de juegos', vistas: 6, clics: 1 }],
+    enGoogle: (anunciante.guias ?? []).map((g) => ({ ...g, impresiones: 120, clics: 4, posicion: 14.3 })),
   };
 }
 

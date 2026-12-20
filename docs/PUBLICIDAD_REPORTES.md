@@ -38,7 +38,7 @@ el conector de Gmail crea el borrador con el cuerpo HTML y el PDF adjunto.
 
 Qué mide: vistas de las rutas del anunciante (aproximación a impresiones), personas, clics en su pieza (evento y
 `content_type` en `anunciantes.ts`), CTR, días con más vistas, canal y dispositivo. El reporte habla solo del sitio: las
-piezas de los anunciantes no salen en nuestras redes (dueño, 20/12/2026). Las frases de "Qué funcionó" y "Qué vamos a hacer" las arma el
+piezas de redes solo existen si el anunciante contrató «Web + redes» (Boardbuster no las contrató, 20/12/2026). Si el anunciante tiene `guias` en `anunciantes.ts`, el reporte suma «Tu rubro en Google y en las IAs» con impresiones, clics y posición promedio de Search Console (si Search Console falla, sale sin esa parte). Las frases de "Qué funcionó" y "Qué vamos a hacer" las arma el
 script con reglas simples (`armarAnalisis`): es un borrador, editalo en el `-correo.html` antes de mandar.
 
 ## Anunciante nuevo

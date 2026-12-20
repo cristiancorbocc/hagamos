@@ -23,6 +23,9 @@ export interface Anunciante {
   rutas: string[];
   /** Lugares donde está la pieza: el reporte da vistas y clics de cada uno. `id` = `label` del clic en GA4. */
   ubicaciones?: { id: string; nombre: string; rutas: string[] }[];
+  /** Guías que escribimos para su rubro y la búsqueda que responden: el reporte trae cómo les va en Google
+   * (Search Console). Dueño 20/12/2026: el patrocinio de rubro incluye una guía SEO/GEO. */
+  guias?: { ruta: string; titulo: string; busqueda: string }[];
   /** Nombre humano de la pieza, para el texto del reporte. */
   pieza: string;
   clic: ClicAnunciante;
@@ -47,6 +50,9 @@ export const ANUNCIANTES: Anunciante[] = [
       { id: 'juegos', nombre: 'Juegos', rutas: ['/juegos', '/juegos/*'] },
       { id: 'en_casa', nombre: 'Planes caseros', rutas: ['/ideas/en-casa', '/ideas/en-casa/*'] },
       { id: 'guia_alquiler', nombre: 'Guía de alquiler de juegos', rutas: ['/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'] },
+    ],
+    guias: [
+      { ruta: '/blog/alquiler-de-juegos-de-mesa-en-buenos-aires', titulo: 'Alquiler de juegos de mesa en Buenos Aires: guía', busqueda: 'alquiler de juegos de mesa en buenos aires' },
     ],
     pieza: 'la tarjeta de patrocinio con el cupón',
     clic: { evento: 'affiliate_click', contentType: 'patrocinio' },

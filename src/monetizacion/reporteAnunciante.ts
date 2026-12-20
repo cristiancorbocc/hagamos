@@ -23,6 +23,8 @@ export interface DatosReporte {
   dispositivos: { nombre: string; personas: number }[];
   /** Vistas y clics por lugar donde está la pieza (dueño 20/12/2026: Juegos, Planes caseros, guía). */
   porUbicacion?: { nombre: string; vistas: number; clics: number }[];
+  /** Cómo le va en Google a cada guía de su rubro (Search Console: impresiones, clics y posición promedio). */
+  enGoogle?: { titulo: string; ruta: string; busqueda: string; impresiones: number; clics: number; posicion: number | null; publicada?: string }[];
 }
 export interface Analisis {
   funciono: string[];
@@ -125,7 +127,7 @@ export function armarAnalisis(d: DatosReporte, a: Anunciante): Analisis {
   const dias = d.porDia.length;
   if (t.vistas === 0) {
     funciono.push(`Todavía no registramos visitas en las páginas donde está ${a.pieza} en este período (${dias} ${dias === 1 ? 'día' : 'días'}).`);
-    haremos.push('Revisar que la medición esté bien y llevar gente a Juegos desde la portada y las guías del sitio.');
+    haremos.push('Revisar que la medición esté bien y llevar más gente a las páginas donde está tu pieza.');
   } else {
     funciono.push(`${mayus(a.pieza)} se mostró ${fmtNum(t.vistas)} ${t.vistas === 1 ? 'vez' : 'veces'} a ${fmtNum(t.personas)} ${t.personas === 1 ? 'persona' : 'personas'} (vistas de las páginas donde vive; es una aproximación a las impresiones).`);
     if (t.vistas < MUESTRA_CHICA) funciono.push(`Es una muestra todavía chica: con ${fmtNum(t.vistas)} vistas no se puede hablar de rendimiento, y los porcentajes de este reporte son solo orientativos.`);
@@ -135,10 +137,15 @@ export function armarAnalisis(d: DatosReporte, a: Anunciante): Analisis {
     if (canal && canal.sesiones > 0) funciono.push(`La mayor parte de la gente llegó por "${nombreCanal(canal.nombre)}" (${fmtNum(canal.sesiones)} ${canal.sesiones === 1 ? 'visita' : 'visitas'}).`);
     if (t.clics === 0) funciono.push('Todavía no hubo clics en el botón. Con tan pocas visitas es normal, pero no lo vamos a maquillar: lo seguimos de cerca.');
     else funciono.push(`Hubo ${fmtNum(t.clics)} ${t.clics === 1 ? 'clic' : 'clics'} en el botón (${fmtPct(t.ctr)} de las vistas).`);
-    if (t.vistas < MUESTRA_CHICA) haremos.push('Sumar tráfico a Juegos desde el sitio: mención en la portada y en las guías de planes caseros.');
+    if (t.vistas < MUESTRA_CHICA) haremos.push('Sumar tráfico a las páginas donde está tu pieza desde el resto del sitio.');
     if (t.clics === 0) haremos.push('Probar con el texto y el lugar del botón si el comportamiento sigue igual la semana próxima.');
     else haremos.push('Mantener la tarjeta donde está y repetir lo que trajo clics.');
   }
+  for (const g of d.enGoogle ?? []) {
+    if (g.impresiones === 0) funciono.push(`La guía "${g.titulo}" todavía no aparece en los resultados de Google: es normal en las primeras semanas de una página nueva.`);
+    else funciono.push(`La guía "${g.titulo}" apareció ${fmtNum(g.impresiones)} ${g.impresiones === 1 ? 'vez' : 'veces'} en Google${g.posicion ? `, en la posición ${g.posicion.toLocaleString('es-AR', { maximumFractionDigits: 1 })} en promedio` : ''}, con ${fmtNum(g.clics)} ${g.clics === 1 ? 'clic' : 'clics'}.`);
+  }
+  if (d.enGoogle?.length) haremos.push('Seguir mejorando la guía con lo que busca la gente, para subir en Google y que las IAs la citen.');
   haremos.push('Mandarte el próximo reporte con los mismos números para comparar período contra período.');
   return { funciono, haremos };
 }
@@ -252,11 +259,13 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
 
   const hicimos = [
     `${mayus(a.pieza)} está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado" y con link ${a.cupon ? `y cupón ${a.cupon} ` : ''}hacia ${a.marca}.`,
+    ...(a.ubicaciones && a.ubicaciones.length > 1 ? [`La tarjeta está en ${a.ubicaciones.length} lugares del sitio: ${a.ubicaciones.map((u) => u.nombre).join(', ')}. Medimos cada uno por separado.`] : []),
+    ...(a.guias ?? []).map((g) => `Escribimos y publicamos la guía "${g.titulo}" para responder la búsqueda "${g.busqueda}" en Google y en las IAs (ChatGPT, Gemini, Perplexity), con tu cupón marcado como patrocinado.`),
     'Medimos cada clic del botón con Google Analytics 4, sin datos personales y sin contar robots ni pruebas internas.',
   ];
 
   const metodo =
-    `Período: ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)} (${dias} ${dias === 1 ? 'día' : 'días'}, hora de Buenos Aires). Fuente: Google Analytics 4 de www.chehagamos.com, solo personas (sin robots, sin pruebas internas), sin datos personales. ` +
+    `Período: ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)} (${dias} ${dias === 1 ? 'día' : 'días'}, hora de Buenos Aires). Fuente: Google Analytics 4 de www.chehagamos.com${d.enGoogle?.length ? ' y Google Search Console para la guía' : ''}, solo personas (sin robots, sin pruebas internas), sin datos personales. ` +
     `"Vistas" son las visitas a ${esc(rutas)}; es una aproximación a las impresiones de tu pieza, no un conteo exacto de cuántas veces se vio en pantalla. ` +
     `"Clics" son los clics en el botón de tu pieza. CTR = clics ÷ vistas. "Personas" cuenta cada visitante una sola vez en el período.`;
 
@@ -280,6 +289,15 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
     seccion('Cómo fue el período', grafico) +
     (d.porUbicacion && d.porUbicacion.length > 1
       ? seccion('Dónde se vio tu pieza', listaTabla('', d.porUbicacion.map((u) => [u.nombre, `${fmtNum(u.vistas)} ${u.vistas === 1 ? 'vista' : 'vistas'} · ${fmtNum(u.clics)} ${u.clics === 1 ? 'clic' : 'clics'}`]), 'Todavía sin datos.'))
+      : '') +
+    (d.enGoogle?.length
+      ? seccion('Tu rubro en Google y en las IAs', `<div style="font-family:${FUENTE};font-size:14px;line-height:21px;color:${COLORES.ink};margin-bottom:10px;">Escribimos una guía que responde la búsqueda de tu rubro, con tu cupón marcado como patrocinado. Así le va en Google (Search Console):</div>` +
+          listaTabla('', d.enGoogle.flatMap((g) => [
+            [`"${g.busqueda}"`, g.titulo] as [string, string],
+            ['Apariciones en Google', fmtNum(g.impresiones)] as [string, string],
+            ['Clics desde Google', fmtNum(g.clics)] as [string, string],
+            ['Posición promedio', g.posicion ? g.posicion.toLocaleString('es-AR', { maximumFractionDigits: 1 }) : 'todavía sin datos'] as [string, string],
+          ]), 'Todavía sin datos.'))
       : '') +
     seccion('Quiénes entraron y desde dónde', origen) +
     seccion('Qué hicimos', bullets(hicimos)) +
