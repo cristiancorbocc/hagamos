@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-20T15:30:26.358Z",
+  "fetchedAt": "2026-12-20T15:44:50.002Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 81,
+    "followers_count": 82,
     "follows_count": 2,
-    "media_count": 115
+    "media_count": 116
   },
   "media": [
+    {
+      "id": "18490657069119733",
+      "caption": "¿Centenario o Rivadavia? Dos parques en Caballito, cero tibios.\n\nA: Centenario, con lago, anfiteatro a cielo abierto y observatorio.\nB: Rivadavia, con feria de ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
+      "timestamp": "2026-12-20T15:31:12+0000",
+      "insights": {
+        "reach": 0,
+        "views": 7,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18122006264026120",
       "caption": "¿Domingo sin plan? En Recoleta hay una feria de artesanos que la Legislatura declaró Hito Cultural y Turístico.\n\n1. Andá en fin de semana: sábados, domingos y f",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 124,
-        "views": 141,
+        "reach": 125,
+        "views": 142,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5273,
-        "ig_reels_video_view_total_time": 680342
+        "ig_reels_avg_watch_time": 5279,
+        "ig_reels_video_view_total_time": 686330
       }
     },
     {
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 241,
-        "views": 270,
+        "reach": 243,
+        "views": 271,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6599,
-        "ig_reels_video_view_total_time": 1643267
+        "ig_reels_avg_watch_time": 6585,
+        "ig_reels_video_view_total_time": 1646464
       }
     },
     {
@@ -88,7 +106,7 @@
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 134,
+        "reach": 135,
         "views": 161,
         "saved": 1,
         "shares": 0,
@@ -411,24 +429,6 @@
         "total_interactions": 3,
         "ig_reels_avg_watch_time": 6763,
         "ig_reels_video_view_total_time": 831897
-      }
-    },
-    {
-      "id": "18139881358798323",
-      "caption": "¿Qué hay para hacer hoy en Buenos Aires? Abrí la agenda.\n\nTeatro, música en vivo, cine, ferias y planes gratis. Elegí el día, el finde o tocá gratis: cada plan ",
-      "comments_count": 0,
-      "like_count": 13,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhB8iAZNBp_/",
-      "timestamp": "2026-12-17T00:59:23+0000",
-      "insights": {
-        "reach": 526,
-        "views": 614,
-        "saved": 4,
-        "shares": 2,
-        "total_interactions": 19,
-        "ig_reels_avg_watch_time": 6333,
-        "ig_reels_video_view_total_time": 3553339
       }
     }
   ]
