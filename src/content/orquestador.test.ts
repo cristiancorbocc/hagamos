@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { agruparFuentes, fuenteDe } from '../../scripts/lib/fuentes-trafico.mjs';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarFuentesAgenda, evaluarGuardian, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
+import { AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarFuentesAgenda, evaluarGuardian, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarPisoPlanes, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, estadoSaldoFirecrawl, fechaBitacora, kpis, pedidosAlDueno } from '../../scripts/lib/orquestador.mjs';
 
 describe('fuentes de tráfico', () => {
   it('separa Google, Bing, IAs, redes y directo', () => {
@@ -365,5 +365,16 @@ describe('mediciones, vencimientos y tamaño de ESTADO.md', () => {
     expect(md).toContain('condensar ESTADO.md');
     expect(md).toContain('Vencimiento de tokens');
     expect(general).toBe(ROJO);
+  });
+});
+
+describe('saldo de Firecrawl con el lector propio primero (orquestador, 20/12/2026)', () => {
+  it('sin créditos: amarillo si el navegador propio leyó en el período, rojo si tampoco', () => {
+    expect(estadoSaldoFirecrawl(0, false, 3)).toBe(AMARILLO);
+    expect(estadoSaldoFirecrawl(0, false, 0)).toBe(ROJO);
+  });
+  it('con créditos sigue el ritmo parejo', () => {
+    expect(estadoSaldoFirecrawl(600, true, 0)).toBe(VERDE);
+    expect(estadoSaldoFirecrawl(600, false, 0)).toBe(AMARILLO);
   });
 });

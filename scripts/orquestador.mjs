@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import {
-  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarFuentesAgenda, evaluarPisoPlanes, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
+  AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarFuentesAgenda, evaluarPisoPlanes, estadoSaldoFirecrawl, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { ERRORES, evaluarPinterest } from './lib/pinterest-semaforo.mjs';
 import { lineaSeguidores } from './lib/seguidores.mjs';
@@ -255,8 +255,7 @@ if (!SIN_RED) {
     agenda.nota += ` · Firecrawl: quedan ${saldo.restante} de ${saldo.plan} hasta el ${saldo.fin.slice(8, 10)}/${saldo.fin.slice(5, 7)} (${p.porDia} por día)${p.ok ? '' : ', curadores en pausa por ritmo'}`;
     const porQuien = gastoPorQuien(leerLibro(), saldo.inicio);
     agenda.nota += ` · gasto del período por quién: ${porQuien.length ? porQuien.map((g) => `${g.quien} ${g.creditos}`).join(', ') : 'sin registros todavía'} · lecturas gratis por el navegador propio: ${lecturasDe(leerLibro(), 'navegador', saldo.inicio)}`;
-    if (saldo.restante < 50) agenda.estado = peor(agenda.estado, ROJO);
-    else if (!p.ok) agenda.estado = peor(agenda.estado, AMARILLO);
+    agenda.estado = peor(agenda.estado, estadoSaldoFirecrawl(saldo.restante, p.ok, lecturasDe(leerLibro(), 'navegador', saldo.inicio)));
   }
 }
 

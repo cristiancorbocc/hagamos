@@ -12,6 +12,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { agruparFuentes } from './lib/fuentes-trafico.mjs';
 import { LIMPIO } from './lib/ga-limpio.mjs';
 import { metaConGa, metaDelMes, pacing } from './lib/goal.mjs';
+import { seguimientoGsc } from './lib/experimentos.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 
 const PROPERTY = process.env.GA_PROPERTY_ID?.trim();
@@ -242,11 +243,22 @@ async function gsc(dimensions, rowLimit) {
 }
 let searchConsole = null;
 try {
-  const [queries, gscPages, queryPage] = await Promise.all([gsc(['query'], 200), gsc(['page'], 200), gsc(['query', 'page'], 500)]);
+  // Se piden 5000 filas pero se guarda el top 200 como antes; de lo que queda afuera solo van las filas que miden los
+  // experimentos abiertos (`seguidas`, orquestador 20/12/2026: el corte en ~32 impresiones dejaba 12 sin datos).
+  const [queriesTodas, pagesTodas, queryPage] = await Promise.all([gsc(['query'], 5000), gsc(['page'], 5000), gsc(['query', 'page'], 500)]);
+  const queries = queriesTodas.slice(0, 200);
+  const gscPages = pagesTodas.slice(0, 200);
+  let seguidas = { pages: [], queries: [] };
+  try {
+    seguidas = seguimientoGsc(JSON.parse(readFileSync('content/experimentos.json', 'utf8')), { pages: pagesTodas, queries: queriesTodas }, { pages: gscPages, queries });
+  } catch (e) {
+    console.log(`::warning::experimentos sin seguimiento en Search Console: ${e.message}`);
+  }
   searchConsole = {
     range: `${day(30)} a ${day(2)}`,
     queries,
     pages: gscPages,
+    seguidas,
     // Oportunidades: búsquedas con impresiones en posiciones 5-20 (un empujón y entran arriba) y páginas que se ven
     // mucho pero se clican poco (mejorar título y descripción).
     nearTop: queryPage.filter((r) => r.position >= 5 && r.position <= 20 && r.impressions >= 10).sort((a, b) => b.impressions - a.impressions).slice(0, 30),

@@ -294,6 +294,16 @@ export function evaluarAgenda(eventos, hoy, bitacora = '') {
 }
 
 /**
+ * Saldo de Firecrawl contra la cobertura (orquestador, 20/12/2026). Desde el 19/12 el lector propio (navegador sin
+ * cabeza, gratis) va primero y Firecrawl es el respaldo: sin créditos, si el navegador sí leyó en el período la agenda
+ * sigue entrando y es amarillo (quedan afuera solo las boleterías que el navegador no abre); rojo si tampoco lee.
+ */
+export function estadoSaldoFirecrawl(restante, ritmoOk, lecturasNavegador) {
+  if (restante < 50) return lecturasNavegador > 0 ? AMARILLO : ROJO;
+  return ritmoOk ? VERDE : AMARILLO;
+}
+
+/**
  * Piso de planes (dueño, 14/12/2026: "la web no puede tener menos de 1000 planes"). Lee el contador "en la guía" de
  * la portada publicada (agenda vigente + lugares + escapadas). Rojo debajo de 1000; amarillo debajo de 1100 (colchón:
  * la agenda vence sola todos los días). Los curadores suman hasta volver a pasar el colchón.

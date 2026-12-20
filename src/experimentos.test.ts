@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo .mjs sin tipos
-import { evaluar, leer, lineaResumen, reporteMarkdown, resolver, validarRegistro } from '../scripts/lib/experimentos.mjs';
+import { evaluar, leer, lineaResumen, reporteMarkdown, resolver, seguimientoGsc, validarRegistro } from '../scripts/lib/experimentos.mjs';
 import registro from '../content/experimentos.json';
 import ciclo from '../context/ciclo-semanal.json';
 import type { Experimento, RegistroExperimentos } from './domain/experimentos';
@@ -158,5 +158,31 @@ describe('evaluar y reporte', () => {
     const real = evaluar({ registro: registro as unknown as RegistroExperimentos, ciclo, analytics, hoy: '2026-12-14' });
     expect(real.resumen.total).toBe((registro as unknown as RegistroExperimentos).experimentos.length);
     expect(real.resumen.paraLeer).toBeGreaterThan(0);
+  });
+});
+
+describe('seguimiento de Search Console fuera del top 200 (orquestador, 20/12/2026)', () => {
+  const exp = {
+    id: 'X-1', estado: 'abierto', inicio: '2026-12-01', lectura: '2026-12-10',
+    metrica: { tipo: 'gsc_checks', checks: [
+      { tipo: 'pagina', match: ['/lugares/lacade'], campo: 'clicks', op: '>=', valor: 1 },
+      { tipo: 'consultas', match: 'hormiga negra', campo: 'position', op: '<=', valor: 9.9 },
+    ] },
+  };
+  const top = { page: 'https://www.chehagamos.com/agenda/fin-de-ano', clicks: 9, impressions: 100, ctr: 9, position: 5.7 };
+  const larga = { page: 'https://www.chehagamos.com/lugares/lacade', clicks: 1, impressions: 12, ctr: 8.3, position: 8 };
+  const otra = { page: 'https://www.chehagamos.com/lugares/otra', clicks: 0, impressions: 3, ctr: 0, position: 20 };
+  const q = { query: 'hormiga negra almagro', clicks: 0, impressions: 5, ctr: 0, position: 9 };
+
+  it('guarda solo las filas de experimentos abiertos que quedaron afuera del top', () => {
+    const cerrado = { ...exp, id: 'X-2', estado: 'gano', metrica: { tipo: 'gsc_checks', checks: [{ tipo: 'pagina', match: ['/lugares/otra'], campo: 'clicks', op: '>=', valor: 1 }] } };
+    const s = seguimientoGsc({ experimentos: [exp, cerrado] }, { pages: [top, larga, otra], queries: [q] }, { pages: [top], queries: [] });
+    expect(s.pages).toEqual([larga]);
+    expect(s.queries).toEqual([q]);
+  });
+
+  it('el evaluador lee las seguidas: deja de decir "sin datos"', () => {
+    const r = leer(exp as never, { analytics: { generatedAt: '2026-12-20T09:00:00Z', searchConsole: { range: '2026-11-20 a 2026-12-18', pages: [top], queries: [], seguidas: { pages: [larga], queries: [q] } } } });
+    expect(r.propuesta).toBe('gano');
   });
 });

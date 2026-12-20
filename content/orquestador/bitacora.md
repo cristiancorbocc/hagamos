@@ -3,6 +3,24 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (20/12/2026 11:30) · corrida completa (domingo: retro de la semana)
+
+**Estado: 🔴 → 🟡** (el informe de redes ya está; queda que el dueño pegue el PASO 0 en la rutina de la nube para que no vuelva a pasar)
+
+- **Verificado de ayer:** alarma #45 cerrada sola (0 alarmas abiertas). Cola de 24 h completa y validada. Sitio responde (380 ms la más lenta), 1503 planes en la guía y 763 vigentes. Guardián: 1932 páginas sin problemas. Pinterest 🟢 (pin de las 10:30).
+- **🔴 Informe de datos de redes, 54 h sin escribirse** (segunda vez que la rutina de las 06:00 saltea el PASO 0 de `social-8x4.md`) → `social-media-manager`, con la tarea de ayer (moldes de Navidad y fin de año para las 2 piezas de fecha por día) y el fallo «falta el video 2026-12-20-3». Resultado: informe con fecha 20/12 (lo escribió el manager con las instrucciones de `redes-datos`). Causa: el prompt de la rutina (`docs/RUTINAS_NUBE.md`, «Qué hacer, en este orden») no trae el PASO 0; lo sumé al doc y va 👤 para pegarlo en la nube. El «falta el video 2026-12-20-3» era un registro viejo que `turnos.mjs` no limpiaba: corregido con test (`turnos.test.ts`, 828 tests de redes en verde). **Navidad en la cola:** la del 21/12 tiene 6 piezas del dueño de otros temas y no se tocan (veto de marca: no colgar Navidad de otra pieza); la del 22/12 está vacía y la escribe la rutina de las 14:00, con el material verificado (Cascanueces en el Colón, Nochebuena en Madero Tango y La Ventana, fotos CC0 y CC BY-SA del Colón). `validate.mjs` 21 y 22/12 con código 0.
+- **🔴 Cobertura de la agenda** → resuelto por mí (control). Era rojo solo por Firecrawl en 0 hasta el 06/01, pero desde el 19/12 el lector propio va primero y lee gratis (ESTADO). Ahora `estadoSaldoFirecrawl` (`scripts/lib/orquestador.mjs`, test en `orquestador.test.ts`) da amarillo si el navegador leyó en el período y rojo si tampoco lee. Quedan sin leer Ticketek, Plateanet y EntradaUno, que el navegador no abre: lo cubre el curador a mano. No es plata nueva, así que no va al dueño.
+- **🟡 Threads 72 % en hora en la semana:** se lee M-1412 mañana (21/12). **🟡 Agenda desde la PC (Teatrina):** 49 h sin subir; depende de que la PC del dueño esté prendida (ya en ESTADO).
+- **Retro del domingo (7 días contra 7):** sesiones 188 (▼ 18 %), con interacción 130 (▼ 33 %), permanencia 211 s (▲ 5 %). Google 125 (▼ 11 %), redes 27 (▲ 125 %, rebote 15 %), directo 30 (▼ 59 %). Meta de diciembre: 492 de 2000, proyección 816. Lo que funcionó: redes → sitio más que duplicó (bio con link a las fechas desde hoy; M-1912 se lee el 26/12). Lo que no: M-1312 (títulos de 2 fichas de agenda) **perdió**, con 1 clic de 4: cerrado con decisión en `experimentos.json`.
+
+**Mejora del día (M-2012):** el registro de experimentos estaba ciego. 12 de 20 decían «sin datos» porque `ga-report.mjs` guardaba solo 200 filas de Search Console (corte en ~32 impresiones). Ahora guarda además las filas de los experimentos abiertos en `searchConsole.seguidas` y el evaluador las lee (test nuevo). Meta: 0 experimentos de SEO con «Search Console no trae …» al 23/12 (línea base 5). M-1010, M-1111, M-1212 y S-0612-guia-pareja, corridos al 23/12.
+
+**Chequeos:** `npm run check` en verde; parte final 🟡 con 0 rojos (informe de redes 🟢, cobertura 🟡).
+
+**A verificar (23:30 y mañana):** `latest.json` del 21/12 con `searchConsole.seguidas` con filas; parte con «Informe de datos de redes» en verde y cobertura en amarillo; lectura de M-1412 (Threads) el 21/12; a las 23:30, la cola del 22/12 completa y con al menos una pieza de Navidad con «link en el perfil».
+
+👤 Nuevo: pegar el PASO 0 en la rutina de redes de la nube (paso a paso en `pendientes-dueno.md`).
+
 ## Orquestador (19/12/2026 11:30) · corrida completa (sábado: el finde)
 
 **Estado: 🔴 → 🟡** (el robot de agenda se arregló en `main` a las 10:32 y su alarma #45 se cierra sola con la próxima corrida verde; las 3 páginas del guardián eran un falso positivo, resuelto).

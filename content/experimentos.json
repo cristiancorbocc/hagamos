@@ -1,6 +1,7 @@
 {
   "nota": "Registro único de experimentos de Che, hagamos (12/12/2026, hallazgo LOOP-05). Todo experimento nuevo entra acá con hipótesis, métrica, fuente, línea base (null si no hay dato), umbral, fecha de inicio y de lectura; al cerrarlo se escribe la decisión. Lo evalúa scripts/experimentos.mjs (propone el estado, no lo escribe) y deja content/experimentos.md. Las pruebas P1 a P5 viven en context/ciclo-semanal.json (las cierra semanal.mjs cada lunes): acá solo se apuntan. Tipos: src/domain/experimentos.ts. Estados: abierto, gano, perdio, sin_datos. Los umbrales con fijado_12_12 no los tenía el experimento y se pusieron al migrar.",
   "experimentos": [
+    {"id": "M-2012-experimentos-sin-ceguera", "area": "medicion", "titulo": "El registro de experimentos lee las páginas y búsquedas de pocas impresiones", "hipotesis": "Si ga-report.mjs guarda las filas de Search Console de los experimentos abiertos que quedan fuera del top 200, los experimentos de SEO dejan de quedar sin datos y se pueden cerrar con decisión a tiempo.", "metrica": {"tipo": "manual", "como": "content/experimentos.md: experimentos de SEO con «Search Console no trae …» en la columna del dato"}, "fuente": "content/analytics/latest.json → searchConsole.seguidas; content/experimentos.md", "linea_base": {"valor": 5, "nota": "5 experimentos de SEO decían «Search Console no trae …» el 20/12 (M-1010, M-1111, M-1212, S-0612-guia-pareja, S-0612-penon-aguila); 12 sin datos en total"}, "umbral": {"texto": "0 experimentos con «Search Console no trae …» por falta de fila (los que sigan sin fila tienen 0 impresiones de verdad en 5000 filas)"}, "inicio": "2026-12-20", "lectura": "2026-12-23", "estado": "abierto", "decision": null, "origen": "content/orquestador/mejoras.md (20/12)"},
     { "id": "P1", "area": "seo", "ciclo": "P1", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
     { "id": "P2", "area": "producto", "ciclo": "P2", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
     { "id": "P3", "area": "redes", "ciclo": "P3", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
@@ -72,7 +73,7 @@
       "linea_base": { "valor": null, "nota": "sin línea base: no había páginas en inglés de fechas antes del 11/12" },
       "umbral": { "texto": "50 impresiones o más en Search Console para búsquedas en inglés de Navidad o Año Nuevo en Buenos Aires y 5 sesiones o más de Google a esas páginas" },
       "inicio": "2026-12-11",
-      "lectura": "2026-12-17",
+      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (10/12), content/seo/prioridades.md tarea 5"
@@ -93,8 +94,8 @@
       "umbral": { "texto": "4 clics o más en total en esas 2 fichas" },
       "inicio": "2026-12-13",
       "lectura": "2026-12-20",
-      "estado": "abierto",
-      "decision": null,
+      "estado": "perdio",
+      "decision": "Perdió (20/12/2026, content/analytics/latest.json, Search Console 20/11 a 18/12): 1 clic en total en las 2 fichas (meta ≥ 4). Los títulos nuevos se quedan, pero cambiar título y descripción en fichas de agenda de vida corta no movió clics en 7 días: no se repite como palanca; las fichas de agenda se empujan con enlaces internos desde las páginas de fechas.",
       "origen": "content/orquestador/mejoras.md (13/12), content/seo/prioridades.md tarea 13"
     },
     {
@@ -112,7 +113,7 @@
       "linea_base": { "valor": 0, "nota": "0 clics con 16, 15 y 56 impresiones (orquestador 11/12)" },
       "umbral": { "texto": "3 clics o más en total en esas 3 páginas (y CTR mayor a 0 en cada una: se mira a mano en Search Console)" },
       "inicio": "2026-12-11",
-      "lectura": "2026-12-18",
+      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (11/12), content/seo/prioridades.md tarea 10"
@@ -133,7 +134,7 @@
       "linea_base": { "valor": 11.7, "nota": "pos. 10 a 11,7 con 133 impresiones y 0 clics en 4 búsquedas (orquestador 12/12)" },
       "umbral": { "texto": "Posición media menor que 10 y 3 clics o más en esas 4 búsquedas" },
       "inicio": "2026-12-12",
-      "lectura": "2026-12-19",
+      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (12/12), content/seo/prioridades.md tarea 12"
@@ -148,7 +149,7 @@
       "linea_base": { "valor": 66.7, "nota": "pos. 66,7 en la búsqueda \"planes en pareja\" (prioridades SEO, tarea 7)" },
       "umbral": { "texto": "Posición media 50 o mejor (umbral fijado 12/12)", "fijado_12_12": true },
       "inicio": "2026-12-06",
-      "lectura": "2026-12-20",
+      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/seo/prioridades.md tarea 7"

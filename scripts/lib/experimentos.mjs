@@ -65,10 +65,27 @@ const pasa = (op, v, ref) => (op === '<=' ? v <= ref : v >= ref);
 
 function filasGsc(chk, gsc) {
   const ms = [chk.match].flat().map((m) => String(m).toLowerCase());
+  // `seguidas` (orquestador, 20/12/2026): las filas de las páginas y búsquedas de los experimentos abiertos que quedan
+  // fuera del top 200 de `pages`/`queries` (el corte estaba en ~32 impresiones y 12 experimentos quedaban "sin datos").
   if (chk.tipo === 'pagina') {
-    return (gsc.pages ?? []).filter((f) => ms.some((m) => String(f.page).replace(/\/+$/, '').toLowerCase().endsWith(m)));
+    return [...(gsc.pages ?? []), ...(gsc.seguidas?.pages ?? [])].filter((f) => ms.some((m) => String(f.page).replace(/\/+$/, '').toLowerCase().endsWith(m)));
   }
-  return (gsc.queries ?? []).filter((f) => ms.some((m) => String(f.query).toLowerCase().includes(m)));
+  return [...(gsc.queries ?? []), ...(gsc.seguidas?.queries ?? [])].filter((f) => ms.some((m) => String(f.query).toLowerCase().includes(m)));
+}
+
+/**
+ * Filas de Search Console que miden los experimentos abiertos y no entran en el top que se guarda (`yaGuardadas`).
+ * Lo usa `scripts/ga-report.mjs`: pide hasta 5000 filas, guarda el top 200 como siempre y suma estas en
+ * `searchConsole.seguidas`, así el registro no queda ciego con las páginas de pocas impresiones.
+ */
+export function seguimientoGsc(registro, { pages = [], queries = [] }, yaGuardadas = { pages: [], queries: [] }) {
+  const checks = (registro?.experimentos ?? [])
+    .filter((e) => e.estado === 'abierto' && e.metrica?.tipo === 'gsc_checks')
+    .flatMap((e) => e.metrica.checks ?? []);
+  const tiene = (lista, f) => lista.includes(f);
+  const pick = (tipo, filas, guardadas) =>
+    filas.filter((f) => !tiene(guardadas, f) && checks.some((c) => (c.tipo === 'pagina') === (tipo === 'pagina') && filasGsc(c, tipo === 'pagina' ? { pages: [f] } : { queries: [f] }).length));
+  return { pages: pick('pagina', pages, yaGuardadas.pages ?? []), queries: pick('consultas', queries, yaGuardadas.queries ?? []) };
 }
 
 /** Junta varias filas de Search Console en un solo número (suma clics e impresiones, posición ponderada). */

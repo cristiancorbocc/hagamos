@@ -7,6 +7,15 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
+- 👤 **Che, falta pegar un paso en la rutina de redes de la nube** (20/12/2026). El 19 y el 20/12 la corrida de las
+  06:00 no escribió el informe de datos (54 h sin él), así que las piezas de mañana se deciden sin mirar qué funcionó.
+  La causa: el prompt de la rutina no trae ese paso (solo lo tiene el comando `social-8x4.md`). Yo ya lo sumé al texto
+  de `docs/RUTINAS_NUBE.md`, y hoy el informe lo escribió el equipo de redes a mano. Lo que necesito de vos, paso a
+  paso: 1) entrá a claude.ai/code y abrí **Rutinas** (Routines); 2) abrí la rutina **«06:00 y 14:00 — Social Media
+  Manager»** y tocá **Editar**; 3) en el texto, buscá la línea que empieza con `2. \`node scripts/social/cobertura.mjs`
+  y, justo arriba, pegá la línea que empieza con «1 bis. PASO 0» de `docs/RUTINAS_NUBE.md` (en GitHub: abrí ese
+  archivo, buscá «PASO 0» y copiá la línea entera); 4) tocá **Guardar**. Salió bien si mañana a las 07:00 en GitHub →
+  `content/social/datos/informe.md` la primera línea dice `2026-12-21`.
 - 👤 **Che, falta tu ok a los videos de hoy que esperan revisión** (18/12/2026; reemplaza el pedido de moldes del
   16/12: desde hoy los arma solo `moldes-auto.yml`, gracias). A las 11:37 la cola del viernes tenía 08:00 (salió 10:16,
   138 min tarde), 18:30 Galería Güemes y el largo de YouTube; **12:30, 15:30, 20:30 y 22:00 seguían sin pieza** y el
