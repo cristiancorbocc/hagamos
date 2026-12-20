@@ -1,0 +1,25 @@
+{
+  "guion": "f5c6c2fac857fcaa",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 5110628,
+  "seconds": 27.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "se-termina",
+    "musica": "Música: «Funkorama», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-20T01:55:12.936Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "16880ac6fd88769e0c43ec2e2eb37dfb82c99dd2d8c33e5edfdeb98abec19d3b"
+}

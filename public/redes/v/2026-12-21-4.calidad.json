@@ -1,0 +1,25 @@
+{
+  "guion": "826fb029a733e4d1",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2653939,
+  "seconds": 56.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "mito-o-verdad",
+    "musica": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-20T01:55:10.192Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "47a5787c4fe9cd75c66255429af660035c886577f87d148bcb66a15b30ffd02b"
+}
