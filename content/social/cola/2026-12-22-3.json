@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "08:00",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis en Buenos Aires esta semana #Shorts",
+    "description": "Avenida Melián en Belgrano R, el fileteado porteño del Abasto y el Hipódromo de Palermo: tres planes gratis. https://www.chehagamos.com/lugares\n\nMúsica: «Funky Chunk», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: BugWarp (CC0), Roberto Fiadone (CC BY-SA 4.0), Johannacodutti (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-20",
+    "que": "Molde 2 «Gratis y bueno» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: 3 planes gratis, Avenida Melián, fileteado del Abasto y Hipódromo de Palermo.",
+    "musica": "Música: «Funky Chunk», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/article/atracciones-gratuitas-circuito-emergente",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/hipodromo-argentino-de-palermo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis esta semana",
+      "subtitle": "Semana de fiestas"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Fiestas y billetera flaca? Tres planes gratis esta semana, sin pagar entrada.\n\nMartes 22: Avenida Melián, en Belgrano R, con tipas altísimas y mansiones de estilo inglés.\nMiércoles 23: fileteado porteño en el Abasto (Jean Jaurès y Zelaya).\nSábado 26: Hipódromo de Palermo, ingreso libre al predio.\n\nGuardalo y contanos cuál vas primero. Confirmalo en la fuente antes de ir. Más planes gratis para estas fiestas: link en el perfil.\n\n#buenosaires #gratis #planesgratis #navidad\n\nMúsica: «Funky Chunk», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: BugWarp (CC0), Roberto Fiadone (CC BY-SA 4.0), Johannacodutti (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "facebook": {
+    "text": "Tres planes gratis esta semana en Buenos Aires: la Avenida Melián en Belgrano R (martes 22), el fileteado porteño del Abasto (miércoles 23) y el Hipódromo de Palermo, con ingreso libre al predio (sábado 26). ¿Cuál vas primero? Más planes: https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis esta semana",
+    "caption": "3 planes gratis esta semana. Guardalo.\nMás planes gratis para estas fiestas: link en el perfil. #buenosaires #gratis #navidad\n\nMúsica: «Funky Chunk», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 4,
+    "rol": "abre"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  }
+}
