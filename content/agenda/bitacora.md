@@ -5,35 +5,23 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 19/12/2026:
+Desde el 20/12/2026:
 
 - El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `tba-1a36w6l` (hasta el 20/12/2026).
 - Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `tba-182vmgv` (hasta el 20/12/2026).
 - Filarmónica de Buenos Aires: 80 años, una celebración: se ve `cur-filarmonica-80-anos-colon` (hasta el 21/12/2026); queda oculta `teatrina-kx8mev` (hasta el 21/12/2026).
-- Historias secretas del Teatro Colón: se ve `tba-awylj` (hasta el 19/12/2026); queda oculta `cur-historias-secretas-colon` (hasta el 19/12/2026).
 - Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli: se ve `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026); queda oculta `teatrina-1trm47h` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-1lmmoq2` (hasta el 21/12/2026).
-- Beatles para chicos, por Nube 9: se ve `cur-beatles-para-chicos-bebop` (hasta el 19/12/2026); queda oculta `teatrina-1t2vvd8` (hasta el 19/12/2026).
-- Fernández Fierro y Al Amigo Todo en el CAFF: se ve `cur-fernandez-fierro-caff-19-dic` (hasta el 19/12/2026); queda oculta `teatrina-1sbp6e6` (hasta el 19/12/2026).
-- Concierto de Navidad en la Floralis: se ve `tba-16g6w8m` (hasta el 19/12/2026); queda oculta `cur-concierto-de-navidad-floralis-2026` (hasta el 19/12/2026).
-- La Noche de las Librerías: se ve `tba-wjjpoh` (hasta el 19/12/2026); queda oculta `cur-noche-de-las-librerias-2026` (hasta el 19/12/2026).
-- Margarita: se ve `allaccess-cwtu8b` (hasta el 19/12/2026); queda oculta `cur-margarita-en-vivo-campo-de-polo` (hasta el 19/12/2026).
 - Disney Celebra: una Navidad inolvidable: se ve `cur-disney-celebra-navidad-movistar-arena` (hasta el 23/12/2026); queda oculta `teatrina-f29q3m` (hasta el 22/12/2026).
-- Guaco en Arena Sur: se ve `cur-guaco-arena-sur-2026` (hasta el 19/12/2026); queda oculta `teatrina-12brunv` (hasta el 19/12/2026).
-- Six Sex presenta ULTRA: se ve `cur-six-sex-c-art-media-2026` (hasta el 19/12/2026); queda oculta `teatrina-1ii7c88` (hasta el 19/12/2026).
-- Bailaromorir Party: Lalifest Aftershow: se ve `cur-bailaromorir-aftershow-humboldt-2026` (hasta el 19/12/2026); queda oculta `venti-15ufd1b` (hasta el 19/12/2026).
 - Bebop R&B Collective: miércoles de diciembre: se ve `cur-bebop-rb-collective-miercoles-2026` (hasta el 30/12/2026); queda oculta `teatrina-1uim2he` (hasta el 23/12/2026).
 - Grito Sagrado: canciones indispensables del rock nacional: se ve `cur-grito-sagrado-bebop-2026` (hasta el 21/12/2026); queda oculta `teatrina-hu3z4t` (hasta el 21/12/2026).
 - Homenaje a Chucho Valdés con Iré Latin Jazz: se ve `cur-homenaje-chucho-valdes-bebop-2026` (hasta el 20/12/2026); queda oculta `bebop-club-1v884ll` (hasta el 20/12/2026).
 - Gingersoul: del soul clásico al funk contemporáneo: se ve `cur-gingersoul-bebop-2026` (hasta el 22/12/2026); queda oculta `bebop-club-ku86k9` (hasta el 22/12/2026).
 - Trío Sin Tiempo: New York Sessions, Vol. 2: se ve `cur-trio-sin-tiempo-new-york-sessions-bebop-2026` (hasta el 27/12/2026); queda oculta `teatrina-t1m4u2` (hasta el 26/12/2026).
-- Sade, con Sol Feige, Lolita Fiamma e invitados (Deluxe): se ve `cur-sade-deluxe-bebop-2026` (hasta el 19/12/2026); queda oculta `bebop-club-1hhegob` (hasta el 19/12/2026).
 - Bourbon Sweethearts en Bebop: se ve `cur-bourbon-sweethearts-bebop-2026` (hasta el 25/12/2026); queda oculta `teatrina-2s5tnv` (hasta el 25/12/2026).
 - Marta Te Amo, jazz con ritmos latinoamericanos: se ve `cur-marta-te-amo-bebop` (hasta el 23/12/2026); queda oculta `bebop-club-gao1z8` (hasta el 23/12/2026).
 - Coltrane Sound: la música de John Coltrane: se ve `cur-coltrane-sound-bebop` (hasta el 29/12/2026); queda oculta `teatrina-12g2qmp` (hasta el 29/12/2026).
 - #BRAZIL: un viaje musical por Brasil: se ve `cur-brazil-buraschi-bebop` (hasta el 27/12/2026); queda oculta `teatrina-1lgh0se` (hasta el 27/12/2026).
-- Candlelight: homenaje a Charly García en el Automóvil Club: se ve `cur-candlelight-charly-aca` (hasta el 19/12/2026); queda oculta `teatrina-1gfs6yd` (hasta el 19/12/2026).
-- Candlelight: clásicos del rock: se ve `cur-candlelight-clasicos-rock-aca` (hasta el 19/12/2026); queda oculta `teatrina-1teye0r` (hasta el 19/12/2026).
 - Candlelight: Coldplay & Imagine Dragons en el Centro Asturiano: se ve `cur-candlelight-coldplay-imagine-asturiano` (hasta el 20/12/2026); queda oculta `teatrina-18a3896` (hasta el 20/12/2026).
 - Candlelight: De música ligera (Soda Stereo): se ve `cur-candlelight-musica-ligera-asturiano` (hasta el 20/12/2026); queda oculta `teatrina-i6aptr` (hasta el 20/12/2026).
 - Candlelight: tributo a Los Beatles: se ve `cur-candlelight-beatles-xirgu` (hasta el 26/12/2026); queda oculta `teatrina-1g6r4yg` (hasta el 26/12/2026).
@@ -46,13 +34,8 @@ Desde el 19/12/2026:
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
-- Matías Dabanch Quinteto en Prez: se ve `cur-matias-dabanch-quinteto-prez` (hasta el 19/12/2026); queda oculta `teatrina-2rjw2y` (hasta el 19/12/2026).
-- Los Cafres: se ve `tba-ejqwdi` (hasta el 19/12/2026); queda oculta `cur-los-cafres-despiden-el-ano-trastienda` (hasta el 19/12/2026).
 - Cardellino: a la carta: se ve `cur-cardellino-a-la-carta-trastienda` (hasta el 20/12/2026); queda oculta `teatrina-v8fzjv` (hasta el 20/12/2026).
 - Estelares: Constelación de canciones: se ve `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026); queda oculta `teatrina-gn8995` (hasta el 27/12/2026).
-- CABALLEROS DE LA QUEMA: se ve `allaccess-1babtt4` (hasta el 19/12/2026); queda oculta `cur-caballeros-de-la-quema-vorterix-diciembre` (hasta el 19/12/2026).
-- LA FRANELA: se ve `allaccess-1qk09ar` (hasta el 19/12/2026); queda oculta `cur-la-franela-roxy-live-diciembre` (hasta el 19/12/2026).
-- Navidad Sinfónica en el Auditorio de Belgrano: se ve `cur-navidad-sinfonica-auditorio-de-belgrano` (hasta el 19/12/2026); queda oculta `teatrina-5bysqi` (hasta el 19/12/2026).
 - Desfile Mágico Alparamis: se ve `tba-1mq2rvx` (hasta el 20/12/2026); queda oculta `cur-desfile-magico-alparamis-rosedal-2026` (hasta el 20/12/2026).
 - La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-1fmxf24` (hasta el 20/12/2026).
 - Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-19cteet` (hasta el 20/12/2026).
@@ -60,12 +43,10 @@ Desde el 19/12/2026:
 - La Bomba de Tiempo: los lunes en el Konex: se ve `cur-la-bomba-de-tiempo-konex-2026` (hasta el 28/12/2026); queda oculta `teatrina-pa2q3y` (hasta el 21/12/2026).
 - Feria de Mataderos: se ve `tba-1c9n07h` (hasta el 20/12/2026); queda oculta `cur-feria-de-mataderos-20-dic-2026` (hasta el 20/12/2026).
 - Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-4arbo2` (hasta el 20/12/2026).
-- Buenos Aires Cumbia: se ve `tba-1fsvdgx` (hasta el 19/12/2026); queda oculta `cur-buenos-aires-cumbia-club-ciudad-2026` (hasta el 19/12/2026).
 - Bestia Bebé: se ve `tba-e7ac1k` (hasta el 20/12/2026); queda oculta `cur-bestia-bebe-c-art-media-2026` (hasta el 20/12/2026).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `tba-4nvsl8` (hasta el 20/12/2026).
 - Baglietto + Vitale en el Auditorio de Belgrano: se ve `cur-baglietto-vitale-auditorio-belgrano` (hasta el 26/12/2026); queda oculta `teatrina-1ai8tap` (hasta el 26/12/2026).
-- The End en Cafe Berlin: se ve `livepass-1gre0w1` (hasta el 20/12/2026); queda oculta `cur-the-end-cafe-berlin` (hasta el 19/12/2026).
 - JAF en Café Berlín: se ve `cur-jaf-cafe-berlin` (hasta el 20/12/2026); queda oculta `livepass-94zzpu` (hasta el 20/12/2026).
 - Miguel Botafogo en Café Berlín: se ve `cur-miguel-botafogo-cafe-berlin` (hasta el 22/12/2026); queda oculta `livepass-fhrz9p` (hasta el 22/12/2026).
 - Sergio Pangaro y Baccarat en Café Berlín: se ve `cur-sergio-pangaro-baccarat-cafe-berlin` (hasta el 23/12/2026); queda oculta `livepass-1ijjqng` (hasta el 23/12/2026).
@@ -74,8 +55,6 @@ Desde el 19/12/2026:
 - Las Hermanas Vera en Café Berlín: se ve `cur-las-hermanas-vera-cafe-berlin` (hasta el 27/12/2026); queda oculta `livepass-bdsf3p` (hasta el 27/12/2026).
 - Rush: Fifty Something Tour en el Movistar Arena: se ve `cur-rush-movistar-arena-2027` (hasta el 15/01/2027); queda oculta `teatrina-18xs3ac` (hasta el 15/01/2027).
 - Chapeaux: primer show en vivo en el Movistar Arena: se ve `cur-chapeaux-movistar-arena-2027` (hasta el 21/01/2027); queda oculta `teatrina-k9ow7o` (hasta el 21/01/2027).
-- Uriel Lozano en el Gran Rex: se ve `cur-uriel-lozano-gran-rex-2026` (hasta el 19/12/2026); queda oculta `teatrina-nazduo` (hasta el 19/12/2026).
-- Fiesta Forever 90s - Edición CAMINO AL 2000: se ve `allaccess-xug6gn` (hasta el 20/12/2026); queda oculta `cur-fiesta-forever-90s-camino-al-2000-vorterix-2026` (hasta el 19/12/2026).
 - Cabra da Peste: cierre de año en Teatro Vorterix: se ve `cur-cabra-da-peste-cierre-anio-vorterix-2026` (hasta el 26/12/2026); queda oculta `allaccess-1krhvma` (hasta el 26/12/2026).
 - Nicolás Bonillo en Café Berlín: se ve `cur-nicolas-bonillo-cafe-berlin` (hasta el 21/12/2026); queda oculta `livepass-109tglu` (hasta el 21/12/2026).
 - Oscar Kreimer en Café Berlín: se ve `cur-oscar-kreimer-cafe-berlin` (hasta el 29/12/2026); queda oculta `livepass-1c6ddm9` (hasta el 29/12/2026).
@@ -83,11 +62,9 @@ Desde el 19/12/2026:
 - Los Charros en el Auditorio de Belgrano: se ve `cur-los-charros-auditorio-de-belgrano` (hasta el 30/12/2026); queda oculta `teatrina-18u0ezf` (hasta el 30/12/2026).
 - Lago Porteño Tango en el Teatro Santa María: se ve `cur-lago-porteno-tango-teatro-santa-maria` (hasta el 09/01/2027); queda oculta `teatrina-14m6wvm` (hasta el 09/01/2027).
 - Navidad Barroca con el Ensamble Tempo Barroco en la Usina del Arte: se ve `cur-navidad-barroca-tempo-barroco-usina-2026` (hasta el 20/12/2026); queda oculta `teatrina-11iluay` (hasta el 20/12/2026).
-- El Lobizón: se ve `cur-el-lobizon-picadero-2026` (hasta el 19/12/2026); queda oculta `teatrina-3e15ch` (hasta el 19/12/2026).
 - Verte Reír Federal: 10 años: se ve `cur-verte-reir-federal-10-anos-picadero` (hasta el 20/12/2026); queda oculta `teatrina-1gx9nyd` (hasta el 20/12/2026).
 - Fiesta Pixie, fin de año en Niceto Bar: se ve `cur-fiesta-pixie-fin-de-ano-niceto-bar-2026` (hasta el 26/12/2026); queda oculta `venti-19lgo58` (hasta el 26/12/2026).
 - Club 69, Año Nuevo en Niceto: se ve `cur-club-69-ano-nuevo-niceto-2026` (hasta el 31/12/2026); queda oculta `venti-1yi83yp` (hasta el 31/12/2026).
-- Sara Hebe presenta Negocionismo en Niceto Club: se ve `cur-sara-hebe-negocionismo-niceto` (hasta el 19/12/2026); queda oculta `venti-blxhj1` (hasta el 19/12/2026).
 <!-- /repetidos -->
 
 
@@ -392,3 +369,11 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Boleterías leídas (lector gratis, 0 créditos):** Fever (home, 20 de 72 con fecha del 19 al 27/12 cruzadas: Candlelight, tango, Ballet of Lights, Jury ya estaban; Candlelight Disney arranca el 15/1), Tuentrada (home + 6 fichas: Terminal 26 y Monte Adentro/Uriel/Dabanch/Álvarez ya estaban; Navidad en el TB es San Juan, Santa Fest en Teatro Colonial, Viral Fight en Béccar y Feliz Navidad en Escobar, fuera de la Ciudad), Alpogo y Livepass (solo CCNU, ya cargado).
 - **No leídas:** Ticketek, Plateanet y EntradaUno (el navegador propio no pudo leerlas; sin Firecrawl por presupuesto 0 hasta el 06/01). Passline sigue `solo-busqueda`. Fever solo trae la home (sin fichas por función).
 - **Pendiente:** Ticketek, Plateanet y EntradaUno cuando vuelva el cupo; fiestas del 31/12 esperando fichas oficiales.
+
+## 2026-12-20 — corrida diaria de la nube
+- **Sumadas: 8** (Almagro, Teatro El Extranjero, Valentín Gómez 3380, fichas oficiales en teatroelextranjero.com: Insoluble, Luna Halcón, Vísperas, Nido de lagarto, El reverso de la memoria, Pivote, Amanece de noche y Gustavo Cortajerena Jazz; carteleras semanales al 10/01/2027). **Re-verificadas: 63** (página abierta, título presente y sin aviso de cancelación; `fetchedAt` al 20/12). **Sacadas: 41** por el Quality Gate (todas terminadas).
+- **Marcadas sin actualizar (9):** La Trastienda (Dolina, Cardellino, Estelares), Candlelight Xirgu/Asturiano y The Jury; la página dice "agotado" o similar, revisar si es solo una función.
+- **Salas:** Hasta Trilce: 4 fichas vigentes, 0 faltaban. El Camarín de las Musas: ya entra por el importador. El Extranjero: 8 faltaban, 8 sumadas. Galpón de Guevara, Picadero, Tadrón y Auditorio Belgrano: no se leyeron (el navegador propio falla: Playwright pide chromium-1255 y el entorno trae 1243; Firecrawl en 0 créditos). Entradas BA: pantalla anti-robot.
+- **No hecho hoy:** descubrimiento con WebSearch, pistas de redes y ticketeras. Cuota 40/40/20: 8/0/0.
+- **Hueco más grande:** teatro independiente con cartelera en JavaScript.
+- **Idea:** que el lector use `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers` con `executablePath` de chromium-1243 para abrir esas salas gratis.

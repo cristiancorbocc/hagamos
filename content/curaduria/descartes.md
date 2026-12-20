@@ -2,6 +2,50 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-20
+
+- Agenda `cur-historias-secretas-colon` (Historias secretas del Teatro Colón): [fecha] ya terminó
+- Agenda `cur-beatles-para-chicos-bebop` (Beatles para chicos, por Nube 9): [fecha] ya terminó
+- Agenda `cur-fernandez-fierro-caff-19-dic` (Fernández Fierro y Al Amigo Todo en el CAFF): [fecha] ya terminó
+- Agenda `cur-concierto-de-navidad-floralis-2026` (Concierto de Navidad en la Floralis): [fecha] ya terminó
+- Agenda `cur-villancicos-belgrano-2026` (Villancicos en la Ciudad: A la luz de una vela): [fecha] ya terminó
+- Agenda `cur-noche-de-las-librerias-2026` (La Noche de las Librerías): [fecha] ya terminó
+- Agenda `cur-margarita-en-vivo-campo-de-polo` (Margarita en vivo): [fecha] ya terminó
+- Agenda `cur-ccr-un-camino-para-dos` (Un camino para dos (ciclo Rutas salvajes)): [fecha] ya terminó
+- Agenda `cur-guaco-arena-sur-2026` (Guaco en Arena Sur): [fecha] ya terminó
+- Agenda `cur-six-sex-c-art-media-2026` (Six Sex presenta ULTRA): [fecha] ya terminó
+- Agenda `cur-club-69-niceto-2026` (Club 69 en Niceto): [fecha] ya terminó
+- Agenda `cur-bailaromorir-aftershow-humboldt-2026` (Bailaromorir Party: Lalifest Aftershow): [fecha] ya terminó
+- Agenda `cur-black-tobacco-vinilo-2026` (Black Tobacco): [fecha] ya terminó
+- Agenda `cur-sade-deluxe-bebop-2026` (Sade, con Sol Feige, Lolita Fiamma e invitados (Deluxe)): [fecha] ya terminó
+- Agenda `cur-candlelight-clasicos-navidad-asturiano` (Candlelight: clásicos de Navidad): [fecha] ya terminó
+- Agenda `cur-candlelight-charly-aca` (Candlelight: homenaje a Charly García en el Automóvil Club): [fecha] ya terminó
+- Agenda `cur-candlelight-clasicos-rock-aca` (Candlelight: clásicos del rock): [fecha] ya terminó
+- Agenda `cur-run-and-train-con-cata` (Run & Train con Cata, en el Lawn Tennis): [fecha] ya terminó
+- Agenda `cur-matias-dabanch-quinteto-prez` (Matías Dabanch Quinteto en Prez): [fecha] ya terminó
+- Agenda `cur-leo-alvarez-quinteto-prez` (Leo Álvarez Quinteto en Prez): [fecha] ya terminó
+- Agenda `cur-monte-adentro-rondeman` (Monte Adentro en Rondeman Abasto): [fecha] ya terminó
+- Agenda `cur-los-cafres-despiden-el-ano-trastienda` (Los Cafres despiden el año): [fecha] ya terminó
+- Agenda `cur-caballeros-de-la-quema-vorterix-diciembre` (Caballeros de la Quema despiden el año): [fecha] ya terminó
+- Agenda `cur-la-franela-roxy-live-diciembre` (La Franela en The Roxy Live): [fecha] ya terminó
+- Agenda `cur-navidad-sinfonica-auditorio-de-belgrano` (Navidad Sinfónica en el Auditorio de Belgrano): [fecha] ya terminó
+- Agenda `cur-subido-de-tono-stand-up-paseo-la-plaza` (Subido de tono: stand up en la sala Konzert Café): [fecha] ya terminó
+- Agenda `cur-victoria-engel-crobar-2026-12-19` (Victoria Engel, Pampa y Ronze en Crobar): [fecha] ya terminó
+- Agenda `cur-scippo-el-jardin-crobar-2026-12-19` (Scippo, Dot G, Mirror Me y Stefano Andrea en El Jardín): [fecha] ya terminó
+- Agenda `cur-buenos-aires-cumbia-club-ciudad-2026` (Buenos Aires Cumbia): [fecha] ya terminó
+- Agenda `cur-the-end-cafe-berlin` (The End en Café Berlín): [fecha] ya terminó
+- Agenda `cur-uriel-lozano-gran-rex-2026` (Uriel Lozano en el Gran Rex): [fecha] ya terminó
+- Agenda `cur-fiesta-forever-90s-camino-al-2000-vorterix-2026` (Fiesta Forever 90s: edición Camino al 2000 en Teatro Vorterix): [fecha] ya terminó
+- Agenda `cur-micaela-blanco-banda-ccnu` (Micaela Blanco y banda en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-musica-en-familia-navidad-casa-de-la-cultura-2026` (Música en familia: Navidad alrededor del mundo, en la Casa de la Cultura): [fecha] ya terminó
+- Agenda `cur-miracle-trio-concierto-navideno-casa-de-la-cultura-2026` (Concierto Navideño del Miracle Trío en la Casa de la Cultura): [fecha] ya terminó
+- Agenda `cur-feria-del-bodegon-flores-2026` (Feria del Bodegón): [fecha] ya terminó
+- Agenda `cur-el-lobizon-picadero-2026` (El Lobizón): [fecha] ya terminó
+- Agenda `cur-las-chekere-ccnu` (Las Chékere, grupo vocal, en el Centro Cultural Nueva Uriarte): [fecha] ya terminó
+- Agenda `cur-sara-hebe-negocionismo-niceto` (Sara Hebe presenta Negocionismo en Niceto Club): [fecha] ya terminó
+- Agenda `cur-cantori-a-la-luz-de-una-vela-belgrano-2026` (Concierto de Navidad "A la luz de una vela" con la Agrupación vocal Cantori): [fecha] ya terminó
+- Agenda `cur-la-lija-20-anos-hasta-trilce` (La Lija cumple 20 años): [fecha] ya terminó
+
 ## 2026-12-19
 
 - Agenda `cur-james-carter-quintet-bebop` (James Carter Quintet): [fecha] ya terminó
