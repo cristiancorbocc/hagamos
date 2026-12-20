@@ -1504,6 +1504,25 @@
     "fetchedAt": "2026-12-17"
   },
   {
+    "id": "venti-8m75ak",
+    "title": "BEN SIMS | JXXXO | HERS",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Under Club",
+    "address": "C1414BFE, Coronel Niceto Vega 5699, Buenos Aires",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "schedule": "dom 20/12, 20:00 h. Entradas en Venti.",
+    "sourceUrl": "https://venti.live/evento/ben-sims-jxxxo-hers",
+    "sourceName": "Venti",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
+    "fetchedAt": "2026-12-20"
+  },
+  {
     "id": "tba-e7ac1k",
     "title": "Bestia Bebé",
     "description": "Bestia Bebé cierra el año en la Ciudad de Buenos Aires este domingo 20, a las 19 h, y vos tenés que estar ahí. Será en C Art Media, presentando su sexto álbum de estudio Yendo rápido a ningún lugar. Preparate para disfrutar de los temas de ese nuevo disco y de los clásicos de la banda, en su tercera fecha del año en el complejo.",
@@ -10956,7 +10975,7 @@
     "sourceUrl": "https://livepass.com.ar/events/soledad-presas-en-cafe-berlin",
     "sourceName": "Livepass",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-13",
+    "fetchedAt": "2026-12-20",
     "ticketUrl": "https://livepass.com.ar/events/soledad-presas-en-cafe-berlin"
   },
   {
