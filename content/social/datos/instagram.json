@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T22:01:59.266Z",
+  "fetchedAt": "2026-12-20T23:30:42.948Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 82,
@@ -11,18 +11,18 @@
       "id": "18035718737870762",
       "caption": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966.\n\n1. Andá al Parque Tres de Febrero, sobre Av. Sarmiento y Belisario Roldán.",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 3,
-        "views": 36,
-        "saved": 0,
+        "reach": 116,
+        "views": 132,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 5991,
-        "ig_reels_video_view_total_time": 17974
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 3963,
+        "ig_reels_video_view_total_time": 483567
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 135,
-        "views": 150,
+        "reach": 140,
+        "views": 154,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 6393,
-        "ig_reels_video_view_total_time": 869546
+        "ig_reels_avg_watch_time": 6455,
+        "ig_reels_video_view_total_time": 916676
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 147,
-        "views": 158,
+        "reach": 149,
+        "views": 160,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5143,
-        "ig_reels_video_view_total_time": 756036
+        "ig_reels_avg_watch_time": 5098,
+        "ig_reels_video_view_total_time": 759606
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 145,
-        "views": 164,
+        "reach": 146,
+        "views": 165,
         "saved": 0,
         "shares": 1,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 5610,
-        "ig_reels_video_view_total_time": 858370
+        "ig_reels_avg_watch_time": 5590,
+        "ig_reels_video_view_total_time": 860893
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 263,
-        "views": 292,
+        "reach": 267,
+        "views": 295,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6371,
-        "ig_reels_video_view_total_time": 1732924
+        "ig_reels_avg_watch_time": 6368,
+        "ig_reels_video_view_total_time": 1751470
       }
     },
     {

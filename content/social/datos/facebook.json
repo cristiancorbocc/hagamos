@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-20T22:02:01.529Z",
+  "fetchedAt": "2026-12-20T23:32:43.294Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112149823566504",
+      "createdAt": "2026-12-20T23:31:56+0000",
+      "url": "https://www.facebook.com/reel/2268524787061576/",
+      "text": "Tres planes gratis esta semana en Buenos Aires:\nmercado navideño en Parque de los Patricios (lunes 21), la muestra de Libertablas en el Cooperación (martes 22) ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112128097566504",
       "createdAt": "2026-12-20T21:31:41+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-17T21:29:58+0000",
       "url": "https://www.facebook.com/reel/2813892192340414/",
       "text": "En Buenos Aires hay más de 19 mil jacarandás, según la Ciudad: más de 14 mil en veredas y más de 5 mil en plazas y parques.\n¿En qué calle los viste? Más planes:",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110997145566504",
-      "createdAt": "2026-12-17T18:31:37+0000",
-      "url": "https://www.facebook.com/reel/1798461881233304/",
-      "text": "¿Subir al Obelisco este finde? Tiene mirador a 67,5 metros:\nentrada online, ascensor de un minuto y 35 escalones hasta las 4 ventanas. Confirmá días y horarios ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

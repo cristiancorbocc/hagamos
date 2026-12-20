@@ -346,5 +346,17 @@
     "url": "https://www.pinterest.com/pin/222787512813905869/",
     "sandbox": true,
     "at": "2026-12-20T20:19:56.266Z"
+  },
+  {
+    "clave": "/escapadas/rosario#a",
+    "path": "/escapadas/rosario",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813908690",
+    "url": "https://www.pinterest.com/pin/222787512813908690/",
+    "sandbox": true,
+    "at": "2026-12-20T23:33:24.108Z"
   }
 ]
