@@ -32,8 +32,6 @@ export interface Anunciante {
   cupon?: string;
   /** Link público de destino. */
   url?: string;
-  /** Nombre de la marca en las piezas de redes, para buscar menciones (opcional). */
-  menciones?: string[];
 }
 
 export const ANUNCIANTES: Anunciante[] = [
@@ -47,7 +45,6 @@ export const ANUNCIANTES: Anunciante[] = [
     inicio: '2026-12-16',
     cupon: 'CHEHAGAMOS',
     url: 'https://boardbusterar.com/catalogo/',
-    menciones: ['Boardbuster'],
   },
 ];
 
