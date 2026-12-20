@@ -42,6 +42,9 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   // "bodegon chacabuco" (9,8)
   'club-chacabuco': ['Bodegón del Club Chacabuco: la tortilla de papas de Miró 750', 'Bodegón del Club Chacabuco'],
   // "open park land" y su ficha: 372 impr., 1 clic, pos. 11,6 (SC al 17/12); plan de calor que sube desde el 21/12 — 19/12/2026
+  // "blest palermo" (69 impr., 12,3), "bis bistro" (34 impr., 11,1), sin clics (SC al 18/12) — 20/12/2026
+  'blest-palermo': ['Blest Palermo: cervecería con 28 canillas en Gorriti y cómo llegar', 'Blest Palermo, cervecería con 28 canillas'],
+  'bis-bistro': ['Bis Bistró, Recoleta: Bib Gourmand en el Pasaje del Correo y cómo llegar', 'Bis Bistró, bistró en Recoleta'],
   'open-park-land': ['Open Park Land, San Justo: parque acuático con piletas y parrillas, cómo llegar', 'Open Park Land, parque acuático en San Justo'],
   // "bodegon de atlanta" (10,6), "bodegon atlanta" (10,7) — 19/12/2026
   'los-bohemios': ['Los Bohemios, el bodegón de Atlanta en Villa Crespo: cómo llegar', 'Los Bohemios, bodegón de Atlanta'],

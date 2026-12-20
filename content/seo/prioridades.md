@@ -4,6 +4,14 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## 2026-12-20 (domingo): ronda diaria
+
+**Meta:** 498 sesiones en diciembre al 19/12 (289 orgánicas de Google, 155 directas, 42 de redes, 12 sin asignar). Ritmo de 7 días: 28 por día; proyección 834 contra la meta de 2.000; faltan unas 126 por día. No está en camino. Search Console (hasta el 18/12): las más vistas siguen siendo eventos terminados (polo 1.562 impr., 2 clics) y fichas de lugar en pos. 8 a 12 con 0 clics (Albamonte 251, Al Fondo Bar 198, Bien être café 97, Blest Palermo 69, Bis Bistró 34).
+
+**GEO (WebSearch, 20/12):** para "qué hacer en Buenos Aires Navidad 24 y 25 de diciembre 2026" salen Turismo de Bolsillo, El Enviador, Buenos Aires 123, Meteored, Palermo Web y Prensa Libre; chehagamos.com no aparece. Ninguna fuente detalla Nochebuena ni el 25 mismo: la ventaja es `/agenda/navidad` con fuente y fecha de 2026. Lo que citan y hay que revisar con el curador (fuente oficial): Corrientes como paseo cultural, Mercados Navideños hasta el 30/12 y El Cascanueces en el Colón hasta el 29/12 (tareas 2 y 11).
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (1.974 indexables, 0 huérfanas, 0 cortas, 0 repetidas); nada que cerrar. Datos: títulos nuevos en `quickWins.ts` para `blest-palermo` (69 impr., pos. 12,3) y `bis-bistro` (34 impr., pos. 11,1), solo con datos de la ficha y sin precios; se miden desde el 03/01.
+
 ## 2026-12-19 (sábado): ronda diaria
 
 **Meta:** 457 sesiones en diciembre al 18/12 (263 de Google, 147 directas, 40 de redes, 7 sin asignar). Ritmo de 7 días: 24 por día; proyección 769 contra la meta de 2.000; faltan unas 119 por día. No está en camino. Search Console (hasta el 17/12) sin cambios de fondo: las páginas con más impresiones siguen siendo eventos terminados (polo 1.553 impr., 2 clics) y fichas de lugar en pos. 8 a 12 con 0 clics (Albamonte 251, Al Fondo Bar 169, Bien être café 89, Bounce Park 69, Blest Palermo 45). Nueva: `/lugares/open-park-land` con 372 impr., 1 clic (pos. 11,6) y sin título propio.
