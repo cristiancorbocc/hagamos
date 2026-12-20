@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "22:00",
+  "pillar": "Cultura",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Centro Cultural Borges o Rojas? #Shorts",
+    "description": "Dos centros culturales para tu noche en Buenos Aires: el Borges (1995, dentro de Galerías Pacífico) contra el Rojas de la UBA (1984, sobre Corrientes). ¿A o B? https://www.chehagamos.com/lugares/centro-cultural-borges\n\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #centrocultural"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/centro-cultural-borges",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-20",
+    "que": "Molde «A o B» (duelo): Centro Cultural Borges contra Centro Cultural Rojas, para la noche.",
+    "musica": "Música: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-borges",
+    "https://www.rojas.uba.ar/institucional",
+    "https://www.lanacion.com.ar/cultura/cumple-35-anos-rojas-centro-cultural-donde-nid2290808"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Borges o Rojas?",
+      "subtitle": "Tu noche cultural"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Borges o Rojas? Dos centros culturales para tu noche, cero tibios.\n\nA: el Centro Cultural Borges, abierto en 1995, más de 10.000 m² dentro de Galerías Pacífico.\nB: el Rojas de la UBA, nacido en 1984, sobre Corrientes, y no hace falta ser alumno.\n\nComentá A o B. Y bancate los comentarios.\n\nMás lugares para la noche en la guía: link en el perfil. Guardalo o mandáselo a quien siempre dice «no sé qué hacer».\n\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #centrocultural #quehacer"
+  },
+  "facebook": {
+    "text": "¿Centro Cultural Borges o Rojas? Uno dentro de Galerías Pacífico (1995), el otro de la UBA, sobre Corrientes (1984). Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/centro-cultural-borges\n\nMúsica: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Borges o Rojas?",
+    "caption": "Tu noche cultural, dos opciones, cero tibios. ¿A o B? Comentá.\nMás lugares en la guía: link en el perfil. #buenosaires #centrocultural #quehacer"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 4,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  }
+}
