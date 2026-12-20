@@ -10,7 +10,7 @@ import { useEnglish } from '../i18n/useEnglish';
 import { EN_GUIDES_PATH, postPath, visiblePosts } from '../blog/posts';
 import { EnWalks } from './EnWalksPage';
 import { ToursGuiados } from '../monetizacion/Afiliado';
-import { GYG_BA } from '../monetizacion/config';
+import { GYG_BA, GYG_POR_LUGAR } from '../monetizacion/config';
 import { WALKS, WALKS_PATH, walkPath } from '../places/walksEn';
 
 /** Every published guide in English, newest first. */
@@ -236,6 +236,9 @@ function EnPlaceDetail({ id }: { id: string }) {
             ))}
           </ul>
         </section>
+      )}
+      {GYG_POR_LUGAR[p.id] && (
+        <ToursGuiados id={p.id} intro="Want a guide? Tours are booked on GetYourGuide, a partner site." tours={[GYG_POR_LUGAR[p.id]!]} />
       )}
       {more.length > 0 && (
         <section className="detail-section" aria-labelledby="en-more">

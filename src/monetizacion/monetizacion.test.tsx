@@ -7,7 +7,7 @@ import { ALL_MISSIONS } from '../content/catalog';
 import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_AFILIADO_EN, ETIQUETA_DESTACADO, ToursGuiados, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
 import { CONTACT_EMAIL, PUBLICIDAD_ASUNTO, publicidadLink } from '../config/site';
 import { FORMATOS_PUBLICIDAD } from '../pages/LegalPages';
-import { CIVITATIS_AFILIADO, GYG_BA, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, getYourGuideUrl, urlConUtm } from './config';
+import { CIVITATIS_AFILIADO, GYG_BA, GYG_POR_LUGAR, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, getYourGuideUrl, urlConUtm } from './config';
 
 const URL_OK = 'https://www.civitatis.com/es/buenos-aires/';
 
@@ -44,6 +44,14 @@ describe('monetización (apagada por defecto)', () => {
     expect(a.getAttribute('rel')).toContain('sponsored');
     expect(a.getAttribute('data-ev-type')).toBe('getyourguide');
     expect(screen.getByText(ETIQUETA_AFILIADO_EN)).toBeInTheDocument();
+  });
+
+  it('GetYourGuide por ficha: solo lugares con página en inglés y solo URLs https de getyourguide.com', async () => {
+    const { EN_PLACES } = await import('../places/en');
+    for (const [id, t] of Object.entries(GYG_POR_LUGAR)) {
+      expect(EN_PLACES[id], id).toBeDefined();
+      expect(getYourGuideUrl(t.url), id).toContain('partner_id=');
+    }
   });
 
   it('Destacado: sin datos no se ve; con datos lleva la etiqueta', () => {

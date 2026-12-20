@@ -59,6 +59,23 @@ export const GYG_BA = 'https://www.getyourguide.com/buenos-aires-l1/';
 export const GYG_BA_WALKING = 'https://www.getyourguide.com/buenos-aires-l1/walking-tours-tc3/';
 export const GYG_BA_PROVINCE = 'https://www.getyourguide.com/buenos-aires-province-l2101/';
 
+/**
+ * Fichas en inglés con página propia de GetYourGuide (dueño, 19/12/2026: "arrancá"). URLs tomadas de los enlaces de
+ * la página de Buenos Aires de GetYourGuide el 19/12/2026. Una sola línea por ficha, debajo del contenido propio.
+ */
+export const GYG_POR_LUGAR: Readonly<Record<string, { url: string; texto: string }>> = {
+  'teatro-colon': { url: 'https://www.getyourguide.com/teatro-colon-l3887/', texto: 'Teatro Colón guided tours' },
+  'cementerio-recoleta': { url: 'https://www.getyourguide.com/la-recoleta-cemetery-l3890/', texto: 'Recoleta Cemetery guided tours' },
+  'palacio-barolo': { url: 'https://www.getyourguide.com/palacio-barolo-l24337/', texto: 'Palacio Barolo tours' },
+  'museo-pasion-boquense': { url: 'https://www.getyourguide.com/la-bombonera-l3896/', texto: 'La Bombonera stadium tours' },
+  'plaza-de-mayo': { url: 'https://www.getyourguide.com/casa-rosada-l3889/', texto: 'Casa Rosada and Plaza de Mayo tours' },
+  'cafe-tortoni': { url: 'https://www.getyourguide.com/cafe-tortoni-buenos-aires-l181600/', texto: 'Tango shows at Café Tortoni' },
+  malba: { url: 'https://www.getyourguide.com/museum-of-latin-american-art-of-buenos-aires-l3891/', texto: 'MALBA tickets and tours' },
+  'jardin-japones': { url: 'https://www.getyourguide.com/japanese-gardens-buenos-aires-l24322/', texto: 'Japanese Garden tickets and tours' },
+  tigre: { url: 'https://www.getyourguide.com/tigre-l34648/', texto: 'Tigre and Delta boat trips' },
+  colonia: { url: 'https://www.getyourguide.com/colonia-del-sacramento-l1111/', texto: 'Colonia del Sacramento day trips' },
+};
+
 /** Ficha “Destacado”: datos de una sala o lugar que pagó. Vacía = no se muestra nada. */
 export interface Destacado {
   nombre: string;

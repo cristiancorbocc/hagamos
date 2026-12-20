@@ -15,6 +15,8 @@ export const analyticsEnabled = () => GA_MEASUREMENT_ID.trim() !== '';
 
 /** Dominios donde se mide. Las pruebas automáticas (Lighthouse y Playwright en GitHub, en localhost) no cuentan. */
 const PROD_HOSTS = new Set(['www.chehagamos.com', 'chehagamos.com']);
+/** Pantallas del lector de links de Meta (Android 412×915 desde el 25/11, iOS 440×956 desde el 12/12/2026). */
+const PANTALLAS_LECTOR_META = new Set(['412x915', '440x956']);
 
 /**
  * ¿Es una visita de una persona en el sitio publicado? (05/12/2026: el 4/12 unas 190 sesiones eran Lighthouse en
@@ -39,7 +41,9 @@ export function esVisitaReal(
   // Firma nueva del lector de Meta (11/12/2026, GA4 desde el 25/11): 88 "visitas" de Facebook y Threads con Android,
   // pantalla de 412×915 e idioma inglés, todas desde centros de datos de Meta (Luleå, Prineville, Forest City, Altoona,
   // Fort Worth, Dublín). Con esa pantalla la gente real llega en castellano y desde Google: solo se frena la combinación.
-  if (scr && scr.width === 412 && scr.height === 915 && /^en\b/i.test(nav.language ?? '') && llegaDeMeta(params, referrer)) return false;
+  // 19/12/2026: desde el 12/12 el lector cambió a iOS con pantalla de 440×956 (61 sesiones de Facebook y Threads en una
+  // semana, 1 con interacción, todas desde esos centros de datos). Misma regla: solo la combinación con inglés y Meta.
+  if (scr && PANTALLAS_LECTOR_META.has(`${scr.width}x${scr.height}`) && /^en\b/i.test(nav.language ?? '') && llegaDeMeta(params, referrer)) return false;
   // Lectores de links de Meta (08/12/2026): cuando una publicación sale, Meta abre el link desde sus centros de datos.
   return !/Chrome-Lighthouse|HeadlessChrome|PageSpeed|facebookexternalhit|facebookcatalog|meta-externalagent|meta-externalfetcher|Facebot/i.test(nav.userAgent);
 }

@@ -418,6 +418,17 @@ describe('esVisitaReal', () => {
     expect(esVisitaReal(fb, en, { width: 390, height: 844 }, '')).toBe(true);
   });
 
+  it('no cuenta la firma iOS de Meta: 440×956, en inglés y llegando de Facebook o Threads (19/12/2026)', () => {
+    const pantalla = { width: 440, height: 956 };
+    const en = { userAgent: ua, webdriver: false, language: 'en-US' };
+    const fb = { hostname: 'www.chehagamos.com', search: '?utm_source=facebook&utm_medium=social' };
+    expect(esVisitaReal(fb, en, pantalla, '')).toBe(false);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '' }, en, pantalla, 'https://l.threads.com/')).toBe(false);
+    // Personas con un iPhone de esa pantalla: en castellano, o en inglés llegando desde Google.
+    expect(esVisitaReal(fb, { ...en, language: 'es-AR' }, pantalla, '')).toBe(true);
+    expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '' }, en, pantalla, 'https://www.google.com/')).toBe(true);
+  });
+
   it('no cuenta los links de prueba de Claude (utm_source o fbclid que empiezan con "prueba")', () => {
     const nav = { userAgent: ua, webdriver: false };
     expect(esVisitaReal({ hostname: 'www.chehagamos.com', search: '?utm_source=prueba-claude' }, nav)).toBe(false);

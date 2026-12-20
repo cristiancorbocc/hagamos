@@ -84,6 +84,13 @@ Notas para la próxima vez:
    que vienen de redes de Meta, Microsoft, Amazon y Google Cloud para no medirlas. Toca cabeceras: pasa por
    `appsec-hardening-guardian`. Solo si después de 1 a 3 todavía se cuela algo.
 
+6. **Lector de Meta en iPhone (19/12/2026):** desde el 12/12 el lector de links de Meta llega como iOS con pantalla
+   440×956, en inglés, desde Facebook o Threads (61 sesiones en una semana, 1 con interacción, todas desde Prineville,
+   Forest City, Luleå, Dublín, Fort Worth y Springfield). `esVisitaReal` ya no lo mide (misma regla que 412×915: solo
+   la combinación con inglés y Meta). El reporte limpio ya lo sacaba por ciudad. El pico de Estados Unidos que se ve
+   en la web de GA (≈190 sesiones el 04/12, pantalla 412×823) es el Lighthouse de GitHub, frenado desde el 05/12: los
+   filtros de GA no son retroactivos, así que en la web queda hasta que salga de la ventana de 28 días (≈01/01/2027).
+
 ## 4. Cómo mirar los números desde hoy
 
 - **Número de verdad**: sesiones con interacción en `www.chehagamos.com` (no "sesiones" ni "usuarios" a secas).
