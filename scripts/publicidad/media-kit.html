@@ -160,6 +160,24 @@
   .plan li::before { content: ''; position: absolute; left: 0; top: 17px; width: 14px; height: 8px; border-left: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(-45deg); }
   .nota-precio { margin-top: 28px; font-size: 19px; color: rgba(255,255,255,0.7); }
 
+
+  /* 10. Patrocinio de rubro (dueño 20/12/2026) */
+  .rubro { display: grid; grid-template-columns: 1fr 600px; gap: 56px; align-items: center; height: 100%; padding-top: 28px; }
+  .rubro h2 { font-size: 66px; }
+  .rubro .puntos { margin-top: 30px; }
+  .rubro .puntos div { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 13px 0; border-top: 2px solid rgba(18,18,18,0.85); }
+  .rubro .puntos div:last-child { border-bottom: 2px solid rgba(18,18,18,0.85); }
+  .rubro .puntos .n { font-family: 'Archivo', sans-serif; font-size: 30px; letter-spacing: -0.04em; color: #fff; line-height: 1.1; }
+  .rubro .puntos b { display: block; font-size: 21px; margin-bottom: 3px; }
+  .rubro .puntos span { font-size: 17px; line-height: 1.38; }
+  .rubro .contrata { margin-top: 20px; font-size: 19px; font-weight: 700; }
+  .rubro .dos { position: relative; height: 700px; }
+  .rubro .dos .tel { position: absolute; width: 272px; }
+  .rubro .dos .tel .pantalla { height: 544px; }
+  .rubro .dos .r1 { left: 10px; top: 70px; transform: rotate(-4deg); }
+  .rubro .dos .r2 { left: 310px; top: 30px; transform: rotate(4deg); }
+  .rubro .chapa { background: var(--tinta); color: #fff; }
+
   /* 11. Medición */
   .medicion { display: grid; grid-template-columns: 560px 1fr; gap: 80px; align-items: center; height: 100%; }
   .medicion h2 { font-size: 78px; }
@@ -370,15 +388,39 @@
   </div>
 </section>
 
+<!-- 10b. Patrocinio de rubro -->
+<section class="s naranja">
+  <div class="rotulo"><span><span class="num">10</span> &nbsp;Patrocinio de rubro</span><span class="marca">Che, hagamos · Media kit</span></div>
+  <div class="rubro">
+    <div>
+      <div class="kicker">Nuevo · la solución para tu rubro</div>
+      <h2 class="d">Sé la marca de tu rubro <span class="acento">en la guía.</span></h2>
+      <div class="puntos">
+        <div><span class="n">01</span><p><b>Tarjeta con cupón exclusivo</b><span>Con los colores de tu marca, siempre marcada “Patrocinado”. Toda la tarjeta lleva a tu sitio, con UTM.</span></p></div>
+        <div><span class="n">02</span><p><b>En tu sección y en los planes relacionados</b><span>Donde la gente ya está eligiendo qué hacer con tu rubro.</span></p></div>
+        <div><span class="n">03</span><p><b>Una guía que responde tu rubro en Google y en las IAs</b><span>La escribimos nosotros con datos verificados (ChatGPT, Perplexity, Gemini). Lleva tu tarjeta y el cupón, marcados. Pagar no cambia lo que recomendamos.</span></p></div>
+        <div><span class="n">04</span><p><b>Medición por ubicación</b><span>Vistas y clics de cada lugar, más cómo le va a la guía en Google, en un reporte de marca.</span></p></div>
+      </div>
+      <p class="contrata">Se contrata por campaña. Armamos la propuesta a medida.</p>
+    </div>
+    <div class="dos">
+      <div class="tel r1"><div class="pantalla"><img src="capturas/cel-patrocinio.jpg" alt=""></div></div>
+      <div class="tel r2"><div class="pantalla"><img src="capturas/cel-guia.jpg" alt=""></div></div>
+      <span class="chapa" style="left:20px;top:10px">Tarjeta con cupón</span>
+      <span class="chapa" style="left:400px;top:640px">La guía de tu rubro</span>
+    </div>
+  </div>
+</section>
+
 <!-- 11. Medición -->
 <section class="s crema">
-  <div class="rotulo"><span><span class="num">10</span> &nbsp;Medición</span><span class="marca">Che, hagamos · Media kit</span></div>
+  <div class="rotulo"><span><span class="num">11</span> &nbsp;Medición</span><span class="marca">Che, hagamos · Media kit</span></div>
   <div class="medicion">
     <div>
       <div class="kicker">Reporte claro</div>
       <h2 class="d">Medimos lo que <span class="acento">de verdad se vio.</span></h2>
       <p class="lead">Un anuncio cuenta como visto cuando estuvo al menos a la mitad en pantalla durante 1 segundo (2 en video): el estándar del mercado. Te mandamos el reporte separado por celular y compu.</p>
-      <div class="metricas"><span>Impresiones</span><span>Visibles</span><span>Visibilidad</span><span>Clics</span><span>Tasa de clics</span><span>Costo por mil</span><span>Costo por clic</span><span>Video completo</span></div>
+      <div class="metricas"><span>Impresiones</span><span>Visibles</span><span>Visibilidad</span><span>Clics</span><span>Tasa de clics</span><span>Costo por mil</span><span>Costo por clic</span><span>Video completo</span><span>Vistas y clics por ubicación</span><span>Tu guía en Google (Search Console)</span></div>
     </div>
     <div class="tablero">
       <div class="cab"><b>Reporte de tu campaña</b><span>Ejemplo ilustrativo</span></div>
@@ -407,7 +449,7 @@
 
 <!-- 12. Cuidado -->
 <section class="s oscuro">
-  <div class="rotulo"><span><span class="num">11</span> &nbsp;Cuidamos tu marca</span><span class="marca">Che, hagamos · Media kit</span></div>
+  <div class="rotulo"><span><span class="num">12</span> &nbsp;Cuidamos tu marca</span><span class="marca">Che, hagamos · Media kit</span></div>
   <div class="cuidado">
     <div>
       <div class="kicker">Reglas claras</div>
@@ -426,7 +468,7 @@
 
 <!-- 13. Cierre -->
 <section class="s naranja cierre">
-  <div class="rotulo"><span><span class="num">12</span> &nbsp;Hagamos</span><span class="marca">Che, hagamos · Media kit</span></div>
+  <div class="rotulo"><span><span class="num">13</span> &nbsp;Hagamos</span><span class="marca">Che, hagamos · Media kit</span></div>
   <div class="izq">
     <h2 class="d">Che, ¿hagamos algo juntos?</h2>
     <div class="mail">chehagamos@gmail.com</div>

@@ -579,6 +579,7 @@ export const FORMATOS_PUBLICIDAD = [
   { formato: 'Video horizontal', donde: 'Dentro de las guías', piezas: '1920×1080, de 6 a 15 segundos, MP4' },
   { formato: 'Carrusel', donde: 'Al final de los listados y dentro de las guías', piezas: 'De 3 a 5 fotos de 1200×900 o 1080×1080 y un solo link' },
   { formato: 'Guía presentada por', donde: 'Arriba, en el medio y al cierre de una guía del blog', piezas: 'Logo horizontal en SVG o PNG transparente y una frase de hasta 50 caracteres' },
+  { formato: 'Patrocinio de rubro', donde: 'Tarjeta con cupón exclusivo en la sección de tu rubro y en los planes relacionados, más una guía de tu rubro escrita por nosotros', piezas: 'Nombre, rubro, título corto, cupón, descuento, texto breve, link https y hasta 2 colores de marca; la guía la escribimos nosotros, con datos verificados' },
   { formato: 'Nota patrocinada', donde: 'En el blog, marcada como nota patrocinada', piezas: 'Datos, link y al menos 4 fotos reales; la escribimos nosotros, con nuestra voz' },
 ] as const;
 
@@ -619,6 +620,11 @@ function Publicidad() {
         <li>
           <strong>Contenido en el que se confía.</strong> Cada plan está verificado en su fuente oficial. Tu marca
           aparece al lado de información cuidada.
+        </li>
+        <li>
+          <strong>Patrocinio de rubro.</strong> Tu marca como la opción de su rubro: una tarjeta con cupón exclusivo, en
+          la sección que corresponde y en los planes relacionados, y una guía que responde en Google y en las IAs lo que
+          tu rubro busca. Siempre marcada “Patrocinado”, y el patrocinio no cambia lo que recomendamos.
         </li>
         <li>
           <strong>Web y redes.</strong> Además del sitio, se puede sumar una pieza patrocinada en nuestras redes
@@ -679,7 +685,8 @@ function Publicidad() {
         pantalla durante un segundo, como pide el estándar del mercado), porcentaje de visibilidad, clics y tasa de
         clics, separados por celular y compu. Para video, además, cuántas veces arrancó y hasta dónde se vio. Tu link
         lleva parámetros UTM para que veas en tu propio Analytics lo que te mandamos, y podés sumar un cupón para medir
-        ventas en tu local.
+        ventas en tu local. En el patrocinio de rubro, además, vistas y clics de cada ubicación y cómo le va a la guía en
+        Google (impresiones, clics y posición promedio).
       </p>
 
       <h2>Cómo empezar</h2>
