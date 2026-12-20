@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-20T10:59:13.753Z",
+  "fetchedAt": "2026-12-20T11:15:20.911Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 80,
     "follows_count": 2,
-    "media_count": 114
+    "media_count": 115
   },
   "media": [
+    {
+      "id": "18122006264026120",
+      "caption": "¿Domingo sin plan? En Recoleta hay una feria de artesanos que la Legislatura declaró Hito Cultural y Turístico.\n\n1. Andá en fin de semana: sábados, domingos y f",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
+      "timestamp": "2026-12-20T10:59:59+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18007047765041678",
       "caption": "¡Domingo a la mañana y sin plan! En Palermo hay ocho mil rosales. Y un patio que regaló Sevilla.\n\n1. Entrá al Rosedal, en el Parque Tres de Febrero.\n2. Caminá h",
@@ -17,7 +35,7 @@
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
         "reach": 209,
-        "views": 232,
+        "views": 234,
         "saved": 1,
         "shares": 0,
         "total_interactions": 4,
@@ -71,7 +89,7 @@
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
         "reach": 123,
-        "views": 146,
+        "views": 147,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
@@ -106,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
       "timestamp": "2026-12-19T11:00:14+0000",
       "insights": {
-        "reach": 169,
+        "reach": 171,
         "views": 191,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9321,
-        "ig_reels_video_view_total_time": 1631246
+        "ig_reels_avg_watch_time": 9439,
+        "ig_reels_video_view_total_time": 1670766
       }
     },
     {
@@ -411,24 +429,6 @@
         "total_interactions": 19,
         "ig_reels_avg_watch_time": 6333,
         "ig_reels_video_view_total_time": 3553339
-      }
-    },
-    {
-      "id": "18161900077591247",
-      "caption": "Tres planes de Navidad este finde, y no pagás ni una entrada.\n\nViernes: concierto en la Casa de la Cultura. Sábado: villancicos a la luz de las velas en Belgran",
-      "comments_count": 0,
-      "like_count": 25,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhByORKv763/",
-      "timestamp": "2026-12-16T23:29:19+0000",
-      "insights": {
-        "reach": 1359,
-        "views": 1522,
-        "saved": 24,
-        "shares": 24,
-        "total_interactions": 73,
-        "ig_reels_avg_watch_time": 7432,
-        "ig_reels_video_view_total_time": 10197955
       }
     }
   ]
