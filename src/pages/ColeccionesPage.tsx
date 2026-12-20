@@ -88,6 +88,9 @@ export function EnCasaPage({ publico }: { publico?: PublicoCasa }) {
         </section>
       ))}
       <p className="hero-more">
+        ¿Noche de juegos de mesa? <Link to="/blog/alquiler-de-juegos-de-mesa-en-buenos-aires">Cómo alquilar juegos de mesa en Buenos Aires</Link>.
+      </p>
+      <p className="hero-more">
         ¿Al final dan ganas de salir? <Link to="/agenda/hoy">Mirá qué hay hoy en la ciudad</Link>.
       </p>
       {!publico && <Faq items={EN_CASA_FAQ} id="casa-faq" />}

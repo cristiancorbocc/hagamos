@@ -10,6 +10,7 @@ import { PLACES, placePath } from "../places/places";
 import { withGlance } from "../blog/glance";
 import { resolveRelated } from "../blog/related";
 import { absoluteUrl } from "./meta";
+import { PATROCINIO_JUEGOS } from "../monetizacion/config";
 
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 
@@ -39,6 +40,10 @@ function blockMd(b: Block, missions: readonly Mission[], en = false): string {
       return b.text;
     case "h2":
       return `## ${b.text}`;
+    case "patrocinio":
+      return PATROCINIO_JUEGOS
+        ? `> Patrocinado: ${PATROCINIO_JUEGOS.marca} (${PATROCINIO_JUEGOS.rubro}). Con el cupón ${PATROCINIO_JUEGOS.cupon} hay ${PATROCINIO_JUEGOS.descuento} ${PATROCINIO_JUEGOS.texto} ${PATROCINIO_JUEGOS.url}`
+        : "";
     case "list":
       return b.items.map((i) => `- ${i}`).join("\n");
     case "places":

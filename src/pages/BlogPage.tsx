@@ -1,4 +1,8 @@
 import './BlogPage.css';
+// Estilos de la tarjeta de patrocinio (Boardbuster).
+import '../monetizacion/Patrocinio.css';
+import { PatrocinioJuegosCard } from '../monetizacion/Afiliado';
+import { PATROCINIO_JUEGOS } from '../monetizacion/config';
 import { MissionCard } from '../components/MissionCard';
 import { NotFoundPage } from './NotFoundPage';
 import { PageHeading } from '../components/PageHeading';
@@ -143,6 +147,12 @@ function BlockView({ block: b, index, en = false }: { block: Block; index: numbe
         </ul>
       );
     }
+    case 'patrocinio':
+      return (
+        <div className="blog-patrocinio">
+          <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} ubicacion="guia_alquiler" />
+        </div>
+      );
     case 'cta': {
       // En inglés, como las tarjetas: su par en inglés si existe; si no, lo dice (PRO-04).
       const link = en ? enLink(b.to) : { to: b.to, spanish: false };

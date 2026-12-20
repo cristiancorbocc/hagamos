@@ -62,6 +62,9 @@ export function JuegosPage() {
         </ul>
         {/* Patrocinio (dueño, 15/12/2026): tercera tarjeta, ancho de las dos de arriba. */}
         <PatrocinioJuegosCard p={PATROCINIO_JUEGOS} />
+        <p className="hero-more">
+          ¿Querés jugar con juegos de mesa de verdad? <Link to="/blog/alquiler-de-juegos-de-mesa-en-buenos-aires">Guía para alquilar juegos de mesa en Buenos Aires</Link>.
+        </p>
         <h2 className="section-title">Preguntas frecuentes</h2>
         <dl className="juegos-faq">
           {JUEGOS_FAQ.map((f) => (

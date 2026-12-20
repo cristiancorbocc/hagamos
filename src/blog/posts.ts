@@ -16,6 +16,8 @@ export type Block =
   | { type: 'plans'; audience?: 'couple' | 'friends' | 'group' | 'family'; ages?: AgeBand; freeOnly?: boolean; setting?: 'home' | 'out'; limit?: number }
   /** Botón a otra parte del sitio. */
   | { type: 'cta'; to: string; label: string }
+  /** Bloque de patrocinio (tarjeta "Patrocinado" de Boardbuster), aparte del texto editorial. Sin patrocinio activo no dibuja nada. */
+  | { type: 'patrocinio' }
   | { type: 'faq'; items: Array<{ q: string; a: string }> }
   /** Tabla comparativa (lo que más citan las IA): título, encabezados y filas, todas del mismo largo. */
   | { type: 'table'; caption: string; head: string[]; rows: string[][] };

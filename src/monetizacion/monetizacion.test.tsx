@@ -103,3 +103,13 @@ describe('patrocinio de /juegos', () => {
     expect(urlConUtm('http://boardbusterar.com/')).toBeNull();
   });
 });
+
+describe('patrocinio en la guía de alquiler', () => {
+  it('la tarjeta de la guía mide su ubicación en el utm_content y mantiene la etiqueta Patrocinado', () => {
+    render(<PatrocinioJuegosCard p={PATROCINIO_JUEGOS} ubicacion="guia_alquiler" />);
+    expect(screen.getByText(ETIQUETA_PATROCINADO)).toBeInTheDocument();
+    const a = screen.getByRole('link', { name: /Alquilá en Boardbuster/ });
+    expect(a.getAttribute('rel')).toContain('sponsored');
+    expect(new URL(a.getAttribute('href') ?? '').searchParams.get('utm_content')).toBe('guia_alquiler_tarjeta');
+  });
+});
