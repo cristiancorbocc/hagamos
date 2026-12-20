@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1707 |
 | 2026-12-16-4 | render: placas | Che, hagamos: la agenda | 22.4 | 4 | 2 | 0 | 696 |
-| 2026-12-17-8 | render: placas | ¿Esto es París? | 8.2 | 1 | 1 | 0 | 492 |
+| 2026-12-17-8 | render: placas | ¿Esto es París? | 8.2 | 1 | 1 | 0 | 493 |
 | 2026-12-17-3 | render: placas | La Plata en tren | 5.7 | 0 | 1 | 0 | 466 |
 | 2026-12-17-6 | render: placas | El Obelisco tiene mirador | 4.3 | 1 | 0 | 0 | 1146 |
 
@@ -72,7 +72,7 @@
 | Valor | n | Índice medio | Índice c/1.000 vistas |
 |---|---|---|---|
 | gratis-y-bueno | 1 | 174.8 | 102.4 |
-| barrio-que-no | 1 | 8.2 | 16.7 |
+| barrio-que-no | 1 | 8.2 | 16.6 |
 | marca | 3 | 8 | 13.5 |
 | escapada-sin-auto | 1 | 5.7 | 12.2 |
 | sin-sufrir | 1 | 4.3 | 3.8 |

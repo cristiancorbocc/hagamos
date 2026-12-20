@@ -1,22 +1,22 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 02:17 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 03:30 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 86 | 1 / 0 / 0 | 3.5 % | – | – | – |
-| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 56 | 1 / 0 / 0 | 3.6 % | – | – | – |
+| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 131 | 1 / 0 / 0 | 2.3 % | – | – | – |
+| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 80 | 1 / 0 / 0 | 2.5 % | – | – | – |
 | 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 108 | 0 / 0 / 0 | 2.8 % | – | – | – |
-| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 110 | 0 / 0 / 0 | 2.7 % | – | – | – |
+| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 114 | 0 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 108 | 0 / 0 / 0 | 0.9 % | – | – | – |
-| 2026-12-19 08:00 | 48 barrios | – | 137 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-19 08:00 | 48 barrios | – | 140 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 124 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 669 | 0 / 2 / 8 | 4.0 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 671 | 0 / 2 / 8 | 4.0 % | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 110 | 2 / 1 / 0 | 7.3 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 106 | 0 / 0 / 0 | 2.8 % | – | – | – |
 | 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 102 | 0 / 0 / 2 | 2.0 % | – | – | – |
-| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1398 | 18 / 9 / 0 | 5.3 % | – | – | – |
+| 2026-12-18 08:00 | 3 planes culturales gratis | – | 1400 | 18 / 9 / 0 | 5.3 % | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-17 22:00 | El mapa de Buenos Aires | – | 99 | 0 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-17 20:30 | ¿Esto es París? | – | 106 | 1 / 0 / 0 | 0.9 % | – | – | – |

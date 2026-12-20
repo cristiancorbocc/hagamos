@@ -1,0 +1,109 @@
+{
+  "fecha": "2026-12-20",
+  "actualizado": "00:30",
+  "piezas": {
+    "2026-12-20": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      }
+    },
+    "2026-12-20-3": {
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-20-3.mp4",
+        "hora": "00:30"
+      },
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      }
+    },
+    "2026-12-20-4": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      }
+    },
+    "2026-12-20-6": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      }
+    },
+    "2026-12-20-7": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      }
+    },
+    "2026-12-20-8": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      }
+    },
+    "2026-12-20-9": {
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "00:30"
+      }
+    }
+  }
+}
