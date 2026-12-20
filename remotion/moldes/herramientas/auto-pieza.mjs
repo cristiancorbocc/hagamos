@@ -228,7 +228,7 @@ function armarDias(s, m, fotos) {
     web: { voz: 'auto/cierre.mp3', desde, lineas: s.web.lineas, marca: cv.marca },
     gancho: { lineas: g.lineas, tiempos: g.en.map((w) => buscar(v, w).t), sello: g.sello, tSello: buscar(v, g.enSello).t, fecha: g.fecha },
     a: { dias, tres, gratis, guarda, fin },
-    guarda: s.guarda, icono: s.icono ?? 'guardar', dias: DIAS,
+    guarda: s.guarda, icono: s.icono ?? 'guardar', dias: DIAS, etiqueta: s.etiqueta, total: s.total, remate: s.remate,
   };
   return { c, fin, drop: dias[1] + 0.1 };
 }

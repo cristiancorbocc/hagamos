@@ -1,363 +1,274 @@
 {
  "stem": "2026-12-21-7",
- "molde": "sin-sufrir",
- "tipo": "segmentos",
- "componente": "guia",
+ "molde": "se-termina",
+ "componente": "gratis",
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Fast Talkin",
-  "credito": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Funkorama",
+  "credito": "Música: «Funkorama», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+14%",
+ "rate": "+12%",
  "zonaAbajo": 420,
- "cola": 1.3,
  "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas (leída 19/12/2026: inaugurado en enero de 2003, 5,4 hectáreas, tres espacios unidos por caminos y escaleras: Plaza del Huerto, Plaza de los Niños y Plaza del Sol; lo diseñó el estudio de Néstor Magariños, Irene Joselevich y Graciela Novoa; en el recorrido de Puerto Madero)",
-  "https://turismo.buenosaires.gob.ar/en/atractivo/parque-micaela-bastidas (leída 19/12/2026: parque urbano moderno de sectores unidos por escaleras y senderos; acceso por Vera Peñaloza, Rosario y Av. Calabria; inaugurado en 2003)"
+  "https://teatrocolon.org.ar/produccion/un-sueno-navideno/ (leída por la curaduría: funciones el 19, 20 y 22/12; la última, martes 22 a las 15)",
+  "https://buenosaires.gob.ar/descubrir/agujeros-negros-supermasivos-experiencia-inmersiva-en-el-planetario (leída por la curaduría: funciones del 4 al 24/12)",
+  "https://feverup.com/m/570684 (leída por la curaduría: visitas a la Colección Amalita con fechas hasta el 27/12)"
  ],
+ "cierre": "Después no digas que no te avisé. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "QUE SE TERMINAN"
+  ],
+  "en": [
+   "Tres",
+   "terminan"
+  ],
+  "sello": "ÚLTIMOS DÍAS",
+  "enSello": "vuelven",
+  "fecha": "SE TERMINAN · 22 AL 27 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Martes",
+   "Jueves",
+   "Domingo"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Después no digas",
+   "que no te avisé"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
  "fotos": {
-  "fre": {
-   "file": "Parque Micaela Bastidas - Frente al Château Puerto Madero.jpg"
+  "col1": {
+   "file": "Fachada del Teatro Colón en Buenos Aires, Argentina.jpg"
   },
-  "ver": {
-   "file": "Parque Micaela Bastidas 2.jpg"
+  "col2": {
+   "file": "Argentina - Buenos Aires - Teatro Colón (sala) 02.JPG"
   },
-  "sen": {
-   "file": "Parque Micaela Bastidas 3.jpg"
+  "pla1": {
+   "file": "Planetario Galileo Galilei-capturemind.jpg"
   },
-  "esc": {
-   "file": "Parque Micaela Bastidas 1.jpg"
+  "pla2": {
+   "file": "Planetario \"Galileo Galilei\" 02.jpg"
+  },
+  "for1": {
+   "file": "Fortabat Museum at Puerto Madero.jpg"
   }
  },
+ "dias": [
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "22",
+   "lugar": "Teatro / Colón",
+   "barrio": "San Nicolás",
+   "que": "Un sueño navideño · última función",
+   "punto": [
+    -34.6011,
+    -58.3831
+   ],
+   "claves": [
+    "Colón",
+    "última"
+   ],
+   "planos": [
+    {
+     "foto": "col1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "col2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "col1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42000000000000004,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "JUEVES",
+   "corto": "JUE",
+   "num": "24",
+   "lugar": "Planetario",
+   "barrio": "Palermo",
+   "que": "Agujeros negros · experiencia inmersiva",
+   "punto": [
+    -34.56975,
+    -58.41153
+   ],
+   "claves": [
+    "agujeros",
+    "Planetario"
+   ],
+   "planos": [
+    {
+     "foto": "pla1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "pla2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "pla1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42000000000000004,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Colección / Amalita",
+   "barrio": "Puerto Madero",
+   "que": "Visita a la colección",
+   "punto": [
+    -34.6066,
+    -58.3634
+   ],
+   "claves": [
+    "Amalita",
+    "Madero"
+   ],
+   "planos": [
+    {
+     "foto": "for1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "for1",
+     "a": {
+      "x": 0.35,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.35,
+      "y": 0.42000000000000004,
+      "w": 0.25
+     }
+    },
+    {
+     "foto": "for1",
+     "a": {
+      "x": 0.65,
+      "y": 0.55,
+      "w": 0.32
+     },
+     "b": {
+      "x": 0.65,
+      "y": 0.52,
+      "w": 0.26
+     }
+    }
+   ]
+  }
+ ],
  "segmentos": [
   {
-   "k": "intro",
-   "at": 0,
-   "pad": 0.02,
-   "gap": 0.3,
-   "texto": "¿Lunes pesado? Cortalo en Puerto Madero, en el parque Micaela Bastidas, de 2003."
+   "k": "gancho",
+   "texto": "¿Dejás todo para último momento? Tres planes que se terminan esta semana y no vuelven."
   },
   {
-   "k": "uno",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Uno: andá al parque Micaela Bastidas, en Puerto Madero, por Vera Peñaloza."
+   "k": "mar",
+   "texto": "Martes: la última función de Un sueño navideño, en el Colón."
   },
   {
-   "k": "dos",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Dos: recorré las tres plazas: la del Huerto, la de los Niños y la del Sol."
+   "k": "jue",
+   "texto": "Jueves: se apagan los agujeros negros del Planetario."
+  },
+  {
+   "k": "dom",
+   "texto": "Domingo: la Colección Amalita, en Puerto Madero, tiene fechas hasta el 27."
   },
   {
    "k": "tres",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Tres: subí y bajá por las escaleras y los caminos que unen cada sector."
+   "texto": "Los tres, con fecha de vencimiento."
   },
   {
-   "k": "yapa",
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "De yapa: lo diseñaron Néstor Magariños, Irene Joselevich y Graciela Novoa."
-  },
-  {
-   "k": "fin",
-   "pad": 0.15,
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "Guardalo y mandáselo a tu compañero de oficina."
-  },
-  {
-   "k": "cierre",
-   "cierre": true,
-   "pad": 0,
-   "texto": "Más datos así, en un toque. chehagamos punto com"
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
   }
  ],
- "drop": "@dos",
- "corte": {
-  "albus": "senala",
-  "gancho": {
-   "tema": "MICAELA BASTIDAS",
-   "lineas": [
-    {
-     "t": "LUNES PESADO",
-     "en": 0
-    },
-    {
-     "t": "PUERTO MADERO",
-     "en": "@intro:Madero"
-    }
-   ],
-   "tError": "@intro:2003",
-   "sello": [
-    "DESDE",
-    "2003"
-   ],
-   "planos": [
-    {
-     "src": "@foto:fre",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.55
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.48
-     },
-     "credito": "@credito:fre"
-    },
-    {
-     "src": "@foto:ver",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.43
-     },
-     "credito": "@credito:ver"
-    },
-    {
-     "src": "@foto:esc",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.43
-     },
-     "credito": "@credito:esc"
-    }
-   ]
-  },
-  "pasos": [
-   {
-    "n": "1",
-    "t": "@uno",
-    "titulo": [
-     "ANDÁ AL",
-     "PARQUE"
-    ],
-    "tTitulo": "@uno:parque",
-    "chips": [
-     {
-      "t": "VERA PEÑALOZA",
-      "en": "@uno:Peñaloza"
-     },
-     {
-      "t": "PUERTO MADERO",
-      "en": "@uno:Madero"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:esc",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.5
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.43
-      },
-      "credito": "@credito:esc"
-     },
-     {
-      "src": "@foto:fre",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.45
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.38
-      },
-      "credito": "@credito:fre"
-     }
-    ],
-    "resumen": "PUERTO MADERO"
-   },
-   {
-    "n": "2",
-    "t": "@dos",
-    "titulo": [
-     "RECORRÉ",
-     "LAS TRES"
-    ],
-    "tTitulo": "@dos:tres",
-    "chips": [
-     {
-      "t": "PLAZA DEL HUERTO",
-      "en": "@dos:Huerto"
-     },
-     {
-      "t": "PLAZA DEL SOL",
-      "en": "@dos:Sol"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:ver",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.45
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.38
-      },
-      "credito": "@credito:ver"
-     },
-     {
-      "src": "@foto:sen",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.45
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.38
-      },
-      "credito": "@credito:sen"
-     }
-    ],
-    "resumen": "TRES PLAZAS"
-   },
-   {
-    "n": "3",
-    "t": "@tres",
-    "titulo": [
-     "SUBÍ Y",
-     "BAJÁ"
-    ],
-    "tTitulo": "@tres:bajá",
-    "chips": [
-     {
-      "t": "ESCALERAS",
-      "en": "@tres:escaleras"
-     },
-     {
-      "t": "CAMINOS",
-      "en": "@tres:caminos"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:esc",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.33
-      },
-      "credito": "@credito:esc"
-     },
-     {
-      "src": "@foto:sen",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.33
-      },
-      "credito": "@credito:sen"
-     }
-    ],
-    "resumen": "ESCALERAS Y CAMINOS"
-   }
-  ],
-  "yapa": {
-   "n": "DE YAPA",
-   "t": "@yapa",
-   "titulo": [
-    "DISEÑADO",
-    "POR TRES"
-   ],
-   "tTitulo": "@yapa:diseñaron",
-   "chips": [
-    {
-     "t": "NÉSTOR MAGARIÑOS",
-     "en": "@yapa:Magariños"
-    },
-    {
-     "t": "IRENE JOSELEVICH",
-     "en": "@yapa:Joselevich"
-    }
-   ],
-   "planos": [
-    {
-     "src": "@foto:fre",
-     "a": {
-      "x": 0.45,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.48,
-      "y": 0.5,
-      "w": 0.33
-     },
-     "credito": "@credito:fre"
-    },
-    {
-     "src": "@foto:ver",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.33
-     },
-     "credito": "@credito:ver"
-    }
-   ],
-   "resumen": "DISEÑO DE 2003"
-  },
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "GUARDALO Y",
-    "MANDÁSELO A",
-    "TU OFICINA"
-   ]
-  },
-  "web": {
-   "voz": "",
-   "desde": "@desde",
-   "lineas": [
-    "Más datos así,",
-    "en un toque"
-   ],
-   "marca": "@marca"
-  }
- }
+ "etiqueta": "ÚLTIMO",
+ "total": [
+  "DESPUÉS",
+  "NO VUELVEN"
+ ],
+ "remate": "LAS 3, CON FECHA"
 }

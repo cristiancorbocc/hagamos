@@ -13,6 +13,8 @@ export type CorteG = {
   red: string; voz: string; palabras: Palabra[]; musica: string; musicaDesde: number; zonaAbajo: number;
   /** Tramos sin subtítulos (cuando Albus ocupa el pie; dueño 18/12). */
   sinSubs?: [number, number][];
+  /** Para «Se termina» con el mismo molde (19/12): etiqueta de cada fila, total y remate del mapa. */
+  etiqueta?: string; total?: [string, string]; remate?: string;
   web: { voz: string; desde: number; lineas: [string, string]; marca: number };
   gancho: { lineas: string[]; tiempos: number[]; sello: string; tSello: number; fecha?: string };
   a: { dias: [number, number, number]; tres: number; gratis: number; guarda: number; fin: number };
@@ -46,9 +48,9 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
     <div key="h" style={{ textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 62, color: TIN }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>,
     <div key="f" style={{ textAlign: 'center', fontFamily: F, fontWeight: 700, fontSize: 30, letterSpacing: '0.16em', color: TIN, opacity: 0.7 }}>{g.fecha ?? 'FINDE · 18 AL 20 DE DICIEMBRE'}</div>,
     <div key="s1" style={{ borderTop: `4px dashed ${TIN}`, opacity: 0.35, margin: '6px 0' }} />,
-    ...c.dias.map((d) => { const l = d.lugar.replace(/ \/ /g, ' '); return <Puntos key={d.corto} izq={`${d.corto} ${d.num} · ${l}`} der="GRATIS" tam={l.length > 26 ? 28 : l.length > 16 ? 34 : 38} />; }),
+    ...c.dias.map((d) => { const l = d.lugar.replace(/ \/ /g, ' '); return <Puntos key={d.corto} izq={`${d.corto} ${d.num} · ${l}`} der={c.etiqueta ?? 'GRATIS'} tam={l.length > 26 ? 28 : l.length > 16 ? 34 : 38} />; }),
     <div key="s2" style={{ borderTop: `4px dashed ${TIN}`, opacity: 0.35, margin: '6px 0' }} />,
-    <Puntos key="t" izq="TOTAL" der="GRATIS" fuerte tam={56} />,
+    <Puntos key="t" izq={c.total?.[0] ?? 'TOTAL'} der={c.total?.[1] ?? 'GRATIS'} fuerte tam={56} />,
   ];
   const cada = (t1 - t0) / (filas.length - 1);
   const hechas = filas.filter((_, i) => f >= Math.round((t0 + i * cada) * fps)).length;
@@ -192,7 +194,7 @@ const MapaCiudad: React.FC<{ c: CorteG; m: MapaG; dur: number }> = ({ c, m, dur 
         <div style={{ position: 'absolute', top: 1310, width: '100%', textAlign: 'center', transform: `rotate(-6deg) scale(${interpolate(sello, [0, 1], [3, 1])})`, opacity: Math.min(1, sello * 3) }}>
           <Cromatico fuerza={16}>
             <span style={{ display: 'inline-block', fontFamily: F, fontWeight: 900, fontSize: 100, letterSpacing: -4, color: TIN, background: SOL, padding: '4px 40px 16px', whiteSpace: 'nowrap', borderRadius: 22,
-              boxShadow: '0 40px 100px rgba(0,0,0,0.6)' }}>LAS 3, GRATIS</span>
+              boxShadow: '0 40px 100px rgba(0,0,0,0.6)' }}>{c.remate ?? 'LAS 3, GRATIS'}</span>
           </Cromatico>
         </div>
       )}
