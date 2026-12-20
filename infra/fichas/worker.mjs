@@ -9,7 +9,7 @@ import { MAX_TOTAL_BYTES, SITIO, armarMime, validarPedido } from './pedido.mjs';
 const CAMPOS = ['id', 'nombre', 'apellido', 'email', 'datos', 'autorizo', 'web', 't'];
 const CAMPOS_EVENTO = [
   'nombre', 'tipo', 'fecha', 'hora', 'otrasFechas', 'lugar', 'direccion', 'barrio', 'caba', 'convocatoria', 'entrada', 'link',
-  'descripcion', 'credito', 'quien', 'rol', 'email', 'autorizo', 'web', 't',
+  'descripcion', 'credito', 'quien', 'rol', 'email', 'autorizo', 'destacar', 'web', 't',
 ];
 
 function respuesta(cuerpo, estado = 200, extra = {}) {

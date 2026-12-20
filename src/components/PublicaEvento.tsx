@@ -5,6 +5,9 @@ import { achicarFoto, type FotoLista } from '../places/fotoFormulario';
 import {
   BARRIOS_CABA,
   CONVOCATORIAS,
+  DESTACAR_AVISO,
+  DESTACAR_INCLUYE,
+  DESTACAR_TITULO,
   ENTRADAS,
   ERRORES_EVENTO,
   ERROR_GENERICO_EVENTO,
@@ -92,6 +95,7 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
   const [d, setD] = useState<Record<Texto, string>>(VACIO);
   const [fotos, setFotos] = useState<FotoLista[]>([]);
   const [permiso, setPermiso] = useState(false);
+  const [destacar, setDestacar] = useState(false);
   const [leyendo, setLeyendo] = useState(0);
   const [errores, setErrores] = useState<Partial<Record<Campo, string>>>({});
   const [errorFoto, setErrorFoto] = useState('');
@@ -181,6 +185,7 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
     for (const [k, v] of Object.entries(d)) cuerpo.set(k, v.trim());
     cuerpo.set('caba', 'si');
     cuerpo.set('autorizo', 'si');
+    cuerpo.set('destacar', destacar ? 'si' : 'no');
     cuerpo.set('web', String(new FormData(e.currentTarget).get('web') ?? ''));
     cuerpo.set('t', String(Date.now() - abiertoEn.current));
     fotos.forEach((f, i) => cuerpo.append('fotos', f.blob, `evento-${i + 1}.jpg`));
@@ -191,6 +196,8 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
       if (!r.ok || !j.ok) throw new Error(j.error ?? 'envio');
       setFase('listo');
       ev('enviado');
+      // Sin datos personales ni montos: solo que alguien pidió destacar (dueño, 20/12/2026).
+      if (destacar) trackEvent('destacado_pedido', { content_type: 'form' });
     } catch (err) {
       const codigo = err instanceof Error ? err.message : 'envio';
       setErrorGeneral(ERRORES_EVENTO[codigo] ?? ERROR_GENERICO_EVENTO);
@@ -222,6 +229,11 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
             <strong>Te escribimos a {d.email.trim() || 'tu mail'}.</strong> Si entra en la agenda, con el link. Si falta algo, te lo pedimos.
           </li>
         </ol>
+        {destacar && (
+          <p className="pe__nota">
+            Pediste destacarlo: te mandamos por mail el precio y el link de pago. Se destaca solo después de verificarlo y de confirmar el pago.
+          </p>
+        )}
         <p className="pe__nota">Si no ves nuestro mail, buscalo en Spam o en Promociones.</p>
       </section>
     );
@@ -526,6 +538,24 @@ export function PublicaEvento({ activo = FORMULARIO_EVENTO_ACTIVO, achicar = ach
             <div className="pe__vista pe__vista--paso">
               <p className="pe__vista-titulo">Así lo vería la gente</p>
               {vista}
+            </div>
+
+            <div className="pe__campo">
+              <label className="pe__permiso pe__destacar">
+                <input type="checkbox" checked={destacar} data-campo="destacar" aria-describedby={`${uid}-destacar-ayuda`} onChange={(e) => setDestacar(e.currentTarget.checked)} />
+                <span>
+                  {DESTACAR_TITULO} <em>(opcional, es pago)</em>
+                </span>
+              </label>
+              <div className="pe__ayuda" id={`${uid}-destacar-ayuda`}>
+                <p>Un evento destacado sale con la marca «Destacado»:</p>
+                <ul>
+                  {DESTACAR_INCLUYE.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <p>{DESTACAR_AVISO}</p>
+              </div>
             </div>
 
             <div className="pe__campo">

@@ -131,6 +131,34 @@ describe('Publicá tu evento gratis (dueño, 17/12/2026)', () => {
     expect(body.getAll('fotos')).toHaveLength(3);
   });
 
+  it('"Quiero destacarlo": opcional, explica que es pago sin montos y manda el campo', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    abrir();
+    await hastaElFinal();
+    expect(screen.getByText(/Te mandamos el precio y el link de pago por mail/)).toBeInTheDocument();
+    expect(screen.getByText(/Solo se destaca después de verificar el evento y confirmar el pago/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\$\s?\d|USD/);
+    const check = screen.getByRole('checkbox', { name: /Quiero destacarlo/ });
+    expect(check).not.toBeChecked();
+    fireEvent.click(check);
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar mi evento' }));
+    expect(await screen.findByRole('heading', { name: /Recibimos/ })).toBeInTheDocument();
+    expect(screen.getByText(/Pediste destacarlo/)).toBeInTheDocument();
+    expect(((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as FormData).get('destacar')).toBe('si');
+  });
+
+  it('sin tildar destacar manda "no"', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    abrir();
+    await hastaElFinal();
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar mi evento' }));
+    await screen.findByRole('heading', { name: /Recibimos/ });
+    expect(((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as FormData).get('destacar')).toBe('no');
+    expect(screen.queryByText(/Pediste destacarlo/)).toBeNull();
+  });
+
   it('si la ruta no responde muestra un error amable y no pierde lo cargado', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>no</html>', { status: 404 })));
     abrir();

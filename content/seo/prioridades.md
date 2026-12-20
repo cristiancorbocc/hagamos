@@ -4,6 +4,24 @@
 
 La arma el agente `analista-seo-geo` (todos los días) y la ejecuta la rutina diaria. Ordenada por visitas esperadas.
 
+## Tareas fijas aprobadas por el dueño (20/12/2026, `docs/ESTRATEGIA_TRAFICO_Y_MONETIZACION.md`)
+
+No piden permiso: cada ronda diaria toma al menos una de estas antes que lo demás.
+1. **Podio:** cada semana, las 10 páginas con más impresiones en posición 5–15 (no terminadas): título con la
+   pregunta exacta, respuesta en las 2 primeras líneas, tabla o lista, FAQ con schema, fecha visible y 3–5 links
+   internos desde páginas fuertes. Medir a los 14 días.
+2. **Calendario de fechas** 3–4 semanas antes (`content/feriados-ar.json`): Carnaval 8 y 9/02/2027, San Valentín,
+   Día de la Mujer, Semana Santa, vacaciones de invierno; y temáticas de verano (calor, si llueve, ríos y playas
+   cerca, cine y música al aire libre, rooftops). Nunca una página sin planes reales con fuente.
+3. **`/agenda/este-finde`** como la página que pelea "qué hacer este fin de semana en Buenos Aires": título con
+   fechas, resumen arriba, FAQ, links desde todo el sitio.
+4. **Hubs tipo × barrio** armados de la agenda y los lugares ("stand-up en Palermo", "teatro gratis") solo si
+   tienen ≥ 6 ítems vigentes.
+5. **Inglés de cola larga** en la rutina de las 12:30: tango show, day trip to Tigre, Colonia ferry, best parrilla
+   in Palermo, Buenos Aires in 3 days, rainy day, safe at night. Con afiliados marcados donde corresponda.
+6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
+   citan las IAs (`content/seo/citas-ias.md`).
+
 ## 2026-12-20 (domingo): ronda diaria
 
 **Meta:** 498 sesiones en diciembre al 19/12 (289 orgánicas de Google, 155 directas, 42 de redes, 12 sin asignar). Ritmo de 7 días: 28 por día; proyección 834 contra la meta de 2.000; faltan unas 126 por día. No está en camino. Search Console (hasta el 18/12): las más vistas siguen siendo eventos terminados (polo 1.562 impr., 2 clics) y fichas de lugar en pos. 8 a 12 con 0 clics (Albamonte 251, Al Fondo Bar 198, Bien être café 97, Blest Palermo 69, Bis Bistró 34).

@@ -111,6 +111,7 @@ describe('sitio y Worker usan las mismas reglas', () => {
     expect(cliente.ENTRADAS).toEqual(worker.ENTRADAS);
     expect(cliente.ROLES).toEqual(worker.ROLES);
     expect(cliente.PERMISO_EVENTO).toBe(worker.PERMISO_EVENTO);
+    expect([...cliente.DESTACAR_VALORES]).toEqual(worker.DESTACAR_VALORES);
     expect(cliente.hoyBA(AHORA)).toBe(worker.hoyBA(AHORA));
   });
 
@@ -157,6 +158,63 @@ describe('armarMimeEvento', () => {
     expect(raw).toContain('filename="evento-1.jpg"');
     expect(raw).toContain('filename="evento-2.png"');
     expect(raw).toContain('filename="evento-3.webp"');
+  });
+});
+
+describe('Destacar mi evento (dueño, 20/12/2026)', () => {
+  const args = { de: 'fichas@chehagamos.com', para: 'chehagamos@gmail.com', fecha: new Date('2026-12-17T12:00:00Z'), idMensaje: 'abc-123', fotos: [] };
+  // El asunto va en base64 (=?UTF-8?B?…?=): se decodifica para leerlo.
+  const asunto = (raw: string) => {
+    const l = raw.split('\r\n').find((x) => x.startsWith('Subject:')) ?? '';
+    const m = /=\?UTF-8\?B\?(.+)\?=/.exec(l);
+    return m ? `Subject: ${Buffer.from(m[1]!, 'base64').toString('utf8')}` : l;
+  };
+
+  it('sin pedirlo (o "no"): destacar es false, asunto normal y sin línea de destacado', () => {
+    for (const destacar of [undefined, '', 'no']) {
+      const r = validarEvento({ ...base, destacar }, tres, AHORA);
+      expect(r.evento.destacar).toBe(false);
+      expect(asunto(armarMimeEvento({ ...args, evento: r.evento }))).toBe('Subject: Propuesta de evento: Ciclo de jazz');
+      expect(textoEvento(r.evento, 3)).not.toContain('PIDE DESTACARLO');
+    }
+  });
+
+  it('pidiéndolo: el asunto empieza con [DESTACAR] y el cuerpo lo dice claro, sin montos', () => {
+    const r = validarEvento({ ...base, destacar: 'si' }, tres, AHORA);
+    expect(r.evento.destacar).toBe(true);
+    expect(asunto(armarMimeEvento({ ...args, evento: r.evento }))).toBe('Subject: [DESTACAR] Propuesta de evento: Ciclo de jazz');
+    const t = textoEvento(r.evento, 3);
+    expect(t).toContain('PIDE DESTACARLO');
+    expect(t).toContain('confirmar el pago');
+    expect(t).not.toMatch(/\$|USD|ARS/);
+  });
+
+  it('valor cerrado: cualquier otra cosa es un error y no se manda', () => {
+    for (const malo of ['talvez', 'SI SI', 'true', '1']) expect(validarEvento({ ...base, destacar: malo }, tres, AHORA)).toEqual({ error: 'destacar' });
+  });
+
+  it('un nombre con saltos de línea no rompe la cabecera con [DESTACAR]', () => {
+    const r = validarEvento({ ...base, destacar: 'si', nombre: 'Ciclo\r\nBcc: malo@x.com' }, tres, AHORA);
+    const cab = armarMimeEvento({ ...args, evento: r.evento }).split('\r\n\r\n')[0] ?? '';
+    expect(cab.split('\r\n').filter((l: string) => l.startsWith('Bcc:'))).toHaveLength(0);
+  });
+
+  it('el Worker acepta el campo y manda el mail con [DESTACAR]', async () => {
+    vi.resetModules();
+    vi.doMock('cloudflare:email', () => ({ EmailMessage: class { constructor(public de: string, public para: string, public raw: string) {} } }));
+    // @ts-expect-error módulo .mjs sin tipos
+    const w = (await import('../../infra/fichas/worker.mjs')).default as { fetch: (r: Request, env: unknown) => Promise<Response> };
+    const envio = vi.fn(async (...args: unknown[]) => void args);
+    const form = new FormData();
+    for (const [k, v] of Object.entries({ ...base, fecha: new Date(Date.now() + 10 * 86_400_000).toISOString().slice(0, 10), destacar: 'si' })) form.set(k, v);
+    for (let i = 0; i < 3; i++) form.append('fotos', new File([`f${i}`], `f${i}.jpg`, { type: 'image/jpeg' }));
+    const r = await w.fetch(new Request('https://www.chehagamos.com/api/evento', { method: 'POST', body: form, headers: { Origin: 'https://www.chehagamos.com', 'Content-Length': '2000' } }), {
+      MAIL: { send: envio }, REMITENTE: 'fichas@chehagamos.com', DESTINO: 'chehagamos@gmail.com',
+    });
+    expect(await r.json()).toEqual({ ok: true });
+    const raw = (envio.mock.calls[0]![0] as { raw: string }).raw;
+    const linea = raw.split('\r\n').find((x) => x.startsWith('Subject:')) ?? '';
+    expect(Buffer.from(/=\?UTF-8\?B\?(.+)\?=/.exec(linea)![1]!, 'base64').toString('utf8')).toBe('[DESTACAR] Propuesta de evento: Ciclo de jazz');
   });
 });
 

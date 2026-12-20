@@ -23,7 +23,7 @@ const PROMESAS: readonly { icono: ReactNode; titulo: string; texto: string }[] =
   {
     icono: icono(<path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z" />),
     titulo: 'Gratis, siempre',
-    texto: 'No cobramos por publicar ni por destacar un plan en la agenda.',
+    texto: 'Publicar en la agenda no cuesta nada. Destacarlo arriba, con la marca «Destacado», es opcional y pago.',
   },
   {
     icono: icono(

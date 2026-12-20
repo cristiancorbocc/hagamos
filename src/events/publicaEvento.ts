@@ -48,6 +48,16 @@ export const BARRIOS_CABA = [
   'Villa Ortúzar', 'Villa Pueyrredón', 'Villa Real', 'Villa Riachuelo', 'Villa Santa Rita', 'Villa Soldati', 'Villa Urquiza',
 ] as const;
 
+/** "Destacar mi evento" (dueño, 20/12/2026): opcional y pago. Sin montos acá: el precio y el link de pago llegan por mail. */
+export const DESTACAR_VALORES = ['si', 'no'] as const;
+export const DESTACAR_TITULO = 'Quiero destacarlo';
+export const DESTACAR_INCLUYE = [
+  'Arriba en la agenda del día y en la página del finde, con la marca «Destacado».',
+  'En la portada, cuando corresponde.',
+] as const;
+export const DESTACAR_AVISO =
+  'Es un servicio pago. Te mandamos el precio y el link de pago por mail. Solo se destaca después de verificar el evento y confirmar el pago. Publicarlo en la agenda sigue siendo gratis.';
+
 export const PERMISO_EVENTO =
   'Organizo este evento o tengo permiso para difundirlo, y autorizo a Che, hagamos a publicar estos datos y estas fotos en el sitio y en sus redes sociales, con el crédito que indico. Las fotos son mías o tengo permiso de quien las sacó. El evento es en la Ciudad de Buenos Aires.';
 
@@ -71,6 +81,7 @@ export const ERRORES_EVENTO: Readonly<Record<string, string>> = {
   rol: 'Contanos qué relación tenés con el evento.',
   email: 'Revisá el mail: tiene que ser una dirección completa, como hola@tusala.com.ar.',
   permiso: 'Marcá la casilla del permiso para que podamos publicarlo.',
+  destacar: 'No pudimos leer esa opción. Probá de nuevo.',
 };
 export const ERROR_GENERICO_EVENTO = 'No se pudo enviar. Probá de nuevo en un rato.';
 

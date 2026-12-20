@@ -40,6 +40,7 @@ import {
 import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from '../events/categories';
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { ZONE_SLUG, matchesSearch, tieneResumen, zoneFromSlug, type Landing } from '../events/landings';
+import { ARIA_DESTACADO, ETIQUETA_DESTACADO, estaDestacado, subirDestacados } from '../events/destacadoPago';
 import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { ssrComponents } from '../ssrComponents';
@@ -132,8 +133,9 @@ function EventCard({
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const time = eventTimeLine(e, day, today);
   const photo = useCardImage(e.id, e.category, eventPhoto(e, AGENDA_EVENTS));
+  const pago = estaDestacado(e, today);
   return (
-    <article className="card event-card" data-cat={e.category} aria-labelledby={`ev-${e.id}`}>
+    <article className={`card event-card${pago ? ' event-card--destacado' : ''}`} data-cat={e.category} aria-labelledby={`ev-${e.id}`}>
       {/* Fecha tipo calendario (dueño, 07/12/2026): se escanea de un vistazo; el texto completo sigue abajo. */}
       <FechaCal iso={day} today={today} />
       {/* Foto de la sala o, si no hay, una de referencia de su tipo sin repetir en la pantalla; la placa solo si se agotaran. */}
@@ -143,9 +145,14 @@ function EventCard({
         <span className="badge badge--category">{e.category}</span>
         {e.free === true && <span className="badge badge--free">Gratis</span>}
         {e.free !== true && e.ticketUrl && <span className="badge badge--ticket">Con entrada</span>}
+        {pago && (
+          <span className="badge badge--destacado" aria-label={ARIA_DESTACADO}>
+            {ETIQUETA_DESTACADO}
+          </span>
+        )}
       </div>
       <Heading id={`ev-${e.id}`} className="card-title">
-        <Link to={agendaPath(e.id)} className="card-link" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="tarjeta">
+        <Link to={agendaPath(e.id)} className="card-link" data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="tarjeta" {...(pago ? { 'data-ev-destacado': 'true' } : {})}>
           {displayTitle(e.title)}
         </Link>
       </Heading>
@@ -343,9 +350,13 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const dayOf = (e: AgendaEvent) => (searching ? null : when === 'today' ? today : isPreset(when) || isRango(when) ? null : when) ?? nextDate(e, desde);
   const inMomento = (e: AgendaEvent, m: Momento | 'all' = momento) => m === 'all' || momentosDe(e, dayOf(e)).includes(m);
   const inRange = filterEvents(scoped, range, today).filter((e) => matchesSearch(e, query));
-  const visible = sortByNext(
-    inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e) && inMomento(e)),
-    desde,
+  // Destacar mi evento (dueño, 20/12/2026): los pagos vigentes suben arriba, máx. 3, sin tocar el orden del resto.
+  const visible = subirDestacados(
+    sortByNext(
+      inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e) && inMomento(e)),
+      desde,
+    ),
+    today,
   );
   const momentoCount = (m: Momento) => inRange.filter((e) => (!onlyFree || e.free === true) && inWhere(e) && inMomento(e, m)).length;
   // Si el día o el finde elegido quedó vacío, se ofrece el próximo día con actividades (con los mismos filtros).
@@ -395,6 +406,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   // "Últimos días" arriba de la agenda con "Todo" (07/12/2026); no se repiten abajo.
   const terminan = !fixedCategory && !landing && !narrowed && when === 'all' ? ultimosDias(scoped, today, 4) : [];
   const destacado = !fixedCategory && !landing && !narrowed && visible.length > 3 ? pickDestacado(scoped, today) : null;
+  // En la agenda por secciones los pagos van en su propio bloque arriba; en la lista plana ya son los primeros.
+  const pagosArriba = !fixedCategory && !searching ? visible.filter((e) => estaDestacado(e, today)).slice(0, 3) : [];
   // Mapa del día (07/12/2026): con un día elegido, el botón abre el mapa con lo de ese día solo.
   // Con "De noche" o "Gratis" puestos, el mapa abre igual (07/12/2026: "Hoy a la noche" → mapa de esta noche).
   const mapaHref = `/mapa?capa=agenda${selectedDay ? `&fecha=${selectedDay}` : ''}${momento !== 'all' ? `&momento=${momento}` : ''}${onlyFree ? '&gratis=1' : ''}`;
@@ -785,6 +798,20 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           <PhotoScope key={`${filterKey}|${query}`}>
           {/* Al cambiar de día o de filtro, la lista aparece con un fundido corto (sin movimiento si se pidió). */}
           <div className="agenda-results">
+          {pagosArriba.length > 0 && visible.length > 0 && (
+            <section className="agenda-section agenda-pagos" aria-labelledby="agenda-pagos">
+              <h2 id="agenda-pagos" className="section-title">
+                {ETIQUETA_DESTACADO}
+              </h2>
+              <ul className="card-list">
+                {pagosArriba.map((e) => (
+                  <li key={e.id}>
+                    <EventCard event={e} today={today} day={cardDay(e)} headingLevel={3} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {destacado && <Destacado event={destacado} today={today} />}
           {selectedDay === today && !searching && visible.length > 0 && <EmpiezaPronto events={visible} today={today} now={now} />}
           {terminan.length > 0 && visible.length > 0 && (
@@ -864,7 +891,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             // El destacado ya está arriba: no se repite en su categoría.
             // Anuncios entre secciones (la fila se desliza en el celular): después del 3.er resultado, después del 12 y al final.
             (() => {
-              const grupos = groupByCategory(visible.filter((e) => e.id !== destacado?.id && !terminan.some((u) => u.id === e.id)));
+              const grupos = groupByCategory(visible.filter((e) => e.id !== destacado?.id && !terminan.some((u) => u.id === e.id) && !pagosArriba.some((p) => p.id === e.id)));
               let acum = 0;
               let tarjetaEn = -1;
               let bannerEn = -1;

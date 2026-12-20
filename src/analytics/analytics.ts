@@ -184,6 +184,7 @@ export type EventName =
   | 'directions_click' // tocó Cómo llegar (clave)
   | 'mejorar_ficha' // formulario "¿Es tu lugar? Mejorar mi ficha": abrir, enviado o error_<código> (item_id = lugar)
   | 'publica_evento' // formulario "Publicá tu evento gratis": enviado o error_<código>
+  | 'destacado_pedido' // pidió "Quiero destacarlo" al mandar el evento (sin datos personales ni montos)
   | 'filtro' // cambió un filtro en agenda, lugares, mapa o escapadas (content_type = página; when, momento, where, tipo, free, abierto, results)
   | 'blog_cta' // desde un artículo, fue a otra parte del sitio
   | 'blog_read_50' // leyó la mitad de una guía (item_id = guía, label = temas)
@@ -214,6 +215,7 @@ export type EventName =
   | 'decisor_otra' // pidió otra opción en "Elegí por mí"
   | 'load_more' // "Mostrar más lugares" (label = lugares)
   | 'gallery_open' // abrió una foto de la galería de un lugar (item_id = lugar)
+  | 'sello_copiado' // copió el código del sello "Recomendado en Che, hagamos" (item_id = lugar; label = claro u oscuro)
   | 'calendar_subscribe' // se suscribió al calendario de la agenda (label = google o webcal)
   // Publicidad directa (17/12/2026; item_id = anuncio, content_type = formato, label = espacio, where = sección):
   | 'anuncio_impresion' // el anuncio se dibujó en la página
@@ -258,8 +260,9 @@ export function trackEvent(name: EventName, params: EventParams = {}, w: Analyti
 export function eventFromElement(target: EventTarget | null): { name: EventName; params: EventParams } | null {
   const el = target instanceof Element ? target.closest<HTMLElement>('[data-ev]') : null;
   if (!el) return null;
-  const { ev, evType, evId, evLabel } = el.dataset;
-  return { name: ev as EventName, params: { content_type: evType, item_id: evId, label: evLabel } };
+  const { ev, evType, evId, evLabel, evDestacado } = el.dataset;
+  // data-ev-destacado: el clic fue en una tarjeta marcada «Destacado» (20/12/2026).
+  return { name: ev as EventName, params: { content_type: evType, item_id: evId, label: evLabel, ...(evDestacado === 'true' ? { destacado: true } : {}) } };
 }
 
 let clicksInstalled = false;

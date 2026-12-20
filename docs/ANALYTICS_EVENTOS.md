@@ -23,6 +23,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `share` | Cualquier compartir: WhatsApp, "Mandar al grupo", copiar link, hoja del celular o red del menú Compartir (12/12/2026: todos con UTM, ver "Compartir con UTM") | content_type (plan, event, place, escapada, escapada_avion, post, recorrido, salida, hoy, map, list, finde, fecha, juego, albus), item_id, label (canal: `whatsapp`, `whatsapp_barra`, `whatsapp_mapa`, `whatsapp_lista`, `salida_whatsapp`, `votar_whatsapp`, `nativo`, `facebook`, `threads`, `telegram`, `x`; juegos: `desafio_compartir`, `desafio_copiar`, `whatsapp-resultado`, `whatsapp-albus`) | sí |
 | `mejorar_ficha` | Formulario "¿Es tu lugar? Mejorar mi ficha" en una ficha de comer y beber: lo abrió, lo mandó o falló (16/12/2026) | content_type (place), item_id, label (`abrir`, `enviado`, `error_<código>`; `mail` mientras el formulario está apagado). Nunca datos de la persona | |
 | `publica_evento` | Formulario "Publicá tu evento gratis" (/publica-tu-evento): lo mandó o falló (17/12/2026) | content_type (form), label (`enviado`, `error_<código>`). Nunca datos de la persona | |
+| `destacado_pedido` | Al mandar el formulario de evento con "Quiero destacarlo" tildado (20/12/2026) | content_type (form). Nunca datos de la persona ni montos | |
 | `ticket_click` | Entradas / Ver en la fuente de una actividad | item_id, label (categoría o fuente) | sí |
 | `add_to_calendar` | Agendar una actividad (label: `ics` = calendario del celular, `google` = Google Calendar) | item_id, label | sí |
 | `directions_click` | Cómo llegar (lugar o actividad) | content_type (place/event), item_id | sí |
@@ -37,7 +38,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `weather_pick` | Bloque "El plan según el clima" de la portada | content_type (chip, place, guide), item_id (lugar), label (calor, lluvia, lindo, frio) | |
 | `explore` | Tarjetas "Explorá Buenos Aires" (portada, Planes, Agenda, Lugares). En la portada, también el contador y "¿Con quién salís?", que desde el 10/12/2026 lleva a Armá tu salida con ese público (PRO-01) | item_id (mapa, recorridos, test, mes; `contador-hoy`…; `salida-pareja`, `salida-amigos`, `salida-grupo`, `salida-chicos`), label (portada, planes, agenda, lugares) | |
 | `nav` | Un link del menú (compu y barra del celular, con Buscar, Guardadas y las secciones de Ideas) o del pie (10/12/2026, auditoría PRO-02: decidir el menú con datos) | item_id (sección: `inicio`, `ideas`, `agenda`, `escapadas`, `juegos`, `mapa`, `buscar`, `guardadas`, `ideas/en-casa`…), label (`menu` o `pie`) | |
-| `select_content` | Abrió una ficha desde una tarjeta (agenda, lugares, destacado, últimos días, empieza pronto; 07/12/2026) | content_type (event/place), item_id, label (tarjeta, destacado, ultimos_dias, empieza_pronto) | |
+| `select_content` | Abrió una ficha desde una tarjeta (agenda, lugares, destacado, últimos días, empieza pronto; 07/12/2026) | content_type (event/place), item_id, label (tarjeta, destacado, ultimos_dias, empieza_pronto), destacado (true solo si la tarjeta lleva la marca «Destacado» pago, 20/12/2026) | |
 | `map_pick` | Link dentro de un pop-up del mapa (/mapa) | item_id (lugar o actividad), type (place o event) | |
 | `salida_toggle` | "+ Sumar a mi salida" (06/12/2026) | content_type (lugar/evento/escapada), item_id | |
 | `salida_open` | Abrió el panel "Mi salida" | label (cantidad de paradas) | |
@@ -53,6 +54,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `anuncio_clic` | Tocó el anuncio | ídem | |
 | `anuncio_video` | Video del anuncio: tipo = inicio, 25, 50, 75 o 100 | ídem + tipo | |
 | `calendar_subscribe` | Se suscribió al calendario de la agenda | label (google o webcal) | |
+| `sello_copiado` | Copió el código del sello "Recomendado en Che, hagamos" en /para-lugares | item_id (lugar), label (claro u oscuro) | |
 | `gallery_open` | Abrió una foto de la galería de un lugar | item_id (lugar) | |
 
 ## Compartir con UTM (MED-05, 12/12/2026)

@@ -60,6 +60,12 @@ export interface AgendaEvent {
    * Ruta en /fotos/agenda/<id>.webp, 640×400, sin metadatos. Gana sobre la foto de sala y la de referencia.
    */
   foto?: string;
+  /**
+   * "Destacar mi evento" (dueño, 20/12/2026): servicio pago y marcado. Mientras hoy <= hasta, la tarjeta lleva la marca
+   * «Destacado» y el plan sube al principio de la lista (máx. 3 por lista; src/events/destacadoPago.ts). Lo carga una
+   * persona solo con el evento verificado y el pago confirmado (docs/PROPUESTAS_DIFUSION.md). Nunca guarda montos.
+   */
+  destacado?: { hasta: string };
 }
 
 export interface RawTurismoItem {
@@ -720,6 +726,10 @@ export function validateEvent(e: unknown): string[] {
     if (!ok) errors.push(`${k} inválido (días AAAA-MM-DD entre start y end)`);
   }
   if (Array.isArray(r.abre) && Array.isArray(r.cierra) && r.abre.some((d) => (r.cierra as unknown[]).includes(d))) errors.push('un día no puede estar en abre y en cierra');
+  if (r.destacado !== undefined) {
+    const d = r.destacado as { hasta?: unknown } | null;
+    if (!(typeof d === 'object' && d !== null && typeof d.hasta === 'string' && ISO_DATE.test(d.hasta))) errors.push('destacado inválido (hasta AAAA-MM-DD)');
+  }
   if (r.fuenteFechas !== undefined && !(typeof r.fuenteFechas === 'string' && /^https?:\/\//.test(r.fuenteFechas))) errors.push('fuenteFechas debe ser http(s)');
   return errors;
 }

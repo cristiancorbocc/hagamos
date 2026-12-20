@@ -159,6 +159,24 @@ informe. El informe suma una línea: cuántos fueron a la papelera, por tipo.
   comerciales y al dueño).
 - Cambiar la firma, el tono o estas reglas.
 
+## 6 bis. Pedidos [DESTACAR] (dueño, 20/12/2026)
+
+«Destacar mi evento» es la versión paga y marcada de «Publicá tu evento»: publicar sigue siendo gratis. Llega por el mismo
+mail, con el asunto que empieza con `[DESTACAR]` y una línea clara en el cuerpo. Sin pasarela ni cuentas: el cobro lo hace el
+dueño a mano.
+
+1. **Verificar como siempre** (circuito del punto 3: fuente pública, fotos, filtro de movimiento). Si no pasa, no se cobra
+   nada: se responde igual como cualquier propuesta.
+2. **Responder con el precio y el link de pago.** El precio sale del archivo privado del dueño
+   (`C:\Users\ACER\HAGAMOS_privado\publicidad\contratos.json`); **nunca se copia al repo ni a la bitácora** (el repo es
+   público). El link de Mercado Pago lo pone el dueño. Esta rutina no cobra, no genera links y no manda el mail de cobro sola:
+   deja el borrador y avisa con 👤.
+3. **Solo con el pago confirmado por el dueño**, cargar `destacado: { "hasta": "AAAA-MM-DD" }` en el plan de
+   `content/curated-events.json` (el día del evento o el último día pagado). Mientras hoy ≤ `hasta`, la tarjeta lleva la marca
+   «Destacado» y sube al principio de la agenda del día y del finde (máx. 3 por lista). Vencido, vuelve a ser un plan común:
+   no hace falta borrar nada. El Quality Gate no toca el campo.
+4. Sin pago confirmado, el evento se publica gratis igual (si pasó la verificación), sin marca.
+
 ## 7. Primer caso y lo que aprendimos (08/12/2026)
 
 Daphnia Press mandó, en copia oculta, el cierre de "Corporum Solidorum" (Galería Nora Fisch, jueves 10/12, 18 h).

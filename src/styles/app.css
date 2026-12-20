@@ -2346,6 +2346,14 @@ a.btn--chip {
   gap: var(--s2);
 }
 
+/* «Destacado» pago (dueño, 20/12/2026): siempre rotulado, mismo criterio que «Patrocinado» (src/monetizacion). */
+.badge--destacado {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--brand);
+  font-weight: 700;
+}
+
 .badge--ticket {
   background: transparent;
   color: var(--ink-muted);

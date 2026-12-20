@@ -6,6 +6,7 @@ import { Link } from '../router';
 import { NotFoundPage } from './NotFoundPage';
 import { PERMISO_FICHA } from '../places/mejorarFicha';
 import { PLACES_PATH } from '../places/paths';
+import { SelloLugares } from './SelloLugares';
 
 // Páginas de confianza: quiénes somos, privacidad y términos. Texto claro y honesto, sin letra chica.
 // Redactadas por Claude el 02/12/2026; conviene revisión de un abogado antes de pedir AdSense (ver DECISIONS.md).
@@ -554,6 +555,7 @@ function ParaLugares() {
         Las fotos salen con el crédito del lugar. Si más adelante querés que las bajemos, escribinos a <Mail /> y las
         sacamos dentro de las 24 horas.
       </p>
+      <SelloLugares />
       <h2>Tus datos</h2>
       <p>
         Tu nombre, tu apellido y el mail los usamos solo para confirmar el pedido y responderte. No los publicamos ni los

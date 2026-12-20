@@ -20,6 +20,9 @@ export const MAX_DESCRIPCION = 2500;
 export const TIPOS_EVENTO = ['Recital', 'Teatro', 'Stand-up', 'Fiesta', 'Festival', 'Feria', 'Muestra', 'Gastronomía', 'Deporte', 'Para chicos', 'Otro'];
 export const CONVOCATORIAS = { '100-300': 'Entre 100 y 300 personas', '300-1000': 'Entre 300 y 1.000 personas', 'mas-1000': 'Más de 1.000 personas' };
 export const ENTRADAS = { gratis: 'Gratis', 'con-entrada': 'Con entrada' };
+/** Pedido opcional de "Destacar mi evento" (dueño, 20/12/2026): valor cerrado. Sin monto: el precio y el link de pago los manda el dueño por mail. */
+export const DESTACAR_VALORES = ['si', 'no'];
+
 export const ROLES = { organizo: 'Organizo el evento', sala: 'Soy de la sala o el lugar', artista: 'Soy artista o del elenco', prensa: 'Hago prensa o difusión' };
 
 const TIPOS = new Set(['image/jpeg', 'image/png', 'image/webp']);
@@ -106,8 +109,12 @@ export function validarEvento(campos, fotos, ahora = new Date()) {
   const email = linea(campos.email, 120).toLowerCase();
   if (!EMAIL.test(email)) return { error: 'email' };
   if (campos.autorizo !== 'si') return { error: 'permiso' };
+  // Opcional y cerrado: vacío o ausente = no; solo "si" o "no" valen, cualquier otra cosa es un error.
+  const pedido = linea(campos.destacar, 5).toLowerCase();
+  if (pedido !== '' && !DESTACAR_VALORES.includes(pedido)) return { error: 'destacar' };
+  const destacar = pedido === 'si';
   return {
-    evento: { nombre, tipo, fecha, hora, otrasFechas, lugar, direccion, barrio, convocatoria, entrada, link, descripcion, credito, quien, rol, email },
+    evento: { destacar, nombre, tipo, fecha, hora, otrasFechas, lugar, direccion, barrio, convocatoria, entrada, link, descripcion, credito, quien, rol, email },
   };
 }
 
@@ -115,6 +122,13 @@ export function validarEvento(campos, fotos, ahora = new Date()) {
 export function textoEvento(e, cantidadFotos) {
   return [
     'Propuesta de evento, desde el formulario "Publicá tu evento gratis" del sitio.',
+    ...(e.destacar
+      ? [
+          '',
+          'PIDE DESTACARLO (versión paga, marcada "Destacado"): responder con el precio y el link de pago de Mercado Pago',
+          '(docs/PROPUESTAS_DIFUSION.md, "Pedidos [DESTACAR]"). Se destaca solo después de verificarlo Y de confirmar el pago.',
+        ]
+      : []),
     '',
     `Evento: ${e.nombre}`,
     `Tipo: ${e.tipo}`,
@@ -148,7 +162,7 @@ export function armarMimeEvento({ evento, fotos, de, para, fecha, idMensaje }) {
     `From: ${cabecera('Che, hagamos · Eventos')} <${de}>`,
     `To: <${para}>`,
     `Reply-To: <${evento.email}>`,
-    `Subject: ${cabecera(`Propuesta de evento: ${evento.nombre}`.slice(0, 120))}`,
+    `Subject: ${cabecera(`${evento.destacar ? '[DESTACAR] ' : ''}Propuesta de evento: ${evento.nombre}`.slice(0, 120))}`,
     `Date: ${fecha.toUTCString()}`,
     `Message-ID: <${idMensaje}@chehagamos.com>`,
     'MIME-Version: 1.0',

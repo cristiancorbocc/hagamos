@@ -1,0 +1,16 @@
+/* Sello "Recomendado" en /para-lugares (dueño, 20/12/2026). Colores por variable (modo oscuro solo); se baja con la página. */
+.sello-vistas { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 12px 20px; }
+.sello-vistas img { max-width: 100%; height: auto; }
+.sello-campo { display: flex; flex-direction: column; gap: 6px; margin-block-end: 12px; }
+.sello-campo label { font-weight: 600; }
+.sello-campo input {
+  min-height: 48px; padding: 10px 14px; font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 12px; width: 100%;
+}
+.sello-resultados { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.sello-resultados .btn { width: 100%; justify-content: flex-start; text-align: start; }
+.sello-check { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.sello-codigo {
+  white-space: pre-wrap; word-break: break-all; font-size: 0.85rem; padding: 12px 14px; margin: 0;
+  background: var(--surface-muted); color: var(--ink); border: 1px solid var(--border); border-radius: 12px;
+}

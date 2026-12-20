@@ -764,6 +764,26 @@
   accent-color: var(--brand);
 }
 
+.pe__destacar {
+  background: transparent;
+  border-style: dashed;
+}
+
+.pe__destacar span {
+  font-weight: 700;
+}
+
+.pe__destacar em {
+  font-weight: 400;
+  font-style: normal;
+  color: var(--ink-muted);
+}
+
+div.pe__ayuda ul {
+  margin: var(--s1) 0;
+  padding-left: var(--s5);
+}
+
 .pe__acciones {
   display: flex;
   gap: var(--s3);
