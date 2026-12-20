@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Escapadas",
   "molde": "escapada-sin-auto",
-  "estilo": "noche",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "Luján sin auto: 3 planes en tren desde Once #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/escapadas/lujan",
   "piezaDelDueno": {
@@ -59,11 +59,11 @@
     "caption": "Luján sin auto, en tren. Guardalo y comentá con quién vas.\nMás escapadas sin auto: link en el perfil. #lujan #escapadas #buenosaires\n\nMúsica: «Mechanolith», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "hilo": {
-    "serie": "sin-auto",
-    "nombre": "Sin Auto",
-    "posicion": 2,
-    "total": 2,
-    "rol": "cierra"
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
   },
   "contexto": {
     "dia_semana": "martes",

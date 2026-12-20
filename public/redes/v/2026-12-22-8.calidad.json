@@ -1,0 +1,25 @@
+{
+  "guion": "7ee8c89f22c15535",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3419223,
+  "seconds": 42,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "escapada-sin-auto",
+    "musica": "Música: «Mechanolith», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-20T20:14:40.421Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "cb00059eec3a4482ba461b5f75dc40a920254bd3f348459df5d591883504b65b"
+}
