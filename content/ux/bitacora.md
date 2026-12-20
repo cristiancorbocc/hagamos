@@ -3,6 +3,15 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (20/12/2026) · blog, páginas en inglés y 404 (domingo)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm ci`, `build` y `qa:flujos` (17 de 17) en verde. `qa:visual` local repite el 429 de un recurso externo en /, /lugares, /lugares?tipo=comer y /arma-tu-salida (no sale en producción; mismo artefacto de la nube que ayer).
+- Mirado en celular oscuro: /blog (21 guías, chips Todas/Gratis/En pareja, tarjetas parejas con foto), /en y una guía en inglés ("3 days in Buenos Aires"). Estructura ordenada y sin desbordes visibles; las capturas de página entera salen muy reducidas (375×5779 a 375×12139), así que no se vio texto fino ni claro/compu al detalle.
+- La 404 no tiene captura en `qa-capturas/`: no se pudo mirar hoy. Pendiente: sumarla a `qa-visual.mjs`.
+- Sin arreglos hoy (mejor menos y bien); no se corrió `npm run check` porque no hubo cambios de código.
+
 ## Guardián UX (19/12/2026) · fotos repetidas en guías del blog
 
 - Causa: el mismo plan aparecía en dos bloques de la guía "con chicos" y `useCardImage` lo memorizaba por `mission.id`, así que repetía foto. Antes: 4 repetidas en esa guía y 1 en `que-hacer-en-buenos-aires-de-noche`; después: 0 en todas las guías.
