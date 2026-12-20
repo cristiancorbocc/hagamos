@@ -3,7 +3,7 @@
   "publishAt": "15:30",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "El Puente de la Mujer en números: 170 metros y gira 90 grados #Shorts",
@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares",
   "piezaDelDueno": {
@@ -59,8 +59,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 3,
-    "total": 5,
+    "posicion": 4,
+    "total": 7,
     "rol": "sigue"
   }
 }
