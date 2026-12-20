@@ -61,6 +61,9 @@ export const fechaCorta = (f: string): string => {
 };
 
 /** Porcentaje de clics sobre vistas (0–100, un decimal más si es chico). `null` si no hubo vistas. */
+/** Canal de GA4 en castellano (el anunciante no tiene por qué saber qué es "Direct"). */
+export const nombreCanal = (n: string) => (({ Direct: 'Directo', 'Organic Search': 'Buscadores (Google, Bing)', 'Organic Social': 'Redes sociales', Social: 'Redes sociales', Referral: 'Links de otros sitios', Display: 'Botones y banners (UTM)', 'Paid Social': 'Redes sociales (pago)', Unassigned: 'Sin clasificar' }) as Record<string, string>)[n] ?? n;
+
 export function ctr(clics: number, vistas: number): number | null {
   if (!(vistas > 0) || !(clics >= 0)) return null;
   const p = (clics / vistas) * 100;
@@ -129,7 +132,7 @@ export function armarAnalisis(d: DatosReporte, a: Anunciante): Analisis {
     const mejor = mejoresDias(d, 1)[0];
     if (mejor && dias > 1) funciono.push(`El día con más movimiento fue el ${fechaLarga(mejor.fecha)}, con ${fmtNum(mejor.vistas)} ${mejor.vistas === 1 ? 'vista' : 'vistas'}.`);
     const canal = [...d.canales].sort((x, y) => y.sesiones - x.sesiones)[0];
-    if (canal && canal.sesiones > 0) funciono.push(`La mayor parte de la gente llegó por "${canal.nombre}" (${fmtNum(canal.sesiones)} ${canal.sesiones === 1 ? 'visita' : 'visitas'}).`);
+    if (canal && canal.sesiones > 0) funciono.push(`La mayor parte de la gente llegó por "${nombreCanal(canal.nombre)}" (${fmtNum(canal.sesiones)} ${canal.sesiones === 1 ? 'visita' : 'visitas'}).`);
     if (t.clics === 0) funciono.push('Todavía no hubo clics en el botón. Con tan pocas visitas es normal, pero no lo vamos a maquillar: lo seguimos de cerca.');
     else funciono.push(`Hubo ${fmtNum(t.clics)} ${t.clics === 1 ? 'clic' : 'clics'} en el botón (${fmtPct(t.ctr)} de las vistas).`);
     if (t.vistas < MUESTRA_CHICA) haremos.push('Sumar tráfico a Juegos: piezas en redes con los juegos, mención en la portada y en las guías de planes caseros.');
@@ -226,7 +229,6 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
   const top = mejoresDias(d, 3);
   const canales = [...d.canales].filter((c) => c.sesiones > 0).sort((x, y) => y.sesiones - x.sesiones).slice(0, 5);
   const disp = [...d.dispositivos].filter((c) => c.personas > 0).sort((x, y) => y.personas - x.personas);
-  const nombreCanal = (n: string) => (({ Direct: 'Directo', 'Organic Search': 'Buscadores (Google, Bing)', 'Organic Social': 'Redes sociales', Social: 'Redes sociales', Referral: 'Links de otros sitios', Display: 'Botones y banners (UTM)', 'Paid Social': 'Redes sociales (pago)', Unassigned: 'Sin clasificar' }) as Record<string, string>)[n] ?? n;
   const nombreDisp =(n: string) => ({ mobile: 'Celular', desktop: 'Computadora', tablet: 'Tablet' })[n] ?? n;
   const totalDisp = disp.reduce((s, x) => s + x.personas, 0);
   const rutas = a.rutas.map((r) => r.replace('/*', '/…')).join(', ');

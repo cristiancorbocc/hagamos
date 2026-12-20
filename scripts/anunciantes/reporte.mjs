@@ -163,7 +163,7 @@ if (chromium) {
     writeFileSync(`${base}.html`, html(dataUri));
     await pg.setViewportSize({ width: 800, height: 1000 });
     await pg.setContent(html(dataUri), { waitUntil: 'load' });
-    await pg.pdf({ path: `${base}.pdf`, format: 'A4', printBackground: true, margin: { top: '10mm', bottom: '10mm', left: '8mm', right: '8mm' } });
+    await pg.pdf({ path: `${base}.pdf`, format: 'A4', printBackground: true, scale: 0.9, margin: { top: '10mm', bottom: '10mm', left: '8mm', right: '8mm' } });
     pdfOk = true;
     await nav.close();
   } catch (e) {
