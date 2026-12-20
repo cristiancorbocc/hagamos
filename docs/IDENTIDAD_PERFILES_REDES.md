@@ -37,6 +37,12 @@ ahí está la palabra que se busca.
 (`LINKS_BIO` en `functions/_middleware.ts`), así GA4 sigue sabiendo de qué red llega cada visita. Se escribe sin
 `www`: se ve más limpio y el sitio lo completa solo.
 
+**Bio de fiestas** (orquestador 19/12/2026; en el sitio el 20/12): `/ig` y `/tt` llevan a **Navidad**
+(`/agenda/navidad`) hasta el 25/12, al **31 de diciembre** (`/agenda/fin-de-ano`) del 26 al 31/12 y a **Año Nuevo**
+(`/agenda/ano-nuevo`) el 1/1; el 2/1 vuelven solas a la portada. Misma UTM de cada red. Lista cerrada
+`BIO_DE_FIESTAS` en `functions/_middleware.ts` (día contado en hora de Buenos Aires). No hace falta tocar la bio en
+las apps. Para otra fecha (Reyes, findes de enero), sumar un tramo a esa lista.
+
 | Red | Nombre visible | Bio | Link |
 |---|---|---|---|
 | Instagram | Che, hagamos · Qué hacer en BA | 📅 Qué hacer hoy en Buenos Aires, curado y verificado / 📍 Planes por barrio, gratis y escapadas / 👇 La agenda completa en la web | `chehagamos.com/ig` |

@@ -1,10 +1,18 @@
-import { describe, expect, it } from 'vitest';
-import { AGENDA_REDIRECCIONES_PATH, AGENDA_TERMINADAS, BLOG_REDIRECCIONES, canonicalRedirect, copiaVisible, eventoTerminado, guiaFusionada, LINKS_BIO, linkDeBio, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AGENDA_REDIRECCIONES_PATH, AGENDA_TERMINADAS, BLOG_REDIRECCIONES, canonicalRedirect, copiaVisible, eventoTerminado, guiaFusionada, BIO_DE_FIESTAS, LINKS_BIO, linkDeBio, paginaDeFiestas, linkDePost, onRequest, UTM_POSTS, type ContextoPages } from '../../functions/_middleware';
 import { SITE_URL } from '../config/site';
 
 // Links cortos de las bios (dueño, 09/12/2026: «quedan horribles las utms en el link de las bios»).
 describe('links cortos de las bios: 302 a la portada con la UTM de cada red', () => {
   const SITIO = 'https://www.chehagamos.com';
+  // Fuera de las fiestas (la bio de fiestas tiene sus propios tests, abajo).
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2027-01-05T15:00:00Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('cada red tiene su link corto con la UTM que tenía el link largo', () => {
     expect(linkDeBio(`${SITIO}/ig`)).toBe(`${SITIO}/?utm_source=instagram&utm_medium=bio`);
@@ -55,6 +63,52 @@ describe('links cortos de las bios: 302 a la portada con la UTM de cada red', ()
     const res = await onRequest({ request: new Request('https://chehagamos.com/ig'), next: async () => new Response('x') });
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe(`${SITIO}/ig`);
+  });
+});
+
+// Bio de fiestas (orquestador 19/12/2026): Instagram y TikTok llevan a la página de la fecha, con la misma UTM.
+describe('bio de fiestas: Instagram y TikTok a la página de la fecha', () => {
+  const SITIO = 'https://www.chehagamos.com';
+  // Hora de Buenos Aires = UTC-3.
+  const ba = (fechaHora: string): Date => new Date(`${fechaHora}-03:00`);
+
+  it('hasta el 25/12 inclusive va a Navidad, con la UTM de cada red', () => {
+    expect(linkDeBio(`${SITIO}/ig`, ba('2026-12-20T10:00:00'))).toBe(`${SITIO}/agenda/navidad?utm_source=instagram&utm_medium=bio`);
+    expect(linkDeBio(`${SITIO}/tt`, ba('2026-12-25T23:59:00'))).toBe(`${SITIO}/agenda/navidad?utm_source=tiktok&utm_medium=bio`);
+  });
+
+  it('del 26 al 31/12 va al 31, el 1/1 a Año Nuevo y el 2/1 vuelve a la portada', () => {
+    expect(linkDeBio(`${SITIO}/ig`, ba('2026-12-26T00:00:00'))).toBe(`${SITIO}/agenda/fin-de-ano?utm_source=instagram&utm_medium=bio`);
+    expect(linkDeBio(`${SITIO}/tt`, ba('2026-12-31T21:00:00'))).toBe(`${SITIO}/agenda/fin-de-ano?utm_source=tiktok&utm_medium=bio`);
+    expect(linkDeBio(`${SITIO}/ig`, ba('2027-01-01T12:00:00'))).toBe(`${SITIO}/agenda/ano-nuevo?utm_source=instagram&utm_medium=bio`);
+    expect(linkDeBio(`${SITIO}/ig`, ba('2027-01-02T00:00:00'))).toBe(`${SITIO}/?utm_source=instagram&utm_medium=bio`);
+  });
+
+  it('el día se cuenta en Buenos Aires: las 23:30 del 25/12 son el 26/12 en UTC y siguen siendo Navidad', () => {
+    expect(paginaDeFiestas('/ig', new Date('2026-12-26T02:30:00Z'))).toBe('/agenda/navidad');
+    expect(paginaDeFiestas('/ig', new Date('2026-12-26T03:00:00Z'))).toBe('/agenda/fin-de-ano');
+  });
+
+  it('YouTube, Facebook y Threads siguen a la portada', () => {
+    const navidad = ba('2026-12-20T10:00:00');
+    expect(linkDeBio(`${SITIO}/yt`, navidad)).toBe(`${SITIO}/?utm_source=youtube&utm_medium=canal`);
+    expect(linkDeBio(`${SITIO}/fb`, navidad)).toBe(`${SITIO}/?utm_source=facebook&utm_medium=pagina`);
+    expect(linkDeBio(`${SITIO}/th`, navidad)).toBe(`${SITIO}/?utm_source=threads&utm_medium=bio`);
+  });
+
+  it('en una vista previa se queda en la vista previa; lo que agrega la red no cambia el destino', () => {
+    const navidad = ba('2026-12-20T10:00:00');
+    expect(linkDeBio('https://abc123.hagamos.pages.dev/tt', navidad)).toBe('https://abc123.hagamos.pages.dev/agenda/navidad?utm_source=tiktok&utm_medium=bio');
+    expect(linkDeBio(`${SITIO}/IG/?fbclid=abc&next=//malo.com`, navidad)).toBe(`${SITIO}/agenda/navidad?utm_source=instagram&utm_medium=bio`);
+  });
+
+  it('sin redirección abierta: los destinos de la lista son /agenda/<fecha> y uno raro cae a la portada', () => {
+    for (const { ruta } of BIO_DE_FIESTAS) expect(ruta).toMatch(/^\/agenda\/[a-z0-9-]+$/);
+    const hoy = ba('2026-12-20T10:00:00');
+    for (const ruta of ['//malo.com', 'https://malo.com', '/agenda/../admin', '/agenda/navidad?x=1', '/lugares/x', '/agenda/%2e%2e']) {
+      expect(paginaDeFiestas('/ig', hoy, [{ hasta: '2026-12-25', ruta }]), ruta).toBeNull();
+    }
+    expect(paginaDeFiestas('/ig', new Date('fecha mala'))).toBeNull();
   });
 });
 

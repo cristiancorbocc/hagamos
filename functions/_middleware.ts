@@ -25,12 +25,43 @@ export const LINKS_BIO: Readonly<Record<string, string>> = {
   '/th': '/?utm_source=threads&utm_medium=bio',
 };
 
+// Bio de fiestas (orquestador 19/12/2026, regla de `hagamos-redes-alcance` §4): las piezas de Instagram y TikTok dicen
+// «link en el perfil», así que esos días la bio lleva a la página de la fecha y no a la portada. Lista cerrada con
+// fecha de fin (hora de Buenos Aires, inclusive): Navidad hasta el 25/12, el 31 del 26 al 31/12 y Año Nuevo el 1/1.
+// Después vuelve sola a la portada. La UTM de cada red no cambia. Solo Instagram y TikTok: en las demás el link de
+// cada post se puede tocar.
+export const REDES_BIO_DE_FIESTAS: ReadonlySet<string> = new Set(['/ig', '/tt']);
+export const BIO_DE_FIESTAS: ReadonlyArray<{ readonly hasta: string; readonly ruta: string }> = [
+  { hasta: '2026-12-25', ruta: '/agenda/navidad' },
+  { hasta: '2026-12-31', ruta: '/agenda/fin-de-ano' },
+  { hasta: '2027-01-01', ruta: '/agenda/ano-nuevo' },
+];
+/** Ruta interna permitida como destino de la bio de fiestas: /agenda/<fecha>. */
+const RUTA_BIO_FIESTAS = /^\/agenda\/[a-z0-9][a-z0-9-]{0,59}$/;
+
+/** Día de hoy en Buenos Aires (UTC-3 todo el año), como AAAA-MM-DD. */
+function diaEnBuenosAires(ahora: Date): string {
+  return new Date(ahora.getTime() - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+/** Página de fiestas que toca hoy para la bio de esa red, o null (entonces va a la portada). */
+export function paginaDeFiestas(ruta: string, ahora: Date, lista: ReadonlyArray<{ hasta: string; ruta: string }> = BIO_DE_FIESTAS): string | null {
+  if (!REDES_BIO_DE_FIESTAS.has(ruta) || Number.isNaN(ahora.getTime())) return null;
+  const hoy = diaEnBuenosAires(ahora);
+  const tramo = lista.find((t) => hoy <= t.hasta);
+  return tramo && RUTA_BIO_FIESTAS.test(tramo.ruta) ? tramo.ruta : null;
+}
+
 /** Adónde va un link corto de bio (/ig, /ig/ o /IG), en el mismo sitio; null si la ruta no es uno de esos links. */
-export function linkDeBio(href: string): string | null {
+export function linkDeBio(href: string, ahora: Date = new Date()): string | null {
   const url = new URL(href);
   const ruta = url.pathname.toLowerCase().replace(/\/+$/, '');
   const destino = Object.hasOwn(LINKS_BIO, ruta) ? LINKS_BIO[ruta] : undefined;
-  return destino ? new URL(destino, url.origin).toString() : null;
+  if (!destino) return null;
+  const fiestas = paginaDeFiestas(ruta, ahora);
+  const final = fiestas ? destino.replace(/^\/\?/, `${fiestas}?`) : destino;
+  const nueva = new URL(final, url.origin);
+  return nueva.origin === url.origin ? nueva.toString() : null;
 }
 const OLD_HOSTS = new Set(['hagamos.pages.dev', 'chehagamos.com']);
 
