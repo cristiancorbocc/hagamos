@@ -1,0 +1,59 @@
+{
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Parque Sarmiento o Plaza Dorrego? #Shorts",
+    "description": "Un parque enorme contra una plaza con historia: el Parque Sarmiento (Saavedra, 70 hectáreas, 12 canchas de tenis) contra la Plaza Dorrego (San Telmo, monumento histórico nacional). ¿A o B? https://www.chehagamos.com/lugares/parque-sarmiento\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #parques\nFotos: Fernando Martello (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-sarmiento",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde «A o B» (duelo) armado solo en GitHub como reserva atemporal: Parque Sarmiento contra Plaza Dorrego.",
+    "musica": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-sarmiento",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/plaza-dorrego"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Sarmiento o Dorrego?",
+      "subtitle": "Parques y plazas de Buenos Aires"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sarmiento o Dorrego? Un parque enorme contra una plaza con historia, cero tibios.\n\nA: el Parque Sarmiento, en Saavedra, con 70 hectáreas, 12 canchas de tenis y 2 piscinas olímpicas.\nB: la Plaza Dorrego, en San Telmo, monumento histórico nacional y de las pocas plazas totalmente pavimentadas.\n\nComentá A o B. Y bancate los comentarios.\n\nMás parques y paseos en la guía: link en el perfil.\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: Fernando Martello (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #parques #quehacer"
+  },
+  "facebook": {
+    "text": "¿Parque Sarmiento o Plaza Dorrego? Uno con 70 hectáreas y canchas de todo tipo, la otra una plaza de San Telmo con historia. Contanos: ¿A o B? Más paseos así: https://www.chehagamos.com/lugares/parque-sarmiento\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: Fernando Martello (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Parque Sarmiento o Plaza Dorrego?",
+    "caption": "Un parque, una plaza, cero tibios. ¿A o B? Comentá.\nMás parques y paseos en la guía: link en el perfil.\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n#buenosaires #parques #quehacer"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "atemporal": true
+}
