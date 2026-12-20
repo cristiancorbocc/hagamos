@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "dis1": {
+   "medida": [
+    2400,
+    1807
+   ],
+   "autor": "BugWarp",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Movistar Arena junio de 2025 - BugWarp 01.jpg"
+  },
+  "dis2": {
+   "medida": [
+    2400,
+    1807
+   ],
+   "autor": "BugWarp",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Movistar Arena junio de 2025 - BugWarp 02.jpg"
+  },
+  "xir1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Banfield",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "Teatro Margarita Xirgu.jpg"
+  },
+  "xir2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Rodseide",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Casal de Catalunya - Escalera Central.jpg"
+  },
+  "sil1": {
+   "medida": [
+    2400,
+    1785
+   ],
+   "autor": "Green Mostaza",
+   "lic": "CC BY 4.0",
+   "archivo": "Obelisco de Buenos Aires (2), AA 2014.jpg"
+  },
+  "sil2": {
+   "medida": [
+    1766,
+    2400
+   ],
+   "autor": "Green Mostaza",
+   "lic": "CC BY 4.0",
+   "archivo": "Obelisco de Buenos Aires (1), AA 2014.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Mesmerize",
+  "credito": "Música: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
