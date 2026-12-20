@@ -56,8 +56,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 2,
-    "total": 4,
+    "posicion": 3,
+    "total": 6,
     "rol": "sigue"
   },
   "revision": {

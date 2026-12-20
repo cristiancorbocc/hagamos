@@ -1,0 +1,25 @@
+{
+  "guion": "9d3735e0449de9b3",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3207130,
+  "seconds": 40,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Impact Prelude», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-20T17:50:21.586Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "cb2b756914f9bd1d89777b396a7b9bef6689a7b7efcb7a3ac66ef386c52e1c47"
+}
