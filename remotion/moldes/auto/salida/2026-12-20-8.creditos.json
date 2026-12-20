@@ -1,0 +1,45 @@
+{
+ "fotos": {
+  "pat1": {
+   "medida": [
+    2400,
+    1596
+   ],
+   "autor": "Nicolasrnphoto",
+   "lic": "CC BY 3.0",
+   "archivo": "ParqueDeLosPatricios-1.jpg"
+  },
+  "pat2": {
+   "medida": [
+    2400,
+    1594
+   ],
+   "autor": "Defensoría del Pueblo de la Ciudad de Buenos Aires",
+   "lic": "Public domain",
+   "archivo": "DefPuebloCABA - Barrio Parque de los Patricios (7).jpg"
+  },
+  "coop": {
+   "medida": [
+    1535,
+    2047
+   ],
+   "autor": "Elsapucai",
+   "lic": "Public domain",
+   "archivo": "Centro Cultural de Cooperación (fachada).JPG"
+  },
+  "ccr2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Claudio Elias",
+   "lic": "Public domain",
+   "archivo": "CCRecoleta001.JPG"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hustle",
+  "credito": "Música: «Hustle», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
