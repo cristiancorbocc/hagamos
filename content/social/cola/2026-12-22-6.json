@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "15:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Palacio de Aguas Corrientes en números: 300 mil piezas #Shorts",
+    "description": "El Palacio de Aguas Corrientes, en Balvanera, tiene la fachada cubierta con más de 300 mil piezas, doce tanques de hierro adentro, se inauguró en 1894 y es Monumento Histórico desde 1989. https://www.chehagamos.com/mapa\n\nMúsica: «Impact Prelude», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires\nFotos: HalloweenHJB (CC BY-SA 3.0), Beatrice Murch (CC BY-SA 2.0), Roberto Fiadone (CC BY-SA 3.0), LauraAstiz (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/mapa",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-20",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub con la vara del comercial: el Palacio de Aguas Corrientes en números.",
+    "musica": "Música: «Impact Prelude», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/palacio-de-aguas-corrientes",
+    "https://es.wikipedia.org/wiki/Palacio_de_Aguas_Corrientes"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Palacio de Aguas Corrientes en números",
+      "subtitle": "Balvanera"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántas piezas cubren la fachada del Palacio de Aguas Corrientes? ¡Más de 300 mil!\n\nAdentro hay doce tanques de hierro, en tres pisos. Se inauguró en 1894 y desde 1989 es Monumento Histórico.\n\n¿Lo viste por dentro o solo por fuera? Guardalo y contanos. Todos los lugares de la guía en un mapa: link en el perfil.\n\nMúsica: «Impact Prelude», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: HalloweenHJB (CC BY-SA 3.0), Beatrice Murch (CC BY-SA 2.0), Roberto Fiadone (CC BY-SA 3.0), LauraAstiz (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #balvanera #palaciodeaguascorrientes"
+  },
+  "facebook": {
+    "text": "El Palacio de Aguas Corrientes, en Balvanera, tiene la fachada cubierta con más de 300 mil piezas y doce tanques de hierro adentro. ¿Lo viste por dentro o solo por fuera? https://www.chehagamos.com/mapa"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Palacio de Aguas Corrientes en números",
+    "caption": "Más de 300 mil piezas y 12 tanques. ¿Lo viste por dentro? Guardalo.\nTodos los lugares de la guía en un mapa: link en el perfil. #buenosaires #balvanera #aguascorrientes #datos"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 4,
+    "rol": "sigue"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  }
+}
