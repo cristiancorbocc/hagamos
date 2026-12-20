@@ -104,6 +104,13 @@ jobs:
           GIT_PUSH_TOKEN: ${{ github.token }}
           STEM: ${{ matrix.stem }}
         run: |
+          # Si mientras se armaba cambió la pieza o el molde en main, este video ya es viejo: no se sube
+          # (la corrida que dispara ese cambio lo arma de nuevo; dueño 19/12, salían versiones viejas).
+          node scripts/lib/git-token.mjs fetch -q origin main
+          if ! git diff --quiet HEAD origin/main -- "remotion/moldes/auto/piezas/$STEM.json" remotion/moldes/src remotion/moldes/herramientas remotion/moldes/base; then
+            echo "La pieza o el molde cambió mientras se armaba: este video no se sube."; exit 0
+          fi
+          if ! git cat-file -e "origin/main:remotion/moldes/auto/piezas/$STEM.json" 2>/dev/null; then echo "La pieza ya no está en main."; exit 0; fi
           git add -- remotion/moldes/auto/salida
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
