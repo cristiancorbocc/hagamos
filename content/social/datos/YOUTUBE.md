@@ -2,48 +2,48 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 13 Shorts; promedio de la cuenta **153 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 13 Shorts; promedio de la cuenta **147 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (269 vistas, n=5); menos **26 a 40 s** (107, n=6).
-- Cómo arranca el título: más **pregunta** (222 vistas, n=6); menos **otro** (120, n=5).
-- Momento en el título: más **sin momento** (191 vistas, n=10); menos **con momento** (28, n=3).
+- Duración: más **más de 40 s** (258 vistas, n=6); menos **26 a 40 s** (70, n=5).
+- Cómo arranca el título: más **pregunta** (207 vistas, n=5); menos **número + categoría ("3 mercados…")** (88, n=3).
+- Momento en el título: más **sin momento** (182 vistas, n=10); menos **con momento** (28, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 871 | 15 | placas | más de 40 s | ¿Bombonera o Monumental? Sin tibios #Shorts |
-| 301 | 3 | placas | más de 40 s | Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts |
-| 295 | 0 | placas | 26 a 40 s | ¿Esto es París? No: es el Pasaje Rivarola #Shorts |
-| 121 | 2 | placas | 26 a 40 s | El Jardín Japonés sin sufrir #Shorts |
+| 304 | 3 | placas | más de 40 s | Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts |
+| 200 | 6 | placas | más de 40 s | 1913: el primer subte de Latinoamérica ya era porteño #Shorts |
+| 125 | 2 | placas | 26 a 40 s | El Jardín Japonés sin sufrir #Shorts |
 | 85 | 1 | placas | más de 40 s | ¿Güerrín o El Cuartito? La pelea de la pizza porteña #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 13 | 153 | 1.8 |
+| placas | 13 | 147 | 2.2 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| más de 40 s | 5 | 269 | 4 |
-| 26 a 40 s | 6 | 107 | 0.5 |
+| más de 40 s | 6 | 258 | 4.3 |
+| 26 a 40 s | 5 | 70 | 0.6 |
 | sin dato | 2 (poco) | 3 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| pregunta | 6 | 222 | 2.8 |
-| otro | 5 | 120 | 1.2 |
-| número + categoría ("3 mercados…") | 2 (poco) | 32 | 0 |
+| pregunta | 5 | 207 | 3.4 |
+| otro | 5 | 121 | 1.2 |
+| número + categoría ("3 mercados…") | 3 | 88 | 2 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 10 | 191 | 2.2 |
+| sin momento | 10 | 182 | 2.8 |
 | con momento | 3 | 28 | 0.3 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 13 | 153 | 1.8 |
+| sin voz | 13 | 147 | 2.2 |

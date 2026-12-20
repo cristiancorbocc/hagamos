@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-20T20:44:20.141Z",
+  "fetchedAt": "2026-12-20T21:32:58.478Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112128097566504",
+      "createdAt": "2026-12-20T21:31:41+0000",
+      "url": "https://www.facebook.com/reel/1847751886495585/",
+      "text": "El Planetario Galileo Galilei, inaugurado en 1966, está en el Parque Tres de Febrero (Palermo).\nLas funciones y las entradas se miran en el sitio oficial. De ya",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112086937566504",
       "createdAt": "2026-12-20T18:34:02+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-17T18:31:37+0000",
       "url": "https://www.facebook.com/reel/1798461881233304/",
       "text": "¿Subir al Obelisco este finde? Tiene mirador a 67,5 metros:\nentrada online, ascensor de un minuto y 35 escalones hasta las 4 ventanas. Confirmá días y horarios ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110954959566504",
-      "createdAt": "2026-12-17T15:30:51+0000",
-      "url": "https://www.facebook.com/reel/1180623851186746/",
-      "text": "¿Helado de 1933 o de 1965? A: La Flor de Almagro, de interés cultural. B: Tino, en el mismo local de Díaz Vélez desde 1965.\nComentá A o B. Las dos acá: https://",
       "reactions": 0,
       "comments": 0,
       "shares": 0

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T20:44:17.764Z",
+  "fetchedAt": "2026-12-20T21:29:54.297Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 82,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 130,
-        "views": 141,
+        "reach": 133,
+        "views": 145,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 6266,
-        "ig_reels_video_view_total_time": 814695
+        "ig_reels_avg_watch_time": 6461,
+        "ig_reels_video_view_total_time": 859331
       }
     },
     {
@@ -34,31 +34,31 @@
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 146,
-        "views": 157,
+        "reach": 147,
+        "views": 158,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5170,
-        "ig_reels_video_view_total_time": 754857
+        "ig_reels_avg_watch_time": 5143,
+        "ig_reels_video_view_total_time": 756036
       }
     },
     {
       "id": "18122006264026120",
       "caption": "¿Domingo sin plan? En Recoleta hay una feria de artesanos que la Legislatura declaró Hito Cultural y Turístico.\n\n1. Andá en fin de semana: sábados, domingos y f",
       "comments_count": 0,
-      "like_count": 2,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 144,
-        "views": 162,
+        "reach": 145,
+        "views": 164,
         "saved": 0,
         "shares": 1,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5372,
-        "ig_reels_video_view_total_time": 811258
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 5610,
+        "ig_reels_video_view_total_time": 858370
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 261,
-        "views": 291,
+        "reach": 262,
+        "views": 292,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6364,
-        "ig_reels_video_view_total_time": 1718345
+        "ig_reels_avg_watch_time": 6348,
+        "ig_reels_video_view_total_time": 1720404
       }
     },
     {
@@ -333,12 +333,12 @@
       "timestamp": "2026-12-18T13:16:18+0000",
       "insights": {
         "reach": 1402,
-        "views": 1619,
+        "views": 1620,
         "saved": 18,
         "shares": 9,
         "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6761,
-        "ig_reels_video_view_total_time": 9810635
+        "ig_reels_avg_watch_time": 6759,
+        "ig_reels_video_view_total_time": 9815312
       }
     },
     {

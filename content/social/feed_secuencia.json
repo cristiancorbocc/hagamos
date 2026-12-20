@@ -3,20 +3,6 @@
  "actualizado": "2026-12-20",
  "entradas": [
   {
-   "stem": "2026-12-10-4",
-   "date": "2026-12-10",
-   "publishAt": "22:00",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "Villa Crespo",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-11T01:13:56.231Z"
-  },
-  {
    "stem": "2026-12-11-3",
    "date": "2026-12-11",
    "publishAt": "08:00",
@@ -924,7 +910,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T20:44:17.969Z"
+   "at": "2026-12-20T21:29:54.534Z"
   },
   {
    "stem": "2026-12-20-9",
@@ -952,7 +938,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T20:44:17.945Z"
+   "at": "2026-12-20T21:29:54.507Z"
   },
   {
    "stem": "2026-12-20-6",
@@ -966,7 +952,21 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T20:44:18.136Z"
+   "at": "2026-12-20T21:29:54.755Z"
+  },
+  {
+   "stem": "2026-12-20-7",
+   "date": "2026-12-20",
+   "publishAt": "18:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-20T21:32:57.286Z"
   },
   {
    "stem": "2026-12-20-8",
