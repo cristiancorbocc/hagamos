@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "20:30",
+  "pillar": "Escapadas",
+  "molde": "escapada-sin-auto",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Luján sin auto: 3 planes en tren desde Once #Shorts",
+    "description": "Escapada sin auto a Luján en tren: Sarmiento hasta Moreno y de ahí a Luján. Basílica, Cabildo y Museo de Transportes. https://www.chehagamos.com/escapadas/lujan\n\nMúsica: «Mechanolith», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/escapadas/lujan",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-20",
+    "que": "Molde 12 «Escapada sin auto alquilado» aprobado por el dueño, armado solo en GitHub: Luján en tren (Sarmiento hasta Moreno y combinación a Luján).",
+    "musica": "Música: «Mechanolith», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/noticias/trenes-adicionales-en-la-linea-sarmiento-por-la-peregrinacion-lujan-5",
+    "https://www.argentina.gob.ar/noticias/nuevo-servicio-diferencial-entre-once-haedo-moreno-de-la-linea-sarmiento",
+    "https://www.argentina.gob.ar/noticias/linea-sarmiento-por-obras-fundamentales-para-la-seguridad-operacional-el-servicio-estara",
+    "https://es.wikipedia.org/wiki/Bas%C3%ADlica_de_Luj%C3%A1n",
+    "https://www.canal26.com/historia/2026/10/19/ocupa-dos-manzanas-y-media-reune-tres-monumentos-historicos-y-conserva-el-poncho-de-san-martin-como-es-el-museo-bonaerense-que-recorre-el-pasado-argentino/",
+    "https://www.gba.gob.ar/cultura/noticias/reapertura_del_complejo_enrique_udaondo_en_luj%C3%A1n"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Luján sin auto",
+      "subtitle": "Escapada en tren"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Finde largo y sin auto? Desde Once, el Sarmiento te lleva a Moreno y de ahí sale el tren a Luján.\n\n1. La Basílica neogótica, con dos torres de 106 metros.\n2. El Cabildo y la Casa del Virrey, del siglo XVIII.\n3. El Museo de Transportes, con La Porteña.\n\nAntes de salir, mirá el servicio del día: el Sarmiento tiene obras cada tanto. Guardalo y contanos con quién te vas. Más escapadas en chehagamos.com\n\n#lujan #escapadas #buenosaires #trensarmiento\n\nMúsica: «Mechanolith», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Escapada sin auto: Luján en tren (Sarmiento hasta Moreno y de ahí a Luján). La Basílica, el Cabildo y el Museo de Transportes. Antes de salir, mirá el servicio del día. Guardalo y contanos con quién vas. https://www.chehagamos.com/escapadas/lujan"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Luján sin auto",
+    "caption": "Luján sin auto, en tren. Guardalo y comentá con quién vas. #lujan #escapadas #buenosaires"
+  },
+  "hilo": {
+    "serie": "sin-auto",
+    "nombre": "Sin Auto",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  }
+}
