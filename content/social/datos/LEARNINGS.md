@@ -1,4 +1,4 @@
-# LEARNINGS — redes de Che, hagamos (2026-12-19)
+# LEARNINGS — redes de Che, hagamos (2026-12-20)
 
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
@@ -78,6 +78,6 @@
 | barrio-que-no | 1 | 8.2 | 16.7 |
 | escapada-sin-auto | 1 | 5.7 | 11.9 |
 
-## Seguidores: qué piezas los traen (2026-12-19)
+## Seguidores: qué piezas los traen (2026-12-20)
 
 - Todavía sin historial de seguidores suficiente: se reparte parejo entre moldes y se sigue midiendo.

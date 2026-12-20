@@ -1,6 +1,6 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-20",
  "entradas": [
   {
    "stem": "2026-12-09-8",
@@ -924,7 +924,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-19T23:44:45.137Z"
+   "at": "2026-12-20T00:15:49.928Z"
   },
   {
    "stem": "2026-12-19-9",
@@ -952,7 +952,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-19T23:44:45.107Z"
+   "at": "2026-12-20T00:15:49.905Z"
   },
   {
    "stem": "2026-12-19-6",
@@ -966,7 +966,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-19T23:44:45.476Z"
+   "at": "2026-12-20T00:15:50.170Z"
   },
   {
    "stem": "2026-12-19-7",
@@ -980,7 +980,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-19T23:44:45.514Z"
+   "at": "2026-12-20T00:15:50.196Z"
   },
   {
    "stem": "2026-12-19-8",
@@ -994,7 +994,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-19T23:44:45.539Z"
+   "at": "2026-12-20T00:15:50.214Z"
   },
   {
    "stem": "2026-12-19-4",
