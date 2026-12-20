@@ -3,20 +3,6 @@
  "actualizado": "2026-12-20",
  "entradas": [
   {
-   "stem": "2026-12-10-8",
-   "date": "2026-12-10",
-   "publishAt": "20:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "San Telmo",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-11T01:13:56.241Z"
-  },
-  {
    "stem": "2026-12-10-4",
    "date": "2026-12-10",
    "publishAt": "22:00",
@@ -1009,6 +995,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-20T03:29:58.204Z"
+  },
+  {
+   "stem": "2026-12-22-3",
+   "date": "2026-12-22",
+   "publishAt": "08:00",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-20T18:37:40.832Z"
   }
  ]
 }
