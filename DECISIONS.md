@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: un corte de video por red y reservas que sirven (20/12/2026, dueño: «Sí, arrancá»)
+
+- Cada molde lleva `cortes`: TikTok más corto y rápido (+20 %, ≤20 s), YouTube más explicativo (+8 %, ≤50 s); Instagram, Facebook y Threads usan el principal (voz +18 %). Si falta un corte sale el principal: nunca se pierde un turno. Se comparan en LEARNINGS.md, «Cortes por red».
+- Las 12 reservas viejas no servían (formato anterior a los moldes): pasaron a `content/social/reserva/viejas/`. Las reservas nuevas son moldes con video armado (`reserva-<slug>`); la cobertura cuenta las que sirven y la rutina de redes escribe las que falten hasta 4.
+
 ## Más automatización: contenido SEO/GEO diario, fotos, parte y redes 48 h (20/12/2026, dueño: «Todo lo que es SEO y GEO debería estar automatizado. Todos los días deberíamos estar creando contenido nuevo»)
 
 - Rutina nube nueva «contenido nuevo SEO/GEO» (`trig_012zkMvzRxKD1jazHeT8UGnQ`, 12:30): 1 página nueva por día por demanda + 5 lugares en inglés. La mejora diaria tenía las guías como paso 7 de 11 y no llegaba (última guía nueva: 13/12).
