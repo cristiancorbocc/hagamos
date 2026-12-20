@@ -13,6 +13,7 @@ const post: Post = {
   published: '2026-12-11',
   verified: '2026-12-11',
   lang: 'en',
+  alternate: 'que-hacer-en-buenos-aires-en-enero',
   sources: [
     { name: 'Argentina.gob.ar: national holidays', url: 'https://www.argentina.gob.ar/feriados' },
     { name: 'Frommer’s: when to go to Buenos Aires', url: 'https://www.frommers.com/destinations/buenos-aires/planning-a-trip/when-to-go' },

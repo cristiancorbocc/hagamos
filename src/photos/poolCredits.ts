@@ -3835,5 +3835,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Rural_Society_Argentina.jpg"
+ },
+ "blog-que-hacer-en-buenos-aires-en-enero-01": {
+  "file": "Atardecer en Puerto Madero desde la reserva ecológica.jpg",
+  "author": "Dario Alpern",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Atardecer_en_Puerto_Madero_desde_la_reserva_ecol%C3%B3gica.jpg"
  }
 };

@@ -477,6 +477,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'One of the main theaters in the country, opened in 1921 with María Guerrero. Its Plateresque facade evokes the University of Alcalá de Henares and it is a National Historic Monument. Besides performances, it has a museum, an archive, a library and guided tours led by actors.',
     tip: 'If you like history, add the guided tour: it is told by actors who play the Guerrero family.',
   },
+  planetario: {
+    section: 'Museums',
+    why: 'A spaceship-shaped planetarium in Palermo, with dome shows about the sky and the universe.',
+    about:
+      'The Galileo Galilei Planetarium, in a building shaped like a spaceship, is a Palermo landmark. It has dome shows about the sky and the universe, exhibitions and activities for adults and kids.',
+    tip: 'Shows often sell out on weekends: get tickets in advance on the official site.',
+  },
+  'museo-evita': {
+    section: 'Museums',
+    why: 'The life of Eva Perón told through dresses, photos and personal objects, in a mansion in Palermo.',
+    about:
+      'A museum about the life of Eva Duarte de Perón, in an early 20th-century townhouse. It follows her childhood, her acting career and her public years with dresses, documents and personal objects. It is for anyone curious about Argentine history, visitors included.',
+    tip: 'Combine it with the Botanical Garden or the Museo de Arte Popular, a few blocks away.',
+  },
+  'usina-del-arte': {
+    section: 'Sights and walks',
+    why: 'A former power plant in La Boca turned into a cultural center, with concerts and shows, many of them free.',
+    about:
+      'A former electric power plant in La Boca turned into a cultural center, with a symphonic concert hall known for its acoustics. It has concerts, exhibitions and activities for kids, often free.',
+    tip: 'For free concerts, tickets are usually handed out beforehand: check the schedule and conditions on the official site.',
+  },
+  'centro-cultural-recoleta': {
+    section: 'Sights and walks',
+    why: 'Exhibitions, music and workshops in a former convent next to the Recoleta Cemetery.',
+    about:
+      'A cultural center in a former convent next to the Recoleta Cemetery, with exhibitions, music, workshops and activities for young people. Its patios and terraces are also a good place to take a break.',
+    tip: 'Many of its activities are free: check the week’s schedule before you go.',
+  },
+  'el-viejo-almacen': {
+    section: 'Bars, jazz and tango',
+    why: 'A historic San Telmo tango house in a building from 1769, with a dinner show.',
+    about:
+      'One of the most traditional tango houses in San Telmo, at Independencia 303. The building was a general store in 1769 and in 1969 Edmundo Rivero turned it into a temple of tango. The Buenos Aires City tourism site describes it as a dinner show with Argentine and international food and about two hours of performance.',
+    tip: 'If you have time, add a walk around San Telmo before the show; confirm times at the source.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */

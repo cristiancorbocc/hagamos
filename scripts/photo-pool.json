@@ -1150,10 +1150,10 @@
    ],
    "count": 60,
    "exclude": [
-      "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building June 2017 IX1 07 visitors.jpg",
-      "Edificio Salas de Exposiciones Temporales del Banco de la República Bogotá Manzana de la cultura.JPG",
-      "Museo malvinas 003 museo (16848550068).jpg",
-      "Moschee in Buenos Aires (4024370772).jpg",
+    "HKU 香港大學美術博物館 Art Gallery Exhibition hall TT Tsui Building June 2017 IX1 07 visitors.jpg",
+    "Edificio Salas de Exposiciones Temporales del Banco de la República Bogotá Manzana de la cultura.JPG",
+    "Museo malvinas 003 museo (16848550068).jpg",
+    "Moschee in Buenos Aires (4024370772).jpg",
     "Morning, Interior - Luce.jpeg",
     "Hampisch Interior of a gallery of paintings.jpg",
     "Cornelis de Baellieur - Interior of a Collector's Gallery of Paintings and Objets d'Art - WGA01146.jpg",
@@ -1227,14 +1227,14 @@
    "count": 44,
    "maxPorConsulta": 2,
    "exclude": [
-      "Electronic drum kit Roland.jpg",
-      "OutsideBRX-15.JPG",
-      "Acoustic guitars in store 20180625.jpg",
-      "Headstock of Sandberg Electra Bass Guitar.jpg",
-      "00-Hartke Bass guitar headstock.jpg",
-      "Ghost Light on Stage.JPG",
-      "Aeolian Player Piano (No. 27934) bench surface.jpg",
-      "Drumsticks or Moringa.jpg",
+    "Electronic drum kit Roland.jpg",
+    "OutsideBRX-15.JPG",
+    "Acoustic guitars in store 20180625.jpg",
+    "Headstock of Sandberg Electra Bass Guitar.jpg",
+    "00-Hartke Bass guitar headstock.jpg",
+    "Ghost Light on Stage.JPG",
+    "Aeolian Player Piano (No. 27934) bench surface.jpg",
+    "Drumsticks or Moringa.jpg",
     "DFC 5590 Live band lights up the night in Pattaya - singers and musicians perform on stage at a packed venue in Nong Pla Lai Chon Buri.jpg",
     "CONTENDER MUSIC MINISTRY.jpg",
     "LAKE playing at The Hideout in Chicago, Illinois, USA (2025-04-20).jpg",
@@ -1413,10 +1413,10 @@
    ],
    "count": 56,
    "exclude": [
-      "BuenosAiresCathedral1.JPG",
-      "Sitting under the Jacaranda (2995729448).jpg",
-      "FADU y el jacarandá.jpg",
-      "Esquina de 43 y diagonal 77 jacaranda.JPG",
+    "BuenosAiresCathedral1.JPG",
+    "Sitting under the Jacaranda (2995729448).jpg",
+    "FADU y el jacarandá.jpg",
+    "Esquina de 43 y diagonal 77 jacaranda.JPG",
     "Buenos Aires Subte station Peru.jpg",
     "Plaza de Lorea. El estanque (Junior, 1876).jpg",
     "Prilidiano Pueyrredon - Bosque de Palermo - Google Art Project.jpg",
@@ -1878,6 +1878,14 @@
     "Buenos-Aires, tango. Paroles argentines de Manuel Romero. Chant et piano - bpt6k3916107 (2 of 3).jpg",
     "Museo Histórico Alfredo E. Múlgura - Sociedad Coral en los Carnavales de 1908, General Belgrano.jpg"
    ]
+  },
+  "blog-que-hacer-en-buenos-aires-en-enero": {
+   "queries": [
+    "Jardín Botánico Carlos Thays Buenos Aires",
+    "Puerto Madero atardecer Buenos Aires",
+    "Parque Tres de Febrero Palermo verano"
+   ],
+   "count": 1
   }
  }
 }

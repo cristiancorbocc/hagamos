@@ -12,4 +12,5 @@ export const EN_PLACE_SLUGS: readonly string[] = [
   'gran-rex', 'teatro-opera', 'teatro-el-nacional', 'teatro-astros', 'teatro-lola-membrives', 'multiteatro',
   'teatro-metropolitan', 'teatro-apolo', 'teatro-broadway', 'teatro-presidente-alvear', 'teatro-astral',
   'teatro-general-san-martin', 'teatro-politeama', 'teatro-avenida', 'teatro-maipo', 'teatro-nacional-cervantes',
+  'planetario', 'museo-evita', 'usina-del-arte', 'centro-cultural-recoleta', 'el-viejo-almacen',
 ];

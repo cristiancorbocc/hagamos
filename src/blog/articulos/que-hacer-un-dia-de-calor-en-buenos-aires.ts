@@ -6,6 +6,13 @@ const post: Post = {
   description:
     'Qué hacer un día de calor en Buenos Aires: sombra a la mañana, museos y planes bajo techo al mediodía, agua cerca y salidas cuando baja el sol.',
   published: '2026-12-03',
+  updated: '2026-12-20',
+  verified: '2026-12-20',
+  sources: [
+    { name: 'Parque Norte: temporada de piletas', url: 'https://parquenorte.com/tarifas/' },
+    { name: 'Meteored: por qué está prohibido bañarse en el Río de la Plata', url: 'https://www.meteored.com.ar/noticias/ciencia/por-que-esta-prohibido-banarse-rio-de-la-plata-costa-buenos-aires-san-isidro-quilmes-tigre-vicente-lopez.html' },
+    { name: 'Servicio Meteorológico Nacional: pronóstico y alertas', url: 'https://www.smn.gob.ar/' },
+  ],
   status: 'published',
   query: 'qué hacer un día de calor en buenos aires',
   cover: 'jardin-japones',
@@ -64,12 +71,23 @@ const post: Post = {
     },
     { type: 'places', ids: ['tigre', 'kayak-delta', 'parque-de-la-costa'] },
     { type: 'cta', to: '/blog/piletas-en-buenos-aires-para-pasar-el-dia', label: 'Ver la guía de piletas para pasar el día' },
+    { type: 'h2', text: '¿Se puede entrar al río para refrescarse?' },
+    {
+      type: 'p',
+      text: 'No. Desde 1975 está prohibido bañarse en el Río de la Plata en la costa de la Ciudad, por las corrientes, el fondo irregular y la contaminación. Podés caminar por la costanera, pero para nadar hace falta una pileta, como la de Parque Norte, que está abierta desde el 28 de noviembre de 2026 hasta el 28 de febrero de 2027.',
+    },
+    { type: 'h2', text: '¿Qué hacer si hay alerta por calor?' },
+    {
+      type: 'p',
+      text: 'Si el Servicio Meteorológico Nacional emite una alerta por temperaturas extremas, cambiá el plan: nada de caminatas largas ni esfuerzo entre el mediodía y las cinco, mucha agua y un lugar fresco desde la mañana. Los museos, los cines y los centros culturales son la salida más simple. Mirá el aviso oficial el mismo día, porque cambia de una hora a otra.',
+    },
     { type: 'h2', text: '¿Qué hacer una noche de calor?' },
     {
       type: 'p',
       text: 'Cuando cae el sol, la ciudad se despierta. Puerto Madero y la Costanera Sur son ideales para caminar con brisa; las Barrancas de Belgrano tienen pasto y aire de barrio. Para quedarse hasta tarde, las milongas y los clubes de jazz arrancan cuando el calor afloja, y en la agenda aparecen recitales y cine al aire libre de cada semana.',
     },
     { type: 'cta', to: '/agenda/hoy', label: 'Ver qué hay hoy' },
+    { type: 'cta', to: '/blog/que-hacer-en-buenos-aires-en-enero', label: 'Ver qué hacer en Buenos Aires en enero' },
     { type: 'h2', text: 'Consejos para el calor en Buenos Aires' },
     {
       type: 'list',
@@ -92,6 +110,10 @@ const post: Post = {
         {
           q: '¿Qué hacer con chicos un día de calor en Buenos Aires?',
           a: 'El Planetario y el Museo de Ciencias Naturales al mediodía, un parque con sombra temprano y, si son más grandes, un parque de camas elásticas o un escape room. Evitá las caminatas largas en las horas de más sol.',
+        },
+        {
+          q: '¿Se puede nadar en el río en Buenos Aires?',
+          a: 'No. Desde 1975 está prohibido bañarse en el Río de la Plata en la costa de la Ciudad. Para nadar usá una pileta; Parque Norte tiene temporada del 28 de noviembre de 2026 al 28 de febrero de 2027.',
         },
         {
           q: '¿Dónde refrescarse en Buenos Aires sin salir de la ciudad?',
