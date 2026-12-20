@@ -1,0 +1,199 @@
+// Reporte de rendimiento para un anunciante (dueño, 20/12/2026). Docs: docs/PUBLICIDAD_REPORTES.md.
+//
+//   node scripts/anunciantes/reporte.mjs <anuncianteId> [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD] [--demo] [--borrador]
+//
+// Trae los números de GA4 (solo personas, mismo filtro que el resto de los reportes), arma el HTML para el cuerpo del mail
+// y el PDF, y los deja FUERA del repo (es público): C:\Users\ACER\HAGAMOS_privado\publicidad\reportes\<id>-<hasta>.*
+// (o PUBLICIDAD_PRIVADO/reportes). Nunca manda nada: el .txt trae asunto y destinatario para crear el borrador de Gmail.
+// Credenciales: GA_PROPERTY_ID y GA_SA_KEY, del entorno o de un .env.local (se busca hacia arriba desde la carpeta actual).
+// --demo usa datos de juguete (sin red).
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { accessToken, gaReport } from '../lib/ga.mjs';
+import { SOLO_PERSONAS } from '../lib/ga-limpio.mjs';
+import { fechaBA } from '../../src/lib/fechaBA.ts';
+import { ANUNCIANTES, anunciantePorId } from '../../src/monetizacion/anunciantes.ts';
+import {
+  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, periodoPorDefecto, renderHtml, rutasARegex, sumarDias,
+} from '../../src/monetizacion/reporteAnunciante.ts';
+
+const args = process.argv.slice(2);
+const flag = (n) => args.includes(`--${n}`);
+const opt = (n) => {
+  const i = args.indexOf(`--${n}`);
+  return i > -1 ? args[i + 1] : undefined;
+};
+const id = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && ['desde', 'hasta'].includes(args[i - 1].slice(2))));
+const anunciante = id ? anunciantePorId(id) : undefined;
+if (!anunciante) {
+  console.log(`Uso: node scripts/anunciantes/reporte.mjs <anuncianteId> [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD] [--demo] [--borrador]\nAnunciantes: ${ANUNCIANTES.map((a) => a.id).join(', ')}`);
+  process.exit(1);
+}
+
+const hoy = fechaBA();
+const porDefecto = periodoPorDefecto(anunciante, hoy);
+const desde = opt('desde') ?? porDefecto.desde;
+const hasta = opt('hasta') ?? porDefecto.hasta;
+if (!esFecha(desde) || !esFecha(hasta) || desde > hasta) {
+  console.log('Fechas inválidas: usá AAAA-MM-DD y que --desde no sea posterior a --hasta.');
+  process.exit(1);
+}
+if (hasta >= hoy && !flag('demo')) console.log(`::warning::El período llega a hoy (${hoy}): GA4 tarda en completar el día; mejor terminar ayer.`);
+
+// ---- credenciales ----
+function cargarEnvLocal() {
+  for (let dir = resolve(process.cwd()); ; dir = dirname(dir)) {
+    const f = join(dir, '.env.local');
+    if (existsSync(f)) {
+      for (const linea of readFileSync(f, 'utf8').split(/\r?\n/)) {
+        const m = /^\s*(GA_PROPERTY_ID|GA_SA_KEY)\s*=\s*(.*)\s*$/.exec(linea);
+        if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+      }
+      return;
+    }
+    if (dirname(dir) === dir) return;
+  }
+}
+
+// ---- datos ----
+async function datosGA() {
+  cargarEnvLocal();
+  const property = process.env.GA_PROPERTY_ID?.trim();
+  const key = process.env.GA_SA_KEY?.trim();
+  if (!property || !key) {
+    console.log('Faltan GA_PROPERTY_ID y GA_SA_KEY (entorno o .env.local). Probá con --demo para ver el formato.');
+    process.exit(2);
+  }
+  const token = await accessToken(key);
+  const rango = [{ startDate: desde, endDate: hasta }];
+  const enRutas = { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: rutasARegex(anunciante.rutas) } } };
+  const conLimpio = (...extra) => ({ andGroup: { expressions: [...SOLO_PERSONAS.andGroup.expressions, ...extra] } });
+  const clic = [
+    { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: anunciante.clic.evento } } },
+    ...(anunciante.clic.contentType ? [{ filter: { fieldName: 'customEvent:content_type', stringFilter: { matchType: 'EXACT', value: anunciante.clic.contentType } } }] : []),
+  ];
+  const ga = (body) => gaReport(token, property, { dateRanges: rango, ...body });
+  const [vistasDia, personas, clicsDia, canales, dispositivos] = await Promise.all([
+    ga({ dimensions: [{ name: 'date' }], metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas), limit: 400 }),
+    ga({ metrics: [{ name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas) }),
+    ga({ dimensions: [{ name: 'date' }], metrics: [{ name: 'eventCount' }], dimensionFilter: conLimpio(...clic), limit: 400 }),
+    ga({ dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: [{ name: 'sessions' }], dimensionFilter: conLimpio(enRutas), limit: 20 }),
+    ga({ dimensions: [{ name: 'deviceCategory' }], metrics: [{ name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas), limit: 10 }),
+  ]);
+  const f = (s) => `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
+  const clics = new Map(clicsDia.map((r) => [f(r.date), r.eventCount]));
+  const porDia = completarDias(desde, hasta, vistasDia.map((r) => ({ fecha: f(r.date), vistas: r.screenPageViews, personas: r.activeUsers, clics: clics.get(f(r.date)) ?? 0 })));
+  // Clics de días sin vistas (raro) no se pierden.
+  for (const [fecha, n] of clics) {
+    const d = porDia.find((x) => x.fecha === fecha);
+    if (d && d.clics === 0) d.clics = n;
+  }
+  return {
+    desde, hasta, porDia,
+    personas: personas[0]?.activeUsers ?? 0,
+    canales: canales.map((r) => ({ nombre: r.sessionDefaultChannelGroup, sesiones: r.sessions })),
+    dispositivos: dispositivos.map((r) => ({ nombre: r.deviceCategory, personas: r.activeUsers })),
+  };
+}
+
+/** Datos de juguete: se ven los 3 números y todo el diseño, nunca se mandan. */
+function datosDemo() {
+  const dias = diasEntre(desde, hasta);
+  const porDia = Array.from({ length: dias }, (_, i) => {
+    const v = [3, 0, 7, 12, 5, 18, 9, 0, 4, 22, 14][i % 11];
+    return { fecha: sumarDias(desde, i), vistas: v, personas: Math.ceil(v * 0.8), clics: v > 10 ? 1 : 0 };
+  });
+  return {
+    desde, hasta, porDia, personas: Math.max(1, Math.round(porDia.reduce((s, x) => s + x.vistas, 0) * 0.7)),
+    canales: [{ nombre: 'Direct', sesiones: 21 }, { nombre: 'Organic Search', sesiones: 14 }, { nombre: 'Social', sesiones: 9 }],
+    dispositivos: [{ nombre: 'mobile', personas: 31 }, { nombre: 'desktop', personas: 12 }],
+    menciones: [{ fecha: desde, red: 'instagram' }],
+  };
+}
+
+/** Piezas de redes que nombran al anunciante (opcional; mira la cola y lo publicado). */
+function mencionesEnRedes() {
+  const nombres = (anunciante.menciones ?? []).map((n) => n.toLowerCase());
+  if (!nombres.length) return [];
+  const out = [];
+  try {
+    for (const f of readdirSync('content/social/cola')) {
+      const fecha = f.slice(0, 10);
+      if (!f.endsWith('.json') || fecha < desde || fecha > hasta) continue;
+      const txt = readFileSync(join('content/social/cola', f), 'utf8').toLowerCase();
+      if (!nombres.some((n) => txt.includes(n))) continue;
+      let red = 'redes';
+      try {
+        const pub = JSON.parse(readFileSync(join('content/social/publicado', f), 'utf8'));
+        red = Object.keys(pub).filter((k) => pub[k]?.at).join(', ') || red;
+      } catch { /* sin registro de publicación: queda "redes" */ }
+      out.push({ fecha, red });
+    }
+  } catch { /* sin carpeta de cola: sin menciones */ }
+  return out;
+}
+
+const datos = flag('demo') ? datosDemo() : await datosGA();
+if (!flag('demo')) datos.menciones = mencionesEnRedes();
+
+// ---- salida (fuera del repo) ----
+const privado = process.env.PUBLICIDAD_PRIVADO || join(homedir(), 'HAGAMOS_privado', 'publicidad');
+const carpeta = join(privado, 'reportes');
+mkdirSync(carpeta, { recursive: true });
+let privados = {};
+try { privados = JSON.parse(readFileSync(join(privado, 'anunciantes.json'), 'utf8'))[anunciante.id] ?? {}; } catch { /* sin archivo privado: el .txt dice que falta el destinatario */ }
+
+const base = join(carpeta, `${anunciante.id}-${hasta}${flag('demo') ? '-demo' : ''}`);
+const logoPng = join(carpeta, 'logo-che-hagamos.png');
+const html = (logoSrc) => renderHtml(datos, anunciante, { logoSrc, generado: hoy });
+
+let chromium = null;
+try { ({ chromium } = await import('playwright')); } catch { /* sin playwright: solo HTML */ }
+let pdfOk = false;
+let dataUri = '';
+if (chromium) {
+  try {
+    const nav = await chromium.launch();
+    const pg = await nav.newPage({ viewport: { width: 520, height: 120 }, deviceScaleFactor: 3 });
+    await pg.setContent(`<body style="margin:0;background:#fff">${logoSvg(40)}</body>`);
+    const png = await pg.locator('svg').screenshot({ type: 'png' });
+    writeFileSync(logoPng, png);
+    dataUri = `data:image/png;base64,${png.toString('base64')}`;
+    writeFileSync(`${base}.html`, html(dataUri));
+    await pg.setViewportSize({ width: 800, height: 1000 });
+    await pg.setContent(html(dataUri), { waitUntil: 'load' });
+    await pg.pdf({ path: `${base}.pdf`, format: 'A4', printBackground: true, margin: { top: '10mm', bottom: '10mm', left: '8mm', right: '8mm' } });
+    pdfOk = true;
+    await nav.close();
+  } catch (e) {
+    console.log(`::warning::Sin PDF (${String(e.message).split('\n')[0]}). Instalá Chromium con: npx playwright install chromium`);
+  }
+}
+if (!dataUri) {
+  const svg = logoSvg(40);
+  writeFileSync(`${base}.html`, html(`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`));
+}
+// Para el cuerpo del mail: el logo va como adjunto inline (cid:logo), no como data URI (Gmail lo bloquea).
+writeFileSync(`${base}-correo.html`, html('cid:logo'));
+
+const para = privados.contacto?.email ? `${privados.contacto.nombre ? `${privados.contacto.nombre} ` : ''}<${privados.contacto.email}>` : '(FALTA: cargarlo en anunciantes.json, carpeta privada)';
+writeFileSync(
+  `${base}.txt`,
+  [
+    flag('demo') ? 'DATOS DE JUGUETE: NO ENVIAR.' : 'BORRADOR: el dueño aprueba el primer envío de cada anunciante.',
+    `Para: ${para}`,
+    privados.cc?.length ? `Cc: ${privados.cc.join(', ')}` : 'Cc: (ninguno)',
+    `Asunto: ${asuntoReporte(anunciante, datos)}`,
+    `Cuerpo (HTML): ${base}-correo.html  (logo inline: ${logoPng} como cid:logo)`,
+    `Adjunto: ${pdfOk ? `${base}.pdf` : '(sin PDF: falta Chromium)'}`,
+    `Saludo sugerido: ${privados.saludo ?? 'Hola:'}`,
+    '',
+    'Cómo crear el borrador (Gmail de chehagamos@gmail.com): sesión de Claude con el conector de Gmail -> create_draft con el cuerpo HTML y el adjunto; o abrir el .html en el navegador, copiar todo y pegarlo en un mail nuevo.',
+    'Este script NUNCA envía.',
+  ].join('\n'),
+);
+
+console.log(`Reporte de ${anunciante.marca}: ${desde} al ${hasta}${flag('demo') ? ' (DEMO)' : ''}`);
+console.log(`  ${base}.html\n  ${base}-correo.html\n  ${pdfOk ? `${base}.pdf` : '(sin PDF)'}\n  ${base}.txt`);
+if (flag('borrador')) console.log('  --borrador: en este repo no hay una vía propia para crear borradores de Gmail; quedó el .txt con asunto y destinatario para crearlo con el conector de Gmail.');

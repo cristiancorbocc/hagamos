@@ -1,0 +1,54 @@
+/**
+ * Anunciantes con reporte de rendimiento (dueño, 20/12/2026: "cada vez que tengamos un anunciante, un reporte bien
+ * brandeado de cómo viene performando su publicidad"). Solo datos PÚBLICOS: el repo es público, así que acá no van
+ * mails, contactos ni precios (viven en C:\Users\ACER\HAGAMOS_privado\publicidad\anunciantes.json; ver
+ * scripts/anunciantes/anunciantes.example.json y docs/PUBLICIDAD_REPORTES.md).
+ */
+
+export interface ClicAnunciante {
+  /** Evento de GA4 que cuenta el clic en su pieza. */
+  evento: string;
+  /** Si el evento se reparte por tipo de contenido (`content_type`), cuál es el de esta pieza. */
+  contentType?: string;
+}
+
+export interface Anunciante {
+  /** Identificador corto, en minúsculas: es el que se pasa al script (`reporte.mjs boardbuster`). */
+  id: string;
+  marca: string;
+  rubro: string;
+  /** Colores propios del anunciante (opcionales; si faltan, el reporte usa solo los de Che, hagamos). */
+  colores?: { principal: string; texto?: string };
+  /** Páginas donde aparece su pieza, como patrones: `/juegos` exacta o `/juegos/*` (todo lo que cuelga de ahí). */
+  rutas: string[];
+  /** Nombre humano de la pieza, para el texto del reporte. */
+  pieza: string;
+  clic: ClicAnunciante;
+  /** Primer día de la campaña (AAAA-MM-DD, hora de Buenos Aires). */
+  inicio: string;
+  /** Último día de la campaña, si ya tiene fecha de fin (dispara el reporte final). */
+  fin?: string;
+  /** Cupón, solo si es público (se ve en el sitio). */
+  cupon?: string;
+  /** Link público de destino. */
+  url?: string;
+  /** Nombre de la marca en las piezas de redes, para buscar menciones (opcional). */
+  menciones?: string[];
+}
+
+export const ANUNCIANTES: Anunciante[] = [
+  {
+    id: 'boardbuster',
+    marca: 'Boardbuster',
+    rubro: 'Alquiler y venta de juegos de mesa',
+    rutas: ['/juegos', '/juegos/*'],
+    pieza: 'la tarjeta de patrocinio en Juegos',
+    clic: { evento: 'affiliate_click', contentType: 'patrocinio' },
+    inicio: '2026-12-16',
+    cupon: 'CHEHAGAMOS',
+    url: 'https://boardbusterar.com/catalogo/',
+    menciones: ['Boardbuster'],
+  },
+];
+
+export const anunciantePorId = (id: string): Anunciante | undefined => ANUNCIANTES.find((a) => a.id === id.toLowerCase());

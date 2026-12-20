@@ -1,0 +1,9 @@
+{
+  "_nota": "Copiá este archivo a C:\\Users\\ACER\\HAGAMOS_privado\\publicidad\\anunciantes.json y completá con datos reales. NUNCA lo subas al repo (es público).",
+  "ejemplo": {
+    "contacto": { "nombre": "Nombre de quien recibe el reporte", "email": "persona@ejemplo.com" },
+    "cc": [],
+    "saludo": "Hola, Nombre:",
+    "notas": "Texto libre privado (no se imprime en el reporte)."
+  }
+}

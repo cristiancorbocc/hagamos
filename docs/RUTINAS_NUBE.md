@@ -226,3 +226,10 @@ Además de estas rutinas, la app de escritorio de Claude corre tareas en la comp
 contactos comerciales, pedido de fotos a lugares, citas en IAs, mejora semanal). Sus instrucciones leen el Gmail del
 proyecto y datos privados, así que **no van al repo público**: quedan en `C:\Users\ACER\.claude\scheduled-tasks\` y se
 respaldan todas las noches en el Drive del proyecto (carpeta `tareas-programadas-claude`).
+
+### Propuesta (20/12/2026, sin crear): reportes de anunciantes, lunes 09:30
+
+Tarea local, los lunes a las 09:30 ART: para cada anunciante activo de `src/monetizacion/anunciantes.ts` correr
+`node scripts/anunciantes/reporte.mjs <id>` y dejar el BORRADOR de Gmail con el HTML y el PDF (sin enviar). Primer mes,
+cada lunes; después, el 1.º de cada mes; al terminar la campaña, el reporte final. Detalle y reglas en
+`docs/PUBLICIDAD_REPORTES.md`. Necesita `GA_PROPERTY_ID` y `GA_SA_KEY` en el `.env.local` de la compu. La crea el dueño.

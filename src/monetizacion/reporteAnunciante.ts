@@ -1,0 +1,295 @@
+/**
+ * Reporte de rendimiento para anunciantes (dueño, 20/12/2026). Funciones PURAS: no leen GA ni archivos, así se prueban
+ * con datos de juguete. `scripts/anunciantes/reporte.mjs` trae los datos, llama a esto y guarda los archivos fuera del
+ * repo. Reglas: nada inventado ni inflado (con poca muestra el texto lo dice), sin precios, sin la palabra "app", todo
+ * con estilos en línea y tablas (Gmail), sin JS ni imágenes externas.
+ */
+import { WORDMARK_CHE, WORDMARK_HEIGHT, WORDMARK_REST, WORDMARK_WIDTH } from '../brand/wordmark.ts';
+import type { Anunciante } from './anunciantes.ts';
+
+export interface DiaReporte {
+  fecha: string; // AAAA-MM-DD
+  vistas: number;
+  personas: number;
+  clics: number;
+}
+export interface DatosReporte {
+  desde: string;
+  hasta: string;
+  porDia: DiaReporte[];
+  /** Personas únicas del período (no es la suma de los días). */
+  personas: number;
+  canales: { nombre: string; sesiones: number }[];
+  dispositivos: { nombre: string; personas: number }[];
+  /** Piezas de redes que lo nombran (opcional). */
+  menciones?: { fecha: string; red: string }[];
+}
+export interface Analisis {
+  funciono: string[];
+  haremos: string[];
+}
+
+export const COLORES = { paper: '#f6f5f2', surface: '#ffffff', ink: '#121212', muted: '#5b5b5f', brand: '#ff4a1c', accent: '#c42b0e', tint: '#ffe6de', border: '#e4e2dd' } as const;
+export const CONTACTO = { mail: 'chehagamos@gmail.com', web: 'www.chehagamos.com' } as const;
+/** Menos vistas que esto = muestra chica: el reporte lo dice y no saca conclusiones de rendimiento. */
+export const MUESTRA_CHICA = 100;
+
+const mayus = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const FECHA = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+const partes = (f: string): [number, number, number] | null => {
+  const m = FECHA.exec(f);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+};
+export const esFecha = (s: string): boolean => {
+  const p = partes(s);
+  if (!p) return false;
+  const d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && d.getUTCDate() === p[2];
+};
+export const sumarDias = (fecha: string, n: number): string => new Date(Date.parse(`${fecha}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+/** Días del período, contando los dos extremos. */
+export const diasEntre = (desde: string, hasta: string): number => Math.round((Date.parse(`${hasta}T00:00:00Z`) - Date.parse(`${desde}T00:00:00Z`)) / 86400000) + 1;
+export const fechaLarga = (f: string): string => {
+  const p = partes(f);
+  return p ? `${p[2]} ${MESES[p[1] - 1]} ${p[0]}` : f;
+};
+export const fechaCorta = (f: string): string => {
+  const p = partes(f);
+  return p ? `${p[2]}/${p[1]}` : f;
+};
+
+/** Porcentaje de clics sobre vistas (0–100, un decimal más si es chico). `null` si no hubo vistas. */
+export function ctr(clics: number, vistas: number): number | null {
+  if (!(vistas > 0) || !(clics >= 0)) return null;
+  const p = (clics / vistas) * 100;
+  return Math.round(p * 100) / 100;
+}
+export const fmtPct = (p: number | null): string => (p === null ? '—' : `${p.toLocaleString('es-AR', { maximumFractionDigits: 2 })} %`);
+export const fmtNum = (n: number): string => Math.round(n).toLocaleString('es-AR');
+
+/**
+ * Período por defecto: desde el inicio de la campaña (o el 1.º del mes anterior si ya lleva más de un mes) hasta ayer.
+ * `hoy` es la fecha de Buenos Aires (AAAA-MM-DD).
+ */
+export function periodoPorDefecto(a: Pick<Anunciante, 'inicio' | 'fin'>, hoy: string): { desde: string; hasta: string } {
+  let hasta = sumarDias(hoy, -1);
+  if (a.fin && a.fin < hasta) hasta = a.fin;
+  const mesAnterior = (() => {
+    const [y = 0, m = 1] = hasta.split("-").map(Number);
+    const d = new Date(Date.UTC(y, m - 2, 1));
+    return d.toISOString().slice(0, 10);
+  })();
+  const desde = a.inicio >= mesAnterior ? a.inicio : mesAnterior;
+  return { desde: desde > hasta ? hasta : desde, hasta };
+}
+
+/** Una ruta del anunciante como expresión regular de GA4 (`/juegos` exacta, `/juegos/*` = todo lo de abajo). */
+export function rutasARegex(rutas: string[]): string {
+  const esc = (s: string) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+  const partes = rutas.map((r) => (r.endsWith('/*') ? `${esc(r.slice(0, -2))}/.*` : `${esc(r.replace(/\/$/, '') || '/')}/?`));
+  return `^(${partes.join('|')})$`;
+}
+
+/** Completa los días sin datos con ceros y ordena, para que el gráfico no tenga huecos. */
+export function completarDias(desde: string, hasta: string, filas: DiaReporte[]): DiaReporte[] {
+  const por = new Map(filas.map((f) => [f.fecha, f]));
+  const out: DiaReporte[] = [];
+  for (let f = desde; f <= hasta; f = sumarDias(f, 1)) out.push(por.get(f) ?? { fecha: f, vistas: 0, personas: 0, clics: 0 });
+  return out;
+}
+
+export function totales(d: DatosReporte): { vistas: number; personas: number; clics: number; ctr: number | null } {
+  const vistas = d.porDia.reduce((s, x) => s + x.vistas, 0);
+  const clics = d.porDia.reduce((s, x) => s + x.clics, 0);
+  return { vistas, personas: d.personas, clics, ctr: ctr(clics, vistas) };
+}
+
+/** Los días con más vistas (solo los que tuvieron alguna). */
+export function mejoresDias(d: DatosReporte, n = 3): DiaReporte[] {
+  return [...d.porDia].filter((x) => x.vistas > 0).sort((a, b) => b.vistas - a.vistas || a.fecha.localeCompare(b.fecha)).slice(0, n);
+}
+
+/**
+ * Texto armado con reglas simples a partir de los datos. Es un borrador para editar antes de mandar: dice lo que los
+ * números permiten decir y no más.
+ */
+export function armarAnalisis(d: DatosReporte, a: Anunciante): Analisis {
+  const t = totales(d);
+  const funciono: string[] = [];
+  const haremos: string[] = [];
+  const dias = d.porDia.length;
+  if (t.vistas === 0) {
+    funciono.push(`Todavía no registramos visitas en las páginas donde está ${a.pieza} en este período (${dias} ${dias === 1 ? 'día' : 'días'}).`);
+    haremos.push('Revisar que la medición esté bien y llevar gente a Juegos desde la portada, la guía y las redes de Che, hagamos.');
+  } else {
+    funciono.push(`${mayus(a.pieza)} se mostró ${fmtNum(t.vistas)} ${t.vistas === 1 ? 'vez' : 'veces'} a ${fmtNum(t.personas)} ${t.personas === 1 ? 'persona' : 'personas'} (vistas de las páginas donde vive; es una aproximación a las impresiones).`);
+    if (t.vistas < MUESTRA_CHICA) funciono.push(`Es una muestra todavía chica: con ${fmtNum(t.vistas)} vistas no se puede hablar de rendimiento, y los porcentajes de este reporte son solo orientativos.`);
+    const mejor = mejoresDias(d, 1)[0];
+    if (mejor && dias > 1) funciono.push(`El día con más movimiento fue el ${fechaLarga(mejor.fecha)}, con ${fmtNum(mejor.vistas)} ${mejor.vistas === 1 ? 'vista' : 'vistas'}.`);
+    const canal = [...d.canales].sort((x, y) => y.sesiones - x.sesiones)[0];
+    if (canal && canal.sesiones > 0) funciono.push(`La mayor parte de la gente llegó por "${canal.nombre}" (${fmtNum(canal.sesiones)} ${canal.sesiones === 1 ? 'visita' : 'visitas'}).`);
+    if (t.clics === 0) funciono.push('Todavía no hubo clics en el botón. Con tan pocas visitas es normal, pero no lo vamos a maquillar: lo seguimos de cerca.');
+    else funciono.push(`Hubo ${fmtNum(t.clics)} ${t.clics === 1 ? 'clic' : 'clics'} en el botón (${fmtPct(t.ctr)} de las vistas).`);
+    if (t.vistas < MUESTRA_CHICA) haremos.push('Sumar tráfico a Juegos: piezas en redes con los juegos, mención en la portada y en las guías de planes caseros.');
+    if (t.clics === 0) haremos.push('Probar con el texto y el lugar del botón si el comportamiento sigue igual la semana próxima.');
+    else haremos.push('Mantener la tarjeta donde está y repetir lo que trajo clics.');
+  }
+  if (d.menciones?.length) funciono.push(`${d.menciones.length === 1 ? '1 pieza de redes de Che, hagamos nombró' : `${d.menciones.length} piezas de redes de Che, hagamos nombraron`} a ${a.marca} en el período.`);
+  haremos.push('Mandarte el próximo reporte con los mismos números para comparar período contra período.');
+  return { funciono, haremos };
+}
+
+export const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Logotipo como SVG autónomo (burbuja + palabra). Gmail no dibuja SVG: el script lo convierte a PNG para el mail. */
+export function logoSvg(alto = 40): string {
+  const anchoPalabra = (WORDMARK_WIDTH / WORDMARK_HEIGHT) * 24;
+  const w = 30 + 8 + anchoPalabra;
+  const escala = alto / 30;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(w * escala)}" height="${alto}" viewBox="0 0 ${w.toFixed(1)} 30">` +
+    `<g transform="translate(0 -1)"><path fill="${COLORES.brand}" d="M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z"/>` +
+    `<circle cx="10.5" cy="14.8" r="2.1" fill="#fff"/><circle cx="16" cy="14.8" r="2.1" fill="#fff"/><circle cx="21.5" cy="14.8" r="2.1" fill="#fff"/></g>` +
+    `<g transform="translate(38 2.8) scale(${(24 / WORDMARK_HEIGHT).toFixed(5)})"><path fill="${COLORES.brand}" d="${WORDMARK_CHE}"/><path fill="${COLORES.ink}" d="${WORDMARK_REST}"/></g></svg>`
+  );
+}
+
+export interface OpcionesHtml {
+  /** `src` del logo: `cid:logo` para el mail, data URI para el archivo suelto. */
+  logoSrc: string;
+  /** Texto editable (si falta, lo arma `armarAnalisis`). */
+  analisis?: Analisis;
+  generado?: string; // AAAA-MM-DD
+}
+
+const FUENTE = "Archivo,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const celda = (t: string, estilo = '') => `<td style="font-family:${FUENTE};${estilo}">${t}</td>`;
+
+function numeroGrande(valor: string, rotulo: string, nota: string, color: string): string {
+  return (
+    `<td width="33%" valign="top" style="padding:6px;">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.surface};border:1px solid ${COLORES.border};border-radius:14px;"><tr>` +
+    `<td style="padding:18px 14px;font-family:${FUENTE};text-align:center;">` +
+    `<div style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-1px;color:${color};">${esc(valor)}</div>` +
+    `<div style="font-size:14px;font-weight:700;color:${COLORES.ink};margin-top:4px;">${esc(rotulo)}</div>` +
+    `<div style="font-size:12px;line-height:16px;color:${COLORES.muted};margin-top:4px;">${esc(nota)}</div>` +
+    `</td></tr></table></td>`
+  );
+}
+
+/** Gráfico de barras por día con tablas (Gmail no dibuja SVG en el cuerpo del mail). */
+function graficoPorDia(dias: DiaReporte[]): string {
+  const max = Math.max(1, ...dias.map((x) => x.vistas));
+  const alto = 110;
+  const ancho = `${(100 / dias.length).toFixed(3)}%`;
+  const barras = dias
+    .map((x) => {
+      const h = x.vistas === 0 ? 2 : Math.max(4, Math.round((x.vistas / max) * alto));
+      const color = x.vistas === 0 ? COLORES.border : COLORES.brand;
+      return `<td width="${ancho}" valign="bottom" align="center" style="padding:0 1px;height:${alto + 18}px;font-family:${FUENTE};font-size:10px;color:${COLORES.muted};"><div style="font-size:10px;line-height:14px;color:${COLORES.ink};font-weight:700;">${x.vistas > 0 ? fmtNum(x.vistas) : ''}</div><div style="height:${h}px;background:${color};border-radius:4px 4px 0 0;font-size:0;line-height:0;">&nbsp;</div></td>`;
+    })
+    .join('');
+  const etiqueta = (x: DiaReporte, i: number) => {
+    const cada = Math.max(1, Math.ceil(dias.length / 10));
+    return `<td align="center" style="padding-top:4px;font-family:${FUENTE};font-size:10px;color:${COLORES.muted};">${i % cada === 0 ? fechaCorta(x.fecha) : ''}</td>`;
+  };
+  return (
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>${barras}</tr>` +
+    `<tr>${dias.map(etiqueta).join('')}</tr></table>`
+  );
+}
+
+function listaTabla(titulo: string, filas: [string, string][], vacio: string): string {
+  const cuerpo = filas.length
+    ? filas.map(([a, b]) => `<tr>${celda(esc(a), `padding:7px 0;font-size:14px;color:${COLORES.ink};border-bottom:1px solid ${COLORES.border};`)}${celda(esc(b), `padding:7px 0;font-size:14px;font-weight:700;text-align:right;color:${COLORES.ink};border-bottom:1px solid ${COLORES.border};`)}</tr>`).join('')
+    : `<tr>${celda(esc(vacio), `padding:7px 0;font-size:14px;color:${COLORES.muted};`)}</tr>`;
+  return `<div style="font-family:${FUENTE};font-size:15px;font-weight:800;color:${COLORES.ink};margin-bottom:4px;">${esc(titulo)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${cuerpo}</table>`;
+}
+
+const bullets = (items: string[]) =>
+  `<ul style="margin:0;padding-left:20px;font-family:${FUENTE};font-size:15px;line-height:22px;color:${COLORES.ink};">${items.map((i) => `<li style="margin-bottom:6px;">${esc(i)}</li>`).join('')}</ul>`;
+
+const seccion = (titulo: string, contenido: string) =>
+  `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.surface};border:1px solid ${COLORES.border};border-radius:14px;"><tr><td style="padding:18px 20px;font-family:${FUENTE};">` +
+  `<div style="font-size:18px;font-weight:800;letter-spacing:-0.3px;color:${COLORES.ink};margin-bottom:10px;">${esc(titulo)}</div>${contenido}</td></tr></table></td></tr>`;
+
+/** El asunto del mail. Sin cifras, sin precios. */
+export const asuntoReporte = (a: Anunciante, d: Pick<DatosReporte, 'desde' | 'hasta'>): string => `${a.marca} en Che, hagamos: cómo viene tu publicidad (${fechaCorta(d.desde)} al ${fechaCorta(d.hasta)})`;
+
+export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): string {
+  const t = totales(d);
+  const an = o.analisis ?? armarAnalisis(d, a);
+  const dias = d.porDia.length;
+  const acento = a.colores?.principal && /^#[0-9a-f]{6}$/i.test(a.colores.principal) ? a.colores.principal : COLORES.brand;
+  const top = mejoresDias(d, 3);
+  const canales = [...d.canales].filter((c) => c.sesiones > 0).sort((x, y) => y.sesiones - x.sesiones).slice(0, 5);
+  const disp = [...d.dispositivos].filter((c) => c.personas > 0).sort((x, y) => y.personas - x.personas);
+  const nombreCanal = (n: string) => (({ Direct: 'Directo', 'Organic Search': 'Buscadores (Google, Bing)', 'Organic Social': 'Redes sociales', Social: 'Redes sociales', Referral: 'Links de otros sitios', Display: 'Botones y banners (UTM)', 'Paid Social': 'Redes sociales (pago)', Unassigned: 'Sin clasificar' }) as Record<string, string>)[n] ?? n;
+  const nombreDisp =(n: string) => ({ mobile: 'Celular', desktop: 'Computadora', tablet: 'Tablet' })[n] ?? n;
+  const totalDisp = disp.reduce((s, x) => s + x.personas, 0);
+  const rutas = a.rutas.map((r) => r.replace('/*', '/…')).join(', ');
+
+  const resumen =
+    `<tr><td style="padding:4px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>` +
+    numeroGrande(fmtNum(t.vistas), 'Vistas', `de las páginas donde está tu pieza (≈ impresiones)`, COLORES.accent) +
+    numeroGrande(fmtNum(t.personas), t.personas === 1 ? 'Persona' : 'Personas', 'que entraron, contadas una sola vez', COLORES.ink) +
+    numeroGrande(fmtNum(t.clics), t.clics === 1 ? 'Clic' : 'Clics', t.ctr === null ? 'sin vistas para calcular el porcentaje' : `${fmtPct(t.ctr)} de las vistas (CTR)`, COLORES.accent) +
+    `</tr></table></td></tr>`;
+
+  const topTxt = top.length ? listaTabla('Los días con más vistas', top.map((x) => [fechaLarga(x.fecha), `${fmtNum(x.vistas)} ${x.vistas === 1 ? 'vista' : 'vistas'}`]), '') : '';
+  const grafico =
+    `<div style="font-family:${FUENTE};font-size:13px;color:${COLORES.muted};margin-bottom:8px;">Vistas por día de ${esc(rutas)}</div>` +
+    graficoPorDia(d.porDia) +
+    (top.length ? `<div style="margin-top:14px;">${topTxt}</div>` : '');
+
+  const origen = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>` +
+    `<td width="50%" valign="top" style="padding-right:12px;">${listaTabla('De dónde vino la gente', canales.map((c) => [nombreCanal(c.nombre), fmtNum(c.sesiones)]), 'Todavía sin datos.')}</td>` +
+    `<td width="50%" valign="top" style="padding-left:12px;">${listaTabla('Desde qué dispositivo', disp.map((c) => [nombreDisp(c.nombre), totalDisp ? `${Math.round((c.personas / totalDisp) * 100)} %` : '—']), 'Todavía sin datos.')}</td>` +
+    `</tr></table>`;
+
+  const hicimos = [
+    `${mayus(a.pieza)} está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado" y con link ${a.cupon ? `y cupón ${a.cupon} ` : ''}hacia ${a.marca}.`,
+    'Medimos cada clic del botón con Google Analytics 4, sin datos personales y sin contar robots ni pruebas internas.',
+    ...(d.menciones?.length ? [`En nuestras redes ${d.menciones.length === 1 ? 'se publicó 1 pieza que nombra' : `se publicaron ${d.menciones.length} piezas que nombran`} a ${a.marca}.`] : []),
+  ];
+
+  const metodo =
+    `Período: ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)} (${dias} ${dias === 1 ? 'día' : 'días'}, hora de Buenos Aires). Fuente: Google Analytics 4 de www.chehagamos.com, solo personas (sin robots, sin pruebas internas), sin datos personales. ` +
+    `"Vistas" son las visitas a ${esc(rutas)}; es una aproximación a las impresiones de tu pieza, no un conteo exacto de cuántas veces se vio en pantalla. ` +
+    `"Clics" son los clics en el botón de tu pieza. CTR = clics ÷ vistas. "Personas" cuenta cada visitante una sola vez en el período.`;
+
+  return (
+    `<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(asuntoReporte(a, d))}</title>` +
+    `<style>@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head>` +
+    `<body style="margin:0;padding:0;background:${COLORES.paper};">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.paper};"><tr><td align="center" style="padding:20px 10px;">` +
+    `<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;">` +
+    // Portada
+    `<tr><td style="padding:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.surface};border:1px solid ${COLORES.border};border-radius:18px;border-top:8px solid ${COLORES.brand};"><tr><td style="padding:26px 26px 24px 26px;font-family:${FUENTE};">` +
+    `<img src="${esc(o.logoSrc)}" alt="Che, hagamos" height="38" style="display:block;height:38px;width:auto;border:0;margin-bottom:22px;">` +
+    `<div style="font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${COLORES.accent};">Reporte de publicidad</div>` +
+    `<div style="font-size:34px;line-height:38px;font-weight:800;letter-spacing:-1px;color:${COLORES.ink};margin:6px 0 8px 0;">${esc(a.marca)} <span style="color:${COLORES.muted};font-weight:600;">×</span> Che, hagamos</div>` +
+    `<div style="font-size:16px;line-height:22px;color:${COLORES.muted};">${esc(a.rubro)} · del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}</div>` +
+    `<div style="margin-top:16px;"><span style="display:inline-block;background:${COLORES.tint};color:${COLORES.accent};font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;">Patrocinado</span> ` +
+    `<span style="display:inline-block;border:2px solid ${acento};color:${COLORES.ink};font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;">${esc(a.marca)}</span></div>` +
+    `<div style="font-size:15px;line-height:22px;color:${COLORES.ink};margin-top:18px;">Hola. Te contamos cómo viene tu publicidad en Che, hagamos, con números reales y sin maquillaje: lo que funcionó, lo que todavía no y lo que vamos a hacer.</div>` +
+    `</td></tr></table></td></tr>` +
+    resumen +
+    seccion('Cómo fue el período', grafico) +
+    seccion('Quiénes entraron y desde dónde', origen) +
+    seccion('Qué hicimos', bullets(hicimos)) +
+    seccion('Qué funcionó', bullets(an.funciono)) +
+    seccion('Qué vamos a hacer', bullets(an.haremos)) +
+    // Método, contacto y firma
+    `<tr><td style="padding:10px 6px 0 6px;"><div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};padding:6px 4px;"><b>Nota de método.</b> ${metodo}</div></td></tr>` +
+    `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.ink};border-radius:14px;"><tr><td style="padding:18px 22px;font-family:${FUENTE};color:#f5f5f7;font-size:14px;line-height:21px;">` +
+    `<div style="font-weight:800;font-size:16px;">ClaudiA</div><div style="color:#d4d4d8;">Asistente de IA de Che, hagamos</div>` +
+    `<div style="margin-top:10px;color:#d4d4d8;">¿Querés ver algo más, otro período o ajustar la pieza? Respondé este mail.</div>` +
+    `<div style="margin-top:10px;color:#ff7a57;font-weight:700;">${CONTACTO.web} · ${CONTACTO.mail}</div>` +
+    `<div style="margin-top:2px;color:#a1a1aa;font-size:12px;">La guía de entretenimiento de Buenos Aires</div>` +
+    `</td></tr></table></td></tr>` +
+    `</table></td></tr></table></body></html>`
+  );
+}
