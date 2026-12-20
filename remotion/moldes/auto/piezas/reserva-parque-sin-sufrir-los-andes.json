@@ -1,0 +1,391 @@
+{
+ "stem": "reserva-parque-sin-sufrir-los-andes",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hot Pursuit",
+  "bpm": 122,
+  "credito": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-los-andes (leída 20/12/2026: Chacarita, manzana de Av. Corrientes, Dorrego, Jorge Newbery y Guzmán; cementerio tras la epidemia de fiebre amarilla de 1871; jacarandás, tipas, plátanos y un Eucalyptus globulus de mayor porte sobre Guzmán; bronce de Luis Perlotti de más de tres metros sobre Corrientes con tres figuras mayores que el natural; santuario de la Virgen, homenaje al gauchito Gil y templete de la Difunta Correa; bajo el parque funciona el taller-estación Rancagua del subte; Barrio Parque Los Andes con 130 departamentos, Área de Protección Histórica en 2010)",
+  "https://disfrutemosba.buenosaires.gob.ar/ciudad-en-foco/parque-los-andes (sitio de la Ciudad; el contenido no se pudo abrir con WebFetch, 403; el buscador del 20/12/2026 muestra que confirma la manzana, la fiebre amarilla de 1871, el bronce de Perlotti de más de tres metros con tres figuras y el Área de Protección Histórica de 2010)"
+ ],
+ "fotos": {
+  "and": {
+   "file": "Parque Los Andes.jpg"
+  },
+  "bar": {
+   "file": "Casa Colectiva Parque Los Andes 13.JPG"
+  },
+  "per": {
+   "file": "Casa Colectiva Parque Los Andes 08.JPG"
+  },
+  "gil": {
+   "file": "Gauchito Gil, Santuario, Parque Los Andes, Buenos Aires 1.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "gap": 0.3,
+   "texto": "¿Día libre y cero plan? En Chacarita hay un parque con un taller de subte abajo.",
+   "at": 0,
+   "pad": 0.02
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Uno: andá por el verde. Jacarandás, tipas, plátanos, y el eucalipto de mayor porte, sobre Guzmán."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Dos: buscá el bronce de Perlotti sobre Corrientes. Tres figuras más grandes que una persona. Y el santuario del Gauchito Gil."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 12,
+   "texto": "Tres: cruzá al Barrio Parque Los Andes. Son 130 departamentos, Área de Protección Histórica."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 10,
+   "texto": "De yapa: esto fue cementerio tras la fiebre amarilla de 1871. Y hoy, bajo el parque, hay un taller del subte."
+  },
+  {
+   "k": "fin",
+   "gap": 0.35,
+   "minBeats": 10,
+   "texto": "Guardalo y mandáselo al que no tiene plan. Confirmá en la fuente.",
+   "pad": 0.15
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "PARQUE LOS ANDES",
+   "lineas": [
+    {
+     "t": "UN PARQUE",
+     "en": 0
+    },
+    {
+     "t": "EN CHACARITA",
+     "en": "@intro:Chacarita"
+    }
+   ],
+   "tError": "@intro:subte",
+   "sello": [
+    "SUBTE",
+    "ABAJO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:and",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.44
+     },
+     "credito": "@credito:and"
+    },
+    {
+     "src": "@foto:gil",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.45,
+      "w": 0.6399999999999999
+     },
+     "credito": "@credito:gil"
+    },
+    {
+     "src": "@foto:bar",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.44
+     },
+     "credito": "@credito:bar"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ANDÁ POR",
+     "EL VERDE"
+    ],
+    "tTitulo": "@uno:verde",
+    "chips": [
+     {
+      "t": "JACARANDÁS",
+      "en": "@uno:Jacarandás"
+     },
+     {
+      "t": "EUCALIPTO",
+      "en": "@uno:eucalipto"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:and",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.44
+      },
+      "credito": "@credito:and"
+     },
+     {
+      "src": "@foto:per",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.44
+      },
+      "credito": "@credito:per"
+     }
+    ],
+    "resumen": "ANDÁ POR EL VERDE"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "BUSCÁ EL",
+     "BRONCE"
+    ],
+    "tTitulo": "@dos:bronce",
+    "chips": [
+     {
+      "t": "PERLOTTI",
+      "en": "@dos:Perlotti"
+     },
+     {
+      "t": "GAUCHITO GIL",
+      "en": "@dos:Gauchito"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:gil",
+      "a": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.7
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.45,
+       "w": 0.6399999999999999
+      },
+      "credito": "@credito:gil"
+     },
+     {
+      "src": "@foto:and",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.44
+      },
+      "credito": "@credito:and"
+     }
+    ],
+    "resumen": "BUSCÁ EL BRONCE"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "CRUZÁ AL",
+     "BARRIO PARQUE"
+    ],
+    "tTitulo": "@tres:Barrio",
+    "chips": [
+     {
+      "t": "130 DEPTOS",
+      "en": "@tres:130"
+     },
+     {
+      "t": "ÁREA HISTÓRICA",
+      "en": "@tres:Histórica"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:bar",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.44
+      },
+      "credito": "@credito:bar"
+     },
+     {
+      "src": "@foto:per",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.44
+      },
+      "credito": "@credito:per"
+     }
+    ],
+    "resumen": "EL BARRIO PARQUE"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "FUE",
+    "CEMENTERIO"
+   ],
+   "tTitulo": "@yapa:cementerio",
+   "chips": [
+    {
+     "t": "FIEBRE AMARILLA",
+     "en": "@yapa:fiebre"
+    },
+    {
+     "t": "TALLER DE SUBTE",
+     "en": "@yapa:subte"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:per",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:per"
+    },
+    {
+     "src": "@foto:and",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.44
+     },
+     "credito": "@credito:and"
+    }
+   ],
+   "resumen": "EL PARQUE DE CHACARITA"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO AL",
+    "QUE NO TIENE PLAN"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "bloques": [
+    "¿Cero plan? Un parque de Chacarita con un taller de subte abajo.",
+    "Uno: andá por el verde. Jacarandás, tipas, y el eucalipto de mayor porte.",
+    "Dos: el bronce de Perlotti sobre Corrientes. Tres figuras más grandes que una persona. Y el Gauchito Gil.",
+    "Tres: el Barrio Parque Los Andes. 130 departamentos, Protección Histórica.",
+    "De yapa: fue cementerio por la fiebre amarilla. Y abajo, un taller del subte.",
+    "Un parque con un subte abajo. Guardalo.",
+    "Más datos así, en un toque. chehagamos punto com"
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "yapa",
+     "texto": "De yapa: esto fue cementerio tras la fiebre amarilla de 1871. Y hoy, bajo el parque, hay un taller del subte. En 2007 la Legislatura lo declaró Sitio de Interés de los Pueblos Originarios."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo, suscribite y mirá el próximo. Confirmá en la fuente."
+    }
+   ]
+  }
+ }
+}

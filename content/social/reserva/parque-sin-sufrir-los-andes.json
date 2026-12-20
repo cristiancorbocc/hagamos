@@ -1,0 +1,42 @@
+{
+  "reserva": "Cómo disfrutar el Parque Los Andes de Chacarita sin sufrir. Atemporal: sin fechas ni eventos, sirve en cualquier turno y en feriado (aire libre, un parque que no cierra por el feriado).",
+  "atemporal": true,
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "papel",
+  "youtube": {
+    "title": "Un parque con un subte abajo en Chacarita: Parque Los Andes #Shorts",
+    "description": "Parque Los Andes (Chacarita): jacarandás, el bronce de Perlotti, el Barrio Parque y un taller de subte bajo tierra. Confirmá en la fuente. https://www.chehagamos.com/lugares/parque-los-andes\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #parques #chacarita"
+  },
+  "pinterest": { "skip": true },
+  "x": { "skip": true },
+  "portada": { "familia": "B", "variante": "tipo-papel" },
+  "link": "https://www.chehagamos.com/lugares/parque-los-andes",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el Parque Los Andes, Chacarita (reserva atemporal).",
+    "musica": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-los-andes",
+    "https://disfrutemosba.buenosaires.gob.ar/ciudad-en-foco/parque-los-andes"
+  ],
+  "slides": [
+    { "kind": "cover", "title": "Un parque con un subte abajo", "subtitle": "Parque Los Andes, Chacarita" },
+    { "kind": "closing", "title": "Che, hagamos", "subtitle": "chehagamos.com" }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Día libre y cero plan? En Chacarita hay un parque con un taller de subte abajo.\n\n1. Andá por el verde: jacarandás, tipas, plátanos y el eucalipto de mayor porte.\n2. Buscá el bronce de Perlotti sobre Corrientes y el santuario del Gauchito Gil.\n3. Cruzá al Barrio Parque Los Andes: 130 departamentos, Área de Protección Histórica.\nDe yapa: fue cementerio tras la fiebre amarilla de 1871.\n\nCómo llegar y más parques de Chacarita en la guía: link en el perfil.\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #parques #chacarita"
+  },
+  "facebook": {
+    "text": "Un parque de Chacarita con un taller de subte abajo. El Parque Los Andes tiene jacarandás, un bronce de Perlotti y el Barrio Parque enfrente. Confirmá en la fuente. Más planes así: https://www.chehagamos.com/lugares/parque-los-andes\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Un parque con un subte abajo",
+    "caption": "Cero plan, un parque de Chacarita con un subte abajo. Guardalo.\nCómo llegar y más parques de Chacarita en la guía: link en el perfil. #buenosaires #parques #chacarita #quehacer\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "revision": { "por": "robot", "fecha": "2026-12-20" },
+  "music": "ninguna"
+}
