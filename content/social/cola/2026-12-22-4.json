@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "22:00",
+  "pillar": "Paseos",
+  "molde": "a-o-b",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Locomotora o tanque de agua? Dos museos de Retiro #Shorts",
+    "description": "El Museo Ferroviario, con la locomotora Patria de 1896, contra el MARQ, en un tanque de agua de 1915. https://www.chehagamos.com/lugares/museo-nacional-ferroviario\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/museo-nacional-ferroviario",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde «A o B» (duelo) armado solo en GitHub: la locomotora Patria del Museo Ferroviario contra el tanque de agua del MARQ, en Retiro.",
+    "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arquitectura-y-dise%C3%B1o-marq",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-nacional-ferroviario-ra%C3%BAl-scalabrini-ortiz"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Locomotora o tanque?",
+      "subtitle": "Dos museos de Retiro"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿La locomotora Patria o el tanque de agua? Dos museos de Retiro, cero tibios.\n\nA: el Museo Ferroviario, abierto en 1971, con la Patria, una locomotora a vapor de 1896.\nB: el tanque de agua de 1915 que hoy es el Museo de Arquitectura y Diseño, con 4 pisos.\n\nComentá A o B. Cómo llegar y otros 29 lugares de Retiro en la guía: link en el perfil.\n\n#buenosaires #retiro #museos\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿Locomotora o tanque de agua? El Museo Ferroviario, con la Patria de 1896, contra el Museo de Arquitectura y Diseño, en un tanque de 1915. Contanos: ¿A o B? https://www.chehagamos.com/lugares/museo-nacional-ferroviario\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Locomotora o tanque?",
+    "caption": "¿A o B? Dos museos de Retiro. Comentá. Cómo llegar y otros 29 lugares de Retiro en la guía: link en el perfil. #buenosaires #retiro #museos\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  }
+}

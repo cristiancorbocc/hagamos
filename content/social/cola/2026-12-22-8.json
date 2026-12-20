@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "20:30",
+  "pillar": "Escapadas",
+  "molde": "escapada-sin-auto",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "La Plata sin auto: 3 planes en tren desde Constitución #Shorts",
+    "description": "Escapada sin auto a La Plata con el tren Roca: la Catedral, su campanario y el Museo de La Plata. https://www.chehagamos.com/escapadas\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/escapadas",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 12 «Escapada sin auto alquilado» aprobado por el dueño, armado solo en GitHub: La Plata en el tren Roca.",
+    "musica": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/sites/default/files/ramal_constitucion_-_la_plata.pdf",
+    "https://lanacion.com.ar/sociedad/la-plata-renovo-su-monumental-catedral-neogotica-y-hara-sonar-sus-25-campanas-nid14112024",
+    "https://artsandculture.google.com/partner/museo-de-la-plata"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La Plata sin auto",
+      "subtitle": "Escapada en tren"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sin auto y con ganas de rajar? La Plata queda a un tren de Constitución.\n\nEl ramal La Plata del Roca tiene 18 estaciones, de Constitución a la capital de la provincia.\n\n1. La Catedral, el mayor templo neogótico de América del Sur.\n2. Su campanario: 25 campanas a 70 metros de altura.\n3. El Museo de La Plata, de 1888, con unos 4 millones de piezas.\n\nAntes de salir, mirá si el Roca llega a La Plata ese día. Todo el plan en la web: link en el perfil.\n\n#laplata #escapadas #buenosaires #trenroca\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Escapada sin auto: La Plata en el tren Roca desde Constitución. La Catedral neogótica, su campanario de 25 campanas y el Museo de La Plata, de 1888. Antes de salir, mirá si el Roca llega ese día. https://www.chehagamos.com/escapadas\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "La Plata sin auto",
+    "caption": "La Plata sin auto, en el Roca. Guardalo. Todo el plan en la web: link en el perfil. #laplata #escapadas #buenosaires\n\nMúsica: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

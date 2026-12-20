@@ -1,5 +1,16 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: el martes 22/12 armado y la rutina ya no frena sin Commons (20/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
+
+- Causa: la rutina de redes de las 06:00 del 20/12 no escribió los 6 turnos del 22/12 porque desde su entorno Commons
+  respondió 429 y turismo.buenosaires.gob.ar no abrió; no hizo nada y dejó el día vacío a 48 h.
+- Arreglo: punto 4b de `remotion/moldes/auto/BRIEF_AGENTE.md` (y aviso en `.claude/commands/social-8x4.md`): si Commons o
+  los sitios oficiales no abren, la pieza se arma con fotos y datos ya verificados en el repo (`src/places/photos.ts`,
+  `details.ts`, escapadas, agenda curada, créditos de piezas armadas). El robot de GitHub sigue chequeando licencia y autor.
+- El 22/12: 3 piezas guardadas por la conversación de redes (parque Micaela Bastidas, Palacio de Aguas Corrientes,
+  locomotora o tanque; salieron de `guardadas/`) + 3 nuevas verificadas el 20/12 vía Firecrawl (mito: subte,
+  napolitana y fileteado; gratis: 3 muestras en Corrientes al 1500; escapada: La Plata en el Roca). 6 moldes distintos.
+
 ## Redes: aprender, rotar y una versión por red (19/12/2026, dueño: «Que haya un aprendizaje y un conocimiento acumulativo de nuestra audiencia», «No quiero que tengas reglas sobre qué poner… quiero que aprendas» y «una forma diferente de armar el mismo contenido para TikTok, para Instagram y para YouTube»)
 
 - Cada día 6 moldes distintos; sin topes semanales (A o B puede salir todos los días). Primero se exploran los moldes

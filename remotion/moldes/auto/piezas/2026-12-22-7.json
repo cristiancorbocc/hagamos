@@ -1,0 +1,263 @@
+{
+ "stem": "2026-12-22-7",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Welcome to the Show",
+  "bpm": 124,
+  "credito": "Música: «Welcome to the Show», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/ (leída 20/12/2026, Complejo Teatral: «La poesía de lo cotidiano», retrospectiva de Alicia D'Amico en la FotoGalería Sara Facio del Teatro San Martín, Corrientes 1530; martes a domingo; entrada gratuita)",
+  "https://www.centrocultural.coop/eventos/vivir-la-muerte (leída 20/12/2026, Centro Cultural de la Cooperación: «Vivir la muerte», de Juan Carlos Romero, sala Abraham Vigo, Corrientes 1543; todos los días; entrada libre y gratuita)",
+  "https://www.centrocultural.coop/eventos/arte-mutante (leída 20/12/2026, Centro Cultural de la Cooperación: «Arte Mutante. La imagen subvertida», fotos de Raúl Pesce, Espacio 1.º SS, Corrientes 1543; sábados y domingos también; entrada libre y gratuita)"
+ ],
+ "cierre": "Para cortar la semana sin gastar. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 MUESTRAS",
+   "EN UNA CUADRA"
+  ],
+  "en": [
+   "Tres",
+   "cuadra"
+  ],
+  "sello": "ENTRADA LIBRE",
+  "enSello": "libre",
+  "fecha": "CORRIENTES AL 1500 · ESTA SEMANA"
+ },
+ "anclas": {
+  "dias": [
+   "Martes",
+   "Miércoles",
+   "Sábado"
+  ],
+  "tres": "Las",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para cortar la semana",
+   "sin gastar"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "para esta / semana."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "san1": {
+   "file": "Teatro Municipal General San Martín - CABA.jpg"
+  },
+  "san2": {
+   "file": "Hall-sala-teatro-san-martin.JPG"
+  },
+  "coop": {
+   "file": "Centro Cultural de Cooperación (fachada).JPG"
+  }
+ },
+ "dias": [
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "22",
+   "lugar": "Teatro / San Martín",
+   "barrio": "San Nicolás",
+   "que": "Alicia D'Amico · fotos",
+   "punto": [
+    -34.6045409,
+    -58.3885267
+   ],
+   "claves": [
+    "retrospectiva",
+    "Martín"
+   ],
+   "planos": [
+    {
+     "foto": "san1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "san2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "san1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "23",
+   "lugar": "Centro Cultural / de la Cooperación",
+   "barrio": "San Nicolás",
+   "que": "Juan Carlos Romero · muestra",
+   "punto": [
+    -34.60415,
+    -58.388541
+   ],
+   "claves": [
+    "Romero",
+    "Cooperación"
+   ],
+   "planos": [
+    {
+     "foto": "coop",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "coop",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "coop",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "26",
+   "lugar": "Centro Cultural / de la Cooperación",
+   "barrio": "San Nicolás",
+   "que": "Arte Mutante · fotos",
+   "punto": [
+    -34.60415,
+    -58.388541
+   ],
+   "claves": [
+    "Mutante",
+    "Pesce"
+   ],
+   "planos": [
+    {
+     "foto": "coop",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "coop",
+     "a": {
+      "x": 0.35,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.35,
+      "y": 0.42,
+      "w": 0.25
+     }
+    },
+    {
+     "foto": "coop",
+     "a": {
+      "x": 0.65,
+      "y": 0.55,
+      "w": 0.32
+     },
+     "b": {
+      "x": 0.65,
+      "y": 0.52,
+      "w": 0.26
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Salís de laburar sin un peso? Tres muestras en una cuadra de Corrientes. Entrada libre."
+  },
+  {
+   "k": "mar",
+   "texto": "Martes: la retrospectiva de Alicia D'Amico, en la fotogalería del San Martín."
+  },
+  {
+   "k": "mie",
+   "texto": "Miércoles: la muerte según Juan Carlos Romero, en el Cooperación."
+  },
+  {
+   "k": "sab",
+   "texto": "Sábado: Arte Mutante, de Raúl Pesce, en el mismo centro cultural."
+  },
+  {
+   "k": "tres",
+   "texto": "Las tres, gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo para esta semana."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "18:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 muestras gratis en una cuadra de Corrientes #Shorts",
+    "description": "Alicia D'Amico en el San Martín; Juan Carlos Romero y Raúl Pesce en el Cooperación. Entrada libre; confirmá días y horarios en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Welcome to the Show», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 2 «Gratis y bueno» aprobado por el dueño el 13/12/2026, armado solo en GitHub: tres muestras gratis en Corrientes al 1500.",
+    "musica": "Música: «Welcome to the Show», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  },
+  "sources": [
+    "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
+    "https://www.centrocultural.coop/eventos/vivir-la-muerte",
+    "https://www.centrocultural.coop/eventos/arte-mutante"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 muestras gratis",
+      "subtitle": "En una cuadra de Corrientes"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Salís de laburar sin un peso? Tres muestras en una cuadra de Corrientes, con entrada libre.\n\nMartes: la retrospectiva de Alicia D'Amico, en la FotoGalería del Teatro San Martín.\nMiércoles: «Vivir la muerte», de Juan Carlos Romero, en el Centro Cultural de la Cooperación.\nSábado: «Arte Mutante», de Raúl Pesce, en el mismo centro cultural.\n\nConfirmá días y horarios en la fuente. Guardalo para esta semana. Los 20 planes para Navidad, con horario y lugar: link en el perfil.\n\n#buenosaires #gratis #planes\n\nMúsica: «Welcome to the Show», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Tres muestras gratis en una cuadra de Corrientes: Alicia D'Amico en el Teatro San Martín, Juan Carlos Romero y Raúl Pesce en el Centro Cultural de la Cooperación. Confirmá días y horarios en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Welcome to the Show», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 muestras gratis",
+    "caption": "Tres muestras gratis en una cuadra. Guardalo. Los 20 planes para Navidad, con horario y lugar: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Welcome to the Show», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

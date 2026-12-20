@@ -21,6 +21,14 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    `https://commons.wikimedia.org/w/api.php?action=query&titles=File:<nombre>&prop=imageinfo&iiprop=extmetadata|size&format=json`
    Que la foto muestre de verdad el lugar, sin gente en primer plano, vertical o recortable a vertical, mínimo 1200 px
    de lado corto. Nunca IA, Google Maps ni Unsplash.
+4b. **Si Commons o los sitios oficiales no abren desde tu entorno (20/12: la rutina de las 06:00 dejó el martes 22 vacío
+   por un 429 de Commons; dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»):** no dejes el turno
+   vacío. Armá la pieza con lo que ya está verificado en el repo: lugares del sitio con su foto de
+   `src/places/photos.ts` (archivo, autor y licencia ya chequeados) y sus datos de `src/places/details.ts` (campo
+   `source`), escapadas de `src/escapadas/` (campo `fuentes`) o la agenda curada (`content/curated-events.json`,
+   `sourceUrl`); también sirven las fotos de `remotion/moldes/auto/salida/*.creditos.json`. En `fuentes` poné esa URL con
+   «verificada por la curaduría el <fecha de la ficha>: qué dice». El robot de GitHub vuelve a chequear licencia y autor de
+   cada foto antes de armar el video y frena si algo no cumple. Lo que no esté en el repo con fuente, no va.
 5. **Tono (dueño, 18/12):** power, ritmo, energía rockera, algo de rebeldía, motivador; como los comerciales («che,
    hagamos»). Nada naif. Gancho fuerte con «¿» o «¡» en los primeros 2 segundos. Frases cortas. Cierre que invite a
    comentar o guardar. Nunca la palabra «app». Español rioplatense (vos).
