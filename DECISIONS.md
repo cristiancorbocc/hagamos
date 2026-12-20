@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Video y aprendizaje por red; reportes a anunciantes (20/12/2026, dueño: «las buenas prácticas de cada red… el aprendizaje del rendimiento para ir iterando tiene que ser por red» y «cada vez que tengamos un anunciante… un reporte bien brandeado»)
+
+- Desde las piezas del 22/12 (lo ya aprobado no se toca): cada pieza trae su corte para TikTok y para YouTube con las prácticas de `scripts/social/video-por-red.json` (duración, gancho, ritmo, voz, subtítulos en la zona segura de cada red, cierre); Instagram y Facebook usan el principal con sus prácticas. `validate.mjs` frena una pieza nueva sin cortes o con un corte más largo que el tope de su red.
+- Aprendizaje por red: `content/social/datos/pesos-por-red.json` (molde × tema por red, con la mejor métrica que da cada red) y LEARNINGS.md «Aprendizaje por red» y «Ajustes de la semana por red». TikTok sigue en la bandeja: lo publica el dueño.
+- Toda pieza comercial nueva sale también en 16:9 para YouTube como video normal (regla en la skill `hagamos-video-comercial`; `validate.mjs` avisa si falta).
+- Reportes a anunciantes: `scripts/anunciantes/reporte.mjs <id>` arma HTML y PDF de marca con datos de GA4, veraces ("muestra chica" si hay pocos datos), en la carpeta privada. Nada se manda solo: el primer envío de cada anunciante lo aprueba el dueño. Detalle en `docs/PUBLICIDAD_REPORTES.md`.
+
 ## Redes: un corte de video por red y reservas que sirven (20/12/2026, dueño: «Sí, arrancá»)
 
 - Cada molde lleva `cortes`: TikTok más corto y rápido (+20 %, ≤20 s), YouTube más explicativo (+8 %, ≤50 s); Instagram, Facebook y Threads usan el principal (voz +18 %). Si falta un corte sale el principal: nunca se pierde un turno. Se comparan en LEARNINGS.md, «Cortes por red».
