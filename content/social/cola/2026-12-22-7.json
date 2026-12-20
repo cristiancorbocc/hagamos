@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Agenda",
   "molde": "se-termina",
-  "estilo": "naranja",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "3 planes que se terminan esta semana en Buenos Aires #Shorts",
@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/agenda/navidad",
   "piezaDelDueno": {
@@ -58,8 +58,8 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 3,
-    "total": 4,
+    "posicion": 4,
+    "total": 6,
     "rol": "sigue"
   },
   "contexto": {

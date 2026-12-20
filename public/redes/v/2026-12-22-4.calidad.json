@@ -1,0 +1,25 @@
+{
+  "guion": "13d7f58aee2006dc",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3137466,
+  "seconds": 45,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "a-o-b",
+    "musica": "Música: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-20T18:47:48.787Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "52dd9f1fb39aaf3191d54b0980ac2bfa32a0cbefe7dbb101a6eb9c8d8fbd8dff"
+}

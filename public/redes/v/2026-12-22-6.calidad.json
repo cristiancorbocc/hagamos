@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3207130,
+  "bitrate": 3206862,
   "seconds": 40,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "Música: «Impact Prelude», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-20T17:50:21.586Z",
+  "at": "2026-12-20T18:48:48.216Z",
   "ok": true,
   "problems": [],
-  "sha256": "cb2b756914f9bd1d89777b396a7b9bef6689a7b7efcb7a3ac66ef386c52e1c47"
+  "sha256": "507ef32709dce0cf3087f0329d0d0e345baf93b0c66de4561309932456ddc8fe"
 }
