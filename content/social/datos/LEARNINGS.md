@@ -13,7 +13,7 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 10.
-- Vistas por pieza: **485**
+- Vistas por pieza: **486**
 - Alcance por pieza (cuentas únicas, Instagram): **217**
 - Retención media: **15 %**
 - Guardados + compartidos + comentarios cada 1.000 vistas: **7.4**
@@ -74,11 +74,11 @@
 | tiktok | propio (tiktok) | 0 | sin datos |
 | tiktok | principal | 9 | 212 |
 | youtube | propio (youtube) | 0 | sin datos |
-| youtube | principal | 6 | 94 |
+| youtube | principal | 6 | 95 |
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=3
-  - Rinde: moldes nada claro todavía; temas Paseos (1.02, n=2); turnos nada claro todavía; gancho número / lista (~874).
+  - Rinde: moldes nada claro todavía; temas Paseos (1.01, n=2); turnos nada claro todavía; gancho número / lista (~874).
   - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
 - **Facebook**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 - **TikTok** · métrica vistas · n=9
