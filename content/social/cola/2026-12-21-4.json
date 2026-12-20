@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-21",
+  "publishAt": "22:00",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad porteño? 3 datos para la sobremesa #Shorts",
+    "description": "Colectivo, dulce de leche y birome: qué es verdad y qué es mito. https://www.chehagamos.com/lugares\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Desconocido (Public domain), Barcex (CC BY-SA 3.0), Ermell (CC BY-SA 4.0), audinou from Paris, France (CC BY 2.0), Joy (CC BY 2.0), Pequeño mar (CC BY-SA 4.0), Unknown authorUnknown author (Public domain), Daniel Schwen (CC BY-SA 2.5), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, armado solo en GitHub con la vara del comercial: colectivo, dulce de leche y birome.",
+    "musica": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://www.lanacion.com.ar/sociedad/dia-del-colectivero-como-fue-el-primer-viaje-de-la-historia-y-cuanto-costaba-nid24092022/",
+    "https://www.rionegro.com.ar/?p=763802",
+    "https://asme.org/about-asme/engineering-history/landmarks/236-birome-ballpoint-pen-collection"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "3 datos porteños"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "Tres cosas que juraste que eran porteñas. ¿Cuántas acertás?\n\n1. El colectivo nació acá: VERDAD (24/9/1928, unos taxistas desde Primera Junta).\n2. El dulce de leche se inventó en Cañuelas en 1829: MITO (una carta de 1814 ya lo pedía).\n3. La birome es argentina: NI UNO NI OTRO (patente húngara de 1938, terminada en Buenos Aires en 1943).\n\nGuardalo para la próxima sobremesa. Más datos en chehagamos.com\n\n#buenosaires #mitooverdad #datos\n\nMúsica: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Desconocido (Public domain), Barcex (CC BY-SA 3.0), Ermell (CC BY-SA 4.0), audinou from Paris, France (CC BY 2.0), Joy (CC BY 2.0), Pequeño mar (CC BY-SA 4.0), Unknown authorUnknown author (Public domain), Daniel Schwen (CC BY-SA 2.5), Roberto Fiadone (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? El colectivo nació en Buenos Aires en 1928 (verdad), el dulce de leche se inventó en Cañuelas en 1829 (mito: ya se pedía en 1814) y la birome es argentina (ni uno ni otro). https://www.chehagamos.com/lugares"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad?",
+    "caption": "¿Mito o verdad? Contá cuántas acertás. #buenosaires #mitooverdad #datos"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  }
+}

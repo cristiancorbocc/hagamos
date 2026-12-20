@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-21",
+  "publishAt": "18:30",
+  "pillar": "Agenda",
+  "molde": "se-termina",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes que se terminan esta semana en Buenos Aires #Shorts",
+    "description": "Un sueño navideño en el Colón (martes 22), Agujeros negros en el Planetario (hasta el jueves 24) y la Colección Amalita (fechas hasta el 27). Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Funkorama», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: EEJCC (CC0), Leandro Kibisz (CC BY-SA 4.0), Mariano Gilioli (CC BY-SA 4.0), Martín A. Aurand (CC BY-SA 4.0), Luis Argerich (CC BY 2.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/agenda",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 1 «Se termina» aprobado por el dueño, armado solo en GitHub con la vara del comercial: 3 planes que se terminan esta semana.",
+    "musica": "Música: «Funkorama», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://teatrocolon.org.ar/produccion/un-sueno-navideno/",
+    "https://buenosaires.gob.ar/descubrir/agujeros-negros-supermasivos-experiencia-inmersiva-en-el-planetario",
+    "https://feverup.com/m/570684"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes que se terminan",
+      "subtitle": "Esta semana"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Todo para último momento? Tres planes que se terminan esta semana y no vuelven.\n\nMartes 22: la última función de Un sueño navideño, en el Colón.\nHasta el jueves 24: Agujeros negros, en el Planetario.\nHasta el domingo 27: visitas a la Colección Amalita, en Puerto Madero.\n\nConfirmalo en la fuente antes de ir. Más en chehagamos.com\n\nMúsica: «Funkorama», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: EEJCC (CC0), Leandro Kibisz (CC BY-SA 4.0), Mariano Gilioli (CC BY-SA 4.0), Martín A. Aurand (CC BY-SA 4.0), Luis Argerich (CC BY 2.0), Wikimedia Commons.\n\n#buenosaires #agenda #planes"
+  },
+  "facebook": {
+    "text": "Tres planes que se terminan esta semana: Un sueño navideño en el Colón (martes 22), Agujeros negros en el Planetario (hasta el jueves 24) y la Colección Amalita (fechas hasta el 27). https://www.chehagamos.com/agenda"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes que se terminan",
+    "caption": "Se terminan esta semana. Guardalo. #buenosaires #agenda #planes"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  }
+}

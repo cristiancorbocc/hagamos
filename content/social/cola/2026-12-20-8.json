@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-20",
+  "publishAt": "20:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis en Buenos Aires esta semana #Shorts",
+    "description": "Mercado navideño en Parque de los Patricios, Libertablas en el Cooperación y cine de culto en el Recoleta, gratis. https://www.chehagamos.com/agenda\n\nMúsica: «Hustle», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Nicolasrnphoto (CC BY 3.0), Defensoría del Pueblo de la Ciudad de Buenos Aires (Public domain), Elsapucai (Public domain), Claudio Elias (Public domain), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/agenda",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 2 «Gratis y bueno» aprobado por el dueño el 13/12/2026, armado solo en GitHub con la vara del comercial: 3 planes gratis de la semana de fiestas.",
+    "musica": "Música: «Hustle», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad",
+    "https://www.centrocultural.coop/eventos/libertablas",
+    "https://buenosaires.gob.ar/descubrir/ano-2000-carrera-mortal-rutas-salvajes"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis esta semana",
+      "subtitle": "Semana de fiestas"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿La billetera en rojo por las fiestas? Tres planes esta semana y no pagás ni una entrada.\n\nLunes 21: mercado navideño en Parque de los Patricios.\nMartes 22: Libertablas, medio siglo de títeres, en el Cooperación.\nSábado 26: cine de culto en el Centro Cultural Recoleta.\n\nConfirmalo en la fuente antes de ir. Más planes en chehagamos.com\n\n#buenosaires #gratis #planesgratis #navidad\n\nMúsica: «Hustle», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Nicolasrnphoto (CC BY 3.0), Defensoría del Pueblo de la Ciudad de Buenos Aires (Public domain), Elsapucai (Public domain), Claudio Elias (Public domain), Wikimedia Commons."
+  },
+  "facebook": {
+    "text": "Tres planes gratis esta semana en Buenos Aires: mercado navideño en Parque de los Patricios (lunes 21), la muestra de Libertablas en el Cooperación (martes 22) y cine de culto en el Centro Cultural Recoleta (sábado 26). Más planes: https://www.chehagamos.com/agenda"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis esta semana",
+    "caption": "3 planes gratis esta semana. Guardalo. #buenosaires #gratis #navidad"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  }
+}
