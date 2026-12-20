@@ -1,12 +1,12 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 01:57 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 02:17 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 32 | 1 / 0 / 0 | 9.4 % | – | – | – |
-| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 52 | 1 / 0 / 0 | 3.8 % | – | – | – |
-| 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 107 | 0 / 0 / 0 | 2.8 % | – | – | – |
+| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 86 | 1 / 0 / 0 | 3.5 % | – | – | – |
+| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 56 | 1 / 0 / 0 | 3.6 % | – | – | – |
+| 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 108 | 0 / 0 / 0 | 2.8 % | – | – | – |
 | 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 110 | 0 / 0 / 0 | 2.7 % | – | – | – |
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 108 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | 137 | 0 / 0 / 0 | 0.0 % | – | – | – |
