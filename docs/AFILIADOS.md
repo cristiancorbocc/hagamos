@@ -7,7 +7,7 @@ panel antes de activar. El alta (cuenta, términos, datos de cobro) la hace el d
 | Prioridad | Programa | Dónde va en el sitio | Comisión (a confirmar) | Notas |
 |---|---|---|---|---|
 | 1 | **Civitatis** (directo, sin red) | `/en`, `/de-visita`, lugares turísticos, tours | 8–10% según volumen; 1 € por asistente a free tours | En español, fuerte en Argentina. Pide web operativa de viajes. Paga por transferencia o PayPal |
-| 2 | **GetYourGuide** (directo o vía Awin/Travelpayouts) | Mismas páginas, público en inglés | 5–8% según red; cookie 30 días | Fuentes no coinciden: ver el portal oficial |
+| 2 | **GetYourGuide** (directo; ALTA 19/12/2026, partner_id en `config.ts`, prendido en /en/places, /en/walks y /en/day-trips) | Mismas páginas, público en inglés | 5–8% según red; cookie 30 días | Fuentes no coinciden: ver el portal oficial |
 | 3 | **Viator** (Tripadvisor) | Mismas páginas | 8% directo (4% en Awin); cookie 30 días | Cobra después de la fecha del tour |
 | 4 | **Booking.com** (directo o vía Awin) | `/escapadas` (alojamiento) | Variable (4% en Awin; el directo paga parte de la comisión de Booking) | Se cobra después de la estadía; pagos lentos |
 | 5 | **Mercado Libre Afiliados** | Guías del blog con equipo (pileta, camping, picnic) | Hasta 15% según categoría (tasa de lanzamiento) | Cobro en Mercado Pago; hay que facturar |

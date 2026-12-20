@@ -31,6 +31,34 @@ export function civitatisUrl(url: string, codigo: string = CIVITATIS_AFILIADO, p
   return u.toString();
 }
 
+/**
+ * GetYourGuide (dueño, 19/12/2026): segundo programa, para el público en inglés (/en). Partner ID tomado del link que
+ * arma el panel del dueño (`?partner_id=…&utm_medium=online_publisher`). Vacío = no se ve ningún link.
+ */
+export const GETYOURGUIDE_AFILIADO = 'UC0C4VT';
+const GETYOURGUIDE_HOSTS = ['getyourguide.com', 'www.getyourguide.com'];
+
+/** Link de GetYourGuide con el Partner ID, o null si está apagado o la URL no es de getyourguide.com (https). */
+export function getYourGuideUrl(url: string, codigo: string = GETYOURGUIDE_AFILIADO): string | null {
+  const c = codigo.trim();
+  if (!c) return null;
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' || !GETYOURGUIDE_HOSTS.includes(u.hostname)) return null;
+  u.searchParams.set('partner_id', c);
+  u.searchParams.set('utm_medium', 'online_publisher');
+  return u.toString();
+}
+
+/** Páginas de GetYourGuide verificadas a mano el 19/12/2026 (listados de Buenos Aires, no tours sueltos que se caen). */
+export const GYG_BA = 'https://www.getyourguide.com/buenos-aires-l1/';
+export const GYG_BA_WALKING = 'https://www.getyourguide.com/buenos-aires-l1/walking-tours-tc3/';
+export const GYG_BA_PROVINCE = 'https://www.getyourguide.com/buenos-aires-province-l2101/';
+
 /** Ficha “Destacado”: datos de una sala o lugar que pagó. Vacía = no se muestra nada. */
 export interface Destacado {
   nombre: string;

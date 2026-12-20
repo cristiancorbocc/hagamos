@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { seoPages } from '../seo/meta';
 import { matchRoute } from '../router';
 import { ALL_MISSIONS } from '../content/catalog';
-import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_DESTACADO, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
+import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_AFILIADO_EN, ETIQUETA_DESTACADO, ToursGuiados, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
 import { CONTACT_EMAIL, PUBLICIDAD_ASUNTO, publicidadLink } from '../config/site';
 import { FORMATOS_PUBLICIDAD } from '../pages/LegalPages';
-import { CIVITATIS_AFILIADO, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, urlConUtm } from './config';
+import { CIVITATIS_AFILIADO, GYG_BA, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, getYourGuideUrl, urlConUtm } from './config';
 
 const URL_OK = 'https://www.civitatis.com/es/buenos-aires/';
 
@@ -31,6 +31,19 @@ describe('monetización (apagada por defecto)', () => {
     expect(screen.getByText(ETIQUETA_AFILIADO)).toBeInTheDocument();
     expect(civitatisUrl('https://evil.example/?x=1', 'ABC123')).toBeNull();
     expect(civitatisUrl('http://www.civitatis.com/', 'ABC123')).toBeNull();
+  });
+
+  it('GetYourGuide (19/12/2026): partner_id del dueño, marcado en inglés, sponsored y solo hacia getyourguide.com', () => {
+    expect(getYourGuideUrl(GYG_BA)).toBe(`${GYG_BA}?partner_id=UC0C4VT&utm_medium=online_publisher`);
+    expect(getYourGuideUrl('https://evil.example/', 'X')).toBeNull();
+    expect(getYourGuideUrl('http://www.getyourguide.com/', 'X')).toBeNull();
+    const apagado = render(<ToursGuiados id="t" intro="Intro" tours={[{ url: GYG_BA, texto: 'Tours' }]} codigo="" />);
+    expect(apagado.container).toBeEmptyDOMElement();
+    render(<ToursGuiados id="t" intro="Intro" tours={[{ url: GYG_BA, texto: 'Tours' }]} />);
+    const a = screen.getByRole('link', { name: 'Tours' });
+    expect(a.getAttribute('rel')).toContain('sponsored');
+    expect(a.getAttribute('data-ev-type')).toBe('getyourguide');
+    expect(screen.getByText(ETIQUETA_AFILIADO_EN)).toBeInTheDocument();
   });
 
   it('Destacado: sin datos no se ve; con datos lleva la etiqueta', () => {

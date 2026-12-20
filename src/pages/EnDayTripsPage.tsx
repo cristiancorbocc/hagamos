@@ -6,6 +6,8 @@ import { EN_DAY_TRIPS_PATH, EN_DAY_TRIPS_TITLE, dayTrips, dayTripsFaq, driveTime
 import { ESCAPADAS, ESCAPADAS_PATH, escapadaPath, lugarDe, type Escapada } from '../escapadas/escapadas';
 import { useEnglish } from '../i18n/useEnglish';
 import { Link } from '../router';
+import { ToursGuiados } from '../monetizacion/Afiliado';
+import { GYG_BA_PROVINCE } from '../monetizacion/config';
 
 const DATE_EN = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const dateEn = (iso: string) => DATE_EN.format(new Date(`${iso}T12:00:00Z`));
@@ -90,6 +92,11 @@ export function EnDayTripsPage({ trips = ESCAPADAS }: { trips?: readonly Escapad
               </ul>
             </section>
           ))}
+          <ToursGuiados
+            id="en_day_trips"
+            intro="No car? Organized day trips with transport are booked on GetYourGuide, a partner site."
+            tours={[{ url: GYG_BA_PROVINCE, texto: 'Day trips and tours in Buenos Aires Province' }]}
+          />
           {faq.length > 0 && (
             <section className="en-day-trips__section" aria-labelledby="faq">
               <h2 id="faq" className="section-title">

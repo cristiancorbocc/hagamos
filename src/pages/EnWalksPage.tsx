@@ -9,6 +9,8 @@ import { placeImage, placePath } from '../places/paths';
 import { recorridoPath } from '../places/recorridos';
 import { WALKS, WALKS_PATH, walkBySlug, walkPath, type WalkEn } from '../places/walksEn';
 import { Link } from '../router';
+import { ToursGuiados } from '../monetizacion/Afiliado';
+import { GYG_BA_WALKING } from '../monetizacion/config';
 import { RouteMap, walkingUrl } from './RecorridosPage';
 
 // Recorridos a pie en inglés (/en/walks y /en/walks/:slug), para turistas (check de turismo, 08/12/2026).
@@ -121,6 +123,11 @@ function WalksIndex() {
           );
         })}
       </ul>
+      <ToursGuiados
+        id="en_walks"
+        intro="Prefer someone to walk you around? Guided walking tours are booked on GetYourGuide, a partner site."
+        tours={[{ url: GYG_BA_WALKING, texto: 'Guided walking tours in Buenos Aires' }]}
+      />
       <p className="agenda-source">
         <Link to="/en/places">Places in English</Link> · <Link to="/en">Visitor’s guide</Link> ·{' '}
         <Link to="/recorridos" hrefLang="es" lang="es">

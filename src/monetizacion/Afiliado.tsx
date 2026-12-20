@@ -1,4 +1,4 @@
-import { CIVITATIS_AFILIADO, civitatisUrl, urlConUtm, type Destacado, type PatrocinioJuegos } from './config';
+import { CIVITATIS_AFILIADO, GETYOURGUIDE_AFILIADO, civitatisUrl, getYourGuideUrl, urlConUtm, type Destacado, type PatrocinioJuegos } from './config';
 
 export const ETIQUETA_AFILIADO = 'Enlace de afiliado';
 export const ETIQUETA_DESTACADO = 'Destacado · patrocinado';
@@ -14,6 +14,37 @@ export function AfiliadoLink({ url, children, codigo = CIVITATIS_AFILIADO, id }:
       </a>{' '}
       <span className="badge badge--category">{ETIQUETA_AFILIADO}</span>
     </span>
+  );
+}
+
+export const ETIQUETA_AFILIADO_EN = 'Affiliate link';
+
+export interface TourGyg {
+  url: string;
+  texto: string;
+}
+
+/**
+ * Bloque de GetYourGuide para las páginas en inglés (dueño, 19/12/2026). Va después del contenido propio, nunca en
+ * lugar de la fuente oficial; cada link marcado y medido como affiliate_click (programa getyourguide).
+ */
+export function ToursGuiados({ tours, intro, id, codigo = GETYOURGUIDE_AFILIADO }: { tours: readonly TourGyg[]; intro: string; id: string; codigo?: string }) {
+  const links = tours.map((t) => ({ ...t, href: getYourGuideUrl(t.url, codigo) })).filter((t): t is TourGyg & { href: string } => Boolean(t.href));
+  if (!links.length) return null;
+  return (
+    <aside className="agenda-source afiliado" aria-label="Guided tours">
+      <p>{intro}</p>
+      <ul>
+        {links.map((t) => (
+          <li key={t.url}>
+            <a href={t.href} target="_blank" rel="sponsored noopener noreferrer" data-ev="affiliate_click" data-ev-type="getyourguide" data-ev-id={id}>
+              {t.texto}
+            </a>{' '}
+            <span className="badge badge--category">{ETIQUETA_AFILIADO_EN}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 

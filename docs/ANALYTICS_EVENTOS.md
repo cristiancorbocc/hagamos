@@ -47,7 +47,7 @@ dirección: siempre con `escribirDireccion`, nunca `history.replaceState` direct
 | `site_search` | Buscó en el buscador general y hubo resultados (nunca el texto) | content_type (search), results | |
 | `cerca` | "Planes a menos de 2 km", en el Mapa desde el 15/12/2026 (nunca la ubicación) | label (permitido = tocó "Ver planes cerca", denegado, error, resultados), results | |
 | `albus` | Albus compañero | label (aparece, toque, festeja), item_id (escena: paseo, pelota, tarjeta, come, huellas, siesta, guardar; `juego-…` en los juegos) | |
-| `affiliate_click` | Link de afiliado, Destacado o patrocinio (patrocinio de /juegos desde el 15/12/2026) | content_type (civitatis, destacado o patrocinio), item_id (marca) | |
+| `affiliate_click` | Link de afiliado, Destacado o patrocinio (patrocinio de /juegos desde el 15/12/2026) | content_type (civitatis, getyourguide desde el 19/12/2026, destacado o patrocinio), item_id (marca o página: en_places, en_walks, en_day_trips) | |
 | `anuncio_impresion` | Publicidad directa (17/12/2026): un anuncio se dibujó en la página | item_id (anuncio), content_type (formato), label (espacio), where (sección) | |
 | `anuncio_visible` | El anuncio estuvo ≥ 50 % en pantalla 1 s seguido (video 2 s; grandes 30 %), estándar IAB/MRC | ídem | |
 | `anuncio_clic` | Tocó el anuncio | ídem | |

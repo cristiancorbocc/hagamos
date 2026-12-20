@@ -9,6 +9,8 @@ import { Link } from '../router';
 import { useEnglish } from '../i18n/useEnglish';
 import { EN_GUIDES_PATH, postPath, visiblePosts } from '../blog/posts';
 import { EnWalks } from './EnWalksPage';
+import { ToursGuiados } from '../monetizacion/Afiliado';
+import { GYG_BA } from '../monetizacion/config';
 import { WALKS, WALKS_PATH, walkPath } from '../places/walksEn';
 
 /** Every published guide in English, newest first. */
@@ -155,6 +157,11 @@ function EnPlacesIndex() {
           </section>
         );
       })}
+      <ToursGuiados
+        id="en_places"
+        intro="Rather go with a guide? Tours are booked on GetYourGuide, a partner site."
+        tours={[{ url: GYG_BA, texto: 'Guided tours and activities in Buenos Aires' }]}
+      />
       <p className="agenda-source">
         <Link to="/en">Back to the visitor’s guide</Link> · <Link to="/lugares" hrefLang="es">All {PLACES.length} places (in Spanish)</Link> ·{' '}
         <Link to="/mapa" hrefLang="es">Map (in Spanish)</Link>
