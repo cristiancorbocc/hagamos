@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { useMedicion } from './Anuncio';
 import { CIVITATIS_AFILIADO, GETYOURGUIDE_AFILIADO, civitatisUrl, getYourGuideUrl, urlConUtm, UTM_PATROCINIO, type Destacado, type PatrocinioJuegos } from './config';
 
 export const ETIQUETA_AFILIADO = 'Enlace de afiliado';
@@ -77,11 +79,14 @@ export const ETIQUETA_PATROCINADO = 'Patrocinado';
 export type UbicacionPatrocinio = 'juegos' | 'en_casa' | 'guia_alquiler';
 
 export function PatrocinioJuegosCard({ p, ubicacion = 'juegos' }: { p: PatrocinioJuegos | null; ubicacion?: UbicacionPatrocinio }) {
+  // Vistas reales de la tarjeta (≥50 % en pantalla 1 s), por ubicación: el reporte semanal al anunciante las usa.
+  const ref = useRef<HTMLElement>(null);
+  useMedicion(ref, { item_id: p?.marca, content_type: 'patrocinio', label: ubicacion }, false);
   if (!p) return null;
   const href = urlConUtm(p.url, { ...UTM_PATROCINIO, utm_content: `${ubicacion}_tarjeta` });
   if (!href) return null;
   return (
-    <aside className={`juegos-caja juegos-caja--patrocinio${ubicacion === 'juegos' ? '' : ' patro-fuera'}`} aria-label={`${ETIQUETA_PATROCINADO}: ${p.marca}`}>
+    <aside ref={ref} className={`juegos-caja juegos-caja--patrocinio${ubicacion === 'juegos' ? '' : ' patro-fuera'}`} aria-label={`${ETIQUETA_PATROCINADO}: ${p.marca}`}>
       <span className="juegos-caja-arriba">
         <span className="juegos-caja-tipo">
           <span className="juegos-patro-marca">{p.marca}</span> · {p.rubro}

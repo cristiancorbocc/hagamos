@@ -51,11 +51,12 @@ function medir(name: Parameters<typeof trackEvent>[0], params: EventParams, inte
   window.setTimeout(() => medir(name, params, intentos - 1), 500);
 }
 
-function useMedicion(ref: RefObject<HTMLElement | null>, base: EventParams, video: boolean): void {
+/** Impresión y vista visible (estándar IAB/MRC). La usan los anuncios y la tarjeta de patrocinio (dueño, 20/12/2026). */
+export function useMedicion(ref: RefObject<HTMLElement | null>, base: EventParams, video: boolean): void {
   const clave = `${base.item_id}|${base.label}|${base.where}`;
   useEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
+    if (!el || base.item_id === undefined) return undefined;
     medir('anuncio_impresion', base);
     if (typeof IntersectionObserver === 'undefined') return undefined;
     const umbral = el.offsetWidth * el.offsetHeight > 242_500 ? 0.3 : 0.5;

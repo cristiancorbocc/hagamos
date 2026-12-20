@@ -22,7 +22,7 @@ export interface Anunciante {
   /** Páginas donde aparece su pieza, como patrones: `/juegos` exacta o `/juegos/*` (todo lo que cuelga de ahí). */
   rutas: string[];
   /** Lugares donde está la pieza: el reporte da vistas y clics de cada uno. `id` = `label` del clic en GA4. */
-  ubicaciones?: { id: string; nombre: string; rutas: string[] }[];
+  ubicaciones?: { id: string; nombre: string; rutas: string[]; desde?: string }[];
   /** Guías que escribimos para su rubro y la búsqueda que responden: el reporte trae cómo les va en Google
    * (Search Console). Dueño 20/12/2026: el patrocinio de rubro incluye una guía SEO/GEO. */
   guias?: { ruta: string; titulo: string; busqueda: string }[];
@@ -48,8 +48,8 @@ export const ANUNCIANTES: Anunciante[] = [
     // Dueño 20/12/2026: además de Juegos, en Planes caseros y en la guía de alquiler de juegos (SEO/GEO).
     ubicaciones: [
       { id: 'juegos', nombre: 'Juegos', rutas: ['/juegos', '/juegos/*'] },
-      { id: 'en_casa', nombre: 'Planes caseros', rutas: ['/ideas/en-casa', '/ideas/en-casa/*'] },
-      { id: 'guia_alquiler', nombre: 'Guía de alquiler de juegos', rutas: ['/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'] },
+      { id: 'en_casa', nombre: 'Planes caseros', rutas: ['/ideas/en-casa', '/ideas/en-casa/*'], desde: '2026-12-20' },
+      { id: 'guia_alquiler', nombre: 'Guía de alquiler de juegos', rutas: ['/blog/alquiler-de-juegos-de-mesa-en-buenos-aires'], desde: '2026-12-20' },
     ],
     guias: [
       { ruta: '/blog/alquiler-de-juegos-de-mesa-en-buenos-aires', titulo: 'Alquiler de juegos de mesa en Buenos Aires: guía', busqueda: 'alquiler de juegos de mesa en buenos aires' },

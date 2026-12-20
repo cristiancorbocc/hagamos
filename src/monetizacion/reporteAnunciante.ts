@@ -22,7 +22,9 @@ export interface DatosReporte {
   canales: { nombre: string; sesiones: number }[];
   dispositivos: { nombre: string; personas: number }[];
   /** Vistas y clics por lugar donde está la pieza (dueño 20/12/2026: Juegos, Planes caseros, guía). */
-  porUbicacion?: { nombre: string; vistas: number; clics: number }[];
+  porUbicacion?: { nombre: string; vistas: number; clics: number; ruta?: string; desde?: string }[];
+  /** Qué cuentan las vistas: la tarjeta en pantalla (≥50 % 1 s, desde el 20/12/2026) o, antes, las páginas donde está. */
+  vistasTipo?: 'visibles' | 'paginas';
   /** Cómo le va en Google a cada guía de su rubro (Search Console: impresiones, clics y posición promedio). */
   enGoogle?: { titulo: string; ruta: string; busqueda: string; impresiones: number; clics: number; posicion: number | null; publicada?: string }[];
 }
@@ -310,6 +312,59 @@ export function renderHtml(d: DatosReporte, a: Anunciante, o: OpcionesHtml): str
     `<div style="margin-top:10px;color:#d4d4d8;">¿Querés ver algo más, otro período o ajustar la pieza? Respondé este mail.</div>` +
     `<div style="margin-top:10px;color:#ff7a57;font-weight:700;">${CONTACTO.web} · ${CONTACTO.mail}</div>` +
     `<div style="margin-top:2px;color:#a1a1aa;font-size:12px;">La guía de entretenimiento de Buenos Aires</div>` +
+    `</td></tr></table></td></tr>` +
+    `</table></td></tr></table></body></html>`
+  );
+}
+
+/**
+ * One-pager semanal (dueño, 20/12/2026): solo los espacios que ocupa, vistas, clics y CTR. Sin estrategia, sin SEO/GEO
+ * (compite con la del anunciante), sin canales ni análisis. Entra en una página A4.
+ */
+export function renderOnePager(d: DatosReporte, a: Anunciante, o: OpcionesHtml): string {
+  const t = totales(d);
+  const visibles = d.vistasTipo === 'visibles';
+  const ubic = d.porUbicacion?.length ? d.porUbicacion : [{ nombre: a.pieza, vistas: t.vistas, clics: t.clics }];
+  const vistasU = ubic.reduce((s, u) => s + u.vistas, 0);
+  const clicsU = ubic.reduce((s, u) => s + u.clics, 0);
+  const ctrU = ctr(clicsU, vistasU);
+  const th = (x: string, al = 'left') => `<td style="font-family:${FUENTE};font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:${COLORES.muted};padding:0 0 8px ${al === 'right' ? '18px' : '0'};text-align:${al};border-bottom:2px solid ${COLORES.ink};">${x}</td>`;
+  const td = (x: string, al = 'left', fuerte = false) => `<td style="font-family:${FUENTE};font-size:14px;${fuerte ? 'font-weight:700;' : ''}color:${COLORES.ink};padding:10px 0 10px ${al === 'right' ? '18px' : '0'};text-align:${al};border-bottom:1px solid ${COLORES.border};">${x}</td>`;
+  const filas = ubic
+    .map((u) => `<tr>${td(`<b>${esc(u.nombre)}</b>${u.ruta ? `<br><span style="color:${COLORES.muted};font-size:12px;">chehagamos.com${esc(u.ruta)}</span>` : ''}${u.desde && u.desde > d.desde ? `<br><span style="color:${COLORES.accent};font-size:12px;font-weight:700;">Nuevo: desde el ${fechaLarga(u.desde)}</span>` : ''}`)}${td(fmtNum(u.vistas), 'right')}${td(fmtNum(u.clics), 'right')}${td(fmtPct(ctr(u.clics, u.vistas)), 'right', true)}</tr>`)
+    .join('');
+  const tabla =
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${th('Espacio')}${th('Vistas', 'right')}${th('Clics', 'right')}${th('CTR', 'right')}</tr>${filas}` +
+    `<tr>${td('<b>Total</b>')}${td(fmtNum(vistasU), 'right', true)}${td(fmtNum(clicsU), 'right', true)}${td(fmtPct(ctrU), 'right', true)}</tr></table>`;
+  const nota = visibles
+    ? '"Vistas": veces que tu tarjeta estuvo al menos a la mitad en pantalla durante 1 segundo (estándar del mercado).'
+    : '"Vistas": visitas a las páginas donde está tu tarjeta (una aproximación a las impresiones).';
+  const metodo =
+    `Del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}, hora de Buenos Aires. ${nota} "Clics": toques en tu tarjeta, que lleva a tu sitio. CTR = clics ÷ vistas. ` +
+    'Fuente: Google Analytics 4 de www.chehagamos.com, solo personas (sin robots ni pruebas internas) y sin datos personales. Tu link lleva UTM: lo ves también en tu propio Analytics.';
+  return (
+    `<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(`${a.marca} en Che, hagamos · semana del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}`)}</title>` +
+    `<style>@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head>` +
+    `<body style="margin:0;padding:0;background:${COLORES.paper};">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.paper};"><tr><td align="center" style="padding:20px 10px;">` +
+    `<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;">` +
+    `<tr><td style="padding:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.surface};border:1px solid ${COLORES.border};border-radius:18px;border-top:8px solid ${COLORES.brand};"><tr><td style="padding:26px 26px 22px 26px;font-family:${FUENTE};">` +
+    `<img src="${esc(o.logoSrc)}" alt="Che, hagamos" height="34" style="display:block;height:34px;width:auto;border:0;margin-bottom:18px;">` +
+    `<div style="font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${COLORES.accent};">Reporte semanal</div>` +
+    `<div style="font-size:30px;line-height:34px;font-weight:800;letter-spacing:-1px;color:${COLORES.ink};margin:6px 0 6px 0;">${esc(a.marca)} <span style="color:${COLORES.muted};font-weight:600;">×</span> Che, hagamos</div>` +
+    `<div style="font-size:15px;line-height:22px;color:${COLORES.muted};">Semana del ${fechaLarga(d.desde)} al ${fechaLarga(d.hasta)}${a.cupon ? ` · cupón <b style="color:${COLORES.ink};">${esc(a.cupon)}</b>` : ''}</div>` +
+    `</td></tr></table></td></tr>` +
+    `<tr><td style="padding:4px 0 0 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>` +
+    numeroGrande(fmtNum(vistasU), 'Vistas', visibles ? 'de tu tarjeta en pantalla' : 'de las páginas con tu tarjeta', COLORES.accent) +
+    numeroGrande(fmtNum(clicsU), clicsU === 1 ? 'Clic' : 'Clics', 'en tu tarjeta, hacia tu sitio', COLORES.ink) +
+    numeroGrande(fmtPct(ctrU), 'CTR', 'clics ÷ vistas', COLORES.accent) +
+    `</tr></table></td></tr>` +
+    seccion(`Tus espacios hoy (${ubic.length})`, `<div style="font-family:${FUENTE};font-size:14px;line-height:21px;color:${COLORES.ink};margin-bottom:12px;">Tu tarjeta está publicada desde el ${fechaLarga(a.inicio)}, siempre marcada como "Patrocinado". Estos son los espacios que ocupa y cómo rindió cada uno esta semana:</div>` + tabla) +
+    `<tr><td style="padding:10px 6px 0 6px;"><div style="font-family:${FUENTE};font-size:12px;line-height:18px;color:${COLORES.muted};padding:6px 4px;"><b>Cómo medimos.</b> ${metodo}</div></td></tr>` +
+    `<tr><td style="padding:10px 6px 0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${COLORES.ink};border-radius:14px;"><tr><td style="padding:16px 22px;font-family:${FUENTE};color:#f5f5f7;font-size:14px;line-height:21px;">` +
+    `<div style="font-weight:800;font-size:16px;">ClaudiA</div><div style="color:#d4d4d8;">Asistente de IA de Che, hagamos</div>` +
+    `<div style="margin-top:8px;color:#d4d4d8;">¿Querés otro período o ajustar la tarjeta? Respondé este mail.</div>` +
+    `<div style="margin-top:8px;color:#ff7a57;font-weight:700;">${CONTACTO.web} · ${CONTACTO.mail}</div>` +
     `</td></tr></table></td></tr>` +
     `</table></td></tr></table></body></html>`
   );

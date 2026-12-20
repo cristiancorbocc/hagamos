@@ -1,6 +1,8 @@
 // Reporte de rendimiento para un anunciante (dueño, 20/12/2026). Docs: docs/PUBLICIDAD_REPORTES.md.
 //
-//   node scripts/anunciantes/reporte.mjs <anuncianteId> [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD] [--demo] [--borrador]
+//   node scripts/anunciantes/reporte.mjs <anuncianteId> [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD] [--demo] [--borrador] [--onepager]
+//   --onepager (o "formato": "onepager" en el anunciantes.json privado): una página con espacios, vistas, clics y CTR,
+//   sin SEO/GEO ni análisis (dueño, 20/12/2026: el envío semanal a Boardbuster).
 //
 // Trae los números de GA4 (solo personas, mismo filtro que el resto de los reportes), arma el HTML para el cuerpo del mail
 // y el PDF, y los deja FUERA del repo (es público): C:\Users\ACER\HAGAMOS_privado\publicidad\reportes\<id>-<hasta>.*
@@ -15,7 +17,7 @@ import { SOLO_PERSONAS } from '../lib/ga-limpio.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { ANUNCIANTES, anunciantePorId } from '../../src/monetizacion/anunciantes.ts';
 import {
-  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, periodoPorDefecto, renderHtml, rutasARegex, sumarDias,
+  asuntoReporte, completarDias, diasEntre, esFecha, logoSvg, periodoPorDefecto, renderHtml, renderOnePager, rutasARegex, sumarDias,
 } from '../../src/monetizacion/reporteAnunciante.ts';
 
 const args = process.argv.slice(2);
@@ -31,6 +33,7 @@ if (!anunciante) {
   process.exit(1);
 }
 
+const VISIBLES_DESDE = '2026-12-21';
 const hoy = fechaBA();
 const porDefecto = periodoPorDefecto(anunciante, hoy);
 const desde = opt('desde') ?? porDefecto.desde;
@@ -74,7 +77,7 @@ async function datosGA() {
     ...(anunciante.clic.contentType ? [{ filter: { fieldName: 'customEvent:content_type', stringFilter: { matchType: 'EXACT', value: anunciante.clic.contentType } } }] : []),
   ];
   const ga = (body) => gaReport(token, property, { dateRanges: rango, ...body });
-  const [vistasDia, personas, clicsDia, canales, dispositivos, vistasRuta, clicsLabel] = await Promise.all([
+  const [vistasDia, personas, clicsDia, canales, dispositivos, vistasRuta, clicsLabel, visiblesLabel] = await Promise.all([
     ga({ dimensions: [{ name: 'date' }], metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas), limit: 400 }),
     ga({ metrics: [{ name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas) }),
     ga({ dimensions: [{ name: 'date' }], metrics: [{ name: 'eventCount' }], dimensionFilter: conLimpio(...clic), limit: 400 }),
@@ -82,15 +85,24 @@ async function datosGA() {
     ga({ dimensions: [{ name: 'deviceCategory' }], metrics: [{ name: 'activeUsers' }], dimensionFilter: conLimpio(enRutas), limit: 10 }),
     ga({ dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }], dimensionFilter: conLimpio(enRutas), limit: 200 }),
     ga({ dimensions: [{ name: 'customEvent:label' }], metrics: [{ name: 'eventCount' }], dimensionFilter: conLimpio(...clic), limit: 20 }),
+    // Vistas reales de la tarjeta (anuncio_visible, ≥50 % 1 s), medidas desde el 20/12/2026 por ubicación.
+    ga({ dimensions: [{ name: 'customEvent:label' }], metrics: [{ name: 'eventCount' }], limit: 20, dimensionFilter: conLimpio(
+      { filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: 'anuncio_visible' } } },
+      { filter: { fieldName: 'customEvent:item_id', stringFilter: { matchType: 'EXACT', value: anunciante.marca } } },
+    ) }),
   ]);
+  // Las vistas visibles valen si cubren todo el período (la medición arrancó la noche del 20/12/2026).
+  const vistasTipo = desde >= VISIBLES_DESDE ? 'visibles' : 'paginas';
   // Por ubicación: vistas de sus rutas y clics con su label (los clics sin label son de antes del 20/12: Juegos).
   const porUbicacion = (anunciante.ubicaciones ?? []).map((u, i) => {
     const re = new RegExp(rutasARegex(u.rutas));
-    const vistas = vistasRuta.filter((r) => re.test(r.pagePath)).reduce((sum, r) => sum + r.screenPageViews, 0);
+    const vistas = vistasTipo === 'visibles'
+      ? visiblesLabel.filter((r) => r['customEvent:label'] === u.id).reduce((sum, r) => sum + r.eventCount, 0)
+      : vistasRuta.filter((r) => re.test(r.pagePath)).reduce((sum, r) => sum + r.screenPageViews, 0);
     const clicsU = clicsLabel
       .filter((r) => r['customEvent:label'] === u.id || (i === 0 && (!r['customEvent:label'] || r['customEvent:label'] === '(not set)')))
       .reduce((sum, r) => sum + r.eventCount, 0);
-    return { nombre: u.nombre, vistas, clics: clicsU };
+    return { nombre: u.nombre, ruta: u.rutas[0].replace('/*', ''), desde: u.desde, vistas, clics: clicsU };
   });
   const f = (s) => `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
   const clics = new Map(clicsDia.map((r) => [f(r.date), r.eventCount]));
@@ -118,7 +130,7 @@ async function datosGA() {
     }
   }
   return {
-    desde, hasta, porDia, enGoogle,
+    desde, hasta, porDia, enGoogle, vistasTipo,
     personas: personas[0]?.activeUsers ?? 0,
     canales: canales.map((r) => ({ nombre: r.sessionDefaultChannelGroup, sesiones: r.sessions })),
     dispositivos: dispositivos.map((r) => ({ nombre: r.deviceCategory, personas: r.activeUsers })),
@@ -137,7 +149,7 @@ function datosDemo() {
     desde, hasta, porDia, personas: Math.max(1, Math.round(porDia.reduce((s, x) => s + x.vistas, 0) * 0.7)),
     canales: [{ nombre: 'Direct', sesiones: 21 }, { nombre: 'Organic Search', sesiones: 14 }, { nombre: 'Social', sesiones: 9 }],
     dispositivos: [{ nombre: 'mobile', personas: 31 }, { nombre: 'desktop', personas: 12 }],
-    porUbicacion: [{ nombre: 'Juegos', vistas: 14, clics: 1 }, { nombre: 'Planes caseros', vistas: 8, clics: 0 }, { nombre: 'Guía de alquiler de juegos', vistas: 6, clics: 1 }],
+    porUbicacion: (anunciante.ubicaciones ?? []).map((u, i) => ({ nombre: u.nombre, ruta: u.rutas[0].replace('/*', ''), vistas: [14, 8, 6][i] ?? 3, clics: [1, 0, 1][i] ?? 0 })),
     enGoogle: (anunciante.guias ?? []).map((g) => ({ ...g, impresiones: 120, clics: 4, posicion: 14.3 })),
   };
 }
@@ -152,9 +164,10 @@ mkdirSync(carpeta, { recursive: true });
 let privados = {};
 try { privados = JSON.parse(readFileSync(join(privado, 'anunciantes.json'), 'utf8'))[anunciante.id] ?? {}; } catch { /* sin archivo privado: el .txt dice que falta el destinatario */ }
 
-const base = join(carpeta, `${anunciante.id}-${hasta}${flag('demo') ? '-demo' : ''}`);
+const base = join(carpeta, `${anunciante.id}-${hasta}${flag('onepager') || privados.formato === 'onepager' ? '-semanal' : ''}${flag('demo') ? '-demo' : ''}`);
 const logoPng = join(carpeta, 'logo-che-hagamos.png');
-const html = (logoSrc) => renderHtml(datos, anunciante, { logoSrc, generado: hoy });
+const onepager = flag('onepager') || privados.formato === 'onepager';
+const html = (logoSrc) => (onepager ? renderOnePager : renderHtml)(datos, anunciante, { logoSrc, generado: hoy });
 
 let chromium = null;
 try { ({ chromium } = await import('playwright')); } catch { /* sin playwright: solo HTML */ }
@@ -192,7 +205,7 @@ writeFileSync(
     flag('demo') ? 'DATOS DE JUGUETE: NO ENVIAR.' : 'BORRADOR: el dueño aprueba el primer envío de cada anunciante.',
     `Para: ${para}`,
     privados.cc?.length ? `Cc: ${privados.cc.join(', ')}` : 'Cc: (ninguno)',
-    `Asunto: ${asuntoReporte(anunciante, datos)}`,
+    `Asunto: ${onepager ? `${anunciante.marca} en Che, hagamos · semana del ${datos.desde.slice(8)}/${datos.desde.slice(5, 7)} al ${datos.hasta.slice(8)}/${datos.hasta.slice(5, 7)}` : asuntoReporte(anunciante, datos)}`,
     `Cuerpo (HTML): ${base}-correo.html  (logo inline: ${logoPng} como cid:logo)`,
     `Adjunto: ${pdfOk ? `${base}.pdf` : '(sin PDF: falta Chromium)'}`,
     `Saludo sugerido: ${privados.saludo ?? 'Hola:'}`,
