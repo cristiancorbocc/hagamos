@@ -1,0 +1,60 @@
+{
+  "reserva": "Reserva apta para feriados: monumento al aire libre en Palermo, contado con números. Atemporal: sin fechas ni eventos.",
+  "atemporal": true,
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "El Monumento de los Españoles en números: 24 metros en Palermo #Shorts",
+    "description": "El Monumento de los Españoles, en Palermo, mide más de 24 metros, es de mármol con cuatro figuras de bronce y es Monumento Histórico Nacional desde 2019. https://www.chehagamos.com/mapa\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #palermo"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/mapa",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-19",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub con la vara del comercial: el Monumento de los Españoles en números (reserva atemporal).",
+    "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/escultura-la-carta-magna-y-las-cuatro-regiones-argentinas",
+    "https://turismo.buenosaires.gob.ar/es/article/monumentos-en-palermo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Monumento de los Españoles en números",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuánto mide el Monumento de los Españoles? Más de 24 metros. ¡Y es de mármol!\n\nTiene cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata. Fue un regalo de la colectividad española en 1910 y desde 2019 es Monumento Histórico Nacional. Queda en Palermo, al aire libre.\n\n¿Lo viste de cerca alguna vez? Contanos y guardalo. Todos los lugares de la guía en un mapa: link en el perfil.\n\nMúsica: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #palermo #monumentodelosespañoles"
+  },
+  "facebook": {
+    "text": "El Monumento de los Españoles, en Palermo, mide más de 24 metros y es todo de mármol. ¿Lo viste de cerca alguna vez? Tiene cuatro figuras de bronce y es Monumento Histórico Nacional desde 2019. Todos los lugares de la guía, en un mapa: https://www.chehagamos.com/mapa\n\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Monumento de los Españoles en números",
+    "caption": "Más de 24 metros de mármol y 4 figuras de bronce. ¿Lo viste de cerca? Guardalo.\nFotos: Wikimedia Commons (créditos en el video)\nTodos los lugares de la guía en un mapa: link en el perfil. #buenosaires #palermo #datos"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  }
+}
