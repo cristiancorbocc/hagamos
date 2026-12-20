@@ -1,10 +1,10 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 17:53 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 18:01 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 132 | 0 / 1 / 0 | 2.3 % | – | – | – |
+| 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 133 | 0 / 1 / 0 | 2.3 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 134 | 0 / 1 / 0 | 2.2 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 257 | 2 / 0 / 0 | 2.3 % | – | – | – |
