@@ -293,6 +293,10 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 3. Nada repetido: ni planes ni lugares que salieron en los últimos 14 días (la Noche de las Librerías se repitió el 18/12).
 4. Datos verificados en fuente abierta y reciente; si las fuentes no coinciden, se usa la oficial y se atribuye
    («según la Ciudad»), o el dato se saca. Sin precios ni horarios.
+   **Doble chequeo (dueño, 20/12):** antes de entrar a la cola, segunda pasada dato por dato (nombre exacto del lugar,
+   barrio, días, años, cifras, quién hizo qué) contra la fuente, en voz, placas, caption y Threads. Ojo con mezclar
+   dos lugares vecinos: la feria «de Plaza Francia» está en la Plaza Intendente Alvear (el monumento es de la de al
+   lado). Nombre popular sí, pero el lugar se nombra con su nombre oficial.
 5. Fotos **reales** del lugar (Commons o las ya verificadas del sitio en `src/places/photos.ts` y `gallery.ts`). Si solo
    hay fotos ilustrativas o movidas, se cambia el tema (la milonga del 20/12 salió por eso).
 6. Créditos limpios: nombre del autor, sin fechas, sin «I'm the author of this work» ni «(photo)…».

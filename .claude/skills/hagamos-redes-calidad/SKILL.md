@@ -8,6 +8,10 @@ description: Use when producing, reviewing or fixing Che, hagamos social posts (
 Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-media-manager.md`.
 
 ## Reglas
+- **Doble chequeo de datos (dueño, 20/12/2026: «hagas un doble check siempre»)**: ninguna pieza entra a la cola sin
+  una segunda pasada que compare cada dato afirmado (voz, placas, caption, Threads) con la fuente oficial, frase por
+  frase. Un dato que no está tal cual en la fuente, o que mezcla dos lugares (la feria «de Plaza Francia» está en la
+  Plaza Intendente Alvear, no en Plaza Francia), se corrige o se saca. Ver `docs/REDES_MOLDES.md`, punto 4.
 - **Sale solo el video aprobado (dueño, 14/12/2026: «valides absolutamente todo… un relojito»)**: el 14/12 a las 22:00
   salió el comercial con el video viejo del puchero (el robot había pisado el .mp4 y el sello seguía diciendo «aprobado»).
   Cada pieza del dueño lleva en su sello el `sha256` del video aprobado (`pieza-molde.mjs` lo escribe; el horizontal de

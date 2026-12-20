@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: doble chequeo de datos antes de publicar (20/12/2026, dueño: «necesito que hagas un doble check siempre, a ver si la información que estamos subiendo es correcta»)
+
+- Motivo: en la pieza «La feria de Plaza Francia, sin sufrir» (`2026-12-20-3`) la voz dijo «la plaza se llama Francia por un monumento». La feria está en la **Plaza Intendente Alvear**; Plaza Francia (la del monumento «Francia a la Argentina») es la de al lado. Las dos fuentes leídas lo decían bien: el error fue mezclar dos datos verdaderos de dos lugares distintos. Lo ya programado queda como está (dueño).
+- Regla: antes de que una pieza entre a la cola, una segunda pasada compara **cada dato afirmado** (nombre exacto del lugar, plaza o calle, barrio, días, año, cifras, quién hizo o regaló qué) contra la fuente oficial, frase por frase, en voz, placas, caption y texto de Threads. Si un dato no está escrito tal cual en la fuente, o mezcla dos lugares, se corrige o se saca.
+- Nombre popular contra nombre oficial: se puede usar el popular («Feria de Plaza Francia») pero nunca afirmar que el lugar se llama así; si se habla del lugar, va el nombre oficial.
+- Detalle en `docs/REDES_MOLDES.md` (punto 4) y skill `hagamos-redes-calidad`.
+
 ## Boardbuster: ganar el SEO/GEO del alquiler de juegos (20/12/2026, dueño: «intentemos ganarle el SEO y el GEO, llevando adelante el 10 % de descuento»)
 
 - La tarjeta patrocinada va en /juegos, Planes caseros y la guía `/blog/alquiler-de-juegos-de-mesa-en-buenos-aires`; siempre "Patrocinado", `rel=sponsored`, y el patrocinio no cambia el orden ni las recomendaciones de la guía.
