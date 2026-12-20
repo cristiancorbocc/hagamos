@@ -403,6 +403,13 @@ describe('esVisitaReal', () => {
     expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 412, height: 915 })).toBe(true);
   });
 
+  it('no cuenta un navegador con pantalla de 0×0 (automático o escondido, 20/12/2026)', () => {
+    const p = { hostname: 'www.chehagamos.com' };
+    expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 0, height: 0 })).toBe(false);
+    expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 1536, height: 0 })).toBe(false);
+    expect(esVisitaReal(p, { userAgent: ua, webdriver: false }, { width: 1536, height: 864 })).toBe(true);
+  });
+
   it('no cuenta la firma nueva de Meta: 412×915, en inglés y llegando de Facebook o Threads (11/12/2026)', () => {
     const pantalla = { width: 412, height: 915 };
     const en = { userAgent: ua, webdriver: false, language: 'en-US' };

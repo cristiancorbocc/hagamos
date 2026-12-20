@@ -91,6 +91,20 @@ Notas para la próxima vez:
    en la web de GA (≈190 sesiones el 04/12, pantalla 412×823) es el Lighthouse de GitHub, frenado desde el 05/12: los
    filtros de GA no son retroactivos, así que en la web queda hasta que salga de la ventana de 28 días (≈01/01/2027).
 
+7. **Revisión del 20/12/2026** (dueño: "seguir limpiando analytics de bots y de pruebas de Claude"):
+   - Los tres disfraces del lector de Meta ya no entran: 2000×2000 desde el 08/12, 412×915 desde el 12/12 y 440×956
+     desde el 20/12. Desde el 17/12 lo que queda es gente (Buenos Aires y conurbano, Google, Instagram).
+   - **Pantalla 0×0:** 4 sesiones de Buenos Aires de ~18 min en 14 días. Ninguna persona tiene una pantalla sin
+     tamaño: es un navegador automático o escondido (el navegador interno de las revisiones de Claude es el sospechoso).
+     `esVisitaReal` ya no lo mide y `ga-limpio.mjs` lo saca de los reportes, también hacia atrás.
+   - **El navegador interno de Claude en la PC del dueño quedó marcado como equipo** (20/12). Claude en Chrome usa el
+     Chrome del dueño: vale su marca.
+   - **Detector de robots nuevos:** `ga-report.mjs` deja en `latest.json` → `robotsSospechosos` las firmas que pasan
+     el filtro y se portan como robots (≥ 3 sesiones en 7 días, < 20 % de interacción y < 5 s, o pantalla sin tamaño).
+     El parte del orquestador las muestra en amarillo. Al aparecer una: sumar la firma a `esVisitaReal` y a
+     `ga-limpio.mjs`, con test, y anotarla acá.
+   - Restos sueltos (China, ciudad desconocida, 0 s): no cuentan en el número principal (sesiones con interacción).
+
 ## 4. Cómo mirar los números desde hoy
 
 - **Número de verdad**: sesiones con interacción en `www.chehagamos.com` (no "sesiones" ni "usuarios" a secas).

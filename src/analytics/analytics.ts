@@ -38,6 +38,9 @@ export function esVisitaReal(
   // Pantalla de 2000×2000: la firma del lector de Meta (69 sesiones de "redes" en 14 días, todas desde centros de
   // datos de EE. UU., Irlanda y Suecia, en el minuto en que salía cada publicación). Ninguna pantalla real mide eso.
   if (scr && scr.width === 2000 && scr.height === 2000) return false;
+  // Pantalla de 0×0 (20/12/2026): 4 sesiones de Buenos Aires de ~18 min en 14 días. Ninguna persona tiene una pantalla
+  // sin tamaño: es un navegador automático o escondido (como el navegador interno de las revisiones de Claude).
+  if (scr && (scr.width === 0 || scr.height === 0)) return false;
   // Firma nueva del lector de Meta (11/12/2026, GA4 desde el 25/11): 88 "visitas" de Facebook y Threads con Android,
   // pantalla de 412×915 e idioma inglés, todas desde centros de datos de Meta (Luleå, Prineville, Forest City, Altoona,
   // Fort Worth, Dublín). Con esa pantalla la gente real llega en castellano y desde Google: solo se frena la combinación.

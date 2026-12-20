@@ -10,7 +10,7 @@
 import { createSign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { agruparFuentes } from './lib/fuentes-trafico.mjs';
-import { LIMPIO } from './lib/ga-limpio.mjs';
+import { LIMPIO, firmasSospechosas } from './lib/ga-limpio.mjs';
 import { metaConGa, metaDelMes, pacing } from './lib/goal.mjs';
 import { seguimientoGsc } from './lib/experimentos.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
@@ -328,6 +328,16 @@ try {
   metaDelMesActual = metaDelMes(mesMeta);
 }
 
+// Robots nuevos (dueño, 20/12/2026): firmas que pasan el filtro y se portan como robots (ver firmasSospechosas).
+const robotsSospechosos = firmasSospechosas(
+  await report(token, {
+    dateRanges: range(7),
+    dimensions: ['country', 'city', 'screenResolution', 'language'].map((name) => ({ name })),
+    metrics: ['sessions', 'engagedSessions', 'averageSessionDuration'].map((name) => ({ name })),
+    ...top(200, 'sessions'),
+  }).catch((e) => (console.log(`::warning::Detector de robots sin datos: ${e.message}`), [])),
+);
+
 const out = {
   generatedAt: new Date().toISOString(),
   // Meta (dueño, 17/12/2026): 2.000 sesiones en diciembre (antes 5.000 y 10.000); desde enero 2027, las del mes anterior + 20 % (scripts/lib/goal.mjs).
@@ -336,6 +346,8 @@ const out = {
   note: 'Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.',
   // Lo que GA muestra sin filtrar (28 días), para ver cuánto ruido se sacó.
   bruto28: bruto28 ? { ...bruto28, personasPct: bruto28.sessions ? Math.round(((totals28[0]?.sessions ?? 0) / bruto28.sessions) * 100) : null } : null,
+  // Firmas que parecen robots y todavía se cuelan (7 días). Vacío = limpio. Las mira el parte del orquestador.
+  robotsSospechosos,
   last7: totals7[0] ?? null,
   last28: totals28[0] ?? null,
   daily,

@@ -42,3 +42,10 @@ ssrComponents.English = EnglishRoute;
 ssrComponents.Nearby = AgendaNearby;
 ssrComponents.Ideas = IdeasPage;
 ssrComponents.Idea = IdeaDetailPage;
+
+// jsdom dice que la pantalla mide 0×0, y desde el 20/12/2026 esVisitaReal no mide pantallas sin tamaño (robots y
+// navegadores escondidos). Los tests simulan un celular común, como una persona real.
+if (typeof screen !== 'undefined' && screen.width === 0) {
+  Object.defineProperty(screen, 'width', { configurable: true, value: 390 });
+  Object.defineProperty(screen, 'height', { configurable: true, value: 844 });
+}

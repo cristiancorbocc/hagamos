@@ -254,6 +254,10 @@ export function kpis(latest, antes = null) {
   }
   if (l7.engagementRate != null && l7.engagementRate < 0.6) alertas.push(`Interacción baja: ${Math.round(l7.engagementRate * 100)} % (meta ≥ 60 %).`);
   if (!latest.searchConsole) alertas.push('Search Console no respondió: sin datos de búsquedas de Google.');
+  // Robots nuevos que pasan el filtro (20/12/2026): amarillo hasta sumar la firma a esVisitaReal y a ga-limpio.mjs.
+  for (const r of (latest.robotsSospechosos ?? []).slice(0, 3)) {
+    alertas.push(`Posible robot en Analytics: pantalla ${r.pantalla}, ${r.idioma}, ${r.pais} (${r.ciudades?.join(', ') || 'sin ciudad'}): ${r.sesiones} sesiones, ${r.interaccion} % con interacción, ${r.segundosPromedio} s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md).`);
+  }
   return { estado: rojo ? ROJO : alertas.length ? AMARILLO : VERDE, filas, alertas };
 }
 
