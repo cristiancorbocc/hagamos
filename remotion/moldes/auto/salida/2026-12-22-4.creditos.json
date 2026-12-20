@@ -1,0 +1,27 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Mateus S. Figueiredo",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Centro Cultural Borges - Pabellón I.JPG"
+  },
+  "v1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Centro Cultural Rojas - 20130313 131730.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Aggressor",
+  "credito": "Música: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
