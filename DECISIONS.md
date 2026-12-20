@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: aprender, rotar y una versión por red (19/12/2026, dueño: «Que haya un aprendizaje y un conocimiento acumulativo de nuestra audiencia», «No quiero que tengas reglas sobre qué poner… quiero que aprendas» y «una forma diferente de armar el mismo contenido para TikTok, para Instagram y para YouTube»)
+
+- Cada día 6 moldes distintos; sin topes semanales (A o B puede salir todos los días). Primero se exploran los moldes
+  con menos datos para medirlos todos; después ~70/30 según seguidores (`moldes-pesos.json`).
+- Los lunes se ajustan los moldes que flojean y se proponen o arman moldes nuevos con lo que funcionó.
+- Ritmo: voz a +18 % y nada lento al arranque.
+- Próximo: tres cortes por pieza (TikTok más corto y rápido, Instagram como hoy, YouTube más explicativo), medidos por
+  separado. Detalle en `docs/REDES_MOLDES.md`, «Aprender y rotar».
+
 ## Los 3 de hoy se renuevan a las 00:00 (19/12/2026, dueño: «Quiero que actualices los 3 planes a las 00.00hs de todos los días»)
 
 - La portada se arma con la fecha del momento del build: sin un build después de la medianoche, el HTML (lo que ve Google y lo primero que ve la gente) seguía con los planes de ayer hasta el próximo commit.

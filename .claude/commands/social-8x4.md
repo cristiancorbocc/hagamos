@@ -9,7 +9,7 @@ el 04/12/2026.
 ## 1. Turnos y archivos (hora de Buenos Aires)
 
 > Dueño, 13/12/2026 (tarde): del 14/12 al 31/12 vuelven los 6 turnos (08:00, 12:30, 15:30, 18:30, 20:30, 22:00) y desde el 01/01/2027 quedan 4 (08:00, 15:30, 18:30, 22:00). Los 6 moldes de video aprobados ese día (`docs/REDES_MOLDES.md`) son la forma de trabajo: una pieza con `"molde"` y `"piezaDelDueno"` ya tiene su video hecho y **no se toca ni se reemplaza**; los turnos sin molde los sigue cubriendo esta rutina.
-> **Solo moldes desde el 16/12/2026** (dueño, 14/12/2026: «no quiero más formatos viejos»): esta rutina **ya no escribe piezas** de formato viejo en `content/social/cola/` para fechas desde el 16/12, ni reservas para esos días. Un turno sin molde queda vacío (`validate.mjs` y `publish.mjs` frenan cualquier pieza sin `molde` + `piezaDelDueno`: `esFormatoViejo`). Lo que sigue haciendo: Threads de texto, respuestas, métricas y el registro. Los moldes los arma una sesión con Remotion (`docs/REDES_MOLDES.md`, «Cómo sale un molde hoy»). **Desde el 18/12/2026 se arman solos** (`moldes-auto.yml`) y **rotan** (dueño 19/12: «No quiero que salgan siempre los mismos»): cada día 6 moldes distintos y A o B solo 2 días por semana; reglas en `docs/REDES_MOLDES.md`, «Rotación de moldes»: el contenido de cada turno tiene que estar listo **48 h antes** y pasar la «Lista de control» de `docs/REDES_MOLDES.md`; desde el 21/12 sin ok del dueño (abajo).
+> **Solo moldes desde el 16/12/2026** (dueño, 14/12/2026: «no quiero más formatos viejos»): esta rutina **ya no escribe piezas** de formato viejo en `content/social/cola/` para fechas desde el 16/12, ni reservas para esos días. Un turno sin molde queda vacío (`validate.mjs` y `publish.mjs` frenan cualquier pieza sin `molde` + `piezaDelDueno`: `esFormatoViejo`). Lo que sigue haciendo: Threads de texto, respuestas, métricas y el registro. Los moldes los arma una sesión con Remotion (`docs/REDES_MOLDES.md`, «Cómo sale un molde hoy»). **Desde el 18/12/2026 se arman solos** (`moldes-auto.yml`) y **rotan** (dueño 19/12): cada día 6 moldes distintos, explorando primero los que tienen menos datos; `docs/REDES_MOLDES.md`, «Aprender y rotar»: el contenido de cada turno tiene que estar listo **48 h antes** y pasar la «Lista de control» de `docs/REDES_MOLDES.md`; desde el 21/12 sin ok del dueño (abajo).
 > **Moldes 100% autónomos desde el 21/12/2026** (dueño, 18/12/2026: «A partir de todo el contenido nuevo que se arme
 > debería salir sin mi aprobación. El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad
 > es aumentar seguidores en todas las redes»). Lo aprobado por el dueño llega hasta el domingo 20/12; **desde el lunes
@@ -24,9 +24,14 @@ el 04/12/2026.
 >    y, en el mismo commit, `content/social/cola/<stem>.json` (el «borrador de cola» del brief va directo acá, con
 >    `piezaDelDueno.aprobada` = fecha en que el dueño aprobó ese molde y `revision: { "por": "robot", "fecha": <hoy> }`
 >    en lugar de `aprobadaVideo`). `moldes-auto.yml` arma el video y lo pasa a la cola solo.
-> 3. **Qué molde y qué tema:** leé `content/social/datos/moldes-pesos.json` (aprende de los seguidores que trae cada
->    pieza): ~70 % de los turnos a lo que más seguidores sumó y ~30 % a explorar, respetando ≤2 por molde por día y
->    nada repetido en 14 días. La meta de cada pieza es que la vea y la siga gente que todavía no nos sigue
+> 3. **Qué molde y qué tema (dueño 19/12: «Que haya un aprendizaje y un conocimiento acumulativo de nuestra audiencia…
+>    si repetimos mucho 1, 2, 3 moldes, hay algunos que no van a salir y no vamos a tener información»):** cada día 6
+>    moldes **distintos** (nunca el mismo dos veces en el día; ninguno tiene tope semanal, A o B puede salir todos los
+>    días). Leé `content/social/datos/moldes-pesos.json`: mientras un molde tenga menos de 4 piezas medidas, entra
+>    primero (explorar para tener datos de todos); con datos de todos, ~70 % de los turnos a lo que más seguidores sumó
+>    y ~30 % a explorar. Nada repetido en 14 días. Los lunes, con los números de la semana: ajustá los moldes que
+>    flojean (gancho, ritmo, duración) y proponé o armá moldes nuevos a partir de lo que funcionó (`docs/REDES_MOLDES.md`,
+>    «Aprender y rotar»). La meta de cada pieza es que la vea y la siga gente que todavía no nos sigue
 >    (skill `hagamos-redes-alcance`).
 > 3b. **Mejora semanal (dueño, 19/12/2026: «usemos eso para ir mejorando el contenido semanalmente con los aprendizajes»).**
 >    Antes de escribir, leé `content/social/datos/LEARNINGS.md` (se actualiza en cada turno): «Semana contra semana»,

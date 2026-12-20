@@ -43,7 +43,8 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
   const { fps } = useVideoConfig();
   const fin = c.a.dias[0];
   const g = c.gancho;
-  const t0 = 0.15, t1 = Math.max(t0 + 0.6, g.tSello - 0.25);
+  // El ticket se imprime rápido, a ritmo (dueño 19/12: «al principio va muy lento, el tic, tic, tic»).
+  const t0 = 0.1, t1 = Math.min(t0 + 1.1, Math.max(t0 + 0.6, g.tSello - 0.25));
   const filas: React.ReactNode[] = [
     <div key="h" style={{ textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 62, color: TIN }}>Che, hagamos<span style={{ color: NAR }}>.</span></div>,
     <div key="f" style={{ textAlign: 'center', fontFamily: F, fontWeight: 700, fontSize: 30, letterSpacing: '0.16em', color: TIN, opacity: 0.7 }}>{g.fecha ?? 'FINDE · 18 AL 20 DE DICIEMBRE'}</div>,

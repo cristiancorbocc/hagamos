@@ -47,7 +47,8 @@ function controlarRepetidos(s) {
 
 /** Rotación de moldes (dueño 19/12: «Estás repitiendo el molde de A vs B mucho, trabajamos en 10 moldes diferentes»):
  *  un molde no se repite en el mismo día y A o B sale como mucho 2 veces en cualquier semana. */
-const TOPE_SEMANA = { 'a-o-b': 2 };
+// Sin topes semanales (dueño 19/12: «No hace falta que lo limites, puede salir una vez por día»).
+const TOPE_SEMANA = {};
 function controlarRotacion(s) {
   const hoy = s.stem.slice(0, 10), dia = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
   const moldes = new Map(); // stem → molde (la cola y las piezas que se están armando)

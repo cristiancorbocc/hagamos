@@ -8,7 +8,7 @@
   "titulo": "Malt Shop Bop",
   "credito": "Música: «Malt Shop Bop», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+12%",
+ "rate": "+18%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
@@ -44,38 +44,38 @@
   {
    "k": "reveal",
    "gap": 0.35,
-   "minBeats": 6,
+   "minBeats": 5,
    "texto": "San Isidro. El ramal Tigre del Mitre te deja en la estación y el casco está a una cuadra. Tres planes para hacer."
   },
   {
    "k": "uno",
    "gap": 0.35,
-   "minBeats": 7,
+   "minBeats": 5,
    "texto": "Uno: la Catedral, neogótica, de 1898, frente a la plaza Mitre."
   },
   {
    "k": "dos",
    "gap": 0.35,
-   "minBeats": 7,
+   "minBeats": 5,
    "texto": "Dos: la plaza Mitre, armada en dos niveles sobre la barranca. Sentate y bajá un cambio."
   },
   {
    "k": "tres",
    "gap": 0.35,
-   "minBeats": 7,
+   "minBeats": 5,
    "texto": "Tres: Villa Ocampo, la casa de Victoria Ocampo, hoy de la UNESCO."
   },
   {
    "k": "tip",
    "gap": 0.35,
-   "minBeats": 6,
+   "minBeats": 5,
    "texto": "El dato: antes de salir, mirá si el ramal Tigre anda, porque cada tanto tiene obras."
   },
   {
    "k": "fin",
    "pad": 0.1,
    "gap": 0.35,
-   "minBeats": 6,
+   "minBeats": 5,
    "texto": "Guardalo y escapate sin auto."
   },
   {

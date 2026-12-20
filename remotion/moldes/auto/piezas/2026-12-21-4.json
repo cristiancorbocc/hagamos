@@ -8,7 +8,7 @@
   "titulo": "Hep Cats",
   "credito": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+12%",
+ "rate": "+18%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
@@ -63,7 +63,7 @@
    "k": "v1",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 6,
+   "minBeats": 5,
    "texto": "Verdad. En 1928 unos taxistas en crisis llenaron el auto y salieron de Primera Junta. Así nació el bondi."
   },
   {
@@ -76,7 +76,7 @@
    "k": "v2",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 6,
+   "minBeats": 5,
    "texto": "Mito. Una carta de 1814 ya pedía dulce de leche. La olla quemada de Cañuelas es leyenda."
   },
   {
@@ -89,7 +89,7 @@
    "k": "v3",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 6,
+   "minBeats": 5,
    "texto": "Ni uno ni otro. Biro era húngaro y la patentó allá en 1938, pero la terminó en Buenos Aires en 1943."
   },
   {

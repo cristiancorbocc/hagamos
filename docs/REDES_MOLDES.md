@@ -242,14 +242,41 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
   cada video armado contra la lista de control y corrige sola (`.claude/commands/social-8x4.md`). La cola lleva
   `revision: { por: "robot", fecha }`. Hasta el 20/12 inclusive, lo aprobado por el dueño.
 
+## Aprender y rotar (19/12/2026, dueño: «Rotá los moldes» y «No quiero que tengas reglas sobre qué poner o qué no poner… quiero que aprendas»)
+
+La idea: conocer de forma acumulativa qué le funciona a nuestra audiencia. Para eso todos los moldes tienen que salir y
+medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
+
+- **Cada día 6 moldes distintos.** Nunca el mismo molde dos veces en el día (`controlarRotacion` en `auto-pieza.mjs`
+  lo frena). Ningún molde tiene tope semanal: A o B puede salir todos los días.
+- **Explorar primero:** mientras un molde tenga menos de 4 piezas medidas en `content/social/datos/moldes-pesos.json`,
+  entra antes que los demás. Con datos de todos: ~70 % de los turnos a lo que más seguidores suma, ~30 % a explorar.
+- **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
+  partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
+- **Ritmo siempre (dueño 19/12: «al principio va muy lento… tiene que tener ritmo»):** voz a +18 %, nada de esperas
+  largas al arranque (el ticket de Gratis se imprime en ~1 s), escenas cortas.
+- Conectados al robot: Sin sufrir (`guia`), Ciudad en números (`numeros`), Gratis y bueno y Se termina (`gratis`, con
+  `etiqueta`, `total` y `remate`), Escapada sin auto (`escapada`), ¿Mito o verdad? (`mito`) y A o B (`duelo`). Falta
+  conectar: ¿De qué barrio es?, El barrio que no te contaron, La historia detrás, Plan según el cielo y Armá tu salida.
+- Las piezas que salen de la grilla no se borran: quedan en `remotion/moldes/auto/guardadas/`.
+- **Cada red, su versión (dueño 19/12: «que no todo el contenido sea lo mismo para todas las redes… una forma diferente
+  de armar el mismo contenido para TikTok, para Instagram y para YouTube»).** Ese día Instagram rondaba 80 seguidores y
+  TikTok 23. El mismo tema y los mismos datos, armados distinto por red, y medidos por separado para aprender qué
+  funciona en cada una. Punto de partida (se ajusta con los números):
+  - **TikTok:** más corto (20–30 s), gancho en el primer segundo con texto grande, cortes más rápidos, voz a +22 %,
+    pregunta que invite a comentar.
+  - **Instagram:** la versión actual (la que viene funcionando), portada cuidada para el feed y cierre para guardar.
+  - **YouTube Shorts:** un poco más larga y explicativa (35–50 s), título que se busca, un dato extra y cierre que
+    invite a suscribirse.
+  - Cómo se arma: una pieza de contenido, tres cortes (`variantes` por red en la pieza; el robot renderiza los tres y
+    `publish.mjs` sube a cada red el suyo). Hasta que esté, todas usan el mismo video.
+
 ## Lista de control de cada video (la pasa la rutina desde el 21/12; 18/12/2026, dueño: «Documentá todo… para no tener yo que corregir otra vez los mismos puntos»)
 
 Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sale**: se arregla primero.
 
 **Tiempos**
-0. **Rotación de moldes (dueño 19/12: «Estás repitiendo el molde de A vs B mucho, trabajamos en 10 moldes diferentes»):**
-   un molde no se repite en el mismo día y A o B sale como mucho 2 veces por semana; se reparten los 10+ moldes
-   (`controlarRotacion` en `auto-pieza.mjs` frena la pieza que lo rompa).
+0. **Rotación (dueño 19/12):** 6 moldes distintos por día, explorando primero los que tienen menos datos («Aprender y rotar»).
 1. Contenido listo y revisado **48 h antes** de publicarse, en los horarios pactados (08:00, 12:30, 15:30, 18:30, 20:30 y
    22:00 hasta el 31/12; desde el 01/01/2027 08:00, 15:30, 18:30 y 22:00). Ningún turno vacío.
 2. Proceso automático: no depende de la compu del dueño ni de que él haga algo a mano.

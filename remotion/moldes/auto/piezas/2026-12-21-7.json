@@ -7,7 +7,7 @@
   "titulo": "Funkorama",
   "credito": "Música: «Funkorama», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+12%",
+ "rate": "+18%",
  "zonaAbajo": 420,
  "fuentes": [
   "https://teatrocolon.org.ar/produccion/un-sueno-navideno/ (leída por la curaduría: funciones el 19, 20 y 22/12; la última, martes 22 a las 15)",
@@ -242,7 +242,7 @@
  "segmentos": [
   {
    "k": "gancho",
-   "texto": "¿Dejás todo para último momento? Tres planes que se terminan esta semana y no vuelven."
+   "texto": "¿Todo para último momento? Tres planes que se terminan y no vuelven."
   },
   {
    "k": "mar",
