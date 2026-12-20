@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "18:30",
+  "pillar": "Agenda",
+  "molde": "se-termina",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes que se terminan esta semana en Buenos Aires #Shorts",
+    "description": "Disney Celebra en el Movistar Arena (última función el miércoles 23), Vivaldi a la luz de las velas en el Teatro Margarita Xirgu (domingo 27) y la San Silvestre (jueves 31). Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: BugWarp (CC BY-SA 4.0), Banfield (CC BY-SA 2.5 ar), Rodseide (CC BY-SA 4.0), Green Mostaza (CC BY 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/agenda",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-20",
+    "que": "Molde 1 «Se termina» aprobado por el dueño, armado solo en GitHub con la vara del comercial: 3 planes que se terminan entre el 23 y el 31 de diciembre.",
+    "musica": "Música: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "aprobadaVideo": "2026-12-18"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/disney-celebra-una-navidad-inolvidable",
+    "https://feverup.com/m/740545",
+    "https://sansilvestrebuenosaires.com/2026/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes que se terminan",
+      "subtitle": "Del 23 al 31 de diciembre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sin plan para esta semana? Tres cosas que se terminan y no vuelven.\n\nMiércoles 23: la última función de Disney Celebra, en el Movistar Arena (Villa Crespo).\nDomingo 27: Vivaldi a la luz de las velas, en el Teatro Margarita Xirgu (San Telmo).\nJueves 31: la San Silvestre cierra el año, con largada en Av. 9 de Julio y Perón.\n\nGuardalo y contame cuál vas. Confirmalo en la fuente antes de ir. Link en el perfil: chehagamos.com\n\nMúsica: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: BugWarp (CC BY-SA 4.0), Banfield (CC BY-SA 2.5 ar), Rodseide (CC BY-SA 4.0), Green Mostaza (CC BY 4.0), Wikimedia Commons.\n\n#buenosaires #agenda #planes"
+  },
+  "facebook": {
+    "text": "Tres planes que se terminan. Disney Celebra en el Movistar Arena (última función, miércoles 23), Vivaldi a la luz de las velas en el Teatro Margarita Xirgu (domingo 27) y la San Silvestre (jueves 31). Contame cuál vas. https://www.chehagamos.com/agenda"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes que se terminan",
+    "caption": "¿Sin plan? Se terminan esta semana. Guardalo. Link en el perfil: la agenda de Buenos Aires en chehagamos.com #buenosaires #agenda #planes"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 4,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  }
+}

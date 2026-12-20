@@ -1,0 +1,315 @@
+{
+ "stem": "2026-12-22-7",
+ "molde": "se-termina",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Mesmerize",
+  "credito": "Música: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/disney-celebra-una-navidad-inolvidable (leída 20/12/2026: Movistar Arena, Humboldt 450, Villa Crespo; el 22 hay funciones a las 15 y a las 20 y la última es el miércoles 23/12 a las 20)",
+  "https://feverup.com/m/740545 (leída 20/12/2026: Candlelight, Las cuatro estaciones de Vivaldi, Teatro Margarita Xirgu, Chacabuco 875; la única fecha de diciembre que figura es el domingo 27 a las 18, dura 60 minutos)",
+  "https://sansilvestrebuenosaires.com/2026/ (leída 20/12/2026: San Silvestre Buenos Aires el 31/12/2026, largada en Av. 9 de Julio y Perón; retiro de kit el lunes 28 y el martes 29)"
+ ],
+ "cierre": "Contame cuál vas. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "QUE SE TERMINAN"
+  ],
+  "en": [
+   "Tres",
+   "terminan"
+  ],
+  "sello": "ÚLTIMOS DÍAS",
+  "enSello": "vuelven",
+  "fecha": "SE TERMINAN · 23 AL 31 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Miércoles",
+   "Domingo",
+   "Jueves"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Contame cuál vas",
+   "en los comentarios"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "dis1": {
+   "file": "Movistar Arena junio de 2025 - BugWarp 01.jpg"
+  },
+  "dis2": {
+   "file": "Movistar Arena junio de 2025 - BugWarp 02.jpg"
+  },
+  "xir1": {
+   "file": "Teatro Margarita Xirgu.jpg"
+  },
+  "xir2": {
+   "file": "Casal de Catalunya - Escalera Central.jpg"
+  },
+  "sil1": {
+   "file": "Obelisco de Buenos Aires (2), AA 2014.jpg"
+  },
+  "sil2": {
+   "file": "Obelisco de Buenos Aires (1), AA 2014.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "23",
+   "lugar": "Movistar / Arena",
+   "barrio": "Villa Crespo",
+   "que": "Disney Celebra · última función",
+   "punto": [
+    -34.5933,
+    -58.4437
+   ],
+   "claves": [
+    "Disney",
+    "última"
+   ],
+   "planos": [
+    {
+     "foto": "dis1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "dis2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "dis1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42000000000000004,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Teatro / Xirgu",
+   "barrio": "San Telmo",
+   "que": "Vivaldi a la luz de las velas",
+   "punto": [
+    -34.6188,
+    -58.3733
+   ],
+   "claves": [
+    "Vivaldi",
+    "velas"
+   ],
+   "planos": [
+    {
+     "foto": "xir1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "xir2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "xir1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42000000000000004,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "JUEVES",
+   "corto": "JUE",
+   "num": "31",
+   "lugar": "San / Silvestre",
+   "barrio": "San Nicolás",
+   "que": "Carrera de fin de año",
+   "punto": [
+    -34.6037,
+    -58.3816
+   ],
+   "claves": [
+    "Silvestre",
+    "cierra"
+   ],
+   "planos": [
+    {
+     "foto": "sil1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "sil2",
+     "a": {
+      "x": 0.35,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.35,
+      "y": 0.42000000000000004,
+      "w": 0.25
+     }
+    },
+    {
+     "foto": "sil1",
+     "a": {
+      "x": 0.65,
+      "y": 0.55,
+      "w": 0.32
+     },
+     "b": {
+      "x": 0.65,
+      "y": 0.52,
+      "w": 0.26
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Sin plan para esta semana? Tres cosas que se terminan y no vuelven."
+  },
+  {
+   "k": "mie",
+   "texto": "Miércoles: la última función de Disney Celebra, en el Movistar Arena."
+  },
+  {
+   "k": "dom",
+   "texto": "Domingo: Vivaldi a la luz de las velas, en el Teatro Margarita Xirgu."
+  },
+  {
+   "k": "jue",
+   "texto": "Jueves: la San Silvestre cierra el año, con largada en la Nueve de Julio."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres, con fecha de vencimiento."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
+  }
+ ],
+ "etiqueta": "ÚLTIMO",
+ "total": [
+  "DESPUÉS",
+  "NO VUELVEN"
+ ],
+ "remate": "LAS 3, CON FECHA",
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "bloques": [
+    "¿Sin plan? Tres cosas que se terminan.",
+    "Miércoles: Disney Celebra, última función.",
+    "Domingo: Vivaldi a la luz de las velas.",
+    "Jueves: la San Silvestre cierra el año.",
+    "Los tres, con fecha. Se terminan.",
+    "Guardalo. chehagamos punto com"
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer en Buenos Aires esta semana? Tres planes que se terminan y no vuelven."
+    },
+    {
+     "k": "mie",
+     "texto": "Miércoles: la última función de Disney Celebra, en el Movistar Arena, en Villa Crespo."
+    },
+    {
+     "k": "dom",
+     "texto": "Domingo: Vivaldi a la luz de las velas, en el Teatro Margarita Xirgu, en San Telmo. Dura una hora."
+    },
+    {
+     "k": "jue",
+     "texto": "Jueves: la San Silvestre cierra el año, con largada en la Nueve de Julio, a la altura del Obelisco."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo, suscribite y mirá el próximo. chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
