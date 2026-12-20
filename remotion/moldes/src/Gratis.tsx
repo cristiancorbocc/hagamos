@@ -62,7 +62,7 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 60% at 50% 55%, #2a2723, ${TIN})` }}>
       <div style={{ position: 'absolute', top: 120, left: 70, right: 70 }}>
         {g.lineas.map((l, i) => f >= Math.round(g.tiempos[i] * fps) - 1 && (
-          <div key={i}><Letras texto={l} desde={Math.round(g.tiempos[i] * fps) - 1} size={l.length > 11 ? 104 : 128} color={i === g.lineas.length - 1 ? SOL : '#fff'} paso={0.6} /></div>
+          <div key={i}><Letras texto={l} desde={Math.round(g.tiempos[i] * fps) - 1} size={Math.min(128, Math.round(1300 / l.length))} color={i === g.lineas.length - 1 ? SOL : '#fff'} paso={0.6} /></div>
         ))}
       </div>
       <div style={{ position: 'absolute', top: 560 + sale * 1400, left: 90, width: 900, transform: `translate(${tx}px, ${ty}px) rotate(${-1.5 + sale * 8}deg)` }}>
@@ -117,7 +117,7 @@ const DiaEscena: React.FC<{ c: CorteG; d: Dia; desde: number; dur: number }> = (
       </div>
       <div style={{ position: 'absolute', left: 60, right: 60, bottom: c.zonaAbajo + 200, transform: `translateY(${(1 - info) * 60}px)`, opacity: info }}>
         <div style={{ display: 'inline-block', background: PAP, color: TIN, fontFamily: F, fontWeight: 800, fontSize: 38, padding: '8px 22px 12px', borderRadius: 12, marginBottom: 16 }}>{d.que}</div>
-        <div style={{ fontFamily: F, fontWeight: 900, fontSize: d.lugar.length > 16 ? 84 : 100, lineHeight: 0.95, letterSpacing: -3, color: '#fff', textShadow: '0 10px 40px rgba(0,0,0,0.6)' }}>{d.lugar}</div>
+        <div style={{ fontFamily: F, fontWeight: 900, fontSize: d.lugar.length > 16 ? 84 : 100, lineHeight: 0.95, letterSpacing: -3, color: '#fff', textShadow: '0 10px 40px rgba(0,0,0,0.6)' }}>{d.lugar.split(' / ').map((x, i) => <div key={i}>{x}</div>)}</div>
         <div style={{ fontFamily: F, fontWeight: 800, fontSize: 46, color: SOL, marginTop: 6, textShadow: '0 6px 24px rgba(0,0,0,0.6)' }}>{d.barrio}{d.nota ? <span style={{ color: '#fff', fontWeight: 700, fontSize: 32 }}>{'  ·  ' + d.nota}</span> : null}</div>
       </div>
       <div style={{ position: 'absolute', left: 40, bottom: c.zonaAbajo + 8, fontFamily: F, fontWeight: 700, fontSize: 17, color: '#fff', opacity: 0.6 }}>{pl.credito}</div>
@@ -191,7 +191,7 @@ const MapaCiudad: React.FC<{ c: CorteG; m: MapaG; dur: number }> = ({ c, m, dur 
         );
       })}
       {f >= gr && (
-        <div style={{ position: 'absolute', top: 1310, width: '100%', textAlign: 'center', transform: `rotate(-6deg) scale(${interpolate(sello, [0, 1], [3, 1])})`, opacity: Math.min(1, sello * 3) }}>
+        <div style={{ position: 'absolute', top: 1150, width: '100%', textAlign: 'center', transform: `rotate(-6deg) scale(${interpolate(sello, [0, 1], [3, 1])})`, opacity: Math.min(1, sello * 3) }}>
           <Cromatico fuerza={16}>
             <span style={{ display: 'inline-block', fontFamily: F, fontWeight: 900, fontSize: 100, letterSpacing: -4, color: TIN, background: SOL, padding: '4px 40px 16px', whiteSpace: 'nowrap', borderRadius: 22,
               boxShadow: '0 40px 100px rgba(0,0,0,0.6)' }}>{c.remate ?? 'LAS 3, GRATIS'}</span>
@@ -212,7 +212,7 @@ const Guarda: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
   const llena = interpolate(f, [14, 24], [0, 1], clamp);
   const al = spring({ frame: f - 10, fps, config: { damping: 13, stiffness: 150 } });
   const iris = interpolate(f, [dur - 14, dur], [130, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
-  const tam = Math.min(200, Math.round(900 / (c.guarda[0].length * 0.66)));
+  const tam = Math.min(200, Math.round(820 / (c.guarda[0].length * 0.66)));
   return (
     <AbsoluteFill style={{ background: TIN }}>
       <AbsoluteFill style={{ clipPath: `circle(${iris}% at 50% 45%)`, background: NAR }}>
