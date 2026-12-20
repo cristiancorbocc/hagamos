@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-19T15:03:18.240Z",
+  "fecha": "2026-12-20T09:59:47.722Z",
   "pages": [
     "/",
     "/agenda",
@@ -31,8 +31,5 @@
     "/en/whats-on",
     "/en/day-trips"
   ],
-  "problems": [
-    "/ (celular, claro): error en consola: Failed to load resource: the server responded with a status of 404 ()",
-    "/ (celular, claro): error en consola: Failed to load resource: the server responded with a status of 404 ()"
-  ]
+  "problems": []
 }
