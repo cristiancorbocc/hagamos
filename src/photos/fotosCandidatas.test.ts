@@ -74,7 +74,7 @@ describe('Commons con fetch simulado', () => {
     expect(r.map((c: { archivo: string }) => c.archivo).sort()).toEqual(['geo.jpg', 'nombre.jpg']);
     expect(urls[0]).toContain('ggsradius=200');
     expect(urls[0]).toContain('ggsnamespace=6');
-    expect(decodeURIComponent(urls[1])).toContain('filetype:bitmap');
+    expect(decodeURIComponent(urls[1] ?? "")).toContain('filetype:bitmap');
     await expect(buscarPorCoordenadas([0, 0], { fetchImpl: (async () => ({ ok: false, status: 500 })) as unknown as typeof fetch })).rejects.toThrow('500');
   });
 });
