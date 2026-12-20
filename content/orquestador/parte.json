@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-19T14:42:22.285Z",
+  "generadoEn": "2026-12-20T02:35:40.519Z",
   "fecha": "2026-12-19",
-  "hora": "11:42",
+  "hora": "23:35",
   "general": "🔴",
   "senales": [
     {
@@ -25,8 +25,8 @@
       "area": "Contenido",
       "nombre": "Curador de Escapadas (01:00)",
       "arregla": "curador-escapadas",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 36 h"
     },
     {
       "id": "curador-gastronomico",
@@ -97,8 +97,8 @@
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 41 h"
     },
     {
       "id": "pinterest",
@@ -118,9 +118,24 @@
     }
   ],
   "turnos": {
-    "estado": "🟢",
-    "vencidos": 1,
-    "problemas": []
+    "estado": "🟡",
+    "vencidos": 6,
+    "problemas": [
+      {
+        "fecha": "2026-12-19",
+        "hora": "12:30",
+        "stem": "2026-12-19",
+        "grave": false,
+        "falta": "salió 15 min tarde (threads)"
+      },
+      {
+        "fecha": "2026-12-19",
+        "hora": "20:30",
+        "stem": "2026-12-19-8",
+        "grave": false,
+        "falta": "salió 12 min tarde (threads)"
+      }
+    ]
   },
   "puntualidad": {
     "estado": "🟡",
@@ -137,7 +152,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 222 ms) · 1642 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 461 ms) · 1643 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -208,7 +223,9 @@
       "Cine": 15
     }
   },
-  "pedidos": [],
+  "pedidos": [
+    "👤 Para el dueño: el banco de fotos de referencia de comer está lleno; hay que ampliarlo (`ref-gastronomia`) o conseguir fotos exactas de Commons para seguir sumando. _(content/gastronomia/bitacora.md)_"
+  ],
   "avisos": [],
   "relojes": [
     {
@@ -249,9 +266,9 @@
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
-      "estado": "🟢",
-      "atrasoMin": null,
-      "nota": "subió hace 25 h"
+      "estado": "🟡",
+      "atrasoMin": 780,
+      "nota": "no sube hace 37 h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log"
     }
   ],
   "fallosRedes": {
@@ -260,10 +277,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 11:42), último pin 2026-12-19 10:30.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-19 10:30",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:35), último pin 2026-12-19 20:33.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-19 20:33",
     "errorsSeguidos": 0
   }
 }

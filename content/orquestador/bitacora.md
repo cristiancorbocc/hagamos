@@ -347,3 +347,8 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Redes 🟡: los turnos de hoy salieron; el de las 08:00 con 138 min de atraso (cron de GitHub) y Threads 71 % en la semana. Pinterest 5/5. Sin fallos sin recuperar.
 - Cola de las próximas 24 h completa y valida (`cobertura.mjs --horas 24`, `validate.mjs 2026-12-19`). Agenda de mañana: nada vencido. Sin despachos.
 - Abierto: guardián con 3 lugares y 1 agenda por timeout de sitios externos (reintenta solo); Firecrawl en 0 de 1000 hasta el 06/01 (curadores usan navegador propio); Google -32 %. Nada para el dueño.
+
+## Orquestador (19/12/2026 23:30)
+- Redes 🟡: los 6 turnos de hoy salieron en las 5 redes; Threads con 12-15 min de atraso, semana 92 % en hora. Pinterest 5/5. Sin fallos sin recuperar.
+- Cola de las próximas 24 h completa y valida (`cobertura.mjs --horas 24`). Agenda de mañana: nada vencido. Sin despachos.
+- Abierto: 🔴 Curador de Escapadas sin correr hace 36 h y informe de datos de redes hace 41 h (rutinas de la nube); guardián con 3 páginas con problemas; Firecrawl en 0 hasta el 06/01. Nada para el dueño.
