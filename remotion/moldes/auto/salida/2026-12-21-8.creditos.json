@@ -1,0 +1,27 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Jrivell",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo Nacional Ferroviario.JPG"
+  },
+  "v1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Museo de Arquitectura y Diseño.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Metalmania",
+  "credito": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
