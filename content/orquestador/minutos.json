@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-20T07:48:11.695Z",
+  "generadoEn": "2026-12-20T13:40:22.386Z",
   "mes": "2026-12",
-  "total": 13251,
-  "corridas": 2561,
-  "proyeccionMes": 20539,
+  "total": 13424,
+  "corridas": 2587,
+  "proyeccionMes": 20807,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 5857,
-      "corridas": 823
+      "minutos": 5922,
+      "corridas": 828
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 2708,
-      "corridas": 667
+      "minutos": 2757,
+      "corridas": 677
     },
     {
       "nombre": "Redes",
-      "minutos": 1703,
-      "corridas": 439
+      "minutos": 1721,
+      "corridas": 442
     },
     {
       "nombre": "Avisar a buscadores",
@@ -38,13 +38,13 @@
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 285,
-      "corridas": 26
+      "minutos": 302,
+      "corridas": 27
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 173,
-      "corridas": 24
+      "minutos": 185,
+      "corridas": 25
     },
     {
       "nombre": "Prueba de video",
@@ -53,18 +53,18 @@
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 53,
-      "corridas": 53
+      "minutos": 57,
+      "corridas": 57
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 47,
-      "corridas": 29
+      "minutos": 51,
+      "corridas": 30
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 26,
-      "corridas": 15
+      "minutos": 30,
+      "corridas": 16
     },
     {
       "nombre": "Reporte diario",
