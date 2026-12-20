@@ -75,7 +75,7 @@ function Financiacion() {
         </li>
         <li>
           <strong>Links de afiliado.</strong> Cuando un link lleve a una actividad de un socio y nosotros podamos recibir
-          una comisión si comprás, lo vas a ver con la etiqueta “Enlace de afiliado”. A vos no te cuesta más.
+          una comisión si comprás, lo vas a ver avisado: con la etiqueta “Enlace de afiliado” o con una nota que dice que podemos recibir una comisión. A vos no te cuesta más.
         </li>
         <li>
           <strong>Destacados.</strong> Si una sala o un lugar paga por aparecer destacado, la ficha va a decir

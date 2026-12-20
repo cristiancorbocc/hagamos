@@ -63,17 +63,44 @@ export const GYG_BA_PROVINCE = 'https://www.getyourguide.com/buenos-aires-provin
  * Fichas en inglés con página propia de GetYourGuide (dueño, 19/12/2026: "arrancá"). URLs tomadas de los enlaces de
  * la página de Buenos Aires de GetYourGuide el 19/12/2026. Una sola línea por ficha, debajo del contenido propio.
  */
-export const GYG_POR_LUGAR: Readonly<Record<string, { url: string; texto: string }>> = {
-  'teatro-colon': { url: 'https://www.getyourguide.com/teatro-colon-l3887/', texto: 'Teatro Colón guided tours' },
-  'cementerio-recoleta': { url: 'https://www.getyourguide.com/la-recoleta-cemetery-l3890/', texto: 'Recoleta Cemetery guided tours' },
-  'palacio-barolo': { url: 'https://www.getyourguide.com/palacio-barolo-l24337/', texto: 'Palacio Barolo tours' },
-  'museo-pasion-boquense': { url: 'https://www.getyourguide.com/la-bombonera-l3896/', texto: 'La Bombonera stadium tours' },
-  'plaza-de-mayo': { url: 'https://www.getyourguide.com/casa-rosada-l3889/', texto: 'Casa Rosada and Plaza de Mayo tours' },
-  'cafe-tortoni': { url: 'https://www.getyourguide.com/cafe-tortoni-buenos-aires-l181600/', texto: 'Tango shows at Café Tortoni' },
-  malba: { url: 'https://www.getyourguide.com/museum-of-latin-american-art-of-buenos-aires-l3891/', texto: 'MALBA tickets and tours' },
-  'jardin-japones': { url: 'https://www.getyourguide.com/japanese-gardens-buenos-aires-l24322/', texto: 'Japanese Garden tickets and tours' },
-  tigre: { url: 'https://www.getyourguide.com/tigre-l34648/', texto: 'Tigre and Delta boat trips' },
-  colonia: { url: 'https://www.getyourguide.com/colonia-del-sacramento-l1111/', texto: 'Colonia del Sacramento day trips' },
+export const GYG_POR_LUGAR: Readonly<Record<string, TourGygDato>> = {
+  'teatro-colon': { url: 'https://www.getyourguide.com/teatro-colon-l3887/', titulo: 'See the Colón with a guide', gancho: 'Guided visits take you through the halls of one of the world’s great opera houses and the stories behind them.', cta: 'See Teatro Colón tours' },
+  'cementerio-recoleta': { url: 'https://www.getyourguide.com/la-recoleta-cemetery-l3890/', titulo: 'Find Evita’s tomb with a local', gancho: 'A guide leads you through the maze of mausoleums and tells the stories of the people buried there.', cta: 'See Recoleta tours' },
+  'palacio-barolo': { url: 'https://www.getyourguide.com/palacio-barolo-l24337/', titulo: 'Climb Palacio Barolo to its lighthouse', gancho: 'Tours go up the building inspired by Dante’s Divine Comedy, with a view over Avenida de Mayo.', cta: 'See Palacio Barolo tours' },
+  'museo-pasion-boquense': { url: 'https://www.getyourguide.com/la-bombonera-l3896/', titulo: 'Step inside La Bombonera', gancho: 'Stadium tours take you into the home of Boca Juniors, one of the most famous football grounds on earth.', cta: 'See La Bombonera tours' },
+  'plaza-de-mayo': { url: 'https://www.getyourguide.com/casa-rosada-l3889/', titulo: 'Where Argentina’s history happened', gancho: 'Tours around Casa Rosada and Plaza de Mayo, with a guide who tells you what happened on that balcony.', cta: 'See Plaza de Mayo tours' },
+  'cafe-tortoni': { url: 'https://www.getyourguide.com/cafe-tortoni-buenos-aires-l181600/', titulo: 'Tango at a café open since 1858', gancho: 'Book a tango show at Café Tortoni, the classic café on Avenida de Mayo.', cta: 'See Café Tortoni shows' },
+  malba: { url: 'https://www.getyourguide.com/museum-of-latin-american-art-of-buenos-aires-l3891/', titulo: 'Latin American art, made easy', gancho: 'Tickets and guided visits to MALBA, the museum of Latin American art in Palermo.', cta: 'See MALBA tickets' },
+  'jardin-japones': { url: 'https://www.getyourguide.com/japanese-gardens-buenos-aires-l24322/', titulo: 'A calm hour in Palermo', gancho: 'Tickets and tours for the Japanese Garden, with koi ponds and bridges in the middle of the city.', cta: 'See Japanese Garden tours' },
+  tigre: { url: 'https://www.getyourguide.com/tigre-l34648/', titulo: 'See the Delta from the water', gancho: 'Boat trips through the rivers and islands of the Paraná Delta, about an hour from the city.', cta: 'See Tigre boat trips' },
+  colonia: { url: 'https://www.getyourguide.com/colonia-del-sacramento-l1111/', titulo: 'Uruguay in a day', gancho: 'Ferry day trips across the river to the old town of Colonia del Sacramento, a UNESCO World Heritage Site.', cta: 'See Colonia day trips' },
+};
+
+/** Tarjeta de GetYourGuide: la arma `ToursGuiados` (Afiliado.tsx). */
+export interface TourGygDato {
+  url: string;
+  titulo: string;
+  gancho: string;
+  cta: string;
+}
+
+export const GYG_TOUR_BA: TourGygDato = {
+  url: GYG_BA,
+  titulo: 'Prefer a local guide?',
+  gancho: 'City tours, tango shows, food tours and day trips in Buenos Aires, all in one place.',
+  cta: 'See tours in Buenos Aires',
+};
+export const GYG_TOUR_WALKING: TourGygDato = {
+  url: GYG_BA_WALKING,
+  titulo: 'Walk it with a local guide',
+  gancho: 'Guided walking tours through San Telmo, La Boca, Recoleta and more, with the stories you would miss on your own.',
+  cta: 'See walking tours',
+};
+export const GYG_TOUR_PROVINCE: TourGygDato = {
+  url: GYG_BA_PROVINCE,
+  titulo: 'No car? Go with a tour',
+  gancho: 'Day trips with transport to Tigre, estancias and towns around Buenos Aires.',
+  cta: 'See day trips',
 };
 
 /** Ficha “Destacado”: datos de una sala o lugar que pagó. Vacía = no se muestra nada. */

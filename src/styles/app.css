@@ -686,6 +686,30 @@ a:hover {
   padding: var(--s5) var(--s4);
 }
 
+/* Tarjeta de GetYourGuide en las páginas en inglés (19/12/2026): gancho + botón + aviso de comisión chico. */
+.tour-gyg {
+  margin-block: var(--s6);
+  border-left: 4px solid var(--accent);
+}
+
+.tour-gyg__titulo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--s2);
+}
+
+.tour-gyg__gancho {
+  color: var(--ink);
+  margin: 0 0 var(--s4);
+}
+
+.tour-gyg__aviso {
+  margin: var(--s3) 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
 .card-top {
   display: flex;
   flex-wrap: wrap;

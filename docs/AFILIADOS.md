@@ -13,6 +13,6 @@ panel antes de activar. El alta (cuenta, términos, datos de cobro) la hace el d
 | 5 | **Mercado Libre Afiliados** | Guías del blog con equipo (pileta, camping, picnic) | Hasta 15% según categoría (tasa de lanzamiento) | Cobro en Mercado Pago; hay que facturar |
 | — | Ticketeras (Passline, Ticketek, Alternativa Teatral, Entradaweb) | Botón "Entradas" | Sin programa público | Acuerdo directo: va en la etapa de Destacados |
 
-Reglas para los links: `rel="sponsored noopener"`, marca visible "Link de afiliado", nunca en lugar del link a la
+Reglas para los links: `rel="sponsored noopener"`, marca visible "Link de afiliado" (o, desde el 19/12/2026 por pedido del dueño, tarjeta con gancho y botón y el aviso de comisión en letra chica, sin la etiqueta gris: GetYourGuide en inglés), nunca en lugar del link a la
 fuente oficial (va al lado), nunca en redes con precio. Medir `affiliate_click` en GA4 (programa y página, sin datos
 personales).

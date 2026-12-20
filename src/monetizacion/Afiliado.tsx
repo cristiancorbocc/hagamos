@@ -17,33 +17,35 @@ export function AfiliadoLink({ url, children, codigo = CIVITATIS_AFILIADO, id }:
   );
 }
 
-export const ETIQUETA_AFILIADO_EN = 'Affiliate link';
+/** Aviso de comisión en letra chica (dueño 19/12/2026: sin la etiqueta gris, pero la comisión siempre avisada). */
+export const AVISO_COMISION_EN = 'Booked on GetYourGuide, our partner. Free cancellation on most tours. We may earn a commission, at no extra cost to you.';
 
 export interface TourGyg {
   url: string;
-  texto: string;
+  /** Título corto con el beneficio. */
+  titulo: string;
+  /** Una línea con lo que se vive, verdadera y sin precios ni horarios. */
+  gancho: string;
+  /** Texto del botón. */
+  cta: string;
 }
 
 /**
- * Bloque de GetYourGuide para las páginas en inglés (dueño, 19/12/2026). Va después del contenido propio, nunca en
- * lugar de la fuente oficial; cada link marcado y medido como affiliate_click (programa getyourguide).
+ * Tarjeta de GetYourGuide para las páginas en inglés (dueño, 19/12/2026: "más marketing para mejorar la tasa de
+ * clics"). Va después del contenido propio, nunca en lugar de la fuente oficial; rel sponsored, aviso de comisión
+ * en letra chica y medida como affiliate_click (programa getyourguide).
  */
-export function ToursGuiados({ tours, intro, id, codigo = GETYOURGUIDE_AFILIADO }: { tours: readonly TourGyg[]; intro: string; id: string; codigo?: string }) {
-  const links = tours.map((t) => ({ ...t, href: getYourGuideUrl(t.url, codigo) })).filter((t): t is TourGyg & { href: string } => Boolean(t.href));
-  if (!links.length) return null;
+export function ToursGuiados({ tour, id, codigo = GETYOURGUIDE_AFILIADO }: { tour: TourGyg; id: string; codigo?: string }) {
+  const href = getYourGuideUrl(tour.url, codigo);
+  if (!href) return null;
   return (
-    <aside className="agenda-source afiliado" aria-label="Guided tours">
-      <p>{intro}</p>
-      <ul>
-        {links.map((t) => (
-          <li key={t.url}>
-            <a href={t.href} target="_blank" rel="sponsored noopener noreferrer" data-ev="affiliate_click" data-ev-type="getyourguide" data-ev-id={id}>
-              {t.texto}
-            </a>{' '}
-            <span className="badge badge--category">{ETIQUETA_AFILIADO_EN}</span>
-          </li>
-        ))}
-      </ul>
+    <aside className="card tour-gyg" aria-labelledby={`gyg-${id}`}>
+      <h2 id={`gyg-${id}`} className="tour-gyg__titulo">{tour.titulo}</h2>
+      <p className="tour-gyg__gancho">{tour.gancho}</p>
+      <a className="btn btn--primary" href={href} target="_blank" rel="sponsored noopener noreferrer" data-ev="affiliate_click" data-ev-type="getyourguide" data-ev-id={id}>
+        {tour.cta}<span aria-hidden="true"> →</span><span className="visually-hidden"> (opens GetYourGuide in a new tab)</span>
+      </a>
+      <p className="tour-gyg__aviso">{AVISO_COMISION_EN}</p>
     </aside>
   );
 }

@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { seoPages } from '../seo/meta';
 import { matchRoute } from '../router';
 import { ALL_MISSIONS } from '../content/catalog';
-import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, ETIQUETA_AFILIADO_EN, ETIQUETA_DESTACADO, ToursGuiados, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
+import { AfiliadoLink, DestacadoCard, ETIQUETA_AFILIADO, AVISO_COMISION_EN, ETIQUETA_DESTACADO, ToursGuiados, ETIQUETA_PATROCINADO, PatrocinioJuegosCard } from './Afiliado';
 import { CONTACT_EMAIL, PUBLICIDAD_ASUNTO, publicidadLink } from '../config/site';
 import { FORMATOS_PUBLICIDAD } from '../pages/LegalPages';
-import { CIVITATIS_AFILIADO, GYG_BA, GYG_POR_LUGAR, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, getYourGuideUrl, urlConUtm } from './config';
+import { CIVITATIS_AFILIADO, GYG_BA, GYG_POR_LUGAR, GYG_TOUR_BA, PATROCINIO_JUEGOS, UTM_PATROCINIO, civitatisUrl, getYourGuideUrl, urlConUtm } from './config';
 
 const URL_OK = 'https://www.civitatis.com/es/buenos-aires/';
 
@@ -37,13 +37,15 @@ describe('monetización (apagada por defecto)', () => {
     expect(getYourGuideUrl(GYG_BA)).toBe(`${GYG_BA}?partner_id=UC0C4VT&utm_medium=online_publisher`);
     expect(getYourGuideUrl('https://evil.example/', 'X')).toBeNull();
     expect(getYourGuideUrl('http://www.getyourguide.com/', 'X')).toBeNull();
-    const apagado = render(<ToursGuiados id="t" intro="Intro" tours={[{ url: GYG_BA, texto: 'Tours' }]} codigo="" />);
+    const apagado = render(<ToursGuiados id="t" tour={GYG_TOUR_BA} codigo="" />);
     expect(apagado.container).toBeEmptyDOMElement();
-    render(<ToursGuiados id="t" intro="Intro" tours={[{ url: GYG_BA, texto: 'Tours' }]} />);
-    const a = screen.getByRole('link', { name: 'Tours' });
+    render(<ToursGuiados id="t" tour={GYG_TOUR_BA} />);
+    const a = screen.getByRole('link', { name: new RegExp(GYG_TOUR_BA.cta) });
     expect(a.getAttribute('rel')).toContain('sponsored');
     expect(a.getAttribute('data-ev-type')).toBe('getyourguide');
-    expect(screen.getByText(ETIQUETA_AFILIADO_EN)).toBeInTheDocument();
+    // Sin etiqueta gris (dueño 19/12/2026), pero la comisión siempre avisada.
+    expect(screen.getByText(AVISO_COMISION_EN)).toBeInTheDocument();
+    expect(AVISO_COMISION_EN).toMatch(/commission/);
   });
 
   it('GetYourGuide por ficha: solo lugares con página en inglés y solo URLs https de getyourguide.com', async () => {
@@ -51,6 +53,8 @@ describe('monetización (apagada por defecto)', () => {
     for (const [id, t] of Object.entries(GYG_POR_LUGAR)) {
       expect(EN_PLACES[id], id).toBeDefined();
       expect(getYourGuideUrl(t.url), id).toContain('partner_id=');
+      // Gancho con datos verdaderos y sin precios (regla de verdad del sitio).
+      expect(`${t.titulo} ${t.gancho} ${t.cta}`, id).not.toMatch(/[$€]|\bUSD\b|\bARS\b|\bcheap|\bbest price/i);
     }
   });
 
