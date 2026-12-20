@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "12:30",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad? 3 datos de la Pirámide de Mayo, Buenos Aires #Shorts",
+    "description": "Pirámide de Mayo: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/plaza-de-mayo\n\nMúsica: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/plaza-de-mayo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-20",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, con tres datos de la Pirámide de Mayo.",
+    "musica": "Música: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/espacio-publico/paisaje-urbano/piramide-de-mayo",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/pir%C3%A1mide-de-mayo",
+    "https://www.lanacion.com.ar/lifestyle/cuales-fueron-las-restauraciones-de-la-piramide-de-mayo-el-primer-monumento-de-la-ciudad-nid25052021/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "3 datos de la Pirámide"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Pasaste mil veces por la Plaza de Mayo? Tres cosas de la Pirámide. ¿Cuántas acertás?\n\n1. Es el primer monumento de Buenos Aires: VERDAD (1811, primer aniversario de la Revolución de Mayo).\n2. La que ves hoy es la original: MITO (en 1856 Prilidiano Pueyrredón la levantó sobre los cimientos de la anterior).\n3. Siempre estuvo en el mismo lugar: MITO (en 1912 la trasladaron unos 63 metros al este).\n\nGuardalo y mandáselo a quien siempre pasa de largo. Link en el perfil: chehagamos.com\n\n#buenosaires #plazademayo #mitooverdad #datos\n\nMúsica: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? La Pirámide de Mayo es el primer monumento de Buenos Aires (verdad, 1811), la de hoy es la original (mito: se rehízo en 1856) y siempre estuvo en el mismo lugar (mito: en 1912 la corrieron unos 63 metros). Contanos cuántas acertaste. https://www.chehagamos.com/lugares/plaza-de-mayo"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad? Pirámide de Mayo",
+    "caption": "¿Pasás por la Pirámide de Mayo? Contá cuántas acertás. #buenosaires #plazademayo #mitooverdad #datos"
+  },
+  "contexto": {
+    "dia_semana": "martes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-20"
+  }
+}

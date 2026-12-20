@@ -1,0 +1,451 @@
+{
+ "stem": "2026-12-22",
+ "molde": "mito-o-verdad",
+ "tipo": "segmentos",
+ "componente": "mito",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rollin at 5",
+  "credito": "Música: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://buenosaires.gob.ar/espacio-publico/paisaje-urbano/piramide-de-mayo (leída 20/12/2026: la Pirámide de Mayo fue construida en 1811 para conmemorar el primer aniversario de la Revolución de Mayo y es el primer monumento nacional)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/pir%C3%A1mide-de-mayo (leída 20/12/2026: construida en 1811, reformada en 1856 por Prilidiano Pueyrredón, coronada por una Libertad de Joseph Dubourdieu, 19 metros)",
+  "https://www.lanacion.com.ar/lifestyle/cuales-fueron-las-restauraciones-de-la-piramide-de-mayo-el-primer-monumento-de-la-ciudad-nid25052021/ (leída 20/12/2026: inaugurada el 25/5/1811; en 1856 se levantó sobre los cimientos de la anterior bajo la dirección de Pueyrredón; en 1912 se trasladó unos 63 metros al este de su primera posición)"
+ ],
+ "fotos": {
+  "pi1": {
+   "file": "The Pirámide de Mayo (2024).jpg"
+  },
+  "pi2": {
+   "file": "Pirámide de Mayo, Buenos Aires 02.jpg"
+  },
+  "pi3": {
+   "file": "Pirámide de Mayo, AA 2014.jpg"
+  },
+  "re1": {
+   "file": "La Libertad de Joseph Dubourdieu, Pirámide de Mayo.jpg"
+  },
+  "re2": {
+   "file": "Pirámide de Mayo, Buenos Aires 01.jpg"
+  },
+  "re3": {
+   "file": "Pirámide de Mayo, Buenos Aires 03.jpg"
+  },
+  "tr1": {
+   "file": "Plaza de Mayo y Pirámide de Mayo.jpg"
+  },
+  "tr2": {
+   "file": "Pirámide de Mayo, Buenos Aires 02.jpg"
+  },
+  "tr3": {
+   "file": "The Pirámide de Mayo (2024).jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿Pasaste mil veces por la Plaza de Mayo? Tres cosas de la Pirámide. Contá cuántas acertás."
+  },
+  {
+   "k": "c1",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "La Pirámide de Mayo es el primer monumento de Buenos Aires. ¿Mito o verdad?"
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Verdad. Es de 1811, del primer aniversario de la Revolución de Mayo. Más de doscientos años ahí."
+  },
+  {
+   "k": "c2",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "La que ves hoy es la original de 1811. ¿Mito o verdad?"
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mito. En 1856 Prilidiano Pueyrredón la levantó de nuevo sobre los cimientos de la anterior."
+  },
+  {
+   "k": "c3",
+   "gap": 2.3,
+   "minBeats": 4,
+   "texto": "Siempre estuvo en el mismo lugar. ¿Mito o verdad?"
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Mito. En 1912 la corrieron unos sesenta y tres metros hacia el este."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y mandáselo a quien siempre pasa de largo."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más lugares así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 8,
+  "albus": "salta",
+  "intro": {
+   "lineas": [
+    "3 DATOS DE LA PIRÁMIDE",
+    "¿CUÁNTAS ACERTÁS?"
+   ],
+   "tiempos": [
+    "@intro:Tres",
+    "@intro:Contá"
+   ]
+  },
+  "items": [
+   {
+    "titular": [
+     "LA PIRÁMIDE",
+     "ES EL PRIMER",
+     "MONUMENTO"
+    ],
+    "veredicto": "VERDAD",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1811",
+      "1.º ANIVERSARIO"
+     ],
+     [
+      "MAYO",
+      "REVOLUCIÓN"
+     ]
+    ],
+    "sello": "EL PRIMERO",
+    "planos": [
+     {
+      "src": "@foto:pi1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.41
+      },
+      "credito": "@credito:pi1"
+     },
+     {
+      "src": "@foto:pi2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pi2"
+     },
+     {
+      "src": "@foto:pi3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:pi3"
+     },
+     {
+      "src": "@foto:pi1",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.41000000000000003,
+       "w": 0.29
+      },
+      "credito": "@credito:pi1"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1:Verdad-1.95",
+    "tVer": "@v1",
+    "tClave": "@v1:1811",
+    "tFin": "@c2"
+   },
+   {
+    "titular": [
+     "LA DE HOY",
+     "ES LA DE",
+     "1811"
+    ],
+    "veredicto": "MITO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1811",
+      "LA ORIGINAL"
+     ],
+     [
+      "1856",
+      "LA REFORMA"
+     ]
+    ],
+    "sello": "DE 1856",
+    "planos": [
+     {
+      "src": "@foto:re1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:re1"
+     },
+     {
+      "src": "@foto:re2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:re2"
+     },
+     {
+      "src": "@foto:re3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:re3"
+     },
+     {
+      "src": "@foto:re1",
+      "a": {
+       "x": 0.45,
+       "y": 0.45,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.41000000000000003,
+       "w": 0.29
+      },
+      "credito": "@credito:re1"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2:Mito-1.95",
+    "tVer": "@v2",
+    "tClave": "@v2:1856",
+    "tFin": "@c3"
+   },
+   {
+    "titular": [
+     "SIEMPRE ESTUVO",
+     "EN EL MISMO",
+     "LUGAR"
+    ],
+    "veredicto": "MITO",
+    "prueba": "filas",
+    "filas": [
+     [
+      "1811",
+      "1.ª POSICIÓN"
+     ],
+     [
+      "1912",
+      "63 M AL ESTE"
+     ]
+    ],
+    "sello": "LA MOVIERON",
+    "planos": [
+     {
+      "src": "@foto:tr1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.36000000000000004,
+       "w": 0.41
+      },
+      "credito": "@credito:tr1"
+     },
+     {
+      "src": "@foto:tr2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:tr2"
+     },
+     {
+      "src": "@foto:tr3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.37
+      },
+      "credito": "@credito:tr3"
+     },
+     {
+      "src": "@foto:tr1",
+      "a": {
+       "x": 0.5,
+       "y": 0.6,
+       "w": 0.35
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.5599999999999999,
+       "w": 0.29
+      },
+      "credito": "@credito:tr1"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3:Mito-1.95",
+    "tVer": "@v3",
+    "tClave": "@v3:1912",
+    "tFin": "@fin"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "GUARDALO PARA",
+    "QUIEN PASA DE LARGO"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más lugares así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Pasás por la Pirámide de Mayo? Contá cuántas acertás."
+    },
+    {
+     "k": "c1",
+     "texto": "¿Es el primer monumento de Buenos Aires?"
+    },
+    {
+     "k": "v1",
+     "texto": "Verdad. De 1811."
+    },
+    {
+     "k": "c2",
+     "texto": "¿La de hoy es la original?"
+    },
+    {
+     "k": "v2",
+     "texto": "Mito. La rehicieron en 1856."
+    },
+    {
+     "k": "c3",
+     "texto": "¿Nunca se movió?"
+    },
+    {
+     "k": "v3",
+     "texto": "Mito. En 1912 la corrieron sesenta y tres metros."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Cuántas acertaste?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Pirámide de Mayo. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "v1",
+     "texto": "Verdad. Es de 1811, del primer aniversario de la Revolución de Mayo. Más de doscientos años ahí, en la Plaza de Mayo."
+    },
+    {
+     "k": "fin",
+     "texto": "Arriba lleva una Libertad del escultor Joseph Dubourdieu. Guardalo, contalo en comentarios cuántas acertaste. Suscribite y mirá el próximo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
