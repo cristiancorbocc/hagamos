@@ -487,6 +487,26 @@
     "ticketUrl": "https://feverup.com/m/740232"
   },
   {
+    "id": "allaccess-1babtt4",
+    "title": "CABALLEROS DE LA QUEMA",
+    "description": "",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "schedule": "Del 18/12 al 19/12. Días y horarios en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/caballeros-de-la-quema",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/caballeros-de-la-quema"
+  },
+  {
     "id": "cur-bailaromorir-aftershow-humboldt-2026",
     "title": "Bailaromorir Party: Lalifest Aftershow",
     "description": "Fiesta posterior al festival de Lali en Humboldt, la sala chica de Niceto. +18.",
@@ -689,6 +709,26 @@
     "fetchedAt": "2026-12-09"
   },
   {
+    "id": "allaccess-1qk09ar",
+    "title": "LA FRANELA",
+    "description": "",
+    "category": "Música",
+    "venue": "The Roxy Live",
+    "address": "Cnel. Niceto Vega 5542",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "schedule": "sáb 19/12, 19:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/la-franela",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/la-franela"
+  },
+  {
     "id": "cur-caballeros-de-la-quema-vorterix-diciembre",
     "title": "Caballeros de la Quema despiden el año",
     "description": "Dos noches de rock con los clásicos de la banda y temas de \"Fiesta de Zombis\", en Teatro Vorterix.",
@@ -843,49 +883,5 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08",
     "ticketUrl": "https://feverup.com/m/471527"
-  },
-  {
-    "id": "cur-ccr-los-fantasmas-contraatacan",
-    "title": "Los fantasmas contraatacan (ciclo Viernes de fiesta)",
-    "description": "Función del ciclo de diciembre del Recoleta dedicado a las fiestas en el cine.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "days": [
-      "2026-12-18"
-    ],
-    "schedule": "Viernes 18 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/los-fantasmas-contraatacan-viernes-de-fiesta",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "days": [
-      "2026-12-16"
-    ],
-    "end": "2026-12-16",
-    "venue": "Teatro Colón",
-    "address": "Tucumán 1171",
-    "barrio": "San Nicolás",
-    "sourceName": "Teatro Colón",
-    "id": "cur-voces-cruzadas-debussy-martinu-colon-2026",
-    "title": "Voces cruzadas: tríos de Debussy y Martinů",
-    "description": "Flauta, violonchelo y piano (Raúl Becerra, Ayelén Espíndola y Santiago Torricelli) tocan los tríos de Debussy y Martinů en el Salón Dorado.",
-    "category": "Música",
-    "start": "2026-12-16",
-    "schedule": "Miércoles 16 de diciembre a las 17.30 h. Salón Dorado.",
-    "sourceUrl": "https://teatrocolon.org.ar/produccion/voces-cruzadas-trios-de-debussy-y-martinu/",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-16"
   }
 ]

@@ -13,12 +13,11 @@ Desde el 20/12/2026:
 - Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli: se ve `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026); queda oculta `teatrina-1trm47h` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-1lmmoq2` (hasta el 21/12/2026).
 - Disney Celebra: una Navidad inolvidable: se ve `cur-disney-celebra-navidad-movistar-arena` (hasta el 23/12/2026); queda oculta `teatrina-f29q3m` (hasta el 22/12/2026).
-- Bebop R&B Collective: miércoles de diciembre: se ve `cur-bebop-rb-collective-miercoles-2026` (hasta el 30/12/2026); queda oculta `teatrina-1uim2he` (hasta el 23/12/2026).
 - Grito Sagrado: canciones indispensables del rock nacional: se ve `cur-grito-sagrado-bebop-2026` (hasta el 21/12/2026); queda oculta `teatrina-hu3z4t` (hasta el 21/12/2026).
 - Homenaje a Chucho Valdés con Iré Latin Jazz: se ve `cur-homenaje-chucho-valdes-bebop-2026` (hasta el 20/12/2026); queda oculta `bebop-club-1v884ll` (hasta el 20/12/2026).
 - Gingersoul: del soul clásico al funk contemporáneo: se ve `cur-gingersoul-bebop-2026` (hasta el 22/12/2026); queda oculta `bebop-club-ku86k9` (hasta el 22/12/2026).
 - Trío Sin Tiempo: New York Sessions, Vol. 2: se ve `cur-trio-sin-tiempo-new-york-sessions-bebop-2026` (hasta el 27/12/2026); queda oculta `teatrina-t1m4u2` (hasta el 26/12/2026).
-- Bourbon Sweethearts en Bebop: se ve `cur-bourbon-sweethearts-bebop-2026` (hasta el 25/12/2026); queda oculta `teatrina-2s5tnv` (hasta el 25/12/2026).
+- Bourbon Sweethearts en Bebop: se ve `cur-bourbon-sweethearts-bebop-2026` (hasta el 25/12/2026); queda oculta `bebop-club-wfi6gn` (hasta el 25/12/2026).
 - Marta Te Amo, jazz con ritmos latinoamericanos: se ve `cur-marta-te-amo-bebop` (hasta el 23/12/2026); queda oculta `bebop-club-gao1z8` (hasta el 23/12/2026).
 - Coltrane Sound: la música de John Coltrane: se ve `cur-coltrane-sound-bebop` (hasta el 29/12/2026); queda oculta `teatrina-12g2qmp` (hasta el 29/12/2026).
 - #BRAZIL: un viaje musical por Brasil: se ve `cur-brazil-buraschi-bebop` (hasta el 27/12/2026); queda oculta `teatrina-1lgh0se` (hasta el 27/12/2026).
