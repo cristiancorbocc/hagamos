@@ -38,7 +38,7 @@
 ## Las 3 de menor impacto (no repetir el enfoque)
 - 2026-12-17-9 · render: placas · "" · índice 0, 1 vistas
 - 2026-12-16-7 · render: placas · "Peñón del Águila o Untertürkheim" · índice 0, 166 vistas
-- 2026-12-17-7 · render: placas · "Más de 19 mil jacarandás" · índice 1.4, 1074 vistas
+- 2026-12-17-7 · render: placas · "Más de 19 mil jacarandás" · índice 1.4, 1075 vistas
 
 ## Motor de formatos (content/social/formatos_activos.json; decide con 6 piezas con datos reales, antes solo informa)
 - duelo · ALWAYS_ON · pruebas 0 · con datos reales 0 · score 0

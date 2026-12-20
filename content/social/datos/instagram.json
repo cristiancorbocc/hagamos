@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T01:14:53.689Z",
+  "fetchedAt": "2026-12-20T01:22:38.726Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 80,
@@ -17,7 +17,7 @@
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
         "reach": 0,
-        "views": 3,
+        "views": 4,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhJg3ofizae/",
       "timestamp": "2026-12-19T23:31:32+0000",
       "insights": {
-        "reach": 26,
-        "views": 50,
+        "reach": 33,
+        "views": 52,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 2909,
-        "ig_reels_video_view_total_time": 78566
+        "ig_reels_avg_watch_time": 2677,
+        "ig_reels_video_view_total_time": 91036
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 101,
+        "reach": 107,
         "views": 123,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 9989,
-        "ig_reels_video_view_total_time": 1038928
+        "ig_reels_avg_watch_time": 9473,
+        "ig_reels_video_view_total_time": 1051576
       }
     },
     {
@@ -93,8 +93,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3969,
-        "ig_reels_video_view_total_time": 436665
+        "ig_reels_avg_watch_time": 3937,
+        "ig_reels_video_view_total_time": 437075
       }
     },
     {
@@ -142,13 +142,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 668,
+        "reach": 669,
         "views": 764,
         "saved": 0,
         "shares": 2,
         "total_interactions": 27,
-        "ig_reels_avg_watch_time": 11276,
-        "ig_reels_video_view_total_time": 7724537
+        "ig_reels_avg_watch_time": 11261,
+        "ig_reels_video_view_total_time": 7725569
       },
       "comments": [
         {
@@ -333,7 +333,7 @@
       "timestamp": "2026-12-17T21:29:22+0000",
       "insights": {
         "reach": 126,
-        "views": 102,
+        "views": 103,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5,
