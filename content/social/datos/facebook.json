@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-20T06:43:13.155Z",
+  "fetchedAt": "2026-12-20T11:01:25.408Z",
   "account": {
     "followers": 1,
     "likes": 1
   },
   "posts": [
+    {
+      "id": "1483709388158492_122111958909566504",
+      "createdAt": "2026-12-20T11:00:50+0000",
+      "url": "https://www.facebook.com/reel/1757053882703201/",
+      "text": "La Feria Artesanal de Plaza Francia, en Recoleta, funciona sábados, domingos y feriados.\nVidrio, plata, telar, cuero y metal, con los artesanos para charlar. Má",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122111827251566504",
       "createdAt": "2026-12-20T01:02:52+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-17T01:00:07+0000",
       "url": "https://www.facebook.com/reel/1544320207559066/",
       "text": "¿Qué hay para hacer hoy en Buenos Aires?\nTeatro, música en vivo, cine, ferias y planes gratis, con dónde es y de dónde sale cada dato. Se actualiza todos los dí",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122110702263566504",
-      "createdAt": "2026-12-16T23:29:58+0000",
-      "url": "https://www.facebook.com/reel/2708166292974754/",
-      "text": "Tres planes de Navidad gratis este finde:\nviernes 18, concierto en la Casa de la Cultura; sábado 19, villancicos a la luz de las velas en Belgrano; domingo 20, ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

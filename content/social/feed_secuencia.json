@@ -3,20 +3,6 @@
  "actualizado": "2026-12-20",
  "entradas": [
   {
-   "stem": "2026-12-10-6",
-   "date": "2026-12-10",
-   "publishAt": "15:30",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "La Boca",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-11T01:13:56.234Z"
-  },
-  {
    "stem": "2026-12-10-7",
    "date": "2026-12-10",
    "publishAt": "18:30",
@@ -953,6 +939,20 @@
    "serie": "finde-en-caba",
    "estado": "publicada",
    "at": "2026-12-20T02:17:57.433Z"
+  },
+  {
+   "stem": "2026-12-20-3",
+   "date": "2026-12-20",
+   "publishAt": "08:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-20T11:01:17.326Z"
   },
   {
    "stem": "2026-12-20-9",
