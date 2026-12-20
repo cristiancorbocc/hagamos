@@ -57,6 +57,16 @@ export function faltantes(nowMs, { horas = ANTICIPACION_HORAS, leer, validar = v
     .filter(Boolean);
 }
 
+/** Turnos de PASADO MAÑANA (hora de BA) que todavía no tienen pieza en la cola: lo que la rutina de redes tiene que
+ * escribir hoy para cumplir las 48 h (dueño 07/12 y 18/12). La ventana de horas no los ve a la mañana (20/12: la
+ * corrida de las 06:00 dijo "OK" y nadie escribió el martes). */
+export function pasadoMananaSinPieza(nowMs, leer) {
+  const fecha = sumarDia(enBA(nowMs).fecha, 2);
+  return slotsFor(fecha)
+    .map((hora) => ({ fecha, hora, stem: `${fecha}${SLOT_STEM[hora] ?? ''}` }))
+    .filter((t) => { const p = leer(t.stem); return !p || p.borrado; });
+}
+
 /** ¿La pieza tiene sus placas dibujadas y al día con el guion? Si no, no hay carrusel ni video, y el turno no sale. */
 export const tienePlacas = (stem, post) => placasAlDia(stem, post);
 
@@ -133,7 +143,7 @@ export function reservasFeriados(nowMs, { feriados = leerFeriados(), reservas = 
     });
 }
 
-export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes = []) {
+export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes = [], pasado = []) {
   const { fecha, hora } = enBA(nowMs);
   const total = turnosEnVentana(nowMs, horas).length;
   const L = [`# Cobertura de la cola (${fecha} ${hora} de Buenos Aires)`, '', `> Lo escribe \`node scripts/social/cobertura.mjs\`. Regla del dueño (07/12/2026): todo turno de las próximas ${horas} h tiene su pieza lista y validada.`, ''];
@@ -141,6 +151,10 @@ export function reporteMd(nowMs, falta, horas = ANTICIPACION_HORAS, feriadosRes 
   else {
     L.push(`**Faltan ${falta.length} de ${total} turnos.** Escribilos primero, el que sale antes primero:`, '', '| Turno | Archivo | Problema |', '|---|---|---|');
     for (const f of falta) L.push(`| ${f.fecha} ${f.hora} | cola/${f.stem}.json | ${f.problema.replace(/\|/g, '/')} |`);
+  }
+  if (pasado.length) {
+    L.push('', `## Para escribir HOY: pasado mañana (${pasado[0].fecha}) tiene ${pasado.length} turnos sin pieza`, '', 'Escribilos en esta corrida con `remotion/moldes/auto/BRIEF_AGENTE.md` (pieza + cola en el mismo commit):', '');
+    for (const t of pasado) L.push(`- ${t.hora} → cola/${t.stem}.json`);
   }
   if (feriadosRes.length) {
     L.push('', `## Reservas para feriados (próximos ${DIAS_AVISO_FERIADO} días; mínimo ${MIN_RESERVAS_FERIADO} que validen)`, '');
@@ -166,7 +180,9 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
   }
   const falta = faltantes(now, { horas, leer, placas: tienePlacas });
   const fer = reservasFeriados(now);
-  writeFileSync(REPORTE, reporteMd(now, falta, horas, fer));
+  const pasado = pasadoMananaSinPieza(now, leer);
+  writeFileSync(REPORTE, reporteMd(now, falta, horas, fer, pasado));
+  if (pasado.length) console.log(`::warning::pasado mañana (${pasado[0].fecha}) tiene ${pasado.length} turnos sin pieza: escribilos hoy (${pasado.map((t) => t.hora).join(', ')})`);
   for (const x of fer.filter((y) => y.sirven.length < MIN_RESERVAS_FERIADO)) console.log(`::warning::feriado ${x.fecha} (${x.nombre}): solo ${x.sirven.length} reservas validan; escribí reservas al aire libre o con "abreFeriado" en content/social/reserva/`);
   for (const f of falta) console.log(`::warning::cola a menos de ${horas} h sin pieza lista: ${f.fecha} ${f.hora} (${f.stem}) ${f.problema}`);
   console.log(falta.length ? `Faltan ${falta.length} turnos de las próximas ${horas} h (${REPORTE}).` : `Cola completa para las próximas ${horas} h.`);

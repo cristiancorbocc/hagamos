@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { faltantes, reporteMd, sinPlacas, turnosEnVentana } from '../../scripts/social/cobertura.mjs';
+import { faltantes, pasadoMananaSinPieza, reporteMd, sinPlacas, turnosEnVentana } from '../../scripts/social/cobertura.mjs';
 
 const t = (s: string) => Date.parse(`${s}:00-03:00`);
 
@@ -47,5 +47,18 @@ describe('Cola con 24 h de anticipación (dueño, 07/12/2026)', () => {
     };
     const lista = sinPlacas(t('2026-12-08T15:50'), { stems: Object.keys(piezas), leer: (s: string) => piezas[s], placas: (s: string) => s === '2026-12-08-5' });
     expect(lista).toEqual(['2026-12-08-6', '2026-12-09']);
+  });
+});
+
+describe('Pasado mañana sin pieza (20/12/2026: la rutina dijo OK y nadie escribió el martes)', () => {
+  const ahora = Date.parse('2026-12-20T06:05:00-03:00');
+  it('lista los 6 turnos del 22/12 si la cola no tiene nada', () => {
+    const p = pasadoMananaSinPieza(ahora, () => null);
+    expect(p).toHaveLength(6);
+    expect(p.every((t: { fecha: string }) => t.fecha === '2026-12-22')).toBe(true);
+    expect(reporteMd(ahora, [], 48, [], p)).toContain('Para escribir HOY');
+  });
+  it('no lista nada si ya están escritos', () => {
+    expect(pasadoMananaSinPieza(ahora, () => ({ date: '2026-12-22' }))).toHaveLength(0);
   });
 });

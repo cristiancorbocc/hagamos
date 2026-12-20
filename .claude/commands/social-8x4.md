@@ -19,7 +19,7 @@ el 04/12/2026.
 >    `docs/REDES_MOLDES.md` (textos cortados, subtítulos pisados, fotos que no son el lugar, datos). Si algo falla,
 >    corregí `remotion/moldes/auto/piezas/<stem>.json` y borrá `remotion/moldes/auto/salida/<stem>.*` y
 >    `public/redes/v/<stem>.mp4` en el mismo commit: el robot la rearma sola. Si no tiene arreglo, cambiá el tema.
-> 2. **Escribir pasado mañana (48 h antes):** todos los turnos de `slotsFor(<pasado mañana>)` que no estén en la cola.
+> 2. **Escribir pasado mañana (48 h antes), en TODA corrida desde el 20/12** (el 20/12 a las 06:00 la rutina vio «OK» y no escribió el martes 22): todos los turnos de `slotsFor(<pasado mañana>)` que no estén en la cola; `cobertura.mjs` los lista en «Para escribir HOY» y la corrida no termina mientras esa sección exista.
 >    Por cada uno, siguiendo `remotion/moldes/auto/BRIEF_AGENTE.md` al pie de la letra: `remotion/moldes/auto/piezas/<stem>.json`
 >    y, en el mismo commit, `content/social/cola/<stem>.json` (el «borrador de cola» del brief va directo acá, con
 >    `piezaDelDueno.aprobada` = fecha en que el dueño aprobó ese molde y `revision: { "por": "robot", "fecha": <hoy> }`
