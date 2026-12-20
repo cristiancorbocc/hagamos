@@ -54,3 +54,14 @@ script con reglas simples (`armarAnalisis`): es un borrador, editalo en el `-cor
 3. Si querés cambiar una frase, avisame y la ajusto (o editá el `-correo.html`).
 4. Pedime "armá el borrador de Gmail del reporte de Boardbuster": queda en Borradores de chehagamos@gmail.com.
 5. Revisalo en Gmail y mandalo vos. Respuesta esperada: ninguna; si preguntan, contesta ClaudiA.
+
+## One-pager semanal (dueño, 20/12/2026)
+
+`node scripts/anunciantes/reporte.mjs <id> --onepager` (o `"formato": "onepager"` en el `anunciantes.json` privado): una
+página con los espacios que ocupa (vistas, clics y CTR de cada uno, y "Nuevo: desde…" si se sumó en la semana), los tres
+números de la semana, el acumulado del mes (desde el 1 o el inicio de la campaña) y un gráfico de visitas semanales
+(hasta 8 semanas). Sin análisis, sin estrategia y **sin SEO/GEO** (con Boardbuster compite con la suya); no invita a
+pedir otros períodos. Período por defecto: los 7 días que terminan ayer (para mandarlo el lunes), nunca antes del inicio.
+"Vistas" de la tarjeta de patrocinio = `anuncio_visible` (≥50 % en pantalla 1 s, `item_id` = marca, `label` = ubicación)
+desde el 21/12/2026; antes, visitas a las páginas. Material de venta y modelos: Drive, carpeta Comercial
+(01 Para vender, 02 Reportes a anunciantes, 03 Anunciantes) y la "Guía comercial (INTERNA)".
