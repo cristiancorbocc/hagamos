@@ -50,6 +50,8 @@ function controlarRepetidos(s) {
 // Sin topes semanales (dueño 19/12: «No hace falta que lo limites, puede salir una vez por día»).
 const TOPE_SEMANA = {};
 function controlarRotacion(s) {
+  // Una pieza que ya está en la cola (aprobada) se puede volver a armar aunque se haya aprobado antes de la regla.
+  if (existsSync(join('content/social/cola', s.stem + '.json'))) return;
   const hoy = s.stem.slice(0, 10), dia = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
   const moldes = new Map(); // stem → molde (la cola y las piezas que se están armando)
   for (const f of readdirSync('content/social/cola')) {
