@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T15:44:50.002Z",
+  "fetchedAt": "2026-12-20T16:16:57.855Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 82,
@@ -11,18 +11,18 @@
       "id": "18490657069119733",
       "caption": "¿Centenario o Rivadavia? Dos parques en Caballito, cero tibios.\n\nA: Centenario, con lago, anfiteatro a cielo abierto y observatorio.\nB: Rivadavia, con feria de ",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 0,
-        "views": 7,
+        "reach": 15,
+        "views": 80,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 5842,
+        "ig_reels_video_view_total_time": 81796
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 125,
-        "views": 142,
+        "reach": 127,
+        "views": 143,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5279,
-        "ig_reels_video_view_total_time": 686330
+        "ig_reels_avg_watch_time": 5235,
+        "ig_reels_video_view_total_time": 696324
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 243,
-        "views": 271,
+        "reach": 246,
+        "views": 276,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6585,
-        "ig_reels_video_view_total_time": 1646464
+        "ig_reels_avg_watch_time": 6588,
+        "ig_reels_video_view_total_time": 1666928
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 135,
-        "views": 161,
+        "reach": 137,
+        "views": 163,
         "saved": 1,
         "shares": 0,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 8267,
-        "ig_reels_video_view_total_time": 1157471
+        "ig_reels_avg_watch_time": 8237,
+        "ig_reels_video_view_total_time": 1177922
       }
     },
     {
@@ -125,7 +125,7 @@
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
         "reach": 112,
-        "views": 132,
+        "views": 133,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
