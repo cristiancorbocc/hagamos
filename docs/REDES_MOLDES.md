@@ -253,6 +253,10 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   entra antes que los demás. Con datos de todos: ~70 % de los turnos a lo que más seguidores suma, ~30 % a explorar.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
+- **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic
+  con cada fila del ticket) y las filas de una misma lista van con el mismo tamaño de letra.
+- **Lo que dice la voz, lo muestra la pantalla (dueño 20/12: «nombrás sábado, domingo y feriados pero en la imagen
+  aparece solo sábado y feriados»):** si la voz enumera, los chips enumeran lo mismo.
 - **Ritmo siempre (dueño 19/12: «al principio va muy lento… tiene que tener ritmo»):** voz a +18 %, nada de esperas
   largas al arranque (el ticket de Gratis se imprime en ~1 s), escenas cortas.
 - Conectados al robot: Sin sufrir (`guia`), Ciudad en números (`numeros`), Gratis y bueno y Se termina (`gratis`, con
