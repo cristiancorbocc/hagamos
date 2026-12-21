@@ -84,6 +84,8 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
+      # Hasta 6 máquinas a la vez (20/12/2026): con 24 juntas Incompetech y Commons cortaban las bajadas («fetch failed»).
+      max-parallel: 6
       matrix:
         stem: ${{ fromJSON(needs.ver.outputs.faltan) }}
     steps:
