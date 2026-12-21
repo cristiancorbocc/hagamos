@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-21 — curador gastronómico (corrida diaria)
+
+- **Sumados (0):** hoy no se sumó ninguno: se priorizó re-verificar y el banco de fotos de referencia de comer sigue casi lleno (un lugar con `photo: false` frena `referencia.test.ts`). Total: 303 en la guía de comer y beber.
+- **Re-verificados (2):** La Orquídea (Almagro; Infobae 26/10/2025 y Godiamo, abiertos hoy: figura abierto de miércoles a domingo) y La Escuela (Núñez; Canal26 actualizado 15/09/2026 y Godiamo, abiertos hoy). Discrepancia sin afirmar: año de fundación de La Orquídea (1953 vs. 1954 vs. "principios de los 50") y de La Escuela (1986 vs. 1988).
+- **Sin confirmar:** La Ópera (San Nicolás/Balvanera): solo abrió BAE Negocios (09/05/2022, reabrió tras cinco meses cerrado); MDZ, Lanoche de las Birrerías y Broccolino dieron 403 y Godiamo 404. Se deja con su fecha vieja (no hay evidencia de cierre) y queda primero para mañana: buscar una fuente de 2026.
+- **Salió:** nadie.
+- **Gardiner (Núñez, Icónico):** Turismo BA abierto hoy confirma Av. Costanera R. Obligado 6311 y horarios, pero no el barrio ni la fecha; falta segunda fuente abierta (gardiner.com.ar pide anti-robot).
+- **Candidatos para mañana (24):** sin cambios (Gardiner, Café Ocho Esquinas, José El Carnicero, Nika, Osaka, Uni Omakase, Kalis Pizza, Nuvola, La Miralla, Di Berni, Los Maestros y barrios sin nada).
+- 👤 Para el dueño: ampliar el banco `ref-gastronomia` o conseguir fotos exactas de Commons; sin eso la guía no puede sumar lugares nuevos.
+
 ## 2026-12-20 — curador gastronómico (corrida diaria)
 
 - **Sumados (4):** El Viejo Buzón (Caballito, café y bar, Bar Notable, foto exacta de Commons CC BY-SA), Café Roma (Balvanera, pizzería, Bar Notable), Paulín (San Nicolás, café y bar, abierto desde 1988) y El Símbolo (Almagro, café y bar, sin sello; la fecha de 1954 sale solo de Canal26 y el texto lo dice así). Total: 756. Fuentes abiertas hoy: Turismo BA de los cuatro; Canal26 (22/08/2025) Viejo Buzón, Interpatagonia Café Roma, Canal26 (01/08/2026) Paulín y Canal26 (06/05/2026) El Símbolo. Coordenadas de Nominatim. Discrepancia sin afirmar: origen del Viejo Buzón (panadería de hace más de un siglo vs. 1987).

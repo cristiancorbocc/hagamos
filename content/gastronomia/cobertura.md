@@ -1,8 +1,8 @@
-# Cobertura de comer y beber (2026-12-20)
+# Cobertura de comer y beber (2026-12-21)
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**299 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**303 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
@@ -10,8 +10,8 @@ Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso
 | Parrillas | 25 |
 | Bodegones | 44 |
 | Pizzerías | 27 |
-| Cafés | 80 |
-| Bares | 116 |
+| Cafés | 81 |
+| Bares | 120 |
 | Heladerías | 20 |
 
 | Sello | Lugares |
@@ -64,8 +64,8 @@ los barrios de arriba y los rubros en 0.
 | Núñez | Norte | 6 | 2 | 0 | 1 | 0 | 2 | 2 | 0 | 1 |
 | Monserrat | Centro | 8 | 1 | 0 | 1 | 0 | 5 | 6 | 0 | 0 |
 | La Boca | Sur | 9 | 1 | 1 | 1 | 1 | 5 | 5 | 0 | 0 |
-| Puerto Madero | Centro | 10 | 4 | 3 | 0 | 0 | 1 | 2 | 0 | 0 |
 | Villa Devoto | Oeste | 10 | 1 | 0 | 3 | 1 | 4 | 2 | 0 | 1 |
+| Puerto Madero | Centro | 11 | 4 | 3 | 0 | 0 | 1 | 3 | 0 | 0 |
 | San Telmo | Sur | 11 | 0 | 2 | 0 | 1 | 4 | 8 | 0 | 0 |
 | Chacarita | Palermo y Chacarita | 12 | 3 | 0 | 1 | 1 | 3 | 5 | 1 | 1 |
 | Belgrano | Norte | 13 | 2 | 3 | 0 | 1 | 2 | 4 | 1 | 0 |
@@ -75,7 +75,7 @@ los barrios de arriba y los rubros en 0.
 | Retiro | Centro | 15 | 4 | 0 | 0 | 1 | 2 | 8 | 0 | 0 |
 | Villa Crespo | Palermo y Chacarita | 15 | 2 | 2 | 1 | 3 | 4 | 3 | 1 | 1 |
 | San Nicolás | Centro | 23 | 0 | 1 | 3 | 5 | 10 | 12 | 1 | 3 |
-| Palermo | Palermo y Chacarita | 51 | 7 | 5 | 2 | 2 | 8 | 25 | 4 | 3 |
+| Palermo | Palermo y Chacarita | 54 | 7 | 5 | 2 | 2 | 9 | 28 | 4 | 3 |
 
 ## Candidatos
 
