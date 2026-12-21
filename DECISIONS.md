@@ -22,7 +22,7 @@
   Pexels pasó a ~1100: ~400 nuevas de ~790 candidatas (íconos que faltaban y ~240 de ambiente para planes, tema «Ilustrativa: …»). Flickr del Gobierno de la Ciudad descartado: máximo 1024 px.
   `banco-commons.mjs buscar` devuelve las dos fuentes juntas, y `auto-pieza.mjs` frena una foto de Pexels con lado corto < 1080.
 - Cuarta vuelta (dueño, a «¿cómo conseguimos aún más fotos?»: «Sí, arrancá»): cuadros de **videos** de Pexels de BA. 543
-  videos revisados en hojas de cuadros → 161 tomas fijas (muchos videos eran de México, Santiago, Valdivia o Panamá y se
+  videos revisados en hojas de cuadros → 161 tomas fijas, **corregidas a 55 el mismo día** (106 eran de otra ciudad o no se podían ubicar; ninguna se publicó) (muchos videos eran de México, Santiago, Valdivia o Panamá y se
   descartaron). No se guardan imágenes: `pexels-videos.json` guarda video + segundo y `auto-pieza.mjs` saca el cuadro en
   4K/Full HD con ffmpeg al armar (`"cuadro"`). La clave de Pixabay ya existe en GitHub (`PIXABAY_API_KEY`, robot `banco-libre`).
   Flickr del Gobierno de la Ciudad (CC BY) quedó afuera: sin clave de API solo da 1024 px.

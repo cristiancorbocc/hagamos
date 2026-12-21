@@ -30,8 +30,8 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      en la pieza que promociona ese plan: `"prensa": {"url": "<la foto>", "pagina": "<página oficial donde aparece>",
      "de": "<organizador>"}`. `auto-pieza.mjs` frena si la página no es del sitio de una de las `fuentes` de la pieza o si
      la foto no aparece en esa página; el crédito sale solo («Foto: prensa de X»). Nunca de agencias, diarios ni redes de terceros.
-   - **Cuadros de videos de Pexels (21/12):** 161 tomas fijas de Buenos Aires sacadas de videos en 4K/Full HD (Obelisco
-     desde el aire, Floralis, Planetario, La Boca, Puerto Madero, Congreso, noche, jacarandás, mate, empanadas):
+   - **Cuadros de videos de Pexels (21/12):** 55 tomas fijas de Buenos Aires sacadas de videos en 4K/Full HD (Obelisco
+     desde el aire, Floralis, Planetario, La Boca, Puerto Madero, Congreso, noche, jacarandás, banderas, mate, empanadas):
      `"cuadro": "pexelsv-<video>-<segundo>"`, ids en `content/social/banco/pexels-videos.json` (aparecen como `PV` en
      `banco-commons.mjs buscar`). El armador saca el cuadro con ffmpeg en el momento; crédito «Foto: Pexels».
    - También Commons en vivo si abre desde tu entorno (licencia CC0, dominio público, CC BY o CC BY-SA, autor conocido).

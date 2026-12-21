@@ -14,10 +14,11 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 banco de Commons del repo (`scripts/social/banco-commons.mjs`, `content/social/banco/commons.json`, búsqueda sin
 internet), Pexels (`"pexels": <id>` en las piezas de moldes) y Commons en vivo. Lado corto ≥ 1080, gente de fondo OK,
 tomas de ambiente ilustrativas OK. La ley (abajo) no cambia: CC BY/BY-SA siempre con crédito.
-Cuadros de videos de Pexels (21/12): `content/social/banco/pexels-videos.json` guarda video + segundo (161 tomas de BA
+Cuadros de videos de Pexels (21/12): `content/social/banco/pexels-videos.json` guarda video + segundo (55 tomas de BA
 en 4K/Full HD) y el armador saca el cuadro con ffmpeg al armar (`"cuadro"`); `pexels.com/download/video/<id>/` redirige
 al .mp4 en `videos.pexels.com` sin cuenta. Para sumar: buscar en `/search/videos/<q>/`, dos cuadros por video en hoja,
-descartar lo que no es BA (aparecen muchos de México, Santiago, Valdivia y Panamá).
+mirar **en grande** y dejar solo lo que se reconoce sin dudas (la primera pasada, en miniatura, dejó entrar México, Chicago, San Pablo y Bakú).
+Más fuentes medidas: `docs/FUENTES_IMAGENES.md`.
 Pexels ampliado a ~1100 fotos el 21/12 («más variedad»; ~240 de ambiente «Ilustrativa: …»): para sumar más, buscar en
 pexels.com desde el navegador integrado (el botón «Load more» trae ~25 por clic; el alt dice qué es), mirar en hoja de
 contacto y descartar modelos posando, actores disfrazados, caras protagonistas, marcas, blanco y negro, animales y
