@@ -29,7 +29,7 @@
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
-| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2098 |
+| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2099 |
 | 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.3 | 0 | 1 | 4 | 588 |
 | 2026-12-18-7 | render: placas | El mirador de la Galería Güemes | 11.2 | 2 | 1 | 0 | 397 |
 | 2026-12-19-6 | render: placas | El Jardín Japonés sin sufrir | 9 | 1 | 1 | 0 | 476 |
@@ -78,8 +78,8 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=9
-  - Rinde: moldes ciudad-numeros (1.18, n=3); temas Historia y datos (1.18, n=3); turnos nada claro todavía; gancho contraste (~349).
-  - Cambiar: moldes sin-sufrir (0.92, n=3); temas Paseos (0.94, n=5); molde × tema a evitar sin-sufrir × Paseos (0.92, n=3).
+  - Rinde: moldes sin-sufrir (1.07, n=3) · ciudad-numeros (1.05, n=3); temas Historia y datos (1.05, n=3) · Paseos (1.03, n=5); turnos mañana (1.18, n=2); gancho contraste (~349).
+  - Cambiar: moldes a-o-b (0.97, n=2); temas nada claro todavía; molde × tema a evitar a-o-b × Paseos (0.97, n=2).
 - **Facebook** · métrica seguidores · n=9
   - Rinde: moldes a-o-b (1.2, n=2); temas Paseos (1.13, n=5); turnos tarde (1.29, n=4) · mañana (1.2, n=2); gancho sin comparar.
   - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
@@ -92,7 +92,7 @@
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
-- Instagram: repetir ciudad-numeros; cambiar sin-sufrir; gancho contraste; sin corte propio medido.
+- Instagram: repetir sin-sufrir; cambiar a-o-b; gancho contraste; sin corte propio medido.
 - Facebook: repetir a-o-b; cambiar nada todavía; sin corte propio medido.
 - TikTok: repetir a-o-b; cambiar nada todavía; gancho contraste; sin corte propio medido.
 - YouTube: repetir lo que sale (sin ganador claro); cambiar a-o-b; gancho contraste; sin corte propio medido.
@@ -101,7 +101,7 @@
 ## Seguidores: qué piezas los traen (2026-12-21)
 
 - 46 observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): a-o-b 38 % ↑ · ciudad-numeros 37 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · sin-sufrir 2 % · escapada-sin-auto 2 % · marca 2 %.
-- Temas que más traen: Historia y datos (índice 1.05, n=15) · Paseos (índice 1.01, n=25) · Gratis (índice 0.78, n=5).
-- Turnos que más traen: mañana (índice 1.1, n=11) · tarde (índice 1.09, n=20) · noche (índice 0.8, n=15).
+- Moldes (peso para elegir el próximo): a-o-b 27 % ↑ · sin-sufrir 25 % ↑ · ciudad-numeros 25 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · escapada-sin-auto 2 % · marca 2 %.
+- Temas que más traen: Paseos (índice 1.04, n=25) · Historia y datos (índice 1.01, n=15) · Gratis (índice 0.78, n=5).
+- Turnos que más traen: mañana (índice 1.17, n=11) · tarde (índice 1.05, n=20) · noche (índice 0.8, n=15).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).
