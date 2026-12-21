@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-21T21:33:26.271Z",
+  "fetchedAt": "2026-12-21T21:48:19.837Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
     "follows_count": 2,
-    "media_count": 123
+    "media_count": 124
   },
   "media": [
+    {
+      "id": "18135753448699583",
+      "caption": "¿Todo para último momento? Tres planes que se terminan esta semana y no vuelven.\n\nMartes 22: la última función de Un sueño navideño, en el Colón.\nHasta el jueve",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhOdAejhy4_/",
+      "timestamp": "2026-12-21T21:34:02+0000",
+      "insights": {
+        "reach": 0,
+        "views": 4,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18093731039276073",
       "caption": "¿Cuánto mide el Edificio Kavanagh? 120 metros. ¡Fue el más alto de Sudamérica!\n\nSe inauguró en 1936, tiene 105 departamentos, es escalonado y no tiene cocheras.",
@@ -35,7 +53,7 @@
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
         "reach": 100,
-        "views": 114,
+        "views": 115,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
@@ -53,12 +71,12 @@
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
         "reach": 181,
-        "views": 213,
+        "views": 216,
         "saved": 0,
         "shares": 1,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6881,
-        "ig_reels_video_view_total_time": 1300665
+        "ig_reels_avg_watch_time": 6836,
+        "ig_reels_video_view_total_time": 1305816
       }
     },
     {
@@ -71,12 +89,12 @@
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
         "reach": 723,
-        "views": 852,
+        "views": 856,
         "saved": 2,
         "shares": 1,
         "total_interactions": 13,
-        "ig_reels_avg_watch_time": 9426,
-        "ig_reels_video_view_total_time": 7220762
+        "ig_reels_avg_watch_time": 9534,
+        "ig_reels_video_view_total_time": 7322574
       },
       "comments": [
         {
@@ -321,7 +339,7 @@
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
         "reach": 679,
-        "views": 782,
+        "views": 783,
         "saved": 0,
         "shares": 2,
         "total_interactions": 27,
@@ -414,38 +432,6 @@
         "ig_reels_avg_watch_time": 4915,
         "ig_reels_video_view_total_time": 584951
       }
-    },
-    {
-      "id": "18255146881311432",
-      "caption": "¿Güerrín o El Cuartito? La pelea más vieja de la pizza porteña. Sin tibios.\n\nA: Güerrín, en Corrientes desde 1932, con horno a leña.\nB: El Cuartito, en Talcahua",
-      "comments_count": 2,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhGFEHNsiyI/",
-      "timestamp": "2026-12-18T15:31:16+0000",
-      "insights": {
-        "reach": 104,
-        "views": 132,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2,
-        "ig_reels_avg_watch_time": 6156,
-        "ig_reels_video_view_total_time": 726425
-      },
-      "comments": [
-        {
-          "id": "18099530444219241",
-          "text": "A",
-          "timestamp": "2026-12-19T10:22:19+0000",
-          "answered": false
-        },
-        {
-          "id": "18476272855189139",
-          "text": "B",
-          "timestamp": "2026-12-18T16:46:41+0000",
-          "answered": false
-        }
-      ]
     }
   ]
 }

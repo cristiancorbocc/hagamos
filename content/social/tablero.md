@@ -1,10 +1,10 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 21:33 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 21:48 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-21 18:30 | 3 planes que se terminan | – | – | – | – | – | – | – |
+| 2026-12-21 18:30 | 3 planes que se terminan | – | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 60 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 100 | 0 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 181 | 0 / 1 / 0 | 3.3 % | – | – | – |
@@ -26,7 +26,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 679 | 0 / 2 / 8 | 4.0 % | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 111 | 2 / 1 / 0 | 7.2 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 106 | 0 / 0 / 0 | 2.8 % | – | – | – |
-| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 104 | 0 / 0 / 2 | 1.9 % | – | – | – |
+| 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | – | – | – | – | – | – |
 | 2026-12-18 08:00 | 3 planes culturales gratis | – | – | – | – | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-17 22:00 | El mapa de Buenos Aires | – | – | – | – | – | – | – |

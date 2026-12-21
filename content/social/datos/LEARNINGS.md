@@ -3,8 +3,8 @@
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
-- Muestra: 10 publicaciones; 9 con dato de retención; 9 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
-- Índice promedio de la cuenta: **8.91** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
+- Muestra: 10 publicaciones; 8 con dato de retención; 9 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
+- Índice promedio de la cuenta: **8.38** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
@@ -13,26 +13,26 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 10.
-- Vistas por pieza: **596**
-- Alcance por pieza (cuentas únicas, Instagram): **167**
+- Vistas por pieza: **583**
+- Alcance por pieza (cuentas únicas, Instagram): **156**
 - Retención media: **16 %**
-- Guardados + compartidos + comentarios cada 1.000 vistas: **5.2**
-- Índice medio: **8.91**
+- Guardados + compartidos + comentarios cada 1.000 vistas: **5**
+- Índice medio: **8.38**
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
-- Molde: más **a-o-b** (índice 20.2, n=3); menos **marca** (índice 0, n=1).
-- Tipo de gancho: más **contraste** (índice 20.2, n=3); menos **sin gancho** (índice 0, n=1).
-- Duración: más **40 s o más** (índice 12.3, n=7); menos **25 a 40 s** (índice 1.4, n=2).
+- Molde: más **a-o-b** (índice 18.5, n=3); menos **marca** (índice 0, n=1).
+- Tipo de gancho: más **contraste** (índice 18.5, n=3); menos **sin gancho** (índice 0, n=1).
+- Duración: más **40 s o más** (índice 11.6, n=7); menos **25 a 40 s** (índice 1.4, n=2).
 - Horario: más **20:30** (índice 46.5, n=1); menos **08:00** (índice 1.1, n=2).
 
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
-| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2108 |
-| 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.3 | 0 | 1 | 4 | 588 |
+| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2109 |
 | 2026-12-18-7 | render: placas | El mirador de la Galería Güemes | 11.2 | 2 | 1 | 0 | 330 |
 | 2026-12-19-6 | render: placas | El Jardín Japonés sin sufrir | 9 | 1 | 1 | 0 | 476 |
+| 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 8 | 0 | 1 | 2 | 456 |
 | 2026-12-19-7 | render: placas | 1913: el primer subte de Latinoamérica | 3.2 | 0 | 0 | 1 | 627 |
 
 ## Las 3 de menor impacto (no repetir el enfoque)
@@ -63,7 +63,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 9 · score 9.9
+- voz elena · ALWAYS_ON · pruebas 9 · score 9.31
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -78,7 +78,7 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=10
-  - Rinde: moldes ciudad-numeros (1.19, n=3); temas Historia y datos (1.19, n=3); turnos noche (1.09, n=4); gancho contraste (~349).
+  - Rinde: moldes ciudad-numeros (1.19, n=3); temas Historia y datos (1.19, n=3); turnos noche (1.09, n=4); gancho contraste (~459).
   - Cambiar: moldes sin-sufrir (0.9, n=3) · a-o-b (0.96, n=2); temas Paseos (0.9, n=5); molde × tema a evitar sin-sufrir × Paseos (0.9, n=3).
 - **Facebook** · métrica seguidores · n=10
   - Rinde: moldes a-o-b (1.1, n=2); temas nada claro todavía; turnos tarde (1.14, n=4) · mañana (1.1, n=2); gancho sin comparar.

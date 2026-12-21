@@ -2,11 +2,11 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **158 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **159 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (221 vistas, n=8); menos **26 a 40 s** (110, n=4).
-- Cómo arranca el título: más **pregunta** (165 vistas, n=6); menos **otro** (136, n=7).
+- Duración: más **más de 40 s** (221 vistas, n=8); menos **26 a 40 s** (111, n=4).
+- Cómo arranca el título: más **pregunta** (165 vistas, n=6); menos **otro** (137, n=7).
 - Momento en el título: más **sin momento** (190 vistas, n=11); menos **con momento** (42, n=3).
 
 ## Los 5 Shorts con más vistas
@@ -21,13 +21,13 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 158 | 2.2 |
+| placas | 14 | 159 | 2.2 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | más de 40 s | 8 | 221 | 3.5 |
-| 26 a 40 s | 4 | 110 | 0.8 |
+| 26 a 40 s | 4 | 111 | 0.8 |
 | sin dato | 2 (poco) | 4 | 0 |
 
 ## Cómo arranca el título
@@ -35,7 +35,7 @@
 |---|---|---|---|
 | número + categoría ("3 mercados…") | 1 (poco) | 271 | 7 |
 | pregunta | 6 | 165 | 2.7 |
-| otro | 7 | 136 | 1.1 |
+| otro | 7 | 137 | 1.1 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
@@ -46,4 +46,4 @@
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 158 | 2.2 |
+| sin voz | 14 | 159 | 2.2 |
