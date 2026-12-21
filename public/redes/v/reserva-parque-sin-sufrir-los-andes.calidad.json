@@ -1,0 +1,25 @@
+{
+  "guion": "1f53c3a8b8099a33",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2914442,
+  "seconds": 46.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T11:41:26.345Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "6cb77b45c5e5dab7dedda9764283f9222a33f30c31581cf259d2fead9fb10b64"
+}

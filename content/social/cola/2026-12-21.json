@@ -61,7 +61,7 @@
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
     "posicion": 2,
-    "total": 5,
+    "total": 6,
     "rol": "sigue"
   }
 }

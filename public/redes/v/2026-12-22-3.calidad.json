@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4890011,
+  "bitrate": 4837392,
   "seconds": 32.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "gratis-y-bueno",
     "musica": "Música: «Funky Chunk», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-20T20:13:26.897Z",
+  "at": "2026-12-21T11:34:34.633Z",
   "ok": true,
   "problems": [],
-  "sha256": "80deecc6a066f47cff5f86465a7659835299c002b7ec3ceb8f3909694c4b7164"
+  "sha256": "1a216e19f205705e9f92d202291aede44a163d7127f7e067a7dbb7fe9d27ca1a"
 }

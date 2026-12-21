@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 5104578,
+  "bitrate": 4713046,
   "seconds": 27.7,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "se-termina",
     "musica": "Música: «Funkorama», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-20T03:27:57.227Z",
+  "at": "2026-12-21T11:32:20.497Z",
   "ok": true,
   "problems": [],
-  "sha256": "725cd08d894b632d213c4169a3cef47972ab49154bc7e98fc67508be3e3de01d"
+  "sha256": "31bf564efe1d9031a72997768907d36e2dcb1dd35faed16f2690c94ffb35bfe8"
 }

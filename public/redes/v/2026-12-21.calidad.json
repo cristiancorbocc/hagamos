@@ -1,10 +1,10 @@
 {
-  "guion": "cc8bedad5a81cb16",
+  "guion": "1d1ccee7a635453e",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2933720,
+  "bitrate": 3038173,
   "seconds": 46.6,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Hard Boiled», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-19T23:39:32.320Z",
+  "at": "2026-12-21T11:34:27.419Z",
   "ok": true,
   "problems": [],
-  "sha256": "6f3e0948e96f9f74dd762e27371d91a8f6cc50e4beec46806012495ccf0b2e43"
+  "sha256": "70ced4a4c07b8346ae1ce57142b7b32e4087eb90f09658693709f526ff1a4e7a"
 }

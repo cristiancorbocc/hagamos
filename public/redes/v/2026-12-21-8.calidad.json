@@ -1,11 +1,11 @@
 {
-  "guion": "13e2c2c81780711b",
+  "guion": "5c4c818fe24ce5fd",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3337352,
-  "seconds": 45.6,
+  "bitrate": 3488921,
+  "seconds": 43.8,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -13,13 +13,13 @@
   "sfx": true,
   "portada": 0,
   "hechoAfuera": {
-    "aprobadoPor": "robot (molde aprobado por el dueño)",
-    "fecha": "2026-12-19",
-    "molde": "a-o-b",
-    "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "aprobadoPor": "dueño",
+    "fecha": "2026-12-13",
+    "molde": "escapada-sin-auto",
+    "musica": "Música: «Malt Shop Bop», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-20T01:20:40.789Z",
+  "at": "2026-12-21T11:33:25.331Z",
   "ok": true,
   "problems": [],
-  "sha256": "6883dac22d9d0d684a54a94fcd8f4ff922b97c7a55a9f47b0f6e576cfe423c39"
+  "sha256": "39abbc4dcacb873e9fb5784f1f624c9402ea1a094a759419eb481cc653a82344"
 }

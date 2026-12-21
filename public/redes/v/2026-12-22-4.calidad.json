@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3137466,
+  "bitrate": 2927269,
   "seconds": 45,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Aggressor», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-20T18:47:48.787Z",
+  "at": "2026-12-21T11:34:40.458Z",
   "ok": true,
   "problems": [],
-  "sha256": "52dd9f1fb39aaf3191d54b0980ac2bfa32a0cbefe7dbb101a6eb9c8d8fbd8dff"
+  "sha256": "90bf71a18d9ecc4470cc65d13843a0334df3973b4ffd871f5c503c9dd08ae8b3"
 }

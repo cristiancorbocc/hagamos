@@ -1,0 +1,25 @@
+{
+  "guion": "33f5a9376b3401be",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2563347,
+  "seconds": 55.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "mito-o-verdad",
+    "musica": "Música: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T11:40:26.502Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "76e8a4e1a107d46168e282177c4fff96d4c6552133c0c09745ff0ecddeff25fa"
+}

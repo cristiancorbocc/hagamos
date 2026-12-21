@@ -1,10 +1,10 @@
 {
-  "guion": "e416a1f692581323",
+  "guion": "1d8161074497dcab",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4416671,
+  "bitrate": 4068167,
   "seconds": 26.9,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "se-termina",
     "musica": "Música: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-20T18:48:52.066Z",
+  "at": "2026-12-21T11:34:56.581Z",
   "ok": true,
   "problems": [],
-  "sha256": "77555294859a84a32ae93f3549d172f15d3c2dada60da8fb6c74a22b5e3088d3"
+  "sha256": "d00cafa268a62626beead8e8b33612dd797fed6bfa7905e28579c40fb57e4110"
 }

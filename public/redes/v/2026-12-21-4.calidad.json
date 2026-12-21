@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2654075,
+  "bitrate": 2744441,
   "seconds": 56.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "mito-o-verdad",
     "musica": "Música: «Hep Cats», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-20T02:15:40.592Z",
+  "at": "2026-12-21T11:32:10.815Z",
   "ok": true,
   "problems": [],
-  "sha256": "643227e11e11afe444b7e29dd0d67d05078d018b42c42fe37f1d8b7024e67066"
+  "sha256": "5c6cfd9fb172e18ee093f5132c0e651ad4dd0864683166128604bf9e43dd81cf"
 }

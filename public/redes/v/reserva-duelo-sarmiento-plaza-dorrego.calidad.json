@@ -1,0 +1,25 @@
+{
+  "guion": "494f4d16aea24f3d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2863121,
+  "seconds": 47.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "a-o-b",
+    "musica": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T11:39:13.252Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "a259130db1c7759abfeea716a67eb400e6c90bfa12c064d7a79c31eaea601465"
+}
