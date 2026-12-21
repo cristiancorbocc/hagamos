@@ -3,48 +3,6 @@
  "actualizado": "2026-12-21",
  "entradas": [
   {
-   "stem": "2026-12-11",
-   "date": "2026-12-11",
-   "publishAt": "12:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "San Nicolás",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-12T01:26:40.077Z"
-  },
-  {
-   "stem": "2026-12-11-6",
-   "date": "2026-12-11",
-   "publishAt": "15:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "San Telmo",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-12T01:26:40.119Z"
-  },
-  {
-   "stem": "2026-12-11-7",
-   "date": "2026-12-11",
-   "publishAt": "18:30",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "Puerto Madero",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-12T01:26:40.134Z"
-  },
-  {
    "stem": "2026-12-11-9",
    "date": "2026-12-11",
    "publishAt": "19:00",
@@ -983,6 +941,34 @@
    "at": "2026-12-21T02:58:39.096Z"
   },
   {
+   "stem": "2026-12-21-3",
+   "date": "2026-12-21",
+   "publishAt": "08:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-21T07:27:22.266Z"
+  },
+  {
+   "stem": "2026-12-21-6",
+   "date": "2026-12-21",
+   "publishAt": "15:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-21T07:27:23.717Z"
+  },
+  {
    "stem": "2026-12-21-8",
    "date": "2026-12-21",
    "publishAt": "20:30",
@@ -995,6 +981,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-20T03:29:58.204Z"
+  },
+  {
+   "stem": "2026-12-21-4",
+   "date": "2026-12-21",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-21T07:27:25.147Z"
   },
   {
    "stem": "2026-12-22-3",
