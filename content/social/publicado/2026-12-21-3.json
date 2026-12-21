@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-21T11:00:44.052Z",
-    "corte": "principal"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1065407096587966",
@@ -32,6 +32,8 @@
     "huella": "chehagamos-2026-12-21-3",
     "texto_final": "El Museo Etnográfico Ambrosetti (Moreno 350, Monserrat): arte plumario, tallas de la Isla de Pascua y un ataúd egipcio. Confirmá días y horarios en la fuente. https://www.chehagamos.com/lugares/museo-etnografico-ambrosetti\n\nMúsica: «Ready Aim Fire», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #museos #monserrat",
     "link_final": "https://www.chehagamos.com/lugares/museo-etnografico-ambrosetti",
-    "corte": "principal"
+    "corte": "principal",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
