@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-21) — lunes (nube)
+- Reporte del robot (20/12): 1933 páginas, 0 problemas. 4 fuentes sin responder (crobar ECONNRESET; 2 de movistararena TypeError, repetidas varios días): red del entorno, no 404; no se saca nada.
+- ⚠️ `npm run check` en ROJO sin cambios míos: `npm run size` → JS inicial 150,3 kB (límite 150). Viene de `main` (últimos cambios al bundle de entrada: e4a1e0d analytics 0×0 y b562e98 llave `DESTACAR_EVENTO_ACTIVO`; hace falta recortar ~0,4 kB gzip). No toqué el límite: subirlo es decisión del dueño (DECISIONS.md). Descarté mis cambios, no publiqué código.
+- 👤 Para el dueño: el check falla por 0,3 kB de JS. Decidí entre (a) subir `BUDGET_KB.js` a 151 en `scripts/check-size.mjs` y anotarlo en DECISIONS.md, o (b) que una sesión de código mueva algo del bundle de entrada a carga diferida.
+- Lunes: `events.json` 453 actividades, `fetchedAt` entre 15/12 y 21/12 (ok, >60 y con datos de hoy). Fotos: lugares sin foto propia 408/756 (van con referencia), agenda sin foto de sala 548/576, 10 fotos >80 KB. Volátiles: lo más viejo sigue siendo del 02/12 (19 días, tope 25): re-verificar los 16 de esa fecha mañana. `seguridad --prod` y `qa:visual` no corridos (sin red/Chromium).
+
 ## Guardián (2026-12-20) — domingo (nube)
 - Reporte del robot (19/12): 3 problemas "dice app" = falso positivo "After Apps" (obra de Teatrina), ya excepción en `scripts/guardian.mjs` desde el 19/12; no queda nada por arreglar. 3 fuentes sin responder (virasoro-bar timeout; 2 de movistararena.com.ar TypeError, repetidas): red, no 404; no se saca nada.
 - `npm run check` en verde sin cambios. Domingo: `src/photos/*.test.ts` en verde (sin fotos repetidas ni sin crédito).

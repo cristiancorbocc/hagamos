@@ -1,20 +1,20 @@
-# Cobertura de fotos (2026-12-18)
+# Cobertura de fotos (2026-12-21)
 
 Generado por `node scripts/fotos-cobertura.mjs` (skill `zero-attribution-image-pipeline`). No editar a mano.
 
 | | Total | Sin foto | Con licencia que pide crédito |
 |---|---|---|---|
-| Lugares | 739 | 395 (53 %) | 301 |
-| Actividades de la agenda | 484 | 446 (92 %) | ver banco |
+| Lugares | 756 | 408 (54 %) | 304 |
+| Actividades de la agenda | 576 | 548 (95 %) | ver banco |
 
 "Sin foto" = sin foto **propia** (del lugar o de la sala): esas tarjetas muestran una foto de referencia de su
 categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño 06/12/2026). Ninguna queda con placa.
-| Banco de fotos (`public/fotos/pool`) | 534 | — | 470 |
+| Banco de fotos (`public/fotos/pool`) | 556 | — | 491 |
 
-- Licencias de las fotos de lugares: CC BY-SA: 234 · CC BY: 67 · Sin atribución: 43.
-- Licencias del banco: CC BY-SA: 354 · CC BY: 116 · Sin atribución: 64.
-- Actividades con foto real de su sala: 38; con foto de referencia de su tipo: 446.
-- Fotos de referencia por familia: museos 96 · escena 139 · gastronomia 38 · aire-libre 92 · escapadas 14 · casa 55 · otros 16.
+- Licencias de las fotos de lugares: CC BY-SA: 237 · CC BY: 67 · Sin atribución: 43 · cedida: 1.
+- Licencias del banco: CC BY-SA: 367 · CC BY: 124 · Sin atribución: 65.
+- Actividades con foto real de su sala: 28; con foto de referencia de su tipo: 548.
+- Fotos de referencia por familia: museos 96 · escena 139 · gastronomia 54 · aire-libre 92 · escapadas 14 · casa 55 · otros 16.
 - Fotos de más de 80 KB: 10 (public/lugares/barrancas-belgrano.webp (82 KB), public/lugares/museo-de-la-inmigracion.webp (91 KB), public/lugares/museo-fernandez-blanco.webp (93 KB), public/fotos/pool/blog-3-days-in-buenos-aires-01.webp (81 KB), public/fotos/pool/blog-que-hacer-en-recoleta-01.webp (88 KB), public/fotos/pool/blog-que-hacer-un-dia-de-calor-en-buenos-aires-01.webp (82 KB), public/fotos/pool/feria-04.webp (97 KB), public/fotos/pool/paseo-06.webp (87 KB), public/fotos/pool/ref-aire-libre-18.webp (94 KB), public/fotos/pool/sala-teatro-colon-05.webp (103 KB)).
 
 ## Lugares sin foto propia (llevan una de referencia)
@@ -218,6 +218,11 @@ categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño
 - narda-comedor
 - nino-gordo
 - mishiguene
+- casa-veltri
+- casa-palanti
+- ness
+- presencia
+- sorrento
 - pizzeria-san-antonio
 - imperial-beerhouse
 - jerome
@@ -413,3 +418,11 @@ categoría, sin repetir en la misma pantalla (`src/photos/referencia.ts`, dueño
 - parque-de-las-victorias
 - parque-pioneros-de-la-antartida-argentina
 - parque-eva-duarte-de-peron
+- antonito-boedo
+- bodegon-caballito
+- del-rio-cantina
+- umbral-devoto
+- el-boliche-de-nico
+- cafe-roma-balvanera
+- paulin
+- el-simbolo
