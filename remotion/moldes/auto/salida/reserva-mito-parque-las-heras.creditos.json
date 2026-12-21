@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "pa": {
+   "medida": [
+    2400,
+    1596
+   ],
+   "autor": "Ezarate",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "ParqueLasHeras-BuenosAires.jpg"
+  },
+  "pb": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Will Camera location34° 35′ 15″ S, 58° 40′ 21″ W View this and other nearby images on: OpenStreetMap-34.587500; -58.672500",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Las Heras Park 1000540.jpg"
+  },
+  "pc": {
+   "medida": [
+    2047,
+    1535
+   ],
+   "autor": "Elsapucai",
+   "lic": "Public domain",
+   "archivo": "Parque Las Heras (Las Heras y Cnel. Díaz).JPG"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Heavy Interlude",
+  "credito": "Música: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
