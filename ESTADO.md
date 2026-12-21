@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **20/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **21/12/2026**.
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
@@ -34,7 +34,7 @@ Horas de Buenos Aires (UTC−3).
 | 08:00, 12:30, 15:30, 18:30, 20:30, 22:00 (6/día hasta el 31/12; desde el 01/01/2027: 08:00, 15:30, 18:30, 22:00) | Publicar en IG, FB, TikTok, YouTube y Threads (Threads: texto + link) | Actions `redes.yml` (cron + Worker `infra/reloj-redes`) | `content/social/publicado/`, `datos/` |
 | 23:00 | **Respaldo de la carpeta al Drive de chehagamos@** (dueño 17/12; con `.git`, memoria de Claude y `.env.local`; sin `node_modules`/`dist`/worktrees) | Tarea Windows "Che hagamos - respaldo Drive" → `C:\Users\ACER\HAGAMOS_respaldo\respaldo-drive.ps1` | Drive "Respaldo compu - Che hagamos"; `respaldo.log` |
 | Lunes 10:00 | Rearmar `docs/RUTINAS_NUBE.md` con las instrucciones actuales de las rutinas | Tarea `che-hagamos-rutinas-nube` → `scripts/respaldo/rutinas-nube.mjs` | `docs/RUTINAS_NUBE.md` |
-| Lunes | 18:00 segunda pasada de agenda; resumen y reporte semanal; banco sin créditos; 11:30 citas en IAs | `agenda-diaria.yml`, `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml`; tarea `che-hagamos-citas-ias` | `content/semanal/`, `content/seo/citas-ias.md` |
+| Lunes | 06:30 reporte semanal (mail; si GitHub no lo larga, la alarma lo pide desde las 07:57); 08:47 resumen semanal; 18:00 segunda pasada de agenda; banco sin créditos; 11:30 citas en IAs | `agenda-diaria.yml`, `semanal.yml`, `reporte-semanal.yml`, `banco-libre.yml`; tarea `che-hagamos-citas-ias` | `content/semanal/`, `content/seo/citas-ias.md` |
 | Viernes 10:00 | Retención del último largo de YouTube | Actions `yt-retencion.yml` | `content/youtube/retencion/` |
 | Cada push, aviso de robot y cada 30 min | **Subida a producción desde GitHub** (Wrangler; si cambió código del sitio, lint y tests antes: en rojo no sube; lo de los robots sale sin esperar; avisa IndexNow solo lo que cambió) | `subida-cloudflare.yml` (`scripts/subida/cloudflare.mjs avisar`) | `www.chehagamos.com/version.json` |
 | Cada push a main | CI completo (Cloudflare ya no construye, dueño 10/12) | `ci.yml` | — |

@@ -4,7 +4,19 @@
 // el mismo aviso (editar no manda mail). Con la próxima corrida verde, lo cierra solo. El orquestador lee los avisos
 // abiertos en cada parte y despacha el arreglo.
 // Uso: GITHUB_TOKEN=… GITHUB_REPOSITORY=dueño/repo node scripts/alarma.mjs [--prueba]  (--prueba no escribe nada)
-import { ETIQUETA, RELOJ, ROBOTS, cuerpo, cuerpoReloj, decidir, decidirReloj, marca, pasosFallidos } from './lib/alarma.mjs';
+import {
+  ETIQUETA,
+  RELOJ,
+  ROBOTS,
+  SEMANALES,
+  cuerpo,
+  cuerpoReloj,
+  decidir,
+  decidirReloj,
+  marca,
+  pasosFallidos,
+  semanalPendiente,
+} from './lib/alarma.mjs';
 
 const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo, GITHUB_REPOSITORY_OWNER: dueno } = process.env;
 const prueba = process.argv.includes('--prueba');
@@ -94,5 +106,17 @@ try {
 } catch (e) {
   problemas++;
   console.log(`::warning::${RELOJ.nombre}: ${String(e.message).slice(0, 160)}`);
+}
+// Respaldo de los robots semanales (21/12/2026): los lunes pide el reporte y el resumen si GitHub todavía no los largó.
+for (const robot of SEMANALES) {
+  try {
+    const datos = await api(`/actions/workflows/${robot.archivo}/runs?per_page=10`);
+    if (!datos || !semanalPendiente(Date.now(), robot, datos.workflow_runs)) continue;
+    console.log(`${robot.nombre}: GitHub no lo largó desde las ${robot.desde} UTC, lo pido.`);
+    if (!prueba && token) await api(`/actions/workflows/${robot.archivo}/dispatches`, { method: 'POST', body: { ref: 'main' } });
+  } catch (e) {
+    problemas++;
+    console.log(`::warning::${robot.nombre} (respaldo): ${String(e.message).slice(0, 160)}`);
+  }
 }
 console.log(`Alarma revisada: ${ROBOTS.length} robots, ${abiertos.length} avisos abiertos antes de revisar, ${problemas} sin dato.`);

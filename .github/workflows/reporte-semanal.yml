@@ -1,5 +1,5 @@
-# Reporte semanal para el dueño (pedido del 05/12/2026): los lunes a las 8:30 de Buenos Aires (11:30 UTC; GitHub puede
-# demorarlo un rato) arma el reporte de la semana de lunes a domingo contra la anterior (sesiones día por día, guardar,
+# Reporte semanal para el dueño (pedido del 05/12/2026): los lunes a las 6:30 de Buenos Aires (09:30 UTC; GitHub puede
+# demorarlo un par de horas, por eso es temprano y la alarma de robots lo pide si a las 07:57 no largó: 21/12/2026) arma el reporte de la semana de lunes a domingo contra la anterior (sesiones día por día, guardar,
 # compartir por WhatsApp, pantalla de inicio, canales, páginas de entrada, SEO y GEO) y lo publica como aviso (issue)
 # en el repositorio. El aviso menciona al dueño, así GitHub le manda un mail. Cierra el reporte semanal anterior.
 # Corrido a mano otro día, muestra los 7 días que terminan ayer.
@@ -9,7 +9,7 @@ name: Reporte semanal
 
 on:
   schedule:
-    - cron: '30 11 * * 1'
+    - cron: '30 9 * * 1' # lunes 06:30 ART. Antes 08:30: el 14/12 salió 10:14 y el 21/12 a las 09:00 no había salido
   workflow_dispatch:
 
 permissions:
@@ -43,8 +43,14 @@ jobs:
           DUENO: ${{ github.repository_owner }}
         run: |
           gh label create reporte-semanal --color 0E8A16 --description "Reporte semanal de visitas, SEO y GEO" --force
+          # Si ya hay un reporte abierto con el mismo título (corrió la cron atrasada y el respaldo de la alarma), no lo repite.
+          titulo="$(cat reporte.md.titulo)"
+          if gh issue list --label reporte-semanal --state open --json title --jq '.[].title' | grep -Fxq "$titulo"; then
+            echo "::notice::Ya está publicado \"$titulo\": no se repite el aviso."
+            exit 0
+          fi
           for n in $(gh issue list --label reporte-semanal --state open --json number --jq '.[].number'); do
             gh issue close "$n" --reason completed
           done
           printf '\n\n@%s' "$DUENO" >> reporte.md
-          gh issue create --title "$(cat reporte.md.titulo)" --label reporte-semanal --body-file reporte.md
+          gh issue create --title "$titulo" --label reporte-semanal --body-file reporte.md

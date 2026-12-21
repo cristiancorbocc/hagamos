@@ -88,7 +88,7 @@ No hay `workflow_run` (lo prohíbe `scripts/security/gate.mjs`): el que depende 
 | `guardian.yml` | 06:00 | `content/guardian/` | Lo leen semanal y el agente guardián (06:30) | `empujar`; el agente lee `latest.json` y su fecha |
 | `redes.yml` | 08:23 y 22:23 (datos) + 6 turnos (10:53 a 20:53) | `content/social/`, `public/redes/` | Agenda (03:30), cola de la nube (06:00); el semanal escribe `voz_registro.json` y `formatos_activos.json` | `guardar.mjs` une los choques; nunca espera a otro flujo |
 | `voces.yml` | al empujar la cola + 06:17, 10:17 y 18:17 | voces de la cola | Cola de redes | `concurrency: voces` |
-| `reporte-diario.yml` / `reporte-semanal.yml` | 08:00 / lunes 08:30 | solo mail | GA4 directo | sin cruce |
+| `reporte-diario.yml` / `reporte-semanal.yml` | 08:00 / lunes 06:30 (respaldo de la alarma) | solo mail | GA4 directo | sin cruce |
 | `semanal.yml` | lunes 08:47 | `content/semanal`, tableros, `voz_registro.json`, `formatos_activos.json` | Analytics (04:30), guardián (06:00), datos de redes (08:23): lee lo escrito por otros | Aviso `::warning::` si falta el dato de hoy (no frena); `empujar` |
 | `alarma.yml` | cada 15 min | avisos (issues) | Todos | `concurrency: alarma` |
 | `subida-cloudflare.yml` | cada 30 min, al empujar y 00:01 ART (día nuevo: sube siempre, dueño 19/12) | solo sube el sitio | Lo que empujan agenda y analytics ("avisar") | `concurrency` sin cancelar |
