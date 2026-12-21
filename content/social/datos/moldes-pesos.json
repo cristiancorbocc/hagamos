@@ -1,6 +1,6 @@
 {
  "generado": "2026-12-21",
- "observaciones": 36,
+ "observaciones": 41,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -12,7 +12,7 @@
   "gratis-y-bueno": {
    "peso": 0.023,
    "n": 5,
-   "indice": 0.76,
+   "indice": 0.79,
    "estado": "explorar (rinde menos)"
   },
   "historia-detras": {
@@ -46,10 +46,10 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.023,
-   "n": 5,
-   "indice": 0.77,
-   "estado": "explorar (rinde menos)"
+   "peso": 0.395,
+   "n": 10,
+   "indice": 1.19,
+   "estado": "explotar"
   },
   "barrio-que-no": {
    "peso": 0.023,
@@ -58,15 +58,15 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.723,
+   "peso": 0.351,
    "n": 15,
-   "indice": 1.35,
+   "indice": 1.05,
    "estado": "explotar"
   },
   "ciudad-numeros": {
    "peso": 0.023,
    "n": 10,
-   "indice": 0.8,
+   "indice": 0.86,
    "estado": "explorar (rinde menos)"
   },
   "escapada-sin-auto": {
@@ -78,47 +78,47 @@
   "marca": {
    "peso": 0.023,
    "n": 1,
-   "indice": 1.04,
+   "indice": 1.07,
    "estado": "explorar (pocos datos)"
   }
  },
  "temas": {
   "Paseos": {
-   "n": 20,
+   "n": 25,
    "seguidores": 7.8,
-   "indice": 1.19
+   "indice": 1.12
   },
   "Historia y datos": {
    "n": 10,
    "seguidores": 2.9,
-   "indice": 0.8
+   "indice": 0.86
   },
   "Gratis": {
    "n": 5,
    "seguidores": 0.9,
-   "indice": 0.76
+   "indice": 0.79
   },
   "Marca": {
    "n": 1,
    "seguidores": 0.4,
-   "indice": 1.04
+   "indice": 1.07
   }
  },
  "turnos": {
   "mañana": {
    "n": 11,
-   "seguidores": 6.3,
-   "indice": 1.59
+   "seguidores": 3.8,
+   "indice": 1.19
   },
   "noche": {
    "n": 15,
-   "seguidores": 3.7,
-   "indice": 0.75
+   "seguidores": 3.8,
+   "indice": 0.8
   },
   "tarde": {
-   "n": 10,
-   "seguidores": 1.9,
-   "indice": 0.71
+   "n": 15,
+   "seguidores": 4.4,
+   "indice": 1.05
   }
  }
 }
