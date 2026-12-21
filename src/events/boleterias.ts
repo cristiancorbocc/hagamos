@@ -18,7 +18,7 @@ import { zoneOfBarrio } from './zones.ts';
 type Json = Record<string, unknown>;
 
 export interface Boleteria {
-  id: 'livepass' | 'allaccess' | 'alpogo' | 'eventbrite';
+  id: 'livepass' | 'allaccess' | 'alpogo' | 'eventbrite' | 'flashpass';
   nombre: string;
   base: string;
   /** Páginas con links a fichas y el rubro que se asume si la ficha no dice uno más preciso. */
@@ -30,8 +30,20 @@ export interface Boleteria {
    * lugar de los listados (el .gz se descomprime). Las fichas son los <loc> del dominio que cumplen `ficha`.
    */
   sitemaps?: string[];
+  /** Pasa el startDate de la ficha a ISO, si la boletería lo escribe con palabras. */
+  fechaIso?: (texto: string) => string | null;
   /** Fecha AAAA-MM-DD que trae el link de la ficha, si la trae (para no pedir lo que ya pasó). */
   fechaEnLink?: (camino: string) => string | null;
+}
+
+const MESES_CORTOS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+/** "SÁB, 26 DE DIC 2026 | 23:55 - 06:00" → "2026-12-26T23:55:00-03:00" (Flashpass). */
+export function fechaConPalabras(texto: string): string | null {
+  const m = /(\d{1,2}) DE ([A-Z]{3})[A-Z]*\.? (\d{4})(?:\s*\|\s*(\d{2}:\d{2}))?/.exec(texto.toUpperCase());
+  const mes = m ? MESES_CORTOS.indexOf(m[2] === 'SET' ? 'SEP' : m[2]!) + 1 : 0;
+  if (!m || mes === 0) return null;
+  const dia = `${m[3]}-${String(mes).padStart(2, '0')}-${m[1]!.padStart(2, '0')}`;
+  return m[4] ? `${dia}T${m[4]}:00-03:00` : dia;
 }
 
 export const BOLETERIAS: Record<Boleteria['id'], Boleteria> = {
@@ -79,6 +91,17 @@ export const BOLETERIAS: Record<Boleteria['id'], Boleteria> = {
     listados: [],
     sitemaps: ['https://www.eventbrite.com.ar/sitemap_xml/event_pages00.xml.gz'],
     ficha: /^\/e\/[a-z0-9-]+$/,
+  },
+  // Flashpass (21/12/2026): unas 270 fichas en el sitemap, 1 de cada 8 en la Ciudad (el resto, la costa y el exterior).
+  // Trae coordenadas, así que el filtro de CABA es firme.
+  flashpass: {
+    id: 'flashpass',
+    nombre: 'Flashpass',
+    base: 'https://events.flashpass.com.ar',
+    listados: [],
+    sitemaps: ['https://events.flashpass.com.ar/sitemap.xml'],
+    ficha: /^\/eventos\/[a-z0-9-]+$/,
+    fechaIso: fechaConPalabras,
   },
 };
 
@@ -207,6 +230,9 @@ export function horarioDeFicha(start: string, end: string, hora: string | null, 
   return hora ? `${diaDe(start)} ${ddmm(start)}, ${hora} h. Entradas en ${nombre}.` : `${diaDe(start)} ${ddmm(start)}. Hora a confirmar en la fuente.`;
 }
 
+/** "Moscu Garden | Sabado 26 Diciembre" → "Moscu Garden": lo que sigue a la barra repite la fecha o el código interno. */
+const tituloDeFiesta = (v: unknown) => String(v ?? '').split(' | ')[0]!.trim();
+
 /**
  * Las actividades de una ficha de venta: cada Event en CABA, solo con hechos. Una ficha puede traer varias funciones.
  * Devuelve también por qué se descartó lo que no entra.
@@ -222,7 +248,8 @@ export function eventosDeFicha(
   if (nodos.length === 0) return { events: [], motivos: ['sin datos schema.org Event'] };
   const events: AgendaEvent[] = [];
   const motivos: string[] = [];
-  for (const nodo of nodos) {
+  for (const leido of nodos) {
+    const nodo: Json = b.fechaIso ? { ...leido, name: tituloDeFiesta(leido.name), startDate: b.fechaIso(String(leido.startDate ?? '')), endDate: undefined } : leido;
     const lugar = lugarEnCaba(nodo.location);
     if (!lugar.ok) {
       motivos.push(lugar.motivo);

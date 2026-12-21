@@ -27,8 +27,8 @@ describe('registro de fuentes', () => {
     }
   });
 
-  it('hoy: las tres oficiales y, solo para hechos, Teatrina, las boleterías (Livepass, AllAccess, Venti) y las salas con datos propios', () => {
-    expect(ENABLED_SOURCES.map((s) => s.id)).toEqual(['tba', 'ct', 'pl', 'teatrina', 'livepass', 'allaccess', 'venti', 'salas-abiertas']);
+  it('hoy: las cinco oficiales y, solo para hechos, Teatrina, las boleterías, las salas con datos propios, Hoy Milonga y Konex', () => {
+    expect(ENABLED_SOURCES.map((s) => s.id)).toEqual(['tba', 'ct', 'pl', 'teatrina', 'livepass', 'allaccess', 'venti', 'salas-abiertas', 'flashpass', 'hoy-milonga', 'konex', 'bn', 'entradas-ba']);
     expect(ENABLED_SOURCES.filter((s) => s.kind === 'privada').every((s) => s.permission === 'public-facts')).toBe(true);
   });
 

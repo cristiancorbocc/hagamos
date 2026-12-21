@@ -295,9 +295,11 @@
       "barrio": "Balvanera",
       "tipo": "sala",
       "estado": "ok",
-      "nota": "entradas.cckonex.org devuelve 403: verificar en la home.",
+      "nota": "Desde el 21/12/2026 la lee el robot (calendario del mes y de los dos que siguen). entradas.cckonex.org devuelve 403: verificar en la agenda.",
       "vertical": "salas",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "konex",
+      "revisado": "2026-12-21"
     },
     {
       "id": "complejo-teatral",
@@ -874,9 +876,11 @@
       "barrio": "Varios",
       "tipo": "agregador",
       "estado": "ok",
-      "nota": "Sirve para encontrar milongas; verificar cada una en su página o red oficial.",
+      "nota": "Desde el 21/12/2026 la lee el robot (una página por día: 8 días de milongas con hora, sala y dirección; las suspendidas no entran). El curador solo completa barrio.",
       "vertical": "cine-libros",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "hoy-milonga",
+      "revisado": "2026-12-21"
     },
     {
       "id": "cacodelphia",
@@ -1424,13 +1428,15 @@
       "id": "entradas-ba",
       "nombre": "Entradas BA (boletería oficial de la Ciudad: Planetario, Usina, San Martín y demás espacios)",
       "categoria": "ticketeras",
-      "url": "https://entradasba.buenosaires.gob.ar/espacios/89",
+      "url": "https://entradasba.buenosaires.gob.ar/eventos",
       "barrio": "Varios",
       "tipo": "boleteria",
-      "estado": "ok",
-      "nota": "Fuente oficial de la Ciudad: una página por espacio (/espacios/<id>; 89 = Planetario) con todos sus eventos. Bloquea a los servidores de afuera: desde la nube leerla con scripts/firecrawl-scrape.mjs, que entra desde Argentina por 1 crédito (probado 17/12/2026). Leer el listado del espacio, nunca ficha por ficha. Solo hechos: qué, cuándo, dónde.",
+      "estado": "bloquea",
+      "nota": "Boletería oficial de la Ciudad. Desde el 21/12/2026 la lee el robot ficha por ficha desde el sitemap, gratis. Bloquea a los servidores de afuera (GitHub): la trae la tarea diaria de la PC del dueño, como Teatrina. No hace falta Firecrawl.",
       "vertical": "ticketeras",
-      "acceso": "js"
+      "acceso": "libre",
+      "importador": "entradas-ba",
+      "revisado": "2026-12-21"
     },
     {
       "id": "cceba",
@@ -1532,13 +1538,15 @@
       "id": "biblioteca-nacional",
       "nombre": "Biblioteca Nacional Mariano Moreno",
       "categoria": "cine-libros",
-      "url": "https://www.bn.gov.ar",
+      "url": "https://www.bn.gov.ar/agenda-cultural",
       "barrio": "Recoleta",
       "tipo": "oficial",
-      "estado": "por-verificar",
-      "nota": "Sumada el 17/12/2026 (dueño: más fuentes, solo CABA). URL a confirmar en la primera corrida: si no abre o no es la oficial, corregila o marcá caida. Solo hechos: qué, cuándo, dónde y link. Charlas, cine, muestras y visitas, gratis.",
+      "estado": "ok",
+      "nota": "Desde el 21/12/2026 la lee el robot (agenda del mes y de los dos que siguen). Los talleres no entran.",
       "vertical": "cine-libros",
-      "acceso": "libre"
+      "acceso": "libre",
+      "importador": "bn",
+      "revisado": "2026-12-21"
     },
     {
       "id": "visitas-ciudad",
@@ -1738,18 +1746,6 @@
       "alta": "2026-12-18"
     },
     {
-      "id": "meetup-ba",
-      "nombre": "Meetup Buenos Aires",
-      "categoria": "ticketeras",
-      "url": "https://www.meetup.com/find/?location=ar--Buenos-Aires",
-      "barrio": "Varios",
-      "tipo": "agregador",
-      "estado": "por-verificar",
-      "nota": "Sumada 21/12/2026 por la investigación pedida por el dueño (\"ser la cartelera de planes de Buenos Aires\"). Grupos sociales, idiomas, running y charlas; JSON-LD de Event visto en la página. Solo páginas públicas (la API es paga).",
-      "vertical": "ticketeras",
-      "acceso": "libre"
-    },
-    {
       "id": "joinnus",
       "nombre": "Joinnus Argentina",
       "categoria": "ticketeras",
@@ -1808,18 +1804,6 @@
       "nota": "Sumada 21/12/2026 por la investigación pedida por el dueño (\"ser la cartelera de planes de Buenos Aires\"). Shows y fiestas indie y electrónica; verificar robots antes de leer el listado.",
       "vertical": "ticketeras",
       "acceso": "solo-busqueda"
-    },
-    {
-      "id": "cck",
-      "nombre": "Centro Cultural Kirchner",
-      "categoria": "agenda-publica",
-      "url": "https://www.cck.gob.ar",
-      "barrio": "Varios",
-      "tipo": "oficial",
-      "estado": "por-verificar",
-      "nota": "Sumada 21/12/2026 por la investigación pedida por el dueño (\"ser la cartelera de planes de Buenos Aires\"). Conciertos y muestras gratis, mucho volumen. Confirmar que no entre ya por cultura.gob.ar.",
-      "vertical": "agenda-publica",
-      "acceso": "libre"
     },
     {
       "id": "timeout-ba",
@@ -1978,18 +1962,6 @@
       "acceso": "libre"
     },
     {
-      "id": "mamba",
-      "nombre": "Museo de Arte Moderno (MAMBA)",
-      "categoria": "salas",
-      "url": "https://www.mamba.gob.ar",
-      "barrio": "Varios",
-      "tipo": "oficial",
-      "estado": "por-verificar",
-      "nota": "Sumada 21/12/2026 por la investigación pedida por el dueño (\"ser la cartelera de planes de Buenos Aires\"). Muestras y actividades. URL a confirmar (puede ser museomoderno.org).",
-      "vertical": "salas",
-      "acceso": "libre"
-    },
-    {
       "id": "cc-espana",
       "nombre": "Centro Cultural de España en Buenos Aires",
       "categoria": "salas",
@@ -2000,6 +1972,20 @@
       "nota": "Sumada 21/12/2026 por la investigación pedida por el dueño (\"ser la cartelera de planes de Buenos Aires\"). Cine, música y charlas.",
       "vertical": "salas",
       "acceso": "libre"
+    },
+    {
+      "id": "flashpass",
+      "nombre": "Flashpass",
+      "categoria": "ticketeras",
+      "url": "https://events.flashpass.com.ar/",
+      "barrio": "Varios",
+      "tipo": "boleteria",
+      "estado": "ok",
+      "nota": "Desde el 21/12/2026 la lee el robot (sitemap, 40 fichas por día). Fiestas: 1 de cada 8 es de la Ciudad, el resto de la costa y el exterior; el filtro son las coordenadas.",
+      "vertical": "ticketeras",
+      "acceso": "libre",
+      "importador": "flashpass",
+      "revisado": "2026-12-21"
     }
   ]
 }

@@ -54,6 +54,10 @@ import {
   type FichasLeidas,
 } from '../src/events/boleterias.ts';
 import { robotsPermite } from '../src/events/robots.ts';
+import {
+  ENTRADAS_BA_SITEMAP, fichasEntradasBa, HOY_MILONGA_URL, importBibliotecaNacional, importEntradasBa, importHoyMilonga, importKonex,
+  paginasBn, paginasKonex, sinBajas, type LecturaAgenda,
+} from '../src/events/agendasPropias.ts';
 import { importTeatrina, TEATRINA_INDICES, TEATRINA_SALAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, VENTI_API, type InformeSala } from '../src/events/salas.ts';
@@ -120,6 +124,8 @@ function leerJson(file: string): unknown {
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has('--dry-run');
 const SIN_RED = args.has('--sin-red');
+/** --fuentes=konex,bn: lee solo esas (al sumar una fuente, sin volver a pedirle a las demás); lo guardado de las otras queda igual. */
+const SOLO_FUENTES = [...args].find((a) => a.startsWith('--fuentes='))?.slice(10).split(',') ?? null;
 const SOLO_CURADURIA = args.has('--solo-curaduria');
 const USER_AGENT = 'HAGAMOS-bot/1.0 (+https://www.chehagamos.com; agenda diaria, 1 pedido por fuente por día)';
 
@@ -316,6 +322,44 @@ async function readTeatrina(source: SourceEntry, now: Date): Promise<{ events: A
   };
 }
 
+/** Agendas que se leen enteras (agendasPropias.ts): Hoy Milonga, Konex, Biblioteca Nacional y Entradas BA. */
+async function readAgendaPropia(source: SourceEntry, now: Date): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
+  const today = todayInBuenosAires(now);
+  const variasPaginas = async (urls: string[]): Promise<string[]> => {
+    const paginas: string[] = [];
+    for (const [i, url] of urls.entries()) {
+      if (i > 0) await sleep(3000);
+      paginas.push(await fetchPermitido(url));
+    }
+    return paginas;
+  };
+  let lectura: LecturaAgenda;
+  if (source.id === 'hoy-milonga') lectura = importHoyMilonga(await fetchPermitido(HOY_MILONGA_URL), today);
+  else if (source.id === 'konex') lectura = importKonex(await variasPaginas(paginasKonex(today)), today);
+  else if (source.id === 'bn') lectura = importBibliotecaNacional(await variasPaginas(paginasBn(today)), today);
+  else if (source.id === 'entradas-ba') {
+    lectura = { events: [], report: { totalInSource: 0, accepted: 0, rejected: [] } };
+    for (const url of fichasEntradasBa(await fetchSitemap(ENTRADAS_BA_SITEMAP)).slice(0, 80)) {
+      await sleep(2000);
+      try {
+        const r = importEntradasBa(await fetchPermitido(url), url, today);
+        lectura.events.push(...r.events);
+        lectura.report.accepted += r.report.accepted;
+        lectura.report.rejected.push(...r.report.rejected);
+      } catch (error) {
+        lectura.report.rejected.push({ title: url, reason: error instanceof Error ? error.message : String(error) });
+      }
+      lectura.report.totalInSource += 1;
+    }
+  } else throw new Error(`sin lector de agenda para ${source.id}`);
+  if (lectura.report.totalInSource === 0) throw new Error('cambió el formato de la página: no se encontró ninguna actividad');
+  const current = lectura.events.filter((e) => inWindow(e, today));
+  return {
+    events: current,
+    report: { id: source.id, name: source.name, ok: true, stale: false, total: lectura.report.totalInSource, accepted: lectura.report.accepted, inWindow: current.length, rejected: lectura.report.rejected.length },
+  };
+}
+
 /** Boletería: listados → fichas elegidas (tope por día) → solo hechos de lo que es en CABA. */
 async function readBoleteria(source: SourceEntry, now: Date, leidas: FichasLeidas): Promise<{ events: AgendaEvent[]; report: SourceReport }> {
   const today = todayInBuenosAires(now);
@@ -372,6 +416,7 @@ async function readSource(source: SourceEntry, now: Date, leidas: FichasLeidas):
   if (source.reader === 'boleteria') return readBoleteria(source, now, leidas);
   if (source.reader === 'salas') return readSalas(source, now);
   if (source.reader === 'venti') return readVenti(source, now);
+  if (source.reader === 'agenda-propia') return readAgendaPropia(source, now);
   const today = todayInBuenosAires(now);
   const html = await fetchHtml(source.url);
   const base = { id: source.id, name: source.name, ok: true };
@@ -596,7 +641,7 @@ async function main(): Promise<void> {
   const now = new Date();
   const today = todayInBuenosAires(now);
   const revisarTodo = args.has('--revisar-todo');
-  const existing: AgendaEvent[] = existsSync(eventsFile) ? JSON.parse(readFileSync(eventsFile, 'utf8')) : [];
+  let existing: AgendaEvent[] = existsSync(eventsFile) ? JSON.parse(readFileSync(eventsFile, 'utf8')) : [];
   const incoming: AgendaEvent[] = [];
   const reports: SourceReport[] = [];
   const leidasArchivo = leerJson(leidasFile);
@@ -604,11 +649,12 @@ async function main(): Promise<void> {
     leidasArchivo && typeof leidasArchivo === 'object' && !Array.isArray(leidasArchivo) ? { ...(leidasArchivo as FichasLeidas) } : {};
 
   if (!SOLO_CURADURIA && !SIN_RED) {
-    for (const [i, source] of ENABLED_SOURCES.entries()) {
+    for (const [i, source] of ENABLED_SOURCES.filter((s) => !SOLO_FUENTES || SOLO_FUENTES.includes(s.id)).entries()) {
       if (i > 0) await sleep(10_000);
       try {
         const { events, report } = await readSource(source, now, leidas);
         incoming.push(...events);
+        existing = sinBajas(existing, events, source.id, today);
         reports.push(report);
       } catch (error) {
         reports.push({

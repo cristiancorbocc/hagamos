@@ -10,10 +10,10 @@
  *   y solo lo que el robots.txt del sitio deja (el importador lo mira antes de cada pedido, src/events/robots.ts).
  */
 export type Permission = 'open-license' | 'public-info' | 'public-facts' | 'written' | 'none';
-export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld' | 'teatrina' | 'boleteria' | 'salas' | 'venti';
+export type Reader = 'turismo-ba' | 'complejo-teatral' | 'palacio-libertad' | 'jsonld' | 'teatrina' | 'boleteria' | 'salas' | 'venti' | 'agenda-propia';
 
 /** Lectores que toman solo hechos (sin descripción ni precio): los únicos que pueden leer una fuente 'public-facts'. */
-export const LECTORES_SOLO_HECHOS: readonly Reader[] = ['teatrina', 'boleteria', 'salas', 'venti'];
+export const LECTORES_SOLO_HECHOS: readonly Reader[] = ['teatrina', 'boleteria', 'salas', 'venti', 'agenda-propia'];
 
 const SOLO_HECHOS_DUENO =
   'Dueño, 12/12/2026 ("Armalos", tarea "Duplicar los planes de la agenda"): leer sitios privados solo para hechos (qué, cuándo, dónde) con link a la ficha de la fuente, sin textos, fotos ni precios, a 1 pedido cada 2 s o más.';
@@ -158,6 +158,68 @@ export const SOURCES: SourceEntry[] = [
     reader: 'salas',
     license: 'Datos de hecho con link a la ficha de la fuente',
     defaultCategory: 'Música',
+  },
+  // ---- Sumadas el 21/12/2026 (dueño: "volver a evaluar las fuentes para encontrar más planes") ----
+  {
+    id: 'flashpass',
+    name: 'Flashpass',
+    url: 'https://events.flashpass.com.ar/',
+    kind: 'privada',
+    covers: 'Boletería de fiestas (Moscu, Yerra y otros boliches): fichas del sitemap, solo las que tienen coordenadas en la Ciudad',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de events.flashpass.com.ar deja /eventos/<ficha> (relevado el 21/12/2026). A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'boleteria',
+    license: 'Datos de hecho con link a la ficha de venta',
+    defaultCategory: 'Fiesta',
+  },
+  {
+    id: 'hoy-milonga',
+    name: 'Hoy Milonga',
+    url: 'https://www.hoy-milonga.com/buenos-aires/es/milongas',
+    kind: 'privada',
+    covers: 'Todas las milongas y prácticas de tango de los próximos 8 días; solo las de la Ciudad y sin las suspendidas',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de hoy-milonga.com solo le pone reglas a Baidu (relevado el 21/12/2026); una sola página por día. A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'agenda-propia',
+    license: 'Datos de hecho con link a la fuente',
+    defaultCategory: 'Música',
+  },
+  {
+    id: 'konex',
+    name: 'Ciudad Cultural Konex',
+    url: 'https://www.cckonex.org/agenda/',
+    kind: 'privada',
+    covers: 'Calendario de shows de la sala: música, danza, festivales y charlas',
+    permission: 'public-facts',
+    evidence: `${SOLO_HECHOS_DUENO} robots.txt de cckonex.org deja /agenda/ (relevado el 21/12/2026); tres páginas por día. A confirmar por abogado antes del lanzamiento comercial.`,
+    reader: 'agenda-propia',
+    license: 'Datos de hecho con link a la fuente',
+    defaultCategory: 'Música',
+  },
+  {
+    id: 'bn',
+    name: 'Biblioteca Nacional',
+    url: 'https://www.bn.gov.ar/agenda-cultural',
+    kind: 'oficial',
+    covers: 'Muestras, música, cine y charlas de la Biblioteca Nacional y del Museo del libro y de la lengua',
+    permission: 'public-info',
+    evidence:
+      'Organismo del Estado nacional. Ley 27.275, art. 1, principio de apertura: la información pública debe poder reutilizarse y redistribuirse. robots.txt permite la lectura (relevado el 21/12/2026). Solo hechos con link a la fuente. A confirmar por abogado antes del lanzamiento comercial.',
+    reader: 'agenda-propia',
+    license: 'información pública, Ley 27.275',
+    defaultCategory: 'Exposición',
+  },
+  {
+    id: 'entradas-ba',
+    name: 'Entradas BA',
+    url: 'https://entradasba.buenosaires.gob.ar/eventos',
+    kind: 'oficial',
+    covers: 'Boletería oficial de la Ciudad: Teatro Colón, museos, cementerios y visitas guiadas',
+    permission: 'open-license',
+    evidence: 'Contenidos del GCBA bajo CC BY 2.5 AR (el propio sitio lo dice al pie). robots.txt deja /evento/ y declara el sitemap (relevado el 21/12/2026).',
+    reader: 'agenda-propia',
+    license: 'CC BY 2.5 AR',
+    defaultCategory: 'Paseo',
   },
   // ---- Privadas: listas para importar apenas den permiso por escrito ----
   {
