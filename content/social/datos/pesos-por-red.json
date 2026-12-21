@@ -15,7 +15,7 @@
     "gratis-y-bueno": {
      "peso": 0.077,
      "n": 1,
-     "indice": 0.96,
+     "indice": 0.91,
      "estado": "explorar (pocos datos)"
     },
     "historia-detras": {
@@ -51,7 +51,7 @@
     "a-o-b": {
      "peso": 0.077,
      "n": 1,
-     "indice": 0.99,
+     "indice": 0.94,
      "estado": "explorar (pocos datos)"
     },
     "barrio-que-no": {
@@ -63,13 +63,13 @@
     "sin-sufrir": {
      "peso": 0.077,
      "n": 2,
-     "indice": 0.96,
+     "indice": 0.91,
      "estado": "explorar (pocos datos)"
     },
     "ciudad-numeros": {
      "peso": 0.077,
      "n": 2,
-     "indice": 1.08,
+     "indice": 1.2,
      "estado": "explorar (pocos datos)"
     },
     "escapada-sin-auto": {
@@ -88,57 +88,57 @@
    "temas": {
     "Paseos": {
      "n": 3,
-     "seguidores": 1.4,
-     "indice": 0.96
+     "seguidores": 1.2,
+     "indice": 0.89
     },
     "Historia y datos": {
      "n": 2,
-     "seguidores": 1.2,
-     "indice": 1.08
+     "seguidores": 1.5,
+     "indice": 1.2
     },
     "Gratis": {
      "n": 1,
-     "seguidores": 0.4,
-     "indice": 0.96
+     "seguidores": 0.3,
+     "indice": 0.91
     }
    },
    "turnos": {
     "mañana": {
      "n": 1,
-     "seguidores": 0.5,
-     "indice": 0.99
+     "seguidores": 0.4,
+     "indice": 0.94
     },
     "noche": {
      "n": 3,
-     "seguidores": 1.6,
-     "indice": 1.02
+     "seguidores": 1.8,
+     "indice": 1.11
     },
     "tarde": {
      "n": 2,
-     "seguidores": 1,
-     "indice": 0.98
+     "seguidores": 0.8,
+     "indice": 0.91
     }
    },
    "moldeTema": {
     "sin-sufrir × Paseos": {
      "n": 2,
-     "seguidores": 0.9,
-     "indice": 0.96
+     "seguidores": 0.8,
+     "indice": 0.91
     },
     "ciudad-numeros × Historia y datos": {
      "n": 2,
-     "seguidores": 1.2,
-     "indice": 1.08
+     "seguidores": 1.5,
+     "indice": 1.2
     },
     "gratis-y-bueno × Gratis": {
      "n": 1,
-     "seguidores": 0.4,
-     "indice": 0.96
+     "seguidores": 0.3,
+     "indice": 0.91
     },
     "a-o-b × Paseos": {
      "n": 1,
-     "seguidores": 0.5,
-     "indice": 0.99
+     "seguidores": 0.4,
+     "indice": 0.94
     }
    }
   },

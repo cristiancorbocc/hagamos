@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T02:58:38.841Z",
+  "fetchedAt": "2026-12-21T07:28:08.602Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
@@ -11,18 +11,18 @@
       "id": "18134692744699105",
       "caption": "¿La Rivadavia, la más larga del mundo? Mentira. Mide 35 km, de Plaza de Mayo a Moreno, y la más larga es otra, según Guinness.\n\nEn la Ciudad cruza diez barrios,",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 8,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 231,
-        "views": 294,
+        "reach": 463,
+        "views": 550,
         "saved": 1,
-        "shares": 0,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 9088,
-        "ig_reels_video_view_total_time": 2126799
+        "shares": 1,
+        "total_interactions": 10,
+        "ig_reels_avg_watch_time": 9295,
+        "ig_reels_video_view_total_time": 4545365
       }
     },
     {
@@ -34,49 +34,57 @@
       "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
-        "reach": 134,
-        "views": 157,
+        "reach": 136,
+        "views": 159,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4452,
-        "ig_reels_video_view_total_time": 632192
+        "ig_reels_avg_watch_time": 4464,
+        "ig_reels_video_view_total_time": 647302
       }
     },
     {
       "id": "18035718737870762",
       "caption": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966.\n\n1. Andá al Parque Tres de Febrero, sobre Av. Sarmiento y Belisario Roldán.",
-      "comments_count": 0,
-      "like_count": 1,
+      "comments_count": 1,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 142,
-        "views": 160,
+        "reach": 169,
+        "views": 192,
         "saved": 1,
         "shares": 1,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 3617,
-        "ig_reels_video_view_total_time": 535447
-      }
+        "total_interactions": 7,
+        "ig_reels_avg_watch_time": 4668,
+        "ig_reels_video_view_total_time": 826255
+      },
+      "comments": [
+        {
+          "id": "18086622578350248",
+          "text": "Hace falta ese efecto horrible? Hay que hacer un esfuerzo para no sacar la publicación",
+          "timestamp": "2026-12-21T03:04:20+0000",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "18121795591821098",
       "caption": "¿Cuánto mide el Puente de la Mujer? 170 metros de largo. ¡Y gira!\n\nLo diseñó Santiago Calatrava y se inauguró en diciembre de 2001. Tiene tres tramos: dos fijos",
       "comments_count": 0,
-      "like_count": 7,
+      "like_count": 8,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 153,
-        "views": 169,
+        "reach": 170,
+        "views": 187,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 7,
-        "ig_reels_avg_watch_time": 6574,
-        "ig_reels_video_view_total_time": 1019012
+        "total_interactions": 8,
+        "ig_reels_avg_watch_time": 6434,
+        "ig_reels_video_view_total_time": 1119551
       }
     },
     {
@@ -88,13 +96,13 @@
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 155,
-        "views": 167,
+        "reach": 160,
+        "views": 173,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5637,
-        "ig_reels_video_view_total_time": 873802
+        "ig_reels_avg_watch_time": 5531,
+        "ig_reels_video_view_total_time": 885110
       }
     },
     {
@@ -106,13 +114,13 @@
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 152,
-        "views": 175,
+        "reach": 160,
+        "views": 182,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 5675,
-        "ig_reels_video_view_total_time": 908006
+        "ig_reels_avg_watch_time": 5547,
+        "ig_reels_video_view_total_time": 931966
       }
     },
     {
@@ -250,13 +258,13 @@
       "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
       "timestamp": "2026-12-18T23:31:22+0000",
       "insights": {
-        "reach": 676,
-        "views": 780,
+        "reach": 678,
+        "views": 781,
         "saved": 0,
         "shares": 2,
         "total_interactions": 27,
-        "ig_reels_avg_watch_time": 11192,
-        "ig_reels_video_view_total_time": 7767907
+        "ig_reels_avg_watch_time": 11183,
+        "ig_reels_video_view_total_time": 7772576
       },
       "comments": [
         {

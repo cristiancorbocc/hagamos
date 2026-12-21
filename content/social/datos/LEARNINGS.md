@@ -14,7 +14,7 @@
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 9.
 - Vistas por pieza: **730**
-- Alcance por pieza (cuentas únicas, Instagram): **303**
+- Alcance por pieza (cuentas únicas, Instagram): **304**
 - Retención media: **16 %**
 - Guardados + compartidos + comentarios cada 1.000 vistas: **8.7**
 - Índice medio: **19.54**
@@ -30,7 +30,7 @@
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
 | 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1814 |
-| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2069 |
+| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2070 |
 | 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.3 | 0 | 1 | 4 | 673 |
 | 2026-12-18-7 | render: placas | El mirador de la Galería Güemes | 11.2 | 2 | 1 | 0 | 396 |
 | 2026-12-17-8 | render: placas | ¿Esto es París? | 8.2 | 1 | 1 | 0 | 205 |
@@ -78,8 +78,8 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=6
-  - Rinde: moldes ciudad-numeros (1.08, n=2); temas Historia y datos (1.08, n=2); turnos noche (1.02, n=3); gancho número / lista (~876).
-  - Cambiar: moldes sin-sufrir (0.96, n=2); temas Paseos (0.96, n=3); molde × tema a evitar sin-sufrir × Paseos (0.96, n=2).
+  - Rinde: moldes ciudad-numeros (1.2, n=2); temas Historia y datos (1.2, n=2); turnos noche (1.11, n=3); gancho número / lista (~876).
+  - Cambiar: moldes sin-sufrir (0.91, n=2); temas Paseos (0.89, n=3); molde × tema a evitar sin-sufrir × Paseos (0.91, n=2).
 - **Facebook**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 - **TikTok** · métrica seguidores · n=6
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho contraste (~437).
@@ -100,6 +100,6 @@
 
 - 31 observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): ciudad-numeros 72 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · a-o-b 2 % · barrio-que-no 2 % · sin-sufrir 2 % · escapada-sin-auto 2 % · marca 2 %.
-- Temas que más traen: Historia y datos (índice 1.03, n=10) · Paseos (índice 0.99, n=15) · Gratis (índice 0.98, n=5).
-- Turnos que más traen: noche (índice 1.01, n=15) · mañana (índice 0.99, n=6) · tarde (índice 0.99, n=10).
+- Temas que más traen: Historia y datos (índice 1.08, n=10) · Paseos (índice 0.96, n=15) · Gratis (índice 0.96, n=5).
+- Turnos que más traen: noche (índice 1.04, n=15) · mañana (índice 0.97, n=6) · tarde (índice 0.97, n=10).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

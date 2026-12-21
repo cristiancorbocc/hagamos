@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 02:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 07:28 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 231 | 1 / 0 / 0 | 1.7 % | – | – | – |
-| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 134 | 1 / 0 / 0 | 2.2 % | – | – | – |
-| 2026-12-20 18:30 | El Planetario sin sufrir | – | 142 | 1 / 1 / 0 | 2.1 % | – | – | – |
-| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 153 | 0 / 0 / 0 | 4.6 % | – | – | – |
-| 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 155 | 0 / 1 / 0 | 1.9 % | – | – | – |
-| 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 152 | 0 / 1 / 0 | 3.3 % | – | – | – |
+| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 463 | 1 / 1 / 0 | 2.2 % | – | – | – |
+| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 136 | 1 / 0 / 0 | 2.2 % | – | – | – |
+| 2026-12-20 18:30 | El Planetario sin sufrir | – | 169 | 1 / 1 / 1 | 4.1 % | – | – | – |
+| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 170 | 0 / 0 / 0 | 4.7 % | – | – | – |
+| 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 160 | 0 / 1 / 0 | 1.9 % | – | – | – |
+| 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 160 | 0 / 1 / 0 | 3.1 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 270 | 2 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 114 | 1 / 0 / 0 | 2.6 % | – | – | – |
@@ -19,7 +19,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-19 08:00 | 48 barrios | – | 172 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 125 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 676 | 0 / 2 / 8 | 4.0 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 678 | 0 / 2 / 8 | 4.0 % | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | 110 | 2 / 1 / 0 | 7.3 % | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | 106 | 0 / 0 / 0 | 2.8 % | – | – | – |
 | 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | 104 | 0 / 0 / 2 | 1.9 % | – | – | – |
