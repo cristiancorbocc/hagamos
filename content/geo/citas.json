@@ -1,0 +1,86 @@
+{
+ "generado": "2026-12-21",
+ "ias": [
+  "ChatGPT",
+  "Copilot",
+  "Perplexity",
+  "Gemini",
+  "Google AI Overviews"
+ ],
+ "meses": {
+  "2026-12": {
+   "medicion": "2026-12-21",
+   "preguntas": 20,
+   "preguntas_citadas_en_alguna_ia": 0,
+   "pct_preguntas_citadas": 0,
+   "pct_respuestas_citadas": 0,
+   "ias": {
+    "ChatGPT": {
+     "medidas": 17,
+     "nombra": 0,
+     "linkea": 0,
+     "pct_citadas": 0,
+     "pct_con_link": 0
+    },
+    "Copilot": {
+     "medidas": 0,
+     "nombra": 0,
+     "linkea": 0,
+     "pct_citadas": null,
+     "pct_con_link": null
+    },
+    "Perplexity": {
+     "medidas": 0,
+     "nombra": 0,
+     "linkea": 0,
+     "pct_citadas": null,
+     "pct_con_link": null
+    },
+    "Gemini": {
+     "medidas": 0,
+     "nombra": 0,
+     "linkea": 0,
+     "pct_citadas": null,
+     "pct_con_link": null
+    },
+    "Google AI Overviews": {
+     "medidas": 4,
+     "nombra": 0,
+     "linkea": 0,
+     "pct_citadas": 0,
+     "pct_con_link": 0
+    }
+   },
+   "quien_gana_en_su_lugar": [
+    {
+     "n": 1,
+     "texto": "ChatGPT: QueVibra; ChatGPT: ColorMusic Argentina"
+    },
+    {
+     "n": 2,
+     "texto": "ChatGPT: Qué Pasa En BA"
+    },
+    {
+     "n": 3,
+     "texto": "ChatGPT: Qué Pasa En BA"
+    },
+    {
+     "n": 7,
+     "texto": "ChatGPT: Buenos Aires Secreta"
+    },
+    {
+     "n": 8,
+     "texto": "ChatGPT: buenosaires.gob.ar"
+    },
+    {
+     "n": 12,
+     "texto": "ChatGPT: buenosaires.gob.ar"
+    },
+    {
+     "n": 13,
+     "texto": "ChatGPT: buenosaires.gob.ar; ChatGPT: turismo.buenosaires.gob.ar"
+    }
+   ]
+  }
+ }
+}

@@ -1,5 +1,7 @@
 # Tablero semanal: ¿las IAs citan chehagamos.com?
 
+- **21/12/2026** (medición semanal, primera con respuestas leídas): ChatGPT 0 % (0/17), Google AI Overviews 0 % (0/4); Perplexity y Copilot piden cuenta, Gemini no se pudo enviar: sin medir. Contra el 14/12: igual (esa medición quedó vacía). Más nos faltan: /agenda/hoy y /agenda/este-finde (cita Qué Pasa En BA y QueVibra), /blog/que-hacer-en-san-telmo y /planes/palermo-gratis (cita buenosaires.gob.ar), /agenda/fin-de-ano (cita Buenos Aires Secreta). Detalle: content/geo/citas-2026-12-21.md.
+
 Búsquedas en `content/seo/ias-busquedas.json` (20 en español, 5 en inglés). La mide la rutina del analista SEO/GEO los lunes (`docs/SEO_GEO.md`, sección 6). Se reemplaza la tabla cada semana y se suma una línea al historial.
 
 **Regla:** "sí" o "no" solo si se leyó la respuesta de la IA. Si la página no se puede leer sin cuenta, "sin medir". Nunca se inventa.
