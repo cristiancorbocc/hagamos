@@ -9,7 +9,7 @@
     "se-termina": {
      "peso": 0.077,
      "n": 1,
-     "indice": 1.06,
+     "indice": 0.76,
      "estado": "explorar (pocos datos)"
     },
     "gratis-y-bueno": {
@@ -51,7 +51,7 @@
     "a-o-b": {
      "peso": 0.077,
      "n": 2,
-     "indice": 0.96,
+     "indice": 1,
      "estado": "explorar (pocos datos)"
     },
     "barrio-que-no": {
@@ -63,13 +63,13 @@
     "sin-sufrir": {
      "peso": 0.077,
      "n": 3,
-     "indice": 0.9,
+     "indice": 1.13,
      "estado": "explorar (pocos datos)"
     },
     "ciudad-numeros": {
      "peso": 0.077,
      "n": 3,
-     "indice": 1.19,
+     "indice": 1.12,
      "estado": "explorar (pocos datos)"
     },
     "escapada-sin-auto": {
@@ -88,13 +88,13 @@
    "temas": {
     "Paseos": {
      "n": 5,
-     "seguidores": 2.5,
-     "indice": 0.9
+     "seguidores": 3.5,
+     "indice": 1.1
     },
     "Historia y datos": {
      "n": 3,
-     "seguidores": 2.5,
-     "indice": 1.19
+     "seguidores": 2.2,
+     "indice": 1.12
     },
     "Gratis": {
      "n": 1,
@@ -103,37 +103,37 @@
     },
     "Agenda": {
      "n": 1,
-     "seguidores": 0.8,
-     "indice": 1.06
+     "seguidores": 0,
+     "indice": 0.76
     }
    },
    "turnos": {
     "mañana": {
      "n": 2,
-     "seguidores": 1.1,
-     "indice": 0.95
+     "seguidores": 1.9,
+     "indice": 1.23
     },
     "noche": {
      "n": 4,
-     "seguidores": 2.8,
-     "indice": 1.09
+     "seguidores": 2,
+     "indice": 0.91
     },
     "tarde": {
      "n": 4,
-     "seguidores": 2.2,
-     "indice": 0.95
+     "seguidores": 2.1,
+     "indice": 0.92
     }
    },
    "moldeTema": {
     "sin-sufrir × Paseos": {
      "n": 3,
-     "seguidores": 1.4,
-     "indice": 0.9
+     "seguidores": 2.3,
+     "indice": 1.13
     },
     "ciudad-numeros × Historia y datos": {
      "n": 3,
-     "seguidores": 2.5,
-     "indice": 1.19
+     "seguidores": 2.2,
+     "indice": 1.12
     },
     "gratis-y-bueno × Gratis": {
      "n": 1,
@@ -142,13 +142,13 @@
     },
     "a-o-b × Paseos": {
      "n": 2,
-     "seguidores": 1.1,
-     "indice": 0.96
+     "seguidores": 1.2,
+     "indice": 1
     },
     "se-termina × Agenda": {
      "n": 1,
-     "seguidores": 0.8,
-     "indice": 1.06
+     "seguidores": 0,
+     "indice": 0.76
     }
    }
   },
