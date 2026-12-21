@@ -224,3 +224,15 @@ Re-verificadas (en auto): Punta Indio (Canal26 y Infobae 2026 confirman playas, 
 
 ### En avión
 Re-verificada: El Chaltén (Wikipedia confirma Capital Nacional del Trekking, Fitz Roy 3.405 m, Laguna de los Tres, Chorrillo del Salto, Laguna Capri, glaciar Viedma, 220 km a El Calafate); saqué "unas tres horas" de `llegar` (no confirmado). verified 20/12. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía, Altamirano.
+
+## 2026-12-21
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato y foto verificadas. Mejor ninguna que una dudosa.
+
+Re-verificadas (en auto): Monte (monte.gob.ar confirma laguna de 686 ha y pejerrey, carpa, tararira; kayak, vela y costanera no figuran en esa página, quedan apoyados por la nota de MinutoUno) y Mercedes (nw.mercedes.gob.ar confirma Pulpería de Cacho Dicatarina, Parque Independencia de 55 ha, salame quintero y Tomás Jofré; corregí la grafía y saqué la "Fiesta Nacional del Durazno" porque esa página no la menciona). verified 21/12.
+
+### En avión
+Intenté re-verificar Jujuy: turismo.jujuy.gob.ar pide verificación anti-bot (no se saltea). Queda con verified 11/12. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía, Altamirano.
+
+Nota: `npm run check` falló por el peso del JS (150,2 kB, límite 150 kB), ajeno a Escapadas. Descarté las correcciones de texto y las fechas `verified` y dejo solo la bitácora. Pendiente para mañana: corregir 'Cacho Dicatarina' y sacar la Fiesta del Durazno de Mercedes; verified de Monte y Mercedes.
+👤 Para el dueño: el JS del sitio superó el tope de 150 kB (check-size); lo tiene que revisar quien toca el código.
