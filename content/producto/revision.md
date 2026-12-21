@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-20. 870 ítems: 84 planes, 752 lugares y 34 guías. Con 10 por día, el ciclo completo es de 87 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-21. 876 ítems: 84 planes, 756 lugares y 36 guías. Con 10 por día, el ciclo completo es de 88 días.
 
 Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -50,12 +50,12 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - guia · Qué hacer en Buenos Aires de noche: planes con día y horario (2026-12-02)
 - guia · Things to do in Buenos Aires in December 2026 (2026-12-02)
 - guia · What to do in Buenos Aires when it rains (2026-12-02)
-- lugar · Acuario Bar (2026-12-03)
 - lugar · El Ateneo Grand Splendid (2026-12-03)
 - lugar · Bebop Club (2026-12-03)
 - lugar · Biblioteca Nacional Mariano Moreno (2026-12-03)
-- lugar · Bocanada (2026-12-03)
 - lugar · Café Berlín (2026-12-03)
-- lugar · Café Cortázar (2026-12-03)
 - lugar · Café Margot (2026-12-03)
 - lugar · Campo de Golf de la Ciudad (2026-12-03)
+- lugar · Cervecería Untertürkheim (2026-12-03)
+- lugar · Laguna de Chascomús (2026-12-03)
+- lugar · Ciro (2026-12-03)

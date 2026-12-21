@@ -3178,3 +3178,8 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **Revisión rotativa:** solo `que-hacer-en-san-telmo` (`updated` 20/12). Se amplió con datos ya verificados del propio sitio (museos, paseo de la Historieta, parrillas, cafés y tango de San Telmo, 3 bloques de lugares, 1 pregunta nueva) para pasar el piso de 600 palabras; título más corto (≤65). Las otras 8 guías del lote (chicos, lluvia, pareja, verano, gratis, amigos sin gastar, Navidad, Palermo) y Club del Escape siguen sin fecha: necesitan ampliarse y verificarse en la fuente.
 - **No hecho hoy:** lugares y fotos nuevos, blog, mejora de UX y las 3 propuestas del motor (no había aprobadas). Las pendientes #29 a #46 siguen esperando.
 - 👤 Para el dueño: elegir propuesta (Aprobado el #N) entre las pendientes. Revisar si el acceso a `turismo.buenosaires.gob.ar` desde la nube está bloqueado (docs/AGENTES.md).
+
+## Mejora diaria (21/12/2026)
+- **Corrida acotada:** `npm run check` en verde (1.870 páginas indexables, 0 errores de seguridad). `turismo.buenosaires.gob.ar` no abre desde la nube (túnel cerrado por el proxy), así que no se verificó nada en fuente.
+- **No hecho hoy:** revisión del lote (8 guías, Club del Escape y Ecoparque: sin fuente no se marcan fechas), lugares y fotos nuevos, blog y propuestas nuevas del motor. No había propuestas aprobadas; siguen pendientes #29 a #46. Solo quedó armado el lote de mañana en `content/producto/revision.md`.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube (docs/AGENTES.md). Elegir propuesta (Aprobado el #N).
