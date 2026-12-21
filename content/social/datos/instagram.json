@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-21T23:36:08.024Z",
+  "fetchedAt": "2026-12-21T23:46:55.957Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
     "follows_count": 2,
-    "media_count": 124
+    "media_count": 125
   },
   "media": [
+    {
+      "id": "17984454293917943",
+      "caption": "¿Sin auto y con ganas de rajar? Desde Retiro, el ramal Tigre del Mitre te deja en San Isidro y el casco histórico está a una cuadra.\n\n1. La Catedral neogótica, ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhOrDOfQLMe/",
+      "timestamp": "2026-12-21T23:36:44+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18135753448699583",
       "caption": "¿Todo para último momento? Tres planes que se terminan esta semana y no vuelven.\n\nMartes 22: la última función de Un sueño navideño, en el Colón.\nHasta el jueve",
@@ -17,7 +35,7 @@
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
         "reach": 89,
-        "views": 103,
+        "views": 111,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
@@ -70,11 +88,11 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 186,
-        "views": 224,
-        "saved": 0,
+        "reach": 187,
+        "views": 227,
+        "saved": 1,
         "shares": 1,
-        "total_interactions": 6,
+        "total_interactions": 7,
         "ig_reels_avg_watch_time": 7089,
         "ig_reels_video_view_total_time": 1403644
       }
@@ -88,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 734,
-        "views": 876,
+        "reach": 738,
+        "views": 880,
         "saved": 2,
         "shares": 1,
         "total_interactions": 13,
-        "ig_reels_avg_watch_time": 9558,
-        "ig_reels_video_view_total_time": 7512887
+        "ig_reels_avg_watch_time": 9583,
+        "ig_reels_video_view_total_time": 7580345
       },
       "comments": [
         {
@@ -413,24 +431,6 @@
         "total_interactions": 9,
         "ig_reels_avg_watch_time": 5010,
         "ig_reels_video_view_total_time": 586220
-      }
-    },
-    {
-      "id": "18000724497024838",
-      "caption": "Buenos Aires tiene 90 Bares Notables, según la Ciudad. Noventa. Y vos siempre vas al mismo.\n\n78 ya estaban y este año entraron 12 más, del Café Rivas en San Tel",
-      "comments_count": 0,
-      "like_count": 3,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhGZ9JEvFua/",
-      "timestamp": "2026-12-18T18:33:28+0000",
-      "insights": {
-        "reach": 106,
-        "views": 130,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4915,
-        "ig_reels_video_view_total_time": 584951
       }
     }
   ]

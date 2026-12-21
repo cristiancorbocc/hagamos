@@ -9,7 +9,7 @@
     "se-termina": {
      "peso": 0.077,
      "n": 1,
-     "indice": 1.03,
+     "indice": 1.02,
      "estado": "explorar (pocos datos)"
     },
     "gratis-y-bueno": {
@@ -75,7 +75,7 @@
     "escapada-sin-auto": {
      "peso": 0.077,
      "n": 1,
-     "indice": 1.03,
+     "indice": 1.02,
      "estado": "explorar (pocos datos)"
     },
     "marca": {
@@ -104,12 +104,12 @@
     "Agenda": {
      "n": 1,
      "seguidores": 0.6,
-     "indice": 1.03
+     "indice": 1.02
     },
     "Escapadas": {
      "n": 1,
      "seguidores": 0.6,
-     "indice": 1.03
+     "indice": 1.02
     }
    },
    "turnos": {
@@ -153,12 +153,12 @@
     "se-termina × Agenda": {
      "n": 1,
      "seguidores": 0.6,
-     "indice": 1.03
+     "indice": 1.02
     },
     "escapada-sin-auto × Escapadas": {
      "n": 1,
      "seguidores": 0.6,
-     "indice": 1.03
+     "indice": 1.02
     }
    }
   },
