@@ -1,0 +1,45 @@
+{
+ "fotos": {
+  "fre": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Alicia Isabel Tocino",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque Micaela Bastidas - Frente al Château Puerto Madero.jpg"
+  },
+  "ver": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Mx. Granger",
+   "lic": "CC0",
+   "archivo": "Parque Micaela Bastidas 2.jpg"
+  },
+  "sen": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Mx. Granger",
+   "lic": "CC0",
+   "archivo": "Parque Micaela Bastidas 3.jpg"
+  },
+  "esc": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Mx. Granger",
+   "lic": "CC0",
+   "archivo": "Parque Micaela Bastidas 1.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Fast Talkin",
+  "credito": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
