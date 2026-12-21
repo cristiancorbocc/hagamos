@@ -64,3 +64,42 @@ Pendiente: sumar cuentas de Instagram de milongas, ferias, stand-up y productora
   bancos `ref-*` con fotos limpias (sin marcas ni caras reconocibles; nada de instrumentos de negocio) o priorizar
   lugares con foto exacta de Commons.
 - Importador: Venti, Alpogo, Eventbrite y Bebop (~115 eventos nuevos en el dry-run).
+
+## Investigación del 21/12/2026: experiencias, noche con concepto y fuentes (dueño: "quiero ser la cartelera de planes de Buenos Aires")
+
+Candidatos de la Ciudad que **no** están en la guía (grep contra `places.ts` y `curated-events.json`). Evidencia: **A** fuente
+oficial 2026 · **B** medio 2026 · **C** nota vieja o sin fecha. A y B: cargar al verificar en la fuente oficial del lugar.
+C: re-verificar antes, y si no aparece señal de 2026, afuera. Fuentes nuevas: vertical `experiencias` y 22 más en
+`fuentes-curaduria.json` (estado `por-verificar`). El conurbano (Banfield, Adrogué, Tigre, Escobar, granjas, wake) quedó
+afuera de esta lista por la regla del 17/12; lo que sirva como escapada va al curador de Escapadas.
+
+**1. Milongas semanales (A: Mapa Milonguero 2026, buenosaires.gob.ar/bamilonga).** Una actividad recurrente por milonga
+con su día: Muy Lunes Tango (La Comedia, lun 20), Milonga de Lucy (Gricel, lun 18), Muy Martes Tango (La Paz Arriba,
+mar 20, clase para principiantes), La Yuyú (Pasaje de la Luna, mar 20), Gato Negro (Antiguas Lunas, mar 20), Nuevo Chique
+(Casa de Galicia, mar y sáb 16), Mañática (Pasaje de la Luna, mié 20), La Cachivachería (Libario, mié 20), Tango Bar
+(El Zorzal, mié 20), La Mandrilera (Teatro El Mandril, mié 21), Barajando (Lo de Celia, mié y dom 18), La Previa de los
+Jueves (Complejo Belgrano, jue 20), Maldita Milonga (Atroden, jue 21), Lo de Balmaceda (La Nacional, jue 22), Floreal
+(Casa Brandon, vie 20), La Isla Queer (Villa Malcolm, vie 20), Yira Yira (Parque Chacabuco, vie 20), Parakultural
+(Marabú, vie 22 y dom), Techos Azules (Parque de la Ciudad, dom 13, aire libre), La Glorieta de Versailles (dom 18),
+Tango Camargo (El Beso, 13 h).
+
+**2. Experiencias (A/B).** HELL Experiment (teatro inmersivo de terror +16, Sarmiento 1666), Eureka sede Núñez (Cabildo
+4585), VR Arena Villa Crespo (Antezana 45), The Break Club (rage room, Moldes 673; verificar que siga), The Jury
+Experience (juicio inmersivo, en Fever), Margal (pista de hielo, Yerbal 1617), Kiki Taller (cerámica y vino, Patio del
+Liceo), Pottery Art Café (varias sedes), disc golf del Parque Berlín (gratis), Save The Day (salidas de lectura en bares).
+C, re-verificar: EscapeBsAs (Caballito), Juegos Mentales (San Telmo y Palermo), Urban Paintball (Núñez), Boulder CABA
+(Bucarelli 1247), Realization (Caballito), Rustik (Villa Urquiza), Club RKM (Saavedra), Flotario Zero Gravité, Ronda
+(bowling y minigolf, DOT), Acatraz (arcade y bowling, Rivadavia 3636).
+
+**3. Bares con concepto (B).** Juegos: CheBonche (Serrano 701), Punto de Partida (Nazca y Baigorria), Conexión Berlín
+(Ayacucho 1571), Perro Negro (fichines, Galicia 528), Mini Doda (Mercat Villa Crespo), PIBÄ Núñez (Quesada 1605).
+Temáticos: Haunted Bar (Puerto Madero, actores de terror), Sigue al Conejo Blanco (Godoy Cruz 1554, vie y sáb), Loro
+Negro (Newbery 3227, humor entre mesas). Karaoke: Kronopios (Elcano 3640, vie y sáb). Rooftops (BA Secreta 28/09/2026):
+Bestial Skybar, CIMA (Guatemala 4701, bingo con drags), Tradition & Rebellion, La Terraza del Palladium (verano), Guré.
+Fiestas: Fiesta PLOP! (viernes). C, re-verificar: W Karaoke, Kenis, Vesa, Yatai Yatoi, trivias de @quiz1_ba (Bunker) y
+BA Trivia Pub Quiz (en inglés, martes), Oh No! Lulu Tiki, Notorious, Cinta Proyecciones.
+Sumar a fichas que ya existen: Doda hace eventos los miércoles.
+Posibles duplicados a mirar antes de cargar: Dobla Jam, La Rueda, Mirador Plaza de Mayo, Dome Rooftop, Club 69.
+
+**No existen con evidencia (no inventar):** lanzamiento de hachas y archery tag en la Ciudad; minigolf aparte de Ronda;
+bares gamer o de cómics, shuffleboard o dardos con concepto. Volver a buscar en enero.
