@@ -22,6 +22,15 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    `https://commons.wikimedia.org/w/api.php?action=query&titles=File:<nombre>&prop=imageinfo&iiprop=extmetadata|size&format=json`
    Que la foto muestre de verdad el lugar, sin gente en primer plano, vertical o recortable a vertical, mínimo 1200 px
    de lado corto. Nunca IA, Google Maps ni Unsplash.
+4b. **Si Commons o los sitios oficiales no abren desde tu entorno (20 y 21/12: la rutina de las 06:00 dejó el martes 22 y el
+   miércoles 23 vacíos porque no consiguió fotos; dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»):** no
+   dejes el turno vacío. Armá la pieza con lo que ya está verificado en el repo: fotos de `src/places/photos.ts` y
+   `src/places/gallery.ts` (archivo, autor y licencia ya chequeados), `src/escapadas/photos.ts` o
+   `remotion/moldes/auto/salida/*.creditos.json`, y datos de `src/places/details.ts` (campo `source`), de `src/escapadas/`
+   (campo `fuentes`) o de la agenda curada (`sourceUrl`). En `fuentes` poné esa URL con «verificada por la curaduría el
+   <fecha de la ficha>: qué dice». El robot de GitHub vuelve a chequear licencia y autor de cada foto antes de armar el video
+   y frena si algo no cumple. Antes de elegir lugares corré `node scripts/social/sin-repetir.mjs <fecha>`. Lo que no esté en
+   el repo con fuente, no va.
 5. **Tono (dueño, 18/12):** power, ritmo, energía rockera, algo de rebeldía, motivador; como los comerciales («che,
    hagamos»). Nada naif. Gancho fuerte con «¿» o «¡» en los primeros 2 segundos. Frases cortas. Cierre que invite a
    comentar o guardar. Nunca la palabra «app». Español rioplatense (vos).

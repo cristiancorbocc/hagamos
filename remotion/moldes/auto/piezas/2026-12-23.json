@@ -1,0 +1,330 @@
+{
+ "stem": "2026-12-23",
+ "molde": "a-o-b",
+ "tipo": "segmentos",
+ "componente": "duelo",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Danger Storm",
+  "credito": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-mate (leída 21/12/2026: sobre las avenidas de Mayo y Rivadavia, justo al lado del Café Tortoni, en el edificio donde funcionó el Bazar Inglés; más de 10.000 mates antiguos, de piezas de los siglos XVIII y XIX a diseños contemporáneos)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-fotogr%C3%A1fico-simik (leída 21/12/2026: Museo Fotográfico Simik, funciona desde febrero de 2002 en el local del Bar Palacio; la evolución de la fotografía y las cámaras; libre y gratuito; lo creó y dirige el fotógrafo Alejandro Simik)"
+ ],
+ "fotos": {
+  "c1": {
+   "file": "Museo del Mate, Buenos Aires 01.jpg"
+  },
+  "v1": {
+   "file": "Museo Fotográfico Simik 1.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿Museo del Mate o Museo Simik? Dos museos raros para tu tarde. Elegí bando. Sin tibios."
+  },
+  {
+   "k": "a",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "A: El Museo del Mate, al lado del Tortoni. Más de diez mil mates antiguos, en el viejo Bazar Inglés."
+  },
+  {
+   "k": "b",
+   "gap": 0.3,
+   "minBeats": 8,
+   "texto": "B: El Museo Simik, en Chacarita. Cámaras de fotos de todas las épocas, adentro de un bar, y gratis."
+  },
+  {
+   "k": "duelo",
+   "gap": 0.5,
+   "minBeats": 6,
+   "texto": "Mates contra cámaras. Centro contra barrio."
+  },
+  {
+   "k": "porteno",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Qué porteño sos? Si siempre armás la ronda, sos A. Si no salís sin sacar una foto, sos B."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Comentá A o B. Y defendé tu bando."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Los dos, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@b",
+ "corte": {
+  "gancho": {
+   "a": [
+    "¿EL",
+    "MATE"
+   ],
+   "b": [
+    "¿O LAS",
+    "CÁMARAS?"
+   ],
+   "enB": "@intro:Simik",
+   "tTibios": "@intro:Sin",
+   "sello": "SIN TIBIOS"
+  },
+  "lados": [
+   {
+    "letra": "A",
+    "nombre": [
+     "MUSEO DEL",
+     "MATE"
+    ],
+    "tNombre": "@a:Mate",
+    "ilustrativa": false,
+    "t": "@a",
+    "fin": "@b",
+    "chips": [
+     {
+      "t": "+10.000 MATES",
+      "en": "@a:diez"
+     },
+     {
+      "t": "JUNTO AL TORTONI",
+      "en": "@a:Tortoni"
+     },
+     {
+      "t": "BAZAR INGLÉS",
+      "en": "@a:Bazar"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.42
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.4,
+       "y": 0.45,
+       "w": 0.34
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.41,
+       "w": 0.286
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.6,
+       "y": 0.55,
+       "w": 0.36
+      },
+      "b": {
+       "x": 0.6,
+       "y": 0.51,
+       "w": 0.302
+      },
+      "credito": "@credito:c1"
+     }
+    ]
+   },
+   {
+    "letra": "B",
+    "nombre": [
+     "MUSEO",
+     "SIMIK"
+    ],
+    "tNombre": "@b:Simik",
+    "ilustrativa": false,
+    "t": "@b",
+    "fin": "@duelo",
+    "chips": [
+     {
+      "t": "CHACARITA",
+      "en": "@b:Chacarita"
+     },
+     {
+      "t": "EN UN BAR",
+      "en": "@b:bar"
+     },
+     {
+      "t": "GRATIS",
+      "en": "@b:gratis"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.46,
+       "w": 0.42
+      },
+      "credito": "@credito:v1"
+     },
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.4,
+       "y": 0.4,
+       "w": 0.34
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.36,
+       "w": 0.286
+      },
+      "credito": "@credito:v1"
+     },
+     {
+      "src": "@foto:v1",
+      "a": {
+       "x": 0.6,
+       "y": 0.55,
+       "w": 0.36
+      },
+      "b": {
+       "x": 0.6,
+       "y": 0.51,
+       "w": 0.302
+      },
+      "credito": "@credito:v1"
+     }
+    ]
+   }
+  ],
+  "duelo": {
+   "t": "@duelo",
+   "filas": [
+    {
+     "a": "MATES",
+     "b": "CÁMARAS",
+     "enA": "@duelo:Mates",
+     "enB": "@duelo:cámaras"
+    },
+    {
+     "a": "CENTRO",
+     "b": "BARRIO",
+     "enA": "@duelo:Centro",
+     "enB": "@duelo:barrio"
+    }
+   ]
+  },
+  "porteno": {
+   "t": "@porteno",
+   "a": [
+    "ARMÁS LA",
+    "RONDA"
+   ],
+   "b": [
+    "SACÁS LA",
+    "FOTO"
+   ],
+   "enA": "@porteno:A",
+   "enB": "@porteno:B"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "COMENTÁ",
+    "A O B"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Los dos,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Museo del Mate o Museo Simik? Sin tibios."
+    },
+    {
+     "k": "a",
+     "texto": "A: el del Mate. Diez mil mates, al lado del Tortoni."
+    },
+    {
+     "k": "b",
+     "texto": "B: el Simik. Cámaras, adentro de un bar, gratis."
+    },
+    {
+     "k": "duelo",
+     "texto": "Mates contra cámaras. Centro contra barrio."
+    },
+    {
+     "k": "porteno",
+     "texto": "¿Qué porteño sos? La ronda, A. La foto, B."
+    },
+    {
+     "k": "fin",
+     "texto": "Comentá A o B."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Mate o Simik? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "A: El Museo del Mate, sobre Avenida de Mayo, al lado del Tortoni. Más de diez mil mates antiguos, de los siglos dieciocho y diecinueve a hoy, en el viejo Bazar Inglés."
+    },
+    {
+     "k": "b",
+     "texto": "B: El Museo Fotográfico Simik, en Chacarita. Funciona desde 2002 adentro del Bar Palacio, cuenta la historia de las cámaras de fotos y es gratis."
+    },
+    {
+     "k": "fin",
+     "texto": "Comentá A o B. Suscribite y mirá el próximo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

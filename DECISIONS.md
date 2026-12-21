@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
+
+- Causa: la corrida de las 06:00 del 21/12 no consiguió fotos (Commons e Incompetech no abren desde los entornos de los agentes) y dejó los 6 turnos del 23/12 vacíos a 48 h, igual que el 20/12 con el martes (el PR 50 quedó viejo).
+- Arreglo: punto 4b en `remotion/moldes/auto/BRIEF_AGENTE.md` y aviso en `.claude/commands/social-8x4.md`: sin Commons, la pieza se arma con fotos y datos ya verificados en el repo (`photos.ts`, `gallery.ts`, escapadas, agenda curada, créditos de piezas armadas). El robot de GitHub sigue chequeando licencia y autor.
+- El 23/12: 6 moldes distintos (Gratis y bueno, A o B, Sin sufrir, Mito, Escapada, Números), música de Incompetech sin usar (Cyborg Ninja, Danger Storm, Fast Talkin, Space Fighter Loop, Metalmania, Severe Tire Damage), cortes para TikTok y YouTube. Datos leídos el 21/12 vía Firecrawl en turismo.buenosaires.gob.ar, Trenes Argentinos (horario Alejandro Korn - Chascomús del 12/12/2026), El Día, Zona Norte Diario y el sitio del Museo de Arte Tigre. Primero había elegido Chascomús, La Ideal y El Tokio contra London City: `sin-repetir.mjs` los frenó (lugar en los últimos 30 días y bares notables ya usados en la semana).
+- 2 de 6 piezas mandan a `/agenda/navidad` (validate lo pide a 2 días de Navidad): la de las 08:00 y la de las 15:30.
+
 ## Boardbuster: mail correcto del reporte semanal (21/12/2026, dueño: «Cambiá el mail del reporte semanal de Boardbuster a boardbuster.ar@gmail.com… No reenvíes el reporte de hoy»)
 
 - El envío del 21/12 9:07 fue a boatdbuster.ar@gmail.com (con t) y Gmail lo rebotó: esa cuenta no existe.

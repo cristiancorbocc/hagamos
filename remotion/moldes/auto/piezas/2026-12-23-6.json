@@ -1,5 +1,5 @@
 {
- "stem": "2026-12-21-7",
+ "stem": "2026-12-23-6",
  "molde": "sin-sufrir",
  "tipo": "segmentos",
  "componente": "guia",
@@ -8,11 +8,11 @@
   "titulo": "Fast Talkin",
   "credito": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+14%",
+ "rate": "+18%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas (leída 19/12/2026: inaugurado en enero de 2003, 5,4 hectáreas, tres espacios unidos por caminos y escaleras: Plaza del Huerto, Plaza de los Niños y Plaza del Sol; lo diseñó el estudio de Néstor Magariños, Irene Joselevich y Graciela Novoa; en el recorrido de Puerto Madero)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas (leída 21/12/2026: diseñado por el estudio de Néstor Magariños, Irene Joselevich y Graciela Novoa; inaugurado en enero de 2003; 5,4 hectáreas; sectores unidos por caminos y escaleras: Plaza del Huerto, Plaza de los Niños y Plaza del Sol)",
   "https://turismo.buenosaires.gob.ar/en/atractivo/parque-micaela-bastidas (leída 19/12/2026: parque urbano moderno de sectores unidos por escaleras y senderos; acceso por Vera Peñaloza, Rosario y Av. Calabria; inaugurado en 2003)"
  ],
  "fotos": {
@@ -35,7 +35,7 @@
    "at": 0,
    "pad": 0.02,
    "gap": 0.3,
-   "texto": "¿Lunes pesado? Cortalo en Puerto Madero, en el parque Micaela Bastidas, de 2003."
+   "texto": "¿Miércoles pesado? Cortalo en Puerto Madero, en el parque Micaela Bastidas, de 2003."
   },
   {
    "k": "uno",
@@ -82,7 +82,7 @@
    "tema": "MICAELA BASTIDAS",
    "lineas": [
     {
-     "t": "LUNES PESADO",
+     "t": "MIÉRCOLES PESADO",
      "en": 0
     },
     {
@@ -358,6 +358,54 @@
     "en un toque"
    ],
    "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Miércoles pesado? Parque Micaela Bastidas, de 2003."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: entrá por Vera Peñaloza, en Puerto Madero."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: tres plazas, la del Huerto, la de los Niños y la del Sol."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: escaleras y caminos entre cada sector."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Micaela Bastidas. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "uno",
+     "texto": "Uno: andá al parque Micaela Bastidas, en Puerto Madero. Se entra por Vera Peñaloza, por Rosario o por Calabria."
+    },
+    {
+     "k": "yapa",
+     "texto": "De yapa: lo diseñaron Néstor Magariños, Irene Joselevich y Graciela Novoa, y ocupa cinco hectáreas y media."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo, mandáselo a tu compañero de oficina y suscribite. Mirá el próximo."
+    }
+   ]
   }
  }
 }
