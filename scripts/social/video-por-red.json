@@ -26,7 +26,7 @@
       "aspecto": ["9:16"],
       "duracion": { "objetivoS": 22, "maximoS": 35 },
       "gancho": { "primerosS": 1.5, "regla": "Gancho en el primer segundo y medio, directo al golpe («¿…?» o dato raro); sin presentaciones ni logo antes." },
-      "ritmo": { "cambioDeEscenaCadaS": [1.8, 3], "regla": "Más rápido que en Instagram: cambio de plano o de texto cada 2 s aprox.; voz más veloz." },
+      "ritmo": { "cambioDeEscenaCadaS": [1.8, 3], "regla": "Más rápido que en Instagram en voz y texto (cambio de texto cada 2 s aprox.); las fotos igual quedan al menos 2 s (dueño, 21/12/2026)." },
       "voz": { "rate": "+20%", "regla": "Voz un punto más rápida que el principal y frases más cortas." },
       "subtitulos": { "siempre": true, "regla": "Siempre prendidos; la zona de abajo de TikTok es la más alta (480 px): los subtítulos y el texto quedan por encima." },
       "textoEnPantalla": "Texto grande y corto (≤ 6 palabras por plano), lejos de la columna derecha de botones (140 px).",

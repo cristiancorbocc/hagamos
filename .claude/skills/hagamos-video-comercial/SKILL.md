@@ -41,12 +41,13 @@ el drop cae en el 12). Medilo en el render (bajo por golpe), no a ojo.
 ## Reglas de oficio (las de la v3 aprobada)
 
 **Ritmo y montaje**
-- Todo vive en la grilla de la música (`B = 60/bpm`, `T(b)`). Algo nuevo en **cada golpe**; los cortes caen en el golpe
+- Todo vive en la grilla de la música (`B = 60/bpm`, `T(b)`). Algo nuevo en **cada golpe** (texto, número, destello); los cortes caen en el golpe
   (el primer cuadro del golpe ya muestra lo nuevo, nunca un cuadro vacío).
 - Estructura: gancho (≤3 s) → construcción → **quiebre** (la música se corta medio golpe + subida `subida.wav`) →
   **drop** (el celular cae con sacudón y un solo destello blanco) → funciones una por escena → remate → logo → web.
 - Transiciones con dirección y peso, nunca fundidos genéricos: zoom que **atraviesa una letra** (la «O» de HOY revela la
-  escena siguiente), látigos con los dos planos en pantalla, revelado circular desde el logo, pared de fotos al corchea.
+  escena siguiente), látigos con los dos planos en pantalla, revelado circular desde el logo.
+- **Fotos sin apuro (dueño, 21/12/2026: «las fotos no tienen que moverse tan rápido»; quejas en Instagram)**: cada foto queda **al menos 2 s** en pantalla y cambia en el primer golpe después de los 2 s. Lo que va al golpe es la música, el texto, los números y los destellos, nunca el cambio de foto. Regla en código: `FOTO_MIN` y `espaciar()` en `remotion/moldes/src/ritmoFotos.ts` (todo montaje de fotos pasa por ahí). Vale también para el comercial nuevo: nada de pared de fotos al corchea.
 - Zooms en escala logarítmica (`logz(a, b, p) = a·(b/a)^p`), nunca lineales.
 - `CameraMotionBlur` (`@remotion/motion-blur`, shutter 180, 7 muestras) sobre lo visual; grano y destellos van afuera.
   Si un barrido largo deja "fantasmas", cambiá la transición (revelado o recorte), no subas el barrido.

@@ -26,7 +26,7 @@ pieza que se arme, cada molde tiene que pasar esta lista antes de ir a la cola:
    negro ni un cuadro vacío en el golpe.
 6. **Colores de marca:** tinta y papel alternados, naranja solo de acento y amarillo en etiquetas (dueño, 13/12: nada
    de naranja chillón de fondo).
-7. **Algo nuevo cada 2–3 s:** foto, número, captura real del sitio o mapa real; nada de planos quietos largos.
+7. **Algo nuevo cada 2–3 s:** foto, número, captura real del sitio o mapa real; nada de planos quietos largos. Una foto nunca dura menos de 2 s (dueño, 21/12/2026).
 8. **Cierre de marca:** logo al golpe, Albus 2.0 con la acción del tema (guía en `docs/ALBUS_PERSONAJE.md`) y la web.
 9. **Revisión:** hoja de cuadros cada 0,5 s + tira de cada transición; si algún punto no está, no sale.
 
@@ -34,9 +34,9 @@ pieza que se arme, cada molde tiene que pasar esta lista antes de ir a la cola:
 
 Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 - **Arranque y ritmo:**
-  - arranque en frío con montaje a medio golpe;
+  - arranque en frío: los textos entran a medio golpe; las fotos no (ver «fotos sin apuro»);
   - gancho en el primer segundo (a contrapelo si se puede: «¿Llueve? ¡Mejor!»), con fuerza y nombrando las cosas tal cual son: sin metáforas que cambien qué es el lugar ("no es un museo, es una feria", dueño 13/12) y sin errores que nadie comete;
-  - cortes en cada golpe de la música, con empuje de entrada, destello y barrido;
+  - cambios de texto, números y destellos en cada golpe de la música, con empuje de entrada y barrido;
   - **fotos sin apuro (dueño, 21/12/2026: «las fotos no tienen que moverse tan rápido»)**: cada foto queda al menos **2 s** en pantalla (`FOTO_MIN` en `remotion/moldes/src/ritmoFotos.ts`, lo aplican todos los montajes). La música, los textos y los golpes siguen igual; la foto cambia en el primer golpe después de los 2 s.
 - **Texto en pantalla:**
   - titulares gráficos cortos, nunca una transcripción;
