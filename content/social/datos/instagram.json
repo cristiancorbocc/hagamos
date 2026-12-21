@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-21T15:29:10.018Z",
+  "fetchedAt": "2026-12-21T15:40:59.171Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
     "follows_count": 2,
-    "media_count": 121
+    "media_count": 122
   },
   "media": [
+    {
+      "id": "18104348585556955",
+      "caption": "¿Fragata o Corbeta? Dos barcos de Puerto Madero, cero tibios.\n\nA: la Fragata Sarmiento, botada en 1897, con 37 viajes alrededor del mundo.\nB: la Corbeta Uruguay",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
+      "timestamp": "2026-12-21T15:29:57+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "17939530305144412",
       "caption": "¿Semana de rutina? En Monserrat hay un museo con un ataúd egipcio de verdad.\n\n1. Andá por lo raro: arte plumario del Chaco, cerámica y tejidos andinos.\n2. Buscá",
@@ -17,7 +35,7 @@
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
         "reach": 158,
-        "views": 186,
+        "views": 188,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 650,
-        "views": 758,
+        "reach": 654,
+        "views": 765,
         "saved": 1,
         "shares": 1,
         "total_interactions": 11,
         "ig_reels_avg_watch_time": 9622,
-        "ig_reels_video_view_total_time": 6494951
+        "ig_reels_video_view_total_time": 6543346
       }
     },
     {
@@ -71,7 +89,7 @@
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
         "reach": 188,
-        "views": 214,
+        "views": 215,
         "saved": 1,
         "shares": 1,
         "total_interactions": 8,
@@ -96,13 +114,13 @@
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 184,
+        "reach": 185,
         "views": 203,
         "saved": 0,
         "shares": 0,
         "total_interactions": 8,
-        "ig_reels_avg_watch_time": 6370,
-        "ig_reels_video_view_total_time": 1197587
+        "ig_reels_avg_watch_time": 6344,
+        "ig_reels_video_view_total_time": 1199086
       }
     },
     {
@@ -419,24 +437,6 @@
         "total_interactions": 75,
         "ig_reels_avg_watch_time": 6758,
         "ig_reels_video_view_total_time": 9820236
-      }
-    },
-    {
-      "id": "18499539661129813",
-      "caption": "¿Qué hay para hacer cerca tuyo?\n\nAbrí el mapa de Buenos Aires: lugares, planes de la semana y escapadas. Tocá «Cerca mío», filtrá por comer, salir o aire libre,",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhEhW0Ovyi2/",
-      "timestamp": "2026-12-18T00:59:37+0000",
-      "insights": {
-        "reach": 100,
-        "views": 74,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 2,
-        "ig_reels_avg_watch_time": 4312,
-        "ig_reels_video_view_total_time": 306216
       }
     }
   ]

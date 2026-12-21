@@ -3,8 +3,8 @@
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
-- Muestra: 11 publicaciones; 9 con dato de retención; 9 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
-- Índice promedio de la cuenta: **15.53** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
+- Muestra: 11 publicaciones; 8 con dato de retención; 8 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
+- Índice promedio de la cuenta: **15.38** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
@@ -13,18 +13,18 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 11.
-- Vistas por pieza: **626**
-- Alcance por pieza (cuentas únicas, Instagram): **265**
+- Vistas por pieza: **620**
+- Alcance por pieza (cuentas únicas, Instagram): **256**
 - Retención media: **17 %**
-- Guardados + compartidos + comentarios cada 1.000 vistas: **8**
-- Índice medio: **15.53**
+- Guardados + compartidos + comentarios cada 1.000 vistas: **8.1**
+- Índice medio: **15.38**
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
 - Molde: más **gratis-y-bueno** (índice 92.4, n=1); menos **barrio-que-no** (índice 0, n=1).
 - Tipo de gancho: más **número / lista** (índice 32, n=3); menos **sin gancho** (índice 0, n=1).
-- Duración: más **25 a 40 s** (índice 19.3, n=5); menos **40 s o más** (índice 14.8, n=5).
-- Horario: más **08:00** (índice 31.5, n=3); menos **15:30** (índice 1.3, n=1).
+- Duración: más **25 a 40 s** (índice 19, n=5); menos **40 s o más** (índice 14.8, n=5).
+- Horario: más **08:00** (índice 31.5, n=3); menos **22:00** (índice 0.7, n=2).
 
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
@@ -37,8 +37,8 @@
 
 ## Las 3 de menor impacto (no repetir el enfoque)
 - 2026-12-19-9 · render: placas · "" · índice 0, 3 vistas
+- 2026-12-17-4 · render: placas · "El mapa de Buenos Aires" · índice 0, 84 vistas
 - 2026-12-17-8 · render: placas · "¿Esto es París?" · índice 0, 84 vistas
-- 2026-12-19 · render: placas · "¿MALBA o Bellas Artes?" · índice 0.9, 187 vistas
 
 ## Motor de formatos (content/social/formatos_activos.json; decide con 6 piezas con datos reales, antes solo informa)
 - duelo · ALWAYS_ON · pruebas 0 · con datos reales 0 · score 0
@@ -63,7 +63,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 10 · score 17.08
+- voz elena · ALWAYS_ON · pruebas 10 · score 16.92
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -78,7 +78,7 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=8
-  - Rinde: moldes a-o-b (1.09, n=2) · ciudad-numeros (1.04, n=2); temas Paseos (1.05, n=5) · Historia y datos (1.04, n=2); turnos mañana (1.09, n=2); gancho número / lista (~648).
+  - Rinde: moldes a-o-b (1.09, n=2) · ciudad-numeros (1.05, n=2); temas Paseos (1.05, n=5) · Historia y datos (1.05, n=2); turnos mañana (1.09, n=2); gancho número / lista (~648).
   - Cambiar: moldes sin-sufrir (0.99, n=3); temas nada claro todavía; molde × tema a evitar sin-sufrir × Paseos (0.99, n=3).
 - **Facebook** · métrica seguidores · n=8
   - Rinde: moldes a-o-b (1.4, n=2) · sin-sufrir (1.17, n=3); temas Paseos (1.38, n=5); turnos mañana (1.4, n=2) · tarde (1.17, n=3); gancho sin comparar.
@@ -101,7 +101,7 @@
 ## Seguidores: qué piezas los traen (2026-12-21)
 
 - 41 observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): a-o-b 40 % ↑ · sin-sufrir 35 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
+- Moldes (peso para elegir el próximo): a-o-b 39 % ↑ · sin-sufrir 35 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
 - Temas que más traen: Paseos (índice 1.12, n=25) · Historia y datos (índice 0.86, n=10) · Gratis (índice 0.79, n=5).
 - Turnos que más traen: mañana (índice 1.19, n=11) · tarde (índice 1.05, n=15) · noche (índice 0.8, n=15).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

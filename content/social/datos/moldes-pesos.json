@@ -46,9 +46,9 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.395,
+   "peso": 0.393,
    "n": 10,
-   "indice": 1.19,
+   "indice": 1.18,
    "estado": "explotar"
   },
   "barrio-que-no": {
@@ -58,7 +58,7 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.351,
+   "peso": 0.353,
    "n": 15,
    "indice": 1.05,
    "estado": "explotar"
