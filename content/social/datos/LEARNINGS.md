@@ -79,7 +79,7 @@
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=7
   - Rinde: moldes sin-sufrir (1.23, n=3); temas Paseos (1.11, n=4); turnos mañana (1.38, n=2); gancho número / lista (~648).
-  - Cambiar: moldes ciudad-numeros (0.97, n=2); temas Historia y datos (0.97, n=2); molde × tema a evitar ciudad-numeros × Historia y datos (0.97, n=2).
+  - Cambiar: moldes ciudad-numeros (0.98, n=2); temas Historia y datos (0.98, n=2); molde × tema a evitar ciudad-numeros × Historia y datos (0.98, n=2).
 - **Facebook** · métrica seguidores · n=7
   - Rinde: moldes sin-sufrir (1.67, n=3); temas Paseos (1.43, n=4); turnos mañana (2, n=2); gancho sin comparar.
   - Cambiar: moldes ciudad-numeros (0.6, n=2); temas Historia y datos (0.6, n=2); molde × tema a evitar ciudad-numeros × Historia y datos (0.6, n=2).
@@ -102,6 +102,6 @@
 
 - 36 observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): sin-sufrir 72 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · a-o-b 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
-- Temas que más traen: Paseos (índice 1.19, n=20) · Historia y datos (índice 0.79, n=10) · Gratis (índice 0.76, n=5).
+- Temas que más traen: Paseos (índice 1.19, n=20) · Historia y datos (índice 0.8, n=10) · Gratis (índice 0.76, n=5).
 - Turnos que más traen: mañana (índice 1.59, n=11) · noche (índice 0.75, n=15) · tarde (índice 0.72, n=10).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

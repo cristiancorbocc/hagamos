@@ -69,7 +69,7 @@
     "ciudad-numeros": {
      "peso": 0.077,
      "n": 2,
-     "indice": 0.97,
+     "indice": 0.98,
      "estado": "explorar (pocos datos)"
     },
     "escapada-sin-auto": {
@@ -94,7 +94,7 @@
     "Historia y datos": {
      "n": 2,
      "seguidores": 1.6,
-     "indice": 0.97
+     "indice": 0.98
     },
     "Gratis": {
      "n": 1,
@@ -128,7 +128,7 @@
     "ciudad-numeros × Historia y datos": {
      "n": 2,
      "seguidores": 1.6,
-     "indice": 0.97
+     "indice": 0.98
     },
     "gratis-y-bueno × Gratis": {
      "n": 1,
@@ -137,7 +137,7 @@
     },
     "a-o-b × Paseos": {
      "n": 1,
-     "seguidores": 0.4,
+     "seguidores": 0.3,
      "indice": 0.85
     }
    }

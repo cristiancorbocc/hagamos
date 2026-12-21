@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T11:14:18.770Z",
+  "fetchedAt": "2026-12-21T11:45:08.239Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
@@ -11,18 +11,18 @@
       "id": "17939530305144412",
       "caption": "¿Semana de rutina? En Monserrat hay un museo con un ataúd egipcio de verdad.\n\n1. Andá por lo raro: arte plumario del Chaco, cerámica y tejidos andinos.\n2. Buscá",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 0,
-        "views": 4,
+        "reach": 3,
+        "views": 47,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 3274,
+        "ig_reels_video_view_total_time": 13097
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 568,
-        "views": 670,
+        "reach": 585,
+        "views": 680,
         "saved": 1,
         "shares": 1,
         "total_interactions": 11,
-        "ig_reels_avg_watch_time": 9410,
-        "ig_reels_video_view_total_time": 5589982
+        "ig_reels_avg_watch_time": 9451,
+        "ig_reels_video_view_total_time": 5765497
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
-        "reach": 143,
-        "views": 168,
+        "reach": 145,
+        "views": 170,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4377,
-        "ig_reels_video_view_total_time": 665367
+        "ig_reels_avg_watch_time": 4337,
+        "ig_reels_video_view_total_time": 667952
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 182,
-        "views": 209,
+        "reach": 186,
+        "views": 211,
         "saved": 1,
         "shares": 1,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 4714,
-        "ig_reels_video_view_total_time": 905117
+        "ig_reels_avg_watch_time": 4701,
+        "ig_reels_video_view_total_time": 921556
       },
       "comments": [
         {
@@ -96,13 +96,13 @@
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 181,
-        "views": 201,
+        "reach": 184,
+        "views": 202,
         "saved": 0,
         "shares": 0,
         "total_interactions": 8,
-        "ig_reels_avg_watch_time": 6414,
-        "ig_reels_video_view_total_time": 1180239
+        "ig_reels_avg_watch_time": 6370,
+        "ig_reels_video_view_total_time": 1197587
       }
     },
     {
@@ -114,13 +114,13 @@
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 164,
-        "views": 178,
+        "reach": 166,
+        "views": 179,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5416,
-        "ig_reels_video_view_total_time": 888337
+        "ig_reels_avg_watch_time": 5365,
+        "ig_reels_video_view_total_time": 896002
       }
     },
     {
@@ -191,8 +191,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5301,
-        "ig_reels_video_view_total_time": 620307
+        "ig_reels_avg_watch_time": 5268,
+        "ig_reels_video_view_total_time": 621711
       }
     },
     {
