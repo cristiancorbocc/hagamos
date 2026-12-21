@@ -10,8 +10,9 @@ describe('blog: relacionados sin repetir lo que la guía ya mostró', () => {
     const cuerpo = new Set(idsOf(raw));
     const r = resolveRelated(raw);
     const lista = r.blocks.filter((b) => b.type === 'places');
-    expect(lista.length).toBe(4);
-    for (const id of (lista[3] as { ids: string[] }).ids) expect(cuerpo.has(id), id).toBe(false);
+    // Bloques de lugares escritos a mano + la lista de "Más lugares de la zona" (la última).
+    expect(lista.length).toBe(raw.blocks.filter((b) => b.type === 'places').length + 1);
+    for (const id of (lista[lista.length - 1] as { ids: string[] }).ids) expect(cuerpo.has(id), id).toBe(false);
   });
 
   it('ninguna guía repite un lugar en sus relacionados', () => {

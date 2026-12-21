@@ -512,6 +512,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'One of the most traditional tango houses in San Telmo, at Independencia 303. The building was a general store in 1769 and in 1969 Edmundo Rivero turned it into a temple of tango. The Buenos Aires City tourism site describes it as a dinner show with Argentine and international food and about two hours of performance.',
     tip: 'If you have time, add a walk around San Telmo before the show; confirm times at the source.',
   },
+  'coleccion-fortabat': {
+    section: 'Museums',
+    why: 'Argentine art by big names and rotating shows, in a glass building on the Puerto Madero docks.',
+    about:
+      'The museum that holds the collection of Amalia Lacroze de Fortabat, with works by major Argentine artists such as Berni or Xul Solar and international pieces, plus temporary shows. The building, on a Puerto Madero dock, has wide, bright galleries.',
+    tip: 'On your way out, walk along the docks to the Women’s Bridge, especially at sunset.',
+  },
+  'museo-moderno': {
+    section: 'Museums',
+    why: 'Argentine and contemporary art in an old brick factory in San Telmo, with shows that change.',
+    about:
+      'One of the most important modern and contemporary art museums in the country, in a former industrial building. It has a huge collection and several shows at once, and in 2026 it turned 70. A good pick for an art afternoon in San Telmo.',
+    tip: 'Pair it with the MACBA next door and finish in the bars and antique shops of San Telmo.',
+  },
+  'museo-xul-solar': {
+    section: 'Museums',
+    why: 'The house of painter Xul Solar, with his paintings, objects and inventions, in a building as unusual as his work.',
+    about:
+      'The museum is in the house where Xul Solar lived, a painter and friend of Borges, with an interior of levels and staircases made for his work. It shows paintings, objects and inventions. Great for anyone curious about Argentine art.',
+    tip: 'Take the guided visit: without it you miss the wordplay and invented languages hidden in each painting.',
+  },
+  'museo-arte-decorativo': {
+    section: 'Museums',
+    why: 'A French-style palace on Libertador avenue, with period rooms, silverware, porcelain and original furniture.',
+    about:
+      'The museum is housed in the Errázuriz Palace, an early 20th-century residence with rooms decorated in different European styles. It shows decorative art, painting and period objects, and adds shows that mix art, design and crafts.',
+    tip: 'It is a few blocks from the Museo de Arte Popular José Hernández: you can see both in one afternoon.',
+  },
+  'museo-historico-nacional': {
+    section: 'Museums',
+    why: 'Argentine history in objects, paintings and documents, in the old Lezama family mansion.',
+    about:
+      'The most important history museum in the country, in the former Lezama family mansion. It gathers objects, paintings and documents from colonial times to the 20th century. During school holidays it adds workshops and games for kids.',
+    tip: 'Combine it with a walk through Parque Lezama and the blue-domed Russian Orthodox church nearby.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */
