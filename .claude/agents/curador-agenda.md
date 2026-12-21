@@ -46,6 +46,14 @@ para sumar o sacar actividades.
    0. **Los miércoles, barrido de ticketeras grandes** (18/12/2026): Ticketek y Plateanet, solo Capital, para los shows
       de salas comerciales que el robot no lee. Paso a paso en `docs/PROTOCOLO_CURADURIA.md`, "Barrido de las
       ticketeras grandes".
+   0. **Todos los días, radar corto de fuentes** (dueño, 21/12/2026: "seguí haciendo investigaciones constantes en
+      búsqueda de nuevas fuentes"; "quiero ser la cartelera de planes de Buenos Aires"): al final de la corrida,
+      (a) validá 5 fuentes `por-verificar` de `fuentes-curaduria.json` (robots.txt, URL, que publique planes de la
+      Ciudad): pasalas a `ok`, `bloquea` o `caida` y cargá lo que den; (b) buscá al menos 3 fuentes nuevas rotando la
+      vertical por día (lun ticketeras, mar salas, mié experiencias, jue agenda-publica, vie gastronomía y noche, sáb
+      cine-libros y deportes, dom chicos y aire libre); (c) cargá 5 candidatos de la sección del 21/12 de
+      `content/curaduria/huecos-cobertura.md` (y tachalos con la fecha). Sin Firecrawl para esto: navegador propio y
+      WebFetch. Bitácora: "radar: N validadas, N nuevas, N candidatos cargados".
    0. **Los lunes, radar de fuentes** (dueño, 12/12/2026: "Que pueda encontrarlos sólo"): antes del barrido, buscá
       salas, ciclos y organizadores que no están en el catálogo (también cuentas de Instagram para las pistas), validalos y
       sumalos o proponé un robot. Firecrawl hasta 10 páginas por lunes. Paso a paso en

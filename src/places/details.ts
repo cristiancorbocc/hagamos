@@ -3772,6 +3772,61 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Se llena al mediodía y a la noche: reservá por WhatsApp. Confirmá días y horarios en la fuente.',
     source: 'https://www.timeout.com/es/buenos-aires/parrillitas-barrio-asado-carne',
   },
+  'hell-experiment': {
+    about: 'HELL Experiment es un experimento teatral de terror en Sarmiento 1666, a unas cuadras del Obelisco. El grupo entra como voluntario de un supuesto estudio del sueño y, de a poco, las pesadillas toman el control, con escenarios inspirados en el cine de terror, luces inquietantes y actores que rompen la cuarta pared. Es para mayores de 16.',
+    tip: 'Va mejor en grupo de amigos con ganas de asustarse. Los días y horarios de función y las reservas se confirman en su sitio oficial, hell.com.ar.',
+    source: 'https://bairessecreta.com/mejores-experiencias-inmersivas-buenos-aires/',
+  },
+  'margal-pista-de-hielo': {
+    about: 'Margal es una pista de patinaje sobre hielo en Yerbal 1617, en Caballito, abierta al público con un sector de bar y restaurante. No trabaja con reserva: el ingreso es por orden de llegada, y hay patines en distintos talles, así que sirve para ir en grupo, en pareja o con chicos.',
+    tip: 'Los días de vacaciones se llena: conviene ir temprano. Los horarios y las promociones del momento se confirman en su Instagram, @margal.caballito.',
+    source: 'https://www.iprofesional.com/turismo/460792-las-3-mejores-pistas-para-patinar-sobre-hielo-en-buernos-aires-y-precio-por-hora',
+  },
+  'vr-parque-villa-crespo': {
+    about: 'La sede de Villa Crespo de VR Parque, la cadena que antes se llamaba VR Arena, queda en Antezana 45. Tiene una arena de realidad virtual donde los jugadores se mueven libremente con cascos, sin cables, en grupos de varias personas, y un sector de PlayStation 5. Sirve para cumpleaños y salidas grupales.',
+    tip: 'Rinde más en grupos de cuatro o más. La otra sede de la ciudad está frente al Abasto (VR Parque, Corrientes 3266). Reservá en su sitio oficial.',
+    source: 'https://culturageek.com.ar/vr-parque-vr-arena-franquicias/',
+  },
+  'chebonche': {
+    about: 'CheBonche es un bar de Villa Crespo, en Serrano 701, pensado para jugar. Tiene más de cien juegos de mesa a disposición, un metegol y una carta de comida y cócteles con opciones vegetarianas y veganas. Admite mascotas. Es un plan para amigos, para una cita distinta o para un cumpleaños.',
+    tip: 'Los fines de semana a la noche se llena: conviene ir temprano o reservar. Los horarios se confirman en su Instagram.',
+    source: 'https://bairessecreta.com/bares-juegos-de-mesa-buenos-aires/',
+  },
+  'conexion-berlin': {
+    about: 'Conexión Berlín es un bar de juegos de mesa de Recoleta, en Ayacucho 1571. Su catálogo supera los mil trescientos juegos, ordenados por categoría, autor y cantidad de jugadores, y el personal explica las reglas del que elijas. Sirve para ir en grupo, en pareja o a probar algo nuevo sin tener que leer el manual.',
+    tip: 'Si no conocen ninguno, pidan una recomendación según cuántos son y cuánto tiempo tienen. Los horarios se confirman en su sitio o en sus redes.',
+    source: 'https://bairessecreta.com/bares-juegos-de-mesa-buenos-aires/',
+  },
+  'perro-negro': {
+    about: 'Perro Negro es una cervecería de Villa Crespo, en Galicia 528, a pocas cuadras del Parque Centenario. Combina cerveza artesanal y cocina con máquinas arcade clásicas, entre ellas Galaga, Ms. Pac-Man, Mortal Kombat y Street Fighter II. Solo para mayores de 18.',
+    tip: 'Abre de jueves a sábado a la tarde-noche, según una nota previa: confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://www.timeout.com/es/buenos-aires/bares-juegos-arcade-maquinitas-pinball-bowling-juegos-mesa',
+  },
+  'piba-nunez': {
+    about: 'PIBÄ Núñez es la sede de Núñez de un bar de pinball y cerveza, en Quesada 1605. Mezcla máquinas de pinball, una zona para sacarse fotos y una terraza con DJ. Es un plan para una noche con amigos del lado norte de la ciudad.',
+    tip: 'Los horarios y las noches con DJ cambian: se confirman en el Instagram del bar antes de ir.',
+    source: 'https://www.lanacion.com.ar/que-sale/cinco-actividades-para-que-los-adultos-disfruten-como-ninos-en-el-mes-de-las-infancias-nid05082026/',
+  },
+  'sigue-al-conejo-blanco': {
+    about: 'Sigue al Conejo Blanco es un bar inspirado en Alicia en el País de las Maravillas, en Godoy Cruz 1554. La decoración y la carta siguen el tema, con pizzas en forma de corazón por la Reina Roja, y los viernes hay sesiones de tarot y astrología. También festejan cumpleaños.',
+    tip: 'Abre a la noche: confirmá días y horarios en su Instagram antes de ir.',
+    source: 'https://bairessecreta.com/mejores-bares-tematicos-buenos-aires/',
+  },
+  'bestial-skybar': {
+    about: 'Bestial Skybar es un rooftop en el piso 11 de un edificio de Humboldt 2495, en Palermo. Se destaca por los cócteles de autor, que se acompañan con aperitivos y platos pequeños con ingredientes locales. Es un plan para una tarde con vista o una noche de verano.',
+    tip: 'Con buen clima las mesas de la terraza se llenan: conviene reservar. Los horarios se confirman en sus redes.',
+    source: 'https://bairessecreta.com/mejores-rooftop-bars-buenos-aires/',
+  },
+  'cima-rooftop-orno': {
+    about: 'CIMA es el rooftop de la pizzería Orno, en Guatemala 4701, Palermo. Ofrece tragos de autor con productos frescos para acompañar, y la casa organiza noches de bingo con drag queens. Es una salida distinta para amigos, con terraza.',
+    tip: 'Las noches de bingo y el horario de la terraza cambian: se confirman en el Instagram de Orno.',
+    source: 'https://bairessecreta.com/mejores-rooftop-bars-buenos-aires/',
+  },
+  'tradition-rebellion': {
+    about: 'Tradition & Rebellion es un rooftop de estilo elegante en el cuarto piso de Olga Cossettini 731, en Puerto Madero. Combina cocina creativa y cócteles con vista a las grúas del dique, el río y el Puente de la Mujer. Va bien para un atardecer o una cena distinta.',
+    tip: 'Conviene reservar y ir al atardecer para aprovechar la vista. Los horarios se confirman en sus redes.',
+    source: 'https://bairessecreta.com/mejores-rooftop-bars-buenos-aires/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

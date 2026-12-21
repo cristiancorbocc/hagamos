@@ -73,7 +73,7 @@ C: re-verificar antes, y si no aparece señal de 2026, afuera. Fuentes nuevas: v
 `fuentes-curaduria.json` (estado `por-verificar`). El conurbano (Banfield, Adrogué, Tigre, Escobar, granjas, wake) quedó
 afuera de esta lista por la regla del 17/12; lo que sirva como escapada va al curador de Escapadas.
 
-**1. Milongas semanales (A: Mapa Milonguero 2026, buenosaires.gob.ar/bamilonga).** Una actividad recurrente por milonga
+**1. Milongas semanales (A: Mapa Milonguero 2026, buenosaires.gob.ar/bamilonga). ~~Cargadas 21/12: 25 milongas de lun, mar, mié, jue y dom (cur-milonga-*), leídas del PDF oficial. Pendientes: viernes y sábado, porque la tabla del PDF mezcla columnas y no se puede asegurar sala y día (Floreal, La Isla Queer, Yira Yira, Parakultural, Nuevo Chique, Tango Camargo); releer con otro lector.~~** Una actividad recurrente por milonga
 con su día: Muy Lunes Tango (La Comedia, lun 20), Milonga de Lucy (Gricel, lun 18), Muy Martes Tango (La Paz Arriba,
 mar 20, clase para principiantes), La Yuyú (Pasaje de la Luna, mar 20), Gato Negro (Antiguas Lunas, mar 20), Nuevo Chique
 (Casa de Galicia, mar y sáb 16), Mañática (Pasaje de la Luna, mié 20), La Cachivachería (Libario, mié 20), Tango Bar
@@ -83,9 +83,9 @@ Jueves (Complejo Belgrano, jue 20), Maldita Milonga (Atroden, jue 21), Lo de Bal
 (Marabú, vie 22 y dom), Techos Azules (Parque de la Ciudad, dom 13, aire libre), La Glorieta de Versailles (dom 18),
 Tango Camargo (El Beso, 13 h).
 
-**2. Experiencias (A/B).** HELL Experiment (teatro inmersivo de terror +16, Sarmiento 1666), Eureka sede Núñez (Cabildo
+**2. Experiencias (A/B).** ~~HELL Experiment (cargado 21/12, hell.com.ar)~~ (teatro inmersivo de terror +16, Sarmiento 1666), Eureka sede Núñez (Cabildo
 4585), VR Arena Villa Crespo (Antezana 45), The Break Club (rage room, Moldes 673; verificar que siga), The Jury
-Experience (juicio inmersivo, en Fever), Margal (pista de hielo, Yerbal 1617), Kiki Taller (cerámica y vino, Patio del
+Experience (ya en la guía vía Teatrina; funciones desde el 31/01), Margal (pista de hielo, Yerbal 1617), Kiki Taller (cerámica y vino, Patio del
 Liceo), Pottery Art Café (varias sedes), disc golf del Parque Berlín (gratis), Save The Day (salidas de lectura en bares).
 C, re-verificar: EscapeBsAs (Caballito), Juegos Mentales (San Telmo y Palermo), Urban Paintball (Núñez), Boulder CABA
 (Bucarelli 1247), Realization (Caballito), Rustik (Villa Urquiza), Club RKM (Saavedra), Flotario Zero Gravité, Ronda
@@ -96,7 +96,7 @@ C, re-verificar: EscapeBsAs (Caballito), Juegos Mentales (San Telmo y Palermo), 
 Temáticos: Haunted Bar (Puerto Madero, actores de terror), Sigue al Conejo Blanco (Godoy Cruz 1554, vie y sáb), Loro
 Negro (Newbery 3227, humor entre mesas). Karaoke: Kronopios (Elcano 3640, vie y sáb). Rooftops (BA Secreta 28/09/2026):
 Bestial Skybar, CIMA (Guatemala 4701, bingo con drags), Tradition & Rebellion, La Terraza del Palladium (verano), Guré.
-Fiestas: Fiesta PLOP! (viernes). C, re-verificar: W Karaoke, Kenis, Vesa, Yatai Yatoi, trivias de @quiz1_ba (Bunker) y
+Fiestas: Fiesta PLOP! (viernes; 21/12: fiestaplop.com no publica fecha ni sala, sin cargar). Sigue al Conejo Blanco, Kronopios y Haunted Bar: sin confirmación oficial de día en 2026 (21/12), sin cargar. C, re-verificar: W Karaoke, Kenis, Vesa, Yatai Yatoi, trivias de @quiz1_ba (Bunker) y
 BA Trivia Pub Quiz (en inglés, martes), Oh No! Lulu Tiki, Notorious, Cinta Proyecciones.
 Sumar a fichas que ya existen: Doda hace eventos los miércoles.
 Posibles duplicados a mirar antes de cargar: Dobla Jam, La Rueda, Mirador Plaza de Mayo, Dome Rooftop, Club 69.

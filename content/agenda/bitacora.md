@@ -53,6 +53,7 @@ Desde el 21/12/2026:
 - Lago Porteño Tango en el Teatro Santa María: se ve `cur-lago-porteno-tango-teatro-santa-maria` (hasta el 09/01/2027); queda oculta `teatrina-14m6wvm` (hasta el 09/01/2027).
 - Fiesta Pixie, fin de año en Niceto Bar: se ve `cur-fiesta-pixie-fin-de-ano-niceto-bar-2026` (hasta el 26/12/2026); queda oculta `venti-19lgo58` (hasta el 26/12/2026).
 - Club 69, Año Nuevo en Niceto: se ve `cur-club-69-ano-nuevo-niceto-2026` (hasta el 31/12/2026); queda oculta `venti-1yi83yp` (hasta el 31/12/2026).
+- Tangotica: se ve `cur-milonga-tangotica-milonga` (hasta el 20/01/2027); queda oculta `teatrina-h0m0gf` (hasta el 22/12/2026).
 <!-- /repetidos -->
 
 
@@ -373,3 +374,8 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **No hecho hoy:** barrido de ticketeras y salas, pistas de redes (Snitch en el Obelisco, hasta el 22/12, sin ficha oficial abierta).
 - **Hueco más grande:** fiestas del 31/12 y planes gratis del 24-25 con ficha oficial; teatro independiente con JavaScript.
 - **Idea:** que el lector propio use chromium de /opt/pw-browsers para abrir las salas y hoteles que hoy dan 403 o vacío.
+
+## 2026-12-21 — corrida especial pedida por el dueño (milongas y experiencias)
+- **Sumadas: 26.** 25 milongas semanales del Mapa Milonguero 2026 (lunes: 5, martes: 6, miércoles: 5, jueves: 3, domingo: 6; Barajando cuenta en miércoles y domingo), leídas del PDF oficial `buenosaires.gob.ar/sites/default/files/2026-11/Mapa Milonguero 2026.pdf` (con `curl` y `pdftotext -raw`; la página `/bamilonga` da 403 también con el navegador propio). Más HELL Experiment (hell.com.ar, horario semanal y +16). Todas vigentes hasta el 20/01/2027, con "confirmá en la fuente" para feriados.
+- **No cargadas:** milongas de viernes y sábado (la tabla del PDF mezcla columnas, no se puede asegurar sala y día); Fiesta PLOP! (la web no publica fecha ni sala); The Jury Experience (ya está vía Teatrina, funciones desde el 31/01); Sigue al Conejo Blanco, Kronopios y Haunted Bar (sin fuente oficial con día confirmado en 2026).
+- **Idea:** conseguir la versión HTML del Mapa de BAMilonga (hoy 403) para sumar también viernes y sábado.
