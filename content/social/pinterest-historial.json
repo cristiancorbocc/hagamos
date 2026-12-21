@@ -358,5 +358,17 @@
     "url": "https://www.pinterest.com/pin/222787512813908690/",
     "sandbox": true,
     "at": "2026-12-20T23:33:24.108Z"
+  },
+  {
+    "clave": "/barrios/san-nicolas#a",
+    "path": "/barrios/san-nicolas",
+    "tipo": "lista",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512813916707",
+    "url": "https://www.pinterest.com/pin/222787512813916707/",
+    "sandbox": true,
+    "at": "2026-12-21T13:33:45.064Z"
   }
 ]

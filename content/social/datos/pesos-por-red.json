@@ -63,7 +63,7 @@
     "sin-sufrir": {
      "peso": 0.077,
      "n": 3,
-     "indice": 1.23,
+     "indice": 1.22,
      "estado": "explorar (pocos datos)"
     },
     "ciudad-numeros": {
@@ -89,7 +89,7 @@
     "Paseos": {
      "n": 4,
      "seguidores": 4.1,
-     "indice": 1.11
+     "indice": 1.1
     },
     "Historia y datos": {
      "n": 2,
@@ -111,7 +111,7 @@
     "noche": {
      "n": 3,
      "seguidores": 1.9,
-     "indice": 0.87
+     "indice": 0.88
     },
     "tarde": {
      "n": 2,
@@ -123,7 +123,7 @@
     "sin-sufrir × Paseos": {
      "n": 3,
      "seguidores": 3.7,
-     "indice": 1.23
+     "indice": 1.22
     },
     "ciudad-numeros × Historia y datos": {
      "n": 2,

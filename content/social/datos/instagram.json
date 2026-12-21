@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T11:45:08.239Z",
+  "fetchedAt": "2026-12-21T13:32:54.994Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
@@ -11,18 +11,18 @@
       "id": "17939530305144412",
       "caption": "¿Semana de rutina? En Monserrat hay un museo con un ataúd egipcio de verdad.\n\n1. Andá por lo raro: arte plumario del Chaco, cerámica y tejidos andinos.\n2. Buscá",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 3,
-        "views": 47,
+        "reach": 136,
+        "views": 163,
         "saved": 0,
-        "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3274,
-        "ig_reels_video_view_total_time": 13097
+        "shares": 1,
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 6716,
+        "ig_reels_video_view_total_time": 953700
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 585,
-        "views": 680,
+        "reach": 619,
+        "views": 714,
         "saved": 1,
         "shares": 1,
         "total_interactions": 11,
-        "ig_reels_avg_watch_time": 9451,
-        "ig_reels_video_view_total_time": 5765497
+        "ig_reels_avg_watch_time": 9583,
+        "ig_reels_video_view_total_time": 6114427
       }
     },
     {
@@ -52,38 +52,38 @@
       "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
-        "reach": 145,
-        "views": 170,
+        "reach": 147,
+        "views": 172,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4337,
-        "ig_reels_video_view_total_time": 667952
+        "ig_reels_avg_watch_time": 4287,
+        "ig_reels_video_view_total_time": 673109
       }
     },
     {
       "id": "18035718737870762",
       "caption": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966.\n\n1. Andá al Parque Tres de Febrero, sobre Av. Sarmiento y Belisario Roldán.",
-      "comments_count": 1,
+      "comments_count": 2,
       "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 186,
-        "views": 211,
+        "reach": 187,
+        "views": 213,
         "saved": 1,
         "shares": 1,
-        "total_interactions": 7,
-        "ig_reels_avg_watch_time": 4701,
-        "ig_reels_video_view_total_time": 921556
+        "total_interactions": 8,
+        "ig_reels_avg_watch_time": 4685,
+        "ig_reels_video_view_total_time": 923047
       },
       "comments": [
         {
           "id": "18086622578350248",
           "text": "Hace falta ese efecto horrible? Hay que hacer un esfuerzo para no sacar la publicación",
           "timestamp": "2026-12-21T03:04:20+0000",
-          "answered": false
+          "answered": true
         }
       ]
     },
@@ -114,13 +114,13 @@
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 166,
-        "views": 179,
+        "reach": 168,
+        "views": 181,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5365,
-        "ig_reels_video_view_total_time": 896002
+        "ig_reels_avg_watch_time": 5321,
+        "ig_reels_video_view_total_time": 899383
       }
     },
     {
@@ -344,13 +344,13 @@
       "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
       "timestamp": "2026-12-18T21:31:47+0000",
       "insights": {
-        "reach": 110,
-        "views": 130,
+        "reach": 111,
+        "views": 131,
         "saved": 2,
         "shares": 1,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5038,
-        "ig_reels_video_view_total_time": 584480
+        "ig_reels_avg_watch_time": 5010,
+        "ig_reels_video_view_total_time": 586220
       }
     },
     {
