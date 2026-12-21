@@ -1,0 +1,297 @@
+{
+ "stem": "2026-12-23-3",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Cyborg Ninja",
+  "credito": "Música: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Cyborg Ninja"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-houssay (leída 21/12/2026: Feria Plaza Houssay, unos 40 puestos de artesanías, objetos de diseño y manualidades, a metros de las facultades de Medicina, Farmacia, Odontología y Económicas de la UBA; martes a viernes)",
+  "https://turismo.buenosaires.gob.ar/es/bapictour/selfies-imperdibles (leída 21/12/2026: alrededor de la Plaza Cortázar, en Palermo Soho, los pasajes Santa Rosa, Rusell y Soria con arte urbano, murales, grafitis y color; siempre abierto)",
+  "https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles (verificada por la curaduría el 14/12/2026, ficha plaza-mafalda: Plaza Mafalda, Conde 145, Colegiales; mangrullo de cubos de colores y juegos inspirados en la tira de Quino)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "ESTA SEMANA"
+  ],
+  "en": [
+   "Tres",
+   "semana"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "SEMANA · 23 AL 27 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Miércoles",
+   "Sábado",
+   "Domingo"
+  ],
+  "tres": "Los",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "hou": {
+   "file": "Plaza Houssay.jpg"
+  },
+  "pas": {
+   "file": "Pasaje Russell.jpg"
+  },
+  "maf": {
+   "file": "Plaza Mafalda en Colegiales Buenos Aires.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "23",
+   "lugar": "Feria / Houssay",
+   "barrio": "Recoleta",
+   "que": "40 puestos · diseño",
+   "punto": [
+    -34.59965,
+    -58.39811
+   ],
+   "claves": [
+    "Houssay",
+    "puestos"
+   ],
+   "planos": [
+    {
+     "foto": "hou",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.336
+     }
+    },
+    {
+     "foto": "hou",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.302
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.242
+     }
+    },
+    {
+     "foto": "hou",
+     "a": {
+      "x": 0.6,
+      "y": 0.55,
+      "w": 0.319
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.52,
+      "w": 0.255
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "26",
+   "lugar": "Pasajes / de Palermo",
+   "barrio": "Palermo Soho",
+   "que": "Murales · arte urbano",
+   "punto": [
+    -34.58869,
+    -58.42918
+   ],
+   "claves": [
+    "pasajes",
+    "murales"
+   ],
+   "planos": [
+    {
+     "foto": "pas",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.336
+     }
+    },
+    {
+     "foto": "pas",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.302
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.242
+     }
+    },
+    {
+     "foto": "pas",
+     "a": {
+      "x": 0.6,
+      "y": 0.55,
+      "w": 0.319
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.52,
+      "w": 0.255
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Plaza / Mafalda",
+   "barrio": "Colegiales",
+   "que": "Juegos de Quino",
+   "punto": [
+    -34.58049,
+    -58.445
+   ],
+   "claves": [
+    "Mafalda",
+    "Quino"
+   ],
+   "planos": [
+    {
+     "foto": "maf",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.336
+     }
+    },
+    {
+     "foto": "maf",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.302
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.242
+     }
+    },
+    {
+     "foto": "maf",
+     "a": {
+      "x": 0.6,
+      "y": 0.55,
+      "w": 0.319
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.52,
+      "w": 0.255
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Fiestas encima y la billetera en cero? Tres planes gratis esta semana. Cero entrada."
+  },
+  {
+   "k": "mie",
+   "texto": "Miércoles: la Feria Plaza Houssay, en Recoleta. Unos cuarenta puestos de diseño, pegada a Medicina."
+  },
+  {
+   "k": "sab",
+   "texto": "Sábado: los pasajes de Palermo Soho, al lado de Plaza Cortázar. Murales y arte urbano en cada pared."
+  },
+  {
+   "k": "dom",
+   "texto": "Domingo: la Plaza Mafalda, en Colegiales. Un mangrullo de cubos de colores y juegos con la tira de Quino."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres, gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "bloques": [
+    "¿Billetera en cero? Tres planes gratis esta semana.",
+    "Miércoles: Feria Plaza Houssay. Cuarenta puestos.",
+    "Sábado: los pasajes de Palermo Soho. Murales.",
+    "Domingo: Plaza Mafalda, en Colegiales.",
+    "Los tres, gratis.",
+    "Guardalo. ¿Con cuál arrancás?"
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "mie",
+     "texto": "Miércoles: la Feria Plaza Houssay, en Recoleta. Unos cuarenta puestos de diseño y artesanías, a metros de las facultades de Medicina y Económicas."
+    },
+    {
+     "k": "sab",
+     "texto": "Sábado: los pasajes Santa Rosa, Rusell y Soria, en Palermo Soho, al lado de Plaza Cortázar. Murales, grafitis y arte urbano en cada pared."
+    },
+    {
+     "k": "dom",
+     "texto": "Domingo: la Plaza Mafalda, en Colegiales. Un mangrullo de cubos de colores y juegos inspirados en la tira de Quino."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo, contanos con cuál arrancás y suscribite. Mirá el próximo."
+    }
+   ]
+  }
+ }
+}

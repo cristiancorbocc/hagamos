@@ -1,0 +1,329 @@
+{
+ "stem": "2026-12-23-4",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Severe Tire Damage",
+  "credito": "Música: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://mat.gob.ar/ (leída 21/12/2026, sitio oficial del museo; redirige a http del Museo de Arte Tigre: abrió en 2006 en el ex Tigre Club, patrimonio histórico nacional y municipal; cumple veinte años; la colección fundacional ocupa seis de las siete salas; terrazas y jardines sobre el río Luján; obras de Berni y Quinquela Martín, entre otros; Guillermo Jaim Etcheverry, exrector de la UBA, donó 250 obras de su colección)",
+  "https://www.zonanortediario.com.ar/24/04/2025/el-mat-incorporo-a-su-patrimonio-la-totalidad-de-la-coleccion-de-arte-del-dr-guillermo-jaim-etcheverry/ (leída 21/12/2026, respaldo: el MAT incorporó 250 obras de la colección de Guillermo Jaim Etcheverry, ex rector de la UBA, con obras de Spilimbergo, Alonso y Quinquela Martín, entre otros)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Museo de arte de Tigre.JPG"
+  },
+  "n2": {
+   "file": "La Pasarela De La Terraza Del Muse Del Arte De Tigre (197332687).jpeg"
+  },
+  "n3": {
+   "file": "Canales del Delta de Tigre 02.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuántas obras le donó un solo coleccionista al Museo de Arte Tigre? ¡Doscientas cincuenta! Las regaló un exrector de la UBA."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "¿Y las salas? Siete. En seis cuelga la colección de los veinte años."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Desde cuándo? Abrió en 2006, en el ex Tigre Club. Patrimonio histórico nacional."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Tiene terrazas sobre el río Luján, jardines y obras de Berni y Quinquela."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Fuiste o te lo debés? Guardalo y contalo en comentarios. Che, hagamos Tigre."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Museo de Arte Tigre",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 250,
+   "arriba": "MUSEO DE ARTE TIGRE",
+   "tFin": "@intro:cincuenta",
+   "abajo": {
+    "t": "OBRAS DONADAS",
+    "en": "@intro:regaló"
+   },
+   "chip": {
+    "t": "¡DE UN EXRECTOR!",
+    "en": "@intro:exrector"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.392
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n1"
+    }
+   ],
+   "mas": false
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 7,
+   "titulo": "CADA PUNTO: UNA SALA",
+   "col": 7,
+   "p": 76,
+   "g": 14,
+   "partes": [
+    {
+     "n": 6,
+     "label": "CON LA COLECCIÓN",
+     "en": "@desg:seis",
+     "color": "#ffc21a"
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "ABRIÓ",
+     "en": "@dato:Abrió"
+    },
+    {
+     "t": "EN 2006",
+     "en": "@dato:2006"
+    }
+   ],
+   "sello": {
+    "t": "EX TIGRE CLUB",
+    "en": "@dato:Club"
+   },
+   "nombre": {
+    "t": "PATRIMONIO",
+    "en": "@dato:Patrimonio"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n2"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "TRES DETALLES",
+   "nombres": [
+    {
+     "t": "TERRAZAS",
+     "en": "@otras:terrazas"
+    },
+    {
+     "t": "JARDINES",
+     "en": "@otras:jardines"
+    },
+    {
+     "t": "BERNI",
+     "en": "@otras:Berni",
+     "chip": {
+      "t": "Y QUINQUELA",
+      "en": "@otras:Quinquela"
+     }
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n1"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿FUISTE O",
+    "TE LO DEBÉS?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¡Doscientas cincuenta obras donadas de una! Museo de Arte Tigre."
+    },
+    {
+     "k": "desg",
+     "texto": "Siete salas. Seis con la colección."
+    },
+    {
+     "k": "dato",
+     "texto": "Abrió en 2006, en el ex Tigre Club."
+    },
+    {
+     "k": "otras",
+     "texto": "Terrazas al río, Berni y Quinquela."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Fuiste o te lo debés?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Museo de Arte Tigre. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "dato",
+     "texto": "¿Desde cuándo? Abrió en 2006, en el ex Tigre Club, que es patrimonio histórico nacional y municipal. Este año cumplió veinte años."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Fuiste o te lo debés? Contalo en comentarios, suscribite y mirá el próximo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más datos así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

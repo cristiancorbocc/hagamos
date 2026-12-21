@@ -48,6 +48,8 @@ el 04/12/2026.
 >    el lunes siguiente anotá si se cumplió (se queda, se ajusta o se deja). Con muestra chica, pistas y no leyes.
 >    Nunca rompe la Lista de control ni las reglas de verdad. Commit aparte: «Redes: ajustes de la semana <fecha>».
 > 4. **Si un turno se queda sin pieza** a 24 h, escribilo antes que nada: ningún turno vacío.
+>    Si Commons o los sitios oficiales no abren desde el entorno de la rutina, no frenes: seguí el punto 4b de
+>    `remotion/moldes/auto/BRIEF_AGENTE.md` (fotos y datos ya verificados en el repo). Sin fotos no es motivo para dejar un turno vacío (20 y 21/12).
 > 5. Las piezas del 19 y el 20/12 ya las aprobó el dueño: no se tocan salvo un error claro. El 19/12 ya se escribe el 21/12.
 
 > **Nada repetido en el mes** (dueño, 13/12/2026; `scripts/social/sin-repetir.mjs`, lo frena `validate.mjs`): un lugar no vuelve en 30 días, un tema (parques, pizzerías, bares notables, heladerías…) sale una vez por semana como mucho, historia o "ayer y hoy" hasta 2 por semana (lunes a domingo). Antes de elegir lugares: `node scripts/social/sin-repetir.mjs <fecha>` (lista lo bloqueado). **Instagram solo reels** desde el 14/12 (`instagram.format` "reel"; los carruseles tuvieron 5 a 8 de alcance).
