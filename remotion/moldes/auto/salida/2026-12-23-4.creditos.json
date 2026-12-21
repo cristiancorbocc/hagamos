@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    2400,
+    1607
+   ],
+   "autor": "Lorena Barrionuevo",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo de arte de Tigre.JPG"
+  },
+  "n2": {
+   "medida": [
+    2047,
+    1377
+   ],
+   "autor": "Aldo Arnez",
+   "lic": "CC0",
+   "archivo": "La Pasarela De La Terraza Del Muse Del Arte De Tigre (197332687).jpeg"
+  },
+  "n3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Canales del Delta de Tigre 02.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Severe Tire Damage",
+  "credito": "Música: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
