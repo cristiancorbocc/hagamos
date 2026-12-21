@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: cortes del miércoles 23/12 con las palabras que el molde necesita (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
+
+- Causa: los guiones cortos de TikTok (y uno de YouTube) del 23/12 sacaban palabras que la composición usa como marca (`@parte:palabra` en `corte`/`drop`, o las claves y anclas del molde Gratis y bueno). `auto-pieza.mjs` frena el corte cuando no las encuentra; el YouTube de `2026-12-23-3` además duraba 47,6 s (tope 45). `validate.mjs` no lo detecta antes de sumar: mismo problema que el PR 57 con el martes 22/12.
+- Arreglo: se reescribieron los cortes de `2026-12-23`, `-3`, `-4`, `-6`, `-7` y `-8` para que digan esas palabras, sin datos nuevos (todo sale del guion principal ya verificado). El principal de cada pieza no cambia.
+- Pendiente: que `validate.mjs` revise las marcas de cada corte antes de sumar, para que no vuelva a pasar.
+
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - Causa: la corrida de las 06:00 del 21/12 no consiguió fotos (Commons e Incompetech no abren desde los entornos de los agentes) y dejó los 6 turnos del 23/12 vacíos a 48 h, igual que el 20/12 con el martes (el PR 50 quedó viejo).

@@ -366,11 +366,11 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Miércoles pesado? Parque Micaela Bastidas, de 2003."
+     "texto": "¿Miércoles pesado? Puerto Madero, parque Micaela Bastidas, de 2003."
     },
     {
      "k": "uno",
-     "texto": "Uno: entrá por Vera Peñaloza, en Puerto Madero."
+     "texto": "Uno: entrá al parque por Vera Peñaloza, en Puerto Madero."
     },
     {
      "k": "dos",
@@ -378,7 +378,7 @@
     },
     {
      "k": "tres",
-     "texto": "Tres: escaleras y caminos entre cada sector."
+     "texto": "Tres: subí y bajá las escaleras y los caminos entre cada sector."
     },
     {
      "k": "fin",
