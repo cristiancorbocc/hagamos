@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-21",
   "fuente": "Pixabay",
   "medios": [
     {
@@ -3277,6 +3277,762 @@
         "seconds": 10
       },
       "foto": "/fotos/libres/px-48115-old-wooden-door-detail.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-223624-bar-counter-night-close-up",
+      "q": "bar counter night close up",
+      "tags": "glassware, wineglass, stemware, drinking-glass, hanging, upside-down, rack, bar, restaurant, hospitality, drinkware, transparent, reflection, light, bokeh, blur, close-up, shallow-focus, interior, clean",
+      "page": "https://pixabay.com/videos/id-223624/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/07/28/223624_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 10
+      },
+      "foto": "/fotos/libres/px-223624-bar-counter-night-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-7950-bar-counter-night-close-up",
+      "q": "bar counter night close up",
+      "tags": "water, ripple, wave, puddle, reflection, night, darkness, black, surface, texture, abstract, shimmer, glimmer, light, movement, close-up, low-light, water-surface, stillness, outdoor, night water",
+      "page": "https://pixabay.com/videos/id-7950/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/02/26/7950-205810586_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 30
+      },
+      "foto": "/fotos/libres/px-7950-bar-counter-night-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-110364-bar-counter-night-close-up",
+      "q": "bar counter night close up",
+      "tags": "sparkler, spark, firework, bokeh, defocused, glow, light, smoke, flame, darkness, black background, celebration, party, festive, golden, warm, night, burst, close-up, abstract",
+      "page": "https://pixabay.com/videos/id-110364/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2022/03/10/110364-688648542_small.mp4",
+        "width": 2048,
+        "height": 1080,
+        "seconds": 24
+      },
+      "foto": "/fotos/libres/px-110364-bar-counter-night-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "2048×1080"
+    },
+    {
+      "id": "px-6400-dance-floor-lights-blur",
+      "q": "dance floor lights blur",
+      "tags": "bokeh, blur, city, night, street, light, reflection, reflective-surface, pedestrian, silhouette, storefront, urban, evening, signage, beautiful wallpaper, cinematic, shallow-depth-of-field, abstract, background, motion-blur, out-of-focus",
+      "page": "https://pixabay.com/videos/id-6400/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2016/11/15/6400-191716659_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 12
+      },
+      "foto": "/fotos/libres/px-6400-dance-floor-lights-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-213956-dance-floor-lights-blur",
+      "q": "dance floor lights blur",
+      "tags": "Sydney, Australia, harbour, Sydney Harbour Bridge, Sydney Opera House, night, cityscape, waterfront, architecture, illumination, light show, reflection, water, ferry, boat, motion blur, timelapse, skyline, landmark, purple light, turquoise light",
+      "page": "https://pixabay.com/videos/id-213956/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/05/27/213956_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 15
+      },
+      "foto": "/fotos/libres/px-213956-dance-floor-lights-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-17732-dance-floor-lights-blur",
+      "q": "dance floor lights blur",
+      "tags": "bokeh, defocus, blur, traffic, car-light, headlight, taillight, city, street, night, urban, light, red-light, white-light, yellow-light, orange-light, abstract, background, road, beautiful wallpaper, evening",
+      "page": "https://pixabay.com/videos/id-17732/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2018/08/10/17732-284467872_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 11
+      },
+      "foto": "/fotos/libres/px-17732-dance-floor-lights-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-21328-street-musician-hands-guitar",
+      "q": "street musician hands guitar",
+      "tags": "guitar, acoustic guitar, classical guitar, musician, hand, fingerpicking, string, guitar playing, music, musical performance, close-up, musical instrument, plucking, melody, fretboard, sound hole, red light, blue light, shallow depth of field, stage lighting, detail",
+      "page": "https://pixabay.com/videos/id-21328/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/02/12/21328-316797647_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 16
+      },
+      "foto": "/fotos/libres/px-21328-street-musician-hands-guitar.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-122744-street-musician-hands-guitar",
+      "q": "street musician hands guitar",
+      "tags": "synthesizer, keyboard, piano, musician, hand, playing, music, electronic-music, music-production, studio, recording-studio, sound-mixer, instrument, melody, performance, neon-light, blue-light, pink-light, close-up, technology, creativity, composition, control-knob",
+      "page": "https://pixabay.com/videos/id-122744/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2022/07/01/122744-726192576_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 9
+      },
+      "foto": "/fotos/libres/px-122744-street-musician-hands-guitar.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-30902-street-musician-hands-guitar",
+      "q": "street musician hands guitar",
+      "tags": "handpan, musician, music, percussion, playing, shoreline, sea, water, wave, rock, nature, outdoors, sunset, evening, calm, meditation, reflection, beanie, seated, sound",
+      "page": "https://pixabay.com/videos/id-30902/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/01/05/30902-383991325_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 24
+      },
+      "foto": "/fotos/libres/px-30902-street-musician-hands-guitar.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-26386-tango-shoes-dancing-floor",
+      "q": "tango shoes dancing floor",
+      "tags": "walking, footstep, shoe, leather shoe, brown, blue jeans, pavement, asphalt, first-person view, point of view, motion blur, movement, pedestrian, commute, urban, street, forward motion, brisk walk, casual",
+      "page": "https://pixabay.com/videos/id-26386/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/08/30/26386-357512473_small.mp4",
+        "width": 2048,
+        "height": 1080,
+        "seconds": 12
+      },
+      "foto": "/fotos/libres/px-26386-tango-shoes-dancing-floor.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "2048×1080"
+    },
+    {
+      "id": "px-1330-tango-shoes-dancing-floor",
+      "q": "tango shoes dancing floor",
+      "tags": "wedding, bride, wedding dress, bridal gown, wedding ring, ring, bridal shoe, high heel, wedding preparation, woman, curtain, window, sunlight, bedroom, interior, elegance, romance, marriage, white, close-up",
+      "page": "https://pixabay.com/videos/id-1330/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2015/11/11/1330-147084829_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 22
+      },
+      "foto": "/fotos/libres/px-1330-tango-shoes-dancing-floor.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-34411-tango-shoes-dancing-floor",
+      "q": "tango shoes dancing floor",
+      "tags": "concert, audience, crowd, dance, music, man, woman, people, night, outdoor, festival, live music, party, enjoyment, head movement, close-up, glasses, black clothing, swaying, concert crowd",
+      "page": "https://pixabay.com/videos/id-34411/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/03/27/34411-402333375_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 17
+      },
+      "foto": "/fotos/libres/px-34411-tango-shoes-dancing-floor.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-3834-crowd-silhouette-concert-lights",
+      "q": "crowd silhouette concert lights",
+      "tags": "carnival, fair, amusement, ride, breakdance, carousel, funfair, attraction, lights, colorful, spinning, motion, festival, entertainment, thrill, neon, vibrant, nightlife, excitement, crowd",
+      "page": "https://pixabay.com/videos/id-3834/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2016/07/16/3834-175213527_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 48
+      },
+      "foto": "/fotos/libres/px-3834-crowd-silhouette-concert-lights.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-207436-crowd-silhouette-concert-lights",
+      "q": "crowd silhouette concert lights",
+      "tags": "man, performer, stage, smoke, haze, blue-light, spotlight, silhouette, hat, gesture, reaching, arm, hand, upward, darkness, concert, theater, backlight, dramatic, mystery",
+      "page": "https://pixabay.com/videos/id-207436/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/04/09/207436_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 13
+      },
+      "foto": "/fotos/libres/px-207436-crowd-silhouette-concert-lights.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-28976-crowd-silhouette-concert-lights",
+      "q": "crowd silhouette concert lights",
+      "tags": "crowd, party, concert, outdoor, night, audience, person, couple, embrace, kiss, music, festival, nightlife, socializing, celebration, dancing, warm light, bokeh, candid, romance, festival crowd",
+      "page": "https://pixabay.com/videos/id-28976/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/11/12/28976-372617947_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 10
+      },
+      "foto": "/fotos/libres/px-28976-crowd-silhouette-concert-lights.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-127690-people-walking-street-night-blur",
+      "q": "people walking street night blur",
+      "tags": "street, pedestrian, crowd, shopping street, Seoul, South Korea, night, storefront, neon sign, illuminated, urban, tourism, walking, motion blur, long exposure, restaurant, food stall, pavement, billboard, Korean sign, city, evening",
+      "page": "https://pixabay.com/videos/id-127690/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2022/08/12/127690-739144743_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 18
+      },
+      "foto": "/fotos/libres/px-127690-people-walking-street-night-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-24603-people-walking-street-night-blur",
+      "q": "people walking street night blur",
+      "tags": "Japan, Japanese, night, street, city, pedestrian, crowd, walking, motion-blur, neon, storefront, shopping, tourism, urban, sign, advertisement, massage, pink, commercial-district, long-exposure",
+      "page": "https://pixabay.com/videos/id-24603/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2019/06/23/24603-344986224_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 9
+      },
+      "foto": "/fotos/libres/px-24603-people-walking-street-night-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-338268-people-walking-street-night-blur",
+      "q": "people walking street night blur",
+      "tags": "pedestrian, crowd, walking, night, city, Ibiza, Spain, promenade, urban, streetlight, pavement, building, tourism, nightlife, motion-blur, long-exposure, evening, street, travel, summer, plaza",
+      "page": "https://pixabay.com/videos/id-338268/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2026/03/04/338268_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-338268-people-walking-street-night-blur.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "vibra",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-40011-golden-hour-city-street",
+      "q": "golden hour city street",
+      "tags": "sunset, city, urban, skyline, building, high-rise, silhouette, sun, dusk, evening, sky, cloud, tree, cityscape, architecture, residential, road, street, warm light, horizon, golden hour",
+      "page": "https://pixabay.com/videos/id-40011/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/05/24/40011-424043458_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 12
+      },
+      "foto": "/fotos/libres/px-40011-golden-hour-city-street.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-199110-golden-hour-city-street",
+      "q": "golden hour city street",
+      "tags": "man, walking, bicycle, city street, sunset, silhouette, backlight, urban, pedestrian, traffic, tree, tree-lined avenue, sunlight, evening, shadow, streetlight, outdoors, golden hour, cloud, shadow silhouette, city walk",
+      "page": "https://pixabay.com/videos/id-199110/",
+      "vertical": true,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/02/03/199110-909564733_large.mp4",
+        "width": 1080,
+        "height": 1920,
+        "seconds": 27
+      },
+      "foto": "/fotos/libres/px-199110-golden-hour-city-street.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1080×1920"
+    },
+    {
+      "id": "px-197546-golden-hour-city-street",
+      "q": "golden hour city street",
+      "tags": "Lanzarote, Canary Islands, Spain, Palm tree, Pedestrian, Walking, Street, Sidewalk, Road, Car, Parked car, Sunset, Golden hour, Sunlight, Backlight, Shadow, Tropical, Urban, Streetlight, Stone wall",
+      "page": "https://pixabay.com/videos/id-197546/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/01/21/197546-905005713_small.mp4",
+        "width": 2048,
+        "height": 1080,
+        "seconds": 28
+      },
+      "foto": "/fotos/libres/px-197546-golden-hour-city-street.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "2048×1080"
+    },
+    {
+      "id": "px-10747-neon-sign-night-rain",
+      "q": "neon sign night rain",
+      "tags": "rain, raindrop, water, asphalt, wet, pavement, puddle, ripple, reflection, texture, surface, rainfall, precipitation, dark, black, abstract, close-up, motion, outdoor, weather, road, shimmer",
+      "page": "https://pixabay.com/videos/id-10747/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/07/20/10747-226632887_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 10
+      },
+      "foto": "/fotos/libres/px-10747-neon-sign-night-rain.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-51803-neon-sign-night-rain",
+      "q": "neon sign night rain",
+      "tags": "futuristic, abstract, neon, red, light-trail, light-streak, grid, perspective, glow, motion-blur, darkness, technology, digital-art, animation, sci-fi, cyberspace, background, intro, night, beautiful wallpaper, floor",
+      "page": "https://pixabay.com/videos/id-51803/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/10/08/51803-476152774_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 7
+      },
+      "foto": "/fotos/libres/px-51803-neon-sign-night-rain.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-132072-neon-sign-night-rain",
+      "q": "neon sign night rain",
+      "tags": "bar, neon sign, nightlife, downtown, San Jose, California, city, urban, night, clock, string light, storefront, brick building, tree, illuminated, green, street, exterior, hospitality, evening",
+      "page": "https://pixabay.com/videos/id-132072/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2022/09/21/132072-752333864_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 30
+      },
+      "foto": "/fotos/libres/px-132072-neon-sign-night-rain.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-154140-window-light-cafe-table",
+      "q": "window light cafe table",
+      "tags": "living room, fireplace, fire, flame, bookshelf, book, sofa, armchair, striped upholstery, coffee table, flower, bouquet, interior, home, cozy, decor, reading nook, warm light, window, mantel",
+      "page": "https://pixabay.com/videos/id-154140/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2023/03/10/154140-807166727_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 20
+      },
+      "foto": "/fotos/libres/px-154140-window-light-cafe-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-135153-window-light-cafe-table",
+      "q": "window light cafe table",
+      "tags": "restaurant, interior, cafe, dining-room, table, chair, sofa, pendant-light, lamp, modern, luxury, empty, decor, green-wall, window, daylight, wood-floor, hospitality, lounge, architecture",
+      "page": "https://pixabay.com/videos/id-135153/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2022/10/16/135153-761273531_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 12
+      },
+      "foto": "/fotos/libres/px-135153-window-light-cafe-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-34203-window-light-cafe-table",
+      "q": "window light cafe table",
+      "tags": "cafe, restaurant, interior, patron, man, woman, customer, table, chair, window, street, city, urban, brick, pendant-light, daylight, time-lapse, laptop, storefront, architecture, people",
+      "page": "https://pixabay.com/videos/id-34203/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/03/24/34203-400954475_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 30
+      },
+      "foto": "/fotos/libres/px-34203-window-light-cafe-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-235064-sunset-through-trees-park",
+      "q": "sunset through trees park",
+      "tags": "forest, tree, conifer, pine, evergreen, sunlight, sunbeam, lens flare, backlight, woodland, branch, tree trunk, shadow, nature, outdoors, scenic, tranquil, sunlight through trees, slow motion, green",
+      "page": "https://pixabay.com/videos/id-235064/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/10/07/235064_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 18
+      },
+      "foto": "/fotos/libres/px-235064-sunset-through-trees-park.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-12687-sunset-through-trees-park",
+      "q": "sunset through trees park",
+      "tags": "forest, tree, tree trunk, bark, woodland, nature, sunlight, sunbeam, backlight, bokeh, shallow-focus, camera movement, foliage, moss, green, forest floor, fern, peaceful, landscape, dappled light",
+      "page": "https://pixabay.com/videos/id-12687/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/10/30/12687-241236784_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 17
+      },
+      "foto": "/fotos/libres/px-12687-sunset-through-trees-park.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-224535-sunset-through-trees-park",
+      "q": "sunset through trees park",
+      "tags": "sunset, sun, clouds, trees, forest, dusk, nature",
+      "page": "https://pixabay.com/videos/id-224535/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/08/02/224535_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 10
+      },
+      "foto": "/fotos/libres/px-224535-sunset-through-trees-park.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-302098-street-lamp-dusk",
+      "q": "street lamp dusk",
+      "tags": "fisherman, fishing, sunset, twilight, sea, ocean, water, nature, waves, sunset, twilight, dusk, sky, silhouette, horizon, shore, outdoors, peaceful, reflection",
+      "page": "https://pixabay.com/videos/id-302098/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2025/09/06/302098_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 28
+      },
+      "foto": "/fotos/libres/px-302098-street-lamp-dusk.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-275498-street-lamp-dusk",
+      "q": "street lamp dusk",
+      "tags": "skateboarding, skateboard, urban, sport, style, street, lifestyle, sunset, cool, extreme, skater, woman, young, motion, graffiti, cityscape, outdoor, casual, dynamic, freedom",
+      "page": "https://pixabay.com/videos/id-275498/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2025/04/29/275498_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 13
+      },
+      "foto": "/fotos/libres/px-275498-street-lamp-dusk.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-11186-street-lamp-dusk",
+      "q": "street lamp dusk",
+      "tags": "kerosene lantern, oil lamp, lantern, kerosene, flame, glow, illumination, vintage, antique, rustic, firewood, woodpile, warmth, darkness, close-up, still life, camping, emergency light, brown, night",
+      "page": "https://pixabay.com/videos/id-11186/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/08/06/11186-228573647_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 11
+      },
+      "foto": "/fotos/libres/px-11186-street-lamp-dusk.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-145497-candle-light-restaurant-table",
+      "q": "candle light restaurant table",
+      "tags": "candle, flame, burning, wick, light, darkness, black-background, candlelight, cake, birthday, celebration, minimalism, still-life, low-light, warm-light, shadow, wooden-table, isolated, copy-space, flicker, night",
+      "page": "https://pixabay.com/videos/id-145497/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2023/01/06/145497-787039569_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 50
+      },
+      "foto": "/fotos/libres/px-145497-candle-light-restaurant-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-125071-candle-light-restaurant-table",
+      "q": "candle light restaurant table",
+      "tags": "candle holder, candle, flame, fire, lantern, metal, ornate, perforated, pattern, darkness, black background, warm light, glow, close-up, decoration, ambience, night, shadow, cozy, flicker, candlelight, candle flame",
+      "page": "https://pixabay.com/videos/id-125071/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2022/07/22/125071-732633287_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 40
+      },
+      "foto": "/fotos/libres/px-125071-candle-light-restaurant-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-234918-candle-light-restaurant-table",
+      "q": "candle light restaurant table",
+      "tags": "candle, candlelight, flame, match, lighting, hand, pumpkin, gourd, autumn, fall, leaf, decor, seasonal-decor, living-room, home, interior, coffee-table, wicker-chair, sunlight, cozy, warmth, rustic, wax, close-up",
+      "page": "https://pixabay.com/videos/id-234918/",
+      "vertical": true,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2024/10/06/234918_large.mp4",
+        "width": 1080,
+        "height": 1920,
+        "seconds": 14
+      },
+      "foto": "/fotos/libres/px-234918-candle-light-restaurant-table.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "luz",
+      "fotoSize": "1080×1920"
+    },
+    {
+      "id": "px-124381-cobblestone-street-close-up",
+      "q": "cobblestone street close up",
+      "tags": "street, alley, Madeira, Portugal, festival, decoration, hanging-decoration, green-canopy, paper-banner, cobblestone, architecture, building, storefront, potted-tree, sunlight, daylight, empty-street, forward-motion, wall-art, bird-illustration",
+      "page": "https://pixabay.com/videos/id-124381/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2022/07/16/124381-730756781_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 36
+      },
+      "foto": "/fotos/libres/px-124381-cobblestone-street-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-9191-cobblestone-street-close-up",
+      "q": "cobblestone street close up",
+      "tags": "rain, rainwater, storm drain, drain grate, asphalt, wet pavement, road, street, curb, sidewalk, water runoff, drainage, water, wet surface, cobblestone, urban, rainy weather, street infrastructure, close-up, overcast",
+      "page": "https://pixabay.com/videos/id-9191/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/05/16/9191-217754059_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 10
+      },
+      "foto": "/fotos/libres/px-9191-cobblestone-street-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-49751-cobblestone-street-close-up",
+      "q": "cobblestone street close up",
+      "tags": "man, book, reading, open book, page, hand, plaid shirt, cobblestone, outdoors, sunlight, sitting, literature, leisure, education, study, close-up, street, reader, paperback, calm",
+      "page": "https://pixabay.com/videos/id-49751/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/09/12/49751-459795207_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 7
+      },
+      "foto": "/fotos/libres/px-49751-cobblestone-street-close-up.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-87419-old-wooden-door-detail",
+      "q": "old wooden door detail",
+      "tags": "wall, stone, brick, masonry, mortar, facade, architecture, building, texture, rough, weathered, old, exterior, low-angle, sky, blue, red-brick, pattern, construction, detail, close-up",
+      "page": "https://pixabay.com/videos/id-87419/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2021/09/03/87419-601466725_small.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 9
+      },
+      "foto": "/fotos/libres/px-87419-old-wooden-door-detail.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-8453-old-wooden-door-detail",
+      "q": "old wooden door detail",
+      "tags": "turntable, vinyl record, record player, stylus, needle, tonearm, cartridge, spinning, rotation, playback, analog, music, audio, sound, vintage, retro, close-up, macro, hi-fi, DJ equipment, hand, black",
+      "page": "https://pixabay.com/videos/id-8453/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2017/03/20/8453-209292199_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 48
+      },
+      "foto": "/fotos/libres/px-8453-old-wooden-door-detail.jpg",
+      "licencia": "Pixabay (sin atribución)",
+      "lugar": null,
+      "categoria": "textura",
+      "fotoSize": "1920×1080"
+    },
+    {
+      "id": "px-42126-old-wooden-door-detail",
+      "q": "old wooden door detail",
+      "tags": "church, cathedral, gothic architecture, medieval, historic building, stone, facade, courtyard, arched window, tracery, pointed arch, stained-glass window, european architecture, heritage, exterior, sunlight, architectural detail, old building, religious architecture, stonework",
+      "page": "https://pixabay.com/videos/id-42126/",
+      "vertical": false,
+      "video": {
+        "url": "https://cdn.pixabay.com/video/2020/06/15/42126-431423125_large.mp4",
+        "width": 1920,
+        "height": 1080,
+        "seconds": 14
+      },
+      "foto": "/fotos/libres/px-42126-old-wooden-door-detail.jpg",
       "licencia": "Pixabay (sin atribución)",
       "lugar": null,
       "categoria": "textura",
