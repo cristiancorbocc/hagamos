@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1753 |
 | 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2084 |
-| 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.3 | 0 | 1 | 4 | 674 |
+| 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.3 | 0 | 1 | 4 | 673 |
 | 2026-12-18-7 | render: placas | El mirador de la Galería Güemes | 11.2 | 2 | 1 | 0 | 397 |
 | 2026-12-17-7 | render: placas | Más de 19 mil jacarandás | 4 | 0 | 1 | 0 | 135 |
 
@@ -74,7 +74,7 @@
 | tiktok | propio (tiktok) | 0 | sin datos |
 | tiktok | principal | 10 | 227 |
 | youtube | propio (youtube) | 0 | sin datos |
-| youtube | principal | 7 | 207 |
+| youtube | principal | 7 | 206 |
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=7
@@ -87,7 +87,7 @@
   - Rinde: moldes sin-sufrir (1.28, n=3); temas Paseos (1.18, n=4); turnos mañana (1.42, n=2); gancho contraste (~444).
   - Cambiar: moldes ciudad-numeros (0.83, n=2); temas Historia y datos (0.83, n=2); molde × tema a evitar ciudad-numeros × Historia y datos (0.83, n=2).
 - **YouTube** · métrica seguidores · n=8
-  - Rinde: moldes ciudad-numeros (1.06, n=2); temas Historia y datos (1.06, n=2); turnos noche (1.07, n=3) · tarde (1.06, n=2); gancho contraste (~479).
+  - Rinde: moldes ciudad-numeros (1.06, n=2); temas Historia y datos (1.06, n=2); turnos noche (1.07, n=3) · tarde (1.06, n=2); gancho contraste (~478).
   - Cambiar: moldes sin-sufrir (0.88, n=3); temas Paseos (0.92, n=4); molde × tema a evitar sin-sufrir × Paseos (0.88, n=3).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
