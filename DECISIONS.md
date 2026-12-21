@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: cortes del miércoles 23/12 y «exrector» (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
+
+- Causa: al sumar el PR 56, el robot frenó 10 cortes del 23/12: a los guiones cortos de TikTok les faltaban palabras que la composición usa como marca (`@parte:palabra`, o las claves y anclas de Gratis y bueno) y 4 cortes de YouTube pasaban el tope de 45 s. `validate.mjs` no lo detecta antes de sumar (mismo problema que el PR 57 con el 22/12).
+- El arreglo de los guiones quedó en main con el commit b8ce27f (otra sesión, medido con la voz real). El PR 59 tenía su propio arreglo de los mismos cortes: se descartó para no pisarlo y quedó solo con esta nota y «exrector».
+- «exrector» (bien escrita, sin guion según la RAE) se sumó a `.cspell/palabras.txt`: el control de ortografía la frenaba en el texto de `2026-12-23-4`.
+- Pendiente: que `validate.mjs` revise las marcas de cada corte antes de sumar.
+
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - Causa: la corrida de las 06:00 del 21/12 no consiguió fotos (Commons e Incompetech no abren desde los entornos de los agentes) y dejó los 6 turnos del 23/12 vacíos a 48 h, igual que el 20/12 con el martes (el PR 50 quedó viejo).
