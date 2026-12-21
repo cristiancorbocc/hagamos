@@ -1,0 +1,46 @@
+{
+ "fotos": {
+  "and": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Gobonobo",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Parque Los Andes.jpg"
+  },
+  "bar": {
+   "medida": [
+    2400,
+    1749
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Casa Colectiva Parque Los Andes 13.JPG"
+  },
+  "per": {
+   "medida": [
+    2400,
+    1796
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Casa Colectiva Parque Los Andes 08.JPG"
+  },
+  "gil": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Geogast",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Gauchito Gil, Santuario, Parque Los Andes, Buenos Aires 1.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hot Pursuit",
+  "bpm": 122,
+  "credito": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
