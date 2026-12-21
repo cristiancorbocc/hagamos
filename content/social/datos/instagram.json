@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-21T10:59:15.957Z",
+  "fetchedAt": "2026-12-21T11:14:18.770Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
     "follows_count": 2,
-    "media_count": 120
+    "media_count": 121
   },
   "media": [
+    {
+      "id": "17939530305144412",
+      "caption": "¿Semana de rutina? En Monserrat hay un museo con un ataúd egipcio de verdad.\n\n1. Andá por lo raro: arte plumario del Chaco, cerámica y tejidos andinos.\n2. Buscá",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
+      "timestamp": "2026-12-21T11:00:35+0000",
+      "insights": {
+        "reach": 0,
+        "views": 4,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18134692744699105",
       "caption": "¿La Rivadavia, la más larga del mundo? Mentira. Mide 35 km, de Plaza de Mayo a Moreno, y la más larga es otra, según Guinness.\n\nEn la Ciudad cruza diez barrios,",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 557,
-        "views": 660,
+        "reach": 568,
+        "views": 670,
         "saved": 1,
         "shares": 1,
         "total_interactions": 11,
-        "ig_reels_avg_watch_time": 9433,
-        "ig_reels_video_view_total_time": 5490332
+        "ig_reels_avg_watch_time": 9410,
+        "ig_reels_video_view_total_time": 5589982
       }
     },
     {
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
-        "reach": 142,
+        "reach": 143,
         "views": 168,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4384,
-        "ig_reels_video_view_total_time": 662128
+        "ig_reels_avg_watch_time": 4377,
+        "ig_reels_video_view_total_time": 665367
       }
     },
     {
@@ -53,12 +71,12 @@
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
         "reach": 182,
-        "views": 207,
+        "views": 209,
         "saved": 1,
         "shares": 1,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 4664,
-        "ig_reels_video_view_total_time": 890920
+        "ig_reels_avg_watch_time": 4714,
+        "ig_reels_video_view_total_time": 905117
       },
       "comments": [
         {
@@ -79,7 +97,7 @@
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
         "reach": 181,
-        "views": 199,
+        "views": 201,
         "saved": 0,
         "shares": 0,
         "total_interactions": 8,
@@ -97,12 +115,12 @@
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
         "reach": 164,
-        "views": 177,
+        "views": 178,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5448,
-        "ig_reels_video_view_total_time": 888081
+        "ig_reels_avg_watch_time": 5416,
+        "ig_reels_video_view_total_time": 888337
       }
     },
     {
@@ -119,8 +137,8 @@
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 5504,
-        "ig_reels_video_view_total_time": 935744
+        "ig_reels_avg_watch_time": 5482,
+        "ig_reels_video_view_total_time": 937575
       }
     },
     {
@@ -245,8 +263,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5010,
-        "ig_reels_video_view_total_time": 656366
+        "ig_reels_avg_watch_time": 4982,
+        "ig_reels_video_view_total_time": 657654
       }
     },
     {
@@ -419,24 +437,6 @@
         "total_interactions": 2,
         "ig_reels_avg_watch_time": 4312,
         "ig_reels_video_view_total_time": 306216
-      }
-    },
-    {
-      "id": "18113403983626306",
-      "caption": "¿Esto es París? No. Es San Nicolás, en pleno centro.\n\nEl Pasaje Rivarola es una sola cuadra con fachadas espejadas: un lado igual al otro. Une Bartolomé Mitre c",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhEXFtGI8_6/",
-      "timestamp": "2026-12-17T23:29:54+0000",
-      "insights": {
-        "reach": 107,
-        "views": 70,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3780,
-        "ig_reels_video_view_total_time": 257097
       }
     }
   ]

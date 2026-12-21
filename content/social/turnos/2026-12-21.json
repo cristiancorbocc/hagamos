@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-21",
-  "actualizado": "07:59",
+  "actualizado": "08:14",
   "piezas": {
     "2026-12-21": {
       "instagram": {
@@ -14,6 +14,11 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "04:27"
+      },
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-21.mp4",
+        "hora": "08:14"
       }
     },
     "2026-12-21-3": {
@@ -38,9 +43,8 @@
         "hora": "08:01"
       },
       "threads": {
-        "estado": "fallo",
-        "motivo": "Fatal (Invalid Link Attachment: The post you're trying to publish has an invalid link attachment.) [-1/4279047]",
-        "hora": "07:59"
+        "estado": "publicado",
+        "hora": "08:14"
       }
     },
     "2026-12-21-4": {
@@ -55,6 +59,11 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "04:27"
+      },
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-21-4.mp4",
+        "hora": "08:14"
       }
     },
     "2026-12-21-6": {
@@ -69,6 +78,11 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "04:27"
+      },
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-21-6.mp4",
+        "hora": "08:14"
       }
     },
     "2026-12-21-7": {
@@ -83,6 +97,11 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "04:27"
+      },
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-21-7.mp4",
+        "hora": "08:14"
       }
     },
     "2026-12-21-8": {
@@ -97,6 +116,11 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "04:27"
+      },
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-21-8.mp4",
+        "hora": "08:14"
       }
     }
   }

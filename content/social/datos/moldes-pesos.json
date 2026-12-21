@@ -1,6 +1,6 @@
 {
  "generado": "2026-12-21",
- "observaciones": 35,
+ "observaciones": 36,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -59,8 +59,8 @@
   },
   "sin-sufrir": {
    "peso": 0.723,
-   "n": 14,
-   "indice": 1.37,
+   "n": 15,
+   "indice": 1.35,
    "estado": "explotar"
   },
   "ciudad-numeros": {
@@ -84,9 +84,9 @@
  },
  "temas": {
   "Paseos": {
-   "n": 19,
+   "n": 20,
    "seguidores": 7.9,
-   "indice": 1.2
+   "indice": 1.19
   },
   "Historia y datos": {
    "n": 10,
@@ -106,14 +106,14 @@
  },
  "turnos": {
   "mañana": {
-   "n": 10,
+   "n": 11,
    "seguidores": 6.4,
-   "indice": 1.64
+   "indice": 1.59
   },
   "noche": {
    "n": 15,
    "seguidores": 3.7,
-   "indice": 0.74
+   "indice": 0.75
   },
   "tarde": {
    "n": 10,

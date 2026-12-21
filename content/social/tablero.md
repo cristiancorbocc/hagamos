@@ -1,12 +1,12 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 10:59 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 11:14 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | – | – | – | – | – | – |
-| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 557 | 1 / 1 / 0 | 2.0 % | – | – | – |
-| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 142 | 1 / 0 / 0 | 2.1 % | – | – | – |
+| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 568 | 1 / 1 / 0 | 1.9 % | – | – | – |
+| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 143 | 1 / 0 / 0 | 2.1 % | – | – | – |
 | 2026-12-20 18:30 | El Planetario sin sufrir | – | 182 | 1 / 1 / 1 | 3.8 % | – | – | – |
 | 2026-12-20 15:30 | El Puente de la Mujer en números | – | 181 | 0 / 0 / 0 | 4.4 % | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 164 | 0 / 1 / 0 | 1.8 % | – | – | – |
@@ -27,7 +27,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-18 08:00 | 3 planes culturales gratis | – | 1402 | 18 / 9 / 0 | 5.3 % | – | – | – |
 | 2026-12-18 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-17 22:00 | El mapa de Buenos Aires | – | 100 | 0 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-17 20:30 | ¿Esto es París? | – | 107 | 1 / 0 / 0 | 0.9 % | – | – | – |
+| 2026-12-17 20:30 | ¿Esto es París? | – | – | – | – | – | – | – |
 | 2026-12-17 18:30 | Más de 19 mil jacarandás | – | – | – | – | – | – | – |
 | 2026-12-17 15:30 | El Obelisco tiene mirador | – | – | – | – | – | – | – |
 | 2026-12-17 12:30 | La Flor de Almagro o Tino | – | – | – | – | – | – | – |

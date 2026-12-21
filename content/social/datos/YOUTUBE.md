@@ -16,7 +16,7 @@
 | 308 | 3 | placas | más de 40 s | Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts |
 | 271 | 7 | placas | más de 40 s | 1913: el primer subte de Latinoamérica ya era porteño #Shorts |
 | 130 | 2 | placas | 26 a 40 s | El Jardín Japonés sin sufrir #Shorts |
-| 98 | 1 | placas | más de 40 s | La feria de Plaza Francia, sin sufrir #Shorts |
+| 99 | 1 | placas | más de 40 s | La feria de Plaza Francia, sin sufrir #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
