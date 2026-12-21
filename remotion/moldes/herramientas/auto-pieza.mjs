@@ -250,8 +250,10 @@ async function main() {
     // Control previo (dueño 20/12/2026): pieza nueva sin cortes de TikTok y YouTube, o con un corte más largo que el máximo de su red.
     const malos = problemasDeCortes(principal.stem, principal, conCorte);
     if (malos.length) throw new Error(`cortes por red:\n  ${malos.join('\n  ')}`);
-    controlarRepetidos(s);
-    controlarRotacion(s);
+    if (!/^reserva-/.test(s.stem)) { // una reserva no tiene fecha: la repetición la cuida reemplazo.mjs (45 días)
+      controlarRepetidos(s);
+      controlarRotacion(s);
+    }
   }
 
   mkdirSync(AUTO, { recursive: true });
