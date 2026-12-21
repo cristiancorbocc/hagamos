@@ -1,0 +1,25 @@
+{
+  "guion": "52bef0d4f0ba6b9e",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3129576,
+  "seconds": 40.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T17:44:16.309Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "8c643325fb5baf8d3c81d423250801fc71333a1eab0394cc3c39688de8f8c89b"
+}
