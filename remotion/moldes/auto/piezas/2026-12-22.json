@@ -394,7 +394,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Pasás por la Pirámide de Mayo? Contá cuántas acertás."
+     "texto": "¿Pasás por la Pirámide? Tres datos. Contá cuántas acertás."
     },
     {
      "k": "c1",
@@ -426,7 +426,7 @@
     },
     {
      "k": "cierre",
-     "texto": "Pirámide de Mayo. chehagamos punto com"
+     "texto": "Más en chehagamos punto com"
     }
    ]
   },
@@ -434,16 +434,40 @@
    "rate": "+8%",
    "segmentos": [
     {
+     "k": "intro",
+     "texto": "¿Pasás por la Plaza de Mayo? Tres datos de la Pirámide. Contá cuántas acertás."
+    },
+    {
+     "k": "c1",
+     "texto": "¿Es el primer monumento de Buenos Aires?"
+    },
+    {
      "k": "v1",
-     "texto": "Verdad. Es de 1811, del primer aniversario de la Revolución de Mayo. Más de doscientos años ahí, en la Plaza de Mayo."
+     "texto": "Verdad. Es de 1811, del primer aniversario de la Revolución."
+    },
+    {
+     "k": "c2",
+     "texto": "¿La que ves hoy es la original?"
+    },
+    {
+     "k": "v2",
+     "texto": "Mito. En 1856 Prilidiano Pueyrredón la levantó de nuevo."
+    },
+    {
+     "k": "c3",
+     "texto": "¿Siempre estuvo en el mismo lugar?"
+    },
+    {
+     "k": "v3",
+     "texto": "Mito. En 1912 la corrieron unos sesenta y tres metros."
     },
     {
      "k": "fin",
-     "texto": "Arriba lleva una Libertad del escultor Joseph Dubourdieu. Guardalo, contalo en comentarios cuántas acertaste. Suscribite y mirá el próximo."
+     "texto": "Contá cuántas acertaste y suscribite."
     },
     {
      "k": "cierre",
-     "texto": "Más lugares así en chehagamos punto com"
+     "texto": "Más en chehagamos punto com"
     }
    ]
   }
