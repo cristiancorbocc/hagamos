@@ -32,6 +32,21 @@ const limpia = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const sinHtml = (s = '') => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const url = (s) => String(s).split(' ')[0].replace(/\/$/, '');
 
+// Reintentos de red (20/12/2026): con ~20 máquinas en paralelo, Incompetech y Commons cortan conexiones («fetch failed»)
+// o responden 429/5xx. Se reintenta solo eso, con espera creciente; un 404, una licencia mala o un archivo raro fallan igual.
+const ESPERAS = [10, 30, 60];
+const esDeRed = (e) => /fetch failed|ECONN|ETIMEDOUT|EAI_AGAIN|socket|aborted|timeout|respondió (429|5\d\d)|Unexpected token|JSON/i.test(`${e?.message} ${e?.cause?.code ?? ''}`);
+async function conReintentos(que, fn) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (i >= ESPERAS.length || !esDeRed(e)) throw e;
+      const s = ESPERAS[i] + Math.floor(Math.random() * 10);
+      console.log(`${que}: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ''}, reintento en ${s} s`);
+      await new Promise((r) => setTimeout(r, s * 1000));
+    }
+  }
+}
+
 /* ---------- 1. Sin repetir planes ---------- */
 function controlarRepetidos(s) {
   const hoy = s.stem.slice(0, 10);
@@ -103,7 +118,7 @@ async function musica(m) {
   const nombre = 'auto/' + limpia(m.titulo) + '.mp3';
   // En Incompetech el archivo no siempre se llama como el tema («Sax, Rock, and Roll» → Sax Rock and Roll.mp3): va en «archivo» si difiere.
   const u = m.fuente === 'incompetech' ? `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(m.archivo ?? m.titulo)}.mp3` : m.url;
-  const { buf } = await safeDownload(u, { kind: 'audio', headers: UA });
+  const { buf } = await conReintentos(`música ${m.titulo}`, () => safeDownload(u, { kind: 'audio', headers: UA }));
   writeFileSync(join(PUB, nombre), buf);
   execFileSync('node', [join(RAIZ, 'herramientas/cortina.mjs'), AUTO, limpia(m.titulo) + '.mp3'], { stdio: 'inherit' });
   const g = golpe(join(PUB, nombre), m.bpm);
@@ -115,7 +130,11 @@ async function musica(m) {
 async function fotoCommons(archivo, destino) {
   const pedir = async (ancho) => {
     const api = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent('File:' + archivo)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=${ancho}&iiurlheight=2400&format=json`;
-    const r = await (await fetch(api, { headers: UA, signal: AbortSignal.timeout(60000) })).json();
+    const r = await conReintentos(`Commons ${archivo}`, async () => {
+      const res = await fetch(api, { headers: UA, signal: AbortSignal.timeout(60000) });
+      if (!res.ok) throw new Error(`respondió ${res.status} (Commons)`);
+      return res.json();
+    });
     return Object.values(r.query.pages)[0].imageinfo?.[0];
   };
   let info = await pedir(2400);
@@ -128,7 +147,7 @@ async function fotoCommons(archivo, destino) {
   const autor = sinHtml(md.Artist?.value).replace(/^I´?m the owner of this work, User:/, '');
   // Sin autor no hay crédito limpio (dueño: «© chico» con nombre): esa foto no entra.
   if (!/^(CC0|Public domain)/i.test(lic) && (!autor || /unknown author|desconocido/i.test(autor))) throw new Error(`«${archivo}» no tiene autor para el crédito`);
-  const { buf } = await safeDownload(info.thumburl ?? info.url, { headers: UA });
+  const { buf } = await conReintentos(`foto ${archivo}`, () => safeDownload(info.thumburl ?? info.url, { headers: UA }));
   writeFileSync(destino, buf);
   return { medida: [info.thumbwidth ?? info.width, info.thumbheight ?? info.height], autor, lic, archivo };
 }
