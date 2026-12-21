@@ -379,7 +379,9 @@
     },
     {
      "k": "c1",
-     "texto": "¿Fue una cárcel?"
+     "texto": "¿Fue una cárcel?",
+     "minBeats": 3,
+     "gap": 1.6
     },
     {
      "k": "v1",
@@ -387,15 +389,19 @@
     },
     {
      "k": "c2",
-     "texto": "¿Los presos charlaban?"
+     "texto": "¿Los presos charlaban?",
+     "minBeats": 3,
+     "gap": 1.6
     },
     {
      "k": "v2",
-     "texto": "Mito. Silencio total, solo un número."
+     "texto": "Mito. Silencio, solo un número."
     },
     {
      "k": "c3",
-     "texto": "¿Parque apenas la derribaron?"
+     "texto": "¿Parque apenas la derribaron?",
+     "minBeats": 3,
+     "gap": 1.6
     },
     {
      "k": "v3",
@@ -403,32 +409,60 @@
     },
     {
      "k": "fin",
-     "texto": "¿Cuántas acertaste?"
+     "texto": "¿Cuántas acertaste?",
+     "minBeats": 3
     },
     {
      "k": "cierre",
-     "texto": "Parque Las Heras. chehagamos punto com"
+     "texto": "Las Heras. chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+8%",
+   "rate": "+16%",
    "segmentos": [
     {
      "k": "v1",
-     "texto": "Verdad. La Penitenciaría Nacional se inauguró en 1877 con trescientos presos que venían del Cabildo. La derribaron en 1962."
+     "texto": "Verdad. Desde 1877. La derribaron en 1962.",
+     "minBeats": 3
     },
     {
      "k": "v2",
-     "texto": "Mito. Seguía el modelo panóptico: celda individual, un número en vez de nombre y trabajo de día sin poder hablar entre ellos."
+     "texto": "Mito. Celda individual y un número en vez de nombre.",
+     "minBeats": 3
     },
     {
      "k": "fin",
-     "texto": "Guardalo y contá en comentarios cuántas acertaste. Suscribite y mirá el próximo."
+     "texto": "Guardalo y contá cuántas acertaste.",
+     "minBeats": 2
     },
     {
      "k": "cierre",
-     "texto": "Más lugares así en chehagamos punto com"
+     "texto": "Más lugares en chehagamos punto com"
+    },
+    {
+     "k": "c1",
+     "gap": 1.5,
+     "minBeats": 3
+    },
+    {
+     "k": "c2",
+     "gap": 1.5,
+     "minBeats": 3
+    },
+    {
+     "k": "c3",
+     "gap": 1.5,
+     "minBeats": 3
+    },
+    {
+     "k": "intro",
+     "texto": "¿Cuánto sabés del Parque Las Heras? Contá cuántas acertás."
+    },
+    {
+     "k": "v3",
+     "texto": "Mito. Recién en 1983 lo declararon parque urbano.",
+     "minBeats": 3
     }
    ]
   }

@@ -236,3 +236,13 @@ Intenté re-verificar Jujuy: turismo.jujuy.gob.ar pide verificación anti-bot (n
 
 Nota: `npm run check` falló por el peso del JS (150,2 kB, límite 150 kB), ajeno a Escapadas. Descarté las correcciones de texto y las fechas `verified` y dejo solo la bitácora. Pendiente para mañana: corregir 'Cacho Dicatarina' y sacar la Fiesta del Durazno de Mercedes; verified de Monte y Mercedes.
 👤 Para el dueño: el JS del sitio superó el tope de 150 kB (check-size); lo tiene que revisar quien toca el código.
+
+## 2026-12-21 (segunda corrida, despacho del orquestador)
+
+Sumada: Altamirano, partido de Brandsen (107 km, 87 min por OSRM; Nominatim -35.36121, -58.15125; banda `dia`). Fuente abierta hoy: Canal 26 del 03/07/2026 (estación de 1865, galpones, Hotel Colonial, plazas, cantinas, tren Roca a Alejandro Korn y combinación a Chascomús). La cifra de habitantes se contradice entre notas (200 y 400): no la puse. Foto de Commons revisada a mano: `Altamirano, Buenos Aires, Argentina - Abril 2023 (2).jpg` (Hurfer, CC BY-SA 4.0), sin personas ni marcas. Commons dio límite de pedidos y hubo que esperar.
+
+Re-verificadas y corregidas (pendiente de la corrida anterior): Mercedes (grafía "Cacho Dicatarina", saqué la Fiesta del Durazno que la fuente no menciona) y Monte (laguna de 686 ha, pejerrey, carpa y tararira confirmados). verified 21/12.
+
+Tests: `npx vitest run src/escapadas src/seo src/events` 532 pasan. No corrí `--solo-curaduria` (el modo automático lo bloqueó por tocar archivos de la agenda). Sin push.
+
+Candidatas: Pergamino (230 km, 158 min, buscar fuente oficial), Villa Lía. En avión sin cambio: Catamarca, La Rioja, San Rafael, Malargüe, Comodoro Rivadavia, Río Grande.

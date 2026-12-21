@@ -44,6 +44,14 @@ describe('buenas prácticas de video por red', () => {
     expect(conCorte(p, 'youtube').zonaAbajo).toBe(560);
   });
 
+  it('un corte puede acortar la pausa y el mínimo de pulsos de una escena sin tocar su texto', () => {
+    const p = pieza(8, 3, { segmentos: [{ k: 'c1', texto: 'uno dos', gap: 2.3, minBeats: 4 }, { k: 'v1', texto: 'tres cuatro', minBeats: 5 }], cortes: { tiktok: { segmentos: [{ k: 'c1', gap: 1.6, minBeats: 3 }, { k: 'v1', texto: 'tres' }] }, youtube: {} } });
+    const t = conCorte(p, 'tiktok');
+    expect(t.segmentos[0]).toMatchObject({ texto: 'uno dos', gap: 1.6, minBeats: 3 });
+    expect(t.segmentos[1]).toMatchObject({ texto: 'tres', minBeats: 5 });
+    expect(p.segmentos[0]).toMatchObject({ gap: 2.3, minBeats: 4 });
+  });
+
   it('un corte respeta el máximo de duración de su red', () => {
     const ok = pieza(8, 3, { cortes: { tiktok: { bloques: corto(7, 3) }, youtube: {} } });
     expect(estimarDuracion(conCorte(ok, 'tiktok'))).toBeLessThan(maximoDe('tiktok'));

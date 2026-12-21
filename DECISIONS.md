@@ -1,11 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Redes: cortes del miércoles 23/12 con las palabras que el molde necesita (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
+## Redes: cortes del miércoles 23/12 y «exrector» (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
-- Causa: los guiones cortos de TikTok (y uno de YouTube) del 23/12 sacaban palabras que la composición usa como marca (`@parte:palabra` en `corte`/`drop`, o las claves y anclas del molde Gratis y bueno). `auto-pieza.mjs` frena el corte cuando no las encuentra; el YouTube de `2026-12-23-3` además duraba 47,6 s (tope 45). `validate.mjs` no lo detecta antes de sumar: mismo problema que el PR 57 con el martes 22/12.
-- Arreglo: se reescribieron los cortes de TikTok de `2026-12-23`, `-3`, `-4`, `-6`, `-7` y `-8` para que digan esas palabras, y se acortaron esos 4 de YouTube (estimado con las duraciones reales de cada frase en la corrida del 21/12: quedan entre 37 y 42 s), sin datos nuevos (todo sale del guion principal ya verificado). El principal de cada pieza no cambia.
+- Causa: al sumar el PR 56, el robot frenó 10 cortes del 23/12: a los guiones cortos de TikTok les faltaban palabras que la composición usa como marca (`@parte:palabra`, o las claves y anclas de Gratis y bueno) y 4 cortes de YouTube pasaban el tope de 45 s. `validate.mjs` no lo detecta antes de sumar (mismo problema que el PR 57 con el 22/12).
+- El arreglo de los guiones quedó en main con el commit b8ce27f (otra sesión, medido con la voz real). El PR 59 tenía su propio arreglo de los mismos cortes: se descartó para no pisarlo y quedó solo con esta nota y «exrector».
 - «exrector» (bien escrita, sin guion según la RAE) se sumó a `.cspell/palabras.txt`: el control de ortografía la frenaba en el texto de `2026-12-23-4`.
-- Pendiente: que `validate.mjs` revise las marcas de cada corte antes de sumar, para que no vuelva a pasar.
+- Pendiente: que `validate.mjs` revise las marcas de cada corte antes de sumar.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 

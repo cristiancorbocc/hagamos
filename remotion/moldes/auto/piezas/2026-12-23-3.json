@@ -264,10 +264,10 @@
   "tiktok": {
    "rate": "+20%",
    "bloques": [
-    "¿Billetera en cero? Tres planes gratis esta semana. Cero entrada.",
+    "¿Billetera en cero? Tres planes gratis esta semana, sin pagar entrada.",
     "Miércoles: Feria Plaza Houssay. Cuarenta puestos.",
     "Sábado: los pasajes de Palermo Soho. Murales.",
-    "Domingo: Plaza Mafalda, en Colegiales. Juegos con la tira de Quino.",
+    "Domingo: Plaza Mafalda, en Colegiales. Juegos de Quino.",
     "Los tres, gratis.",
     "Guardalo. ¿Con cuál arrancás?"
    ]
@@ -277,19 +277,19 @@
    "segmentos": [
     {
      "k": "mie",
-     "texto": "Miércoles: la Feria Plaza Houssay, en Recoleta. Unos cuarenta puestos de diseño y artesanías."
+     "texto": "Miércoles: la Feria Plaza Houssay, en Recoleta. Unos cuarenta puestos de diseño y artesanías, a metros de Medicina."
     },
     {
      "k": "sab",
-     "texto": "Sábado: los pasajes de Palermo Soho, al lado de Plaza Cortázar. Murales y arte urbano en cada pared."
+     "texto": "Sábado: los pasajes Santa Rosa, Rusell y Soria, en Palermo Soho. Murales, grafitis y arte urbano en cada pared."
     },
     {
      "k": "dom",
-     "texto": "Domingo: la Plaza Mafalda, en Colegiales. Cubos de colores y juegos con la tira de Quino."
+     "texto": "Domingo: la Plaza Mafalda, en Colegiales. Un mangrullo de cubos de colores y juegos inspirados en la tira de Quino."
     },
     {
      "k": "guarda",
-     "texto": "Guardalo y suscribite. Mirá el próximo."
+     "texto": "Guardalo y suscribite."
     }
    ]
   }

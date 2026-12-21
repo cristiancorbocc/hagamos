@@ -81,7 +81,7 @@
   "gancho": {
    "numero": 24,
    "arriba": "MONUMENTO DE LOS ESPAÑOLES",
-   "tFin": "@intro:veinte",
+   "tFin": "@intro:veinticuatro",
    "abajo": {
     "t": "METROS DE ALTURA",
     "en": "@intro:metros"

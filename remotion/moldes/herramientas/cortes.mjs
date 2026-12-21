@@ -36,7 +36,8 @@ export function conCorte(pieza, nombre) {
     for (const x of c.segmentos) if (!segmentos.some((seg) => seg.k === x.k)) throw new Error(`cortes.${nombre}.segmentos: no existe el segmento "${x.k}"`);
     segmentos = segmentos.map((seg) => {
       const x = c.segmentos.find((/** @type {any} */ y) => y.k === seg.k);
-      return x ? { ...seg, texto: x.texto } : seg;
+      // "minBeats" y "gap" opcionales: un corte rápido (TikTok) puede acortar el mínimo de pulsos y la pausa que el principal da a la escena.
+      return x ? { ...seg, texto: x.texto ?? seg.texto, ...(typeof x.minBeats === 'number' ? { minBeats: x.minBeats } : {}), ...(typeof x.gap === 'number' ? { gap: x.gap } : {}) } : seg;
     });
   }
   // La zona segura de abajo es la de ESA red (TikTok 480, YouTube Shorts 560); el principal sigue con la suya.
