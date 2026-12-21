@@ -7,7 +7,7 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- 👤 **Che, falta pegar un paso en la rutina de redes de la nube** (20/12/2026). El 19 y el 20/12 la corrida de las
+- 👤 **Che, falta pegar un paso en la rutina de redes de la nube** (20/12/2026; actualizado 21/12: hoy tampoco se escribió el informe de las 06:00). El 19 y el 20/12 la corrida de las
   06:00 no escribió el informe de datos (54 h sin él), así que las piezas de mañana se deciden sin mirar qué funcionó.
   La causa: el prompt de la rutina no trae ese paso (solo lo tiene el comando `social-8x4.md`). Yo ya lo sumé al texto
   de `docs/RUTINAS_NUBE.md`, y hoy el informe lo escribió el equipo de redes a mano. Lo que necesito de vos, paso a

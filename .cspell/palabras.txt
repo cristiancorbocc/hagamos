@@ -918,3 +918,6 @@ sacales
 peceto
 lomito
 exrector
+connor
+hour
+reversionado

@@ -7,7 +7,20 @@ Búsquedas en `content/seo/ias-busquedas.json` (20 en español, 5 en inglés). L
 **Regla:** "sí" o "no" solo si se leyó la respuesta de la IA. Si la página no se puede leer sin cuenta, "sin medir". Nunca se inventa.
 
 ## Sesiones que llegan desde IAs (GA4)
-`content/analytics/latest.json` → `traffic.last7.ias` (lo arma `scripts/ga-report.mjs`). Al 11/12/2026: **0 sesiones** en los últimos 7 días (0 en los 7 anteriores). Google trae 141 y directo 84.
+`content/analytics/latest.json` → `traffic.last7.ias` (lo arma `scripts/ga-report.mjs`). Al 21/12/2026: **1 sesión** en los últimos 7 días (1 con interacción, 12 s por sesión, 0 % de rebote; antes: 0). Es la primera sesión desde IAs registrada.
+
+## Medición del 21/12/2026 (lunes, tabla de la semana)
+
+Acceso sin cuenta, probado hoy: **Perplexity** redirige (HTTP 301) y no muestra respuesta al robot; **ChatGPT** y **Copilot** devuelven la portada (HTTP 200) pero la respuesta se arma con JavaScript y sesión: no se puede leer. **Gemini** pide cuenta. Las 4 IAs: **sin medir** en las 25 búsquedas (0 sí, 0 no, 100 sin medir). Sustituto público, la búsqueda web (WebSearch; no es una cita):
+
+| # | Búsqueda | ChatGPT | Perplexity | Copilot | Gemini | Búsqueda web: ¿salimos? | Quién sale en su lugar |
+|---|---|---|---|---|---|---|---|
+| 1 | qué hacer hoy en buenos aires | sin medir | sin medir | sin medir | sin medir | no | Time Out, turismo.buenosaires.gob.ar |
+| 9 | qué hacer el 31 de diciembre en buenos aires | sin medir | sin medir | sin medir | sin medir | no | buenosaires.gob.ar, Culture Trip, Time Out, Vinetur, Four Seasons |
+| 10 | qué hacer en Navidad y Año Nuevo en buenos aires | sin medir | sin medir | sin medir | sin medir | no | Time Out, Forbes Argentina, Meteored, Canal 26, Michelin, turismo.buenosaires.gob.ar |
+| resto (2-8, 11-25) | sin medir | sin medir | sin medir | sin medir | sin medir | sin medir | sin medir |
+
+**Resumen 21/12:** 25 búsquedas, 0 "sí", 0 "no" leídos en las IAs, 100 celdas "sin medir". Web general: 3 medidas, 0 con chehagamos.com. Quien gana en fechas de fin de año: Time Out (cenas y fiestas), Forbes Argentina, Michelin y el turismo oficial. Lo que tienen y nos falta: lista con nombre propio de cenas y fiestas (no las listamos: la agenda solo lleva planes con función confirmada). Hoy se ajustaron los títulos de Navidad, Nochebuena y Año Nuevo (M-2112).
 
 ## Medición del 11/12/2026 (primera)
 
@@ -43,3 +56,4 @@ Lo que tienen y no tenemos en las búsquedas medidas: lista con nombre propio y 
 - 11/12/2026: línea base. 0 sesiones de IAs; 0 de 5 en búsqueda web; IAs sin medir por falta de acceso.
 - 11/12/2026 (tarde): cambios de GEO 5 a 6 publicados (ver 'Cambios del 11/12'); a comparar el lunes contra esta línea base.
 - 16/12/2026: la medición del lunes 14/12 no se hizo (hueco). Lectura de hoy en GA4 (25/11 al 15/12): 0 sesiones de ChatGPT, Perplexity, Gemini, Copilot, Bing o DuckDuckGo. Search Console (28 días): clics 0 → 73 → 187 e impresiones 31 → 2.649 → 7.366 (al 02/12, 08/12 y 14/12); 71 búsquedas en la primera página. El dueño no quiso por ahora una lista de preguntas para medir a las IAs desde su cuenta ("ahora no", 16/12).
+- 21/12/2026: medición semanal (la del 14/12 se salteó). IAs sin medir (sin acceso sin cuenta); web general 0 de 3 con chehagamos.com; GA4 `traffic.last7.ias` = 1 sesión (primera). Experimento M-2112 sobre las 4 páginas de fecha de fin de año.

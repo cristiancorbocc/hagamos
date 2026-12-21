@@ -235,7 +235,7 @@ Re-verificadas (en auto): Monte (monte.gob.ar confirma laguna de 686 ha y pejerr
 Intenté re-verificar Jujuy: turismo.jujuy.gob.ar pide verificación anti-bot (no se saltea). Queda con verified 11/12. Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía, Altamirano.
 
 Nota: `npm run check` falló por el peso del JS (150,2 kB, límite 150 kB), ajeno a Escapadas. Descarté las correcciones de texto y las fechas `verified` y dejo solo la bitácora. Pendiente para mañana: corregir 'Cacho Dicatarina' y sacar la Fiesta del Durazno de Mercedes; verified de Monte y Mercedes.
-👤 Para el dueño: el JS del sitio superó el tope de 150 kB (check-size); lo tiene que revisar quien toca el código.
+Resuelto (orquestador, 21/12 11:30: JS inicial 149,6 kB, check de peso en verde): el JS del sitio superó el tope de 150 kB (check-size); lo tiene que revisar quien toca el código.
 
 ## 2026-12-21 (segunda corrida, despacho del orquestador)
 

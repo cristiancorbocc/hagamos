@@ -20,7 +20,7 @@ concurrency:
 jobs:
   resumen:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12 # armar el resumen ya tarda ~5 min: con 5 se cortaba justo después del push (orquestador, 21/12/2026)
     steps:
       # Sin el token en .git/config (auditoría SEG-02): lo recibe solo el paso que guarda.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

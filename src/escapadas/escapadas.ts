@@ -1160,6 +1160,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     km: 107,
     minutos: 87,
     duracion: ['dia'],
+    chicos: true,
     actividades: [
       { titulo: 'La estación y los galpones', texto: 'La estación se inauguró en 1865 con el Ferrocarril del Sud; los antiguos galpones ferroviarios y las estructuras abandonadas son lo más fotografiado.' },
       { titulo: 'Hotel Colonial', texto: 'Una fachada antigua que es la postal del pueblo y recuerda cuando Altamirano tenía hoteles, almacenes y saladeros.' },

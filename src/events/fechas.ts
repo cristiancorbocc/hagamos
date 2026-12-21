@@ -126,6 +126,16 @@ export const conDia = (f: FechaEspecial) => /\d/.test(f.name);
 /** "el 8 de diciembre" / "en Navidad": cómo va después de "Qué hacer". */
 export const enFecha = (f: FechaEspecial) => (f.name.startsWith('el ') ? f.name : `en ${f.name}`);
 
+/**
+ * Títulos de buscador de las fechas de fin de año (21/12/2026, M-2112): la búsqueda al principio y el día exacto,
+ * más cortos para que entre la marca. Search Console: Año Nuevo pos. 10,3 con 0 clics; Navidad pos. 8,8; Nochebuena pos. 7,6.
+ */
+const SEO_TITULO_ESTRICTA: Record<string, (year: string) => string> = {
+  navidad: (y) => `Qué hacer en Navidad ${y} en Buenos Aires: planes del 25/12`,
+  nochebuena: (y) => `Qué hacer en Nochebuena ${y} en Buenos Aires: planes del 24/12`,
+  'ano-nuevo': (y) => `Qué hacer el 1 de enero de ${y} en Buenos Aires: Año Nuevo`,
+};
+
 /** Página de agenda de una fecha especial: la de su próxima fecha o, si ya pasó y la próxima está lejos, la de "ya pasó". */
 export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
   const date = proximaFecha(f, today);
@@ -156,7 +166,7 @@ export function fechaLanding(f: FechaEspecial, today: string): Landing | null {
     path,
     file,
     title: `Qué hacer ${enFecha(f)} en Buenos Aires${exacta}`,
-    seoTitle: `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en Buenos Aires${exacta}`,
+    seoTitle: SEO_TITULO_ESTRICTA[f.slug]?.(year) ?? `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en Buenos Aires${exacta}`,
     description: f.estricta
       ? `Qué hacer ${f.name.startsWith('el ') ? '' : 'en '}${para} en la Ciudad de Buenos Aires${f.feriado ? ' (feriado nacional)' : ''}: solo planes con función confirmada ese día por su fuente oficial, con horario y lugar.`
       : `Actividades para ${para} en la Ciudad de Buenos Aires${f.feriado ? ' (feriado nacional)' : ''}: teatro, música, muestras y paseos, con horario y fuente oficial.`,

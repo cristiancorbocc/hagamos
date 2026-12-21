@@ -427,6 +427,38 @@
       "origen": "content/orquestador/mejoras.md (17/12/2026)"
     },
     {
+      "id": "M-2112",
+      "area": "seo",
+      "titulo": "Las 4 páginas de fecha de fin de año pasan de 15 a 40 clics",
+      "hipotesis": "Si /agenda/navidad, /agenda/nochebuena y /agenda/ano-nuevo llevan en el título de buscador la búsqueda real y la fecha exacta («Qué hacer en Navidad 2026 en Buenos Aires: planes del 25/12», «…Nochebuena… 24/12», «Qué hacer el 1 de enero de 2027…: Año Nuevo») y la descripción dice qué abre y qué cierra ese día, suben el CTR en posiciones 7 a 10 (hoy 0 a 1 clic con 28 a 102 impresiones cada una), y junto con /agenda/fin-de-ano (12 clics, pos. 6,1) las 4 páginas pasan de 15 a 40 clics en la semana de más demanda del año. Las 4 ya se enlazan entre sí desde «Otras fechas que vienen».",
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          {
+            "tipo": "pagina",
+            "match": ["/agenda/navidad", "/agenda/nochebuena", "/agenda/ano-nuevo", "/agenda/fin-de-ano"],
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 40,
+            "nota": "clics de las 4 páginas de fecha en Search Console (28 días), sumados"
+          }
+        ]
+      },
+      "fuente": "content/analytics/latest.json → searchConsole.pages",
+      "linea_base": {
+        "valor": 15,
+        "nota": "21/11 al 19/12: fin-de-ano 12 clics (121 impr., pos. 6,1), navidad 1 (102, pos. 8,8), nochebuena 1 (28, pos. 7,6), ano-nuevo 0 (48, pos. 10,3)"
+      },
+      "umbral": {
+        "texto": "40 clics o más entre las 4 páginas al 04/01/2027"
+      },
+      "inicio": "2026-12-21",
+      "lectura": "2027-01-04",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (21/12/2026)"
+    },
+    {
       "id": "M-1812-piletas",
       "area": "seo",
       "titulo": "La guía de piletas llega al verano con el doble de clics",

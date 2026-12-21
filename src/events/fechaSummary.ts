@@ -125,7 +125,7 @@ export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], t
   let description: string;
   if (f.estricta) {
     // Noches y feriados de fin de año (09/12/2026): solo lo que la fuente confirma para ese día, y se dice así.
-    description = `${cuandoCorto} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente${cats2 ? `, entre ellos ${cats2}` : ''}. Solo lo que abre ese día.`;
+    description = `${cuandoCorto} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente${cats2 ? `, entre ellos ${cats2}` : ''}. Qué abre y qué cierra ese día, con fuente.`;
     const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}: ${join(free.slice(0, 3).map(label))}.` : '';
     text = `${cuando} ${what}. Muchos museos, teatros y salas cierran o cambian el horario, así que acá van solo los planes que su fuente confirma para ese día: ${list.length}${cats ? `, entre ellos ${cats}` : ''}.${freeText} Abajo están todos, con horario, lugar y enlace a la fuente oficial.`;
     faq.push(
