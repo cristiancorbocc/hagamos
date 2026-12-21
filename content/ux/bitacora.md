@@ -3,6 +3,15 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (21/12/2026) · portada (lunes)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm ci`, `build` y `qa:flujos` (17 de 17) en verde. `qa:visual` local repite el 429 de un recurso externo (8 vistas: /, /lugares, /lugares?tipo=comer, /arma-tu-salida); no sale en producción, es el límite de la nube.
+- Mirado de cerca en celular oscuro (375×812) y compu clara: titular y contadores a la vista, "Los 3 de hoy" con foto, Armá tu salida con las 4 opciones de "¿Con quién salís?" sin scrollear mucho, chips de "Esta semana" con scroll lateral. Sin textos cortados ni encimados; contadores con buen contraste. La barra inferior tapa un poco de texto solo en la captura.
+- Velocidad (Lighthouse): no se pudo medir desde la nube hoy; queda pendiente mirar el último CI.
+- Sin arreglos hoy (mejor menos y bien); sin cambios de código, no se corrió `npm run check`.
+
 ## Guardián UX (20/12/2026) · blog, páginas en inglés y 404 (domingo)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
