@@ -1,18 +1,18 @@
 {
  "generado": "2026-12-21",
- "observaciones": 51,
+ "observaciones": 56,
  "directas": 0,
  "moldes": {
   "se-termina": {
-   "peso": 0.261,
+   "peso": 0.263,
    "n": 5,
-   "indice": 1.05,
+   "indice": 1.12,
    "estado": "explotar"
   },
   "gratis-y-bueno": {
    "peso": 0.023,
    "n": 5,
-   "indice": 0.81,
+   "indice": 0.84,
    "estado": "explorar (rinde menos)"
   },
   "historia-detras": {
@@ -46,10 +46,10 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.256,
+   "peso": 0.023,
    "n": 10,
-   "indice": 1.03,
-   "estado": "explotar"
+   "indice": 0.98,
+   "estado": "explorar (rinde menos)"
   },
   "barrio-que-no": {
    "peso": 0.023,
@@ -58,72 +58,77 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.252,
-   "n": 15,
-   "indice": 1.01,
-   "estado": "explotar"
-  },
-  "ciudad-numeros": {
    "peso": 0.023,
    "n": 15,
-   "indice": 1,
+   "indice": 0.92,
    "estado": "explorar (rinde menos)"
   },
+  "ciudad-numeros": {
+   "peso": 0.244,
+   "n": 15,
+   "indice": 1.03,
+   "estado": "explotar"
+  },
   "escapada-sin-auto": {
-   "peso": 0.023,
-   "n": 0,
-   "indice": null,
-   "estado": "explorar (pocos datos)"
+   "peso": 0.263,
+   "n": 5,
+   "indice": 1.12,
+   "estado": "explotar"
   },
   "marca": {
    "peso": 0.023,
    "n": 1,
-   "indice": 1.14,
+   "indice": 1.18,
    "estado": "explorar (pocos datos)"
   }
  },
  "temas": {
   "Paseos": {
    "n": 25,
-   "seguidores": 7.2,
-   "indice": 1.02
+   "seguidores": 5.6,
+   "indice": 0.94
   },
   "Historia y datos": {
    "n": 15,
-   "seguidores": 4.4,
-   "indice": 1
+   "seguidores": 4.3,
+   "indice": 1.03
   },
   "Gratis": {
    "n": 5,
    "seguidores": 0.9,
-   "indice": 0.81
+   "indice": 0.84
   },
   "Marca": {
    "n": 1,
    "seguidores": 0.4,
-   "indice": 1.14
+   "indice": 1.18
   },
   "Agenda": {
    "n": 5,
-   "seguidores": 1,
-   "indice": 1.05
+   "seguidores": 1.4,
+   "indice": 1.12
+  },
+  "Escapadas": {
+   "n": 5,
+   "seguidores": 1.4,
+   "indice": 1.12
   }
  },
  "turnos": {
   "mañana": {
    "n": 11,
-   "seguidores": 3.9,
-   "indice": 1.15
+   "seguidores": 2.7,
+   "indice": 1.03
   },
   "noche": {
-   "n": 20,
-   "seguidores": 4.8,
-   "indice": 0.9
+   "n": 25,
+   "seguidores": 6.6,
+   "indice": 1
   },
   "tarde": {
    "n": 20,
-   "seguidores": 5.3,
-   "indice": 1.01
+   "seguidores": 4.7,
+   "indice": 0.98
   }
  }
 }

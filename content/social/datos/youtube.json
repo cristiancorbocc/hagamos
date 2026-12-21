@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-21T21:57:53.124Z",
+  "fetchedAt": "2026-12-21T23:38:10.261Z",
   "account": {
     "viewCount": "14494",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "117"
+    "videoCount": "118"
   },
   "videos": [
+    {
+      "id": "-er4JJyylqo",
+      "title": "San Isidro sin auto: 3 planes en tren desde Retiro #Shorts",
+      "publishedAt": "2026-12-21T23:37:39Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "z-UVmIGlVDQ",
       "title": "3 planes que se terminan esta semana en Buenos Aires #Shorts",
@@ -23,7 +34,7 @@
       "title": "El Edificio Kavanagh en números: 120 metros en Retiro #Shorts",
       "publishedAt": "2026-12-21T18:35:04Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "10",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts",
       "publishedAt": "2026-12-21T15:31:05Z",
       "privacy": "public",
-      "viewCount": "19",
+      "viewCount": "24",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "Un ataúd egipcio en Monserrat: el museo de la UBA #Shorts",
       "publishedAt": "2026-12-21T11:01:24Z",
       "privacy": "public",
-      "viewCount": "18",
+      "viewCount": "16",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts",
       "publishedAt": "2026-12-21T01:00:25Z",
       "privacy": "public",
-      "viewCount": "49",
+      "viewCount": "47",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "El Planetario sin sufrir: cómo ir y sacar entradas #Shorts",
       "publishedAt": "2026-12-20T21:31:54Z",
       "privacy": "public",
-      "viewCount": "57",
+      "viewCount": "63",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "¿Parque Centenario o Parque Rivadavia? #Shorts",
       "publishedAt": "2026-12-20T15:32:05Z",
       "privacy": "public",
-      "viewCount": "54",
+      "viewCount": "59",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -122,7 +133,7 @@
       "title": "La feria de Plaza Francia, sin sufrir #Shorts",
       "publishedAt": "2026-12-20T11:00:59Z",
       "privacy": "public",
-      "viewCount": "104",
+      "viewCount": "107",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -210,54 +221,11 @@
       "title": "La 9 de Julio mide 140 metros: ¿en cuántos semáforos la cruzás? #Shorts",
       "publishedAt": "2026-12-19T01:02:03Z",
       "privacy": "public",
-      "viewCount": "41",
+      "viewCount": "40",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
-    },
-    {
-      "id": "MY4YT8dQEHo",
-      "title": "¿Bombonera o Monumental? Sin tibios #Shorts",
-      "publishedAt": "2026-12-18T23:32:07Z",
-      "privacy": "public",
-      "viewCount": "872",
-      "likeCount": "15",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "5",
-      "commentList": [
-        {
-          "id": "UgzA8-UdCDc584R6jWx4AaABAg",
-          "text": "A",
-          "at": "2026-12-19T15:08:24Z",
-          "answered": false
-        },
-        {
-          "id": "Ugxt65qyzQhnc_T7uth4AaABAg",
-          "text": "Obvio que riber tiene la opción de B",
-          "at": "2026-12-19T14:25:26Z",
-          "answered": false
-        },
-        {
-          "id": "UgxjaD9aUpz8i6frRL94AaABAg",
-          "text": "B",
-          "at": "2026-12-19T12:53:35Z",
-          "answered": false
-        },
-        {
-          "id": "UgwFaVvyApJldPEItth4AaABAg",
-          "text": "A",
-          "at": "2026-12-19T06:46:30Z",
-          "answered": false
-        },
-        {
-          "id": "Ugya3YZmUYEtkdUnv114AaABAg",
-          "text": "B",
-          "at": "2026-12-19T03:54:35Z",
-          "answered": false
-        }
-      ]
     }
   ]
 }

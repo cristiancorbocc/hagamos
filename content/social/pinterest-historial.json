@@ -406,5 +406,17 @@
     "url": "https://www.pinterest.com/pin/222787512813923023/",
     "sandbox": true,
     "at": "2026-12-21T20:27:37.848Z"
+  },
+  {
+    "clave": "/escapadas/escobar#a",
+    "path": "/escapadas/escobar",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813925215",
+    "url": "https://www.pinterest.com/pin/222787512813925215/",
+    "sandbox": true,
+    "at": "2026-12-21T23:38:47.381Z"
   }
 ]

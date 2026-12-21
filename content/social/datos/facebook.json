@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-21T21:57:52.460Z",
+  "fetchedAt": "2026-12-21T23:38:09.980Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112553251566504",
+      "createdAt": "2026-12-21T23:37:28+0000",
+      "url": "https://www.facebook.com/reel/1679764913524755/",
+      "text": "Escapada sin auto: San Isidro en el tren Mitre (ramal Tigre).\nLa Catedral de 1898, la plaza Mitre sobre la barranca y Villa Ocampo. Antes de salir, mirá si el r",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112536799566504",
       "createdAt": "2026-12-21T21:34:39+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-18T21:32:27+0000",
       "url": "https://www.facebook.com/reel/1157660120497316/",
       "text": "La Galería Güemes (1915) une Florida y San Martín y tiene un mirador que reabrió en 2013.\nEn su sexto piso vivió Saint-Exupéry. Más planes así: https://www.cheh",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111366529566504",
-      "createdAt": "2026-12-18T18:34:09+0000",
-      "url": "https://www.facebook.com/reel/1784452549975450/",
-      "text": "Buenos Aires tiene 90 Bares Notables, según la Ciudad:\neste año se sumaron 12, del Café Rivas en San Telmo al Cortázar en Almagro. ¿Cuántos te faltan? https://w",
       "reactions": 0,
       "comments": 0,
       "shares": 0
