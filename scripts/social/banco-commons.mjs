@@ -355,6 +355,12 @@ if (process.argv[1]?.endsWith('banco-commons.mjs')) {
       process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : '',
       { lugar: arg('lugar'), vertical: process.argv.includes('--vertical'), n: Number(arg('n', 15)) });
     for (const m of px) console.log(`PX  "pexels": ${m.pexels} | ${m.vertical ? 'vertical' : 'horizontal'} | ${m.tema}${m.lugar ? ` | lugar:${m.lugar}` : ''}`);
+    // Cuadros de videos de Pexels (21/12/2026): van como "cuadro": "<id>".
+    const { cuadrosAptos } = await import('./banco-pexels-video.mjs');
+    const pv = buscarLocal({ fotos: cuadrosAptos().map((m) => ({ ...m, file: m.tema, calidad: 0 })) },
+      process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : '',
+      { lugar: arg('lugar'), vertical: process.argv.includes('--vertical'), n: Number(arg('n', 15)) });
+    for (const m of pv) console.log(`PV  "cuadro": "${m.id}" | ${m.vertical ? 'vertical' : 'horizontal'} | ${m.tema}${m.lugar ? ` | lugar:${m.lugar}` : ''}`);
   } else if (cmd === 'limpiar') {
     const b = leerBanco(); const antes = b.fotos.length; guardar(b); console.log(`Limpieza: ${antes} → ${b.fotos.length} fotos.`);
   } else if (cmd === 'resumen') {

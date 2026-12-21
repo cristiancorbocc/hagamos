@@ -3,7 +3,8 @@
 //   1. Controla que ningún plan haya salido en los últimos 14 días (dueño, 18/12: «estás repitiendo algo que ya subiste»).
 //   2. Arma remotion/moldes/public/ con la base del molde (fuentes, efectos, cortinas propias, Albus: remotion/moldes/base/).
 //   3. Baja la música (Incompetech o Pixabay sin Content ID; no va al repo), la lleva a cortina (-39 LUFS) y busca el golpe.
-//   4. Baja las fotos (Commons con "file" o Pexels con "pexels": id ya mirado en content/social/banco/pexels.json) por
+//   4. Baja las fotos (Commons con "file", Pexels con "pexels": id ya mirado en content/social/banco/pexels.json,
+//      cuadros de videos de Pexels con "cuadro" (pexels-videos.json) o "prensa" del organizador) por
 //      scripts/lib/media-safety.mjs y anota medidas y créditos. Dueño 21/12: más fotos y de más fuentes gratis.
 //   5. Graba la voz de Elena por partes: cada parte arranca en un golpe de la música (vara manifiesto, «todo al golpe»).
 //   6. Resuelve el molde y deja public/auto/corte.json para AutoRoot.tsx.
@@ -20,6 +21,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
 import { aptas as pexelsAptas, pexelsUrl } from '../../../scripts/social/banco-pexels.mjs';
+import { argsCuadro, cuadro } from '../../../scripts/social/banco-pexels-video.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
 import { errorDeDuracion, problemasDeCortes } from '../../../scripts/social/video-por-red.mjs';
 
@@ -165,6 +167,17 @@ async function fotoPexels(id, destino) {
     .toString().trim().split(',').map(Number);
   if (Math.min(...medida) < 1080) throw new Error(`Pexels ${id} es chica (${medida.join('×')}): lado corto menor a 1080`);
   return { medida, autor: 'Pexels', lic: 'licencia Pexels', archivo: `pexels-${id}`, fuente: 'Pexels', lugar: m.lugar ?? null };
+}
+/** Cuadro de un video de Pexels ya mirado (content/social/banco/pexels-videos.json): ffmpeg lee solo ese tramo. */
+async function fotoCuadro(id, destino) {
+  const m = cuadro(id);
+  await conReintentos(`cuadro ${id}`, async () => {
+    try { execFileSync('ffmpeg', argsCuadro(m, destino), { stdio: 'pipe', timeout: 120000 }); } catch (e) { throw new Error(`fetch failed: ${String(e.stderr ?? e.message).slice(0, 200)}`); }
+  });
+  const medida = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino])
+    .toString().trim().split(',').map(Number);
+  if (Math.min(...medida) < 1080) throw new Error(`cuadro ${id} es chico (${medida.join('×')}): lado corto menor a 1080`);
+  return { medida, autor: 'Pexels', lic: 'licencia Pexels', archivo: id, fuente: 'Pexels', lugar: m.lugar ?? null };
 }
 /** Dominio base (www.teatrocolon.org.ar → teatrocolon.org.ar) para comparar la página de prensa con las fuentes. */
 export const dominioBase = (u) => {
@@ -336,9 +349,10 @@ async function main() {
   for (const [k, f] of Object.entries(s.fotos)) {
     const src = `auto/${k}.jpg`;
     const r = f.prensa ? await fotoPrensa(f.prensa, s.fuentes, join(PUB, src))
+      : f.cuadro ? await fotoCuadro(f.cuadro, join(PUB, src))
       : f.pexels ? await fotoPexels(f.pexels, join(PUB, src)) : await fotoCommons(f.file, join(PUB, src));
     medidas[src] = r.medida; fotos[k] = r;
-    console.log(`foto ${k}: ${f.file ?? (f.pexels ? 'pexels ' + f.pexels : 'prensa ' + f.prensa.url)} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
+    console.log(`foto ${k}: ${f.file ?? (f.pexels ? 'pexels ' + f.pexels : f.cuadro ? 'cuadro ' + f.cuadro : 'prensa ' + f.prensa.url)} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
   }
 
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);

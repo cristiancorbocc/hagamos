@@ -67,7 +67,8 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
   (`content/social/banco/commons.json`, se busca sin internet con `scripts/social/banco-commons.mjs buscar`; lo amplía
   los miércoles `banco-commons.yml`), las fotos miradas de Pexels (`"pexels": <id>`) y Commons en vivo. Crédito chico
   en las de Commons; Pexels dice «Foto: Pexels». Fotos de prensa del organizador (`"prensa"`, dueño 21/12) solo en la
-  pieza que promociona ese plan, con «Foto: prensa de X».
+  pieza que promociona ese plan, con «Foto: prensa de X». Cuadros de videos de Pexels de BA (`"cuadro"`, 21/12):
+  tomas fijas en 4K mirados a mano en `content/social/banco/pexels-videos.json`, sacados con ffmpeg al armar.
 - La toma que nombra un lugar muestra ese lugar; las de ambiente pueden ser ilustrativas («Fotos ilustrativas» en el texto).
 - Nunca IA, Google Maps ni Unsplash.
 - Sin caras reconocibles ni marcas legibles, y nunca sacarles color.

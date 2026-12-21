@@ -21,6 +21,10 @@
   fotos de prensa del organizador **solo** en la pieza que promociona ese plan, con «Foto: prensa de X»; el armador controla que la página sea del sitio de una fuente de la pieza y que la foto esté publicada ahí.
   Pexels pasó a ~1100: ~400 nuevas de ~790 candidatas (íconos que faltaban y ~240 de ambiente para planes, tema «Ilustrativa: …»). Flickr del Gobierno de la Ciudad descartado: máximo 1024 px.
   `banco-commons.mjs buscar` devuelve las dos fuentes juntas, y `auto-pieza.mjs` frena una foto de Pexels con lado corto < 1080.
+- Cuarta vuelta (dueño, a «¿cómo conseguimos aún más fotos?»: «Sí, arrancá»): cuadros de **videos** de Pexels de BA. 543
+  videos revisados en hojas de cuadros → 161 tomas fijas (muchos videos eran de México, Santiago, Valdivia o Panamá y se
+  descartaron). No se guardan imágenes: `pexels-videos.json` guarda video + segundo y `auto-pieza.mjs` saca el cuadro en
+  4K/Full HD con ffmpeg al armar (`"cuadro"`). La clave de Pixabay ya existe en GitHub (`PIXABAY_API_KEY`, robot `banco-libre`).
   Flickr del Gobierno de la Ciudad (CC BY) quedó afuera: sin clave de API solo da 1024 px.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
