@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T16:35:35.074Z",
+  "fetchedAt": "2026-12-21T17:55:12.370Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
@@ -11,18 +11,18 @@
       "id": "18104348585556955",
       "caption": "¿Fragata o Corbeta? Dos barcos de Puerto Madero, cero tibios.\n\nA: la Fragata Sarmiento, botada en 1897, con 37 viajes alrededor del mundo.\nB: la Corbeta Uruguay",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
-        "reach": 25,
-        "views": 45,
+        "reach": 73,
+        "views": 84,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 7447,
-        "ig_reels_video_view_total_time": 193639
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 6641,
+        "ig_reels_video_view_total_time": 491466
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 162,
-        "views": 194,
+        "reach": 168,
+        "views": 198,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 6875,
-        "ig_reels_video_view_total_time": 1161987
+        "ig_reels_avg_watch_time": 7069,
+        "ig_reels_video_view_total_time": 1244309
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 675,
-        "views": 794,
-        "saved": 1,
+        "reach": 704,
+        "views": 822,
+        "saved": 2,
         "shares": 1,
-        "total_interactions": 11,
-        "ig_reels_avg_watch_time": 9545,
-        "ig_reels_video_view_total_time": 6748463
+        "total_interactions": 12,
+        "ig_reels_avg_watch_time": 9434,
+        "ig_reels_video_view_total_time": 6981516
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 191,
-        "views": 218,
+        "reach": 193,
+        "views": 221,
         "saved": 1,
         "shares": 1,
         "total_interactions": 8,
-        "ig_reels_avg_watch_time": 4940,
-        "ig_reels_video_view_total_time": 997963
+        "ig_reels_avg_watch_time": 4925,
+        "ig_reels_video_view_total_time": 1004801
       },
       "comments": [
         {
@@ -114,13 +114,13 @@
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 186,
-        "views": 205,
+        "reach": 188,
+        "views": 206,
         "saved": 0,
         "shares": 0,
         "total_interactions": 8,
-        "ig_reels_avg_watch_time": 6324,
-        "ig_reels_video_view_total_time": 1201618
+        "ig_reels_avg_watch_time": 6287,
+        "ig_reels_video_view_total_time": 1207105
       }
     },
     {
@@ -241,12 +241,12 @@
       "timestamp": "2026-12-19T15:31:11+0000",
       "insights": {
         "reach": 113,
-        "views": 133,
+        "views": 134,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4132,
-        "ig_reels_video_view_total_time": 483480
+        "ig_reels_avg_watch_time": 4110,
+        "ig_reels_video_view_total_time": 485054
       }
     },
     {
@@ -381,12 +381,12 @@
       "timestamp": "2026-12-18T18:33:28+0000",
       "insights": {
         "reach": 106,
-        "views": 129,
+        "views": 130,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4795,
-        "ig_reels_video_view_total_time": 565861
+        "ig_reels_avg_watch_time": 4915,
+        "ig_reels_video_view_total_time": 584951
       }
     },
     {

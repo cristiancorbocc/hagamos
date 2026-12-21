@@ -4,7 +4,7 @@
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
 - Muestra: 11 publicaciones; 8 con dato de retención; 8 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
-- Índice promedio de la cuenta: **15.38** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
+- Índice promedio de la cuenta: **15.39** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
@@ -17,7 +17,7 @@
 - Alcance por pieza (cuentas únicas, Instagram): **256**
 - Retención media: **17 %**
 - Guardados + compartidos + comentarios cada 1.000 vistas: **8.1**
-- Índice medio: **15.38**
+- Índice medio: **15.39**
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
@@ -30,7 +30,7 @@
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
 | 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1753 |
-| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2092 |
+| 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2093 |
 | 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.3 | 0 | 1 | 4 | 588 |
 | 2026-12-18-7 | render: placas | El mirador de la Galería Güemes | 11.2 | 2 | 1 | 0 | 397 |
 | 2026-12-19-3 | render: placas | 48 barrios | 2.2 | 0 | 0 | 0 | 505 |
@@ -63,7 +63,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 10 · score 16.92
+- voz elena · ALWAYS_ON · pruebas 10 · score 16.93
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -78,8 +78,8 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=8
-  - Rinde: moldes sin-sufrir (1.23, n=3) · ciudad-numeros (1.05, n=2); temas Paseos (1.05, n=5) · Historia y datos (1.05, n=2); turnos mañana (1.38, n=2); gancho número / lista (~648).
-  - Cambiar: moldes a-o-b (0.8, n=2); temas nada claro todavía; molde × tema a evitar a-o-b × Paseos (0.8, n=2).
+  - Rinde: moldes sin-sufrir (1.12, n=3) · ciudad-numeros (1.06, n=2); temas Historia y datos (1.06, n=2) · Paseos (1.04, n=5); turnos mañana (1.24, n=2); gancho número / lista (~648).
+  - Cambiar: moldes a-o-b (0.93, n=2); temas nada claro todavía; molde × tema a evitar a-o-b × Paseos (0.93, n=2).
 - **Facebook** · métrica seguidores · n=8
   - Rinde: moldes a-o-b (1.4, n=2) · sin-sufrir (1.17, n=3); temas Paseos (1.38, n=5); turnos mañana (1.4, n=2) · tarde (1.17, n=3); gancho sin comparar.
   - Cambiar: moldes ciudad-numeros (0.6, n=2); temas Historia y datos (0.6, n=2); molde × tema a evitar ciudad-numeros × Historia y datos (0.6, n=2).
@@ -87,7 +87,7 @@
   - Rinde: moldes a-o-b (1.13, n=2) · sin-sufrir (1.06, n=3); temas Paseos (1.13, n=5); turnos mañana (1.13, n=2) · tarde (1.06, n=3); gancho contraste (~308).
   - Cambiar: moldes ciudad-numeros (0.87, n=2); temas Historia y datos (0.87, n=2); molde × tema a evitar ciudad-numeros × Historia y datos (0.87, n=2).
 - **YouTube** · métrica seguidores · n=9
-  - Rinde: moldes ciudad-numeros (1.11, n=2); temas Historia y datos (1.11, n=2); turnos noche (1.14, n=3); gancho contraste (~448).
+  - Rinde: moldes ciudad-numeros (1.11, n=2); temas Historia y datos (1.11, n=2); turnos noche (1.14, n=3); gancho contraste (~449).
   - Cambiar: moldes a-o-b (0.86, n=2) · sin-sufrir (0.93, n=3); temas Paseos (0.86, n=5); molde × tema a evitar a-o-b × Paseos (0.86, n=2).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
@@ -101,7 +101,7 @@
 ## Seguidores: qué piezas los traen (2026-12-21)
 
 - 41 observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): sin-sufrir 38 % ↑ · a-o-b 36 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
-- Temas que más traen: Paseos (índice 1.12, n=25) · Historia y datos (índice 0.86, n=10) · Gratis (índice 0.79, n=5).
-- Turnos que más traen: mañana (índice 1.29, n=11) · tarde (índice 0.96, n=15) · noche (índice 0.81, n=15).
+- Moldes (peso para elegir el próximo): a-o-b 38 % ↑ · sin-sufrir 37 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
+- Temas que más traen: Paseos (índice 1.11, n=25) · Historia y datos (índice 0.86, n=10) · Gratis (índice 0.79, n=5).
+- Turnos que más traen: mañana (índice 1.25, n=11) · tarde (índice 1, n=15) · noche (índice 0.81, n=15).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).
