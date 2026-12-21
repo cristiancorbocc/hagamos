@@ -77,28 +77,6 @@
     "fetchedAt": "2026-12-10"
   },
   {
-    "id": "cur-escalandrum-piazzolla-74-centenario-2026",
-    "title": "Escalandrum presenta Piazzolla 74",
-    "description": "El sexteto de Pipi Piazzolla lleva al jazz las obras de su abuelo, tal como las grabó en vivo en el Teatro Colón. Gratis y al aire libre.",
-    "category": "Música",
-    "venue": "Anfiteatro del Parque Centenario",
-    "address": "Av. Leopoldo Marechal 832",
-    "barrio": "Caballito",
-    "lat": -34.6066,
-    "lng": -58.4357,
-    "free": true,
-    "start": "2026-12-13",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-13"
-    ],
-    "schedule": "Domingo 13 de diciembre a las 20 h. Entrada gratuita; se suspende por lluvia.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/escalandrum-presenta-piazzolla-74",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
-  },
-  {
     "id": "cur-buenos-aires-cumbia-club-ciudad-2026",
     "title": "Buenos Aires Cumbia",
     "description": "Festival de cumbia con varias bandas del género en el Club Ciudad de Buenos Aires, en Núñez.",
@@ -119,6 +97,28 @@
     "sourceName": "Agenda anual de la Ciudad · Linda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-10"
+  },
+  {
+    "id": "cur-escalandrum-piazzolla-74-centenario-2026",
+    "title": "Escalandrum presenta Piazzolla 74",
+    "description": "El sexteto de Pipi Piazzolla lleva al jazz las obras de su abuelo, tal como las grabó en vivo en el Teatro Colón. Gratis y al aire libre.",
+    "category": "Música",
+    "venue": "Anfiteatro del Parque Centenario",
+    "address": "Av. Leopoldo Marechal 832",
+    "barrio": "Caballito",
+    "lat": -34.6066,
+    "lng": -58.4357,
+    "free": true,
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-13"
+    ],
+    "schedule": "Domingo 13 de diciembre a las 20 h. Entrada gratuita; se suspende por lluvia.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/escalandrum-presenta-piazzolla-74",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-03"
   },
   {
     "id": "tba-1ehvya8",
@@ -215,26 +215,27 @@
     ]
   },
   {
-    "id": "cur-cardellino-a-la-carta-trastienda",
-    "title": "Cardellino: a la carta",
-    "description": "Cardellino presenta su show A la carta en La Trastienda.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-20",
+    "id": "cur-feria-kawaii-navidena-colegio-san-jose-2026",
+    "title": "Feria Kawaii: edición navideña",
+    "description": "Edición navideña de la Feria Kawaii, con puestos de emprendedores para ir armando los regalos. Dos días en Balvanera; también se entra por Bartolomé Mitre 2455.",
+    "category": "Feria",
+    "venue": "Colegio San José",
+    "address": "Azcuénaga 158",
+    "barrio": "Balvanera",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-19",
     "end": "2026-12-20",
     "days": [
+      "2026-12-19",
       "2026-12-20"
     ],
-    "schedule": "Domingo 20 de diciembre a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
+    "schedule": "Sábado 19 y domingo 20 de diciembre, de 12 a 19 h. Entrada libre.",
+    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/feriakawaii.arg/feria-kawaii-edicion-navidena/2026-12-19",
+    "sourceName": "Feria Kawaii Argentina (ficha en EZ Ferias)",
+    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
+    "fetchedAt": "2026-12-12"
   },
   {
     "id": "cur-fiesta-fa-c-art-media-2026",
@@ -259,50 +260,6 @@
     "fetchedAt": "2026-12-10"
   },
   {
-    "id": "cur-cerounno-vinyltracker-trastienda",
-    "title": "Cerounno: cierre de año en La Trastienda",
-    "description": "Show de cierre de año de Cerounno en La Trastienda, que comparte la noche con otro artista (el nombre figura en el sitio de la sala).",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-13",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-13"
-    ],
-    "schedule": "Domingo 13 de diciembre a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-bandalos-chinos-c-art-media-2026",
-    "title": "Bandalos Chinos",
-    "description": "La banda de pop de Beccar toca un domingo de diciembre en C Art Media, en Chacarita.",
-    "category": "Música",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-13",
-    "end": "2026-12-13",
-    "days": [
-      "2026-12-13"
-    ],
-    "schedule": "Domingo 13 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
-  },
-  {
     "id": "cur-feria-de-mataderos-20-dic-2026",
     "title": "Feria de Mataderos: domingo 20 de diciembre",
     "description": "Feria criolla de artesanías, comida regional y música en vivo, con más de 300 puestos. Si llueve se suspende.",
@@ -320,29 +277,6 @@
     "sourceName": "Linda · Gobierno de la Ciudad",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-feria-kawaii-navidena-colegio-san-jose-2026",
-    "title": "Feria Kawaii: edición navideña",
-    "description": "Edición navideña de la Feria Kawaii, con puestos de emprendedores para ir armando los regalos. Dos días en Balvanera; también se entra por Bartolomé Mitre 2455.",
-    "category": "Feria",
-    "venue": "Colegio San José",
-    "address": "Azcuénaga 158",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-19",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-19",
-      "2026-12-20"
-    ],
-    "schedule": "Sábado 19 y domingo 20 de diciembre, de 12 a 19 h. Entrada libre.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/feriakawaii.arg/feria-kawaii-edicion-navidena/2026-12-19",
-    "sourceName": "Feria Kawaii Argentina (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
   },
   {
     "id": "cur-paseo-de-navidad-plaza-sicilia-2026",
@@ -370,6 +304,28 @@
     "fetchedAt": "2026-12-20"
   },
   {
+    "id": "cur-bandalos-chinos-c-art-media-2026",
+    "title": "Bandalos Chinos",
+    "description": "La banda de pop de Beccar toca un domingo de diciembre en C Art Media, en Chacarita.",
+    "category": "Música",
+    "venue": "C Art Media",
+    "address": "Av. Corrientes 6271",
+    "barrio": "Chacarita",
+    "lat": -34.59061,
+    "lng": -58.44794,
+    "free": null,
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-13"
+    ],
+    "schedule": "Domingo 13 de diciembre. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
+    "sourceName": "Agenda anual de la Ciudad · Linda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-10"
+  },
+  {
     "id": "cur-candlelight-charly-aca",
     "title": "Candlelight: homenaje a Charly García en el Automóvil Club",
     "description": "Otra fecha del concierto a la luz de las velas con canciones de Charly García, esta vez en el Auditorio Carman del Automóvil Club Argentino, con dos funciones.",
@@ -391,6 +347,25 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08",
     "ticketUrl": "https://feverup.com/m/740231"
+  },
+  {
+    "id": "cur-random-navidad-centro-galicia-2026",
+    "title": "Random Navidad: edición gratuita",
+    "description": "Edición navideña y gratuita de Random en el Centro Galicia: una tarde de feria para recorrer puestos antes de las fiestas.",
+    "category": "Feria",
+    "venue": "Centro Galicia",
+    "address": "Bartolomé Mitre 2550",
+    "barrio": "Balvanera",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "schedule": "Domingo 20 de diciembre, de 12 a 20 h. Entrada libre.",
+    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/jigoku.eventos/random-navidad-edicion-gratuita/2026-12-20",
+    "sourceName": "Jigoku Producciones (ficha en EZ Ferias)",
+    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
+    "fetchedAt": "2026-12-12"
   },
   {
     "lat": null,
@@ -459,46 +434,24 @@
     "fetchedAt": "2026-12-16"
   },
   {
-    "id": "cur-candlelight-musica-ligera-asturiano",
-    "title": "Candlelight: De música ligera (Soda Stereo)",
-    "description": "Concierto de una hora a la luz de las velas con el repertorio que da nombre a la ficha, De música ligera, en el Centro Asturiano.",
+    "id": "allaccess-1qk09ar",
+    "title": "LA FRANELA",
+    "description": "",
     "category": "Música",
-    "venue": "Centro Asturiano de Buenos Aires",
-    "address": "Solís 475",
-    "barrio": "Monserrat",
-    "lat": -34.61445,
-    "lng": -58.39052,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 20:30 h. Dura una hora. Hay más fechas en enero y febrero en la ficha.",
-    "sourceUrl": "https://feverup.com/m/396299",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://feverup.com/m/396299"
-  },
-  {
-    "id": "cur-random-navidad-centro-galicia-2026",
-    "title": "Random Navidad: edición gratuita",
-    "description": "Edición navideña y gratuita de Random en el Centro Galicia: una tarde de feria para recorrer puestos antes de las fiestas.",
-    "category": "Feria",
-    "venue": "Centro Galicia",
-    "address": "Bartolomé Mitre 2550",
-    "barrio": "Balvanera",
+    "venue": "The Roxy Live",
+    "address": "Cnel. Niceto Vega 5542",
+    "barrio": "",
     "lat": null,
     "lng": null,
-    "free": true,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre, de 12 a 20 h. Entrada libre.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/jigoku.eventos/random-navidad-edicion-gratuita/2026-12-20",
-    "sourceName": "Jigoku Producciones (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
+    "free": null,
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "schedule": "sáb 19/12, 19:00 h. Entradas en AllAccess.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/la-franela",
+    "sourceName": "AllAccess",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-15",
+    "ticketUrl": "https://www.allaccess.com.ar/event/la-franela"
   },
   {
     "id": "cur-alejo-igoa-rescatando-la-navidad-movistar-arena",
@@ -547,6 +500,29 @@
     "ticketUrl": "https://livepass.com.ar/events/jaf-en-cafe-berlin-2026-12-20-20-30-00-0300"
   },
   {
+    "id": "cur-caballeros-de-la-quema-vorterix-diciembre",
+    "title": "Caballeros de la Quema despiden el año",
+    "description": "Dos noches de rock con los clásicos de la banda y temas de \"Fiesta de Zombis\", en Teatro Vorterix.",
+    "category": "Música",
+    "venue": "Teatro Vorterix",
+    "address": "Av. Federico Lacroze 3455",
+    "barrio": "Colegiales",
+    "lat": -34.58006,
+    "lng": -58.45101,
+    "free": null,
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "days": [
+      "2026-12-18",
+      "2026-12-19"
+    ],
+    "schedule": "Viernes 18 y sábado 19 de diciembre, a las 21 h.",
+    "sourceUrl": "https://www.allaccess.com.ar/event/caballeros-de-la-quema",
+    "sourceName": "AllAccess · Teatro Vorterix",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-09"
+  },
+  {
     "id": "cur-bom-lali-miranda-movistar-arena",
     "title": "BOM: Lali + Miranda! en el Movistar Arena",
     "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
@@ -568,26 +544,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-09",
     "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
-  },
-  {
-    "id": "allaccess-1qk09ar",
-    "title": "LA FRANELA",
-    "description": "",
-    "category": "Música",
-    "venue": "The Roxy Live",
-    "address": "Cnel. Niceto Vega 5542",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-19",
-    "end": "2026-12-19",
-    "schedule": "sáb 19/12, 19:00 h. Entradas en AllAccess.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/la-franela",
-    "sourceName": "AllAccess",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-15",
-    "ticketUrl": "https://www.allaccess.com.ar/event/la-franela"
   },
   {
     "lat": -34.6285618,
@@ -703,76 +659,6 @@
     "ticketUrl": "https://feverup.com/m/393111"
   },
   {
-    "id": "cur-caballeros-de-la-quema-vorterix-diciembre",
-    "title": "Caballeros de la Quema despiden el año",
-    "description": "Dos noches de rock con los clásicos de la banda y temas de \"Fiesta de Zombis\", en Teatro Vorterix.",
-    "category": "Música",
-    "venue": "Teatro Vorterix",
-    "address": "Av. Federico Lacroze 3455",
-    "barrio": "Colegiales",
-    "lat": -34.58006,
-    "lng": -58.45101,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-19",
-    "days": [
-      "2026-12-18",
-      "2026-12-19"
-    ],
-    "schedule": "Viernes 18 y sábado 19 de diciembre, a las 21 h.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/caballeros-de-la-quema",
-    "sourceName": "AllAccess · Teatro Vorterix",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09"
-  },
-  {
-    "id": "cur-ccr-pelicula-sorpresa",
-    "title": "Película sorpresa en el Recoleta",
-    "description": "Función con título secreto: se descubre en la sala. Para cinéfilos que se animan a lo inesperado.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/pelicula-sorpresa",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-beatles-para-chicos-bebop",
-    "title": "Beatles para chicos, por Nube 9",
-    "description": "Las canciones de los Beatles en versión para chicos, al mediodía de los sábados en un club de jazz. Plan de familia para cantar juntos.",
-    "category": "Infantil",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2026-12-19",
-    "days": [
-      "2026-12-05",
-      "2026-12-12",
-      "2026-12-19"
-    ],
-    "schedule": "Sábados 5, 12 y 19 de diciembre a las 13.",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/aa7bf0df-00f6-4c17-87e7-107c6065cf17"
-  },
-  {
     "id": "cur-candlelight-clasicos-rock-aca",
     "title": "Candlelight: clásicos del rock",
     "description": "Concierto de una hora a la luz de las velas con clásicos del rock, en el Auditorio Carman del Automóvil Club Argentino.",
@@ -815,27 +701,29 @@
     "fetchedAt": "2026-12-15"
   },
   {
-    "id": "cur-candlelight-hans-zimmer-xirgu",
-    "title": "Candlelight: lo mejor de Hans Zimmer",
-    "description": "Concierto a la luz de las velas con la música de Hans Zimmer, el compositor de bandas de sonido, en el Teatro Margarita Xirgu.",
-    "category": "Música",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
+    "id": "cur-beatles-para-chicos-bebop",
+    "title": "Beatles para chicos, por Nube 9",
+    "description": "Las canciones de los Beatles en versión para chicos, al mediodía de los sábados en un club de jazz. Plan de familia para cantar juntos.",
+    "category": "Infantil",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
     "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
+    "start": "2026-12-05",
+    "end": "2026-12-19",
     "days": [
-      "2026-12-17"
+      "2026-12-05",
+      "2026-12-12",
+      "2026-12-19"
     ],
-    "schedule": "Jueves 17 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
-    "sourceUrl": "https://feverup.com/m/364329",
-    "sourceName": "Fever",
+    "schedule": "Sábados 5, 12 y 19 de diciembre a las 13.",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/364329"
+    "fetchedAt": "2026-12-14",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/aa7bf0df-00f6-4c17-87e7-107c6065cf17"
   },
   {
     "id": "cur-candlelight-calamaro-aca",
@@ -878,5 +766,117 @@
     "sourceName": "Café Vinilo",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14"
+  },
+  {
+    "id": "cur-candlelight-musica-ligera-asturiano",
+    "title": "Candlelight: De música ligera (Soda Stereo)",
+    "description": "Concierto de una hora a la luz de las velas con el repertorio que da nombre a la ficha, De música ligera, en el Centro Asturiano.",
+    "category": "Música",
+    "venue": "Centro Asturiano de Buenos Aires",
+    "address": "Solís 475",
+    "barrio": "Monserrat",
+    "lat": -34.61445,
+    "lng": -58.39052,
+    "free": null,
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "days": [
+      "2026-12-20"
+    ],
+    "schedule": "Domingo 20 de diciembre a las 20:30 h. Dura una hora. Hay más fechas en enero y febrero en la ficha.",
+    "sourceUrl": "https://feverup.com/m/396299",
+    "sourceName": "Fever",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-20",
+    "ticketUrl": "https://feverup.com/m/396299"
+  },
+  {
+    "id": "cur-cardellino-a-la-carta-trastienda",
+    "title": "Cardellino: a la carta",
+    "description": "Cardellino presenta su show A la carta en La Trastienda.",
+    "category": "Música",
+    "venue": "La Trastienda",
+    "address": "Balcarce 460",
+    "barrio": "Monserrat",
+    "lat": -34.61311,
+    "lng": -58.37058,
+    "free": null,
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "days": [
+      "2026-12-20"
+    ],
+    "schedule": "Domingo 20 de diciembre a las 21 h.",
+    "sourceUrl": "https://www.latrastienda.com/",
+    "sourceName": "La Trastienda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08"
+  },
+  {
+    "id": "cur-ccr-pelicula-sorpresa",
+    "title": "Película sorpresa en el Recoleta",
+    "description": "Función con título secreto: se descubre en la sala. Para cinéfilos que se animan a lo inesperado.",
+    "category": "Cine",
+    "venue": "Cine del Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": -34.5863,
+    "lng": -58.39251,
+    "free": true,
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "days": [
+      "2026-12-20"
+    ],
+    "schedule": "Domingo 20 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
+    "sourceUrl": "https://buenosaires.gob.ar/descubrir/pelicula-sorpresa",
+    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-20"
+  },
+  {
+    "id": "cur-candlelight-hans-zimmer-xirgu",
+    "title": "Candlelight: lo mejor de Hans Zimmer",
+    "description": "Concierto a la luz de las velas con la música de Hans Zimmer, el compositor de bandas de sonido, en el Teatro Margarita Xirgu.",
+    "category": "Música",
+    "venue": "Teatro Margarita Xirgu",
+    "address": "Chacabuco 875",
+    "barrio": "San Telmo",
+    "lat": -34.61823,
+    "lng": -58.37593,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre a las 21:30 h en el Teatro Margarita Xirgu. Dura una hora.",
+    "sourceUrl": "https://feverup.com/m/364329",
+    "sourceName": "Fever",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08",
+    "ticketUrl": "https://feverup.com/m/364329"
+  },
+  {
+    "id": "cur-cerounno-vinyltracker-trastienda",
+    "title": "Cerounno: cierre de año en La Trastienda",
+    "description": "Show de cierre de año de Cerounno en La Trastienda, que comparte la noche con otro artista (el nombre figura en el sitio de la sala).",
+    "category": "Música",
+    "venue": "La Trastienda",
+    "address": "Balcarce 460",
+    "barrio": "Monserrat",
+    "lat": -34.61311,
+    "lng": -58.37058,
+    "free": null,
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "days": [
+      "2026-12-13"
+    ],
+    "schedule": "Domingo 13 de diciembre a las 21 h.",
+    "sourceUrl": "https://www.latrastienda.com/",
+    "sourceName": "La Trastienda",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-08"
   }
 ]
