@@ -166,21 +166,27 @@ export const fichasEntradasBa = (xml: string): string[] => [
 /** Una ficha: título, los próximos días que muestra el selector, hora, sala y dirección. */
 export function importEntradasBa(html: string, url: string, hoy: string): LecturaAgenda {
   const original = limpio(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1], 120);
-  const titulo = original.replace(/\s*\(particular\)\s*/i, ' ').trim();
+  // "BALLET El Cascanueces": el rubro va pegado adelante en mayúsculas; "(Particular)" es el tipo de entrada.
+  const titulo = original.replace(/^(BALLET|[ÓO]PERA|CONCIERTO)\s+(?=\S)/, '').replace(/\s*\(particular\)\s*/i, ' ').trim();
   const rechazo = (reason: string) => informe(1, [], [{ title: titulo, reason }]);
   if (!titulo) return rechazo('sin título');
   // Turnos para escuelas e instituciones: no son un plan para el público.
   if (/instituci[oó]n|educativ|escuela|colegio/i.test(titulo)) return rechazo('solo para instituciones');
+  // La entrada general de un museo o cementerio: el lugar ya está en Lugares, no es un plan de agenda.
+  if (/^visitas? diarias?$/i.test(titulo)) return rechazo('entrada general de un lugar');
+  const espacio = limpio(/href="\/espacios\/\d+"[^>]*>([\s\S]*?)<\/a>/.exec(html)?.[1], 80);
   const direccion = limpio(/Ubicaci[oó]n<\/strong><\/p><p>([\s\S]*?)<br/.exec(html)?.[1], 100).replace(/^boleter[ií]a:\s*/i, '');
   const funciones: Funcion[] = [];
   for (const tarjeta of html.split(/<div class="fecha-card/).slice(1)) {
     const de = (clase: string) => limpio(new RegExp(`<div class="${clase}[^"]*">([^<]*)<`).exec(tarjeta)?.[1]);
     const dia = Number(de('dia-numero'));
     const mes = MESES.indexOf(de('dia-nombre').toLowerCase()) + 1;
-    const sala = de('sala-nombre').split('|')[0]!.trim();
+    const publicada = de('sala-nombre').split('|')[0]!.replace(/^mapa /i, '').trim();
+    // "Sala 0-3" o "Cine" solos no dicen dónde es: va el espacio de la ficha.
+    const sala = /^(sala|cine|auditorio|microcine)\b(?! .*(museo|teatro|centro))/i.test(publicada) ? espacio : publicada;
     if (!dia || !mes || !sala) continue;
-    const generico = /^visita (diaria|guiada|general)$/i.test(titulo);
-    const deTitulo = normalizeCategory(titulo);
+    const generico = /^visita (guiada|general)$/i.test(titulo);
+    const deTitulo = normalizeCategory(original);
     funciones.push({
       titulo: generico ? `${titulo} en ${sala}` : titulo,
       dia: proximo(dia, mes, hoy),
@@ -188,7 +194,7 @@ export function importEntradasBa(html: string, url: string, hoy: string): Lectur
       venue: sala,
       direccion: /\d/.test(direccion) ? direccion : '',
       barrio: '',
-      categoria: /^visita/i.test(titulo) ? 'Paseo' : deTitulo !== 'Otros' ? deTitulo : /^teatro col[oó]n/i.test(sala) ? 'Música' : 'Otros',
+      categoria: /^visita|mirador|recorrido/i.test(titulo) ? 'Paseo' : deTitulo !== 'Otros' ? deTitulo : /^teatro col[oó]n/i.test(sala) ? 'Música' : 'Otros',
       descripcion: '',
       url,
     });

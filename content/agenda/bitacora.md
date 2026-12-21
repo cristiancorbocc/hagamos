@@ -7,9 +7,8 @@ Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. L
 
 Desde el 21/12/2026:
 
-- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `teatrina-10h1ob5` (hasta el 22/12/2026).
-- Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `teatrina-1knleyp` (hasta el 22/12/2026).
-- Filarmónica de Buenos Aires: 80 años, una celebración: se ve `cur-filarmonica-80-anos-colon` (hasta el 21/12/2026); queda oculta `teatrina-kx8mev` (hasta el 21/12/2026).
+- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `entradasba-4gysyu` (hasta el 26/12/2026).
+- Colón para Niños: se ve `entradasba-w9u1l` (hasta el 22/12/2026); queda oculta `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026).
 - Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli: se ve `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026); queda oculta `teatrina-1trm47h` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-1lmmoq2` (hasta el 21/12/2026).
 - Disney Celebra: una Navidad inolvidable: se ve `cur-disney-celebra-navidad-movistar-arena` (hasta el 23/12/2026); queda oculta `teatrina-f29q3m` (hasta el 22/12/2026).
@@ -25,7 +24,7 @@ Desde el 21/12/2026:
 - Candlelight: Las cuatro estaciones de Vivaldi: se ve `cur-candlelight-vivaldi-xirgu` (hasta el 27/12/2026); queda oculta `teatrina-12os2vz` (hasta el 27/12/2026).
 - Candlelight: Queen vs. The Beatles: se ve `cur-candlelight-queen-beatles-xirgu` (hasta el 27/12/2026); queda oculta `teatrina-w3o5w6` (hasta el 27/12/2026).
 - Candlelight: El Señor de los Anillos: se ve `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027); queda oculta `teatrina-wic2if` (hasta el 02/01/2027).
-- Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `teatrina-g9gv8f` (hasta el 27/12/2026).
+- Ballet of Lights: La Bella Durmiente: se ve `konex-1onobtz` (hasta el 31/01/2027); queda oculta `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027).
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
 - Espectáculo de tango en Café de los Angelitos: se ve `cur-tango-cafe-de-los-angelitos` (hasta el 02/02/2027); queda oculta `teatrina-l7x41s` (hasta el 21/12/2026).
 - Espectáculo de tango en El Viejo Almacén: se ve `cur-tango-el-viejo-almacen` (hasta el 05/02/2027); queda oculta `teatrina-16stqee` (hasta el 21/12/2026).
@@ -34,7 +33,7 @@ Desde el 21/12/2026:
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Estelares: Constelación de canciones: se ve `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026); queda oculta `teatrina-gn8995` (hasta el 27/12/2026).
-- La Bomba de Tiempo: los lunes en el Konex: se ve `cur-la-bomba-de-tiempo-konex-2026` (hasta el 28/12/2026); queda oculta `teatrina-pa2q3y` (hasta el 21/12/2026).
+- La Bomba de Tiempo: se ve `konex-1n2me1z` (hasta el 22/02/2027); queda oculta `cur-la-bomba-de-tiempo-konex-2026` (hasta el 28/12/2026).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
 - Baglietto + Vitale en el Auditorio de Belgrano: se ve `cur-baglietto-vitale-auditorio-belgrano` (hasta el 26/12/2026); queda oculta `teatrina-1ai8tap` (hasta el 26/12/2026).
@@ -53,7 +52,25 @@ Desde el 21/12/2026:
 - Lago Porteño Tango en el Teatro Santa María: se ve `cur-lago-porteno-tango-teatro-santa-maria` (hasta el 09/01/2027); queda oculta `teatrina-14m6wvm` (hasta el 09/01/2027).
 - Fiesta Pixie, fin de año en Niceto Bar: se ve `cur-fiesta-pixie-fin-de-ano-niceto-bar-2026` (hasta el 26/12/2026); queda oculta `venti-19lgo58` (hasta el 26/12/2026).
 - Club 69, Año Nuevo en Niceto: se ve `cur-club-69-ano-nuevo-niceto-2026` (hasta el 31/12/2026); queda oculta `venti-1yi83yp` (hasta el 31/12/2026).
-- Tangotica: se ve `cur-milonga-tangotica-milonga` (hasta el 20/01/2027); queda oculta `teatrina-h0m0gf` (hasta el 22/12/2026).
+- Muy Lunes Tango: se ve `cur-milonga-muy-lunes-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-1f4bx2y` (hasta el 28/12/2026).
+- Milonga de Lucy: se ve `cur-milonga-milonga-de-lucy` (hasta el 20/01/2027); queda oculta `hoymilonga-1c5oieq` (hasta el 28/12/2026).
+- El Motivo Tango: se ve `cur-milonga-el-motivo-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-1ukx03` (hasta el 28/12/2026).
+- Champagne Tango Club: se ve `cur-milonga-champagne-tango-club` (hasta el 20/01/2027); queda oculta `hoymilonga-rp0vxy` (hasta el 28/12/2026).
+- Milonga Práctica de los Lunes: se ve `cur-milonga-practica-de-los-lunes` (hasta el 20/01/2027); queda oculta `hoymilonga-1tukiae` (hasta el 28/12/2026).
+- Muy Martes Tango: se ve `cur-milonga-muy-martes-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-4wnhzz` (hasta el 22/12/2026).
+- La Yuyú Milonga Informal: se ve `cur-milonga-la-yuyu-milonga-informal` (hasta el 20/01/2027); queda oculta `hoymilonga-sh8vq3` (hasta el 22/12/2026).
+- Tangotica: se ve `cur-milonga-tangotica-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1w40edv` (hasta el 22/12/2026).
+- Milonga Cachirulo: se ve `cur-milonga-milonga-cachirulo` (hasta el 20/01/2027); queda oculta `hoymilonga-j3ty4s` (hasta el 26/12/2026).
+- Río de Tango: se ve `cur-milonga-rio-de-tango` (hasta el 20/01/2027); queda oculta `hoymilonga-12myk03` (hasta el 22/12/2026).
+- La Cachivachería Milonga: se ve `cur-milonga-la-cachivacheria-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-ckah6t` (hasta el 23/12/2026).
+- Tango Bar: se ve `cur-milonga-tango-bar-zorzal` (hasta el 20/01/2027); queda oculta `hoymilonga-1sndl91` (hasta el 23/12/2026).
+- Barajando: se ve `cur-milonga-barajando-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-w9vgym` (hasta el 23/12/2026).
+- Milonga en Lo de Balmaceda: se ve `cur-milonga-milonga-lo-de-balmaceda` (hasta el 20/01/2027); queda oculta `hoymilonga-ptay77` (hasta el 23/12/2026).
+- Milonga Techos Azules: se ve `cur-milonga-milonga-techos-azules` (hasta el 20/01/2027); queda oculta `hoymilonga-1ma0l67` (hasta el 27/12/2026).
+- La Porteña Milonga: se ve `cur-milonga-la-portena-milonga` (hasta el 20/01/2027); queda oculta `hoymilonga-1s5qlrq` (hasta el 27/12/2026).
+- Milonga La Chiflada: se ve `cur-milonga-milonga-la-chiflada` (hasta el 20/01/2027); queda oculta `hoymilonga-1g5el61` (hasta el 27/12/2026).
+- Milonga Sueño Porteño: se ve `cur-milonga-milonga-sueno-porteno` (hasta el 20/01/2027); queda oculta `hoymilonga-8ysxsw` (hasta el 27/12/2026).
+- Milonga de los Domingos: se ve `cur-milonga-milonga-de-los-domingos-el-beso` (hasta el 20/01/2027); queda oculta `hoymilonga-1ykged6` (hasta el 27/12/2026).
 <!-- /repetidos -->
 
 

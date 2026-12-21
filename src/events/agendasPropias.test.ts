@@ -46,8 +46,12 @@ describe('Entradas BA', () => {
     expect(events[0]).toMatchObject({ title: 'Visita Cementerio de la Recoleta', category: 'Paseo', address: 'Junín 1760', days: ['2026-12-22', '2027-01-03'], ticketUrl: URL_BA });
   });
 
-  it('un título genérico suma el lugar y lo que es para escuelas no entra', () => {
-    expect(importEntradasBa(ficha('Visita Diaria', tarjeta(23, 'DICIEMBRE', 'Museo Luis Perlotti')), URL_BA, HOY).events[0]!.title).toBe('Visita Diaria en Museo Luis Perlotti');
+  it('un título genérico suma el lugar; ni las escuelas ni la entrada general de un museo entran', () => {
+    expect(importEntradasBa(ficha('Visita Guiada', tarjeta(23, 'DICIEMBRE', 'Mapa Museo Quinquela')), URL_BA, HOY).events[0]!.title).toBe('Visita Guiada en Museo Quinquela');
+    expect(importEntradasBa(ficha('Visita Diaria', tarjeta(23, 'DICIEMBRE', 'Museo Luis Perlotti')), URL_BA, HOY).events).toEqual([]);
+    expect(importEntradasBa(ficha('BALLET El Cascanueces', tarjeta(23, 'DICIEMBRE', 'Teatro Colón')), URL_BA, HOY).events[0]).toMatchObject({ title: 'El Cascanueces', category: 'Danza' });
+    const rutas = importEntradasBa(`<a href="/espacios/12">Centro Cultural Recoleta</a>${ficha('Rutas salvajes', tarjeta(26, 'DICIEMBRE', 'Cine'))}`, URL_BA, HOY);
+    expect(rutas.events[0]!.venue).toBe('Centro Cultural Recoleta');
     expect(importEntradasBa(ficha('Instituciones Educativas', tarjeta(23, 'DICIEMBRE', 'Museo')), URL_BA, HOY).events).toEqual([]);
   });
 

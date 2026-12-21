@@ -103,3 +103,14 @@ Posibles duplicados a mirar antes de cargar: Dobla Jam, La Rueda, Mirador Plaza 
 
 **No existen con evidencia (no inventar):** lanzamiento de hachas y archery tag en la Ciudad; minigolf aparte de Ronda;
 bares gamer o de cómics, shuffleboard o dardos con concepto. Volver a buscar en enero.
+
+## Sondeo de fuentes del 21/12/2026 (noche): qué puede leer el robot solo
+
+238 direcciones probadas con el robot propio (sin Firecrawl, respetando robots.txt); respondieron 127.
+
+- **Conectadas** (`src/events/agendasPropias.ts` y `boleterias.ts`): Hoy Milonga, Entradas BA, Konex, Biblioteca Nacional, Flashpass.
+- **Con fechas a la vista, para el curador** (pocas por mes, no justifican un lector): La Rural (`/evento/<slug>`: "Fecha: …"),
+  Museo Moderno (`/agenda/`), Museo Histórico Nacional (`/actividades`), Teatro Coliseo (portada), CCC (portada), Teatro Ciego (`/carteleratc/`).
+- **Próximos candidatos a lector:** Teatro Cervantes, Casa del Bicentenario y Timbre 4 (falta medir cuántos planes suman).
+- **No se dejan leer:** Plateanet y Tuentrada (rechazan robots), EntradaUno (solo con JavaScript), Movistar Arena (400).
+- **Sin nada nuevo:** Palacio Libertad publica 42 bloques, pero son 12 muestras repetidas que ya tenemos; Livepass ya está leída casi entera.
