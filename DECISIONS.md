@@ -7,6 +7,12 @@
 - El 23/12: 6 moldes distintos (Gratis y bueno, A o B, Sin sufrir, Mito, Escapada, Números), música de Incompetech sin usar (Cyborg Ninja, Danger Storm, Fast Talkin, Space Fighter Loop, Metalmania, Severe Tire Damage), cortes para TikTok y YouTube. Datos leídos el 21/12 vía Firecrawl en turismo.buenosaires.gob.ar, Trenes Argentinos (horario Alejandro Korn - Chascomús del 12/12/2026), El Día, Zona Norte Diario y el sitio del Museo de Arte Tigre. Primero había elegido Chascomús, La Ideal y El Tokio contra London City: `sin-repetir.mjs` los frenó (lugar en los últimos 30 días y bares notables ya usados en la semana).
 - 2 de 6 piezas mandan a `/agenda/navidad` (validate lo pide a 2 días de Navidad): la de las 08:00 y la de las 15:30.
 
+## Boardbuster: mail correcto del reporte semanal (21/12/2026, dueño: «Cambiá el mail del reporte semanal de Boardbuster a boardbuster.ar@gmail.com… No reenvíes el reporte de hoy»)
+
+- El envío del 21/12 9:07 fue a boatdbuster.ar@gmail.com (con t) y Gmail lo rebotó: esa cuenta no existe.
+- La dirección buena es boardbuster.ar@gmail.com. Quedó en el anunciantes.json privado, en la tarea `che-hagamos-reporte-boardbuster` y en la ficha del Drive (Comercial / 03 Anunciantes).
+- El reporte del 16 al 20/12 no se reenvía; el registro de envíos lo marca como hecho. El próximo sale el lunes 28/12.
+
 ## Redes: las fotos de los videos ya no pasan a cada golpe (21/12/2026, dueño: «Los usuarios se quejan que pasas muy rápido las fotos generando un efecto molesto. El ritmo de los videos están ok, pero las fotos no tienen que moverse tan rápido. Modificá todos los videos a partir de la tanda de hoy a las 12.30»)
 
 - Motivo: comentarios en Instagram («¿Hace falta ese efecto horrible?»). Los montajes cambiaban de foto en cada golpe o medio golpe (0,25 a 0,5 s).
