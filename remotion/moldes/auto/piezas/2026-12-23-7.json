@@ -408,12 +408,36 @@
    "rate": "+8%",
    "segmentos": [
     {
+     "k": "intro",
+     "texto": "¿Fierrero? Tres del Autódromo. Contá cuántas acertás."
+    },
+    {
+     "k": "c1",
+     "texto": "¿Siempre se llamó Gálvez? ¿Mito o verdad?"
+    },
+    {
      "k": "v1",
-     "texto": "Mito. Se inauguró el nueve de marzo de 1952 como Diecisiete de Octubre. Después fue Alfredo Gálvez, y en 2008 sumó a su hermano Oscar."
+     "texto": "Mito. En 1952 era Diecisiete de Octubre."
+    },
+    {
+     "k": "c2",
+     "texto": "¿Lo construyeron sobre un bañado? ¿Mito o verdad?"
+    },
+    {
+     "k": "v2",
+     "texto": "Verdad. Y en 2016 hallaron cerca restos arqueológicos."
+    },
+    {
+     "k": "c3",
+     "texto": "¿Reutemann ganó el día de su cumple? ¿Mito o verdad?"
+    },
+    {
+     "k": "v3",
+     "texto": "Mito. En 1980 no ganó."
     },
     {
      "k": "fin",
-     "texto": "Ahí también debutó Alain Prost, en 1980. Contá en comentarios cuántas acertaste. Suscribite y mirá el próximo."
+     "texto": "¿Cuántas acertaste? Suscribite."
     },
     {
      "k": "cierre",
