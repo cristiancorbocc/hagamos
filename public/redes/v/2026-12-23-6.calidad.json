@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3953357,
+  "bitrate": 3951973,
   "seconds": 34.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "sin-sufrir",
     "musica": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-21T15:23:15.475Z",
+  "at": "2026-12-21T16:24:40.906Z",
   "ok": true,
   "problems": [],
-  "sha256": "013fa78f48224b5461800eec10e1de094713460461214f2b0de8be136c4637ae"
+  "sha256": "7040cd44b0e0c5ffdc4f31b992a71a7e38919fdc91469b771e1d4a14f7bdc557"
 }
