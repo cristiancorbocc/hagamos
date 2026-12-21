@@ -1,18 +1,18 @@
 {
  "generado": "2026-12-21",
- "observaciones": 46,
+ "observaciones": 51,
  "directas": 0,
  "moldes": {
   "se-termina": {
-   "peso": 0.023,
-   "n": 0,
-   "indice": null,
-   "estado": "explorar (pocos datos)"
+   "peso": 0.282,
+   "n": 5,
+   "indice": 1.2,
+   "estado": "explotar"
   },
   "gratis-y-bueno": {
    "peso": 0.023,
    "n": 5,
-   "indice": 0.78,
+   "indice": 0.81,
    "estado": "explorar (rinde menos)"
   },
   "historia-detras": {
@@ -46,9 +46,9 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.265,
+   "peso": 0.241,
    "n": 10,
-   "indice": 1.07,
+   "indice": 1.01,
    "estado": "explotar"
   },
   "barrio-que-no": {
@@ -58,15 +58,15 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.253,
+   "peso": 0.023,
    "n": 15,
-   "indice": 1.02,
-   "estado": "explotar"
+   "indice": 0.93,
+   "estado": "explorar (rinde menos)"
   },
   "ciudad-numeros": {
-   "peso": 0.251,
+   "peso": 0.246,
    "n": 15,
-   "indice": 1.01,
+   "indice": 1.03,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -78,47 +78,52 @@
   "marca": {
    "peso": 0.023,
    "n": 1,
-   "indice": 1.11,
+   "indice": 1.14,
    "estado": "explorar (pocos datos)"
   }
  },
  "temas": {
   "Paseos": {
    "n": 25,
-   "seguidores": 8,
-   "indice": 1.04
+   "seguidores": 6.3,
+   "indice": 0.96
   },
   "Historia y datos": {
    "n": 15,
    "seguidores": 4.7,
-   "indice": 1.01
+   "indice": 1.03
   },
   "Gratis": {
    "n": 5,
    "seguidores": 0.9,
-   "indice": 0.78
+   "indice": 0.81
   },
   "Marca": {
    "n": 1,
    "seguidores": 0.4,
-   "indice": 1.11
+   "indice": 1.14
+  },
+  "Agenda": {
+   "n": 5,
+   "seguidores": 1.8,
+   "indice": 1.2
   }
  },
  "turnos": {
   "mañana": {
    "n": 11,
-   "seguidores": 4.3,
-   "indice": 1.17
+   "seguidores": 3.1,
+   "indice": 1.05
   },
   "noche": {
-   "n": 15,
-   "seguidores": 3.8,
-   "indice": 0.8
+   "n": 20,
+   "seguidores": 5.6,
+   "indice": 0.95
   },
   "tarde": {
    "n": 20,
-   "seguidores": 5.9,
-   "indice": 1.05
+   "seguidores": 5.4,
+   "indice": 1.02
   }
  }
 }

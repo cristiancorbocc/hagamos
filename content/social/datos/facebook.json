@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-21T20:48:48.168Z",
+  "fetchedAt": "2026-12-21T21:35:42.039Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112536799566504",
+      "createdAt": "2026-12-21T21:34:39+0000",
+      "url": "https://www.facebook.com/reel/1880470560042483/",
+      "text": "Tres planes que se terminan esta semana:\nUn sueño navideño en el Colón (martes 22), Agujeros negros en el Planetario (hasta el jueves 24) y la Colección Amalita",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112499473566504",
       "createdAt": "2026-12-21T18:34:53+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-18T18:34:09+0000",
       "url": "https://www.facebook.com/reel/1784452549975450/",
       "text": "Buenos Aires tiene 90 Bares Notables, según la Ciudad:\neste año se sumaron 12, del Café Rivas en San Telmo al Cortázar en Almagro. ¿Cuántos te faltan? https://w",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111322051566504",
-      "createdAt": "2026-12-18T15:32:14+0000",
-      "url": "https://www.facebook.com/reel/2433370520738395/",
-      "text": "¿Güerrín o El Cuartito? A: Güerrín, en Corrientes desde 1932. B: El Cuartito, en Talcahuano desde 1934. Comentá A o B.\nLas dos pizzerías: https://www.chehagamos",
       "reactions": 0,
       "comments": 0,
       "shares": 0

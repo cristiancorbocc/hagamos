@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T20:48:45.915Z",
+  "fetchedAt": "2026-12-21T21:33:26.271Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
@@ -16,31 +16,31 @@
       "permalink": "https://www.instagram.com/reel/DhOIb69qCV6/",
       "timestamp": "2026-12-21T18:34:15+0000",
       "insights": {
-        "reach": 55,
-        "views": 65,
+        "reach": 60,
+        "views": 68,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 5105,
-        "ig_reels_video_view_total_time": 291039
+        "ig_reels_avg_watch_time": 5959,
+        "ig_reels_video_view_total_time": 363510
       }
     },
     {
       "id": "18104348585556955",
       "caption": "¿Fragata o Corbeta? Dos barcos de Puerto Madero, cero tibios.\n\nA: la Fragata Sarmiento, botada en 1897, con 37 viajes alrededor del mundo.\nB: la Corbeta Uruguay",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
-        "reach": 99,
-        "views": 113,
+        "reach": 100,
+        "views": 114,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6636,
-        "ig_reels_video_view_total_time": 683584
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 6882,
+        "ig_reels_video_view_total_time": 715819
       }
     },
     {
@@ -52,32 +52,40 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 178,
-        "views": 209,
+        "reach": 181,
+        "views": 213,
         "saved": 0,
         "shares": 1,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6959,
-        "ig_reels_video_view_total_time": 1287497
+        "ig_reels_avg_watch_time": 6881,
+        "ig_reels_video_view_total_time": 1300665
       }
     },
     {
       "id": "18134692744699105",
       "caption": "¿La Rivadavia, la más larga del mundo? Mentira. Mide 35 km, de Plaza de Mayo a Moreno, y la más larga es otra, según Guinness.\n\nEn la Ciudad cruza diez barrios,",
-      "comments_count": 0,
+      "comments_count": 1,
       "like_count": 9,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 720,
-        "views": 845,
+        "reach": 723,
+        "views": 852,
         "saved": 2,
         "shares": 1,
-        "total_interactions": 12,
-        "ig_reels_avg_watch_time": 9419,
-        "ig_reels_video_view_total_time": 7187168
-      }
+        "total_interactions": 13,
+        "ig_reels_avg_watch_time": 9426,
+        "ig_reels_video_view_total_time": 7220762
+      },
+      "comments": [
+        {
+          "id": "17915926272310415",
+          "text": "Mira un mapa y fijate que después es ruta 7",
+          "timestamp": "2026-12-21T21:26:21+0000",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "18140034367676214",
@@ -106,13 +114,13 @@
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 195,
-        "views": 223,
+        "reach": 198,
+        "views": 226,
         "saved": 1,
         "shares": 1,
         "total_interactions": 8,
-        "ig_reels_avg_watch_time": 4898,
-        "ig_reels_video_view_total_time": 1009017
+        "ig_reels_avg_watch_time": 5042,
+        "ig_reels_video_view_total_time": 1053840
       },
       "comments": [
         {

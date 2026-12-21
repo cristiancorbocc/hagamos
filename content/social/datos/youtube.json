@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-21T20:48:48.992Z",
+  "fetchedAt": "2026-12-21T21:35:42.750Z",
   "account": {
     "viewCount": "14494",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "116"
+    "videoCount": "117"
   },
   "videos": [
+    {
+      "id": "z-UVmIGlVDQ",
+      "title": "3 planes que se terminan esta semana en Buenos Aires #Shorts",
+      "publishedAt": "2026-12-21T21:34:46Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "X5K2xZFw1us",
       "title": "El Edificio Kavanagh en números: 120 metros en Retiro #Shorts",
@@ -23,7 +34,7 @@
       "title": "¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts",
       "publishedAt": "2026-12-21T15:31:05Z",
       "privacy": "public",
-      "viewCount": "19",
+      "viewCount": "24",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -34,7 +45,7 @@
       "title": "Un ataúd egipcio en Monserrat: el museo de la UBA #Shorts",
       "publishedAt": "2026-12-21T11:01:24Z",
       "privacy": "public",
-      "viewCount": "18",
+      "viewCount": "16",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts",
       "publishedAt": "2026-12-21T01:00:25Z",
       "privacy": "public",
-      "viewCount": "49",
+      "viewCount": "47",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "El Planetario sin sufrir: cómo ir y sacar entradas #Shorts",
       "publishedAt": "2026-12-20T21:31:54Z",
       "privacy": "public",
-      "viewCount": "57",
+      "viewCount": "63",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -89,7 +100,7 @@
       "title": "¿Parque Centenario o Parque Rivadavia? #Shorts",
       "publishedAt": "2026-12-20T15:32:05Z",
       "privacy": "public",
-      "viewCount": "54",
+      "viewCount": "55",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -111,7 +122,7 @@
       "title": "La feria de Plaza Francia, sin sufrir #Shorts",
       "publishedAt": "2026-12-20T11:00:59Z",
       "privacy": "public",
-      "viewCount": "104",
+      "viewCount": "107",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -247,17 +258,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "N6b5Nmk8g4Y",
-      "title": "El mirador escondido de la Galería Güemes #Shorts",
-      "publishedAt": "2026-12-18T21:32:39Z",
-      "privacy": "public",
-      "viewCount": "67",
-      "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
     }
   ]
 }

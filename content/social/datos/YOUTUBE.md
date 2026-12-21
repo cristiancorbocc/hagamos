@@ -5,7 +5,7 @@
 - Muestra: 14 Shorts; promedio de la cuenta **158 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (203 vistas, n=9); menos **26 a 40 s** (125, n=3).
+- Duración: más **más de 40 s** (221 vistas, n=8); menos **26 a 40 s** (110, n=4).
 - Cómo arranca el título: más **pregunta** (165 vistas, n=6); menos **otro** (136, n=7).
 - Momento en el título: más **sin momento** (190 vistas, n=11); menos **con momento** (42, n=3).
 
@@ -26,8 +26,8 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| más de 40 s | 9 | 203 | 3.1 |
-| 26 a 40 s | 3 | 125 | 1 |
+| más de 40 s | 8 | 221 | 3.5 |
+| 26 a 40 s | 4 | 110 | 0.8 |
 | sin dato | 2 (poco) | 4 | 0 |
 
 ## Cómo arranca el título
