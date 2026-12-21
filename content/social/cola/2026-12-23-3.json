@@ -1,82 +1,82 @@
 {
- "date": "2026-12-23",
- "publishAt": "08:00",
- "pillar": "Gratis",
- "molde": "gratis-y-bueno",
- "estilo": "foto",
- "music": "ninguna",
- "youtube": {
-  "title": "Recoleta, Palermo y Colegiales: 3 planes gratis #Shorts",
-  "description": "La Feria Plaza Houssay en Recoleta, los pasajes de arte urbano de Palermo Soho y la Plaza Mafalda en Colegiales: tres planes gratis para esta semana. Confirmá días en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Matias Garabedian (CC BY-SA 2.0), Silvanro (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons."
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "A",
-  "variante": "foto-velo"
- },
- "link": "https://www.chehagamos.com/agenda/navidad",
- "piezaDelDueno": {
-  "aprobada": "2026-12-21",
-  "que": "Molde 2 «Gratis y bueno» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Feria Plaza Houssay, pasajes de arte urbano de Palermo Soho y Plaza Mafalda.",
-  "musica": "Música: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-houssay",
-  "https://turismo.buenosaires.gob.ar/es/bapictour/selfies-imperdibles",
-  "https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "3 planes gratis esta semana",
-   "subtitle": "Antes de las fiestas"
+  "date": "2026-12-23",
+  "publishAt": "08:00",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Recoleta, Palermo y Colegiales: 3 planes gratis #Shorts",
+    "description": "La Feria Plaza Houssay en Recoleta, los pasajes de arte urbano de Palermo Soho y la Plaza Mafalda en Colegiales: tres planes gratis para esta semana. Confirmá días en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Matias Garabedian (CC BY-SA 2.0), Silvanro (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons."
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-21",
+    "que": "Molde 2 «Gratis y bueno» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Feria Plaza Houssay, pasajes de arte urbano de Palermo Soho y Plaza Mafalda.",
+    "musica": "Música: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-houssay",
+    "https://turismo.buenosaires.gob.ar/es/bapictour/selfies-imperdibles",
+    "https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis esta semana",
+      "subtitle": "Antes de las fiestas"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Fiestas encima y la billetera en cero? Tres planes gratis esta semana, sin pagar entrada.\n\nMiércoles 23: la Feria Plaza Houssay, en Recoleta, con unos 40 puestos de diseño y artesanías.\nSábado 26: los pasajes Santa Rosa, Rusell y Soria, en Palermo Soho, con murales y arte urbano.\nDomingo 27: la Plaza Mafalda, en Colegiales, con juegos inspirados en la tira de Quino.\n\nGuardalo y contanos con cuál arrancás. Confirmá días en la fuente antes de ir. Más planes gratis para estas fiestas: link en el perfil.\n\n#buenosaires #gratis #planesgratis #quehacer\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Matias Garabedian (CC BY-SA 2.0), Silvanro (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons."
+  },
+  "facebook": {
+    "text": "Tres planes gratis esta semana en Buenos Aires: la Feria Plaza Houssay en Recoleta (miércoles 23), los pasajes de arte urbano de Palermo Soho (sábado 26) y la Plaza Mafalda en Colegiales (domingo 27). ¿Con cuál arrancás? Más planes gratis: https://www.chehagamos.com/agenda/navidad"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis esta semana",
+    "caption": "3 planes gratis esta semana. Guardalo.\nMás planes gratis para estas fiestas: link en el perfil. #buenosaires #gratis #planesgratis\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 6,
+    "rol": "abre"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Fiestas encima y la billetera en cero? Tres planes gratis esta semana, sin pagar entrada.\n\nMiércoles 23: la Feria Plaza Houssay, en Recoleta, con unos 40 puestos de diseño y artesanías.\nSábado 26: los pasajes Santa Rosa, Rusell y Soria, en Palermo Soho, con murales y arte urbano.\nDomingo 27: la Plaza Mafalda, en Colegiales, con juegos inspirados en la tira de Quino.\n\nGuardalo y contanos con cuál arrancás. Confirmá días en la fuente antes de ir. Más planes gratis para estas fiestas: link en el perfil.\n\n#buenosaires #gratis #planesgratis #quehacer\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Matias Garabedian (CC BY-SA 2.0), Silvanro (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons."
- },
- "facebook": {
-  "text": "Tres planes gratis esta semana en Buenos Aires: la Feria Plaza Houssay en Recoleta (miércoles 23), los pasajes de arte urbano de Palermo Soho (sábado 26) y la Plaza Mafalda en Colegiales (domingo 27). ¿Con cuál arrancás? Más planes gratis: https://www.chehagamos.com/agenda/navidad"
- },
- "tiktok": {
-  "format": "video",
-  "title": "3 planes gratis esta semana",
-  "caption": "3 planes gratis esta semana. Guardalo.\nMás planes gratis para estas fiestas: link en el perfil. #buenosaires #gratis #planesgratis\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
- },
- "hilo": {
-  "serie": "radar-de-barrio",
-  "nombre": "Radar de Barrio",
-  "posicion": 1,
-  "total": 6,
-  "rol": "abre"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-21"
- },
- "contexto": {
-  "dia_semana": "miércoles",
-  "franja": "mañana",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": false,
-  "finde_xl": false,
-  "dias_libres_restantes": 0,
-  "after_office_ok": true,
-  "clima_caba": null,
-  "mood_calendario": "semana",
-  "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-  "serie": "radar-de-barrio"
- }
 }

@@ -1,80 +1,80 @@
 {
- "date": "2026-12-23",
- "publishAt": "18:30",
- "pillar": "Historia y datos",
- "molde": "mito-o-verdad",
- "estilo": "foto",
- "music": "ninguna",
- "youtube": {
-  "title": "¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts",
-  "description": "El Autódromo de Buenos Aires: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/autodromo-galvez\n\nMúsica: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: GCBA (CC BY 2.5 ar), Wikimedia Commons."
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "A",
-  "variante": "foto-velo"
- },
- "link": "https://www.chehagamos.com/lugares/autodromo-galvez",
- "piezaDelDueno": {
-  "aprobada": "2026-12-21",
-  "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, con tres datos del Autódromo Oscar y Juan Gálvez.",
-  "musica": "Música: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/aut%C3%B3dromo-oscar-y-juan-g%C3%A1lvez"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "¿Mito o verdad?",
-   "subtitle": "3 datos del Autódromo"
+  "date": "2026-12-23",
+  "publishAt": "18:30",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts",
+    "description": "El Autódromo de Buenos Aires: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/autodromo-galvez\n\nMúsica: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: GCBA (CC BY 2.5 ar), Wikimedia Commons."
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares/autodromo-galvez",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-21",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, con tres datos del Autódromo Oscar y Juan Gálvez.",
+    "musica": "Música: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/aut%C3%B3dromo-oscar-y-juan-g%C3%A1lvez"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "3 datos del Autódromo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Fierrero o no? Tres cosas del Autódromo de Buenos Aires. ¿Cuántas acertás?\n\n1. Siempre se llamó Oscar y Juan Gálvez: MITO (en 1952 se inauguró como «17 de octubre»; el nombre de hoy es de 2008).\n2. Lo construyeron sobre un bañado: VERDAD (y en 2016 encontraron cerca los restos arqueológicos más antiguos de la Ciudad).\n3. Reutemann ganó ahí el día de su cumpleaños: MITO (en 1980 peleó la punta, no ganó y 100 mil personas le cantaron el feliz cumpleaños).\n\nGuardalo y mandáselo a tu amigo fierrero. Link en el perfil: chehagamos.com\n\n#buenosaires #autodromo #mitooverdad #automovilismo\n\nMúsica: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: GCBA (CC BY 2.5 ar), Wikimedia Commons."
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? El Autódromo de Buenos Aires siempre se llamó Gálvez (mito: en 1952 era «17 de octubre»), se construyó sobre un bañado (verdad) y Reutemann ganó ahí el día de su cumpleaños (mito: en 1980 no ganó, pero 100 mil personas le cantaron el feliz cumpleaños). Contanos cuántas acertaste. https://www.chehagamos.com/lugares/autodromo-galvez"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad? El Autódromo",
+    "caption": "¿Fierrero? Contá cuántas acertás.\nMás lugares con historia: link en el perfil. #buenosaires #autodromo #mitooverdad #automovilismo\n\nMúsica: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Fierrero o no? Tres cosas del Autódromo de Buenos Aires. ¿Cuántas acertás?\n\n1. Siempre se llamó Oscar y Juan Gálvez: MITO (en 1952 se inauguró como «17 de octubre»; el nombre de hoy es de 2008).\n2. Lo construyeron sobre un bañado: VERDAD (y en 2016 encontraron cerca los restos arqueológicos más antiguos de la Ciudad).\n3. Reutemann ganó ahí el día de su cumpleaños: MITO (en 1980 peleó la punta, no ganó y 100 mil personas le cantaron el feliz cumpleaños).\n\nGuardalo y mandáselo a tu amigo fierrero. Link en el perfil: chehagamos.com\n\n#buenosaires #autodromo #mitooverdad #automovilismo\n\nMúsica: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: GCBA (CC BY 2.5 ar), Wikimedia Commons."
- },
- "facebook": {
-  "text": "¿Mito o verdad? El Autódromo de Buenos Aires siempre se llamó Gálvez (mito: en 1952 era «17 de octubre»), se construyó sobre un bañado (verdad) y Reutemann ganó ahí el día de su cumpleaños (mito: en 1980 no ganó, pero 100 mil personas le cantaron el feliz cumpleaños). Contanos cuántas acertaste. https://www.chehagamos.com/lugares/autodromo-galvez"
- },
- "tiktok": {
-  "format": "video",
-  "title": "¿Mito o verdad? El Autódromo",
-  "caption": "¿Fierrero? Contá cuántas acertás.\nMás lugares con historia: link en el perfil. #buenosaires #autodromo #mitooverdad #automovilismo\n\nMúsica: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
- },
- "hilo": {
-  "serie": "radar-de-barrio",
-  "nombre": "Radar de Barrio",
-  "posicion": 4,
-  "total": 6,
-  "rol": "sigue"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-21"
- },
- "contexto": {
-  "dia_semana": "miércoles",
-  "franja": "tarde",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": false,
-  "finde_xl": false,
-  "dias_libres_restantes": 0,
-  "after_office_ok": true,
-  "clima_caba": null,
-  "mood_calendario": "semana",
-  "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-  "serie": "radar-de-barrio"
- }
 }

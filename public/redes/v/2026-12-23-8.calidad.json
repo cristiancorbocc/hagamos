@@ -1,0 +1,25 @@
+{
+  "guion": "ec13fcb356bd996f",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3658260,
+  "seconds": 38.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-21",
+    "molde": "escapada-sin-auto",
+    "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T15:24:08.620Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "48ad28d3bafdac3bf8a8f130514a3dda31cc9fd00b1fb56fe2b7ba2952bdb958"
+}

@@ -1,82 +1,82 @@
 {
- "date": "2026-12-23",
- "publishAt": "20:30",
- "pillar": "Escapadas",
- "molde": "escapada-sin-auto",
- "estilo": "naranja",
- "music": "ninguna",
- "youtube": {
-  "title": "Brandsen sin auto: 3 planes en tren desde Constitución #Shorts",
-  "description": "Escapada sin auto a Brandsen en tren: Roca hasta Alejandro Korn y de ahí el tren a Chascomús, que para en Brandsen y Jeppener. Día de campo, el casco histórico de Jeppener y el museo del pueblo. Mirá el horario en Trenes Argentinos. https://www.chehagamos.com/escapadas/brandsen\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Hurfer (CC BY-SA 4.0), Wikimedia Commons."
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "B",
-  "variante": "tipo-naranja"
- },
- "link": "https://www.chehagamos.com/escapadas/brandsen",
- "piezaDelDueno": {
-  "aprobada": "2026-12-21",
-  "que": "Molde 12 «Escapada sin auto alquilado» aprobado por el dueño, armado solo en GitHub: Brandsen en tren (Roca hasta Alejandro Korn y el tren a Chascomús, que para en Brandsen y Jeppener).",
-  "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://www.argentina.gob.ar/sites/default/files/nweb_horario_y_tarifario_a_korn_chascomus_12_12_2026_tar_01_09_2026_h_6_vs1.pdf",
-  "https://www.argentina.gob.ar/transporte/trenes-argentinos/horarios-tarifas-y-recorridos/areametropolitana/linearoca",
-  "https://www.eldia.com/nota/2025-2-23-4-31-28-cinco-sitios-imperdibles-en-brandsen-temas"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "Brandsen sin auto",
-   "subtitle": "Escapada en tren"
+  "date": "2026-12-23",
+  "publishAt": "20:30",
+  "pillar": "Escapadas",
+  "molde": "escapada-sin-auto",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Brandsen sin auto: 3 planes en tren desde Constitución #Shorts",
+    "description": "Escapada sin auto a Brandsen en tren: Roca hasta Alejandro Korn y de ahí el tren a Chascomús, que para en Brandsen y Jeppener. Día de campo, el casco histórico de Jeppener y el museo del pueblo. Mirá el horario en Trenes Argentinos. https://www.chehagamos.com/escapadas/brandsen\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Hurfer (CC BY-SA 4.0), Wikimedia Commons."
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/escapadas/brandsen",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-21",
+    "que": "Molde 12 «Escapada sin auto alquilado» aprobado por el dueño, armado solo en GitHub: Brandsen en tren (Roca hasta Alejandro Korn y el tren a Chascomús, que para en Brandsen y Jeppener).",
+    "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/sites/default/files/nweb_horario_y_tarifario_a_korn_chascomus_12_12_2026_tar_01_09_2026_h_6_vs1.pdf",
+    "https://www.argentina.gob.ar/transporte/trenes-argentinos/horarios-tarifas-y-recorridos/areametropolitana/linearoca",
+    "https://www.eldia.com/nota/2025-2-23-4-31-28-cinco-sitios-imperdibles-en-brandsen-temas"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Brandsen sin auto",
+      "subtitle": "Escapada en tren"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sin auto y con ganas de campo? Brandsen, en tren desde Constitución.\n\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren que para en Brandsen.\n\n1. Un día de campo, con asado, juegos y merienda.\n2. Jeppener, la estación siguiente: casco histórico y casas antiguas.\n3. El museo del pueblo, con la historia de Brandsen.\n\nHay pocos trenes por día: mirá el horario en Trenes Argentinos antes de salir. Guardalo y contanos con quién te vas. Más escapadas sin auto: link en el perfil.\n\n#brandsen #escapadas #buenosaires #trenroca\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Hurfer (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "facebook": {
+    "text": "Escapada sin auto: Brandsen, en tren. El Roca te lleva a Alejandro Korn y de ahí sale el tren a Chascomús, que para en Brandsen y Jeppener. Día de campo, el casco histórico de Jeppener y el museo del pueblo. Hay pocos trenes por día: mirá el horario antes de salir. https://www.chehagamos.com/escapadas/brandsen"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Brandsen sin auto",
+    "caption": "Brandsen sin auto, en tren. Guardalo y comentá con quién vas.\nMás escapadas sin auto: link en el perfil. #brandsen #escapadas #buenosaires\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Sin auto y con ganas de campo? Brandsen, en tren desde Constitución.\n\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren que para en Brandsen.\n\n1. Un día de campo, con asado, juegos y merienda.\n2. Jeppener, la estación siguiente: casco histórico y casas antiguas.\n3. El museo del pueblo, con la historia de Brandsen.\n\nHay pocos trenes por día: mirá el horario en Trenes Argentinos antes de salir. Guardalo y contanos con quién te vas. Más escapadas sin auto: link en el perfil.\n\n#brandsen #escapadas #buenosaires #trenroca\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Hurfer (CC BY-SA 4.0), Wikimedia Commons."
- },
- "facebook": {
-  "text": "Escapada sin auto: Brandsen, en tren. El Roca te lleva a Alejandro Korn y de ahí sale el tren a Chascomús, que para en Brandsen y Jeppener. Día de campo, el casco histórico de Jeppener y el museo del pueblo. Hay pocos trenes por día: mirá el horario antes de salir. https://www.chehagamos.com/escapadas/brandsen"
- },
- "tiktok": {
-  "format": "video",
-  "title": "Brandsen sin auto",
-  "caption": "Brandsen sin auto, en tren. Guardalo y comentá con quién vas.\nMás escapadas sin auto: link en el perfil. #brandsen #escapadas #buenosaires\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
- },
- "hilo": {
-  "serie": "radar-de-barrio",
-  "nombre": "Radar de Barrio",
-  "posicion": 5,
-  "total": 6,
-  "rol": "sigue"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-21"
- },
- "contexto": {
-  "dia_semana": "miércoles",
-  "franja": "noche",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": false,
-  "finde_xl": false,
-  "dias_libres_restantes": 0,
-  "after_office_ok": true,
-  "clima_caba": null,
-  "mood_calendario": "semana",
-  "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-  "serie": "radar-de-barrio"
- }
 }

@@ -1,0 +1,25 @@
+{
+  "guion": "374fd22587c14fb1",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3953357,
+  "seconds": 34.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-21",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T15:23:15.475Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "013fa78f48224b5461800eec10e1de094713460461214f2b0de8be136c4637ae"
+}

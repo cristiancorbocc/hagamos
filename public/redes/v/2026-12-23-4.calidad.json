@@ -1,0 +1,25 @@
+{
+  "guion": "f8e8501f903f820c",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 1926006,
+  "seconds": 37.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-21",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T15:21:41.612Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "64e50f5a0201a6dfbaf06b7c39357a1e1722c59e175585ec682c685d594c22c6"
+}

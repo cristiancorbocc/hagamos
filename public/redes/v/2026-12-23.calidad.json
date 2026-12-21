@@ -1,0 +1,25 @@
+{
+  "guion": "838ba47761a98620",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2263879,
+  "seconds": 41.4,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-21",
+    "molde": "a-o-b",
+    "musica": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-21T15:24:13.129Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f9a9d5f417660891cecc5010fdbc23c4473c6eaec909504aed05cf15ca2a53ec"
+}

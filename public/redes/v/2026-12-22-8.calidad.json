@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3453424,
+  "bitrate": 3452685,
   "seconds": 42,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "escapada-sin-auto",
     "musica": "Música: «Mechanolith», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-21T14:37:41.084Z",
+  "at": "2026-12-21T15:21:30.313Z",
   "ok": true,
   "problems": [],
-  "sha256": "7562cf3d5127b9f8a4b65117d982dc0f50ab6930463562433482e1aca6acdb07"
+  "sha256": "4c40ef42e74843e426b6c7e92cd14b9c42a0b316d74c2d112ff6813ebda603d5"
 }
