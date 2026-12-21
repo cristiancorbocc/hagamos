@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-21T00:58:52.365Z",
+  "fetchedAt": "2026-12-21T01:15:52.510Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 83,
     "follows_count": 2,
-    "media_count": 119
+    "media_count": 120
   },
   "media": [
+    {
+      "id": "18134692744699105",
+      "caption": "¿La Rivadavia, la más larga del mundo? Mentira. Mide 35 km, de Plaza de Mayo a Moreno, y la más larga es otra, según Guinness.\n\nEn la Ciudad cruza diez barrios,",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
+      "timestamp": "2026-12-21T00:59:39+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18140034367676214",
       "caption": "¿La billetera en rojo por las fiestas? Tres planes esta semana y no pagás ni una entrada.\n\nLunes 21: mercado navideño en Parque de los Patricios.\nMartes 22: Lib",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
-        "reach": 102,
-        "views": 117,
+        "reach": 107,
+        "views": 123,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4013,
-        "ig_reels_video_view_total_time": 429427
+        "ig_reels_avg_watch_time": 4362,
+        "ig_reels_video_view_total_time": 488584
       }
     },
     {
@@ -34,31 +52,31 @@
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 126,
+        "reach": 127,
         "views": 144,
         "saved": 1,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 3819,
-        "ig_reels_video_view_total_time": 504183
+        "ig_reels_avg_watch_time": 3800,
+        "ig_reels_video_view_total_time": 505488
       }
     },
     {
       "id": "18121795591821098",
       "caption": "¿Cuánto mide el Puente de la Mujer? 170 metros de largo. ¡Y gira!\n\nLo diseñó Santiago Calatrava y se inauguró en diciembre de 2001. Tiene tres tramos: dos fijos",
       "comments_count": 0,
-      "like_count": 5,
+      "like_count": 6,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 141,
-        "views": 156,
+        "reach": 142,
+        "views": 161,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 5,
-        "ig_reels_avg_watch_time": 6414,
-        "ig_reels_video_view_total_time": 917301
+        "total_interactions": 6,
+        "ig_reels_avg_watch_time": 6426,
+        "ig_reels_video_view_total_time": 925403
       }
     },
     {
@@ -71,7 +89,7 @@
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
         "reach": 152,
-        "views": 163,
+        "views": 164,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
@@ -88,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 149,
+        "reach": 150,
         "views": 172,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 5606,
-        "ig_reels_video_view_total_time": 880161
+        "ig_reels_avg_watch_time": 5691,
+        "ig_reels_video_view_total_time": 899227
       }
     },
     {
@@ -111,8 +129,8 @@
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6340,
-        "ig_reels_video_view_total_time": 1762672
+        "ig_reels_avg_watch_time": 6322,
+        "ig_reels_video_view_total_time": 1763882
       }
     },
     {
@@ -411,24 +429,6 @@
         "total_interactions": 1,
         "ig_reels_avg_watch_time": 3780,
         "ig_reels_video_view_total_time": 257097
-      }
-    },
-    {
-      "id": "18122436431108222",
-      "caption": "¿Sabías que en Buenos Aires hay más de 19 mil jacarandás? Lo dice la Ciudad.\n\nMás de 14 mil están en veredas y más de 5 mil en plazas y parques. Es el cuarto ár",
-      "comments_count": 0,
-      "like_count": 5,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhEJTNbhde8/",
-      "timestamp": "2026-12-17T21:29:22+0000",
-      "insights": {
-        "reach": 127,
-        "views": 103,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 5,
-        "ig_reels_avg_watch_time": 4325,
-        "ig_reels_video_view_total_time": 441157
       }
     }
   ]
