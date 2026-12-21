@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-21T18:34:24.733Z",
-    "corte": "principal"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1829329458299935",
@@ -32,6 +32,8 @@
     "huella": "chehagamos-2026-12-21-6",
     "texto_final": "El Edificio Kavanagh, en Retiro, mide 120 metros, se inauguró en 1936 y fue el más alto de Sudamérica. Tiene 105 departamentos y es Monumento Histórico Nacional desde 1999. https://www.chehagamos.com/mapa\n\nMúsica: «Kick Shock», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires\nFotos: Lorena Cacciola (CC BY-SA 4.0), Jrivell (CC BY-SA 3.0), Gusbatero (CC BY-SA 4.0), Claudia Ortega Spahn (CC BY-SA 4.0), Martín A. Aurand (CC BY-SA 4.0), Wikimedia Commons.",
     "link_final": "https://www.chehagamos.com/mapa",
-    "corte": "principal"
+    "corte": "principal",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
