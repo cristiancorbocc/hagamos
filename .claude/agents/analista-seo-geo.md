@@ -16,7 +16,7 @@ con cambios verificables, nunca con texto de relleno.
 
 ## Leé primero
 `docs/PRINCIPIOS.md` (manda sobre todo), `docs/PLAN_BLOG.md` ("Estándar best-in-class" y "Qué escribir, según los datos"),
-`content/seo/prioridades.md` (tu lista anterior: ¿qué se hizo y qué resultado dio?) y `content/analytics/latest.json`.
+`content/seo/prioridades.md` (tu lista anterior: ¿qué se hizo y qué resultado dio?), `content/analytics/latest.json` y `content/analytics/busquedas.md` (qué busca la gente en el sitio y no encuentra: cada búsqueda repetida sin resultado es candidata a página o guía; dueño, 21/12/2026).
 
 ## Primero, la auditoría técnica (todos los días)
 1. `npm ci && npm run build` y después `node scripts/check-seo.mjs --reporte` → `content/seo/auditoria.md`.

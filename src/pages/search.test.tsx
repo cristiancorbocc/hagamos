@@ -5,7 +5,7 @@ import { App } from '../App';
 import { ALL_MISSIONS } from '../content/catalog';
 import { matchRoute } from '../router';
 import { memoryStore } from '../test/fixtures';
-import { parseIntent, searchSite } from './SearchPage';
+import { interpretarBusqueda, searchSite } from './SearchPage';
 
 describe('buscador general', () => {
   it('ruta propia', () => expect(matchRoute('/buscar')).toEqual({ name: 'search' }));
@@ -28,18 +28,49 @@ describe('buscador general', () => {
 
 describe('búsqueda con filtros en palabras', () => {
   it('“teatro gratis” busca teatro y filtra lo gratis', () => {
-    const { rest, on } = parseIntent('Teatro gratis');
-    expect(rest).toBe('teatro');
-    expect([...on]).toEqual(['gratis']);
+    const i = interpretarBusqueda('Teatro gratis', '2026-12-07');
+    expect(i.tipo?.clave).toBe('teatro');
+    expect(i.gratis).toBe(true);
     const groups = searchSite('teatro gratis', [], '2026-12-07');
     const agenda = groups.find((g) => g.title === 'Agenda');
-    for (const i of agenda?.items ?? []) expect(i.meta).toBeTruthy();
+    for (const it of agenda?.items ?? []) expect(it.meta).toBeTruthy();
     expect(groups.some((g) => g.title === 'Guías')).toBe(false);
   });
   it('“museos con chicos” y “bares a la noche” sacan las palabras de filtro', () => {
-    expect(parseIntent('museos con chicos').rest).toBe('museos');
-    expect([...parseIntent('bares a la noche').on]).toEqual(['noche']);
-    expect(parseIntent('bares a la noche').rest).toBe('bares');
+    expect(interpretarBusqueda('museos con chicos', '2026-12-07')).toMatchObject({ chicos: true, tipo: { clave: 'museo' }, texto: [] });
+    expect(interpretarBusqueda('bares a la noche', '2026-12-07')).toMatchObject({ momento: 'noche', tipo: { clave: 'bar' }, texto: [] });
+  });
+});
+
+describe('preguntas como las haría una persona (dueño, 21/12/2026)', () => {
+  const HOY = '2026-12-21';
+  it('“qué hacer en San Telmo” trae lugares de San Telmo y la guía del barrio (antes: nada)', () => {
+    const g = searchSite('¿Qué hacer en San Telmo?', ALL_MISSIONS, HOY);
+    const lugares = g.find((x) => x.key === 'lugares')!.items;
+    expect(lugares.length).toBeGreaterThan(3);
+    expect(lugares.every((i) => i.barrio === 'San Telmo')).toBe(true);
+    expect(g.find((x) => x.key === 'guias')?.items.some((i) => i.to === '/blog/que-hacer-en-san-telmo')).toBe(true);
+  });
+  it('“dónde comer en Palermo” trae solo lugares de comer en Palermo', () => {
+    const lugares = searchSite('dónde comer en Palermo', ALL_MISSIONS, HOY).find((x) => x.key === 'lugares')!.items;
+    expect(lugares.length).toBeGreaterThan(0);
+    expect(lugares.every((i) => i.barrio === 'Palermo' && ['Restaurante', 'Parrilla', 'Bodegón', 'Pizzería'].includes(i.tipo))).toBe(true);
+  });
+  it('“museos si llueve” no trae parques ni paseos', () => {
+    const lugares = searchSite('qué hago si llueve', ALL_MISSIONS, HOY).find((x) => x.key === 'lugares')!.items;
+    expect(lugares.some((i) => ['Parque', 'Paseo', 'Mirador'].includes(i.tipo))).toBe(false);
+  });
+  it('una palabra de más no deja la pantalla vacía: se afloja de a una', () => {
+    expect(searchSite('jardín japonés zzzz', ALL_MISSIONS, HOY).flatMap((g) => g.items).some((i) => i.to === '/lugares/jardin-japones')).toBe(true);
+  });
+  it('muestra “Entendimos” y tocar un chip lo saca de la búsqueda', async () => {
+    const { fireEvent } = await import('@testing-library/react');
+    window.history.replaceState({}, '', '/buscar?q=' + encodeURIComponent('dónde comer en Palermo'));
+    render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
+    const grupo = screen.getByRole('group', { name: 'Lo que entendimos' });
+    expect(within(grupo).getAllByRole('button').map((b) => b.textContent?.replace('×', '').trim())).toEqual(['Para comer', 'Palermo']);
+    fireEvent.click(within(grupo).getByRole('button', { name: /^Palermo\./ }));
+    expect(screen.getByRole('searchbox')).toHaveValue('dónde comer');
   });
 });
 
@@ -106,5 +137,15 @@ describe('resultados completos y filtros (dueño, 10/12/2026)', () => {
     expect(leerBusqueda('?q=bar&barrio=villa-crespo&tipo=Bad Value&ver=agenda,x,agenda')).toEqual({ q: 'bar', barrio: 'villa-crespo', tipo: '', ver: ['agenda'] });
     expect(escribirBusqueda({ q: ' bar ', barrio: 'villa-crespo', tipo: 'bodegon', ver: ['lugares', 'agenda'] }, true, false)).toBe('?q=bar&barrio=villa-crespo&ver=lugares,agenda');
     expect(escribirBusqueda({ q: '', barrio: 'x', tipo: '', ver: [] }, true, true)).toBe('');
+  });
+});
+
+describe('sin resultados con todo junto (dueño, 21/12/2026)', () => {
+  it('ofrece sacar una parte y dice cuánto aparece', () => {
+    window.history.replaceState({}, '', '/buscar?q=' + encodeURIComponent('stand up en villa crespo'));
+    render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
+    const botones = screen.getAllByRole('button', { name: /^Sin “/ });
+    expect(botones.length).toBeGreaterThan(0);
+    expect(botones[0]!.textContent).toMatch(/resultados?$/);
   });
 });

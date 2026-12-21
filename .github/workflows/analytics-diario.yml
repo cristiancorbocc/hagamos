@@ -34,6 +34,14 @@ jobs:
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
           GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
         run: node scripts/ga-report.mjs
+      - name: Qué busca la gente en el sitio
+        # Dueño, 21/12/2026: el buscador como fuente de insights → content/analytics/busquedas.md (solo textos que
+        # buscaron 3 personas o más). Nunca frena el reporte de analytics.
+        continue-on-error: true
+        env:
+          GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
+          GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
+        run: node scripts/busquedas.mjs
       - name: Medir los minutos de Actions del mes
         # AUT-09: suma la duración de las corridas por workflow en content/orquestador/minutos.json (lo lee el parte del
         # orquestador). Nunca frena el reporte de analytics.

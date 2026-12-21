@@ -4,9 +4,10 @@ import { trackEvent } from '../analytics/analytics';
 import { postPath, visiblePosts } from '../blog/posts';
 import { PageHeading } from '../components/PageHeading';
 import { ideaPath } from '../domain/share';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, occursBetween, sortByNext, whenRange } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, occursBetween, sortByNext } from '../events/agenda';
 import { momentosDe } from '../events/times';
-import { todayInBuenosAires } from '../events/importer';
+import { addDays, todayInBuenosAires } from '../events/importer';
+import { LUGARES_DE_NOCHE, aciertos, interpretar, normalizar, quitarTrozo, terminoParaMedir, type Interpretacion } from '../search/interpretar';
 import { PLACES, placePath } from '../places/places';
 import { placeImage } from '../places/paths';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -17,13 +18,9 @@ import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { useAppState } from '../state/AppState';
 
 /** Sin acentos y en minúscula: “jardin” encuentra “Jardín”. */
-const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-/** Todas las palabras de la búsqueda tienen que aparecer (en cualquier orden). */
-const matches = (q: string, ...fields: Array<string | undefined>) => {
-  const words = norm(q).split(/\s+/).filter((w) => w.length > 1);
-  const hay = norm(fields.filter(Boolean).join(' '));
-  return words.length > 0 && words.every((w) => hay.includes(w));
-};
+const norm = normalizar;
+const AIRE_LIBRE: readonly string[] = ['Parque', 'Paseo', 'Mirador', 'Terraza', 'Feria y mercado'];
+const AIRE_LIBRE_AGENDA: readonly string[] = ['Paseo', 'Feria'];
 
 /** Búsquedas recientes: solo en este dispositivo (localStorage), nunca se mandan a ningún lado. */
 const RECENT_KEY = 'hagamos:busquedas';
@@ -73,27 +70,13 @@ interface Group {
 }
 
 /**
- * Palabras que son filtros, no texto (dueño, 07/12/2026): “teatro gratis”, “museos con chicos”, “jazz hoy”,
- * “bares a la noche”. Se sacan de la búsqueda y se aplican como filtro; además se ofrece el atajo a la agenda.
+ * Barrios que el intérprete reconoce: los que tienen algo en el sitio (lugares o agenda). Lista cerrada, sacada de
+ * los datos: nunca se “entiende” un barrio que después no trae resultados por no existir.
  */
-const INTENT: Array<{ re: RegExp; key: 'gratis' | 'chicos' | 'hoy' | 'finde' | 'noche' }> = [
-  { re: /\bgratis\b|\bgratuit[oa]s?\b|\bsin pagar\b/, key: 'gratis' },
-  { re: /\bcon (los |las )?(chicos|niñ[oa]s|nenes|hijos)\b|\bpara (chicos|niñ[oa]s)\b|\ben familia\b/, key: 'chicos' },
-  { re: /\b(fin de semana|finde)\b/, key: 'finde' },
-  { re: /\b(a la |de |esta )?noche\b/, key: 'noche' },
-  { re: /\bhoy\b/, key: 'hoy' },
-];
-export function parseIntent(q: string) {
-  let rest = q.toLowerCase();
-  const on = new Set<(typeof INTENT)[number]['key']>();
-  for (const i of INTENT) {
-    if (i.re.test(rest)) {
-      on.add(i.key);
-      rest = rest.replace(i.re, ' ');
-    }
-  }
-  return { rest: rest.replace(/\s+/g, ' ').trim(), on };
-}
+const BARRIOS: readonly string[] = [...new Set([...PLACES.map((p) => p.barrio), ...AGENDA_EVENTS.map((e) => e.barrio.trim())].filter(Boolean))];
+
+/** Lee la búsqueda como pregunta (dueño, 21/12/2026). Ver src/search/interpretar.ts. */
+export const interpretarBusqueda = (q: string, today: string) => interpretar(q, BARRIOS, today);
 /**
  * Sugerencias mientras escribís (07/12/2026): barrios, tipos de lugar e intenciones. Se completan con un toque y
  * ahorran tipear en el celular. Solo palabras que existen en el sitio.
@@ -117,26 +100,70 @@ export function sugerencias(q: string, max = 5): string[] {
   return [...empieza, ...contiene].slice(0, max);
 }
 
-export const ATAJOS: Record<string, { to: string; label: string }> = {
-  gratis: { to: '/agenda/gratis', label: 'Todo lo gratis de la agenda' },
-  chicos: { to: '/familia', label: 'Planes con chicos' },
-  hoy: { to: '/agenda/hoy', label: 'Todo lo de hoy' },
-  finde: { to: '/agenda/este-finde', label: 'Todo lo de este finde' },
-  noche: { to: '/agenda?cuando=hoy&momento=noche', label: 'Hoy a la noche' },
-};
+/** Atajos a la agenda según lo que se entendió (se muestran debajo de “Entendimos”). */
+export function atajos(i: Interpretacion): Array<{ clave: string; to: string; label: string }> {
+  const out: Array<{ clave: string; to: string; label: string }> = [];
+  if (i.gratis) out.push({ clave: 'gratis', to: '/agenda/gratis', label: 'Todo lo gratis de la agenda' });
+  if (i.chicos) out.push({ clave: 'chicos', to: '/familia', label: 'Planes con chicos' });
+  if (i.cuando?.clave === 'hoy' && i.momento === 'noche') out.push({ clave: 'noche', to: '/agenda?cuando=hoy&momento=noche', label: 'Hoy a la noche' });
+  else if (i.cuando?.clave === 'hoy') out.push({ clave: 'hoy', to: '/agenda/hoy', label: 'Todo lo de hoy' });
+  if (i.cuando?.clave === 'finde') out.push({ clave: 'finde', to: '/agenda/este-finde', label: 'Todo lo de este finde' });
+  return out;
+}
 
-/** Busca en lugares, guías, planes y la agenda de los próximos 90 días. */
-export function searchSite(raw: string, missions: ReadonlyArray<{ id: string; title: string; hook: string; published: boolean }>, today: string): Group[] {
-  const { rest, on } = parseIntent(raw);
-  // Solo filtros (“gratis hoy”): se busca todo lo que cumple. Con texto: el texto y los filtros.
-  const q = rest.length > 1 ? rest : on.size ? '__todo__' : raw;
-  const all = q === '__todo__';
-  const hit = (...f: Array<string | undefined>) => all || matches(q, ...f);
-  const placeOk = (p: (typeof PLACES)[number]) => (!on.has('gratis') || p.free) && (!on.has('chicos') || p.kids) && !on.has('hoy') && !on.has('finde') && !on.has('noche');
-  const [from, to] = on.has('hoy') || on.has('noche') ? [today, today] : on.has('finde') ? whenRange('weekend', today) : [today, '9999'];
+/**
+ * Busca en lugares, guías, planes y la agenda de los próximos 90 días, aplicando lo que el intérprete entendió de la
+ * frase (barrio, día, momento, tipo, gratis, con chicos, bajo techo). El texto que queda tiene que estar entero; si
+ * así no aparece nada, se aflojan las palabras de a una (nunca por debajo de la mitad) antes de decir “no hay”.
+ */
+export function searchSite(
+  raw: string,
+  missions: ReadonlyArray<{ id: string; title: string; hook: string; published: boolean }>,
+  today: string,
+  i: Interpretacion = interpretarBusqueda(raw, today),
+): Group[] {
+  // Sin filtros ni palabras útiles (“qué hacer”): se busca la frase tal cual, como antes.
+  const palabras = i.texto.length || i.chips.length ? i.texto : norm(raw).split(/\s+/).filter((w) => w.length > 1);
+  const conFiltroDeTiempo = !!(i.cuando || i.momento || i.gratis || i.chicos);
+  const [from, to] = i.cuando ? [i.cuando.desde, i.cuando.hasta] : i.momento ? [today, today] : [today, addDays(today, 90)];
+  const diaMomento = i.cuando?.desde ?? today;
+  const tipoPista = (texto: string) => !!i.tipo?.pistas?.some((p) => norm(texto).includes(p));
+  const placeOk = (p: (typeof PLACES)[number]) =>
+    (!i.barrio || p.barrio === i.barrio) &&
+    (!i.gratis || p.free === true) &&
+    (!i.chicos || p.kids === true) &&
+    (!i.bajoTecho || !AIRE_LIBRE.includes(p.kind)) &&
+    (i.momento !== 'noche' || LUGARES_DE_NOCHE.includes(p.kind)) &&
+    (!i.tipo || i.tipo.lugares.includes(p.kind) || tipoPista(`${p.name} ${p.why}`));
   const eventOk = (e: (typeof AGENDA_EVENTS)[number]) =>
-    (!on.has('gratis') || e.free === true) && (!on.has('chicos') || e.category === 'Infantil') && occursBetween(e, from, to) && (!on.has('noche') || momentosDe(e, today).includes('noche'));
-  const places = PLACES.filter((p) => placeOk(p) && hit(p.name, p.barrio, p.kind, p.why, p.zone)).map((p) => ({
+    (!i.barrio || e.barrio.trim() === i.barrio) &&
+    (!i.gratis || e.free === true) &&
+    (!i.chicos || e.category === 'Infantil') &&
+    (!i.bajoTecho || !AIRE_LIBRE_AGENDA.includes(e.category)) &&
+    (!i.tipo || i.tipo.agenda.includes(e.category) || tipoPista(`${e.title} ${e.description}`)) &&
+    occursBetween(e, from, to) &&
+    (!i.momento || momentosDe(e, diaMomento).includes(i.momento));
+  const lugaresBase = PLACES.filter(placeOk);
+  const eventosBase = sortByNext(filterEvents(AGENDA_EVENTS, 'all', today).filter(eventOk), today);
+  // Guías: el texto más el barrio (“qué hacer en San Telmo” trae la guía de San Telmo). Con filtros de tiempo, no.
+  const palabrasGuia = conFiltroDeTiempo ? [] : [...palabras, ...(i.barrio ? norm(i.barrio).split(' ') : [])];
+  const guiasBase = palabrasGuia.length ? visiblePosts(false) : [];
+  const planesBase = palabras.length && !conFiltroDeTiempo && !i.barrio ? missions.filter((m) => m.published) : [];
+
+  const armar = (umbral: number) => {
+    const ok = (ws: readonly string[], ...f: Array<string | undefined>) => ws.length === 0 || aciertos(ws, f.filter(Boolean).join(' ')) >= Math.min(umbral, ws.length);
+    return {
+      lugares: lugaresBase.filter((p) => ok(palabras, p.name, p.barrio, p.kind, p.why, p.zone)),
+      guias: guiasBase.filter((p) => ok(palabrasGuia, p.title, p.description, p.query)),
+      planes: planesBase.filter((m) => ok(palabras, m.title, m.hook)),
+      agenda: eventosBase.filter((e) => ok(palabras, e.title, e.venue, e.barrio, e.category, e.description)),
+    };
+  };
+  let r = armar(Math.max(palabras.length, palabrasGuia.length));
+  const vacio = (x: typeof r) => x.lugares.length + x.guias.length + x.planes.length + x.agenda.length === 0;
+  for (let umbral = palabras.length - 1; vacio(r) && umbral >= Math.max(1, Math.ceil(palabras.length / 2)); umbral--) r = armar(umbral);
+
+  const places = r.lugares.map((p) => ({
     to: placePath(p.id),
     label: p.name,
     meta: `${p.kind} · ${p.barrio}`,
@@ -144,20 +171,15 @@ export function searchSite(raw: string, missions: ReadonlyArray<{ id: string; ti
     tipo: p.kind,
     thumb: { id: p.id, clave: p.kind, own: placeImage(p) },
   }));
-  const guides = (on.size ? [] : visiblePosts(false).filter((p) => matches(q, p.title, p.description, p.query))).map((p) => ({
+  const guides = r.guias.map((p) => ({
     to: postPath(p.slug),
     label: p.title,
     meta: 'Guía',
     barrio: '',
     tipo: 'Guía',
   }));
-  const plans = missions
-    .filter((m) => m.published && !on.size && matches(q, m.title, m.hook))
-    .map((m) => ({ to: ideaPath(m.id), label: m.title, meta: 'Plan', barrio: '', tipo: 'Plan' }));
-  const events = sortByNext(
-    filterEvents(AGENDA_EVENTS, 'all', today).filter((e) => eventOk(e) && hit(e.title, e.venue, e.barrio, e.category, e.description)),
-    today,
-  ).map((e) => ({
+  const plans = r.planes.map((m) => ({ to: ideaPath(m.id), label: m.title, meta: 'Plan', barrio: '', tipo: 'Plan' }));
+  const events = r.agenda.map((e) => ({
     to: agendaPath(e.id),
     label: displayTitle(e.title),
     meta: `${formatDates(e, today)}${e.venue ? ` · ${e.venue}` : ''}`,
@@ -165,11 +187,15 @@ export function searchSite(raw: string, missions: ReadonlyArray<{ id: string; ti
     tipo: e.category,
     thumb: { id: e.id, clave: e.category, own: eventPhoto(e, AGENDA_EVENTS) },
   }));
+  const lugares = { key: 'lugares' as const, title: 'Lugares', items: places };
+  const agenda = { key: 'agenda' as const, title: 'Agenda', items: events };
+  // Si la pregunta tiene un cuándo (“el domingo”, “hoy a la noche”), lo que pasa ese día va primero.
+  const [primero, segundo] = i.cuando || i.momento ? [agenda, lugares] : [lugares, agenda];
   return [
-    { key: 'lugares' as const, title: 'Lugares', items: places },
+    primero,
     { key: 'guias' as const, title: 'Guías', items: guides },
     { key: 'planes' as const, title: 'Planes', items: plans },
-    { key: 'agenda' as const, title: 'Agenda', items: events },
+    segundo,
   ].filter((g) => g.items.length > 0);
 }
 
@@ -312,13 +338,26 @@ export function SearchPage() {
   // Texto nuevo, filtros nuevos: el barrio de la búsqueda anterior puede no existir en esta.
   const setQ = (texto: string) => setBusqueda({ q: texto, barrio: '', tipo: '', ver: [] });
   const today = todayInBuenosAires();
-  const encontrados = q.trim().length > 1 ? searchSite(q, catalog, today) : [];
+  const interp = interpretarBusqueda(q, today);
+  const encontrados = q.trim().length > 1 ? searchSite(q, catalog, today, interp) : [];
   const filtro = filtrarResultados(encontrados, busqueda.barrio, busqueda.tipo);
   const { groups } = filtro;
   const barrioOk = filtro.barrio !== null;
   const tipoOk = filtro.tipo !== null;
   const todos = encontrados.reduce((n, g) => n + g.items.length, 0);
   const total = groups.reduce((n, g) => n + g.items.length, 0);
+  // Sin resultados con todo junto: cuánto aparece sacando cada cosa que se entendió (lo que más trae, primero).
+  const ampliar =
+    q.trim().length > 1 && todos === 0
+      ? interp.chips
+          .map((c) => {
+            const sin = quitarTrozo(q, c.trozo);
+            const n = sin.length > 1 ? searchSite(sin, catalog, today).reduce((m, g) => m + g.items.length, 0) : 0;
+            return { clave: c.clave, etiqueta: c.etiqueta, q: sin, n };
+          })
+          .filter((x) => x.n > 0)
+          .sort((x, y) => y.n - x.n)
+      : [];
   const elegir = (campo: 'barrio' | 'tipo') => (slug: string) => setBusqueda({ ...busqueda, [campo]: slug, ver: [] });
   const verTodo = (k: Seccion) => setBusqueda({ ...busqueda, ver: [...busqueda.ver, k] });
   // En el HTML pre-armado no hay recientes; el navegador los lee de este dispositivo al hidratar (sin desfase).
@@ -341,13 +380,30 @@ export function SearchPage() {
 
   useEffect(() => {
     if (!leida || !enBuscar()) return;
-    // Medición: solo si hubo resultados o no (nunca el texto buscado). Una vez por búsqueda, al dejar de escribir.
+    // Medición (dueño, 21/12/2026: el buscador como fuente de insights): el texto limpio (sin datos personales, ver
+    // terminoParaMedir) y lo que se entendió. Una vez por búsqueda, al dejar de escribir. Reusa las dimensiones que ya
+    // existen en GA4: label (texto), where (barrio), when, momento, tipo y free.
     if (q.trim().length < 2) return;
     const t = setTimeout(() => {
-      trackEvent(todos > 0 ? 'site_search' : 'no_results', { content_type: 'search', results: todos });
+      const i = interpretarBusqueda(q, today);
+      trackEvent(todos > 0 ? 'site_search' : 'no_results', {
+        content_type: 'search',
+        results: todos,
+        label: terminoParaMedir(q),
+        where: i.barrio ? slugFiltro(i.barrio) : undefined,
+        when: i.cuando?.clave,
+        momento: i.momento,
+        tipo: i.tipo?.clave,
+        free: i.gratis || undefined,
+        chicos: i.chicos || undefined,
+        techo: i.bajoTecho || undefined,
+        idioma: i.idioma,
+        pregunta: i.esPregunta,
+      });
       if (todos > 0) saveRecent(pushRecent(parseRecent(rawRecent()), q));
     }, 1200);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- today cambia solo a medianoche
   }, [q, todos, leida]);
 
   return (
@@ -362,7 +418,7 @@ export function SearchPage() {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Un lugar, un barrio, una obra, un plan…"
+          placeholder="Buscá o preguntá: ¿qué hago hoy en Palermo?"
           autoComplete="off"
           enterKeyHint="search"
         />
@@ -376,13 +432,42 @@ export function SearchPage() {
           ))}
         </p>
       )}
+      {q.trim().length > 1 && interp.chips.length > 0 && (
+        <div className="search-entendimos" role="group" aria-label="Lo que entendimos">
+          <span className="search-entendimos-titulo">Entendimos:</span>
+          {interp.chips.map((c) => (
+            <button
+              key={c.clave}
+              type="button"
+              className="btn btn--chip search-entendimos-chip"
+              onClick={() => setQ(quitarTrozo(q, c.trozo))}
+              aria-label={`${c.etiqueta}. Sacar de la búsqueda`}
+              data-ev="site_search"
+              data-ev-label={`sacar_${c.clave}`}
+            >
+              {c.etiqueta} <span aria-hidden="true">×</span>
+            </button>
+          ))}
+        </div>
+      )}
       {q.trim().length > 1 && (
         <p className="filter-result" role="status">
           {todos === 0
-            ? 'No encontramos nada con esas palabras. Probá con menos palabras o con un barrio.'
+            ? interp.chips.length
+              ? 'No encontramos nada con todo eso junto. Probá sacando una parte:'
+              : 'No encontramos nada con esas palabras. Probá con menos palabras o con un barrio.'
             : total === todos
               ? `${total} ${total === 1 ? 'resultado' : 'resultados'}`
               : `${total} de ${todos} resultados${filtro.barrio ? ` · ${filtro.barrio.nombre}` : ''}${filtro.tipo ? ` · ${filtro.tipo.nombre}` : ''}`}
+        </p>
+      )}
+      {q.trim().length > 1 && todos === 0 && ampliar.length > 0 && (
+        <p className="when-links" aria-label="Para ampliar la búsqueda">
+          {ampliar.map((x) => (
+            <button key={x.clave} type="button" className="btn btn--chip" onClick={() => setQ(x.q)} data-ev="site_search" data-ev-label={`ampliar_${x.clave}`}>
+              {`Sin “${x.etiqueta}”: ${x.n} ${x.n === 1 ? 'resultado' : 'resultados'}`}
+            </button>
+          ))}
         </p>
       )}
       {todos > 0 && (filtro.barrios.length > 1 || filtro.barrio || filtro.tipos.length > 1 || filtro.tipo) && (
@@ -411,11 +496,11 @@ export function SearchPage() {
           )}
         </div>
       )}
-      {q.trim().length > 1 && parseIntent(q).on.size > 0 && (
+      {q.trim().length > 1 && atajos(interp).length > 0 && (
         <p className="when-links">
-          {[...parseIntent(q).on].map((k) => (
-            <Link key={k} to={ATAJOS[k]!.to} className="btn btn--chip" data-ev="site_search" data-ev-label={`atajo_${k}`}>
-              {ATAJOS[k]!.label} →
+          {atajos(interp).map((a) => (
+            <Link key={a.clave} to={a.to} className="btn btn--chip" data-ev="site_search" data-ev-label={`atajo_${a.clave}`}>
+              {a.label} →
             </Link>
           ))}
         </p>

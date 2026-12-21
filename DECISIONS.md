@@ -6,6 +6,13 @@
 - Arreglo: punto 4b en `remotion/moldes/auto/BRIEF_AGENTE.md` y aviso en `.claude/commands/social-8x4.md`: sin Commons, la pieza se arma con fotos y datos ya verificados en el repo (`photos.ts`, `gallery.ts`, escapadas, agenda curada, créditos de piezas armadas). El robot de GitHub sigue chequeando licencia y autor.
 - El 23/12: 6 moldes distintos (Gratis y bueno, A o B, Sin sufrir, Mito, Escapada, Números), música de Incompetech sin usar (Cyborg Ninja, Danger Storm, Fast Talkin, Space Fighter Loop, Metalmania, Severe Tire Damage), cortes para TikTok y YouTube. Datos leídos el 21/12 vía Firecrawl en turismo.buenosaires.gob.ar, Trenes Argentinos (horario Alejandro Korn - Chascomús del 12/12/2026), El Día, Zona Norte Diario y el sitio del Museo de Arte Tigre. Primero había elegido Chascomús, La Ideal y El Tokio contra London City: `sin-repetir.mjs` los frenó (lugar en los últimos 30 días y bares notables ya usados en la semana).
 - 2 de 6 piezas mandan a `/agenda/navidad` (validate lo pide a 2 días de Navidad): la de las 08:00 y la de las 15:30.
+## Buscador que entiende preguntas y es fuente de insights (21/12/2026, dueño: «el buscador lo quiero como una fuente de insights», «Sí, guardalo» y «que intente interpretar la pregunta del usuario a la perfección»)
+
+- Sin IA y sin costo: `src/search/interpretar.ts` lee la frase (español e inglés) y la convierte en filtros: barrio (con apodos: La Boca, Abasto), día, finde, mañana, momento, tipo de plan, gratis, con chicos y bajo techo. Lo que no se puede filtrar con datos del sitio (con quién vas, presupuesto) se ignora; nunca se muestra como entendido.
+- `/buscar` muestra «Entendimos» con chips que se tocan para sacar esa parte; si con todo junto no hay nada, ofrece «Sin X: N resultados». Las palabras que sobran se aflojan de a una, nunca por debajo de la mitad.
+- Se guarda el texto buscado en GA4 (dimensión `label`), limpio con `terminoParaMedir`: mails, teléfonos y links quedan «(oculto)». También barrio, cuándo, momento, tipo y gratis en las dimensiones que ya existían.
+- `scripts/busquedas.mjs` (en «Analytics diario») escribe `content/analytics/busquedas.md`. El repo es público: solo se muestran textos que buscaron 3 personas o más en 7 días. Lo leen el analista SEO y los curadores (`docs/PROTOCOLO_CURADURIA.md`, modo 2).
+- Chat con IA en el sitio: no por ahora. Se suma (Haiku 5.5 con tope de gasto) solo si el reporte muestra demanda de preguntas libres; necesita cuenta y pago del dueño.
 
 ## Boardbuster: mail correcto del reporte semanal (21/12/2026, dueño: «Cambiá el mail del reporte semanal de Boardbuster a boardbuster.ar@gmail.com… No reenvíes el reporte de hoy»)
 

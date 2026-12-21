@@ -32,3 +32,22 @@
 .search-ver-mas {
   margin: var(--s3) 0 0;
 }
+
+/* "Entendimos": lo que el buscador leyó de la pregunta (dueño, 21/12/2026). Cada chip se toca para sacarlo. */
+.search-entendimos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+  margin: var(--s2) 0 var(--s1);
+}
+
+.search-entendimos-titulo {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.search-entendimos-chip {
+  min-height: 44px;
+}

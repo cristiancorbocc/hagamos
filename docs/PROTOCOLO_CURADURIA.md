@@ -49,6 +49,9 @@ Los curadores dependían de una lista acotada de fuentes y se perdían planes re
   barrios (Chacarita, Villa Crespo, Colegiales, San Telmo, Almagro, Boedo, Caballito, Belgrano, Saavedra, Parque
   Patricios; tres por día), 1 del barrio con menos cobertura, 2 de nicho (pop-ups, catas, peñas, cine al aire libre,
   clases abiertas, talleres de un día) y 2 de gratis del finde.
+- **Lo que la gente busca y no encuentra** (dueño, 21/12/2026): antes de repartir, leer "Lo que buscan y no encuentran"
+  de `content/analytics/busquedas.md`. Si hay filas de tu rubro, 2 de las búsquedas de esta corrida salen de ahí (con
+  fuente abierta como siempre; si en Buenos Aires no existe, se anota en la bitácora y no se inventa).
 - Bitácora: la lista de búsquedas hechas y cuántos planes salió de cada una.
 
 ### Auto-aprendizaje del catálogo
