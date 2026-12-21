@@ -364,26 +364,69 @@
  "cortes": {
   "tiktok": {
    "rate": "+20%",
-   "bloques": [
-    "¿Cero plan? Un parque de Chacarita con un taller de subte abajo.",
-    "Uno: andá por el verde. Jacarandás, tipas, y el eucalipto de mayor porte.",
-    "Dos: el bronce de Perlotti sobre Corrientes. Tres figuras más grandes que una persona. Y el Gauchito Gil.",
-    "Tres: el Barrio Parque Los Andes. 130 departamentos, Protección Histórica.",
-    "De yapa: fue cementerio por la fiebre amarilla. Y abajo, un taller del subte.",
-    "Un parque con un subte abajo. Guardalo.",
-    "Más datos así, en un toque. chehagamos punto com"
-   ]
-  },
-  "youtube": {
-   "rate": "+8%",
    "segmentos": [
     {
+     "k": "intro",
+     "texto": "¿Cero plan? Un parque de Chacarita con un taller de subte abajo."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: andá por el verde. Jacarandás y el eucalipto de mayor porte.",
+     "minBeats": 7
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: el bronce de Perlotti sobre Corrientes. Y el Gauchito Gil.",
+     "minBeats": 8
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: Barrio Parque Los Andes. 130 departamentos, Protección Histórica.",
+     "minBeats": 7
+    },
+    {
      "k": "yapa",
-     "texto": "De yapa: esto fue cementerio tras la fiebre amarilla de 1871. Y hoy, bajo el parque, hay un taller del subte. En 2007 la Legislatura lo declaró Sitio de Interés de los Pueblos Originarios."
+     "texto": "De yapa: fue cementerio por la fiebre amarilla. Y abajo, el subte.",
+     "minBeats": 6
     },
     {
      "k": "fin",
-     "texto": "Guardalo, suscribite y mirá el próximo. Confirmá en la fuente."
+     "texto": "Un parque con un subte abajo. Guardalo.",
+     "minBeats": 4
+    },
+    {
+     "k": "cierre",
+     "texto": "Más datos así. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+16%",
+   "segmentos": [
+    {
+     "k": "yapa",
+     "texto": "De yapa: fue cementerio tras la fiebre amarilla de 1871. Y hoy, bajo el parque, hay un taller del subte.",
+     "minBeats": 6
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo y suscribite. Confirmá en la fuente.",
+     "minBeats": 4
+    },
+    {
+     "k": "uno",
+     "minBeats": 8,
+     "texto": "Uno: andá por el verde. Jacarandás, tipas, y el eucalipto de mayor porte."
+    },
+    {
+     "k": "dos",
+     "minBeats": 9,
+     "texto": "Dos: buscá el bronce de Perlotti sobre Corrientes. Tres figuras más grandes que una persona. Y el Gauchito Gil."
+    },
+    {
+     "k": "tres",
+     "minBeats": 8,
+     "texto": "Tres: cruzá al Barrio Parque Los Andes. 130 departamentos, Protección Histórica."
     }
    ]
   }

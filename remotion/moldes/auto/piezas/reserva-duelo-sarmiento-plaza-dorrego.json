@@ -273,26 +273,78 @@
  "cortes": {
   "tiktok": {
    "rate": "+20%",
-   "bloques": [
-    "¿Parque Sarmiento o Plaza Dorrego? Sin tibios.",
-    "A: Sarmiento. Setenta hectáreas, doce canchas de tenis y dos piscinas olímpicas.",
-    "B: Dorrego, San Telmo. En 1816 la gente se juntó acá. Hoy es monumento y está pavimentada.",
-    "Deporte contra historia. Setenta hectáreas contra una plaza pavimentada.",
-    "¿Qué porteño sos? De moverte, A. De sentarte, B.",
-    "Comentá A o B.",
-    "¿Sarmiento o Dorrego? chehagamos punto com"
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Parque Sarmiento o Plaza Dorrego? Sin tibios."
+    },
+    {
+     "k": "a",
+     "texto": "A: Sarmiento. Setenta hectáreas, doce canchas de tenis y dos piscinas olímpicas.",
+     "minBeats": 6
+    },
+    {
+     "k": "b",
+     "texto": "B: Dorrego, San Telmo. En 1816 la gente se juntó acá. Hoy es monumento y está pavimentada.",
+     "minBeats": 6
+    },
+    {
+     "k": "duelo",
+     "texto": "Deporte contra historia. Setenta hectáreas contra una plaza pavimentada.",
+     "minBeats": 4
+    },
+    {
+     "k": "porteno",
+     "texto": "¿Qué porteño sos? De moverte, A. De sentarte, B.",
+     "minBeats": 4
+    },
+    {
+     "k": "fin",
+     "texto": "Comentá A o B.",
+     "minBeats": 3
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Sarmiento o Dorrego? chehagamos punto com"
+    }
    ]
   },
   "youtube": {
-   "rate": "+8%",
-   "bloques": [
-    "¿Parque Sarmiento o Plaza Dorrego? Un parque enorme contra una plaza con historia. Sin tibios.",
-    "A: Parque Sarmiento, en Saavedra. Setenta hectáreas, inaugurado en 1981, con doce canchas de tenis y dos piscinas olímpicas.",
-    "B: Plaza Dorrego, en San Telmo. En 1816 se juntó la gente a escuchar la Independencia. Es monumento histórico nacional y una de las pocas plazas totalmente pavimentadas.",
-    "Deporte contra historia. Setenta hectáreas contra una plaza pavimentada. Dos formas de salir a respirar.",
-    "¿Qué porteño sos? Si sos de moverte y no parar, sos A. Si sos de sentarte a mirar pasar la vida, sos B.",
-    "Guardá este duelo, comentá A o B y suscribite.",
-    "Más parques y paseos en chehagamos punto com. Mirá el próximo."
+   "rate": "+16%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Parque Sarmiento o Plaza Dorrego? Un parque enorme contra una plaza con historia. Sin tibios."
+    },
+    {
+     "k": "a",
+     "texto": "A: Parque Sarmiento, en Saavedra. Setenta hectáreas, con doce canchas de tenis y dos piscinas olímpicas.",
+     "minBeats": 6
+    },
+    {
+     "k": "b",
+     "texto": "B: Plaza Dorrego, en San Telmo. En 1816 se juntó la gente a escuchar la Independencia. Hoy es monumento y está pavimentada.",
+     "minBeats": 6
+    },
+    {
+     "k": "duelo",
+     "texto": "Deporte contra historia. Setenta hectáreas contra una plaza pavimentada.",
+     "minBeats": 4
+    },
+    {
+     "k": "porteno",
+     "texto": "¿Qué porteño sos? Si sos de moverte, sos A. Si sos de sentarte a mirar pasar la vida, sos B.",
+     "minBeats": 4
+    },
+    {
+     "k": "fin",
+     "texto": "Comentá A o B. Suscribite.",
+     "minBeats": 3
+    },
+    {
+     "k": "cierre",
+     "texto": "Más parques y paseos en chehagamos punto com"
+    }
    ]
   }
  }

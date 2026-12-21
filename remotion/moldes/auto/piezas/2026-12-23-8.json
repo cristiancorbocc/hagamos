@@ -364,27 +364,57 @@
   "tiktok": {
    "rate": "+20%",
    "bloques": [
-    "¿Sin auto? Un pueblo ferroviario, en tren.",
+    "¿Sin auto? Desde Constitución, un pueblo ferroviario, en tren.",
     "Brandsen. Roca a Alejandro Korn y de ahí el tren. Tres planes.",
-    "Uno: día de campo, con asado.",
-    "Dos: Jeppener, la estación siguiente.",
-    "Tres: el museo del pueblo.",
-    "Pocos trenes: mirá el horario.",
+    "Uno: día de campo, con asado y juegos.",
+    "Dos: Jeppener, la estación siguiente. Casco histórico y casas antiguas.",
+    "Tres: el museo, con la historia del pueblo.",
+    "Pocos trenes: mirá el horario antes de salir.",
     "Guardalo y comentá con quién te vas.",
     "Brandsen, sin auto. chehagamos punto com"
    ]
   },
   "youtube": {
-   "rate": "+8%",
-   "bloques": [
-    "¿Sin auto y con ganas de campo? Desde Constitución te vas en tren a un pueblo ferroviario: Brandsen.",
-    "Brandsen. El Roca te lleva a Alejandro Korn y de ahí sale el tren a Chascomús, que para en Brandsen. Tres planes.",
-    "Uno: un día de campo, con asado, juegos y merienda.",
-    "Dos: bajate en Jeppener, la estación siguiente. Un pueblo rural con casco histórico y casas antiguas.",
-    "Tres: el museo y la Casa de la Cultura, con la historia de Brandsen.",
-    "El dato: hay pocos trenes por día. Mirá el horario en Trenes Argentinos antes de salir.",
-    "Suscribite y comentá con quién te vas.",
-    "Más escapadas así en chehagamos punto com. Mirá el próximo."
+   "rate": "+16%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Sin auto y con ganas de campo? Desde Constitución te vas en tren a un pueblo ferroviario: Brandsen."
+    },
+    {
+     "k": "reveal",
+     "texto": "Brandsen. El Roca te lleva a Alejandro Korn y de ahí sale el tren. Tres planes.",
+     "minBeats": 4
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: un día de campo, con asado, juegos y merienda.",
+     "minBeats": 4
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: bajate en Jeppener, la estación siguiente. Un pueblo rural con casco histórico y casas antiguas.",
+     "minBeats": 4
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: el museo, con la historia de Brandsen.",
+     "minBeats": 4
+    },
+    {
+     "k": "tip",
+     "texto": "El dato: hay pocos trenes por día. Mirá el horario antes de salir.",
+     "minBeats": 4
+    },
+    {
+     "k": "fin",
+     "texto": "Suscribite y comentá con quién te vas.",
+     "minBeats": 3
+    },
+    {
+     "k": "cierre",
+     "texto": "Más escapadas así en chehagamos punto com. Mirá el próximo."
+    }
    ]
   }
  }
