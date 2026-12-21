@@ -1,0 +1,18 @@
+{
+ "fotos": {
+  "a1": {
+   "medida": [
+    1599,
+    1066
+   ],
+   "autor": "GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Autódromo Oscar y Juan Gálvez de la Ciudad de Buenos Aires.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Space Fighter Loop",
+  "credito": "Música: «Space Fighter Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

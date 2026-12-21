@@ -223,6 +223,10 @@
     "leida": "2026-12-20",
     "resultado": "ok"
   },
+  "https://livepass.com.ar/events/ellas-para-siempre-en-cafe-berlin": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/ensamble-de-rock-blues-en-ccnu": {
     "leida": "2026-12-20",
     "resultado": "ok"
@@ -347,6 +351,10 @@
     "leida": "2026-12-20",
     "resultado": "ok"
   },
+  "https://livepass.com.ar/events/malena-levin-presenta-campanas-en-ccnu": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
+  },
   "https://livepass.com.ar/events/manuel-valcarce-presenta-el-reencuentro-en-ccnu": {
     "leida": "2026-12-15",
     "resultado": "ok"
@@ -357,6 +365,10 @@
   },
   "https://livepass.com.ar/events/mariano-babour-organ-trio-en-ccnu": {
     "leida": "2026-12-15",
+    "resultado": "ok"
+  },
+  "https://livepass.com.ar/events/mariano-castro-clerici-trio-en-ccnu": {
+    "leida": "2026-12-21",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin": {
@@ -559,6 +571,10 @@
     "leida": "2026-12-15",
     "resultado": "ok"
   },
+  "https://www.allaccess.com.ar/event/blues-motel-en-the-roxy-live": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
+  },
   "https://www.allaccess.com.ar/event/caballeros-de-la-quema": {
     "leida": "2026-12-15",
     "resultado": "ok"
@@ -583,9 +599,17 @@
     "leida": "2026-12-15",
     "resultado": "ok"
   },
+  "https://www.allaccess.com.ar/event/dm-experience-violator-tour-2027": {
+    "leida": "2026-12-21",
+    "resultado": "fuera de los próximos 90 días"
+  },
   "https://www.allaccess.com.ar/event/don-omar": {
     "leida": "2026-12-15",
     "resultado": "fuera de los próximos 90 días"
+  },
+  "https://www.allaccess.com.ar/event/el-cumple-del-facha": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/fiesta-climax-navidad": {
     "leida": "2026-12-15",
@@ -625,6 +649,10 @@
   },
   "https://www.allaccess.com.ar/event/kasabian": {
     "leida": "2026-12-15",
+    "resultado": "fuera de los próximos 90 días"
+  },
+  "https://www.allaccess.com.ar/event/kokoroko": {
+    "leida": "2026-12-21",
     "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/la-franela": {
@@ -679,6 +707,10 @@
     "leida": "2026-12-15",
     "resultado": "fuera de los próximos 90 días"
   },
+  "https://www.allaccess.com.ar/event/oconnor-darlo-todo": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
+  },
   "https://www.allaccess.com.ar/event/pablo-chill-e": {
     "leida": "2026-12-15",
     "resultado": "ok"
@@ -690,6 +722,10 @@
   "https://www.allaccess.com.ar/event/queen-celebration-xp": {
     "leida": "2026-12-15",
     "resultado": "fuera de los próximos 90 días"
+  },
+  "https://www.allaccess.com.ar/event/rose-girls-bailar-o-morir": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
   },
   "https://www.allaccess.com.ar/event/slipknot": {
     "leida": "2026-12-15",
@@ -707,9 +743,17 @@
     "leida": "2026-12-15",
     "resultado": "fuera de los próximos 90 días"
   },
+  "https://www.allaccess.com.ar/event/utopic-pres-marie-vaunt": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
+  },
   "https://www.allaccess.com.ar/event/xuxa": {
     "leida": "2026-12-15",
     "resultado": "fuera de los próximos 90 días"
+  },
+  "https://www.allaccess.com.ar/event/zenith": {
+    "leida": "2026-12-21",
+    "resultado": "ok"
   },
   "https://www.eventbrite.com.ar/e/alta-gama-tickets-2005983918901": {
     "leida": "2026-12-18",

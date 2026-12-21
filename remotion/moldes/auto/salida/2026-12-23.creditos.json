@@ -1,0 +1,27 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1007
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Museo del Mate, Buenos Aires 01.jpg"
+  },
+  "v1": {
+   "medida": [
+    1254,
+    907
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Museo Fotográfico Simik 1.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Danger Storm",
+  "credito": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

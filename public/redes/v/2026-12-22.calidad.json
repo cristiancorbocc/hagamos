@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2787870,
+  "bitrate": 2788273,
   "seconds": 54.8,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "mito-o-verdad",
     "musica": "Música: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-21T11:37:21.534Z",
+  "at": "2026-12-21T14:38:50.779Z",
   "ok": true,
   "problems": [],
-  "sha256": "669bdcc01333c100cecbc1adefd25cbbbc9dae91de885afbed191556d3921d78"
+  "sha256": "5f0bc6fcf49b51ae748b712352ae03ca5109049134f0dcfbacbc61fc3e474e8c"
 }

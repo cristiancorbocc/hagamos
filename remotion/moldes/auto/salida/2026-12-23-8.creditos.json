@@ -1,0 +1,18 @@
+{
+ "fotos": {
+  "br1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Hurfer",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Estación Coronel Brandsen - Abril 2023 (5).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Metalmania",
+  "credito": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

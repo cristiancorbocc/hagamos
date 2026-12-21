@@ -7,6 +7,8 @@ Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. L
 
 Desde el 21/12/2026:
 
+- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `teatrina-10h1ob5` (hasta el 22/12/2026).
+- Un sueño navideño (Colón para niños): se ve `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026); queda oculta `teatrina-1knleyp` (hasta el 22/12/2026).
 - Filarmónica de Buenos Aires: 80 años, una celebración: se ve `cur-filarmonica-80-anos-colon` (hasta el 21/12/2026); queda oculta `teatrina-kx8mev` (hasta el 21/12/2026).
 - Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli: se ve `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026); queda oculta `teatrina-1trm47h` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-1lmmoq2` (hasta el 21/12/2026).
@@ -23,7 +25,12 @@ Desde el 21/12/2026:
 - Candlelight: Las cuatro estaciones de Vivaldi: se ve `cur-candlelight-vivaldi-xirgu` (hasta el 27/12/2026); queda oculta `teatrina-12os2vz` (hasta el 27/12/2026).
 - Candlelight: Queen vs. The Beatles: se ve `cur-candlelight-queen-beatles-xirgu` (hasta el 27/12/2026); queda oculta `teatrina-w3o5w6` (hasta el 27/12/2026).
 - Candlelight: El Señor de los Anillos: se ve `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027); queda oculta `teatrina-wic2if` (hasta el 02/01/2027).
+- Ballet of Lights: La Bella Durmiente: se ve `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027); queda oculta `teatrina-g9gv8f` (hasta el 27/12/2026).
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
+- Espectáculo de tango en Café de los Angelitos: se ve `cur-tango-cafe-de-los-angelitos` (hasta el 02/02/2027); queda oculta `teatrina-l7x41s` (hasta el 21/12/2026).
+- Espectáculo de tango en El Viejo Almacén: se ve `cur-tango-el-viejo-almacen` (hasta el 05/02/2027); queda oculta `teatrina-16stqee` (hasta el 21/12/2026).
+- Tango Porteño: show de tango: se ve `cur-tango-tango-porteno` (hasta el 02/02/2027); queda oculta `teatrina-16nx5zt` (hasta el 22/12/2026).
+- Espectáculo de tango en El Querandí: se ve `cur-tango-el-querandi` (hasta el 31/01/2027); queda oculta `teatrina-p2t3ck` (hasta el 21/12/2026).
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Estelares: Constelación de canciones: se ve `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026); queda oculta `teatrina-gn8995` (hasta el 27/12/2026).

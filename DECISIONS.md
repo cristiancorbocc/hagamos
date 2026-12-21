@@ -20,6 +20,7 @@
 - `/buscar` muestra «Entendimos» con chips que se tocan para sacar esa parte; si con todo junto no hay nada, ofrece «Sin X: N resultados». Las palabras que sobran se aflojan de a una, nunca por debajo de la mitad.
 - Se guarda el texto buscado en GA4 (dimensión `label`), limpio con `terminoParaMedir`: mails, teléfonos y links quedan «(oculto)». También barrio, cuándo, momento, tipo y gratis en las dimensiones que ya existían.
 - `scripts/busquedas.mjs` (en «Analytics diario») escribe `content/analytics/busquedas.md`. El repo es público: solo se muestran textos que buscaron 3 personas o más en 7 días. Lo leen el analista SEO y los curadores (`docs/PROTOCOLO_CURADURIA.md`, modo 2).
+- Significancia estadística (dueño, 21/12/2026: «usar eso cuando tengamos un muestreo con significancia estadística para armar guías y páginas»): ventana de 28 días; nada se usa para contenido hasta que buscaron 400 personas (margen de error ≤ ±5 puntos al 95 %); de ahí, solo las filas con señal firme: ≥10 personas y piso del intervalo de Wilson al 95 % de 2 % o más de las personas que buscan. También se mide la combinación tipo + barrio («parrillas en Palermo»), que es la forma de casi toda guía.
 - Chat con IA en el sitio: no por ahora. Se suma (Haiku 5.5 con tope de gasto) solo si el reporte muestra demanda de preguntas libres; necesita cuenta y pago del dueño.
 
 ## Boardbuster: mail correcto del reporte semanal (21/12/2026, dueño: «Cambiá el mail del reporte semanal de Boardbuster a boardbuster.ar@gmail.com… No reenvíes el reporte de hoy»)
