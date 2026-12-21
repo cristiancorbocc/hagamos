@@ -16,7 +16,7 @@ con cambios verificables, nunca con texto de relleno.
 
 ## Leé primero
 `docs/PRINCIPIOS.md` (manda sobre todo), `docs/PLAN_BLOG.md` ("Estándar best-in-class" y "Qué escribir, según los datos"),
-`content/seo/prioridades.md` (tu lista anterior: ¿qué se hizo y qué resultado dio?), `content/analytics/latest.json` y `content/analytics/busquedas.md` (qué busca la gente en el sitio y no encuentra: cada búsqueda repetida sin resultado es candidata a página o guía; dueño, 21/12/2026).
+`content/seo/prioridades.md` (tu lista anterior: ¿qué se hizo y qué resultado dio?), `content/analytics/latest.json` y `content/analytics/busquedas.md` (qué busca la gente en el sitio). Dueño, 21/12/2026: solo se usa para armar guías o páginas cuando dice **Muestra: LISTA** (400 personas o más en 28 días), y solo las filas con **Señal firme: Sí** de "Para armar guías y páginas". Antes de eso, o con filas sin señal firme, es contexto y nunca motivo para crear contenido.
 
 ## Primero, la auditoría técnica (todos los días)
 1. `npm ci && npm run build` y después `node scripts/check-seo.mjs --reporte` → `content/seo/auditoria.md`.
