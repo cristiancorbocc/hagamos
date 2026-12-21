@@ -4,6 +4,7 @@
 
 - Causa: los guiones cortos de TikTok (y uno de YouTube) del 23/12 sacaban palabras que la composición usa como marca (`@parte:palabra` en `corte`/`drop`, o las claves y anclas del molde Gratis y bueno). `auto-pieza.mjs` frena el corte cuando no las encuentra; el YouTube de `2026-12-23-3` además duraba 47,6 s (tope 45). `validate.mjs` no lo detecta antes de sumar: mismo problema que el PR 57 con el martes 22/12.
 - Arreglo: se reescribieron los cortes de TikTok de `2026-12-23`, `-3`, `-4`, `-6`, `-7` y `-8` para que digan esas palabras, y se acortaron esos 4 de YouTube (estimado con las duraciones reales de cada frase en la corrida del 21/12: quedan entre 37 y 42 s), sin datos nuevos (todo sale del guion principal ya verificado). El principal de cada pieza no cambia.
+- «exrector» (bien escrita, sin guion según la RAE) se sumó a `.cspell/palabras.txt`: el control de ortografía la frenaba en el texto de `2026-12-23-4`.
 - Pendiente: que `validate.mjs` revise las marcas de cada corte antes de sumar, para que no vuelva a pasar.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
