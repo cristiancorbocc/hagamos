@@ -14,8 +14,13 @@ crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre e
 banco de Commons del repo (`scripts/social/banco-commons.mjs`, `content/social/banco/commons.json`, búsqueda sin
 internet), Pexels (`"pexels": <id>` en las piezas de moldes) y Commons en vivo. Lado corto ≥ 1080, gente de fondo OK,
 tomas de ambiente ilustrativas OK. La ley (abajo) no cambia: CC BY/BY-SA siempre con crédito.
-Pexels ampliado a ~700 fotos de BA el 21/12 («más variedad»): para sumar más, buscar en pexels.com, mirar en hoja de
-contacto y descartar modelos posando, actores disfrazados, caras protagonistas, marcas, blanco y negro y animales.
+Pexels ampliado a ~1100 fotos el 21/12 («más variedad»; ~240 de ambiente «Ilustrativa: …»): para sumar más, buscar en
+pexels.com desde el navegador integrado (el botón «Load more» trae ~25 por clic; el alt dice qué es), mirar en hoja de
+contacto y descartar modelos posando, actores disfrazados, caras protagonistas, marcas, blanco y negro, animales y
+calles de otras ciudades. Flickr del Gobierno de la Ciudad (por Openverse) no sirve: lo sirve a 1024 px como máximo.
+**Fotos de prensa (dueño 21/12, «sí, sumalas»):** la del organizador, publicada en su página oficial para difundir su
+evento o lugar, vale **solo** en la pieza que promociona ese plan, con «Foto: prensa de X» (`"prensa"` en
+`auto-pieza.mjs`, que controla sitio, que la foto esté en la página y 1080 px). Nunca en el sitio web ni en otra pieza.
 
 ## Lo que la ley no deja hacer (leer primero)
 - **Una foto CC BY o CC BY-SA siempre lleva crédito.** No se le saca el crédito a una foto de Commons con esas

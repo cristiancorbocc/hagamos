@@ -21,8 +21,15 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    - **Primero el banco del repo, sin internet:** `node scripts/social/banco-commons.mjs buscar "<lugar o tema>" [--lugar <id>] [--vertical]`
      (miles de fotos de Commons ya filtradas por licencia, autor y tamaño; ★ = elegida por la comunidad de Commons, preferila).
      Va como `"file": "Nombre.jpg"` (sin «File:»). La misma búsqueda lista abajo las de Pexels (líneas `PX`).
-   - **Pexels:** ~700 fotos de Buenos Aires miradas una por una en `content/social/banco/pexels.json` (sin crédito
-     obligatorio; ~230 verticales) van como `"pexels": <id>`. Variá: no repitas la misma foto en la semana.
+   - **Pexels:** ~1100 fotos miradas una por una en `content/social/banco/pexels.json` (sin crédito obligatorio; ~420
+     verticales) van como `"pexels": <id>`: ~880 de Buenos Aires (barrios, Torre Monumental, Barolo, Fragata Sarmiento,
+     Jardín Japonés, Planetario, Floralis, Ateneo…) y ~240 de ambiente para planes con tema «Ilustrativa: …» (recital,
+     teatro, cine, bar, cerveza, vino, helado, pizza, feria, museo, librería, fiesta). Las de ambiente nunca van en la toma
+     que nombra un lugar. Variá: no repitas la misma foto en la semana.
+   - **Prensa del organizador (dueño 21/12):** la foto que el organizador publica para difundir su evento o lugar, solo
+     en la pieza que promociona ese plan: `"prensa": {"url": "<la foto>", "pagina": "<página oficial donde aparece>",
+     "de": "<organizador>"}`. `auto-pieza.mjs` frena si la página no es del sitio de una de las `fuentes` de la pieza o si
+     la foto no aparece en esa página; el crédito sale solo («Foto: prensa de X»). Nunca de agencias, diarios ni redes de terceros.
    - También Commons en vivo si abre desde tu entorno (licencia CC0, dominio público, CC BY o CC BY-SA, autor conocido).
    - Lado corto ≥ 1080 px. Gente de fondo o de espaldas está bien; lo que no va es una cara reconocible como protagonista.
    - La toma que nombra o muestra un lugar tiene que ser ese lugar. Las demás (ambiente: ciudad, comida, tango, río,

@@ -17,6 +17,9 @@
 - Segunda vuelta, el mismo día (dueño: «Necesito que tengas más variedad de fotos… Hace un esfuerzo mayor por resolver las fotos de la ciudad de Buenos Aires»):
   Pexels de 99 a ~700 fotos de la ciudad. Salieron de ~900 candidatas buscadas en Pexels (barrios, Obelisco, Puerto Madero, tango, asado, café, noche, calle) y miradas en hojas de contacto. Se sacaron modelos posando, actores disfrazados, caras en primer plano, marcas, blanco y negro, animales y cielos vacíos.
   Commons pasó de ~1400 a más de 2500 fotos, sumando categorías grandes como «Photographs by the Government of the City of Buenos Aires» y «Buenos Aires», con filtro de política.
+- Tercera vuelta (dueño, a «¿sumo las fotos de prensa?»: «Si, sumalas y seguí indagando para conseguir más fotos»):
+  fotos de prensa del organizador **solo** en la pieza que promociona ese plan, con «Foto: prensa de X»; el armador controla que la página sea del sitio de una fuente de la pieza y que la foto esté publicada ahí.
+  Pexels pasó a ~1100: ~400 nuevas de ~790 candidatas (íconos que faltaban y ~240 de ambiente para planes, tema «Ilustrativa: …»). Flickr del Gobierno de la Ciudad descartado: máximo 1024 px.
   `banco-commons.mjs buscar` devuelve las dos fuentes juntas, y `auto-pieza.mjs` frena una foto de Pexels con lado corto < 1080.
   Flickr del Gobierno de la Ciudad (CC BY) quedó afuera: sin clave de API solo da 1024 px.
 

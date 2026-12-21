@@ -17,6 +17,7 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
 import { aptas as pexelsAptas, pexelsUrl } from '../../../scripts/social/banco-pexels.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
@@ -165,8 +166,39 @@ async function fotoPexels(id, destino) {
   if (Math.min(...medida) < 1080) throw new Error(`Pexels ${id} es chica (${medida.join('×')}): lado corto menor a 1080`);
   return { medida, autor: 'Pexels', lic: 'licencia Pexels', archivo: `pexels-${id}`, fuente: 'Pexels', lugar: m.lugar ?? null };
 }
-/** Crédito de una foto para la pantalla: Commons lleva autor y licencia; Pexels, solo la fuente. */
-const creditoDe = (f) => (f.fuente === 'Pexels' ? 'Pexels' : `${f.autor}, ${f.lic}`);
+/** Dominio base (www.teatrocolon.org.ar → teatrocolon.org.ar) para comparar la página de prensa con las fuentes. */
+export const dominioBase = (u) => {
+  const h = new URL(u).hostname.toLowerCase().replace(/^www\./, '').split('.');
+  const n = /^(com|org|gob|gov|net|edu|tur|mus|int)$/.test(h.at(-2) ?? '') && (h.at(-1) ?? '').length === 2 ? 3 : 2;
+  return h.slice(-n).join('.');
+};
+/**
+ * Foto de prensa del organizador (dueño 21/12/2026: «Sí, sumalas»). Solo en la pieza que promociona ese plan:
+ * la página donde el organizador la publica tiene que ser del mismo sitio que una de las "fuentes" de la pieza,
+ * la foto tiene que aparecer en esa página y el crédito dice «Foto: prensa de X». Lado corto ≥ 1080.
+ */
+export async function fotoPrensa(p, fuentes, destino) {
+  if (!p?.url || !p?.pagina || !p?.de) throw new Error('prensa necesita "url" (la foto), "pagina" (donde la publica el organizador) y "de" (quién)');
+  const sitios = (fuentes ?? []).map((f) => { try { return dominioBase(url(f)); } catch { return null; } });
+  if (!sitios.includes(dominioBase(p.pagina))) throw new Error(`prensa de ${p.de}: ${p.pagina} no es del sitio de ninguna fuente de la pieza (solo va en la pieza de ese plan)`);
+  const html = await conReintentos(`página de prensa ${p.de}`, async () => {
+    const res = await fetch(p.pagina, { headers: UA, signal: AbortSignal.timeout(60000) });
+    if (!res.ok) throw new Error(`respondió ${res.status} (página de prensa)`);
+    return res.text();
+  });
+  const nombre = decodeURIComponent(new URL(p.url).pathname.split('/').pop() ?? '');
+  if (!nombre || !(html.includes(p.url) || decodeURIComponent(html).includes(nombre))) throw new Error(`prensa de ${p.de}: la foto no aparece en ${p.pagina}`);
+  const host = new URL(p.url).hostname.toLowerCase();
+  const { buf } = await conReintentos(`prensa ${p.de}`, () => safeDownload(p.url, { headers: UA, hosts: [host] }));
+  writeFileSync(destino, buf);
+  const medida = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino])
+    .toString().trim().split(',').map(Number);
+  if (Math.min(...medida) < 1080) throw new Error(`prensa de ${p.de} es chica (${medida.join('×')}): lado corto menor a 1080`);
+  return { medida, autor: `prensa de ${p.de}`, lic: 'foto de prensa', archivo: p.url, fuente: 'prensa', pagina: p.pagina };
+}
+/** Crédito de una foto para la pantalla: Commons lleva autor y licencia; Pexels, solo la fuente; prensa, de quién. */
+const creditoDe = (f) => (f.fuente === 'Pexels' ? 'Pexels' : f.fuente === 'prensa' ? f.autor : `${f.autor}, ${f.lic}`);
+const creditoPlano = (f) => (f.fuente === 'Pexels' ? 'Foto: Pexels' : f.fuente === 'prensa' ? `Foto: ${f.autor}` : `Foto: ${f.autor} / Wikimedia Commons, ${f.lic}`);
 
 /* ---------- 5. Voz ---------- */
 function voz(texto, salida, rate) {
@@ -260,7 +292,7 @@ function armarDias(s, m, fotos) {
   const DIAS = s.dias.map((d, i) => ({
     ...d,
     claves: d.claves.map((w) => buscar(v, w, dias[i]).w), // el molde las busca tal cual
-    planos: d.planos.map((p) => ({ src: `auto/${p.foto}.jpg`, a: p.a, b: p.b, credito: fotos[p.foto].fuente === 'Pexels' ? 'Foto: Pexels' : `Foto: ${fotos[p.foto].autor} / Wikimedia Commons, ${fotos[p.foto].lic}` })),
+    planos: d.planos.map((p) => ({ src: `auto/${p.foto}.jpg`, a: p.a, b: p.b, credito: creditoPlano(fotos[p.foto]) })),
   }));
   const fin = ult.t + ult.d + 1.6;
   const c = {
@@ -303,9 +335,10 @@ async function main() {
   const medidas = {}, fotos = {};
   for (const [k, f] of Object.entries(s.fotos)) {
     const src = `auto/${k}.jpg`;
-    const r = f.pexels ? await fotoPexels(f.pexels, join(PUB, src)) : await fotoCommons(f.file, join(PUB, src));
+    const r = f.prensa ? await fotoPrensa(f.prensa, s.fuentes, join(PUB, src))
+      : f.pexels ? await fotoPexels(f.pexels, join(PUB, src)) : await fotoCommons(f.file, join(PUB, src));
     medidas[src] = r.medida; fotos[k] = r;
-    console.log(`foto ${k}: ${f.file ?? 'pexels ' + f.pexels} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
+    console.log(`foto ${k}: ${f.file ?? (f.pexels ? 'pexels ' + f.pexels : 'prensa ' + f.prensa.url)} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
   }
 
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);
@@ -319,4 +352,7 @@ async function main() {
   console.log(`listo: ${fin.toFixed(1)} s, drop ${drop.toFixed(2)} s (${Math.round((drop / fin) * 100)} %)`);
 }
 
-main().catch((e) => { console.error('auto-pieza:', e.message); process.exit(1); });
+// Solo corre como comando: los tests importan fotoPrensa y dominioBase sin armar nada.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => { console.error('auto-pieza:', e.message); process.exit(1); });
+}
