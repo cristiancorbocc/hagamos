@@ -35,6 +35,9 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   // "bien être café" (30 impr., 9,5), "albamonte" (26 impr., 10,5), sin clics (SC al 12/12) — 14/12/2026
   'bien-etre-cafe': ['Bien être café, Villa del Parque: café de especialidad con patio y cómo llegar', 'Bien être café, Villa del Parque'],
   albamonte: ['Albamonte, Chacarita: bodegón de pastas caseras y flan, cómo llegar', 'Albamonte, bodegón en Chacarita'],
+  // "parque indoamericano" (17 impr., 10,5; la ficha suma 137 impr., 1 clic), "avenida melian" (12 impr., 10,8; la ficha suma 174 impr., 2 clics) — 21/12/2026
+  'parque-indoamericano': ['Parque Indoamericano, Villa Soldati: pista de atletismo, futgolf y juegos, cómo llegar', 'Parque Indoamericano, parque en Villa Soldati'],
+  'avenida-melian-belgrano-r': ['Avenida Melián, Belgrano R: calle de tipas y mansiones inglesas, cómo llegar', 'Avenida Melián, paseo en Belgrano R'],
   // "al fondo bar" (10,2)
   'al-fondo-bar': ['Al Fondo Bar, Núñez: el bar oculto de Piedra Pasillo y cómo entrar', 'Al Fondo Bar, bar oculto en Núñez'],
   // "bodegon 17 de agosto" (10,4), "bodegon club 17 de agosto" (11)

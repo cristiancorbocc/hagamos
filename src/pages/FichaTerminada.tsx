@@ -10,7 +10,9 @@ import { cuandoFue, loQueSigue } from '../events/siguen';
 import { eventTimeLine } from '../events/times';
 import { useCardImage } from '../components/PhotoScope';
 import { eventPhoto } from '../photos/eventPhoto';
-import { barrioOf } from '../events/zones';
+import { barrioOf, barrioSlug } from '../events/zones';
+import { barrioPaginaDeSlug } from '../places/barrios';
+import { barrioPath } from '../places/paths';
 import type { CardImage } from '../photos/referencia';
 
 const TOP = 3;
@@ -102,6 +104,12 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
         {cuandoFue(e)}
         {e.venue ? ` · ${e.venue}` : ''}
       </p>
+      {barrio && barrioPaginaDeSlug(barrioSlug(barrio)) && (
+        <p>
+          Si querés salir por {barrio}, mirá <Link to={barrioPath(barrioSlug(barrio))}>qué hacer en {barrio}</Link>: lugares verificados, planes de la agenda y
+          cómo llegar, todo con su fuente.
+        </p>
+      )}
       <section className="detail-section" aria-labelledby="sigue-titulo">
         <h2 id="sigue-titulo">{arriba.length > 0 ? 'Más de este tipo' : 'Lo que sigue de este tipo'}</h2>
         {resto.length > 0 ? (

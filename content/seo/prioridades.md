@@ -22,6 +22,14 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-21 (lunes): ronda diaria
+
+**Meta:** 523 sesiones en diciembre al 20/12 (304 de Google, 165 directas, 43 de redes, 10 sin asignar, 1 de IA). Ritmo de 7 días: 28 por día; proyección 831 contra la meta de 2.000; faltan unas 135 por día. No está en camino. Search Console (hasta el 19/12) sin cambios de fondo: `/agenda/feriado-8-de-diciembre` 1.243 impr., 70 clics; piletas 543 impr., 16 clics (2,9 %, pos. 8,4); `/agenda/gratis` 265 impr., 10 clics; `/agenda/este-finde` 263 impr., 6 clics (pos. 9,3, se mide el 10/01). Eventos terminados (polo 1.569 impr., 2 clics) siguen siendo lo más visto sin clics.
+
+**GEO (WebSearch, 21/12):** para "qué hacer en Buenos Aires Nochebuena 24 de diciembre 2026" salen Time Out, Forbes Argentina, Meteored, la guía oficial de la Ciudad, Perfil (restaurantes abiertos el 24 y 25) y Four Seasons; chehagamos.com no aparece. Casi todas las guías son de 2025 y ninguna ofrece agenda de la noche del 24: la ventaja sigue siendo `/agenda/navidad` y `/agenda/nochebuena` con fuente y fecha de 2026 (se mide al 27/12).
+
+**Cerré hoy:** técnica: la última página corta (`/agenda/tba-qw6co2`, la final de polo, 139 palabras, 1.569 impr.) ahora suma en `FichaTerminada.tsx` un link al barrio de la actividad con su explicación, solo si existe la página del barrio; auditoría: 0 errores, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas. Datos: títulos nuevos en `quickWins.ts` para `parque-indoamericano` (137 impr., 1 clic) y `avenida-melian-belgrano-r` (174 impr., 2 clics, pos. 7,7), solo con datos de la ficha y sin precios; se miden desde el 04/01. `npm run check` en verde.
+
 ## 2026-12-20 (domingo): ronda diaria
 
 **Meta:** 498 sesiones en diciembre al 19/12 (289 orgánicas de Google, 155 directas, 42 de redes, 12 sin asignar). Ritmo de 7 días: 28 por día; proyección 834 contra la meta de 2.000; faltan unas 126 por día. No está en camino. Search Console (hasta el 18/12): las más vistas siguen siendo eventos terminados (polo 1.562 impr., 2 clics) y fichas de lugar en pos. 8 a 12 con 0 clics (Albamonte 251, Al Fondo Bar 198, Bien être café 97, Blest Palermo 69, Bis Bistró 34).
