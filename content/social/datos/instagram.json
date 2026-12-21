@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-21T18:33:39.094Z",
+  "fetchedAt": "2026-12-21T18:48:56.337Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
     "follows_count": 2,
-    "media_count": 122
+    "media_count": 123
   },
   "media": [
+    {
+      "id": "18093731039276073",
+      "caption": "¿Cuánto mide el Edificio Kavanagh? 120 metros. ¡Fue el más alto de Sudamérica!\n\nSe inauguró en 1936, tiene 105 departamentos, es escalonado y no tiene cocheras.",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhOIb69qCV6/",
+      "timestamp": "2026-12-21T18:34:15+0000",
+      "insights": {
+        "reach": 0,
+        "views": 2,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18104348585556955",
       "caption": "¿Fragata o Corbeta? Dos barcos de Puerto Madero, cero tibios.\n\nA: la Fragata Sarmiento, botada en 1897, con 37 viajes alrededor del mundo.\nB: la Corbeta Uruguay",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
-        "reach": 82,
-        "views": 101,
+        "reach": 93,
+        "views": 112,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6435,
-        "ig_reels_video_view_total_time": 527695
+        "ig_reels_avg_watch_time": 6658,
+        "ig_reels_video_view_total_time": 625895
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 711,
+        "reach": 713,
         "views": 832,
         "saved": 2,
         "shares": 1,
         "total_interactions": 12,
-        "ig_reels_avg_watch_time": 9435,
-        "ig_reels_video_view_total_time": 7057425
+        "ig_reels_avg_watch_time": 9413,
+        "ig_reels_video_view_total_time": 7060380
       }
     },
     {
@@ -420,24 +438,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "17970273654248600",
-      "caption": "Tres planes culturales este finde, y no pagás ni una entrada.\n\nViernes: Bill Murray en pantalla grande, en el cine del Recoleta. Sábado: Corrientes peatonal y l",
-      "comments_count": 0,
-      "like_count": 47,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhF1p37Bsot/",
-      "timestamp": "2026-12-18T13:16:18+0000",
-      "insights": {
-        "reach": 1402,
-        "views": 1622,
-        "saved": 18,
-        "shares": 9,
-        "total_interactions": 75,
-        "ig_reels_avg_watch_time": 6758,
-        "ig_reels_video_view_total_time": 9820236
-      }
     }
   ]
 }

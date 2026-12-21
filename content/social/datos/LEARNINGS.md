@@ -3,8 +3,8 @@
 > Lo genera `node scripts/social/analyze-learnings.mjs` (no editar a mano). Leelo ANTES de escribir cada pieza.
 > Índice = guardados ×3 + compartidos ×4 + comentarios ×2 + retención ×10. Publicaciones con 48 h o más.
 
-- Muestra: 10 publicaciones; 9 con dato de retención; 9 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
-- Índice promedio de la cuenta: **17.83** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
+- Muestra: 10 publicaciones; 8 con dato de retención; 8 con datos reales (retención o alguna interacción). **Muestra chica: tomalo como pista, no como ley.**
+- Índice promedio de la cuenta: **8.59** (vara del lunes: un formato en prueba con 6 piezas con datos reales se gradúa si la supera en un 15 %).
 
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
@@ -13,32 +13,32 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 10.
-- Vistas por pieza: **710**
-- Alcance por pieza (cuentas únicas, Instagram): **296**
-- Retención media: **17 %**
-- Guardados + compartidos + comentarios cada 1.000 vistas: **8**
-- Índice medio: **17.83**
+- Vistas por pieza: **547**
+- Alcance por pieza (cuentas únicas, Instagram): **155**
+- Retención media: **16 %**
+- Guardados + compartidos + comentarios cada 1.000 vistas: **5.5**
+- Índice medio: **8.59**
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
-- Molde: más **gratis-y-bueno** (índice 92.4, n=1); menos **marca** (índice 0, n=1).
-- Tipo de gancho: más **número / lista** (índice 32, n=3); menos **sin gancho** (índice 0, n=1).
-- Duración: más **25 a 40 s** (índice 31.7, n=3); menos **40 s o más** (índice 13.9, n=6).
-- Horario: más **20:30** (índice 46.5, n=1); menos **22:00** (índice 1.4, n=1).
+- Molde: más **a-o-b** (índice 20.2, n=3); menos **marca** (índice 0, n=1).
+- Tipo de gancho: más **contraste** (índice 20.2, n=3); menos **sin gancho** (índice 0, n=1).
+- Duración: más **40 s o más** (índice 13.9, n=6); menos **25 a 40 s** (índice 0.9, n=3).
+- Horario: más **20:30** (índice 46.5, n=1); menos **08:00** (índice 0.7, n=3).
 
 ## Las 5 de mayor impacto
 | Pieza | Formato | Gancho | Índice | Guard. | Comp. | Coment. | Vistas |
 |---|---|---|---|---|---|---|---|
-| 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1753 |
 | 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2098 |
 | 2026-12-18 | render: placas | ¿Güerrín o El Cuartito? | 13.3 | 0 | 1 | 4 | 588 |
 | 2026-12-18-7 | render: placas | El mirador de la Galería Güemes | 11.2 | 2 | 1 | 0 | 397 |
 | 2026-12-19-6 | render: placas | El Jardín Japonés sin sufrir | 9 | 1 | 1 | 0 | 476 |
+| 2026-12-19-3 | render: placas | 48 barrios | 2.2 | 0 | 0 | 0 | 505 |
 
 ## Las 3 de menor impacto (no repetir el enfoque)
 - 2026-12-19-9 · render: placas · "" · índice 0, 3 vistas
+- 2026-12-18-3 · render: placas · "3 planes culturales gratis" · índice 0, 131 vistas
 - 2026-12-19 · render: placas · "¿MALBA o Bellas Artes?" · índice 0.9, 189 vistas
-- 2026-12-18-6 · render: placas · "90 Bares Notables" · índice 1.4, 443 vistas
 
 ## Motor de formatos (content/social/formatos_activos.json; decide con 6 piezas con datos reales, antes solo informa)
 - duelo · ALWAYS_ON · pruebas 0 · con datos reales 0 · score 0
@@ -63,7 +63,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 9 · score 19.81
+- voz elena · ALWAYS_ON · pruebas 9 · score 9.54
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -78,7 +78,7 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=9
-  - Rinde: moldes ciudad-numeros (1.18, n=3); temas Historia y datos (1.18, n=3); turnos nada claro todavía; gancho número / lista (~648).
+  - Rinde: moldes ciudad-numeros (1.18, n=3); temas Historia y datos (1.18, n=3); turnos nada claro todavía; gancho contraste (~349).
   - Cambiar: moldes sin-sufrir (0.92, n=3); temas Paseos (0.94, n=5); molde × tema a evitar sin-sufrir × Paseos (0.92, n=3).
 - **Facebook** · métrica seguidores · n=9
   - Rinde: moldes a-o-b (1.2, n=2); temas Paseos (1.13, n=5); turnos tarde (1.29, n=4) · mañana (1.2, n=2); gancho sin comparar.
@@ -92,7 +92,7 @@
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
-- Instagram: repetir ciudad-numeros; cambiar sin-sufrir; gancho número / lista; sin corte propio medido.
+- Instagram: repetir ciudad-numeros; cambiar sin-sufrir; gancho contraste; sin corte propio medido.
 - Facebook: repetir a-o-b; cambiar nada todavía; sin corte propio medido.
 - TikTok: repetir a-o-b; cambiar nada todavía; gancho contraste; sin corte propio medido.
 - YouTube: repetir lo que sale (sin ganador claro); cambiar a-o-b; gancho contraste; sin corte propio medido.
