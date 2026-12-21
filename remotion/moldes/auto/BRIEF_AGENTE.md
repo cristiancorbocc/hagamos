@@ -61,4 +61,8 @@ Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos eleg
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
 19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.
-- (Primera revisión: lunes 21/12/2026.)
+- Semana del 21/12/2026 (muestra de 9 piezas: pistas, no leyes; fuente: LEARNINGS «Reglas para el próximo guion»).
+- Semana pasada: primera revisión, nada que comprobar todavía.
+1. **Gancho con número o lista** («3 planes gratis…», «¿A o B?» con dos nombres): índice 46.9 (n=2) contra 3.6 de la afirmación (n=4). Meta: al menos 4 de cada 6 piezas del día abren con número o con duelo; el lunes 28/12 comparar el índice de esos ganchos contra el 19.54 de la cuenta.
+2. **Duración del principal de 40 a 45 s** (índice 23.7, n=3) contra 25 a 40 s (17.5, n=6). Meta: la mayoría de los principales entre 40 y 45 s (sin pasar el máximo de 45 s); TikTok sigue corto. Comparar el 28/12.
+3. **Turno de las 08:00 con «Gratis y bueno»** (índice 92.4, n=1) como prueba, y como mucho 1 «La ciudad en números» por día (índice 0.9, n=3). Meta: 3 piezas de Gratis y bueno a las 08:00 esta semana para pasar de n=1 a n=4.
