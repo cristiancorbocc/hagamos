@@ -281,11 +281,11 @@
     },
     {
      "k": "a",
-     "texto": "A: El Borges. De 1995, dentro de Galerías Pacífico."
+     "texto": "A: El Borges, de 1995. Más de 10.000 metros cuadrados, con cine."
     },
     {
      "k": "b",
-     "texto": "B: El Rojas. De 1984, sobre Corrientes."
+     "texto": "B: El Rojas, de 1984. Es de la UBA y no hace falta ser alumno."
     },
     {
      "k": "duelo",
@@ -309,16 +309,28 @@
    "rate": "+8%",
    "segmentos": [
     {
+     "k": "intro",
+     "texto": "¿Borges o Rojas? Dos centros culturales para tu noche. Sin tibios."
+    },
+    {
      "k": "a",
-     "texto": "A: El Borges. Abrió en 1995 y ocupa más de 10.000 metros cuadrados dentro de Galerías Pacífico. Tiene hasta cine, y muestras que van de las artes visuales al tango."
+     "texto": "A: El Borges. Abrió en 1995, más de 10.000 metros cuadrados en Galerías Pacífico, con cine."
     },
     {
      "k": "b",
-     "texto": "B: El Rojas. Nació en 1984, es de la UBA, queda sobre Corrientes y no hace falta ser alumno."
+     "texto": "B: El Rojas. Nació en 1984, es de la UBA y no hace falta ser alumno."
+    },
+    {
+     "k": "duelo",
+     "texto": "Galerías contra Corrientes. Noventa y cinco contra ochenta y cuatro."
+    },
+    {
+     "k": "porteno",
+     "texto": "¿Noche elegante? Sos A. ¿Sin pedir permiso? Sos B."
     },
     {
      "k": "fin",
-     "texto": "Comentá A o B. Suscribite y mirá el próximo."
+     "texto": "Comentá A o B y suscribite."
     },
     {
      "k": "cierre",
