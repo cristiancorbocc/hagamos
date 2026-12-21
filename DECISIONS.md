@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: aprender de todo lo publicado y «gratis este finde» solo con eventos (21/12/2026, dueño: «Aplicá y subí»)
+
+- Tres reels «gratis este finde» (15, 16 y 18/12) llegaron a ~1.380 personas contra una mediana de 114, y el robot les daba un peso de 2 %. Causas: cada red devuelve solo 20 publicaciones, cada red contaba como una pieza y los seguidores del día se repartían entre las piezas de ese día aunque llegan con horas de atraso.
+- Ahora: memoria por publicación (`historial.json`, sembrada con lo que ya estaba en git), una observación por pieza, y pesos por alcance, envíos y guardados. Cambia el criterio del 18/12 (seguidor nuevo por pieza), que queda de respaldo; la meta sigue siendo sumar seguidores.
+- «Este finde» o «esta semana» exige eventos gratis de la agenda (`gratis-con-fecha.mjs`). El molde abre con foto y título desde el cuadro 0; el ticket entra al segundo.
+- Prueba: 6 piezas del 29/12 al 9/1; anda si 4 de 6 superan 500 de alcance a las 48 h.
+
 ## Redes: cortes del miércoles 23/12 y «exrector» (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - Causa: al sumar el PR 56, el robot frenó 10 cortes del 23/12: a los guiones cortos de TikTok les faltaban palabras que la composición usa como marca (`@parte:palabra`, o las claves y anclas de Gratis y bueno) y 4 cortes de YouTube pasaban el tope de 45 s. `validate.mjs` no lo detecta antes de sumar (mismo problema que el PR 57 con el 22/12).

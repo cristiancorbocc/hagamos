@@ -14,6 +14,7 @@ import { REGISTRO, guardarRegistro, leerRegistro } from './formatos-editoriales.
 import { MIN_PIEZAS_CON_DATOS, REGISTRO_VOZ, actualizarRegistroVoz, conDatosReales, guardarRegistroVoz, leerRegistroVoz } from './voz-evolutiva.mjs';
 import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
+import { actualizarHistorial, publicaciones } from './historial.mjs';
 import { medirPorPieza, renglones } from './por-pieza.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { aprenderSeguidores } from './aprender-seguidores.mjs';
@@ -66,12 +67,24 @@ function retencionDe(fuentes, seg) {
   return null;
 }
 
+/**
+ * El TikTok de una pieza. Con toda la historia hay títulos repetidos («3 planes gratis…»): se busca solo entre los videos
+ * de los 4 días siguientes al turno (el dueño los publica desde la bandeja, a veces horas después) y gana el más cercano.
+ */
+export function buscarTikTok(post, videos) {
+  const at = Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`) / 1000;
+  const lejos = (v) => Math.abs(n(v.create_time) - at);
+  const cerca = videos.filter((v) => !v.create_time || (n(v.create_time) >= at - 3 * 3600 && n(v.create_time) <= at + 96 * 3600)).sort((a, b) => lejos(a) - lejos(b));
+  return matchTikTok(post, cerca) ?? matchByTime(post, cerca);
+}
+
 /** Una observación por publicación con 48 h o más: números sumados de las cuatro redes. */
-export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos = DATOS } = {}) {
-  const ig = leer(`${datos}/instagram.json`, {}).media ?? [];
-  const tt = leer(`${datos}/tiktok.json`, {}).videos ?? [];
-  const yt = leer(`${datos}/youtube.json`, {}).videos ?? [];
-  const fb = leer(`${datos}/facebook.json`, {}).posts ?? [];
+export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos = DATOS, memoria = true } = {}) {
+  const de = (red, lista) => (memoria ? publicaciones(red, datos) : (leer(`${datos}/${red}.json`, {})[lista] ?? []));
+  const ig = de('instagram', 'media');
+  const tt = de('tiktok', 'videos');
+  const yt = de('youtube', 'videos');
+  const fb = de('facebook', 'posts');
   const corte = hoy.getTime() - 48 * 3600e3;
   if (!existsSync(cola)) return [];
   return readdirSync(cola)
@@ -81,7 +94,7 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
     .map(({ stem, post }) => {
       const p = leer(`${pub}/${stem}.json`, {});
       const i = ig.find((m) => m.id === p.instagram?.id);
-      const t = post.tiktok ? (matchTikTok(post, tt) ?? matchByTime(post, tt)) : null;
+      const t = post.tiktok ? buscarTikTok(post, tt) : null;
       const y = yt.find((v) => v.id === p.youtube?.id);
       const fbId = p.facebook?.id;
       const b = fbId ? fb.find((x) => String(x.id).endsWith(fbId) || (x.url ?? '').includes(fbId)) : null;
@@ -118,10 +131,10 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
  * Dueño, 19/12/2026: un corte de video por red, medidos por separado. Un registro sin "corte" salió con el principal.
  */
 export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, datos = DATOS } = {}) {
-  const tt = leer(`${datos}/tiktok.json`, {}).videos ?? [];
-  const yt = leer(`${datos}/youtube.json`, {}).videos ?? [];
-  const ig = leer(`${datos}/instagram.json`, {}).media ?? [];
-  const fb = leer(`${datos}/facebook.json`, {}).posts ?? [];
+  const tt = publicaciones('tiktok', datos);
+  const yt = publicaciones('youtube', datos);
+  const ig = publicaciones('instagram', datos);
+  const fb = publicaciones('facebook', datos);
   const corte = hoy.getTime() - 48 * 3600e3;
   if (!existsSync(cola)) return [];
   const filas = [];
@@ -130,7 +143,7 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
     const post = leer(`${cola}/${f}`, {});
     if (post.borrado || Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`) > corte) continue;
     const p = leer(`${pub}/${stem}.json`, {});
-    const t = p.tiktok && post.tiktok ? (matchTikTok(post, tt) ?? matchByTime(post, tt)) : null;
+    const t = p.tiktok && post.tiktok ? buscarTikTok(post, tt) : null;
     const y = p.youtube?.id ? yt.find((v) => v.id === p.youtube.id) : null;
     const i = p.instagram?.id ? ig.find((m) => String(m.id) === String(p.instagram.id)) : null;
     const b = p.facebook?.id ? fb.find((x) => String(x.id) === String(p.facebook.id) || String(x.id).endsWith(`_${p.facebook.id}`)) : null;
@@ -138,7 +151,7 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
     const dims = { molde: post.molde ?? 'sin-molde', tema: post.barrio ?? post.tema ?? post.pillar ?? '(sin tema)', turno: franjaDe(post.publishAt), gancho: tipoDeGancho(ganchoDe(post)) };
     if (t) filas.push({ stem, red: 'tiktok', corte: p.tiktok.corte ?? 'principal', vistas: n(t.view_count), retencion: retencionDe([t]), ...dims });
     if (y) filas.push({ stem, red: 'youtube', corte: p.youtube.corte ?? 'principal', vistas: n(y.viewCount), retencion: retencionDe([y]), ...dims });
-    if (i) filas.push({ stem, red: 'instagram', corte: 'principal', vistas: n(i.insights?.views ?? i.insights?.reach), retencion: retencionDe([i.insights]), ...dims });
+    if (i) filas.push({ stem, red: 'instagram', corte: 'principal', vistas: n(i.insights?.views ?? i.insights?.reach), retencion: retencionDe([i.insights]), alcance: n(i.insights?.reach), envios: n(i.insights?.shares), guardados: n(i.insights?.saved), ...dims });
     if (b) filas.push({ stem, red: 'facebook', corte: 'principal', vistas: n(b.reactions) + n(b.comments) + n(b.shares), unidad: 'interacciones', ...dims });
   }
   return filas;
@@ -341,12 +354,16 @@ export function learningsMd(obs, hoy = fechaBA(), reg = existsSync(REGISTRO) ? l
 
 /** Escribe LEARNINGS.md y devuelve las observaciones (lo usa semanal.mjs). */
 export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro = REGISTRO, dryRun = false } = {}) {
+  if (!dryRun && existsSync(DATOS)) actualizarHistorial(DATOS);
   const obs = observaciones({ hoy });
   const fecha = hoy.toISOString().slice(0, 10);
-  const reg = existsSync(registro) ? actualizarRegistro(leerRegistro(registro), obs, fecha) : { formatos: [] };
+  // Los registros que gradúan o archivan solos (formatos y voz) siguen con las últimas publicaciones: comparar piezas de
+  // los primeros días, con la cuenta en cero, contra el promedio de hoy archivaría a ciegas (LOOP-01).
+  const ultimas = observaciones({ hoy, memoria: false });
+  const reg = existsSync(registro) ? actualizarRegistro(leerRegistro(registro), ultimas, fecha) : { formatos: [] };
   if (!dryRun) {
     if (existsSync(registro)) guardarRegistro(reg, registro);
-    if (existsSync(REGISTRO_VOZ)) guardarRegistroVoz(actualizarRegistroVoz(leerRegistroVoz(), obs, fecha));
+    if (existsSync(REGISTRO_VOZ)) guardarRegistroVoz(actualizarRegistroVoz(leerRegistroVoz(), ultimas, fecha));
     const pp = medirPorPieza();
     // Seguidores (dueño 18/12/2026): foto diaria, pesos de moldes y su resumen al pie. Si falla, LEARNINGS sale igual.
     let seg = '', porRed = null;

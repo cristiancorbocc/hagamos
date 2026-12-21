@@ -2,7 +2,9 @@
 // iterar para mejorar la visualización, aumentar seguidores, tráfico a la página»). Puro y determinístico, sin red ni archivos.
 //
 // Métrica de cada red, la mejor que exista (se dice en el JSON, campo "metrica"):
-//   1. "seguidores": si la red tiene aumento de seguidores atribuible a piezas (pesos-seguidores.mjs → observar).
+//   1. "alcance, envíos y guardados" (Instagram, auditoría RED-49 del 21/12/2026): los tres por igual, cada uno contra el
+//      promedio de la red. Los seguidores del día NO mandan: llegan con horas de atraso (los del reel del 16/12 entraron el
+//      17) y repartirlos entre las piezas del día le daba el mérito a otras. Quedan solo si la red no da nada más.
 //   2. "vistas retenidas": vistas × % de retención, si TODAS las piezas medidas de la red traen retención.
 //   3. "vistas": vistas de cada pieza (Instagram views o alcance, TikTok view_count, YouTube viewCount).
 //   4. "interacciones": reacciones + comentarios + compartidos (Facebook, que no da vistas por API).
@@ -24,6 +26,12 @@ export function valorPorRed(filas = []) {
   for (const red of REDES_APRENDIZAJE) {
     const xs = filas.filter((f) => f.red === red && Number.isFinite(Number(f.vistas)));
     if (!xs.length) continue;
+    if (xs.some((x) => Number(x.alcance) > 0)) {
+      const partes = ['alcance', 'envios', 'guardados'].map((c) => [c, xs.reduce((s, x) => s + Number(x[c] ?? 0), 0) / xs.length]).filter(([, m]) => m > 0);
+      const valor = (x) => partes.reduce((s, [c, m]) => s + Number(x[c] ?? 0) / m, 0) / partes.length;
+      out[red] = { metrica: 'alcance, envíos y guardados', obs: xs.map((x) => ({ stem: x.stem, red, molde: x.molde ?? 'sin-molde', tema: x.tema ?? '(sin tema)', turno: x.turno ?? 'sin hora', ganancia: valor(x), corte: x.corte })) };
+      continue;
+    }
     const unidad = xs[0].unidad === 'interacciones' ? 'interacciones' : 'vistas';
     const conRet = unidad === 'vistas' && xs.every((x) => x.retencion != null);
     out[red] = {
@@ -32,6 +40,26 @@ export function valorPorRed(filas = []) {
     };
   }
   return out;
+}
+
+/**
+ * Una observación POR PIEZA para elegir el molde del día (RED-49: antes cada red contaba como una pieza más, y una sola
+ * pieza en 5 redes ya pasaba el mínimo de 4). Promedia lo que rindió en cada red contra el promedio de esa red. No entran
+ * las redes que solo dan interacciones (Facebook, con 2 seguidores, es ruido).
+ */
+export function obsPorPieza(filas = [], moldes = null) {
+  const piezas = new Map();
+  for (const { metrica, obs } of Object.values(valorPorRed(moldes ? filas.filter((f) => moldes.includes(f.molde)) : filas))) {
+    if (metrica === 'interacciones') continue;
+    const media = obs.reduce((s, o) => s + o.ganancia, 0) / obs.length;
+    if (!(media > 0)) continue;
+    for (const o of obs) {
+      const p = piezas.get(o.stem) ?? { ...o, red: 'todas', rel: [] };
+      p.rel.push(o.ganancia / media);
+      piezas.set(o.stem, p);
+    }
+  }
+  return [...piezas.values()].map(({ rel, ...p }) => ({ ...p, ganancia: rel.reduce((a, b) => a + b, 0) / rel.length }));
 }
 
 /**
@@ -44,8 +72,8 @@ export function pesosPorRed({ obsSeguidores = [], filas = [], moldes, hoy }) {
   const redes = {};
   for (const red of REDES_APRENDIZAJE) {
     const seg = obsSeguidores.filter((o) => o.red === red);
-    const usaSeg = seg.length > 0 && seg.reduce((s, o) => s + o.ganancia, 0) > 0;
-    const fuente = usaSeg ? { metrica: 'seguidores', obs: seg } : (vistas[red] ?? { metrica: 'sin datos', obs: [] });
+    const haySeg = seg.reduce((s, o) => s + o.ganancia, 0) > 0;
+    const fuente = vistas[red] ?? (haySeg ? { metrica: 'seguidores', obs: seg } : { metrica: 'sin datos', obs: [] });
     const obs = fuente.obs.map((o) => ({ ...o, moldeTema: `${o.molde} × ${o.tema}` }));
     const indMoldes = indicePorDim(obs.filter((o) => moldes.includes(o.molde)), 'molde');
     redes[red] = {

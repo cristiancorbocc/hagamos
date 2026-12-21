@@ -23,6 +23,7 @@ import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
 import { aptas as pexelsAptas, pexelsUrl } from '../../../scripts/social/banco-pexels.mjs';
 import { argsCuadro, cuadro } from '../../../scripts/social/banco-pexels-video.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
+import { eventosDeAgenda, problemasDeGratis } from '../../../scripts/social/gratis-con-fecha.mjs';
 import { errorDeDuracion, problemasDeCortes } from '../../../scripts/social/video-por-red.mjs';
 
 const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
@@ -330,6 +331,8 @@ async function main() {
     // Control previo (dueño 20/12/2026): pieza nueva sin cortes de TikTok y YouTube, o con un corte más largo que el máximo de su red.
     const malos = problemasDeCortes(principal.stem, principal, conCorte);
     if (malos.length) throw new Error(`cortes por red:\n  ${malos.join('\n  ')}`);
+    const gratis = problemasDeGratis(principal, eventosDeAgenda());
+    if (gratis.length) throw new Error(`«gratis este finde» sin eventos:\n  ${gratis.join('\n  ')}`);
     if (!/^reserva-/.test(s.stem)) { // una reserva no tiene fecha: la repetición la cuida reemplazo.mjs (45 días)
       controlarRepetidos(s);
       controlarRotacion(s);

@@ -90,18 +90,18 @@ export function pesosDeMoldes(moldes, indices, { minPiezas = MIN_PIEZAS, explota
 }
 
 /** Resumen humano corto (en español) de lo aprendido. */
-export function resumenMd({ fecha, moldes, temas, turnos, nObs, sinDatos }) {
+export function resumenMd({ fecha, moldes, temas, turnos, nObs, sinDatos, porPieza = false }) {
   const top = (o, min = 2) => Object.entries(o).filter(([, v]) => v.n >= min).sort((a, b) => b[1].indice - a[1].indice);
   const fila = ([c, v]) => `${c} (índice ${v.indice}, n=${v.n})`;
-  const L = [`## Seguidores: qué piezas los traen (${fecha})`, ''];
+  const L = [porPieza ? `## Qué moldes rinden más (${fecha})` : `## Seguidores: qué piezas los traen (${fecha})`, ''];
   if (sinDatos || !nObs) return [...L, '- Todavía sin historial de seguidores suficiente: se reparte parejo entre moldes y se sigue midiendo.', ''].join('\n');
-  L.push(`- ${nObs} observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).`);
+  L.push(`- ${nObs} ${porPieza ? 'piezas con 48 h o más, por alcance, envíos, guardados y vistas' : 'observaciones pieza × red'}. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).`);
   const m = Object.entries(moldes).sort((a, b) => b[1].peso - a[1].peso);
   L.push(`- Moldes (peso para elegir el próximo): ${m.map(([c, v]) => `${c} ${Math.round(v.peso * 100)} %${v.estado === 'explotar' ? ' ↑' : ''}`).join(' · ')}.`);
   const t = top(temas).slice(0, 3);
-  if (t.length) L.push(`- Temas que más traen: ${t.map(fila).join(' · ')}.`);
+  if (t.length) L.push(`- Temas que más rinden: ${t.map(fila).join(' · ')}.`);
   const u = top(turnos).slice(0, 3);
-  if (u.length) L.push(`- Turnos que más traen: ${u.map(fila).join(' · ')}.`);
+  if (u.length) L.push(`- Turnos que más rinden: ${u.map(fila).join(' · ')}.`);
   L.push('- Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).', '');
   return L.join('\n');
 }

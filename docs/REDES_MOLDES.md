@@ -144,7 +144,8 @@ Mientras los moldes se arman afuera del robot, sale un solo corte para todas las
 **1. Se termina:** solo planes con fecha de fin verificada.
 
 **2. Gratis y bueno:** gratis confirmado en la fuente oficial. Las visitas guiadas con inscripción se dicen («con
-inscripción»).
+inscripción»). «Este finde» o «esta semana» solo con eventos gratis de la agenda, cada uno con su id (`gratis-con-fecha.mjs`
+frena si no); con lugares de siempre, «3 paseos gratis». Abre con foto y título completo desde el cuadro 0 (21/12/2026).
 
 **3. La historia detrás:** cuenta como «historia» para el tope de 2 por semana.
 
@@ -257,7 +258,7 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
 - **Cada día 6 moldes distintos.** Nunca el mismo molde dos veces en el día (`controlarRotacion` en `auto-pieza.mjs`
   lo frena). Ningún molde tiene tope semanal: A o B puede salir todos los días.
 - **Explorar primero:** mientras un molde tenga menos de 4 piezas medidas en `content/social/datos/moldes-pesos.json`,
-  entra antes que los demás. Con datos de todos: ~70 % de los turnos a lo que más seguidores suma, ~30 % a explorar.
+  entra antes que los demás. Con datos de todos: ~70 % de los turnos a lo que más rinde, ~30 % a explorar.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
 - **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic
@@ -379,7 +380,13 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 > 18/12/2026, sonda real de Meta: en reels de Instagram no hay seguidores por pieza; la suba del día se reparte según el alcance de cada pieza (`pesos-seguidores.mjs`). Detalle en `DECISIONS.md`.
 
 «El ciclo tiene que ser autónomo y tiene que aprender de lo que posteamos. La finalidad es aumentar seguidores en todas
-las redes.» La métrica que manda es el seguidor nuevo por pieza, no las vistas.
+las redes.» La meta sigue siendo el seguidor nuevo.
+
+- **Desde el 21/12/2026 (auditoría aprobada por el dueño), los pesos salen del rendimiento de cada pieza:** alcance, envíos
+  y guardados en Instagram; vistas en TikTok y YouTube. Los seguidores llegan con horas de atraso y repartirlos entre las
+  piezas del día le daba el mérito a otras; quedan de respaldo. Cada pieza cuenta una vez, no una por red.
+- **Memoria:** `content/social/datos/historial.json` guarda los números de cada publicación (`historial.mjs`): cada red
+  devuelve solo las últimas 20 (unos 3 días) y el aprendizaje se olvidaba del resto.
 
 - **Foto diaria:** `scripts/social/aprender-seguidores.mjs` (lo corre `analyze-learnings.mjs`, o sea la rutina de
   redes antes de escribir) guarda los seguidores de cada red en `content/social/datos/seguidores.json`. Datos reales:

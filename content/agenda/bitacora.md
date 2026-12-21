@@ -396,3 +396,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Sumadas: 26.** 25 milongas semanales del Mapa Milonguero 2026 (lunes: 5, martes: 6, miércoles: 5, jueves: 3, domingo: 6; Barajando cuenta en miércoles y domingo), leídas del PDF oficial `buenosaires.gob.ar/sites/default/files/2026-11/Mapa Milonguero 2026.pdf` (con `curl` y `pdftotext -raw`; la página `/bamilonga` da 403 también con el navegador propio). Más HELL Experiment (hell.com.ar, horario semanal y +16). Todas vigentes hasta el 20/01/2027, con "confirmá en la fuente" para feriados.
 - **No cargadas:** milongas de viernes y sábado (la tabla del PDF mezcla columnas, no se puede asegurar sala y día); Fiesta PLOP! (la web no publica fecha ni sala); The Jury Experience (ya está vía Teatrina, funciones desde el 31/01); Sigue al Conejo Blanco, Kronopios y Haunted Bar (sin fuente oficial con día confirmado en 2026).
 - **Idea:** conseguir la versión HTML del Mapa de BAMilonga (hoy 403) para sumar también viernes y sábado.
+
+## 2026-12-21 — corrida especial: gratis con fecha puntual del 26/12 al 3/1
+- **Sumadas: 15** (26/12: 4; 27/12: 7; 28 al 30/12: 4), todas de la agenda de la Ciudad (Linda), con ficha que dice fecha 2026 y "Libre y gratuita". **Actualizadas: 3** (mercados navideños de Patricios, Centenario y Echeverría: `free: true`).
+- **Fuente que funcionó (desde la PC, sin Firecrawl):** `linda.buenosaires.gob.ar/api/frontend/events/filter?fechaDesde=AAAA-MM-DD&fechaHasta=AAAA-MM-DD&limit=200` devuelve el listado; la ficha `linda.buenosaires.gob.ar/eventos/<slug>` muestra "Entrada" y "Días y horarios".
+- **Hueco:** 2 y 3/1 sin ningún plan gratis con fecha puntual todavía (Linda solo trae muestras largas); volver a consultar el 28/12.
+- **Sin sumar:** Peña de la Casa de la Cultura 30/12 (ya es lugar fijo), visitas guiadas de la Casa de la Cultura (pagas).

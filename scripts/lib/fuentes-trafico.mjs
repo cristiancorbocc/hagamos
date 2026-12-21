@@ -18,6 +18,20 @@ const IAS = /(chatgpt|openai|perplexity|gemini\.google|bard\.google|copilot|clau
 const REDES = /(instagram|tiktok|youtube|youtu\.be|facebook|fb\.|threads|whatsapp|pinterest|linktr|^ig$|^fb$|^l\.|^lm\.)/i;
 const OTROS_BUSCADORES = /(duckduckgo|yahoo|yandex|ecosia|baidu|brave|qwant|startpage|naver|seznam)/i;
 
+// Redes por `sessionSource` para el reporte de redes → sitio. Los links de la bio de Instagram llegan como «ig» a secas
+// (auditoría RED-50, 21/12/2026): sin eso, el informe no contaba esas visitas.
+export const SOCIAL_SOURCES = '(?i)(ig|fb|.*(instagram|tiktok|youtube|youtu\\.be|facebook|fb\\.|threads|whatsapp|pinterest|linktr).*)';
+export function redDeFuente(source = '') {
+  const s = String(source).trim().toLowerCase();
+  if (s === 'ig' || s.includes('instagram')) return 'instagram';
+  if (s.includes('tiktok')) return 'tiktok';
+  if (s.includes('youtu')) return 'youtube';
+  if (s.includes('facebook') || s.startsWith('fb')) return 'facebook';
+  if (s.includes('threads')) return 'threads';
+  if (s.includes('whatsapp')) return 'whatsapp';
+  return s;
+}
+
 /** Fuente de una sesión a partir de `sessionSource` de GA4. Copilot de Bing cuenta como IA, no como Bing. */
 export function fuenteDe(source = '') {
   const s = String(source).trim().toLowerCase();

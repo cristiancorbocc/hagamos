@@ -2,7 +2,7 @@
 // posteamos. La finalidad es aumentar seguidores en todas las redes.»
 // 1) Foto diaria de seguidores por red → content/social/datos/seguidores.json (con lo que ya bajan los robots).
 // 2) Atribuye el aumento a las piezas (follows propios de Instagram o el delta del día repartido) y puntúa
-//    molde × tema × turno con shrinkage → content/social/datos/moldes-pesos.json (lo lee quien elige el molde).
+//    molde × tema × turno con shrinkage (desde el 21/12/2026 por rendimiento de cada pieza, RED-49) → content/social/datos/moldes-pesos.json (lo lee quien elige el molde).
 // 3) Por red (dueño 20/12/2026): content/social/datos/pesos-por-red.json, pesos molde × tema de CADA red con la mejor métrica que
 //    tenga (seguidores; si no, vistas retenidas, vistas o interacciones; ver scripts/lib/pesos-por-red.mjs).
 // Lo llama analyze-learnings.mjs (la rutina de redes ya lo corre antes de escribir las piezas); también anda solo:
@@ -10,7 +10,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { fotoSeguidores, registrarFoto, valorA } from '../lib/seguidores.mjs';
-import { pesosPorRed } from '../lib/pesos-por-red.mjs';
+import { obsPorPieza, pesosPorRed } from '../lib/pesos-por-red.mjs';
 import { indicePorDim, observar, pesosDeMoldes, resumenMd } from '../lib/pesos-seguidores.mjs';
 import { MOLDES } from './pieza-molde.mjs';
 import { piezasPublicadas } from './por-pieza.mjs';
@@ -42,19 +42,23 @@ export function piezasConDatos({ ig = leer(`${DATOS}/instagram.json`) } = {}) {
 }
 
 /** Núcleo sin archivos (testeable): historial + piezas → pesos y resumen. */
-export function aprender({ hist, piezas, hoy, moldes = MOLDES }) {
+export function aprender({ hist, piezas, hoy, moldes = MOLDES, filas = [] }) {
   // El seguidor nuevo del día D se ve en la foto de D respecto de la anterior.
   const gananciaDia = (red, fecha) => {
     const b = valorA(hist, red, fecha);
     const a = valorA(hist, red, sumar(fecha, -1));
     return b && a && b.fecha === fecha && a.fecha < fecha ? Math.max(0, b.valor - a.valor) : null;
   };
-  const obs = observar(piezas, gananciaDia);
+  const obsSeg = observar(piezas, gananciaDia);
+  // RED-49 (21/12/2026): el molde se elige por lo que rindió cada pieza; el reparto de seguidores por día queda de respaldo.
+  const rinde = obsPorPieza(filas, moldes);
+  const obs = rinde.length ? rinde : obsSeg;
   const indMoldes = indicePorDim(obs.filter((o) => moldes.includes(o.molde)), 'molde');
   const temas = indicePorDim(obs, 'tema');
   const turnos = indicePorDim(obs, 'turno');
   const pesos = pesosDeMoldes(moldes, indMoldes);
-  return { obs: obs.length, obsLista: obs, salida: { generado: hoy, observaciones: obs.length, directas: obs.filter((o) => o.directo).length, moldes: pesos, temas, turnos }, md: resumenMd({ fecha: hoy, moldes: pesos, temas, turnos, nObs: obs.length }) };
+  const metrica = rinde.length ? 'rendimiento por pieza' : 'seguidores';
+  return { obs: obs.length, obsLista: obsSeg, salida: { generado: hoy, metrica, observaciones: obs.length, directas: obs.filter((o) => o.directo).length, moldes: pesos, temas, turnos }, md: resumenMd({ fecha: hoy, moldes: pesos, temas, turnos, nObs: obs.length, porPieza: rinde.length > 0 }) };
 }
 
 /** Escribe la foto del día, los pesos y devuelve el resumen en Markdown. */
@@ -62,7 +66,7 @@ export function aprender({ hist, piezas, hoy, moldes = MOLDES }) {
 export function aprenderSeguidores({ hoy = fechaBA(), dryRun = false, filas = [] } = {}) {
   const datos = Object.fromEntries(['instagram', 'facebook', 'youtube', 'threads', 'tiktok', 'pinterest'].map((r) => [r, leer(`${DATOS}/${r}.json`)]));
   const hist = registrarFoto(leer(HISTORIAL, { fechas: {} }), hoy, fotoSeguidores(datos));
-  const { salida, md, obsLista } = aprender({ hist, piezas: piezasConDatos({ ig: datos.instagram }), hoy });
+  const { salida, md, obsLista } = aprender({ hist, piezas: piezasConDatos({ ig: datos.instagram }), hoy, filas });
   const porRed = pesosPorRed({ obsSeguidores: obsLista, filas, moldes: MOLDES, hoy });
   if (!dryRun) {
     writeFileSync(HISTORIAL, `${JSON.stringify(hist, null, 1)}\n`);

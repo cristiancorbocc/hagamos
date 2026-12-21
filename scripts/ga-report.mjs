@@ -9,7 +9,7 @@
 // Sin dependencias: firma el token con node:crypto.
 import { createSign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { agruparFuentes } from './lib/fuentes-trafico.mjs';
+import { SOCIAL_SOURCES, agruparFuentes, redDeFuente } from './lib/fuentes-trafico.mjs';
 import { LIMPIO, firmasSospechosas } from './lib/ga-limpio.mjs';
 import { metaConGa, metaDelMes, pacing } from './lib/goal.mjs';
 import { seguimientoGsc } from './lib/experimentos.mjs';
@@ -126,7 +126,6 @@ const [totals7, totals28, daily, pages, landings, events, devices, channels, noR
 // scripts/social/por-pieza.mjs cruza esto con lo publicado para saber qué pieza trajo gente y si esa gente se quedó:
 // por utm_content donde el link no se lee (tarjeta de Threads, sticker, pines) y por página y día en el resto
 // (auditoría RED-30, 10/12/2026).
-const SOCIAL_SOURCES = '(?i).*(instagram|tiktok|youtube|youtu\\.be|facebook|fb\\.|threads|whatsapp|pinterest|linktr).*';
 const socialRows = await report(token, {
   dateRanges: range(28),
   // País: los lectores de links de Meta entran desde centros de datos de afuera; las personas, desde Argentina.
@@ -136,16 +135,7 @@ const socialRows = await report(token, {
   orderBys: [{ dimension: { dimensionName: 'date' } }],
   limit: 2000,
 }).catch((e) => (console.log(`::warning::Redes → sitio no disponible: ${e.message}`), []));
-const network = (src) => {
-  const s = src.toLowerCase();
-  if (s.includes('instagram')) return 'instagram';
-  if (s.includes('tiktok')) return 'tiktok';
-  if (s.includes('youtu')) return 'youtube';
-  if (s.includes('facebook') || s.startsWith('fb')) return 'facebook';
-  if (s.includes('threads')) return 'threads';
-  if (s.includes('whatsapp')) return 'whatsapp';
-  return s;
-};
+const network = redDeFuente;
 const socialByNetwork = {};
 for (const r of socialRows) {
   const n = (socialByNetwork[network(r.sessionSource)] ??= { sessions: 0, engagedSessions: 0, screenPageViews: 0 });

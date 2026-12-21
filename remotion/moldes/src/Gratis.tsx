@@ -60,14 +60,25 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
   const sello = spring({ frame: f - Math.round(g.tSello * fps), fps, config: { damping: 8, stiffness: 280, mass: 0.5 } });
   const [tx, ty] = temblor(f - Math.round(g.tSello * fps), 22, 9);
   const sale = interpolate(f, [Math.round(fin * fps) - 8, Math.round(fin * fps)], [0, 1], clamp);
+  // Arranque con foto y título completo desde el cuadro 0 (auditoría RED-52, aprobada por el dueño el 21/12/2026: había de 5
+  // a 7 s de fondo negro hasta la primera foto). Una foto por día detrás del ticket, 2 s como mínimo cada una.
+  const total = Math.max(1, Math.round(fin * fps));
+  const cortes = espaciar(c.dias.map((_, i) => Math.round((i * total) / c.dias.length)));
+  let k = 0; cortes.forEach((x, j) => { if (f >= x) k = j; });
+  const pl = c.dias[k].planos[0];
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 60% at 50% 55%, #2a2723, ${TIN})` }}>
-      <div style={{ position: 'absolute', top: 120, left: 70, right: 70 }}>
-        {g.lineas.map((l, i) => f >= Math.round(g.tiempos[i] * fps) - 1 && (
-          <div key={i}><Letras texto={l} desde={Math.round(g.tiempos[i] * fps) - 1} size={Math.min(128, Math.round(1300 / l.length))} color={i === g.lineas.length - 1 ? SOL : '#fff'} paso={0.6} /></div>
+    <AbsoluteFill style={{ background: TIN }}>
+      <Sequence from={cortes[k]} key={k}>
+        <Toma src={pl.src} a={pl.a} b={pl.b} dur={(cortes[k + 1] ?? total) - cortes[k]} oscuro={0.08} />
+      </Sequence>
+      <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(18,18,18,0.7) 0%, rgba(18,18,18,0.45) 22%, rgba(18,18,18,0) 40%)' }} />
+      <div style={{ position: 'absolute', top: 150, left: 70, right: 70 }}>
+        {g.lineas.map((l, i) => (
+          <div key={i}><Letras texto={l} desde={-60} size={Math.min(150, Math.round(1480 / l.length))} color={i === g.lineas.length - 1 ? SOL : '#fff'} /></div>
         ))}
       </div>
-      <div style={{ position: 'absolute', top: 560 + sale * 1400, left: 90, width: 900, transform: `translate(${tx}px, ${ty}px) rotate(${-1.5 + sale * 8}deg)` }}>
+      <div style={{ position: 'absolute', left: 40, bottom: c.zonaAbajo + 8, fontFamily: F, fontWeight: 700, fontSize: 17, color: '#fff', opacity: 0.6 }}>{pl.credito}</div>
+      {hechas > 0 && <div style={{ position: 'absolute', top: 560 + sale * 1400, left: 90, width: 900, transform: `translate(${tx}px, ${ty}px) rotate(${-1.5 + sale * 8}deg)` }}>
         <div style={{ position: 'absolute', top: -30, left: -40, right: -40, height: 34, borderRadius: 17, background: '#0b0b0b', boxShadow: '0 6px 0 #333' }} />
         <div style={{ position: 'relative', background: PAP, padding: '34px 48px 22px', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', minHeight: 60 }}>
           {filas.slice(0, hechas)}
@@ -81,8 +92,7 @@ const Ticket: React.FC<{ c: CorteG }> = ({ c }) => {
             </Cromatico>
           </div>
         )}
-      </div>
-      <Grano fuerza={0.12} />
+      </div>}
     </AbsoluteFill>
   );
 };
@@ -240,7 +250,8 @@ const Guarda: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
 
 /* ---------- Tiempos del ticket: los usan la imagen y el tic, así quedan en sync ---------- */
 // El ticket se imprime rápido, a ritmo (dueño 19/12: «al principio va muy lento, el tic, tic, tic»).
-const T0_TICKET = 0.1;
+// Entra después de la foto y el título, que son lo primero que se ve (RED-52, 21/12/2026).
+const T0_TICKET = 0.9;
 const t1Ticket = (tSello: number) => Math.min(T0_TICKET + 1.1, Math.max(T0_TICKET + 0.6, tSello - 0.25));
 const tTicket = (tSello: number, i: number, n: number) => T0_TICKET + (i * (t1Ticket(tSello) - T0_TICKET)) / (n - 1);
 

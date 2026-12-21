@@ -18,12 +18,12 @@
  "cierre": "Para que no falte plan. chehagamos punto com",
  "gancho": {
   "lineas": [
-   "3 PLANES",
-   "ESTA SEMANA"
+   "3 PASEOS GRATIS",
+   "UNO POR DÍA"
   ],
   "en": [
    "Tres",
-   "semana"
+   "uno"
   ],
   "sello": "SIN PAGAR ENTRADA",
   "enSello": "entrada",
@@ -237,7 +237,7 @@
  "segmentos": [
   {
    "k": "gancho",
-   "texto": "¿Fiestas encima y la billetera en cero? Tres planes gratis esta semana. Cero entrada."
+   "texto": "¿Fiestas encima y la billetera en cero? Tres paseos gratis, uno por día. Cero entrada."
   },
   {
    "k": "mie",
@@ -264,7 +264,7 @@
   "tiktok": {
    "rate": "+20%",
    "bloques": [
-    "¿Billetera en cero? Tres planes gratis esta semana, sin pagar entrada.",
+    "¿Billetera en cero? Tres paseos gratis, uno por día. Cero entrada.",
     "Miércoles: Feria Plaza Houssay. Cuarenta puestos.",
     "Sábado: los pasajes de Palermo Soho. Murales.",
     "Domingo: Plaza Mafalda, en Colegiales. Juegos de Quino.",
@@ -293,5 +293,6 @@
     }
    ]
   }
- }
+ },
+ "remate": "LOS 3, GRATIS"
 }

@@ -86,6 +86,9 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 
 Al terminar, respondé en 5 líneas: tema, datos clave con su fuente, fotos elegidas, música, y cualquier duda.
 
+**Gratis y bueno, «este finde» o «esta semana» solo con eventos (auditoría aprobada por el dueño el 21/12/2026):** los tres reels que llegaron a ~1.380 personas (15, 16 y 18/12) mostraban eventos con día y lugar. Si el gancho promete el finde o la semana, cada día lleva `"evento": "<id>"` de `content/curated-events.json` o `content/events.json`, con `free: true` y ese día; el robot frena si falta (`scripts/social/gratis-con-fecha.mjs`). Con lugares de siempre, el gancho es «3 paseos gratis». El título sale completo sobre la foto del primer día desde el cuadro 0: esa foto tiene que ser la más fuerte.
+**Prueba del 29/12 al 9/1:** 6 piezas «gratis este finde» con eventos reales, una por día como mucho. Anda si 4 de 6 superan 500 de alcance en Instagram a las 48 h; si no, vuelve a su peso normal.
+
 ## Ajustes de la semana
 Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/social/datos/LEARNINGS.md` (dueño,
 19/12/2026). Aplicalos en cada pieza de la semana, sin romper nada de lo de arriba.

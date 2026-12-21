@@ -17,12 +17,12 @@
  "cierre": "Para que no falte plan. chehagamos punto com",
  "gancho": {
   "lineas": [
-   "3 PLANES",
-   "ESTA SEMANA"
+   "3 PASEOS GRATIS",
+   "PARA LAS FIESTAS"
   ],
   "en": [
    "Tres",
-   "semana"
+   "fiestas"
   ],
   "sello": "SIN PAGAR ENTRADA",
   "enSello": "entrada",
@@ -34,7 +34,7 @@
    "Miércoles",
    "Sábado"
   ],
-  "tres": "Las",
+  "tres": "Los",
   "gratis": "gratis",
   "guarda": "Guardalo"
  },
@@ -46,7 +46,7 @@
  },
  "guarda": [
   "GUARDALO",
-  "y contanos / cuál vas."
+  "y contanos / a cuál vas."
  ],
  "icono": "guardar",
  "fotos": {
@@ -239,7 +239,7 @@
  "segmentos": [
   {
    "k": "gancho",
-   "texto": "¿Fiestas y billetera flaca? Tres planes gratis esta semana. Cero entrada."
+   "texto": "¿Billetera flaca? Tres paseos gratis para las fiestas. Cero entrada."
   },
   {
    "k": "mar",
@@ -255,23 +255,23 @@
   },
   {
    "k": "tres",
-   "texto": "Las tres, gratis."
+   "texto": "Los tres, gratis."
   },
   {
    "k": "guarda",
-   "texto": "Guardalo y contanos cuál vas primero."
+   "texto": "Guardalo y contanos a cuál vas primero."
   }
  ],
  "cortes": {
   "tiktok": {
    "rate": "+20%",
    "bloques": [
-    "¿Billetera flaca? Tres planes gratis esta semana. Cero entrada.",
+    "¿Billetera flaca? Tres paseos gratis para las fiestas. Cero entrada.",
     "Martes: Melián, en Belgrano R. Tipas altísimas.",
     "Miércoles: fileteado en el Abasto.",
     "Sábado: Hipódromo de Palermo. Ingreso libre.",
-    "Las tres, gratis.",
-    "Guardalo. ¿Cuál vas primero?"
+    "Los tres, gratis.",
+    "Guardalo. ¿A cuál vas primero?"
    ]
   },
   "youtube": {
@@ -291,9 +291,10 @@
     },
     {
      "k": "guarda",
-     "texto": "Guardalo, contanos cuál vas primero y suscribite."
+     "texto": "Guardalo, contanos a cuál vas primero y suscribite."
     }
    ]
   }
- }
+ },
+ "remate": "LOS 3, GRATIS"
 }

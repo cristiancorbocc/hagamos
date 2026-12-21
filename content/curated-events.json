@@ -3415,11 +3415,11 @@
     "fetchedAt": "2026-12-15"
   },
   {
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad",
-    "sourceName": "Turismo de la Ciudad de Buenos Aires (Navidad en la Ciudad)",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-de-los-patricios",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-17",
-    "free": null,
+    "fetchedAt": "2026-12-21",
+    "free": true,
     "category": "Feria",
     "id": "cur-mercado-navideno-parque-patricios-2026",
     "title": "Mercado navideño en Parque de los Patricios",
@@ -3462,14 +3462,14 @@
     "cierra": [
       "2026-12-25"
     ],
-    "schedule": "Del 18 al 30 de diciembre (cerrado el 25): lunes a miércoles de 16 a 22 h, jueves a domingo de 16 a 23 h, y el jueves 24 de 10 a 18 h."
+    "schedule": "Del 18 al 30 de diciembre (cerrado el 25): lunes a miércoles de 16 a 22 h, jueves a domingo de 16 a 23 h, y el jueves 24 de 10 a 18 h. Entrada libre y gratuita."
   },
   {
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad",
-    "sourceName": "Turismo de la Ciudad de Buenos Aires (Navidad en la Ciudad)",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-centenario",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-17",
-    "free": null,
+    "fetchedAt": "2026-12-21",
+    "free": true,
     "category": "Feria",
     "id": "cur-mercado-navideno-parque-centenario-2026",
     "title": "Mercado navideño en Parque Centenario",
@@ -3512,14 +3512,14 @@
     "cierra": [
       "2026-12-25"
     ],
-    "schedule": "Del 18 al 30 de diciembre (cerrado el 25): lunes a miércoles de 16 a 22 h, jueves a domingo de 16 a 23 h, y el jueves 24 de 10 a 18 h."
+    "schedule": "Del 18 al 30 de diciembre (cerrado el 25): lunes a miércoles de 16 a 22 h, jueves a domingo de 16 a 23 h, y el jueves 24 de 10 a 18 h. Entrada libre y gratuita."
   },
   {
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad",
-    "sourceName": "Turismo de la Ciudad de Buenos Aires (Navidad en la Ciudad)",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-plaza-echeverria",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-17",
-    "free": null,
+    "fetchedAt": "2026-12-21",
+    "free": true,
     "category": "Feria",
     "id": "cur-mercado-navideno-plaza-echeverria-2026",
     "title": "Mercado navideño en Plaza Echeverría",
@@ -3562,7 +3562,7 @@
     "cierra": [
       "2026-12-25"
     ],
-    "schedule": "Del 18 al 30 de diciembre (cerrado el 25): lunes a miércoles de 16 a 22 h, jueves a domingo de 16 a 23 h, y el jueves 24 de 10 a 18 h."
+    "schedule": "Del 18 al 30 de diciembre (cerrado el 25): lunes a miércoles de 16 a 22 h, jueves a domingo de 16 a 23 h, y el jueves 24 de 10 a 18 h. Entrada libre y gratuita."
   },
   {
     "id": "cur-tata-cedron-repertorios-hasta-trilce",
@@ -4683,5 +4683,336 @@
       6,
       0
     ]
+  },
+  {
+    "id": "cur-cineclub-hombre-mosca-26-dic-2026",
+    "title": "El hombre mosca, en el cineclub infantil del Museo del Cine",
+    "description": "La comedia muda de 1923 con Harold Lloyd colgado de un reloj, para ver con chicos en el museo. Dura 73 minutos.",
+    "category": "Infantil",
+    "venue": "Museo del Cine Pablo Ducrós Hicken",
+    "address": "Agustín R. Caffarena 51",
+    "barrio": "La Boca",
+    "lat": -34.62918,
+    "lng": -58.35661,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 16 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/cineclub-infantil-el-hombre-mosca-safety-last",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-el-ultimo-cowboy-museo-del-cine-2026",
+    "title": "El último cowboy, en el Museo del Cine",
+    "description": "Película argentina de 1954 que toma el western en broma, con un hombre tímido al que confunden con un pistolero. Copia digital recuperada.",
+    "category": "Cine",
+    "venue": "Museo del Cine Pablo Ducrós Hicken",
+    "address": "Agustín R. Caffarena 51",
+    "barrio": "La Boca",
+    "lat": -34.62918,
+    "lng": -58.35661,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 18 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-ultimo-cowboy",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-folclore-raices-casa-de-la-cultura-26-dic-2026",
+    "title": "Raíces en Movimiento: fiesta de folklore de fin de año",
+    "description": "Cierre del ciclo con música en vivo y dos parejas de baile: chacareras, gatos, zambas y carnavalitos.",
+    "category": "Música",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "Monserrat",
+    "lat": -34.60843,
+    "lng": -58.37442,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 18 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/ciclo-de-folclore-raices-en-movimiento",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-yoga-casa-de-la-cultura-26-dic-2026",
+    "title": "Taller de yoga, respiración y meditación en la Casa de la Cultura",
+    "description": "Práctica guiada de yoga y meditación en el salón Las Rotativas, para arrancar el sábado.",
+    "category": "Deporte",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "Monserrat",
+    "lat": -34.60843,
+    "lng": -58.37442,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 11 h. Entrada libre hasta agotar capacidad. Llevá colchoneta, agua y toalla.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/taller-de-bienestar-yoga-respiracion-y-meditacion",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-sabe-la-tierra-parque-saavedra-27-dic-2026",
+    "title": "Sabe la Tierra en Parque Saavedra: domingo 27 de diciembre",
+    "description": "Mercado de productores con alimentos, comida, plantas, cosmética natural y diseño.",
+    "category": "Feria",
+    "venue": "Parque Saavedra",
+    "address": "Av. García del Río y Freire",
+    "barrio": "Saavedra",
+    "lat": -34.5555,
+    "lng": -58.4867,
+    "free": true,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-27"
+    ],
+    "schedule": "Domingo 27 de diciembre, de 9 a 15 h. Entrada libre y gratuita. Se suspende por lluvia.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/sabe-la-tierra-en-parque-saavedra",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-sabe-la-tierra-plaza-irlanda-27-dic-2026",
+    "title": "Sabe la Tierra en Plaza Irlanda: domingo 27 de diciembre",
+    "description": "Mercado de productores con alimentos, comida, plantas, cosmética natural y diseño, para ir temprano.",
+    "category": "Feria",
+    "venue": "Plaza Irlanda",
+    "address": "Seguí entre Av. Gaona y Neuquén",
+    "barrio": "Caballito",
+    "lat": -34.61466,
+    "lng": -58.45783,
+    "free": true,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-27"
+    ],
+    "schedule": "Domingo 27 de diciembre, de 8 a 14 h. Entrada libre y gratuita. Se suspende por lluvia.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/sabe-la-tierra-en-plaza-irlanda-0",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-jka-fans-adan-buenosayres-27-dic-2026",
+    "title": "JKA Fans: anime y juegos en el Adán Buenosayres",
+    "description": "Tarde de anime para toda la familia, con sorteos, torneos de Beyblade, consolas y duelos de combate con armas blandas.",
+    "category": "Otros",
+    "venue": "Espacio Cultural Adán Buenosayres",
+    "address": "Av. Eva Perón 1400 (bajo autopista)",
+    "barrio": "Parque Chacabuco",
+    "lat": -34.63596,
+    "lng": -58.44173,
+    "free": true,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-27"
+    ],
+    "schedule": "Domingo 27 de diciembre, de 12 a 19 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/jka-fans-llega-al-adan-buenosayres",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-tiempo-de-jugar-moderno-27-dic-2026",
+    "title": "Tiempo de jugar: taller de collage en el Museo Moderno",
+    "description": "Taller de collage y ensamblaje para inventar animales y sus refugios. Para chicos y grandes.",
+    "category": "Infantil",
+    "venue": "Museo Moderno",
+    "address": "Av. San Juan 350",
+    "barrio": "San Telmo",
+    "lat": -34.62191,
+    "lng": -58.37053,
+    "free": true,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-27"
+    ],
+    "schedule": "Domingo 27 de diciembre a las 15 h. Actividad gratuita sin inscripción previa.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/movimiento-invencion-tiempo-de-jugar-0",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-cineclub-cazador-fama-mundial-27-dic-2026",
+    "title": "Memorias de un cazador de fama mundial, en el cineclub infantil",
+    "description": "Película húngara de títeres de 1987, dirigida por Ottó Foky. Dura 62 minutos.",
+    "category": "Infantil",
+    "venue": "Museo del Cine Pablo Ducrós Hicken",
+    "address": "Agustín R. Caffarena 51",
+    "barrio": "La Boca",
+    "lat": -34.62918,
+    "lng": -58.35661,
+    "free": true,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-27"
+    ],
+    "schedule": "Domingo 27 de diciembre a las 16 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/cineclub-infantil-memorias-de-un-cazador-de-fama-mundial",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-le-wazzou-polygame-museo-del-cine-2026",
+    "title": "Le Wazzou polygame, de Oumarou Ganda",
+    "description": "Un hombre vuelve de La Meca y quiere sumar una segunda esposa, contra la voluntad de la primera. Cine africano poco visto.",
+    "category": "Cine",
+    "venue": "Museo del Cine Pablo Ducrós Hicken",
+    "address": "Agustín R. Caffarena 51",
+    "barrio": "La Boca",
+    "lat": -34.62918,
+    "lng": -58.35661,
+    "free": true,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-27"
+    ],
+    "schedule": "Domingo 27 de diciembre a las 18 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/le-wazzou-polygame-de-oumarou-ganda-0",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-una-historia-sencilla-recoleta-27-dic-2026",
+    "title": "Una historia sencilla (ciclo Rutas salvajes)",
+    "description": "La película de David Lynch sobre un hombre que cruza campos en una cortadora de césped para ver a su hermano. Apta para todo público.",
+    "category": "Cine",
+    "venue": "Cine del Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": -34.5863,
+    "lng": -58.39251,
+    "free": true,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "days": [
+      "2026-12-27"
+    ],
+    "schedule": "Domingo 27 de diciembre a las 18 h. Sin cargo para argentinos y residentes; reservá en Entradas BA, sujeto a capacidad.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/una-historia-sencilla-rutas-salvajes",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21",
+    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/4e269686-5a87-4c6a-8ea0-1563ea28f6a4"
+  },
+  {
+    "id": "cur-milonga-de-campeones-casa-de-la-cultura-28-dic-2026",
+    "title": "Milonga de Campeones en la Casa de la Cultura",
+    "description": "Clase de tango, pista abierta y exhibiciones, para todos los niveles.",
+    "category": "Danza",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "Monserrat",
+    "lat": -34.60843,
+    "lng": -58.37442,
+    "free": true,
+    "start": "2026-12-28",
+    "end": "2026-12-28",
+    "days": [
+      "2026-12-28"
+    ],
+    "schedule": "Lunes 28 de diciembre a las 18 h. Entrada libre y gratuita, sujeta a capacidad.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/milonga-de-campeones",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-tertulias-liricas-casa-de-la-cultura-29-dic-2026",
+    "title": "Tertulias Líricas en la Casa de la Cultura",
+    "description": "Ópera y canto en formato café concert, con relato entre los temas, para quien nunca fue a escuchar lírica.",
+    "category": "Música",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "Monserrat",
+    "lat": -34.60843,
+    "lng": -58.37442,
+    "free": true,
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "days": [
+      "2026-12-29"
+    ],
+    "schedule": "Martes 29 de diciembre a las 19 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/tertulias-liricas",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-leer-y-escribir-la-vida-29-dic-2026",
+    "title": "Leer y escribir la vida: taller de literatura",
+    "description": "Encuentro para leer, conversar y, si querés, escribir algo propio.",
+    "category": "Otros",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "Monserrat",
+    "lat": -34.60843,
+    "lng": -58.37442,
+    "free": true,
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "days": [
+      "2026-12-29"
+    ],
+    "schedule": "Martes 29 de diciembre a las 18 h. Entrada gratuita sujeta a capacidad, sin inscripción previa.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/leer-y-escribir-la-vida",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
+  },
+  {
+    "id": "cur-recorrido-el-otro-perotta-30-dic-2026",
+    "title": "Recorrido dialogado por El otro Perotta",
+    "description": "Visita conversada a las fotos de moda, publicidad y música que José Luis Perotta hizo entre 1965 y 1989.",
+    "category": "Exposición",
+    "venue": "Museo de la Ciudad",
+    "address": "Defensa 219",
+    "barrio": "Monserrat",
+    "lat": -34.61001,
+    "lng": -58.37211,
+    "free": true,
+    "start": "2026-12-30",
+    "end": "2026-12-30",
+    "days": [
+      "2026-12-30"
+    ],
+    "schedule": "Miércoles 30 de diciembre a las 15.30 h. Entrada libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/el-otro-perotta-recorrido-dialogado-por-la-exposicion",
+    "sourceName": "Agenda de la Ciudad de Buenos Aires (Linda)",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-21"
   }
 ]
