@@ -10,17 +10,18 @@ export const FOTO_MIN = 60; // 2 s a 30 fps
 /** Deja solo los cortes separados por al menos `min` cuadros, sin perder nunca los `fijos`. */
 export function espaciar(cortes: number[], { min = FOTO_MIN, fijos = [] }: { min?: number; fijos?: number[] } = {}): number[] {
   const orden = [...new Set(cortes)].sort((a, b) => a - b);
-  if (!orden.length) return orden;
   const fijo = new Set(fijos);
-  const out = [orden[0]];
-  orden.slice(1).forEach((c, j) => {
+  const out: number[] = [];
+  const ultimo = () => out[out.length - 1] ?? Number.NEGATIVE_INFINITY;
+  orden.forEach((c, j) => {
+    if (!out.length) return void out.push(c);
     if (fijo.has(c)) {
-      while (out.length > 1 && c - out[out.length - 1] < min && !fijo.has(out[out.length - 1])) out.pop();
+      while (out.length > 1 && c - ultimo() < min && !fijo.has(ultimo())) out.pop();
       out.push(c);
       return;
     }
-    const proxFijo = orden.slice(j + 2).find((x) => fijo.has(x));
-    if (c - out[out.length - 1] >= min && (proxFijo === undefined || proxFijo - c >= min)) out.push(c);
+    const proxFijo = orden.slice(j + 1).find((x) => fijo.has(x));
+    if (c - ultimo() >= min && (proxFijo === undefined || proxFijo - c >= min)) out.push(c);
   });
   return out;
 }

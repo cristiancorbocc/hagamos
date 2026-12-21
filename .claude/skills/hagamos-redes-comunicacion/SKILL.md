@@ -31,6 +31,7 @@ contenido, no el molde. Un molde nuevo entra a `MOLDES` de `scripts/social/pieza
 
 ## Reglas comunes (todas del dueño; el detalle y las fechas, en el playbook)
 
+- **Fotos sin apuro (dueño, 21/12/2026: «las fotos no tienen que moverse tan rápido»; quejas en Instagram)**: cada foto queda **al menos 2 s** en pantalla y cambia en el primer golpe después de los 2 s. Lo que va al golpe es la música, el texto, los números y los destellos, nunca el cambio de foto. Regla en código: `FOTO_MIN` y `espaciar()` en `remotion/moldes/src/ritmoFotos.ts` (todo montaje de fotos pasa por ahí).
 - **Verdad**: datos verificados con fuente; sin precios ni horarios garantizados; nunca «Confirmalo en la fuente».
 - **Sin repetir**: ningún lugar dos veces en 30 días (`node scripts/social/sin-repetir.mjs AAAA-MM-DD`); historia 2 por semana.
 - **Contexto calendario**: cada pieza sale de `scripts/social/seleccionar.mjs`; nada de after office en finde o feriado,

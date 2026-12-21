@@ -8,6 +8,7 @@ description: Use when producing, reviewing or fixing Che, hagamos social posts (
 Leé `docs/REDES_PLAYBOOK.md`, `docs/EQUIPO_REDES.md` y `.claude/agents/social-media-manager.md`.
 
 ## Reglas
+- **Fotos sin apuro (dueño, 21/12/2026: «las fotos no tienen que moverse tan rápido»; quejas en Instagram)**: cada foto queda **al menos 2 s** en pantalla y cambia en el primer golpe después de los 2 s. Lo que va al golpe es la música, el texto, los números y los destellos, nunca el cambio de foto. Regla en código: `FOTO_MIN` y `espaciar()` en `remotion/moldes/src/ritmoFotos.ts` (todo montaje de fotos pasa por ahí). Al revisar un video: si una foto cambia antes de los 2 s (hoja de cuadros a 4 por segundo), no pasa.
 - **Doble chequeo de datos (dueño, 20/12/2026: «hagas un doble check siempre»)**: ninguna pieza entra a la cola sin
   una segunda pasada que compare cada dato afirmado (voz, placas, caption, Threads) con la fuente oficial, frase por
   frase. Un dato que no está tal cual en la fuente, o que mezcla dos lugares (la feria «de Plaza Francia» está en la

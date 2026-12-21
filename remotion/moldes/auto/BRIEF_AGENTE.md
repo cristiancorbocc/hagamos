@@ -4,6 +4,7 @@ Vas a escribir UN archivo de contenido `remotion/moldes/auto/piezas/<stem>.json`
 solo en video. No hagas commit, no pushees, no toques otros archivos salvo el borrador de cola indicado abajo.
 
 ## Cómo
+0. **Fotos sin apuro (dueño, 21/12/2026: «las fotos no tienen que moverse tan rápido»; quejas en Instagram)**: cada foto queda **al menos 2 s** en pantalla y cambia en el primer golpe después de los 2 s. Lo que va al golpe es la música, el texto, los números y los destellos, nunca el cambio de foto. Regla en código: `FOTO_MIN` y `espaciar()` en `remotion/moldes/src/ritmoFotos.ts` (todo montaje de fotos pasa por ahí). Planificá las fotos con eso: en una parte de 6 s entran como mucho 3 fotos; las que sobran no se ven.
 1. Copiá la estructura EXACTA de la pieza modelo del mismo componente (te la indican). Mirá cómo están armados `fotos`,
    `segmentos`, `drop` y `corte`, y respetá los mismos nombres de campos y la misma cantidad de partes. Leé
    `remotion/moldes/herramientas/auto-pieza.mjs` (función `armarSegmentos` y el `resolver` de marcas) para entender las
