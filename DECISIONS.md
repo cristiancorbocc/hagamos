@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Boardbuster: mail correcto del reporte semanal (21/12/2026, dueño: «Cambiá el mail del reporte semanal de Boardbuster a boardbuster.ar@gmail.com… No reenvíes el reporte de hoy»)
+
+- El envío del 21/12 9:07 fue a boatdbuster.ar@gmail.com (con t) y Gmail lo rebotó: esa cuenta no existe.
+- La dirección buena es boardbuster.ar@gmail.com. Quedó en el anunciantes.json privado, en la tarea `che-hagamos-reporte-boardbuster` y en la ficha del Drive (Comercial / 03 Anunciantes).
+- El reporte del 16 al 20/12 no se reenvía; el registro de envíos lo marca como hecho. El próximo sale el lunes 28/12.
+
 ## Redes: las fotos de los videos ya no pasan a cada golpe (21/12/2026, dueño: «Los usuarios se quejan que pasas muy rápido las fotos generando un efecto molesto. El ritmo de los videos están ok, pero las fotos no tienen que moverse tan rápido. Modificá todos los videos a partir de la tanda de hoy a las 12.30»)
 
 - Motivo: comentarios en Instagram («¿Hace falta ese efecto horrible?»). Los montajes cambiaban de foto en cada golpe o medio golpe (0,25 a 0,5 s).
