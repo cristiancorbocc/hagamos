@@ -14,7 +14,7 @@
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 10.
 - Vistas por pieza: **547**
-- Alcance por pieza (cuentas únicas, Instagram): **155**
+- Alcance por pieza (cuentas únicas, Instagram): **156**
 - Retención media: **16 %**
 - Guardados + compartidos + comentarios cada 1.000 vistas: **5.5**
 - Índice medio: **8.59**

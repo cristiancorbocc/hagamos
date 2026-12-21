@@ -28,7 +28,7 @@
 |---|---|---|---|
 | más de 40 s | 9 | 204 | 3.1 |
 | 26 a 40 s | 3 | 125 | 1 |
-| sin dato | 2 (poco) | 3 | 0 |
+| sin dato | 2 (poco) | 4 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
