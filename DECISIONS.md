@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Reporte semanal: sale temprano y con respaldo los lunes (21/12/2026, dueño: «Quiero que a partir de ahora resuelvas proactivamente»)
+
+- Motivo: el 21/12 la rutina de las 09:00 no encontró el mail del reporte semanal. No falló nada: GitHub todavía no había largado la cron de las 08:30 (el 14/12 la largó a las 10:14). Las fallas del 20/12 del repo privado `hagamos-operacion` son por facturación, como se esperaba hasta el 01/01.
+- `reporte-semanal.yml` pasa a los lunes 06:30 (09:30 UTC) y no repite el aviso si ya hay uno abierto con el mismo título.
+- Respaldo: la alarma de robots (que el Worker pide unas 16 veces por día) pide los lunes el reporte semanal si a la hora de su horario no largó (desde las 07:57) y el resumen semanal si a las 3 h no largó (`SEMANALES` en `scripts/lib/alarma.mjs`). Por eso `alarma.yml` pasa a `actions: write`.
+- El reporte del 14/12 al 20/12 se pidió a mano el 21/12 a las 09:08.
+
 ## Redes: las fotos de los videos ya no pasan a cada golpe (21/12/2026, dueño: «Los usuarios se quejan que pasas muy rápido las fotos generando un efecto molesto. El ritmo de los videos están ok, pero las fotos no tienen que moverse tan rápido. Modificá todos los videos a partir de la tanda de hoy a las 12.30»)
 
 - Motivo: comentarios en Instagram («¿Hace falta ese efecto horrible?»). Los montajes cambiaban de foto en cada golpe o medio golpe (0,25 a 0,5 s).

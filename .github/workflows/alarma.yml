@@ -14,7 +14,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write # write: los lunes pide los robots semanales que GitHub no largó (21/12/2026)
   issues: write
 
 concurrency:

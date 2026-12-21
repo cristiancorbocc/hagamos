@@ -147,3 +147,29 @@ export function cuerpoReloj(turno) {
     'Este aviso se cierra solo cuando el Worker vuelve a disparar un turno.',
   ].join('\n');
 }
+
+// Respaldo de los robots semanales (21/12/2026): GitHub larga tarde las crons de los lunes (el 14/12 el reporte semanal de
+// las 08:30 salió a las 10:14 y el resumen a las 10:44 de Buenos Aires) y puede saltearlas, como hizo con los diarios el
+// 12/12. El 21/12 la rutina de las 09:00 no encontró el mail del reporte porque GitHub todavía no lo había largado.
+// La alarma la pide el Worker (infra/reloj-redes) unas 16 veces por día: los lunes, si un robot semanal no arrancó
+// `espera` minutos después de su horario, lo pide ella. Horarios en UTC (Buenos Aires = UTC−3).
+export const SEMANALES = [
+  // Reporte semanal (el mail del lunes): cron 09:30Z = 06:30 de Buenos Aires; el Worker pide la alarma a las 10:57Z.
+  { archivo: 'reporte-semanal.yml', nombre: 'Reporte semanal', desde: '09:30', espera: 60 },
+  // Resumen semanal: cron 11:47Z (después de las métricas de redes). Espera más para no correr dos veces si GitHub
+  // solo lo atrasa (el 14/12 arrancó 2 h tarde). La alarma de las 13:27Z todavía espera; lo pide la de las 15:27Z.
+  { archivo: 'semanal.yml', nombre: 'Resumen semanal', desde: '11:47', espera: 180 },
+];
+
+/**
+ * ¿Hay que pedir este robot semanal? Solo los lunes (UTC), pasada la espera desde su horario y si GitHub no registra
+ * ninguna corrida suya (de cualquier tipo y estado) creada desde ese horario. `runs` = corridas del workflow.
+ */
+export function semanalPendiente(ahora, robot, runs) {
+  const fecha = new Date(ahora);
+  if (fecha.getUTCDay() !== 1) return false;
+  const [h, m] = robot.desde.split(':').map(Number);
+  const desde = Math.floor(ahora / 86400e3) * 86400e3 + (h * 60 + m) * 60e3;
+  if (ahora - desde < robot.espera * 60e3) return false;
+  return !(runs ?? []).some((r) => Date.parse(r.created_at) >= desde);
+}
