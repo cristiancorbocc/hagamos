@@ -28,6 +28,13 @@
    "host": "complejoteatral.gob.ar",
    "ruta": "/agenda/",
    "c": 0
+  },
+  {
+   "at": "2026-12-21T16:02:44.997Z",
+   "quien": "navegador",
+   "host": "complejoteatral.gob.ar",
+   "ruta": "/agenda/",
+   "c": 0
   }
  ]
 }
