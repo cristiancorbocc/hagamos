@@ -1,5 +1,6 @@
 import React from 'react';
 import { cortinaDe } from './Cortina';
+import { espaciar } from './ritmoFotos';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import {
   NAR, TIN, SOL, PAP, F, clamp, Toma, Letras, Cromatico, temblor, Grano, Fuga, Destello, Web, Subtitulos,
@@ -94,6 +95,7 @@ const DiaEscena: React.FC<{ c: CorteG; d: Dia; desde: number; dur: number }> = (
     const p = c.palabras.find((x) => x.w === w && x.t >= desde);
     return p ? Math.round((p.t - desde - 0.05) * fps) : dur;
   })];
+  cortes.splice(0, cortes.length, ...espaciar(cortes));
   let i = 0; cortes.forEach((k, j) => { if (f >= k) i = j; });
   const pl = d.planos[i];
   const finPl = (cortes[i + 1] ?? dur) - cortes[i];

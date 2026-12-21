@@ -36,7 +36,8 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
 - **Arranque y ritmo:**
   - arranque en frío con montaje a medio golpe;
   - gancho en el primer segundo (a contrapelo si se puede: «¿Llueve? ¡Mejor!»), con fuerza y nombrando las cosas tal cual son: sin metáforas que cambien qué es el lugar ("no es un museo, es una feria", dueño 13/12) y sin errores que nadie comete;
-  - cortes en cada golpe de la música, con empuje de entrada, destello y barrido.
+  - cortes en cada golpe de la música, con empuje de entrada, destello y barrido;
+  - **fotos sin apuro (dueño, 21/12/2026: «las fotos no tienen que moverse tan rápido»)**: cada foto queda al menos **2 s** en pantalla (`FOTO_MIN` en `remotion/moldes/src/ritmoFotos.ts`, lo aplican todos los montajes). La música, los textos y los golpes siguen igual; la foto cambia en el primer golpe después de los 2 s.
 - **Texto en pantalla:**
   - titulares gráficos cortos, nunca una transcripción;
   - impactos con flash, sacudida, separación RGB y barrido circular de color.

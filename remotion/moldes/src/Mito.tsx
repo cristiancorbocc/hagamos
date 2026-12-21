@@ -11,6 +11,7 @@ import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
+import { espaciar } from './ritmoFotos';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
 import { AlbusAccion, type Accion } from './AlbusAnim';
 
@@ -69,8 +70,9 @@ export const Foto: React.FC<{ p: Plano; dur: number; oscuro?: number; blur?: num
 };
 
 /* Cambia de plano en cada corte: lista de cuadros de corte → plano */
-export const Montaje: React.FC<{ planos: Plano[]; cortes: number[]; total: number; oscuro?: (f: number) => number; blur?: (f: number) => number; empujeUltimo?: number; desde?: number }> = ({ planos, cortes, total, oscuro, blur, empujeUltimo = 0, desde = 0 }) => {
+export const Montaje: React.FC<{ planos: Plano[]; cortes: number[]; total: number; oscuro?: (f: number) => number; blur?: (f: number) => number; empujeUltimo?: number; desde?: number; fijos?: number[] }> = ({ planos, cortes: todos, total, oscuro, blur, empujeUltimo = 0, desde = 0, fijos = [] }) => {
   const f = useCurrentFrame();
+  const cortes = espaciar(todos, { fijos });
   let k = 0; cortes.forEach((x, j) => { if (f >= x) k = j; });
   const largo = (cortes[k + 1] ?? total) - cortes[k];
   const ultimo = k === cortes.length - 1;
@@ -229,7 +231,7 @@ const Dato: React.FC<{ c: CorteM; it: Item; i: number; dur: number }> = ({ c, it
   const tamT = Math.min(118, Math.round(1280 / Math.max(...it.titular.map((l) => l.length))));
   return (
     <AbsoluteFill style={{ transform: `translate(${(random('sx' + f) - 0.5) * shake}px, ${(random('sy' + f) - 0.5) * shake}px)` }}>
-      <Montaje planos={it.planos} cortes={cortes} total={dur} oscuro={(x) => (x >= cnt && x < ver ? 0.42 : x >= ver + 20 ? 0.5 : 0.05)} blur={(x) => (x >= cnt && x < ver ? interpolate(x - cnt, [0, 10], [0, 10], clamp) : 0)} empujeUltimo={0.12} />
+      <Montaje planos={it.planos} cortes={cortes} fijos={[ver]} total={dur} oscuro={(x) => (x >= cnt && x < ver ? 0.42 : x >= ver + 20 ? 0.5 : 0.05)} blur={(x) => (x >= cnt && x < ver ? interpolate(x - cnt, [0, 10], [0, 10], clamp) : 0)} empujeUltimo={0.12} />
       {/* titular gráfico corto */}
       {!despues && (
         <div style={{ position: 'absolute', top: 260, left: M, right: M }}>

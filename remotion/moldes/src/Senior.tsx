@@ -9,6 +9,7 @@
  */
 import React from 'react';
 import { cortinaDe } from './Cortina';
+import { espaciar } from './ritmoFotos';
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { NAR, TIN, SOL, PAP, F, clamp, FOTOS, type Encuadre } from './Comercial2';
 import type { CorteG, Dia } from './Gratis';
@@ -143,6 +144,7 @@ const Plan: React.FC<{ c: CorteG; d: Dia; desde: number; dur: number; i: number 
     const p = c.palabras.find((x) => x.w === w && x.t >= desde);
     return p ? Math.round((p.t - desde - 0.04) * fps) : dur;
   })];
+  cortes.splice(0, cortes.length, ...espaciar(cortes));
   let k = 0; cortes.forEach((x, j) => { if (f >= x) k = j; });
   const pl = d.planos[k];
   const largo = (cortes[k + 1] ?? dur) - cortes[k];

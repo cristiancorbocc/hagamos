@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: las fotos de los videos ya no pasan a cada golpe (21/12/2026, dueño: «Los usuarios se quejan que pasas muy rápido las fotos generando un efecto molesto. El ritmo de los videos están ok, pero las fotos no tienen que moverse tan rápido. Modificá todos los videos a partir de la tanda de hoy a las 12.30»)
+
+- Motivo: comentarios en Instagram («¿Hace falta ese efecto horrible?»). Los montajes cambiaban de foto en cada golpe o medio golpe (0,25 a 0,5 s).
+- Regla: cada foto queda al menos 2 s en pantalla (`remotion/moldes/src/ritmoFotos.ts`, `espaciar()`), en todos los moldes automáticos (Golpes, Montaje del Mito, días de Gratis y Sin sufrir). Música, voz, textos, drop y cortes de escena no cambian; el veredicto del Mito sigue entrando en su momento.
+- Se rearmaron los videos ya hechos desde el turno de las 12:30 del 21/12 (21/12: 12:30, 15:30, 18:30, 20:30 y 22:00; 22/12: los 6) y las 4 reservas. Lo publicado antes queda como está.
+
 ## Redes: doble chequeo de datos antes de publicar (20/12/2026, dueño: «necesito que hagas un doble check siempre, a ver si la información que estamos subiendo es correcta»)
 
 - Motivo: en la pieza «La feria de Plaza Francia, sin sufrir» (`2026-12-20-3`) la voz dijo «la plaza se llama Francia por un monumento». La feria está en la **Plaza Intendente Alvear**; Plaza Francia (la del monumento «Francia a la Argentina») es la de al lado. Las dos fuentes leídas lo decían bien: el error fue mezclar dos datos verdaderos de dos lugares distintos. Lo ya programado queda como está (dueño).

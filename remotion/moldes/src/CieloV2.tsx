@@ -8,6 +8,7 @@ import React from 'react';
 import { cortinaDe } from './Cortina';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing, random } from 'remotion';
 import { NAR, TIN, SOL, F, clamp } from './Comercial2';
+import { espaciar } from './ritmoFotos';
 import { Linea, Subs, Web } from './Ritmo';
 import { Lluvia, Gotas, Relampago, Foto, Limpia, Guarda, Barra, type CorteS, type PlanS } from './Cielo';
 
@@ -26,6 +27,7 @@ export const Golpes: React.FC<{ planos: PlanS['planos']; dur: number; paso?: num
   const f = useCurrentFrame();
   const cortes: number[] = [];
   for (let x = 0; x < dur; x += paso) cortes.push(Math.round(x));
+  cortes.splice(0, cortes.length, ...espaciar(cortes));
   let k = 0; cortes.forEach((x, j) => { if (f >= x) k = j; });
   const largo = (cortes[k + 1] ?? dur) - cortes[k];
   const lf = f - cortes[k];
