@@ -1,21 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-21",
  "entradas": [
-  {
-   "stem": "2026-12-11-3",
-   "date": "2026-12-11",
-   "publishAt": "08:00",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "Monserrat",
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-12T01:26:40.100Z"
-  },
   {
    "stem": "2026-12-11",
    "date": "2026-12-11",
@@ -910,7 +896,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T23:44:15.410Z"
+   "at": "2026-12-21T00:58:52.652Z"
   },
   {
    "stem": "2026-12-20-9",
@@ -938,7 +924,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T23:44:15.380Z"
+   "at": "2026-12-21T00:58:52.617Z"
   },
   {
    "stem": "2026-12-20-6",
@@ -952,7 +938,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T23:44:15.569Z"
+   "at": "2026-12-21T01:01:08.171Z"
   },
   {
    "stem": "2026-12-20-7",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T23:44:15.590Z"
+   "at": "2026-12-21T01:01:08.198Z"
   },
   {
    "stem": "2026-12-20-8",
@@ -980,7 +966,21 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-20T23:44:15.613Z"
+   "at": "2026-12-21T01:01:08.229Z"
+  },
+  {
+   "stem": "2026-12-20-4",
+   "date": "2026-12-20",
+   "publishAt": "22:00",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-21T01:01:08.143Z"
   },
   {
    "stem": "2026-12-21-8",

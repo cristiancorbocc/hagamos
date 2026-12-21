@@ -1,19 +1,20 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-20 23:44 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 00:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-20 18:30 | El Planetario sin sufrir | – | 116 | 1 / 1 / 0 | 2.6 % | – | – | – |
-| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 140 | 0 / 0 / 0 | 3.6 % | – | – | – |
-| 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 150 | 0 / 1 / 0 | 2.0 % | – | – | – |
-| 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 146 | 0 / 1 / 0 | 3.4 % | – | – | – |
+| 2026-12-20 22:00 | La Rivadavia: 35 km | – | – | – | – | – | – | – |
+| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 102 | 1 / 0 / 0 | 2.9 % | – | – | – |
+| 2026-12-20 18:30 | El Planetario sin sufrir | – | 126 | 1 / 1 / 0 | 2.4 % | – | – | – |
+| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 141 | 0 / 0 / 0 | 3.5 % | – | – | – |
+| 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 152 | 0 / 1 / 0 | 2.0 % | – | – | – |
+| 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 149 | 0 / 1 / 0 | 3.4 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 267 | 2 / 0 / 0 | 2.2 % | – | – | – |
-| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 113 | 1 / 0 / 0 | 2.7 % | – | – | – |
+| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 270 | 2 / 0 / 0 | 2.2 % | – | – | – |
+| 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 114 | 1 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 110 | 0 / 0 / 0 | 2.7 % | – | – | – |
-| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 143 | 1 / 0 / 0 | 2.8 % | – | – | – |
+| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 144 | 1 / 0 / 0 | 3.5 % | – | – | – |
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 113 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | 172 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |

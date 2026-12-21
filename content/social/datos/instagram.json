@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-20T23:44:14.801Z",
+  "fetchedAt": "2026-12-21T00:58:52.365Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 82,
+    "followers_count": 83,
     "follows_count": 2,
     "media_count": 119
   },
@@ -11,18 +11,18 @@
       "id": "18140034367676214",
       "caption": "¿La billetera en rojo por las fiestas? Tres planes esta semana y no pagás ni una entrada.\n\nLunes 21: mercado navideño en Parque de los Patricios.\nMartes 22: Lib",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
-        "saved": 0,
+        "reach": 102,
+        "views": 117,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 4013,
+        "ig_reels_video_view_total_time": 429427
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 116,
-        "views": 136,
+        "reach": 126,
+        "views": 144,
         "saved": 1,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 3957,
-        "ig_reels_video_view_total_time": 494647
+        "ig_reels_avg_watch_time": 3819,
+        "ig_reels_video_view_total_time": 504183
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
-        "reach": 140,
-        "views": 154,
+        "reach": 141,
+        "views": 156,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 6455,
-        "ig_reels_video_view_total_time": 916676
+        "ig_reels_avg_watch_time": 6414,
+        "ig_reels_video_view_total_time": 917301
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
-        "reach": 150,
-        "views": 161,
+        "reach": 152,
+        "views": 163,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5098,
-        "ig_reels_video_view_total_time": 759606
+        "ig_reels_avg_watch_time": 5086,
+        "ig_reels_video_view_total_time": 773076
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
-        "reach": 146,
-        "views": 170,
+        "reach": 149,
+        "views": 172,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 5590,
-        "ig_reels_video_view_total_time": 860893
+        "ig_reels_avg_watch_time": 5606,
+        "ig_reels_video_view_total_time": 880161
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
-        "reach": 267,
-        "views": 296,
+        "reach": 270,
+        "views": 300,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6368,
-        "ig_reels_video_view_total_time": 1751470
+        "ig_reels_avg_watch_time": 6340,
+        "ig_reels_video_view_total_time": 1762672
       }
     },
     {
@@ -124,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhJg3ofizae/",
       "timestamp": "2026-12-19T23:31:32+0000",
       "insights": {
-        "reach": 113,
-        "views": 130,
+        "reach": 114,
+        "views": 131,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 3104,
-        "ig_reels_video_view_total_time": 350803
+        "ig_reels_avg_watch_time": 3183,
+        "ig_reels_video_view_total_time": 362892
       }
     },
     {
@@ -155,18 +155,18 @@
       "id": "18130624357903435",
       "caption": "¿Un jardín japonés en pleno Palermo? Lo armaron en 50 días, para la visita de Akihito.\n\n1. Entrá por la Av. Casares 3500 (subte D, Plaza Italia).\n2. Andá aunque",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
       "timestamp": "2026-12-19T18:30:51+0000",
       "insights": {
-        "reach": 143,
-        "views": 167,
+        "reach": 144,
+        "views": 169,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 7894,
-        "ig_reels_video_view_total_time": 1184147
+        "total_interactions": 5,
+        "ig_reels_avg_watch_time": 7912,
+        "ig_reels_video_view_total_time": 1194723
       }
     },
     {
