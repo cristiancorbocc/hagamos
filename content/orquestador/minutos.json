@@ -1,25 +1,25 @@
 {
-  "generadoEn": "2026-12-20T13:40:22.386Z",
+  "generadoEn": "2026-12-21T07:47:26.977Z",
   "mes": "2026-12",
-  "total": 13424,
-  "corridas": 2587,
-  "proyeccionMes": 20807,
+  "total": 14569,
+  "corridas": 2745,
+  "proyeccionMes": 21507,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 5922,
-      "corridas": 828
+      "minutos": 6264,
+      "corridas": 858
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 2757,
-      "corridas": 677
+      "minutos": 3075,
+      "corridas": 729
     },
     {
       "nombre": "Redes",
-      "minutos": 1721,
-      "corridas": 442
+      "minutos": 1870,
+      "corridas": 464
     },
     {
       "nombre": "Avisar a buscadores",
@@ -28,23 +28,28 @@
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 785,
-      "corridas": 67
+      "minutos": 965,
+      "corridas": 85
     },
     {
       "nombre": "Voces",
-      "minutos": 475,
-      "corridas": 112
+      "minutos": 521,
+      "corridas": 124
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 302,
-      "corridas": 27
+      "minutos": 323,
+      "corridas": 28
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 185,
-      "corridas": 25
+      "minutos": 198,
+      "corridas": 26
+    },
+    {
+      "nombre": "Alarma de robots",
+      "minutos": 113,
+      "corridas": 74
     },
     {
       "nombre": "Prueba de video",
@@ -52,24 +57,19 @@
       "corridas": 12
     },
     {
-      "nombre": "Alarma de robots",
-      "minutos": 57,
-      "corridas": 57
-    },
-    {
       "nombre": "Analytics diario",
-      "minutos": 51,
-      "corridas": 30
+      "minutos": 55,
+      "corridas": 31
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 30,
-      "corridas": 16
+      "minutos": 35,
+      "corridas": 17
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 17,
-      "corridas": 15
+      "minutos": 19,
+      "corridas": 16
     },
     {
       "nombre": "Fotos de escena (temporal)",
@@ -77,14 +77,19 @@
       "corridas": 3
     },
     {
-      "nombre": "Banco sin créditos",
-      "minutos": 7,
-      "corridas": 3
+      "nombre": "Fotos de lugares",
+      "minutos": 8,
+      "corridas": 1
     },
     {
       "nombre": "Worker de fichas",
+      "minutos": 8,
+      "corridas": 8
+    },
+    {
+      "nombre": "Banco sin créditos",
       "minutos": 7,
-      "corridas": 7
+      "corridas": 3
     },
     {
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
