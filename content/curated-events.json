@@ -118,25 +118,6 @@
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f"
   },
   {
-    "id": "cur-nadia-larcher-santiago-arias-vinilo",
-    "title": "Nadia Larcher y Santiago Arias",
-    "description": "Folklore del noroeste a dúo: huaynos, zambas, bagualas y coplas con caja, voz, guitarra y bandoneón, con invitados.",
-    "category": "Música",
-    "venue": "Café Vinilo",
-    "address": "Estados Unidos 2483",
-    "barrio": "San Cristóbal",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre a las 21.",
-    "sourceUrl": "https://cafevinilo.com.ar/event/nadia-larcher-santiago-arias-2/",
-    "sourceName": "Café Vinilo",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
     "id": "cur-disney-celebra-navidad-movistar-arena",
     "title": "Disney Celebra: una Navidad inolvidable",
     "description": "Show navideño con personajes de Disney en el Movistar Arena, para ir en familia.",
@@ -178,28 +159,6 @@
     ],
     "schedule": "Domingo 6 y sábado 26 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
     "sourceUrl": "https://buenosaires.gob.ar/descubrir/ano-2000-carrera-mortal-rutas-salvajes",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-ccr-pelicula-sorpresa",
-    "title": "Película sorpresa en el Recoleta",
-    "description": "Función con título secreto: se descubre en la sala. Para cinéfilos que se animan a lo inesperado.",
-    "category": "Cine",
-    "venue": "Cine del Centro Cultural Recoleta",
-    "address": "Junín 1930",
-    "barrio": "Recoleta",
-    "lat": -34.5863,
-    "lng": -58.39251,
-    "free": true,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 18 h. Entrada sin cargo; sujeto a capacidad.",
-    "sourceUrl": "https://buenosaires.gob.ar/descubrir/pelicula-sorpresa",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20"
@@ -595,28 +554,6 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "cur-circuito-estaciones-verano-2026",
-    "title": "Circuito de las Estaciones Verano 2026",
-    "description": "Carrera de 5K y 10K en Palermo que cierra el ciclo de running del año. El kit incluye chip y remera.",
-    "category": "Deporte",
-    "venue": "Figueroa Alcorta y Monroe",
-    "address": "Av. Figueroa Alcorta y Av. Monroe",
-    "barrio": "Palermo",
-    "lat": -34.5686,
-    "lng": -58.413,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre: 10K a las 7.30 h y 5K a las 8.30 h. Con inscripción.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/circuito-de-las-estaciones-verano-2026",
-    "sourceName": "Gobierno de la Ciudad de Buenos Aires",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
     "id": "cur-bebop-rb-collective-miercoles-2026",
     "title": "Bebop R&B Collective: miércoles de diciembre",
     "description": "Ciclo de R&B y soul con banda residente y dos elencos de cantantes que se alternan: Stevie Wonder, Anita Baker, D’Angelo. El 30 hay edición especial de cierre de año.",
@@ -667,46 +604,6 @@
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a30cb231-d7e3-489e-81bc-04d0a1bc813e"
   },
   {
-    "id": "cur-getz-y-gilberto-bebop-2026",
-    "title": "Getz & Gilberto: homenaje en vivo",
-    "description": "Cinco músicos recorren el disco de 1963 que juntó la bossa nova con el jazz.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre a las 21.30 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/6a8444cb-0f1b-4a36-827c-f84e6b9a91a1",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/6a8444cb-0f1b-4a36-827c-f84e6b9a91a1"
-  },
-  {
-    "id": "cur-homenaje-chucho-valdes-bebop-2026",
-    "title": "Homenaje a Chucho Valdés con Iré Latin Jazz",
-    "description": "Concierto de jazz afrocubano que recorre la obra del pianista cubano, con espacio para la improvisación. Un plan de mediodía de domingo.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre a las 13 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/b5c4c63a-f2b1-413e-8fac-a061db13fce6",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/b5c4c63a-f2b1-413e-8fac-a061db13fce6"
-  },
-  {
     "id": "cur-gingersoul-bebop-2026",
     "title": "Gingersoul: del soul clásico al funk contemporáneo",
     "description": "Banda de seis músicos de distintas generaciones con soul, R&B, neo soul, funk y jazz, entre clásicos y temas actuales.",
@@ -749,29 +646,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "days": [
-      "2026-12-20"
-    ],
-    "end": "2026-12-20",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "category": "Música",
-    "id": "cur-impertinente-senorita-orquesta-bebop-2026",
-    "title": "La Impertinente Señorita Orquesta: Contigo a la distancia",
-    "description": "Orquesta de formato clásico con un repertorio de boleros y canciones románticas, en función de domingo a la tarde-noche.",
-    "start": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre a las 19 h.",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e8951adb-ca15-4fd9-8a55-802af96d602e",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-16"
   },
   {
     "lat": null,
@@ -940,52 +814,6 @@
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71"
   },
   {
-    "id": "cur-candlelight-coldplay-imagine-asturiano",
-    "title": "Candlelight: Coldplay & Imagine Dragons en el Centro Asturiano",
-    "description": "Concierto a la luz de las velas con canciones de Coldplay y de Imagine Dragons, en el Centro Asturiano.",
-    "category": "Música",
-    "venue": "Centro Asturiano de Buenos Aires",
-    "address": "Solís 475",
-    "barrio": "Monserrat",
-    "lat": -34.61445,
-    "lng": -58.39052,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 18 h. Dura una hora. Hay fechas hasta febrero en la ficha.",
-    "sourceUrl": "https://feverup.com/m/300191",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/300191"
-  },
-  {
-    "id": "cur-candlelight-musica-ligera-asturiano",
-    "title": "Candlelight: De música ligera (Soda Stereo)",
-    "description": "Concierto de una hora a la luz de las velas con el repertorio que da nombre a la ficha, De música ligera, en el Centro Asturiano.",
-    "category": "Música",
-    "venue": "Centro Asturiano de Buenos Aires",
-    "address": "Solís 475",
-    "barrio": "Monserrat",
-    "lat": -34.61445,
-    "lng": -58.39052,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 20:30 h. Dura una hora. Hay más fechas en enero y febrero en la ficha.",
-    "sourceUrl": "https://feverup.com/m/396299",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://feverup.com/m/396299"
-  },
-  {
     "id": "cur-candlelight-beatles-xirgu",
     "title": "Candlelight: tributo a Los Beatles",
     "description": "Concierto a la luz de las velas con canciones de Los Beatles, en el Teatro Margarita Xirgu. Hay otra función en febrero.",
@@ -1151,29 +979,6 @@
     "ticketUrl": "https://feverup.com/m/456236"
   },
   {
-    "id": "cur-the-jury-experience-asesinato-millon",
-    "title": "The Jury Experience: el asesinato del millón de dólares",
-    "description": "Teatro participativo de una hora en el Teatro Margarita Xirgu: el público hace de jurado en un juicio por un asesinato.",
-    "category": "Teatro",
-    "venue": "Teatro Margarita Xirgu",
-    "address": "Chacabuco 875",
-    "barrio": "San Telmo",
-    "lat": -34.61823,
-    "lng": -58.37593,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 16 y a las 18:30 h. Dura una hora. Hay más fechas en enero, febrero y marzo.",
-    "sourceUrl": "https://feverup.com/m/368674",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
-    "ticketUrl": "https://feverup.com/m/368674"
-  },
-  {
     "id": "cur-the-jazz-room-nueva-orleans",
     "title": "The Jazz Room: un viaje al corazón de Nueva Orleans",
     "description": "Concierto de jazz con repertorio de Nueva Orleans, de una hora, en el salón de Torquato Tasso, en San Telmo.",
@@ -1196,32 +1001,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20",
     "ticketUrl": "https://feverup.com/m/566325"
-  },
-  {
-    "id": "cur-road-to-australia-2026",
-    "title": "Road to Australia 2026: tenis en el Lawn Tennis",
-    "description": "Cuatro jornadas de tenis en la cancha central del Buenos Aires Lawn Tennis Club. La ficha también vende un abono para semifinales y final.",
-    "category": "Deporte",
-    "venue": "Buenos Aires Lawn Tennis Club",
-    "address": "Av. Olleros 1510",
-    "barrio": "Palermo",
-    "lat": -34.56398,
-    "lng": -58.43711,
-    "free": null,
-    "start": "2026-12-16",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-16",
-      "2026-12-17",
-      "2026-12-19",
-      "2026-12-20"
-    ],
-    "schedule": "Miércoles 16, jueves 17, sábado 19 y domingo 20 de diciembre, desde las 12 h en la cancha central.",
-    "sourceUrl": "https://feverup.com/m/774991",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://feverup.com/m/774991"
   },
   {
     "id": "cur-experiencia-sensorial-blind-perfumeria",
@@ -1820,28 +1599,6 @@
     "fetchedAt": "2026-12-08"
   },
   {
-    "id": "cur-cardellino-a-la-carta-trastienda",
-    "title": "Cardellino: a la carta",
-    "description": "Cardellino presenta su show A la carta en La Trastienda.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
-  },
-  {
     "id": "cur-estelares-constelacion-de-canciones-trastienda",
     "title": "Estelares: Constelación de canciones",
     "description": "Estelares repasa sus canciones en La Trastienda, en el último fin de semana del año.",
@@ -1862,28 +1619,6 @@
     "sourceName": "La Trastienda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-08"
-  },
-  {
-    "id": "cur-desfile-magico-alparamis-rosedal-2026",
-    "title": "Desfile Mágico Alparamis en el Rosedal",
-    "description": "Desfile navideño por el sendero del lago de Palermo, con carrozas, música en vivo, cuerpos de baile y cierre con Papá Noel en su trineo. Plan gratis para ir con chicos.",
-    "category": "Paseo",
-    "venue": "El Rosedal de Palermo",
-    "address": "Av. Iraola e Infanta Isabel",
-    "barrio": "Palermo",
-    "lat": -34.5736,
-    "lng": -58.4153,
-    "free": true,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 19 h.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/desfile-magico-alparamis",
-    "sourceName": "Linda · Gobierno de la Ciudad",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
   },
   {
     "id": "cur-la-casa-de-bluey-la-rural-2026",
@@ -2230,50 +1965,6 @@
     "fetchedAt": "2026-12-10"
   },
   {
-    "id": "cur-feria-de-mataderos-20-dic-2026",
-    "title": "Feria de Mataderos: domingo 20 de diciembre",
-    "description": "Feria criolla de artesanías, comida regional y música en vivo, con más de 300 puestos. Si llueve se suspende.",
-    "category": "Feria",
-    "venue": "Feria de Mataderos",
-    "address": "Av. de los Corrales y Av. Lisandro de la Torre",
-    "barrio": "Mataderos",
-    "lat": -34.66246,
-    "lng": -58.50003,
-    "free": true,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre, de 11 a 19 h. Libre y gratuita.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/feria-de-mataderos-tradicion-musica-en-vivo-y-cultura-argentina",
-    "sourceName": "Linda · Gobierno de la Ciudad",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-paseo-de-navidad-plaza-sicilia-2026",
-    "title": "Paseo de Navidad en Plaza Sicilia",
-    "description": "Paseo navideño de cuatro días en Plaza Sicilia, en Palermo, con mercado de Navidad.",
-    "category": "Feria",
-    "venue": "Plaza Sicilia",
-    "address": "Plaza Sicilia",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20"
-    ],
-    "schedule": "Del 17 al 20 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://www.buenosaires.gob.ar/descubrir/diciembre",
-    "sourceName": "Descubrir BA · Gobierno de la Ciudad",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
     "id": "cur-san-silvestre-obelisco",
     "title": "San Silvestre Buenos Aires",
     "description": "Carrera de calle que despide el año en el centro porteño, con largada junto al Obelisco; es la 16.ª edición. Para quienes corren y quieren cerrar el 31 en movimiento.",
@@ -2332,28 +2023,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-10",
     "ticketUrl": "https://www.laruralticket.com.ar/event/blowup-reloaded"
-  },
-  {
-    "id": "cur-bestia-bebe-c-art-media-2026",
-    "title": "Bestia Bebé",
-    "description": "La banda porteña de rock toca el domingo 20 en C Art Media, en Chacarita.",
-    "category": "Música",
-    "venue": "C Art Media",
-    "address": "Av. Corrientes 6271",
-    "barrio": "Chacarita",
-    "lat": -34.59061,
-    "lng": -58.44794,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/agenda-anual/2026?mes=diciembre",
-    "sourceName": "Agenda anual de la Ciudad · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
   },
   {
     "id": "cur-feria-plaza-francia",
@@ -2425,7 +2094,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-artesanal-plaza-manuel-belgrano",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-21"
   },
   {
     "id": "cur-feria-plaza-houssay",
@@ -2529,7 +2198,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-plaza-julio-cort%C3%A1zar",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-21"
   },
   {
     "id": "cur-mercado-de-pulgas",
@@ -2608,7 +2277,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-21"
   },
   {
     "id": "cur-arte-urbano-villa-urquiza",
@@ -2637,7 +2306,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/24-48-72/sinpausa",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-21"
   },
   {
     "id": "cur-recorrida-villa-devoto",
@@ -2666,7 +2335,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/24-48-72/bienestar",
     "sourceName": "Turismo Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-21"
   },
   {
     "lat": null,
@@ -2798,30 +2467,7 @@
     "lng": -58.50816,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
-    "id": "cur-jaf-cafe-berlin",
-    "title": "JAF en Café Berlín",
-    "description": "Show en vivo de JAF en Café Berlín, con función de domingo a la noche.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre, a las 20.30 h.",
-    "sourceUrl": "https://livepass.com.ar/events/jaf-en-cafe-berlin-2026-12-20-20-30-00-0300",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/jaf-en-cafe-berlin-2026-12-20-20-30-00-0300"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "id": "cur-miguel-botafogo-cafe-berlin",
     "title": "Miguel Botafogo en Café Berlín",
     "description": "Show en vivo de Miguel Botafogo en la semana de Navidad, en Villa Devoto.",
@@ -2844,7 +2490,7 @@
     "lng": -58.50816,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "id": "cur-sergio-pangaro-baccarat-cafe-berlin",
     "title": "Sergio Pangaro y Baccarat en Café Berlín",
     "description": "Show en vivo de Sergio Pangaro con Baccarat, en la víspera de Nochebuena.",
@@ -2867,7 +2513,7 @@
     "lng": -58.50816,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "id": "cur-santiago-molina-cafe-berlin",
     "title": "Santiago Molina en Café Berlín",
     "description": "Show en vivo de Santiago Molina en Café Berlín, Villa Devoto.",
@@ -2890,7 +2536,7 @@
     "lng": -58.50816,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "id": "cur-cosmic-funk-cafe-berlin",
     "title": "Cosmic Funk en Café Berlín",
     "description": "Funk en vivo con Cosmic Funk, en la función de medianoche del sábado.",
@@ -2913,7 +2559,7 @@
     "lng": -58.50816,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "id": "cur-las-hermanas-vera-cafe-berlin",
     "title": "Las Hermanas Vera en Café Berlín",
     "description": "Show en vivo de Las Hermanas Vera en Café Berlín, Villa Devoto.",
@@ -3001,7 +2647,7 @@
   {
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "venue": "Casa Lucia (Cantina Cucina Italiana)",
     "address": "Arroyo 841",
     "barrio": "Retiro",
@@ -3026,7 +2672,7 @@
   {
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "venue": "Cucina D'Onore",
     "address": "Av. Alicia Moreau de Justo 1768",
     "barrio": "Puerto Madero",
@@ -3346,7 +2992,7 @@
     "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-patricios",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-21"
   },
   {
     "id": "cur-colonia-verano-2027-polideportivo-chacabuco",
@@ -3373,7 +3019,7 @@
     "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-chacabuco",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11"
+    "fetchedAt": "2026-12-21"
   },
   {
     "id": "cur-colonia-verano-2027-parque-sarmiento",
@@ -3399,7 +3045,7 @@
     "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/parque-sarmiento",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "free": null
   },
   {
@@ -3426,7 +3072,7 @@
     "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/polideportivo-avellaneda",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "free": null
   },
   {
@@ -3453,7 +3099,7 @@
     "sourceUrl": "https://buenosaires.gob.ar/jefatura-de-gabinete/deportes/parque-roca",
     "sourceName": "Gobierno de la Ciudad de Buenos Aires - Deportes",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-21",
     "free": null
   },
   {
@@ -3641,28 +3287,6 @@
     "ticketUrl": "https://www.ticketek.com.ar/lago-porteno-tango/teatro-santa-maria"
   },
   {
-    "lat": -34.6285618,
-    "lng": -58.3569582,
-    "free": true,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-navidad-barroca-tempo-barroco-usina-2026",
-    "title": "Navidad Barroca con el Ensamble Tempo Barroco en la Usina del Arte",
-    "description": "Pablo Saraví y Fabrizio Zanella con el ensamble, domingo a la mañana en La Boca.",
-    "category": "Música",
-    "venue": "Usina del Arte",
-    "address": "Av. Caffarena 1",
-    "barrio": "La Boca",
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre, a las 11.30 h, con entrada gratuita.",
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0",
-    "sourceName": "Turismo de la Ciudad de Buenos Aires"
-  },
-  {
     "id": "cur-juego-del-calamar-experience-ba-ferial",
     "title": "El juego del calamar: The Experience",
     "description": "La experiencia inmersiva basada en la serie de Netflix: unos 60 minutos y 5 juegos (luz roja, luz verde y otros), con ranking y un solo ganador. Al final, mercado coreano con comida, merch y rincones para fotos. Recomendada desde los 8 años; hasta los 16, con un adulto.",
@@ -3681,161 +3305,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-12",
     "ticketUrl": "https://feverup.com/m/841431"
-  },
-  {
-    "id": "cur-feria-kawaii-navidena-colegio-san-jose-2026",
-    "title": "Feria Kawaii: edición navideña",
-    "description": "Edición navideña de la Feria Kawaii, con puestos de emprendedores para ir armando los regalos. Dos días en Balvanera; también se entra por Bartolomé Mitre 2455.",
-    "category": "Feria",
-    "venue": "Colegio San José",
-    "address": "Azcuénaga 158",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-19",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-19",
-      "2026-12-20"
-    ],
-    "schedule": "Sábado 19 y domingo 20 de diciembre, de 12 a 19 h. Entrada libre.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/feriakawaii.arg/feria-kawaii-edicion-navidena/2026-12-19",
-    "sourceName": "Feria Kawaii Argentina (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
-  },
-  {
-    "id": "cur-random-navidad-centro-galicia-2026",
-    "title": "Random Navidad: edición gratuita",
-    "description": "Edición navideña y gratuita de Random en el Centro Galicia: una tarde de feria para recorrer puestos antes de las fiestas.",
-    "category": "Feria",
-    "venue": "Centro Galicia",
-    "address": "Bartolomé Mitre 2550",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre, de 12 a 20 h. Entrada libre.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/jigoku.eventos/random-navidad-edicion-gratuita/2026-12-20",
-    "sourceName": "Jigoku Producciones (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
-  },
-  {
-    "id": "cur-makers-navidad-villa-devoto-2026",
-    "title": "Makers: edición Navidad",
-    "description": "Feria Makers en su edición de Navidad, dos domingos a la tarde sobre Av. Mosconi. Si llueve, se suspende.",
-    "category": "Feria",
-    "venue": "Feria Makers",
-    "address": "Av. Mosconi 3800",
-    "barrio": "Villa Devoto",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-13",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-13",
-      "2026-12-20"
-    ],
-    "schedule": "Domingos 13 y 20 de diciembre, de 15 a 20 h. Entrada libre. Si llueve, se suspende.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/feriamakersok/makers-edicion-navidad/2026-12-13",
-    "sourceName": "Makers (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
-  },
-  {
-    "id": "cur-mercado-creativo-maraton-navidena-oveja-negra-2026",
-    "title": "Mercado Creativo: maratón navideña",
-    "description": "Cuatro tardes de feria en Palermo, los dos fines de semana antes de Navidad, para resolver regalos sin ir al shopping.",
-    "category": "Feria",
-    "venue": "Oveja Negra",
-    "address": "Honduras 5044",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-12",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-12",
-      "2026-12-13",
-      "2026-12-19",
-      "2026-12-20"
-    ],
-    "schedule": "Sábados 12 y 19 y domingos 13 y 20 de diciembre, de 15 a 19 h. Entrada libre.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/creativomercado/mercado-creativo-maraton-navidena-en-palermo/2026-12-12",
-    "sourceName": "Mercado Creativo (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
-  },
-  {
-    "id": "cur-ojos-negros-feria-chacarita-2026",
-    "title": "Ojos Negros Feria",
-    "description": "Feria de emprendedores en Chacarita el último fin de semana antes de Navidad.",
-    "category": "Feria",
-    "venue": "Ojos Negros Feria",
-    "address": "Fraga 648",
-    "barrio": "Chacarita",
-    "lat": null,
-    "lng": null,
-    "free": true,
-    "start": "2026-12-19",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-19",
-      "2026-12-20"
-    ],
-    "schedule": "Sábado 19 y domingo 20 de diciembre, de 13 a 19 h. Entrada libre.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/ojosnegros.feria/ojos-negros-feria-4/2026-12-19",
-    "sourceName": "Ojos Negros Feria (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
-  },
-  {
-    "id": "cur-navidead-expo-horror-show-otra-historia-2026",
-    "title": "Navidead: Expo Horror Show",
-    "description": "La Navidad en versión terror: edición navideña de la Expo Horror Show, una tarde de domingo en un club cultural de Villa Ortúzar.",
-    "category": "Feria",
-    "venue": "Otra Historia Club Cultural",
-    "address": "Estomba 851",
-    "barrio": "Villa Ortúzar",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "schedule": "Domingo 20 de diciembre, de 14 a 20 h. Entrada en la fuente.",
-    "sourceUrl": "https://ferias.emprenzona.com.ar/feria/expohorrorshow2026/navidead-expo-horror-show/2026-12-20",
-    "sourceName": "Expo Horror Show (ficha en EZ Ferias)",
-    "sourceLicense": "Ficha cargada por el organizador en EZ Ferias",
-    "fetchedAt": "2026-12-12"
-  },
-  {
-    "category": "Otros",
-    "venue": "Teatro Picadero",
-    "address": "Enrique Santos Discépolo 1857",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceName": "Teatro Picadero",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "id": "cur-verte-reir-federal-10-anos-picadero",
-    "title": "Verte Reír Federal: 10 años",
-    "description": "Gala solidaria conducida por Guido Bercovich, con stand up de Agustina Aguilar y magia. Lo recaudado va a escuelas rurales.",
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre: ingreso a las 19.30 h, comienzo a las 20 h.",
-    "sourceUrl": "https://www.teatropicadero.com.ar/obra/verte-reir-federal-10-anos/",
-    "ticketUrl": "https://www.plateanet.com/obra/35854?obra=VERTE%20REIR%20FEDERAL%2010%20A%C3%91OS&paso=inicio"
   },
   {
     "id": "cur-fiesta-pixie-fin-de-ano-niceto-bar-2026",
@@ -4107,50 +3576,6 @@
     ],
     "schedule": "Lunes 21 de diciembre a las 20 h.",
     "sourceUrl": "https://hastatrilce.com.ar/juan-tata-cedron-repertorios/",
-    "venue": "Hasta Trilce",
-    "address": "Maza 177",
-    "barrio": "Almagro",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceName": "Hasta Trilce",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-18"
-  },
-  {
-    "id": "cur-piel-de-encaje-hasta-trilce",
-    "title": "Piel de encaje: musical drag de tango",
-    "description": "Unipersonal musical que cruza tango y estética drag para hablar de transformación y de los cuerpos que la cultura encasilla. Premiado en Mar del Plata en 2026 por dirección y obra musical.",
-    "category": "Teatro",
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 13 h.",
-    "sourceUrl": "https://hastatrilce.com.ar/piel-de-encaje/",
-    "venue": "Hasta Trilce",
-    "address": "Maza 177",
-    "barrio": "Almagro",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "sourceName": "Hasta Trilce",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-18"
-  },
-  {
-    "id": "cur-pavlovsky-por-pavlovsky-hasta-trilce",
-    "title": "Pavlovsky por Pavlovsky",
-    "description": "Dos actores y un piano arman un relato fragmentado con textos de Eduardo Pavlovsky, audios y material de archivo. Alterna lo documental con escenas de drama, comedia y absurdo.",
-    "category": "Teatro",
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 20 h.",
-    "sourceUrl": "https://hastatrilce.com.ar/pavlovsky-por-pavlovsky-7/",
     "venue": "Hasta Trilce",
     "address": "Maza 177",
     "barrio": "Almagro",
@@ -4469,29 +3894,6 @@
     "sourceName": "Timbre 4",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-19"
-  },
-  {
-    "id": "cur-les-diabolettes-rondeman",
-    "title": "Les Diabolettes en Rondeman Abasto",
-    "description": "Show en vivo de Les Diabolettes en Rondeman Abasto, sobre Lavalle, en el Abasto. Función única del domingo.",
-    "category": "Música",
-    "venue": "Rondeman Abasto",
-    "address": "Lavalle 3177",
-    "barrio": "Balvanera",
-    "lat": -34.60213,
-    "lng": -58.41081,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 20 h.",
-    "sourceUrl": "https://www.tuentrada.com/les-diabolettes-rondeman",
-    "sourceName": "Tuentrada",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-19",
-    "ticketUrl": "https://www.tuentrada.com/les-diabolettes-rondeman"
   },
   {
     "id": "cur-insoluble-el-extranjero",

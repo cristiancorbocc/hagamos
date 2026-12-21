@@ -2,6 +2,36 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-21
+
+- Agenda `cur-nadia-larcher-santiago-arias-vinilo` (Nadia Larcher y Santiago Arias): [fecha] ya terminó
+- Agenda `cur-ccr-pelicula-sorpresa` (Película sorpresa en el Recoleta): [fecha] ya terminó
+- Agenda `cur-circuito-estaciones-verano-2026` (Circuito de las Estaciones Verano 2026): [fecha] ya terminó
+- Agenda `cur-getz-y-gilberto-bebop-2026` (Getz & Gilberto: homenaje en vivo): [fecha] ya terminó
+- Agenda `cur-homenaje-chucho-valdes-bebop-2026` (Homenaje a Chucho Valdés con Iré Latin Jazz): [fecha] ya terminó
+- Agenda `cur-impertinente-senorita-orquesta-bebop-2026` (La Impertinente Señorita Orquesta: Contigo a la distancia): [fecha] ya terminó
+- Agenda `cur-candlelight-coldplay-imagine-asturiano` (Candlelight: Coldplay & Imagine Dragons en el Centro Asturiano): [fecha] ya terminó
+- Agenda `cur-candlelight-musica-ligera-asturiano` (Candlelight: De música ligera (Soda Stereo)): [fecha] ya terminó
+- Agenda `cur-the-jury-experience-asesinato-millon` (The Jury Experience: el asesinato del millón de dólares): [fecha] ya terminó
+- Agenda `cur-road-to-australia-2026` (Road to Australia 2026: tenis en el Lawn Tennis): [fecha] ya terminó
+- Agenda `cur-cardellino-a-la-carta-trastienda` (Cardellino: a la carta): [fecha] ya terminó
+- Agenda `cur-desfile-magico-alparamis-rosedal-2026` (Desfile Mágico Alparamis en el Rosedal): [fecha] ya terminó
+- Agenda `cur-feria-de-mataderos-20-dic-2026` (Feria de Mataderos: domingo 20 de diciembre): [fecha] ya terminó
+- Agenda `cur-paseo-de-navidad-plaza-sicilia-2026` (Paseo de Navidad en Plaza Sicilia): [fecha] ya terminó
+- Agenda `cur-bestia-bebe-c-art-media-2026` (Bestia Bebé): [fecha] ya terminó
+- Agenda `cur-jaf-cafe-berlin` (JAF en Café Berlín): [fecha] ya terminó
+- Agenda `cur-navidad-barroca-tempo-barroco-usina-2026` (Navidad Barroca con el Ensamble Tempo Barroco en la Usina del Arte): [fecha] ya terminó
+- Agenda `cur-feria-kawaii-navidena-colegio-san-jose-2026` (Feria Kawaii: edición navideña): [fecha] ya terminó
+- Agenda `cur-random-navidad-centro-galicia-2026` (Random Navidad: edición gratuita): [fecha] ya terminó
+- Agenda `cur-makers-navidad-villa-devoto-2026` (Makers: edición Navidad): [fecha] ya terminó
+- Agenda `cur-mercado-creativo-maraton-navidena-oveja-negra-2026` (Mercado Creativo: maratón navideña): [fecha] ya terminó
+- Agenda `cur-ojos-negros-feria-chacarita-2026` (Ojos Negros Feria): [fecha] ya terminó
+- Agenda `cur-navidead-expo-horror-show-otra-historia-2026` (Navidead: Expo Horror Show): [fecha] ya terminó
+- Agenda `cur-verte-reir-federal-10-anos-picadero` (Verte Reír Federal: 10 años): [fecha] ya terminó
+- Agenda `cur-piel-de-encaje-hasta-trilce` (Piel de encaje: musical drag de tango): [fecha] ya terminó
+- Agenda `cur-pavlovsky-por-pavlovsky-hasta-trilce` (Pavlovsky por Pavlovsky): [fecha] ya terminó
+- Agenda `cur-les-diabolettes-rondeman` (Les Diabolettes en Rondeman Abasto): [fecha] ya terminó
+
 ## 2026-12-20
 
 - Agenda `cur-historias-secretas-colon` (Historias secretas del Teatro Colón): [fecha] ya terminó
