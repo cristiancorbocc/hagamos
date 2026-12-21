@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-21",
-  "actualizado": "04:27",
+  "actualizado": "07:59",
   "piezas": {
     "2026-12-21": {
       "instagram": {
@@ -18,16 +18,29 @@
     },
     "2026-12-21-3": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "04:27"
+        "estado": "publicado",
+        "hora": "08:00"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "04:27"
+        "estado": "publicado",
+        "hora": "08:00"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "04:27"
+        "estado": "bandeja",
+        "hora": "08:00"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "08:01"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:01"
+      },
+      "threads": {
+        "estado": "fallo",
+        "motivo": "Fatal (Invalid Link Attachment: The post you're trying to publish has an invalid link attachment.) [-1/4279047]",
+        "hora": "07:59"
       }
     },
     "2026-12-21-4": {

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-21T07:28:10.925Z",
+  "fetchedAt": "2026-12-21T11:01:56.579Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112327981566504",
+      "createdAt": "2026-12-21T11:01:13+0000",
+      "url": "https://www.facebook.com/reel/1065407096587966/",
+      "text": "Un ataúd egipcio en Monserrat.\nEl Museo Etnográfico Ambrosetti (Moreno 350) guarda además arte plumario del Chaco y figuras de la Isla de Pascua. Confirmá días ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112165219566504",
       "createdAt": "2026-12-21T01:00:18+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-18T01:00:14+0000",
       "url": "https://www.facebook.com/reel/1886714802643640/",
       "text": "¿Qué hay para hacer cerca tuyo? Abrí el mapa de Buenos Aires:\ntocá «Cerca mío», filtrá por comer, salir o aire libre y cada punto te lleva a su ficha con cómo l",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111072601566504",
-      "createdAt": "2026-12-17T23:30:32+0000",
-      "url": "https://www.facebook.com/reel/29770110365976994/",
-      "text": "¿Esto es París? No: es el Pasaje Rivarola, en San Nicolás. Una cuadra con fachadas espejadas, protegida por ley desde 2001.\nMás rincones así: https://www.chehag",
       "reactions": 0,
       "comments": 0,
       "shares": 0
