@@ -78,7 +78,7 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=9
-  - Rinde: moldes sin-sufrir (1.07, n=3) · ciudad-numeros (1.05, n=3); temas Historia y datos (1.05, n=3) · Paseos (1.03, n=5); turnos mañana (1.18, n=2); gancho contraste (~349).
+  - Rinde: moldes sin-sufrir (1.07, n=3) · ciudad-numeros (1.05, n=3); temas Historia y datos (1.05, n=3) · Paseos (1.03, n=5); turnos mañana (1.17, n=2); gancho contraste (~349).
   - Cambiar: moldes a-o-b (0.97, n=2); temas nada claro todavía; molde × tema a evitar a-o-b × Paseos (0.97, n=2).
 - **Facebook** · métrica seguidores · n=9
   - Rinde: moldes a-o-b (1.2, n=2); temas Paseos (1.13, n=5); turnos tarde (1.29, n=4) · mañana (1.2, n=2); gancho sin comparar.
