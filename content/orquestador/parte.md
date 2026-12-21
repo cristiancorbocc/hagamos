@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-21 11:42 (Buenos Aires)
+# Parte del orquestador · 2026-12-21 12:32 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -11,7 +11,7 @@
   - 08:00 (`publicado/2026-12-21-3.json`): salió 14 min tarde (threads)
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
 - 🟡 Puntualidad de la semana: 14/12 al 20/12: 93 % en hora (205 de 221; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 75 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:42), último pin 2026-12-21 10:33.
+- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 12:32), último pin 2026-12-21 10:33.
 - Seguidores (la meta de las redes): Instagram 85 (sin 7 días) · Facebook 2 (sin 7 días) · YouTube 17 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 26 (sin 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | 🟢 | Robot de agenda + Quality Gate (03:30) | Contenido | al día | guardian-sitio (workflow agenda-diaria.yml) |
 | 🟢 | Curador de la agenda (01:00) | Contenido | al día | curador-agenda |
-| 🔴 | Curador de Escapadas (01:00) | Contenido | sin correr hace 33 h | curador-escapadas |
+| 🟢 | Curador de Escapadas (01:00) | Contenido | al día | curador-escapadas |
 | 🟢 | Curador gastronómico (15:00) | Contenido | al día | curador-gastronomico |
 | 🟢 | Mejora diaria (09:00) | Producto | al día | rutina mejora diaria (/mejora-diaria) |
 | 🟢 | Robot guardián (06:00) | Salud del sitio | al día | guardian-sitio (workflow guardian.yml) |
@@ -45,8 +45,8 @@
 | 🟢 | Analytics diario | tocaba 12-21 04:30 ART; guardó 12-21 04:48, atraso 15 min |
 | 🟢 | Robot guardián | tocaba 12-21 06:00 ART; guardó 12-21 07:00, atraso 49 min |
 | 🟢 | Pistas de redes | tocaba 12-21 00:20 ART; guardó 12-21 00:50, atraso 29 min |
-| 🔴 | Resumen semanal (lunes) | tocaba 12-21 08:47 ART y no llegó (van 171 min); lo último fue 12-14 11:52 |
-| 🟡 | Agenda desde la PC (Teatrina) | no sube hace 73 h: prender la PC o mirar C:\Users\ACER\HAGAMOS_agenda-pc\agenda-pc.log |
+| 🔴 | Resumen semanal (lunes) | tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min |
+| 🟢 | Agenda desde la PC (Teatrina) | subió hace 1 h |
 
 - Actions: 14569 min en 2026-12 en 2745 corridas (top 3: CI 6264 min, Subida a Cloudflare 3075 min, Redes 1870 min)
 
@@ -56,9 +56,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 434 ms) · 1395 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 428 ms) · 1504 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 1828 páginas sin problemas
-- 🟡 Cobertura de la agenda: 624 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, AllAccess, Palacio Libertad · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 4
+- 🟡 Cobertura de la agenda: 740 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 4
 
 ## Números (medición)
 
@@ -90,9 +90,8 @@
 ## Vencimientos y orden
 
 - 🟢 Vencimiento de tokens: 2 al día.
-- 🟢 ESTADO.md: 94 líneas, dentro de la regla.
+- 🟢 ESTADO.md: 95 líneas, dentro de la regla.
 
 ## 👤 Para charlar con el dueño
 
-- 👤 Para el dueño: el JS del sitio superó el tope de 150 kB (check-size); lo tiene que revisar quien toca el código. _(content/escapadas/bitacora.md)_
-- 👤 Para el dueño: el check falla por 0,3 kB de JS. Decidí entre (a) subir `BUDGET_KB.js` a 151 en `scripts/check-size.mjs` y anotarlo en DECISIONS.md, o (b) que una sesión de código mueva algo del bundle de entrada a carga diferida. _(content/guardian/bitacora.md)_
+- Nada pendiente que dependa del dueño.
