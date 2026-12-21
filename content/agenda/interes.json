@@ -2,14 +2,6 @@
  "actualizado": "2026-12-21",
  "ventanaDias": 14,
  "posts": {
-  "Dg_EyclD_Hs": {
-   "handle": "usinadelarte",
-   "fecha": "2026-12-15",
-   "interacciones": 150,
-   "ids": [
-    "tba-gy11rk"
-   ]
-  },
   "Dg_JdS1AYe7": {
    "handle": "jazzvoyeurba",
    "fecha": "2026-12-15",
@@ -39,16 +31,15 @@
   "Dg-uZOZDGoC": {
    "handle": "museomalba",
    "fecha": "2026-12-15",
-   "interacciones": 1730,
+   "interacciones": 1735,
    "ids": [
-    "tba-19cteet",
     "cur-viva-frida-malba-2026"
    ]
   },
   "Dg-XlDikcPM": {
    "handle": "bellasartesargentina",
    "fecha": "2026-12-15",
-   "interacciones": 257,
+   "interacciones": 258,
    "ids": [
     "cur-leandro-katz-mnba-2026"
    ]
@@ -80,7 +71,7 @@
   "Dg0pqWvmtd8": {
    "handle": "colecciondeartefortabat",
    "fecha": "2026-12-11",
-   "interacciones": 80,
+   "interacciones": 81,
    "ids": [
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
@@ -98,7 +89,7 @@
   "Dg2ib7eFX8A": {
    "handle": "modoturista",
    "fecha": "2026-12-12",
-   "interacciones": 7728,
+   "interacciones": 7740,
    "ids": [
     "cur-juego-del-calamar-experience-ba-ferial"
    ]
@@ -111,22 +102,6 @@
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
   },
-  "Dg5Cx42MRge": {
-   "handle": "cine.gaumont",
-   "fecha": "2026-12-13",
-   "interacciones": 154,
-   "ids": [
-    "teatrina-11uhbwn"
-   ]
-  },
-  "Dg5z7NSxw_m": {
-   "handle": "sabelatierraok",
-   "fecha": "2026-12-13",
-   "interacciones": 390,
-   "ids": [
-    "tba-z5keqv"
-   ]
-  },
   "Dg6DqgwCnKt": {
    "handle": "jazzvoyeurba",
    "fecha": "2026-12-13",
@@ -136,27 +111,10 @@
     "teatrina-s110hv"
    ]
   },
-  "Dg6NtMJANyl": {
-   "handle": "turismobuenosairesok",
-   "fecha": "2026-12-13",
-   "interacciones": 1034,
-   "ids": [
-    "tba-1mq2rvx"
-   ]
-  },
-  "Dg7ggZrR8pU": {
-   "handle": "buenosairesrandom",
-   "fecha": "2026-12-14",
-   "interacciones": 2560,
-   "ids": [
-    "tba-1a36w6l",
-    "tba-1mq2rvx"
-   ]
-  },
   "Dg8gd53tgu_": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-14",
-   "interacciones": 514,
+   "interacciones": 515,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -164,7 +122,7 @@
   "Dg8if36JX4l": {
    "handle": "bebopclub",
    "fecha": "2026-12-14",
-   "interacciones": 824,
+   "interacciones": 825,
    "ids": [
     "bebop-club-1pieohg"
    ]
@@ -176,14 +134,6 @@
    "ids": [
     "bebop-club-50iqio",
     "cur-burin-de-urquiza-giunta-bebop"
-   ]
-  },
-  "Dg8KDo1Pmf4": {
-   "handle": "buenosaires",
-   "fecha": "2026-12-14",
-   "interacciones": 1402,
-   "ids": [
-    "tba-19xrp73"
    ]
   },
   "Dg8kqpggopn": {
@@ -213,23 +163,15 @@
   "Dg8qkzGxK03": {
    "handle": "theloniousbuenosaires",
    "fecha": "2026-12-14",
-   "interacciones": 38,
+   "interacciones": 39,
    "ids": [
     "teatrina-1fvxc9e"
-   ]
-  },
-  "Dg8vL_lRh_U": {
-   "handle": "teatrociego",
-   "fecha": "2026-12-14",
-   "interacciones": 75,
-   "ids": [
-    "tba-gce70f"
    ]
   },
   "Dg8w4SFRY1v": {
    "handle": "theloniousbuenosaires",
    "fecha": "2026-12-14",
-   "interacciones": 33,
+   "interacciones": 34,
    "ids": [
     "teatrina-1q8d7o1"
    ]
@@ -237,7 +179,7 @@
   "Dg8woHHxBrT": {
    "handle": "theloniousbuenosaires",
    "fecha": "2026-12-14",
-   "interacciones": 68,
+   "interacciones": 70,
    "ids": [
     "teatrina-1hbnt7y"
    ]
@@ -245,7 +187,7 @@
   "Dg8x0JLR1JH": {
    "handle": "theloniousbuenosaires",
    "fecha": "2026-12-14",
-   "interacciones": 92,
+   "interacciones": 93,
    "ids": [
     "teatrina-1abhl17"
    ]
@@ -261,10 +203,8 @@
   "Dg8Y8ykh-dB": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-14",
-   "interacciones": 813,
+   "interacciones": 815,
    "ids": [
-    "tba-1a36w6l",
-    "tba-182vmgv",
     "cur-un-sueno-navideno-colon-2026"
    ]
   },
@@ -276,21 +216,11 @@
     "teatrina-55vu23"
    ]
   },
-  "DgsZcUxKD8r": {
-   "handle": "sabelatierraok",
-   "fecha": "2026-12-08",
-   "interacciones": 454,
-   "ids": [
-    "tba-z5keqv"
-   ]
-  },
   "DgtFczmh65A": {
    "handle": "turistaenbuenosaires",
    "fecha": "2026-12-08",
-   "interacciones": 18043,
+   "interacciones": 18056,
    "ids": [
-    "cur-candlelight-coldplay-imagine-asturiano",
-    "cur-candlelight-musica-ligera-asturiano",
     "cur-candlelight-cristian-castro-asturiano"
    ]
   },
@@ -299,8 +229,6 @@
    "fecha": "2026-12-09",
    "interacciones": 321,
    "ids": [
-    "tba-1c9n07h",
-    "cur-feria-de-mataderos-20-dic-2026",
     "cur-feria-de-mataderos-27-dic-2026"
    ]
   },
@@ -320,21 +248,11 @@
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
   },
-  "DgxiH0mjB5h": {
-   "handle": "sabelatierraok",
-   "fecha": "2026-12-10",
-   "interacciones": 136,
-   "ids": [
-    "tba-z5keqv"
-   ]
-  },
   "Dgxu4pOmPRb": {
    "handle": "feriademataderos",
    "fecha": "2026-12-10",
    "interacciones": 151,
    "ids": [
-    "tba-1c9n07h",
-    "cur-feria-de-mataderos-20-dic-2026",
     "cur-feria-de-mataderos-27-dic-2026"
    ]
   },
@@ -347,28 +265,11 @@
     "cur-113-salon-nacional-artes-visuales-palacio-libertad"
    ]
   },
-  "DgyIlNLhbqW": {
-   "handle": "turistaenbuenosaires",
-   "fecha": "2026-12-10",
-   "interacciones": 1049,
-   "ids": [
-    "tba-b9yr6m"
-   ]
-  },
-  "DhAvSHxp8aP": {
-   "handle": "bebopclub",
-   "fecha": "2026-12-16",
-   "interacciones": 31,
-   "ids": [
-    "teatrina-gm0ju7"
-   ]
-  },
   "DhBA-0LRled": {
    "handle": "museomalba",
    "fecha": "2026-12-16",
    "interacciones": 306,
    "ids": [
-    "tba-19cteet",
     "cur-belkis-ayon-malba-2026",
     "cur-viva-frida-malba-2026"
    ]
@@ -376,7 +277,7 @@
   "DhBafKbDeAq": {
    "handle": "baires.secreta",
    "fecha": "2026-12-16",
-   "interacciones": 1673,
+   "interacciones": 1685,
    "ids": [
     "cur-juego-del-calamar-experience-ba-ferial"
    ]
@@ -384,7 +285,7 @@
   "DhBJCzPmiK5": {
    "handle": "colecciondeartefortabat",
    "fecha": "2026-12-16",
-   "interacciones": 61,
+   "interacciones": 62,
    "ids": [
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
@@ -394,24 +295,21 @@
    "fecha": "2026-12-16",
    "interacciones": 230,
    "ids": [
-    "tba-1c9n07h",
-    "cur-feria-de-mataderos-20-dic-2026",
     "cur-feria-de-mataderos-27-dic-2026"
    ]
   },
   "DhBT6NFj4fA": {
    "handle": "buenosaires",
    "fecha": "2026-12-16",
-   "interacciones": 1859,
+   "interacciones": 1862,
    "ids": [
-    "tba-182vmgv",
     "cur-un-sueno-navideno-colon-2026"
    ]
   },
   "DhBU5-6JFUT": {
    "handle": "bebopclub",
    "fecha": "2026-12-16",
-   "interacciones": 254,
+   "interacciones": 256,
    "ids": [
     "bebop-club-50iqio",
     "cur-burin-de-urquiza-giunta-bebop"
@@ -428,7 +326,7 @@
   "DhBUyh2pS97": {
    "handle": "bebopclub",
    "fecha": "2026-12-16",
-   "interacciones": 22,
+   "interacciones": 23,
    "ids": [
     "teatrina-t1m4u2",
     "bebop-club-rq3x2l",
@@ -438,7 +336,7 @@
   "DhBYYglS9-S": {
    "handle": "elsanmartinctba",
    "fecha": "2026-12-16",
-   "interacciones": 1098,
+   "interacciones": 1103,
    "ids": [
     "ct-1x11g2d",
     "ct-12y1eqm",
@@ -487,30 +385,6 @@
     "cur-un-sueno-navideno-colon-2026"
    ]
   },
-  "DhGdNQzBrIm": {
-   "handle": "vamos_gratis",
-   "fecha": "2026-12-18",
-   "interacciones": 2196,
-   "ids": [
-    "tba-1a36w6l"
-   ]
-  },
-  "DhGqyO5kfjh": {
-   "handle": "museomalba",
-   "fecha": "2026-12-18",
-   "interacciones": 776,
-   "ids": [
-    "teatrina-eywut1"
-   ]
-  },
-  "DhGXP-HMW_3": {
-   "handle": "vamos_gratis",
-   "fecha": "2026-12-18",
-   "interacciones": 25507,
-   "ids": [
-    "tba-1a36w6l"
-   ]
-  },
   "DhHC8O0h85m": {
    "handle": "vivoenpalermo_",
    "fecha": "2026-12-18",
@@ -534,7 +408,7 @@
   "DhIuoSaGtjx": {
    "handle": "colecciondeartefortabat",
    "fecha": "2026-12-19",
-   "interacciones": 178,
+   "interacciones": 180,
    "ids": [
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
@@ -542,7 +416,7 @@
   "DhJcopyge8N": {
    "handle": "jazzvoyeurba",
    "fecha": "2026-12-19",
-   "interacciones": 12,
+   "interacciones": 14,
    "ids": [
     "teatrina-bvd8sq"
    ]
@@ -570,9 +444,8 @@
   "DhJJGebEatv": {
    "handle": "museomalba",
    "fecha": "2026-12-19",
-   "interacciones": 1044,
+   "interacciones": 1054,
    "ids": [
-    "tba-19cteet",
     "cur-belkis-ayon-malba-2026",
     "cur-viva-frida-malba-2026"
    ]
@@ -597,14 +470,6 @@
     "cur-un-sueno-navideno-colon-2026"
    ]
   },
-  "DhJPhPyxFqO": {
-   "handle": "camaraturista",
-   "fecha": "2026-12-19",
-   "interacciones": 313,
-   "ids": [
-    "tba-2kts6d"
-   ]
-  },
   "DhJri3SsOL9": {
    "handle": "vivoenpalermo_",
    "fecha": "2026-12-19",
@@ -623,19 +488,10 @@
     "bebop-club-ku86k9"
    ]
   },
-  "DhL-EnXvMEH": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-20",
-   "interacciones": 1232,
-   "ids": [
-    "tba-1mq2rvx",
-    "cur-desfile-magico-alparamis-rosedal-2026"
-   ]
-  },
   "DhLFKEuBTy1": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-20",
-   "interacciones": 148,
+   "interacciones": 154,
    "ids": [
     "cur-mercado-de-pulgas"
    ]
@@ -643,16 +499,15 @@
   "DhLL6IhxFxi": {
    "handle": "museomalba",
    "fecha": "2026-12-20",
-   "interacciones": 1353,
+   "interacciones": 1401,
    "ids": [
-    "tba-19cteet",
     "cur-viva-frida-malba-2026"
    ]
   },
   "DhLRm0fRYCU": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-20",
-   "interacciones": 2659,
+   "interacciones": 2940,
    "ids": [
     "cur-filarmonica-80-anos-colon"
    ]
@@ -663,58 +518,6 @@
    "interacciones": 13,
    "ids": [
     "teatrina-1dr46xl"
-   ]
-  },
-  "DhMDmXihuyX": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-20",
-   "interacciones": 289,
-   "ids": [
-    "tba-1mq2rvx",
-    "cur-desfile-magico-alparamis-rosedal-2026"
-   ]
-  },
-  "DhME-69A1qA": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-20",
-   "interacciones": 363,
-   "ids": [
-    "tba-1mq2rvx",
-    "cur-desfile-magico-alparamis-rosedal-2026"
-   ]
-  },
-  "DhMHt8mOsAs": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-20",
-   "interacciones": 66,
-   "ids": [
-    "tba-1mq2rvx",
-    "cur-desfile-magico-alparamis-rosedal-2026"
-   ]
-  },
-  "DhMIv0os3PH": {
-   "handle": "vivoenpalermo_",
-   "fecha": "2026-12-20",
-   "interacciones": 413,
-   "ids": [
-    "tba-1mq2rvx",
-    "cur-desfile-magico-alparamis-rosedal-2026"
-   ]
-  },
-  "DhMPuTfoMO7": {
-   "handle": "buenosaires",
-   "fecha": "2026-12-20",
-   "interacciones": 3000,
-   "ids": [
-    "tba-1mq2rvx"
-   ]
-  },
-  "DhMR4SCiI3X": {
-   "handle": "buenosaires",
-   "fecha": "2026-12-20",
-   "interacciones": 696,
-   "ids": [
-    "tba-1mq2rvx"
    ]
   }
  }
