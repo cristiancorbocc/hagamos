@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-20T14:48:30.386Z",
+  "generadoEn": "2026-12-21T02:36:38.092Z",
   "fecha": "2026-12-20",
-  "hora": "11:48",
+  "hora": "23:36",
   "general": "🟡",
   "senales": [
     {
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟡",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": [
       {
         "fecha": "2026-12-20",
@@ -135,17 +135,20 @@
     "nota": "13/12 al 19/12: 92 % en hora (198 de 215; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 72 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
-    "estado": "🟢",
+    "estado": "🟡",
     "nota": "todos los turnos tienen pieza y validan."
   },
-  "feriados": [],
+  "feriados": [
+    "🟡 feriado 2026-12-25 (Navidad): 0 reservas validan, hacen falta 2",
+    "🟡 feriado 2027-01-01 (Año Nuevo): 0 reservas validan, hacen falta 2"
+  ],
   "guardian": {
     "estado": "🟢",
-    "nota": "1932 páginas sin problemas"
+    "nota": "1933 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 314 ms) · 1503 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 246 ms) · 1507 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -220,9 +223,7 @@
       "Cine": 8
     }
   },
-  "pedidos": [
-    "👤 Para el dueño: el banco de fotos de referencia de comer está lleno; hay que ampliarlo (`ref-gastronomia`) o conseguir fotos exactas de Commons para seguir sumando. _(content/gastronomia/bitacora.md)_"
-  ],
+  "pedidos": [],
   "avisos": [],
   "relojes": [
     {
@@ -264,8 +265,8 @@
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟡",
-      "atrasoMin": 1500,
-      "nota": "no sube hace 49 h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log"
+      "atrasoMin": 2220,
+      "nota": "no sube hace 61 h: prender la PC o mirar C:\\Users\\ACER\\HAGAMOS_agenda-pc\\agenda-pc.log"
     }
   ],
   "fallosRedes": {
@@ -274,10 +275,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 11:48), último pin 2026-12-20 10:30.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-20 10:30",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:36), último pin 2026-12-20 20:33.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-20 20:33",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -292,7 +293,7 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 81,
-    "nota": "81 líneas, dentro de la regla."
+    "lineas": 91,
+    "nota": "91 líneas, dentro de la regla."
   }
 }

@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-20 11:48 (Buenos Aires)
+# Parte del orquestador · 2026-12-20 23:36 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,14 +7,16 @@
 
 ## Redes (relojito)
 
-- 🟡 Turnos de hoy ya vencidos: 1.
+- 🟡 Turnos de hoy ya vencidos: 6.
   - 08:00 (`publicado/2026-12-20-3.json`): salió 16 min tarde (threads)
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
 - 🟡 Puntualidad de la semana: 13/12 al 19/12: 92 % en hora (198 de 215; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 72 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:48), último pin 2026-12-20 10:30.
-- Seguidores (la meta de las redes): Instagram 81 (sin 7 días) · Facebook 1 (sin 7 días) · YouTube 15 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 24 (sin 7 días)
+- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:36), último pin 2026-12-20 20:33.
+- Seguidores (la meta de las redes): Instagram 82 (sin 7 días) · Facebook 1 (sin 7 días) · YouTube 17 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 25 (sin 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
-- 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
+- 🟡 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
+  - 🟡 feriado 2026-12-25 (Navidad): 0 reservas validan, hacen falta 2
+  - 🟡 feriado 2027-01-01 (Año Nuevo): 0 reservas validan, hacen falta 2
 
 ## Robots y agentes
 
@@ -46,7 +48,7 @@
 | 🟢 | Robot guardián | tocaba 12-20 06:00 ART; guardó 12-20 07:02, atraso 50 min |
 | 🟢 | Pistas de redes | tocaba 12-20 00:20 ART; guardó 12-20 00:48, atraso 27 min |
 | 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
-| 🟡 | Agenda desde la PC (Teatrina) | no sube hace 49 h: prender la PC o mirar C:\Users\ACER\HAGAMOS_agenda-pc\agenda-pc.log |
+| 🟡 | Agenda desde la PC (Teatrina) | no sube hace 61 h: prender la PC o mirar C:\Users\ACER\HAGAMOS_agenda-pc\agenda-pc.log |
 
 - Actions: 13424 min en 2026-12 en 2587 corridas (top 3: CI 5922 min, Subida a Cloudflare 2757 min, Redes 1721 min)
 
@@ -56,8 +58,8 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 314 ms) · 1503 planes en la guía (piso 1000)
-- 🟢 Recorrido del robot guardián: 1932 páginas sin problemas
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 246 ms) · 1507 planes en la guía (piso 1000)
+- 🟢 Recorrido del robot guardián: 1933 páginas sin problemas
 - 🟡 Cobertura de la agenda: 763 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): AllAccess, Teatrina, Palacio Libertad · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 3
 
 ## Números (medición)
@@ -88,8 +90,8 @@
 ## Vencimientos y orden
 
 - 🟢 Vencimiento de tokens: 2 al día.
-- 🟢 ESTADO.md: 81 líneas, dentro de la regla.
+- 🟢 ESTADO.md: 91 líneas, dentro de la regla.
 
 ## 👤 Para charlar con el dueño
 
-- 👤 Para el dueño: el banco de fotos de referencia de comer está lleno; hay que ampliarlo (`ref-gastronomia`) o conseguir fotos exactas de Commons para seguir sumando. _(content/gastronomia/bitacora.md)_
+- Nada pendiente que dependa del dueño.

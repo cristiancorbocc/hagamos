@@ -3,6 +3,14 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (20/12/2026 23:30) · cierre del día
+
+**Estado: 🟡** (0 rojos). Turnos de hoy: salieron todos; solo el de las 08:00 en Threads, 16 min tarde. Pinterest 5/5. Cola de las próximas 24 h completa y validada.
+
+- **🟡 Reservas de feriado (Navidad 25/12 y Año Nuevo 01/01): 0 de 4 sirven.** Existían, pero les faltaba el video: `moldes-auto.yml` fallaba con «Invalid time value» (`auto-pieza.mjs` leía el nombre `reserva-<slug>` como fecha). Despachado a `social-media-manager`, que lo arregló (f86615b6). El workflow quedó en cola a las 02:37 UTC.
+- **A verificar mañana (11:30):** que `moldes-auto.yml` termine en verde y deje los 4 videos en `public/redes/v/`; después `node scripts/orquestador.mjs` ya sin avisos de feriado. Si vuelve a fallar con otra causa, mirar el log (puede faltar `edge_tts` en el runner). Tienen 4 días hasta el 25/12.
+- Nada nuevo para el dueño.
+
 ## Orquestador (20/12/2026 11:30) · corrida completa (domingo: retro de la semana)
 
 **Estado: 🔴 → 🟡** (el informe de redes ya está; queda que el dueño pegue el PASO 0 en la rutina de la nube para que no vuelva a pasar)
