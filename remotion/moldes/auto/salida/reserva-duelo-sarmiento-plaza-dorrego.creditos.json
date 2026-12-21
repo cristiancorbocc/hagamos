@@ -1,0 +1,28 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1538
+   ],
+   "autor": "Fernando Martello",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque sarmiento saavedra entrada.jpg"
+  },
+  "v1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fundación Forner Bigatti vista a la Plaza Dorrego 01.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Riptide",
+  "bpm": 128,
+  "credito": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
