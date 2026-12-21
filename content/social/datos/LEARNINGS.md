@@ -78,8 +78,8 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica seguidores · n=8
-  - Rinde: moldes a-o-b (1.09, n=2) · ciudad-numeros (1.05, n=2); temas Paseos (1.05, n=5) · Historia y datos (1.05, n=2); turnos mañana (1.09, n=2); gancho número / lista (~648).
-  - Cambiar: moldes sin-sufrir (0.99, n=3); temas nada claro todavía; molde × tema a evitar sin-sufrir × Paseos (0.99, n=3).
+  - Rinde: moldes sin-sufrir (1.23, n=3) · ciudad-numeros (1.05, n=2); temas Paseos (1.05, n=5) · Historia y datos (1.05, n=2); turnos mañana (1.38, n=2); gancho número / lista (~648).
+  - Cambiar: moldes a-o-b (0.8, n=2); temas nada claro todavía; molde × tema a evitar a-o-b × Paseos (0.8, n=2).
 - **Facebook** · métrica seguidores · n=8
   - Rinde: moldes a-o-b (1.4, n=2) · sin-sufrir (1.17, n=3); temas Paseos (1.38, n=5); turnos mañana (1.4, n=2) · tarde (1.17, n=3); gancho sin comparar.
   - Cambiar: moldes ciudad-numeros (0.6, n=2); temas Historia y datos (0.6, n=2); molde × tema a evitar ciudad-numeros × Historia y datos (0.6, n=2).
@@ -92,7 +92,7 @@
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
-- Instagram: repetir a-o-b; cambiar sin-sufrir; gancho número / lista; sin corte propio medido.
+- Instagram: repetir sin-sufrir; cambiar a-o-b; gancho número / lista; sin corte propio medido.
 - Facebook: repetir a-o-b; cambiar ciudad-numeros; sin corte propio medido.
 - TikTok: repetir a-o-b; cambiar ciudad-numeros; gancho contraste; sin corte propio medido.
 - YouTube: repetir ciudad-numeros; cambiar a-o-b; gancho contraste; sin corte propio medido.
@@ -101,7 +101,7 @@
 ## Seguidores: qué piezas los traen (2026-12-21)
 
 - 41 observaciones pieza × red. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
-- Moldes (peso para elegir el próximo): a-o-b 39 % ↑ · sin-sufrir 35 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
+- Moldes (peso para elegir el próximo): sin-sufrir 38 % ↑ · a-o-b 36 % ↑ · se-termina 2 % · gratis-y-bueno 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · ciudad-numeros 2 % · escapada-sin-auto 2 % · marca 2 %.
 - Temas que más traen: Paseos (índice 1.12, n=25) · Historia y datos (índice 0.86, n=10) · Gratis (índice 0.79, n=5).
-- Turnos que más traen: mañana (índice 1.19, n=11) · tarde (índice 1.05, n=15) · noche (índice 0.8, n=15).
+- Turnos que más traen: mañana (índice 1.29, n=11) · tarde (índice 0.96, n=15) · noche (índice 0.81, n=15).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

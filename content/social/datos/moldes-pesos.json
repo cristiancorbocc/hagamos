@@ -46,9 +46,9 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.393,
+   "peso": 0.364,
    "n": 10,
-   "indice": 1.18,
+   "indice": 1.07,
    "estado": "explotar"
   },
   "barrio-que-no": {
@@ -58,9 +58,9 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.353,
+   "peso": 0.383,
    "n": 15,
-   "indice": 1.05,
+   "indice": 1.13,
    "estado": "explotar"
   },
   "ciudad-numeros": {
@@ -107,18 +107,18 @@
  "turnos": {
   "mañana": {
    "n": 11,
-   "seguidores": 3.8,
-   "indice": 1.19
+   "seguidores": 4.9,
+   "indice": 1.29
   },
   "noche": {
    "n": 15,
    "seguidores": 3.8,
-   "indice": 0.8
+   "indice": 0.81
   },
   "tarde": {
    "n": 15,
-   "seguidores": 4.4,
-   "indice": 1.05
+   "seguidores": 3.3,
+   "indice": 0.96
   }
  }
 }
