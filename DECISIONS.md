@@ -7,6 +7,19 @@
 - «exrector» (bien escrita, sin guion según la RAE) se sumó a `.cspell/palabras.txt`: el control de ortografía la frenaba en el texto de `2026-12-23-4`.
 - Pendiente: que `validate.mjs` revise las marcas de cada corte antes de sumar.
 
+## Redes: más fotos, de más fuentes gratis y menos papistas (21/12/2026, dueño: «La web está llena de imágenes gratuitas y nosotros estamos siendo más papistas que el papa. Quiero que resuelvas este tema de imágenes de calidad y cantidad sin pagar»)
+
+- Diagnóstico: los moldes de video solo aceptaban fotos de Commons buscadas en vivo, exactas del lugar, con gente en ningún plano y ≥ 1200 px; la rutina de la nube no llega a Commons y dejó turnos vacíos (20 y 21/12). Las 99 fotos de Pexels ya miradas no se podían usar en moldes.
+- Cantidad: banco grande de Commons en el repo (`content/social/banco/commons.json`, `scripts/social/banco-commons.mjs`): por categorías de Commons de cada lugar del sitio, cada barrio y ~80 temas de la ciudad, más las fotos destacadas/de calidad/valiosas de Buenos Aires. Solo datos (archivo, autor, licencia, medidas); la rutina busca sin internet (`buscar`) y `auto-pieza.mjs` baja y rechequea. Se amplía solo los miércoles y al cambiar el script (`banco-commons.yml`, desde los servidores de GitHub).
+- Calidad: filtros automáticos (licencia libre, autor, lado corto ≥ 1080, sin mapas, dibujos, archivo, IA, Unsplash, derechos de imagen, otros países, especies ni autos) y ★ para las elegidas por la comunidad de Commons. Mirar sigue siendo obligatorio antes de publicar.
+- Menos papistas: moldes aceptan Pexels (`"pexels": <id>`, crédito «Foto: Pexels»); tomas de ambiente ilustrativas con «Fotos ilustrativas» en el texto (ya no se cambia el tema por falta de foto exacta); gente de fondo OK (no una cara reconocible como protagonista); lado corto mínimo 1080.
+- No cambia: nunca IA, Google Maps ni Unsplash; CC BY/BY-SA siempre con crédito (lo exige la licencia).
+- Segunda vuelta, el mismo día (dueño: «Necesito que tengas más variedad de fotos… Hace un esfuerzo mayor por resolver las fotos de la ciudad de Buenos Aires»):
+  Pexels de 99 a ~700 fotos de la ciudad. Salieron de ~900 candidatas buscadas en Pexels (barrios, Obelisco, Puerto Madero, tango, asado, café, noche, calle) y miradas en hojas de contacto. Se sacaron modelos posando, actores disfrazados, caras en primer plano, marcas, blanco y negro, animales y cielos vacíos.
+  Commons pasó de ~1400 a más de 2500 fotos, sumando categorías grandes como «Photographs by the Government of the City of Buenos Aires» y «Buenos Aires», con filtro de política.
+  `banco-commons.mjs buscar` devuelve las dos fuentes juntas, y `auto-pieza.mjs` frena una foto de Pexels con lado corto < 1080.
+  Flickr del Gobierno de la Ciudad (CC BY) quedó afuera: sin clave de API solo da 1024 px.
+
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - Causa: la corrida de las 06:00 del 21/12 no consiguió fotos (Commons e Incompetech no abren desde los entornos de los agentes) y dejó los 6 turnos del 23/12 vacíos a 48 h, igual que el 20/12 con el martes (el PR 50 quedó viejo).

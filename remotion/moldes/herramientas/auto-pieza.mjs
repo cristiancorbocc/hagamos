@@ -3,7 +3,8 @@
 //   1. Controla que ningún plan haya salido en los últimos 14 días (dueño, 18/12: «estás repitiendo algo que ya subiste»).
 //   2. Arma remotion/moldes/public/ con la base del molde (fuentes, efectos, cortinas propias, Albus: remotion/moldes/base/).
 //   3. Baja la música (Incompetech o Pixabay sin Content ID; no va al repo), la lleva a cortina (-39 LUFS) y busca el golpe.
-//   4. Baja las fotos de Commons (por scripts/lib/media-safety.mjs) y anota medidas y créditos.
+//   4. Baja las fotos (Commons con "file" o Pexels con "pexels": id ya mirado en content/social/banco/pexels.json) por
+//      scripts/lib/media-safety.mjs y anota medidas y créditos. Dueño 21/12: más fotos y de más fuentes gratis.
 //   5. Graba la voz de Elena por partes: cada parte arranca en un golpe de la música (vara manifiesto, «todo al golpe»).
 //   6. Resuelve el molde y deja public/auto/corte.json para AutoRoot.tsx.
 //
@@ -17,6 +18,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync
 import { execFileSync, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
+import { aptas as pexelsAptas, pexelsUrl } from '../../../scripts/social/banco-pexels.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
 import { errorDeDuracion, problemasDeCortes } from '../../../scripts/social/video-por-red.mjs';
 
@@ -152,6 +154,20 @@ async function fotoCommons(archivo, destino) {
   return { medida: [info.thumbwidth ?? info.width, info.thumbheight ?? info.height], autor, lic, archivo };
 }
 
+/** Foto de Pexels (licencia sin atribución obligatoria): solo las miradas y aptas del banco. */
+async function fotoPexels(id, destino) {
+  const m = pexelsAptas().find((x) => String(x.pexels) === String(id));
+  if (!m) throw new Error(`Pexels ${id} no está mirada y apta en content/social/banco/pexels.json`);
+  const { buf } = await conReintentos(`Pexels ${id}`, () => safeDownload(pexelsUrl(id, m.vertical), { headers: UA }));
+  writeFileSync(destino, buf);
+  const medida = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino])
+    .toString().trim().split(',').map(Number);
+  if (Math.min(...medida) < 1080) throw new Error(`Pexels ${id} es chica (${medida.join('×')}): lado corto menor a 1080`);
+  return { medida, autor: 'Pexels', lic: 'licencia Pexels', archivo: `pexels-${id}`, fuente: 'Pexels', lugar: m.lugar ?? null };
+}
+/** Crédito de una foto para la pantalla: Commons lleva autor y licencia; Pexels, solo la fuente. */
+const creditoDe = (f) => (f.fuente === 'Pexels' ? 'Pexels' : `${f.autor}, ${f.lic}`);
+
 /* ---------- 5. Voz ---------- */
 function voz(texto, salida, rate) {
   execFileSync('python3', [join(RAIZ, 'herramientas/voz.py'), texto, salida], { env: { ...process.env, RATE: rate }, stdio: 'inherit' });
@@ -200,7 +216,7 @@ function armarSegmentos(s, m, fotos) {
     if (v === '@marca') return partes.marca;
     if (v === '@fin2') return fin2;
     if (v.startsWith('@foto:')) { const k = v.slice(6); if (!fotos[k]) throw new Error(`falta la foto ${k}`); return `auto/${k}.jpg`; }
-    if (v.startsWith('@credito:')) { const f = fotos[v.slice(9)]; if (!f) throw new Error(`falta la foto ${v.slice(9)}`); return `${f.autor}, ${f.lic}`; }
+    if (v.startsWith('@credito:')) { const f = fotos[v.slice(9)]; if (!f) throw new Error(`falta la foto ${v.slice(9)}`); return creditoDe(f); }
     const r = /^@([\w-]+)(?:\.(voz|fin))?(?::([^#+]+?)(?:#(\d+))?)?([+-][\d.]+)?$/.exec(v);
     if (!r) throw new Error(`marcador inválido: ${v}`);
     const [, k, prop, palabra, nth, off] = r; const p = partes[k];
@@ -244,7 +260,7 @@ function armarDias(s, m, fotos) {
   const DIAS = s.dias.map((d, i) => ({
     ...d,
     claves: d.claves.map((w) => buscar(v, w, dias[i]).w), // el molde las busca tal cual
-    planos: d.planos.map((p) => ({ src: `auto/${p.foto}.jpg`, a: p.a, b: p.b, credito: `Foto: ${fotos[p.foto].autor} / Wikimedia Commons, ${fotos[p.foto].lic}` })),
+    planos: d.planos.map((p) => ({ src: `auto/${p.foto}.jpg`, a: p.a, b: p.b, credito: fotos[p.foto].fuente === 'Pexels' ? 'Foto: Pexels' : `Foto: ${fotos[p.foto].autor} / Wikimedia Commons, ${fotos[p.foto].lic}` })),
   }));
   const fin = ult.t + ult.d + 1.6;
   const c = {
@@ -287,9 +303,9 @@ async function main() {
   const medidas = {}, fotos = {};
   for (const [k, f] of Object.entries(s.fotos)) {
     const src = `auto/${k}.jpg`;
-    const r = await fotoCommons(f.file, join(PUB, src));
+    const r = f.pexels ? await fotoPexels(f.pexels, join(PUB, src)) : await fotoCommons(f.file, join(PUB, src));
     medidas[src] = r.medida; fotos[k] = r;
-    console.log(`foto ${k}: ${f.file} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
+    console.log(`foto ${k}: ${f.file ?? 'pexels ' + f.pexels} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
   }
 
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);

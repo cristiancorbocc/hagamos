@@ -9,6 +9,14 @@ Objetivo: que **ningún lugar ni actividad quede sin imagen** y que, con el tiem
 crédito. Se fusiona con las reglas de fotos de `hagamos-lugares` (manda sobre esta skill) y con
 `media-supply-chain-sanitizer` (seguridad de cada descarga).
 
+## Redes: banco grande y menos papistas (dueño, 21/12/2026)
+«La web está llena de imágenes gratuitas y nosotros estamos siendo más papistas que el papa.» Para videos de redes:
+banco de Commons del repo (`scripts/social/banco-commons.mjs`, `content/social/banco/commons.json`, búsqueda sin
+internet), Pexels (`"pexels": <id>` en las piezas de moldes) y Commons en vivo. Lado corto ≥ 1080, gente de fondo OK,
+tomas de ambiente ilustrativas OK. La ley (abajo) no cambia: CC BY/BY-SA siempre con crédito.
+Pexels ampliado a ~700 fotos de BA el 21/12 («más variedad»): para sumar más, buscar en pexels.com, mirar en hoja de
+contacto y descartar modelos posando, actores disfrazados, caras protagonistas, marcas, blanco y negro y animales.
+
 ## Lo que la ley no deja hacer (leer primero)
 - **Una foto CC BY o CC BY-SA siempre lleva crédito.** No se le saca el crédito a una foto de Commons con esas
   licencias: primero se **reemplaza la foto** (por una sin atribución o por la placa) y recién ahí desaparece su crédito.

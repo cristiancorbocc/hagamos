@@ -17,14 +17,21 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    dice). Si un dato no se confirma, sacalo.
 3. **No repetir:** ninguna URL de `fuentes` puede estar en `content/social/cola/*.json` de los últimos 14 días (campo
    `sources`). Chequealo con grep antes de terminar.
-4. **Fotos:** solo Wikimedia Commons, nombre de archivo exacto (`"file": "Nombre.jpg"`, sin «File:»). Licencia CC0,
-   dominio público, CC BY o CC BY-SA, con autor conocido (no «unknown author»). Verificá con la API:
-   `https://commons.wikimedia.org/w/api.php?action=query&titles=File:<nombre>&prop=imageinfo&iiprop=extmetadata|size&format=json`
-   Que la foto muestre de verdad el lugar, sin gente en primer plano, vertical o recortable a vertical, mínimo 1200 px
-   de lado corto. Nunca IA, Google Maps ni Unsplash.
+4. **Fotos (dueño, 21/12/2026: «estamos siendo más papistas que el papa»: más fotos, de más fuentes gratis):**
+   - **Primero el banco del repo, sin internet:** `node scripts/social/banco-commons.mjs buscar "<lugar o tema>" [--lugar <id>] [--vertical]`
+     (miles de fotos de Commons ya filtradas por licencia, autor y tamaño; ★ = elegida por la comunidad de Commons, preferila).
+     Va como `"file": "Nombre.jpg"` (sin «File:»). La misma búsqueda lista abajo las de Pexels (líneas `PX`).
+   - **Pexels:** ~700 fotos de Buenos Aires miradas una por una en `content/social/banco/pexels.json` (sin crédito
+     obligatorio; ~230 verticales) van como `"pexels": <id>`. Variá: no repitas la misma foto en la semana.
+   - También Commons en vivo si abre desde tu entorno (licencia CC0, dominio público, CC BY o CC BY-SA, autor conocido).
+   - Lado corto ≥ 1080 px. Gente de fondo o de espaldas está bien; lo que no va es una cara reconocible como protagonista.
+   - La toma que nombra o muestra un lugar tiene que ser ese lugar. Las demás (ambiente: ciudad, comida, tango, río,
+     público) pueden ser **ilustrativas** con «Fotos ilustrativas» en el texto de la publicación. No cambies de tema
+     porque falten fotos exactas de todo. Nunca IA, Google Maps ni Unsplash.
 4b. **Si Commons o los sitios oficiales no abren desde tu entorno (20 y 21/12: la rutina de las 06:00 dejó el martes 22 y el
    miércoles 23 vacíos porque no consiguió fotos; dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»):** no
-   dejes el turno vacío. Armá la pieza con lo que ya está verificado en el repo: fotos de `src/places/photos.ts` y
+   dejes el turno vacío. Armá la pieza con lo que ya está verificado en el repo: el banco `content/social/banco/commons.json`
+   (punto 4, desde el 21/12), Pexels, fotos de `src/places/photos.ts` y
    `src/places/gallery.ts` (archivo, autor y licencia ya chequeados), `src/escapadas/photos.ts` o
    `remotion/moldes/auto/salida/*.creditos.json`, y datos de `src/places/details.ts` (campo `source`), de `src/escapadas/`
    (campo `fuentes`) o de la agenda curada (`sourceUrl`). En `fuentes` poné esa URL con «verificada por la curaduría el

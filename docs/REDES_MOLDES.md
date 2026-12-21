@@ -63,7 +63,11 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
   tiene que estar abierto el día que se publica.
 
 ### Fotos
-- Solo Wikimedia Commons, con crédito chico.
+- **Más fuentes gratis (dueño, 21/12/2026: «estamos siendo más papistas que el papa»):** banco de Commons del repo
+  (`content/social/banco/commons.json`, se busca sin internet con `scripts/social/banco-commons.mjs buscar`; lo amplía
+  los miércoles `banco-commons.yml`), las fotos miradas de Pexels (`"pexels": <id>`) y Commons en vivo. Crédito chico
+  en las de Commons; Pexels dice «Foto: Pexels».
+- La toma que nombra un lugar muestra ese lugar; las de ambiente pueden ser ilustrativas («Fotos ilustrativas» en el texto).
 - Nunca IA, Google Maps ni Unsplash.
 - Sin caras reconocibles ni marcas legibles, y nunca sacarles color.
 - Siempre se miran antes de usarlas.
@@ -298,8 +302,9 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
    barrio, días, años, cifras, quién hizo qué) contra la fuente, en voz, placas, caption y Threads. Ojo con mezclar
    dos lugares vecinos: la feria «de Plaza Francia» está en la Plaza Intendente Alvear (el monumento es de la de al
    lado). Nombre popular sí, pero el lugar se nombra con su nombre oficial.
-5. Fotos **reales** del lugar (Commons o las ya verificadas del sitio en `src/places/photos.ts` y `gallery.ts`). Si solo
-   hay fotos ilustrativas o movidas, se cambia el tema (la milonga del 20/12 salió por eso).
+5. Fotos **reales** del lugar en la toma que lo nombra (banco de Commons, Pexels o las ya verificadas del sitio en
+   `src/places/photos.ts` y `gallery.ts`). Las tomas de ambiente pueden ser ilustrativas (21/12: ya no se cambia el tema
+   por eso). Movidas o pixeladas, nunca.
 6. Créditos limpios: nombre del autor, sin fechas, sin «I'm the author of this work» ni «(photo)…».
 
 **Tono**

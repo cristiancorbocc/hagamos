@@ -236,7 +236,7 @@ Siempre en las 5 redes (Instagram, TikTok, YouTube Shorts, Facebook y Threads co
    mes:** además, el estudio de cuentas similares (§8 de esa skill; incluye la vara del dueño, `vara` en cuentas.json: actualizá seguidores con el og:description público, sin iniciar sesión) → cargá lo público en `content/social/referentes/cuentas.json`, corré `node scripts/social/benchmark.mjs --si-toca` → `content/social/referentes/AAAA-MM.md` y 3 pruebas.
 1. Guion → `viral-retention-critic` (gancho en el segundo 1, portada con foto, cada placa se entiende sin sonido).
 2. Texto → `humanizer-editor` (voz porteña, sin muletillas de IA, nunca "app").
-3. Fotos → `zero-attribution-image-pipeline` (sin IA; reales del sitio o Commons en alta; nunca Unsplash).
+3. Fotos → `zero-attribution-image-pipeline` (sin IA; reales del sitio, Commons en alta o Pexels; nunca Unsplash). Para moldes, primero el banco del repo sin internet: `node scripts/social/banco-commons.mjs buscar "<lugar o tema>"` (dueño 21/12: más fotos, menos papistas).
 4. Empaquetado por red → `social-seo-packager` (`instagram`, `tiktok`, `youtube`, `facebook`, alt por placa).
 5. `node scripts/social/render.mjs <stem>` y mirar el cuadro fijo: `node scripts/social/formats.mjs <stem>`
    (paseo, versus, adivina, cuenta, pov) o `node scripts/social/sheet.mjs <stem> --animado` (placas) → **mirá

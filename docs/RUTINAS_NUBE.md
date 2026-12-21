@@ -77,7 +77,7 @@ Sos el Social Media Manager autónomo de "Che, hagamos" (https://www.chehagamos.
 7. Al final, cobertura de 48 h completa. Resumen de 3 líneas: qué turnos dejaste listos (fecha, turno, molde, tema), qué corregiste en la revisión y qué decidiste con qué dato.
 
 ## Prohibido
-Inventar datos o números; decir "app" (somos un sitio web); precios en redes; horarios garantizados; fotos que no sean reales de Commons o del sitio (nunca Google Maps, Unsplash ni IA); copiar textos ajenos; política; sorteos; gastar plata; crear cuentas; mensajes privados; borrar publicaciones; formatos viejos o reservas viejas; tocar secretos, workflows, scripts o cualquier archivo fuera de content/social/, public/redes/, remotion/moldes/auto/piezas/, remotion/moldes/auto/salida/ y la sección «Ajustes de la semana» de remotion/moldes/auto/BRIEF_AGENTE.md; saltear o debilitar el control de calidad, la variedad o la validación. Después del resumen, terminá.
+Inventar datos o números; decir "app" (somos un sitio web); precios en redes; horarios garantizados; fotos que no sean reales de Commons (banco `content/social/banco/commons.json` o en vivo), de Pexels (`content/social/banco/pexels.json`) o del sitio (nunca Google Maps, Unsplash ni IA); copiar textos ajenos; política; sorteos; gastar plata; crear cuentas; mensajes privados; borrar publicaciones; formatos viejos o reservas viejas; tocar secretos, workflows, scripts o cualquier archivo fuera de content/social/, public/redes/, remotion/moldes/auto/piezas/, remotion/moldes/auto/salida/ y la sección «Ajustes de la semana» de remotion/moldes/auto/BRIEF_AGENTE.md; saltear o debilitar el control de calidad, la variedad o la validación. Después del resumen, terminá.
 ````
 
 ## 06:30 — guardián del sitio (nube)

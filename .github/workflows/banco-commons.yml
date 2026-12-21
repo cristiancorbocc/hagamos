@@ -1,0 +1,54 @@
+# Banco grande de fotos de Buenos Aires de Wikimedia Commons para los videos de redes (scripts/social/banco-commons.mjs;
+# dueño 21/12/2026: más fotos y de más calidad, gratis). Solo guarda datos (archivo, autor, licencia, medidas) en
+# content/social/banco/commons.json: la rutina de la nube elige de ahí sin internet y auto-pieza.mjs baja cada foto y
+# vuelve a chequear la licencia. Los miércoles suma lo nuevo (lugares que entraron al sitio, fotos nuevas en Commons).
+name: Banco de Commons
+
+on:
+  schedule:
+    - cron: '41 8 * * 3'
+  workflow_dispatch:
+  # Al cambiar el script (o esta workflow) se corre una vez, sin esperar al miércoles.
+  push:
+    branches: [main]
+    paths:
+      - scripts/social/banco-commons.mjs
+      - .github/workflows/banco-commons.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banco-commons
+  cancel-in-progress: false
+
+jobs:
+  banco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      # Sin el token en .git/config (auditoría SEG-02): la búsqueda en Commons no lo ve.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Sumar fotos
+        run: |
+          node scripts/social/banco-commons.mjs juntar --solo calidad || true
+          node scripts/social/banco-commons.mjs juntar --solo temas
+          node scripts/social/banco-commons.mjs juntar --solo barrios
+          node scripts/social/banco-commons.mjs juntar --solo lugares
+          node scripts/social/banco-commons.mjs juntar --solo buscador || true
+          node scripts/social/banco-commons.mjs resumen
+      - name: Guardar
+        if: always()
+        env:
+          GIT_PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/social/banco/commons.json
+          git diff --cached --quiet || git commit -m "Redes: banco de Commons [skip ci]"
+          node scripts/lib/git-token.mjs empujar
