@@ -1,1 +1,260 @@
-[]
+[
+  {
+    "id": "tradition-rebellion",
+    "nombre": "Tradition & Rebellion",
+    "candidatas": [
+      {
+        "archivo": "Puerto Madero 2025 2.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Puerto_Madero_2025_2.jpg",
+        "autor": "Pedu0303",
+        "licencia": "CC0",
+        "ancho": 5712,
+        "alto": 3213
+      },
+      {
+        "archivo": "Puerto Madero 2025 1.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Puerto_Madero_2025_1.jpg",
+        "autor": "Pedu0303",
+        "licencia": "CC0",
+        "ancho": 5712,
+        "alto": 3213
+      },
+      {
+        "archivo": "Puerto Madero 2025 6.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Puerto_Madero_2025_6.jpg",
+        "autor": "Pedu0303",
+        "licencia": "CC0",
+        "ancho": 5712,
+        "alto": 3213
+      }
+    ]
+  },
+  {
+    "id": "cima-rooftop-orno",
+    "nombre": "CIMA, rooftop de Orno",
+    "candidatas": [
+      {
+        "archivo": "Don Julio 01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Don_Julio_01.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY 4.0",
+        "ancho": 4640,
+        "alto": 3472
+      },
+      {
+        "archivo": "Centro de Salud Nivel 1 Palermo 2 (CeSAC N° 26).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Centro_de_Salud_Nivel_1_Palermo_2_(CeSAC_N%C2%B0_26).jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Plazoleta Luna de Enfrente.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plazoleta_Luna_de_Enfrente.jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      }
+    ]
+  },
+  {
+    "id": "bestial-skybar",
+    "nombre": "Bestial Skybar",
+    "candidatas": [
+      {
+        "archivo": "PalermoStation LineSanMartin August2017.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PalermoStation_LineSanMartin_August2017.jpg",
+        "autor": "Wmtribe2015",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 5312,
+        "alto": 2988
+      },
+      {
+        "archivo": "Estación Palermo • Buenos Aires • andén 1.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Palermo_%E2%80%A2_Buenos_Aires_%E2%80%A2_and%C3%A9n_1.jpg",
+        "autor": "Geogast",
+        "licencia": "CC BY 4.0",
+        "ancho": 4000,
+        "alto": 3000
+      },
+      {
+        "archivo": "Furgón Línea San Martín.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Furg%C3%B3n_L%C3%ADnea_San_Mart%C3%ADn.jpg",
+        "autor": "Geogast",
+        "licencia": "CC BY 4.0",
+        "ancho": 4000,
+        "alto": 3000
+      }
+    ]
+  },
+  {
+    "id": "piba-nunez",
+    "nombre": "PIBÄ Núñez",
+    "candidatas": [
+      {
+        "archivo": "Escuela Ort Argentina - Buenos aires 3.JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:Escuela_Ort_Argentina_-_Buenos_aires_3.JPG",
+        "autor": "Santu.p.s",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3264,
+        "alto": 2448
+      },
+      {
+        "archivo": "Soledad en el colegio.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Soledad_en_el_colegio.jpg",
+        "autor": "Lulubeser1",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3264,
+        "alto": 2448
+      },
+      {
+        "archivo": "Soledad en un dia tipico.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Soledad_en_un_dia_tipico.jpg",
+        "autor": "Galusilberstein",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3264,
+        "alto": 2448
+      }
+    ]
+  },
+  {
+    "id": "perro-negro",
+    "nombre": "Perro Negro",
+    "candidatas": [
+      {
+        "archivo": "Pasaje Murcia, Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pasaje_Murcia,_Buenos_Aires.jpg",
+        "autor": "Banfield",
+        "licencia": "CC BY-SA 2.5 ar",
+        "ancho": 4000,
+        "alto": 2250
+      }
+    ]
+  },
+  {
+    "id": "conexion-berlin",
+    "nombre": "Conexión Berlín",
+    "candidatas": [
+      {
+        "archivo": "Secretary Tillerson Thanks Argentine Police Escorts for Their Service (40101451681).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Secretary_Tillerson_Thanks_Argentine_Police_Escorts_for_Their_Service_(40101451681).jpg",
+        "autor": "U.S. Department of State from United States",
+        "licencia": "Public domain",
+        "ancho": 5760,
+        "alto": 3840
+      }
+    ]
+  },
+  {
+    "id": "margal-pista-de-hielo",
+    "nombre": "Margal, pista de hielo",
+    "candidatas": [
+      {
+        "archivo": "Galpón Ferroviario Bacacay.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Galp%C3%B3n_Ferroviario_Bacacay.jpg",
+        "autor": "Banfield",
+        "licencia": "CC BY-SA 2.5 ar",
+        "ancho": 4624,
+        "alto": 3472
+      }
+    ]
+  },
+  {
+    "id": "hell-experiment",
+    "nombre": "HELL Experiment",
+    "candidatas": [
+      {
+        "archivo": "Manifestación en CABA de la Marcha Federal Universitaria 05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Manifestaci%C3%B3n_en_CABA_de_la_Marcha_Federal_Universitaria_05.jpg",
+        "autor": "Mister Roboto",
+        "licencia": "CC0",
+        "ancho": 4128,
+        "alto": 1956
+      },
+      {
+        "archivo": "Manifestación en CABA de la Marcha Federal Universitaria 04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Manifestaci%C3%B3n_en_CABA_de_la_Marcha_Federal_Universitaria_04.jpg",
+        "autor": "Mister Roboto",
+        "licencia": "CC0",
+        "ancho": 4128,
+        "alto": 1956
+      },
+      {
+        "archivo": "Manifestación en CABA de la Marcha Federal Universitaria 07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Manifestaci%C3%B3n_en_CABA_de_la_Marcha_Federal_Universitaria_07.jpg",
+        "autor": "Mister Roboto",
+        "licencia": "CC0",
+        "ancho": 4128,
+        "alto": 1956
+      }
+    ]
+  },
+  {
+    "id": "el-simbolo",
+    "nombre": "El Símbolo",
+    "candidatas": [
+      {
+        "archivo": "Propaganda enrejada - panoramio.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Propaganda_enrejada_-_panoramio.jpg",
+        "autor": "Aleksandrs Timofejev…",
+        "licencia": "CC BY 3.0",
+        "ancho": 1757,
+        "alto": 1234
+      }
+    ]
+  },
+  {
+    "id": "paulin",
+    "nombre": "Paulín",
+    "candidatas": [
+      {
+        "archivo": "Café Paulin.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Paulin.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4404,
+        "alto": 3303
+      },
+      {
+        "archivo": "Paulín.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Paul%C3%ADn.jpg",
+        "autor": "Autor desconocido",
+        "licencia": "CC BY-SA 2.5",
+        "ancho": 1200,
+        "alto": 489
+      }
+    ]
+  },
+  {
+    "id": "cafe-roma-balvanera",
+    "nombre": "Café Roma (Balvanera)",
+    "candidatas": [
+      {
+        "archivo": "Café Roma (1).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Roma_(1).jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Centro de Salud Nivel 1 Balvanera (CeSAC N° 11).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Centro_de_Salud_Nivel_1_Balvanera_(CeSAC_N%C2%B0_11).jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Base Aérea de Morón, Argentina.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Base_A%C3%A9rea_de_Mor%C3%B3n,_Argentina.jpg",
+        "autor": "Germanramos",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3806,
+        "alto": 2257
+      }
+    ]
+  }
+]
