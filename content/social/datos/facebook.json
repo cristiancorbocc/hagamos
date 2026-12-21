@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-21T17:55:14.891Z",
+  "fetchedAt": "2026-12-21T18:35:41.893Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112499473566504",
+      "createdAt": "2026-12-21T18:34:53+0000",
+      "url": "https://www.facebook.com/reel/1829329458299935/",
+      "text": "El Edificio Kavanagh, en Retiro, mide 120 metros y se inauguró en 1936: durante años fue el más alto de Sudamérica.\n¿Lo miraste de abajo alguna vez? https://www",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112423321566504",
       "createdAt": "2026-12-21T15:30:54+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-18T15:32:14+0000",
       "url": "https://www.facebook.com/reel/2433370520738395/",
       "text": "¿Güerrín o El Cuartito? A: Güerrín, en Corrientes desde 1932. B: El Cuartito, en Talcahuano desde 1934. Comentá A o B.\nLas dos pizzerías: https://www.chehagamos",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111289261566504",
-      "createdAt": "2026-12-18T13:17:00+0000",
-      "url": "https://www.facebook.com/reel/2303640730553408/",
-      "text": "Tres planes culturales gratis este finde:\nviernes 18, Los fantasmas contraatacan en el cine del Centro Cultural Recoleta; sábado 19, la Noche de las Librerías c",
       "reactions": 0,
       "comments": 0,
       "shares": 0

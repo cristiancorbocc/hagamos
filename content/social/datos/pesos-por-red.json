@@ -4,7 +4,7 @@
  "redes": {
   "instagram": {
    "metrica": "seguidores",
-   "observaciones": 8,
+   "observaciones": 9,
    "moldes": {
     "se-termina": {
      "peso": 0.077,
@@ -15,7 +15,7 @@
     "gratis-y-bueno": {
      "peso": 0.077,
      "n": 1,
-     "indice": 0.84,
+     "indice": 0.86,
      "estado": "explorar (pocos datos)"
     },
     "historia-detras": {
@@ -51,7 +51,7 @@
     "a-o-b": {
      "peso": 0.077,
      "n": 2,
-     "indice": 0.93,
+     "indice": 1,
      "estado": "explorar (pocos datos)"
     },
     "barrio-que-no": {
@@ -63,13 +63,13 @@
     "sin-sufrir": {
      "peso": 0.077,
      "n": 3,
-     "indice": 1.12,
+     "indice": 0.92,
      "estado": "explorar (pocos datos)"
     },
     "ciudad-numeros": {
      "peso": 0.077,
-     "n": 2,
-     "indice": 1.06,
+     "n": 3,
+     "indice": 1.18,
      "estado": "explorar (pocos datos)"
     },
     "escapada-sin-auto": {
@@ -88,63 +88,63 @@
    "temas": {
     "Paseos": {
      "n": 5,
-     "seguidores": 4,
-     "indice": 1.04
+     "seguidores": 3,
+     "indice": 0.94
     },
     "Historia y datos": {
-     "n": 2,
-     "seguidores": 1.7,
-     "indice": 1.06
+     "n": 3,
+     "seguidores": 2.7,
+     "indice": 1.18
     },
     "Gratis": {
      "n": 1,
      "seguidores": 0.3,
-     "indice": 0.84
+     "indice": 0.86
     }
    },
    "turnos": {
     "mañana": {
      "n": 2,
-     "seguidores": 2.4,
-     "indice": 1.24
+     "seguidores": 1.3,
+     "indice": 0.99
     },
     "noche": {
      "n": 3,
      "seguidores": 2,
-     "indice": 0.95
+     "indice": 1
     },
     "tarde": {
-     "n": 3,
-     "seguidores": 1.6,
-     "indice": 0.85
+     "n": 4,
+     "seguidores": 2.7,
+     "indice": 1
     }
    },
    "moldeTema": {
     "sin-sufrir × Paseos": {
      "n": 3,
-     "seguidores": 2.8,
-     "indice": 1.12
+     "seguidores": 1.7,
+     "indice": 0.92
     },
     "ciudad-numeros × Historia y datos": {
-     "n": 2,
-     "seguidores": 1.7,
-     "indice": 1.06
+     "n": 3,
+     "seguidores": 2.7,
+     "indice": 1.18
     },
     "gratis-y-bueno × Gratis": {
      "n": 1,
      "seguidores": 0.3,
-     "indice": 0.84
+     "indice": 0.86
     },
     "a-o-b × Paseos": {
      "n": 2,
-     "seguidores": 1.2,
-     "indice": 0.93
+     "seguidores": 1.3,
+     "indice": 1
     }
    }
   },
   "facebook": {
    "metrica": "seguidores",
-   "observaciones": 8,
+   "observaciones": 9,
    "moldes": {
     "se-termina": {
      "peso": 0.077,
@@ -191,7 +191,7 @@
     "a-o-b": {
      "peso": 0.077,
      "n": 2,
-     "indice": 1.4,
+     "indice": 1.2,
      "estado": "explorar (pocos datos)"
     },
     "barrio-que-no": {
@@ -203,13 +203,13 @@
     "sin-sufrir": {
      "peso": 0.077,
      "n": 3,
-     "indice": 1.17,
+     "indice": 1,
      "estado": "explorar (pocos datos)"
     },
     "ciudad-numeros": {
      "peso": 0.077,
-     "n": 2,
-     "indice": 0.6,
+     "n": 3,
+     "indice": 1,
      "estado": "explorar (pocos datos)"
     },
     "escapada-sin-auto": {
@@ -228,13 +228,13 @@
    "temas": {
     "Paseos": {
      "n": 5,
-     "seguidores": 1,
-     "indice": 1.38
+     "seguidores": 0.7,
+     "indice": 1.13
     },
     "Historia y datos": {
-     "n": 2,
-     "seguidores": 0,
-     "indice": 0.6
+     "n": 3,
+     "seguidores": 0.3,
+     "indice": 1
     },
     "Gratis": {
      "n": 1,
@@ -245,8 +245,8 @@
    "turnos": {
     "mañana": {
      "n": 2,
-     "seguidores": 0.5,
-     "indice": 1.4
+     "seguidores": 0.3,
+     "indice": 1.2
     },
     "noche": {
      "n": 3,
@@ -254,21 +254,21 @@
      "indice": 0.5
     },
     "tarde": {
-     "n": 3,
-     "seguidores": 0.5,
-     "indice": 1.17
+     "n": 4,
+     "seguidores": 0.7,
+     "indice": 1.29
     }
    },
    "moldeTema": {
     "sin-sufrir × Paseos": {
      "n": 3,
-     "seguidores": 0.5,
-     "indice": 1.17
+     "seguidores": 0.3,
+     "indice": 1
     },
     "ciudad-numeros × Historia y datos": {
-     "n": 2,
-     "seguidores": 0,
-     "indice": 0.6
+     "n": 3,
+     "seguidores": 0.3,
+     "indice": 1
     },
     "gratis-y-bueno × Gratis": {
      "n": 1,
@@ -277,14 +277,14 @@
     },
     "a-o-b × Paseos": {
      "n": 2,
-     "seguidores": 0.5,
-     "indice": 1.4
+     "seguidores": 0.3,
+     "indice": 1.2
     }
    }
   },
   "tiktok": {
    "metrica": "seguidores",
-   "observaciones": 8,
+   "observaciones": 9,
    "moldes": {
     "se-termina": {
      "peso": 0.077,
@@ -295,7 +295,7 @@
     "gratis-y-bueno": {
      "peso": 0.077,
      "n": 1,
-     "indice": 0.92,
+     "indice": 0.84,
      "estado": "explorar (pocos datos)"
     },
     "historia-detras": {
@@ -343,13 +343,13 @@
     "sin-sufrir": {
      "peso": 0.077,
      "n": 3,
-     "indice": 1.06,
+     "indice": 1,
      "estado": "explorar (pocos datos)"
     },
     "ciudad-numeros": {
      "peso": 0.077,
-     "n": 2,
-     "indice": 0.87,
+     "n": 3,
+     "indice": 1,
      "estado": "explorar (pocos datos)"
     },
     "escapada-sin-auto": {
@@ -368,63 +368,63 @@
    "temas": {
     "Paseos": {
      "n": 5,
-     "seguidores": 1.5,
-     "indice": 1.13
+     "seguidores": 2.5,
+     "indice": 1.08
     },
     "Historia y datos": {
-     "n": 2,
-     "seguidores": 0.3,
-     "indice": 0.87
+     "n": 3,
+     "seguidores": 1.3,
+     "indice": 1
     },
     "Gratis": {
      "n": 1,
      "seguidores": 0.2,
-     "indice": 0.92
+     "indice": 0.84
     }
    },
    "turnos": {
     "mañana": {
      "n": 2,
-     "seguidores": 0.7,
+     "seguidores": 1.2,
      "indice": 1.13
     },
     "noche": {
      "n": 3,
      "seguidores": 0.5,
-     "indice": 0.83
+     "indice": 0.69
     },
     "tarde": {
-     "n": 3,
-     "seguidores": 0.8,
-     "indice": 1.06
+     "n": 4,
+     "seguidores": 2.3,
+     "indice": 1.18
     }
    },
    "moldeTema": {
     "sin-sufrir × Paseos": {
      "n": 3,
-     "seguidores": 0.8,
-     "indice": 1.06
+     "seguidores": 1.3,
+     "indice": 1
     },
     "ciudad-numeros × Historia y datos": {
-     "n": 2,
-     "seguidores": 0.3,
-     "indice": 0.87
+     "n": 3,
+     "seguidores": 1.3,
+     "indice": 1
     },
     "gratis-y-bueno × Gratis": {
      "n": 1,
      "seguidores": 0.2,
-     "indice": 0.92
+     "indice": 0.84
     },
     "a-o-b × Paseos": {
      "n": 2,
-     "seguidores": 0.7,
+     "seguidores": 1.2,
      "indice": 1.13
     }
    }
   },
   "youtube": {
    "metrica": "seguidores",
-   "observaciones": 9,
+   "observaciones": 10,
    "moldes": {
     "se-termina": {
      "peso": 0.077,
@@ -435,7 +435,7 @@
     "gratis-y-bueno": {
      "peso": 0.077,
      "n": 1,
-     "indice": 1.07,
+     "indice": 1.11,
      "estado": "explorar (pocos datos)"
     },
     "historia-detras": {
@@ -471,7 +471,7 @@
     "a-o-b": {
      "peso": 0.077,
      "n": 2,
-     "indice": 0.86,
+     "indice": 0.89,
      "estado": "explorar (pocos datos)"
     },
     "barrio-que-no": {
@@ -483,13 +483,13 @@
     "sin-sufrir": {
      "peso": 0.077,
      "n": 3,
-     "indice": 0.93,
+     "indice": 0.98,
      "estado": "explorar (pocos datos)"
     },
     "ciudad-numeros": {
      "peso": 0.077,
-     "n": 2,
-     "indice": 1.11,
+     "n": 3,
+     "indice": 0.98,
      "estado": "explorar (pocos datos)"
     },
     "escapada-sin-auto": {
@@ -501,7 +501,7 @@
     "marca": {
      "peso": 0.077,
      "n": 1,
-     "indice": 1.07,
+     "indice": 1.11,
      "estado": "explorar (pocos datos)"
     }
    },
@@ -509,66 +509,66 @@
     "Paseos": {
      "n": 5,
      "seguidores": 1.3,
-     "indice": 0.86
+     "indice": 0.91
     },
     "Historia y datos": {
-     "n": 2,
+     "n": 3,
      "seguidores": 0.9,
-     "indice": 1.11
+     "indice": 0.98
     },
     "Gratis": {
      "n": 1,
      "seguidores": 0.4,
-     "indice": 1.07
+     "indice": 1.11
     },
     "Marca": {
      "n": 1,
      "seguidores": 0.4,
-     "indice": 1.07
+     "indice": 1.11
     }
    },
    "turnos": {
     "mañana": {
      "n": 3,
      "seguidores": 0.9,
-     "indice": 0.93
+     "indice": 0.98
     },
     "noche": {
      "n": 3,
      "seguidores": 1.3,
-     "indice": 1.14
+     "indice": 1.21
     },
     "tarde": {
-     "n": 3,
+     "n": 4,
      "seguidores": 0.9,
-     "indice": 0.93
+     "indice": 0.84
     }
    },
    "moldeTema": {
     "sin-sufrir × Paseos": {
      "n": 3,
      "seguidores": 0.9,
-     "indice": 0.93
+     "indice": 0.98
     },
     "ciudad-numeros × Historia y datos": {
-     "n": 2,
+     "n": 3,
      "seguidores": 0.9,
-     "indice": 1.11
+     "indice": 0.98
     },
     "gratis-y-bueno × Gratis": {
      "n": 1,
      "seguidores": 0.4,
-     "indice": 1.07
+     "indice": 1.11
     },
     "marca × Marca": {
      "n": 1,
      "seguidores": 0.4,
-     "indice": 1.07
+     "indice": 1.11
     },
     "a-o-b × Paseos": {
      "n": 2,
      "seguidores": 0.4,
-     "indice": 0.86
+     "indice": 0.89
     }
    }
   },
