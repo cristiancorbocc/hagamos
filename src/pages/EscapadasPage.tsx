@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useMedirFiltros } from '../analytics/useMedirFiltros';
 import './EscapadasPage.css';
 import { DataTable } from '../components/DataTable';
@@ -282,6 +282,11 @@ function Detail({ e }: { e: Escapada }) {
   );
 }
 
+/** Tarjetas de entrada y en cada "Mostrar más" (UX-16, 22/12/2026: las 48 juntas eran 16 pantallas en el celular). */
+export const ESCAPADAS_DE_A = 12;
+/** Cuántas dejó abiertas la persona: al volver de una ficha la lista sigue igual de larga. Solo en el navegador. */
+let abiertas = { filtro: '', n: ESCAPADAS_DE_A };
+
 /** /escapadas y /escapadas/:slug */
 export function EscapadasPage({ slug, avion = false }: { slug?: string; avion?: boolean }) {
   // El filtro queda en la dirección (?tipo=dia): sobrevive a entrar a una escapada y volver, y se puede compartir. Al
@@ -293,6 +298,8 @@ export function EscapadasPage({ slug, avion = false }: { slug?: string; avion?: 
     escribirDireccion(ESCAPADAS_PATH, query);
   }, [filtro, slug, leida]);
   useMedirFiltros('escapadas', { tipo: filtro }, ESCAPADAS.filter((e) => pasaFiltro(e, filtro)).length, leida);
+  const [mostradas, setMostradas] = useState(abiertas);
+  const visibles = mostradas.filtro === filtro ? mostradas.n : ESCAPADAS_DE_A;
   // Con ?tipo=agua, el chip marcado queda a la vista en el celular (la fila se corre sola, la página no).
   const filaFiltros = useChipALaVista<HTMLDivElement>(filtro);
   if (avion) return <EscapadasAvion slug={slug} />;
@@ -330,7 +337,7 @@ export function EscapadasPage({ slug, avion = false }: { slug?: string; avion?: 
         </p>
       )}
       <ul className="escapada-grid">
-        {lista.map((e, i) => (
+        {lista.slice(0, visibles).map((e, i) => (
           <Fragment key={e.slug}>
             <Tarjeta e={e} />
             {i === 2 && <EspacioEnLista espacio="listado-tarjeta" seccion="escapadas" />}
@@ -338,6 +345,37 @@ export function EscapadasPage({ slug, avion = false }: { slug?: string; avion?: 
           </Fragment>
         ))}
       </ul>
+      {visibles < lista.length && (
+        <div className="load-more">
+          <p className="results-summary">
+            Viendo {visibles} de {lista.length}
+          </p>
+          <button
+            type="button"
+            className="btn btn--secondary"
+            onClick={() => {
+              abiertas = { filtro, n: visibles + ESCAPADAS_DE_A };
+              setMostradas(abiertas);
+            }}
+            data-ev="load_more"
+            data-ev-label="escapadas"
+          >
+            Mostrar más escapadas
+          </button>
+        </div>
+      )}
+      {/* Todas, a un toque y con su link en el HTML (buscadores). */}
+      <details className="all-places">
+        <summary>Todas las escapadas, de la más cerca a la más lejos</summary>
+        <p>
+          {escapadasPorDistancia().map((x, i) => (
+            <span key={x.slug}>
+              {i > 0 && ' · '}
+              <Link to={escapadaPath(x.slug)}>{x.nombre}</Link>
+            </span>
+          ))}
+        </p>
+      </details>
       <EspacioPublicitario espacio="listado-final" seccion="escapadas" />
       <h2 className="section-title">Preguntas frecuentes</h2>
       {ESCAPADAS_FAQ.map((f) => (

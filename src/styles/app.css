@@ -1562,18 +1562,35 @@ dd .event-reconfirm {
   margin-top: 0;
 }
 
+/* Hasta la tablet son una sola lista, con tres de los que terminan (UX-16). */
+@media (max-width: 1099px) {
+  .home-ultimos.home-city.home-city {
+    margin-top: calc(var(--s3) - var(--s5));
+    padding-top: 0;
+  }
+  .home-ultimos .section-title {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .home-ultimos li:nth-child(4) {
+    display: none;
+  }
+}
+
 /* Tablet y compu chica: las listas de tres de la portada van de a tres (en dos columnas la tercera quedaba sola). */
 @media (min-width: 768px) and (max-width: 1099px) {
   .home .card-list:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .home .home-ultimos .city-list,
   .home .city-list:has(> :nth-child(3):last-child) {
     grid-template-columns: 1fr;
   }
 }
 
 @media (min-width: 900px) and (max-width: 1099px) {
+  .home .home-ultimos .city-list,
   .home .city-list:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -4037,14 +4054,17 @@ a.who-option {
   }
 }
 
-.home-more,
-.mas-formas {
+.home-more {
   margin-top: var(--s6);
 }
 
-/* Más formas de buscar: seis accesos, de a tres en la compu (dos filas parejas). */
+.mas-formas {
+  margin-top: var(--s4);
+}
+
+/* Accesos de "Explorá Buenos Aires": seis, de a tres en la compu (dos filas parejas). */
 @media (min-width: 1024px) {
-  .mas-formas .who-options {
+  .mas-formas.who-options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

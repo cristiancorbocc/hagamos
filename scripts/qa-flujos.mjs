@@ -296,6 +296,28 @@ const FLUJOS = [
     },
   },
   {
+    id: 'escapadas-de-a-12',
+    nombre: 'Escapadas: arranca con 12, "Mostrar más" suma 12 y al volver de una ficha siguen abiertas (UX-16)',
+    async run(page, origin) {
+      await open(page, origin, '/escapadas');
+      const cards = page.locator('main .escapada-card');
+      check((await cards.count()) === 12, `arranca con ${await cards.count()} tarjetas y no con 12`);
+      check((await page.locator('main .all-places a').count()) >= 40, 'faltan links en "Todas las escapadas"');
+      await page.getByRole('button', { name: 'Mostrar más escapadas' }).click();
+      await wait(300);
+      check((await cards.count()) === 24, `después de "Mostrar más" hay ${await cards.count()} y no 24`);
+      await page.locator('.escapada-card__link').nth(20).click();
+      await page.waitForURL(/\/escapadas\/[a-z0-9-]+$/, { timeout: 10_000 });
+      await page.goBack();
+      await page.waitForURL((u) => u.pathname === '/escapadas', { timeout: 10_000 });
+      await wait(400);
+      check((await cards.count()) === 24, `al volver hay ${await cards.count()} tarjetas y no 24`);
+      await page.locator('.escapada-filtros button', { hasText: 'Para el día' }).click();
+      await wait(200);
+      check((await cards.count()) === 12, 'al filtrar no vuelve a 12');
+    },
+  },
+  {
     id: 'escapadas-sin-auto',
     nombre: 'Escapadas: "Sin auto" deja solo las que tienen tren, micro o bondi',
     async run(page, origin) {

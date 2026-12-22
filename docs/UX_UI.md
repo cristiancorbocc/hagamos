@@ -90,6 +90,10 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 22/12/2026 (UX-16; dueño: «Si»): **páginas más cortas.** Escapadas muestra 12 y "Mostrar más escapadas" suma de a 12 (al
+  volver de una ficha siguen abiertas; todas quedan con su link en "Todas las escapadas"). En la portada, hasta 1099 px
+  "Esta semana" y "Últimos días" son una sola lista (en la compu siguen como los pidió el dueño el 07 y 08/12) y los
+  accesos de "Más formas de buscar" van dentro de "Explorá Buenos Aires".
 - 22/12/2026 (UX-14; dueño: «Si»): **el título dice qué es el plan.** Menos de cinco letras se completa con el tipo y la sala
   («22/12» → «Fiesta en La Yerra»), sin destacarlo en la portada; los gritos se bajan aunque sean solo una parte del
   título. Todo en `src/events/titulos.ts`; los datos de la fuente no se tocan.

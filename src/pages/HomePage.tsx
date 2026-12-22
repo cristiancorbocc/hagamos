@@ -228,9 +228,8 @@ export function HomePage() {
         </section>
       )}
 
-      <EspacioPublicitario espacio="home-medio" seccion="home" />
-
-      {/* Últimos días (07/12/2026): lo que termina esta semana, lo que más apura. */}
+      {/* Últimos días (07/12/2026): lo que termina esta semana, lo que más apura. En el celular sigue la lista de "Esta
+          semana" sin título aparte (UX-16): la fecha de cada uno ya dice hasta cuándo. */}
       {ultimos.length > 0 && (
         <section className="home-city home-ultimos" aria-labelledby="ultimos-title">
           <h2 id="ultimos-title" className="section-title">
@@ -254,6 +253,8 @@ export function HomePage() {
         </section>
       )}
 
+      <EspacioPublicitario espacio="home-medio" seccion="home" />
+
       <Suspense fallback={null}>
         <Fechas today={today} donde="portada" />
       </Suspense>
@@ -266,20 +267,12 @@ export function HomePage() {
         </Suspense>
       </section>
 
-      <ExploreTiles today={today} where="portada" />
-      <p className="photo-note">
-        <a href={PHOTO_CREDITS_HREF}>Créditos de las fotos</a>
-      </p>
-
       <HomeWeather />
 
-      {/* Más formas de buscar (dueño, 07/12/2026: "cargaste la home de fotos, no queda bien"): accesos compactos con
-          ícono, del mismo estilo que "¿Con quién salís?", en lugar de cinco banners con foto. */}
-      <section className="mas-formas" aria-labelledby="mas-formas-title">
-        <h2 id="mas-formas-title" className="section-title">
-          Más formas de buscar
-        </h2>
-        <div className="who-options">
+      {/* Una sola sección para explorar (UX-16, 22/12/2026): las baldosas y, abajo, los accesos compactos con ícono
+          (dueño, 07/12/2026) que antes eran otra sección, "Más formas de buscar". */}
+      <ExploreTiles today={today} where="portada">
+        <div className="who-options mas-formas">
           {MAS_FORMAS.map((f) => (
             <Link key={f.to} to={f.to} className="who-option" data-ev="explore" data-ev-id={f.id} data-ev-label="portada">
               <span className="who-icon" aria-hidden="true">
@@ -294,7 +287,10 @@ export function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
+      </ExploreTiles>
+      <p className="photo-note">
+        <a href={PHOTO_CREDITS_HREF}>Créditos de las fotos</a>
+      </p>
 
       <Suspense fallback={null}>
         <Guides />

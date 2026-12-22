@@ -15,11 +15,11 @@ import { HoyBarriosLinks } from '../components/HoyBarriosLinks';
 import { ResumenLanding } from '../components/ResumenLanding';
 import { ALL_MISSIONS } from '../content/catalog';
 import { RESULTS } from '../domain/quiz';
-import { ESCAPADAS } from '../escapadas/escapadas';
+import { ESCAPADAS, escapadaPath } from '../escapadas/escapadas';
 import type { AgendaEvent } from '../events/importer';
 import { landingFromPath } from '../events/landings';
 import { AgendaPage } from '../pages/AgendaPage';
-import { EscapadasPage } from '../pages/EscapadasPage';
+import { ESCAPADAS_DE_A, EscapadasPage } from '../pages/EscapadasPage';
 import { MapPage } from '../pages/MapPage';
 import { PlacesPage } from '../pages/PlacesPage';
 import { QuizPage } from '../pages/QuizPage';
@@ -265,7 +265,12 @@ describe('Escapadas con el filtro en la dirección (PRO-06)', () => {
     expect(errores).toEqual([]);
     expect(chip(/^Con laguna o río/)).toHaveAttribute('aria-pressed', 'true');
     expect(chip(/^Todas/)).toHaveAttribute('aria-pressed', 'false');
-    expect((container as HTMLElement).querySelectorAll('.escapada-card')).toHaveLength(ESCAPADAS.filter((e) => e.agua).length);
+    // De a 12 (UX-16): las que se ven son todas con agua y el total es el del filtro.
+    const conAgua = ESCAPADAS.filter((e) => e.agua);
+    const vistas = [...(container as HTMLElement).querySelectorAll('.escapada-card__link')].map((a) => a.getAttribute('href'));
+    expect(vistas).toHaveLength(Math.min(ESCAPADAS_DE_A, conAgua.length));
+    expect(conAgua.map((e) => escapadaPath(e.slug))).toEqual(expect.arrayContaining(vistas));
+    expect((container as HTMLElement).querySelector('.escapada-resultado')).toHaveTextContent(`${conAgua.length} escapadas`);
     expect(window.location.search).toBe('?tipo=agua');
   });
 

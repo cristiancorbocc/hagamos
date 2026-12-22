@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { addDays } from '../events/importer';
 import { monthName, monthPath } from '../events/month';
 import { placePhotoSrc } from '../places/paths';
@@ -7,7 +8,7 @@ import { Link } from '../router';
  * “Explorá Buenos Aires”: las herramientas (Juegos desde el 08/12/2026; desde el 05/12/2026, Escapadas en lugar del test, que sigue arriba en la portada) que nadie más tiene, a la vista (dueño, 03/12/2026: “están como
  * escondidas, el mapa sigo sin encontrarlo”). El mes rota solo: la última semana ya muestra el mes que viene.
  */
-export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires' }: { today: string; where: string; title?: string }) {
+export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires', children }: { today: string; where: string; title?: string; children?: ReactNode }) {
   const ym = Number(today.slice(8, 10)) >= 25 ? addDays(`${today.slice(0, 7)}-28`, 7).slice(0, 7) : today.slice(0, 7);
   const month = monthName(ym).split(' ')[0];
   const tiles = [
@@ -36,6 +37,7 @@ export function ExploreTiles({ today, where, title = 'Explorá Buenos Aires' }: 
           </li>
         ))}
       </ul>
+      {children}
     </section>
   );
 }
