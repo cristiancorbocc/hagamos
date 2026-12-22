@@ -712,6 +712,8 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
   afiliado. Prohibido pujar por la marca Civitatis en buscadores.
 - **Falta:** que el dueño se dé de alta y pase el código; cargarlo y actualizar `LEGAL_UPDATED`. Según la decisión del
   11/12 ("INPI antes de cobrar"), activar después de presentar la marca, salvo que el dueño diga otra cosa.
+- **22/12:** Civitatis aprobó el alta. El dueño eligió "Esperar al INPI": los links se publican recién cuando presente
+  la marca. El cambio con el código cargado queda guardado aparte, sin subir.
 
 ## Publicidad directa, fase 1 y cobro por día (17/12/2026, dueño)
 
