@@ -1,0 +1,49 @@
+{
+ "fotos": {
+  "fre": {
+   "medida": [
+    1693,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La Torre Monumental, de noche 01.jpg"
+  },
+  "ver": {
+   "medida": [
+    2400,
+    1602
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-35698121",
+   "fuente": "Pexels",
+   "lugar": "torre-monumental"
+  },
+  "sen": {
+   "medida": [
+    1534,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La Torre Monumental, de noche 02.jpg"
+  },
+  "esc": {
+   "medida": [
+    1317,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-19371040",
+   "fuente": "Pexels",
+   "lugar": "torre-monumental"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Voxel Revolution",
+  "credito": "Música: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
