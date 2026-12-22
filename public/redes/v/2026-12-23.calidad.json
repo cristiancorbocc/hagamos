@@ -1,11 +1,11 @@
 {
-  "guion": "8c837ebd0d4c052b",
+  "guion": "9421101f7d387ae9",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3797971,
-  "seconds": 41.4,
+  "bitrate": 2995873,
+  "seconds": 37.8,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -15,11 +15,11 @@
   "hechoAfuera": {
     "aprobadoPor": "robot (molde aprobado por el dueño)",
     "fecha": "2026-12-21",
-    "molde": "a-o-b",
-    "musica": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "molde": "de-que-barrio",
+    "musica": "Música: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T15:36:13.737Z",
+  "at": "2026-12-22T09:46:26.556Z",
   "ok": true,
   "problems": [],
-  "sha256": "c7a232b85bcaaadbc9cc35c5178902b95566dd2d765d691ef498ccecb86a9f09"
+  "sha256": "4efefb1d12ed3461dc860cbcbd2500376115a174a34b7d3a8276542892ee8b10"
 }

@@ -125,6 +125,18 @@ red. En todas: nombre completo del lugar en la primera frase, barrio, el dato co
 | Threads | conversar | Una observación con el dato y una pregunta; se entiende sin video | El anuncio («nuevo video») | Pregunta abierta |
 | Pinterest | planificar y guardar para más adelante | No hay relato: título que se busca + foto que da ganas + lista o dato útil, válido todo el año | Voz, moda del día, fechas que vencen | «Ver la lista» o «Leé la guía», a la página exacta |
 
+**Vigente desde el 23/12/2026 (dueño, 22/12/2026: «queda de ahora para adelante… hasta que sigan cayendo aprendizajes y
+seguir iterando»).** Es el punto de partida, no una ley. Cómo cambia:
+- **Cuándo:** los lunes, al escribir los «Ajustes de la semana por red» (`BRIEF_AGENTE.md`), con los datos de cada red
+  (`LEARNINGS.md`, «Cortes por red» y «Aprendizaje por red»; Pinterest, guardados y clics cuando los pines sean públicos).
+- **Con qué:** al menos 6 piezas de esa red con 24 h o más medidas. Con menos se anota como pista y no se toca la tabla.
+- **Cuánto:** un solo cambio por red por semana, para saber qué lo causó. Si a la semana siguiente empeora, se vuelve atrás.
+- **Qué no se itera:** la veracidad, el nombre completo del lugar y que cada versión se entienda sola.
+- **Dónde se anota:** se corrige la fila de esta tabla y se suma una línea acá abajo: fecha, red, qué cambió y el número que lo respalda.
+
+Historial de cambios de esta tabla:
+- 22/12/2026 · todas · primera versión, por criterio del dueño y prácticas de cada red; todavía sin cortes propios medidos.
+
 **Prueba antes de subir:** leer solo ese guion, sin ver los otros. Si falta un nombre, un lugar o el porqué de un dato, se
 reescribe. Ejemplo: «En 2016 hallaron restos arqueológicos» (mal, ¿dónde?) → «Y cerca hallaron, en 2016, restos arqueológicos».
 
