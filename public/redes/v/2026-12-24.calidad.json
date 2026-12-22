@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3911906,
+  "bitrate": 3911755,
   "seconds": 37.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "gratis-y-bueno",
     "musica": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T14:40:31.890Z",
+  "at": "2026-12-22T22:24:46.934Z",
   "ok": true,
   "problems": [],
-  "sha256": "506011c3ebf285c6da8c9151f735a317b792a02dba42e539e8d5c5a820ae457e"
+  "sha256": "59fabdeebc2bafaceda57ccfd1d199338a52dba7502346e4387534a542efc376"
 }
