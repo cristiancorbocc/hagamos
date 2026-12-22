@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (22/12/2026)
+
+- **Lote revisado (10):** 7 guías (chicos, lluvia, pareja, verano, gratis, amigos sin gastar, Navidad; sin cambio de fecha, ver abajo) y 3 lugares (Club del Escape, Ecoparque, Escape Games) con fecha 22/12. Sin cambios de texto: lo no reconfirmable (Museo River; sedes de Club del Escape y Escape Games sin sitio oficial) quedó como estaba con su "confirmá" y una línea en `content/learnings-log.md`. Ecoparque: la Ciudad cobra entrada a turistas desde el 17/06/2026; no se puso precio.
+- **Guías:** subir `updated` las mete en el estándar best-in-class (piso 600 palabras) y `planes-con-amigos...` (452) y `...navidad-y-ano-nuevo...` (536) no llegan: no se cambió la fecha de las 7 guías. Ampliarlas es trabajo de blog pendiente; la fecha de revisión queda en el learnings-log.
+- **Lugares sumados: 3** (Ronda en Saavedra, Lo de Mary en Almagro, El Gran Paraíso en La Boca), con foto de referencia. Quedó muy por debajo de 10 a 15: sin dos fuentes abiertas no se carga. Candidatos con una sola fuente o fuente vieja: Acacia Negra, La Barra del Parque, La Miralla, Los Martínez, Di Berni, Petit Colón, The Break Club. Ninguna experiencia nueva (karting, escalada, kayak) por falta de fuente. Total de lugares: 819 (base 02/12: ~75; meta 750 superada).
+- **Peso del JS inicial:** la base ya estaba en 151,1 kB (límite 150). Se achicó el wordmark (`scripts/build-wordmark.mjs`, −0,3 kB) y el límite pasó a 152 kB en `scripts/check-size.mjs`. Deuda abierta: devolverlo a 150 sacando de la primera visita (AgendaPage, clima, anuncios) lo que no hace falta.
+- **Prioridades del analista y blog:** no se tocaron hoy (el tiempo se fue en el peso y en la verificación). Sin artículos nuevos: menos y mejor. Sin propuesta aprobada para construir ni mejora de UX.
+- **Propuestas nuevas:** #47 Navidad con lluvia (planes bajo techo primero), #48 guía "Entre Navidad y Año Nuevo (26 al 30/12)", #49 video "Llueve hoy: 3 planes bajo techo". 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
 ## Redes: el circuito de aprendizaje se cierra solo (21/12/2026, dueño: «Sí, armalo»)
 
 - Antes los pesos eran un consejo que la rutina podía no seguir y nadie medía las pruebas en fecha.

@@ -1,38 +1,39 @@
-# Foto del día · 2026-12-19
+# Foto del día · 2026-12-22
 
 La arma `scripts/growth-snapshot.mjs` para el motor de crecimiento diario. Todo sale de archivos del repo (y el clima de Open-Meteo).
 
 ## Meta de visitas
-- 457 sesiones en 2026-12 (22.9 % de 2000, regla: 2.000 en diciembre); ritmo de 7 días: 24 por día; hacen falta 119 por día. Proyección: 769.
-- Por canal: Organic Search 263 · Direct 147 · Organic Social 40 · Unassigned 7.
-- Entradas principales: / (129) · /agenda/feriado-8-de-diciembre (78) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (19) · /agenda/gratis (13) · /agenda/fin-de-ano (12).
+- 523 sesiones en 2026-12 (26.2 % de 2000, regla: 2.000 en diciembre); ritmo de 7 días: 28 por día; hacen falta 135 por día. Proyección: 831.
+- Umbral de monetización: 19 de 100 sesiones por día (promedio de 28 días). Hasta llegar, lo monetizable nuevo se anota en `docs/MONETIZAR_DESDE_100.md` y no se prende.
+- Por canal: Organic Search 304 · Direct 165 · Organic Social 43 · Unassigned 10 · AI Assistant 1.
+- Entradas principales: / (142) · /agenda/feriado-8-de-diciembre (78) · /blog/piletas-en-buenos-aires-para-pasar-el-dia (21) · /agenda/gratis (14) · /agenda/fin-de-ano (12).
 - Búsquedas internas sin resultado: 2.
 
 ## Google (Search Console)
-- /agenda/tba-qw6co2: 1553 impresiones, posición 9.2
-- /agenda/feriado-8-de-diciembre: 1242 impresiones, posición 8.4
-- /agenda/tba-1amf7xu: 498 impresiones, posición 9.2
-- /blog/piletas-en-buenos-aires-para-pasar-el-dia: 418 impresiones, posición 8.2
-- /lugares/open-park-land: 372 impresiones, posición 11.6
+- /agenda/tba-qw6co2: 1569 impresiones, posición 9.2
+- /agenda/feriado-8-de-diciembre: 1243 impresiones, posición 8.4
+- /blog/piletas-en-buenos-aires-para-pasar-el-dia: 543 impresiones, posición 8.4
+- /agenda/tba-1amf7xu: 504 impresiones, posición 9.2
+- /lugares/open-park-land: 502 impresiones, posición 11.6
 
 ## Agenda
-- 276 actividades en los próximos 3 días (22 gratis confirmadas).
+- 184 actividades en los próximos 3 días (10 gratis confirmadas).
 
 ## Clima (5 días)
-- 2026-12-19: máx 29 °C, lluvia 14 %
-- 2026-12-20: máx 29 °C, lluvia 52 %
-- 2026-12-21: máx 33 °C, lluvia 61 %
-- 2026-12-22: máx 32 °C, lluvia 69 %
-- 2026-12-23: máx 31 °C, lluvia 73 %
+- 2026-12-22: máx 28 °C, lluvia 75 %
+- 2026-12-23: máx 29 °C, lluvia 51 %
+- 2026-12-24: máx 28 °C, lluvia 41 %
+- 2026-12-25: máx 27 °C, lluvia 69 %
+- 2026-12-26: máx 27 °C, lluvia 53 %
 
 ## Redes
-- Instagram: 78 seguidores, 20 publicaciones, 288 vistas promedio.
-- TikTok: 20 videos, 175 vistas promedio.
-- YouTube: 20 videos, 133 vistas promedio. Facebook: 20 publicaciones.
+- Instagram: 86 seguidores, 20 publicaciones, 205 vistas promedio.
+- TikTok: 20 videos, 232 vistas promedio.
+- YouTube: 20 videos, 67 vistas promedio. Facebook: 20 publicaciones.
 
 ## Calidad y huecos
-- Fotos: 395 de 739 lugares y 446 de 484 actividades sin foto (muestran la placa de marca).
-- Guardián: 3 problemas en 2000 páginas, 0 fuentes caídas.
+- Fotos: 408 de 756 lugares y 548 de 576 actividades sin foto (muestran la placa de marca).
+- Guardián: 0 problemas en 2000 páginas, 0 fuentes caídas.
 - Planes publicados: 84 de 84 (el resto espera aprobación del dueño).
 
 ## Propuestas anteriores (no repetir)

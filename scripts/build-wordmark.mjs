@@ -21,6 +21,8 @@ const n = (v) => String(Math.round(v * 10) / 10);
 /** Comandos → atributo d (propio: el de la librería devuelve NaN en algunos números redondos). */
 const toD = (commands) =>
   commands
+    // Un "L" al mismo punto donde ya está el trazo no dibuja nada: se saca (peso del JS inicial, 22/12/2026).
+    .filter((k, i, all) => !(k.type === 'L' && i > 0 && all[i - 1].x !== undefined && n(all[i - 1].x) === n(k.x) && n(all[i - 1].y) === n(k.y)))
     .map((k) => {
       if (k.type === 'M' || k.type === 'L') return `${k.type}${n(k.x)} ${n(k.y)}`;
       if (k.type === 'Q') return `Q${n(k.x1)} ${n(k.y1)} ${n(k.x)} ${n(k.y)}`;

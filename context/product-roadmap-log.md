@@ -6,6 +6,41 @@ Lo escribe la skill `daily-product-growth-engine` (comando `/mejora-diaria` y ru
 nuevo va arriba. Estados: **Propuesta** → **Aprobado (fecha)** → **Hecho (fecha, commit)** → resultado a los 7 días.
 Para aprobar alcanza con decir "Aprobado el #N".
 
+## 2026-12-22 (martes, 28 °C, lluvia 75 %; el 24 41 % y el 25 69 %)
+
+### #47 · Navidad con lluvia: "El 25 hay 69 % de lluvia: estos planes siguen" arriba de `/agenda/navidad`
+- **Frente:** UX y retención
+- **Aspecto del Scorecard:** A4 Herramientas para decidir
+- **Qué es:** en `/agenda/navidad` y `/agenda/nochebuena`, si el pronóstico del día da lluvia de 60 % o más, un aviso corto pasa primero los planes bajo techo confirmados y deja los de aire libre para después.
+- **Por qué mueve la aguja:** foto del día: lluvia 75 % hoy y 69 % el 25; 184 actividades en 3 días, solo 10 gratis confirmadas.
+- **Qué archivos toca:** `src/pages/` (fechas especiales), `src/domain/` (regla de lluvia), `scripts/qa-flujos.mjs`, test.
+- **Impacto esperado:** menos rebote en las páginas de Navidad (GA4) y clics a fichas, a los 7 días.
+- **Esfuerzo:** chico. **Riesgo:** JS inicial al límite: se carga aparte.
+- **Plan técnico:** 1. Reusar el clima ya cargado. 2. Orden con test. 3. QA en celular y oscuro.
+- **Estado:** Propuesta
+
+### #48 · SEO/GEO: guía "Qué hacer entre Navidad y Año Nuevo en Buenos Aires (26 al 30 de diciembre)"
+- **Frente:** SEO/GEO
+- **Aspecto del Scorecard:** A1 Descubrimiento
+- **Qué es:** guía con la respuesta corta arriba, tabla por día y FAQ, armada solo con planes confirmados de la agenda y enlazada desde Navidad y fin de año.
+- **Por qué mueve la aguja:** exploración: la búsqueda del 24 y 25 está cubierta (Time Out, Forbes), pero ninguna fuente detalla los días del medio; `/agenda/fin-de-ano` ya trae 12 sesiones.
+- **Qué archivos toca:** `src/blog/articulos/`, banco de portada, `content/seo/prioridades.md`, test de calidad.
+- **Impacto esperado:** impresiones en Search Console a los 14 días.
+- **Esfuerzo:** medio. **Riesgo:** bajo; solo con fuente y fecha, sin precios.
+- **Plan técnico:** 1. Elegir planes confirmados. 2. Escribir con el estándar best-in-class. 3. Links internos y check.
+- **Estado:** Propuesta
+
+### #49 · Marketing: video "Llueve hoy: 3 planes bajo techo" que se arma solo con el pronóstico
+- **Frente:** Marketing y viralidad
+- **Aspecto del Scorecard:** A5 Compartir
+- **Qué es:** cuando la lluvia pasa de 60 %, el robot de redes arma un video corto con 3 planes bajo techo de la agenda y cierra a la web con `utm_content`.
+- **Por qué mueve la aguja:** foto del día: Instagram 86 seguidores y 205 vistas promedio, TikTok 232; el clima de hoy (75 %) es justo el momento en que la gente busca plan.
+- **Qué archivos toca:** `scripts/social/seleccionar.mjs`, plantillas, `docs/REDES_MOLDES.md`, test.
+- **Impacto esperado:** vistas por pieza y sesiones desde redes con esa campaña, a los 7 días.
+- **Esfuerzo:** medio. **Riesgo:** bajo; sin horarios ni precios.
+- **Plan técnico:** 1. Regla de clima en el selector. 2. Molde existente. 3. Validación y prueba en seco.
+- **Estado:** Propuesta
+
 ## 2026-12-19 (sábado, 29 °C, lluvia 14 %; el lunes 33 °C y 61 %)
 
 ### #44 · Calor con tormenta a la tarde: "Hoy hace calor, estas ideas refrescan" en la portada y `/agenda/hoy`

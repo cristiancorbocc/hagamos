@@ -675,6 +675,21 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Es ideal para ir en grupo y competir en la misma carrera. Confirmá las sesiones disponibles en su sitio oficial.',
     source: 'https://experience.irondriver.com.ar/',
   },
+  'ronda-dot-baires': {
+    about: 'Ronda es un multiespacio en la planta baja del shopping DOT, sobre Vedia en Saavedra, que junta entretenimiento, gastronomía y arte. Tiene once pistas de bowling, un minigolf temático de dos canchas, salas de teatro con obras breves, barras de tragos y varios restaurantes. Funciona tanto para una tarde en grupo como para una salida de noche.',
+    tip: 'Se puede combinar bowling, minigolf y cena sin moverse del lugar. Confirmá oferta y horarios en las redes de Ronda antes de ir.',
+    source: 'https://canal26.com/general/2025/06/26/mini-golf-bowling-y-comida-de-primera-el-multi-espacio-dentro-de-un-shopping-que-es-furor-en-buenos-aires/',
+  },
+  'lo-de-mary': {
+    about: 'Lo de Mary es una parrilla familiar de Almagro, sobre la calle Humahuaca, que funcionó durante décadas como almacén de barrio. Conserva el mostrador, las heladeras con puerta de madera y las botellas antiguas de aperitivos, y el menú viene en hojas dentro de carpetas viejas. Se recomiendan la entraña, el bife de chorizo, el matambrito de cerdo y el asado de tira.',
+    tip: 'Es de las parrillas de barrio que se disfrutan sin apuro. Confirmá días, horarios y medios de pago antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/lo-de-mary',
+  },
+  'el-gran-paraiso': {
+    about: 'El Gran Paraíso funciona en un antiguo conventillo de La Boca, construido hacia 1890 con chapa y madera, a pasos de Caminito. Se come en un patio rodeado de árboles o en comedores de la planta alta con vista al barrio. La carta gira en torno a la parrillada para compartir, las empanadas, las tortillas y la provoleta.',
+    tip: 'Queda frente a las vías de un tren de cargas que cruza la zona. Confirmá horarios en la fuente antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-gran-paraiso',
+  },
   'irondriver-palermo': {
     about: 'Sede de Palermo de un centro de simuladores premium, sobre la avenida Santa Fe. Ofrece una experiencia personalizada con más de 200 autos y 200 circuitos, director de carrera e ingeniero de pista; se corre desde una hora, solo o en grupo, y algunos simuladores tienen movimiento y fuerza G o experiencias de aviación.',
     tip: 'Si es tu primera vez, pedí que te armen un circuito corto y un auto fácil: se aprende más rápido de lo que parece.',

@@ -1,23 +1,23 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-21. 876 ítems: 84 planes, 756 lugares y 36 guías. Con 10 por día, el ciclo completo es de 88 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-22. 937 ítems: 84 planes, 816 lugares y 37 guías. Con 10 por día, el ciclo completo es de 94 días.
 
-Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
+Lo más viejo: 2026-12-02. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
 ## Lote de hoy
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | guia | [Salir con chicos en Buenos Aires: lugares, parques y museos por edad](https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires) (`que-hacer-con-chicos-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 2 | guia | [Qué hacer en Buenos Aires un día de lluvia](https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia) (`que-hacer-en-buenos-aires-con-lluvia`) | 2026-11-30 | src/blog/articulos/ |
-| 3 | guia | [Planes en pareja en Buenos Aires: ideas originales para salir](https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires) (`que-hacer-en-pareja-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 4 | guia | [Qué hacer en verano en Buenos Aires si te quedás en la ciudad](https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires) (`que-hacer-en-verano-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 5 | guia | [Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar](https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires) (`que-hacer-gratis-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 6 | guia | [Planes con amigos sin gastar plata en Buenos Aires](https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires) (`planes-con-amigos-sin-gastar-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
-| 7 | guia | [Qué hacer en Navidad y Año Nuevo en Buenos Aires](https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires) (`que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
-| 8 | guia | [Qué hacer en Palermo: parques, museos y calles para caminar](https://www.chehagamos.com/blog/que-hacer-en-palermo) (`que-hacer-en-palermo`) | 2026-12-01 | src/blog/articulos/ |
-| 9 | lugar | [Club del Escape](https://www.chehagamos.com/lugares/club-del-escape) (`club-del-escape`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Ecoparque de Buenos Aires](https://www.chehagamos.com/lugares/ecoparque) (`ecoparque`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 1 | lugar | [Eureka, desafío de escape](https://www.chehagamos.com/lugares/eureka-escape) (`eureka-escape`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 2 | lugar | [Kartódromo de Villa Riachuelo](https://www.chehagamos.com/lugares/kartodromo-villa-riachuelo) (`kartodromo-villa-riachuelo`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 3 | lugar | [La Catedral Club](https://www.chehagamos.com/lugares/la-catedral-club) (`la-catedral-club`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 4 | lugar | [La Viruta Tango Club](https://www.chehagamos.com/lugares/la-viruta) (`la-viruta`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 5 | lugar | [Laser Games](https://www.chehagamos.com/lugares/laser-games) (`laser-games`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 6 | lugar | [Niceto Club](https://www.chehagamos.com/lugares/niceto-club) (`niceto-club`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 7 | lugar | [Salón Canning](https://www.chehagamos.com/lugares/salon-canning) (`salon-canning`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 8 | guia | [3 days in Buenos Aires: a first-timer’s itinerary](https://www.chehagamos.com/blog/3-days-in-buenos-aires) (`3-days-in-buenos-aires`) | 2026-12-02 | src/blog/articulos/ |
+| 9 | guia | [Barrios de Buenos Aires: qué hay en cada zona si estás de visita](https://www.chehagamos.com/blog/barrios-de-buenos-aires-para-turistas) (`barrios-de-buenos-aires-para-turistas`) | 2026-12-02 | src/blog/articulos/ |
+| 10 | guia | [Buenos Aires nightlife: tango, jazz, bars and late nights](https://www.chehagamos.com/blog/buenos-aires-nightlife-guide) (`buenos-aires-nightlife-guide`) | 2026-12-02 | src/blog/articulos/ |
 
 ## Qué se revisa en cada uno
 
@@ -29,23 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · Escape Games (2026-12-02)
-- lugar · Eureka, desafío de escape (2026-12-02)
-- lugar · Kartódromo de Villa Riachuelo (2026-12-02)
-- lugar · Kayak en el Delta de Tigre (2026-12-02)
-- lugar · La Catedral Club (2026-12-02)
-- lugar · La Viruta Tango Club (2026-12-02)
-- lugar · Laser Games (2026-12-02)
-- lugar · Niceto Club (2026-12-02)
-- lugar · Paloko (2026-12-02)
-- lugar · Re-Saltar (2026-12-02)
-- lugar · Salón Canning (2026-12-02)
-- lugar · Tecnópolis (2026-12-02)
-- lugar · Temaikèn (2026-12-02)
-- lugar · Thelonious Club (2026-12-02)
-- guia · 3 days in Buenos Aires: a first-timer’s itinerary (2026-12-02)
-- guia · Barrios de Buenos Aires: qué hay en cada zona si estás de visita (2026-12-02)
-- guia · Buenos Aires nightlife: tango, jazz, bars and late nights (2026-12-02)
 - guia · Free things to do in Buenos Aires: a local’s list (2026-12-02)
 - guia · Qué hacer en Buenos Aires de noche: planes con día y horario (2026-12-02)
 - guia · Things to do in Buenos Aires in December 2026 (2026-12-02)
@@ -59,3 +42,20 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Cervecería Untertürkheim (2026-12-03)
 - lugar · Laguna de Chascomús (2026-12-03)
 - lugar · Ciro (2026-12-03)
+- lugar · Club Eros (2026-12-03)
+- lugar · Club Gricel (2026-12-03)
+- lugar · Club Sunderland (2026-12-03)
+- lugar · Club Villa Malcolm (2026-12-03)
+- lugar · Colección Amalia Lacroze de Fortabat (2026-12-03)
+- lugar · Corrales (2026-12-03)
+- lugar · Crobar (2026-12-03)
+- lugar · Crystal Bar (Alvear Icon) (2026-12-03)
+- lugar · Cuervo Café (2026-12-03)
+- lugar · Desarmadero (2026-12-03)
+- lugar · Doda (2026-12-03)
+- lugar · El Beso (2026-12-03)
+- lugar · El Cuartito (2026-12-03)
+- lugar · El Desnivel (2026-12-03)
+- lugar · El Destello (2026-12-03)
+- lugar · El Ferroviario (2026-12-03)
+- lugar · El Globito (2026-12-03)

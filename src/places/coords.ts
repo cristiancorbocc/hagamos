@@ -819,4 +819,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   '4ta-pared': [-34.59408, -58.50738],
   'apu-nena': [-34.58827, -58.44506],
   albur: [-34.60417, -58.39222],
+  'ronda-dot-baires': [-34.54626, -58.4882],
+  'lo-de-mary': [-34.60169, -58.42225],
+  'el-gran-paraiso': [-34.63948, -58.36341],
 };
