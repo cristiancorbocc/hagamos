@@ -118,10 +118,11 @@ const Reveal: React.FC<{ c: CorteE; dur: number }> = ({ c, dur }) => {
       <div style={{ position: 'absolute', left: x0 + (x1 - x0) * avance - 80, top: y - 130 }}><Tren w={160} /></div>
       <div style={{ position: 'absolute', left: x0 - 40, top: y + 50, fontFamily: F, fontWeight: 900, fontSize: 46, color: '#fff' }}>{c.gancho.desde}</div>
       <div style={{ position: 'absolute', right: M - 10, top: y + 50, fontFamily: F, fontWeight: 900, fontSize: 46, color: avance > 0.98 ? SOL : '#fff' }}>{r.nombre}</div>
-      {f >= fk - 2 && <div style={{ position: 'absolute', top: 1060, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+      {/* En YouTube el subtítulo va 140 px más alto: el cartel de los planes ocupa el lugar del tren en vez de taparlo (22/12/2026) */}
+      {f >= fk - 2 && !(c.zonaAbajo > 420 && f >= fr(r.planes.en - r.t) - 2) && <div style={{ position: 'absolute', top: 1060, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
         <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(96, Math.round(1500 / r.km.t.length)), color: TIN, background: SOL, padding: '10px 40px 18px', borderRadius: 20, transform: `scale(${km}) rotate(-3deg)`, whiteSpace: 'nowrap' }}>{r.km.t}</span>
       </div>}
-      {f >= fr(r.planes.en - r.t) - 2 && <div style={{ position: 'absolute', top: 1200, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+      {f >= fr(r.planes.en - r.t) - 2 && <div style={{ position: 'absolute', top: c.zonaAbajo > 420 ? 1060 : 1200, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
         <span style={{ fontFamily: F, fontWeight: 900, fontSize: 72, color: '#fff', background: NAR, padding: '10px 36px 16px', borderRadius: 18, whiteSpace: 'nowrap', transform: `scale(${interpolate(f, [fr(r.planes.en - r.t) - 2, fr(r.planes.en - r.t) + 5], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) })}) rotate(2deg)` }}>{r.planes.t}</span>
       </div>}
       <Credito c={c} planos={r.planos} fuente />

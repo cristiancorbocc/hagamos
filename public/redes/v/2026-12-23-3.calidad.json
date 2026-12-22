@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4118174,
-  "seconds": 36.5,
+  "bitrate": 3986968,
+  "seconds": 38,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "gratis-y-bueno",
     "musica": "Música: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T01:54:25.454Z",
+  "at": "2026-12-22T20:50:24.419Z",
   "ok": true,
   "problems": [],
-  "sha256": "e4257e5e070e3a0cb1be0e27cfaf9542cdfd9788e45383391822553dd9c41be5"
+  "sha256": "6e0127b3c8e365770414b2125e5a3d7e5bf7428c223efdacb2bb4abde513486f"
 }

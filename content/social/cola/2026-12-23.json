@@ -1,9 +1,9 @@
 {
   "date": "2026-12-23",
   "publishAt": "12:30",
-  "pillar": "Historia y datos",
-  "molde": "de-que-barrio",
-  "estilo": "noche",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "naranja",
   "music": "ninguna",
   "atemporal": true,
   "revision": {
@@ -11,8 +11,8 @@
     "fecha": "2026-12-22"
   },
   "youtube": {
-    "title": "¿En qué barrio están la Casa Rosada, el Kavanagh y el Congreso? #Shorts",
-    "description": "La Casa Rosada, el Kavanagh y el Congreso: ¿sabés en qué barrio está cada uno? Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+    "title": "¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts",
+    "description": "La Iglesia Ortodoxa Rusa de la Santísima Trinidad, en San Telmo, frente al Parque Lezama. San Telmo en el sitio: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "pinterest": {
     "skip": true
@@ -21,26 +21,25 @@
     "skip": true
   },
   "portada": {
-    "familia": "C",
-    "variante": "contraste-noche"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
-  "link": "https://www.chehagamos.com/juegos",
+  "link": "https://www.chehagamos.com/barrios/san-telmo",
   "piezaDelDueno": {
     "aprobada": "2026-12-13",
-    "que": "Molde 5 «¿De qué barrio es?» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Casa Rosada, Kavanagh y Congreso.",
-    "musica": "Música: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "que": "Molde 9 «El barrio que no te contaron» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: la Iglesia Ortodoxa Rusa de San Telmo.",
+    "musica": "Música: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://turismo.buenosaires.gob.ar/es/atractivo/casa-de-gobierno-casa-rosada",
-    "https://turismo.buenosaires.gob.ar/es/atractivo/edificio-kavanagh",
-    "https://turismo.buenosaires.gob.ar/es/atractivo/congreso-nacional",
-    "https://data.buenosaires.gob.ar/dataset/barrios"
+    "https://www.argentina.gob.ar/iglesia-ortodoxa-rusa-de-la-santisima-trinidad",
+    "https://turismo.buenosaires.gob.ar/atractivo/iglesia-ortodoxa-rusa-de-la-santisima-trinidad",
+    "https://www.openstreetmap.org/"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "¿De qué barrio es?",
-      "subtitle": "Casa Rosada, Kavanagh y Congreso"
+      "title": "¿Esto es Moscú?",
+      "subtitle": "No. Es San Telmo"
     },
     {
       "kind": "closing",
@@ -50,16 +49,17 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿En qué barrio está la Casa Rosada? ¿Y el Kavanagh? ¿Y el Congreso?\n\n1. Casa Rosada: Monserrat. El límite es Rivadavia y queda del lado sur.\n2. Kavanagh: Retiro.\n3. Congreso: Balvanera. Congreso es una zona, no un barrio oficial.\n\nMandáselo a quien va a errar en todas. Link en el perfil: más juegos porteños.\n\n#buenosaires #barriosporteños #monserrat #balvanera\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+    "caption": "¿Esto es Moscú? No. Es San Telmo.\n\nLa Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita y es Monumento Histórico Nacional desde el 2000. Está en Brasil 315, frente al Parque Lezama.\n\nGuardalo y mandáselo a quien no te lo va a creer. Para entrar, confirmá los horarios antes de ir. Link en el perfil: San Telmo y más paseos.\n\n#buenosaires #santelmo #iglesiarusa #paseos\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "facebook": {
-    "text": "¿En qué barrio está la Casa Rosada? En Monserrat. ¿El Kavanagh? En Retiro. ¿Y el Congreso? En Balvanera: Congreso es una zona, no un barrio oficial. Mandáselo a quien va a errar en todas. Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+    "text": "¿Esto es Moscú? No: es la Iglesia Ortodoxa Rusa de San Telmo, con cinco cúpulas de estilo moscovita, frente al Parque Lezama. Monumento Histórico Nacional desde el 2000. San Telmo en el sitio: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "tiktok": {
     "format": "video",
-    "title": "¿De qué barrio es? ¿Cuántos ubicás?",
-    "caption": "¿De qué barrio es la Casa Rosada? ¿Y el Congreso? Contá cuántos ubicás. Link en el perfil: más juegos. #buenosaires #barriosporteños #porteños\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+    "title": "¿Esto es Moscú? No. Es San Telmo",
+    "caption": "¿Esto es Moscú? No. Es San Telmo. ¿La conocías? Link en el perfil: más paseos. #buenosaires #santelmo #iglesiarusa\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
+  "barrio": "San Telmo",
   "contexto": {
     "fecha": "2026-12-23",
     "hora": "12:30",
@@ -102,12 +102,12 @@
   },
   "reemplazo": {
     "de": "¿Museo del Mate o Museo Simik? Dos museos raros para tu tarde, cero tibios.",
-    "reserva": "barrio-casa-rosada-kavanagh-congreso",
+    "reserva": "rincon-iglesia-rusa-san-telmo",
     "motivo": "dueño 22/12/2026: «Cambiala por reserva»; no se pudo confirmar que el Museo Simik siga abierto en 2026"
   },
   "experimento": {
     "hipotesis": "Una pieza atemporal de reserva sostiene el horario cuando la planificada no llega.",
-    "cambio": "Reserva barrio-casa-rosada-kavanagh-congreso en lugar de la pieza planificada."
+    "cambio": "Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada."
   },
   "hilo": {
     "serie": "radar-de-barrio",

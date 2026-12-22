@@ -1,45 +1,72 @@
 {
  "fotos": {
-  "c1": {
+  "i1": {
    "medida": [
-    1903,
+    1800,
     2400
    ],
-   "autor": "Roberto Fiadone",
-   "lic": "CC BY 4.0",
-   "archivo": "Museo del Mate, Buenos Aires 08.jpg"
-  },
-  "c2": {
-   "medida": [
-    2400,
-    1800
-   ],
-   "autor": "Just a Man",
-   "lic": "CC BY 4.0",
-   "archivo": "Museo del Mate, Septiembre de 2026 - 01.jpg"
-  },
-  "c3": {
-   "medida": [
-    2400,
-    1716
-   ],
-   "autor": "Roberto Fiadone",
-   "lic": "CC BY 4.0",
-   "archivo": "Museo del Mate, Buenos Aires 06.jpg"
-  },
-  "v1": {
-   "medida": [
-    1254,
-    907
-   ],
-   "autor": "Roberto Fiadone",
+   "autor": "Loco085",
    "lic": "CC BY-SA 3.0",
-   "archivo": "Museo Fotográfico Simik 1.jpg"
+   "archivo": "CABA - San Telmo - Iglesia Ortodoxa Rusa.jpg"
+  },
+  "i2": {
+   "medida": [
+    1704,
+    2400
+   ],
+   "autor": "Taken by the uploader, w:es:Usuario:Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - San Telmo - Iglesia Ortodoxa Rusa - 20071215a.jpg"
+  },
+  "i3": {
+   "medida": [
+    2400,
+    1700
+   ],
+   "autor": "Lorena Cacciola",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cúpulas de la Iglesia Ortodoxa Rusa de Buenos Aires.jpg"
+  },
+  "i4": {
+   "medida": [
+    1606,
+    2400
+   ],
+   "autor": "LuigiStudio",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Iglesia Ortodoxa Rusa.jpg"
+  },
+  "i5": {
+   "medida": [
+    2400,
+    1607
+   ],
+   "autor": "LuigiStudio",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Iglesia Ortodoxa Rusa en San Telmo.jpg"
+  },
+  "p1": {
+   "medida": [
+    1721,
+    1724
+   ],
+   "autor": "Leandro Kibisz",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "CABA - San Telmo - Iglesia Ortodoxa Rusa de la Santísima Trinidad.jpg"
+  },
+  "p2": {
+   "medida": [
+    2400,
+    1713
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque Lezama, escalera, grutesco.jpg"
   }
  },
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Danger Storm",
-  "credito": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Stringed Disco",
+  "credito": "Música: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0"
  }
 }

@@ -36,7 +36,7 @@ export type Item = { titular: string[]; veredicto: Veredicto; prueba: Prueba; pl
   /** Prueba genérica para el armado automático (19/12): filas «dato → lo que prueba» y un sello. */
   filas?: [string, string][]; sello?: string; tClaim: number; tCount: number; tVer: number; tClave: number; tFin: number };
 export type CorteM = {
-  red: string; zonaAbajo: number; musica: string; musicaDesde: number; loop: number;
+  red: string; zonaAbajo: number; musica: string; musicaDesde: number; loop: number; fuente?: string;
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
   intro: { lineas: string[]; tiempos: number[] }; items: Item[];
   fin: { t: number; lineas: string[] }; web: { voz: string; desde: number; lineas: [string, string]; marca: number };
@@ -272,7 +272,7 @@ const Dato: React.FC<{ c: CorteM; it: Item; i: number; dur: number }> = ({ c, it
           <AbsoluteFill style={{ background: '#fff', opacity: flash }} />
         </>
       )}
-      <div style={{ position: 'absolute', left: M, bottom: c.zonaAbajo + 12, fontFamily: F, fontWeight: 700, fontSize: 18, color: '#fff', opacity: 0.55 }}>Fotos: {Array.from(new Set(it.planos.map((p) => p.credito))).join(' · ')} · Fuente: Wikipedia</div>
+      <div style={{ position: 'absolute', left: M, bottom: c.zonaAbajo + 12, fontFamily: F, fontWeight: 700, fontSize: 18, color: '#fff', opacity: 0.55 }}>Fotos: {Array.from(new Set(it.planos.map((p) => p.credito))).join(' · ')}{c.fuente ? ` · Fuente: ${c.fuente}` : ''}</div>
     </AbsoluteFill>
   );
 };

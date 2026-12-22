@@ -91,6 +91,7 @@
  ],
  "drop": "@v1",
  "corte": {
+  "fuente": "Turismo de la Ciudad",
   "loop": 8,
   "albus": "salta",
   "intro": {

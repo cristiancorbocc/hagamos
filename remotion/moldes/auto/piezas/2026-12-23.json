@@ -1,505 +1,384 @@
 {
- "stem": "2026-12-23",
- "molde": "de-que-barrio",
- "tipo": "segmentos",
- "componente": "barrio",
- "musica": {
-  "fuente": "incompetech",
-  "titulo": "Funk Game Loop",
-  "credito": "Música: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "rate": "+18%",
- "zonaAbajo": 420,
- "cola": 1.3,
- "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/atractivo/casa-de-gobierno-casa-rosada (oficial, releída 22/12/2026: Balcarce 50)",
-  "https://turismo.buenosaires.gob.ar/es/atractivo/edificio-kavanagh (oficial, releída 22/12/2026: Retiro, inaugurado en 1936, 120 metros, fue el más alto de la Ciudad y de Sudamérica)",
-  "https://turismo.buenosaires.gob.ar/es/atractivo/congreso-nacional (oficial, releída 22/12/2026: sede del Poder Legislativo, inaugurado en 1906)",
-  "https://data.buenosaires.gob.ar/dataset/barrios (límites oficiales; comprobado por coordenadas el 21/12/2026)"
- ],
- "fotos": {
-  "r1": {
-   "file": "Argentina-01804 - Casa Rosada (49005439407).jpg"
+  "stem": "2026-12-23",
+  "molde": "barrio-que-no",
+  "tipo": "segmentos",
+  "componente": "rincon",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Stringed Disco",
+    "credito": "Música: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "r2": {
-   "file": "Casa Rosada, Buenos Aires, Argentina.jpg"
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "rincon": {
+    "centro": [
+      -34.6251,
+      -58.37004
+    ]
   },
-  "r3": {
-   "file": "Patio de las Palmeras, Casa Rosada1.jpeg"
-  },
-  "k1": {
-   "file": "27102018- DSC0932.jpg"
-  },
-  "k2": {
-   "file": "Edificio Kavanagh, Buenos Aires (26065500007).jpg"
-  },
-  "c1": {
-   "file": "2019 Buenos Aires - Cúpula del Palacio del Congreso.jpg"
-  },
-  "c2": {
-   "file": "Congreso de la Nacion - Perspectiva.jpg"
-  }
- },
- "segmentos": [
-  {
-   "k": "intro",
-   "at": 0.05,
-   "pad": 0.05,
-   "gap": 0.3,
-   "texto": "¿De qué barrio es? Tres íconos porteños. ¿Cuántos ubicás?"
-  },
-  {
-   "k": "c1",
-   "gap": 2.0,
-   "minBeats": 4,
-   "texto": "Primera: la Casa Rosada."
-  },
-  {
-   "k": "v1",
-   "pad": 0.12,
-   "gap": 0.4,
-   "minBeats": 6,
-   "texto": "Monserrat. El límite es Rivadavia, y queda del lado sur."
-  },
-  {
-   "k": "c2",
-   "gap": 2.0,
-   "minBeats": 4,
-   "texto": "Segunda: el edificio Kavanagh."
-  },
-  {
-   "k": "v2",
-   "pad": 0.12,
-   "gap": 0.4,
-   "minBeats": 6,
-   "texto": "Retiro. Es de 1936 y fue el más alto de Sudamérica."
-  },
-  {
-   "k": "c3",
-   "gap": 2.0,
-   "minBeats": 4,
-   "texto": "Tercera, la más difícil: el Congreso."
-  },
-  {
-   "k": "v3",
-   "pad": 0.12,
-   "gap": 0.4,
-   "minBeats": 6,
-   "texto": "Balvanera. Congreso es una zona, no un barrio oficial."
-  },
-  {
-   "k": "fin",
-   "pad": 0.15,
-   "gap": 0.35,
-   "minBeats": 4,
-   "texto": "Mandáselo a quien va a errar en todas."
-  },
-  {
-   "k": "cierre",
-   "cierre": true,
-   "pad": 0,
-   "texto": "Más juegos porteños en chehagamos punto com"
-  }
- ],
- "drop": "@v1",
- "corte": {
-  "loop": 9.6,
-  "albus": "lupa",
-  "intro": {
-   "lineas": [
-    "¿DE QUÉ BARRIO ES?",
-    "¿CUÁNTOS UBICÁS?"
-   ],
-   "tiempos": [
-    "@intro:De",
-    "@intro:Cuántos"
-   ]
-  },
-  "items": [
-   {
-    "lugar": "LA CASA ROSADA",
-    "opciones": [
-     "PUERTO MADERO",
-     "MONSERRAT",
-     "SAN NICOLÁS"
-    ],
-    "correcta": 1,
-    "geo": "Monserrat",
-    "punto": [
-     -34.60808,
-     -58.37028
-    ],
-    "datos": [
-     "AL SUR DE RIVADAVIA",
-     "YA ES MONSERRAT"
-    ],
-    "polaroid": {
-     "src": "@foto:r2",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.3
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.252
-     },
-     "credito": "@credito:r2"
-    },
-    "planos": [
-     {
-      "src": "@foto:r2",
-      "a": {
-       "x": 0.5,
-       "y": 0.45,
-       "w": 0.1
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.42,
-       "w": 0.084
-      },
-      "credito": "@credito:r2"
-     },
-     {
-      "src": "@foto:r1",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.2
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.47,
-       "w": 0.168
-      },
-      "credito": "@credito:r1"
-     },
-     {
-      "src": "@foto:r3",
-      "a": {
-       "x": 0.5,
-       "y": 0.4,
-       "w": 0.6
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.37,
-       "w": 0.504
-      },
-      "credito": "@credito:r3"
-     },
-     {
-      "src": "@foto:r1",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.36
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.47,
-       "w": 0.302
-      },
-      "credito": "@credito:r1"
-     }
-    ],
-    "tClaim": "@c1",
-    "tCount": "@v1-1.8",
-    "tVer": "@v1",
-    "tClave": "@v1:Rivadavia",
-    "tFin": "@c2",
-    "veredicto": "VERDAD",
-    "titular": [
-     "LA CASA ROSADA"
-    ],
-    "prueba": "colores"
-   },
-   {
-    "lugar": "EL KAVANAGH",
-    "opciones": [
-     "RETIRO",
-     "RECOLETA",
-     "SAN NICOLÁS"
-    ],
-    "correcta": 0,
-    "geo": "Retiro",
-    "punto": [
-     -34.59533,
-     -58.37475
-    ],
-    "datos": [
-     "RASCACIELOS DE 1936",
-     "120 METROS DE ALTO"
-    ],
-    "polaroid": {
-     "src": "@foto:k2",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.65
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.546
-     },
-     "credito": "@credito:k2"
-    },
-    "planos": [
-     {
-      "src": "@foto:k1",
-      "a": {
-       "x": 0.62,
-       "y": 0.4,
-       "w": 0.2
-      },
-      "b": {
-       "x": 0.62,
-       "y": 0.37,
-       "w": 0.168
-      },
-      "credito": "@credito:k1"
-     },
-     {
-      "src": "@foto:k2",
-      "a": {
-       "x": 0.5,
-       "y": 0.4,
-       "w": 0.3
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.37,
-       "w": 0.252
-      },
-      "credito": "@credito:k2"
-     },
-     {
-      "src": "@foto:k1",
-      "a": {
-       "x": 0.6,
-       "y": 0.6,
-       "w": 0.5
-      },
-      "b": {
-       "x": 0.6,
-       "y": 0.57,
-       "w": 0.42
-      },
-      "credito": "@credito:k1"
-     },
-     {
-      "src": "@foto:k2",
-      "a": {
-       "x": 0.5,
-       "y": 0.55,
-       "w": 0.68
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.52,
-       "w": 0.571
-      },
-      "credito": "@credito:k2"
-     }
-    ],
-    "tClaim": "@c2",
-    "tCount": "@v2-1.8",
-    "tVer": "@v2",
-    "tClave": "@v2:1936",
-    "tFin": "@c3",
-    "veredicto": "VERDAD",
-    "titular": [
-     "EL KAVANAGH"
-    ],
-    "prueba": "colores"
-   },
-   {
-    "lugar": "EL CONGRESO",
-    "opciones": [
-     "MONSERRAT",
-     "SAN NICOLÁS",
-     "BALVANERA"
-    ],
-    "correcta": 2,
-    "geo": "Balvanera",
-    "punto": [
-     -34.60978,
-     -58.39257
-    ],
-    "datos": [
-     "CONGRESO ES UNA ZONA",
-     "EL BARRIO ES BALVANERA"
-    ],
-    "polaroid": {
-     "src": "@foto:c1",
-     "a": {
-      "x": 0.5,
-      "y": 0.45,
-      "w": 0.7
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.42,
-      "w": 0.588
-     },
-     "credito": "@credito:c1"
-    },
-    "planos": [
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.5,
-       "y": 0.35,
-       "w": 0.3
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.32,
-       "w": 0.252
-      },
-      "credito": "@credito:c1"
-     },
-     {
-      "src": "@foto:c2",
-      "a": {
-       "x": 0.4,
-       "y": 0.4,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.4,
-       "y": 0.37,
-       "w": 0.336
-      },
-      "credito": "@credito:c2"
-     },
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.6
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.47,
-       "w": 0.504
-      },
-      "credito": "@credito:c1"
-     },
-     {
-      "src": "@foto:c2",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.68
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.47,
-       "w": 0.571
-      },
-      "credito": "@credito:c2"
-     }
-    ],
-    "tClaim": "@c3",
-    "tCount": "@v3-1.8",
-    "tVer": "@v3",
-    "tClave": "@v3:zona",
-    "tFin": "@fin",
-    "veredicto": "VERDAD",
-    "titular": [
-     "EL CONGRESO"
-    ],
-    "prueba": "colores"
-   }
+  "fuentes": [
+    "https://www.argentina.gob.ar/iglesia-ortodoxa-rusa-de-la-santisima-trinidad (leída 21/12/2026: Brasil 315, planos de Mikhail Preobrazhensky adaptados por Alejandro Christophersen, arquitectura religiosa moscovita del siglo XVI, cúpula central y cuatro torrecillas, Monumento Histórico Nacional por el decreto 1296/2000)",
+    "https://turismo.buenosaires.gob.ar/atractivo/iglesia-ortodoxa-rusa-de-la-santisima-trinidad (leída 21/12/2026: San Telmo, avenida Brasil 315, cúpulas azules; no se dice el año de inauguración porque las fuentes difieren: 1901 y 1904)",
+    "https://www.openstreetmap.org/ (calles de la manzana y Parque Lezama enfrente, ODbL)"
   ],
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "MANDÁSELO A",
-    "QUIEN VA A ERRAR"
-   ]
-  },
-  "web": {
-   "voz": "",
-   "desde": "@desde",
-   "lineas": [
-    "Más juegos",
-    "porteños"
-   ],
-   "marca": "@marca"
-  }
- },
- "cortes": {
-  "tiktok": {
-   "rate": "+20%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿De qué barrio es? Tres íconos porteños. ¿Cuántos ubicás?"
+  "fotos": {
+    "i1": {
+      "file": "CABA - San Telmo - Iglesia Ortodoxa Rusa.jpg"
     },
-    {
-     "k": "c1",
-     "minBeats": 3,
-     "texto": "La Casa Rosada."
+    "i2": {
+      "file": "Buenos Aires - San Telmo - Iglesia Ortodoxa Rusa - 20071215a.jpg"
     },
-    {
-     "k": "v1",
-     "minBeats": 5,
-     "texto": "Monserrat. El límite es Rivadavia, y queda del lado sur."
+    "i3": {
+      "file": "Cúpulas de la Iglesia Ortodoxa Rusa de Buenos Aires.jpg"
     },
-    {
-     "k": "c2",
-     "minBeats": 3,
-     "texto": "El edificio Kavanagh."
+    "i4": {
+      "file": "Iglesia Ortodoxa Rusa.jpg"
     },
-    {
-     "k": "v2",
-     "minBeats": 5,
-     "texto": "Retiro. Es de 1936 y fue el más alto de Sudamérica."
+    "i5": {
+      "file": "Iglesia Ortodoxa Rusa en San Telmo.jpg"
     },
-    {
-     "k": "c3",
-     "minBeats": 3,
-     "texto": "El Congreso."
+    "p1": {
+      "file": "CABA - San Telmo - Iglesia Ortodoxa Rusa de la Santísima Trinidad.jpg"
     },
-    {
-     "k": "v3",
-     "minBeats": 5,
-     "texto": "Balvanera. Congreso es una zona, no un barrio."
-    },
-    {
-     "k": "fin",
-     "minBeats": 2,
-     "texto": "¿Cuántos ubicaste?"
-    },
-    {
-     "k": "cierre",
-     "texto": "chehagamos punto com"
+    "p2": {
+      "file": "Parque Lezama, escalera, grutesco.jpg"
     }
-   ]
   },
-  "youtube": {
-   "rate": "+10%",
-   "segmentos": [
+  "segmentos": [
     {
-     "k": "intro",
-     "texto": "¿De qué barrio es? Tres íconos porteños. ¿Cuántos ubicás?"
+      "k": "a",
+      "at": 0.05,
+      "pad": 0.05,
+      "gap": 0.35,
+      "texto": "¿Esto es Moscú? No. Es San Telmo."
     },
     {
-     "k": "fin",
-     "minBeats": 3,
-     "texto": "Mandáselo a quien va a errar y suscribite."
+      "k": "b",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Es la Iglesia Ortodoxa Rusa. Cinco cúpulas de estilo moscovita, frente a un parque porteño."
     },
     {
-     "k": "cierre",
-     "texto": "Más juegos en chehagamos punto com"
+      "k": "c",
+      "gap": 1,
+      "minBeats": 8,
+      "texto": "La encierran Garay, Balcarce, Brasil y Defensa."
+    },
+    {
+      "k": "d",
+      "gap": 0.4,
+      "minBeats": 6,
+      "texto": "Desde el 2000 es Monumento Histórico Nacional."
+    },
+    {
+      "k": "e",
+      "gap": 0.4,
+      "minBeats": 5,
+      "texto": "Enfrente tenés el Parque Lezama para seguir el paseo."
+    },
+    {
+      "k": "f",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más rincones así, en un toque. chehagamos punto com"
     }
-   ]
+  ],
+  "drop": "@c",
+  "corte": {
+    "albus": "lupa",
+    "gancho": {
+      "pregunta": [
+        "¿ESTO ES",
+        "MOSCÚ?"
+      ],
+      "tNo": "@a:No",
+      "tLugar": "@a:San",
+      "lugar": "ES SAN TELMO",
+      "planos": [
+        {
+          "src": "@foto:i1",
+          "a": {
+            "x": 0.5,
+            "y": 0.4,
+            "w": 0.75
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.37,
+            "w": 0.63
+          },
+          "credito": "@credito:i1"
+        },
+        {
+          "src": "@foto:i2",
+          "a": {
+            "x": 0.6,
+            "y": 0.45,
+            "w": 0.6
+          },
+          "b": {
+            "x": 0.6,
+            "y": 0.42,
+            "w": 0.504
+          },
+          "credito": "@credito:i2"
+        }
+      ]
+    },
+    "nombre": {
+      "t": "@b",
+      "tTitulo": "@b:Iglesia",
+      "titulo": [
+        "IGLESIA",
+        "RUSA"
+      ],
+      "tChip": "@b:cúpulas",
+      "chip": [
+        "CINCO CÚPULAS",
+        "ESTILO MOSCOVITA"
+      ],
+      "planos": [
+        {
+          "src": "@foto:i2",
+          "a": {
+            "x": 0.6,
+            "y": 0.4,
+            "w": 0.7
+          },
+          "b": {
+            "x": 0.6,
+            "y": 0.37,
+            "w": 0.588
+          },
+          "credito": "@credito:i2"
+        },
+        {
+          "src": "@foto:i3",
+          "a": {
+            "x": 0.5,
+            "y": 0.45,
+            "w": 0.38
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.42,
+            "w": 0.319
+          },
+          "credito": "@credito:i3"
+        },
+        {
+          "src": "@foto:i4",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.8
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.47,
+            "w": 0.672
+          },
+          "credito": "@credito:i4"
+        }
+      ]
+    },
+    "mapa": {
+      "t": "@c",
+      "rotulo": "IGLESIA RUSA",
+      "tLleno": "@c:Defensa+0.5",
+      "calles": [
+        {
+          "n": "Avenida Juan de Garay",
+          "label": [
+            "GARAY"
+          ],
+          "en": "@c:Garay",
+          "lado": "n"
+        },
+        {
+          "n": "Balcarce",
+          "label": [
+            "BALCARCE"
+          ],
+          "en": "@c:Balcarce",
+          "lado": "e"
+        },
+        {
+          "n": "Avenida Brasil",
+          "label": [
+            "BRASIL"
+          ],
+          "en": "@c:Brasil",
+          "lado": "s"
+        },
+        {
+          "n": "Defensa",
+          "label": [
+            "DEFENSA"
+          ],
+          "en": "@c:Defensa",
+          "lado": "o"
+        }
+      ]
+    },
+    "prot": {
+      "t": "@d",
+      "tAnio": "@d:2000",
+      "anio": "2000",
+      "tSello": "@d:Monumento",
+      "sello": [
+        "MONUMENTO",
+        "HISTÓRICO",
+        "NACIONAL"
+      ],
+      "planos": [
+        {
+          "src": "@foto:i5",
+          "a": {
+            "x": 0.45,
+            "y": 0.5,
+            "w": 0.37
+          },
+          "b": {
+            "x": 0.45,
+            "y": 0.47,
+            "w": 0.311
+          },
+          "credito": "@credito:i5"
+        },
+        {
+          "src": "@foto:i4",
+          "a": {
+            "x": 0.6,
+            "y": 0.35,
+            "w": 0.6
+          },
+          "b": {
+            "x": 0.6,
+            "y": 0.32,
+            "w": 0.504
+          },
+          "credito": "@credito:i4"
+        }
+      ]
+    },
+    "cerca": {
+      "t": "@e",
+      "tChip": "@e:Enfrente",
+      "chip": "ENFRENTE",
+      "tTitulo": "@e:Parque",
+      "titulo": [
+        "PARQUE",
+        "LEZAMA"
+      ],
+      "planos": [
+        {
+          "src": "@foto:p1",
+          "a": {
+            "x": 0.45,
+            "y": 0.5,
+            "w": 0.56
+          },
+          "b": {
+            "x": 0.45,
+            "y": 0.47,
+            "w": 0.47
+          },
+          "credito": "@credito:p1"
+        },
+        {
+          "src": "@foto:p2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.4
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.47,
+            "w": 0.336
+          },
+          "credito": "@credito:p2"
+        }
+      ]
+    },
+    "fin": {
+      "t": "@f",
+      "lineas": [
+        "GUARDALO",
+        "Y MANDÁSELO"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más rincones así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
+  },
+  "cortes": {
+    "tiktok": {
+      "rate": "+20%",
+      "segmentos": [
+        {
+          "k": "b",
+          "minBeats": 5,
+          "texto": "Es la Iglesia Ortodoxa Rusa. Cinco cúpulas de estilo moscovita."
+        },
+        {
+          "k": "c",
+          "minBeats": 6,
+          "gap": 0.7,
+          "texto": "Entre Garay, Balcarce, Brasil y Defensa."
+        },
+        {
+          "k": "d",
+          "minBeats": 4,
+          "texto": "Monumento Histórico Nacional desde el 2000."
+        },
+        {
+          "k": "e",
+          "minBeats": 4,
+          "texto": "Enfrente, el Parque Lezama."
+        },
+        {
+          "k": "f",
+          "minBeats": 3,
+          "texto": "Guardalo y mandáselo."
+        },
+        {
+          "k": "cierre",
+          "texto": "No es Moscú. chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+8%",
+      "segmentos": [
+        {
+          "k": "d",
+          "texto": "La dibujó un arquitecto ruso. Desde el 2000 es Monumento Histórico Nacional."
+        },
+        {
+          "k": "f",
+          "texto": "Guardalo, mandáselo y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Más rincones así en chehagamos punto com"
+        }
+      ]
+    }
   }
- }
 }

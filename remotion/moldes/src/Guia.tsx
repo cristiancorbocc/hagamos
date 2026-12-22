@@ -57,7 +57,7 @@ const Gancho: React.FC<{ c: CorteG; dur: number }> = ({ c, dur }) => {
       })}
       {f >= fe - 1 && (
         <Sacudir en={fe} fuerza={40}>
-          <div style={{ position: 'absolute', top: 1030, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', top: 1030 - 1.6 * Math.max(0, c.zonaAbajo - 420) /* en YouTube el subtítulo va 140 px más alto (22/12/2026) */, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
             <div style={{ transform: `scale(${s}) rotate(-7deg)`, border: `16px solid ${NAR}`, borderRadius: 30, padding: '14px 50px 26px', background: 'rgba(18,18,18,0.8)', textAlign: 'center' }}>
               {g.sello.map((l, j) => <div key={j} style={{ fontFamily: F, fontWeight: 900, fontSize: j ? 92 : 200, lineHeight: 0.95, color: j ? '#fff' : NAR, letterSpacing: j ? -2 : -8, whiteSpace: 'nowrap' }}>{l}</div>)}
             </div>

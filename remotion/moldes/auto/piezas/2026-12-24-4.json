@@ -12,8 +12,7 @@
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
-  "https://es.wikipedia.org/wiki/Torre_Monumental (leída 22/12/2026: torre de 59 metros y ocho pisos en la plaza Fuerza Aérea Argentina, Retiro; inaugurada el 24 de mayo de 1916; un ascensor vidriado lleva al sexto piso, con mirador sobre la zona de Retiro, la terminal ferroviaria y el Puerto de Buenos Aires; desde ahí se ve el péndulo del reloj, en el séptimo piso)",
-  "https://en.wikipedia.org/wiki/Torre_Monumental (leída 22/12/2026: ubicada en la plaza Fuerza Aérea Argentina, junto a las avenidas San Martín y del Libertador; ascensor de vidrio al piso 6 con vista a Retiro, la terminal y el puerto; el péndulo del reloj se accede en el piso 7)"
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/torre-monumental (oficial, leída 22/12/2026: construida en 1916, 60 metros, Retiro, Av. del Libertador 49; mirador con vista a Retiro y al puerto, con el carrillón y cinco campanas de bronce; melodía de los Cuartos de Westminster, la misma del Big Ben; abre sábado y domingo; cierra los martes, Viernes Santo, 1/5, 25/12 y 1/1)"
  ],
  "fotos": {
   "fre": {
@@ -41,32 +40,32 @@
    "k": "uno",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Uno: andá a la plaza Fuerza Aérea Argentina, en Retiro."
+   "texto": "Uno: andá el sábado o el domingo a avenida del Libertador 49, en Retiro."
   },
   {
    "k": "dos",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Dos: subí en el ascensor vidriado hasta el mirador del sexto piso."
+   "texto": "Dos: subí al mirador, donde están el carrillón y cinco campanas de bronce."
   },
   {
    "k": "tres",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Tres: mirá Retiro, la terminal de trenes y el puerto desde arriba."
+   "texto": "Tres: mirá Retiro y el puerto desde arriba."
   },
   {
    "k": "yapa",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "De yapa: en el séptimo piso se ve el péndulo del reloj."
+   "texto": "De yapa: el reloj toca la misma melodía que el Big Ben."
   },
   {
    "k": "fin",
    "pad": 0.15,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Chequeá días y horarios antes de ir. Guardalo y mandáselo a tu grupo del finde."
+   "texto": "El viernes 25 cierra. Guardalo y mandáselo a tu grupo del finde."
   },
   {
    "k": "cierre",
@@ -145,14 +144,14 @@
     "n": "1",
     "t": "@uno",
     "titulo": [
-     "ANDÁ A LA",
-     "PLAZA"
+     "ANDÁ A",
+     "LIBERTADOR 49"
     ],
-    "tTitulo": "@uno:plaza",
+    "tTitulo": "@uno:Libertador",
     "chips": [
      {
-      "t": "FUERZA AÉREA",
-      "en": "@uno:Aérea"
+      "t": "SÁBADO O DOMINGO",
+      "en": "@uno:sábado"
      },
      {
       "t": "RETIRO",
@@ -195,18 +194,18 @@
     "n": "2",
     "t": "@dos",
     "titulo": [
-     "SUBÍ EN",
-     "ASCENSOR"
+     "SUBÍ AL",
+     "MIRADOR"
     ],
-    "tTitulo": "@dos:ascensor",
+    "tTitulo": "@dos:mirador",
     "chips": [
      {
-      "t": "VIDRIADO",
-      "en": "@dos:vidriado"
+      "t": "CARRILLÓN",
+      "en": "@dos:carrillón"
      },
      {
-      "t": "SEXTO PISO",
-      "en": "@dos:sexto"
+      "t": "CINCO CAMPANAS",
+      "en": "@dos:campanas"
      }
     ],
     "planos": [
@@ -251,8 +250,8 @@
     "tTitulo": "@tres:arriba",
     "chips": [
      {
-      "t": "TERMINAL",
-      "en": "@tres:terminal"
+      "t": "RETIRO",
+      "en": "@tres:Retiro"
      },
      {
       "t": "EL PUERTO",
@@ -296,18 +295,18 @@
    "n": "DE YAPA",
    "t": "@yapa",
    "titulo": [
-    "EL PÉNDULO",
-    "DEL RELOJ"
+    "SUENA COMO",
+    "EL BIG BEN"
    ],
-   "tTitulo": "@yapa:péndulo",
+   "tTitulo": "@yapa:melodía",
    "chips": [
     {
-     "t": "SÉPTIMO PISO",
-     "en": "@yapa:séptimo"
+     "t": "EL RELOJ",
+     "en": "@yapa:reloj"
     },
     {
-     "t": "PÉNDULO",
-     "en": "@yapa:péndulo"
+     "t": "MISMA MELODÍA",
+     "en": "@yapa:Big"
     }
    ],
    "planos": [
@@ -340,12 +339,12 @@
      "credito": "@credito:fre"
     }
    ],
-   "resumen": "RELOJ DE 1916"
+   "resumen": "COMO EL BIG BEN"
   },
   "fin": {
    "t": "@fin",
    "lineas": [
-    "CHEQUEÁ ANTES,",
+    "EL 25 CIERRA,",
     "GUARDALO Y",
     "MANDÁSELO"
    ]
@@ -366,23 +365,27 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Finde largo sin plan? Torre Monumental, Retiro, de 1916."
+     "texto": "¿Finde largo sin plan? Subí a la Torre Monumental, en Retiro, de 1916."
     },
     {
      "k": "uno",
-     "texto": "Uno: andá a la plaza Fuerza Aérea Argentina, en Retiro."
+     "texto": "Uno: andá sábado o domingo a Libertador 49, en Retiro."
     },
     {
      "k": "dos",
-     "texto": "Dos: subí en el ascensor vidriado al mirador del sexto piso."
+     "texto": "Dos: subí al mirador. Hay un carrillón y cinco campanas de bronce."
     },
     {
      "k": "tres",
-     "texto": "Tres: mirá Retiro, la terminal y el puerto desde arriba."
+     "texto": "Tres: mirá Retiro y el puerto desde arriba."
+    },
+    {
+     "k": "yapa",
+     "texto": "¿Y el reloj? Toca la misma melodía que el Big Ben."
     },
     {
      "k": "fin",
-     "texto": "Guardalo."
+     "texto": "El viernes 25 cierra. ¿Con quién subís?"
     },
     {
      "k": "cierre",
@@ -394,16 +397,12 @@
    "rate": "+8%",
    "segmentos": [
     {
-     "k": "uno",
-     "texto": "Uno: andá a la plaza Fuerza Aérea Argentina, en Retiro, junto a las avenidas San Martín y del Libertador."
-    },
-    {
      "k": "yapa",
-     "texto": "De yapa: en el séptimo piso se ve el péndulo del reloj, y la torre mide cincuenta y nueve metros."
+     "texto": "De yapa: el reloj toca la misma melodía que el Big Ben, y la torre tiene sesenta metros."
     },
     {
      "k": "fin",
-     "texto": "Chequeá días y horarios, guardalo y suscribite. Mirá el próximo."
+     "texto": "El viernes 25 cierra. Guardalo y suscribite. Mirá el próximo."
     }
    ]
   }
