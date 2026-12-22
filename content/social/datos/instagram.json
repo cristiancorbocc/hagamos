@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-22T18:12:29.550Z",
+  "fetchedAt": "2026-12-22T18:35:38.508Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 87,
+    "followers_count": 88,
     "follows_count": 2,
     "media_count": 128
   },
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 64,
-        "views": 77,
+        "reach": 69,
+        "views": 86,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5902,
-        "ig_reels_video_view_total_time": 389591
+        "ig_reels_avg_watch_time": 6807,
+        "ig_reels_video_view_total_time": 483355
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 529,
-        "views": 572,
+        "reach": 531,
+        "views": 578,
         "saved": 4,
         "shares": 18,
         "total_interactions": 36,
-        "ig_reels_avg_watch_time": 5874,
-        "ig_reels_video_view_total_time": 3113243
+        "ig_reels_avg_watch_time": 5857,
+        "ig_reels_video_view_total_time": 3115988
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 237,
-        "views": 296,
+        "reach": 239,
+        "views": 302,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 19848,
-        "ig_reels_video_view_total_time": 4962222
+        "ig_reels_avg_watch_time": 19840,
+        "ig_reels_video_view_total_time": 4999861
       }
     },
     {
@@ -71,7 +71,7 @@
       "timestamp": "2026-12-21T23:36:44+0000",
       "insights": {
         "reach": 102,
-        "views": 125,
+        "views": 126,
         "saved": 1,
         "shares": 4,
         "total_interactions": 7,

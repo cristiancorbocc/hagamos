@@ -5,8 +5,8 @@
 - Muestra: 14 Shorts; promedio de la cuenta **93 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (114 vistas, n=5); menos **más de 40 s** (91, n=8).
-- Cómo arranca el título: más **otro** (105 vistas, n=7); menos **pregunta** (45, n=5).
+- Duración: más **26 a 40 s** (100 vistas, n=6); menos **más de 40 s** (99, n=7).
+- Cómo arranca el título: más **otro** (96 vistas, n=8); menos **pregunta** (48, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -15,34 +15,34 @@
 | 207 | 1 | placas | 26 a 40 s | El Puente de la Mujer en números: 170 metros y gira 90 grados #Shorts |
 | 131 | 2 | placas | 26 a 40 s | El Jardín Japonés sin sufrir #Shorts |
 | 108 | 1 | placas | más de 40 s | La feria de Plaza Francia, sin sufrir #Shorts |
-| 102 | 1 | placas | más de 40 s | ¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts |
+| 98 | 1 | placas | más de 40 s | ¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 93 | 1.1 |
+| placas | 14 | 93 | 1 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 5 | 114 | 0.8 |
-| más de 40 s | 8 | 91 | 1.4 |
+| 26 a 40 s | 6 | 100 | 0.7 |
+| más de 40 s | 7 | 99 | 1.4 |
 | sin dato | 1 (poco) | 4 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| número + categoría ("3 mercados…") | 2 (poco) | 171 | 3.5 |
-| otro | 7 | 105 | 0.9 |
-| pregunta | 5 | 45 | 0.4 |
+| número + categoría ("3 mercados…") | 2 (poco) | 172 | 3.5 |
+| otro | 8 | 96 | 0.8 |
+| pregunta | 4 | 48 | 0.3 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 12 | 98 | 1.1 |
-| con momento | 2 (poco) | 63 | 1 |
+| con momento | 1 (poco) | 96 | 1 |
+| sin momento | 13 | 93 | 1 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 93 | 1.1 |
+| sin voz | 14 | 93 | 1 |
