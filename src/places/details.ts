@@ -4187,6 +4187,51 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'El karaoke no es todas las semanas: mirá la agenda en su Instagram. Arriba está CIMA, su terraza.',
     source: 'https://www.lanacion.com.ar/revista-lugares/fue-reducto-del-rock-nacional-y-hoy-es-una-pizzeria-el-detalle-secreto-con-que-le-rinde-tributo-a-su-nid06022024/',
   },
+  furaibo: {
+    about: 'Furaibo es restaurante, casa de té y templo budista a la vez. Ocupa una de las casas más antiguas de la ciudad, ambientada como un templo japonés, con jardines zen. Se va sobre todo por el ramen, que es la especialidad, aunque también hay sushi y otros platos tradicionales. Pocos lugares del Centro te sacan tanto de Buenos Aires.',
+    tip: 'Recorré la casa antes de sentarte. Si te interesan las ceremonias del té, consultá por la agenda.',
+    source: 'https://www.instagram.com/furaiboba/',
+  },
+  'musgo-palermo': {
+    about: 'Musgo es el restaurante que Konstantin Voronin y Ksenia Romantsova abrieron en mayo de 2024, después de emigrar desde Rusia. Llaman Patagandi a su cocina: cordero, langostinos y merluza negra de la Patagonia, salsas y cocciones de Asia y la estética simple de los países escandinavos. Los platos son chicos y se comparten, y también hay menú por pasos.',
+    tip: 'Si querés conocerlo sin hacer una cena larga, los fines de semana sirven brunch.',
+    source: 'https://www.canal26.com/turismo/2026/12/02/en-2024-dos-rusos-abrieron-un-restaurante-en-buenos-aires-dos-anos-despues-ofrecen-un-menu-de-ocho-pasos-con-sabores-de-la-patagonia-y-un-nuevo-concepto-gastronomico/',
+  },
+  'querida-rosa': {
+    about: 'Querida Rosa abrió en octubre de 2023 en Villa Crespo, con una ambientación que recuerda la casa de una abuela armenia. En la mesa hay mante, spanakopita, subereg y un chipá con basterma, que mezcla dos mundos. El café se prepara sobre arena caliente y después te pueden leer la borra. Algunos fines de semana la comida termina en baile.',
+    tip: 'Pedí el café en la arena aunque no te leas la borra: ver cómo lo hacen es parte del plan.',
+    source: 'https://www.instagram.com/queridarosacafe/',
+  },
+  'nani-cocina-armenia': {
+    about: 'En Naní, Natalia Demirdjian cocina recetas propias y otras heredadas de su madre. Son platos caseros y abundantes: sarma caliente, que son hojas de parra rellenas, lehmeyun, esa masa fina con carne especiada, y baklava de pistacho para el final. Queda en Villa Crespo, el barrio con más mesas armenias de la ciudad, en un salón moderno y tranquilo.',
+    tip: 'Pedí varias entradas para compartir antes de elegir un principal: ahí está lo mejor de la carta.',
+    source: 'https://www.instagram.com/nanicocinaarmenia/',
+  },
+  'kefi-estiatorio': {
+    about: 'Kéfi es un estiatorio, la palabra griega para un restaurante de comida casera. Lo abrieron en agosto de 2022 dos familias argentinas de origen griego, con una ambientación que recuerda a las islas. La carta empieza por los platitos para compartir, como el tzatziki, los dolmades y la fava, y sigue con musaca, pastitsio y souvlaki.',
+    tip: 'Armá la mesa con varios platitos y dejá lugar para un postre con yogur griego.',
+    source: 'https://www.instagram.com/kefi.estiatorio/',
+  },
+  'el-horno-de-medio-oriente': {
+    about: 'El Horno de Medio Oriente es una de las panaderías árabes más antiguas de Buenos Aires. Funciona desde 1977 en una esquina de San Cristóbal y la llevan descendientes de sirios. Hay diez variedades de empanadas, sfija, lehmeyun y hummus, y del lado dulce, mamul y lokum, unos bombones de pétalos de rosa. Se puede llevar o comer en las pocas mesas.',
+    tip: 'Suele haber mucha gente cerca del mediodía. Llevate una cajita de dulces surtidos para la merienda.',
+    source: 'https://www.instagram.com/elhornodemediooriente/',
+  },
+  'la-conga-once': {
+    about: 'La Conga es el restaurante de una familia que llegó desde Trujillo, en Perú, a fines de los años 90. Tiene tres salones grandes en la zona de Once y aun así suele haber que esperar. Los platos son para compartir: ceviche, arroces chaufa, pollo frito y postres como el suspiro limeño. Algunos viernes hay música en vivo y la noche se estira.',
+    tip: 'Con un plato suelen comer dos o tres personas: pedí de a poco. Se entra por orden de llegada.',
+    source: 'https://www.instagram.com/lacongaresto/',
+  },
+  'la-catedral-del-pisco': {
+    about: 'La Catedral del Pisco recorre casi todo el mapa de la comida peruana: papas a la huancaína, anticuchos, ceviches, causas, caldos y pollo a las brasas. Está en el Abasto, el barrio con más restaurantes de esa colectividad. Como el nombre lo adelanta, la barra trabaja con pisco en versiones clásicas y también en tragos de la casa.',
+    tip: 'La carta es larguísima: si van varios, pidan un ceviche, unos anticuchos y algo de arroz para compartir.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-comida-peruana-restaurantes-nikkei',
+  },
+  'ronconcon-caballito': {
+    about: 'Ronconcon junta en una sola carta sabores de Venezuela, Colombia, Perú, México y Argentina. Hay arepas, patacones con carne mechada, ceviche y yuca frita, y postres como la torta de auyama, que es de zapallo. Es una buena opción en Caballito para probar varias cocinas de la región sin moverse de la mesa, con cócteles y clima de encuentro entre amigos.',
+    tip: 'Conviene ir con ganas de compartir: los platos se disfrutan más si cada uno elige uno distinto.',
+    source: 'https://www.instagram.com/ronconcon.ba/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

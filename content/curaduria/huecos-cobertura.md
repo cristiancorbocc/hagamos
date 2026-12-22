@@ -157,3 +157,16 @@ Gran Dabbang, Yatai Yatoi, Ao Kuma, Knowhere y Malvón. 12 con posteos de 2026 e
   Afuera: Canta y No Llores (último posteo de 2017, dirección distinta según la fuente).
 - **Cenas en una escuela armenia (UGAB, Palermo):** viernes y sábados, por temporada; mirar si va a la agenda.
 - **Cerrado:** Vallegrande (lo dice su propio perfil). **Dan la dirección al reservar:** The Book (Villa Luro).
+
+### Cuarta tanda (22/12/2026, dueño: «seguí buscando más bares temáticos y restos distintos»)
+
+Cargados 9: Furaibo, Musgo, Querida Rosa, Naní, Kéfi, El Horno de Medio Oriente, La Conga, La Catedral del Pisco y Ronconcon.
+**Mejores fuentes nuevas:** las guías de Time Out de cocina peruana (04/09/2026) y de Medio Oriente (2025).
+
+- **Cerrado:** Na Num (Roseti 177): su perfil dice «Cerramos, gracias por estos años», aunque las guías lo sigan recomendando.
+- **Abierto, falta probar que tenga dos años:** Doc Brown (Volver al Futuro, Donato Álvarez 1050, posteo del 22/12/2026).
+- **Falta prueba reciente:** Farid (Fernández de Enciso 3791), Asian Cantina (Humboldt 1626, último posteo 04/2026), CCCP (Carlos Calvo 761, nota de 02/2024),
+  Sinko (Rivadavia 7728, último posteo 12/2024), La Crespo (Vera 1001), Theos Souvlaki (Gorriti 4400, su perfil no existe).
+- **Para la próxima tanda:** Chan Chan (Yrigoyen 1390), Grau Cebichería (Guardia Vieja 3372), Las Palmeras (Perette 580, Barrio Mugica), Primavera Trujillana,
+  Kamay Lounge (Carlos Gardel 3131), Pes Gastrobar (Bolívar 916), Iusef (Palermo), Mr. Ho (Paraguay 884), Florentín (Conde 1402), Sawyer Institute (El Salvador 4663).
+- **Muy nuevo:** Rails, la comida llega en trencito (Palermo, abrió en 2026; entra en 2028).

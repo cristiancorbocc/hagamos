@@ -2,11 +2,11 @@
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**372 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**381 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 61 |
+| Restaurantes | 70 |
 | Parrillas | 27 |
 | Bodegones | 44 |
 | Pizzerías | 28 |
@@ -50,32 +50,32 @@ los barrios de arriba y los rubros en 0.
 | Villa Pueyrredón | Norte | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | Liniers | Oeste | 3 | 0 | 1 | 0 | 0 | 1 | 1 | 1 | 0 |
 | Parque Patricios | Sur | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 1 |
-| San Cristóbal | Centro | 3 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Villa Santa Rita | Oeste | 3 | 0 | 1 | 0 | 0 | 2 | 2 | 0 | 0 |
 | Flores | Oeste | 4 | 1 | 0 | 0 | 0 | 3 | 3 | 0 | 0 |
+| San Cristóbal | Centro | 4 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Villa del Parque | Oeste | 4 | 0 | 0 | 1 | 0 | 1 | 1 | 1 | 0 |
 | Villa Ortúzar | Norte | 4 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
 | Villa Urquiza | Norte | 4 | 0 | 1 | 0 | 0 | 1 | 2 | 1 | 0 |
-| Balvanera | Centro | 5 | 2 | 0 | 0 | 1 | 2 | 2 | 0 | 0 |
 | Barracas | Sur | 6 | 1 | 0 | 1 | 1 | 2 | 2 | 1 | 0 |
 | Boedo | Oeste | 6 | 0 | 1 | 0 | 2 | 3 | 3 | 0 | 0 |
 | Mataderos | Oeste | 6 | 0 | 0 | 3 | 1 | 1 | 1 | 1 | 1 |
 | Núñez | Norte | 6 | 2 | 0 | 1 | 0 | 2 | 2 | 0 | 1 |
+| Balvanera | Centro | 7 | 4 | 0 | 0 | 1 | 2 | 2 | 0 | 0 |
 | Colegiales | Palermo y Chacarita | 7 | 1 | 1 | 1 | 0 | 3 | 3 | 0 | 0 |
 | La Boca | Sur | 10 | 1 | 2 | 1 | 1 | 5 | 5 | 0 | 0 |
 | Puerto Madero | Centro | 11 | 4 | 3 | 0 | 0 | 1 | 3 | 0 | 0 |
-| Monserrat | Centro | 12 | 1 | 0 | 1 | 0 | 9 | 10 | 0 | 0 |
 | Villa Devoto | Oeste | 12 | 2 | 0 | 3 | 1 | 5 | 3 | 0 | 0 |
-| Caballito | Oeste | 13 | 1 | 1 | 1 | 1 | 7 | 4 | 1 | 0 |
+| Monserrat | Centro | 13 | 2 | 0 | 1 | 0 | 9 | 10 | 0 | 0 |
+| Caballito | Oeste | 14 | 2 | 1 | 1 | 1 | 7 | 4 | 1 | 0 |
 | Chacarita | Palermo y Chacarita | 15 | 4 | 0 | 1 | 1 | 5 | 7 | 1 | 0 |
 | Almagro | Oeste | 16 | 1 | 2 | 3 | 1 | 5 | 7 | 2 | 0 |
 | Belgrano | Norte | 16 | 4 | 3 | 0 | 1 | 3 | 5 | 1 | 0 |
 | Recoleta | Norte | 16 | 4 | 0 | 1 | 0 | 4 | 10 | 1 | 2 |
-| Villa Crespo | Palermo y Chacarita | 18 | 4 | 2 | 1 | 3 | 5 | 4 | 1 | 1 |
 | Retiro | Centro | 19 | 5 | 0 | 0 | 1 | 5 | 11 | 0 | 0 |
 | San Telmo | Sur | 19 | 5 | 2 | 0 | 1 | 8 | 11 | 0 | 0 |
+| Villa Crespo | Palermo y Chacarita | 20 | 6 | 2 | 1 | 3 | 5 | 4 | 1 | 1 |
 | San Nicolás | Centro | 33 | 2 | 1 | 3 | 5 | 17 | 20 | 1 | 2 |
-| Palermo | Palermo y Chacarita | 72 | 14 | 5 | 2 | 3 | 14 | 38 | 4 | 2 |
+| Palermo | Palermo y Chacarita | 74 | 16 | 5 | 2 | 3 | 14 | 38 | 4 | 2 |
 
 ## Candidatos
 
