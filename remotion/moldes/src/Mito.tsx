@@ -228,7 +228,7 @@ const Dato: React.FC<{ c: CorteM; it: Item; i: number; dur: number }> = ({ c, it
   const selloEsc = interpolate(dv, [0, 6], [2.4, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) * interpolate(subeSello, [0, 1], [1, 0.62]);
   const selloTop = interpolate(subeSello, [0, 1], [760, 300]);
   const tamV = it.veredicto === 'NI UNO NI OTRO' ? 92 : 200;
-  const tamT = Math.min(118, Math.round(1280 / Math.max(...it.titular.map((l) => l.length))));
+  const tamT = Math.min(it.titular.length > 2 ? 96 : 118, Math.round(1280 / Math.max(...it.titular.map((l) => l.length))));
   return (
     <AbsoluteFill style={{ transform: `translate(${(random('sx' + f) - 0.5) * shake}px, ${(random('sy' + f) - 0.5) * shake}px)` }}>
       <Montaje planos={it.planos} cortes={cortes} fijos={[ver]} total={dur} oscuro={(x) => (x >= cnt && x < ver ? 0.42 : x >= ver + 20 ? 0.5 : 0.05)} blur={(x) => (x >= cnt && x < ver ? interpolate(x - cnt, [0, 10], [0, 10], clamp) : 0)} empujeUltimo={0.12} />

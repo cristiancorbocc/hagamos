@@ -34,46 +34,46 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.3,
-   "texto": "¿Fierrero o no? Tres cosas del Autódromo de Buenos Aires. Contá cuántas acertás."
+   "texto": "¿Fierrero? Tres cosas del Autódromo de Buenos Aires. Contá cuántas acertás."
   },
   {
    "k": "c1",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "Siempre se llamó Oscar y Juan Gálvez. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Siempre se llamó Oscar y Juan Gálvez?"
   },
   {
    "k": "v1",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 5,
-   "texto": "Mito. Se inauguró en 1952 como Diecisiete de Octubre. El nombre de hoy es de 2008."
+   "minBeats": 3,
+   "texto": "Mito. Se inauguró en 1952 como Diecisiete de Octubre. El actual es de 2008."
   },
   {
    "k": "c2",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "Lo construyeron sobre un bañado. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Lo construyeron sobre un bañado?"
   },
   {
    "k": "v2",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 5,
-   "texto": "Verdad. Y en 2016 encontraron ahí cerca los restos arqueológicos más antiguos de la Ciudad."
+   "minBeats": 3,
+   "texto": "Verdad. En 2016 encontraron cerca restos arqueológicos."
   },
   {
    "k": "c3",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "Carlos Reutemann ganó ahí el día de su cumpleaños. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Carlos Reutemann ganó ahí en su cumpleaños?"
   },
   {
    "k": "v3",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 5,
-   "texto": "Mito. En 1980 peleó la punta y no ganó. Cien mil personas le cantaron el feliz cumpleaños."
+   "minBeats": 3,
+   "texto": "Mito. En 1980 no ganó, pero cien mil personas le cantaron el cumpleaños."
   },
   {
    "k": "fin",
@@ -107,8 +107,7 @@
   "items": [
    {
     "titular": [
-     "SIEMPRE SE",
-     "LLAMÓ",
+     "SIEMPRE SE LLAMÓ",
      "GÁLVEZ"
     ],
     "veredicto": "MITO",
@@ -191,8 +190,7 @@
    {
     "titular": [
      "LO HICIERON",
-     "SOBRE UN",
-     "BAÑADO"
+     "SOBRE UN BAÑADO"
     ],
     "veredicto": "VERDAD",
     "prueba": "filas",
@@ -273,7 +271,7 @@
    },
    {
     "titular": [
-     "REUTEMANN",
+     "CARLOS REUTEMANN",
      "GANÓ EL DÍA DE",
      "SU CUMPLE"
     ],

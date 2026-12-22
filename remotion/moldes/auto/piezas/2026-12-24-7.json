@@ -32,41 +32,41 @@
   },
   {
    "k": "c1",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "Es enorme: ocupa media manzana. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Es enorme y ocupa media manzana?"
   },
   {
    "k": "v1",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 5,
+   "minBeats": 3,
    "texto": "Mito. Tiene 280 metros cuadrados repartidos en cuatro pisos."
   },
   {
    "k": "c2",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "Funciona en un viejo tanque de agua. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Funciona en un viejo tanque de agua?"
   },
   {
    "k": "v2",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 5,
+   "minBeats": 3,
    "texto": "Verdad. Es el antiguo tanque de agua de Retiro, un edificio de 1915."
   },
   {
    "k": "c3",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "Lo creó el Gobierno de la Ciudad. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Lo creó el Gobierno de la Ciudad?"
   },
   {
    "k": "v3",
    "pad": 0.12,
    "gap": 0.35,
-   "minBeats": 5,
+   "minBeats": 3,
    "texto": "Mito. Lo creó la Sociedad Central de Arquitectos, a fines del 2000."
   },
   {

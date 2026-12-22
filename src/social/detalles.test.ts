@@ -24,6 +24,11 @@ describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
     });
     expect(mal).toEqual([]);
   });
+  it('el cartel final también dice a quién', () => {
+    const pieza = (lineas: string[]) => ({ segmentos: [], corte: { fin: { lineas } } });
+    expect(problemasDeDetalles('2026-12-25', pieza(['GUARDALO', 'Y MANDÁSELO']), conCorte)).toHaveLength(1);
+    expect(problemasDeDetalles('2026-12-25', pieza(['GUARDALO Y', 'MANDÁSELO A', 'TU OFICINA']), conCorte)).toEqual([]);
+  });
   it('la voz recibe «guardálo» y el subtítulo queda «guardalo»', () => {
     const py = readFileSync('remotion/moldes/herramientas/voz.py', 'utf8');
     expect(py).toContain('para_la_voz(texto)');

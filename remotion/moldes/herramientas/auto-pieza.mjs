@@ -60,7 +60,8 @@ async function conReintentos(que, fn) {
 function controlarRepetidos(s) {
   const hoy = s.stem.slice(0, 10);
   const desde = new Date(Date.parse(hoy) - DIAS_SIN_REPETIR * 864e5).toISOString().slice(0, 10);
-  const mias = new Set((s.fuentes ?? []).map(url));
+  // OpenStreetMap es el crédito del mapa (va en todos los rincones), no un plan (22/12/2026: frenaba la Iglesia Rusa).
+  const mias = new Set((s.fuentes ?? []).map(url).filter((u) => !/openstreetmap\.org/.test(u)));
   const choques = [];
   for (const f of readdirSync('content/social/cola')) {
     const stem = f.replace(/\.json$/, '');
@@ -379,7 +380,8 @@ async function main() {
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);
   if (s.componente === 'rincon') c.mapa.m = await mapaRincon(s); // calles reales de OpenStreetMap
   // Tope de duración de la red (video-por-red.json): un corte largo nunca se publica; el control mide el audio ya armado.
-  const largo = corte ? errorDeDuracion(corte, fin) : null;
+  // También el principal (22/12/2026: el Autódromo salía de 54 s con tope de 45 en Instagram).
+  const largo = errorDeDuracion(corte ?? 'principal', fin);
   if (largo) throw new Error(largo);
   console.log('voz:', c.palabras.map((x) => x.w).join(' '));
   const audio = { drop, beat: m.beat, musica: m.musica, musicaDesde: m.musicaDesde, fin };

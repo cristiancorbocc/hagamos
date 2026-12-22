@@ -27,5 +27,8 @@ export function problemasDeTexto(textos) {
 export function problemasDeDetalles(stem, pieza, conCorte) {
   if (!pieza || (/^\d{4}/.test(stem) && stem.slice(0, 10) < DETALLES_DESDE)) return [];
   const versiones = [['principal', pieza], ...Object.keys(pieza.cortes ?? {}).map((c) => [c, conCorte(pieza, c)])];
-  return versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`));
+  // La pantalla también: «GUARDALO Y MANDÁSELO» solo deja la misma pregunta sin responder aunque la voz lo diga.
+  const cartel = (pieza.corte?.fin?.lineas ?? []).join(' ');
+  const pantalla = ENVIAR.test(cartel) ? [`pantalla: «${cartel}» no dice a quién mandárselo (corte.fin.lineas)`] : [];
+  return pantalla.concat(versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
 }

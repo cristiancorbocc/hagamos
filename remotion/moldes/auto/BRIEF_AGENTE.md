@@ -77,7 +77,7 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    - **Cuándo abre:** si un plan abre solo algunos días (findes, feriados) o queda lejos de la estación en una escapada «sin auto», va dicho en los tres guiones (Brandsen, 22/12).
    - **Detalles que se miran siempre antes de publicar (dueño, 22/12/2026):** «mandáselo» dice a quién («a quien no te lo
      va a creer»); si se habla de una persona, va con nombre y apellido de fuente oficial, en la voz, la pantalla y los
-     textos («un exrector» → «Guillermo Jaim Etcheverry, exrector de la UBA»; «Reutemann» → «Carlos Reutemann»). Lo frena `scripts/social/detalles.mjs`.
+     textos (y el cartel final también: `corte.fin.lineas`; «un exrector» → «Guillermo Jaim Etcheverry, exrector de la UBA»; «Reutemann» → «Carlos Reutemann»). Lo frena `scripts/social/detalles.mjs`.
      «Guardalo» se escribe sin tilde; la voz lo dice «guardálo» sola (`voz.py`). Leé cada versión en voz alta: si queda
      una pregunta sin responder (¿a quién?, ¿quién?, ¿dónde?), se completa.
    - **Cada red tiene su guion, no un recorte (dueño, 22/12/2026: «Adapta las guías a cada red social para que no queden
