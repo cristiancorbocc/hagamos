@@ -1,13 +1,13 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 21:49 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 22:02 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 18:30 | 3 planes que se terminan | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 24 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-22 18:30 | 3 planes que se terminan | – | 1 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 25 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-22 12:30 | ¿Mito o verdad? | – | 87 | 0 / 0 / 0 | 1.1 % | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 570 | 5 / 18 / 0 | 6.5 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 574 | 5 / 18 / 0 | 6.4 % | – | – | – |
 | 2026-12-21 22:00 | ¿Mito o verdad? | – | 256 | 0 / 1 / 0 | 3.9 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 103 | 1 / 4 / 0 | 6.8 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 123 | 2 / 0 / 0 | 3.3 % | – | – | – |
@@ -16,7 +16,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 273 | 2 / 2 / 0 | 4.4 % | – | – | – |
 | 2026-12-20 22:00 | La Rivadavia: 35 km | – | 759 | 2 / 1 / 1 | 1.8 % | – | – | – |
 | 2026-12-20 20:30 | 3 planes gratis esta semana | – | 149 | 1 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-20 18:30 | El Planetario sin sufrir | – | 200 | 1 / 1 / 2 | 4.5 % | – | – | – |
+| 2026-12-20 18:30 | El Planetario sin sufrir | – | 201 | 1 / 1 / 2 | 4.5 % | – | – | – |
 | 2026-12-20 15:30 | El Puente de la Mujer en números | – | 190 | 0 / 0 / 0 | 4.2 % | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 171 | 0 / 1 / 0 | 1.8 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 163 | 0 / 1 / 0 | 3.1 % | – | – | – |

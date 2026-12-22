@@ -466,5 +466,17 @@
     "url": "https://www.pinterest.com/pin/222787512813939041/",
     "sandbox": true,
     "at": "2026-12-22T20:11:29.014Z"
+  },
+  {
+    "clave": "/escapadas/victoria#b",
+    "path": "/escapadas/victoria",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813940820",
+    "url": "https://www.pinterest.com/pin/222787512813940820/",
+    "sandbox": true,
+    "at": "2026-12-22T22:03:08.382Z"
   }
 ]

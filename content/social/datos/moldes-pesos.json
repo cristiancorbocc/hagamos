@@ -11,7 +11,7 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.295,
+   "peso": 0.294,
    "n": 4,
    "indice": 2.06,
    "estado": "explotar"
@@ -47,9 +47,9 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.156,
+   "peso": 0.157,
    "n": 9,
-   "indice": 1.01,
+   "indice": 1.02,
    "estado": "explotar"
   },
   "barrio-que-no": {
