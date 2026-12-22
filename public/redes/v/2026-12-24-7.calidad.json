@@ -1,0 +1,25 @@
+{
+  "guion": "2f87ab9588667693",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2987716,
+  "seconds": 48.4,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-22",
+    "molde": "mito-o-verdad",
+    "musica": "Música: «Run Amok», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-22T13:00:47.434Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f2680a9d03c4581440ec31dd92b082b16d79eb2a6b19e914b98c8ef09b595217"
+}

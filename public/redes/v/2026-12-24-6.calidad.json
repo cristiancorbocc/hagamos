@@ -1,0 +1,25 @@
+{
+  "guion": "f95aea5739f58d7d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 5480773,
+  "seconds": 29.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-22",
+    "molde": "se-termina",
+    "musica": "Música: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-22T12:59:26.063Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "3c10a0d8526dd3cf11a3d4e6dff6b8df6eb1e4b3ed29be932990c0f76cd2bd0a"
+}
