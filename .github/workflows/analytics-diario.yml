@@ -20,12 +20,21 @@ concurrency:
 jobs:
   reporte:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # 10 min (orquestador, 22/12/2026): con 5 se cortó dos veces seguidas (21 y 22/12) en el checkout, que bajaba los
+    # ~1,7 GB de videos de public/redes. Ahora baja solo lo que usa el reporte (sparse-checkout, abajo).
+    timeout-minutes: 10
     steps:
       # Sin el token en .git/config (auditoría SEG-02): lo recibe solo el paso que guarda.
+      # Solo scripts, src y las carpetas de content que lee o escribe (en modo cono entran también los archivos sueltos de
+      # la raíz y de content/, como .nvmrc y content/experimentos.json); nada de public/ ni content/youtube.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src
+            content/analytics
+            content/orquestador
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc

@@ -26,10 +26,24 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+      # Un resumen por semana (orquestador, 22/12/2026): el 21/12 GitHub disparó el cron de las 08:47 recién a las
+      # 17:27, cuando el resumen ya se había mandado a mano; armó otro, mandó el mail dos veces y chocó al guardar
+      # (alarma «Robot caído: Resumen semanal»). Si el del día ya está en main, el programado no hace nada; a mano
+      # (workflow_dispatch) se puede rehacer igual.
+      - name: ¿Ya salió el resumen de esta semana?
+        id: ya
+        run: |
+          f="content/semanal/$(TZ=America/Argentina/Buenos_Aires date +%F).md"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -f "$f" ]; then
+            echo "::notice::$f ya está en main: el resumen de esta semana ya salió, no se arma ni se manda de nuevo."
+            echo "salio=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        if: steps.ya.outputs.salio != 'true'
         with:
           node-version-file: .nvmrc
       - name: Avisar si los datos de hoy todavía no están (no frena nada)
+        if: steps.ya.outputs.salio != 'true'
         # El resumen lee lo que escriben otros robots: analytics (04:30) y guardián (06:00) del día, y las métricas de
         # redes (08:23). GitHub los atrasa hasta 2 h; si falta el dato de hoy el resumen sale igual con lo último que hay.
         run: |
@@ -38,12 +52,15 @@ jobs:
             grep -Eq "\"generatedAt\": *\"$hoy" "$f" 2>/dev/null || echo "::warning::$f no tiene datos de hoy ($hoy): el resumen usa lo último que hay."
           done
       - name: Armar el resumen
+        if: steps.ya.outputs.salio != 'true'
         run: |
           node scripts/social/tablero.mjs
           node scripts/semanal.mjs
       - name: Evolucionar formatos de redes (después de analyze-learnings, que corre dentro de semanal.mjs)
+        if: steps.ya.outputs.salio != 'true'
         run: node scripts/social/evolve-formats.mjs
       - name: Mandar el email
+        if: steps.ya.outputs.salio != 'true'
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
@@ -57,6 +74,7 @@ jobs:
             --upload-file tmp-semanal.eml
           echo "Resumen mandado a chehagamos@gmail.com."
       - name: Guardar el resumen
+        if: steps.ya.outputs.salio != 'true'
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
         run: |

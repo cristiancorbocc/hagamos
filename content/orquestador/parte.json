@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-22T02:41:36.849Z",
-  "fecha": "2026-12-21",
-  "hora": "23:41",
+  "generadoEn": "2026-12-22T15:24:13.639Z",
+  "fecha": "2026-12-22",
+  "hora": "12:24",
   "general": "🔴",
   "senales": [
     {
@@ -89,16 +89,16 @@
       "area": "Medición",
       "nombre": "Reporte de GA4 y Search Console (04:30)",
       "arregla": "workflow analytics-diario.yml (secretos GA_*)",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 32 h"
     },
     {
       "id": "redes-datos",
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🔴",
-      "nota": "sin correr hace 36 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "pinterest",
@@ -118,28 +118,13 @@
     }
   ],
   "turnos": {
-    "estado": "🟡",
-    "vencidos": 6,
-    "problemas": [
-      {
-        "fecha": "2026-12-21",
-        "hora": "08:00",
-        "stem": "2026-12-21-3",
-        "grave": false,
-        "falta": "salió 14 min tarde (threads)"
-      },
-      {
-        "fecha": "2026-12-21",
-        "hora": "20:30",
-        "stem": "2026-12-21-8",
-        "grave": false,
-        "falta": "salió 7 min tarde"
-      }
-    ]
+    "estado": "🟢",
+    "vencidos": 1,
+    "problemas": []
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "14/12 al 20/12: 93 % en hora (205 de 221; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 75 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "15/12 al 21/12: 94 % en hora (202 de 216; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 79 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -148,22 +133,22 @@
   "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1979 páginas sin problemas"
+    "nota": "2000 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 355 ms) · 1724 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 411 ms) · 1754 planes en la guía (piso 1000)"
   },
   "kpi": {
-    "estado": "🟡",
+    "estado": "🔴",
     "filas": [
       [
         "Sesiones (7 días)",
-        "194 (▼ 15 %)"
+        "194 (▲ 12 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "136 (▼ 26 %)"
+        "136 (▲ 11 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
@@ -171,7 +156,7 @@
       ],
       [
         "Permanencia promedio",
-        "209 s (▲ 12 %)"
+        "209 s (▲ 2 %)"
       ],
       [
         "Meta del mes",
@@ -208,59 +193,62 @@
     ],
     "alertas": [
       "Meta del mes fuera de ritmo: proyección 831 contra 2000.",
-      "Directo cayó 47 % contra la semana anterior."
+      "Directo cayó 47 % contra la semana anterior.",
+      "El reporte de GA4 tiene 32 h: la medición no está al día."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "931 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 5",
+    "nota": "949 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 8",
     "cuenta": {
-      "total": 931,
+      "total": 949,
       "stand-up": 16,
-      "Exposición": 46,
-      "Teatro": 132,
-      "Música": 598,
-      "Cine": 18,
-      "Danza": 9,
-      "Paseo": 10,
-      "Fiesta": 62,
-      "Otros": 9,
-      "Infantil": 13,
+      "Exposición": 56,
+      "Teatro": 126,
+      "Música": 578,
+      "Otros": 19,
+      "Paseo": 20,
+      "Deporte": 3,
+      "Danza": 12,
+      "Infantil": 21,
+      "Fiesta": 69,
+      "Cine": 13,
       "Gastronomía": 18,
-      "Deporte": 2,
       "Feria": 14
     }
   },
-  "pedidos": [],
+  "pedidos": [
+    "Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified. _(content/escapadas/bitacora.md)_"
+  ],
   "avisos": [],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
-      "estado": "🔴",
-      "atrasoMin": 330,
-      "nota": "tocaba 12-21 18:00 ART y no llegó (van 330 min); lo último fue 12-21 13:11"
+      "estado": "🟢",
+      "atrasoMin": 25,
+      "nota": "tocaba 12-22 03:30 ART; guardó 12-22 04:07, atraso 25 min"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
-      "estado": "🟢",
-      "atrasoMin": 15,
-      "nota": "tocaba 12-21 04:30 ART; guardó 12-21 04:48, atraso 15 min"
+      "estado": "🔴",
+      "atrasoMin": 471,
+      "nota": "tocaba 12-22 04:30 ART y no llegó (van 471 min); lo último fue 12-21 04:48"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 49,
-      "nota": "tocaba 12-21 06:00 ART; guardó 12-21 07:00, atraso 49 min"
+      "atrasoMin": 54,
+      "nota": "tocaba 12-22 06:00 ART; guardó 12-22 07:06, atraso 54 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 29,
-      "nota": "tocaba 12-21 00:20 ART; guardó 12-21 00:50, atraso 29 min"
+      "atrasoMin": 30,
+      "nota": "tocaba 12-22 00:20 ART; guardó 12-22 00:51, atraso 30 min"
     },
     {
       "id": "semanal",
@@ -274,7 +262,7 @@
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 12 h"
+      "nota": "subió hace 24 h"
     }
   ],
   "fallosRedes": {
@@ -283,18 +271,16 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-21 20:38.",
-    "hoy": 5,
-    "esperados": 5,
-    "ultimo": "2026-12-21 20:38",
+    "nota": "hoy 1/5 (tocaban 1 a las 12:24), último pin 2026-12-22 10:11.",
+    "hoy": 1,
+    "esperados": 1,
+    "ultimo": "2026-12-22 10:11",
     "errorsSeguidos": 0
   },
   "mediciones": {
-    "estado": "🟡",
-    "nota": "1 para mirar hoy o vencidas.",
-    "filas": [
-      "🟡 `citas-ias-lunes` (21/12, es hoy): Citas de IAs del lunes (se salteó el 14/12) → content/seo/citas-ias.md"
-    ]
+    "estado": "🟢",
+    "nota": "ninguna para hoy ni vencida.",
+    "filas": []
   },
   "vencimientos": {
     "estado": "🟢",
@@ -303,7 +289,7 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 100,
-    "nota": "100 líneas, dentro de la regla."
+    "lineas": 107,
+    "nota": "107 líneas, dentro de la regla."
   }
 }

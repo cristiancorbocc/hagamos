@@ -3,6 +3,26 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (22/12/2026 11:30) · corrida completa (martes: UX/UI)
+
+**Estado: 🔴 → 🟡** (de los 5 rojos, 3 quedaron resueltos y verificados; los otros 2, GA4 y el resumen semanal, ya tienen arreglo en el workflow y se verifican en su próxima corrida).
+
+- **Verificado de ayer:** `moldes-auto` armó los videos del 23 y el 24/12 (validate de los dos días da 0; la corrida de las 12:55 UTC falló en 4 cortes del 24, pero los rearmó la siguiente). `cobertura.mjs`: la cola de 24 h está completa. Pinterest 🟢. El sitio responde (630 ms la más lenta), con 1751 planes en la guía; el guardián recorrió 2000 páginas sin problemas. CI en verde desde las 12:57 UTC, así que la alarma «CI» se cierra sola.
+- **🔴 Reporte de GA4 sin correr hace 31 h** → lo resolví yo. Las 2 corridas (21/12 17:01 y 22/12 07:45 UTC) se cancelaron por el tope de 5 min durante el `checkout`, que bajaba ~1,7 GB de videos de `public/redes`. Ahora el checkout baja solo `scripts`, `src`, `content/analytics` y `content/orquestador`, y el tope es de 10 min. Lo probé sin secretos: `ga-report`, `busquedas` y `minutos-actions` arrancan con solo esas carpetas. Lo disparo a mano después del push. **A verificar:** `latest.json` con fecha 22/12.
+- **🔴 Alarma «Resumen semanal»** → lo resolví yo. GitHub disparó el cron del lunes a las 20:27 UTC, 12 h tarde. Para entonces el resumen ya había salido a mano: armó otro, volvió a mandar el mail y chocó al guardar. Ahora, si el cron llega tarde y el resumen del día ya está en main, no hace nada; a mano se puede rehacer igual. El gate de seguridad me hizo usar `$GITHUB_EVENT_NAME` en lugar de interpolar el evento.
+- **🔴 Alarma «Agenda diaria»** → `guardian-sitio` (70458e62). Bebop no nos prohíbe: su robots.txt dice `Allow: /`. A las 06:45 UTC el robots.txt no contestó y el importador lo tomó como prohibición. Ahora lo reintenta y da un mensaje propio. Además, «no deja leerla» pasa a contar como rechazo: aviso si la fuente ya está anotada, rojo si no. Complejo Teatral y Entradas BA vuelven a `ok`. `test:agenda` 642 en verde. La corrida de las 14:29 UTC ya salió en verde (30 planes de Bebop) y la alarma se cierra sola.
+- **🔴 Informe de datos de redes, 48 h** → `social-media-manager` (d6a4207e). Informe con fecha 22/12; el parte lo da en verde. **Threads, 79 % en hora:** el error 4279047 también saltaba al publicar, y ahí no se reintentaba. `threads.mjs` ahora rehace el contenedor (2 tests; 918 de redes en verde). Nochebuena: el 24/12 tenía 1 sola pieza a `/agenda/navidad` y la regla pide 2. Sumó la de las 15:30 (247e8a45; validate da 0 sin avisos). La cola del 25/12 todavía no existe, y es normal: la escribe la rutina del 24/12.
+- **Escapadas** → `curador-escapadas` (52771a23). Aplicó la corrección de Luján que había quedado pendiente ayer y sumó **Villa Lía** (130 km, 94 min). Escapadas: 71. tsc, `npm test` (2620) y check en verde.
+- **👤 viejo del peso del JS (guardián y Escapadas):** el JS inicial pesa 147,6 kB, por debajo del límite. Lo marqué resuelto en las 2 bitácoras. Nota: el límite lo subió a 152 kB la mejora diaria (DECISIONS); devolverlo a 150 sigue como deuda.
+- **Medición `citas-ias-lunes`:** la cerré con el dato del 21/12 (ChatGPT 0/17, AI Overviews 0/4). La próxima es el 28/12.
+- **Control del martes (UX/UI):** `npm run qa:flujos`, 17 recorridos en verde. Yo hice en el celular (Pixel 7) el recorrido agenda → Gratis → ficha («Antes que se pudra el corazón», CC Recoleta) → volver, en claro y en oscuro. La ficha tiene foto, Gratis, horario, Cómo llegar, WhatsApp y fuente oficial. La página de Año Nuevo se ve bien. Sin errores de JS ni trabas: nada para despachar. Detalle menor: en `/agenda/ano-nuevo`, «Compartir» queda solo en la segunda fila de botones; queda anotado.
+
+**Mejora del día (M-2212):** la medición al día. El checkout de `analytics-diario.yml` ahora es liviano. Meta: 7 de 7 días con `latest.json` de menos de 26 h y 0 corridas canceladas del 23 al 29/12. Línea base: 2 canceladas seguidas y 31 h sin datos.
+
+**A verificar (23:30 y mañana):** `latest.json` del 22/12 con la corrida manual; alarmas «Agenda diaria» y «CI» cerradas; Threads en hora en los turnos de hoy; el robots.txt de Bebop en la corrida de las 03:30; la cola del 25/12 escrita el 24/12 antes de las 06:00, con 2 piezas a `/agenda/navidad`.
+
+Nada nuevo para el dueño: sigue el PASO 0 de la rutina de redes (pendiente desde el 20/12; hoy el informe lo volvió a escribir a mano el manager).
+
 ## Orquestador (21/12/2026 11:30) · corrida completa (lunes: redes y marca)
 
 **Estado: 🔴 → 🟡** (los 2 rojos, despachados y resueltos; queda el amarillo de los videos de `moldes-auto`, que se ve en la próxima corrida del workflow).
