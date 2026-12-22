@@ -112,10 +112,12 @@
   "albus": "salta",
   "intro": {
    "lineas": [
-    "3 DATOS DE LA PIRÁMIDE",
+    "PIRÁMIDE DE MAYO",
+    "3 DATOS",
     "¿CUÁNTAS ACERTÁS?"
    ],
    "tiempos": [
+    0,
     "@intro:Tres",
     "@intro:Contá"
    ]
@@ -394,7 +396,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Pasás por la Pirámide? Tres datos. Contá cuántas acertás."
+     "texto": "¿Pasás por la Pirámide de Mayo, en Plaza de Mayo? Tres datos. Contá cuántas acertás."
     },
     {
      "k": "c1",
@@ -402,7 +404,8 @@
     },
     {
      "k": "v1",
-     "texto": "Verdad. De 1811."
+     "texto": "Verdad. De 1811.",
+     "minBeats": 4
     },
     {
      "k": "c2",
@@ -410,7 +413,8 @@
     },
     {
      "k": "v2",
-     "texto": "Mito. La rehicieron en 1856."
+     "texto": "Mito. La rehicieron en 1856.",
+     "minBeats": 4
     },
     {
      "k": "c3",
@@ -418,11 +422,13 @@
     },
     {
      "k": "v3",
-     "texto": "Mito. En 1912 la corrieron sesenta y tres metros."
+     "texto": "Mito. En 1912 la corrieron sesenta y tres metros.",
+     "minBeats": 4
     },
     {
      "k": "fin",
-     "texto": "¿Cuántas acertaste?"
+     "texto": "¿Cuántas acertaste?",
+     "minBeats": 3
     },
     {
      "k": "cierre",
