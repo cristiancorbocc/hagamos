@@ -442,5 +442,17 @@
     "url": "https://www.pinterest.com/pin/222787512813934629/",
     "sandbox": true,
     "at": "2026-12-22T15:39:41.746Z"
+  },
+  {
+    "clave": "/lugares/quinquela#b",
+    "path": "/lugares/quinquela",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "museos",
+    "id": "222787512813936851",
+    "url": "https://www.pinterest.com/pin/222787512813936851/",
+    "sandbox": true,
+    "at": "2026-12-22T18:13:07.151Z"
   }
 ]

@@ -108,5 +108,12 @@
   "experimento": {
     "hipotesis": "Una pieza atemporal de reserva sostiene el horario cuando la planificada no llega.",
     "cambio": "Reserva barrio-casa-rosada-kavanagh-congreso en lugar de la pieza planificada."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
   }
 }
