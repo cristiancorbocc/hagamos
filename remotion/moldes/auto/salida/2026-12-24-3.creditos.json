@@ -1,0 +1,54 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Casa Mínima.jpg"
+  },
+  "i2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Casa Mínima 2.jpg"
+  },
+  "i3": {
+   "medida": [
+    1594,
+    2400
+   ],
+   "autor": "empty007",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Buenos Aires - Flickr - empty007 (5).jpg"
+  },
+  "p1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Banfield",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "Calle Defensa - Plaza Dorrego.jpg"
+  },
+  "p2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Andrzej Otrębski",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Buenos Aires kamienica Defensa 1098.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Black Vortex",
+  "credito": "Música: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
