@@ -7,11 +7,12 @@ Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. L
 
 Desde el 21/12/2026:
 
-- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `entradasba-4gysyu` (hasta el 26/12/2026).
+- El Cascanueces: se ve `entradasba-45wxu0` (hasta el 27/12/2026); queda oculta `tba-5dc8ct` (hasta el 27/12/2026).
 - Colón para Niños: se ve `entradasba-w9u1l` (hasta el 22/12/2026); queda oculta `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026).
-- Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli: se ve `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026); queda oculta `teatrina-1trm47h` (hasta el 26/12/2026).
+- Filarmónica de Buenos Aires: 80 años: se ve `tba-cralhj` (hasta el 21/12/2026); queda oculta `cur-filarmonica-80-anos-colon` (hasta el 21/12/2026).
+- Cumbia Konex: se ve `tba-lrff1e` (hasta el 26/12/2026); queda oculta `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-1lmmoq2` (hasta el 21/12/2026).
-- Disney Celebra: una Navidad inolvidable: se ve `cur-disney-celebra-navidad-movistar-arena` (hasta el 23/12/2026); queda oculta `teatrina-f29q3m` (hasta el 22/12/2026).
+- Disney Celebra: Una Navidad Inolvidable: se ve `tba-1k8ldvn` (hasta el 23/12/2026); queda oculta `cur-disney-celebra-navidad-movistar-arena` (hasta el 23/12/2026).
 - Grito Sagrado: canciones indispensables del rock nacional: se ve `cur-grito-sagrado-bebop-2026` (hasta el 21/12/2026); queda oculta `teatrina-hu3z4t` (hasta el 21/12/2026).
 - Gingersoul: del soul clásico al funk contemporáneo: se ve `cur-gingersoul-bebop-2026` (hasta el 22/12/2026); queda oculta `bebop-club-ku86k9` (hasta el 22/12/2026).
 - Trío Sin Tiempo: New York Sessions, Vol. 2: se ve `cur-trio-sin-tiempo-new-york-sessions-bebop-2026` (hasta el 27/12/2026); queda oculta `teatrina-t1m4u2` (hasta el 26/12/2026).
@@ -32,8 +33,12 @@ Desde el 21/12/2026:
 - Espectáculo de tango en El Querandí: se ve `cur-tango-el-querandi` (hasta el 31/01/2027); queda oculta `teatrina-p2t3ck` (hasta el 21/12/2026).
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
-- Estelares: Constelación de canciones: se ve `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026); queda oculta `teatrina-gn8995` (hasta el 27/12/2026).
+- Estelares: se ve `tba-z5ornc` (hasta el 27/12/2026); queda oculta `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026).
+- La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-rkw4jf` (hasta el 24/12/2026).
+- Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-xc19h6` (hasta el 25/12/2026).
+- Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 27/12/2026).
 - La Bomba de Tiempo: se ve `konex-1n2me1z` (hasta el 22/02/2027); queda oculta `cur-la-bomba-de-tiempo-konex-2026` (hasta el 28/12/2026).
+- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-1vyf7xk` (hasta el 24/12/2026).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
 - Baglietto + Vitale en el Auditorio de Belgrano: se ve `cur-baglietto-vitale-auditorio-belgrano` (hasta el 26/12/2026); queda oculta `teatrina-1ai8tap` (hasta el 26/12/2026).
@@ -71,6 +76,8 @@ Desde el 21/12/2026:
 - Milonga La Chiflada: se ve `cur-milonga-milonga-la-chiflada` (hasta el 20/01/2027); queda oculta `hoymilonga-1g5el61` (hasta el 27/12/2026).
 - Milonga Sueño Porteño: se ve `cur-milonga-milonga-sueno-porteno` (hasta el 20/01/2027); queda oculta `hoymilonga-8ysxsw` (hasta el 27/12/2026).
 - Milonga de los Domingos: se ve `cur-milonga-milonga-de-los-domingos-el-beso` (hasta el 20/01/2027); queda oculta `hoymilonga-1ykged6` (hasta el 27/12/2026).
+- Una historia sencilla (ciclo Rutas salvajes): se ve `cur-una-historia-sencilla-recoleta-27-dic-2026` (hasta el 27/12/2026); queda oculta `entradasba-7ju4ty` (hasta el 27/12/2026).
+- Milonga de Campeones en la Casa de la Cultura: se ve `cur-milonga-de-campeones-casa-de-la-cultura-28-dic-2026` (hasta el 28/12/2026); queda oculta `hoymilonga-5y8jsz` (hasta el 28/12/2026).
 <!-- /repetidos -->
 
 
