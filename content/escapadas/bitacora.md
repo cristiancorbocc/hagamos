@@ -256,4 +256,12 @@ Re-verificada (en auto): Luján. Ámbito solo confirma la Basílica; sumé Wikip
 ### En avión
 Mendoza: mendoza.tur.ar confirma 200 bodegas y Aconcagua, pero no habla de vuelo directo; sin cambios (verified 11/12). Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía.
 
-Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified.
+Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified.
+
+## 2026-12-22 (segunda corrida, despacho del orquestador)
+
+Sumada: Villa Lía, partido de San Antonio de Areco (130 km, 94 min por OSRM; Nominatim -34.12317, -59.43046; banda `dia`). Fuentes abiertas hoy: Canal 26 (04/07/2026) e iProfesional (28/04/2026). Foto real mirada: `Entrada a Villa Lia.jpg` (Delotrooladoo, CC BY-SA 4.0), sin personas ni marcas. La API de Commons devolvió límite de pedidos: autor y licencia salieron de la ficha del archivo (en.wikipedia) y el WebP y el crédito se cargaron a mano, con el mismo formato del script.
+
+Corregida: Luján (pendiente de la mañana). Saqué la casa del Virrey, el primer tren y los paseos en bote; fuente de apoyo Wikipedia; verified 22/12. Ojo: Wikipedia sí nombra la Casa del Virrey como parte del Museo Colonial, así que se puede reponer.
+
+En avión sin cambio. Candidatas en auto: Pergamino (falta fuente oficial o de 2026).
