@@ -204,7 +204,7 @@ const MapaCiudad: React.FC<{ c: CorteG; m: MapaG; dur: number }> = ({ c, m, dur 
         );
       })}
       {f >= gr && (
-        <div style={{ position: 'absolute', top: 1150, width: '100%', textAlign: 'center', transform: `rotate(-6deg) scale(${interpolate(sello, [0, 1], [3, 1])})`, opacity: Math.min(1, sello * 3) }}>
+        <div style={{ position: 'absolute', top: Math.min(1150, 1570 - c.zonaAbajo) /* siempre arriba del subtítulo: en YouTube va 140 px más alto (21/12/2026) */, width: '100%', textAlign: 'center', transform: `rotate(-6deg) scale(${interpolate(sello, [0, 1], [3, 1])})`, opacity: Math.min(1, sello * 3) }}>
           <Cromatico fuerza={16}>
             <span style={{ display: 'inline-block', fontFamily: F, fontWeight: 900, fontSize: 100, letterSpacing: -4, color: TIN, background: SOL, padding: '4px 40px 16px', whiteSpace: 'nowrap', borderRadius: 22,
               boxShadow: '0 40px 100px rgba(0,0,0,0.6)' }}>{c.remate ?? 'LAS 3, GRATIS'}</span>
