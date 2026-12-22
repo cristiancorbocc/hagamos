@@ -52,6 +52,7 @@ describe('banco grande de Commons para redes', () => {
     expect(barrioSeguro({ ...f, cats: ['Las Violetas'] })).toBe('Almagro');
     expect(barrioSeguro({ ...f, lugar: 'las-violetas' })).toBe('Almagro');
     expect(barrioSeguro({ file: 'Avenida Belgrano 01.jpg', barrio: 'Belgrano', cats: ['Avenida Belgrano, Buenos Aires'] })).toBeNull();
+    expect(barrioSeguro({ file: 'Parroquia San Pedro González Telmo.jpg', barrio: 'Boedo', cats: ['Calle Humberto Primo, Buenos Aires'] })).toBeNull();
     const mal = leerBanco().fotos.filter((x: { barrio?: string }) => x.barrio && !barrioSeguro(x));
     expect(mal).toHaveLength(0);
   });

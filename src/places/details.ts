@@ -4104,11 +4104,11 @@ export const BARRIO_INTROS: Readonly<Record<string, string>> = {
   'San Telmo':
     'San Telmo es el barrio más antiguo de Buenos Aires: calles de adoquines, anticuarios, el Mercado de San Telmo, el Parque Lezama y, los domingos, la feria de la calle Defensa.',
   Monserrat:
-    'Monserrat es el casco histórico de la ciudad: la Plaza de Mayo, la Casa Rosada, el Cabildo, la Manzana de las Luces y el Café Tortoni sobre la Avenida de Mayo.',
+    'Monserrat es el casco histórico de la ciudad: la Plaza de Mayo, la Casa Rosada, el Cabildo, la Manzana de las Luces y, sobre la Avenida de Mayo, el Café Tortoni y el Palacio Barolo.',
   Caballito:
     'Caballito está en el centro geográfico de la ciudad: el Parque Centenario, el Museo de Ciencias Naturales y el Mercado del Progreso muestran la vida de barrio porteña.',
   Balvanera:
-    'Balvanera incluye el Abasto y el Congreso: el Palacio Barolo, el Museo Casa Carlos Gardel y la Ciudad Cultural Konex, entre el tango y la cultura alternativa.',
+    'Balvanera incluye el Abasto y el Congreso: la Confitería El Molino, el Museo Casa Carlos Gardel y la Ciudad Cultural Konex, entre el tango y la cultura alternativa.',
   'Puerto Madero':
     'Puerto Madero es el antiguo puerto reciclado: diques, docks de ladrillo, el Puente de la Mujer y, al lado, la Reserva Ecológica Costanera Sur, el mejor lugar para caminar junto al río.',
   Almagro:

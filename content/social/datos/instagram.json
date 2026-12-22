@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T13:33:25.655Z",
+  "fetchedAt": "2026-12-22T13:48:04.811Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 87,
@@ -11,18 +11,18 @@
       "id": "18145176694628082",
       "caption": "¿Fiestas y billetera flaca? Tres paseos gratis, sin pagar entrada.\n\nMartes 22: Avenida Melián, en Belgrano R, con tipas altísimas y mansiones de estilo inglés.\n",
       "comments_count": 0,
-      "like_count": 11,
+      "like_count": 12,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 280,
-        "views": 380,
+        "reach": 340,
+        "views": 424,
         "saved": 2,
         "shares": 18,
-        "total_interactions": 32,
-        "ig_reels_avg_watch_time": 6051,
-        "ig_reels_video_view_total_time": 1682194
+        "total_interactions": 33,
+        "ig_reels_avg_watch_time": 6098,
+        "ig_reels_video_view_total_time": 2073587
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 190,
-        "views": 238,
+        "reach": 193,
+        "views": 242,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 15417,
-        "ig_reels_video_view_total_time": 3083481
+        "ig_reels_avg_watch_time": 15893,
+        "ig_reels_video_view_total_time": 3226451
       }
     },
     {

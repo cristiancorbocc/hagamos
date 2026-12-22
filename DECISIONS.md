@@ -1,5 +1,19 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: cortes de TikTok del jueves 24/12 (22/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
+
+- Causa: la corrida de Moldes automáticos de las 06:24 (run 51021506256) armó los 6 principales, los 6 de YouTube y 2 de TikTok del 24/12, pero frenó 4 cortes de TikTok (`2026-12-24`, `-6`, `-7`, `-8`) porque sus guiones cortos no decían palabras que la composición usa como marca (mismo problema que el 22/12 y el 23/12): «Defensa» y «días» (Gratis y bueno), «vuelven» (Se termina), «Tres» y «2000» (Mito o verdad), «Desde» dos veces, «Plaza», «Abrió» y «táctiles» (Ciudad en números).
+- Arreglo (rama `redes/cortes-24-12`, PR 66, dueño 22/12: «Sumar»): se reescribieron solo esos 4 guiones de TikTok con los datos del principal. Controlado con un chequeo de marcas sobre los 18 guiones del 22 al 24/12 (da los mismos 4 errores que el robot y ninguno de más) y con la estimación de duración corregida por lo que midieron los cortes anteriores: todos bajo 35 s (el del museo, el más justo, ~32 s).
+- Los videos que sube el robot no disparan otra corrida: a las 09:45 los del 24/12 estaban armados en `salida/` pero ninguno en `public/redes/v/`.
+- 22/12 09:55: se despachó Moldes automáticos a mano (run 51062789779) y a las 10:02 pasó a la cola los 6 principales, los 6 de YouTube y los TikTok de `2026-12-24-3` y `-4` (commit 0a2bf4c). Los otros 4 TikTok entran cuando se sume este arreglo.
+- Pendiente (abierto desde el 21/12): que la rutina revise las marcas de cada corte antes de escribir la pieza. Sumarlo a `validate.mjs` tal cual frenaría la cola entera del día en `moldes-auto.yml`, no solo el corte.
+## Drive lleno y paquete para replicar en otra provincia (22/12/2026, dueño: «Ok. Pero debe ser actualizado con todas las mejoras que venimos haciendo»)
+
+- Causa: el respaldo diario copiaba `.git`, que pasó de 5 a 10,6 GB en 5 días; con 16,2 GB no entraba en los 15 GB de la cuenta (Drive + Gmail).
+- Ahora no copia `.git` (está en GitHub) ni temporales de video; `scripts/respaldo/sin-github.mjs` guarda los commits sin subir y los stash. Avisa en pantalla si pasa de 8 GB o queda menos de 1 GB libre.
+- Para compartir: solo el ZIP `che-hagamos-para-replicar.zip`, que `scripts/respaldo/paquete-provincias.mjs` rehace cada noche desde `main` (público, sin claves), con `NOVEDADES.md` de 30 días. La carpeta de respaldo es privada: tiene `.env.local`.
+- Los scripts corren desde `C:\Users\ACER\HAGAMOS_respaldo`: si se cambian en el repo, copiarlos ahí.
+
 ## Mejora diaria (22/12/2026)
 
 - **Lote revisado (10):** 7 guías (chicos, lluvia, pareja, verano, gratis, amigos sin gastar, Navidad; sin cambio de fecha, ver abajo) y 3 lugares (Club del Escape, Ecoparque, Escape Games) con fecha 22/12. Sin cambios de texto: lo no reconfirmable (Museo River; sedes de Club del Escape y Escape Games sin sitio oficial) quedó como estaba con su "confirmá" y una línea en `content/learnings-log.md`. Ecoparque: la Ciudad cobra entrada a turistas desde el 17/06/2026; no se puso precio.
@@ -9,6 +23,10 @@
 - **Peso, deuda cerrada el mismo día (22/12, tarea del dueño «Poner en verde el control de peso»):** la ficha de cada evento (`EventDetailPage`) se baja aparte, como las ideas: quien entra directo a una ficha la recibe antes de montar (`preloadRoute`, sin «Cargando…»); al pasar de la agenda a una ficha se baja ~3 kB. Junto con `datosPortada.ts` (otra conversación, mismo día), el JS inicial pasa de 149,3 a 144,8 kB y el límite vuelve a 150 kB en `scripts/check-size.mjs`: un límite más alto no lo decidió el dueño. El control general (`ci.yml`) pasó de 20 a 30 minutos de tope: el 22/12 las corridas sanas tardaban 19 a 21 min (descarga y pruebas de navegador lentas en GitHub) y se cortaban sin fallar nada.
 - **Prioridades del analista y blog:** no se tocaron hoy (el tiempo se fue en el peso y en la verificación). Sin artículos nuevos: menos y mejor. Sin propuesta aprobada para construir ni mejora de UX.
 - **Propuestas nuevas:** #47 Navidad con lluvia (planes bajo techo primero), #48 guía "Entre Navidad y Año Nuevo (26 al 30/12)", #49 video "Llueve hoy: 3 planes bajo techo". 👤 Para el dueño: elegir propuesta (Aprobado el #N).
+
+## 22/12/2026 — Qué barrio lleva una ficha
+
+El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_utiles?calle=…&altura=…`). Se mantiene otro solo si queda sobre una avenida límite o si Turismo de la Ciudad o el propio lugar lo nombran así (Monumental en Núñez, La Ventana en San Telmo, Casa de D10S en La Paternal). Las excepciones están en `src/places/barrioOficial.test.ts`.
 
 ## Redes: el circuito de aprendizaje se cierra solo (21/12/2026, dueño: «Sí, armalo»)
 
@@ -55,7 +73,8 @@
 - Quinta vuelta (dueño, a «¿arranco con esa primera tanda de Flickr y Coverr?»: «Sí, arrancá»): 189 fotos de Flickr con
   licencia libre, elegidas a mano de 610 en el navegador, con autor y licencia leídos en la página de cada una, y 10 cuadros de
   videos de Coverr. Sexta vuelta el mismo día (barrios flojos, «Sí, arrancá»): +65 fotos, y el barrio de una foto de Commons ya no
-  se hereda de una avenida (418 corregidas). Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
+  se hereda de una avenida (418 corregidas). 22/12, Almagro («Seguí buscando más fotos»): búsqueda por coordenadas dentro del límite
+  oficial del barrio, +61 fotos miradas una por una; Chacarita y Boedo, +81. El barrio tampoco se hereda de una calle (87 corregidas). Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
