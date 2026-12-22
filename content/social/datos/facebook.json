@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-21T23:46:57.678Z",
+  "fetchedAt": "2026-12-22T01:01:12.651Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112567963566504",
+      "createdAt": "2026-12-22T01:00:38+0000",
+      "url": "https://www.facebook.com/reel/1494104969595284/",
+      "text": "¿Mito o verdad? El colectivo nació en Buenos Aires en 1928 (verdad), el dulce de leche se inventó en Cañuelas en 1829 (mito:\nya se pedía en 1814) y la birome es",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112553251566504",
       "createdAt": "2026-12-21T23:37:28+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-18T23:32:06+0000",
       "url": "https://www.facebook.com/reel/1052887084517326/",
       "text": "¿Bombonera o Monumental? A: La Bombonera, desde 1940 en La Boca, con museo. B:\nEl Monumental, desde 1938 en Núñez, el estadio más grande de Sudamérica. Comentá ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111413809566504",
-      "createdAt": "2026-12-18T21:32:27+0000",
-      "url": "https://www.facebook.com/reel/1157660120497316/",
-      "text": "La Galería Güemes (1915) une Florida y San Martín y tiene un mirador que reabrió en 2013.\nEn su sexto piso vivió Saint-Exupéry. Más planes así: https://www.cheh",
       "reactions": 0,
       "comments": 0,
       "shares": 0

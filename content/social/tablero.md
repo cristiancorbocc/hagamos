@@ -1,18 +1,19 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-21 23:46 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 00:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-21 20:30 | San Isidro sin auto | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-21 18:30 | 3 planes que se terminan | – | 89 | 1 / 0 / 0 | 2.2 % | – | – | – |
-| 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 64 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | – | – | – | – | – | – |
+| 2026-12-21 20:30 | San Isidro sin auto | – | 22 | 1 / 0 / 0 | 13.6 % | – | – | – |
+| 2026-12-21 18:30 | 3 planes que se terminan | – | 108 | 1 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 67 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 101 | 0 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 187 | 1 / 1 / 0 | 3.7 % | – | – | – |
-| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 738 | 2 / 1 / 1 | 1.8 % | – | – | – |
+| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 193 | 1 / 1 / 0 | 3.6 % | – | – | – |
+| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 754 | 2 / 1 / 1 | 1.7 % | – | – | – |
 | 2026-12-20 20:30 | 3 planes gratis esta semana | – | 148 | 1 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-20 18:30 | El Planetario sin sufrir | – | 198 | 1 / 1 / 2 | 4.0 % | – | – | – |
-| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 188 | 0 / 0 / 0 | 4.3 % | – | – | – |
+| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 189 | 0 / 0 / 0 | 4.2 % | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 170 | 0 / 1 / 0 | 1.8 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 162 | 0 / 1 / 0 | 3.1 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |

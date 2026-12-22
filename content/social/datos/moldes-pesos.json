@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21",
+ "generado": "2026-12-22",
  "metrica": "rendimiento por pieza",
- "observaciones": 39,
+ "observaciones": 40,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -13,7 +13,7 @@
   "gratis-y-bueno": {
    "peso": 0.023,
    "n": 3,
-   "indice": 2.09,
+   "indice": 2.1,
    "estado": "explorar (pocos datos)"
   },
   "historia-detras": {
@@ -37,7 +37,7 @@
   "plan-segun-el-cielo": {
    "peso": 0.023,
    "n": 1,
-   "indice": 0.86,
+   "indice": 0.87,
    "estado": "explorar (pocos datos)"
   },
   "arma-tu-salida": {
@@ -47,7 +47,7 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.241,
+   "peso": 0.243,
    "n": 7,
    "indice": 1.02,
    "estado": "explotar"
@@ -55,19 +55,19 @@
   "barrio-que-no": {
    "peso": 0.023,
    "n": 2,
-   "indice": 1.02,
+   "indice": 1.03,
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.264,
-   "n": 5,
-   "indice": 1.13,
+   "peso": 0.258,
+   "n": 6,
+   "indice": 1.09,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.264,
+   "peso": 0.269,
    "n": 7,
-   "indice": 1.13,
+   "indice": 1.14,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -79,7 +79,7 @@
   "marca": {
    "peso": 0.023,
    "n": 8,
-   "indice": 0.47,
+   "indice": 0.48,
    "estado": "explorar (rinde menos)"
   }
  },
@@ -116,18 +116,18 @@
   },
   "Gratis": {
    "n": 4,
-   "seguidores": 9.4,
-   "indice": 1.86
+   "seguidores": 9.5,
+   "indice": 1.87
   },
   "Historia y datos": {
    "n": 8,
-   "seguidores": 7.9,
+   "seguidores": 8,
    "indice": 1.04
   },
   "Paseos": {
-   "n": 6,
-   "seguidores": 8.1,
-   "indice": 1.29
+   "n": 7,
+   "seguidores": 8.8,
+   "indice": 1.24
   },
   "Barrios": {
    "n": 1,
@@ -147,9 +147,9 @@
    "indice": 0.91
   },
   "noche": {
-   "n": 18,
-   "seguidores": 20.9,
-   "indice": 1.2
+   "n": 19,
+   "seguidores": 21.8,
+   "indice": 1.19
   }
  }
 }

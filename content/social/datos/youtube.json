@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-21T23:46:58.095Z",
+  "fetchedAt": "2026-12-22T01:01:13.037Z",
   "account": {
     "viewCount": "14494",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "118"
+    "videoCount": "119"
   },
   "videos": [
+    {
+      "id": "W0Xmhpy5EnY",
+      "title": "¿Mito o verdad porteño? 3 datos para la sobremesa #Shorts",
+      "publishedAt": "2026-12-22T01:00:41Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "-er4JJyylqo",
       "title": "San Isidro sin auto: 3 planes en tren desde Retiro #Shorts",
@@ -23,7 +34,7 @@
       "title": "3 planes que se terminan esta semana en Buenos Aires #Shorts",
       "publishedAt": "2026-12-21T21:34:46Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "13",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts",
       "publishedAt": "2026-12-21T15:31:05Z",
       "privacy": "public",
-      "viewCount": "24",
+      "viewCount": "28",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "Un ataúd egipcio en Monserrat: el museo de la UBA #Shorts",
       "publishedAt": "2026-12-21T11:01:24Z",
       "privacy": "public",
-      "viewCount": "16",
+      "viewCount": "21",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,8 +78,8 @@
       "title": "La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts",
       "publishedAt": "2026-12-21T01:00:25Z",
       "privacy": "public",
-      "viewCount": "47",
-      "likeCount": "0",
+      "viewCount": "73",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -78,7 +89,7 @@
       "title": "3 planes gratis en Buenos Aires esta semana #Shorts",
       "publishedAt": "2026-12-20T23:32:10Z",
       "privacy": "public",
-      "viewCount": "56",
+      "viewCount": "57",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -89,7 +100,7 @@
       "title": "El Planetario sin sufrir: cómo ir y sacar entradas #Shorts",
       "publishedAt": "2026-12-20T21:31:54Z",
       "privacy": "public",
-      "viewCount": "63",
+      "viewCount": "65",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -133,7 +144,7 @@
       "title": "La feria de Plaza Francia, sin sufrir #Shorts",
       "publishedAt": "2026-12-20T11:00:59Z",
       "privacy": "public",
-      "viewCount": "107",
+      "viewCount": "108",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "309",
       "likeCount": "3",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "iD7GldUqMfs",
-      "title": "La 9 de Julio mide 140 metros: ¿en cuántos semáforos la cruzás? #Shorts",
-      "publishedAt": "2026-12-19T01:02:03Z",
-      "privacy": "public",
-      "viewCount": "40",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

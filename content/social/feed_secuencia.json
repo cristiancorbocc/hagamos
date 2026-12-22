@@ -1,6 +1,6 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-22",
  "entradas": [
   {
    "stem": "2026-12-11-8",
@@ -924,7 +924,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-21T23:46:56.221Z"
+   "at": "2026-12-22T00:58:54.096Z"
   },
   {
    "stem": "2026-12-21",
@@ -938,7 +938,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-21T23:46:56.191Z"
+   "at": "2026-12-22T00:58:54.063Z"
   },
   {
    "stem": "2026-12-21-6",
@@ -952,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-21T23:46:56.453Z"
+   "at": "2026-12-22T01:01:11.507Z"
   },
   {
    "stem": "2026-12-21-7",
@@ -966,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-21T23:46:56.480Z"
+   "at": "2026-12-22T01:01:11.531Z"
   },
   {
    "stem": "2026-12-21-8",
@@ -980,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-21T23:46:56.507Z"
+   "at": "2026-12-22T01:01:11.562Z"
   },
   {
    "stem": "2026-12-21-4",
@@ -993,8 +993,8 @@
    "encuadre": "dividido",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-21T07:27:25.147Z"
+   "estado": "publicada",
+   "at": "2026-12-22T01:01:11.483Z"
   },
   {
    "stem": "2026-12-22-3",
