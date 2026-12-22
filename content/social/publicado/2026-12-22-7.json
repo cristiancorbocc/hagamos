@@ -32,6 +32,18 @@
     "huella": "chehagamos-2026-12-22-7",
     "texto_final": "Disney Celebra en el Movistar Arena (última función el miércoles 23), Vivaldi a la luz de las velas en el Teatro Margarita Xirgu (domingo 27) y la San Silvestre (jueves 31). Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: BugWarp (CC BY-SA 4.0), Banfield (CC BY-SA 2.5 ar), Rodseide (CC BY-SA 4.0), Green Mostaza (CC BY 4.0), Wikimedia Commons.",
     "link_final": "https://www.chehagamos.com/agenda",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-22-3 (2026-12-22)",
+    "at": "2026-12-22T21:34:17.723Z"
+  },
+  "stories": {
+    "ids": [
+      "17953672044363471"
+    ],
+    "at": "2026-12-22T21:35:09.917Z"
   }
 }
