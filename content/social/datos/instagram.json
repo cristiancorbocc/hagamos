@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T09:34:43.487Z",
+  "fetchedAt": "2026-12-22T09:52:37.849Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 86,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 161,
-        "views": 197,
+        "reach": 163,
+        "views": 198,
         "saved": 0,
         "shares": 1,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 13566,
-        "ig_reels_video_view_total_time": 2292758
+        "ig_reels_avg_watch_time": 13708,
+        "ig_reels_video_view_total_time": 2344121
       }
     },
     {
@@ -52,8 +52,8 @@
       "permalink": "https://www.instagram.com/reel/DhOdAejhy4_/",
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
-        "reach": 114,
-        "views": 129,
+        "reach": 115,
+        "views": 130,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
-        "reach": 104,
+        "reach": 105,
         "views": 120,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 6768,
-        "ig_reels_video_view_total_time": 731047
+        "ig_reels_avg_watch_time": 6734,
+        "ig_reels_video_view_total_time": 734082
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 245,
-        "views": 299,
+        "reach": 249,
+        "views": 303,
         "saved": 2,
         "shares": 2,
         "total_interactions": 11,
-        "ig_reels_avg_watch_time": 7328,
-        "ig_reels_video_view_total_time": 1898155
+        "ig_reels_avg_watch_time": 7249,
+        "ig_reels_video_view_total_time": 1906648
       }
     },
     {
