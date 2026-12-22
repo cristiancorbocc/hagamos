@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-22T09:52:40.468Z",
+  "fetchedAt": "2026-12-22T11:05:15.951Z",
   "account": {
     "viewCount": "14703",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "119"
+    "videoCount": "120"
   },
   "videos": [
+    {
+      "id": "KSh6O3OHEfc",
+      "title": "Belgrano R, Abasto y Palermo: 3 paseos gratis #Shorts",
+      "publishedAt": "2026-12-22T11:04:36Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "W0Xmhpy5EnY",
       "title": "¿Mito o verdad porteño? 3 datos para la sobremesa #Shorts",
@@ -23,7 +34,7 @@
       "title": "San Isidro sin auto: 3 planes en tren desde Retiro #Shorts",
       "publishedAt": "2026-12-21T23:37:39Z",
       "privacy": "public",
-      "viewCount": "7",
+      "viewCount": "6",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "El Edificio Kavanagh en números: 120 metros en Retiro #Shorts",
       "publishedAt": "2026-12-21T18:35:04Z",
       "privacy": "public",
-      "viewCount": "30",
+      "viewCount": "29",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts",
       "publishedAt": "2026-12-21T15:31:05Z",
       "privacy": "public",
-      "viewCount": "80",
+      "viewCount": "74",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "Un ataúd egipcio en Monserrat: el museo de la UBA #Shorts",
       "publishedAt": "2026-12-21T11:01:24Z",
       "privacy": "public",
-      "viewCount": "27",
+      "viewCount": "28",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "3",
       "likeCount": "0",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "r5gDQQXDeZo",
-      "title": "Buenos Aires tiene 48 barrios: ¿en cuántos estuviste? #Shorts",
-      "publishedAt": "2026-12-19T11:01:13Z",
-      "privacy": "public",
-      "viewCount": "310",
-      "likeCount": "3",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

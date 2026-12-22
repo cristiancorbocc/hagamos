@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-22T09:52:39.908Z",
+  "fetchedAt": "2026-12-22T11:05:15.558Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112749181566504",
+      "createdAt": "2026-12-22T11:04:32+0000",
+      "url": "https://www.facebook.com/reel/1531459565526576/",
+      "text": "Tres paseos gratis para las fiestas en Buenos Aires:\nla Avenida Melián en Belgrano R (martes 22), el fileteado porteño del Abasto (miércoles 23) y el Hipódromo ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112567963566504",
       "createdAt": "2026-12-22T01:00:38+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-19T01:01:43+0000",
       "url": "https://www.facebook.com/reel/1950358692623590/",
       "text": "La 9 de Julio mide 140 metros de ancho: 110 de calzada central y 30 de calles de costado.\nSu primer tramo, de cinco cuadras, se inauguró el 12 de octubre de 193",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111434107566504",
-      "createdAt": "2026-12-18T23:32:06+0000",
-      "url": "https://www.facebook.com/reel/1052887084517326/",
-      "text": "¿Bombonera o Monumental? A: La Bombonera, desde 1940 en La Boca, con museo. B:\nEl Monumental, desde 1938 en Núñez, el estadio más grande de Sudamérica. Comentá ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
