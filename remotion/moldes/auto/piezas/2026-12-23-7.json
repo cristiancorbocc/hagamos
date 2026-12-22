@@ -17,6 +17,15 @@
  "fotos": {
   "a1": {
    "file": "Autódromo Oscar y Juan Gálvez de la Ciudad de Buenos Aires.jpg"
+  },
+  "a2": {
+   "file": "Autodromo Buenos Aires.jpg"
+  },
+  "a3": {
+   "file": "Obras renovación Autódromo Galvez Buenos Aires.jpg"
+  },
+  "a4": {
+   "file": "Gran Premio Buenos Aires Shell 2025. Domingo. Carrera - 10.jpg"
   }
  },
  "segmentos": [
@@ -120,56 +129,56 @@
       "a": {
        "x": 0.5,
        "y": 0.5,
-       "w": 0.55
+       "w": 0.45
       },
       "b": {
        "x": 0.5,
-       "y": 0.46,
-       "w": 0.451
+       "y": 0.47,
+       "w": 0.378
       },
       "credito": "@credito:a1"
+     },
+     {
+      "src": "@foto:a2",
+      "a": {
+       "x": 0.68,
+       "y": 0.5,
+       "w": 0.41
+      },
+      "b": {
+       "x": 0.68,
+       "y": 0.47,
+       "w": 0.344
+      },
+      "credito": "@credito:a2"
      },
      {
       "src": "@foto:a1",
       "a": {
        "x": 0.35,
        "y": 0.5,
-       "w": 0.4
+       "w": 0.36
       },
       "b": {
        "x": 0.35,
-       "y": 0.46,
-       "w": 0.328
+       "y": 0.47,
+       "w": 0.302
       },
       "credito": "@credito:a1"
      },
      {
-      "src": "@foto:a1",
+      "src": "@foto:a2",
       "a": {
-       "x": 0.65,
+       "x": 0.55,
        "y": 0.5,
        "w": 0.4
       },
       "b": {
-       "x": 0.65,
-       "y": 0.46,
-       "w": 0.328
+       "x": 0.55,
+       "y": 0.47,
+       "w": 0.336
       },
-      "credito": "@credito:a1"
-     },
-     {
-      "src": "@foto:a1",
-      "a": {
-       "x": 0.5,
-       "y": 0.45,
-       "w": 0.32
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.41,
-       "w": 0.262
-      },
-      "credito": "@credito:a1"
+      "credito": "@credito:a2"
      }
     ],
     "tClaim": "@c1",
@@ -199,60 +208,60 @@
     "sello": "SOBRE UN BAÑADO",
     "planos": [
      {
-      "src": "@foto:a1",
+      "src": "@foto:a3",
       "a": {
-       "x": 0.5,
-       "y": 0.55,
-       "w": 0.5
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.42
       },
       "b": {
-       "x": 0.5,
-       "y": 0.51,
+       "x": 0.55,
+       "y": 0.47,
+       "w": 0.353
+      },
+      "credito": "@credito:a3"
+     },
+     {
+      "src": "@foto:a3",
+      "a": {
+       "x": 0.25,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.25,
+       "y": 0.47,
+       "w": 0.353
+      },
+      "credito": "@credito:a3"
+     },
+     {
+      "src": "@foto:a2",
+      "a": {
+       "x": 0.68,
+       "y": 0.5,
        "w": 0.41
       },
-      "credito": "@credito:a1"
-     },
-     {
-      "src": "@foto:a1",
-      "a": {
-       "x": 0.3,
-       "y": 0.45,
-       "w": 0.36
-      },
       "b": {
-       "x": 0.3,
-       "y": 0.41,
-       "w": 0.295
+       "x": 0.68,
+       "y": 0.47,
+       "w": 0.344
       },
-      "credito": "@credito:a1"
+      "credito": "@credito:a2"
      },
      {
-      "src": "@foto:a1",
+      "src": "@foto:a3",
       "a": {
        "x": 0.7,
-       "y": 0.55,
-       "w": 0.36
-      },
-      "b": {
-       "x": 0.7,
-       "y": 0.51,
-       "w": 0.295
-      },
-      "credito": "@credito:a1"
-     },
-     {
-      "src": "@foto:a1",
-      "a": {
-       "x": 0.5,
        "y": 0.5,
-       "w": 0.3
+       "w": 0.4
       },
       "b": {
-       "x": 0.5,
-       "y": 0.46,
-       "w": 0.246
+       "x": 0.7,
+       "y": 0.47,
+       "w": 0.336
       },
-      "credito": "@credito:a1"
+      "credito": "@credito:a3"
      }
     ],
     "tClaim": "@c2",
@@ -282,58 +291,58 @@
     "sello": "NO GANÓ",
     "planos": [
      {
-      "src": "@foto:a1",
+      "src": "@foto:a4",
       "a": {
-       "x": 0.5,
-       "y": 0.45,
-       "w": 0.5
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.41,
-       "w": 0.41
-      },
-      "credito": "@credito:a1"
-     },
-     {
-      "src": "@foto:a1",
-      "a": {
-       "x": 0.4,
-       "y": 0.55,
-       "w": 0.36
-      },
-      "b": {
-       "x": 0.4,
-       "y": 0.51,
-       "w": 0.295
-      },
-      "credito": "@credito:a1"
-     },
-     {
-      "src": "@foto:a1",
-      "a": {
-       "x": 0.6,
-       "y": 0.45,
-       "w": 0.36
-      },
-      "b": {
-       "x": 0.6,
-       "y": 0.41,
-       "w": 0.295
-      },
-      "credito": "@credito:a1"
-     },
-     {
-      "src": "@foto:a1",
-      "a": {
-       "x": 0.5,
+       "x": 0.34,
        "y": 0.5,
-       "w": 0.28
+       "w": 0.31
       },
       "b": {
-       "x": 0.5,
-       "y": 0.46,
-       "w": 0.23
+       "x": 0.34,
+       "y": 0.47,
+       "w": 0.29
+      },
+      "credito": "@credito:a4"
+     },
+     {
+      "src": "@foto:a4",
+      "a": {
+       "x": 0.32,
+       "y": 0.5,
+       "w": 0.31
+      },
+      "b": {
+       "x": 0.32,
+       "y": 0.47,
+       "w": 0.29
+      },
+      "credito": "@credito:a4"
+     },
+     {
+      "src": "@foto:a4",
+      "a": {
+       "x": 0.34,
+       "y": 0.5,
+       "w": 0.31
+      },
+      "b": {
+       "x": 0.34,
+       "y": 0.47,
+       "w": 0.29
+      },
+      "credito": "@credito:a4"
+     },
+     {
+      "src": "@foto:a1",
+      "a": {
+       "x": 0.6,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "b": {
+       "x": 0.6,
+       "y": 0.47,
+       "w": 0.319
       },
       "credito": "@credito:a1"
      }
