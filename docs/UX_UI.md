@@ -36,8 +36,9 @@ actualización: 06/12/2026.
    fila, "+ Sumar a mi salida" como texto y dos íconos de 44 px (mandar por WhatsApp, guardar); la fuente y las
    entradas, en la ficha. Una sola acción principal por bloque; las demás, texto o ícono.
 8. **Ficha**: datos clave (días y horarios, dónde, precio según la fuente) y enseguida las acciones, en este orden:
-   **Mandar al grupo por WhatsApp → Cómo llegar (Google Maps) → Ver fuente oficial** (o Entradas) → Guardar →
-   Agendar · **+ Sumar a mi salida**. En el celular, la **barra fija** `QuickActions` (Mandar al grupo + Cómo llegar) aparece pegada abajo solo
+   dos principales, **Entradas** (o Ver fuente oficial) y **Mandar al grupo**; después **Agregar a mi lista** y **Cómo
+   llegar**; agendar, compartir y la fuente, dentro de **Más** (22/12/2026, UX-09; dueño: «Si»). Es la única excepción a
+   "una sola principal por bloque". En el celular, la **barra fija** `QuickActions` (Mandar al grupo + Cómo llegar) aparece pegada abajo solo
    cuando esos botones no se ven y **las pestañas se esconden mientras tanto** (vuelven al subir); en la compu no existe.
 9. **Estados**: hover, foco visible (anillo `--focus`), activo (`scale(0.98)`), deshabilitado, cargando (texto
    "Cargando…", nunca un hueco) y vacío. Movimiento corto (180–220 ms) y apagado con `prefers-reduced-motion`.

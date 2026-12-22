@@ -2,7 +2,7 @@
 
 Recorrido de www.chehagamos.com en producción (celular 320 a 375 px, compu 1440 px, claro y oscuro), con Analytics bloqueado.
 Nota: **14/20** (accesibilidad 3, rendimiento 1, claro y oscuro 4, adaptación a pantallas 3, integridad 3). El guardián venía dando 18: sus controles no miden cuánto tarda la página en responder ni si un texto se sale de su tarjeta.
-Estado: **primera tanda hecha el 22/12/2026** (UX-01, 02, 04, 05, 06, 07, 08, 11 y 17). **UX-03 (buscador), UX-10 (sin resultados y 404) y UX-14 (títulos) también hechas el 22/12/2026.** El resto, sin empezar.
+Estado: **primera tanda hecha el 22/12/2026** (UX-01, 02, 04, 05, 06, 07, 08, 11 y 17). **UX-03 (buscador), UX-09 (botones de la ficha), UX-10 (sin resultados y 404) y UX-14 (títulos) también hechas el 22/12/2026.** El resto, sin empezar.
 
 ## Hallazgos
 

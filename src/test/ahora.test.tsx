@@ -112,10 +112,14 @@ describe('página propia por actividad', () => {
     expect(screen.getByText('Días y horarios')).toBeInTheDocument();
     expect(screen.getAllByText(/Teatro Regio/).length).toBeGreaterThan(0);
     expect(screen.getByText(/es una propuesta de teatro en Teatro Regio/)).toBeInTheDocument();
-    for (const name of [/^Entradas/, /^Mandar al grupo por WhatsApp/, /^Cómo llegar/, /^Ver fuente oficial/, /^Calendario del celular/, /^Google Calendar/]) {
+    for (const name of [/^Entradas/, /^Mandar al grupo por WhatsApp/, /^Cómo llegar/, /^Ver fuente oficial/, /^Agendar en el celular/, /^Agendar en Google Calendar/]) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument();
     }
-    expect(screen.getByText('Agendar')).toBeInTheDocument();
+    // UX-09: dos principales, dos secundarias y el resto en “Más” (Mi lista necesita AppState: lo mira qa:flujos).
+    const caja = document.querySelector('.event-actions')!;
+    expect([...caja.children].map((x) => x.textContent!.trim().replace(/:.*$/s, '').replace(/\s+/g, ' '))).toEqual(['Entradas', 'Mandar al grupo por WhatsApp', 'Cómo llegar', 'Más']);
+    expect(caja.querySelectorAll('.btn--primary')).toHaveLength(2);
+    expect(caja.querySelector('.acciones-mas')).not.toHaveAttribute('open');
     expect(screen.getByRole('link', { name: '← Volver' })).toHaveAttribute('href', '/agenda');
   });
 

@@ -260,6 +260,28 @@
   margin-bottom: var(--s3);
 }
 
+/* Acciones de la ficha de actividad en cualquier ancho: dos principales, dos secundarias y "Más" (UX-09, 22/12/2026). */
+.event-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 28rem;
+}
+.event-actions > .btn {
+  justify-content: center;
+  padding-inline: var(--s2);
+  text-align: center;
+}
+.event-actions > details {
+  grid-column: 1 / -1;
+}
+.event-actions > details > summary {
+  width: 100%;
+  justify-content: center;
+}
+.acciones-mas > .cal-menu-list {
+  width: auto;
+}
+
 /* Fichas a dos columnas en la compu: a la derecha, fija, la caja con fecha, lugar y acciones. */
 @media (min-width: 1024px) {
   .main > .detail.ficha,
@@ -299,7 +321,7 @@
     grid-template-columns: 1fr 1fr;
     gap: var(--s2);
   }
-  .ficha-caja .card-actions > .btn--primary,
+  .ficha-caja .card-actions:not(.event-actions) > .btn--primary,
   .ficha-caja .card-actions > .sumar-salida,
   .ficha-caja .card-actions > :not(.btn, details) {
     grid-column: 1 / -1;

@@ -203,9 +203,16 @@ const FLUJOS = [
       const href = await page.locator('.event-card .card-link').first().getAttribute('href');
       await open(page, origin, href);
       const labels = await page.locator('.event-actions > a, .event-actions > button').evaluateAll((els) => els.map((e) => e.textContent.trim()));
-      check(labels[0]?.startsWith('Mandar al grupo por WhatsApp'), `la primera acción es "${labels[0]}"`);
-      check(labels[1]?.startsWith('Cómo llegar'), `la segunda acción es "${labels[1]}"`);
-      check(labels.some((l) => /^(Entradas|Ver fuente oficial)/.test(l)), 'falta "Ver fuente oficial" o "Entradas"');
+      check(/^(Entradas|Ver fuente oficial)/.test(labels[0] ?? ''), `la primera acción es "${labels[0]}"`);
+      check(labels[1]?.startsWith('Mandar al grupo'), `la segunda acción es "${labels[1]}"`);
+      check(labels.some((l) => l.startsWith('Cómo llegar')), 'falta "Cómo llegar"');
+      check(labels.length === 4, `hay ${labels.length} acciones a la vista en vez de 4`);
+      const mas = page.locator('.event-actions .acciones-mas > summary');
+      if (await mas.count()) {
+        await mas.click();
+        await page.locator('.acciones-mas .share-menu > summary').click();
+        await page.locator('.acciones-mas .share-menu a').first().waitFor({ timeout: 10_000 });
+      }
     },
   },
   {
