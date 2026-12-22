@@ -423,16 +423,25 @@ export const ESPERAS_LINK_MS = [30000, 60000, 90000, 120000, 150000];
 /** @param {string} msg */
 export const esLinkInvalido = (msg) => /Invalid Link Attachment|4279047/i.test(msg);
 
-/** @param {string} uid @param {Record<string, any>} payload @param {string | undefined} token @param {(ms: number) => Promise<any>} sleep */
-async function crearContenedor(uid, payload, token, sleep) {
-  for (let i = 0; ; i++) {
+// RED-02 (22/12/2026): en los turnos del 19, 20 y 21/12 el mismo 4279047 llegó al PUBLICAR el contenedor, no al crearlo: no
+// se reintentaba y Threads salía en la corrida siguiente (+12 a +16 min; 79 % en hora en la semana). Ahora también se espera
+// y se arma otro contenedor. Las esperas se comparten entre crear y publicar, así el total no pasa de ESPERAS_LINK_MS.
+/** @param {Record<string, any>} payload @param {unknown} e @param {{ n: number }} usadas @param {(ms: number) => Promise<any>} sleep */
+async function esperarTarjeta(payload, e, usadas, sleep) {
+  const msg = e instanceof Error ? e.message : String(e);
+  if (!payload.link_attachment || !esLinkInvalido(msg) || usadas.n >= ESPERAS_LINK_MS.length) return false;
+  await sleep(ESPERAS_LINK_MS[usadas.n++]);
+  return true;
+}
+
+/** @param {string} uid @param {Record<string, any>} payload @param {string | undefined} token @param {(ms: number) => Promise<any>} sleep @param {{ n: number }} usadas */
+async function crearContenedor(uid, payload, token, sleep, usadas) {
+  for (;;) {
     try {
       const { id } = await th(`/${uid}/threads`, { method: 'POST', form: payload, token });
       return id;
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      if (!payload.link_attachment || !esLinkInvalido(msg) || i >= ESPERAS_LINK_MS.length) throw e;
-      await sleep(ESPERAS_LINK_MS[i]);
+      if (!(await esperarTarjeta(payload, e, usadas, sleep))) throw e;
     }
   }
 }
@@ -445,9 +454,9 @@ export const CONTENEDORES_NUEVOS = 2;
 /** @param {string} msg */
 export const esContenedorPerdido = (msg) => /Media Not Found|4279009|cannot be found|EXPIRED/i.test(msg);
 
-/** @param {string} uid @param {any} prep @param {string | undefined} token @param {(ms: number) => Promise<any>} sleep */
-async function armarYPublicar(uid, prep, token, sleep) {
-  const creation = await crearContenedor(uid, prep.payload, token, sleep);
+/** @param {string} uid @param {any} prep @param {string | undefined} token @param {(ms: number) => Promise<any>} sleep @param {{ n: number }} usadas */
+async function armarYPublicar(uid, prep, token, sleep, usadas) {
+  const creation = await crearContenedor(uid, prep.payload, token, sleep, usadas);
   for (let i = 0; ; i++) {
     const { status, error_message } = await th(`/${creation}`, { form: { fields: 'status,error_message' }, token });
     if (status === 'FINISHED') break;
@@ -467,13 +476,15 @@ export async function publicarThreads(prep, { env = process.env, sleep = (/** @t
   const token = env.THREADS_ACCESS_TOKEN;
   const uid = TH_CUENTA;
   let id;
-  for (let vuelta = 0; ; vuelta++) {
+  const usadas = { n: 0 };
+  for (let perdidos = 0; ; ) {
     try {
-      id = await armarYPublicar(uid, prep, token, sleep);
+      id = await armarYPublicar(uid, prep, token, sleep, usadas);
       break;
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      if (!esContenedorPerdido(msg) || vuelta >= CONTENEDORES_NUEVOS) throw e;
+      if (esContenedorPerdido(msg) && perdidos < CONTENEDORES_NUEVOS) perdidos++;
+      else if (!(await esperarTarjeta(prep.payload, e, usadas, sleep))) throw e;
     }
   }
   const { permalink } = await th(`/${id}`, { form: { fields: 'permalink' }, token }).catch(() => ({}));

@@ -1,34 +1,34 @@
-# Informe de datos de redes, 2026-12-20 (domingo)
+# Informe de datos de redes, 2026-12-22 (martes)
 
-Fuentes: `instagram.json`, `tiktok.json`, `youtube.json`, `facebook.json`, `threads.json` (13:45 UTC del 20/12), `analytics/latest.json` (13:40 UTC; llega hasta el 19/12), `postmortem.md` y `LEARNINGS.md` regenerados hoy. Cuentas chicas (IG 81 seguidores): todo es **exploración**; menos de 3 publicaciones por grupo es pista. Informe anterior: 18/12 (el del 19/12 y el de hoy a las 06:00 no corrieron: ver bitácora del orquestador).
+Fuentes: `instagram.json`, `tiktok.json`, `youtube.json`, `facebook.json`, `threads.json` (13:48 UTC del 22/12), `postmortem.md` y `LEARNINGS.md` regenerados hoy. **`analytics/latest.json` está viejo** (21/12 07:47 UTC, llega al 20/12; el robot de GA4 se cortó dos veces por tiempo): lo del sitio va con ese corte. Todo es **exploración**: menos de 3 publicaciones por grupo es pista. Informe anterior: 20/12.
 
-## 1. Ganadores y perdedores (48 h o más)
-- Instagram (prom. 384 vistas): 18/12 08:00 "3 planes culturales gratis" 1616 (+320 %, 93 interacciones, 18 guardados, 9 compartidos; índice 92,4, el mayor de la cuenta); 18/12 20:30 "¿Bombonera o Monumental?" 772 (+101 %, parcial). Perdedores: "La 9 de Julio: 140 metros" 145 (-62 %), "El mirador de la Galería Güemes" 130 (-66 %), "90 Bares Notables" 129 (-66 %); 17/12 20:30 -82 %.
-- TikTok (prom. 169 vistas en las de 48 h): todo "placas"; 12:30 y 08:00 arriba (234 y 231), 22:00 abajo (83).
-- 19/12: piezas aún parciales (191 vistas en IG, 3 en TikTok); no se juzgan.
-- Facebook y Threads: sin interacciones medibles.
+## 1. Ganadores y perdedores (48 h o más: del 18/12 22:00 al 20/12 08:00)
+- Instagram, alcance (promedio 152, n=8 con el 18/12 22:00): ganan "El Rosedal" 19/12 22:00 271 (+78 %) y "48 barrios" 172 (+13 %); pierden "1913: el primer subte" 111 (-27 %) y "¿MALBA o Bellas Artes?" 113 (-26 %). Guardados 0 a 2 y compartidos 0 a 1 en todas.
+- TikTok (promedio 241, n=10, `postmortem.md`): "¿Bombonera o Monumental?" 461 y "La 9 de Julio" 455 arriba; "¿MALBA o Bellas Artes?" 29 (-88 %).
+- YouTube: "1913: el primer subte" 271 vistas; "¿MALBA o Bellas Artes?" 28 y "¿Colón o Cervantes?" 30 quedan abajo.
+- Facebook y Threads: sin interacciones medibles y sin comentarios sin responder en ninguna red.
+- Parciales a mirar: "3 paseos gratis para las fiestas" (22/12 08:00) con 442 de alcance, 18 compartidos y 4 guardados en 3 h; "La Rivadavia: 35 km" (20/12 22:00) 757 de alcance.
 
-## 2. Por formato, horario, pilar y estilo (TikTok, n=10)
-- Formato: todo placas, sin comparación. Los moldes de video no tienen aún 6 piezas con datos: el motor de formatos solo informa.
-- Horario: 12:30 234 (n=1), 08:00 231 (n=2), 18:30 196 (n=2), 20:30 160 (n=2), 15:30 118 (n=1), 22:00 83 (n=2, -51 %). En IG también manda el 08:00 (índice 32,7, n=3). Pista.
-- Pilar: Escapadas 331 (n=1), Comer y beber 210 (n=2); Marca 83 (n=2) pierde.
-- Estilo: noche 180 (n=5), naranja 168 (n=3), papel 145 (n=2): empatan.
-- Voz (cierre/perfil): sin datos suficientes.
+## 2. Por molde, horario y voz (48 h o más, IG alcance / TikTok / YouTube)
+- sin-sufrir (n=3 en IG): 193 / 176 (n=1) / 112. ciudad-numeros (n=3): 136 / 455 (n=1) / 271 (n=1). a-o-b (n=2 en IG): 114 / 209 (n=3) / 29 (n=2).
+- Horario en TikTok: 18:30 346, 20:30 299, 22:00 296, 15:30 176, 08:00 164, 12:30 29 (1 o 2 piezas por turno). El 22:00 ya no queda abajo (el 20/12 daba -51 %).
+- Voz (`LEARNINGS.md`): cierre "mandaselo" 2,5 (n=8) contra "te-tiramos" 0,5 (n=6); perfil entusiasta 2,3 (n=3) contra charla 0,7 (n=6).
+- En 28 días, los que más rinden: "3 planes de Navidad gratis" 174,8, "3 planes gratis este finde" 134,8, "3 planes culturales gratis" 92,4 (índice de la cuenta: 6,1).
 
 ## 3. Tres decisiones para hoy
-1. Molde y gancho: más "gratis-y-bueno" y número/lista (índice 48,2, n=2); menos ciudad-numeros (1,4, n=1). Duración 25 a 40 s (19,2, n=7) mejor que 40 s o más (3,9, n=3).
-2. Horario: priorizar lo de más seguidores en el 08:00; el 22:00 queda como exploración (-51 %, n=2).
-3. Navidad: la fecha trae gente al sitio (`/agenda/fin-de-ano` 12 sesiones al 92 % de interacción en total; `/agenda/gratis` 12). Cada día, al menos 1 pieza de Navidad o fin de año con "link en el perfil" (hoy el 21/12 y el 22/12 tenían 0 de 6).
+1. "Gratis + fecha + tres planes" se mantiene en la primera franja: es el mejor grupo (índice 134, n=3) y el de hoy arrancó con 18 compartidos. Medirlo a las 48 h (24/12).
+2. a-o-b solo con una rivalidad que la gente discuta (Bombonera o Monumental: 18 comentarios). Museos y teatros quedaron abajo en IG y YouTube (n=2): no repetir ese par a las 12:30.
+3. **El 25/12 todavía no tiene ninguna pieza en la cola** (las 6 reservas validan para Navidad). Escribirlas a más tardar el 24/12 a las 06:00, con 2 a `/agenda/navidad` (el 24/12 lleva 1 de 6 y la regla pide 2).
 
-## 4. Visitas al sitio
-- Mes: 492 sesiones en 19 días (24,6 % de la meta de 2.000; ritmo 7 días 27/día; proyección 816; necesita 126/día: fuera de meta).
-- Canales: Organic Search 289, Direct 155, Organic Social 42.
-- Personas desde Argentina por red: WhatsApp 5 (4 con interacción, 180 s), Instagram 3 (2, 41 s), Facebook 1, Threads 1. Con 1616 de alcance la mejor pieza de IG trajo 2 a 3 personas: el alcance no se convierte en visita.
-- Vara "visitas que se quedan" por pieza: 0 a 1 (`LEARNINGS.md`: una sola pieza con persona atribuida, Threads del 06/12).
+## 4. Visitas al sitio (corte 20/12)
+- Mes: 523 sesiones en 20 días (26,2 % de la meta de 2.000; ritmo 7 días 28/día; proyección 831; necesita 135/día: fuera de meta).
+- Canales: Organic Search 304, Direct 165, Organic Social 43.
+- Personas desde Argentina por red (28 días): WhatsApp 5 (4 con interacción, 180 s), Instagram 3 (2, 41 s), Facebook 1, Threads 1.
+- Vara "visitas que se quedan" por pieza: sigue sin atribución (una sola pieza con persona, Threads del 06/12).
 
 ## 5. El sitio como destino
-- Llegada: `/` 136 sesiones (84 % con interacción), `/agenda/feriado-8-de-diciembre` 78 (92 %), `/blog/piletas-en-buenos-aires-para-pasar-el-dia` 20 (95 %), `/agenda/fin-de-ano` 12 (83 %), `/agenda/gratis` 12 (92 %), `/agenda/diciembre-2026` 9 (78 %). Las páginas de agenda con fecha retienen mejor: mandar ahí.
-- Sin resultados: 2 búsquedas en `/buscar` y 1 en `/mapa`; muy pocas para sacar ideas.
+- Llegada: `/` 142 sesiones (85 % con interacción), `/agenda/feriado-8-de-diciembre` 78 (92 %), `/blog/piletas-en-buenos-aires-para-pasar-el-dia` 21 (90 %), `/agenda/gratis` 14 (86 %), `/agenda/fin-de-ano` 12 (83 %), `/agenda/diciembre-2026` 11 (82 %). Mandar a páginas de agenda con fecha.
+- Sin resultados: 2 en `/buscar` y 1 en `/mapa`; muy pocas para sacar ideas.
 
 ## 6. Marcador semanal
-No es lunes: sin marcador.
+No es lunes: sin marcador (el del 21/12 no se escribió).

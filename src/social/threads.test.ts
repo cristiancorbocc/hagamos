@@ -252,6 +252,37 @@ describe('Threads: reintento por "Invalid Link Attachment" (orquestador, 14/12/2
     expect(esperado).toBeGreaterThan(90000);
   });
 
+  it('RED-02 (22/12): si el link es inválido al publicar, espera, arma otro contenedor y sale', async () => {
+    let contenedores = 0;
+    let publicaciones = 0;
+    vi.stubGlobal('fetch', async (u: URL | string, init?: { method?: string }) => {
+      const url = String(u);
+      if (url.endsWith('/threads') && init?.method === 'POST') return resp({ id: `c${++contenedores}` });
+      if (/\/c\d/.test(url)) return resp({ status: 'FINISHED' });
+      if (url.endsWith('/threads_publish')) return ++publicaciones < 3 ? resp(linkInvalido, false) : resp({ id: 'p1' });
+      return resp({ permalink: 'https://www.threads.com/@chehagamos/post/x' });
+    });
+    const esperas: number[] = [];
+    const r = await publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async (ms: number) => { esperas.push(ms); } });
+    vi.unstubAllGlobals();
+    expect(r.id).toBe('p1');
+    expect(contenedores).toBe(3);
+    expect(esperas).toEqual((ESPERAS_LINK_MS as number[]).slice(0, 2));
+  });
+
+  it('RED-02 (22/12): al publicar tampoco espera para siempre', async () => {
+    let esperado = 0;
+    vi.stubGlobal('fetch', async (u: URL | string, init?: { method?: string }) => {
+      const url = String(u);
+      if (url.endsWith('/threads') && init?.method === 'POST') return resp({ id: 'c1' });
+      if (url.includes('/c1')) return resp({ status: 'FINISHED' });
+      return resp(linkInvalido, false);
+    });
+    await expect(publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async (ms: number) => { esperado += ms; } })).rejects.toThrow(/Invalid Link/);
+    vi.unstubAllGlobals();
+    expect(esperado).toBe((ESPERAS_LINK_MS as number[]).reduce((a, b) => a + b, 0));
+  });
+
   it('después de los reintentos, el error sigue saliendo', async () => {
     vi.stubGlobal('fetch', async () => resp(linkInvalido, false));
     await expect(publicarThreads(prep, { env: { THREADS_ACCESS_TOKEN: 't' }, sleep: async () => {} })).rejects.toThrow();

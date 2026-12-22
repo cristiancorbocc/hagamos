@@ -214,3 +214,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. IG: "3 planes gratis este finde" 1604 vistas (+416 %, 114 interacciones) y "3 planes de Navidad gratis" 1520 (+389 %); prom. 311. Impulso pagado sin confirmar.
 2. TikTok: estilo noche 130 vistas (n=5, -26 %), "Plan para hoy" 112 (n=3, -37 %); naranja 320 (n=2).
 3. Sitio: 431 sesiones en 17 días (21,6 % de 2.000; proyección 753). Organic Social 37; IG trajo 2 sesiones con ~1600 de alcance. Falta `utm_content`.
+
+## 2026-12-22 (redes-datos, martes; lo escribió social-media-manager)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico).
+1. "3 paseos gratis para las fiestas" (hoy 08:00): IG 442 de alcance y 18 compartidos en 3 h (promedio de 48 h: 152). Parcial.
+2. a-o-b de museos y teatros abajo: MALBA IG 113, TikTok 29, YouTube 28; Colón YouTube 30 (n=2). Bombonera sigue arriba (18 comentarios).
+3. El 25/12 no tiene piezas en la cola; el 24/12 manda 1 de 6 a `/agenda/navidad` (la regla pide 2).
