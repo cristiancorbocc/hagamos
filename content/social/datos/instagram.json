@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T22:02:14.624Z",
+  "fetchedAt": "2026-12-22T22:30:31.802Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 88,
@@ -11,18 +11,18 @@
       "id": "17918730480561895",
       "caption": "¿Sin plan para esta semana? Tres cosas que se terminan y no vuelven.\n\nMiércoles 23: la última función de Disney Celebra, en el Movistar Arena (Villa Crespo).\nDo",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhRBwCltzJy/",
       "timestamp": "2026-12-22T21:33:38+0000",
       "insights": {
-        "reach": 1,
-        "views": 9,
+        "reach": 69,
+        "views": 96,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 1629,
-        "ig_reels_video_view_total_time": 1629
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 3932,
+        "ig_reels_video_view_total_time": 275289
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 25,
-        "views": 38,
+        "reach": 30,
+        "views": 40,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 3799,
-        "ig_reels_video_view_total_time": 102579
+        "ig_reels_avg_watch_time": 4047,
+        "ig_reels_video_view_total_time": 125486
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 574,
-        "views": 619,
+        "reach": 577,
+        "views": 624,
         "saved": 5,
         "shares": 18,
         "total_interactions": 38,
-        "ig_reels_avg_watch_time": 5836,
-        "ig_reels_video_view_total_time": 3361689
+        "ig_reels_avg_watch_time": 5843,
+        "ig_reels_video_view_total_time": 3389337
       }
     },
     {
@@ -89,7 +89,7 @@
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
         "reach": 256,
-        "views": 320,
+        "views": 322,
         "saved": 0,
         "shares": 1,
         "total_interactions": 10,
