@@ -1,0 +1,25 @@
+{
+  "guion": "aa59c49a4a791ada",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4560726,
+  "seconds": 32.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-20",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Funky Chunk», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-22T01:52:48.696Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "ed13a4d30eb9b4b23388ce42c6dc06beeced1f6e03b8f6dda55212c9b107e3f4"
+}
