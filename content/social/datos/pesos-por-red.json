@@ -1370,7 +1370,7 @@
     "gratis-y-bueno": {
      "peso": 0.023,
      "n": 4,
-     "indice": 0.66,
+     "indice": 0.67,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -1404,9 +1404,9 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.228,
+     "peso": 0.227,
      "n": 8,
-     "indice": 1.23,
+     "indice": 1.22,
      "estado": "explotar"
     },
     "barrio-que-no": {
@@ -1416,15 +1416,15 @@
      "estado": "explorar (pocos datos)"
     },
     "sin-sufrir": {
-     "peso": 0.266,
+     "peso": 0.265,
      "n": 8,
-     "indice": 1.46,
+     "indice": 1.45,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.275,
+     "peso": 0.277,
      "n": 9,
-     "indice": 1.51,
+     "indice": 1.52,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -1473,7 +1473,7 @@
     },
     "Gratis": {
      "n": 8,
-     "seguidores": 1518,
+     "seguidores": 1527,
      "indice": 1.39
     },
     "¿Adiviná dónde es?": {
@@ -1484,12 +1484,12 @@
     "Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 1.79
+     "indice": 1.78
     },
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.79
+     "indice": 2.78
     },
     "Hoy": {
      "n": 1,
@@ -1634,7 +1634,7 @@
     "Villa Devoto": {
      "n": 1,
      "seguidores": 62,
-     "indice": 0.88
+     "indice": 0.87
     },
     "Historia": {
      "n": 1,
@@ -1653,29 +1653,29 @@
     },
     "Historia y datos": {
      "n": 10,
-     "seguidores": 1772,
-     "indice": 1.33
+     "seguidores": 1797,
+     "indice": 1.34
     },
     "Paseos": {
      "n": 10,
-     "seguidores": 2359,
-     "indice": 1.7
+     "seguidores": 2361,
+     "indice": 1.69
     },
     "Barrios": {
      "n": 1,
      "seguidores": 295,
-     "indice": 1.35
+     "indice": 1.34
     }
    },
    "turnos": {
     "noche": {
      "n": 50,
-     "seguidores": 6172,
+     "seguidores": 6205,
      "indice": 1
     },
     "tarde": {
      "n": 36,
-     "seguidores": 4635,
+     "seguidores": 4638,
      "indice": 1.04
     },
     "mañana": {
@@ -1728,12 +1728,12 @@
     "sin-molde × Comer": {
      "n": 2,
      "seguidores": 734,
-     "indice": 1.79
+     "indice": 1.78
     },
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.79
+     "indice": 2.78
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1878,7 +1878,7 @@
     "sin-molde × Villa Devoto": {
      "n": 1,
      "seguidores": 62,
-     "indice": 0.88
+     "indice": 0.87
     },
     "ciudad-numeros × Plan para hoy": {
      "n": 1,
@@ -1932,8 +1932,8 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 4,
-     "seguidores": 196,
-     "indice": 0.65
+     "seguidores": 205,
+     "indice": 0.66
     },
     "mito-o-verdad × Historia y datos": {
      "n": 1,
@@ -1952,8 +1952,8 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 8,
-     "seguidores": 1754,
-     "indice": 1.56
+     "seguidores": 1779,
+     "indice": 1.58
     },
     "sin-sufrir × Paseos": {
      "n": 6,
@@ -1963,11 +1963,11 @@
     "barrio-que-no × Barrios": {
      "n": 1,
      "seguidores": 295,
-     "indice": 1.35
+     "indice": 1.34
     },
     "a-o-b × Paseos": {
      "n": 4,
-     "seguidores": 987,
+     "seguidores": 989,
      "indice": 1.57
     }
    }
