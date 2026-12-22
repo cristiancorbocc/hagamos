@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: el MARQ con nombre completo en los cortes del 24/12 (22/12/2026, regla del dueño del 22/12 en `BRIEF_AGENTE.md`: «El nombre completo, siempre»)
+
+- Revisados los 18 videos del 24/12 con la regla: solo el de las 18:30 (`2026-12-24-7`, molde «¿Mito o verdad?») no la cumple en TikTok («Tres del MARQ») ni en YouTube («Tres cosas del MARQ», sin dónde queda). El Cabildo (20:30) ya dice «Cabildo… sobre la Plaza de Mayo» en las tres versiones; los demás moldes no son de un solo lugar.
+- Cambio propuesto (rama `redes/marq-nombre-24-12`, espera el sí del dueño): la primera frase de TikTok y YouTube dice «Museo de Arquitectura y Diseño» (nombre de la fuente de la pieza). Para no pasar los topes se acortaron el cierre de los dos («chehagamos punto com») y una frase de YouTube («el antiguo tanque de Retiro»). Estimado con lo medido el 22/12: TikTok ~31 s (tope 35), YouTube ~42 s (tope 45). Se borraron sus dos videos para que el robot los rearme.
+- No se agregó `"nombre"`: con el campo puesto, el control exige el nombre también al principal, que dice «del MARQ, en Retiro» y ya está en la cola. El cartel del gancho («3 DATOS DEL MARQ») es común a las tres versiones y no se tocó.
+
 ## Redes: cortes de TikTok del jueves 24/12 (22/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - Causa: la corrida de Moldes automáticos de las 06:24 (run 51021506256) armó los 6 principales, los 6 de YouTube y 2 de TikTok del 24/12, pero frenó 4 cortes de TikTok (`2026-12-24`, `-6`, `-7`, `-8`) porque sus guiones cortos no decían palabras que la composición usa como marca (mismo problema que el 22/12 y el 23/12): «Defensa» y «días» (Gratis y bueno), «vuelven» (Se termina), «Tres» y «2000» (Mito o verdad), «Desde» dos veces, «Plaza», «Abrió» y «táctiles» (Ciudad en números).

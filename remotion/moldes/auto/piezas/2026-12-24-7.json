@@ -371,7 +371,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Un museo en un tanque? Tres del MARQ. Contá cuántas acertás."
+     "texto": "¿Un museo en un tanque? Tres del Museo de Arquitectura y Diseño. Contá cuántas acertás."
     },
     {
      "k": "c1",
@@ -410,7 +410,7 @@
     },
     {
      "k": "cierre",
-     "texto": "El MARQ. chehagamos punto com"
+     "texto": "chehagamos punto com"
     }
    ]
   },
@@ -419,7 +419,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Un museo adentro de un tanque de agua? Tres cosas del MARQ. Contá cuántas acertás."
+     "texto": "¿Un museo en un tanque de agua? Tres cosas del Museo de Arquitectura y Diseño. Contá cuántas acertás."
     },
     {
      "k": "c1",
@@ -440,7 +440,7 @@
     {
      "k": "v2",
      "minBeats": 3,
-     "texto": "Verdad. Es el antiguo tanque de agua de Retiro, de 1915."
+     "texto": "Verdad. Es el antiguo tanque de Retiro, de 1915."
     },
     {
      "k": "c3",
@@ -459,7 +459,7 @@
     },
     {
      "k": "cierre",
-     "texto": "Más lugares en chehagamos punto com"
+     "texto": "chehagamos punto com"
     }
    ]
   }
