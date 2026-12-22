@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { selectBuildCatalog, shouldIncludeDrafts } from './src/content/selectCatalog.ts';
+import { interesDePortada, vistasDePortada } from './src/events/datosPortada.ts';
 
 const CATALOG_SOURCES = [
   fileURLToPath(new URL('./content/missions_seed.json', import.meta.url)),
@@ -32,12 +33,27 @@ function catalogPlugin(includeDrafts: boolean): Plugin {
   };
 }
 
+/** Achica los datos de robots que baja cada visita (src/events/datosPortada.ts). Solo al armar el sitio. */
+function datosPortadaPlugin(): Plugin {
+  return {
+    name: 'hagamos-datos-portada',
+    apply: 'build',
+    enforce: 'pre',
+    transform(code, id) {
+      const file = id.replaceAll('\\', '/');
+      if (file.endsWith('/content/agenda/interes.json')) return { code: JSON.stringify(interesDePortada(JSON.parse(code))), map: null };
+      if (file.endsWith('/content/analytics/latest.json')) return { code: JSON.stringify(vistasDePortada(JSON.parse(code))), map: null };
+      return undefined;
+    },
+  };
+}
+
 // `npm run dev` y `npm run build:drafts` (--mode drafts) muestran borradores con etiqueta.
 // `npm run build` (producción) NUNCA incluye borradores en el bundle.
 export default defineConfig(({ command, mode }) => {
   const includeDrafts = shouldIncludeDrafts(command, mode);
   return {
-    plugins: [react(), catalogPlugin(includeDrafts)],
+    plugins: [react(), catalogPlugin(includeDrafts), datosPortadaPlugin()],
     define: {
       __INCLUDE_DRAFTS__: JSON.stringify(includeDrafts),
       // Día del armado en Buenos Aires (AAAA-MM-DD): elige qué anuncios salen, igual en el HTML y en el navegador.

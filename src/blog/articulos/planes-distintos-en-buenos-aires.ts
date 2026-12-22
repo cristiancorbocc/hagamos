@@ -76,6 +76,7 @@ const post: Post = {
       ],
     },
     { type: 'placesWhere', kinds: ['Juegos'], limit: 8 },
+    { type: 'cta', to: '/blog/bares-tematicos-y-ocultos-en-buenos-aires', label: 'Bares temáticos y ocultos, por barrio' },
     { type: 'cta', to: '/lugares', label: 'Ver todos los lugares y experiencias' },
     { type: 'cta', to: '/agenda', label: 'Ver qué hay esta semana en la ciudad' },
     { type: 'cta', to: '/ideas', label: 'Armar un plan con amigos' },
