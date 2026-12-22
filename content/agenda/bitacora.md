@@ -7,7 +7,7 @@ Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. L
 
 Desde el 22/12/2026:
 
-- El cascanueces, por el Ballet Estable del Teatro Colón: se ve `cur-el-cascanueces-colon-2026` (hasta el 29/12/2026); queda oculta `entradasba-4gysyu` (hasta el 26/12/2026).
+- El Cascanueces: se ve `entradasba-45wxu0` (hasta el 27/12/2026); queda oculta `tba-5dc8ct` (hasta el 27/12/2026).
 - Colón para Niños: se ve `entradasba-w9u1l` (hasta el 22/12/2026); queda oculta `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026).
 - Cumbia Konex: se ve `tba-lrff1e` (hasta el 26/12/2026); queda oculta `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-x3nx8z` (hasta el 28/12/2026).

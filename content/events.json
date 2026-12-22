@@ -424,6 +424,32 @@
     ]
   },
   {
+    "id": "tba-5dc8ct",
+    "title": "El Cascanueces",
+    "description": "A partir del 17 de diciembre, el Ballet Estable del Teatro Colón concluye su temporada 2026 con «El cascanueces», el gran clásico navideño de Piotr Ilich Chaikovski. Con coreografía de Silvia Bazilis, diseño de escenografía de Gastón Joubert y vestuario de Gino Bogani, este entrañable y pintoresco relato retorna al escenario del Teatro Colón.",
+    "category": "Danza",
+    "venue": "Teatro Colón",
+    "address": "Cerrito 618",
+    "barrio": "San Nicolás",
+    "lat": -34.6010633,
+    "lng": -58.3830937,
+    "free": null,
+    "start": "2026-12-21",
+    "end": "2026-12-27",
+    "schedule": "Martes, miércoles y sábado, 20 h. Domingo, 17 h.",
+    "sourceUrl": "https://teatrocolon.org.ar/produccion/el-cascanueces-2/",
+    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
+    "sourceLicense": "CC BY 2.5 AR",
+    "fetchedAt": "2026-12-22",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      6
+    ]
+  },
+  {
     "id": "tba-nkl4vy",
     "title": "Exposición \"Bosques Umbral\"",
     "description": "El Moderno te espera con esta exhibición que reúne a artistas que exploran el diseño, la ciencia ficción y la inteligencia artificial, creando propuestas que reinterpretan el paisaje desde perspectivas ecotécnicas y cosmovisiones inspiradas en la diáspora indígena. Estará en el Museo Moderno hasta agosto del año próximo, no te la pierdas.",
@@ -1235,31 +1261,6 @@
     ]
   },
   {
-    "id": "entradasba-4gysyu",
-    "title": "El Cascanueces",
-    "description": "",
-    "category": "Danza",
-    "venue": "Teatro Colón",
-    "address": "Tucumán 1171",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-22",
-    "end": "2026-12-26",
-    "schedule": "mar 22/12, mié 23/12 y sáb 26/12, 20:00 h. Confirmá en Entradas BA.",
-    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d",
-    "sourceName": "Entradas BA",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-22",
-    "days": [
-      "2026-12-22",
-      "2026-12-23",
-      "2026-12-26"
-    ],
-    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d"
-  },
-  {
     "id": "hoymilonga-1fv862",
     "title": "El Entrerriano",
     "description": "Milonga para bailar tango en Asociación Entrerriana Gral. Urquiza.",
@@ -1388,7 +1389,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "hoymilonga-kbth0c",
@@ -1772,7 +1773,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/589a6c83-035b-402c-9d3d-841b2587f9b4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "hoymilonga-bxchop",
@@ -1876,32 +1877,6 @@
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
     "fetchedAt": "2026-12-22"
-  },
-  {
-    "id": "entradasba-1a68gjk",
-    "title": "Visita Cementerio de la Recoleta",
-    "description": "",
-    "category": "Paseo",
-    "venue": "Cementerio de la Recoleta",
-    "address": "Junín 1760",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-22",
-    "end": "2026-12-25",
-    "schedule": "mar 22/12, mié 23/12, jue 24/12 y vie 25/12, 09:00 h. Confirmá en Entradas BA.",
-    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9",
-    "sourceName": "Entradas BA",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-22",
-    "days": [
-      "2026-12-22",
-      "2026-12-23",
-      "2026-12-24",
-      "2026-12-25"
-    ],
-    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9"
   },
   {
     "id": "teatrina-n79qb2",
@@ -2091,7 +2066,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "hoymilonga-j3ty4s",
@@ -2386,7 +2361,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/0650eb7b-a21c-4f79-897a-20ce19820ca5",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "livepass-zduoqd",
@@ -2584,25 +2559,6 @@
     "fetchedAt": "2026-12-21"
   },
   {
-    "id": "tba-1kfktor",
-    "title": "Superluna de Navidad",
-    "description": "La superluna de Navidad es un fenómeno astronómico que ocurre cuando la luna llena coincide con su mayor acercamiento a la Tierra, por lo que se la puede apreciar ligeramente más grande y brillante de lo habitual.Te invitamos a disfrutar de una subida nocturna al mirador de la Torre Monumental . Se cancela por lluvia.",
-    "category": "Otros",
-    "venue": "Torre Monumental",
-    "address": "Juana Manso 50",
-    "barrio": "Puerto Madero",
-    "lat": -34.5985635,
-    "lng": -58.3639193,
-    "free": null,
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "schedule": "Miércoles 23, 19:30 h.",
-    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/b1a1599e-2c70-4d1d-9b01-5a238b6bde78",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-22"
-  },
-  {
     "id": "entradasba-f6h51s",
     "title": "Superluna de Navidad. Subida nocturna al mirador de la Torre Monumental",
     "description": "",
@@ -2719,6 +2675,32 @@
     "fetchedAt": "2026-12-21"
   },
   {
+    "id": "entradasba-1a68gjk",
+    "title": "Visita Cementerio de la Recoleta",
+    "description": "",
+    "category": "Paseo",
+    "venue": "Cementerio de la Recoleta",
+    "address": "Junín 1760",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-23",
+    "end": "2026-12-26",
+    "schedule": "mié 23/12, jue 24/12, vie 25/12 y sáb 26/12, 09:00 h. Confirmá en Entradas BA.",
+    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9",
+    "sourceName": "Entradas BA",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-22",
+    "days": [
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26"
+    ],
+    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9"
+  },
+  {
     "id": "entradasba-13b43bj",
     "title": "Visita Guiada en Museo Quinquela",
     "description": "",
@@ -2767,6 +2749,26 @@
       "2026-12-26"
     ],
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53"
+  },
+  {
+    "id": "flashpass-1pax3l1",
+    "title": "📿 TANNTRA COSTANERA",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Crëta Costanera",
+    "address": "Avenida Costanera Rafael Obligado 6151, Ciudad Autónoma de Buenos Aires, Argentina",
+    "barrio": "",
+    "lat": -34.5505577,
+    "lng": -58.42806719999999,
+    "free": null,
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "schedule": "jue 24/12, 23:55 h. Entradas en Flashpass.",
+    "sourceUrl": "https://events.flashpass.com.ar/eventos/tanntra-costanera-christmas-edition-2412-9920",
+    "sourceName": "Flashpass",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-22",
+    "ticketUrl": "https://events.flashpass.com.ar/eventos/tanntra-costanera-christmas-edition-2412-9920"
   },
   {
     "id": "flashpass-1rg7xy6",
@@ -3266,6 +3268,25 @@
     ]
   },
   {
+    "id": "hoymilonga-1bvnwk6",
+    "title": "Zorzal Cultural Fiestas de Fin Año",
+    "description": "Milonga para bailar tango en El Zorzal Cultural.",
+    "category": "Música",
+    "venue": "El Zorzal Cultural",
+    "address": "Zelaya 3002",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "schedule": "jue 24/12, 23:59 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511109/Zorzal-Cultural-Fiestas-de-Fin-Ano",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-22"
+  },
+  {
     "id": "hoymilonga-1mobnjr",
     "title": "45 y 15",
     "description": "Milonga para bailar tango en Espacio Riobamba.",
@@ -3320,7 +3341,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "hoymilonga-16t0rfk",
@@ -3377,7 +3398,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/d9dc7a93-aaef-4143-8387-560f27998003",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "hoymilonga-19n60d3",
@@ -4972,25 +4993,6 @@
     "fetchedAt": "2026-12-22"
   },
   {
-    "id": "hoymilonga-1vpy8m",
-    "title": "Milonga del Recuerdo",
-    "description": "Milonga para bailar tango en Sunderland Club.",
-    "category": "Música",
-    "venue": "Sunderland Club",
-    "address": "Lugones 3161",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "schedule": "sáb 26/12, 21:30 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505973/Milonga-del-Recuerdo",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-22"
-  },
-  {
     "id": "hoymilonga-6tm07j",
     "title": "Milonga en la Ribera",
     "description": "Milonga para bailar tango en Club 343.",
@@ -5046,6 +5048,26 @@
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
     "fetchedAt": "2026-12-22"
+  },
+  {
+    "id": "flashpass-1d1tt08",
+    "title": "Moscu Garden - OPEN AIR",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Moscu Buenos Aires",
+    "address": "Moscu Buenos Aires, Avenida Costanera Rafael Obligado, Ciudad Autónoma de Buenos Aires, Argentina",
+    "barrio": "",
+    "lat": -34.549797,
+    "lng": -58.4280738,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "schedule": "sáb 26/12, 23:55 h. Entradas en Flashpass.",
+    "sourceUrl": "https://events.flashpass.com.ar/eventos/on-costanera-sabado-26-diciembre-moscu-buenos-aires-1750",
+    "sourceName": "Flashpass",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-22",
+    "ticketUrl": "https://events.flashpass.com.ar/eventos/on-costanera-sabado-26-diciembre-moscu-buenos-aires-1750"
   },
   {
     "id": "teatrina-mtneyx",
@@ -5960,6 +5982,26 @@
     "ticketUrl": "https://livepass.com.ar/events/laura-leguiza-quinteto-en-ccnu"
   },
   {
+    "id": "flashpass-8za686",
+    "title": "Lea Igounet en Kauai",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Kauai Bar",
+    "address": "Manzoni 201, Ciudad Autónoma de Buenos Aires, Argentina",
+    "barrio": "",
+    "lat": -34.64005,
+    "lng": -58.49916979999999,
+    "free": null,
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "schedule": "dom 27/12, 21:00 h. Entradas en Flashpass.",
+    "sourceUrl": "https://events.flashpass.com.ar/eventos/lea-igounet-en-kauai-4489",
+    "sourceName": "Flashpass",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-22",
+    "ticketUrl": "https://events.flashpass.com.ar/eventos/lea-igounet-en-kauai-4489"
+  },
+  {
     "id": "hoymilonga-1rsyf1x",
     "title": "Los Sensibleros",
     "description": "Milonga para bailar tango en Parque de la Estación (Perón y Agüero).",
@@ -6452,7 +6494,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-kuj92q",
@@ -6490,7 +6532,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "hoymilonga-rp0vxy",
@@ -6901,7 +6943,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5b204eba-c1df-445e-a383-c41a7364a4b4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "bebop-club-50iqio",
@@ -6920,7 +6962,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-1mvd0rb",
@@ -7209,26 +7251,6 @@
     "fetchedAt": "2026-12-21"
   },
   {
-    "id": "flashpass-oz1ox6",
-    "title": "New Year 27 - Moscu & Creta Buenos Aires",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Moscu Buenos Aires",
-    "address": "Moscu Buenos Aires, Avenida Costanera Rafael Obligado, Ciudad Autónoma de Buenos Aires, Argentina",
-    "barrio": "",
-    "lat": -34.549797,
-    "lng": -58.4280738,
-    "free": null,
-    "start": "2026-12-31",
-    "end": "2026-12-31",
-    "schedule": "jue 31/12, 23:55 h. Entradas en Flashpass.",
-    "sourceUrl": "https://events.flashpass.com.ar/eventos/new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-1701",
-    "sourceName": "Flashpass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-21",
-    "ticketUrl": "https://events.flashpass.com.ar/eventos/new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-1701"
-  },
-  {
     "id": "venti-1fcpbh3",
     "title": "NYE TECHNO EDITION: MATADOR (live) @ BALI, 2GTHR 31/12",
     "description": "",
@@ -7285,6 +7307,26 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-21",
     "ticketUrl": "https://events.flashpass.com.ar/eventos/the-factory-techno-external-new-year-9276"
+  },
+  {
+    "id": "flashpass-my7jj3",
+    "title": "UNIVERSITARIA - New Year 27 - Moscu & Creta Buenos Aires",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Moscu Buenos Aires",
+    "address": "Moscu Buenos Aires, Avenida Costanera Rafael Obligado, Ciudad Autónoma de Buenos Aires, Argentina",
+    "barrio": "",
+    "lat": -34.549797,
+    "lng": -58.4280738,
+    "free": null,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "jue 31/12, 23:55 h. Entradas en Flashpass.",
+    "sourceUrl": "https://events.flashpass.com.ar/eventos/universitaria-new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-copia-7703",
+    "sourceName": "Flashpass",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-22",
+    "ticketUrl": "https://events.flashpass.com.ar/eventos/universitaria-new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-copia-7703"
   },
   {
     "id": "teatrina-1ilcrxl",
@@ -7360,7 +7402,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-1vd2wwc",
@@ -7417,7 +7459,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-14elzwh",
@@ -7645,7 +7687,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/773c5067-5036-41f1-a4dc-ecca6040ca0c",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-fcpvqi",
@@ -7854,7 +7896,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/87c6bc30-7731-4ebf-a1d6-4110d3cf09c2",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-1jim2a5",
@@ -8310,7 +8352,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/348a49a7-a036-4972-a2a5-485c5a9eb7be",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-ig429n",
@@ -8462,7 +8504,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/67660117-202c-434d-9952-62a77848cdce",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-12nh39s",
@@ -9014,7 +9056,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c9eb211c-7aa0-461c-bbc8-e4628db84350",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-10os8a0",
@@ -9147,7 +9189,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/63caed83-1017-4859-a246-778d836ca635",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "bebop-club-1pieohg",
@@ -9166,7 +9208,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/b34a656c-4045-489a-9263-c58213742951",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "allaccess-130ihz8",
@@ -9626,7 +9668,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/3587037a-0423-4f70-a974-d1ad1a922759",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "livepass-18ns7xu",
@@ -10087,7 +10129,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/fba9900e-d8d7-4b10-adb6-bbc49c0521ba",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "bebop-club-1o4lxim",
@@ -10106,7 +10148,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-54p1xz",
@@ -10354,7 +10396,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/feba042f-cd94-403f-9675-825b9248038b",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "livepass-ug9iib",
@@ -11330,7 +11372,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5403c985-3a40-4cdf-b26f-e6ceba828898",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "pl-14afqi3",
@@ -11475,7 +11517,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/685f815d-dc91-4188-b178-64d22b12a5c8",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-13stvk7",
@@ -11648,7 +11690,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c6c8c1ea-6148-4539-aa2a-1d9e6ed3f86e",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "venti-fn63i",
@@ -11955,7 +11997,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/4abe74ac-6128-4626-bc93-7575033db8dc",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-oyqqgo",
@@ -12298,7 +12340,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/090ede67-e8c6-4062-a532-4a0367efad4e",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-b8b63h",
@@ -12606,7 +12648,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/505afab5-038d-4480-a772-820204de937d",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-u95b6q",
@@ -12854,7 +12896,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c5cbb0a6-2e7f-4edf-b6fa-e1bdaf02a36a",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-21"
+    "fetchedAt": "2026-12-22"
   },
   {
     "id": "teatrina-msjk1i",
