@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 10 · score 8.36
+- voz elena · ALWAYS_ON · pruebas 10 · score 5.71
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -81,7 +81,7 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica alcance, envíos y guardados · n=123
-  - Rinde: moldes gratis-y-bueno (4.33, n=4); temas Gratis (6.35, n=8) · Marca (1.24, n=3) · Paseos (1.24, n=11); turnos noche (1.39, n=57) · mañana (1.18, n=23); gancho número / lista (~341).
+  - Rinde: moldes gratis-y-bueno (4.32, n=4); temas Gratis (6.35, n=8) · Marca (1.24, n=3) · Paseos (1.24, n=11); turnos noche (1.39, n=57) · mañana (1.18, n=23); gancho número / lista (~341).
   - Cambiar: moldes ciudad-numeros (0.51, n=9) · a-o-b (0.6, n=8) · escapada-sin-auto (0.65, n=2); temas San Telmo (0.47, n=5) · Palermo (0.55, n=6) · ¿Adiviná dónde es? (0.57, n=3); molde × tema a evitar sin-molde × San Telmo (0.47, n=5).
 - **Facebook** · métrica interacciones · n=1
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho sin comparar.

@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-22T11:03:13.145Z",
+  "fetchedAt": "2026-12-22T11:15:55.335Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 86,
     "follows_count": 2,
-    "media_count": 126
+    "media_count": 127
   },
   "media": [
+    {
+      "id": "18145176694628082",
+      "caption": "¿Fiestas y billetera flaca? Tres paseos gratis, sin pagar entrada.\n\nMartes 22: Avenida Melián, en Belgrano R, con tipas altísimas y mansiones de estilo inglés.\n",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
+      "timestamp": "2026-12-22T11:03:49+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18114451448244735",
       "caption": "Tres cosas que juraste que eran porteñas. ¿Cuántas acertás?\n\n1. El colectivo nació acá: VERDAD (24/9/1928, unos taxistas desde Primera Junta).\n2. El dulce de le",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 171,
-        "views": 207,
+        "reach": 172,
+        "views": 210,
         "saved": 0,
         "shares": 1,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 14061,
-        "ig_reels_video_view_total_time": 2517023
+        "ig_reels_avg_watch_time": 14281,
+        "ig_reels_video_view_total_time": 2570735
       }
     },
     {
@@ -53,7 +71,7 @@
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
         "reach": 115,
-        "views": 130,
+        "views": 132,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
@@ -88,31 +106,31 @@
       "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
-        "reach": 105,
+        "reach": 106,
         "views": 121,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 6734,
-        "ig_reels_video_view_total_time": 734082
+        "ig_reels_avg_watch_time": 6674,
+        "ig_reels_video_view_total_time": 734184
       }
     },
     {
       "id": "17939530305144412",
       "caption": "¿Semana de rutina? En Monserrat hay un museo con un ataúd egipcio de verdad.\n\n1. Andá por lo raro: arte plumario del Chaco, cerámica y tejidos andinos.\n2. Buscá",
       "comments_count": 0,
-      "like_count": 7,
+      "like_count": 8,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 267,
-        "views": 320,
+        "reach": 270,
+        "views": 322,
         "saved": 2,
         "shares": 2,
-        "total_interactions": 11,
-        "ig_reels_avg_watch_time": 7068,
-        "ig_reels_video_view_total_time": 1986226
+        "total_interactions": 12,
+        "ig_reels_avg_watch_time": 7145,
+        "ig_reels_video_view_total_time": 2029444
       }
     },
     {
@@ -364,74 +382,6 @@
         "ig_reels_avg_watch_time": 4982,
         "ig_reels_video_view_total_time": 657654
       }
-    },
-    {
-      "id": "18130639192687547",
-      "caption": "¿Bombonera o Monumental? Acá no hay empate. Sin tibios.\n\nA: La Bombonera, en La Boca desde 1940, con museo abajo de la tribuna.\nB: El Monumental, en Núñez desde",
-      "comments_count": 8,
-      "like_count": 17,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhG8DNeBb8S/",
-      "timestamp": "2026-12-18T23:31:22+0000",
-      "insights": {
-        "reach": 682,
-        "views": 784,
-        "saved": 0,
-        "shares": 2,
-        "total_interactions": 27,
-        "ig_reels_avg_watch_time": 11141,
-        "ig_reels_video_view_total_time": 7776437
-      },
-      "comments": [
-        {
-          "id": "17879586924637953",
-          "text": "C el \"coloso\" Marcelo bielsa",
-          "timestamp": "2026-12-19T19:48:49+0000",
-          "answered": false
-        },
-        {
-          "id": "18208373482379093",
-          "text": "A A OBVIO LA BOMBONERA",
-          "timestamp": "2026-12-19T18:23:25+0000",
-          "answered": false
-        },
-        {
-          "id": "18117563098879851",
-          "text": "River y river lcdlgrr🤍❤️🤍🐓🐔",
-          "timestamp": "2026-12-19T17:57:26+0000",
-          "answered": false
-        },
-        {
-          "id": "18119939026845339",
-          "text": "Bombonera",
-          "timestamp": "2026-12-19T16:35:22+0000",
-          "answered": false
-        },
-        {
-          "id": "17999820738108026",
-          "text": "El estidio de river se creo en el 36 , y es mejor",
-          "timestamp": "2026-12-19T16:10:25+0000",
-          "answered": false
-        },
-        {
-          "id": "18655893778026716",
-          "text": "River",
-          "timestamp": "2026-12-19T16:04:24+0000",
-          "answered": false
-        },
-        {
-          "id": "17971561734081468",
-          "text": "La bombonera",
-          "timestamp": "2026-12-19T04:58:49+0000",
-          "answered": false
-        },
-        {
-          "id": "18444615331194787",
-          "text": "A",
-          "timestamp": "2026-12-19T03:57:33+0000",
-          "answered": false
-        }
-      ]
     }
   ]
 }

@@ -1,16 +1,16 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 11:03 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 11:15 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | – | – | – | – | – | – |
-| 2026-12-21 22:00 | ¿Mito o verdad? | – | 171 | 0 / 1 / 0 | 2.3 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | 172 | 0 / 1 / 0 | 2.3 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 98 | 1 / 4 / 0 | 7.1 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 115 | 1 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 98 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 105 | 0 / 0 / 0 | 1.9 % | – | – | – |
-| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 267 | 2 / 2 / 0 | 4.1 % | – | – | – |
+| 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 106 | 0 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 270 | 2 / 2 / 0 | 4.4 % | – | – | – |
 | 2026-12-20 22:00 | La Rivadavia: 35 km | – | 756 | 2 / 1 / 1 | 1.7 % | – | – | – |
 | 2026-12-20 20:30 | 3 planes gratis esta semana | – | 148 | 1 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-20 18:30 | El Planetario sin sufrir | – | 199 | 1 / 1 / 2 | 4.0 % | – | – | – |
@@ -26,7 +26,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-19 08:00 | 48 barrios | – | 172 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
 | 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 125 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | 682 | 0 / 2 / 8 | 4.0 % | – | – | – |
+| 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | – | – | – | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | – | – | – | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | – | – | – | – | – | – |
 | 2026-12-18 12:30 | ¿Güerrín o El Cuartito? | – | – | – | – | – | – | – |
