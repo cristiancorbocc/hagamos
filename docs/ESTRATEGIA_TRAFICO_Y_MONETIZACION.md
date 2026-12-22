@@ -120,5 +120,5 @@ Se mide todos los días en el parte del orquestador: sesiones por canal, clics d
 
 1. Mail de Boardbuster y ok del envío del reporte de los lunes.
 2. Código de Civitatis cuando lo aprueben.
-3. Sí o no a: sello "Recomendado" para lugares, "Destacar mi evento" pago, alta en Booking y Mercado Libre.
+3. ~~Sí o no a: sello "Recomendado", "Destacar mi evento", Booking y Mercado Libre.~~ Decidido (20/12 y 22/12): sello activo; Destacar, Booking y Mercado Libre esperan 100 visitas por día, Booking primero.
 4. Cobro: PayPal o cuenta que reciba del exterior (afiliados) y consultar al contador.

@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Monetización: Booking y Mercado Libre esperan las 100 visitas por día (22/12/2026, dueño: «Esperar con las dos»)
+
+- Quedaban abiertas cuatro ideas de la estrategia del 20/12 (`docs/ESTRATEGIA_TRAFICO_Y_MONETIZACION.md` §4). Dos ya estaban decididas el 20/12: el **sello «Recomendado»** (aprobado y activo, es gratis) y **«Destacar mi evento»** (construido y apagado hasta 100 visitas por día, `docs/MONETIZAR_DESDE_100.md`).
+- **Booking.com y Mercado Libre Afiliados:** no se da de alta ninguno por ahora. Quedan anotados en `docs/MONETIZAR_DESDE_100.md` y se retoman cuando el promedio llegue a 100 sesiones por día (al 22/12: 19). Al llegar, se arranca por **Booking** (alojamiento en /escapadas, el ticket más alto); Mercado Libre después (pide facturar).
+- Motivo: con el tráfico actual los afiliados dan unos USD 2 por mes en total (cuenta del 20/12), y el dueño ya había fijado que todo lo monetizable nuevo espera ese umbral.
+
 ## Redes: los cortes reescritos del 24/12 a la cola (22/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - El commit 1fcd6a6 (otra sesión del dueño, 22/12) reescribió los TikTok de 24, 24-4, 24-6, 24-7 y 24-8 y borró sus videos de `salida/`. El robot rearmó 24-4, 24-6, 24-7 y 24-8; el de 24 quedó cancelado en la corrida de las 15:03. Como `moldes-auto.yml` solo pasa a la cola lo que falta en `public/redes/v/`, la cola seguía con los TikTok viejos.
