@@ -2,7 +2,7 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **86 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **85 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
 - Duración: más **26 a 40 s** (114 vistas, n=5); menos **más de 40 s** (89, n=7).
@@ -21,7 +21,7 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 86 | 1 |
+| placas | 14 | 85 | 1 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
@@ -46,4 +46,4 @@
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 86 | 1 |
+| sin voz | 14 | 85 | 1 |

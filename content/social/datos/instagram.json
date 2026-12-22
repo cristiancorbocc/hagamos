@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-22T11:15:55.335Z",
+  "fetchedAt": "2026-12-22T13:10:39.548Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 86,
+    "followers_count": 87,
     "follows_count": 2,
     "media_count": 127
   },
@@ -11,36 +11,36 @@
       "id": "18145176694628082",
       "caption": "¿Fiestas y billetera flaca? Tres paseos gratis, sin pagar entrada.\n\nMartes 22: Avenida Melián, en Belgrano R, con tipas altísimas y mansiones de estilo inglés.\n",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 9,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
-        "saved": 0,
+        "reach": 255,
+        "views": 287,
+        "saved": 2,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 11,
+        "ig_reels_avg_watch_time": 5988,
+        "ig_reels_video_view_total_time": 1329495
       }
     },
     {
       "id": "18114451448244735",
       "caption": "Tres cosas que juraste que eran porteñas. ¿Cuántas acertás?\n\n1. El colectivo nació acá: VERDAD (24/9/1928, unos taxistas desde Primera Junta).\n2. El dulce de le",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 172,
-        "views": 210,
+        "reach": 187,
+        "views": 231,
         "saved": 0,
         "shares": 1,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 14281,
-        "ig_reels_video_view_total_time": 2570735
+        "total_interactions": 5,
+        "ig_reels_avg_watch_time": 14904,
+        "ig_reels_video_view_total_time": 2921280
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhOrDOfQLMe/",
       "timestamp": "2026-12-21T23:36:44+0000",
       "insights": {
-        "reach": 98,
-        "views": 121,
+        "reach": 99,
+        "views": 123,
         "saved": 1,
         "shares": 4,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 5092,
-        "ig_reels_video_view_total_time": 549943
+        "ig_reels_avg_watch_time": 5071,
+        "ig_reels_video_view_total_time": 552843
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhOdAejhy4_/",
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
-        "reach": 115,
-        "views": 132,
-        "saved": 1,
+        "reach": 117,
+        "views": 135,
+        "saved": 2,
         "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5624,
-        "ig_reels_video_view_total_time": 663730
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 5728,
+        "ig_reels_video_view_total_time": 693096
       }
     },
     {
@@ -89,7 +89,7 @@
       "timestamp": "2026-12-21T18:34:15+0000",
       "insights": {
         "reach": 98,
-        "views": 108,
+        "views": 109,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
-        "reach": 106,
-        "views": 121,
+        "reach": 107,
+        "views": 125,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 6674,
-        "ig_reels_video_view_total_time": 734184
+        "ig_reels_avg_watch_time": 6594,
+        "ig_reels_video_view_total_time": 738627
       }
     },
     {
@@ -124,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 270,
-        "views": 322,
+        "reach": 272,
+        "views": 323,
         "saved": 2,
         "shares": 2,
         "total_interactions": 12,
-        "ig_reels_avg_watch_time": 7145,
-        "ig_reels_video_view_total_time": 2029444
+        "ig_reels_avg_watch_time": 7261,
+        "ig_reels_video_view_total_time": 2076852
       }
     },
     {
@@ -143,7 +143,7 @@
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
         "reach": 756,
-        "views": 900,
+        "views": 901,
         "saved": 2,
         "shares": 1,
         "total_interactions": 13,
@@ -169,7 +169,7 @@
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
         "reach": 148,
-        "views": 173,
+        "views": 174,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
@@ -187,7 +187,7 @@
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
         "reach": 199,
-        "views": 227,
+        "views": 228,
         "saved": 1,
         "shares": 1,
         "total_interactions": 8,
@@ -213,7 +213,7 @@
       "timestamp": "2026-12-20T18:33:04+0000",
       "insights": {
         "reach": 189,
-        "views": 208,
+        "views": 209,
         "saved": 0,
         "shares": 0,
         "total_interactions": 8,
@@ -231,7 +231,7 @@
       "timestamp": "2026-12-20T15:31:12+0000",
       "insights": {
         "reach": 170,
-        "views": 185,
+        "views": 186,
         "saved": 0,
         "shares": 1,
         "total_interactions": 3,
@@ -249,7 +249,7 @@
       "timestamp": "2026-12-20T10:59:59+0000",
       "insights": {
         "reach": 162,
-        "views": 184,
+        "views": 185,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
@@ -267,7 +267,7 @@
       "timestamp": "2026-12-20T01:01:57+0000",
       "insights": {
         "reach": 270,
-        "views": 300,
+        "views": 301,
         "saved": 2,
         "shares": 0,
         "total_interactions": 6,
@@ -285,7 +285,7 @@
       "timestamp": "2026-12-19T23:31:32+0000",
       "insights": {
         "reach": 114,
-        "views": 131,
+        "views": 133,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
@@ -303,7 +303,7 @@
       "timestamp": "2026-12-19T21:30:56+0000",
       "insights": {
         "reach": 110,
-        "views": 126,
+        "views": 127,
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,

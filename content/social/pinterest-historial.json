@@ -418,5 +418,17 @@
     "url": "https://www.pinterest.com/pin/222787512813925215/",
     "sandbox": true,
     "at": "2026-12-21T23:38:47.381Z"
+  },
+  {
+    "clave": "/lugares/autodromo-galvez#b",
+    "path": "/lugares/autodromo-galvez",
+    "tipo": "lugar",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "planes",
+    "id": "222787512813932657",
+    "url": "https://www.pinterest.com/pin/222787512813932657/",
+    "sandbox": true,
+    "at": "2026-12-22T13:11:24.038Z"
   }
 ]
