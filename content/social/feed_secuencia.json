@@ -3,20 +3,6 @@
  "actualizado": "2026-12-22",
  "entradas": [
   {
-   "stem": "2026-12-12",
-   "date": "2026-12-12",
-   "publishAt": "12:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "Caballito",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-13T00:58:09.892Z"
-  },
-  {
    "stem": "2026-12-12-6",
    "date": "2026-12-12",
    "publishAt": "15:30",
@@ -952,7 +938,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-22T22:43:10.562Z"
+   "at": "2026-12-22T23:31:52.280Z"
   },
   {
    "stem": "2026-12-22",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-22T22:43:10.538Z"
+   "at": "2026-12-22T23:31:52.250Z"
   },
   {
    "stem": "2026-12-22-6",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-22T22:43:10.642Z"
+   "at": "2026-12-22T23:31:52.385Z"
   },
   {
    "stem": "2026-12-22-7",
@@ -994,7 +980,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-22T22:43:10.661Z"
+   "at": "2026-12-22T23:31:52.408Z"
+  },
+  {
+   "stem": "2026-12-22-8",
+   "date": "2026-12-22",
+   "publishAt": "20:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-22T23:35:04.161Z"
   },
   {
    "stem": "2026-12-23",
