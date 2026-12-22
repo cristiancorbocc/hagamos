@@ -371,7 +371,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Un museo en un tanque de agua? Contá cuántas acertás."
+     "texto": "¿Un museo en un tanque? Tres del MARQ. Contá cuántas acertás."
     },
     {
      "k": "c1",
@@ -381,7 +381,7 @@
     },
     {
      "k": "v1",
-     "texto": "Mito. Tiene 280 metros cuadrados."
+     "texto": "Mito. 280 metros cuadrados."
     },
     {
      "k": "c2",
@@ -401,7 +401,7 @@
     },
     {
      "k": "v3",
-     "texto": "Mito. Lo crearon los arquitectos."
+     "texto": "Mito. Fueron arquitectos, en el 2000."
     },
     {
      "k": "fin",
