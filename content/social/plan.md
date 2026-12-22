@@ -21,7 +21,7 @@ Todavía no hay turnos escritos con plan.
 |---|---|---|---|---|
 | 08:00 | 2026-12-25-3 | mito-o-verdad | probar | falta conocerlo (1 piezas medidas) |
 | 12:30 | 2026-12-25 | ciudad-numeros | rinde | rinde 1.19 (1 = promedio; 9 piezas) |
-| 15:30 | 2026-12-25-6 | gratis-y-bueno | rinde | rinde 1.99 (1 = promedio; 4 piezas) |
+| 15:30 | 2026-12-25-6 | gratis-y-bueno | rinde | rinde 2 (1 = promedio; 4 piezas) |
 | 18:30 | 2026-12-25-7 | barrio-que-no | rinde | rinde 1.03 (1 = promedio; 2 piezas) |
 | 20:30 | 2026-12-25-8 | sin-sufrir | rinde | rinde 1.08 (1 = promedio; 8 piezas) |
 | 22:00 | 2026-12-25-4 | se-termina | probar | falta conocerlo (1 piezas medidas) |
