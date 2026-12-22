@@ -30,7 +30,7 @@ concurrency:
 jobs:
   ver:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
       faltan: ${{ steps.ver.outputs.faltan }}
       aprobadas: ${{ steps.ver.outputs.aprobadas }}
@@ -38,9 +38,15 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          # Solo los textos de las piezas; de los videos alcanza con saber si están (21/12/2026: bajar el repo entero pasó
+          # los 5 minutos y la corrida se cortaba sin armar nada).
+          filter: blob:none
+          sparse-checkout: remotion/moldes/auto/piezas
       - name: Ver qué piezas faltan y cuáles están aprobadas
         id: ver
         run: |
+          git ls-tree -r --name-only HEAD -- remotion/moldes/auto/salida public/redes/v content/social/cola content/social/reserva > "$RUNNER_TEMP/arbol.txt"
+          hay() { grep -qxF -- "$1" "$RUNNER_TEMP/arbol.txt"; }
           # Stems válidos: AAAA-MM-DD[-N] (piezas del día) o reserva-<slug> (reservas, dueño 20/12/2026).
           valido() { case "$1" in reserva-*) case "${1#reserva-}" in ''|*[!a-z0-9-]*) return 1;; esac;; *[!0-9-]*|'') return 1;; esac; }
           # La pieza lista: la del día vive en la cola; una reserva, en content/social/reserva/ (nunca pasa a la cola).
@@ -51,23 +57,22 @@ jobs:
           for f in remotion/moldes/auto/piezas/*.json; do
             stem=$(basename "$f" .json)
             valido "$stem" || { echo "nombre inválido: $stem"; exit 1; }
-            [ -f "remotion/moldes/auto/salida/$stem.mp4" ] || faltan="$faltan $stem"
+            hay "remotion/moldes/auto/salida/$stem.mp4" || faltan="$faltan $stem"
             for c in $(cortes "$f"); do
-              [ -f "remotion/moldes/auto/salida/$stem.$c.mp4" ] || faltan="$faltan $stem.$c"
+              hay "remotion/moldes/auto/salida/$stem.$c.mp4" || faltan="$faltan $stem.$c"
             done
           done
           # Aprobadas: el video ya está armado y su pieza ya está en la cola (o la reserva en su carpeta), pero todavía no se pasó
           # (o falta pasar un corte que se armó después).
           aprobadas=""
-          for f in remotion/moldes/auto/salida/*.mp4; do
-            [ -f "$f" ] || continue
+          for f in $(grep -E '^remotion/moldes/auto/salida/[^/]+\.mp4$' "$RUNNER_TEMP/arbol.txt" || true); do
             stem=$(basename "$f" .mp4)
             valido "$stem" || continue
-            [ -f "$(lista "$stem")" ] || continue
+            hay "$(lista "$stem")" || continue
             pendiente=""
-            [ -f "public/redes/v/$stem.mp4" ] || pendiente=1
+            hay "public/redes/v/$stem.mp4" || pendiente=1
             for c in tiktok youtube; do
-              [ -f "remotion/moldes/auto/salida/$stem.$c.mp4" ] && [ ! -f "public/redes/v/$stem.$c.mp4" ] && pendiente=1
+              if hay "remotion/moldes/auto/salida/$stem.$c.mp4" && ! hay "public/redes/v/$stem.$c.mp4"; then pendiente=1; fi
             done
             [ -n "$pendiente" ] && aprobadas="$aprobadas $stem"
           done
