@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T16:36:24.750Z",
+  "fetchedAt": "2026-12-22T16:53:02.727Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 87,
@@ -11,18 +11,18 @@
       "id": "18091606106710680",
       "caption": "¿Pasaste mil veces por la Plaza de Mayo? Tres cosas de la Pirámide. ¿Cuántas acertás?\n\n1. Es el primer monumento de Buenos Aires: VERDAD (1811, primer aniversar",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 21,
-        "views": 34,
+        "reach": 28,
+        "views": 38,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 6700,
-        "ig_reels_video_view_total_time": 147404
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 7726,
+        "ig_reels_video_view_total_time": 224058
       }
     },
     {
@@ -34,8 +34,8 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 509,
-        "views": 549,
+        "reach": 510,
+        "views": 555,
         "saved": 4,
         "shares": 18,
         "total_interactions": 36,
@@ -53,12 +53,12 @@
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
         "reach": 217,
-        "views": 277,
+        "views": 281,
         "saved": 0,
         "shares": 1,
         "total_interactions": 6,
-        "ig_reels_avg_watch_time": 20003,
-        "ig_reels_video_view_total_time": 4600911
+        "ig_reels_avg_watch_time": 19923,
+        "ig_reels_video_view_total_time": 4602439
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhOdAejhy4_/",
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
-        "reach": 118,
+        "reach": 119,
         "views": 137,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 6006,
-        "ig_reels_video_view_total_time": 738857
+        "ig_reels_avg_watch_time": 6133,
+        "ig_reels_video_view_total_time": 760522
       }
     },
     {

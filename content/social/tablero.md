@@ -1,14 +1,14 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 16:36 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 16:53 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 12:30 | ¿Mito o verdad? | – | 21 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 509 | 4 / 18 / 0 | 6.9 % | – | – | – |
+| 2026-12-22 12:30 | ¿Mito o verdad? | – | 28 | 0 / 0 / 0 | 3.6 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 510 | 4 / 18 / 0 | 6.9 % | – | – | – |
 | 2026-12-21 22:00 | ¿Mito o verdad? | – | 217 | 0 / 1 / 0 | 2.8 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 101 | 1 / 4 / 0 | 6.9 % | – | – | – |
-| 2026-12-21 18:30 | 3 planes que se terminan | – | 118 | 2 / 0 / 0 | 3.4 % | – | – | – |
+| 2026-12-21 18:30 | 3 planes que se terminan | – | 119 | 2 / 0 / 0 | 3.4 % | – | – | – |
 | 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 100 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 109 | 0 / 0 / 0 | 1.8 % | – | – | – |
 | 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 273 | 2 / 2 / 0 | 4.4 % | – | – | – |
