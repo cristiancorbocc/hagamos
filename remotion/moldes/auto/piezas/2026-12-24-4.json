@@ -1,0 +1,411 @@
+{
+ "stem": "2026-12-24-4",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Voxel Revolution",
+  "credito": "Música: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://es.wikipedia.org/wiki/Torre_Monumental (leída 22/12/2026: torre de 59 metros y ocho pisos en la plaza Fuerza Aérea Argentina, Retiro; inaugurada el 24 de mayo de 1916; un ascensor vidriado lleva al sexto piso, con mirador sobre la zona de Retiro, la terminal ferroviaria y el Puerto de Buenos Aires; desde ahí se ve el péndulo del reloj, en el séptimo piso)",
+  "https://en.wikipedia.org/wiki/Torre_Monumental (leída 22/12/2026: ubicada en la plaza Fuerza Aérea Argentina, junto a las avenidas San Martín y del Libertador; ascensor de vidrio al piso 6 con vista a Retiro, la terminal y el puerto; el péndulo del reloj se accede en el piso 7)"
+ ],
+ "fotos": {
+  "fre": {
+   "file": "La Torre Monumental, de noche 01.jpg"
+  },
+  "ver": {
+   "pexels": 35698121
+  },
+  "sen": {
+   "file": "La Torre Monumental, de noche 02.jpg"
+  },
+  "esc": {
+   "pexels": 19371040
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Finde largo sin plan? Subí a la Torre Monumental, en Retiro, de 1916."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: andá a la plaza Fuerza Aérea Argentina, en Retiro."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: subí en el ascensor vidriado hasta el mirador del sexto piso."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: mirá Retiro, la terminal de trenes y el puerto desde arriba."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "De yapa: en el séptimo piso se ve el péndulo del reloj."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Chequeá días y horarios antes de ir. Guardalo y mandáselo a tu grupo del finde."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "TORRE MONUMENTAL",
+   "lineas": [
+    {
+     "t": "FINDE LARGO",
+     "en": 0
+    },
+    {
+     "t": "RETIRO",
+     "en": "@intro:Retiro"
+    }
+   ],
+   "tError": "@intro:1916",
+   "sello": [
+    "DESDE",
+    "1916"
+   ],
+   "planos": [
+    {
+     "src": "@foto:fre",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.55
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.48
+     },
+     "credito": "@credito:fre"
+    },
+    {
+     "src": "@foto:ver",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:ver"
+    },
+    {
+     "src": "@foto:esc",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.43
+     },
+     "credito": "@credito:esc"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ANDÁ A LA",
+     "PLAZA"
+    ],
+    "tTitulo": "@uno:plaza",
+    "chips": [
+     {
+      "t": "FUERZA AÉREA",
+      "en": "@uno:Aérea"
+     },
+     {
+      "t": "RETIRO",
+      "en": "@uno:Retiro"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:ver",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.43
+      },
+      "credito": "@credito:ver"
+     },
+     {
+      "src": "@foto:fre",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:fre"
+     }
+    ],
+    "resumen": "RETIRO"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "SUBÍ EN",
+     "ASCENSOR"
+    ],
+    "tTitulo": "@dos:ascensor",
+    "chips": [
+     {
+      "t": "VIDRIADO",
+      "en": "@dos:vidriado"
+     },
+     {
+      "t": "SEXTO PISO",
+      "en": "@dos:sexto"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:sen",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:sen"
+     },
+     {
+      "src": "@foto:esc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:esc"
+     }
+    ],
+    "resumen": "AL MIRADOR"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "MIRÁ",
+     "DESDE ARRIBA"
+    ],
+    "tTitulo": "@tres:arriba",
+    "chips": [
+     {
+      "t": "TERMINAL",
+      "en": "@tres:terminal"
+     },
+     {
+      "t": "EL PUERTO",
+      "en": "@tres:puerto"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:ver",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.33
+      },
+      "credito": "@credito:ver"
+     },
+     {
+      "src": "@foto:esc",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.33
+      },
+      "credito": "@credito:esc"
+     }
+    ],
+    "resumen": "RETIRO Y PUERTO"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "EL PÉNDULO",
+    "DEL RELOJ"
+   ],
+   "tTitulo": "@yapa:péndulo",
+   "chips": [
+    {
+     "t": "SÉPTIMO PISO",
+     "en": "@yapa:séptimo"
+    },
+    {
+     "t": "PÉNDULO",
+     "en": "@yapa:péndulo"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:sen",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.33
+     },
+     "credito": "@credito:sen"
+    },
+    {
+     "src": "@foto:fre",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.33
+     },
+     "credito": "@credito:fre"
+    }
+   ],
+   "resumen": "RELOJ DE 1916"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "CHEQUEÁ ANTES,",
+    "GUARDALO Y",
+    "MANDÁSELO"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Finde largo sin plan? Torre Monumental, Retiro, de 1916."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: plaza Fuerza Aérea Argentina, en Retiro."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: ascensor vidriado al sexto piso."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: la terminal y el puerto, desde arriba."
+    },
+    {
+     "k": "fin",
+     "texto": "Guardalo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Torre Monumental. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "uno",
+     "texto": "Uno: andá a la plaza Fuerza Aérea Argentina, en Retiro, junto a las avenidas San Martín y del Libertador."
+    },
+    {
+     "k": "yapa",
+     "texto": "De yapa: en el séptimo piso se ve el péndulo del reloj, y la torre mide cincuenta y nueve metros."
+    },
+    {
+     "k": "fin",
+     "texto": "Chequeá días y horarios, guardalo y suscribite. Mirá el próximo."
+    }
+   ]
+  }
+ }
+}

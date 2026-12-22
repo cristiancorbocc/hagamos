@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-24",
+ "publishAt": "22:00",
+ "pillar": "Paseos",
+ "molde": "sin-sufrir",
+ "estilo": "noche",
+ "music": "ninguna",
+ "youtube": {
+  "title": "Torre Monumental, Retiro, sin sufrir #Shorts",
+  "description": "Cómo subir a la Torre Monumental, en Retiro: ascensor vidriado al mirador del sexto piso, con vista a la terminal y al puerto. Inaugurada en 1916. Confirmá días y horarios en la fuente. https://www.chehagamos.com/lugares/torre-monumental\n\nMúsica: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #torremonumental #retiro"
+ },
+ "pinterest": {
+  "skip": true
+ },
+ "x": {
+  "skip": true
+ },
+ "portada": {
+  "familia": "C",
+  "variante": "contraste-noche"
+ },
+ "link": "https://www.chehagamos.com/lugares/torre-monumental",
+ "piezaDelDueno": {
+  "aprobada": "2026-12-22",
+  "que": "Molde 10 «Cómo hacer X sin sufrir» (aprobado por el dueño el 13/12/2026): la Torre Monumental, en Retiro, para el finde largo.",
+  "musica": "Música: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "sources": [
+  "https://es.wikipedia.org/wiki/Torre_Monumental",
+  "https://en.wikipedia.org/wiki/Torre_Monumental"
+ ],
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "Torre Monumental sin sufrir",
+   "subtitle": "Retiro"
+  },
+  {
+   "kind": "closing",
+   "title": "Che, hagamos",
+   "subtitle": "chehagamos.com"
+  }
+ ],
+ "instagram": {
+  "format": "reel",
+  "caption": "¿Finde largo sin plan? Subí a la Torre Monumental, en Retiro.\n\n1. Andá a la plaza Fuerza Aérea Argentina.\n2. Subí en el ascensor vidriado hasta el mirador del sexto piso.\n3. Mirá Retiro, la terminal de trenes y el puerto desde arriba.\nDe yapa: en el séptimo piso se ve el péndulo del reloj (la torre es de 1916).\n\nChequeá días y horarios antes de ir. Guardalo y mandáselo a tu grupo del finde. Más planes: link en el perfil.\n\nMúsica: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #torremonumental #retiro"
+ },
+ "facebook": {
+  "text": "¿Finde largo sin plan? La Torre Monumental, en Retiro, tiene un ascensor vidriado hasta un mirador con vista a la terminal y al puerto. Chequeá días y horarios antes de ir. Más planes: https://www.chehagamos.com/lugares/torre-monumental"
+ },
+ "tiktok": {
+  "format": "video",
+  "title": "Torre Monumental sin sufrir",
+  "caption": "Finde largo sin plan, no. Torre Monumental, Retiro. Guardalo.\nMás planes: link en el perfil. #buenosaires #torremonumental #retiro\n\nMúsica: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+ },
+ "revision": {
+  "por": "robot",
+  "fecha": "2026-12-22"
+ },
+ "contexto": {
+  "dia_semana": "jueves",
+  "franja": "noche",
+  "es_feriado": false,
+  "vispera_feriado": true,
+  "finde_largo": true,
+  "finde_xl": false,
+  "dias_libres_restantes": 0,
+  "after_office_ok": false,
+  "clima_caba": null,
+  "mood_calendario": "arranca-finde-largo",
+  "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 25/12 al domingo 27/12). Planes para la primera noche y escapadas para aprovecharlo.",
+  "serie": "finde-en-caba"
+ }
+}
