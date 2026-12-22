@@ -19,6 +19,8 @@ const esSigla = (palabra: string) => {
 const conInicial = (palabra: string) =>
   palabra
     .replace(/^([^a-záéíóúüñ]*)([a-záéíóúüñ])/, (_m, pre: string, ch: string) => pre + ch.toLocaleUpperCase('es-AR'))
+    // «SELF-TITLED» → «Self-Titled»: cada parte de un compuesto lleva su mayúscula.
+    .replace(/([a-záéíóúüñ][-/])([a-záéíóúüñ])(?=[a-záéíóúüñ]{2})/g, (_m, pre: string, ch: string) => pre + ch.toLocaleUpperCase('es-AR'))
     .replace(/^([Oo]['’´])([a-z])/, (_m, o: string, ch: string) => o + ch.toUpperCase());
 
 /** Baja una palabra gritada; `primera` = arranca el título o una de sus partes. */

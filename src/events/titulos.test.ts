@@ -9,6 +9,7 @@ describe('títulos sin gritos', () => {
     ['FIESTA FOREVER 90s – Edición LA ISLA DEL SOL', 'Fiesta Forever 90s – Edición La Isla del Sol'],
     ['2GTHR Pres: ELI NISSAN, KEVIN DI SERNA', '2GTHR Pres: Eli Nissan, Kevin Di Serna'],
     ['O´CONNOR & DARLO TODO', 'O´Connor & Darlo Todo'],
+    ['SELF-TITLED SUNSET FESTIVAL en Niceto Bar', 'Self-Titled Sunset Festival en Niceto Bar'],
     ['ROCKY IV EN CONCIERTO', 'Rocky IV en Concierto'],
     ['Fiesta BRESH en Palermo', 'Fiesta BRESH en Palermo'],
     ['FIBA', 'FIBA'],
