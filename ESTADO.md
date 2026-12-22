@@ -92,7 +92,7 @@ Horas de Buenos Aires (UTC−3).
 - 👤 Pendientes del scorecard: código de afiliado de Civitatis, resultado del INPI, pruebas de Juegos; probar el formulario `/agenda/publica-tu-evento` una vez.
 - 👤 Lo que espera al dueño, con pasos: `content/orquestador/pendientes-dueno.md` (destacadas de Instagram con Albus). Mails de GitHub a chehagamos@: lo cambia el dueño. Borrar voz.mp3 y happy-alley.mp3 del Drive del proyecto. Publicar el TikTok de presentación desde la notificación, fijar el reel en el perfil y el tráiler de YouTube. Decidir si se habilita una cita semanal (camino A, `DECISIONS.md`). Search Console: validación de canónicas pedida el 11/12.
 - 👤 Vencimientos: `GH_SECRETS_TOKEN` 06/12/2027 y token del Worker `reloj-redes` 03/12/2027 (aviso el 03/11/2027, RED-20).
-- **Técnica:** JS inicial 144,8 de 150 kB (22/12: la ficha de evento se baja aparte y el límite volvió de 152 a 150, PR 68; detalle en DECISIONS.md); Lighthouse /hoy/palermo 84–85, portada 96; falta `visual.json` del robot de las 6:00; texto viejo en `src/components/ElegiPorMi.tsx` ("Sumar las dos a mi salida"; el botón ya se llama "Guardar").
+- **Técnica:** JS inicial 144,8 de 150 kB (22/12: la ficha de evento se baja aparte y el límite volvió de 152 a 150, PR 68; detalle en DECISIONS.md) y CSS 11,9 de 12; Lighthouse /hoy/palermo 84–85, portada 96; falta `visual.json` del robot de las 6:00; texto viejo en `src/components/ElegiPorMi.tsx` ("Sumar las dos a mi salida"; el botón ya se llama "Guardar").
 
 ## Video de presentación con Albus: cómo se rearma
 
