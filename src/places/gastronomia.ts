@@ -156,13 +156,9 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   // El anexo oficial da la misma dirección que la ficha (21/12/2026).
   'el-tokio': [notable],
   'el-buzon': [notable],
-  'los-laureles': [notable],
-  'bar-sur': [notable],
-  'el-querandi': [notable],
   'el-faro': [notable],
   paulin: [notable],
   'el-simbolo': [notable],
-  'museo-fotografico-simik': [notable],
   'bar-don-juan': [notable],
   'cafe-de-la-u': [notable],
 };
