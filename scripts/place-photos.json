@@ -1112,8 +1112,7 @@
  },
  {
   "id": "bar-conde",
-  "file": "El Imperio de la Pizza 03.jpg",
-  "ilustrativa": true
+  "file": "Bar Conde, Colegiales.jpg"
  },
  {
   "id": "bar-de-rodney",
@@ -1127,8 +1126,15 @@
  },
  {
   "id": "bar-el-federal",
-  "file": "Croissants-mardelplata-oct2013.JPG",
-  "ilustrativa": true
+  "file": "Bar El Federal.jpg",
+  "extra": [
+   {
+    "file": "Bar El Federal, Carlos Calvo 599.jpg"
+   },
+   {
+    "file": "Bar El Federal - Buenos Aires.JPG"
+   }
+  ]
  },
  {
   "id": "bar-portuario",
@@ -1152,8 +1158,12 @@
  },
  {
   "id": "cafe-de-los-angelitos",
-  "file": "Mediaslunas, café en jarrito y agua mineral en Café El Gato Negro.JPG",
-  "ilustrativa": true
+  "file": "Café de Los Angelitos.JPG",
+  "extra": [
+   {
+    "file": "Cafe de los Angelitos.JPG"
+   }
+  ]
  },
  {
   "id": "cafe-plaza-caballito",
@@ -1162,8 +1172,7 @@
  },
  {
   "id": "cafe-rivas",
-  "file": "Croissant sandwich in coffeehouse.jpg",
-  "ilustrativa": true
+  "file": "\"Cafe Rivas\".jpg"
  },
  {
   "id": "cafe-san-bernardo",
@@ -1192,8 +1201,12 @@
  },
  {
   "id": "la-biela",
-  "file": "Medialunaconjamon.jpg",
-  "ilustrativa": true
+  "file": "La Biela otro lugar de Borges y Oscar Galvez.jpg",
+  "extra": [
+   {
+    "file": "Argentina-02034 - La Biela (49016900993).jpg"
+   }
+  ]
  },
  {
   "id": "la-escuela-nunez",
@@ -1212,8 +1225,15 @@
  },
  {
   "id": "las-violetas",
-  "file": "MediasLunasenMardelPlata.jpg",
-  "ilustrativa": true
+  "file": "Las Violetas barra.jpg",
+  "extra": [
+   {
+    "file": "Las Violetas Medrano.JPG"
+   },
+   {
+    "file": "Las Violetas, Buenos Aires, Argentina.jpg"
+   }
+  ]
  },
  {
   "id": "negro-cueva-de-cafe",
@@ -1387,8 +1407,7 @@
  },
  {
   "id": "el-preferido-de-palermo",
-  "file": "A plate of red sauce pasta.jpg",
-  "ilustrativa": true
+  "file": "Bar El Preferido de Palermo.jpg"
  },
  {
   "id": "el-puentecito",
@@ -1492,8 +1511,7 @@
  },
  {
   "id": "la-viruta",
-  "file": "Milonga - imf07854.jpg",
-  "ilustrativa": true
+  "file": "La Viruta Tango Club.jpg"
  },
  {
   "id": "los-laureles",
@@ -2315,5 +2333,84 @@
   "name": "Confitería Saint Moritz",
   "file": "Confitería Saint Moritz - panoramio.jpg",
   "position": "centre"
+ },
+ {
+  "id": "palacio-libertad",
+  "file": "Palacio Libertad and Morse Statue.jpg"
+ },
+ {
+  "id": "teatro-opera",
+  "file": "Buenos Aires - Avenida Corrientes - Teatro Opera.jpg",
+  "extra": [
+   {
+    "file": "Teatro Citi Opera.JPG"
+   }
+  ]
+ },
+ {
+  "id": "multiteatro",
+  "file": "Multiteatro ubicado en la tradicional avenida Corrientes, epicentro cultural y teatral de Buenos Aires.jpg"
+ },
+ {
+  "id": "teatro-presidente-alvear",
+  "file": "Buenos Aires - Avenida Corrientes - Teatro Presidente Alvear.jpg"
+ },
+ {
+  "id": "teatro-general-san-martin",
+  "file": "GCBA - Inauguración sala Martín Coronado del Teatro San Martín (02).jpg"
+ },
+ {
+  "id": "teatro-maipo",
+  "file": "GCBA - Inauguracion Peatonal Esmeralda (09).jpg",
+  "extra": [
+   {
+    "file": "GCBA - Inauguracion Peatonal Esmeralda (07).jpg"
+   }
+  ]
+ },
+ {
+  "id": "el-buzon",
+  "file": "Café el Buzón.jpg"
+ },
+ {
+  "id": "chichilo-cantina",
+  "file": "Chichilo-0042.jpg"
+ },
+ {
+  "id": "zum-edelweiss",
+  "file": "Restaurante Zum Edelweiss, Libertad 431.jpg"
+ },
+ {
+  "id": "la-carniceria",
+  "file": "Grilled Provolone La Carniceria Buenos Aires Argentina.jpg"
+ },
+ {
+  "id": "museo-monte-de-piedad",
+  "file": "Banco Ciudad de Buenos Aires, Museo Monte De Piedad.jpg 02.jpg",
+  "extra": [
+   {
+    "file": "Banco Ciudad de Buenos Aires, Museo Monte De Piedad.jpg 04.jpg"
+   }
+  ]
+ },
+ {
+  "id": "teatro-flores-el-teatro",
+  "file": "Subliminal en el Teatro Flores.jpg"
+ },
+ {
+  "id": "feria-de-agronomia",
+  "file": "Ferni de Gyldenfeldt en la Feria de Agronomía.jpg"
+ },
+ {
+  "id": "sociedad-luz",
+  "file": "Sociedad Luz.jpg"
+ },
+ {
+  "id": "cinema-devoto",
+  "file": "Cinema Devoto en Devoto Shopping (Septiembre 2026).jpg"
+ },
+ {
+  "id": "bar-quintino",
+  "file": "Bar Quintino.jpg"
  }
 ]

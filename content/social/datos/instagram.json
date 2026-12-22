@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T13:48:04.811Z",
+  "fetchedAt": "2026-12-22T14:45:34.005Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 87,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 340,
-        "views": 424,
-        "saved": 2,
+        "reach": 442,
+        "views": 492,
+        "saved": 4,
         "shares": 18,
-        "total_interactions": 33,
-        "ig_reels_avg_watch_time": 6098,
-        "ig_reels_video_view_total_time": 2073587
+        "total_interactions": 35,
+        "ig_reels_avg_watch_time": 5999,
+        "ig_reels_video_view_total_time": 2657859
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 193,
-        "views": 242,
+        "reach": 202,
+        "views": 255,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
-        "ig_reels_avg_watch_time": 15893,
-        "ig_reels_video_view_total_time": 3226451
+        "ig_reels_avg_watch_time": 15724,
+        "ig_reels_video_view_total_time": 3365147
       }
     },
     {
@@ -53,7 +53,7 @@
       "timestamp": "2026-12-21T23:36:44+0000",
       "insights": {
         "reach": 100,
-        "views": 123,
+        "views": 124,
         "saved": 1,
         "shares": 4,
         "total_interactions": 7,
@@ -147,8 +147,8 @@
         "saved": 2,
         "shares": 1,
         "total_interactions": 13,
-        "ig_reels_avg_watch_time": 9648,
-        "ig_reels_video_view_total_time": 7824910
+        "ig_reels_avg_watch_time": 9643,
+        "ig_reels_video_view_total_time": 7830501
       },
       "comments": [
         {
@@ -173,8 +173,8 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4417,
-        "ig_reels_video_view_total_time": 711241
+        "ig_reels_avg_watch_time": 4397,
+        "ig_reels_video_view_total_time": 712350
       }
     },
     {
@@ -217,8 +217,8 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 8,
-        "ig_reels_avg_watch_time": 6259,
-        "ig_reels_video_view_total_time": 1214397
+        "ig_reels_avg_watch_time": 6275,
+        "ig_reels_video_view_total_time": 1223667
       }
     },
     {

@@ -17,7 +17,13 @@
  ],
  "fotos": {
   "c1": {
-   "file": "Museo del Mate, Buenos Aires 01.jpg"
+   "file": "Museo del Mate, Buenos Aires 08.jpg"
+  },
+  "c2": {
+   "file": "Museo del Mate, Septiembre de 2026 - 01.jpg"
+  },
+  "c3": {
+   "file": "Museo del Mate, Buenos Aires 06.jpg"
   },
   "v1": {
    "file": "Museo Fotográfico Simik 1.jpg"
@@ -114,43 +120,43 @@
       "src": "@foto:c1",
       "a": {
        "x": 0.5,
-       "y": 0.5,
-       "w": 0.5
+       "y": 0.55,
+       "w": 0.7
       },
       "b": {
        "x": 0.5,
-       "y": 0.46,
+       "y": 0.52,
+       "w": 0.588
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.3,
+       "y": 0.5,
        "w": 0.42
       },
-      "credito": "@credito:c1"
+      "b": {
+       "x": 0.3,
+       "y": 0.47,
+       "w": 0.353
+      },
+      "credito": "@credito:c2"
      },
      {
-      "src": "@foto:c1",
+      "src": "@foto:c3",
       "a": {
-       "x": 0.4,
-       "y": 0.45,
-       "w": 0.34
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.4
       },
       "b": {
-       "x": 0.4,
-       "y": 0.41,
-       "w": 0.286
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.336
       },
-      "credito": "@credito:c1"
-     },
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.6,
-       "y": 0.55,
-       "w": 0.36
-      },
-      "b": {
-       "x": 0.6,
-       "y": 0.51,
-       "w": 0.302
-      },
-      "credito": "@credito:c1"
+      "credito": "@credito:c3"
      }
     ]
    },

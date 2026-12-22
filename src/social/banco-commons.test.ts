@@ -65,6 +65,9 @@ describe('banco grande de Commons para redes', () => {
     ] };
     expect(buscarLocal(b, 'teatro colon').map((f: { file: string }) => f.file)).toEqual(['Teatro Colón sala.jpg']);
     expect(buscarLocal(b, '', { lugar: 'teatro-colon' })).toHaveLength(1);
+    // Las que alguien ya miró van antes, aunque otra tenga estrella de Commons.
+    const c = { fotos: [{ ...b.fotos[0]!, file: 'Colon estrella.jpg' }, { ...b.fotos[0]!, file: 'Colon mirada.jpg', calidad: 0, apto: true }] };
+    expect(buscarLocal(c, 'colon')[0].file).toBe('Colon mirada.jpg');
     expect(buscarLocal(b, '', { vertical: true })).toHaveLength(1);
   });
 });

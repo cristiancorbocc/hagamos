@@ -38,7 +38,7 @@ describe('fotos de lugares', () => {
   });
 
   it('una foto de referencia se avisa a la vista y no se hace pasar por el lugar', () => {
-    const place = PLACES.find((x) => x.id === 'las-violetas')!;
+    const place = PLACES.find((x) => x.photoIllustrative)!;
     expect(place.photoIllustrative).toBe(true);
     const { container } = render(
       <RouterProvider initialPath="/lugares">
@@ -46,7 +46,7 @@ describe('fotos de lugares', () => {
       </RouterProvider>,
     );
     expect(screen.getByText('Foto ilustrativa')).toBeInTheDocument();
-    expect(container.querySelector('img')).toHaveAttribute('alt', 'Foto ilustrativa (no es Confitería Las Violetas)');
+    expect(container.querySelector('img')).toHaveAttribute('alt', `Foto ilustrativa (no es ${place.name})`);
   });
 
   it('en una misma lista cada lugar tiene una foto distinta (dueño, 05/12/2026)', () => {

@@ -19,7 +19,7 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    `sources`). Chequealo con grep antes de terminar.
 4. **Fotos (dueño, 21/12/2026: «estamos siendo más papistas que el papa»: más fotos, de más fuentes gratis):**
    - **Primero el banco del repo, sin internet:** `node scripts/social/banco-commons.mjs buscar "<lugar o tema>" [--lugar <id>] [--vertical]`
-     (miles de fotos de Commons ya filtradas por licencia, autor y tamaño; ★ = elegida por la comunidad de Commons, preferila).
+     (miles de fotos de Commons ya filtradas por licencia, autor y tamaño; ✓ = ya mirada en grande, elegila primero; ★ = elegida por la comunidad de Commons).
      Va como `"file": "Nombre.jpg"` (sin «File:»). La misma búsqueda lista abajo las de Pexels (líneas `PX`).
    - **Pexels:** ~1100 fotos miradas una por una en `content/social/banco/pexels.json` (sin crédito obligatorio; ~420
      verticales) van como `"pexels": <id>`: ~880 de Buenos Aires (barrios, Torre Monumental, Barolo, Fragata Sarmiento,
