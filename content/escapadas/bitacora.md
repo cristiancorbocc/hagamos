@@ -246,3 +246,14 @@ Re-verificadas y corregidas (pendiente de la corrida anterior): Mercedes (grafí
 Tests: `npx vitest run src/escapadas src/seo src/events` 532 pasan. No corrí `--solo-curaduria` (el modo automático lo bloqueó por tocar archivos de la agenda). Sin push.
 
 Candidatas: Pergamino (230 km, 158 min, buscar fuente oficial), Villa Lía. En avión sin cambio: Catamarca, La Rioja, San Rafael, Malargüe, Comodoro Rivadavia, Río Grande.
+
+## 2026-12-22
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato y foto verificadas. Mejor ninguna que una dudosa.
+
+Re-verificada (en auto): Luján. Ámbito solo confirma la Basílica; sumé Wikipedia como apoyo (Complejo Udaondo, Cabildo, museo del transporte con La Porteña, recreación ribereña) y saqué "casa del Virrey", "primer tren" y "paseos en bote", que ninguna fuente dice. verified 22/12. Pilar: pilaradiario confirma la reserva abierta todos los días, pero no el resto de la ficha; sin cambios.
+
+### En avión
+Mendoza: mendoza.tur.ar confirma 200 bodegas y Aconcagua, pero no habla de vuelo directo; sin cambios (verified 11/12). Candidatas sin cambio: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa, Santiago del Estero, Río Cuarto. En auto: Pergamino, Villa Lía.
+
+Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified.
