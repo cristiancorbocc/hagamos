@@ -68,7 +68,9 @@ Es el piso de cualquier molde; "básica" fue rechazada el 13/12.
   los miércoles `banco-commons.yml`), las fotos miradas de Pexels (`"pexels": <id>`) y Commons en vivo. Crédito chico
   en las de Commons; Pexels dice «Foto: Pexels». Fotos de prensa del organizador (`"prensa"`, dueño 21/12) solo en la
   pieza que promociona ese plan, con «Foto: prensa de X». Cuadros de videos de Pexels de BA (`"cuadro"`, 21/12):
-  tomas fijas en 4K mirados a mano en `content/social/banco/pexels-videos.json`, sacados con ffmpeg al armar.
+  tomas fijas en 4K mirados a mano en `content/social/banco/pexels-videos.json`, sacados con ffmpeg al armar
+  (más 10 de Coverr). Flickr con licencia libre (`"flickr"`, dueño 21/12): 189 fotos elegidas a mano en
+  `content/social/banco/flickr.json`, siempre con «Foto: autor / Flickr, licencia».
 - La toma que nombra un lugar muestra ese lugar; las de ambiente pueden ser ilustrativas («Fotos ilustrativas» en el texto).
 - Nunca IA, Google Maps ni Unsplash.
 - Sin caras reconocibles ni marcas legibles, y nunca sacarles color.

@@ -3,27 +3,31 @@
 //   si muestra un lugar del sitio, su id ("lugar"). Misma licencia que las fotos de Pexels: sin atribución obligatoria.
 // - No se guarda ninguna imagen en el repo: el armador (remotion/moldes/herramientas/auto-pieza.mjs) saca el cuadro del
 //   video en 4K o Full HD con ffmpeg en el momento, leyendo solo ese tramo del archivo de videos.pexels.com.
-// - Uso en una pieza de molde: "fotos": { "clave": { "cuadro": "pexelsv-<video>-<n>" } }.
+// - content/social/banco/coverr-videos.json (21/12/2026): lo mismo con videos de Coverr (uso comercial gratis y sin
+//   atribución obligatoria bajados de su web; nunca los que Coverr marca como hechos con IA).
+// - Uso en una pieza de molde: "fotos": { "clave": { "cuadro": "pexelsv-<video>-<n>" } } (o "coverr-<video>-<n>").
 import { readFileSync } from 'node:fs';
 import { checkUrl } from '../lib/media-safety.mjs';
 
 export const BANCO_PEXELS_VIDEO = 'content/social/banco/pexels-videos.json';
+export const BANCO_COVERR_VIDEO = 'content/social/banco/coverr-videos.json';
+const ORIGENES = ['https://videos.pexels.com/', 'https://cdn.coverr.co/'];
 
 /** @param {string} [file] */
 export const bancoCuadros = (file = BANCO_PEXELS_VIDEO) => JSON.parse(readFileSync(file, 'utf8')).medios;
 /** @param {any[]} [medios] */
-export const cuadrosAptos = (medios = bancoCuadros()) => medios.filter((m) => m.apto === true);
+export const cuadrosAptos = (medios = [...bancoCuadros(), ...bancoCuadros(BANCO_COVERR_VIDEO)]) => medios.filter((m) => m.apto === true);
 
 /**
- * El cuadro pedido, con su archivo controlado (solo videos.pexels.com, https).
+ * El cuadro pedido, con su archivo controlado (solo videos.pexels.com o cdn.coverr.co, https).
  * @param {string} id
  * @param {any[]} [medios]
  */
 export function cuadro(id, medios = cuadrosAptos()) {
   const m = medios.find((x) => x.id === id);
-  if (!m) throw new Error(`el cuadro ${id} no está mirado y apto en ${BANCO_PEXELS_VIDEO}`);
+  if (!m) throw new Error(`el cuadro ${id} no está mirado y apto en ${BANCO_PEXELS_VIDEO} ni en ${BANCO_COVERR_VIDEO}`);
   const malo = checkUrl(m.archivo);
-  if (malo || !m.archivo.startsWith('https://videos.pexels.com/')) throw new Error(`cuadro ${id}: archivo no permitido (${malo ?? m.archivo})`);
+  if (malo || !ORIGENES.some((o) => m.archivo.startsWith(o))) throw new Error(`cuadro ${id}: archivo no permitido (${malo ?? m.archivo})`);
   if (!(Number(m.t) >= 0)) throw new Error(`cuadro ${id}: sin segundo`);
   return m;
 }

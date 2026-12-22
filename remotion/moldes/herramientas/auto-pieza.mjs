@@ -22,6 +22,7 @@ import { pathToFileURL } from 'node:url';
 import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
 import { aptas as pexelsAptas, pexelsUrl } from '../../../scripts/social/banco-pexels.mjs';
 import { argsCuadro, cuadro } from '../../../scripts/social/banco-pexels-video.mjs';
+import { fotoDeFlickr } from '../../../scripts/social/banco-flickr.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
 import { eventosDeAgenda, problemasDeGratis } from '../../../scripts/social/gratis-con-fecha.mjs';
 import { errorDeDuracion, problemasDeCortes } from '../../../scripts/social/video-por-red.mjs';
@@ -169,7 +170,17 @@ async function fotoPexels(id, destino) {
   if (Math.min(...medida) < 1080) throw new Error(`Pexels ${id} es chica (${medida.join('×')}): lado corto menor a 1080`);
   return { medida, autor: 'Pexels', lic: 'licencia Pexels', archivo: `pexels-${id}`, fuente: 'Pexels', lugar: m.lugar ?? null };
 }
-/** Cuadro de un video de Pexels ya mirado (content/social/banco/pexels-videos.json): ffmpeg lee solo ese tramo. */
+/** Foto de Flickr con licencia libre ya mirada (content/social/banco/flickr.json): el crédito lleva autor y licencia. */
+async function fotoFlickr(id, destino) {
+  const m = fotoDeFlickr(id);
+  const { buf } = await conReintentos(`Flickr ${id}`, () => safeDownload(m.archivo, { headers: UA }));
+  writeFileSync(destino, buf);
+  const medida = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino])
+    .toString().trim().split(',').map(Number);
+  if (Math.min(...medida) < 1080) throw new Error(`Flickr ${id} es chica (${medida.join('×')}): lado corto menor a 1080`);
+  return { medida, autor: m.autor, lic: m.licencia, archivo: `flickr-${id}`, fuente: 'Flickr', lugar: m.lugar ?? null };
+}
+/** Cuadro de un video de Pexels o Coverr ya mirado (content/social/banco/pexels-videos.json y coverr-videos.json): ffmpeg lee solo ese tramo. */
 async function fotoCuadro(id, destino) {
   const m = cuadro(id);
   await conReintentos(`cuadro ${id}`, async () => {
@@ -178,7 +189,8 @@ async function fotoCuadro(id, destino) {
   const medida = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino])
     .toString().trim().split(',').map(Number);
   if (Math.min(...medida) < 1080) throw new Error(`cuadro ${id} es chico (${medida.join('×')}): lado corto menor a 1080`);
-  return { medida, autor: 'Pexels', lic: 'licencia Pexels', archivo: id, fuente: 'Pexels', lugar: m.lugar ?? null };
+  const fuente = id.startsWith('coverr-') ? 'Coverr' : 'Pexels';
+  return { medida, autor: fuente, lic: `licencia ${fuente}`, archivo: id, fuente, lugar: m.lugar ?? null };
 }
 /** Dominio base (www.teatrocolon.org.ar → teatrocolon.org.ar) para comparar la página de prensa con las fuentes. */
 export const dominioBase = (u) => {
@@ -211,8 +223,9 @@ export async function fotoPrensa(p, fuentes, destino) {
   return { medida, autor: `prensa de ${p.de}`, lic: 'foto de prensa', archivo: p.url, fuente: 'prensa', pagina: p.pagina };
 }
 /** Crédito de una foto para la pantalla: Commons lleva autor y licencia; Pexels, solo la fuente; prensa, de quién. */
-const creditoDe = (f) => (f.fuente === 'Pexels' ? 'Pexels' : f.fuente === 'prensa' ? f.autor : `${f.autor}, ${f.lic}`);
-const creditoPlano = (f) => (f.fuente === 'Pexels' ? 'Foto: Pexels' : f.fuente === 'prensa' ? `Foto: ${f.autor}` : `Foto: ${f.autor} / Wikimedia Commons, ${f.lic}`);
+const SIN_ATRIBUCION = ['Pexels', 'Coverr'];
+export const creditoDe = (f) => (SIN_ATRIBUCION.includes(f.fuente) ? f.fuente : f.fuente === 'prensa' ? f.autor : `${f.autor}, ${f.lic}`);
+export const creditoPlano = (f) => (SIN_ATRIBUCION.includes(f.fuente) ? `Foto: ${f.fuente}` : f.fuente === 'prensa' ? `Foto: ${f.autor}` : `Foto: ${f.autor} / ${f.fuente === 'Flickr' ? 'Flickr' : 'Wikimedia Commons'}, ${f.lic}`);
 
 /* ---------- 5. Voz ---------- */
 function voz(texto, salida, rate) {
@@ -353,9 +366,10 @@ async function main() {
     const src = `auto/${k}.jpg`;
     const r = f.prensa ? await fotoPrensa(f.prensa, s.fuentes, join(PUB, src))
       : f.cuadro ? await fotoCuadro(f.cuadro, join(PUB, src))
+      : f.flickr ? await fotoFlickr(f.flickr, join(PUB, src))
       : f.pexels ? await fotoPexels(f.pexels, join(PUB, src)) : await fotoCommons(f.file, join(PUB, src));
     medidas[src] = r.medida; fotos[k] = r;
-    console.log(`foto ${k}: ${f.file ?? (f.pexels ? 'pexels ' + f.pexels : f.cuadro ? 'cuadro ' + f.cuadro : 'prensa ' + f.prensa.url)} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
+    console.log(`foto ${k}: ${f.file ?? (f.pexels ? 'pexels ' + f.pexels : f.cuadro ? 'cuadro ' + f.cuadro : f.flickr ? 'flickr ' + f.flickr : 'prensa ' + f.prensa.url)} ${r.medida.join('×')} · ${r.autor}, ${r.lic}`);
   }
 
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);

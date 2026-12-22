@@ -33,7 +33,11 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    - **Cuadros de videos de Pexels (21/12):** 55 tomas fijas de Buenos Aires sacadas de videos en 4K/Full HD (Obelisco
      desde el aire, Floralis, Planetario, La Boca, Puerto Madero, Congreso, noche, jacarandás, banderas, mate, empanadas):
      `"cuadro": "pexelsv-<video>-<segundo>"`, ids en `content/social/banco/pexels-videos.json` (aparecen como `PV` en
-     `banco-commons.mjs buscar`). El armador saca el cuadro con ffmpeg en el momento; crédito «Foto: Pexels».
+     `banco-commons.mjs buscar`). El armador saca el cuadro con ffmpeg en el momento; crédito «Foto: Pexels». Hay 10 más
+     de Coverr (`"cuadro": "coverr-…"`: Retiro, Obelisco, Diagonal Norte y amanecer sobre el río; «Foto: Coverr»).
+   - **Flickr con licencia libre (21/12):** 189 fotos elegidas a mano, con 22 lugares del sitio (Tortoni, Mataderos, Jardín
+     Japonés, Botánico, Reserva, milongas, Barrio Chino, Usina, Colón, jacarandás): `"flickr": "<id>"`, salen como `FL` en
+     `banco-commons.mjs buscar`. El crédito con autor y licencia sale solo. No busques en flickr.com con un script.
    - También Commons en vivo si abre desde tu entorno (licencia CC0, dominio público, CC BY o CC BY-SA, autor conocido).
    - Lado corto ≥ 1080 px. Gente de fondo o de espaldas está bien; lo que no va es una cara reconocible como protagonista.
    - La toma que nombra o muestra un lugar tiene que ser ese lugar. Las demás (ambiente: ciudad, comida, tango, río,

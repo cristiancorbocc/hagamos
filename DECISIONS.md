@@ -33,6 +33,9 @@
   descartaron). No se guardan imágenes: `pexels-videos.json` guarda video + segundo y `auto-pieza.mjs` saca el cuadro en
   4K/Full HD con ffmpeg al armar (`"cuadro"`). La clave de Pixabay ya existe en GitHub (`PIXABAY_API_KEY`, robot `banco-libre`).
   Flickr del Gobierno de la Ciudad (CC BY) quedó afuera: sin clave de API solo da 1024 px.
+- Quinta vuelta (dueño, a «¿arranco con esa primera tanda de Flickr y Coverr?»: «Sí, arrancá»): 189 fotos de Flickr con
+  licencia libre, elegidas a mano de 610 en el navegador, con autor y licencia leídos en la página de cada una, y 10 cuadros de
+  videos de Coverr. Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
@@ -605,7 +608,7 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
 
 - La corrida de la agenda de las 22:37 UTC del 12/12 falló en "Verificar": `src/photos/referencia.test.ts` ("la vista
   más cargada de cada tipo tiene foto en todas las tarjetas, sin repetir"). Con los recitales que trajeron Livepass y
-  AllAccess, Música pasó las 190 fotos de referencia posibles (escena + otros + museos + aire libre) en una sola
+  AllAccess, Música pasó las 189 fotos de referencia posibles (escena + otros + museos + aire libre) en una sola
   pantalla. Simulado: margen de 32 antes; con 60 recitales nuevos faltan 28.
 - Arreglo inmediato: cuando una familia se agota en una pantalla, antes de la placa sigue también por gastronomía y
   escapadas (`SPILL` en `src/photos/referencia.ts`). Capacidad de Música: 190 → 227. Sigue sin repetir y sin placas.
