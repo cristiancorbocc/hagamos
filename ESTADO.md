@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **21/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **22/12/2026**.
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
@@ -40,6 +40,7 @@ Horas de Buenos Aires (UTC−3).
 | Cada push a main | CI completo (Cloudflare ya no construye, dueño 10/12) | `ci.yml` | — |
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
+- **22/12 (redes, dueño: «Hacelo vos»):** el informe de datos de redes sigue en el 20/12 (19, 20, 21 y 22/12 salteados): el prompt de la rutina de las 06:00 y 14:00 no trae el PASO 0 y Claude no lo puede editar (solo el dueño, en claude.ai/code → Rutinas). Arreglo desde el repo: `cobertura.mjs` (que la rutina corre siempre en el paso 2) arranca `cobertura.md` con «PASO 0 pendiente» y avisa en Actions si `content/social/datos/informe.md` no es de hoy (test en `src/social/cobertura.test.ts`). Salió bien si después de la corrida de las 14:00 el informe dice la fecha de hoy. Pegar el PASO 0 en la rutina sigue sirviendo como refuerzo.
 - **21/12 (Sentry, dueño: «Dale, hacelo»):** revisados los 3 reportes: 2 errores de una sola vez y la prueba del 11/12; ninguno dejó el sitio caído. Una animación entre páginas que cancela el navegador ya no se avisa como error (`src/router.tsx`) y, si `fichas.css` falla incluso después de la recarga, se pide una vez más sin avisar (`src/estilosFichas.ts`).
 - **21/12 (redes, dueño: «Dale»):** el robot arma dos moldes más: «¿De qué barrio es?» y «El barrio que no te contaron» (9 en total). Primeras piezas: dos reservas (Casa Rosada, Kavanagh y Congreso; iglesia rusa de San Telmo). Los cortes propios de TikTok y YouTube salen por primera vez el 22/12.
 - **21/12 (redes, dueño: «Sí, armalo»):** el molde de cada turno sale del plan por código (`content/social/plan.md`; 70 % a lo que rinde, 30 % a probar), los pesos aprenden a las 24 h y las pruebas se miden y cierran solas (`content/social/pruebas.json`). Primer día con plan: 24/12, lo escribe la rutina del 22/12 a las 06:00. Próximo paso: ver ese día que lo haya cumplido y conectar un molde más.
