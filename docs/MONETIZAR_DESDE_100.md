@@ -26,8 +26,8 @@ código y el sello «Recomendado» (es gratis: trae enlaces y tráfico).
 | 20/12/2026 | **Destacar mi evento** (pago, marcado «Destacado», sube arriba, máx. 3 por lista) | /agenda/publica-tu-evento, agenda del día y del finde | Construido y apagado: `DESTACAR_EVENTO_ACTIVO` en `src/events/publicaEvento.ts` | Precio en `contratos.json` y link de Mercado Pago |
 | 20/12/2026 | **Lugar destacado** (la misma idea para bares y restaurantes, marcado) | Listas de lugares por barrio y tipo | Idea | Precio y link de cobro |
 | 20/12/2026 | **Patrocinio de sección** ("El finde, presentado por X") | /agenda/este-finde, /escapadas | Idea | Vender al anunciante |
-| 20/12/2026 | **Booking.com** (afiliado) | /escapadas (alojamiento) | Idea | Alta en Booking o Awin y datos de cobro |
-| 20/12/2026 | **Mercado Libre Afiliados** | Guías de pileta, camping, picnic y playa | Idea | Alta y facturar |
+| 20/12/2026 | **Booking.com** (afiliado) | /escapadas (alojamiento) | Idea; espera el umbral y va primero (dueño 22/12) | Alta en Booking o Awin y datos de cobro |
+| 20/12/2026 | **Mercado Libre Afiliados** | Guías de pileta, camping, picnic y playa | Idea; espera el umbral, después de Booking (dueño 22/12) | Alta y facturar |
 | 20/12/2026 | **Ticketeras con programa de afiliados** (Fever u otras, a confirmar) | Botón "Entradas" de agenda y experiencias | Por investigar | Alta |
 | 20/12/2026 | **Guías "presentadas por"** una marca, marcadas y sin tocar el criterio editorial | Blog | Idea | Vender al anunciante |
 | 20/12/2026 | **Paquetes de temporada** (Carnaval, vacaciones de invierno, fin de año) para anunciantes | Sitio + redes | Idea | Vender al anunciante |

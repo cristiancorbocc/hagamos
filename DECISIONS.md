@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Monetización: Booking y Mercado Libre esperan las 100 visitas por día (22/12/2026, dueño: «Esperar con las dos»)
+
+- Quedaban abiertas cuatro ideas de la estrategia del 20/12 (`docs/ESTRATEGIA_TRAFICO_Y_MONETIZACION.md` §4). Dos ya estaban decididas el 20/12: el **sello «Recomendado»** (aprobado y activo, es gratis) y **«Destacar mi evento»** (construido y apagado hasta 100 visitas por día, `docs/MONETIZAR_DESDE_100.md`).
+- **Booking.com y Mercado Libre Afiliados:** no se da de alta ninguno por ahora. Quedan anotados en `docs/MONETIZAR_DESDE_100.md` y se retoman cuando el promedio llegue a 100 sesiones por día (al 22/12: 19). Al llegar, se arranca por **Booking** (alojamiento en /escapadas, el ticket más alto); Mercado Libre después (pide facturar).
+- Motivo: con el tráfico actual los afiliados dan unos USD 2 por mes en total (cuenta del 20/12), y el dueño ya había fijado que todo lo monetizable nuevo espera ese umbral.
+
 ## Veracidad, un guion por red y Pinterest (22/12/2026, dueño)
 
 - **Veracidad:** «Absolutamente todo tiene que estar verificado con fuentes oficiales en principio… la veracidad forma parte del posicionamiento de marca». Orden de fuentes y qué hacer sin oficial: `docs/PRINCIPIOS.md`, «Verdad».
