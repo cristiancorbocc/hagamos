@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T20:49:48.949Z",
+  "fetchedAt": "2026-12-22T21:32:58.127Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 88,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 19,
-        "views": 27,
+        "reach": 22,
+        "views": 35,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 4680,
-        "ig_reels_video_view_total_time": 93600
+        "ig_reels_avg_watch_time": 4077,
+        "ig_reels_video_view_total_time": 97857
       }
     },
     {
@@ -34,31 +34,31 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 82,
-        "views": 95,
+        "reach": 83,
+        "views": 97,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5887,
-        "ig_reels_video_view_total_time": 506345
+        "ig_reels_avg_watch_time": 6300,
+        "ig_reels_video_view_total_time": 560728
       }
     },
     {
       "id": "18145176694628082",
       "caption": "¿Fiestas y billetera flaca? Tres paseos gratis, sin pagar entrada.\n\nMartes 22: Avenida Melián, en Belgrano R, con tipas altísimas y mansiones de estilo inglés.\n",
       "comments_count": 0,
-      "like_count": 13,
+      "like_count": 14,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 558,
-        "views": 603,
-        "saved": 4,
+        "reach": 568,
+        "views": 615,
+        "saved": 5,
         "shares": 18,
-        "total_interactions": 36,
-        "ig_reels_avg_watch_time": 5768,
-        "ig_reels_video_view_total_time": 3218593
+        "total_interactions": 38,
+        "ig_reels_avg_watch_time": 5795,
+        "ig_reels_video_view_total_time": 3297696
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 252,
-        "views": 318,
+        "reach": 256,
+        "views": 319,
         "saved": 0,
         "shares": 1,
         "total_interactions": 10,
-        "ig_reels_avg_watch_time": 19527,
-        "ig_reels_video_view_total_time": 5213916
+        "ig_reels_avg_watch_time": 19576,
+        "ig_reels_video_view_total_time": 5305271
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhOdAejhy4_/",
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
-        "reach": 122,
-        "views": 140,
+        "reach": 123,
+        "views": 141,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 6026,
-        "ig_reels_video_view_total_time": 765331
+        "ig_reels_avg_watch_time": 6020,
+        "ig_reels_video_view_total_time": 770605
       }
     },
     {

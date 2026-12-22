@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-22T20:49:52.105Z",
+  "fetchedAt": "2026-12-22T21:35:13.654Z",
   "account": {
     "viewCount": "14869",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "122"
+    "videoCount": "123"
   },
   "videos": [
+    {
+      "id": "UpAQxi0jUB8",
+      "title": "Disney, Vivaldi y la San Silvestre: últimos planes del año #Shorts",
+      "publishedAt": "2026-12-22T21:34:36Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "OU1qAAjqHBU",
       "title": "Palacio de Aguas Corrientes en números: 300 mil piezas #Shorts",
       "publishedAt": "2026-12-22T18:37:51Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "7",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -23,7 +34,7 @@
       "title": "¿Mito o verdad? 3 datos de la Pirámide de Mayo, Buenos Aires #Shorts",
       "publishedAt": "2026-12-22T15:38:08Z",
       "privacy": "public",
-      "viewCount": "10",
+      "viewCount": "14",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "El Edificio Kavanagh en números: 120 metros en Retiro #Shorts",
       "publishedAt": "2026-12-21T18:35:04Z",
       "privacy": "public",
-      "viewCount": "36",
+      "viewCount": "37",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "271",
       "likeCount": "7",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "-ZdslJRA_8A",
-      "title": "El Jardín Japonés sin sufrir #Shorts",
-      "publishedAt": "2026-12-19T18:31:39Z",
-      "privacy": "public",
-      "viewCount": "131",
-      "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
