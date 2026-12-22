@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-22T18:35:38.508Z",
+  "fetchedAt": "2026-12-22T18:53:00.607Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 88,
     "follows_count": 2,
-    "media_count": 128
+    "media_count": 129
   },
   "media": [
+    {
+      "id": "18132428908661953",
+      "caption": "¿Cuántas piezas cubren la fachada del Palacio de Aguas Corrientes? ¡Más de 300 mil!\n\nAdentro hay doce tanques de hierro, en tres pisos. Se inauguró en 1894 y de",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
+      "timestamp": "2026-12-22T18:37:05+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18091606106710680",
       "caption": "¿Pasaste mil veces por la Plaza de Mayo? Tres cosas de la Pirámide. ¿Cuántas acertás?\n\n1. Es el primer monumento de Buenos Aires: VERDAD (1811, primer aniversar",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 69,
-        "views": 86,
+        "reach": 76,
+        "views": 87,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6807,
-        "ig_reels_video_view_total_time": 483355
+        "ig_reels_avg_watch_time": 6216,
+        "ig_reels_video_view_total_time": 491076
       }
     },
     {
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 531,
-        "views": 578,
+        "reach": 535,
+        "views": 584,
         "saved": 4,
         "shares": 18,
         "total_interactions": 36,
-        "ig_reels_avg_watch_time": 5857,
-        "ig_reels_video_view_total_time": 3115988
+        "ig_reels_avg_watch_time": 5873,
+        "ig_reels_video_view_total_time": 3148369
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 239,
-        "views": 302,
+        "reach": 244,
+        "views": 303,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 19840,
-        "ig_reels_video_view_total_time": 4999861
+        "ig_reels_avg_watch_time": 19694,
+        "ig_reels_video_view_total_time": 5041687
       }
     },
     {
@@ -70,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhOrDOfQLMe/",
       "timestamp": "2026-12-21T23:36:44+0000",
       "insights": {
-        "reach": 102,
+        "reach": 103,
         "views": 126,
         "saved": 1,
         "shares": 4,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 5098,
-        "ig_reels_video_view_total_time": 571074
+        "ig_reels_avg_watch_time": 5067,
+        "ig_reels_video_view_total_time": 572587
       }
     },
     {
@@ -363,24 +381,6 @@
         "total_interactions": 1,
         "ig_reels_avg_watch_time": 4110,
         "ig_reels_video_view_total_time": 485054
-      }
-    },
-    {
-      "id": "18110771585201032",
-      "caption": "¿En cuántos de los 48 barrios de Buenos Aires estuviste? Cuarenta y ocho, según la Ciudad. Y vos siempre vas a los mismos.\n\n47 ya estaban y el último en sumarse",
-      "comments_count": 0,
-      "like_count": 0,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhIK2WTBg3n/",
-      "timestamp": "2026-12-19T11:00:14+0000",
-      "insights": {
-        "reach": 172,
-        "views": 194,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 9349,
-        "ig_reels_video_view_total_time": 1682994
       }
     }
   ]

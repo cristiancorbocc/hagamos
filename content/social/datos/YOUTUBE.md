@@ -5,8 +5,8 @@
 - Muestra: 14 Shorts; promedio de la cuenta **93 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (100 vistas, n=6); menos **más de 40 s** (99, n=7).
-- Cómo arranca el título: más **otro** (96 vistas, n=8); menos **pregunta** (48, n=4).
+- Duración: más **26 a 40 s** (101 vistas, n=6); menos **más de 40 s** (100, n=7).
+- Cómo arranca el título: más **otro** (96 vistas, n=8); menos **pregunta** (49, n=4).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -15,7 +15,7 @@
 | 207 | 1 | placas | 26 a 40 s | El Puente de la Mujer en números: 170 metros y gira 90 grados #Shorts |
 | 131 | 2 | placas | 26 a 40 s | El Jardín Japonés sin sufrir #Shorts |
 | 108 | 1 | placas | más de 40 s | La feria de Plaza Francia, sin sufrir #Shorts |
-| 98 | 1 | placas | más de 40 s | ¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts |
+| 102 | 1 | placas | más de 40 s | ¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
@@ -25,8 +25,8 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 6 | 100 | 0.7 |
-| más de 40 s | 7 | 99 | 1.4 |
+| 26 a 40 s | 6 | 101 | 0.7 |
+| más de 40 s | 7 | 100 | 1.4 |
 | sin dato | 1 (poco) | 4 | 0 |
 
 ## Cómo arranca el título
@@ -34,7 +34,7 @@
 |---|---|---|---|
 | número + categoría ("3 mercados…") | 2 (poco) | 172 | 3.5 |
 | otro | 8 | 96 | 0.8 |
-| pregunta | 4 | 48 | 0.3 |
+| pregunta | 4 | 49 | 0.3 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
