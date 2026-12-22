@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T18:53:00.607Z",
+  "fetchedAt": "2026-12-22T20:10:32.290Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 88,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 0,
-        "views": 0,
+        "reach": 13,
+        "views": 19,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "ig_reels_avg_watch_time": 6027,
+        "ig_reels_video_view_total_time": 84382
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 76,
-        "views": 87,
+        "reach": 79,
+        "views": 90,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6216,
-        "ig_reels_video_view_total_time": 491076
+        "ig_reels_avg_watch_time": 5946,
+        "ig_reels_video_view_total_time": 493539
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 535,
-        "views": 584,
+        "reach": 553,
+        "views": 594,
         "saved": 4,
         "shares": 18,
         "total_interactions": 36,
-        "ig_reels_avg_watch_time": 5873,
-        "ig_reels_video_view_total_time": 3148369
+        "ig_reels_avg_watch_time": 5797,
+        "ig_reels_video_view_total_time": 3205882
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 244,
-        "views": 303,
+        "reach": 251,
+        "views": 313,
         "saved": 0,
         "shares": 1,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 19694,
-        "ig_reels_video_view_total_time": 5041687
+        "ig_reels_avg_watch_time": 19518,
+        "ig_reels_video_view_total_time": 5172495
       }
     },
     {
@@ -93,8 +93,8 @@
         "saved": 1,
         "shares": 4,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 5067,
-        "ig_reels_video_view_total_time": 572587
+        "ig_reels_avg_watch_time": 5038,
+        "ig_reels_video_view_total_time": 574349
       }
     },
     {
@@ -173,18 +173,18 @@
       "id": "18134692744699105",
       "caption": "¿La Rivadavia, la más larga del mundo? Mentira. Mide 35 km, de Plaza de Mayo a Moreno, y la más larga es otra, según Guinness.\n\nEn la Ciudad cruza diez barrios,",
       "comments_count": 1,
-      "like_count": 9,
+      "like_count": 10,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 757,
-        "views": 901,
+        "reach": 759,
+        "views": 902,
         "saved": 2,
         "shares": 1,
-        "total_interactions": 13,
-        "ig_reels_avg_watch_time": 9643,
-        "ig_reels_video_view_total_time": 7830501
+        "total_interactions": 14,
+        "ig_reels_avg_watch_time": 9677,
+        "ig_reels_video_view_total_time": 7868124
       },
       "comments": [
         {
