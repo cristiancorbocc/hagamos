@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T01:37:45.344Z",
+  "fetchedAt": "2026-12-22T01:58:38.638Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
@@ -11,18 +11,18 @@
       "id": "18114451448244735",
       "caption": "Tres cosas que juraste que eran porteñas. ¿Cuántas acertás?\n\n1. El colectivo nació acá: VERDAD (24/9/1928, unos taxistas desde Primera Junta).\n2. El dulce de le",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 2,
-        "views": 64,
+        "reach": 71,
+        "views": 119,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3004,
-        "ig_reels_video_view_total_time": 9013
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 11166,
+        "ig_reels_video_view_total_time": 781677
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhOrDOfQLMe/",
       "timestamp": "2026-12-21T23:36:44+0000",
       "insights": {
-        "reach": 67,
-        "views": 90,
+        "reach": 74,
+        "views": 99,
         "saved": 1,
         "shares": 4,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 4802,
-        "ig_reels_video_view_total_time": 350560
+        "ig_reels_avg_watch_time": 4885,
+        "ig_reels_video_view_total_time": 429967
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhOdAejhy4_/",
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
-        "reach": 110,
+        "reach": 111,
         "views": 125,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5560,
-        "ig_reels_video_view_total_time": 628382
+        "ig_reels_avg_watch_time": 5553,
+        "ig_reels_video_view_total_time": 633082
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhOIb69qCV6/",
       "timestamp": "2026-12-21T18:34:15+0000",
       "insights": {
-        "reach": 72,
+        "reach": 74,
         "views": 82,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 6040,
-        "ig_reels_video_view_total_time": 434923
+        "ig_reels_avg_watch_time": 5898,
+        "ig_reels_video_view_total_time": 436460
       }
     },
     {
@@ -89,7 +89,7 @@
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
         "reach": 101,
-        "views": 115,
+        "views": 116,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 197,
-        "views": 238,
+        "reach": 199,
+        "views": 239,
         "saved": 1,
         "shares": 1,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 7277,
-        "ig_reels_video_view_total_time": 1528202
+        "ig_reels_avg_watch_time": 7253,
+        "ig_reels_video_view_total_time": 1530536
       }
     },
     {

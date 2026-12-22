@@ -1,15 +1,15 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 01:37 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 01:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-21 22:00 | ¿Mito o verdad? | – | 2 | 0 / 0 / 0 | 50.0 % | – | – | – |
-| 2026-12-21 20:30 | San Isidro sin auto | – | 67 | 1 / 4 / 0 | 10.4 % | – | – | – |
-| 2026-12-21 18:30 | 3 planes que se terminan | – | 110 | 1 / 0 / 0 | 2.7 % | – | – | – |
-| 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 72 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | 71 | 0 / 0 / 0 | 2.8 % | – | – | – |
+| 2026-12-21 20:30 | San Isidro sin auto | – | 74 | 1 / 4 / 0 | 9.5 % | – | – | – |
+| 2026-12-21 18:30 | 3 planes que se terminan | – | 111 | 1 / 0 / 0 | 2.7 % | – | – | – |
+| 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 74 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 101 | 0 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 197 | 1 / 1 / 0 | 3.6 % | – | – | – |
+| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 199 | 1 / 1 / 0 | 3.5 % | – | – | – |
 | 2026-12-20 22:00 | La Rivadavia: 35 km | – | 756 | 2 / 1 / 1 | 1.7 % | – | – | – |
 | 2026-12-20 20:30 | 3 planes gratis esta semana | – | 148 | 1 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-20 18:30 | El Planetario sin sufrir | – | 198 | 1 / 1 / 2 | 4.0 % | – | – | – |
