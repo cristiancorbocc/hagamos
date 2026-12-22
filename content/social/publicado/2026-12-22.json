@@ -49,6 +49,6 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-22T16:53:16.836Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   }
 }
