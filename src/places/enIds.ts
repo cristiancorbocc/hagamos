@@ -14,4 +14,5 @@ export const EN_PLACE_SLUGS: readonly string[] = [
   'teatro-general-san-martin', 'teatro-politeama', 'teatro-avenida', 'teatro-maipo', 'teatro-nacional-cervantes',
   'planetario', 'museo-evita', 'usina-del-arte', 'centro-cultural-recoleta', 'el-viejo-almacen',
   'coleccion-fortabat', 'museo-moderno', 'museo-xul-solar', 'museo-arte-decorativo', 'museo-historico-nacional',
+  'ateneo-grand-splendid', 'museo-casa-gardel', 'museo-larreta', 'ecoparque', 'museo-de-la-inmigracion',
 ];

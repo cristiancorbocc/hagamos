@@ -17,7 +17,7 @@ const post: Post = {
     { name: 'Time Out Buenos Aires: Carnaval 2026, corsos, murgas y comparsas', url: 'https://www.timeout.com/es/buenos-aires/carnaval-2026-corsos-murgas-comparsas-barrios-visit-bue' },
     { name: 'Municipalidad de Gualeguaychú: temporada 2026/2027 y Carnaval del País', url: 'https://gualeguaychu.gov.ar/noticia/32689-gualeguaychu-abrira-la-temporada-turistica-2026/2027-con-musica-y-carnaval' },
   ],
-  status: 'draft',
+  status: 'published',
   query: 'qué hacer en carnaval en buenos aires',
   cover: 'parque-centenario',
   tags: ['temporada', 'gratis'],

@@ -547,6 +547,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'The most important history museum in the country, in the former Lezama family mansion. It gathers objects, paintings and documents from colonial times to the 20th century. During school holidays it adds workshops and games for kids.',
     tip: 'Combine it with a walk through Parque Lezama and the blue-domed Russian Orthodox church nearby.',
   },
+  'ateneo-grand-splendid': {
+    section: 'Sights and walks',
+    why: 'A 1919 theater turned bookshop, with boxes, a painted dome and books everywhere. Worth seeing even if you do not buy a thing.',
+    about:
+      'A former theater and cinema converted into a bookshop that keeps its auditorium, stage curtain, boxes and painted dome. It is often named among the most beautiful bookshops in the world and you can wander through it freely. Since 2026 it also offers a separate tour with a ticket on the third floor.',
+    tip: 'Go up to the boxes for the best photo of the hall, then have a coffee in the café on the stage.',
+  },
+  'museo-casa-gardel': {
+    section: 'Museums',
+    why: 'The house where Carlos Gardel lived, in the Abasto neighborhood, among fileteado lettering and tango.',
+    about:
+      'The house where Carlos Gardel lived with his mother, in the Abasto neighborhood, now a museum. It recreates the rooms of the time and tells the singer’s story through Buenos Aires fileteado art and personal objects.',
+    tip: 'Afterwards walk down Pasaje Carlos Gardel to the Abasto corner, where his statue stands.',
+  },
+  'museo-larreta': {
+    section: 'Museums',
+    why: 'A mansion with Spanish art and a hidden Andalusian garden, in Belgrano.',
+    about:
+      'The Enrique Larreta Museum of Spanish Art fills a Belgrano mansion with a collection of Spanish art and objects. Its Andalusian garden, with fountains and paths, is one of the quietest corners of the neighborhood.',
+    tip: 'Even if museums are not your thing, the garden alone is worth the visit.',
+  },
+  ecoparque: {
+    section: 'Parks',
+    why: 'The old Palermo zoo, now a conservation park with walking routes and activities.',
+    about:
+      'The former Palermo zoo, transformed into a park devoted to conservation and environmental education, with historic buildings, walking routes and activities for kids. It sits right next to the Japanese Garden and the Rosedal.',
+    tip: 'Combine it with the Japanese Garden and the Palermo woods; check opening days on the official website.',
+  },
+  'museo-de-la-inmigracion': {
+    section: 'Museums',
+    why: 'In the old Immigrants’ Hotel: the story of the millions who arrived by ship, plus contemporary art.',
+    about:
+      'It works in the building where newly arrived immigrants were housed at the port, and tells what that journey and arrival were like. It shares the space with a contemporary art center of the Universidad Nacional de Tres de Febrero. A good stop for anyone with immigrant grandparents and for curious visitors.',
+    tip: 'If you have immigrant ancestors, bring names and dates: the tour helps you understand where they came from and how they arrived.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */
