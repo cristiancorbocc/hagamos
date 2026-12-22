@@ -1,11 +1,11 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 13:48 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 14:45 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 340 | 2 / 18 / 0 | 9.4 % | – | – | – |
-| 2026-12-21 22:00 | ¿Mito o verdad? | – | 193 | 0 / 1 / 0 | 2.6 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 442 | 4 / 18 / 0 | 7.7 % | – | – | – |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | 202 | 0 / 1 / 0 | 2.5 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 100 | 1 / 4 / 0 | 7.0 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 118 | 2 / 0 / 0 | 3.4 % | – | – | – |
 | 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 99 | 0 / 0 / 0 | 0.0 % | – | – | – |
