@@ -1,0 +1,46 @@
+{
+ "fotos": {
+  "mel1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "BugWarp",
+   "lic": "CC0",
+   "archivo": "Avenida Melián Belgrano R.jpg"
+  },
+  "mel2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Avenida Melián 2.jpg"
+  },
+  "fil": {
+   "medida": [
+    2400,
+    1763
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fileteado Jean Jaures 749.jpg"
+  },
+  "hip": {
+   "medida": [
+    2400,
+    1136
+   ],
+   "autor": "Johannacodutti",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Hipódromo Argentino de Palermo.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Funky Chunk",
+  "archivo": "Funky Chunk",
+  "credito": "Música: «Funky Chunk», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
