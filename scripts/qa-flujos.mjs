@@ -426,6 +426,13 @@ const FLUJOS = [
       check((await page.locator('.search-page .detail-section a').count()) >= 1, '/buscar?q=tango no muestra resultados');
       check((await page.locator('.search-page input[type="search"], .search-page input').first().inputValue()) === 'tango', 'la búsqueda no trae "tango" en el campo');
 
+      // Errores de tipeo (UX-03): resultados, aviso de lo que se muestra y salida para buscarlo tal cual.
+      await open(page, origin, '/buscar?q=pizeria');
+      check((await page.locator('.search-page .detail-section a').count()) >= 5, '/buscar?q=pizeria no muestra pizzerías');
+      check((await page.locator('.search-correccion').innerText()).includes('pizzería'), 'el buscador no avisa que corrigió "pizeria"');
+      await page.getByRole('button', { name: 'Buscar “pizeria” tal cual' }).click();
+      check((await page.locator('.search-correccion').count()) === 0, '"tal cual" sigue corrigiendo');
+
       await open(page, origin, '/guardadas');
       check((await page.locator('.saved a[href="/agenda"]').count()) >= 1, 'Guardadas vacía no manda a la agenda');
       check((await page.locator('.saved a[href="/arma-tu-salida"]').count()) >= 1, 'Guardadas vacía no ofrece Armá tu salida');

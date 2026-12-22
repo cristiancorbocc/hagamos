@@ -63,22 +63,22 @@ export const TIPOS: ReadonlyArray<Tipo & { re: RegExp }> = [
   { clave: 'pizza', etiqueta: 'Pizza', re: /\b(pizzas?|pizzerias?)\b/, lugares: ['Pizzería'], agenda: [] },
   { clave: 'helado', etiqueta: 'Helado', re: /\b(helados?|heladerias?|ice cream)\b/, lugares: ['Heladería'], agenda: [] },
   { clave: 'bodegon', etiqueta: 'Bodegón', re: /\bbodegon(es)?\b/, lugares: ['Bodegón'], agenda: [] },
-  { clave: 'cerveza', etiqueta: 'Cerveza', re: /\b(cervezas?|cervecerias?|birras?|beers?|breweries|brewery)\b/, lugares: ['Cervecería'], agenda: [] },
+  { clave: 'cerveza', etiqueta: 'Cerveza', re: /\b(cervezas?|cervecerias?|birras?|birrerias?|beers?|breweries|brewery)\b/, lugares: ['Cervecería'], agenda: [] },
   { clave: 'cocteles', etiqueta: 'Tragos', re: /\b(cocteles|cocktails?|cocteleria|tragos?|drinks?)\b/, lugares: ['Coctelería', 'Bar notable', 'Terraza'], agenda: [] },
   { clave: 'cafe', etiqueta: 'Café', re: /\b(cafes?|cafeterias?|merendar|merienda|coffee|brunch|desayunar|desayuno)\b/, lugares: ['Café y bar', 'Café de especialidad', 'Bar notable'], agenda: [] },
   { clave: 'stand-up', etiqueta: 'Stand-up', re: /\b(stand ?-?up|comedia|humor|comedy)\b/, lugares: ['Stand-up'], agenda: [], pistas: ['stand-up', 'stand up', 'humor', 'comedia'] },
   { clave: 'tango', etiqueta: 'Tango', re: /\b(tangos?|milongas?)\b/, lugares: ['Milonga'], agenda: [], pistas: ['tango', 'milonga'] },
   { clave: 'teatro', etiqueta: 'Teatro', re: /\b(teatros?|obras? de teatro|theaters?|theatres?|musical(es)?)\b/, lugares: ['Teatro'], agenda: ['Teatro'] },
   { clave: 'musica', etiqueta: 'Música en vivo', re: /\b(recital(es)?|conciertos?|musica en vivo|en vivo|shows? de musica|bandas?|live music|concerts?|jazz|rock)\b/, lugares: ['Música en vivo', 'Peña'], agenda: ['Música'] },
-  { clave: 'bailar', etiqueta: 'Para bailar', re: /\b(bailar|boliches?|fiestas?|parties|party|clubbing|dancing|dance)\b/, lugares: ['Boliche', 'Milonga', 'Peña'], agenda: ['Fiesta', 'Danza'] },
+  { clave: 'bailar', etiqueta: 'Para bailar', re: /\b(bailar|boliches?|discotecas?|fiestas?|parties|party|clubbing|dancing|dance)\b/, lugares: ['Boliche', 'Milonga', 'Peña'], agenda: ['Fiesta', 'Danza'] },
   { clave: 'museo', etiqueta: 'Museos y muestras', re: /\b(museos?|museums?|muestras?|exposiciones|exposicion|exhibitions?|arte|art|galerias?)\b/, lugares: ['Museo', 'Cultura'], agenda: ['Exposición'] },
   { clave: 'cine', etiqueta: 'Cine', re: /\b(cines?|peliculas?|movies?|cinema)\b/, lugares: [], agenda: ['Cine'] },
   { clave: 'feria', etiqueta: 'Ferias y mercados', re: /\b(ferias?|mercados?|markets?|fairs?)\b/, lugares: ['Feria y mercado'], agenda: ['Feria'] },
   { clave: 'vista', etiqueta: 'Vistas', re: /\b(mirador(es)?|vistas?|views?|terrazas?|rooftops?)\b/, lugares: ['Mirador', 'Terraza'], agenda: [] },
   { clave: 'aire-libre', etiqueta: 'Al aire libre', re: /\b(al aire libre|aire libre|outdoors?|parques?|plazas?|parks?|picnic|verde)\b/, lugares: AIRE_LIBRE_LUGARES, agenda: AIRE_LIBRE_AGENDA },
   { clave: 'paseo', etiqueta: 'Para pasear', re: /\b(pasear|paseos?|caminar|caminata|recorrer|walks?|walking)\b/, lugares: ['Paseo', 'Parque'], agenda: ['Paseo'] },
-  { clave: 'bar', etiqueta: 'Bares', re: /\b(bares|bar|tomar algo|tomar una|pubs?)\b/, lugares: BEBER, agenda: [] },
-  { clave: 'comer', etiqueta: 'Para comer', re: /\b(comer|cenar|almorzar|cena|almuerzo|restaurantes?|restaurants?|eat|eating|food|dinner|lunch|gastronomia|comida)\b/, lugares: COMER, agenda: ['Gastronomía'] },
+  { clave: 'bar', etiqueta: 'Bares', re: /\b(bares|bar|tomar algo|tomar una|after ?office|pubs?)\b/, lugares: BEBER, agenda: [] },
+  { clave: 'comer', etiqueta: 'Para comer', re: /\b(comer|cenar|almorzar|cena|almuerzo|restaurantes?|restaurants?|restos?|morfar|eat|eating|food|dinner|lunch|gastronomia|comida)\b/, lugares: COMER, agenda: ['Gastronomía'] },
   { clave: 'deporte', etiqueta: 'Deporte y aventura', re: /\b(deportes?|aventura|futbol|sports?|kayak|bici|bicicleta)\b/, lugares: ['Deporte y aventura'], agenda: ['Deporte'] },
   { clave: 'clases', etiqueta: 'Clases', re: /\b(clases?|taller(es)?|cursos?|classes|workshops?)\b/, lugares: ['Clases'], agenda: [] },
 ];
@@ -113,7 +113,7 @@ const VACIAS = new Set(
   [
     // español
     'que', 'q', 'hago', 'hacer', 'hacemos', 'hay', 'puedo', 'podemos', 'se', 'puede', 'donde', 'adonde', 'cual', 'cuales', 'como', 'cuando',
-    'quiero', 'queremos', 'busco', 'buscamos', 'necesito', 'recomendame', 'recomendas', 'recomendacion', 'recomendaciones', 'recomienda', 'sugerime',
+    'quiero', 'queremos', 'quisiera', 'quisieramos', 'busco', 'buscamos', 'necesito', 'recomendame', 'recomendas', 'recomendacion', 'recomendaciones', 'recomienda', 'sugerime',
     'ir', 'vamos', 'salir', 'salida', 'algo', 'alguna', 'algun', 'algunos', 'algunas', 'cosas', 'cosa', 'lugar', 'lugares', 'plan', 'planes',
     'opciones', 'ideas', 'idea', 'actividades', 'actividad', 'para', 'por', 'en', 'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas',
     'de', 'del', 'al', 'a', 'y', 'o', 'e', 'con', 'mi', 'mis', 'me', 'nos', 'te', 'lo', 'le', 'les', 'es', 'son', 'esta', 'este', 'estoy',
@@ -128,6 +128,9 @@ const VACIAS = new Set(
     'girlfriend', 'boyfriend', 'family', 'cheap', 'city',
   ].map(normalizar),
 );
+
+/** ¿Es una palabra que no dice qué se busca (“qué”, “para”, “lugar”)? `w` va normalizada. */
+export const esPalabraVacia = (w: string) => VACIAS.has(w);
 
 /** Palabras que delatan inglés (para medir de dónde vienen las preguntas). */
 const INGLES = /\b(what|where|things to do|tonight|today|tomorrow|weekend|free|eat|with kids|rain|rainy|museum|park|bar|bars|best|near)\b/;

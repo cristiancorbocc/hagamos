@@ -51,3 +51,8 @@
 .search-entendimos-chip {
   min-height: 44px;
 }
+
+/* Aviso de corrección (“Mostramos resultados de…”, UX-03). */
+.search-correccion {
+  margin: var(--s2) 0 0;
+}
