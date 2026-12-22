@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { faltantes, pasadoMananaSinPieza, reporteMd, sinPlacas, turnosEnVentana } from '../../scripts/social/cobertura.mjs';
+import { faltantes, fechaInforme, pasadoMananaSinPieza, pasoCero, reporteMd, sinPlacas, turnosEnVentana } from '../../scripts/social/cobertura.mjs';
 
 const t = (s: string) => Date.parse(`${s}:00-03:00`);
 
@@ -60,5 +60,25 @@ describe('Pasado mañana sin pieza (20/12/2026: la rutina dijo OK y nadie escrib
   });
   it('no lista nada si ya están escritos', () => {
     expect(pasadoMananaSinPieza(ahora, () => ({ date: '2026-12-22' }))).toHaveLength(0);
+  });
+});
+
+describe('PASO 0 arriba de la cobertura (22/12/2026: la rutina salteó el informe de datos del 19 al 22/12)', () => {
+  const ahora = Date.parse('2026-12-22T06:05:00-03:00');
+  it('lee la fecha de la primera línea del informe', () => {
+    expect(fechaInforme('# Informe de datos de redes, 2026-12-20 (domingo)')).toBe('2026-12-20');
+    expect(fechaInforme('# Sin fecha')).toBeNull();
+  });
+  it('arranca el reporte con el PASO 0 si el informe es viejo o no existe', () => {
+    const md = reporteMd(ahora, [], 48, [], [], null, '2026-12-20');
+    expect(md.indexOf('PASO 0 pendiente')).toBeGreaterThan(0);
+    expect(md.indexOf('PASO 0 pendiente')).toBeLessThan(md.indexOf('OK:'));
+    expect(md).toContain('es del 2026-12-20');
+    expect(pasoCero(ahora, null)).toContain('no existe');
+  });
+  it('no dice nada si el informe es de hoy (hora de Buenos Aires) o si no se pasó', () => {
+    expect(reporteMd(ahora, [], 48, [], [], null, '2026-12-22')).not.toContain('PASO 0');
+    expect(reporteMd(Date.parse('2026-12-22T23:30:00-03:00'), [], 48, [], [], null, '2026-12-22')).not.toContain('PASO 0');
+    expect(reporteMd(ahora, [], 48)).not.toContain('PASO 0');
   });
 });

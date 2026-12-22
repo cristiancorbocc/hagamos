@@ -51,6 +51,8 @@ export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
   'open-park-land': ['Open Park Land, San Justo: parque acuático con piletas y parrillas, cómo llegar', 'Open Park Land, parque acuático en San Justo'],
   // "bodegon de atlanta" (10,6), "bodegon atlanta" (10,7) — 19/12/2026
   'los-bohemios': ['Los Bohemios, el bodegón de Atlanta en Villa Crespo: cómo llegar', 'Los Bohemios, bodegón de Atlanta'],
+  // ficha con 110 impr., 2 clics (1,8 %), pos. 7,4 (SC al 19/12) — 22/12/2026
+  'casa-chillado-biaus': ['La Casa de los Chillado Biaus, Recoleta: peña de folklore con empanadas y cómo llegar', 'Chillado Biaus, peña de folklore en Recoleta'],
   // "cafe berlin donde queda" (10)
   'cafe-berlin': ['Café Berlín, Villa Devoto: dónde queda y cómo llegar a la sala', 'Café Berlín, sala de Villa Devoto'],
 };
