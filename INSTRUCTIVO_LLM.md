@@ -1,6 +1,6 @@
 # Instructivo para un LLM: entender Che, hagamos y replicarlo en otra provincia
 
-> Escrito el 17/12/2026 para que cualquier modelo (Claude, GPT, Gemini u otro) que reciba esta carpeta entienda qué es,
+> Escrito el 17/12/2026 y actualizado el 22/12/2026 para que cualquier modelo (Claude, GPT, Gemini u otro) que reciba esta carpeta entienda qué es,
 > cómo funciona y cómo armar una copia para otra ciudad o provincia de Argentina. Leelo entero antes de tocar nada.
 > Si algo de acá contradice al código, manda el código; si contradice a `CLAUDE.md` o `DECISIONS.md`, mandan ellos
 > (son más nuevos). Avisá la contradicción y arreglá este archivo.
@@ -28,6 +28,9 @@ agenda de actividades, lugares (comer, beber, museos, parques), escapadas, mapa,
 
 `README.md` y `docs/paquete-v1.4/` son históricos (la especificación inicial de noviembre 2026): sirven de contexto,
 no describen el estado actual.
+
+Si recibiste el proyecto como ZIP (`che-hagamos-para-replicar.zip`), empezá por `LEEME_PRIMERO.md`, y `NOVEDADES.md` trae
+los cambios de los últimos 30 días. El ZIP se rehace solo todas las noches desde `main` y no trae fotos ni videos.
 
 ## 3. Arquitectura
 
@@ -62,7 +65,7 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 | Agentes | `.claude/agents/*.md` | Roles con instrucciones: curador-agenda, curador-escapadas, curador-gastronomico, analista-seo-geo, guardian-sitio, guardian-ux, orquestador (COO), social-media-manager y su equipo de redes |
 | Skills | `.claude/skills/*/SKILL.md` | Criterios de cada tema (marca, contenido, lugares, UX, SEO, redes, video, seguridad) |
 | Worker de Cloudflare | `infra/reloj-redes/`, `infra/fichas/` | Reloj que dispara las redes a horario; formulario "Mejorar mi ficha" |
-| Tareas de Windows (solo esta compu) | `scripts/respaldo/respaldo-drive.ps1` | Respaldo diario de toda la carpeta al Google Drive del proyecto (23:00) |
+| Tareas de Windows (solo esta compu) | `scripts/respaldo/respaldo-drive.ps1` | Respaldo diario al Google Drive del proyecto (23:00), sin `.git`; `sin-github.mjs` guarda lo que falta subir y `paquete-provincias.mjs` rehace el ZIP para replicar |
 | Tareas de Windows (solo esta compu) | `scripts/agenda-pc/importar-agenda-pc.ps1` | Importación diaria de la agenda desde una conexión argentina (10:00): Teatrina bloquea los servidores de GitHub. En otra provincia, hace falta si alguna fuente clave bloquea a GitHub; se instala con `scripts/agenda-pc/instalar.ps1` |
 
 **Lectura de páginas y métricas (19/12/2026):** los curadores leen las páginas con JavaScript con un navegador propio
@@ -70,6 +73,19 @@ sin cabeza (Playwright, gratis) y Firecrawl queda solo para muros anti-robot. In
 oficial de Meta, nunca con la sesión de la cuenta que publica. Meta no da seguidores ni impresiones por reel: el
 aprendizaje reparte la suba diaria de seguidores según el alcance de cada pieza, LEARNINGS se rehace en cada turno y los
 lunes la rutina de redes escribe los «Ajustes de la semana» del brief de moldes.
+
+**Mejoras del 18 al 22/12/2026 que conviene copiar desde el día uno** (el detalle, en `DECISIONS.md`):
+
+- **Redes que aprenden solas:** `scripts/social/plan-dia.mjs` arma el plan del día (~70 % de los turnos a lo que más
+  rinde, ~30 % a probar) y las pruebas se cierran solas. Lo que mejor anduvo: «gratis este finde» con eventos con fecha.
+- **Moldes de video sin aprobación diaria:** se escriben 48 h antes, con reservas listas y un corte por red
+  (`scripts/social/video-por-red.json`). Las fotos no cambian a cada golpe de música: la gente se quejó.
+- **Doble chequeo de datos** antes de publicar cada pieza.
+- **Fotos:** además de Commons, se suman Flickr con licencia libre, Pexels y Coverr para las redes, siempre miradas antes.
+- **Portada viva:** «Los 3 de hoy» cambia a las 00:00.
+- **Buscador que entiende preguntas** sin IA; lo que la gente busca alimenta las guías recién con una muestra suficiente.
+- **Contenido SEO/GEO diario:** una página nueva por día según la demanda, más lugares en inglés (rutina de las 12:30).
+- **Anunciantes:** patrocinio de rubro (tarjeta con cupón, guía y reporte) en `/publicidad`.
 
 ## 5. Qué es genérico y qué está atado a Buenos Aires
 
@@ -131,8 +147,8 @@ Cada paso termina con `npm run check` en verde antes de seguir.
 
 ## 8. Antes de entregar la carpeta a otra persona
 
-- **No entregar `.env.local`** ni la copia del Drive tal cual: el respaldo diario incluye las claves (decisión del dueño,
-  17/12/2026). Pasar la carpeta sin `.env.local`, `.env`, `reports/` ni `research_notes/`.
+- **Compartir solo el ZIP** de la carpeta de Drive «Che hagamos - para replicar en otra provincia» (22/12/2026): sale de
+  `main`, que es público, y no trae claves. **Nunca** la carpeta «Respaldo compu - Che hagamos»: incluye `.env.local`.
 - Las cuentas de redes, Google, Meta, Cloudflare y el dominio son del dueño original: no se transfieren con el código.
 - **Nombre:** "HAGAMOS" es nombre de trabajo, sin despeje legal ni de marca (INPI). El comprador elige y registra el suyo.
 - **Remotion** (videos) es gratis solo para equipos de hasta 3 personas: revisar su licencia para la empresa nueva.
@@ -143,7 +159,11 @@ Cada paso termina con `npm run check` en verde antes de seguir.
 ## 9. Recuperar todo desde el respaldo (si se rompe la compu)
 
 1. Instalar Google Drive para escritorio con la cuenta del proyecto, Git y Node 24.
-2. Copiar `Mi unidad\Respaldo compu - Che hagamos\HAGAMOS_Paquete_Claude_v1.4` a `C:\` (trae `.git` con todo el historial).
-3. Adentro: `npm ci` y `npm run check`.
+2. Copiar `Mi unidad\Respaldo compu - Che hagamos\HAGAMOS_Paquete_Claude_v1.4` a `C:\`. Desde el 22/12/2026 no trae `.git`:
+   el historial está en GitHub.
+3. Recuperar el historial, en PowerShell y adentro de esa carpeta: `git clone --no-checkout <url del repo> tmp-git`,
+   `Move-Item tmp-git\.git .git`, `git reset`. Después, lo que no estaba en GitHub (carpeta `sin-github` del respaldo):
+   `git fetch <ruta>\commits-sin-subir.bundle "refs/heads/*:refs/heads/recuperado/*"` y, si hace falta, cada
+   `stash-N.patch` con `git apply`. Al final, `npm ci` y `npm run check`.
 4. `memoria-claude` va a `C:\Users\<usuario>\.claude\projects\C--HAGAMOS-Paquete-Claude-v1-4\memory`.
 5. Volver a programar el respaldo: ver el encabezado de `scripts/respaldo/respaldo-drive.ps1`.

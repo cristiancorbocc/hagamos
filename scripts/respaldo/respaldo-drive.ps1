@@ -1,6 +1,9 @@
 ﻿# Respaldo diario de Che, hagamos al Google Drive de chehagamos@gmail.com (dueño, 17/12/2026).
 # Copia espejo de la carpeta del proyecto a la carpeta de Google Drive para escritorio.
 # Lo corre la tarea programada "Che hagamos - respaldo Drive" todos los días; se puede correr a mano.
+# 22/12/2026: ya no copia .git (pesaba 10,6 GB y llenó los 15 GB del Drive; el historial está en GitHub). En su lugar
+# sin-github.mjs guarda lo que todavía no se subió. Tampoco copia temporales de video. Además rehace el ZIP para
+# replicar el proyecto en otra provincia (paquete-provincias.mjs) y avisa en pantalla si el Drive se llena.
 # Uso: powershell -ExecutionPolicy Bypass -File respaldo-drive.ps1 [-Destino "G:\Mi unidad"] [-ConSecretos]
 
 param(
@@ -10,10 +13,13 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
+try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $aqui    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $log     = Join-Path $aqui "respaldo.log"
 $config  = Join-Path $aqui "config.txt"   # opcional: primera línea = carpeta de Drive; "secretos=si" en otra línea
 $origen  = "C:\HAGAMOS_Paquete_Claude_v1.4"
+$node    = "C:\Users\ACER\.local\node\node.exe"
+$topeGB  = 8      # el respaldo pesa ~5 GB: si pasa de esto, algo creció de más
 $extras  = @{
   "memoria-claude"          = "C:\Users\ACER\.claude\projects\C--HAGAMOS-Paquete-Claude-v1-4\memory"
   "fuentes-video-comercial" = "C:\Users\ACER\HAGAMOS_fuentes"
@@ -21,6 +27,19 @@ $extras  = @{
 }
 
 function Escribir($t) { $l = "{0:dd/MM/yyyy HH:mm}  {1}" -f (Get-Date), $t; Add-Content -Path $log -Value $l -Encoding utf8; Write-Output $l }
+
+function Avisar($t) {
+  Escribir "AVISO: $t"
+  try {
+    [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+    $x = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
+    $n = $x.GetElementsByTagName("text")
+    [void]$n.Item(0).AppendChild($x.CreateTextNode("Che, hagamos: respaldo del Drive"))
+    [void]$n.Item(1).AppendChild($x.CreateTextNode($t))
+    $id = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe"
+    [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($id).Show([Windows.UI.Notifications.ToastNotification]::new($x))
+  } catch { Escribir "No pude mostrar el aviso en pantalla: $($_.Exception.Message)" }
+}
 
 # 1) Dónde está el Drive
 if (-not $Destino -and (Test-Path $config)) {
@@ -47,10 +66,10 @@ $base = Join-Path $raiz "HAGAMOS_Paquete_Claude_v1.4"
 New-Item -ItemType Directory -Force -Path $base | Out-Null
 Escribir "Empieza el respaldo a $raiz"
 
-# 2) Copia espejo de la carpeta, .git incluido (robocopy sube solo lo que cambió; no se copia lo que se regenera solo)
+# 2) Copia espejo de la carpeta, sin .git (robocopy sube solo lo que cambió; no se copia lo que se regenera solo)
 $fuera = @(
-  "$origen\node_modules", "$origen\dist", "$origen\.cache", "$origen\.claude\worktrees",
-  "node_modules", ".vite", ".wrangler", "__pycache__", "qa-capturas", ".lighthouseci", "test-results", "playwright-report"
+  "$origen\.git", "$origen\node_modules", "$origen\dist", "$origen\.cache", "$origen\.claude\worktrees",
+  "node_modules", ".cache", ".remotion", ".vite", ".wrangler", "__pycache__", "qa-capturas", ".lighthouseci", "test-results", "playwright-report"
 )
 $archivosFuera = @("*.tmp", "*.tsbuildinfo", "*.lock", "tmp_pack_*", "tmp_idx_*")
 if (-not $ConSecretos) { $archivosFuera += ".env", ".env.local", ".env.*.local", ".*_token.tmp", ".*_refresh.tmp" }
@@ -65,20 +84,37 @@ if ($codigo -lt 8) { Escribir "Carpeta del proyecto: ok (robocopy $codigo)" } el
 foreach ($nombre in $extras.Keys) {
   $o = $extras[$nombre]
   if (Test-Path $o) {
-    & robocopy $o (Join-Path $raiz $nombre) /MIR /R:2 /W:5 /FFT /NP /NFL /NDL /NJH /XJ | Out-Null
+    & robocopy $o (Join-Path $raiz $nombre) /MIR /R:2 /W:5 /FFT /NP /NFL /NDL /NJH /XJ /XD node_modules .cache .remotion | Out-Null
     if ($LASTEXITCODE -lt 8) { Escribir "$nombre`: ok" } else { Escribir "$nombre`: FALLÓ ($LASTEXITCODE)"; $codigo = 8 }
   }
 }
 
-# 4) Constancia visible en el Drive
+# 4) Lo que todavía no está en GitHub (en lugar de copiar todo .git) y el ZIP para replicar en otra provincia
+# Los .mjs van al lado de este script: la copia principal del repo suele estar atrasada
+$scripts = $aqui
+$t = & $node "$scripts\sin-github.mjs" (Join-Path $raiz "sin-github") --repo $origen
+if ($LASTEXITCODE -eq 0) { Escribir "Sin GitHub: $t" } else { Escribir "Sin GitHub: FALLÓ"; $codigo = 8 }
+$zip = Join-Path $Destino "Che hagamos - para replicar en otra provincia\che-hagamos-para-replicar.zip"
+$t = & $node "$scripts\paquete-provincias.mjs" $zip --repo $origen
+if ($LASTEXITCODE -eq 0) { Escribir "Paquete para otra provincia: $t" } else { Escribir "Paquete para otra provincia: FALLÓ"; $codigo = 8 }
+
+# 5) Constancia visible en el Drive
 $secretos = if ($ConSecretos) { "incluidos" } else { "NO incluidos (.env.local queda solo en la compu)" }
 @"
 Último respaldo: $(Get-Date -Format 'dd/MM/yyyy HH:mm')
 Origen: $origen
 Secretos: $secretos
-Para recuperar: copiar la carpeta HAGAMOS_Paquete_Claude_v1.4 a C:\ (trae el .git con todo el historial)
-y correr npm ci adentro (node_modules, dist y las copias de trabajo no se respaldan: se rehacen solas).
+Para recuperar: seguir la sección 9 de INSTRUCTIVO_LLM.md (el historial se baja de GitHub; lo que no estaba en GitHub
+está en la carpeta sin-github). node_modules, dist y las copias de trabajo no se respaldan: se rehacen solas.
+PRIVADO: esta carpeta tiene claves. Para compartir el proyecto, usar el ZIP de la otra carpeta.
 "@ | Set-Content -Path (Join-Path $raiz "LEEME - ultimo respaldo.txt") -Encoding utf8
+
+# 6) Lugar: que la copia salga bien en la compu no quiere decir que haya entrado en el Drive
+$gb = ([IO.DirectoryInfo]::new($raiz).EnumerateFiles("*", "AllDirectories") | Measure-Object Length -Sum).Sum / 1GB
+$libre = ([IO.DriveInfo]::new((Split-Path -Qualifier $Destino))).AvailableFreeSpace / 1GB
+Escribir ("Tamaño: {0:N1} GB; libre en el Drive: {1:N1} GB" -f $gb, $libre)
+if ($gb -gt $topeGB) { Avisar ("El respaldo pesa {0:N1} GB y debería pesar unos 5. Pedile a Claude que lo revise." -f $gb) }
+elseif ($libre -lt 1) { Avisar "Queda menos de 1 GB en el Drive de chehagamos@gmail.com: vaciá la papelera de Drive." }
 
 Escribir ("Terminó " + $(if ($codigo -lt 8) { "BIEN" } else { "CON ERRORES" }))
 if ($codigo -lt 8) { exit 0 } else { exit 1 }

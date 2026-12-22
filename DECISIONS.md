@@ -3,10 +3,16 @@
 ## Redes: cortes de TikTok del jueves 24/12 (22/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - Causa: la corrida de Moldes automáticos de las 06:24 (run 51021506256) armó los 6 principales, los 6 de YouTube y 2 de TikTok del 24/12, pero frenó 4 cortes de TikTok (`2026-12-24`, `-6`, `-7`, `-8`) porque sus guiones cortos no decían palabras que la composición usa como marca (mismo problema que el 22/12 y el 23/12): «Defensa» y «días» (Gratis y bueno), «vuelven» (Se termina), «Tres» y «2000» (Mito o verdad), «Desde» dos veces, «Plaza», «Abrió» y «táctiles» (Ciudad en números).
-- Arreglo propuesto (rama `redes/cortes-24-12`, espera el sí del dueño): se reescribieron solo esos 4 guiones de TikTok con los datos del principal. Controlado con un chequeo de marcas sobre los 18 guiones del 22 al 24/12 (da los mismos 4 errores que el robot y ninguno de más) y con la estimación de duración corregida por lo que midieron los cortes anteriores: todos bajo 35 s (el del museo, el más justo, ~32 s).
+- Arreglo (rama `redes/cortes-24-12`, PR 66, dueño 22/12: «Sumar»): se reescribieron solo esos 4 guiones de TikTok con los datos del principal. Controlado con un chequeo de marcas sobre los 18 guiones del 22 al 24/12 (da los mismos 4 errores que el robot y ninguno de más) y con la estimación de duración corregida por lo que midieron los cortes anteriores: todos bajo 35 s (el del museo, el más justo, ~32 s).
 - Los videos que sube el robot no disparan otra corrida: a las 09:45 los del 24/12 estaban armados en `salida/` pero ninguno en `public/redes/v/`.
 - 22/12 09:55: se despachó Moldes automáticos a mano (run 51062789779) y a las 10:02 pasó a la cola los 6 principales, los 6 de YouTube y los TikTok de `2026-12-24-3` y `-4` (commit 0a2bf4c). Los otros 4 TikTok entran cuando se sume este arreglo.
 - Pendiente (abierto desde el 21/12): que la rutina revise las marcas de cada corte antes de escribir la pieza. Sumarlo a `validate.mjs` tal cual frenaría la cola entera del día en `moldes-auto.yml`, no solo el corte.
+## Drive lleno y paquete para replicar en otra provincia (22/12/2026, dueño: «Ok. Pero debe ser actualizado con todas las mejoras que venimos haciendo»)
+
+- Causa: el respaldo diario copiaba `.git`, que pasó de 5 a 10,6 GB en 5 días; con 16,2 GB no entraba en los 15 GB de la cuenta (Drive + Gmail).
+- Ahora no copia `.git` (está en GitHub) ni temporales de video; `scripts/respaldo/sin-github.mjs` guarda los commits sin subir y los stash. Avisa en pantalla si pasa de 8 GB o queda menos de 1 GB libre.
+- Para compartir: solo el ZIP `che-hagamos-para-replicar.zip`, que `scripts/respaldo/paquete-provincias.mjs` rehace cada noche desde `main` (público, sin claves), con `NOVEDADES.md` de 30 días. La carpeta de respaldo es privada: tiene `.env.local`.
+- Los scripts corren desde `C:\Users\ACER\HAGAMOS_respaldo`: si se cambian en el repo, copiarlos ahí.
 
 ## Mejora diaria (22/12/2026)
 

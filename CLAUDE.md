@@ -190,7 +190,7 @@ Cada parte del trabajo va al modelo más barato que la hace bien, sin preguntar.
 | Motor de crecimiento | skill `daily-product-growth-engine` (`/mejora-diaria`), `context/product-roadmap-log.md` |
 | Decisiones con fecha | `DECISIONS.md` (lo último arriba de cada tema) |
 | Arquitectura y costos | `DIAGNOSTICO_ARQUITECTURA.md` |
-| Instructivo para otro LLM / replicar en otra provincia (dueño, 17/12/2026) | `INSTRUCTIVO_LLM.md` y prompts de las rutinas de la nube en `docs/RUTINAS_NUBE.md` (mantenerlos al día) |
+| Instructivo para otro LLM / replicar en otra provincia (dueño, 17/12/2026) | `INSTRUCTIVO_LLM.md` y prompts de las rutinas de la nube en `docs/RUTINAS_NUBE.md`. Mantenerlos al día: cada mejora grande va también al instructivo (dueño, 22/12/2026); el ZIP para compartir se rehace solo cada noche |
 
 ## Al terminar una tarea
 
