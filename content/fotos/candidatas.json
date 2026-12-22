@@ -256,5 +256,331 @@
         "alto": 2257
       }
     ]
+  },
+  {
+    "id": "el-gran-paraiso",
+    "nombre": "El Gran Paraíso",
+    "candidatas": [
+      {
+        "archivo": "WLM2013 MuseoConventillo (1).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_MuseoConventillo_(1).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      },
+      {
+        "archivo": "WLM2013 MuseoConventillo (2).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_MuseoConventillo_(2).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      },
+      {
+        "archivo": "La Boca, Autonomous City of Buenos Aires, Argentina - panoramio (4).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:La_Boca,_Autonomous_City_of_Buenos_Aires,_Argentina_-_panoramio_(4).jpg",
+        "autor": "Schölla Schwarz",
+        "licencia": "CC BY 3.0",
+        "ancho": 4475,
+        "alto": 3684
+      }
+    ]
+  },
+  {
+    "id": "lo-de-mary",
+    "nombre": "Lo de Mary",
+    "candidatas": [
+      {
+        "archivo": "Parroquia Santa María de Betania 04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Parroquia_Santa_Mar%C3%ADa_de_Betania_04.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4640,
+        "alto": 3472
+      },
+      {
+        "archivo": "Parroquia Santa María de Betania 07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Parroquia_Santa_Mar%C3%ADa_de_Betania_07.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4362,
+        "alto": 3391
+      },
+      {
+        "archivo": "Parroquia Santa María de Betania 02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Parroquia_Santa_Mar%C3%ADa_de_Betania_02.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3472,
+        "alto": 4640
+      }
+    ]
+  },
+  {
+    "id": "ronda-dot-baires",
+    "nombre": "Ronda (DOT Baires)",
+    "candidatas": [
+      {
+        "archivo": "Kfc menu argentina.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Kfc_menu_argentina.jpg",
+        "autor": "Fernando Martello",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4160,
+        "alto": 3120
+      },
+      {
+        "archivo": "Hoyts Dot.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Hoyts_Dot.jpg",
+        "autor": "Madamebiblio",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4032,
+        "alto": 2809
+      },
+      {
+        "archivo": "Dot baires saavedra 01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Dot_baires_saavedra_01.jpg",
+        "autor": "Fernando Martello",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4000,
+        "alto": 2982
+      }
+    ]
+  },
+  {
+    "id": "4ta-pared",
+    "nombre": "4ta Pared",
+    "candidatas": [
+      {
+        "archivo": "Colegio Episcopal.JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:Colegio_Episcopal.JPG",
+        "autor": "Autor desconocido",
+        "licencia": "Public domain",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "Estación José Cubas del Metrobús San Martín 02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Jos%C3%A9_Cubas_del_Metrob%C3%BAs_San_Mart%C3%ADn_02.jpg",
+        "autor": "JonySniuk",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 1836,
+        "alto": 2436
+      },
+      {
+        "archivo": "Estación José Cubas del Metrobús San Martín 01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Jos%C3%A9_Cubas_del_Metrob%C3%BAs_San_Mart%C3%ADn_01.jpg",
+        "autor": "JonySniuk",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 1836,
+        "alto": 2348
+      }
+    ]
+  },
+  {
+    "id": "a-fuego-fuerte",
+    "nombre": "A Fuego Fuerte",
+    "candidatas": [
+      {
+        "archivo": "EDIFICIO BONPLAND 1548.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:EDIFICIO_BONPLAND_1548.jpg",
+        "autor": "Lucio Pasolini",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3607,
+        "alto": 2815
+      },
+      {
+        "archivo": "Fusión del exterior con el interior.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Fusi%C3%B3n_del_exterior_con_el_interior.jpg",
+        "autor": "Matías Brinville",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3024,
+        "alto": 4032
+      },
+      {
+        "archivo": "EDIFICIO BONPLAND 1548 b.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:EDIFICIO_BONPLAND_1548_b.jpg",
+        "autor": "Lucio Pasolini",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3024,
+        "alto": 4032
+      }
+    ]
+  },
+  {
+    "id": "el-buen-sabor-africano",
+    "nombre": "El Buen Sabor Africano",
+    "candidatas": [
+      {
+        "archivo": "Plazoleta Baron Hirsch.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plazoleta_Baron_Hirsch.jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      }
+    ]
+  },
+  {
+    "id": "arte-de-mafia",
+    "nombre": "Arte de Mafia",
+    "candidatas": [
+      {
+        "archivo": "Pequeños grandes espacios.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1os_grandes_espacios.jpg",
+        "autor": "Diego Ferrucci",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 10964,
+        "alto": 6053
+      },
+      {
+        "archivo": "Futuro espiando el pasado.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Futuro_espiando_el_pasado.jpg",
+        "autor": "Constanza Cibraro",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 6600,
+        "alto": 11734
+      },
+      {
+        "archivo": "PaneraRosa-CABA.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PaneraRosa-CABA.jpg",
+        "autor": "Ezarate",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 5533,
+        "alto": 3900
+      }
+    ]
+  },
+  {
+    "id": "peron-peron",
+    "nombre": "Perón Perón",
+    "candidatas": [
+      {
+        "archivo": "Ñoquis con Estofado - Santa Evita (2025-03-29).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%C3%91oquis_con_Estofado_-_Santa_Evita_(2025-03-29).jpg",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4096,
+        "alto": 3072
+      }
+    ]
+  },
+  {
+    "id": "bar-rebelion",
+    "nombre": "Rebelión",
+    "candidatas": [
+      {
+        "archivo": "Street signs in Buenos Aires, Argentina. (34617572205).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_signs_in_Buenos_Aires,_Argentina._(34617572205).jpg",
+        "autor": "Ralf Steinberger from Milan, Berlin + Munich, Italy + Germany",
+        "licencia": "CC BY 2.0",
+        "ancho": 6000,
+        "alto": 4000
+      },
+      {
+        "archivo": "PaneraRosa-CABA.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PaneraRosa-CABA.jpg",
+        "autor": "Ezarate",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 5533,
+        "alto": 3900
+      },
+      {
+        "archivo": "Centro de Salud Nivel 1 Palermo 2 (CeSAC N° 26).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Centro_de_Salud_Nivel_1_Palermo_2_(CeSAC_N%C2%B0_26).jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      }
+    ]
+  },
+  {
+    "id": "cocktail-80",
+    "nombre": "Cocktail 80",
+    "candidatas": [
+      {
+        "archivo": "Torres Mirabilia - las mellizas - panoramio.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Torres_Mirabilia_-_las_mellizas_-_panoramio.jpg",
+        "autor": "Funescu",
+        "licencia": "CC BY 3.0",
+        "ancho": 1280,
+        "alto": 960
+      }
+    ]
+  },
+  {
+    "id": "cat-cafe-buenos-aires",
+    "nombre": "Cat Café Buenos Aires",
+    "candidatas": [
+      {
+        "archivo": "WLM2013 PasajeCGardel (1).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_PasajeCGardel_(1).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      },
+      {
+        "archivo": "Café Roma (1).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Roma_(1).jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Pasaje Carlos Gardel en reparaciones.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pasaje_Carlos_Gardel_en_reparaciones.jpg",
+        "autor": "Kaled Naya",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4386,
+        "alto": 2567
+      }
+    ]
+  },
+  {
+    "id": "momo-manga",
+    "nombre": "Momo Manga",
+    "candidatas": [
+      {
+        "archivo": "Club del Progreso, interior con escultura a Newton.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Club_del_Progreso,_interior_con_escultura_a_Newton.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY 4.0",
+        "ancho": 4640,
+        "alto": 3472
+      }
+    ]
+  },
+  {
+    "id": "valhalla-bar-vikingo",
+    "nombre": "Valhalla Bar Vikingo",
+    "candidatas": [
+      {
+        "archivo": "Café la Poesía, Barrio de San Telmo, Buenos Aires 20181103 165709.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_la_Poes%C3%ADa,_Barrio_de_San_Telmo,_Buenos_Aires_20181103_165709.jpg",
+        "autor": "Josefito123",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4128,
+        "alto": 3096
+      },
+      {
+        "archivo": "San Telmo's cat (13042852195).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:San_Telmo%27s_cat_(13042852195).jpg",
+        "autor": "François Bianco",
+        "licencia": "CC BY-SA 2.0",
+        "ancho": 3648,
+        "alto": 5472
+      },
+      {
+        "archivo": "Avenida Independencia, San Telmo, Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Avenida_Independencia,_San_Telmo,_Buenos_Aires.jpg",
+        "autor": "Banfield",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 3264,
+        "alto": 2448
+      }
+    ]
   }
 ]
