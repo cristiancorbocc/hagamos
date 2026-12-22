@@ -2,12 +2,30 @@
  "fotos": {
   "c1": {
    "medida": [
-    2400,
-    1007
+    1903,
+    2400
    ],
    "autor": "Roberto Fiadone",
    "lic": "CC BY 4.0",
-   "archivo": "Museo del Mate, Buenos Aires 01.jpg"
+   "archivo": "Museo del Mate, Buenos Aires 08.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Just a Man",
+   "lic": "CC BY 4.0",
+   "archivo": "Museo del Mate, Septiembre de 2026 - 01.jpg"
+  },
+  "c3": {
+   "medida": [
+    2400,
+    1716
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Museo del Mate, Buenos Aires 06.jpg"
   },
   "v1": {
    "medida": [
