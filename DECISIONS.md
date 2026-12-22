@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: el nombre completo del lugar en cada versión (22/12/2026, dueño: «Tiene que ser identificada»)
+
+- Causa: el guion corto de TikTok de las 12:30 se escribió aparte y decía «¿Pasás por la Pirámide?»; el cartel tampoco decía cuál.
+- Hecho: rearmado (33,7 s) y reenviado a la bandeja a las 13:53. Mismo arreglo en el TikTok de las 15:30 y en la reserva del Monumento de los Españoles.
+- Regla y control: `docs/REDES_MOLDES.md` (lista de control, punto 3; y cómo reenviar un TikTok). El control por código rige desde el 26/12 para no frenar piezas ya armadas.
+
 ## Redes: cortes de TikTok del jueves 24/12 (22/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
 - Causa: la corrida de Moldes automáticos de las 06:24 (run 51021506256) armó los 6 principales, los 6 de YouTube y 2 de TikTok del 24/12, pero frenó 4 cortes de TikTok (`2026-12-24`, `-6`, `-7`, `-8`) porque sus guiones cortos no decían palabras que la composición usa como marca (mismo problema que el 22/12 y el 23/12): «Defensa» y «días» (Gratis y bueno), «vuelven» (Se termina), «Tres» y «2000» (Mito o verdad), «Desde» dos veces, «Plaza», «Abrió» y «táctiles» (Ciudad en números).

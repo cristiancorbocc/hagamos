@@ -306,6 +306,10 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 
 **Contenido**
 3. Nada repetido: ni planes ni lugares que salieron en los últimos 14 días (la Noche de las Librerías se repitió el 18/12).
+   **Nombre completo en cada versión (dueño, 22/12: «Tiene que ser identificada»):** la primera frase del principal, de
+   TikTok y de YouTube, y el cartel del gancho, dicen el lugar entero («la Pirámide de Mayo, en Plaza de Mayo»); nunca «la
+   Pirámide» ni «este palacio». Cada corte se lee solo, como quien no vio los otros. En `mito-o-verdad`,
+   `ciudad-numeros` e `historia-detras`, el campo `nombre` es obligatorio desde el 26/12 (`problemasDeNombre`).
 4. Datos verificados en fuente abierta y reciente; si las fuentes no coinciden, se usa la oficial y se atribuye
    («según la Ciudad»), o el dato se saca. Sin precios ni horarios.
    **Doble chequeo (dueño, 20/12):** antes de entrar a la cola, segunda pasada dato por dato (nombre exacto del lugar,
@@ -355,6 +359,20 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
    pasadas, lineal: la cortina queda igual de abajo que la voz), salvo los comerciales (`marca`), que entran tal cual
    (RED-46, dueño 16/12/2026: «Sí, solo los nuevos»).
 4. **Controlar:** `node scripts/social/validate.mjs <fecha>` tiene que dar ✓.
+
+## Corregir y reenviar un TikTok que ya está en la bandeja (22/12/2026)
+
+Sirve dentro de las 6 h del turno. Solo toca TikTok: las otras redes conservan su registro y no se repiten.
+
+1. Corregir `cortes.tiktok` en `remotion/moldes/auto/piezas/<stem>.json` y medirlo con `auto-pieza.mjs <pieza> tiktok`:
+   frena si pasa de 35 s (dejar un segundo de margen).
+2. Borrar `remotion/moldes/auto/salida/<stem>.tiktok.mp4` y subir: `moldes-auto.yml` lo arma de nuevo (10 a 15 min).
+3. Mirar el video nuevo y pasarlo a `public/redes/v/<stem>.tiktok.mp4` a -14 LUFS (`copiarConVolumen`, `pieza-molde.mjs`).
+4. En el mismo commit, sacar la clave `tiktok` de `content/social/publicado/<stem>.json`. Nunca antes de tener el video
+   nuevo: saldría otra vez el viejo o el principal.
+5. La próxima corrida de `redes.yml` espera a que el sitio sirva el video nuevo y lo manda. Salió bien cuando el registro
+   dice `SEND_TO_USER_INBOX` con la hora nueva.
+6. Avisar al dueño cuál notificación publicar: la vieja sigue en la bandeja y la API no la borra.
 
 ## Próximo paso
 
