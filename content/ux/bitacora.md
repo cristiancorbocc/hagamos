@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (22/12/2026) · agenda y sus filtros + accesibilidad (martes)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` (28 páginas) y `flujos.json` sin fallas. Local: `build` y `qa:flujos` (17 de 17) en verde; `src/test/a11y.test.tsx` 14 de 14. `qa:visual` local repite el 429 de un recurso externo (/, /lugares, /lugares?tipo=comer; no sale en producción, es el límite de la nube).
+- Mirado en celular oscuro (375): título con conteos, chips Hoy/Mañana/Este finde con cantidad, fechas especiales, categorías, Filtros + Gratis (17), destacado y "Empieza pronto". Sin textos cortados ni encimados; la barra inferior tapa algo solo en la captura de página entera. Compu y modo claro no se miraron al detalle.
+- Sin arreglos hoy (mejor menos y bien); sin cambios de código, no se corrió `npm run check`. Lighthouse no se midió desde la nube.
+
 ## Guardián UX (21/12/2026) · portada (lunes)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
