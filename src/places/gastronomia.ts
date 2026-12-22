@@ -91,6 +91,7 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   'narda-comedor': [recomendado],
   'nino-gordo': [recomendado],
   mishiguene: [recomendado],
+  '4ta-pared': [recomendado],
   'casa-veltri': [recomendado],
   'casa-palanti': [recomendado],
   ness: [recomendado],

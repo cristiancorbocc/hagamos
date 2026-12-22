@@ -4012,6 +4012,66 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'No toma reservas y suele haber fila: llegá antes de que abra o andá un día de semana.',
     source: 'https://www.timeout.com/es/buenos-aires/restaurantes-tematicos-comer-sentirte-viaje',
   },
+  'valhalla-bar-vikingo': {
+    about: 'Valhalla es un bar vikingo de San Telmo, en Bolívar 825. El salón está ambientado con la cultura nórdica y la carta sigue la misma idea: cerveza, tragos servidos en cuernos e hidromiel, la bebida de miel fermentada que se asocia con los vikingos. También se come, así que da para ir en grupo y quedarse.',
+    tip: 'Probá la hidromiel si nunca la tomaste. El fin de semana conviene reservar desde sus redes.',
+    source: 'https://www.instagram.com/valhallabarvikingo/',
+  },
+  'momo-manga': {
+    about: 'Momo Manga se presenta como el primer manga café de la Argentina y funciona desde 2020 en un primer piso de la calle Uruguay, en San Nicolás. Se va a leer manga, tomar algo y merendar en un espacio ambientado con ese universo. Es un plan distinto para fanáticos del animé y también para quienes recién empiezan.',
+    tip: 'Abre pocos días por semana y trabaja con reserva: sacala desde los enlaces de su Instagram antes de ir.',
+    source: 'https://www.instagram.com/momomangaofficial/',
+  },
+  'cat-cafe-buenos-aires': {
+    about: 'Cat Café Buenos Aires funciona en un departamento con jardín cerca del Abasto, pensado como la casa de los once gatos que viven ahí. Se entra por turnos de alrededor de una hora, con algo para tomar y algo dulce, mientras los gatos se acercan si tienen ganas. El proyecto nació en la pandemia y colabora con la adopción responsable.',
+    tip: 'No tiene cartel y no se puede caer sin aviso: la reserva se hace por Instagram.',
+    source: 'https://www.canal26.com/turismo/2026/09/15/un-espacio-sonado-para-hacer-gatoterapia-el-curioso-cafe-de-buenos-aires-que-es-furor-entre-los-amantes-de-los-michis/',
+  },
+  'cocktail-80': {
+    about: 'Cocktail 80 rinde homenaje a la cultura pop de los años 70, 80 y 90. Nació en Saavedra y en 2026 se mudó a Honduras 5551, en Palermo. Hay teléfonos públicos que funcionan, televisores antiguos, casetes y tocadiscos, y la carta juega con esos recuerdos: una hamburguesa que evoca a Pumper Nic y un sándwich llamado Flaco Spinetta.',
+    tip: 'Muchas guías todavía dan la dirección vieja de Saavedra: ahora está en Palermo.',
+    source: 'https://bairessecreta.com/en/from-la-llama-que-llama-to-the-pumper-nic-burger-discover-this-hidden-gem-in-palermo-where-you-can-travel-back-in-time-amid-cassette-tapes-drinks-and-memories/',
+  },
+  'bar-rebelion': {
+    about: 'Rebelión es una cantina de esquina en Gurruchaga 1795, Palermo, con terraza y mesas en la vereda. Está abierta tanto de día como de noche, así que sirve para un café, un almuerzo o un trago. Además arma talleres, eventos y encuentros ligados a la luna llena, con lecturas de tarot en algunas fechas.',
+    tip: 'Mirá el calendario de eventos en su Instagram: la noche de luna llena es la más distinta.',
+    source: 'https://www.instagram.com/rebelion_ba/',
+  },
+  'peron-peron': {
+    about: 'Perón Perón es un restaurante temático inspirado en la historia del peronismo, con objetos, afiches y mensajes que los propios clientes dejan en las paredes. El primer local abrió en 2010 y el de Palermo está en Lavalleja 1388. Los platos llevan nombres alusivos y también hay actividades culturales. Tiene otras sedes, una de ellas en San Telmo.',
+    tip: 'Reservá por la página eligiendo la sede de Palermo, porque hay más de una.',
+    source: 'https://peronperon.ar/palermo-peron-peron/',
+  },
+  'arte-de-mafia': {
+    about: 'Arte de Mafia es un restaurante temático de Palermo que juega con el cine y las historias de la mafia italiana. Lleva 23 años abierto, según cuenta la casa, y cocina recetas del sur de Italia: pastas caseras, ossobuco, carnes de caza y frutos de mar. Hasta los platos tienen nombres de familias y personajes.',
+    tip: 'Es un plan de noche y con reserva: pedila desde su página.',
+    source: 'https://artedemafia.com.ar/',
+  },
+  'el-buen-sabor-africano': {
+    about: 'El Buen Sabor Africano está en Camargo 296, Villa Crespo, y es de los pocos restaurantes de cocina africana de Buenos Aires. Sirve platos de Camerún y de África Central, y suma cultura, historia y tradición del continente a la salida. Hay notas de prensa sobre el lugar desde hace más de quince años.',
+    tip: 'Preguntá qué recomiendan para compartir si es tu primera vez. Confirmá días de apertura en sus redes.',
+    source: 'https://www.instagram.com/elbuensaborafricano/',
+  },
+  'a-fuego-fuerte': {
+    about: 'A Fuego Fuerte es la propuesta del chef Julio Lunghi en Palermo: un menú degustación de 17 pasos guiado por el fuego y los productos argentinos. Reciben a dieciséis comensales por noche, así que se parece más a una función que a un restaurante común. El menú cambia con las estaciones.',
+    tip: 'Son tres horas de cena, así que andá sin apuro. Solo con reserva; la dirección actual es la de su página.',
+    source: 'https://afuego-fuerte.com/',
+  },
+  '4ta-pared': {
+    about: '4ta Pared abrió en noviembre de 2017 en la esquina de Habana y Concordia, en Villa Devoto. El chef Pablo Cerne piensa la cena como una puesta en escena: la cocina está a la vista, no hay carta y el menú por pasos cambia según la estación. Recibe a unas veinte personas por noche y está recomendado en la Guía Michelin 2026.',
+    tip: 'La reserva es obligatoria. Avisá al hacerla si hay algo que no comés, porque el menú es único.',
+    source: 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/4ta-pared',
+  },
+  'apu-nena': {
+    about: 'Apu Nena es el restaurante de tapas asiáticas de Christina Sunae y Flor Ravioli, en Aguirre 1600, Chacarita. La cocina tiene mucha influencia filipina, algo muy poco común en Buenos Aires, y trabaja con productos locales. Se puede comer en la barra, mirando la cocina, en el salón o en la terraza.',
+    tip: 'Sentate en la barra si van dos: se ve cómo sale cada plato.',
+    source: 'https://www.somosohlala.com/lifestyle/gastronomia/jefas-de-cocina-recorrido-por-cocinas-imperdibles-con-mujeres-al-frente-nid13032026',
+  },
+  albur: {
+    about: 'Albur es un restaurant concert escondido en el subsuelo de un edificio de los años veinte, sobre Callao. Ahí funcionaba el teatro El 35, que pasó unas cuatro décadas cerrado hasta que lo restauraron y volvió a abrir en noviembre de 2024. Se cena mirando shows de tango y jazz en vivo, con dirección musical de Damián Mahler.',
+    tip: 'Piden ir elegante. Los días de show cambian: confirmalos en su página antes de reservar.',
+    source: 'https://alburrestaurantconcert.com.ar/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */

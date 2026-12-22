@@ -164,17 +164,6 @@
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
     },
     {
-      "id": "4ta-pared",
-      "nombre": "4ta Pared",
-      "rubro": "restaurantes",
-      "barrio": "Villa Devoto",
-      "direccion": "Asunción 4167",
-      "fuentes": [
-        "https://www.timeout.com/es/buenos-aires/mejores-restaurantes-villa-devoto-betular-patisserie-avito-mecha"
-      ],
-      "falta": "Time Out lo ubica en Villa Devoto con mención Michelin 2024 (no vigente). Falta fuente de hoy y confirmar 2 años o más abierto."
-    },
-    {
       "id": "la-miralla",
       "nombre": "Parrilla La Miralla",
       "rubro": "parrillas",

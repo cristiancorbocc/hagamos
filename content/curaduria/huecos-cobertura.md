@@ -129,3 +129,16 @@ Día de los Cafés (26 de octubre). El listado de direcciones de esas notas no a
 - **Ocultos y restos en espera:** El Purgatorio (dirección en conflicto y sin fuente reciente), Luzmala (Arcos 2950, sin fuente reciente), Winston Club
   (Guido 1962, una sola fuente), Cang Tin (Av. Dorrego 2415, falta antigüedad), Tony Wu (Loyola 851, abrió en 2025: entra en 2027).
 - **Fuera de la Ciudad:** Punto Límite (Lanús) y Nicky's Prime House (Vicente López).
+
+### Segunda tanda (21/12/2026 a la noche, dueño: «seguí buscando más bares temáticos y restos distintos»)
+
+Cargados 12: Valhalla, Momo Manga, Cat Café, Cocktail 80, Rebelión, Perón Perón, Arte de Mafia, El Buen Sabor Africano, A Fuego Fuerte, 4ta Pared, Apu Nena y Albur.
+**Método que mejor funcionó:** abrir el perfil público de Instagram del lugar en el navegador, sin sesión, y mirar la fecha del último posteo. La guía de
+Baires Secreta sirve para descubrir, no para probar: tenía direcciones viejas (Cocktail 80) y perfiles que ya no existen.
+
+- **Entran en 2027, al cumplir dos años:** Checkpoint Charlie (Av. Dorrego 3590, desde 01/2025), David Sawyer Institute (El Salvador 4663, desde 08/2025).
+- **Entran en 2028:** Rails (Palermo, la comida llega en tren, desde 07/2026), Roman Kissa Bar (Gurruchaga 1916, desde 02/2026), Bulles (Edificio Comega, desde 08/2026).
+- **Falta probar antigüedad:** Doc Brown (Donato Álvarez 1050, Caballito; activo en 12/2026).
+- **A puertas cerradas, dan la dirección al reservar y el mapa exige un punto exacto:** Casa Saltshaker, Treintasillas, Casa Coupage, Muy Nuestra.
+- **Sin prueba reciente:** Oh No! Lulu (último posteo visible 03/2025), Lo del Diego y Rey Montagu (perfil no disponible), Cantina Sunae, Mido, Nivel D10s, Gangnam Street, La Silla Eléctrica.
+- **Cerrados:** El General y Johnny B. Good de Puerto Madero.

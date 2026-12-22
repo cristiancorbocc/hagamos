@@ -941,3 +941,7 @@ pelmeni
 golubtsí
 waffles
 mante
+restaurant
+ossobuco
+pedila
+sacala
