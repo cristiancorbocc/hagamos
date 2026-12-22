@@ -57,7 +57,7 @@ describe('páginas de lugar y de barrio', () => {
     const { unmount } = renderAt('/lugares/don-julio');
     expect(screen.getByRole('link', { name: 'Mandala y sale con tu nombre' })).toHaveAttribute('href', '/fotosbuenosaires');
     unmount();
-    const r = renderAt('/lugares/las-violetas');
+    const r = renderAt('/lugares/negro-cueva-de-cafe');
     expect(screen.getByRole('link', { name: 'Mandala y sale con tu nombre' })).toBeInTheDocument();
     r.unmount();
     renderAt('/lugares/teatro-colon');

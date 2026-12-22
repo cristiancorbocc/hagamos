@@ -261,7 +261,7 @@ export function sumar(banco, nuevas) {
   return n;
 }
 
-/** Búsqueda local (sin internet) en el banco: por texto en nombre, categorías, lugar, barrio o tema. */
+/** Búsqueda local (sin internet) en el banco: por texto en nombre, categorías, lugar, barrio o tema. Primero las ya miradas (`apto: true`, 22/12/2026). */
 export function buscarLocal(banco, texto = '', { lugar, vertical, n = 15 } = {}) {
   const norm = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const palabras = norm(texto).split(/\s+/).filter(Boolean);
@@ -274,7 +274,7 @@ export function buscarLocal(banco, texto = '', { lugar, vertical, n = 15 } = {})
       return { f, puntos: palabras.filter((p) => hay.includes(p)).length };
     })
     .filter((x) => !palabras.length || x.puntos === palabras.length)
-    .sort((a, b) => b.puntos - a.puntos || ORDEN(a.f, b.f))
+    .sort((a, b) => b.puntos - a.puntos || Number(b.f.apto === true) - Number(a.f.apto === true) || ORDEN(a.f, b.f))
     .slice(0, n)
     .map((x) => x.f);
 }
@@ -363,7 +363,7 @@ if (process.argv[1]?.endsWith('banco-commons.mjs')) {
       vertical: process.argv.includes('--vertical'),
       n: Number(arg('n', 15)),
     });
-    for (const f of r) console.log(`${'★'.repeat(f.calidad).padEnd(3)} ${f.w}×${f.h} ${f.file} | ${f.lic} | ${f.autor}${f.lugar ? ` | lugar:${f.lugar}` : ''}`);
+    for (const f of r) console.log(`${f.apto === true ? '✓' : ' '}${'★'.repeat(f.calidad).padEnd(3)} ${f.w}×${f.h} ${f.file} | ${f.lic} | ${f.autor}${f.lugar ? ` | lugar:${f.lugar}` : ''}${f.apto === true && f.tema ? ` | ${f.tema}` : ''}`);
     if (!r.length) console.log('Sin fotos de Commons para esa búsqueda en el banco.');
     // Pexels (sin crédito obligatorio): mismas palabras sobre el tema de cada foto ya mirada.
     const { aptas } = await import('./banco-pexels.mjs');

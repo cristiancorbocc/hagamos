@@ -26,7 +26,7 @@ elegida: la versión en alta y la licencia salen del menú de descarga; la búsq
 (Obelisco incluido). Lo frena `barrioSeguro` en `banco-commons.mjs`. En Flickr, el barrio sale del título, la descripción o las etiquetas.
 **Para un barrio flojo, buscar por coordenadas** (22/12, en Commons: Almagro de 4 a 53, Chacarita de 27 a 78): Commons `list=geosearch` (3 círculos de 1100 m,
 `gsnamespace=6`) y Flickr `search/?bbox=oeste,sur,este,norte`; quedarse con lo que cae dentro del límite oficial (`barrios.geojson` de
-Buenos Aires Data) y mirar cada una: vienen retratos, emblemas y alguna con las coordenadas mal. «Plaza de Almagro» en Flickr es de España. Coverr: `coverr-videos.json`.
+Buenos Aires Data) y mirar cada una: vienen retratos, emblemas y alguna con las coordenadas mal. «Plaza de Almagro» en Flickr es de España. Cada tanda nueva del banco se cruza con las fichas que tienen foto ilustrativa o ninguna (22/12: 24 cambiadas con `place-photos.mjs --solo`). Coverr: `coverr-videos.json`.
 Más fuentes medidas: `docs/FUENTES_IMAGENES.md`.
 Pexels ampliado a ~1100 fotos el 21/12 («más variedad»; ~240 de ambiente «Ilustrativa: …»): para sumar más, buscar en
 pexels.com desde el navegador integrado (el botón «Load more» trae ~25 por clic; el alt dice qué es), mirar en hoja de
