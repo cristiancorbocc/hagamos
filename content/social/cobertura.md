@@ -1,8 +1,19 @@
-# Cobertura de la cola (2026-12-21 23:55 de Buenos Aires)
+# Cobertura de la cola (2026-12-22 00:09 de Buenos Aires)
 
 > Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 24 h tiene su pieza lista y validada.
 
 OK: los 6 turnos de las próximas 24 h tienen pieza y validan.
+
+## Para escribir HOY: pasado mañana (2026-12-24) tiene 6 turnos sin pieza
+
+Escribilos en esta corrida con `remotion/moldes/auto/BRIEF_AGENTE.md` (pieza + cola en el mismo commit):
+
+- 08:00 → cola/2026-12-24-3.json
+- 12:30 → cola/2026-12-24.json
+- 15:30 → cola/2026-12-24-6.json
+- 18:30 → cola/2026-12-24-7.json
+- 20:30 → cola/2026-12-24-8.json
+- 22:00 → cola/2026-12-24-4.json
 
 ## Reservas que sirven: 4 de 4
 

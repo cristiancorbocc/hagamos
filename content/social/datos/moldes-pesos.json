@@ -11,9 +11,9 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.351,
+   "peso": 0.35,
    "n": 4,
-   "indice": 2,
+   "indice": 1.99,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -59,13 +59,13 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.2,
+   "peso": 0.201,
    "n": 8,
    "indice": 1.08,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.218,
+   "peso": 0.219,
    "n": 9,
    "indice": 1.19,
    "estado": "explotar"
@@ -117,7 +117,7 @@
   "Gratis": {
    "n": 5,
    "seguidores": 10.7,
-   "indice": 1.81
+   "indice": 1.8
   },
   "Historia y datos": {
    "n": 10,

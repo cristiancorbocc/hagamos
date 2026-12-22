@@ -2,12 +2,12 @@
 
 > Lo genera `node scripts/social/youtube-learnings.mjs` (no editar a mano). Vistas promedio de Shorts con 24 h o más.
 
-- Muestra: 14 Shorts; promedio de la cuenta **105 vistas**. **Muestra chica: pista, no ley.**
+- Muestra: 14 Shorts; promedio de la cuenta **104 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **más de 40 s** (129 vistas, n=7); menos **26 a 40 s** (112, n=5).
-- Cómo arranca el título: más **otro** (143 vistas, n=7); menos **pregunta** (25, n=5).
-- Momento en el título: más **sin momento** (122 vistas, n=11); menos **con momento** (42, n=3).
+- Duración: más **más de 40 s** (128 vistas, n=7); menos **26 a 40 s** (109, n=5).
+- Cómo arranca el título: más **otro** (142 vistas, n=7); menos **pregunta** (24, n=5).
+- Momento en el título: más **sin momento** (121 vistas, n=11); menos **con momento** (42, n=3).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -21,29 +21,29 @@
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| placas | 14 | 105 | 1.2 |
+| placas | 14 | 104 | 1.2 |
 
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| más de 40 s | 7 | 129 | 1.9 |
-| 26 a 40 s | 5 | 112 | 0.8 |
+| más de 40 s | 7 | 128 | 1.9 |
+| 26 a 40 s | 5 | 109 | 0.8 |
 | sin dato | 2 (poco) | 4 | 0 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| número + categoría ("3 mercados…") | 2 (poco) | 172 | 3.5 |
-| otro | 7 | 143 | 1.3 |
-| pregunta | 5 | 25 | 0.2 |
+| número + categoría ("3 mercados…") | 2 (poco) | 169 | 3.5 |
+| otro | 7 | 142 | 1.3 |
+| pregunta | 5 | 24 | 0.2 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 11 | 122 | 1.4 |
+| sin momento | 11 | 121 | 1.4 |
 | con momento | 3 | 42 | 0.7 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin voz | 14 | 105 | 1.2 |
+| sin voz | 14 | 104 | 1.2 |
