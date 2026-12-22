@@ -26,6 +26,14 @@
     "hoymilonga-htsyrw"
    ]
   },
+  "Dg-ICCyESfX": {
+   "handle": "elrecoleta",
+   "fecha": "2026-12-15",
+   "interacciones": 117,
+   "ids": [
+    "cur-ccr-si-no-llega-la-muerte-o-algo-parecido"
+   ]
+  },
   "Dg-QB3WRQSD": {
    "handle": "camaraturista",
    "fecha": "2026-12-15",
@@ -107,7 +115,7 @@
   "Dg2ib7eFX8A": {
    "handle": "modoturista",
    "fecha": "2026-12-12",
-   "interacciones": 7808,
+   "interacciones": 7819,
    "ids": [
     "cur-juego-del-calamar-experience-ba-ferial"
    ]
@@ -156,9 +164,9 @@
   "Dg7ggZrR8pU": {
    "handle": "buenosairesrandom",
    "fecha": "2026-12-14",
-   "interacciones": 2628,
+   "interacciones": 2638,
    "ids": [
-    "tba-5dc8ct",
+    "entradasba-4gysyu",
     "entradasba-45wxu0"
    ]
   },
@@ -292,18 +300,10 @@
     "cur-un-sueno-navideno-colon-2026"
    ]
   },
-  "DgsW2t7B3UC": {
-   "handle": "amantesdelmorfi",
-   "fecha": "2026-12-08",
-   "interacciones": 1127,
-   "ids": [
-    "teatrina-1e3zopi"
-   ]
-  },
   "DgtFczmh65A": {
    "handle": "turistaenbuenosaires",
    "fecha": "2026-12-08",
-   "interacciones": 18108,
+   "interacciones": 18114,
    "ids": [
     "cur-candlelight-cristian-castro-asturiano"
    ]
@@ -348,6 +348,16 @@
     "cur-coleccion-amalita-museo-puerto-madero"
    ]
   },
+  "DgxdYzfERrj": {
+   "handle": "elrecoleta",
+   "fecha": "2026-12-10",
+   "interacciones": 540,
+   "ids": [
+    "cur-ccr-el-siglo-de-los-hombres-pequenos",
+    "cur-ccr-antes-que-se-pudra-el-corazon",
+    "cur-ccr-si-no-llega-la-muerte-o-algo-parecido"
+   ]
+  },
   "Dgxu4pOmPRb": {
    "handle": "feriademataderos",
    "fecha": "2026-12-10",
@@ -376,7 +386,7 @@
   "DhBA-0LRled": {
    "handle": "museomalba",
    "fecha": "2026-12-16",
-   "interacciones": 312,
+   "interacciones": 313,
    "ids": [
     "tba-xc19h6",
     "cur-belkis-ayon-malba-2026",
@@ -386,7 +396,7 @@
   "DhBafKbDeAq": {
    "handle": "baires.secreta",
    "fecha": "2026-12-16",
-   "interacciones": 1746,
+   "interacciones": 1757,
    "ids": [
     "cur-juego-del-calamar-experience-ba-ferial"
    ]
@@ -410,7 +420,7 @@
   "DhBT6NFj4fA": {
    "handle": "buenosaires",
    "fecha": "2026-12-16",
-   "interacciones": 1876,
+   "interacciones": 1879,
    "ids": [
     "tba-109u5te",
     "cur-un-sueno-navideno-colon-2026"
@@ -446,7 +456,7 @@
   "DhBYYglS9-S": {
    "handle": "elsanmartinctba",
    "fecha": "2026-12-16",
-   "interacciones": 1128,
+   "interacciones": 1130,
    "ids": [
     "ct-1x11g2d",
     "ct-12y1eqm"
@@ -466,6 +476,14 @@
    "interacciones": 14,
    "ids": [
     "teatrina-11dp5dk"
+   ]
+  },
+  "DhDabXyESv2": {
+   "handle": "elrecoleta",
+   "fecha": "2026-12-17",
+   "interacciones": 154,
+   "ids": [
+    "cur-ccr-antes-que-se-pudra-el-corazon"
    ]
   },
   "DhDMhf7uJnl": {
@@ -505,16 +523,16 @@
   "DhGdNQzBrIm": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-18",
-   "interacciones": 2547,
+   "interacciones": 2571,
    "ids": [
-    "tba-5dc8ct",
+    "entradasba-4gysyu",
     "entradasba-45wxu0"
    ]
   },
   "DhGfQ7BMfuK": {
    "handle": "lavirutatangoclub",
    "fecha": "2026-12-18",
-   "interacciones": 292,
+   "interacciones": 294,
    "ids": [
     "hoymilonga-jcp1r5"
    ]
@@ -522,7 +540,7 @@
   "DhGqyO5kfjh": {
    "handle": "museomalba",
    "fecha": "2026-12-18",
-   "interacciones": 797,
+   "interacciones": 798,
    "ids": [
     "teatrina-j9v4yk",
     "teatrina-eywut1"
@@ -531,9 +549,9 @@
   "DhGXP-HMW_3": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-18",
-   "interacciones": 29543,
+   "interacciones": 29988,
    "ids": [
-    "tba-5dc8ct",
+    "entradasba-4gysyu",
     "entradasba-45wxu0"
    ]
   },
@@ -596,7 +614,7 @@
   "DhJJGebEatv": {
    "handle": "museomalba",
    "fecha": "2026-12-19",
-   "interacciones": 1113,
+   "interacciones": 1117,
    "ids": [
     "tba-xc19h6",
     "cur-belkis-ayon-malba-2026",
@@ -626,7 +644,7 @@
   "DhJPhPyxFqO": {
    "handle": "camaraturista",
    "fecha": "2026-12-19",
-   "interacciones": 352,
+   "interacciones": 356,
    "ids": [
     "tba-2kts6d"
    ]
@@ -658,14 +676,6 @@
     "bebop-club-ku86k9"
    ]
   },
-  "DhKzAqrS_Zg": {
-   "handle": "cinearte.cacodelphia",
-   "fecha": "2026-12-20",
-   "interacciones": 6,
-   "ids": [
-    "teatrina-11dp5dk"
-   ]
-  },
   "DhLFKEuBTy1": {
    "handle": "elmercadodepulgas",
    "fecha": "2026-12-20",
@@ -677,25 +687,16 @@
   "DhLL6IhxFxi": {
    "handle": "museomalba",
    "fecha": "2026-12-20",
-   "interacciones": 1608,
+   "interacciones": 1616,
    "ids": [
     "tba-xc19h6",
     "cur-viva-frida-malba-2026"
    ]
   },
-  "DhLRm0fRYCU": {
-   "handle": "vamos_gratis",
-   "fecha": "2026-12-20",
-   "interacciones": 3742,
-   "ids": [
-    "tba-cralhj",
-    "cur-filarmonica-80-anos-colon"
-   ]
-  },
   "DhLTtKPM7vD": {
    "handle": "lavirutatangoclub",
    "fecha": "2026-12-20",
-   "interacciones": 30,
+   "interacciones": 32,
    "ids": [
     "hoymilonga-jcp1r5"
    ]
@@ -703,7 +704,7 @@
   "DhMBbrZFJm_": {
    "handle": "jazzvoyeurba",
    "fecha": "2026-12-20",
-   "interacciones": 15,
+   "interacciones": 16,
    "ids": [
     "teatrina-1dr46xl"
    ]
@@ -720,16 +721,24 @@
   "DhNZcQKM7W9": {
    "handle": "vamos_gratis",
    "fecha": "2026-12-21",
-   "interacciones": 7944,
+   "interacciones": 8307,
    "ids": [
-    "tba-5dc8ct",
+    "entradasba-4gysyu",
     "entradasba-45wxu0"
+   ]
+  },
+  "DhNzoMTkcwK": {
+   "handle": "elrecoleta",
+   "fecha": "2026-12-21",
+   "interacciones": 107,
+   "ids": [
+    "cur-ccr-el-siglo-de-los-hombres-pequenos"
    ]
   },
   "DhOCAYFMKgg": {
    "handle": "lavirutatangoclub",
    "fecha": "2026-12-21",
-   "interacciones": 52,
+   "interacciones": 56,
    "ids": [
     "hoymilonga-jcp1r5"
    ]
@@ -737,7 +746,7 @@
   "DhOG-CQj29m": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 27,
+   "interacciones": 31,
    "ids": [
     "bebop-club-wfi6gn"
    ]
@@ -745,7 +754,7 @@
   "DhOG5BtD2XC": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 29,
+   "interacciones": 31,
    "ids": [
     "bebop-club-omzkvi",
     "cur-bebop-rb-collective-miercoles-2026"
@@ -754,17 +763,27 @@
   "DhOGaAID5An": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 12,
+   "interacciones": 13,
    "ids": [
     "teatrina-10y593j",
     "bebop-club-ku86k9",
     "cur-gingersoul-bebop-2026"
    ]
   },
+  "DhOGVcIDzWn": {
+   "handle": "bebopclub",
+   "fecha": "2026-12-21",
+   "interacciones": 4,
+   "ids": [
+    "bebop-club-x3nx8z",
+    "bebop-club-uc18rx",
+    "cur-bebop-big-band-lunes-diciembre"
+   ]
+  },
   "DhOGyKvD9YG": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 11,
+   "interacciones": 12,
    "ids": [
     "bebop-club-gao1z8"
    ]
@@ -772,7 +791,7 @@
   "DhOHagij36a": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 258,
+   "interacciones": 275,
    "ids": [
     "teatrina-1lgh0se",
     "cur-brazil-buraschi-bebop"
@@ -781,7 +800,7 @@
   "DhOHjuMj0LA": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 41,
+   "interacciones": 45,
    "ids": [
     "bebop-club-50iqio",
     "cur-burin-de-urquiza-giunta-bebop"
@@ -799,7 +818,7 @@
   "DhOHVWsj3Gx": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 26,
+   "interacciones": 27,
    "ids": [
     "teatrina-t1m4u2",
     "bebop-club-rq3x2l",
@@ -809,7 +828,7 @@
   "DhOMTYuJ6HN": {
    "handle": "bebopclub",
    "fecha": "2026-12-21",
-   "interacciones": 35,
+   "interacciones": 37,
    "ids": [
     "teatrina-1lgh0se",
     "cur-brazil-buraschi-bebop"
@@ -818,7 +837,7 @@
   "DhOSzRjDH2I": {
    "handle": "borges1975.espacio.cultural",
    "fecha": "2026-12-21",
-   "interacciones": 12,
+   "interacciones": 13,
    "ids": [
     "teatrina-1q9qkmx",
     "teatrina-6qfezs",
