@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-22T23:31:52.137Z",
+  "fetchedAt": "2026-12-22T23:52:11.619Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 88,
     "follows_count": 2,
-    "media_count": 130
+    "media_count": 131
   },
   "media": [
+    {
+      "id": "18036662885684323",
+      "caption": "¿Finde largo y sin auto? Desde Once, el Sarmiento te lleva a Moreno y de ahí sale el tren a Luján.\n\n1. La Basílica neogótica, con dos torres de 106 metros.\n2. E",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhRPY3Xtsni/",
+      "timestamp": "2026-12-22T23:32:42+0000",
+      "insights": {
+        "reach": 0,
+        "views": 5,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "17918730480561895",
       "caption": "¿Sin plan para esta semana? Tres cosas que se terminan y no vuelven.\n\nMiércoles 23: la última función de Disney Celebra, en el Movistar Arena (Villa Crespo).\nDo",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhRBwCltzJy/",
       "timestamp": "2026-12-22T21:33:38+0000",
       "insights": {
-        "reach": 104,
-        "views": 115,
+        "reach": 105,
+        "views": 118,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4283,
-        "ig_reels_video_view_total_time": 466865
+        "ig_reels_avg_watch_time": 4288,
+        "ig_reels_video_view_total_time": 471769
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 90,
-        "views": 103,
+        "reach": 91,
+        "views": 104,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6300,
-        "ig_reels_video_view_total_time": 611179
+        "ig_reels_avg_watch_time": 6246,
+        "ig_reels_video_view_total_time": 612165
       }
     },
     {
@@ -70,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 588,
-        "views": 643,
+        "reach": 598,
+        "views": 648,
         "saved": 5,
         "shares": 18,
         "total_interactions": 39,
-        "ig_reels_avg_watch_time": 5906,
-        "ig_reels_video_view_total_time": 3491023
+        "ig_reels_avg_watch_time": 5923,
+        "ig_reels_video_view_total_time": 3560312
       }
     },
     {
@@ -363,24 +381,6 @@
         "total_interactions": 3,
         "ig_reels_avg_watch_time": 5239,
         "ig_reels_video_view_total_time": 623503
-      }
-    },
-    {
-      "id": "18130624357903435",
-      "caption": "¿Un jardín japonés en pleno Palermo? Lo armaron en 50 días, para la visita de Akihito.\n\n1. Entrá por la Av. Casares 3500 (subte D, Plaza Italia).\n2. Andá aunque",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhI-dApBph6/",
-      "timestamp": "2026-12-19T18:30:51+0000",
-      "insights": {
-        "reach": 145,
-        "views": 170,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 5,
-        "ig_reels_avg_watch_time": 7891,
-        "ig_reels_video_view_total_time": 1199555
       }
     }
   ]

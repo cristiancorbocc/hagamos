@@ -1,14 +1,14 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 23:31 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 23:52 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 20:30 | Luján sin auto | – | – | – | – | – | – | – |
-| 2026-12-22 18:30 | 3 planes que se terminan | – | 104 | 0 / 0 / 0 | 1.0 % | – | – | – |
+| 2026-12-22 20:30 | Luján sin auto | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-22 18:30 | 3 planes que se terminan | – | 105 | 0 / 0 / 0 | 1.0 % | – | – | – |
 | 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 32 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-22 12:30 | ¿Mito o verdad? | – | 90 | 0 / 0 / 0 | 1.1 % | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 588 | 5 / 18 / 0 | 6.5 % | – | – | – |
+| 2026-12-22 12:30 | ¿Mito o verdad? | – | 91 | 0 / 0 / 0 | 1.1 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 598 | 5 / 18 / 0 | 6.4 % | – | – | – |
 | 2026-12-21 22:00 | ¿Mito o verdad? | – | 260 | 0 / 1 / 0 | 3.8 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 103 | 1 / 4 / 0 | 6.8 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 123 | 2 / 0 / 0 | 3.3 % | – | – | – |
@@ -25,7 +25,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 271 | 2 / 0 / 0 | 2.2 % | – | – | – |
 | 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | 115 | 1 / 0 / 0 | 2.6 % | – | – | – |
 | 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | 111 | 0 / 0 / 0 | 2.7 % | – | – | – |
-| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | 145 | 1 / 0 / 0 | 3.4 % | – | – | – |
+| 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | – | – | – | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | – | – | – | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |

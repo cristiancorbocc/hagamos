@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 9 · score 6.71
+- voz elena · ALWAYS_ON · pruebas 9 · score 6.16
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -90,8 +90,8 @@
   - Rinde: moldes ciudad-numeros (1.34, n=10) · barrio-que-no (1.16, n=2) · a-o-b (1.12, n=9); temas Experiencia distinta (1.74, n=2) · Historia y datos (1.48, n=11) · ¿Adiviná dónde es? (1.22, n=3); turnos tarde (1.17, n=43); gancho brecha de curiosidad (~229).
   - Cambiar: moldes marca (0.59, n=5) · gratis-y-bueno (0.81, n=4) · se-termina (0.85, n=2); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=5); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=116
-  - Rinde: moldes ciudad-numeros (1.5, n=10) · sin-sufrir (1.42, n=9) · a-o-b (1.25, n=9); temas Comer (1.81, n=2) · Paseos (1.58, n=12) · Salir (1.49, n=2); turnos tarde (1.04, n=38); gancho brecha de curiosidad (~138).
-  - Cambiar: moldes marca (0.39, n=8) · escapada-sin-auto (0.6, n=3) · gratis-y-bueno (0.69, n=4); temas Marca (0.4, n=7) · San Telmo (0.59, n=5) · Palermo (0.6, n=6); molde × tema a evitar marca × Marca (0.4, n=7).
+  - Rinde: moldes ciudad-numeros (1.51, n=10) · sin-sufrir (1.42, n=9) · a-o-b (1.25, n=9); temas Comer (1.81, n=2) · Paseos (1.58, n=12) · Salir (1.49, n=2); turnos tarde (1.04, n=38); gancho brecha de curiosidad (~138).
+  - Cambiar: moldes marca (0.39, n=8) · escapada-sin-auto (0.59, n=3) · gratis-y-bueno (0.69, n=4); temas Marca (0.4, n=7) · San Telmo (0.59, n=5) · Palermo (0.6, n=6); molde × tema a evitar marca × Marca (0.4, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)
