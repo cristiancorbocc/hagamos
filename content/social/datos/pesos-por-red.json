@@ -1653,12 +1653,12 @@
     },
     "Historia y datos": {
      "n": 10,
-     "seguidores": 1800,
+     "seguidores": 1801,
      "indice": 1.35
     },
     "Paseos": {
      "n": 10,
-     "seguidores": 2366,
+     "seguidores": 2368,
      "indice": 1.7
     },
     "Barrios": {
@@ -1670,12 +1670,12 @@
    "turnos": {
     "noche": {
      "n": 50,
-     "seguidores": 6211,
+     "seguidores": 6212,
      "indice": 1
     },
     "tarde": {
      "n": 36,
-     "seguidores": 4639,
+     "seguidores": 4641,
      "indice": 1.03
     },
     "mañana": {
@@ -1952,7 +1952,7 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 8,
-     "seguidores": 1782,
+     "seguidores": 1783,
      "indice": 1.58
     },
     "sin-sufrir × Paseos": {
@@ -1967,7 +1967,7 @@
     },
     "a-o-b × Paseos": {
      "n": 4,
-     "seguidores": 989,
+     "seguidores": 991,
      "indice": 1.57
     }
    }
