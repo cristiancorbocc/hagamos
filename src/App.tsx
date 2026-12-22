@@ -3,7 +3,6 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { AgendaPage } from './pages/AgendaPage';
 import { categoryFromSlug } from './events/categories';
-import { EventDetailPage } from './pages/EventDetailPage';
 import { landingFromPath } from './events/landings';
 import { publicoCasaFromSlug } from './ideas/enCasa';
 import { ageFromSlug } from './family/family';
@@ -55,6 +54,9 @@ const LazyBlog = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m
 // los 150 kB de la primera visita (la portada hacia planes reales y el menú medido, PRO-01 y PRO-02).
 const LazyIdeas = lazy(() => import('./pages/IdeasPage').then((m) => ({ default: m.IdeasPage })));
 const LazyIdea = lazy(() => import('./pages/IdeaDetailPage').then((m) => ({ default: m.IdeaDetailPage })));
+// Ficha de un evento (22/12/2026): aparte, para volver a los 150 kB de la primera visita. Quien entra directo a una
+// ficha la recibe antes de montar (preloadRoute), así que no ve "Cargando…".
+const LazyEvent = lazy(() => import('./pages/EventDetailPage').then((m) => ({ default: m.EventDetailPage })));
 
 function Routes() {
   const { path } = useRouter();
@@ -126,8 +128,14 @@ function RoutePage({ route }: { route: ReturnType<typeof matchRoute> }) {
     }
     case 'agenda':
       return <AgendaPage />;
-    case 'event':
-      return <EventDetailPage key={route.id} id={route.id} />;
+    case 'event': {
+      const P = ssrComponents.Event ?? LazyEvent;
+      return (
+        <Suspense fallback={<p role="status">Cargando…</p>}>
+          <P key={route.id} id={route.id} />
+        </Suspense>
+      );
+    }
     case 'family': {
       // Diferida (09/12/2026): el JS de la primera visita estaba justo en el límite de 150 kB.
       const P = ssrComponents.Family ?? LazyFamily;

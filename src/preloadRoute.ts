@@ -45,9 +45,12 @@ export async function preloadRoute(path: string): Promise<void> {
     case 'recorridos':
       ssrComponents.Recorridos = (await import('./pages/RecorridosPage')).RecorridosPage;
       return;
-    case 'event':
-      ssrComponents.EventNearby = (await import('./pages/EventNearby')).EventNearby;
+    case 'event': {
+      const [e, n] = await Promise.all([import('./pages/EventDetailPage'), import('./pages/EventNearby')]);
+      ssrComponents.Event = e.EventDetailPage;
+      ssrComponents.EventNearby = n.EventNearby;
       return;
+    }
     case 'salida':
       ssrComponents.Salida = (await import('./pages/SalidaPage')).SalidaPage;
       return;
