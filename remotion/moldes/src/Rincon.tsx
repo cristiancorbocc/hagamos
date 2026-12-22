@@ -201,7 +201,8 @@ const Guarda: React.FC<{ c: CorteI; dur: number }> = ({ c, dur }) => (
         <Linea key={i} desde={i * 3} sale={dur - 8}><div style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(150, Math.round(1150 / l.length)), lineHeight: 0.98, letterSpacing: -5, color: i ? SOL : '#fff', whiteSpace: 'nowrap' }}>{l}</div></Linea>
       ))}
     </div>
-    <div style={{ position: 'absolute', left: 0, top: 620 }}><AlbusAccion accion={c.albus ?? 'paraguas'} W={1080} H={900} S={460} desde={2} /></div>
+    {/* Albus termina arriba del subtítulo de cada red */}
+    <div style={{ position: 'absolute', left: 0, top: 620 }}><AlbusAccion accion={c.albus ?? 'paraguas'} W={1080} H={Math.min(900, 1150 - c.zonaAbajo)} S={Math.min(460, Math.round((1150 - c.zonaAbajo) * 0.62))} desde={2} /></div>
   </AbsoluteFill>
 );
 

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-26",
+  "publishAt": "12:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "atemporal": true,
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "youtube": {
+    "title": "¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts",
+    "description": "La Iglesia Ortodoxa Rusa de la Santísima Trinidad, en San Telmo, frente al Parque Lezama. San Telmo en el sitio: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/barrios/san-telmo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 9 «El barrio que no te contaron» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: la Iglesia Ortodoxa Rusa de San Telmo.",
+    "musica": "Música: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/iglesia-ortodoxa-rusa-de-la-santisima-trinidad",
+    "https://turismo.buenosaires.gob.ar/atractivo/iglesia-ortodoxa-rusa-de-la-santisima-trinidad",
+    "https://www.openstreetmap.org/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Esto es Moscú?",
+      "subtitle": "No. Es San Telmo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Esto es Moscú? No. Es San Telmo.\n\nLa Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita y es Monumento Histórico Nacional desde el 2000. Está en Brasil 315, frente al Parque Lezama.\n\nGuardalo y mandáselo a quien no te lo va a creer. Para entrar, confirmá los horarios antes de ir. Link en el perfil: San Telmo y más paseos.\n\n#buenosaires #santelmo #iglesiarusa #paseos\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿Esto es Moscú? No: es la Iglesia Ortodoxa Rusa de San Telmo, con cinco cúpulas de estilo moscovita, frente al Parque Lezama. Monumento Histórico Nacional desde el 2000. San Telmo en el sitio: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Esto es Moscú? No. Es San Telmo",
+    "caption": "¿Esto es Moscú? No. Es San Telmo. ¿La conocías? Link en el perfil: más paseos. #buenosaires #santelmo #iglesiarusa\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "barrio": "San Telmo"
+}

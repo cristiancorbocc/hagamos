@@ -18,6 +18,8 @@ import { GuiaSinSufrir } from './Guia';
 import { CiudadNumeros } from './Numeros';
 import { Mito, FOTOS_M } from './Mito';
 import { EscapadaSinAuto } from './Escapada';
+import { Barrio } from './Barrio';
+import { RinconNo } from './Rincon';
 import { FOTOS16 } from './fotos16';
 import mapa2 from '../datos/mapa2.json';
 import pieza from '../public/auto/corte.json';
@@ -28,6 +30,7 @@ Object.assign(FOTOS16, (pieza as any).medidas);
 const COMPONENTES: Record<string, React.ComponentType<any>> = {
   senior: conPotencia(Senior as any), gratis: conPotencia(Gratis as any), duelo: conPotencia(DueloAB as any), guia: conPotencia(GuiaSinSufrir as any),
   numeros: conPotencia(CiudadNumeros as any), mito: conPotencia(Mito as any), escapada: conPotencia(EscapadaSinAuto as any),
+  barrio: conPotencia(Barrio as any), rincon: conPotencia(RinconNo as any), // 21/12/2026, dueño: «Dale»
 };
 
 /** Música, drop y sacudón por fuera del molde: el molde recibe una cortina muda y su diseño no se toca. */

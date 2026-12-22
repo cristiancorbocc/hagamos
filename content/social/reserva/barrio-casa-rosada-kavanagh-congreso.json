@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-26",
+  "publishAt": "12:30",
+  "pillar": "Historia y datos",
+  "molde": "de-que-barrio",
+  "estilo": "noche",
+  "music": "ninguna",
+  "atemporal": true,
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "youtube": {
+    "title": "¿En qué barrio está la Casa Rosada? 3 lugares que casi todos erran #Shorts",
+    "description": "La Casa Rosada, el Kavanagh y el Congreso: ¿sabés en qué barrio está cada uno? Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-13",
+    "que": "Molde 5 «¿De qué barrio es?» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Casa Rosada, Kavanagh y Congreso.",
+    "musica": "Música: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/casa-de-gobierno-casa-rosada",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/edificio-kavanagh",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/congreso-nacional",
+    "https://es.wikipedia.org/wiki/Balvanera",
+    "https://es.wikipedia.org/wiki/Monserrat_(Buenos_Aires)",
+    "https://data.buenosaires.gob.ar/dataset/barrios"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿De qué barrio es?",
+      "subtitle": "Casa Rosada, Kavanagh y Congreso"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿En qué barrio está la Casa Rosada? ¿Y el Kavanagh? ¿Y el Congreso?\n\n1. Casa Rosada: Monserrat. El límite es Rivadavia y queda del lado sur.\n2. Kavanagh: Retiro.\n3. Congreso: Balvanera. Congreso es una zona, no un barrio oficial.\n\nMandáselo a quien va a errar en todas. Link en el perfil: más juegos porteños.\n\n#buenosaires #barriosporteños #monserrat #balvanera\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿En qué barrio está la Casa Rosada? En Monserrat. ¿El Kavanagh? En Retiro. ¿Y el Congreso? En Balvanera: Congreso es una zona, no un barrio oficial. Mandáselo a quien va a errar en todas. Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿De qué barrio es? Casi todos los erran",
+    "caption": "¿De qué barrio es la Casa Rosada? ¿Y el Congreso? Contá cuántos errás. Link en el perfil: más juegos. #buenosaires #barriosporteños #porteños\n\nMúsica: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  }
+}

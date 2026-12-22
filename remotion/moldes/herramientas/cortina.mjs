@@ -10,10 +10,10 @@ const files = lista.length ? lista : readdirSync(dir).filter((f) => f.endsWith('
 for (const f of files) {
   const src = join(dir, f), out = join(dir, f.replace(/\.mp3$/, '-cortina.mp3'));
   if (existsSync(out) && !process.env.FORZAR) continue; // FORZAR=1 rehace todas (al cambiar el nivel)
-  const r = spawnSync(FF, ['-hide_banner', '-nostats', '-i', src, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+  const r = spawnSync(FF, ['-hide_banner', '-nostats', '-i', src, '-vn', '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
   const e = r.stderr || '';
   const j = JSON.parse(e.slice(e.lastIndexOf('{'), e.lastIndexOf('}') + 1));
   const gain = (LUFS - Number(j.input_i)).toFixed(2);
-  execFileSync(FF, ['-v', 'error', '-y', '-i', src, '-af', `volume=${gain}dB`, '-b:a', '192k', out]);
+  execFileSync(FF, ['-v', 'error', '-y', '-i', src, '-vn', '-af', `volume=${gain}dB`, '-b:a', '192k', out]);
   console.log(f, j.input_i, 'LUFS ->', LUFS, `(${gain} dB)`);
 }

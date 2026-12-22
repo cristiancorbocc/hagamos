@@ -6,7 +6,7 @@
 - **Plan del día por código** (`scripts/social/plan-dia.mjs` → `content/social/plan.md`): ~70 % de los turnos a lo que más rinde y ~30 % a probar, 6 moldes distintos, y cada molde rota de horario. Reemplaza a «explorar primero» (19/12). La rutina corre `--control <fecha>` antes de subir; un cambio vale si lo explica en `cambioDePlan`. Nunca frena una publicación.
 - **Lectura a las 24 h, no a las 48:** en Instagram una pieza ya tiene el 99 % de su alcance de 48 h (114 reels), en TikTok el 97 % (107) y en YouTube el 95 % (110).
 - **Pruebas** (`content/social/pruebas.json`): una hipótesis, un cambio, meta y fecha; máximo 2. Se miden y se cierran solas.
-- Límite conocido: con 7 moldes conectados y 6 turnos casi no hay qué elegir; pesa más el tema, el título y conectar moldes nuevos.
+- Límite de 7 moldes: el 21/12/2026 (dueño: «Dale») se conectaron «¿De qué barrio es?» y «El barrio que no te contaron»; son 9 para 6 turnos. En el juego, el robot comprueba cada barrio por coordenadas con los límites de BA Data; en el rincón, baja las calles reales de OpenStreetMap.
 - `moldes-auto.yml`: el primer paso bajaba el repo entero y se cortó a los 5 minutos; ahora baja solo los textos de las piezas.
 
 ## Redes: aprender de todo lo publicado y «gratis este finde» solo con eventos (21/12/2026, dueño: «Aplicá y subí»)

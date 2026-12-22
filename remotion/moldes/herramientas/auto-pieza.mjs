@@ -24,6 +24,8 @@ import { aptas as pexelsAptas, pexelsUrl } from '../../../scripts/social/banco-p
 import { argsCuadro, cuadro } from '../../../scripts/social/banco-pexels-video.mjs';
 import { fotoDeFlickr } from '../../../scripts/social/banco-flickr.mjs';
 import { RATE_PRINCIPAL, conCorte } from './cortes.mjs';
+import { mapaRincon } from './mapa-rincon.mjs';
+import { problemasDeRondas } from './barrio-de.mjs';
 import { eventosDeAgenda, problemasDeGratis } from '../../../scripts/social/gratis-con-fecha.mjs';
 import { errorDeDuracion, problemasDeCortes } from '../../../scripts/social/video-por-red.mjs';
 
@@ -346,6 +348,8 @@ async function main() {
     if (malos.length) throw new Error(`cortes por red:\n  ${malos.join('\n  ')}`);
     const gratis = problemasDeGratis(principal, eventosDeAgenda());
     if (gratis.length) throw new Error(`«gratis este finde» sin eventos:\n  ${gratis.join('\n  ')}`);
+    const rondas = s.componente === 'barrio' ? problemasDeRondas(s.corte?.items) : [];
+    if (rondas.length) throw new Error(`¿De qué barrio es?:\n  ${rondas.join('\n  ')}`);
     if (!/^reserva-/.test(s.stem)) { // una reserva no tiene fecha: la repetición la cuida reemplazo.mjs (45 días)
       controlarRepetidos(s);
       controlarRotacion(s);
@@ -373,6 +377,7 @@ async function main() {
   }
 
   const { c, fin, drop } = (s.tipo ?? 'dias') === 'segmentos' ? armarSegmentos(s, m, fotos) : armarDias(s, m, fotos);
+  if (s.componente === 'rincon') c.mapa.m = await mapaRincon(s); // calles reales de OpenStreetMap
   // Tope de duración de la red (video-por-red.json): un corte largo nunca se publica; el control mide el audio ya armado.
   const largo = corte ? errorDeDuracion(corte, fin) : null;
   if (largo) throw new Error(largo);

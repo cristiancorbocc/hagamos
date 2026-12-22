@@ -264,8 +264,8 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   el molde con menos piezas medidas). Cada molde rota de horario, para separar qué hizo el molde y qué hizo la hora. Los
   pesos aprenden a las **24 h**: a esa altura una pieza ya tiene el 95 a 99 % de su resultado a 48 h (medido en 331
   publicaciones). Las pruebas viven en `content/social/pruebas.json` y se miden y cierran solas.
-- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`: con 7 conectados y 6 turnos por
-  día casi no hay qué elegir.
+- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`. Desde el 21/12/2026 hay 9 conectados para
+  6 turnos.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
 - **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic
@@ -275,8 +275,8 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
 - **Ritmo siempre (dueño 19/12: «al principio va muy lento… tiene que tener ritmo»):** voz a +18 %, nada de esperas
   largas al arranque (el ticket de Gratis se imprime en ~1 s), escenas cortas.
 - Conectados al robot: Sin sufrir (`guia`), Ciudad en números (`numeros`), Gratis y bueno y Se termina (`gratis`, con
-  `etiqueta`, `total` y `remate`), Escapada sin auto (`escapada`), ¿Mito o verdad? (`mito`) y A o B (`duelo`). Falta
-  conectar: ¿De qué barrio es?, El barrio que no te contaron, La historia detrás, Plan según el cielo y Armá tu salida.
+  `etiqueta`, `total` y `remate`), Escapada sin auto (`escapada`), ¿Mito o verdad? (`mito`), A o B (`duelo`) y, desde el 21/12/2026
+  (dueño: «Dale»), ¿De qué barrio es? (`barrio`) y El barrio que no te contaron (`rincon`). Falta conectar: La historia detrás, Plan según el cielo y Armá tu salida.
 - Las piezas que salen de la grilla no se borran: quedan en `remotion/moldes/auto/guardadas/`.
 - **Cada red, su versión (dueño 19/12: «que no todo el contenido sea lo mismo para todas las redes… una forma diferente
   de armar el mismo contenido para TikTok, para Instagram y para YouTube»).** Ese día Instagram rondaba 80 seguidores y

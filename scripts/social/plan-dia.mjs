@@ -17,7 +17,7 @@ export const PLAN = 'content/social/plan.json';
 export const PLAN_MD = 'content/social/plan.md';
 export const PRUEBAS = 'content/social/pruebas.json';
 /** Los moldes que el robot sabe armar solo (docs/REDES_MOLDES.md, «Conectados al robot»). Al conectar otro, sumarlo acá. */
-export const MOLDES_ROBOT = ['gratis-y-bueno', 'se-termina', 'sin-sufrir', 'ciudad-numeros', 'escapada-sin-auto', 'mito-o-verdad', 'a-o-b'];
+export const MOLDES_ROBOT = ['gratis-y-bueno', 'se-termina', 'sin-sufrir', 'ciudad-numeros', 'escapada-sin-auto', 'mito-o-verdad', 'a-o-b', 'de-que-barrio', 'barrio-que-no'];
 export const EXPLOTAR = 0.7;
 export const MAX_PRUEBAS = 2;
 const DIAS_GUARDADOS = 45;

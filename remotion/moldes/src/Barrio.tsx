@@ -10,7 +10,7 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrent
 import { NAR, TIN, SOL, PAP, F, clamp } from './Comercial2';
 import { Linea, Cortina, Subs, Web } from './Ritmo';
 import { Montaje, Progreso, Apertura, Puntaje, BEAT_M, type CorteM, type Plano } from './Mito';
-import mapa from '../public/barrios-svg.json';
+import mapa from '../datos/barrios-svg.json';
 
 const M = 72, FPS = 30;
 const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
@@ -26,9 +26,9 @@ export type Ronda = {
 export type CorteB = Omit<CorteM, 'items'> & { items: Ronda[] };
 
 /* ---------- Mapa de barrios con cámara que entra ---------- */
-const MapaBarrio: React.FC<{ geo: string; f: number; nombre: string }> = ({ geo, f, nombre }) => {
+const MapaBarrio: React.FC<{ geo: string; f: number; nombre: string; VH: number }> = ({ geo, f, nombre, VH }) => {
   const b = MAPA.barrios[geo];
-  const VW = 900, VH = 900; // ventana
+  const VW = 900; // ventana (el alto lo da la zona segura de cada red)
   const entra = interpolate(f, [0, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const z = 0.9 + entra * 1.5;
   const cx = MAPA.W / 2 + (b.cx - MAPA.W / 2) * entra, cy = MAPA.H / 2 + (b.cy - MAPA.H / 2) * entra;
@@ -54,10 +54,10 @@ const MapaBarrio: React.FC<{ geo: string; f: number; nombre: string }> = ({ geo,
   );
 };
 
-const Polaroid: React.FC<{ p: Plano; f: number }> = ({ p, f }) => {
+const Polaroid: React.FC<{ p: Plano; f: number; top: number }> = ({ p, f, top }) => {
   const a = interpolate(f, [20, 30], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
   return (
-    <div style={{ position: 'absolute', right: 56, top: 1150, width: 300, padding: '16px 16px 52px', background: PAP, boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
+    <div style={{ position: 'absolute', right: 56, top, width: 300, padding: '16px 16px 52px', background: PAP, boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
       transform: `rotate(${interpolate(a, [0, 1], [18, 6])}deg) scale(${a})`, opacity: a }}>
       <div style={{ width: 268, height: 268, overflow: 'hidden' }}>
         <Img src={staticFile(p.src)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${p.b.x * 100}% ${p.b.y * 100}%` }} />
@@ -84,7 +84,10 @@ const RondaV: React.FC<{ c: CorteB; r: Ronda; i: number; dur: number }> = ({ c, 
   const mapaYa = dv >= 18;
   const fm = dv - 18;
   const nombre = r.opciones[r.correcta];
-  const tamN = Math.min(150, Math.round(1500 / nombre.length));
+  // Todo termina arriba del subtítulo de cada red (dueño 11/12: nada se pisa): Instagram 420, TikTok 480, YouTube 560.
+  const piso = 1920 - c.zonaAbajo - 150;
+  const topOp = Math.min(960, piso - 3 * 116 - 2 * 18), topAro = Math.min(560, topOp - 370), altoMapa = Math.min(900, piso - 600);
+  const tamN = Math.min(150, Math.round(1250 / nombre.length));
   return (
     <AbsoluteFill style={{ transform: `translate(${(random('bx' + f) - 0.5) * shake}px, ${(random('by' + f) - 0.5) * shake}px)` }}>
       {!mapaYa ? (
@@ -101,7 +104,7 @@ const RondaV: React.FC<{ c: CorteB; r: Ronda; i: number; dur: number }> = ({ c, 
       )}
       {/* opciones */}
       {!mapaYa && (
-        <div style={{ position: 'absolute', left: M, right: M, top: 960 }}>
+        <div style={{ position: 'absolute', left: M, right: M, top: topOp }}>
           {r.opciones.map((o, j) => {
             const d = Math.max(4, cnt - 3 * BF / 2) + j * (BF / 2);
             const a = interpolate(f, [d, d + 7], [0, 1], { ...clamp, easing: EXPO });
@@ -112,12 +115,12 @@ const RondaV: React.FC<{ c: CorteB; r: Ronda; i: number; dur: number }> = ({ c, 
             const col = resuelto ? (ok ? TIN : 'rgba(255,255,255,0.4)') : activo ? TIN : '#fff';
             const esc = resuelto && ok ? interpolate(dv, [0, 5], [1.18, 1.05], { ...clamp, easing: EXPO }) : activo ? 1.03 : 1;
             return (
-              <div key={o} style={{ position: 'relative', height: 132, marginBottom: 22, borderRadius: 26, background: bg, border: `5px solid ${resuelto && ok ? SOL : 'rgba(255,255,255,0.85)'}`,
+              <div key={o} style={{ position: 'relative', height: 116, marginBottom: 18, borderRadius: 26, background: bg, border: `5px solid ${resuelto && ok ? SOL : 'rgba(255,255,255,0.85)'}`,
                 display: 'flex', alignItems: 'center', padding: '0 36px', transform: `translateX(${(1 - a) * (j % 2 ? 700 : -700)}px) scale(${esc})`, opacity: a }}>
                 <div style={{ width: 70, fontFamily: F, fontWeight: 900, fontSize: 54, color: col, opacity: 0.8 }}>{'ABC'[j]}</div>
                 <div style={{ flex: 1, fontFamily: F, fontWeight: 900, fontSize: 62, letterSpacing: -1.5, color: col, whiteSpace: 'nowrap' }}>{o}</div>
                 {resuelto && ok && <div style={{ fontFamily: F, fontWeight: 900, fontSize: 70, color: TIN, transform: `scale(${interpolate(dv, [2, 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(3)) })})` }}>✓</div>}
-                {resuelto && !ok && <div style={{ position: 'absolute', left: 30, right: 30, top: 60, height: 10, background: NAR, transform: `scaleX(${interpolate(dv, [2, 8], [0, 1], clamp)})`, transformOrigin: 'left' }} />}
+                {resuelto && !ok && <div style={{ position: 'absolute', left: 30, right: 30, top: 53, height: 10, background: NAR, transform: `scaleX(${interpolate(dv, [2, 8], [0, 1], clamp)})`, transformOrigin: 'left' }} />}
               </div>
             );
           })}
@@ -125,7 +128,7 @@ const RondaV: React.FC<{ c: CorteB; r: Ronda; i: number; dur: number }> = ({ c, 
       )}
       {/* aro de cuenta */}
       {enCuenta && (
-        <div style={{ position: 'absolute', top: 560, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', top: topAro, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
           <svg width={330} height={330} style={{ position: 'absolute' }}>
             <circle cx={165} cy={165} r={140} fill="rgba(18,18,18,0.6)" stroke="rgba(255,255,255,0.2)" strokeWidth={16} />
             <circle cx={165} cy={165} r={140} fill="none" stroke={SOL} strokeWidth={16} strokeLinecap="round" strokeDasharray={880} strokeDashoffset={880 * (1 - (f - cnt) / (ver - cnt))} transform="rotate(-90 165 165)" />
@@ -146,8 +149,8 @@ const RondaV: React.FC<{ c: CorteB; r: Ronda; i: number; dur: number }> = ({ c, 
               </div>
             ))}
           </div>
-          <MapaBarrio geo={r.geo} f={fm} nombre={nombre} />
-          <Polaroid p={r.polaroid} f={fm} />
+          <MapaBarrio geo={r.geo} f={fm} nombre={nombre} VH={altoMapa} />
+          <Polaroid p={r.polaroid} f={fm} top={600 + altoMapa - 356} />
         </>
       )}
       {despues && <AbsoluteFill style={{ background: '#fff', opacity: flash }} />}
