@@ -9,7 +9,7 @@
 // que no sale). Para que el rojo siga sirviendo para lo nuevo, lo que ya se conoce y está anotado pasa a aviso amarillo.
 //
 // Regla:
-// - Una fuente que RECHAZA al robot (401, 403 o 429: no está caída, no lo deja pasar) y ya figura en el catálogo con
+// - Una fuente que RECHAZA al robot (401, 403, 429 o robots.txt que no la deja leer: no está caída, no lo deja pasar) y ya figura en el catálogo con
 //   `importador` = su id y `estado: "bloquea"` sale como `::warning::` y no pone la corrida en rojo.
 // - Todo lo demás que no se pudo leer (404, 5xx, tiempo agotado, formato roto) y toda fuente que rechaza sin estar anotada
 //   sigue en rojo: la primera vez es la alarma; después se anota (docs/PROTOCOLO_CURADURIA.md) y deja de repetirse.
@@ -22,8 +22,9 @@
  * a secas o, desde el plan B (navegador propio primero, 19/12/2026), "respondió 403 y el navegador propio …" / "… y esa fuente
  * ya se leyó hoy por Firecrawl". Sigue siendo un rechazo: el 19/12 Palacio Libertad, anotada como "bloquea", puso la corrida
  * en rojo solo porque el texto traía esa cola.
+ * Un robots.txt que prohíbe la ruta también es un rechazo; uno que no contestó ("robots.txt no se pudo leer") no lo es.
  */
-export const RECHAZO_AL_ROBOT = /^respondió (401|403|429)(?:$| y )/;
+export const RECHAZO_AL_ROBOT = /^(?:respondió (?:401|403|429)(?:$| y )|robots\.txt no deja leerla$)/;
 
 /** Una sola línea: un salto dentro del mensaje cortaría el comando `::error::` de GitHub Actions. */
 const unaLinea = (texto) => String(texto ?? '').replace(/\s+/g, ' ').trim();

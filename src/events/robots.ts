@@ -61,3 +61,32 @@ export function robotsPermite(txt: string, ruta: string, agente: string = ROBOT_
   }
   return mejor ? mejor.permite : true;
 }
+
+/** Espera antes del único reintento cuando el robots.txt no contesta. */
+export const ESPERA_ROBOTS_MS = 10_000;
+
+export type LecturaRobots = { txt: string } | { falla: string };
+
+/**
+ * Baja un robots.txt. Un 4xx = sin reglas (todo permitido). Un 5xx o sin respuesta = hoy no se lee nada del sitio
+ * (RFC 9309), después de un reintento; y se informa como lo que es, no como una prohibición (22/12/2026: Bebop Club no
+ * contestó a las 03:30 y el parte decía "robots.txt no deja leerla", con un robots.txt que permite todo).
+ */
+export async function leerRobots(
+  pedir: () => Promise<{ ok: boolean; status: number; text(): Promise<string> }>,
+  esperar: () => Promise<unknown>,
+): Promise<LecturaRobots> {
+  let falla = '';
+  for (let intento = 0; intento < 2; intento++) {
+    if (intento > 0) await esperar();
+    try {
+      const r = await pedir();
+      if (r.ok) return { txt: await r.text() };
+      if (r.status >= 400 && r.status < 500) return { txt: '' };
+      falla = `respondió ${r.status}`;
+    } catch (error) {
+      falla = error instanceof Error ? error.message : String(error);
+    }
+  }
+  return { falla };
+}

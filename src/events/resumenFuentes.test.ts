@@ -56,6 +56,16 @@ describe('resumen de fuentes del robot de la agenda', () => {
     }
   });
 
+  it('un robots.txt que prohíbe es un rechazo: aviso si está anotada, rojo si no', () => {
+    const prohibe = caida('pl', 'Palacio Libertad', 'robots.txt no deja leerla');
+    expect(resumirFuentes([prohibe], anotadas)).toMatchObject({ rojo: false });
+    expect(resumirFuentes([prohibe], []).rojo).toBe(true);
+  });
+
+  it('un robots.txt que no contestó no es un rechazo: rojo aunque esté anotada', () => {
+    expect(resumirFuentes([caida('pl', 'Palacio Libertad', 'robots.txt no se pudo leer (respondió 503)')], anotadas).rojo).toBe(true);
+  });
+
   it('lo anotado como "bloquea" solo cubre rechazos: una caída, un 404, un 500 o un tiempo agotado siguen en rojo', () => {
     for (const error of ['respondió 404', 'respondió 500', 'respondió 503', 'The operation was aborted due to timeout', 'fetch failed']) {
       const { rojo, lineas } = resumirFuentes([caida('ct', 'Complejo Teatral de Buenos Aires', error)], anotadas);

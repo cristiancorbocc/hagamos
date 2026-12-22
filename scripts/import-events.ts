@@ -53,7 +53,7 @@ import {
   podarLeidas,
   type FichasLeidas,
 } from '../src/events/boleterias.ts';
-import { robotsPermite } from '../src/events/robots.ts';
+import { ESPERA_ROBOTS_MS, leerRobots, robotsPermite, type LecturaRobots } from '../src/events/robots.ts';
 import {
   ENTRADAS_BA_SITEMAP, fichasEntradasBa, HOY_MILONGA_URL, importBibliotecaNacional, importEntradasBa, importHoyMilonga, importKonex,
   paginasBn, paginasKonex, sinBajas, type LecturaAgenda,
@@ -192,35 +192,31 @@ async function fetchHtml(url: string, { planB = true }: { planB?: boolean } = {}
   return html;
 }
 
-/** robots.txt de un sitio: un 4xx = sin reglas (todo permitido); un 5xx o sin respuesta = no se lee nada (RFC 9309). */
-const robotsCache = new Map<string, string>();
-async function robotsDe(url: string): Promise<string> {
-  const origen = new URL(url).origin;
-  const guardado = robotsCache.get(origen);
-  if (guardado !== undefined) return guardado;
-  let txt = 'User-agent: *\nDisallow: /';
-  try {
-    const r = await fetch(`${origen}/robots.txt`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
-    if (r.ok) txt = await r.text();
-    else if (r.status >= 400 && r.status < 500) txt = '';
-  } catch {
-    // Sin respuesta: no se lee el sitio hoy.
+/** robots.txt de un sitio, una vez por corrida (leerRobots en src/events/robots.ts). */
+const robotsCache = new Map<string, LecturaRobots>();
+async function exigirRobots(url: string): Promise<void> {
+  const u = new URL(url);
+  let lectura = robotsCache.get(u.origin);
+  if (!lectura) {
+    lectura = await leerRobots(
+      () => fetch(`${u.origin}/robots.txt`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) }),
+      () => sleep(ESPERA_ROBOTS_MS),
+    );
+    robotsCache.set(u.origin, lectura);
   }
-  robotsCache.set(origen, txt);
-  return txt;
+  if ('falla' in lectura) throw new Error(`robots.txt no se pudo leer (${lectura.falla})`);
+  if (!robotsPermite(lectura.txt, `${u.pathname}${u.search}`)) throw new Error('robots.txt no deja leerla');
 }
 
 /** Pide una página de un sitio privado solo si su robots.txt lo deja, sin plan B. */
 async function fetchPermitido(url: string): Promise<string> {
-  const u = new URL(url);
-  if (!robotsPermite(await robotsDe(url), `${u.pathname}${u.search}`)) throw new Error('robots.txt no deja leerla');
+  await exigirRobots(url);
   return fetchHtml(url, { planB: false });
 }
 
 /** Pide una URL de un sitio privado solo si su robots.txt lo deja y devuelve el cuerpo en bytes (JSON, XML o .gz), sin plan B. */
 async function pedirBytes(url: string, accept: string): Promise<Buffer> {
-  const u = new URL(url);
-  if (!robotsPermite(await robotsDe(url), `${u.pathname}${u.search}`)) throw new Error('robots.txt no deja leerla');
+  await exigirRobots(url);
   const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: accept }, signal: AbortSignal.timeout(30_000) });
   if (!r.ok) throw new Error(`respondió ${r.status}`);
   return Buffer.from(await r.arrayBuffer());

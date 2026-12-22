@@ -2,6 +2,10 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-22, 2) — agenda en rojo (nube)
+- La corrida de las 06:45 UTC falló por «Salas con datos propios: robots.txt no deja leerla». Bebop Club no lo prohíbe (su robots.txt permite todo): no contestó al robot esa noche y el importador lo informaba como prohibición. La corrida de las 14:29 UTC la leyó (30 planes).
+- Arreglo: un reintento del robots.txt y mensaje propio («robots.txt no se pudo leer (…)», sigue en rojo); la prohibición real cuenta como rechazo (aviso solo si está anotada). Complejo Teatral y Entradas BA pasan a "ok"; AllAccess sigue en "bloquea" (volvió a dar 403 a las 14:36).
+
 ## Guardián (2026-12-22) — martes (nube)
 - Reporte del robot (21/12): 1979 páginas, 0 problemas, 0 links/imágenes rotas, 0 fuentes caídas. 3 sin responder (virasoro-bar ETIMEDOUT; 2 de movistararena.com.ar TypeError, repetidas varios días): red, no 404; no se saca nada.
 - ⚠️ `npm run check` en ROJO sin cambios míos, otra vez por `npm run size`: JS inicial 151,0 kB (límite 150; lint, tipos y tests pasaron). Viene de `main` (cambios al bundle de entrada: Layout/router/estilosFichas en 0a5dbb1 y App/Albus/analytics; los lugares nuevos NO están en el entrada). No toqué el tope. Descarté mis cambios y no publiqué código.

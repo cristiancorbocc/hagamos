@@ -308,8 +308,8 @@
       "url": "https://complejoteatral.gob.ar/agenda/",
       "barrio": "San Nicolás",
       "tipo": "oficial",
-      "estado": "bloquea",
-      "nota": "El robot de las 03:30 (GitHub Actions) recibió 403 el 09 y el 10/12 (la última lectura guardada es del 08/12): el importador ya no trae planes nuevos de acá y lo ya cargado sigue hasta que termina. A WebFetch le muestra una pantalla de verificación anti-bots que no se saltea; con scripts/firecrawl-scrape.mjs la agenda abre (curador, 09/12): mirarla entera en cada barrido. La Sala Lugones (cine) figura en la misma agenda. Mails del 09/12 (ESTADO.md). Cuando el robot vuelva a leerla, el resumen de agenda-diaria.yml lo avisa: pasarla a estado ok.",
+      "estado": "ok",
+      "nota": "El robot de las 03:30 (GitHub Actions) recibió 403 el 09 y el 10/12 (la última lectura guardada es del 08/12): el importador ya no trae planes nuevos de acá y lo ya cargado sigue hasta que termina. A WebFetch le muestra una pantalla de verificación anti-bots que no se saltea; con scripts/firecrawl-scrape.mjs la agenda abre (curador, 09/12): mirarla entera en cada barrido. La Sala Lugones (cine) figura en la misma agenda. Mails del 09/12 (ESTADO.md). Cuando el robot vuelva a leerla, el resumen de agenda-diaria.yml lo avisa: pasarla a estado ok. 22/12: el robot de GitHub volvió a leerla (con el navegador propio) en las últimas 5 corridas.",
       "vertical": "salas",
       "acceso": "libre",
       "importador": "ct",
@@ -908,7 +908,7 @@
       "estado": "ok",
       "alta": "2026-12-08",
       "origen": "catalogo-08-12",
-      "nota": "Los ciclos de cine figuran en la agenda del Complejo Teatral (el importador la lee cuando el sitio lo deja pasar; hoy lo bloquea, ver complejo-teatral): mirar los ciclos que no entren."
+      "nota": "Los ciclos de cine figuran en la agenda del Complejo Teatral (el importador la lee cuando el sitio lo deja pasar; ver complejo-teatral): mirar los ciclos que no entren."
     },
     {
       "id": "feria-libro",
@@ -1431,8 +1431,8 @@
       "url": "https://entradasba.buenosaires.gob.ar/eventos",
       "barrio": "Varios",
       "tipo": "boleteria",
-      "estado": "bloquea",
-      "nota": "Boletería oficial de la Ciudad. Desde el 21/12/2026 la lee el robot ficha por ficha desde el sitemap, gratis. Bloquea a los servidores de afuera (GitHub): la trae la tarea diaria de la PC del dueño, como Teatrina. No hace falta Firecrawl.",
+      "estado": "ok",
+      "nota": "Boletería oficial de la Ciudad. Desde el 21/12/2026 la lee el robot ficha por ficha desde el sitemap, gratis. Bloquea a los servidores de afuera (GitHub): la trae la tarea diaria de la PC del dueño, como Teatrina. No hace falta Firecrawl. 22/12: las corridas de GitHub la leen (32 fichas); si vuelve el 403, anotar \"bloquea\".",
       "vertical": "ticketeras",
       "acceso": "libre",
       "importador": "entradas-ba",
