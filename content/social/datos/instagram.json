@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-22T00:58:53.809Z",
+  "fetchedAt": "2026-12-22T01:20:38.813Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 85,
     "follows_count": 2,
-    "media_count": 125
+    "media_count": 126
   },
   "media": [
+    {
+      "id": "18114451448244735",
+      "caption": "Tres cosas que juraste que eran porteñas. ¿Cuántas acertás?\n\n1. El colectivo nació acá: VERDAD (24/9/1928, unos taxistas desde Primera Junta).\n2. El dulce de le",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
+      "timestamp": "2026-12-22T00:59:50+0000",
+      "insights": {
+        "reach": 0,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "17984454293917943",
       "caption": "¿Sin auto y con ganas de rajar? Desde Retiro, el ramal Tigre del Mitre te deja en San Isidro y el casco histórico está a una cuadra.\n\n1. La Catedral neogótica, ",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhOrDOfQLMe/",
       "timestamp": "2026-12-21T23:36:44+0000",
       "insights": {
-        "reach": 22,
-        "views": 59,
+        "reach": 56,
+        "views": 80,
         "saved": 1,
-        "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 6965,
-        "ig_reels_video_view_total_time": 160198
+        "shares": 4,
+        "total_interactions": 7,
+        "ig_reels_avg_watch_time": 5082,
+        "ig_reels_video_view_total_time": 315086
       }
     },
     {
@@ -35,7 +53,7 @@
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
         "reach": 108,
-        "views": 120,
+        "views": 124,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhOIb69qCV6/",
       "timestamp": "2026-12-21T18:34:15+0000",
       "insights": {
-        "reach": 67,
-        "views": 75,
+        "reach": 71,
+        "views": 80,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 6387,
-        "ig_reels_video_view_total_time": 427983
+        "ig_reels_avg_watch_time": 6112,
+        "ig_reels_video_view_total_time": 433955
       }
     },
     {
@@ -88,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 193,
-        "views": 235,
+        "reach": 194,
+        "views": 238,
         "saved": 1,
         "shares": 1,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 7258,
-        "ig_reels_video_view_total_time": 1495186
+        "ig_reels_avg_watch_time": 7186,
+        "ig_reels_video_view_total_time": 1502022
       }
     },
     {
@@ -107,12 +125,12 @@
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
         "reach": 754,
-        "views": 897,
+        "views": 900,
         "saved": 2,
         "shares": 1,
         "total_interactions": 13,
         "ig_reels_avg_watch_time": 9607,
-        "ig_reels_video_view_total_time": 7734082
+        "ig_reels_video_view_total_time": 7762907
       },
       "comments": [
         {
@@ -137,8 +155,8 @@
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4304,
-        "ig_reels_video_view_total_time": 684377
+        "ig_reels_avg_watch_time": 4312,
+        "ig_reels_video_view_total_time": 689937
       }
     },
     {
@@ -414,24 +432,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "17918762169592622",
-      "caption": "En plena Florida hay un pasaje de 1915 con un mirador arriba. Y ahí vivió el autor de El Principito.\n\n1. Entrá por Florida o por San Martín.\n2. Piso 14 y escale",
-      "comments_count": 0,
-      "like_count": 5,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhGuW7LitcL/",
-      "timestamp": "2026-12-18T21:31:47+0000",
-      "insights": {
-        "reach": 111,
-        "views": 131,
-        "saved": 2,
-        "shares": 1,
-        "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5010,
-        "ig_reels_video_view_total_time": 586220
-      }
     }
   ]
 }
