@@ -42,15 +42,18 @@ export function takeRestoreY(): number | null {
  * Transición entre páginas (dueño, 07/12/2026): con View Transitions (nativo del navegador, sin librerías) la foto de
  * la tarjeta tocada "viaja" hasta la foto de la ficha. Sin soporte o con "reducir movimiento", navega como siempre.
  */
-type ConTransicion = Document & { startViewTransition?: (cb: () => void) => unknown };
-function conTransicion(cambio: () => void) {
+type ConTransicion = Document & { startViewTransition?: (cb: () => void) => { ready?: Promise<unknown> } | undefined };
+export function conTransicion(cambio: () => void) {
   const doc = typeof document === 'undefined' ? null : (document as ConTransicion);
   const quieto = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if (!doc?.startViewTransition || quieto) {
     cambio();
     return;
   }
-  doc.startViewTransition(() => flushSync(cambio));
+  const transicion = doc.startViewTransition(() => flushSync(cambio));
+  // Si el navegador cancela la animación (por ejemplo, cambia el tamaño de la pantalla), la página se abre igual: no es
+  // un error (Sentry, 19/12/2026). Solo se calla `ready`: si falla el cambio de página, `finished` lo sigue avisando.
+  transicion?.ready?.catch(() => {});
 }
 
 /** Marca la foto de la tarjeta tocada como la que viaja (una sola por vez; se limpia la anterior). */

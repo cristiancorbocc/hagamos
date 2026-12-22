@@ -16,6 +16,7 @@ import { VolverArriba } from './VolverArriba';
 import { MiSalidaAcceso } from './MiSalidaAcceso';
 import { isEnglishPath, otherLanguagePath } from '../i18n/langSwitch';
 import { ssrComponents } from '../ssrComponents';
+import { cargarEstilosFichas } from '../estilosFichas';
 
 const LazyCompanero = lazy(() => import('../albus/Companero'));
 const LazyEnFooter = lazy(() => import('./EnglishFooter').then((m) => ({ default: m.EnglishFooter })));
@@ -133,7 +134,7 @@ export function Layout({ children }: { children: ReactNode }) {
   // Diseño de tarjetas de la agenda y de las fichas (07/12/2026): fuera de app.css por el presupuesto de 11 kB. En el
   // HTML de /agenda y /lugares ya viene enlazado (prerender); acá se trae para la navegación dentro del sitio.
   useEffect(() => {
-    void import('../styles/fichas.css');
+    void cargarEstilosFichas();
   }, []);
   // Albus compañero (dueño, 11/12/2026): se baja cuando la página ya cargó, solo en el navegador. No en las partidas
   // de los juegos (tienen su propio Albus y reloj) ni en el mapa (pantalla llena de controles).
