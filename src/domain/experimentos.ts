@@ -26,7 +26,9 @@ export type MetricaExperimento =
   /** % de sesiones desde redes que traen la pieza (utm_content) en latest.json → social.rows. */
   | { tipo: 'social_pieza_pct'; op: OpExperimento; valor: number }
   /** Sin cálculo automático todavía: `fuente` dice dónde mirar. Queda "sin datos" con eso como faltante. */
-  | { tipo: 'manual'; fuente: string };
+  | { tipo: 'manual'; fuente: string }
+  /** Prueba de redes: vive, se mide y se cierra en content/social/pruebas.json (plan-dia.mjs). */
+  | { tipo: 'prueba_redes'; resultado: { medidas: number; aciertos: number } | null };
 
 export interface Experimento {
   id: string;

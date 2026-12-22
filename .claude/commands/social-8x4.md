@@ -24,15 +24,19 @@ el 04/12/2026.
 >    y, en el mismo commit, `content/social/cola/<stem>.json` (el «borrador de cola» del brief va directo acá, con
 >    `piezaDelDueno.aprobada` = fecha en que el dueño aprobó ese molde y `revision: { "por": "robot", "fecha": <hoy> }`
 >    en lugar de `aprobadaVideo`). `moldes-auto.yml` arma el video y lo pasa a la cola solo.
-> 3. **Qué molde y qué tema (dueño 19/12: «Que haya un aprendizaje y un conocimiento acumulativo de nuestra audiencia…
->    si repetimos mucho 1, 2, 3 moldes, hay algunos que no van a salir y no vamos a tener información»):** cada día 6
->    moldes **distintos** (nunca el mismo dos veces en el día; ninguno tiene tope semanal, A o B puede salir todos los
->    días). Leé `content/social/datos/moldes-pesos.json`: mientras un molde tenga menos de 4 piezas medidas, entra
->    primero (explorar para tener datos de todos); con datos de todos, ~70 % de los turnos a lo que más seguidores sumó
->    y ~30 % a explorar. Nada repetido en 14 días. Los lunes, con los números de la semana: ajustá los moldes que
->    flojean (gancho, ritmo, duración) y proponé o armá moldes nuevos a partir de lo que funcionó (`docs/REDES_MOLDES.md`,
->    «Aprender y rotar»). La meta de cada pieza es que la vea y la siga gente que todavía no nos sigue
->    (skill `hagamos-redes-alcance`).
+> 3. **Qué molde va en cada turno lo decide el plan (dueño, 21/12/2026: «Sí, armalo»).** Al empezar corré
+>    `node scripts/social/analyze-learnings.mjs`, leé `content/social/plan.md` y subí `content/social/plan.json`, `plan.md`
+>    y `pruebas.json` antes de escribir. Escribí exactamente el molde de cada turno: ~70 % a lo que más rinde, ~30 % a
+>    probar, siempre moldes distintos en el día. El tema, el título y los datos los elegís vos con `LEARNINGS.md`, sin
+>    repetir nada en 14 días. Si un turno pide `"prueba": "<id>"`, copialo en la cola y hacé **solo** el cambio que dice
+>    esa prueba. Si un molde no se puede cumplir (sin eventos reales, sin fotos), usá otro que no esté ese día y explicá
+>    por qué en `"cambioDePlan"` de la cola: ningún turno queda vacío por el plan.
+>    **Antes de cada push:** `node scripts/social/plan-dia.mjs --control <fecha>`; en rojo no se sube.
+>    **Pruebas:** si `plan.md` dice que no hay ninguna abierta, abrí una en `content/social/pruebas.json` (copiá la forma de
+>    las que están): una hipótesis sacada de `LEARNINGS.md`, un solo cambio (gancho, largo, tema o cierre), meta en número,
+>    6 piezas y fecha. Máximo 2 a la vez. El robot la mide y la cierra: no escribas estado, resultado ni decisión.
+>    Los lunes, además: ajustá los moldes que flojean y proponé moldes nuevos a partir de lo que ganó. La meta de cada
+>    pieza es que la vea y la siga gente que todavía no nos sigue (skill `hagamos-redes-alcance`).
 > 3a. **Un corte de video por red y reservas molde (dueño 19–20/12/2026).** Toda pieza nueva lleva `cortes` (`tiktok` más
 >    corto y rápido, `youtube` más explicativo; Instagram, Facebook y Threads usan el principal): cómo escribirlos, en
 >    `BRIEF_AGENTE.md` (punto 9) y con las prácticas de video de cada red de `scripts/social/video-por-red.json`; **cada corte se escribe con los pesos de ESA red** (`pesos-por-red.json`, secciones por red de `LEARNINGS.md`; el molde y el tema del día los fija el principal; los lunes, «Ajustes de la semana por red»). TikTok sigue en la bandeja y lo publica el dueño desde la notificación. Una pieza comercial nueva sale además en 16:9 para YouTube (video normal, con miniatura). Si `cobertura.md` dice «Reservas que sirven: N de 4» con N < 4, escribí HOY esa cantidad de

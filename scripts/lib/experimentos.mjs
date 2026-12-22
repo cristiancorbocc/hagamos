@@ -112,6 +112,11 @@ export function leer(e, { analytics = {}, tablero = null, maxRepeticiones = 1, p
       ? { propuesta, dato: null, falta: lectura.detalle }
       : { propuesta, dato: `${fmt(lectura.valor)}${lectura.impresiones != null ? ` (impr. ${fmt(lectura.impresiones)})` : ''}`, falta: null };
   }
+  if (m.tipo === 'prueba_redes') {
+    const x = m.resultado;
+    if (!x?.medidas) return { propuesta: 'sin_datos', dato: null, falta: 'todavía sin piezas medidas (content/social/plan.md)' };
+    return { propuesta: 'repite', dato: `${x.aciertos} de ${x.medidas} piezas pasaron la meta`, falta: null };
+  }
   if (m.tipo === 'manual') return { propuesta: 'sin_datos', dato: null, falta: `sin cálculo automático: ${m.fuente}` };
 
   // Un dato bajado antes del cambio no lo mide (misma regla que el ciclo semanal).

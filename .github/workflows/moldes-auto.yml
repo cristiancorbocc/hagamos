@@ -65,10 +65,13 @@ jobs:
           # Aprobadas: el video ya está armado y su pieza ya está en la cola (o la reserva en su carpeta), pero todavía no se pasó
           # (o falta pasar un corte que se armó después).
           aprobadas=""
+          limite=$(date -u -d "2 days ago" +%F)
           for f in $(grep -E '^remotion/moldes/auto/salida/[^/]+\.mp4$' "$RUNNER_TEMP/arbol.txt" || true); do
             stem=$(basename "$f" .mp4)
             valido "$stem" || continue
             hay "$(lista "$stem")" || continue
+            # Una pieza de hace más de 2 días ya salió: la poda borró su video a propósito, no se vuelve a copiar (21/12/2026).
+            case "$stem" in reserva-*) ;; *) [[ "${stem:0:10}" < "$limite" ]] && continue;; esac
             pendiente=""
             hay "public/redes/v/$stem.mp4" || pendiente=1
             for c in tiktok youtube; do

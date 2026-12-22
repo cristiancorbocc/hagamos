@@ -1,5 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: el circuito de aprendizaje se cierra solo (21/12/2026, dueño: «Sí, armalo»)
+
+- Antes los pesos eran un consejo que la rutina podía no seguir y nadie medía las pruebas en fecha.
+- **Plan del día por código** (`scripts/social/plan-dia.mjs` → `content/social/plan.md`): ~70 % de los turnos a lo que más rinde y ~30 % a probar, 6 moldes distintos, y cada molde rota de horario. Reemplaza a «explorar primero» (19/12). La rutina corre `--control <fecha>` antes de subir; un cambio vale si lo explica en `cambioDePlan`. Nunca frena una publicación.
+- **Lectura a las 24 h, no a las 48:** en Instagram una pieza ya tiene el 99 % de su alcance de 48 h (114 reels), en TikTok el 97 % (107) y en YouTube el 95 % (110).
+- **Pruebas** (`content/social/pruebas.json`): una hipótesis, un cambio, meta y fecha; máximo 2. Se miden y se cierran solas.
+- Límite conocido: con 7 moldes conectados y 6 turnos casi no hay qué elegir; pesa más el tema, el título y conectar moldes nuevos.
+- `moldes-auto.yml`: el primer paso bajaba el repo entero y se cortó a los 5 minutos; ahora baja solo los textos de las piezas.
+
 ## Redes: aprender de todo lo publicado y «gratis este finde» solo con eventos (21/12/2026, dueño: «Aplicá y subí»)
 
 - Tres reels «gratis este finde» (15, 16 y 18/12) llegaron a ~1.380 personas contra una mediana de 114, y el robot les daba un peso de 2 %. Causas: cada red devuelve solo 20 publicaciones, cada red contaba como una pieza y los seguidores del día se repartían entre las piezas de ese día aunque llegan con horas de atraso.

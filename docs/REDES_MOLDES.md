@@ -259,8 +259,13 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
 
 - **Cada día 6 moldes distintos.** Nunca el mismo molde dos veces en el día (`controlarRotacion` en `auto-pieza.mjs`
   lo frena). Ningún molde tiene tope semanal: A o B puede salir todos los días.
-- **Explorar primero:** mientras un molde tenga menos de 4 piezas medidas en `content/social/datos/moldes-pesos.json`,
-  entra antes que los demás. Con datos de todos: ~70 % de los turnos a lo que más rinde, ~30 % a explorar.
+- **El plan del día sale por código** (dueño, 21/12/2026; reemplaza a «explorar primero»): `scripts/social/plan-dia.mjs`
+  deja en `content/social/plan.md` el molde de cada turno: ~70 % a lo que más rinde, ~30 % a probar (la prueba abierta y
+  el molde con menos piezas medidas). Cada molde rota de horario, para separar qué hizo el molde y qué hizo la hora. Los
+  pesos aprenden a las **24 h**: a esa altura una pieza ya tiene el 95 a 99 % de su resultado a 48 h (medido en 331
+  publicaciones). Las pruebas viven en `content/social/pruebas.json` y se miden y cierran solas.
+- **Al conectar un molde nuevo al robot,** sumarlo a `MOLDES_ROBOT` en `plan-dia.mjs`: con 7 conectados y 6 turnos por
+  día casi no hay qué elegir.
 - **Los lunes:** ajustar los moldes que flojean (gancho, ritmo, duración, cierre) y proponer o armar moldes nuevos a
   partir de lo que funcionó. Cada cambio y cada molde nuevo, con su porqué y sus números, en `LEARNINGS.md`.
 - **Sonido en sync y letra pareja (dueño 20/12):** cada efecto suena en el cuadro en que aparece lo que acompaña (el tic

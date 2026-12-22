@@ -19,11 +19,15 @@ import { medirPorPieza, renglones } from './por-pieza.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { aprenderSeguidores } from './aprender-seguidores.mjs';
 import { topPorIndice } from '../lib/pesos-por-red.mjs';
+import { actualizarPlan } from './plan-dia.mjs';
 import { franjaDe } from '../lib/pesos-seguidores.mjs';
 
 export const SALIDA = 'content/social/datos/LEARNINGS.md';
 export const PESOS = { guardados: 3, compartidos: 4, comentarios: 2, retencion: 10 };
 export const MAX_LINEAS = 80;
+// Los pesos aprenden a las 24 h (21/12/2026): medido en el historial, a esa altura una pieza ya tiene el 99 % del alcance de
+// Instagram que va a tener a las 48 h (114 reels), el 97 % de las vistas de TikTok (107) y el 95 % de las de YouTube (110).
+export const HORAS_LECTURA = 24;
 const COLA = 'content/social/cola';
 const PUB = 'content/social/publicado';
 const DATOS = 'content/social/datos';
@@ -135,7 +139,7 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
   const yt = publicaciones('youtube', datos);
   const ig = publicaciones('instagram', datos);
   const fb = publicaciones('facebook', datos);
-  const corte = hoy.getTime() - 48 * 3600e3;
+  const corte = hoy.getTime() - HORAS_LECTURA * 3600e3;
   if (!existsSync(cola)) return [];
   const filas = [];
   for (const f of readdirSync(cola).filter((x) => QUEUE.test(x))) {
@@ -148,7 +152,7 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
     const i = p.instagram?.id ? ig.find((m) => String(m.id) === String(p.instagram.id)) : null;
     const b = p.facebook?.id ? fb.find((x) => String(x.id) === String(p.facebook.id) || String(x.id).endsWith(`_${p.facebook.id}`)) : null;
     // Dimensiones para aprender por red (dueño 20/12/2026): molde, tema, turno y tipo de gancho de la pieza.
-    const dims = { molde: post.molde ?? 'sin-molde', tema: post.barrio ?? post.tema ?? post.pillar ?? '(sin tema)', turno: franjaDe(post.publishAt), gancho: tipoDeGancho(ganchoDe(post)) };
+    const dims = { molde: post.molde ?? 'sin-molde', tema: post.barrio ?? post.tema ?? post.pillar ?? '(sin tema)', turno: franjaDe(post.publishAt), gancho: tipoDeGancho(ganchoDe(post)), prueba: post.prueba ?? null, edad: Math.floor((hoy.getTime() - Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`)) / 3600e3) };
     if (t) filas.push({ stem, red: 'tiktok', corte: p.tiktok.corte ?? 'principal', vistas: n(t.view_count), retencion: retencionDe([t]), ...dims });
     if (y) filas.push({ stem, red: 'youtube', corte: p.youtube.corte ?? 'principal', vistas: n(y.viewCount), retencion: retencionDe([y]), ...dims });
     if (i) filas.push({ stem, red: 'instagram', corte: 'principal', vistas: n(i.insights?.views ?? i.insights?.reach), retencion: retencionDe([i.insights]), alcance: n(i.insights?.reach), envios: n(i.insights?.shares), guardados: n(i.insights?.saved), ...dims });
@@ -162,7 +166,7 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
  * datos" donde todavía no hay piezas medidas. @param {{ stem: string, red: string, corte: string, vistas: number }[]} filas
  */
 export function cortesPorRed(filas = []) {
-  const L = ['## Cortes por red (corte propio contra principal; vistas medias, piezas con 48 h o más)', '| Red | Corte | n | Vistas medias |', '|---|---|---|---|'];
+  const L = ['## Cortes por red (corte propio contra principal; vistas medias, piezas con 24 h o más)', '| Red | Corte | n | Vistas medias |', '|---|---|---|---|'];
   for (const red of ['tiktok', 'youtube']) {
     for (const corte of [red, 'principal']) {
       const g = filas.filter((x) => x.red === red && x.corte === corte);
@@ -374,6 +378,12 @@ export function escribirLearnings({ hoy = new Date(), salida = SALIDA, registro 
       porRed = a.porRed;
     } catch (e) {
       console.warn(`seguidores: no se pudo aprender (${String(e.message).slice(0, 120)})`);
+    }
+    // Plan del día y pruebas (dueño 21/12/2026), con los pesos recién calculados. Si falla, LEARNINGS sale igual.
+    try {
+      actualizarPlan({ filas });
+    } catch (e) {
+      console.log(`::warning::plan de redes: no se pudo armar (${String(e.message).slice(0, 160)})`);
     }
     writeFileSync(salida, learningsMd(obs, fecha, reg, renglones(pp, { rango: pp.rango }), filas, porRed) + seg);
   }

@@ -8,6 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { evaluar, lineaResumen, reporteMarkdown, validarRegistro } from './lib/experimentos.mjs';
 import { fechaBA } from '../src/lib/fechaBA.ts';
 import { piezasPublicadas } from './social/por-pieza.mjs';
+import { PRUEBAS, medicionComoExperimento } from './social/plan-dia.mjs';
 
 const leerJson = (f, fallback) => {
   try {
@@ -29,7 +30,9 @@ export function evaluarRepo({ hoy = fechaBA() } = {}) {
   } catch {
     piezas = null;
   }
-  const r = evaluar({ registro, ciclo, analytics, tablero, hoy, piezas });
+  // Las pruebas de redes viven en content/social/pruebas.json (las mide y las cierra plan-dia.mjs): acá solo se muestran.
+  const conRedes = { ...registro, experimentos: [...registro.experimentos, ...leerJson(PRUEBAS, { pruebas: [] }).pruebas.map(medicionComoExperimento)] };
+  const r = evaluar({ registro: conRedes, ciclo, analytics, tablero, hoy, piezas });
   return { ...r, hoy, linea: lineaResumen(r), problemas: validarRegistro(registro, ciclo) };
 }
 

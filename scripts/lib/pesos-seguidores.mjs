@@ -95,7 +95,7 @@ export function resumenMd({ fecha, moldes, temas, turnos, nObs, sinDatos, porPie
   const fila = ([c, v]) => `${c} (índice ${v.indice}, n=${v.n})`;
   const L = [porPieza ? `## Qué moldes rinden más (${fecha})` : `## Seguidores: qué piezas los traen (${fecha})`, ''];
   if (sinDatos || !nObs) return [...L, '- Todavía sin historial de seguidores suficiente: se reparte parejo entre moldes y se sigue midiendo.', ''].join('\n');
-  L.push(`- ${nObs} ${porPieza ? 'piezas con 48 h o más, por alcance, envíos, guardados y vistas' : 'observaciones pieza × red'}. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).`);
+  L.push(`- ${nObs} ${porPieza ? 'piezas con 24 h o más, por alcance, envíos, guardados y vistas' : 'observaciones pieza × red'}. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).`);
   const m = Object.entries(moldes).sort((a, b) => b[1].peso - a[1].peso);
   L.push(`- Moldes (peso para elegir el próximo): ${m.map(([c, v]) => `${c} ${Math.round(v.peso * 100)} %${v.estado === 'explotar' ? ' ↑' : ''}`).join(' · ')}.`);
   const t = top(temas).slice(0, 3);

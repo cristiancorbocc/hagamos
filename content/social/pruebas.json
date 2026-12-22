@@ -1,0 +1,28 @@
+{
+  "nota": "Registro de pruebas de redes (dueño, 21/12/2026). Una hipótesis, un solo cambio, meta y fecha; máximo 2 abiertas. La rutina las escribe; scripts/social/plan-dia.mjs les reserva el turno, las mide y las cierra solo (estado, resultado y decision no se escriben a mano). Cada pieza de una prueba lleva \"prueba\": \"<id>\" en la cola.",
+  "pruebas": [
+    {
+      "id": "gratis-finde-con-eventos",
+      "hipotesis": "Los «gratis este finde» con eventos reales llegan a mucha más gente que una pieza común.",
+      "cambio": "«Gratis y bueno» con el gancho «gratis este finde» y un evento gratis de la agenda por día (\"evento\": \"<id>\").",
+      "aplica": {
+        "molde": "gratis-y-bueno"
+      },
+      "red": "instagram",
+      "campo": "alcance",
+      "horas": 48,
+      "umbral": 500,
+      "piezas": 6,
+      "aciertos": 4,
+      "inicio": "2026-12-29",
+      "lectura": "2027-01-11",
+      "estado": "abierta",
+      "decision": null,
+      "resultado": {
+        "medidas": 0,
+        "aciertos": 0,
+        "valores": {}
+      }
+    }
+  ]
+}
