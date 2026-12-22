@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Drive lleno y paquete para replicar en otra provincia (22/12/2026, dueño: «Ok. Pero debe ser actualizado con todas las mejoras que venimos haciendo»)
+
+- Causa: el respaldo diario copiaba `.git`, que pasó de 5 a 10,6 GB en 5 días; con 16,2 GB no entraba en los 15 GB de la cuenta (Drive + Gmail).
+- Ahora no copia `.git` (está en GitHub) ni temporales de video; `scripts/respaldo/sin-github.mjs` guarda los commits sin subir y los stash. Avisa en pantalla si pasa de 8 GB o queda menos de 1 GB libre.
+- Para compartir: solo el ZIP `che-hagamos-para-replicar.zip`, que `scripts/respaldo/paquete-provincias.mjs` rehace cada noche desde `main` (público, sin claves), con `NOVEDADES.md` de 30 días. La carpeta de respaldo es privada: tiene `.env.local`.
+- Los scripts corren desde `C:\Users\ACER\HAGAMOS_respaldo`: si se cambian en el repo, copiarlos ahí.
+
 ## Mejora diaria (22/12/2026)
 
 - **Lote revisado (10):** 7 guías (chicos, lluvia, pareja, verano, gratis, amigos sin gastar, Navidad; sin cambio de fecha, ver abajo) y 3 lugares (Club del Escape, Ecoparque, Escape Games) con fecha 22/12. Sin cambios de texto: lo no reconfirmable (Museo River; sedes de Club del Escape y Escape Games sin sitio oficial) quedó como estaba con su "confirmá" y una línea en `content/learnings-log.md`. Ecoparque: la Ciudad cobra entrada a turistas desde el 17/06/2026; no se puso precio.
