@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-21T15:32:31.277Z",
+  "generadoEn": "2026-12-22T02:41:36.849Z",
   "fecha": "2026-12-21",
-  "hora": "12:32",
+  "hora": "23:41",
   "general": "🔴",
   "senales": [
     {
@@ -97,8 +97,8 @@
       "area": "Redes",
       "nombre": "Informe de datos de redes (06:00)",
       "arregla": "social-media-manager → redes-datos",
-      "estado": "🟢",
-      "nota": "al día"
+      "estado": "🔴",
+      "nota": "sin correr hace 36 h"
     },
     {
       "id": "pinterest",
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟡",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": [
       {
         "fecha": "2026-12-21",
@@ -127,6 +127,13 @@
         "stem": "2026-12-21-3",
         "grave": false,
         "falta": "salió 14 min tarde (threads)"
+      },
+      {
+        "fecha": "2026-12-21",
+        "hora": "20:30",
+        "stem": "2026-12-21-8",
+        "grave": false,
+        "falta": "salió 7 min tarde"
       }
     ]
   },
@@ -141,11 +148,11 @@
   "feriados": [],
   "guardian": {
     "estado": "🟢",
-    "nota": "1828 páginas sin problemas"
+    "nota": "1979 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 428 ms) · 1504 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 355 ms) · 1724 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -206,22 +213,22 @@
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "740 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 4",
+    "nota": "931 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 5",
     "cuenta": {
-      "total": 740,
+      "total": 931,
       "stand-up": 16,
-      "Teatro": 139,
-      "Música": 442,
-      "Exposición": 31,
-      "Cine": 14,
-      "Fiesta": 59,
-      "Otros": 4,
-      "Danza": 4,
-      "Infantil": 10,
+      "Exposición": 46,
+      "Teatro": 132,
+      "Música": 598,
+      "Cine": 18,
+      "Danza": 9,
+      "Paseo": 10,
+      "Fiesta": 62,
+      "Otros": 9,
+      "Infantil": 13,
       "Gastronomía": 18,
-      "Paseo": 6,
-      "Deporte": 1,
-      "Feria": 12
+      "Deporte": 2,
+      "Feria": 14
     }
   },
   "pedidos": [],
@@ -230,9 +237,9 @@
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
-      "estado": "🟢",
-      "atrasoMin": 16,
-      "nota": "tocaba 12-21 03:30 ART; guardó 12-21 03:57, atraso 16 min"
+      "estado": "🔴",
+      "atrasoMin": 330,
+      "nota": "tocaba 12-21 18:00 ART y no llegó (van 330 min); lo último fue 12-21 13:11"
     },
     {
       "id": "analytics-diario",
@@ -267,7 +274,7 @@
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 1 h"
+      "nota": "subió hace 12 h"
     }
   ],
   "fallosRedes": {
@@ -276,10 +283,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 12:32), último pin 2026-12-21 10:33.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-21 10:33",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-21 20:38.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-21 20:38",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -296,7 +303,7 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 95,
-    "nota": "95 líneas, dentro de la regla."
+    "lineas": 100,
+    "nota": "100 líneas, dentro de la regla."
   }
 }

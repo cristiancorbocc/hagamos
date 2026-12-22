@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-21 12:32 (Buenos Aires)
+# Parte del orquestador · 2026-12-21 23:41 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,12 +7,13 @@
 
 ## Redes (relojito)
 
-- 🟡 Turnos de hoy ya vencidos: 1.
+- 🟡 Turnos de hoy ya vencidos: 6.
   - 08:00 (`publicado/2026-12-21-3.json`): salió 14 min tarde (threads)
+  - 20:30 (`publicado/2026-12-21-8.json`): salió 7 min tarde
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
 - 🟡 Puntualidad de la semana: 14/12 al 20/12: 93 % en hora (205 de 221; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 75 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 12:32), último pin 2026-12-21 10:33.
-- Seguidores (la meta de las redes): Instagram 85 (sin 7 días) · Facebook 2 (sin 7 días) · YouTube 17 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 26 (sin 7 días)
+- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-21 20:38.
+- Seguidores (la meta de las redes): Instagram 85 (sin 7 días) · Facebook 2 (sin 7 días) · YouTube 17 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 28 (sin 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
@@ -31,7 +32,7 @@
 | 🟢 | Guardián de UX/UI (07:15) | UX/UI | al día | guardian-ux |
 | 🟢 | Analista SEO/GEO (10:00) | SEO/GEO | al día | analista-seo-geo |
 | 🟢 | Reporte de GA4 y Search Console (04:30) | Medición | al día | workflow analytics-diario.yml (secretos GA_*) |
-| 🟢 | Informe de datos de redes (06:00) | Redes | al día | social-media-manager → redes-datos |
+| 🔴 | Informe de datos de redes (06:00) | Redes | sin correr hace 36 h | social-media-manager → redes-datos |
 | 🟢 | Robot de Pinterest (5 pines por día, 10:27 a 20:27) | Redes | al día | social-media-manager (scripts/social/pinterest.mjs; credenciales: docs/REDES_CONEXION.md § Pinterest) |
 | 🟢 | Rutina de redes (cola del día siguiente) | Redes | al día | social-media-manager |
 
@@ -41,12 +42,12 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🟢 | Agenda + Quality Gate | tocaba 12-21 03:30 ART; guardó 12-21 03:57, atraso 16 min |
+| 🔴 | Agenda + Quality Gate | tocaba 12-21 18:00 ART y no llegó (van 330 min); lo último fue 12-21 13:11 |
 | 🟢 | Analytics diario | tocaba 12-21 04:30 ART; guardó 12-21 04:48, atraso 15 min |
 | 🟢 | Robot guardián | tocaba 12-21 06:00 ART; guardó 12-21 07:00, atraso 49 min |
 | 🟢 | Pistas de redes | tocaba 12-21 00:20 ART; guardó 12-21 00:50, atraso 29 min |
 | 🔴 | Resumen semanal (lunes) | tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min |
-| 🟢 | Agenda desde la PC (Teatrina) | subió hace 1 h |
+| 🟢 | Agenda desde la PC (Teatrina) | subió hace 12 h |
 
 - Actions: 14569 min en 2026-12 en 2745 corridas (top 3: CI 6264 min, Subida a Cloudflare 3075 min, Redes 1870 min)
 
@@ -56,9 +57,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 428 ms) · 1504 planes en la guía (piso 1000)
-- 🟢 Recorrido del robot guardián: 1828 páginas sin problemas
-- 🟡 Cobertura de la agenda: 740 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 4
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 355 ms) · 1724 planes en la guía (piso 1000)
+- 🟢 Recorrido del robot guardián: 1979 páginas sin problemas
+- 🟡 Cobertura de la agenda: 931 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 5
 
 ## Números (medición)
 
@@ -90,7 +91,7 @@
 ## Vencimientos y orden
 
 - 🟢 Vencimiento de tokens: 2 al día.
-- 🟢 ESTADO.md: 95 líneas, dentro de la regla.
+- 🟢 ESTADO.md: 100 líneas, dentro de la regla.
 
 ## 👤 Para charlar con el dueño
 
