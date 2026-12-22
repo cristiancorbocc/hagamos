@@ -18,7 +18,7 @@ describe('fotos de lugares', () => {
       expect(credit!.author.trim(), p.id).not.toBe('');
       expect(credit!.license, p.id).toMatch(/^(CC0|CC BY|Public domain)/i);
       expect(credit!.license, p.id).not.toMatch(/NC|ND/);
-      expect(credit!.page, p.id).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      expect(credit!.page, p.id).toMatch(/^https:\/\/(commons\.wikimedia\.org|(www\.)?buenosaires\.gob\.ar|www\.flickr\.com\/photos)\//);
     }
   });
 
@@ -34,7 +34,7 @@ describe('fotos de lugares', () => {
     expect(img).toHaveAttribute('loading', 'lazy');
     expect(img).toHaveAttribute('width', '640');
     expect(img).toHaveAttribute('height', '400');
-    expect(screen.getByRole('link', { name: /Foto: Wikimedia Commons/ })).toHaveAttribute('href', `/creditos-fotos#${PHOTO_CREDITS_ID}`);
+    expect(screen.getByRole('link', { name: /Foto: ver autor y licencia/ })).toHaveAttribute('href', `/creditos-fotos#${PHOTO_CREDITS_ID}`);
   });
 
   it('una foto de referencia se avisa a la vista y no se hace pasar por el lugar', () => {

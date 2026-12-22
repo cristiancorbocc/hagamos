@@ -36,11 +36,11 @@ export function CardPhoto({ src, illustrative = false, priority = false, alt = '
         className="photo-credit"
         href={PHOTO_CREDITS_HREF}
         hrefLang={en ? 'es' : undefined}
-        title={en ? (illustrative ? 'Illustrative photo · Wikimedia Commons' : 'Photo: Wikimedia Commons') : illustrative ? 'Foto ilustrativa · Wikimedia Commons' : 'Foto: Wikimedia Commons'}
+        title={en ? 'Photo credits' : 'Autor y licencia de la foto'}
       >
         <span aria-hidden="true">©</span>
         <span className="visually-hidden">
-          {en ? (illustrative ? 'Illustrative photo' : 'Photo') : illustrative ? 'Foto ilustrativa' : 'Foto'}: Wikimedia Commons{en ? ' (author and license, page in Spanish)' : ' (ver autor y licencia)'}
+          {en ? (illustrative ? 'Illustrative photo' : 'Photo') : illustrative ? 'Foto ilustrativa' : 'Foto'}{en ? ': author and license (page in Spanish)' : ': ver autor y licencia'}
         </span>
       </a>
       )}

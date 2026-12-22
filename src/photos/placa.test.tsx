@@ -26,7 +26,7 @@ describe('placa de marca (lo que no tiene foto)', () => {
   it('el crédito de las fotos es un © chico que igual dice autor y licencia a lectores de pantalla', () => {
     const html = renderToStaticMarkup(<CardPhoto src="/x.webp" />);
     expect(html).toMatch(/<span aria-hidden="true">©<\/span>/);
-    expect(html).toContain('Foto: Wikimedia Commons (ver autor y licencia)');
+    expect(html).toContain('Foto: ver autor y licencia');
     expect(html).toContain('href="/creditos-fotos#');
   });
 });

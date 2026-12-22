@@ -287,7 +287,7 @@ function Terms() {
       <ul>
         <li>Los textos, planes, guías y el diseño del sitio son de Che, hagamos.</li>
         <li>Los datos de la agenda pertenecen a sus fuentes oficiales y se usan según sus licencias, indicadas en cada actividad.</li>
-        <li>Las fotos son de Wikimedia Commons, con sus licencias y créditos en la página de Lugares.</li>
+        <li>Las fotos tienen licencia libre (casi todas de Wikimedia Commons) o las cedió el lugar, con sus autores y créditos en la página de Lugares.</li>
         <li>
           Las fotos que nos mandan fotógrafos siguen siendo de quien las sacó y se usan según las{' '}
           <Link to="/fotosbuenosaires">términos para fotógrafos</Link>.

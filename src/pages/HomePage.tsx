@@ -262,7 +262,7 @@ export function HomePage() {
 
       <ExploreTiles today={today} where="portada" />
       <p className="photo-note">
-        <a href={PHOTO_CREDITS_HREF}>Fotos: Wikimedia Commons</a>
+        <a href={PHOTO_CREDITS_HREF}>Créditos de las fotos</a>
       </p>
 
       <HomeWeather />

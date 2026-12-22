@@ -33,7 +33,7 @@ describe('galería de la ficha de un lugar (dueño, 07/12/2026)', () => {
         expect(f.license, file).toMatch(/^(CC0|CC BY|Public domain)/i);
         expect(f.license, file).not.toMatch(/NC|ND/);
         expect(f.author.trim(), file).not.toBe('');
-        expect(f.page, file).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+        expect(f.page, file).toMatch(/^https:\/\/(commons\.wikimedia\.org|(www\.)?buenosaires\.gob\.ar|www\.flickr\.com\/photos)\//);
         expect(usadas.has(f.file), f.file).toBe(false);
         usadas.add(f.file);
       }

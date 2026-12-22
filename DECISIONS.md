@@ -94,6 +94,7 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
   oficial del barrio, +61 fotos miradas una por una; Chacarita y Boedo, +81. El barrio tampoco se hereda de una calle (87 corregidas).
   El banco de redes también sirve a la web (dueño, 22/12): si hay foto real del lugar, reemplaza a la ilustrativa; 24 fichas cambiadas.
   Segunda tanda: 53 más, buscando por coordenadas, categoría y nombre de archivo en Commons. Se compara la dirección: quedaron afuera un Teatro Broadway de Rosario y sedes viejas. Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
+  Tercera tanda: 12 más y fuentes nuevas para la web además de Commons: buenosaires.gob.ar (CC BY 2.5 AR) y Flickr con licencia libre, siempre con página, autor y licencia. turismo.buenosaires.gob.ar no aclara licencia: no se usa sin permiso escrito.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 

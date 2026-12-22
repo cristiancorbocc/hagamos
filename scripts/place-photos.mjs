@@ -28,8 +28,26 @@ const OUT = args[1] ?? 'public/lugares';
 const TS = args[2] ?? 'src/places/photos.ts';
 const NAME = args[3] ?? 'PLACE_PHOTOS';
 
+/**
+ * Foto de fuera de Commons (22/12/2026) con licencia libre declarada por su dueño: la web de la Ciudad (CC BY 2.5 AR) o
+ * Flickr. Va en la lista como `externa: { url, page, author, license, licenseUrl }`: sin los cinco datos no se baja.
+ */
+const PAGINAS_EXTERNAS = /^https:\/\/((www\.)?buenosaires\.gob\.ar|www\.flickr\.com\/photos)\//;
+async function bajarExterna(id, file, dest, position, { url, page, author, license, licenseUrl }) {
+  if (!url || !author || !PAGINAS_EXTERNAS.test(page ?? '') || !/^https:\/\/creativecommons\.org\//.test(licenseUrl ?? '') || !/^(CC0|CC BY)/.test(license ?? '') || /NC|ND/.test(license)) {
+    console.log('externa sin página, autor o licencia apta', id);
+    process.exitCode = 1;
+    return null;
+  }
+  const { buf } = await safeDownload(url, { headers: UA });
+  await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: position ?? 'attention' }).webp({ quality: 62 }).toFile(dest);
+  console.log('ok', id, license, fs.statSync(dest).size);
+  return { file, author, license, licenseUrl, page };
+}
+
 /** Baja una foto de Commons (solo licencias libres), la recorta a 640×400 en WebP y devuelve su crédito; null si no sirve. */
-async function bajar(id, file, dest, position) {
+async function bajar(id, file, dest, position, externa) {
+  if (externa) return bajarExterna(id, file, dest, position, externa);
   const r = await (await fetch(`https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent('File:' + file)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1280&format=json`, { headers: UA })).json();
   const info = Object.values(r.query.pages)[0].imageinfo?.[0];
   if (!info) { console.log('no existe', id, file); return null; }
@@ -78,7 +96,7 @@ if (GALERIA) {
     const fotos = [];
     for (const [i, x] of (c.extra ?? []).slice(0, 2).entries()) {
       if (x.file === c.file) continue;
-      const credit = await bajar(c.id, x.file, `${dir}/${c.id}-${i + 1}.webp`, x.position);
+      const credit = await bajar(c.id, x.file, `${dir}/${c.id}-${i + 1}.webp`, x.position, x.externa);
       if (credit) fotos.push({ src: `/lugares/galeria/${c.id}-${i + 1}.webp`, ...credit });
     }
     // Una foto vieja de este lugar que ya no va (un extra que se sacó) se borra: no quedan WebP huérfanos.
@@ -123,7 +141,7 @@ for (const c of elegidos) {
     process.exitCode = 1;
     continue;
   }
-  const credit = await bajar(c.id, c.file, `${OUT}/${c.id}.webp`, c.position);
+  const credit = await bajar(c.id, c.file, `${OUT}/${c.id}.webp`, c.position, c.externa);
   if (credit) nuevos.set(c.id, credit);
 }
 // Con --solo se respeta el orden que ya tenía el archivo (los lugares nuevos van al final).

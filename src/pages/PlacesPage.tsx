@@ -487,7 +487,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
 
       <p className="agenda-source">
         Lugares elegidos por Che, hagamos. No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en
-        el sitio oficial de cada lugar. Fotos de Wikimedia Commons: <Link to={PHOTO_CREDITS_PATH}>autores y licencias</Link>.
+        el sitio oficial de cada lugar. Fotos con licencia libre: <Link to={PHOTO_CREDITS_PATH}>autores y licencias</Link>.
       </p>
       {/* El resumen va después de la lista (auditoría UX-04, 22/12/2026): arriba tapaba los lugares en el celular. */}
       <p className="lead agenda-summary">{lugaresRespuesta().text}</p>
@@ -576,12 +576,12 @@ export function PhotoCreditsPage() {
     <div className="places">
       <PageHeading title="Créditos de las fotos" />
       <p className="lead lead--small">
-        Las fotos de Che, hagamos son de Wikimedia Commons, con licencias libres. Acá están el autor y la licencia de cada una. Volver a los{' '}
+        Las fotos de Che, hagamos tienen licencias libres: casi todas son de Wikimedia Commons y algunas, del Gobierno de la Ciudad o de Flickr. Acá están el autor y la licencia de cada una. Volver a los{' '}
         <Link to="/lugares">lugares</Link>.
       </p>
       <section className="photo-credits" id={PHOTO_CREDITS_ID} aria-labelledby="creditos-titulo">
         <h2 id="creditos-titulo">Lugares, escapadas y agenda</h2>
-        <p>Todas las fotos son de Wikimedia Commons, con licencias libres. Gracias a sus autores.</p>
+        <p>Gracias a los autores de cada foto.</p>
         <ul>
           {PLACES.map((p) => {
             if (FOTOS_CEDIDAS[p.id]) return <li key={p.id}>{p.name}: Foto cedida por {p.name}.</li>;

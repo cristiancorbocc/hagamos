@@ -19,6 +19,8 @@ export const ALLOWED_HOSTS = [
   'api.coverr.co',
   'cdn.coverr.co',
   'storage.coverr.co',
+  'static.buenosaires.gob.ar', // fotos de buenosaires.gob.ar (CC BY 2.5 AR), 22/12/2026
+  'buenosaires.gob.ar',
   'live.staticflickr.com', // fotos de Flickr con licencia libre (scripts/fetch_ba_images.py, vía Openverse o la API de Flickr)
   'images.unsplash.com', // solo si el dueño carga UNSPLASH_ACCESS_KEY (scripts/fetch_ba_images.py)
   'incompetech.com', // música de los videos de redes (Kevin MacLeod, CC BY 4.0; scripts/social/musica.mjs)
