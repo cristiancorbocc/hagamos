@@ -89,6 +89,8 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 22/12/2026 (UX-10; dueño: «Si»): **nadie se queda sin salida.** La búsqueda sin resultados y la página de error muestran
+  "Los 3 de hoy" y barrios (`PlanesDeRescate`); la de error suma un buscador. No decir "más buscados" sin datos que lo digan.
 - 22/12/2026 (UX-03; dueño: «Dale, arrancá»): **el buscador perdona errores de tipeo.** `src/search/corregir.ts` cambia solo
   palabras que no existen en el sitio por la más parecida (tipos de plan y barrios primero, después nombres). Siempre dice
   "Mostramos resultados de…" y ofrece buscar lo escrito tal cual. Si corrige una palabra real, se suma a `REALES`.

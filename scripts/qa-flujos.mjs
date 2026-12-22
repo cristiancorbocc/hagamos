@@ -433,6 +433,17 @@ const FLUJOS = [
       await page.getByRole('button', { name: 'Buscar “pizeria” tal cual' }).click();
       check((await page.locator('.search-correccion').count()) === 0, '"tal cual" sigue corrigiendo');
 
+      // Nadie se queda sin salida (UX-10): planes de hoy y barrios en la búsqueda vacía y en la página de error.
+      await open(page, origin, '/buscar?q=zzqxwvk');
+      check((await page.locator('.search-page a[href^="/barrios/"]').count()) >= 5, 'la búsqueda vacía no ofrece barrios');
+      check((await page.locator('.search-page a[href="/agenda"]').count()) >= 1, 'la búsqueda vacía no ofrece la agenda');
+      await open(page, origin, '/404.html');
+      check((await page.locator('main a[href^="/barrios/"]').count()) >= 5, 'la página de error no ofrece barrios');
+      await page.locator('main input[type="search"]').fill('museo');
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/\/buscar\?q=museo/, { timeout: 8_000 });
+      await page.locator('.search-page .detail-section a').first().waitFor({ timeout: 8_000 });
+
       await open(page, origin, '/guardadas');
       check((await page.locator('.saved a[href="/agenda"]').count()) >= 1, 'Guardadas vacía no manda a la agenda');
       check((await page.locator('.saved a[href="/arma-tu-salida"]').count()) >= 1, 'Guardadas vacía no ofrece Armá tu salida');

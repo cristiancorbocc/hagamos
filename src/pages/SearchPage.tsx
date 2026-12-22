@@ -13,6 +13,7 @@ import { PLACES, placePath } from '../places/places';
 import { placeImage } from '../places/paths';
 import { eventPhoto } from '../photos/eventPhoto';
 import type { CardImage } from '../photos/referencia';
+import { PlanesDeRescate } from '../components/PlanesDeRescate';
 import { PhotoScope } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
@@ -482,7 +483,7 @@ export function SearchPage() {
           {todos === 0
             ? interp.chips.length
               ? 'No encontramos nada con todo eso junto. Probá sacando una parte:'
-              : 'No encontramos nada con esas palabras. Probá con menos palabras o con un barrio.'
+              : 'No encontramos nada con esas palabras. Probá con otra, o mirá lo que hay hoy:'
             : total === todos
               ? `${total} ${total === 1 ? 'resultado' : 'resultados'}`
               : `${total} de ${todos} resultados${filtro.barrio ? ` · ${filtro.barrio.nombre}` : ''}${filtro.tipo ? ` · ${filtro.tipo.nombre}` : ''}`}
@@ -532,6 +533,7 @@ export function SearchPage() {
           ))}
         </p>
       )}
+      {leida && q.trim().length > 1 && todos === 0 && <PlanesDeRescate today={today} donde="buscar" />}
       {/* Lugares y agenda con miniatura (dueño, 07/12/2026): se reconocen de un vistazo. Fotos sin repetir por búsqueda. */}
       <PhotoScope key={q.trim()}>
         {groups.map((g) => {

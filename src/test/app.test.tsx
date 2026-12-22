@@ -1,5 +1,8 @@
 // @vitest-environment jsdom
 // Pruebas funcionales del flujo invitado (05 §3) con catálogo sintético aprobado.
+import { BARRIOS_CON_MAS_LUGARES } from '../components/PlanesDeRescate';
+import { barrioSlug } from '../events/zones';
+import { BARRIOS_TODOS } from '../places/barrios';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -272,6 +275,13 @@ describe('estados y degradación', () => {
   it('ruta desconocida', () => {
     setup({ path: '/cualquier-cosa' });
     expect(heading()).toHaveTextContent('Esta página no existe');
+    // UX-10: buscador que lleva a /buscar y barrios que existen.
+    expect(screen.getByRole('search')).toHaveAttribute('action', '/buscar');
+    expect(screen.getByRole('searchbox')).toHaveAttribute('name', 'q');
+    for (const b of BARRIOS_CON_MAS_LUGARES) {
+      expect(BARRIOS_TODOS).toContain(b);
+      expect(screen.getByRole('link', { name: b })).toHaveAttribute('href', `/barrios/${barrioSlug(b)}`);
+    }
   });
 
   it('guardadas vacías tiene acción', async () => {
