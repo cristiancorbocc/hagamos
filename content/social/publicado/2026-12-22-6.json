@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-22T18:37:18.379Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1194292776587911",
@@ -32,6 +32,8 @@
     "huella": "chehagamos-2026-12-22-6",
     "texto_final": "El Palacio de Aguas Corrientes, en Balvanera, tiene la fachada cubierta con más de 300 mil piezas, doce tanques de hierro adentro, se inauguró en 1894 y es Monumento Histórico desde 1989. https://www.chehagamos.com/mapa\n\nMúsica: «Impact Prelude», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires\nFotos: HalloweenHJB (CC BY-SA 3.0), Beatrice Murch (CC BY-SA 2.0), Roberto Fiadone (CC BY-SA 3.0), LauraAstiz (CC BY-SA 4.0), Wikimedia Commons.",
     "link_final": "https://www.chehagamos.com/mapa",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
