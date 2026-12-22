@@ -54,7 +54,7 @@ describe('páginas de lugar y de barrio', () => {
   });
 
   it('donde no hay foto propia pide una, y donde la hay no', () => {
-    const { unmount } = renderAt('/lugares/don-julio');
+    const { unmount } = renderAt('/lugares/el-ferroviario');
     expect(screen.getByRole('link', { name: 'Mandala y sale con tu nombre' })).toHaveAttribute('href', '/fotosbuenosaires');
     unmount();
     const r = renderAt('/lugares/negro-cueva-de-cafe');

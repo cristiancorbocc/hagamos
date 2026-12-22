@@ -60,7 +60,7 @@ describe('galería de la ficha de un lugar (dueño, 07/12/2026)', () => {
   });
 
   it('sin fotos exactas extra: tres de referencia, todas avisadas, ninguna igual a la principal ni a las de "Cerca"', () => {
-    for (const id of ['negro-cueva-de-cafe', 'don-julio', 'cafe-margot', 'floralis']) {
+    for (const id of ['negro-cueva-de-cafe', 'el-ferroviario', 'cafe-margot', 'floralis']) {
       const { container, unmount } = renderAt(`/lugares/${id}`);
       const imgs = within(galeria()).getAllByRole('img');
       expect(imgs, id).toHaveLength(3);

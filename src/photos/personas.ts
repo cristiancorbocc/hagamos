@@ -200,6 +200,7 @@ export function senalesDePersona(texto: string): string[] {
  * espaldas, igual hace creer que ese artista está en el plan: no entra.
  */
 export const FOTOS_REVISADAS: Readonly<Record<string, string>> = {
+  'Estadio Alfredo Ramos.jpg': 'Estadio con nombre propio (Club Comunicaciones): vista aérea de la cancha, sin personas reconocibles (22/12/2026).',
   // Con señal en el nombre del archivo (la detecta senalesDePersona).
   'Schachenmayrbad, Salach, img40278.jpg':
     'Pileta al aire libre: el nombre de la descripción es del fundador histórico del baño; sin personas reconocibles (11/12/2026).',

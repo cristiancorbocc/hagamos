@@ -1107,8 +1107,15 @@
  },
  {
   "id": "36-billares",
-  "file": "Merienda-MDP-ene2015.jpg",
-  "ilustrativa": true
+  "file": "Avenida de Mayo café 36 Billares.jpg",
+  "extra": [
+   {
+    "file": "Los 36 Billares 1.JPG"
+   },
+   {
+    "file": "Interior de 36 Billares IV.jpg"
+   }
+  ]
  },
  {
   "id": "bar-conde",
@@ -1167,8 +1174,7 @@
  },
  {
   "id": "cafe-plaza-caballito",
-  "file": "Cappuccino in original.jpg",
-  "ilustrativa": true
+  "file": "Plaza Café.jpg"
  },
  {
   "id": "cafe-rivas",
@@ -1362,13 +1368,19 @@
  },
  {
   "id": "don-julio",
-  "file": "Bife de chorizo a punto 01.jpg",
-  "ilustrativa": true
+  "file": "Don Julio 03.jpg",
+  "extra": [
+   {
+    "file": "Don Julio Grill dining room Buenos Aires Argentina.jpg"
+   },
+   {
+    "file": "Steaks at Don Julio Buenos Aires Argentina.jpg"
+   }
+  ]
  },
  {
   "id": "el-desnivel",
-  "file": "Asado - Flickr - Marieloreto.jpg",
-  "ilustrativa": true
+  "file": "Restoracio en Bonaero.jpg"
  },
  {
   "id": "el-destello",
@@ -1535,8 +1547,7 @@
  },
  {
   "id": "niceto-club",
-  "file": "20190715-Mustang-Lounge-scaled.jpg",
-  "ilustrativa": true
+  "file": "Las Tussi en Niceto Club - BugWarp 02.jpg"
  },
  {
   "id": "paracaidismo-lobos",
@@ -1891,9 +1902,7 @@
  },
  {
   "id": "club-comunicaciones",
-  "name": "Club Comunicaciones (parque acuático)",
-  "file": "Mañana abrirán las piscinas de verano del Centro Deportivo Municipal Entrevías 01.jpg",
-  "ilustrativa": true
+  "file": "Estadio Alfredo Ramos.jpg"
  },
  {
   "id": "la-quemita-huracan",
@@ -1909,9 +1918,7 @@
  },
  {
   "id": "hacoaj-tigre-maliar",
-  "name": "Club Náutico Hacoaj (Tigre Maliar)",
-  "file": "Mañana abrirán las piscinas de verano del Centro Deportivo Municipal Entrevías 02.jpg",
-  "ilustrativa": true
+  "file": "Club Náutico Hacoaj.jpg"
  },
  {
   "id": "bien-etre-cafe",
@@ -2014,8 +2021,12 @@
  },
  {
   "id": "la-puerto-rico",
-  "file": "Cappuccino 7.jpg",
-  "ilustrativa": true
+  "file": "La Puerto Rico.JPG",
+  "extra": [
+   {
+    "file": "Frente de La Puerto Rico.jpg"
+   }
+  ]
  },
  {
   "id": "shelter-coffee",
@@ -2412,5 +2423,300 @@
  {
   "id": "bar-quintino",
   "file": "Bar Quintino.jpg"
+ },
+ {
+  "id": "centro-ana-frank",
+  "file": "Centro ana frank argentina frente.jpg",
+  "extra": [
+   {
+    "file": "Reconstrucción del diario y escritorio de Ana Frank.jpg"
+   }
+  ]
+ },
+ {
+  "id": "gran-rex",
+  "file": "ID 1174 Gran Rex L0210.jpg",
+  "extra": [
+   {
+    "file": "Teatro Gran Rex Avenida Corrientes.jpg"
+   }
+  ]
+ },
+ {
+  "id": "teatro-el-nacional",
+  "file": "TEATRO EL NACIONAL SANCOR SEGUROS.jpg",
+  "extra": [
+   {
+    "file": "Teatro El Nacional - panoramio.jpg"
+   }
+  ]
+ },
+ {
+  "id": "teatro-lola-membrives",
+  "file": "Teatro Lola Membrives, fachada.jpg",
+  "extra": [
+   {
+    "file": "Buenos Aires - Teatro Lola Membrives - 20130312 121515.jpg"
+   }
+  ]
+ },
+ {
+  "id": "teatro-metropolitan",
+  "file": "Teatro Metropolitan en Avenida Corrientes, Buenos Aires.jpg"
+ },
+ {
+  "id": "teatro-apolo",
+  "file": "Teatro Apolo (Buenos Aires) 2017-04-08.jpg"
+ },
+ {
+  "id": "teatro-broadway",
+  "file": "Teatro Broadway (Buenos Aires).JPG",
+  "position": "south"
+ },
+ {
+  "id": "teatro-astral",
+  "file": "Buenos Aires - Avenida Corrientes - Teatro Astral.jpg"
+ },
+ {
+  "id": "teatro-avenida",
+  "file": "Teatro Avenida, Buenos Aires, Argentina - panoramio.jpg",
+  "extra": [
+   {
+    "file": "Teatro Avenida 1.JPG"
+   }
+  ]
+ },
+ {
+  "id": "teatro-nacional-cervantes",
+  "file": "Teatro Nacional Cervantes.jpg",
+  "extra": [
+   {
+    "file": "Teatro Nacional Cervantes int1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "la-americana",
+  "file": "Avenida Corrientes por la noche - 2025 - 06.jpg"
+ },
+ {
+  "id": "museo-saavedra",
+  "file": "Museo Histórico Cornelio de Saavedra, Buenos Aires 14.jpg",
+  "extra": [
+   {
+    "file": "Museo Histórico Cornelio de Saavedra, Buenos Aires 08.jpg"
+   },
+   {
+    "file": "Museo Histórico Cornelio de Saavedra, Buenos Aires 04.jpg"
+   }
+  ]
+ },
+ {
+  "id": "miramar",
+  "file": "Bar Restaurante Rotisería Miramar 03.jpg"
+ },
+ {
+  "id": "los-campeones-barracas",
+  "file": "Barracas, Autonomous City of Buenos Aires, Argentina - panoramio (7).jpg"
+ },
+ {
+  "id": "la-estancia-asador-criollo",
+  "file": "Entrada principal de La Estancia, reconocida parrilla argentina especializada en carnes asadas.jpg",
+  "extra": [
+   {
+    "file": "Restoracio La Estancia (Bonaero).jpg"
+   }
+  ]
+ },
+ {
+  "id": "pin-pun",
+  "file": "Almagro, Autonomous City of Buenos Aires, Argentina - panoramio (2).jpg"
+ },
+ {
+  "id": "cafe-de-la-u",
+  "file": "Café de la U (1).jpg"
+ },
+ {
+  "id": "la-pulperia-del-cotorro",
+  "file": "La Pulpería del Cotorro 04.jpg",
+  "extra": [
+   {
+    "file": "La Pulpería del Cotorro 02.jpg"
+   },
+   {
+    "file": "La Pulpería del Cotorro 03.jpg"
+   }
+  ]
+ },
+ {
+  "id": "cantina-pierino",
+  "file": "Pierino.JPG",
+  "position": "south"
+ },
+ {
+  "id": "museo-historico-de-cera",
+  "file": "WLM2013 MHdeCera (1).JPG",
+  "position": "center"
+ },
+ {
+  "id": "museo-historico-numismatico-janson",
+  "file": "Museo Histórico y Numismático Héctor Carlos Janson, Banco Central, Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "CABA - San Nicolás - Museo Numismático Dr. José Evaristo Uriburu (cartel exterior).JPG"
+   }
+  ]
+ },
+ {
+  "id": "museo-nacional-del-cabildo",
+  "file": "El Cabildo de Buenos Aires.jpg",
+  "extra": [
+   {
+    "file": "Patio del Cabildo de la Ciudad de Buenos Aires I.jpg"
+   }
+  ]
+ },
+ {
+  "id": "teatro-multitabaris",
+  "file": "Multitabarís, Avenida Corrientes 831 (teatro de la Ciudad de Buenos Aires, Argentina).jpg"
+ },
+ {
+  "id": "polideportivo-colegiales",
+  "file": "Stadiono Colegiales (Bonaero).jpg"
+ },
+ {
+  "id": "plaza-aristobulo-del-valle",
+  "file": "Plaza Aristóbulo del Valle - Villa del Parque.jpg"
+ },
+ {
+  "id": "iglesia-transparente",
+  "file": "Iglesia Transparente, Villa Real 01.jpg",
+  "extra": [
+   {
+    "file": "Iglesia Transparente, Villa Real 02.jpg"
+   }
+  ]
+ },
+ {
+  "id": "parque-de-la-estacion-balvanera",
+  "file": "Parque de la Estacion (inauguración) (18).jpg",
+  "extra": [
+   {
+    "file": "Parque de la Estacion (inauguración) (16).jpg"
+   },
+   {
+    "file": "Parque de la Estacion (inauguración) (24).jpg"
+   }
+  ]
+ },
+ {
+  "id": "feria-artesanal-plaza-manuel-belgrano",
+  "file": "PlazaBelgrano1.jpg"
+ },
+ {
+  "id": "plaza-primero-de-mayo",
+  "file": "Plaza Primero de Mayo.jpg",
+  "extra": [
+   {
+    "file": "Banco Rojo en Plaza 1 de Mayo (Buenos Aires) 2.jpg"
+   }
+  ]
+ },
+ {
+  "id": "museo-casa-ricardo-rojas",
+  "file": "Museo Casa Ricardo Rojas.jpg",
+  "extra": [
+   {
+    "file": "ID 288 Casa de Ricardo Rojas 0717.jpg"
+   },
+   {
+    "file": "Vista aerea del patio de la casa de Ricardo Rojas.JPG"
+   }
+  ]
+ },
+ {
+  "id": "museo-malvinas",
+  "file": "Museo Malvinas e Islas del Atlántico Sur 2.jpg"
+ },
+ {
+  "id": "teatro-picadero",
+  "file": "Buenos Aires - Pasaje Enrique Santos Discépolo - HDR.jpg"
+ },
+ {
+  "id": "parque-eva-duarte-de-peron",
+  "file": "Puerto Madero, Autonomous City of Buenos Aires, Argentina - panoramio (1).jpg",
+  "extra": [
+   {
+    "file": "Puerto Madero, Autonomous City of Buenos Aires, Argentina - panoramio (2).jpg"
+   }
+  ]
+ },
+ {
+  "id": "cafe-roma-balvanera",
+  "file": "Café Roma (1).jpg"
+ },
+ {
+  "id": "bar-plaza-dorrego",
+  "file": "Buenos Aires - Plaza Dorrego - 20061204d.jpg",
+  "extra": [
+   {
+    "file": "Dorrego Square (4728829963).jpg"
+   }
+  ]
+ },
+ {
+  "id": "bar-imperio-savoy",
+  "file": "Hotel Savoy, Buenos Aires, bar.jpg"
+ },
+ {
+  "id": "ocho-esquinas",
+  "file": "Ocho esquinas.jpg"
+ },
+ {
+  "id": "the-new-brighton",
+  "file": "Brighton bar.jpg"
+ },
+ {
+  "id": "parque-de-los-ninos",
+  "file": "Playa Parque de los niños (8402464397).jpg",
+  "extra": [
+   {
+    "file": "Parque de los Niños.JPG"
+   }
+  ]
+ },
+ {
+  "id": "museo-del-humor",
+  "file": "Altos de Elorriaga, Buenos Aires.jpg"
+ },
+ {
+  "id": "parque-norte",
+  "file": "Flight from Ushuaia to Buenos Aires - over the beautiful Argentine Capitol City - (26259801973).jpg"
+ },
+ {
+  "id": "plaza-irlanda",
+  "file": "Plaza irlanda 01.jpg",
+  "extra": [
+   {
+    "file": "La Caridad - Plaza Irlanda - CABA.jpg"
+   }
+  ]
+ },
+ {
+  "id": "parque-de-innovacion",
+  "file": "Vista aérea Arbórea Magna de Nicola Costantino en el Parque de Innovación. Créditos- Cortesía GCBA - Fotógrafo Felipe Bozzani.png",
+  "extra": [
+   {
+    "file": "Detalle focos lumínicos en ramas de Arbórea Magna de Nicola Costantino en el Parque de Innovación.Créditos Cortesía GCBA - Fotógrafo Felipe Bozzani.jpg"
+   }
+  ]
+ },
+ {
+  "id": "estadio-islas-malvinas",
+  "file": "NuevaMercedes.jpg"
+ },
+ {
+  "id": "paulin",
+  "file": "Café Paulin.jpg"
  }
 ]

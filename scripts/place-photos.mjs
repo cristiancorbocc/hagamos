@@ -50,6 +50,7 @@ async function bajar(id, file, dest, position) {
       .replace(/\s+/g, ' ')
       .trim()
       .replace(/^Unknown author.*$/i, '')
+      .replace(/^I,? the author of this work,?\s*(?:User:)?/i, '')
       .replace(/^No machine-readable author provided\. (.+?) assumed.*$/i, '$1')
       // «The original uploader was X at English Wikipedia.»: /creditos-fotos está en español (check de idioma).
       .replace(/^The original uploader was (.+?) at English Wikipedia\.?.*$/i, '$1 (Wikipedia en inglés)')
