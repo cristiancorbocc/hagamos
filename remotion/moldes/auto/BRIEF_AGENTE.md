@@ -35,7 +35,7 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      `"cuadro": "pexelsv-<video>-<segundo>"`, ids en `content/social/banco/pexels-videos.json` (aparecen como `PV` en
      `banco-commons.mjs buscar`). El armador saca el cuadro con ffmpeg en el momento; crédito «Foto: Pexels». Hay 10 más
      de Coverr (`"cuadro": "coverr-…"`: Retiro, Obelisco, Diagonal Norte y amanecer sobre el río; «Foto: Coverr»).
-   - **Flickr con licencia libre (21/12):** 254 fotos elegidas a mano, con 29 lugares del sitio (Tortoni, Mataderos, Jardín
+   - **Flickr con licencia libre (21/12):** 265 fotos elegidas a mano, con 30 lugares del sitio (Tortoni, Mataderos, Jardín
      Japonés, Botánico, Reserva, milongas, Barrio Chino, Usina, Colón, jacarandás, Parque Centenario, Cementerio de la Chacarita, Parque de la Memoria, Mercado de Pulgas): `"flickr": "<id>"`, salen como `FL` en
      `banco-commons.mjs buscar`. El crédito con autor y licencia sale solo. No busques en flickr.com con un script.
    - También Commons en vivo si abre desde tu entorno (licencia CC0, dominio público, CC BY o CC BY-SA, autor conocido).

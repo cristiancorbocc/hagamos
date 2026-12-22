@@ -72,7 +72,8 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
 - Quinta vuelta (dueño, a «¿arranco con esa primera tanda de Flickr y Coverr?»: «Sí, arrancá»): 189 fotos de Flickr con
   licencia libre, elegidas a mano de 610 en el navegador, con autor y licencia leídos en la página de cada una, y 10 cuadros de
   videos de Coverr. Sexta vuelta el mismo día (barrios flojos, «Sí, arrancá»): +65 fotos, y el barrio de una foto de Commons ya no
-  se hereda de una avenida (418 corregidas). Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
+  se hereda de una avenida (418 corregidas). 22/12, Almagro («Seguí buscando más fotos»): búsqueda por coordenadas dentro del límite
+  oficial del barrio, +55 fotos miradas una por una. Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
