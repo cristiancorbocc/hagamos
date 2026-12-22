@@ -152,6 +152,8 @@ Gran Dabbang, Yatai Yatoi, Ao Kuma, Knowhere y Malvón. 12 con posteos de 2026 e
 - **Abiertos, falta probar que tengan dos años:** Winston Club (Guido 1962), Our House (Malabia 1670), KBBQ (Gorriti 5675; la prueba más vieja es de 03/2025).
 - **Falta una segunda fuente reciente:** Estación Colombia (Bolívar 814 o 914, hay conflicto), Lo del Francés (Av. San Juan 550), Abreboca (Fraga 541),
   Café Miller (Miller 4450), Vivero Mario (Scalabrini Ortiz 1262), Blind Café (Fraga 316), Tandoor, Tori Tori.
-- **Karaokes a confirmar:** Mastropueblo (Virrey Avilés 2903), W Karaoke (Ruperto Godoy 761), Mp3 Norebang (Rivadavia 6362), La Rueda (Perón 3780).
+- **Karaokes (22/12, dueño: «seguí con los karaokes y cargalos en la web»), cargados 6:** W Karaoke, MP3 Norebang, Mastropueblo, Keni’s, Kronopios y Orno, con lista propia (`/lugares/tipo/karaokes`).
+  Esperan: LAF Club (Thames 747, abrió en julio de 2026: entra en julio de 2028), La Rueda (Perón 3780: su Instagram ya no existe), Libario (Julián Álvarez 1315: sin prueba de 2026).
+  Afuera: Canta y No Llores (último posteo de 2017, dirección distinta según la fuente).
 - **Cenas en una escuela armenia (UGAB, Palermo):** viernes y sábados, por temporada; mirar si va a la agenda.
 - **Cerrado:** Vallegrande (lo dice su propio perfil). **Dan la dirección al reservar:** The Book (Villa Luro).

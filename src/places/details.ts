@@ -2173,7 +2173,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   },
   'kona-corner': {
     about: 'Kōnā Corner está en Castañeda 1899, en Belgrano. Time Out cuenta que ofrece un omakase de cócteles: una secuencia de siete tragos pensada como una degustación, al estilo de los restaurantes japoneses. Es una propuesta de coctelería de autor más íntima y pensada para quien quiere probar sin elegir.',
-    tip: 'Conviene reservar si querés el recorrido completo de tragos. Confirmá días y horarios en la fuente.',
+    tip: 'También tiene una sala privada de karaoke, ideal para grupos de cinco a diez: se reserva aparte de la mesa.',
     source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
   },
   'elepeve': {
@@ -4156,6 +4156,36 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'Malvón ocupa una casona del siglo XIX en Villa Crespo y todavía parece una casa: espejos, cuadros, sillones y un patio con enredaderas. Tiene panadería y pastelería propias, almuerzos, meriendas y un brunch que se sirve los fines de semana y feriados. Es de esos lugares para ir sin apuro y quedarse charlando.',
     tip: 'Para el brunch del domingo conviene llegar temprano. Si hay sol, pedí el patio.',
     source: 'https://www.instagram.com/malvonba/',
+  },
+  'w-karaoke': {
+    about: 'W Karaoke es un noraebang, el karaoke al estilo coreano: cada grupo reserva su sala, con su propia decoración y buen sonido, y canta sin público. Hay salas para pocos amigos y otras para festejos de hasta 25 personas. Está en un pasaje lleno de restaurantes coreanos, y la carta sigue esa línea: ramen, mandu y pollo picante.',
+    tip: 'Reservá con varios días de anticipación. Podés cenar antes en alguno de los restaurantes del pasaje.',
+    source: 'https://www.instagram.com/w.karaoke.ba/',
+  },
+  'mp3-norebang': {
+    about: 'MP3 Norebang empezó recibiendo sobre todo a la comunidad coreana de Flores y se abrió al resto de la ciudad cuando el Gangnam Style se hizo famoso, en 2012. Tiene salas privadas para grupos de hasta 15 o 25 personas, así que solo te escuchan tus amigos. También hay comida y bebida a la carta.',
+    tip: 'Es solo para mayores de 18. Conviene ir en grupo, porque se alquila la sala entera.',
+    source: 'https://www.instagram.com/mp3.norebang/',
+  },
+  'mastropueblo-karaoke': {
+    about: 'Mastropueblo es un clásico para cantar en Colegiales, casi en el límite con Belgrano. Acá no hay salas privadas: se sube al escenario y el salón acompaña. El catálogo pasa las 2.500 canciones, de rock nacional a cumbia y pop. También sirve cenas y tragos, y es habitual encontrarse con cumpleaños y despedidas en las otras mesas.',
+    tip: 'Abre los fines de semana y entran unas 90 personas: reservá si van en grupo.',
+    source: 'https://mastropueblo.com/m/',
+  },
+  'kenis-bar': {
+    about: 'Keni’s es de los pocos bares porteños donde el karaoke es el plan principal. Tiene un salón grande con escenario, y el que quiere sube a cantar frente a las mesas. Organiza noches temáticas y, cuando termina la ronda de canciones, sube la música y se arma baile. Es una salida sin vueltas para ir con amigos.',
+    tip: 'Antes de ir, fijate en su Instagram qué noche temática toca y si hay que reservar.',
+    source: 'https://www.instagram.com/kenis.bar/',
+  },
+  'kronopios-cantobar': {
+    about: 'Kronopios es un bar pensado para festejar. La noche arranca con las mesas reservadas, sigue con karaoke en el escenario, con pantalla gigante y miles de canciones, y termina con música para bailar. Lo eligen mucho para cumpleaños y despedidas, así que el clima es de fiesta y casi siempre se sube a cantar de a varios.',
+    tip: 'Va mejor en grupo y con reserva. Si buscás una noche tranquila, no es este lugar.',
+    source: 'https://kronopios.com.ar/karaoke-en-buenos-aires-kronopios-cantobar/',
+  },
+  'orno-pizzeria': {
+    about: 'Orno es una pizzería y cantina italiana en la esquina que en los años 80 fue La Esquina del Sol, un pub donde tocaron Sumo, Soda Stereo y los Redondos. Hace pizzas napolitanas y también al estilo Detroit, más altas y crocantes. Algunas noches hay karaoke: anotás tu canción en un papel y te llaman al escenario.',
+    tip: 'El karaoke no es todas las semanas: mirá la agenda en su Instagram. Arriba está CIMA, su terraza.',
+    source: 'https://www.lanacion.com.ar/revista-lugares/fue-reducto-del-rock-nacional-y-hoy-es-una-pizzeria-el-detalle-secreto-con-que-le-rinde-tributo-a-su-nid06022024/',
   },
 };
 

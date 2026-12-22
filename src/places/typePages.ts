@@ -104,6 +104,15 @@ export const TYPE_PAGES: readonly TypePage[] = [
     ids: ['thelonious', 'borges-1975', 'bebop-club', 'virasoro-bar', 'jazz-voyeur', 'prez-jazz-club', 'swing-city'],
   },
   {
+    slug: 'karaokes',
+    title: 'Karaokes en Buenos Aires para cantar con amigos',
+    short: 'Karaokes',
+    intro:
+      'Hay dos formas de cantar en Buenos Aires. En los karaokes coreanos, casi todos en Flores, reservás una sala privada y solo te escucha tu grupo. En los cantobares, subís al escenario y el salón entero hace coro. Algunos restaurantes y bares también tienen su sala o sus noches de karaoke. En todos conviene reservar, sobre todo si van varios.',
+    question: '¿Dónde cantar karaoke en Buenos Aires?',
+    ids: ['w-karaoke', 'mp3-norebang', 'mastropueblo-karaoke', 'kenis-bar', 'kronopios-cantobar', 'orno-pizzeria', 'la-uat', 'kona-corner'],
+  },
+  {
     slug: 'milongas',
     title: 'Milongas de Buenos Aires para bailar tango',
     short: 'Milongas',
