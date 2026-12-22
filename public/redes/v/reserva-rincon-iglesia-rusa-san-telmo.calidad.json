@@ -1,0 +1,25 @@
+{
+  "guion": "345ae6579cf49f32",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4591965,
+  "seconds": 28.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-21",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-22T09:29:32.765Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "588d6b05c3490f003fac5d7847535f576f99e088805a117fa4aded0a0a537cde"
+}

@@ -1,0 +1,25 @@
+{
+  "guion": "9421101f7d387ae9",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2995873,
+  "seconds": 37.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-21",
+    "molde": "de-que-barrio",
+    "musica": "Música: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-22T09:29:24.064Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "4efefb1d12ed3461dc860cbcbd2500376115a174a34b7d3a8276542892ee8b10"
+}
