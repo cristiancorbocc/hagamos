@@ -3,20 +3,6 @@
  "actualizado": "2026-12-22",
  "entradas": [
   {
-   "stem": "2026-12-11-8",
-   "date": "2026-12-11",
-   "publishAt": "20:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "San Cristóbal",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-12T01:26:40.139Z"
-  },
-  {
    "stem": "2026-12-11-2",
    "date": "2026-12-11",
    "publishAt": "22:00",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-22T14:45:34.840Z"
+   "at": "2026-12-22T15:38:50.948Z"
+  },
+  {
+   "stem": "2026-12-22",
+   "date": "2026-12-22",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-22T15:38:50.920Z"
   }
  ]
 }

@@ -1,18 +1,29 @@
 {
-  "fetchedAt": "2026-12-22T14:45:37.467Z",
+  "fetchedAt": "2026-12-22T15:38:52.060Z",
   "account": {
-    "viewCount": "14703",
+    "viewCount": "14869",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "120"
+    "videoCount": "121"
   },
   "videos": [
+    {
+      "id": "k-B8G8gBA84",
+      "title": "¿Mito o verdad? 3 datos de la Pirámide de Mayo, Buenos Aires #Shorts",
+      "publishedAt": "2026-12-22T15:38:08Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "KSh6O3OHEfc",
       "title": "Belgrano R, Abasto y Palermo: 3 paseos gratis #Shorts",
       "publishedAt": "2026-12-22T11:04:36Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -23,7 +34,7 @@
       "title": "¿Mito o verdad porteño? 3 datos para la sobremesa #Shorts",
       "publishedAt": "2026-12-22T01:00:41Z",
       "privacy": "public",
-      "viewCount": "2",
+      "viewCount": "1",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts",
       "publishedAt": "2026-12-21T15:31:05Z",
       "privacy": "public",
-      "viewCount": "87",
+      "viewCount": "88",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "Un ataúd egipcio en Monserrat: el museo de la UBA #Shorts",
       "publishedAt": "2026-12-21T11:01:24Z",
       "privacy": "public",
-      "viewCount": "30",
+      "viewCount": "31",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "28",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "h1fWIYpxNTQ",
-      "title": "¿Qué hay para hacer hoy en Buenos Aires? La agenda | Che, hagamos",
-      "publishedAt": "2026-12-19T11:02:06Z",
-      "privacy": "public",
-      "viewCount": "3",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

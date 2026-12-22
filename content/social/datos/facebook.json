@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-22T14:45:36.994Z",
+  "fetchedAt": "2026-12-22T15:38:51.788Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112845181566504",
+      "createdAt": "2026-12-22T15:38:07+0000",
+      "url": "https://www.facebook.com/reel/1755242852974282/",
+      "text": "¿Mito o verdad? La Pirámide de Mayo es el primer monumento de Buenos Aires (verdad, 1811), la de hoy es la original (mito:\nse rehízo en 1856) y siempre estuvo e",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112749181566504",
       "createdAt": "2026-12-22T11:04:32+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-19T11:00:56+0000",
       "url": "https://www.facebook.com/reel/1894232268237673/",
       "text": "Buenos Aires tiene 48 barrios agrupados en 15 comunas, y el último en sumarse fue Parque Chas (2005). ¿En cuántos estuviste?\nhttps://www.chehagamos.com/fb/lugar",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111450787566504",
-      "createdAt": "2026-12-19T01:01:43+0000",
-      "url": "https://www.facebook.com/reel/1950358692623590/",
-      "text": "La 9 de Julio mide 140 metros de ancho: 110 de calzada central y 30 de calles de costado.\nSu primer tramo, de cinco cuadras, se inauguró el 12 de octubre de 193",
       "reactions": 0,
       "comments": 0,
       "shares": 0

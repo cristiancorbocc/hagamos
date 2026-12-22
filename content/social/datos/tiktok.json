@@ -1,31 +1,41 @@
 {
-  "fetchedAt": "2026-12-22T11:04:03.459Z",
+  "fetchedAt": "2026-12-22T15:37:22.571Z",
   "account": {
     "follower_count": 30,
     "following_count": 1,
-    "likes_count": 344,
-    "video_count": 120
+    "likes_count": 348,
+    "video_count": 121
   },
   "videos": [
     {
-      "create_time": 1797901434,
-      "id": "7721927740991065351",
-      "like_count": 11,
+      "view_count": 64,
+      "comment_count": 0,
+      "create_time": 1797940524,
+      "id": "7722095714075004178",
+      "like_count": 2,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7722095714075004178?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": ""
+    },
+    {
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721927740991065351?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 314,
-      "comment_count": 0
+      "view_count": 421,
+      "comment_count": 0,
+      "create_time": 1797901434,
+      "id": "7721927740991065351",
+      "like_count": 13
     },
     {
-      "comment_count": 0,
       "create_time": 1797896851,
       "id": "7721907998360227080",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721907998360227080?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 3
+      "view_count": 3,
+      "comment_count": 0
     },
     {
       "comment_count": 0,
@@ -35,67 +45,67 @@
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721890530384235783?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 115
+      "view_count": 127
     },
     {
-      "comment_count": 0,
-      "create_time": 1797883851,
-      "id": "7721852301312281874",
-      "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721852301312281874?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 154
+      "view_count": 181,
+      "comment_count": 1,
+      "create_time": 1797883851,
+      "id": "7721852301312281874",
+      "like_count": 0
     },
     {
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7721781420842044680?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 344,
+      "view_count": 368,
       "comment_count": 0,
       "create_time": 1797867348,
       "id": "7721781420842044680",
-      "like_count": 5,
-      "share_count": 0
+      "like_count": 6,
+      "share_count": 0,
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7721781420842044680?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": ""
     },
     {
-      "view_count": 174,
       "comment_count": 0,
       "create_time": 1797851685,
       "id": "7721714158340771079",
       "like_count": 4,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721714158340771079?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 187
     },
     {
+      "title": "",
+      "view_count": 446,
+      "comment_count": 0,
       "create_time": 1797815552,
       "id": "7721558889325563143",
       "like_count": 7,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7721558889325563143?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 446,
-      "comment_count": 0
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7721558889325563143?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
     },
     {
-      "comment_count": 0,
-      "create_time": 1797812351,
-      "id": "7721545149607709960",
-      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721545149607709960?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 190
+      "view_count": 190,
+      "comment_count": 0,
+      "create_time": 1797812351,
+      "id": "7721545149607709960",
+      "like_count": 1
     },
     {
-      "title": "",
-      "view_count": 290,
-      "comment_count": 0,
       "create_time": 1797805028,
       "id": "7721513714196794630",
       "like_count": 5,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7721513714196794630?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7721513714196794630?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 290,
+      "comment_count": 0
     },
     {
       "share_count": 0,
@@ -108,104 +118,94 @@
       "like_count": 7
     },
     {
+      "create_time": 1797782143,
+      "id": "7721415457550454034",
+      "like_count": 1,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721415457550454034?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 236,
-      "comment_count": 1,
-      "create_time": 1797782143,
-      "id": "7721415457550454034",
-      "like_count": 1
+      "view_count": 249,
+      "comment_count": 1
     },
     {
       "like_count": 4,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721356298276719878?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 324,
+      "view_count": 325,
       "comment_count": 2,
       "create_time": 1797768378,
       "id": "7721356298276719878"
     },
     {
-      "id": "7721234926682524934",
-      "like_count": 3,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721234926682524934?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 144,
       "comment_count": 0,
-      "create_time": 1797740118
+      "create_time": 1797740118,
+      "id": "7721234926682524934",
+      "like_count": 3
     },
     {
-      "comment_count": 0,
       "create_time": 1797724093,
       "id": "7721165957049224466",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721165957049224466?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 136
+      "view_count": 136,
+      "comment_count": 0
     },
     {
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7721142074271206663?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 231,
       "comment_count": 1,
       "create_time": 1797718507,
       "id": "7721142074271206663",
       "like_count": 7,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7721142074271206663?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": "",
-      "view_count": 231
+      "share_count": 0
     },
     {
+      "id": "7721084759484517650",
       "like_count": 5,
       "share_count": 1,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721084759484517650?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
       "view_count": 176,
       "comment_count": 0,
-      "create_time": 1797705158,
-      "id": "7721084759484517650"
+      "create_time": 1797705158
     },
     {
-      "view_count": 29,
-      "comment_count": 0,
       "create_time": 1797696552,
       "id": "7721047837068299528",
       "like_count": 0,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7721047837068299528?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
-      "title": ""
+      "title": "",
+      "view_count": 29,
+      "comment_count": 0
     },
     {
-      "title": "",
-      "view_count": 4,
-      "comment_count": 0,
-      "create_time": 1797684592,
       "id": "7720996483591359752",
       "like_count": 0,
       "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7720996483591359752?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "share_url": "https://www.tiktok.com/@chehagamos/video/7720996483591359752?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
+      "title": "",
+      "view_count": 4,
+      "comment_count": 0,
+      "create_time": 1797684592
     },
     {
-      "comment_count": 0,
-      "create_time": 1797642974,
       "id": "7720817678880967954",
       "like_count": 8,
       "share_count": 0,
       "share_url": "https://www.tiktok.com/@chehagamos/video/7720817678880967954?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb",
       "title": "",
-      "view_count": 455
-    },
-    {
-      "title": "",
-      "view_count": 461,
-      "comment_count": 5,
-      "create_time": 1797636776,
-      "id": "7720790965191036168",
-      "like_count": 5,
-      "share_count": 0,
-      "share_url": "https://www.tiktok.com/@chehagamos/video/7720790965191036168?utm_campaign=tt4d_open_api&utm_source=sbawzbu12vucr4utmb"
+      "view_count": 455,
+      "comment_count": 0,
+      "create_time": 1797642974
     }
   ]
 }
