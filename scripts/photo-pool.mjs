@@ -52,9 +52,9 @@ const clean = (s) =>
 const serie = (f) => f.toLowerCase().replace(/\.[a-z]+$/, '').replace(/[\d()[\]_.,;:'"’–—-]+/g, ' ').replace(/\s+/g, ' ').trim();
 const series2 = (f) => [serie(f), serie(f).split(' ').slice(0, 2).join(' ')];
 
-/** Foto que sirve para un banco: JPG, sin palabras prohibidas, licencia libre sin NC/ND, apaisada y grande. */
-function apta({ file, info }) {
-  if (!info || !/\.(jpe?g)$/i.test(file) || BAD.test(file)) return false;
+/** Foto que sirve para un banco: JPG, sin palabras prohibidas (salvo las `elegidas`, que ya se miraron: «Museo del Libro»), licencia libre sin NC/ND, apaisada y grande. */
+function apta({ file, info }, mirada = false) {
+  if (!info || !/\.(jpe?g)$/i.test(file) || (!mirada && BAD.test(file)) || /unsplash/i.test(file)) return false;
   // Nunca Unsplash (dueño), tampoco lo que Commons importó de Unsplash con otro nombre: lo dicen el crédito o el autor.
   if (/unsplash/i.test(`${info.extmetadata?.Credit?.value ?? ''} ${info.extmetadata?.Artist?.value ?? ''}`)) return false;
   const lic = info.extmetadata?.LicenseShortName?.value ?? '';
@@ -81,7 +81,7 @@ async function elegidas(files) {
     const r = await api({ action: 'query', titles: tanda.map((f) => `File:${f}`).join('|'), ...IMAGEINFO });
     const norm = new Map((r.query?.normalized ?? []).map((x) => [x.to, x.from]));
     const info = new Map(Object.values(r.query?.pages ?? {}).map((p) => [(norm.get(p.title) ?? p.title).replace(/^File:/, ''), p.imageinfo?.[0]]));
-    for (const file of tanda) if (apta({ file, info: info.get(file) })) out.push({ file, info: info.get(file) });
+    for (const file of tanda) if (apta({ file, info: info.get(file) }, true)) out.push({ file, info: info.get(file) });
   }
   return out;
 }

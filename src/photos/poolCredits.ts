@@ -5060,5 +5060,215 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Yenny_Ateneo_Grand_Splendid.jpg"
+ },
+ "sala-bus-turistico-01": {
+  "file": "Buenos Aires Bus turístico.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Bus_tur%C3%ADstico.jpg"
+ },
+ "sala-sturla-01": {
+  "file": "The old and new Nicolas Avellaneda Transporter Bridges, La Boca.jpg",
+  "author": "Robert Cutts from Bristol, England, UK",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_old_and_new_Nicolas_Avellaneda_Transporter_Bridges,_La_Boca.jpg"
+ },
+ "sala-plaza-dorrego-01": {
+  "file": "Buenos Aires Plaza Dorrego.jpg",
+  "author": "Andrzej Otrębski",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Plaza_Dorrego.jpg"
+ },
+ "sala-atlas-caballito-01": {
+  "file": "Complejo Atlas Caballito ex Village, Buenos Aires.jpg",
+  "author": "Banfield",
+  "license": "CC BY-SA 2.5 ar",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Complejo_Atlas_Caballito_ex_Village,_Buenos_Aires.jpg"
+ },
+ "sala-galeria-guemes-01": {
+  "file": "Buenos Aires - San Nicolás - Techo de la Galería Güemes.JPG",
+  "author": "Galio",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_San_Nicol%C3%A1s_-_Techo_de_la_Galer%C3%ADa_G%C3%BCemes.JPG"
+ },
+ "sala-galeria-guemes-02": {
+  "file": "Cúpula de la Galería Güemes.jpg",
+  "author": "Kaled Naya",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:C%C3%BApula_de_la_Galer%C3%ADa_G%C3%BCemes.jpg"
+ },
+ "sala-duhau-01": {
+  "file": "Buenos Aires - Avenida Alvear - 20090104-j.jpg",
+  "author": "User:Barcex",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Avenida_Alvear_-_20090104-j.jpg"
+ },
+ "sala-obelisco-01": {
+  "file": "Obelisco de Buenos Aires at sunset.jpg",
+  "author": "Dpalma01",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_at_sunset.jpg"
+ },
+ "sala-obelisco-02": {
+  "file": "Buenos Aires - Obelisco.jpg",
+  "author": "Victoria Rachitzky from Sao Paulo agora, Brasil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Obelisco.jpg"
+ },
+ "sala-obelisco-03": {
+  "file": "Atardecer en el Obelisco, Buenos Aires.jpg",
+  "author": "Sombra Inquieta",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Atardecer_en_el_Obelisco,_Buenos_Aires.jpg"
+ },
+ "sala-aguas-corrientes-01": {
+  "file": "Aguas argentinas - panoramio.jpg",
+  "author": "Aleksandrs Timofejev…",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aguas_argentinas_-_panoramio.jpg"
+ },
+ "sala-museo-ciudad-01": {
+  "file": "FachadaMCBA.JPG",
+  "author": "Claudio Elias",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:FachadaMCBA.JPG"
+ },
+ "sala-museo-del-libro-01": {
+  "file": "Museo del Libro y La Lengua - Buenos Aires, Argentina.jpg",
+  "author": "Gideoraielgave",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_del_Libro_y_La_Lengua_-_Buenos_Aires,_Argentina.jpg"
+ },
+ "sala-museo-del-libro-02": {
+  "file": "Museo del Libro y la Lengua 41.JPG",
+  "author": "Mister Roboto",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_del_Libro_y_la_Lengua_41.JPG"
+ },
+ "sala-museo-del-libro-03": {
+  "file": "Museo del Libro y de la Lengua.JPG",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_del_Libro_y_de_la_Lengua.JPG"
+ },
+ "sala-xirgu-10": {
+  "file": "Teatro Margarita Xirgu.jpg",
+  "author": "Banfield",
+  "license": "CC BY-SA 2.5 ar",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Margarita_Xirgu.jpg"
+ },
+ "sala-xirgu-11": {
+  "file": "Frente Casal Catalunya.jpg",
+  "author": "May Deibele",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Frente_Casal_Catalunya.jpg"
+ },
+ "sala-xirgu-12": {
+  "file": "Gente al pasar.jpg",
+  "author": "Silvanaarnone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gente_al_pasar.jpg"
+ },
+ "sala-xirgu-13": {
+  "file": "Encuentro del Amarillo y Rojo.jpg",
+  "author": "Owenhe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Encuentro_del_Amarillo_y_Rojo.jpg"
+ },
+ "sala-glorieta-belgrano-03": {
+  "file": "Barrancas de Belgrano pareja.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Barrancas_de_Belgrano_pareja.jpg"
+ },
+ "sala-glorieta-belgrano-04": {
+  "file": "Barrancas de Belgrano, Buenos Aires.jpg",
+  "author": "Banfield",
+  "license": "CC BY-SA 2.5 ar",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Barrancas_de_Belgrano,_Buenos_Aires.jpg"
+ },
+ "sala-punta-carrasco-01": {
+  "file": "Punta Carrasco (1).jpg",
+  "author": "Mauricio V. Genta",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Punta_Carrasco_(1).jpg"
+ },
+ "sala-senor-tango-01": {
+  "file": "Señor Tango.jpg",
+  "author": "OskyAve",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Se%C3%B1or_Tango.jpg"
+ },
+ "sala-la-salle-01": {
+  "file": "Colegio La Salle Buenos Aires, patio 02.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Colegio_La_Salle_Buenos_Aires,_patio_02.jpg"
+ },
+ "sala-la-salle-02": {
+  "file": "Colegio La Salle Buenos Aires, patio 01.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Colegio_La_Salle_Buenos_Aires,_patio_01.jpg"
+ },
+ "sala-fortabat-01": {
+  "file": "Museo Fortabat, Puerto Madero.jpg",
+  "author": "Moriz mdz",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_Fortabat,_Puerto_Madero.jpg"
+ },
+ "sala-plaza-congreso-01": {
+  "file": "Plaza del Congreso, Buenos Aires (6370178153).jpg",
+  "author": "Liam Quinn from Canada",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_del_Congreso,_Buenos_Aires_(6370178153).jpg"
+ },
+ "sala-movistar-05": {
+  "file": "Estadio Don León Kolbowsky, del Club Atlético Atlanta.jpg",
+  "author": "Ulises Icardi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Estadio_Don_Le%C3%B3n_Kolbowsky,_del_Club_Atl%C3%A9tico_Atlanta.jpg"
+ },
+ "sala-colon-fabrica-01": {
+  "file": "Cólon Fabrica 2025 14.jpg",
+  "author": "Sergio Moises Panei Pitrau",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:C%C3%B3lon_Fabrica_2025_14.jpg"
+ },
+ "sala-plaza-martin-fierro-01": {
+  "file": "Talleres Vasena restos, Plaza Martín Fierro 01.JPG",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Talleres_Vasena_restos,_Plaza_Mart%C3%ADn_Fierro_01.JPG"
  }
 };

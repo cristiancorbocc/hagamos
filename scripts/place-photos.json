@@ -1338,8 +1338,7 @@
  },
  {
   "id": "club-villa-malcolm",
-  "file": "Dance hall prior to renovation.jpg",
-  "ilustrativa": true
+  "file": "Gimnasio Cubierto.jpg"
  },
  {
   "id": "corrales",
@@ -1428,8 +1427,8 @@
  },
  {
   "id": "el-querandi",
-  "file": "Argentina - Buenos Aires 060 - tango show (6979621857).jpg",
-  "ilustrativa": true
+  "file": "El querandí.jpg",
+  "position": "center"
  },
  {
   "id": "el-tabano",
@@ -1602,8 +1601,7 @@
  },
  {
   "id": "salon-canning",
-  "file": "OPPDAL TURISTHOTELL (Norsk Spisevognselskap Gudmund Hoel NSB 1924) tourist hotel (1980s additions etc) Norway INTERIOR Dansegulv scene dance floor hall etc 2019-04-09 DSC02784.jpg",
-  "ilustrativa": true
+  "file": "Salon Canning.jpg"
  },
  {
   "id": "salon-marabu",
@@ -2960,5 +2958,9 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
    "author": "Gobierno de la Ciudad de Buenos Aires"
   }
+ },
+ {
+  "id": "casa-brandon",
+  "file": "BRANDON WIKIPEDIA.jpg"
  }
 ]

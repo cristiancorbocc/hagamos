@@ -106,12 +106,16 @@
    "queries": [
     "Movistar Arena Buenos Aires"
    ],
-   "count": 4,
+   "count": 5,
    "exclude": [
     "Esports at movistar arena buenosaires.jpg"
    ],
    "elegidas": [
-    "Movistar Arena junio de 2025 - BugWarp 01.jpg"
+    "Movistar Arena junio de 2025 - BugWarp 01.jpg",
+    "Movistar Arena junio de 2025 - BugWarp 02.jpg",
+    "Movistar Arena junio de 2025 - BugWarp 03.jpg",
+    "Movistar Arena junio de 2025 - BugWarp 04.jpg",
+    "Estadio Don León Kolbowsky, del Club Atlético Atlanta.jpg"
    ]
   },
   "sala-la-rural": {
@@ -303,7 +307,7 @@
   },
   "sala-xirgu": {
    "queries": [],
-   "count": 9,
+   "count": 13,
    "elegidas": [
     "Casal de Catalunya - Teatro Margarita Xirgu.jpg",
     "Escenarios teatrales.jpg",
@@ -313,15 +317,21 @@
     "Frente CASAL CATALUNYA.jpg",
     "Fusiondefachadas.jpg",
     "Insignia del Casal de Catalunya.jpg",
-    "Cielo - Sol L.jpg"
+    "Cielo - Sol L.jpg",
+    "Teatro Margarita Xirgu.jpg",
+    "Frente Casal Catalunya.jpg",
+    "Gente al pasar.jpg",
+    "Encuentro del Amarillo y Rojo.jpg"
    ]
   },
   "sala-glorieta-belgrano": {
    "queries": [],
-   "count": 2,
+   "count": 4,
    "elegidas": [
     "Evento de El Eternauta en las Barrancas de Belgrano, Mayo 2025 - (3).jpg",
-    "La dama del cántaro, Louis Sauvageau.jpg"
+    "La dama del cántaro, Louis Sauvageau.jpg",
+    "Barrancas de Belgrano pareja.jpg",
+    "Barrancas de Belgrano, Buenos Aires.jpg"
    ]
   },
   "sala-palacio-ceci": {
@@ -2295,6 +2305,131 @@
     "Carnaval carroza Buenos Aires"
    ],
    "count": 1
+  },
+  "sala-museo-del-libro": {
+   "queries": [],
+   "count": 3,
+   "elegidas": [
+    "Museo del Libro y La Lengua - Buenos Aires, Argentina.jpg",
+    "Museo del Libro y la Lengua 41.JPG",
+    "Museo del Libro y de la Lengua.JPG"
+   ]
+  },
+  "sala-bus-turistico": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Buenos Aires Bus turístico.jpg"
+   ]
+  },
+  "sala-sturla": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "The old and new Nicolas Avellaneda Transporter Bridges, La Boca.jpg"
+   ]
+  },
+  "sala-plaza-dorrego": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Buenos Aires Plaza Dorrego.jpg"
+   ]
+  },
+  "sala-atlas-caballito": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Complejo Atlas Caballito ex Village, Buenos Aires.jpg"
+   ]
+  },
+  "sala-galeria-guemes": {
+   "queries": [],
+   "count": 2,
+   "elegidas": [
+    "Buenos Aires - San Nicolás - Techo de la Galería Güemes.JPG",
+    "Cúpula de la Galería Güemes.jpg"
+   ]
+  },
+  "sala-duhau": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Buenos Aires - Avenida Alvear - 20090104-j.jpg"
+   ]
+  },
+  "sala-obelisco": {
+   "queries": [],
+   "count": 3,
+   "elegidas": [
+    "Obelisco de Buenos Aires at sunset.jpg",
+    "Buenos Aires - Obelisco.jpg",
+    "Atardecer en el Obelisco, Buenos Aires.jpg"
+   ]
+  },
+  "sala-aguas-corrientes": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Aguas argentinas - panoramio.jpg"
+   ]
+  },
+  "sala-museo-ciudad": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "FachadaMCBA.JPG"
+   ]
+  },
+  "sala-senor-tango": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Señor Tango.jpg"
+   ]
+  },
+  "sala-la-salle": {
+   "queries": [],
+   "count": 2,
+   "elegidas": [
+    "Colegio La Salle Buenos Aires, patio 02.jpg",
+    "Colegio La Salle Buenos Aires, patio 01.jpg"
+   ]
+  },
+  "sala-fortabat": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Museo Fortabat, Puerto Madero.jpg"
+   ]
+  },
+  "sala-plaza-congreso": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Plaza del Congreso, Buenos Aires (6370178153).jpg"
+   ]
+  },
+  "sala-punta-carrasco": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Punta Carrasco (1).jpg"
+   ]
+  },
+  "sala-colon-fabrica": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Cólon Fabrica 2025 14.jpg"
+   ]
+  },
+  "sala-plaza-martin-fierro": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Talleres Vasena restos, Plaza Martín Fierro 01.JPG"
+   ]
   }
  }
 }

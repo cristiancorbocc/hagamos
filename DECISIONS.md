@@ -115,6 +115,8 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
   22/12, más tarde (dueño: «Sí, usá la foto de la ficha en los planes»): cuando a una sala no le quedan fotos propias, el plan usa las de su ficha y su galería
   (`VENUE_FICHAS`). Pueden aparecer en la ficha y en varios planes, nunca dos veces en la misma pantalla. Afuera, las que muestran a otra banda u otro espectáculo
   (Niceto, El Teatro Flores, San Martín, interior del Vorterix). El destacado de la semana sigue pidiendo una foto propia de la sala.
+  22/12, noche («Seguí buscando fotos para los planes que faltan»): 42 planes más (243 → 285) con Commons, por categoría y nombre de archivo cuando el buscador está saturado.
+  Las `elegidas` de `photo-pool.json` ya se miraron: no las frena la lista de palabras prohibidas («Museo del Libro»). Flickr responde 403 a nuestro robot en archivos nuevos: no se disfraza la identificación.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 

@@ -71,6 +71,23 @@ const VENUE_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
   [/ateneo grand splendid/, 'sala-ateneo'],
   [/viejo almacen/, 'sala-viejo-almacen'],
   [/cafe de los angelitos/, 'sala-angelitos'],
+  [/museo del libro y de la lengua/, 'sala-museo-del-libro'],
+  [/^bus turistico/, 'sala-bus-turistico'],
+  [/^sturla/, 'sala-sturla'],
+  [/^plaza dorrego/, 'sala-plaza-dorrego'],
+  [/^atlas caballito/, 'sala-atlas-caballito'],
+  [/galeria guemes|^teatro astor piazzolla/, 'sala-galeria-guemes'],
+  [/palacio duhau/, 'sala-duhau'],
+  [/^obelisco/, 'sala-obelisco'],
+  [/palacio de las aguas corrientes/, 'sala-aguas-corrientes'],
+  [/^museo de la ciudad/, 'sala-museo-ciudad'],
+  [/^senor tango/, 'sala-senor-tango'],
+  [/colegio la salle/, 'sala-la-salle'],
+  [/^coleccion amalita/, 'sala-fortabat'],
+  [/^plaza (del )?congreso/, 'sala-plaza-congreso'],
+  [/punta carrasco/, 'sala-punta-carrasco'],
+  [/^colon fabrica/, 'sala-colon-fabrica'],
+  [/^plaza martin fierro/, 'sala-plaza-martin-fierro'],
 ];
 
 /**
@@ -128,6 +145,13 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^ecoparque/, 'ecoparque', [1, 2]],
   [/^autodromo (de la ciudad|oscar)/, 'autodromo-galvez', []],
   [/^la biela/, 'la-biela', []],
+  [/^club (villa )?malcolm/, 'club-villa-malcolm', []],
+  [/^casa brandon/, 'casa-brandon', []],
+  [/^salon canning/, 'salon-canning', []],
+  [/^el querandi/, 'el-querandi', []],
+  [/^estadio (river plate|monumental)/, 'estadio-monumental-river', []],
+  [/^visit caminito/, 'caminito', [1, 2]],
+  [/^bar notable el estano/, 'bar-el-estano-1880', []],
 ];
 
 const fichaDe = (venue: string) => VENUE_FICHAS.find(([re]) => re.test(norm(venue)));
