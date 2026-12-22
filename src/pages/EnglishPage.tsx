@@ -408,7 +408,7 @@ export function EnglishPage() {
         ))}
       </dl>
       <p className="agenda-source">
-        Photos with free licences, most from Wikimedia Commons (credits on the <Link to="/creditos-fotos">photo credits</Link> page). Questions or corrections:{' '}
+        Photos with free licenses, most from Wikimedia Commons (credits on the <Link to="/creditos-fotos">photo credits</Link> page). Questions or corrections:{' '}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </article>
