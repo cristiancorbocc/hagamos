@@ -618,6 +618,7 @@ export function agendaConPagina(raw: readonly unknown[], curated: readonly unkno
 /** Palabra mal escrita → palabra correcta (en minúscula; se respeta la mayúscula inicial). */
 export const ERRATAS: Record<string, string> = {
   cafeteria: 'cafetería',
+  'super luna': 'superluna',
   catidad: 'cantidad',
   filósoficos: 'filosóficos',
   guieadas: 'guiadas',

@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
-import { PUBLICA_EVENTO_PATH } from '../events/publicaEvento';
+import { PUBLICA_EVENTO_PATH } from '../events/publicaEventoRuta';
 import { Albus, Huellitas } from '../components/Albus';
 import { ShareGuide } from '../components/ShareGuide';
 import { CalendarSubscribe } from '../components/CalendarSubscribe';
