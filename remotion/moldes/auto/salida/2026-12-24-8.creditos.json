@@ -1,0 +1,47 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Bernard Gagnon",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cabildo of Buenos Aires - tower.jpg"
+  },
+  "n2": {
+   "medida": [
+    1556,
+    2400
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Patio del Cabildo.jpg"
+  },
+  "n3": {
+   "medida": [
+    1813,
+    2400
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Galería del Cabildo.jpg"
+  },
+  "n4": {
+   "medida": [
+    2400,
+    1590
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33715860",
+   "fuente": "Pexels",
+   "lugar": "museo-nacional-del-cabildo"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Stormfront",
+  "credito": "Música: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
