@@ -38,6 +38,19 @@ documento, manda este, y después `CLAUDE.md`. Acá van solo principios: el deta
 - **Inglés para turistas**: guías con `lang: 'en'` y `alternate` si hay versión en español.
 
 ## Verdad
+- **La veracidad es parte del producto y de la marca** (dueño, 22/12/2026: «Absolutamente todo tiene que estar verificado
+  con fuentes oficiales en principio… La comunicación es parte del producto y la veracidad forma parte del posicionamiento
+  de marca»). Vale para el sitio, las redes, Pinterest y los mails. Orden de fuentes, siempre de arriba hacia abajo:
+  1. **Oficial:** el sitio o la red del propio lugar u organizador, Turismo y Gobierno de la Ciudad, municipio,
+     provincia, Nación, transporte (Trenes Argentinos), ley o boletín. Si existe, manda y es la que se cita.
+  2. **Sin oficial que lo diga:** dos medios reconocidos e independientes (que no se copien entre sí), con fecha y firma o
+     redacción identificable. Uno solo sirve de respaldo de un dato que la oficial ya da en parte.
+  3. **No alcanzan:** blogs sin autor, agregadores, reseñas, foros, resúmenes de buscador o de IA y nuestra propia ficha.
+     Sirven de pista, nunca de fuente.
+  - Antes de usar una fuente no oficial: quién la firma, de cuándo es, de dónde sacó el dato y si otra la contradice.
+  - Lo que cambia (días, si sigue abierto, transporte) pide fuente de los últimos 12 meses; lo histórico, no.
+  - Si las fuentes se contradicen o el dato no se confirma, **no sale**: se dice lo que sí está confirmado.
+  - Se abre la página y se lee el dato ese día; en `fuentes` va la URL, «oficial» o «medio», la fecha y qué dice.
 - **Nunca inventar** un evento, fecha, horario, precio, dirección ni dato histórico: cada dato con fuente abierta y
   reciente. Sin horarios garantizados ni precios en tarjetas y redes ("confirmalo en la fuente"); a lo sumo "GRATIS".
 - Textos con palabras propias; se respeta el `robots.txt`.

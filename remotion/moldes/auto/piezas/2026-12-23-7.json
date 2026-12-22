@@ -377,12 +377,12 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Fierrero? Tres del Autódromo. Contá cuántas acertás."
+     "texto": "¿Fierrero? Tres del Autódromo de Buenos Aires. Contá cuántas acertás."
     },
     {
      "k": "c1",
      "texto": "¿Siempre se llamó Gálvez?",
-     "gap": 1.6,
+     "gap": 1.0,
      "minBeats": 3
     },
     {
@@ -392,22 +392,22 @@
     {
      "k": "c2",
      "texto": "¿Lo hicieron sobre un bañado?",
-     "gap": 1.6,
+     "gap": 1.0,
      "minBeats": 3
     },
     {
      "k": "v2",
-     "texto": "Verdad. En 2016 hallaron restos arqueológicos."
+     "texto": "Verdad. Y cerca hallaron, en 2016, restos arqueológicos."
     },
     {
      "k": "c3",
      "texto": "¿Reutemann ganó el día de su cumple?",
-     "gap": 1.6,
+     "gap": 1.0,
      "minBeats": 3
     },
     {
      "k": "v3",
-     "texto": "Mito. En 1980 no ganó."
+     "texto": "Mito. En 1980 no ganó, pero cien mil le cantaron el cumpleaños."
     },
     {
      "k": "fin",
@@ -416,7 +416,7 @@
     },
     {
      "k": "cierre",
-     "texto": "El Autódromo. chehagamos punto com"
+     "texto": "chehagamos punto com"
     }
    ]
   },
@@ -465,7 +465,7 @@
     },
     {
      "k": "intro",
-     "texto": "¿Fierrero? Tres cosas del Autódromo. Contá cuántas acertás."
+     "texto": "¿Fierrero? Tres cosas del Autódromo de Buenos Aires. Contá cuántas acertás."
     }
    ]
   }

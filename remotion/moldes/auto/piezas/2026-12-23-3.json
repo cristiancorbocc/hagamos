@@ -13,7 +13,7 @@
  "fuentes": [
   "https://turismo.buenosaires.gob.ar/es/atractivo/feria-plaza-houssay (leída 21/12/2026: Feria Plaza Houssay, unos 40 puestos de artesanías, objetos de diseño y manualidades, a metros de las facultades de Medicina, Farmacia, Odontología y Económicas de la UBA; martes a viernes)",
   "https://turismo.buenosaires.gob.ar/es/bapictour/selfies-imperdibles (leída 21/12/2026: alrededor de la Plaza Cortázar, en Palermo Soho, los pasajes Santa Rosa, Rusell y Soria con arte urbano, murales, grafitis y color; siempre abierto)",
-  "https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles (verificada por la curaduría el 14/12/2026, ficha plaza-mafalda: Plaza Mafalda, Conde 145, Colegiales; mangrullo de cubos de colores y juegos inspirados en la tira de Quino)"
+  "https://www.timeout.com/es/buenos-aires/mejores-plazas-juegos-infantiles (verificada por la curaduría el 14/12/2026, ficha plaza-mafalda: Plaza Mafalda, Conde 145, Colegiales; releída 22/12/2026: mangrullo colorido con toboganes altísimos y juegos relacionados con el personaje Mafalda)"
  ],
  "cierre": "Para que no falte plan. chehagamos punto com",
  "gancho": {
@@ -182,7 +182,7 @@
    "num": "27",
    "lugar": "Plaza / Mafalda",
    "barrio": "Colegiales",
-   "que": "Juegos de Quino",
+   "que": "Juegos de Mafalda",
    "punto": [
     -34.58049,
     -58.445
@@ -249,7 +249,7 @@
   },
   {
    "k": "dom",
-   "texto": "Domingo: la Plaza Mafalda, en Colegiales. Un mangrullo de cubos de colores y juegos con la tira de Quino."
+   "texto": "Domingo: la Plaza Mafalda, en Colegiales. Un mangrullo de colores, toboganes altos y juegos inspirados en la Mafalda de Quino."
   },
   {
    "k": "tres",
@@ -265,9 +265,9 @@
    "rate": "+20%",
    "bloques": [
     "¿Billetera en cero? Tres paseos gratis, uno por día. Cero entrada.",
-    "Miércoles: Feria Plaza Houssay. Cuarenta puestos.",
-    "Sábado: los pasajes de Palermo Soho. Murales.",
-    "Domingo: Plaza Mafalda, en Colegiales. Juegos de Quino.",
+    "Miércoles: la Feria Plaza Houssay, en Recoleta. Unos cuarenta puestos de diseño.",
+    "Sábado: los pasajes de Palermo Soho. Murales y arte urbano.",
+    "Domingo: la Plaza Mafalda, en Colegiales. Juegos inspirados en la Mafalda de Quino.",
     "Los tres, gratis.",
     "Guardalo. ¿Con cuál arrancás?"
    ]
@@ -285,7 +285,7 @@
     },
     {
      "k": "dom",
-     "texto": "Domingo: la Plaza Mafalda, en Colegiales. Un mangrullo de cubos de colores y juegos inspirados en la tira de Quino."
+     "texto": "Domingo: la Plaza Mafalda, en Colegiales. Un mangrullo de colores, toboganes altos y juegos inspirados en la Mafalda de Quino."
     },
     {
      "k": "guarda",

@@ -371,37 +371,37 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Un museo en un tanque? Tres del MARQ. Contá cuántas acertás."
+     "texto": "¿Un museo en un tanque? Tres del MARQ, en Retiro. Contá cuántas acertás."
     },
     {
      "k": "c1",
      "texto": "¿Es enorme?",
-     "gap": 1.6,
+     "gap": 1.0,
      "minBeats": 3
     },
     {
      "k": "v1",
-     "texto": "Mito. 280 metros cuadrados."
+     "texto": "Mito. Son 280 metros cuadrados en cuatro pisos."
     },
     {
      "k": "c2",
      "texto": "¿Fue un tanque de agua?",
-     "gap": 1.6,
+     "gap": 1.0,
      "minBeats": 3
     },
     {
      "k": "v2",
-     "texto": "Verdad. Es de 1915."
+     "texto": "Verdad. Es el viejo tanque de Retiro, de 1915."
     },
     {
      "k": "c3",
      "texto": "¿Lo creó la Ciudad?",
-     "gap": 1.6,
+     "gap": 1.0,
      "minBeats": 3
     },
     {
      "k": "v3",
-     "texto": "Mito. Fueron arquitectos, en el 2000."
+     "texto": "Mito. Fue la Sociedad Central de Arquitectos, en el 2000."
     },
     {
      "k": "fin",

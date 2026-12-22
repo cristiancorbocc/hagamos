@@ -287,11 +287,11 @@
     },
     {
      "k": "a",
-     "texto": "A: el del Mate, al lado del Tortoni. Diez mil mates en el viejo Bazar Inglés."
+     "texto": "A: el Museo del Mate, al lado del Tortoni. Más de diez mil mates, en el viejo Bazar Inglés."
     },
     {
      "k": "b",
-     "texto": "B: el Simik, en Chacarita. Cámaras, adentro de un bar, gratis."
+     "texto": "B: el Museo Simik, en Chacarita. Cámaras de fotos, adentro de un bar, y gratis."
     },
     {
      "k": "duelo",
@@ -299,7 +299,7 @@
     },
     {
      "k": "porteno",
-     "texto": "¿Qué porteño sos? La ronda, A. La foto, B."
+     "texto": "¿Qué porteño sos? Si siempre armás la ronda, sos A. Si sacás la foto, sos B."
     },
     {
      "k": "fin",

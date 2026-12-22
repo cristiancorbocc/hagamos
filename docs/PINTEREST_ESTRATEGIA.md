@@ -57,6 +57,10 @@ izquierda y "chehagamos.com" chico a la derecha. Diseños: foto a sangre (estilo
 franja naranja, placa tipográfica naranja / noche / papel (en inglés) para guías y lista con 3 fotos y números en
 amarillo. Las bajadas van completas o no van (nunca "…").
 
+**Mejoras del 22/12/2026 (dueño: «tener material a la altura del producto»):** las guías salen con foto real de un lugar
+que la guía nombra (`fotosDeGuia`; sin foto en alta, la placa); más aire entre título y bajada; «Buenos Aires» no se parte;
+fuera «Los mejores…» (sin fuente y con error de género). Control de cada pin: `docs/REDES_BUENAS_PRACTICAS.md`.
+
 **Reglas**
 - El mismo link no vuelve antes de **21 días** (14 si es de temporada) y el mismo diseño del mismo link, antes de
   **60 días**.

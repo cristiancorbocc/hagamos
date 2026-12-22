@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Veracidad, un guion por red y Pinterest (22/12/2026, dueño)
+
+- **Veracidad:** «Absolutamente todo tiene que estar verificado con fuentes oficiales en principio… la veracidad forma parte del posicionamiento de marca». Orden de fuentes y qué hacer sin oficial: `docs/PRINCIPIOS.md`, «Verdad».
+- **Un guion por red:** «Adapta las guías a cada red social para que no queden solamente cortadas». Causa: la guía pedía «2 o 3 bloques menos» y «recortá del final». Ahora: `docs/REDES_BUENAS_PRACTICAS.md`, «Cómo se cuenta en cada red», `BRIEF_AGENTE.md` punto 9 y `video-por-red.json` (`relato`).
+- **Reescritos:** TikTok de las 6 piezas del 23/12 y de 5 del 24/12; Brandsen dice que el día de campo es findes y feriados sobre la Ruta 215; Plaza Mafalda, sin «cubos» (la fuente no lo dice); Micaela Bastidas, «más de cinco hectáreas» (son 5,4).
+- **Pinterest:** «tener material a la altura del producto». Guías con foto real, más aire y sin superlativos; control de cada pin en el mismo doc. Los pines siguen en el entorno de prueba (no los ve el público) hasta que Pinterest apruebe el acceso estándar pedido el 09/12.
+
 ## Redes: el nombre completo del lugar en cada versión (22/12/2026, dueño: «Tiene que ser identificada»)
 
 - Causa: el guion corto de TikTok de las 12:30 se escribió aparte y decía «¿Pasás por la Pirámide?»; el cartel tampoco decía cuál.

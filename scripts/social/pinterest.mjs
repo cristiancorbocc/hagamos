@@ -195,7 +195,7 @@ const PAL_ES = /(^|\s)(qué|que|en|de|con|para|el|la|los|las|un|una|del|y|hacer)
 /** ¿La guía está en inglés? (más palabras comunes del inglés que del castellano en el título). */
 export const esIngles = (t) => (t.match(PAL_EN)?.length ?? 0) > (t.match(PAL_ES)?.length ?? 0);
 /** Guía del blog → pin tipográfico de marca (las guías en inglés van al tablero para turistas). */
-export function pinDeGuia(g, variante = 'a', temporada = null) {
+export function pinDeGuia(g, variante = 'a', temporada = null, foto = null) {
   const path = new URL(g.url).pathname;
   const ingles = esIngles(g.title);
   const [cabeza, ...resto] = g.title.split(':');
@@ -213,8 +213,33 @@ export function pinDeGuia(g, variante = 'a', temporada = null) {
     boton: ingles ? 'Read the guide' : 'Leé la guía',
     title: corta(g.title, 100),
     description: corta(`${oraciones(g.description, 380)} ${ingles ? 'Full guide by locals at Che, hagamos.' : 'Guía completa y actualizada en Che, hagamos.'}`, 500),
-    alt: corta(ingles ? `Che, hagamos graphic with the guide title: ${g.title}.` : `Placa de Che, hagamos con el título de la guía: ${g.title}.`, 500),
+    ...(foto ?? {}),
+    alt: corta(
+      foto
+        ? ingles ? `Photo of ${foto.lugarFoto} with the guide title: ${g.title}.` : `Foto de ${foto.lugarFoto} con el título de la guía: ${g.title}.`
+        : ingles ? `Che, hagamos graphic with the guide title: ${g.title}.` : `Placa de Che, hagamos con el título de la guía: ${g.title}.`,
+      500,
+    ),
   };
+}
+
+/**
+ * Fotos para el pin de una guía (dueño, 22/12/2026: material a la altura del producto): las de los lugares y escapadas
+ * que la guía enlaza, en el orden del texto. Así la foto siempre es de algo que está en la guía.
+ */
+export function fotosDeGuia(texto, lugaresPorId, credL, credE) {
+  const out = [];
+  for (const [, clase, id] of texto.matchAll(/\/(lugares|escapadas)\/([a-z0-9-]+)/g)) {
+    if (out.some((f) => f.foto === `/${clase}/${id}.webp`)) continue;
+    if (clase === 'lugares') {
+      const l = lugaresPorId.get(id);
+      if (l && credL[id] && /\/lugares\/[\w-]+\.webp$/.test(l.photo ?? '')) out.push({ foto: `/lugares/${id}.webp`, credito: creditoTxt(credL[id]), lugarFoto: l.name });
+    } else if (credE[id]) {
+      const nombre = id.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+      out.push({ foto: `/escapadas/${id}.webp`, commonsFile: credE[id].file, fotoId: id, credito: creditoTxt(credE[id]), lugarFoto: nombre });
+    }
+  }
+  return out;
 }
 
 /** Escapada (id, og:title, og:description de su ficha) → pin con la foto real. */
@@ -263,10 +288,10 @@ export function pinDeLista({ clase, slug, label, lugares, total }, cred) {
     bajada,
     title: corta(barrio ? `Qué hacer en ${label}, Buenos Aires: ${total} lugares para conocer` : `${label} en Buenos Aires: ${total} para conocer`, 100),
     description: corta(
-      `${barrio ? `Qué hacer en ${label}, Buenos Aires` : `Los mejores ${label.toLowerCase()} de Buenos Aires`}: ${nombres.join(', ')} y ${total - 3} más, con barrio, el dato para ir y cómo llegar. Guardá la lista para tu próxima salida. Che, hagamos.`,
+      `${barrio ? `Qué hacer en ${label}, Buenos Aires` : `${label} en Buenos Aires`}: ${nombres.join(', ')} y ${total - 3} más, con barrio, el dato para ir y cómo llegar. Guardá la lista para tu próxima salida. Che, hagamos.`,
       500,
     ),
-    alt: corta(`Tres fotos: ${nombres.join(', ')}. Lista de ${barrio ? `lugares en ${label}` : label.toLowerCase()} en Buenos Aires.`, 500),
+    alt: corta(`Tres fotos de lugares de Buenos Aires: ${nombres.join(', ')}. Lista de ${barrio ? `lugares en ${label}` : label.toLowerCase()} en Buenos Aires.`, 500),
   };
 }
 
@@ -425,6 +450,8 @@ async function pastilla(txt, fondo, tinta) {
   const base = await sharp(capaSvg(w, h, `<rect width="${w}" height="${h}" rx="8" fill="${fondo}"/>`)).composite([{ input: t.input, left: 18, top: 8 }]).png().toBuffer();
   return { input: base, height: h, width: w };
 }
+/** «Buenos Aires» nunca queda partido en dos renglones. */
+export const sinPartir = (s = '') => s.replace(/Buenos Aires/g, 'Buenos\u00a0Aires');
 /** Pie de marca: logo oficial a la izquierda y "chehagamos.com" a la derecha (como "RADAR DE BARRIO" en las placas). */
 async function pie(y, { ink, accent, tag }) {
   const logo = wordmarkSvg(300, { ink, accent });
@@ -442,7 +469,7 @@ const primeraOracion = (s = '', max = 150) => {
 const creditoCapa = async (txt, top, color = PAPER) => ({ input: (await text(txt.length > 90 ? `${txt.slice(0, 89)}…` : txt, { size: 20, weight: 600, color, width: ANCHO, maxH: 30 })).input, left: PAD, top });
 
 async function fotoQueEntra(p, foto, w, h, hd) {
-  const src = p.commonsFile ? await hd(foto, { file: p.commonsFile, cacheKey: `esc-${p.id}` }) : await hd(foto);
+  const src = p.commonsFile ? await hd(foto, { file: p.commonsFile, cacheKey: `esc-${p.fotoId ?? p.id}` }) : await hd(foto);
   const meta = await sharp(src).metadata();
   if (Math.max(w / meta.width, h / meta.height) > MAX_UPSCALE) return null;
   return sharp(src).rotate().resize(w, h, { fit: 'cover', position: 'attention' }).toBuffer();
@@ -451,7 +478,7 @@ const jpg = (capas, fondo) => sharp({ create: { width: W, height: H, channels: 3
 
 /** Diseño A (estilo foto): foto a sangre, degradado, pastilla con la etiqueta, barra naranja, título y bajada. */
 async function lugarFoto(p, foto) {
-  const titulo = await text(p.titulo, { size: 96, color: PAPER, width: ANCHO, maxH: 330 });
+  const titulo = await text(sinPartir(p.titulo), { size: 96, color: PAPER, width: ANCHO, maxH: 330 });
   const bajTxt = primeraOracion(p.bajada, 150);
   const baj = bajTxt ? await text(bajTxt, { size: 38, weight: 600, color: SUN, width: ANCHO, maxH: 150 }) : null;
   const yPie = H - 120;
@@ -479,7 +506,7 @@ async function lugarFoto(p, foto) {
 const FOTO_ARRIBA = 860;
 /** Diseño B (portada con foto arriba y panel negro, como "Historia propia o historia nacional"). */
 async function lugarPanel(p, foto) {
-  const titulo = await text(p.titulo, { size: 88, color: PAPER, width: ANCHO, maxH: 300 });
+  const titulo = await text(sinPartir(p.titulo), { size: 88, color: PAPER, width: ANCHO, maxH: 300 });
   const bajTxt = primeraOracion(p.bajada, 150);
   const baj = bajTxt ? await text(bajTxt, { size: 36, weight: 600, color: '#CFC8C2', width: ANCHO, maxH: 130 }) : null;
   const tag = await pastilla(p.kicker, SUN, INK);
@@ -493,7 +520,7 @@ async function lugarPanel(p, foto) {
   if (p.gratis) capas.push({ input: (await pastilla('Gratis', BRAND, INK)).input, left: PAD + tag.width + 14, top: y });
   y += tag.height + 30;
   capas.push({ input: titulo.input, left: PAD, top: y });
-  y += titulo.height + 22;
+  y += titulo.height + 34;
   if (baj && y + baj.height < H - 150) capas.push({ input: baj.input, left: PAD, top: y });
   capas.push(...(await pie(H - 110, { ink: PAPER, accent: BRAND, tag: '#CFC8C2' })));
   return jpg(capas, INK);
@@ -508,7 +535,7 @@ const PALETA = {
 /** Guía: placa tipográfica como las portadas (barra, etiqueta, título enorme, bajada) más el botón a la guía. */
 async function guia(p) {
   const pal = PALETA[p.ingles ? 'papel' : p.variante === 'b' ? 'noche' : 'naranja'];
-  const titulo = await text(p.titulo, { size: 120, color: pal.titulo, width: ANCHO, maxH: 620 });
+  const titulo = await text(sinPartir(p.titulo), { size: 120, color: pal.titulo, width: ANCHO, maxH: 620 });
   const baj = p.bajada ? await text(p.bajada, { size: 44, weight: 600, color: pal.sub, width: ANCHO, maxH: 230 }) : null;
   const kicker = await text(p.kicker, { size: 28, weight: 700, color: pal.tag, width: ANCHO, maxH: 40 });
   const boton = await text(p.boton ?? 'Leé la guía', { size: 36, weight: 700, color: pal.botonTxt, width: ANCHO, maxH: 50 });
@@ -533,6 +560,38 @@ async function guia(p) {
   return jpg(capas, pal.fondo);
 }
 
+const FOTO_GUIA = 760;
+/** Guía con foto (dueño, 22/12/2026): foto real arriba, título grande, bajada con aire y botón. */
+async function guiaConFoto(p, foto) {
+  const pal = PALETA[p.ingles ? 'papel' : p.variante === 'b' ? 'noche' : 'naranja'];
+  const kicker = await text(p.kicker, { size: 28, weight: 700, color: pal.tag, width: ANCHO, maxH: 40 });
+  const titulo = await text(sinPartir(p.titulo), { size: 88, color: pal.titulo, width: ANCHO, maxH: 300 });
+  const boton = await text(p.boton ?? 'Leé la guía', { size: 34, weight: 700, color: pal.botonTxt, width: ANCHO, maxH: 48 });
+  const bw = boton.width + 76;
+  const bh = boton.height + 40;
+  const yPie = H - 110;
+  const capas = [
+    { input: foto, left: 0, top: 0 },
+    { input: capaSvg(W, 60, `<rect width="${W}" height="60" fill="${INK}" fill-opacity="0.5"/>`), left: 0, top: FOTO_GUIA - 60 },
+    await creditoCapa(p.credito, FOTO_GUIA - 42),
+    { input: await barra(pal.barra), left: PAD, top: FOTO_GUIA + 50 },
+  ];
+  let y = FOTO_GUIA + 50 + 18 + 26;
+  capas.push({ input: kicker.input, left: PAD, top: y });
+  y += kicker.height + 24;
+  capas.push({ input: titulo.input, left: PAD, top: y });
+  y += titulo.height + 30;
+  const libre = yPie - 40 - bh - 34 - y; // la bajada entra entera o no va
+  const baj = p.bajada && libre > 44 ? await text(p.bajada, { size: 36, weight: 600, color: pal.sub, width: ANCHO, maxH: 400 }) : null;
+  if (baj && baj.height <= libre) {
+    capas.push({ input: baj.input, left: PAD, top: y });
+    y += baj.height + 34;
+  }
+  capas.push({ input: await sharp(capaSvg(bw, bh, `<rect width="${bw}" height="${bh}" rx="${bh / 2}" fill="${pal.boton}"/>`)).composite([{ input: boton.input, left: 38, top: 20 }]).png().toBuffer(), left: PAD, top: y });
+  capas.push(...(await pie(yPie, { ...pal.logo, tag: pal.tag })));
+  return jpg(capas, pal.fondo);
+}
+
 const LISTA_TOPE = 420;
 const LISTA_FOTOS = [
   { x: 0, y: LISTA_TOPE, w: W, h: 430 },
@@ -541,13 +600,13 @@ const LISTA_FOTOS = [
 ];
 /** Lista: panel negro con barra, etiqueta y título; tres fotos reales; números en amarillo como las placas de planes. */
 async function lista(p, fotos) {
-  const titulo = await text(p.titulo, { size: 84, color: PAPER, width: ANCHO, maxH: 200 });
+  const titulo = await text(sinPartir(p.titulo), { size: 84, color: PAPER, width: ANCHO, maxH: 200 });
   const kicker = await text(p.kicker, { size: 26, weight: 700, color: SUN, width: ANCHO, maxH: 40 });
   const baj = await text(p.bajada, { size: 34, weight: 600, color: '#CFC8C2', width: ANCHO, maxH: 50 });
   const capas = [{ input: await barra(BRAND), left: PAD, top: 70 }, { input: kicker.input, left: PAD, top: 110 }];
   let y = 110 + kicker.height + 26;
   capas.push({ input: titulo.input, left: PAD, top: y });
-  y += titulo.height + 16;
+  y += titulo.height + 30;
   if (y + baj.height < LISTA_TOPE - 20) capas.push({ input: baj.input, left: PAD, top: y });
   LISTA_FOTOS.forEach((c, i) => capas.push({ input: fotos[i], left: c.x, top: c.y }));
   const yN = LISTA_TOPE + 438 + 330 + 28;
@@ -568,7 +627,11 @@ async function lista(p, fotos) {
 
 /** JPG del pin, o null si alguna foto en alta no alcanza (nunca se estira de más). */
 export async function renderPin(p, { hd = hdPhoto } = {}) {
-  if (p.tipo === 'guia') return guia(p);
+  if (p.tipo === 'guia') {
+    // Con foto de un lugar de la guía; si no hay o no alcanza en alta, la placa tipográfica (un pin nunca se estira).
+    const f = p.foto ? await fotoQueEntra(p, p.foto, W, FOTO_GUIA, hd).catch(() => null) : null;
+    return f ? guiaConFoto(p, f) : guia(p);
+  }
   if (p.tipo === 'lista') {
     const fotos = [];
     for (const [i, c] of LISTA_FOTOS.entries()) {
@@ -784,7 +847,11 @@ export async function leerCandidatos(nowMs = Date.now()) {
     ...lugares.flatMap((l) => ['a', 'b'].map((v) => pinDeLugar(l, credL[l.id], v))),
     ...todasListas,
     ...escapadas,
-    ...guias.flatMap((g) => ['a', 'b'].map((v) => pinDeGuia(g, v, temporadaDe(g.slug)))),
+    ...guias.flatMap((g) => {
+      const art = `src/blog/articulos/${g.slug}.ts`;
+      const fotos = existsSync(art) ? fotosDeGuia(readFileSync(art, 'utf8'), porId, credL, credE) : [];
+      return ['a', 'b'].map((v, i) => pinDeGuia(g, v, temporadaDe(g.slug), fotos[i] ?? fotos[0] ?? null));
+    }),
     ...delDia(colaDeHoyYManana(nowMs), porId, todasListas, credL),
   ].filter(Boolean);
   return todos.map((p) => ({ ...p, link: pinLink(p.path, contenidoPin(p)), tablero: tableroDe(p) }));

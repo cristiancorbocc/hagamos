@@ -4,6 +4,7 @@
   "cortesDesde": "2026-12-22",
   "redes": {
     "instagram_facebook": {
+      "relato": "Promesa útil, 3 paradas claras y resumen para guardar. Nombre completo, barrio, dato con su aclaración y remate.",
       "aplicaA": ["instagram", "facebook", "threads"],
       "corte": "principal",
       "zonaSegura": "instagram_reels",
@@ -20,6 +21,7 @@
       "hashtagsYTitulos": "scripts/social/buenas-practicas.mjs (SPECS.instagram y SPECS.facebook): 3 a 5 hashtags en Instagram, hasta 3 en Facebook; primera línea del caption = gancho."
     },
     "tiktok": {
+      "relato": "Guion propio, no un recorte: empieza por lo más raro o discutible, una idea por frase, con nombre completo, lugar y remate. Si no entra, se saca una parada entera, nunca media frase.",
       "aplicaA": ["tiktok"],
       "corte": "tiktok",
       "zonaSegura": "tiktok",
@@ -35,6 +37,7 @@
       "hashtagsYTitulos": "scripts/social/buenas-practicas.mjs (SPECS.tiktok): 3 a 5 hashtags, título hasta 90."
     },
     "youtube": {
+      "relato": "Guion propio: dice lo que se busca (lugar + barrio) y suma un porqué o un dato más de la misma fuente. Se entiende sin haber visto otra versión.",
       "aplicaA": ["youtube"],
       "corte": "youtube",
       "zonaSegura": "youtube_shorts",
