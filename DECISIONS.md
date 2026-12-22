@@ -11,6 +11,7 @@
 - El commit 1fcd6a6 (otra sesión del dueño, 22/12) reescribió los TikTok de 24, 24-4, 24-6, 24-7 y 24-8 y borró sus videos de `salida/`. El robot rearmó 24-4, 24-6, 24-7 y 24-8; el de 24 quedó cancelado en la corrida de las 15:03. Como `moldes-auto.yml` solo pasa a la cola lo que falta en `public/redes/v/`, la cola seguía con los TikTok viejos.
 - Arreglo (rama `redes/marq-nombre-24-12`, PR 69, espera el sí del dueño): se sacan de `public/redes/v/` esos 5 TikTok viejos para que el robot copie los nuevos.
 - Regla del nombre completo (dueño 22/12): el YouTube de 18:30 abría con «Tres cosas del MARQ», sin dónde queda. Ahora dice «del MARQ, en Retiro», como el principal y el TikTok que dejó la otra sesión; para no pasar los 45 s su cierre queda en «chehagamos punto com». Se borró su video para que se rearme. Los cambios del 23/12 son de la otra sesión y no se tocaron.
+- 22/12 18:12: PR 69 sumado con el sí del dueño («Sumar»). Las corridas de Moldes automáticos que se disparan con un push arman sobre el árbol de ese push: como los videos del robot no disparan otra corrida, hubo que correrlo a mano dos veces (19:07 y 19:29) para pasar a la cola lo que ya estaba armado. Al cierre, los 18 videos del 24/12 en `public/redes/v/` son los vigentes.
 
 ## Veracidad, un guion por red y Pinterest (22/12/2026, dueño)
 
