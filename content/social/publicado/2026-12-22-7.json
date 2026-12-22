@@ -20,5 +20,18 @@
     "at": "2026-12-22T21:34:07.869Z",
     "texto_final": "Tres planes que se terminan.\nDisney Celebra en el Movistar Arena (última función, miércoles 23), Vivaldi a la luz de las velas en el Teatro Margarita Xirgu (domingo 27) y la San Silvestre (jueves 31). Contame cuál vas. https://www.chehagamos.com/fb/agenda",
     "link_final": "https://www.chehagamos.com/fb/agenda"
+  },
+  "youtube": {
+    "id": "UpAQxi0jUB8",
+    "url": "https://www.youtube.com/shorts/UpAQxi0jUB8",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-22T21:34:12.399Z",
+    "titulo": "Disney, Vivaldi y la San Silvestre: últimos planes del año #Shorts",
+    "huella": "chehagamos-2026-12-22-7",
+    "texto_final": "Disney Celebra en el Movistar Arena (última función el miércoles 23), Vivaldi a la luz de las velas en el Teatro Margarita Xirgu (domingo 27) y la San Silvestre (jueves 31). Confirmalo en la fuente. https://www.chehagamos.com/agenda\n\nMúsica: «Mesmerize», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: BugWarp (CC BY-SA 4.0), Banfield (CC BY-SA 2.5 ar), Rodseide (CC BY-SA 4.0), Green Mostaza (CC BY 4.0), Wikimedia Commons.",
+    "link_final": "https://www.chehagamos.com/agenda",
+    "corte": "youtube"
   }
 }
