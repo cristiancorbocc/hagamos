@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-24",
+  "publishAt": "12:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Chacarita, Palermo y San Telmo: 3 paseos gratis #Shorts",
+    "description": "El Parque Los Andes en Chacarita, la Plaza Armenia en Palermo y la Feria de San Telmo: tres paseos gratis para el viernes 25, el sábado 26 y el domingo 27. Confirmá días en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-22",
+    "que": "Molde 2 «Gratis y bueno» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Parque Los Andes, Plaza Armenia y Feria de San Telmo.",
+    "musica": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-los-andes",
+    "https://www.timeout.com/es/buenos-aires/lugares-ideales-para-tomar-mate-al-aire-libre-en-buenos-aires",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-san-telmo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 paseos gratis, uno por día",
+      "subtitle": "Entre fiesta y fiesta"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Plata justa y tres días libres? Tres paseos gratis, sin pagar entrada.\n\nViernes 25: el Parque Los Andes, en Chacarita, que fue cementerio hasta 1886 y hoy tiene jacarandás y tipas.\nSábado 26: la Plaza Armenia, en Palermo, con calles adoquinadas, una fuente y feria de artesanías.\nDomingo 27: la Feria de San Telmo, en la calle Defensa y la Plaza Dorrego, con antigüedades, artesanías y tango.\n\nGuardalo y contanos con cuál arrancás. Confirmá días en la fuente antes de ir. Más planes gratis para estas fiestas: link en el perfil.\n\n#buenosaires #gratis #planesgratis #quehacer\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Tres paseos gratis en Buenos Aires para los días libres: el Parque Los Andes en Chacarita (viernes 25), la Plaza Armenia en Palermo (sábado 26) y la Feria de San Telmo (domingo 27). ¿Con cuál arrancás? Más planes gratis: https://www.chehagamos.com/agenda/navidad"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 paseos gratis para estos días",
+    "caption": "3 paseos gratis para estos días. Guardalo.\nMás planes gratis para estas fiestas: link en el perfil. #buenosaires #gratis #planesgratis\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-22"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 25/12 al domingo 27/12). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "radar-de-barrio"
+  }
+}

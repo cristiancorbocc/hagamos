@@ -1,0 +1,298 @@
+{
+ "stem": "2026-12-24",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hot Pursuit",
+  "credito": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Hot Pursuit"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-los-andes (verificada por la curaduría el 14/12/2026, ficha parque-los-andes: Chacarita; manzana entre Corrientes, Dorrego, Jorge Newbery y Guzmán; fue cementerio tras la fiebre amarilla de 1871, se cerró en 1886 y recibió su nombre en 1904; jacarandás, tipas, plátanos y arces; plaza de acceso libre)",
+  "https://www.timeout.com/es/buenos-aires/lugares-ideales-para-tomar-mate-al-aire-libre-en-buenos-aires (verificada por la curaduría, ficha plaza-armenia: Palermo, entre Armenia, Costa Rica, Nicaragua y Malabia; espacio verde tranquilo con calles adoquinadas y una fuente; los fines de semana hay feria de artesanías; plaza de acceso libre)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-san-telmo (verificada por la curaduría, ficha feria-san-telmo: los domingos la calle Defensa y la Plaza Dorrego se llenan de puestos de antigüedades, artesanías, músicos y bailarines de tango)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PASEOS GRATIS",
+   "PARA ESTOS DÍAS"
+  ],
+  "en": [
+   "Tres",
+   "días"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "25 AL 27 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Viernes",
+   "Sábado",
+   "Domingo"
+  ],
+  "tres": "Los",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "and": {
+   "file": "Parque Los Andes.jpg"
+  },
+  "arm": {
+   "file": "Plaza Armenia 01.jpg"
+  },
+  "sto": {
+   "file": "Calle Defensa - Plaza Dorrego.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "VIERNES",
+   "corto": "VIE",
+   "num": "25",
+   "lugar": "Parque / Los Andes",
+   "barrio": "Chacarita",
+   "que": "Ex cementerio · tipas",
+   "punto": [
+    -34.58863,
+    -58.45291
+   ],
+   "claves": [
+    "Andes",
+    "cementerio"
+   ],
+   "planos": [
+    {
+     "foto": "and",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.336
+     }
+    },
+    {
+     "foto": "and",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.302
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.242
+     }
+    },
+    {
+     "foto": "and",
+     "a": {
+      "x": 0.6,
+      "y": 0.55,
+      "w": 0.319
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.52,
+      "w": 0.255
+     }
+    }
+   ]
+  },
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "26",
+   "lugar": "Plaza / Armenia",
+   "barrio": "Palermo",
+   "que": "Adoquines · feria",
+   "punto": [
+    -34.55596,
+    -58.43253
+   ],
+   "claves": [
+    "Armenia",
+    "adoquinadas"
+   ],
+   "planos": [
+    {
+     "foto": "arm",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.336
+     }
+    },
+    {
+     "foto": "arm",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.302
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.242
+     }
+    },
+    {
+     "foto": "arm",
+     "a": {
+      "x": 0.6,
+      "y": 0.55,
+      "w": 0.319
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.52,
+      "w": 0.255
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Feria / San Telmo",
+   "barrio": "San Telmo",
+   "que": "Tango · feria",
+   "punto": [
+    -34.6205,
+    -58.3716
+   ],
+   "claves": [
+    "Defensa",
+    "tango"
+   ],
+   "planos": [
+    {
+     "foto": "sto",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.336
+     }
+    },
+    {
+     "foto": "sto",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.302
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.242
+     }
+    },
+    {
+     "foto": "sto",
+     "a": {
+      "x": 0.6,
+      "y": 0.55,
+      "w": 0.319
+     },
+     "b": {
+      "x": 0.6,
+      "y": 0.52,
+      "w": 0.255
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Plata justa? Tres paseos gratis para estos días. Cero entrada."
+  },
+  {
+   "k": "vie",
+   "texto": "Viernes: el Parque Los Andes, en Chacarita. Fue cementerio hasta mil ochocientos ochenta y seis, y hoy tiene jacarandás y tipas."
+  },
+  {
+   "k": "sab",
+   "texto": "Sábado: la Plaza Armenia, en Palermo. Calles adoquinadas, una fuente y feria de artesanías los fines de semana."
+  },
+  {
+   "k": "dom",
+   "texto": "Domingo: la Feria de San Telmo, por la calle Defensa y la Plaza Dorrego. Antigüedades, artesanías y tango."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres, gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "bloques": [
+    "¿Plata justa? Tres paseos gratis. Cero entrada.",
+    "Viernes: Parque Los Andes. Fue cementerio.",
+    "Sábado: Plaza Armenia, en Palermo. Calles adoquinadas.",
+    "Domingo: Feria de San Telmo. Antigüedades y tango.",
+    "Los tres, gratis.",
+    "Guardalo. ¿Con cuál arrancás?"
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "vie",
+     "texto": "Viernes: el Parque Los Andes, en Chacarita. Fue cementerio hasta mil ochocientos ochenta y seis, y hoy tiene jacarandás, tipas, plátanos y arces."
+    },
+    {
+     "k": "sab",
+     "texto": "Sábado: la Plaza Armenia, en Palermo. Calles adoquinadas, una fuente donde sentarse y feria de artesanías los fines de semana."
+    },
+    {
+     "k": "dom",
+     "texto": "Domingo: la Feria de San Telmo. En la calle Defensa y la Plaza Dorrego hay antigüedades, artesanías, músicos y bailarines de tango."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}
