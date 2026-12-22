@@ -38,12 +38,12 @@ export function sirve(f) {
   return !NO_SIRVE.test(txt) && !OTRO_LUGAR.test(txt) && !SIN_FOCO.test(txt) && !POLITICA.test(f.file);
 }
 
-/** Avenidas y autopistas: cruzan varios barrios. Commons las cuelga de todos y la foto puede ser de cualquier tramo. */
-const AVENIDA = /^(Avenidas?|Autopista|Diagonal)\b/i;
+/** Avenidas, autopistas y calles: cruzan varios barrios. Commons las cuelga de todos y la foto puede ser de cualquier tramo. */
+const AVENIDA = /^(Avenidas?|Autopista|Diagonal|Calle)\b/i;
 const sinTildes = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 /**
  * El barrio de la foto, o null si solo lo heredó de una avenida (21/12/2026: 150 de las 154 de «Almagro» eran de la
- * avenida Corrientes, muchas del Obelisco). Vale si el nombre o una categoría que no sea la avenida dice el barrio.
+ * avenida Corrientes, muchas del Obelisco; 22/12: también pasaba con calles, «Boedo» tenía San Telmo). Vale si el nombre o una categoría que no sea la avenida dice el barrio.
  */
 export function barrioSeguro(f) {
   if (!f.barrio || f.lugar || f.apto === true) return f.barrio ?? null;
