@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-22T15:37:20.359Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1755242852974282",
@@ -32,6 +32,8 @@
     "huella": "chehagamos-2026-12-22",
     "texto_final": "Pirámide de Mayo: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/plaza-de-mayo\n\nMúsica: «Rollin at 5», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)",
     "link_final": "https://www.chehagamos.com/lugares/plaza-de-mayo",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
