@@ -92,6 +92,7 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   'nino-gordo': [recomendado],
   mishiguene: [recomendado],
   '4ta-pared': [recomendado],
+  'gran-dabbang': [{ sello: 'ranking', detalle: 'Puesto 20 en The 50 Best Restaurants Latin America 2026', fuente: 'https://www.theworlds50best.com/latinamerica/en/the-list/Gran-Dabbang.html', corto: '50 Best' }],
   'casa-veltri': [recomendado],
   'casa-palanti': [recomendado],
   ness: [recomendado],

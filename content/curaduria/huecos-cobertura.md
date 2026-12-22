@@ -142,3 +142,16 @@ Baires Secreta sirve para descubrir, no para probar: tenía direcciones viejas (
 - **A puertas cerradas, dan la dirección al reservar y el mapa exige un punto exacto:** Casa Saltshaker, Treintasillas, Casa Coupage, Muy Nuestra.
 - **Sin prueba reciente:** Oh No! Lulu (último posteo visible 03/2025), Lo del Diego y Rey Montagu (perfil no disponible), Cantina Sunae, Mido, Nivel D10s, Gangnam Street, La Silla Eléctrica.
 - **Cerrados:** El General y Johnny B. Good de Puerto Madero.
+
+### Tercera tanda (22/12/2026, dueño: «seguí buscando más bares temáticos y restos distintos»)
+
+Cargados 14: The Cavern y Museo Beatle, Restaurant Armenia, Saigón, The Gibraltar, Mash, Nikkai Shokudo, Casal de Catalunya, Je Suis Raclette, Cang Tin,
+Gran Dabbang, Yatai Yatoi, Ao Kuma, Knowhere y Malvón. 12 con posteos de 2026 en su Instagram; Gran Dabbang y Nikkai, con prensa de 2026.
+**Mejor fuente nueva:** «San Telmo étnico» (La Nación, 02/04/2026) y la nota de comida inglesa de Canal 26 (14/07/2026).
+
+- **Abiertos, falta probar que tengan dos años:** Winston Club (Guido 1962), Our House (Malabia 1670), KBBQ (Gorriti 5675; la prueba más vieja es de 03/2025).
+- **Falta una segunda fuente reciente:** Estación Colombia (Bolívar 814 o 914, hay conflicto), Lo del Francés (Av. San Juan 550), Abreboca (Fraga 541),
+  Café Miller (Miller 4450), Vivero Mario (Scalabrini Ortiz 1262), Blind Café (Fraga 316), Tandoor, Tori Tori.
+- **Karaokes a confirmar:** Mastropueblo (Virrey Avilés 2903), W Karaoke (Ruperto Godoy 761), Mp3 Norebang (Rivadavia 6362), La Rueda (Perón 3780).
+- **Cenas en una escuela armenia (UGAB, Palermo):** viernes y sábados, por temporada; mirar si va a la agenda.
+- **Cerrado:** Vallegrande (lo dice su propio perfil). **Dan la dirección al reservar:** The Book (Villa Luro).

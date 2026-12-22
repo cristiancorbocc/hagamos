@@ -14,6 +14,7 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 - **Resuelto el mismo 21/12:** el banco `ref-gastronomia` pasó de 59 a 112 fotos (miradas una por una). Ya se puede volver a sumar.
 - **Sumados (37), tanda extra pedida por el dueño:** 24 Bares Notables, 7 bares ocultos o temáticos y 6 restos distintos; 7 que ya estaban recibieron el sello de Notable. Lo que quedó afuera y por qué: `content/curaduria/huecos-cobertura.md`.
 - **Sumados (12), segunda tanda:** bares temáticos y restos distintos; detalle y pendientes en `content/curaduria/huecos-cobertura.md`.
+- **22/12, sumados (14), tercera tanda:** The Cavern, Armenia, Saigón, Gibraltar, Mash, Gran Dabbang y otros; detalle en `content/curaduria/huecos-cobertura.md`.
 
 ## 2026-12-20 — curador gastronómico (corrida diaria)
 

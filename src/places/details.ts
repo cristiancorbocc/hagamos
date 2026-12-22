@@ -4087,6 +4087,76 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Piden ir elegante. Los días de show cambian: confirmalos en su página antes de reservar.',
     source: 'https://alburrestaurantconcert.com.ar/',
   },
+  'the-cavern-buenos-aires': {
+    about: 'The Cavern Buenos Aires es la sede local del mítico club de Liverpool donde empezaron The Beatles, en el Paseo La Plaza. Tiene café, terraza y salas con nombres de los cuatro músicos, donde hay bandas y otros shows. Ahí mismo está el Museo Beatle, con objetos de la colección de Rodolfo Vázquez, reconocida por el Guinness.',
+    tip: 'Podés hacer todo en la misma salida: museo a la tarde y show a la noche. La entrada del museo va aparte.',
+    source: 'https://thecavern.com.ar',
+  },
+  'restaurant-armenia': {
+    about: 'Restaurant Armenia funciona desde 1984 en el primer piso de la Asociación Cultural Armenia, en Palermo. Sirve recetas de familia: mante crocante con yogur, tabule, brochettes de cordero y baklava de postre. La casa también ofrece lectura de la borra del café, una costumbre de la colectividad, así que la cena se vuelve un plan completo.',
+    tip: 'Preguntá qué noches hay lectura de la borra cuando reserves, si no te la querés perder.',
+    source: 'https://www.instagram.com/restaurant.armenia/',
+  },
+  'saigon-noodle-bar': {
+    about: 'Saigón Noodle Bar nació en 2016 y fue de los primeros en traer la cocina de Vietnam a Buenos Aires. En el local de San Telmo se cocina a la vista y salen sopas pho, fideos salteados, curries y nems, los arrolladitos fritos que se envuelven en hojas de lechuga. Tiene otras sedes en Palermo y Retiro.',
+    tip: 'Cerrá con un café vietnamita. Si los platos te suenan desconocidos, pedí la carta con fotos.',
+    source: 'https://www.instagram.com/saigonnoodlebar/',
+  },
+  'gibraltar-bar': {
+    about: 'The Gibraltar es el pub que Alex Fullin abrió en 2001 en San Telmo, con espíritu de club inglés y paredes cubiertas de fotos de historia militar. Se va por la cerveza tirada, el fish and chips, el curry y las hamburguesas, y también a mirar partidos. Es de los bares donde más se mezclan porteños y viajeros.',
+    tip: 'Si juega un equipo importante, llegá temprano: los partidos llenan la barra.',
+    source: 'https://www.lanacion.com.ar/sabado/el-bar-con-impronta-inglesa-que-se-transformo-en-el-mas-iconico-de-san-telmo-nid19062026/',
+  },
+  'mash-british-curry-house': {
+    about: 'Mash es una curry house británica, el tipo de restaurante donde los ingleses comen cocina de la India a su manera. La abrieron en 2008 Gustavo Lozano y Martyn, un argentino y un británico, en la parte más tranquila de la calle Defensa. Hay doce curries, del korma suave al panang de Malasia, y varios se pueden pedir sin carne.',
+    tip: 'Trabaja de noche. Avisá si no tolerás el picante: te orientan con cuál empezar.',
+    source: 'https://www.lanacion.com.ar/sabado/san-telmo-etnico-el-otro-circuito-foodie-que-convive-con-los-bares-notables-y-ofrece-cocinas-de-todo-nid02042026/',
+  },
+  'nikkai-shokudo': {
+    about: 'Nikkai Shokudo lleva más de 25 años dentro de la Asociación Japonesa Argentina, en el límite de San Telmo. Tiene varios salones de estética tradicional y una barra chica frente al cocinero. Además de sushi, la carta suma gyozas, ramen, curry japonés, salteados y bentos, las cajas que traen varios platos en compartimentos.',
+    tip: 'Si es tu primera vez, un bento sirve para probar de todo un poco.',
+    source: 'https://www.lanacion.com.ar/sabado/san-telmo-etnico-el-otro-circuito-foodie-que-convive-con-los-bares-notables-y-ofrece-cocinas-de-todo-nid02042026/',
+  },
+  'casal-de-catalunya-restaurante': {
+    about: 'El restaurante del Casal de Catalunya está dentro de un edificio de 1886 con aires de Barcelona, que comparte con el Teatro Margarita Xirgu. La cocina es catalana y mediterránea: pan con tomate, fideuá, paellas y cochinillo. Reabrió renovado después de un incendio, a cargo de Samuel Luque, que antes había sido cliente de la casa.',
+    tip: 'Combina muy bien con una función en el Xirgu, que está en el mismo edificio.',
+    source: 'https://www.instagram.com/elcasalrestaurante/',
+  },
+  'je-suis-raclette': {
+    about: 'Je Suis Raclette trajo al Mercado de San Telmo una costumbre suiza: derretir el queso y rasparlo directo sobre el plato. Lo creó Alejandro Tomatis después de vivir años en ese país, y ya lleva nueve en el mercado. Hay papas con raclette, un choripán con ese queso, rösti y fondue para compartir.',
+    tip: 'Los fines de semana el mercado se llena: para conseguir lugar, probá un día de semana.',
+    source: 'https://www.instagram.com/jesuisraclette/',
+  },
+  'cang-tin': {
+    about: 'Cang Tin quiere decir cantina en vietnamita. La abrieron José Delgado y Thomas Nguyen, dos cocineros que venían de trabajar en Saigón, en una esquina medio escondida al borde de las vías, cerca de Puente Carranza. La carta ronda los cuarenta platos de Vietnam y Tailandia: pho, pad thai, khao soi, dumplings y panceta crocante.',
+    tip: 'Se puede ir con reserva o sin ella. Con buen tiempo, pedí mesa en la vereda.',
+    source: 'https://www.instagram.com/cang.tin/',
+  },
+  'gran-dabbang': {
+    about: 'Gran Dabbang es el restaurante que Mariano Ramón abrió en 2014, después de cocinar en la India, Tailandia y Vietnam. Mezcla esas especias con ingredientes de acá en platos pensados para compartir. El salón es chico, sobre una avenida ruidosa, con afiches de cine indio. En 2026 quedó en el puesto 20 de los mejores de América Latina.',
+    tip: 'No toman reservas: conviene llegar cuando abren o ir en grupo chico.',
+    source: 'https://www.theworlds50best.com/latinamerica/en/the-list/Gran-Dabbang.html',
+  },
+  'yatai-yatoi': {
+    about: 'Yatai Yatoi toma su nombre de los puestos callejeros japoneses y arma alrededor un mundo de neones y carteles. El local del Pasaje Echeverría, en el Barrio Chino, mezcla platos de Japón, Corea, Vietnam, China y Tailandia: baos, ramen, pad thai y brochettes. En Palermo tiene otra sede, con una sala privada de karaoke.',
+    tip: '¿Querés cantar? El karaoke está en la sede de Palermo, en Costa Rica 5802, y va con reserva.',
+    source: 'https://www.instagram.com/yataiyatoi/',
+  },
+  'ao-kuma-cafe': {
+    about: 'Ao Kuma, oso azul en japonés, es un café de Palermo que abrió en 2019 y mira todo con ojos de animé. La pastelería sale con caras y formas de animales, y se puede acompañar con matcha, tés o café. En el mismo lugar funciona una tienda de la editorial Ivrea, así que la merienda termina entre mangas.',
+    tip: 'Abre pocos días por semana: mirá los horarios en su Instagram antes de ir.',
+    source: 'https://www.instagram.com/aokumacafe/',
+  },
+  'knowhere-cafe': {
+    about: 'Knowhere es un café montado dentro de una tienda de coleccionables de cine, series, historietas y animé. Se come rodeado de estatuas de Marvel, Star Wars y otros mundos, y arriba hay una terraza con barra y más guiños para descubrir. Sirve desde una merienda hasta una cena con tragos.',
+    tip: 'Subí al primer piso aunque no vayas a comprar: ahí están el local de venta y la terraza.',
+    source: 'https://www.instagram.com/knowhere.cafe/',
+  },
+  'malvon-villa-crespo': {
+    about: 'Malvón ocupa una casona del siglo XIX en Villa Crespo y todavía parece una casa: espejos, cuadros, sillones y un patio con enredaderas. Tiene panadería y pastelería propias, almuerzos, meriendas y un brunch que se sirve los fines de semana y feriados. Es de esos lugares para ir sin apuro y quedarse charlando.',
+    tip: 'Para el brunch del domingo conviene llegar temprano. Si hay sol, pedí el patio.',
+    source: 'https://www.instagram.com/malvonba/',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
