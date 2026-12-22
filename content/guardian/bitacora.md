@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-22) — martes (nube)
+- Reporte del robot (21/12): 1979 páginas, 0 problemas, 0 links/imágenes rotas, 0 fuentes caídas. 3 sin responder (virasoro-bar ETIMEDOUT; 2 de movistararena.com.ar TypeError, repetidas varios días): red, no 404; no se saca nada.
+- ⚠️ `npm run check` en ROJO sin cambios míos, otra vez por `npm run size`: JS inicial 151,0 kB (límite 150; lint, tipos y tests pasaron). Viene de `main` (cambios al bundle de entrada: Layout/router/estilosFichas en 0a5dbb1 y App/Albus/analytics; los lugares nuevos NO están en el entrada). No toqué el tope. Descarté mis cambios y no publiqué código.
+- 👤 Para el dueño: el presupuesto de JS inicial vuelve a pasarse (151,0 vs 150 kB). Decidir entre subir `BUDGET_KB.js` a 152 en `scripts/check-size.mjs` (anotarlo en DECISIONS.md) o que una sesión de código pase algo del bundle de entrada (p. ej. Albus/Compañero) a carga diferida. Mientras tanto, el robot de subida podría frenar si exige el check.
+- Martes: alt de fotos nuevas, sin revisar a fondo. Volátiles: lo más viejo sigue del 02/12 (20 días, tope 25); re-verificar los 16 de esa fecha mañana. `qa:visual` no corrido (sin Chromium/red).
+
 ## Guardián (2026-12-21) — lunes (nube)
 - Reporte del robot (20/12): 1933 páginas, 0 problemas. 4 fuentes sin responder (crobar ECONNRESET; 2 de movistararena TypeError, repetidas varios días): red del entorno, no 404; no se saca nada.
 - ⚠️ `npm run check` en ROJO sin cambios míos: `npm run size` → JS inicial 150,3 kB (límite 150). Viene de `main` (últimos cambios al bundle de entrada: e4a1e0d analytics 0×0 y b562e98 llave `DESTACAR_EVENTO_ACTIVO`; hace falta recortar ~0,4 kB gzip). No toqué el límite: subirlo es decisión del dueño (DECISIONS.md). Descarté mis cambios, no publiqué código.
