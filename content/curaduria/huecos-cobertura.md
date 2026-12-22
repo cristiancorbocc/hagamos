@@ -152,6 +152,21 @@ Gran Dabbang, Yatai Yatoi, Ao Kuma, Knowhere y Malvón. 12 con posteos de 2026 e
 - **Abiertos, falta probar que tengan dos años:** Winston Club (Guido 1962), Our House (Malabia 1670), KBBQ (Gorriti 5675; la prueba más vieja es de 03/2025).
 - **Falta una segunda fuente reciente:** Estación Colombia (Bolívar 814 o 914, hay conflicto), Lo del Francés (Av. San Juan 550), Abreboca (Fraga 541),
   Café Miller (Miller 4450), Vivero Mario (Scalabrini Ortiz 1262), Blind Café (Fraga 316), Tandoor, Tori Tori.
-- **Karaokes a confirmar:** Mastropueblo (Virrey Avilés 2903), W Karaoke (Ruperto Godoy 761), Mp3 Norebang (Rivadavia 6362), La Rueda (Perón 3780).
+- **Karaokes (22/12, dueño: «seguí con los karaokes y cargalos en la web»), cargados 6:** W Karaoke, MP3 Norebang, Mastropueblo, Keni’s, Kronopios y Orno, con lista propia (`/lugares/tipo/karaokes`).
+  Esperan: LAF Club (Thames 747, abrió en julio de 2026: entra en julio de 2028), La Rueda (Perón 3780: su Instagram ya no existe), Libario (Julián Álvarez 1315: sin prueba de 2026).
+  Afuera: Canta y No Llores (último posteo de 2017, dirección distinta según la fuente).
 - **Cenas en una escuela armenia (UGAB, Palermo):** viernes y sábados, por temporada; mirar si va a la agenda.
 - **Cerrado:** Vallegrande (lo dice su propio perfil). **Dan la dirección al reservar:** The Book (Villa Luro).
+
+### Cuarta tanda (22/12/2026, dueño: «seguí buscando más bares temáticos y restos distintos»)
+
+Cargados 9: Furaibo, Musgo, Querida Rosa, Naní, Kéfi, El Horno de Medio Oriente, La Conga, La Catedral del Pisco y Ronconcon.
+**Mejores fuentes nuevas:** las guías de Time Out de cocina peruana (04/09/2026) y de Medio Oriente (2025).
+
+- **Cerrado:** Na Num (Roseti 177): su perfil dice «Cerramos, gracias por estos años», aunque las guías lo sigan recomendando.
+- **Abierto, falta probar que tenga dos años:** Doc Brown (Volver al Futuro, Donato Álvarez 1050, posteo del 22/12/2026).
+- **Falta prueba reciente:** Farid (Fernández de Enciso 3791), Asian Cantina (Humboldt 1626, último posteo 04/2026), CCCP (Carlos Calvo 761, nota de 02/2024),
+  Sinko (Rivadavia 7728, último posteo 12/2024), La Crespo (Vera 1001), Theos Souvlaki (Gorriti 4400, su perfil no existe).
+- **Para la próxima tanda:** Chan Chan (Yrigoyen 1390), Grau Cebichería (Guardia Vieja 3372), Las Palmeras (Perette 580, Barrio Mugica), Primavera Trujillana,
+  Kamay Lounge (Carlos Gardel 3131), Pes Gastrobar (Bolívar 916), Iusef (Palermo), Mr. Ho (Paraguay 884), Florentín (Conde 1402), Sawyer Institute (El Salvador 4663).
+- **Muy nuevo:** Rails, la comida llega en trencito (Palermo, abrió en 2026; entra en 2028).

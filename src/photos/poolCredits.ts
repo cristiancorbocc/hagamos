@@ -4430,5 +4430,635 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY 2.5 ar",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Avenida_de_Mayo_-_Carnaval_2019.jpg"
+ },
+ "sala-teatro-colon-07": {
+  "file": "Argentina-01832 - Colón Theatre (49004686688).jpg",
+  "author": "Dennis G. Jarvis",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Argentina-01832_-_Col%C3%B3n_Theatre_(49004686688).jpg"
+ },
+ "sala-teatro-colon-08": {
+  "file": "Angiebrizuelacolon.jpg",
+  "author": "Angiebri",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Angiebrizuelacolon.jpg"
+ },
+ "sala-teatro-colon-09": {
+  "file": "Buenos Aires Opera House, 14th. Jan 2011 - Flickr - PhillipC.jpg",
+  "author": "Phillip Capper from Wellington, New Zealand",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Opera_House,_14th._Jan_2011_-_Flickr_-_PhillipC.jpg"
+ },
+ "sala-teatro-colon-10": {
+  "file": "Buenos Aires Teatro Colon 2.jpg",
+  "author": "Andrzej Otrębski",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Teatro_Colon_2.jpg"
+ },
+ "sala-teatro-colon-11": {
+  "file": "Argentina-01828 - Colón Theatre (49005436327).jpg",
+  "author": "Dennis G. Jarvis",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Argentina-01828_-_Col%C3%B3n_Theatre_(49005436327).jpg"
+ },
+ "sala-recoleta-04": {
+  "file": "CC Recoleta, De Noche foto 2.jpg",
+  "author": "Davidiocarp",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CC_Recoleta,_De_Noche_foto_2.jpg"
+ },
+ "sala-recoleta-06": {
+  "file": "Centro Cultural Recoleta.jpg",
+  "author": "own work",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_Recoleta.jpg"
+ },
+ "sala-recoleta-07": {
+  "file": "Recoleta centrocultural interior y capilla.jpg",
+  "author": "Fernando Martello",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Recoleta_centrocultural_interior_y_capilla.jpg"
+ },
+ "sala-recoleta-08": {
+  "file": "CCRecoleta006.JPG",
+  "author": "Claudio Elias",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:CCRecoleta006.JPG"
+ },
+ "sala-recoleta-09": {
+  "file": "Centro Cultural Recoleta, fachada.jpg",
+  "author": "Davidiocarp",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_Recoleta,_fachada.jpg"
+ },
+ "sala-movistar-04": {
+  "file": "Movistar Arena junio de 2025 - BugWarp 01.jpg",
+  "author": "BugWarp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Movistar_Arena_junio_de_2025_-_BugWarp_01.jpg"
+ },
+ "sala-konex-01": {
+  "file": "Ciudad Konex.jpg",
+  "author": "Sjcarafi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ciudad_Konex.jpg"
+ },
+ "sala-konex-02": {
+  "file": "Participantes del Media Party Buenos Aires 2025.jpg",
+  "author": "Madamebiblio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Participantes_del_Media_Party_Buenos_Aires_2025.jpg"
+ },
+ "sala-konex-03": {
+  "file": "Patio de la Ciudad Cultural Konex durante la Media Party Buenos Aires 2025.jpg",
+  "author": "Madamebiblio",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Patio_de_la_Ciudad_Cultural_Konex_durante_la_Media_Party_Buenos_Aires_2025.jpg"
+ },
+ "sala-konex-04": {
+  "file": "Konex.JPG",
+  "author": "Elemaki",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Konex.JPG"
+ },
+ "sala-paseo-la-plaza-01": {
+  "file": "Sala Pablo Picaso - Paseo La Plaza (2).jpg",
+  "author": "Roblespepe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sala_Pablo_Picaso_-_Paseo_La_Plaza_(2).jpg"
+ },
+ "sala-vorterix-01": {
+  "file": "Presentación Piedra que late 01.jpg",
+  "author": "Maria Laura Victorio",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Presentaci%C3%B3n_Piedra_que_late_01.jpg"
+ },
+ "sala-la-trastienda-01": {
+  "file": "La Trastienda Club.jpg",
+  "author": "Beatrice Murch",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Trastienda_Club.jpg"
+ },
+ "sala-metropolitan-01": {
+  "file": "Teatro Metropolitan en Avenida Corrientes (avenida de la Ciudad de Buenos Aires).jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Metropolitan_en_Avenida_Corrientes_(avenida_de_la_Ciudad_de_Buenos_Aires).jpg"
+ },
+ "sala-opera-01": {
+  "file": "Teatro Opera - panoramio (1).jpg",
+  "author": "Aleksandrs Timofejev…",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_Opera_-_panoramio_(1).jpg"
+ },
+ "sala-opera-02": {
+  "file": "Teatro Ópera (teatro de la Ciudad de Buenos Aires, Argentina).jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_%C3%93pera_(teatro_de_la_Ciudad_de_Buenos_Aires,_Argentina).jpg"
+ },
+ "sala-opera-03": {
+  "file": "Night Bs As.JPG",
+  "author": "AlfredoGis",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Night_Bs_As.JPG"
+ },
+ "sala-opera-04": {
+  "file": "Marquesina del Teatro Ópera.jpg",
+  "author": "Kaled Naya",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marquesina_del_Teatro_%C3%93pera.jpg"
+ },
+ "sala-gran-rex-01": {
+  "file": "Frecuencias Gran Rex 01.jpg",
+  "author": "CarlosZabala",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Frecuencias_Gran_Rex_01.jpg"
+ },
+ "sala-gran-rex-02": {
+  "file": "Así lo ven los artistas.jpg",
+  "author": "Gabriela Loveri",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:As%C3%AD_lo_ven_los_artistas.jpg"
+ },
+ "sala-gran-rex-03": {
+  "file": "Fachada del Gran Rex.jpg",
+  "author": "Kaled Naya",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fachada_del_Gran_Rex.jpg"
+ },
+ "sala-gran-rex-04": {
+  "file": "Gran Rex 3.JPG",
+  "author": "Musicajamasoida",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gran_Rex_3.JPG"
+ },
+ "sala-multiteatro-01": {
+  "file": "Fachada del Multiteatro, uno de los complejos teatrales más importantes de la avenida Corrientes en Buenos Aires.jpg",
+  "author": "Horacio Cambeiro",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fachada_del_Multiteatro,_uno_de_los_complejos_teatrales_m%C3%A1s_importantes_de_la_avenida_Corrientes_en_Buenos_Aires.jpg"
+ },
+ "sala-cooperacion-01": {
+  "file": "Buenos Aires - Centro Cultural de la Cooperación - 20071215a.jpg",
+  "author": "Taken by the uploader, w:es:Usuario:Barcex",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Centro_Cultural_de_la_Cooperaci%C3%B3n_-_20071215a.jpg"
+ },
+ "sala-cooperacion-02": {
+  "file": "Centro Cultural de Cooperación (escalera a PB).JPG",
+  "author": "Elsapucai",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_de_Cooperaci%C3%B3n_(escalera_a_PB).JPG"
+ },
+ "sala-cooperacion-03": {
+  "file": "Centro Cultural de Cooperación (escalera a subsuelo).JPG",
+  "author": "Elsapucai",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_de_Cooperaci%C3%B3n_(escalera_a_subsuelo).JPG"
+ },
+ "sala-cooperacion-04": {
+  "file": "Centro Cultural de Cooperación (hall).JPG",
+  "author": "Elsapucai",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Centro_Cultural_de_Cooperaci%C3%B3n_(hall).JPG"
+ },
+ "sala-coliseo-01": {
+  "file": "SALA - PH. ENRICO FANTONI3232.jpg",
+  "author": "Enrico Fantoni",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SALA_-_PH._ENRICO_FANTONI3232.jpg"
+ },
+ "sala-coliseo-02": {
+  "file": "SALA - PH. ENRICO FANTONI3434.jpg",
+  "author": "Enrico Fantoni",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:SALA_-_PH._ENRICO_FANTONI3434.jpg"
+ },
+ "sala-coliseo-03": {
+  "file": "HALL Y FOYER - PH. ENRICO FANTONI3.jpg",
+  "author": "Enrico Fantoni",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:HALL_Y_FOYER_-_PH._ENRICO_FANTONI3.jpg"
+ },
+ "sala-biblioteca-nacional-01": {
+  "file": "Biblioteca Nacional Mariano Moreno - Buenos Aires, Argentina.jpg",
+  "author": "Gideoraielgave",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_Mariano_Moreno_-_Buenos_Aires,_Argentina.jpg"
+ },
+ "sala-biblioteca-nacional-02": {
+  "file": "Biblioteca Nacional Mariano Moreno (Argentina) - Vista Plaza del Lector.jpg",
+  "author": "Gideoraielgave",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_Mariano_Moreno_(Argentina)_-_Vista_Plaza_del_Lector.jpg"
+ },
+ "sala-biblioteca-nacional-03": {
+  "file": "Biblioteca Nacional \"Mariano Moreno\" 01.jpg",
+  "author": "Martín A. Aurand",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_%22Mariano_Moreno%22_01.jpg"
+ },
+ "sala-biblioteca-nacional-04": {
+  "file": "Biblioteca Nacional Buenos Aires.JPG",
+  "author": "Uploaded by Sking",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_Buenos_Aires.JPG"
+ },
+ "sala-biblioteca-nacional-05": {
+  "file": "Biblioteca Nacional \"Mariano Moreno\".jpg",
+  "author": "Gaboto2018",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_%22Mariano_Moreno%22.jpg"
+ },
+ "sala-biblioteca-nacional-06": {
+  "file": "Biblioteca Nacional Argentina (5357935691).jpg",
+  "author": "Gustav´s from Caracas, Venezuela",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_Argentina_(5357935691).jpg"
+ },
+ "sala-biblioteca-nacional-07": {
+  "file": "Biblioteca nacional de Argentina 1 - panoramio.jpg",
+  "author": "Aleksandrs Timofejev…",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_nacional_de_Argentina_1_-_panoramio.jpg"
+ },
+ "sala-biblioteca-nacional-08": {
+  "file": "Biblioteca Nacional de la República Argentina 01.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Nacional_de_la_Rep%C3%BAblica_Argentina_01.jpg"
+ },
+ "sala-museo-del-cine-01": {
+  "file": "Museo del Cine Pablo Ducrós Hicken.jpg",
+  "author": "Unknown photographerUnknown photographer",
+  "license": "CC BY 2.5 ar",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_del_Cine_Pablo_Ducr%C3%B3s_Hicken.jpg"
+ },
+ "sala-museo-del-cine-02": {
+  "file": "Museo del Cine Pablo Ducrós Hicken entrada interior.JPG",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_del_Cine_Pablo_Ducr%C3%B3s_Hicken_entrada_interior.JPG"
+ },
+ "sala-museo-del-cine-03": {
+  "file": "Museo del Cine argentino 02.jpg",
+  "author": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_del_Cine_argentino_02.jpg"
+ },
+ "sala-museo-del-cine-04": {
+  "file": "Museo del Cine argentino 07.jpg",
+  "author": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_del_Cine_argentino_07.jpg"
+ },
+ "sala-bellas-artes-01": {
+  "file": "Museo Nacional de Bellas Artes - panoramio.jpg",
+  "author": "Leandro Kibisz",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Bellas_Artes_-_panoramio.jpg"
+ },
+ "sala-bellas-artes-02": {
+  "file": "Museo Nacional de Bellas Artes (5459451161).jpg",
+  "author": "Liam Quinn from Canada",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Bellas_Artes_(5459451161).jpg"
+ },
+ "sala-bellas-artes-03": {
+  "file": "Museo Nacional de Bellas Artes (5460063022).jpg",
+  "author": "Liam Quinn from Canada",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Museo_Nacional_de_Bellas_Artes_(5460063022).jpg"
+ },
+ "sala-malba-01": {
+  "file": "Fachada MALBA.jpg",
+  "author": "Danielseo451",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fachada_MALBA.jpg"
+ },
+ "sala-malba-02": {
+  "file": "MALBA-interior-TM.jpg",
+  "author": "HalloweenHJB",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MALBA-interior-TM.jpg"
+ },
+ "sala-malba-03": {
+  "file": "Milla Museos MALBA.jpg",
+  "author": "Gobierno de la Ciudad de Buenos Aires",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Milla_Museos_MALBA.jpg"
+ },
+ "sala-malba-04": {
+  "file": "Estructura superior del Malba.JPG",
+  "author": "Gelpgim22 (Sergio Panei Pitrau)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Estructura_superior_del_Malba.JPG"
+ },
+ "sala-malba-05": {
+  "file": "MALBA facade.JPG",
+  "author": "Iridescent",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MALBA_facade.JPG"
+ },
+ "sala-malba-06": {
+  "file": "Malba - panoramio.jpg",
+  "author": "Rodrigo Pereira da S…",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Malba_-_panoramio.jpg"
+ },
+ "sala-alvear-palace-01": {
+  "file": "Comedor Alvear Palace Hotel.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Comedor_Alvear_Palace_Hotel.jpg"
+ },
+ "sala-alvear-palace-02": {
+  "file": "Alvear Palace Hotel. 11-02-2025 (1).jpg",
+  "author": "Just a Man",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alvear_Palace_Hotel._11-02-2025_(1).jpg"
+ },
+ "sala-alvear-palace-03": {
+  "file": "Buenos Aires - Avenida Alvear - 20090104-r.jpg",
+  "author": "Taken by the uploader, w:es:Usuario:Barcex",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Avenida_Alvear_-_20090104-r.jpg"
+ },
+ "sala-faena-01": {
+  "file": "Faena El Molino Buenos Aires.jpg",
+  "author": "michell zappa",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Faena_El_Molino_Buenos_Aires.jpg"
+ },
+ "sala-four-seasons-01": {
+  "file": "Four Seasons Hotel Buenos Aires, Palacio Álzaga Unzué, La Mansión.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Buenos_Aires,_Palacio_%C3%81lzaga_Unzu%C3%A9,_La_Mansi%C3%B3n.jpg"
+ },
+ "sala-four-seasons-02": {
+  "file": "Four Seasons Hotel Buenos Aires.jpg",
+  "author": "Beatrice Murch from South America",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Buenos_Aires.jpg"
+ },
+ "sala-four-seasons-03": {
+  "file": "Buenos Aires Four Seasons Hotel gardens.jpg",
+  "author": "agustinps",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Four_Seasons_Hotel_gardens.jpg"
+ },
+ "sala-amia-01": {
+  "file": "AMIA-Monumentos.jpg",
+  "author": "Mprofeta",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AMIA-Monumentos.jpg"
+ },
+ "sala-xirgu-01": {
+  "file": "Casal de Catalunya - Teatro Margarita Xirgu.jpg",
+  "author": "Rodseide",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Casal_de_Catalunya_-_Teatro_Margarita_Xirgu.jpg"
+ },
+ "sala-xirgu-02": {
+  "file": "Escenarios teatrales.jpg",
+  "author": "Silvanaarnone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Escenarios_teatrales.jpg"
+ },
+ "sala-xirgu-03": {
+  "file": "Casal de Catalunya - San Telmo, Buenos Aires.jpg",
+  "author": "Banfield",
+  "license": "CC BY-SA 2.5 ar",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/ar/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Casal_de_Catalunya_-_San_Telmo,_Buenos_Aires.jpg"
+ },
+ "sala-xirgu-04": {
+  "file": "Casal de Catalunya - Escalera Central.jpg",
+  "author": "Rodseide",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Casal_de_Catalunya_-_Escalera_Central.jpg"
+ },
+ "sala-xirgu-05": {
+  "file": "20161203 175256 Sol L.jpg",
+  "author": "Soledad L.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20161203_175256_Sol_L.jpg"
+ },
+ "sala-xirgu-06": {
+  "file": "Frente CASAL CATALUNYA.jpg",
+  "author": "May Deibele",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Frente_CASAL_CATALUNYA.jpg"
+ },
+ "sala-xirgu-07": {
+  "file": "Fusiondefachadas.jpg",
+  "author": "Victorianafranco",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fusiondefachadas.jpg"
+ },
+ "sala-xirgu-08": {
+  "file": "Insignia del Casal de Catalunya.jpg",
+  "author": "Natalyromy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Insignia_del_Casal_de_Catalunya.jpg"
+ },
+ "sala-xirgu-09": {
+  "file": "Cielo - Sol L.jpg",
+  "author": "Soledad L.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cielo_-_Sol_L.jpg"
+ },
+ "sala-glorieta-belgrano-01": {
+  "file": "Evento de El Eternauta en las Barrancas de Belgrano, Mayo 2025 - (3).jpg",
+  "author": "Just a Man",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Evento_de_El_Eternauta_en_las_Barrancas_de_Belgrano,_Mayo_2025_-_(3).jpg"
+ },
+ "sala-glorieta-belgrano-02": {
+  "file": "La dama del cántaro, Louis Sauvageau.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_dama_del_c%C3%A1ntaro,_Louis_Sauvageau.jpg"
+ },
+ "sala-palacio-ceci-01": {
+  "file": "Palacio Ceci.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palacio_Ceci.jpg"
+ },
+ "sala-palacio-ceci-02": {
+  "file": "Palacio Ceci, Villa Devoto 2026 14.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palacio_Ceci,_Villa_Devoto_2026_14.jpg"
+ },
+ "sala-tramway-01": {
+  "file": "Tranvia de Buenos Aires Beatrice Murch 19 (14127837658).jpg",
+  "author": "Beatrice Murch from Buenos Aires, Argentina",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tranvia_de_Buenos_Aires_Beatrice_Murch_19_(14127837658).jpg"
+ },
+ "sala-parque-centenario-01": {
+  "file": "Lago del Parque Centenario 2.jpg",
+  "author": "Jorge Gobbi",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lago_del_Parque_Centenario_2.jpg"
+ },
+ "sala-parque-patricios-01": {
+  "file": "DefPuebloCABA - Barrio Parque de los Patricios (4).jpg",
+  "author": "Defensoría del Pueblo de la Ciudad de Buenos Aires",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DefPuebloCABA_-_Barrio_Parque_de_los_Patricios_(4).jpg"
+ },
+ "sala-ecoparque-01": {
+  "file": "CABA - Palermo - Lago del Jardín Zoológico.jpg",
+  "author": "Leandro Kibisz",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CABA_-_Palermo_-_Lago_del_Jard%C3%ADn_Zool%C3%B3gico.jpg"
+ },
+ "sala-parque-rivadavia-01": {
+  "file": "Parque Rivadavia - Monumento 02.JPG",
+  "author": "ProtoplasmaKid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Parque_Rivadavia_-_Monumento_02.JPG"
+ },
+ "sala-la-biela-01": {
+  "file": "La Biela 1060140.JPG",
+  "author": "Ciudadano Girafo",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Biela_1060140.JPG"
+ },
+ "sala-teatro-alvear-01": {
+  "file": "Richard in an empty theater.jpg",
+  "author": "Wikimania2009 Beatrice Murch",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Richard_in_an_empty_theater.jpg"
+ },
+ "sala-proa-01": {
+  "file": "Barrio de La Boca (6777321100).jpg",
+  "author": "Gobierno de la Ciudad de Buenos Aires from Ciudad Autónoma de Buenos Aires, Arge",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Barrio_de_La_Boca_(6777321100).jpg"
+ },
+ "sala-viejo-almacen-01": {
+  "file": "El Viejo Almacén de Buenos Aires.jpg",
+  "author": "bastique",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Viejo_Almac%C3%A9n_de_Buenos_Aires.jpg"
+ },
+ "sala-angelitos-01": {
+  "file": "Cafe de Los Angelitos salon.jpg",
+  "author": "Suzko",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cafe_de_Los_Angelitos_salon.jpg"
+ },
+ "sala-autodromo-01": {
+  "file": "TC2000 200 km of Buenos Aires, 8 october 2023 05.jpg",
+  "author": "Dubstar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TC2000_200_km_of_Buenos_Aires,_8_october_2023_05.jpg"
+ },
+ "sala-homero-manzi-01": {
+  "file": "Detalles de la Esquina Homero Manzi.JPG",
+  "author": "Amalitanet",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Detalles_de_la_Esquina_Homero_Manzi.JPG"
+ },
+ "sala-ateneo-01": {
+  "file": "Yenny Ateneo Grand Splendid.jpg",
+  "author": "Roberto Fiadone",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Yenny_Ateneo_Grand_Splendid.jpg"
  }
 };

@@ -15,6 +15,9 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    buenosaires.gob.ar, sitio oficial del lugar; diarios grandes como respaldo). En `fuentes` poné la URL y entre paréntesis
    «leída 18/12/2026: qué dice». Nada inventado. Sin precios ni horarios garantizados (a lo sumo «gratis» si la fuente lo
    dice). Si un dato no se confirma, sacalo.
+   **Orden de fuentes (dueño, 22/12/2026):** oficial primero; sin oficial, dos medios reconocidos e independientes; nunca
+   blogs, reseñas ni nuestra ficha como única prueba (`docs/PRINCIPIOS.md`, «Verdad»). En `fuentes` aclará «oficial» o
+   «medio». Repasá frase por frase el principal y cada corte: días en que abre, «más de», «cerca de» y quién lo hizo.
 3. **No repetir:** ninguna URL de `fuentes` puede estar en `content/social/cola/*.json` de los últimos 14 días (campo
    `sources`). Chequealo con grep antes de terminar.
 4. **Fotos (dueño, 21/12/2026: «estamos siendo más papistas que el papa»: más fotos, de más fuentes gratis):**
@@ -69,8 +72,14 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
    -4 = 22:00).
 9. **Cortes por red (dueño 19/12; desde 20/12 TODA pieza nueva los lleva):** agregá a la pieza `"cortes": { "tiktok": {…}, "youtube": {…} }`.
    Instagram, Facebook y Threads usan el guion principal. Los mismos datos verificados: **nada nuevo inventado**.
-   - **Las prácticas de video de cada red están en `scripts/social/video-por-red.json`** (fuente única; leelo): gancho, ritmo, voz, cierre, zona segura y duración (objetivo y máximo). Un corte que pasa el máximo de su red NO sale: `validate.mjs` y `auto-pieza.mjs` lo frenan con el motivo (recortá bloques del final). Desde el 22/12, una pieza sin `cortes.tiktok` y `cortes.youtube` no valida.
-   - **TikTok:** gancho en el primer segundo y medio, 2 o 3 bloques menos que el principal, `"rate": "+20%"`, objetivo ≈ 22 s, máx. 35 s; cierre en loop natural (una línea que vuelve al gancho + «chehagamos punto com», sin CTA largo). Lo publica el dueño desde la bandeja de TikTok (notificación).
+   - **Las prácticas de video de cada red están en `scripts/social/video-por-red.json`** (fuente única; leelo): gancho, ritmo, voz, cierre, zona segura y duración (objetivo y máximo). Un corte que pasa el máximo de su red NO sale: `validate.mjs` y `auto-pieza.mjs` lo frenan con el motivo (acortá sin romper el relato, ver abajo). Desde el 22/12, una pieza sin `cortes.tiktok` y `cortes.youtube` no valida.
+   - **El relato primero (dueño, 22/12/2026: «No es sólo cortar por cortar u olvidarse las referencias. El relato tiene que mantenerse»):** cada corte se entiende solo, sin haber visto el principal. Conserva el nombre completo del lugar, su barrio, los números con su aclaración («más de», «unos») y el **remate** de cada dato. Se sacan adjetivos, saludos y repeticiones; nunca la referencia ni el porqué. Mal: «En 2016 hallaron restos arqueológicos», «Seis con la colección», «Fue cementerio.». Bien: «Y cerca hallaron, en 2016, restos arqueológicos». Al terminar, leé el corte entero en voz alta: si una frase necesita el principal para entenderse, se reescribe. Si no entra en el tope, sacá una parada entera (y su anuncio: «tres planes» pasa a «dos»), no media frase de cada una.
+   - **Cuándo abre:** si un plan abre solo algunos días (findes, feriados) o queda lejos de la estación en una escapada «sin auto», va dicho en los tres guiones (Brandsen, 22/12).
+   - **Cada red tiene su guion, no un recorte (dueño, 22/12/2026: «Adapta las guías a cada red social para que no queden
+     solamente cortadas»):** mismo tema y mismos datos, contados para quien mira ahí. Escribilo de cero desde la pregunta
+     de la columna «La persona viene a…» de `docs/REDES_BUENAS_PRACTICAS.md` («Cómo se cuenta en cada red»), no borrando
+     palabras del principal.
+   - **TikTok:** gancho en el primer segundo y medio, frases más cortas que el principal, `"rate": "+20%"`, objetivo ≈ 22 s, máx. 35 s; cierre en loop natural (una línea que vuelve al gancho + «chehagamos punto com», sin CTA largo). Lo publica el dueño desde la bandeja de TikTok (notificación).
    - **El nombre completo, siempre (dueño 22/12: «¿Pasás por la Pirámide?» no decía cuál):** la primera frase de CADA versión nombra el lugar entero y, si entra, dónde queda («la Pirámide de Mayo, en Plaza de Mayo»); nunca «este palacio» ni «este monumento». También en el cartel del gancho. En `mito-o-verdad`, `ciudad-numeros` e `historia-detras` agregá `"nombre": "Pirámide de Mayo"` a la pieza: obligatorio desde el 26/12, el robot frena si una versión no lo dice.
    - **YouTube Shorts:** un bloque más de contexto útil o de por qué ir (con dato de la misma fuente), `"rate": "+8%"`, objetivo ≈ 30 s, máx. 45 s; cierre «suscribite / mirá el próximo» + web; la búsqueda va en el título.
    - **Instagram, Facebook y Threads** (el principal): cierre «link en el perfil» + guardar o compartir con alguien; máx. 45 s.

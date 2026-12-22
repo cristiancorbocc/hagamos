@@ -3,6 +3,15 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-22 — curador gastronómico (corrida diaria)
+
+- **Sumados (0):** hoy no se sumó ninguno: ningún candidato llegó a dos fuentes abiertas hoy con el dato completo. Los Maestros (Recoleta, pizzería emblemática APYCE 2026, abierta en 1941): La Nación (27/05/2026) y Canal26 abren y coinciden, pero Canal26 da dos sedes (Paraná 1249 y Uriburu 1305), Nominatim solo resuelve la calle y no hay forma de confirmar cuál sigue abierta; no se carga con la dirección dudosa. Di Berni: solo iProfesional (02/08/2025) abre; el Cronista de la lista es de otro bodegón. Gardiner: Turismo BA confirma dirección y horarios, pero no barrio ni sello en la página; su sitio sigue pidiendo anti-robot.
+- **Re-verificados (3):** La Cocina de Batata's (Floresta; iProfesional 31/05/2025 y Canal26 11/09/2026, Av. Gaona 4438, de lunes a sábado), El Ferroviario (Liniers; Canal26 03/03/2026 y C5N, Reservistas Argentinos 219, martes a domingo) y Corrales (Mataderos; Canal26 01/03/2026 y C5N 16/08/2024, Av. de los Corrales 6802). Los tres abiertos hoy, pero la fecha nueva NO se cargó: `npm run check` falla en main por ortografía ajena a gastronomía ("ubicás" en /redes/p/textos), así que solo sube la bitácora; mañana se les pone `verified` 2026-12-22.
+- **👤 Para el dueño / redes:** agregar "ubicás" a `.cspell/palabras.txt` o corregir ese texto; frena el check de todos.
+- **Salió:** nadie.
+- **Fuentes que fallaron:** el Cronista (la URL de Di Berni no abre completa, la nota no lo menciona) y el Canal26 con la URL cortada; con la URL completa sí abre.
+- **Candidatos para mañana (20):** sin cambios; primero Los Maestros (resolver la sede abierta con la web de la pizzería o una nota de 2026), Gardiner y Di Berni (segunda fuente), y los barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati).
+
 ## 2026-12-21 — curador gastronómico (corrida diaria)
 
 - **Sumados (0):** hoy no se sumó ninguno: se priorizó re-verificar y el banco de fotos de referencia de comer sigue casi lleno (un lugar con `photo: false` frena `referencia.test.ts`). Total: 303 en la guía de comer y beber.

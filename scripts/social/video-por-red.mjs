@@ -82,7 +82,7 @@ export function problemasDeCortes(stem, pieza, conCorte) {
     try {
       const est = estimarDuracion(conCorte(pieza, c));
       const max = maximoDe(c);
-      if (est > max * 1.1) e.push(`cortes.${c}: el guion dura ~${Math.round(est)} s y el máximo de ${c} es ${max} s (objetivo ${redDelCorte(c).duracion.objetivoS} s): recortá bloques del final o acortá los textos`);
+      if (est > max * 1.1) e.push(`cortes.${c}: el guion dura ~${Math.round(est)} s y el máximo de ${c} es ${max} s (objetivo ${redDelCorte(c).duracion.objetivoS} s): acortá sin romper el relato (nombre, lugar y remate quedan) o acortá los textos`);
     } catch (/** @type {any} */ err) {
       e.push(`cortes.${c}: ${err.message}`);
     }
@@ -95,7 +95,7 @@ export function problemasDeCortes(stem, pieza, conCorte) {
 /** @param {string} corte @param {number} segundos */
 export function errorDeDuracion(corte, segundos) {
   const max = maximoDe(corte);
-  return segundos > max ? `el corte ${corte} dura ${segundos.toFixed(1)} s y el máximo de ${corte} es ${max} s (scripts/social/video-por-red.json): recortá bloques del final del guion de cortes.${corte}` : null;
+  return segundos > max ? `el corte ${corte} dura ${segundos.toFixed(1)} s y el máximo de ${corte} es ${max} s (scripts/social/video-por-red.json): acortá sin romper el relato (nombre, lugar y remate quedan) del guion de cortes.${corte}` : null;
 }
 
 /**

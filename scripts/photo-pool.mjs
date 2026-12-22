@@ -95,8 +95,10 @@ for (const [pool, cfg] of Object.entries(CFG.pools)) {
   // Variedad: hasta `maxPorConsulta` fotos nuevas por búsqueda (si el banco lo pide) y una sola por serie.
   // Lo descartado a mano también marca su serie: no vuelve una prima de una foto que ya se sacó.
   const series = new Set([...enDisco.map((k) => credits[k].file), ...exclude].flatMap(series2));
+  // Las elegidas ya se miraron juntas: pueden ser de una misma serie.
+  const miradas = new Set(cfg.elegidas ?? []);
   const libre = (file) =>
-    !exclude.has(file) && !used.has(file) && !series2(file).some((x) => series.has(x)) && !(cfg.illustrative && NO_ILUSTRATIVA.test(file));
+    !exclude.has(file) && !used.has(file) && (miradas.has(file) || !series2(file).some((x) => series.has(x))) && !(cfg.illustrative && NO_ILUSTRATIVA.test(file));
   // Las elegidas no cuentan para `maxPorConsulta`: son fotos ya miradas una por una.
   const lleno = (tomadas, q) => n >= cfg.count || (q !== null && cfg.maxPorConsulta && tomadas >= cfg.maxPorConsulta);
   for (const q of [...(cfg.elegidas?.length ? [null] : []), ...cfg.queries]) {

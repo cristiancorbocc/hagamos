@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-23",
+  "publishAt": "12:30",
+  "pillar": "Cultura",
+  "molde": "a-o-b",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Museo del Mate o Museo Simik? Dos museos raros de Buenos Aires #Shorts",
+    "description": "Dos museos raros de Buenos Aires: el Museo del Mate, al lado del Tortoni (más de 10.000 mates antiguos), contra el Museo Fotográfico Simik, en Chacarita (cámaras de fotos, adentro de un bar y gratis). ¿A o B? https://www.chehagamos.com/lugares/museo-del-mate\n\nMúsica: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #museos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares/museo-del-mate",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-21",
+    "que": "Molde «A o B» (duelo): Museo del Mate (Avenida de Mayo) contra Museo Fotográfico Simik (Chacarita).",
+    "musica": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-mate",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-fotogr%C3%A1fico-simik"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Museo del Mate o Museo Simik?",
+      "subtitle": "Mates contra cámaras"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Museo del Mate o Museo Simik? Dos museos raros para tu tarde, cero tibios.\n\nA: el Museo del Mate, al lado del Tortoni. Más de 10.000 mates antiguos, en el viejo Bazar Inglés.\nB: el Museo Fotográfico Simik, en Chacarita. Cámaras de fotos de todas las épocas, adentro de un bar, y gratis.\n\nComentá A o B. Y defendé tu bando.\n\nMás museos en la guía: link en el perfil. Guardalo para tu próxima tarde libre.\n\nMúsica: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Roberto Fiadone (CC BY 4.0 y CC BY-SA 3.0), Wikimedia Commons.\n\n#buenosaires #museos #mate"
+  },
+  "facebook": {
+    "text": "¿Museo del Mate o Museo Simik? Uno al lado del Tortoni, con más de 10.000 mates antiguos; el otro en Chacarita, con cámaras de fotos, adentro de un bar y gratis. Contanos: ¿A o B? Más museos así: https://www.chehagamos.com/lugares/museo-del-mate\n\nMúsica: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Museo del Mate o Museo Simik?",
+    "caption": "Mates contra cámaras, cero tibios. ¿A o B? Comentá.\nMás museos en la guía: link en el perfil. #buenosaires #museos #mate\n\nMúsica: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "motivoReemplazo": "dueño 22/12/2026: «Cambiala por reserva»; no se pudo confirmar que el Museo Simik siga abierto en 2026"
+}

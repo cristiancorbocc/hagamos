@@ -3,34 +3,6 @@
  "actualizado": "2026-12-22",
  "entradas": [
   {
-   "stem": "2026-12-11-2",
-   "date": "2026-12-11",
-   "publishAt": "22:00",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-12T01:26:40.082Z"
-  },
-  {
-   "stem": "2026-12-11-4",
-   "date": "2026-12-11",
-   "publishAt": "22:00",
-   "familia": "A",
-   "variante": "foto-velo",
-   "dominante": "foto",
-   "densidad": "baja",
-   "encuadre": "foto-plena",
-   "barrio": "Retiro",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-12T01:26:40.110Z"
-  },
-  {
    "stem": "2026-12-12-3",
    "date": "2026-12-12",
    "publishAt": "08:00",
@@ -994,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-22T16:53:20.490Z"
+   "at": "2026-12-22T18:53:00.737Z"
   },
   {
    "stem": "2026-12-22",
@@ -1008,7 +980,35 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-22T16:53:20.458Z"
+   "at": "2026-12-22T18:53:00.707Z"
+  },
+  {
+   "stem": "2026-12-22-6",
+   "date": "2026-12-22",
+   "publishAt": "15:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-22T18:53:00.834Z"
+  },
+  {
+   "stem": "2026-12-23",
+   "date": "2026-12-23",
+   "publishAt": "12:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-22T18:10:00.177Z"
   }
  ]
 }

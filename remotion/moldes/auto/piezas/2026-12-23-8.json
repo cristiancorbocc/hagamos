@@ -14,7 +14,8 @@
  "fuentes": [
   "https://www.argentina.gob.ar/sites/default/files/nweb_horario_y_tarifario_a_korn_chascomus_12_12_2026_tar_01_09_2026_h_6_vs1.pdf (leída 21/12/2026: horario de Trenes Argentinos del 12/12/2026, tren Alejandro Korn - Chascomús con paradas en Domselaar, Coronel Brandsen, Jeppener, Altamirano y Gándara; cuatro trenes por día en cada sentido)",
   "https://www.argentina.gob.ar/transporte/trenes-argentinos/horarios-tarifas-y-recorridos/areametropolitana/linearoca (resultado de búsqueda 21/12/2026: la línea Roca tiene el ramal Plaza Constitución - Glew - Alejandro Korn)",
-  "https://www.eldia.com/nota/2025-2-23-4-31-28-cinco-sitios-imperdibles-en-brandsen-temas (leída 21/12/2026: cinco sitios de Brandsen; día de campo en Campo Brandsen con asado, juegos y merienda; paseo por Jeppener, pueblo rural con casco histórico y casas antiguas; Museo y Casa de la Cultura para el patrimonio local)"
+  "https://www.eldia.com/nota/2025-2-23-4-31-28-cinco-sitios-imperdibles-en-brandsen-temas (leída 21/12/2026: cinco sitios de Brandsen; día de campo en Campo Brandsen con asado, juegos y merienda; paseo por Jeppener, pueblo rural con casco histórico y casas antiguas; Museo y Casa de la Cultura para el patrimonio local)",
+  "https://www.campo-brandsen.com.ar/dia-de-campo-cerca-de-buenos-aires.php (sitio oficial, leída 22/12/2026: día de campo con almuerzo de asado, merienda y juegos, en el km 38,500 de la Ruta 215; los días, sábados, domingos y feriados, salen de El Día)"
  ],
  "fotos": {
   "br1": {
@@ -51,7 +52,7 @@
    "k": "uno",
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Uno: un día de campo, con asado, juegos y merienda."
+   "texto": "Uno: los findes y feriados, día de campo sobre la Ruta 215, con asado, juegos y merienda."
   },
   {
    "k": "dos",
@@ -376,14 +377,14 @@
   "tiktok": {
    "rate": "+20%",
    "bloques": [
-    "¿Sin auto? Desde Constitución, un pueblo ferroviario, en tren.",
-    "Brandsen. Roca a Alejandro Korn y de ahí el tren. Tres planes.",
-    "Uno: día de campo, con asado y juegos.",
+    "¿Sin auto? Desde Constitución te vas en tren a un pueblo ferroviario.",
+    "Brandsen. El Roca hasta Alejandro Korn, y ahí otro tren. Tres planes.",
+    "Uno: los findes y feriados, día de campo, con asado y juegos.",
     "Dos: Jeppener, la estación siguiente. Casco histórico y casas antiguas.",
     "Tres: el museo, con la historia del pueblo.",
-    "Pocos trenes: mirá el horario antes de salir.",
-    "Guardalo y comentá con quién te vas.",
-    "Brandsen, sin auto. chehagamos punto com"
+    "Hay pocos trenes: mirá el horario antes de salir.",
+    "¿Con quién te vas?",
+    "chehagamos punto com"
    ]
   },
   "youtube": {
@@ -400,7 +401,7 @@
     },
     {
      "k": "uno",
-     "texto": "Uno: un día de campo, con asado, juegos y merienda.",
+     "texto": "Uno: los findes y feriados, día de campo sobre la Ruta 215, con asado, juegos y merienda.",
      "minBeats": 4
     },
     {

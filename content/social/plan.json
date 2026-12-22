@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-22T15:39:42.617Z",
+ "fetchedAt": "2026-12-22T18:39:25.791Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -63,14 +63,14 @@
      "stem": "2026-12-25",
      "molde": "ciudad-numeros",
      "rol": "rinde",
-     "motivo": "rinde 1.19 (1 = promedio; 9 piezas)"
+     "motivo": "rinde 1.15 (1 = promedio; 10 piezas)"
     },
     {
      "hora": "15:30",
      "stem": "2026-12-25-6",
      "molde": "gratis-y-bueno",
      "rol": "rinde",
-     "motivo": "rinde 2.02 (1 = promedio; 4 piezas)"
+     "motivo": "rinde 2.04 (1 = promedio; 4 piezas)"
     },
     {
      "hora": "18:30",
@@ -84,7 +84,7 @@
      "stem": "2026-12-25-8",
      "molde": "sin-sufrir",
      "rol": "rinde",
-     "motivo": "rinde 1.06 (1 = promedio; 9 piezas)"
+     "motivo": "rinde 1.07 (1 = promedio; 9 piezas)"
     },
     {
      "hora": "22:00",

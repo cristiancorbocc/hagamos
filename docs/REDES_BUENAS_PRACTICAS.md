@@ -111,6 +111,47 @@ mapa; nunca un esquema de referencia.
 | Pinterest | 2:3 (1000×1500) | Título ≤ 100, descripción ≤ 500 | `pinterest.mjs` |
 | Las 5 de video | 1080×1920 | Duración de 3 a 90 s, lo que aceptan todas a la vez | `calidad.mjs` frena el video fuera de rango |
 
+### Cómo se cuenta en cada red (dueño, 22/12/2026)
+
+«No es sólo cortar por cortar u olvidarse las referencias. El relato tiene que mantenerse.» Un mismo tema, un guion por
+red. En todas: nombre completo del lugar en la primera frase, barrio, el dato con su aclaración y el remate.
+
+| Red | La persona viene a… | Cómo se cuenta | Qué se deja afuera | Cierre |
+|---|---|---|---|---|
+| Instagram (y Facebook, mismo video) | descubrir y pasarle el plan a alguien | Promesa útil → 3 paradas claras → resumen para guardar | Contexto largo | Guardalo o mandáselo a alguien concreto |
+| TikTok | entretenerse; se va en 2 s | Empieza por lo más raro o discutible, una idea por frase y el remate antes del final | Paradas enteras si no entran, nunca media frase | Pregunta que se responde en comentarios; vuelve al inicio |
+| YouTube Shorts | buscar y entender | Dice en voz alta lo que se busca (lugar + barrio) y suma un porqué o un dato más de la misma fuente | Chistes internos y apuro | Suscribite o mirá el próximo |
+| Facebook (texto) | leer y opinar | Todo el dato en el texto, con el link y una pregunta concreta | Jerga y exceso de hashtags | Pregunta |
+| Threads | conversar | Una observación con el dato y una pregunta; se entiende sin video | El anuncio («nuevo video») | Pregunta abierta |
+| Pinterest | planificar y guardar para más adelante | No hay relato: título que se busca + foto que da ganas + lista o dato útil, válido todo el año | Voz, moda del día, fechas que vencen | «Ver la lista» o «Leé la guía», a la página exacta |
+
+**Vigente desde el 23/12/2026 (dueño, 22/12/2026: «queda de ahora para adelante… hasta que sigan cayendo aprendizajes y
+seguir iterando»).** Es el punto de partida, no una ley. Cómo cambia:
+- **Cuándo:** los lunes, al escribir los «Ajustes de la semana por red» (`BRIEF_AGENTE.md`), con los datos de cada red
+  (`LEARNINGS.md`, «Cortes por red» y «Aprendizaje por red»; Pinterest, guardados y clics cuando los pines sean públicos).
+- **Con qué:** al menos 6 piezas de esa red con 24 h o más medidas. Con menos se anota como pista y no se toca la tabla.
+- **Cuánto:** un solo cambio por red por semana, para saber qué lo causó. Si a la semana siguiente empeora, se vuelve atrás.
+- **Qué no se itera:** la veracidad, el nombre completo del lugar y que cada versión se entienda sola.
+- **Dónde se anota:** se corrige la fila de esta tabla y se suma una línea acá abajo: fecha, red, qué cambió y el número que lo respalda.
+
+Historial de cambios de esta tabla:
+- 22/12/2026 · todas · primera versión, por criterio del dueño y prácticas de cada red; todavía sin cortes propios medidos.
+
+**Prueba antes de subir:** leer solo ese guion, sin ver los otros. Si falta un nombre, un lugar o el porqué de un dato, se
+reescribe. Ejemplo: «En 2016 hallaron restos arqueológicos» (mal, ¿dónde?) → «Y cerca hallaron, en 2016, restos arqueológicos».
+
+### Pinterest: control de cada pin (dueño, 22/12/2026)
+
+«Material a la altura del producto.» Estrategia completa en `docs/PINTEREST_ESTRATEGIA.md`.
+1. Vertical 2:3 (1000×1500) y foto real, nítida y con ganas de ir; la guía lleva foto de un lugar que está en la guía.
+2. Lo que se busca, en los primeros 20 a 25 caracteres del título (lo que muestra el feed según el celular); tope 100.
+3. Descripción natural con la búsqueda y los nombres; no se ve en el feed, pero Pinterest la usa para decidir a quién mostrarlo.
+4. Texto de la imagen corto y con aire; «Buenos Aires» no se parte en dos renglones; marca visible, sin tapar la foto.
+5. Link a la página exacta que cumple lo que promete el pin.
+6. Nada de «los mejores» ni superlativos sin fuente oficial; ningún dato que venza.
+7. Texto alternativo que diga qué se ve.
+Fuente (oficial, leída 22/12/2026): ayuda de Pinterest, «Review Pin specs» (https://help.pinterest.com/en/article/review-pin-specs).
+
 ### Links limpios y medidos (09/12/2026, dueño)
 
 Dueño: «Quedan horribles las utms en el link de las bios, ¿no hay otra forma?». Vale para todo link que se lee:

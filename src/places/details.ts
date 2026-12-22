@@ -2173,7 +2173,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   },
   'kona-corner': {
     about: 'Kōnā Corner está en Castañeda 1899, en Belgrano. Time Out cuenta que ofrece un omakase de cócteles: una secuencia de siete tragos pensada como una degustación, al estilo de los restaurantes japoneses. Es una propuesta de coctelería de autor más íntima y pensada para quien quiere probar sin elegir.',
-    tip: 'Conviene reservar si querés el recorrido completo de tragos. Confirmá días y horarios en la fuente.',
+    tip: 'También tiene una sala privada de karaoke, ideal para grupos de cinco a diez: se reserva aparte de la mesa.',
     source: 'https://www.timeout.com/es/buenos-aires/bares/mejores-bares',
   },
   'elepeve': {
@@ -4156,6 +4156,81 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     about: 'Malvón ocupa una casona del siglo XIX en Villa Crespo y todavía parece una casa: espejos, cuadros, sillones y un patio con enredaderas. Tiene panadería y pastelería propias, almuerzos, meriendas y un brunch que se sirve los fines de semana y feriados. Es de esos lugares para ir sin apuro y quedarse charlando.',
     tip: 'Para el brunch del domingo conviene llegar temprano. Si hay sol, pedí el patio.',
     source: 'https://www.instagram.com/malvonba/',
+  },
+  'w-karaoke': {
+    about: 'W Karaoke es un noraebang, el karaoke al estilo coreano: cada grupo reserva su sala, con su propia decoración y buen sonido, y canta sin público. Hay salas para pocos amigos y otras para festejos de hasta 25 personas. Está en un pasaje lleno de restaurantes coreanos, y la carta sigue esa línea: ramen, mandu y pollo picante.',
+    tip: 'Reservá con varios días de anticipación. Podés cenar antes en alguno de los restaurantes del pasaje.',
+    source: 'https://www.instagram.com/w.karaoke.ba/',
+  },
+  'mp3-norebang': {
+    about: 'MP3 Norebang empezó recibiendo sobre todo a la comunidad coreana de Flores y se abrió al resto de la ciudad cuando el Gangnam Style se hizo famoso, en 2012. Tiene salas privadas para grupos de hasta 15 o 25 personas, así que solo te escuchan tus amigos. También hay comida y bebida a la carta.',
+    tip: 'Es solo para mayores de 18. Conviene ir en grupo, porque se alquila la sala entera.',
+    source: 'https://www.instagram.com/mp3.norebang/',
+  },
+  'mastropueblo-karaoke': {
+    about: 'Mastropueblo es un clásico para cantar en Colegiales, casi en el límite con Belgrano. Acá no hay salas privadas: se sube al escenario y el salón acompaña. El catálogo pasa las 2.500 canciones, de rock nacional a cumbia y pop. También sirve cenas y tragos, y es habitual encontrarse con cumpleaños y despedidas en las otras mesas.',
+    tip: 'Abre los fines de semana y entran unas 90 personas: reservá si van en grupo.',
+    source: 'https://mastropueblo.com/m/',
+  },
+  'kenis-bar': {
+    about: 'Keni’s es de los pocos bares porteños donde el karaoke es el plan principal. Tiene un salón grande con escenario, y el que quiere sube a cantar frente a las mesas. Organiza noches temáticas y, cuando termina la ronda de canciones, sube la música y se arma baile. Es una salida sin vueltas para ir con amigos.',
+    tip: 'Antes de ir, fijate en su Instagram qué noche temática toca y si hay que reservar.',
+    source: 'https://www.instagram.com/kenis.bar/',
+  },
+  'kronopios-cantobar': {
+    about: 'Kronopios es un bar pensado para festejar. La noche arranca con las mesas reservadas, sigue con karaoke en el escenario, con pantalla gigante y miles de canciones, y termina con música para bailar. Lo eligen mucho para cumpleaños y despedidas, así que el clima es de fiesta y casi siempre se sube a cantar de a varios.',
+    tip: 'Va mejor en grupo y con reserva. Si buscás una noche tranquila, no es este lugar.',
+    source: 'https://kronopios.com.ar/karaoke-en-buenos-aires-kronopios-cantobar/',
+  },
+  'orno-pizzeria': {
+    about: 'Orno es una pizzería y cantina italiana en la esquina que en los años 80 fue La Esquina del Sol, un pub donde tocaron Sumo, Soda Stereo y los Redondos. Hace pizzas napolitanas y también al estilo Detroit, más altas y crocantes. Algunas noches hay karaoke: anotás tu canción en un papel y te llaman al escenario.',
+    tip: 'El karaoke no es todas las semanas: mirá la agenda en su Instagram. Arriba está CIMA, su terraza.',
+    source: 'https://www.lanacion.com.ar/revista-lugares/fue-reducto-del-rock-nacional-y-hoy-es-una-pizzeria-el-detalle-secreto-con-que-le-rinde-tributo-a-su-nid06022024/',
+  },
+  furaibo: {
+    about: 'Furaibo es restaurante, casa de té y templo budista a la vez. Ocupa una de las casas más antiguas de la ciudad, ambientada como un templo japonés, con jardines zen. Se va sobre todo por el ramen, que es la especialidad, aunque también hay sushi y otros platos tradicionales. Pocos lugares del Centro te sacan tanto de Buenos Aires.',
+    tip: 'Recorré la casa antes de sentarte. Si te interesan las ceremonias del té, consultá por la agenda.',
+    source: 'https://www.instagram.com/furaiboba/',
+  },
+  'musgo-palermo': {
+    about: 'Musgo es el restaurante que Konstantin Voronin y Ksenia Romantsova abrieron en mayo de 2024, después de emigrar desde Rusia. Llaman Patagandi a su cocina: cordero, langostinos y merluza negra de la Patagonia, salsas y cocciones de Asia y la estética simple de los países escandinavos. Los platos son chicos y se comparten, y también hay menú por pasos.',
+    tip: 'Si querés conocerlo sin hacer una cena larga, los fines de semana sirven brunch.',
+    source: 'https://www.canal26.com/turismo/2026/12/02/en-2024-dos-rusos-abrieron-un-restaurante-en-buenos-aires-dos-anos-despues-ofrecen-un-menu-de-ocho-pasos-con-sabores-de-la-patagonia-y-un-nuevo-concepto-gastronomico/',
+  },
+  'querida-rosa': {
+    about: 'Querida Rosa abrió en octubre de 2023 en Villa Crespo, con una ambientación que recuerda la casa de una abuela armenia. En la mesa hay mante, spanakopita, subereg y un chipá con basterma, que mezcla dos mundos. El café se prepara sobre arena caliente y después te pueden leer la borra. Algunos fines de semana la comida termina en baile.',
+    tip: 'Pedí el café en la arena aunque no te leas la borra: ver cómo lo hacen es parte del plan.',
+    source: 'https://www.instagram.com/queridarosacafe/',
+  },
+  'nani-cocina-armenia': {
+    about: 'En Naní, Natalia Demirdjian cocina recetas propias y otras heredadas de su madre. Son platos caseros y abundantes: sarma caliente, que son hojas de parra rellenas, lehmeyun, esa masa fina con carne especiada, y baklava de pistacho para el final. Queda en Villa Crespo, el barrio con más mesas armenias de la ciudad, en un salón moderno y tranquilo.',
+    tip: 'Pedí varias entradas para compartir antes de elegir un principal: ahí está lo mejor de la carta.',
+    source: 'https://www.instagram.com/nanicocinaarmenia/',
+  },
+  'kefi-estiatorio': {
+    about: 'Kéfi es un estiatorio, la palabra griega para un restaurante de comida casera. Lo abrieron en agosto de 2022 dos familias argentinas de origen griego, con una ambientación que recuerda a las islas. La carta empieza por los platitos para compartir, como el tzatziki, los dolmades y la fava, y sigue con musaca, pastitsio y souvlaki.',
+    tip: 'Armá la mesa con varios platitos y dejá lugar para un postre con yogur griego.',
+    source: 'https://www.instagram.com/kefi.estiatorio/',
+  },
+  'el-horno-de-medio-oriente': {
+    about: 'El Horno de Medio Oriente es una de las panaderías árabes más antiguas de Buenos Aires. Funciona desde 1977 en una esquina de San Cristóbal y la llevan descendientes de sirios. Hay diez variedades de empanadas, sfija, lehmeyun y hummus, y del lado dulce, mamul y lokum, unos bombones de pétalos de rosa. Se puede llevar o comer en las pocas mesas.',
+    tip: 'Suele haber mucha gente cerca del mediodía. Llevate una cajita de dulces surtidos para la merienda.',
+    source: 'https://www.instagram.com/elhornodemediooriente/',
+  },
+  'la-conga-once': {
+    about: 'La Conga es el restaurante de una familia que llegó desde Trujillo, en Perú, a fines de los años 90. Tiene tres salones grandes en la zona de Once y aun así suele haber que esperar. Los platos son para compartir: ceviche, arroces chaufa, pollo frito y postres como el suspiro limeño. Algunos viernes hay música en vivo y la noche se estira.',
+    tip: 'Con un plato suelen comer dos o tres personas: pedí de a poco. Se entra por orden de llegada.',
+    source: 'https://www.instagram.com/lacongaresto/',
+  },
+  'la-catedral-del-pisco': {
+    about: 'La Catedral del Pisco recorre casi todo el mapa de la comida peruana: papas a la huancaína, anticuchos, ceviches, causas, caldos y pollo a las brasas. Está en el Abasto, el barrio con más restaurantes de esa colectividad. Como el nombre lo adelanta, la barra trabaja con pisco en versiones clásicas y también en tragos de la casa.',
+    tip: 'La carta es larguísima: si van varios, pidan un ceviche, unos anticuchos y algo de arroz para compartir.',
+    source: 'https://www.timeout.com/es/buenos-aires/donde-comer-comida-peruana-restaurantes-nikkei',
+  },
+  'ronconcon-caballito': {
+    about: 'Ronconcon junta en una sola carta sabores de Venezuela, Colombia, Perú, México y Argentina. Hay arepas, patacones con carne mechada, ceviche y yuca frita, y postres como la torta de auyama, que es de zapallo. Es una buena opción en Caballito para probar varias cocinas de la región sin moverse de la mesa, con cócteles y clima de encuentro entre amigos.',
+    tip: 'Conviene ir con ganas de compartir: los platos se disfrutan más si cada uno elige uno distinto.',
+    source: 'https://www.instagram.com/ronconcon.ba/',
   },
 };
 

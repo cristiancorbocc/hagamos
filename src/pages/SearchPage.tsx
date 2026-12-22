@@ -8,10 +8,12 @@ import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, occ
 import { momentosDe } from '../events/times';
 import { addDays, todayInBuenosAires } from '../events/importer';
 import { LUGARES_DE_NOCHE, aciertos, interpretar, normalizar, quitarTrozo, terminoParaMedir, type Interpretacion } from '../search/interpretar';
+import { corregir, crearVocabulario, type Vocabulario } from '../search/corregir';
 import { PLACES, placePath } from '../places/places';
 import { placeImage } from '../places/paths';
 import { eventPhoto } from '../photos/eventPhoto';
 import type { CardImage } from '../photos/referencia';
+import { PlanesDeRescate } from '../components/PlanesDeRescate';
 import { PhotoScope } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
@@ -77,6 +79,19 @@ const BARRIOS: readonly string[] = [...new Set([...PLACES.map((p) => p.barrio), 
 
 /** Lee la búsqueda como pregunta (dueño, 21/12/2026). Ver src/search/interpretar.ts. */
 export const interpretarBusqueda = (q: string, today: string) => interpretar(q, BARRIOS, today);
+
+/** Las palabras que existen en el sitio: se arman una vez, con la primera búsqueda. */
+let vocabulario: Vocabulario | null = null;
+/** La búsqueda con los errores de tipeo corregidos, o null si está bien escrita (UX-03, 22/12/2026). */
+export function corregirBusqueda(q: string): string | null {
+  vocabulario ??= crearVocabulario(
+    BARRIOS,
+    [...PLACES.map((p) => p.name), ...AGENDA_EVENTS.flatMap((e) => [e.title, e.venue ?? ''])],
+    [...PLACES.map((p) => `${p.why} ${p.kind} ${p.zone}`), ...AGENDA_EVENTS.map((e) => `${e.description} ${e.category}`), ...visiblePosts(false).map((p) => `${p.title} ${p.description} ${p.query}`)],
+  );
+  return corregir(q, vocabulario);
+}
+
 /**
  * Sugerencias mientras escribís (07/12/2026): barrios, tipos de lugar e intenciones. Se completan con un toque y
  * ahorran tipear en el celular. Solo palabras que existen en el sitio.
@@ -338,8 +353,13 @@ export function SearchPage() {
   // Texto nuevo, filtros nuevos: el barrio de la búsqueda anterior puede no existir en esta.
   const setQ = (texto: string) => setBusqueda({ q: texto, barrio: '', tipo: '', ver: [] });
   const today = todayInBuenosAires();
-  const interp = interpretarBusqueda(q, today);
-  const encontrados = q.trim().length > 1 ? searchSite(q, catalog, today, interp) : [];
+  // Errores de tipeo: se busca la frase corregida y se avisa. `literal` es la frase que la persona pidió tal cual.
+  const [literal, setLiteral] = useState('');
+  const corregida = q.trim().length > 3 && literal !== q ? corregirBusqueda(q) : null;
+  const conCorreccion = corregida ? searchSite(corregida, catalog, today) : [];
+  const mostrada = conCorreccion.length > 0 ? corregida! : q;
+  const interp = interpretarBusqueda(mostrada, today);
+  const encontrados = mostrada !== q ? conCorreccion : q.trim().length > 1 ? searchSite(q, catalog, today, interp) : [];
   const filtro = filtrarResultados(encontrados, busqueda.barrio, busqueda.tipo);
   const { groups } = filtro;
   const barrioOk = filtro.barrio !== null;
@@ -351,7 +371,7 @@ export function SearchPage() {
     q.trim().length > 1 && todos === 0
       ? interp.chips
           .map((c) => {
-            const sin = quitarTrozo(q, c.trozo);
+            const sin = quitarTrozo(mostrada, c.trozo);
             const n = sin.length > 1 ? searchSite(sin, catalog, today).reduce((m, g) => m + g.items.length, 0) : 0;
             return { clave: c.clave, etiqueta: c.etiqueta, q: sin, n };
           })
@@ -385,7 +405,7 @@ export function SearchPage() {
     // existen en GA4: label (texto), where (barrio), when, momento, tipo y free.
     if (q.trim().length < 2) return;
     const t = setTimeout(() => {
-      const i = interpretarBusqueda(q, today);
+      const i = interpretarBusqueda(mostrada, today);
       trackEvent(todos > 0 ? 'site_search' : 'no_results', {
         content_type: 'search',
         results: todos,
@@ -404,7 +424,7 @@ export function SearchPage() {
     }, 1200);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- today cambia solo a medianoche
-  }, [q, todos, leida]);
+  }, [q, mostrada, todos, leida]);
 
   return (
     <div className="search-page">
@@ -432,6 +452,14 @@ export function SearchPage() {
           ))}
         </p>
       )}
+      {mostrada !== q && (
+        <p className="search-correccion" role="status">
+          Mostramos resultados de <strong>“{mostrada.trim()}”</strong>.{' '}
+          <button type="button" className="link-button" onClick={() => setLiteral(q)} data-ev="site_search" data-ev-label="tal_cual">
+            Buscar “{q.trim()}” tal cual
+          </button>
+        </p>
+      )}
       {q.trim().length > 1 && interp.chips.length > 0 && (
         <div className="search-entendimos" role="group" aria-label="Lo que entendimos">
           <span className="search-entendimos-titulo">Entendimos:</span>
@@ -440,7 +468,7 @@ export function SearchPage() {
               key={c.clave}
               type="button"
               className="btn btn--chip search-entendimos-chip"
-              onClick={() => setQ(quitarTrozo(q, c.trozo))}
+              onClick={() => setQ(quitarTrozo(mostrada, c.trozo))}
               aria-label={`${c.etiqueta}. Sacar de la búsqueda`}
               data-ev="site_search"
               data-ev-label={`sacar_${c.clave}`}
@@ -455,7 +483,7 @@ export function SearchPage() {
           {todos === 0
             ? interp.chips.length
               ? 'No encontramos nada con todo eso junto. Probá sacando una parte:'
-              : 'No encontramos nada con esas palabras. Probá con menos palabras o con un barrio.'
+              : 'No encontramos nada con esas palabras. Probá con otra, o mirá lo que hay hoy:'
             : total === todos
               ? `${total} ${total === 1 ? 'resultado' : 'resultados'}`
               : `${total} de ${todos} resultados${filtro.barrio ? ` · ${filtro.barrio.nombre}` : ''}${filtro.tipo ? ` · ${filtro.tipo.nombre}` : ''}`}
@@ -505,6 +533,7 @@ export function SearchPage() {
           ))}
         </p>
       )}
+      {leida && q.trim().length > 1 && todos === 0 && <PlanesDeRescate today={today} donde="buscar" />}
       {/* Lugares y agenda con miniatura (dueño, 07/12/2026): se reconocen de un vistazo. Fotos sin repetir por búsqueda. */}
       <PhotoScope key={q.trim()}>
         {groups.map((g) => {

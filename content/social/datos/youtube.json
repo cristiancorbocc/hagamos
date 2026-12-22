@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-22T16:53:22.833Z",
+  "fetchedAt": "2026-12-22T18:53:03.025Z",
   "account": {
     "viewCount": "14869",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "121"
+    "videoCount": "122"
   },
   "videos": [
+    {
+      "id": "OU1qAAjqHBU",
+      "title": "Palacio de Aguas Corrientes en números: 300 mil piezas #Shorts",
+      "publishedAt": "2026-12-22T18:37:51Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "k-B8G8gBA84",
       "title": "¿Mito o verdad? 3 datos de la Pirámide de Mayo, Buenos Aires #Shorts",
@@ -34,7 +45,7 @@
       "title": "¿Mito o verdad porteño? 3 datos para la sobremesa #Shorts",
       "publishedAt": "2026-12-22T01:00:41Z",
       "privacy": "public",
-      "viewCount": "1",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -45,7 +56,7 @@
       "title": "San Isidro sin auto: 3 planes en tren desde Retiro #Shorts",
       "publishedAt": "2026-12-21T23:37:39Z",
       "privacy": "public",
-      "viewCount": "10",
+      "viewCount": "15",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +67,7 @@
       "title": "3 planes que se terminan esta semana en Buenos Aires #Shorts",
       "publishedAt": "2026-12-21T21:34:46Z",
       "privacy": "public",
-      "viewCount": "25",
+      "viewCount": "30",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +78,7 @@
       "title": "El Edificio Kavanagh en números: 120 metros en Retiro #Shorts",
       "publishedAt": "2026-12-21T18:35:04Z",
       "privacy": "public",
-      "viewCount": "33",
+      "viewCount": "36",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts",
       "publishedAt": "2026-12-21T15:31:05Z",
       "privacy": "public",
-      "viewCount": "88",
+      "viewCount": "102",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -133,7 +144,7 @@
       "title": "El Puente de la Mujer en números: 170 metros y gira 90 grados #Shorts",
       "publishedAt": "2026-12-20T18:33:48Z",
       "privacy": "public",
-      "viewCount": "206",
+      "viewCount": "207",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "131",
       "likeCount": "2",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "6R6NHlExFF4",
-      "title": "¿MALBA o Bellas Artes? Sábado de museo #Shorts",
-      "publishedAt": "2026-12-19T15:31:51Z",
-      "privacy": "public",
-      "viewCount": "28",
-      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

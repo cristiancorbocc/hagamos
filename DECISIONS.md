@@ -1,10 +1,25 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Redes: el MARQ con nombre completo en los cortes del 24/12 (22/12/2026, regla del dueño del 22/12 en `BRIEF_AGENTE.md`: «El nombre completo, siempre»)
+## Redes: los cortes reescritos del 24/12 a la cola (22/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
-- Revisados los 18 videos del 24/12 con la regla: solo el de las 18:30 (`2026-12-24-7`, molde «¿Mito o verdad?») no la cumple en TikTok («Tres del MARQ») ni en YouTube («Tres cosas del MARQ», sin dónde queda). El Cabildo (20:30) ya dice «Cabildo… sobre la Plaza de Mayo» en las tres versiones; los demás moldes no son de un solo lugar.
-- Cambio propuesto (rama `redes/marq-nombre-24-12`, espera el sí del dueño): la primera frase de TikTok y YouTube dice «Museo de Arquitectura y Diseño» (nombre de la fuente de la pieza). Para no pasar los topes se acortaron el cierre de los dos («chehagamos punto com») y una frase de YouTube («el antiguo tanque de Retiro»). Estimado con lo medido el 22/12: TikTok ~31 s (tope 35), YouTube ~42 s (tope 45). Se borraron sus dos videos para que el robot los rearme.
-- No se agregó `"nombre"`: con el campo puesto, el control exige el nombre también al principal, que dice «del MARQ, en Retiro» y ya está en la cola. El cartel del gancho («3 DATOS DEL MARQ») es común a las tres versiones y no se tocó.
+- El commit 1fcd6a6 (otra sesión del dueño, 22/12) reescribió los TikTok de 24, 24-4, 24-6, 24-7 y 24-8 y borró sus videos de `salida/`. El robot rearmó 24-4, 24-6, 24-7 y 24-8; el de 24 quedó cancelado en la corrida de las 15:03. Como `moldes-auto.yml` solo pasa a la cola lo que falta en `public/redes/v/`, la cola seguía con los TikTok viejos.
+- Arreglo (rama `redes/marq-nombre-24-12`, PR 69, espera el sí del dueño): se sacan de `public/redes/v/` esos 5 TikTok viejos para que el robot copie los nuevos.
+- Regla del nombre completo (dueño 22/12): el YouTube de 18:30 abría con «Tres cosas del MARQ», sin dónde queda. Ahora dice «del MARQ, en Retiro», como el principal y el TikTok que dejó la otra sesión; para no pasar los 45 s su cierre queda en «chehagamos punto com». Se borró su video para que se rearme. Los cambios del 23/12 son de la otra sesión y no se tocaron.
+
+## Veracidad, un guion por red y Pinterest (22/12/2026, dueño)
+
+- **Veracidad:** «Absolutamente todo tiene que estar verificado con fuentes oficiales en principio… la veracidad forma parte del posicionamiento de marca». Orden de fuentes y qué hacer sin oficial: `docs/PRINCIPIOS.md`, «Verdad».
+- **Un guion por red:** «Adapta las guías a cada red social para que no queden solamente cortadas». Causa: la guía pedía «2 o 3 bloques menos» y «recortá del final». Ahora: `docs/REDES_BUENAS_PRACTICAS.md`, «Cómo se cuenta en cada red», `BRIEF_AGENTE.md` punto 9 y `video-por-red.json` (`relato`).
+- **Rige desde el 23/12** («queda de ahora para adelante») y se itera los lunes con datos: mínimo 6 piezas medidas, un cambio por red por semana, anotado en el historial de esa sección.
+- **23/12 12:30:** sale «Museo del Mate o Museo Simik» (no se pudo confirmar que el Simik siga abierto; dueño: «Cambiala por reserva») y entra «¿De qué barrio es?» (Casa Rosada, Kavanagh y Congreso), con fuentes de Turismo de la Ciudad y el mapa oficial de barrios. Sin «casi todos lo erran»: nadie lo midió.
+- **Reescritos:** TikTok de las 6 piezas del 23/12 y de 5 del 24/12; Brandsen dice que el día de campo es findes y feriados sobre la Ruta 215; Plaza Mafalda, sin «cubos» (la fuente no lo dice); Micaela Bastidas, «más de cinco hectáreas» (son 5,4).
+- **Pinterest:** «tener material a la altura del producto». Guías con foto real, más aire y sin superlativos; control de cada pin en el mismo doc. Los pines siguen en el entorno de prueba (no los ve el público) hasta que Pinterest apruebe el acceso estándar pedido el 09/12.
+
+## Redes: el nombre completo del lugar en cada versión (22/12/2026, dueño: «Tiene que ser identificada»)
+
+- Causa: el guion corto de TikTok de las 12:30 se escribió aparte y decía «¿Pasás por la Pirámide?»; el cartel tampoco decía cuál.
+- Hecho: rearmado (33,7 s) y reenviado a la bandeja a las 13:53. Mismo arreglo en el TikTok de las 15:30 y en la reserva del Monumento de los Españoles.
+- Regla y control: `docs/REDES_MOLDES.md` (lista de control, punto 3; y cómo reenviar un TikTok). El control por código rige desde el 26/12 para no frenar piezas ya armadas.
 
 ## Redes: cortes de TikTok del jueves 24/12 (22/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
@@ -85,6 +100,8 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
   oficial del barrio, +61 fotos miradas una por una; Chacarita y Boedo, +81. El barrio tampoco se hereda de una calle (87 corregidas).
   El banco de redes también sirve a la web (dueño, 22/12): si hay foto real del lugar, reemplaza a la ilustrativa; 24 fichas cambiadas.
   Segunda tanda: 53 más, buscando por coordenadas, categoría y nombre de archivo en Commons. Se compara la dirección: quedaron afuera un Teatro Broadway de Rosario y sedes viejas. Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
+  Tercera tanda: 12 más y fuentes nuevas para la web además de Commons: buenosaires.gob.ar (CC BY 2.5 AR) y Flickr con licencia libre, siempre con página, autor y licencia. turismo.buenosaires.gob.ar no aclara licencia: no se usa sin permiso escrito.
+  Planes: 90 fotos más de salas (bancos `sala-*` con `elegidas`), distintas de las de las fichas porque la exacta sigue siendo única en el sitio. Nada de recitales de otra banda.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 

@@ -19,6 +19,7 @@ import {
   listas,
   pinBase,
   pinDeEscapada,
+  fotosDeGuia,
   pinDeGuia,
   pinDeLista,
   pinDeLugar,
@@ -27,6 +28,7 @@ import {
   pinReady,
   pinToken,
   renderPin,
+  sinPartir,
   porDia,
   sinEfimero,
   tableroDe,
@@ -62,6 +64,20 @@ describe('Pinterest: pines propios (no copia de las otras redes)', () => {
   it('sin crédito o sin foto exacta del lugar, no hay pin', () => {
     expect(pinDeLugar(lugar, undefined)).toBeNull();
     expect(pinDeLugar({ ...lugar, photo: 'https://www.chehagamos.com/fotos/pool/ref-museo-1.webp' }, cred)).toBeNull();
+  });
+
+  it('guía con foto: usa la de un lugar que la guía enlaza y lo dice en el texto alternativo (dueño, 22/12/2026)', () => {
+    const c = { file: 'x.jpg', author: 'Ana', license: 'CC BY 4.0' };
+    const lugares = new Map([['moderno', { id: 'moderno', name: 'Museo Moderno', photo: 'https://www.chehagamos.com/lugares/moderno.webp' }]]);
+    const fotos = fotosDeGuia('ver /lugares/moderno, /lugares/sin-foto y /escapadas/punta-indio; de nuevo /lugares/moderno', lugares, { moderno: c }, { 'punta-indio': c });
+    expect(fotos.map((x: { foto: string }) => x.foto)).toEqual(['/lugares/moderno.webp', '/escapadas/punta-indio.webp']);
+    const p = conLink(pinDeGuia(guia, 'a', null, fotos[0]));
+    expect(p.alt).toContain('Foto de Museo Moderno');
+    expect(pinProblems(p)).toEqual([]);
+  });
+
+  it('«Buenos Aires» no se parte en dos renglones', () => {
+    expect(sinPartir('Parrillas en Buenos Aires')).toBe('Parrillas en Buenos\u00a0Aires');
   });
 
   it('guía: pin tipográfico; en inglés va al tablero para turistas; de temporada, a su tablero', () => {

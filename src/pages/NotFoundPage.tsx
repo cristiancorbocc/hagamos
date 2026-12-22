@@ -1,5 +1,7 @@
 import { Albus } from '../components/Albus';
 import { PageHeading } from '../components/PageHeading';
+import { PlanesDeRescate } from '../components/PlanesDeRescate';
+import { todayInBuenosAires } from '../events/importer';
 import { isEnglishPath } from '../i18n/langSwitch';
 import { Link, useRouter } from '../router';
 
@@ -31,13 +33,18 @@ export function NotFoundPage() {
   return (
     <div>
       <PageHeading title="Esta página no existe" />
-      <p>Fijate que el link esté completo.</p>
+      <p>Fijate que el link esté completo, o buscá lo que querías ver.</p>
+      {/* Formulario común del navegador: anda igual aunque el JavaScript no haya cargado (UX-10). */}
+      <form role="search" className="search-form" action="/buscar" method="get">
+        <label htmlFor="buscar-404" className="visually-hidden">
+          ¿Qué buscás?
+        </label>
+        <input id="buscar-404" type="search" name="q" placeholder="Un barrio, un lugar o un plan" autoComplete="off" enterKeyHint="search" required />
+      </form>
+      <PlanesDeRescate today={todayInBuenosAires()} donde="404" />
       <div className="button-row">
-        <Link to="/" className="btn btn--primary">
+        <Link to="/" className="btn btn--secondary">
           Ir al inicio
-        </Link>
-        <Link to="/ideas" className="btn btn--secondary">
-          Buscar un plan
         </Link>
       </div>
       <div className="albus-asoma" aria-hidden="true">

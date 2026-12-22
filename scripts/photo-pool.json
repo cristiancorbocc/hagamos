@@ -20,9 +20,16 @@
     "Teatro Colón Buenos Aires interior",
     "Teatro Colón sala"
    ],
-   "count": 6,
+   "count": 11,
    "exclude": [
     "Argentina - Buenos Aires - Teatro Colón (Editatón).JPG"
+   ],
+   "elegidas": [
+    "Argentina-01832 - Colón Theatre (49004686688).jpg",
+    "Angiebrizuelacolon.jpg",
+    "Buenos Aires Opera House, 14th. Jan 2011 - Flickr - PhillipC.jpg",
+    "Buenos Aires Teatro Colon 2.jpg",
+    "Argentina-01828 - Colón Theatre (49005436327).jpg"
    ]
   },
   "sala-san-martin": {
@@ -55,12 +62,18 @@
    "queries": [
     "Centro Cultural Recoleta"
    ],
-   "count": 3,
+   "count": 8,
    "exclude": [
-    "Centro Cultural Recoleta, Buenos Aires.jpg"
+    "Centro Cultural Recoleta, Buenos Aires.jpg",
+    "Centro cultural de Recoleta - panoramio.jpg"
    ],
    "elegidas": [
-    "CCRecoleta009.JPG"
+    "CCRecoleta009.JPG",
+    "CC Recoleta, De Noche foto 2.jpg",
+    "Centro Cultural Recoleta.jpg",
+    "Recoleta centrocultural interior y capilla.jpg",
+    "CCRecoleta006.JPG",
+    "Centro Cultural Recoleta, fachada.jpg"
    ]
   },
   "sala-planetario": {
@@ -93,9 +106,12 @@
    "queries": [
     "Movistar Arena Buenos Aires"
    ],
-   "count": 3,
+   "count": 4,
    "exclude": [
     "Esports at movistar arena buenosaires.jpg"
+   ],
+   "elegidas": [
+    "Movistar Arena junio de 2025 - BugWarp 01.jpg"
    ]
   },
   "sala-la-rural": {
@@ -122,6 +138,289 @@
     "Argentina 2010 17.jpg",
     "Monumentoaltoro.jpg",
     "Rural Society Argentina.jpg"
+   ]
+  },
+  "sala-konex": {
+   "queries": [],
+   "count": 4,
+   "elegidas": [
+    "Ciudad Konex.jpg",
+    "Participantes del Media Party Buenos Aires 2025.jpg",
+    "Patio de la Ciudad Cultural Konex durante la Media Party Buenos Aires 2025.jpg",
+    "Konex.JPG"
+   ]
+  },
+  "sala-paseo-la-plaza": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Sala Pablo Picaso - Paseo La Plaza (2).jpg"
+   ]
+  },
+  "sala-vorterix": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Presentación Piedra que late 01.jpg"
+   ]
+  },
+  "sala-la-trastienda": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "La Trastienda Club.jpg"
+   ]
+  },
+  "sala-metropolitan": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Teatro Metropolitan en Avenida Corrientes (avenida de la Ciudad de Buenos Aires).jpg"
+   ]
+  },
+  "sala-opera": {
+   "queries": [],
+   "count": 4,
+   "elegidas": [
+    "Teatro Opera - panoramio (1).jpg",
+    "Teatro Ópera (teatro de la Ciudad de Buenos Aires, Argentina).jpg",
+    "Night Bs As.JPG",
+    "Marquesina del Teatro Ópera.jpg"
+   ]
+  },
+  "sala-gran-rex": {
+   "queries": [],
+   "count": 4,
+   "elegidas": [
+    "Frecuencias Gran Rex 01.jpg",
+    "Así lo ven los artistas.jpg",
+    "Fachada del Gran Rex.jpg",
+    "Gran Rex 3.JPG"
+   ]
+  },
+  "sala-multiteatro": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Fachada del Multiteatro, uno de los complejos teatrales más importantes de la avenida Corrientes en Buenos Aires.jpg"
+   ]
+  },
+  "sala-cooperacion": {
+   "queries": [],
+   "count": 4,
+   "elegidas": [
+    "Buenos Aires - Centro Cultural de la Cooperación - 20071215a.jpg",
+    "Centro Cultural de Cooperación (escalera a PB).JPG",
+    "Centro Cultural de Cooperación (escalera a subsuelo).JPG",
+    "Centro Cultural de Cooperación (hall).JPG"
+   ]
+  },
+  "sala-coliseo": {
+   "queries": [],
+   "count": 3,
+   "elegidas": [
+    "SALA - PH. ENRICO FANTONI3232.jpg",
+    "SALA - PH. ENRICO FANTONI3434.jpg",
+    "HALL Y FOYER - PH. ENRICO FANTONI3.jpg"
+   ]
+  },
+  "sala-biblioteca-nacional": {
+   "queries": [],
+   "count": 8,
+   "elegidas": [
+    "Biblioteca Nacional Mariano Moreno - Buenos Aires, Argentina.jpg",
+    "Biblioteca Nacional Mariano Moreno (Argentina) - Vista Plaza del Lector.jpg",
+    "Biblioteca Nacional \"Mariano Moreno\" 01.jpg",
+    "Biblioteca Nacional Buenos Aires.JPG",
+    "Biblioteca Nacional \"Mariano Moreno\".jpg",
+    "Biblioteca Nacional Argentina (5357935691).jpg",
+    "Biblioteca nacional de Argentina 1 - panoramio.jpg",
+    "Biblioteca Nacional de la República Argentina 01.jpg"
+   ]
+  },
+  "sala-museo-del-cine": {
+   "queries": [],
+   "count": 4,
+   "elegidas": [
+    "Museo del Cine Pablo Ducrós Hicken.jpg",
+    "Museo del Cine Pablo Ducrós Hicken entrada interior.JPG",
+    "Museo del Cine argentino 02.jpg",
+    "Museo del Cine argentino 07.jpg"
+   ]
+  },
+  "sala-bellas-artes": {
+   "queries": [],
+   "count": 3,
+   "elegidas": [
+    "Museo Nacional de Bellas Artes - panoramio.jpg",
+    "Museo Nacional de Bellas Artes (5459451161).jpg",
+    "Museo Nacional de Bellas Artes (5460063022).jpg"
+   ]
+  },
+  "sala-malba": {
+   "queries": [],
+   "count": 6,
+   "elegidas": [
+    "Fachada MALBA.jpg",
+    "MALBA-interior-TM.jpg",
+    "Milla Museos MALBA.jpg",
+    "Estructura superior del Malba.JPG",
+    "MALBA facade.JPG",
+    "Malba - panoramio.jpg"
+   ]
+  },
+  "sala-alvear-palace": {
+   "queries": [],
+   "count": 3,
+   "elegidas": [
+    "Comedor Alvear Palace Hotel.jpg",
+    "Alvear Palace Hotel. 11-02-2025 (1).jpg",
+    "Buenos Aires - Avenida Alvear - 20090104-r.jpg"
+   ]
+  },
+  "sala-faena": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Faena El Molino Buenos Aires.jpg"
+   ]
+  },
+  "sala-four-seasons": {
+   "queries": [],
+   "count": 3,
+   "elegidas": [
+    "Four Seasons Hotel Buenos Aires, Palacio Álzaga Unzué, La Mansión.jpg",
+    "Four Seasons Hotel Buenos Aires.jpg",
+    "Buenos Aires Four Seasons Hotel gardens.jpg"
+   ]
+  },
+  "sala-amia": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "AMIA-Monumentos.jpg"
+   ]
+  },
+  "sala-xirgu": {
+   "queries": [],
+   "count": 9,
+   "elegidas": [
+    "Casal de Catalunya - Teatro Margarita Xirgu.jpg",
+    "Escenarios teatrales.jpg",
+    "Casal de Catalunya - San Telmo, Buenos Aires.jpg",
+    "Casal de Catalunya - Escalera Central.jpg",
+    "20161203 175256 Sol L.jpg",
+    "Frente CASAL CATALUNYA.jpg",
+    "Fusiondefachadas.jpg",
+    "Insignia del Casal de Catalunya.jpg",
+    "Cielo - Sol L.jpg"
+   ]
+  },
+  "sala-glorieta-belgrano": {
+   "queries": [],
+   "count": 2,
+   "elegidas": [
+    "Evento de El Eternauta en las Barrancas de Belgrano, Mayo 2025 - (3).jpg",
+    "La dama del cántaro, Louis Sauvageau.jpg"
+   ]
+  },
+  "sala-palacio-ceci": {
+   "queries": [],
+   "count": 2,
+   "elegidas": [
+    "Palacio Ceci.jpg",
+    "Palacio Ceci, Villa Devoto 2026 14.jpg"
+   ]
+  },
+  "sala-tramway": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Tranvia de Buenos Aires Beatrice Murch 19 (14127837658).jpg"
+   ]
+  },
+  "sala-parque-centenario": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Lago del Parque Centenario 2.jpg"
+   ]
+  },
+  "sala-parque-patricios": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "DefPuebloCABA - Barrio Parque de los Patricios (4).jpg"
+   ]
+  },
+  "sala-ecoparque": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "CABA - Palermo - Lago del Jardín Zoológico.jpg"
+   ]
+  },
+  "sala-parque-rivadavia": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Parque Rivadavia - Monumento 02.JPG"
+   ]
+  },
+  "sala-la-biela": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "La Biela 1060140.JPG"
+   ]
+  },
+  "sala-autodromo": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "TC2000 200 km of Buenos Aires, 8 october 2023 05.jpg"
+   ]
+  },
+  "sala-teatro-alvear": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Richard in an empty theater.jpg"
+   ]
+  },
+  "sala-proa": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Barrio de La Boca (6777321100).jpg"
+   ]
+  },
+  "sala-homero-manzi": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Detalles de la Esquina Homero Manzi.JPG"
+   ]
+  },
+  "sala-ateneo": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Yenny Ateneo Grand Splendid.jpg"
+   ]
+  },
+  "sala-viejo-almacen": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "El Viejo Almacén de Buenos Aires.jpg"
+   ]
+  },
+  "sala-angelitos": {
+   "queries": [],
+   "count": 1,
+   "elegidas": [
+    "Cafe de Los Angelitos salon.jpg"
    ]
   },
   "teatro": {

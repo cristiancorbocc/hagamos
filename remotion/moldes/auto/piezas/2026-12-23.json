@@ -1,278 +1,435 @@
 {
  "stem": "2026-12-23",
- "molde": "a-o-b",
+ "molde": "de-que-barrio",
  "tipo": "segmentos",
- "componente": "duelo",
+ "componente": "barrio",
  "musica": {
   "fuente": "incompetech",
-  "titulo": "Danger Storm",
-  "credito": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  "titulo": "Funk Game Loop",
+  "credito": "Música: «Funk Game Loop», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
  "rate": "+18%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-del-mate (leída 21/12/2026: sobre las avenidas de Mayo y Rivadavia, justo al lado del Café Tortoni, en el edificio donde funcionó el Bazar Inglés; más de 10.000 mates antiguos, de piezas de los siglos XVIII y XIX a diseños contemporáneos)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-fotogr%C3%A1fico-simik (leída 21/12/2026: Museo Fotográfico Simik, funciona desde febrero de 2002 en el local del Bar Palacio; la evolución de la fotografía y las cámaras; libre y gratuito; lo creó y dirige el fotógrafo Alejandro Simik)"
+  "https://turismo.buenosaires.gob.ar/es/atractivo/casa-de-gobierno-casa-rosada (oficial, releída 22/12/2026: Balcarce 50)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/edificio-kavanagh (oficial, releída 22/12/2026: Retiro, inaugurado en 1936, 120 metros, fue el más alto de la Ciudad y de Sudamérica)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/congreso-nacional (oficial, releída 22/12/2026: sede del Poder Legislativo, inaugurado en 1906)",
+  "https://data.buenosaires.gob.ar/dataset/barrios (límites oficiales; comprobado por coordenadas el 21/12/2026)"
  ],
  "fotos": {
+  "r1": {
+   "file": "Argentina-01804 - Casa Rosada (49005439407).jpg"
+  },
+  "r2": {
+   "file": "Casa Rosada, Buenos Aires, Argentina.jpg"
+  },
+  "r3": {
+   "file": "Patio de las Palmeras, Casa Rosada1.jpeg"
+  },
+  "k1": {
+   "file": "27102018- DSC0932.jpg"
+  },
+  "k2": {
+   "file": "Edificio Kavanagh, Buenos Aires (26065500007).jpg"
+  },
   "c1": {
-   "file": "Museo del Mate, Buenos Aires 08.jpg"
+   "file": "2019 Buenos Aires - Cúpula del Palacio del Congreso.jpg"
   },
   "c2": {
-   "file": "Museo del Mate, Septiembre de 2026 - 01.jpg"
-  },
-  "c3": {
-   "file": "Museo del Mate, Buenos Aires 06.jpg"
-  },
-  "v1": {
-   "file": "Museo Fotográfico Simik 1.jpg"
+   "file": "Congreso de la Nacion - Perspectiva.jpg"
   }
  },
  "segmentos": [
   {
    "k": "intro",
-   "at": 0,
+   "at": 0.05,
    "pad": 0.05,
    "gap": 0.3,
-   "texto": "¿Museo del Mate o Museo Simik? Dos museos raros para tu tarde. Elegí bando. Sin tibios."
+   "texto": "¿De qué barrio es? Tres íconos porteños. ¿Cuántos ubicás?"
   },
   {
-   "k": "a",
-   "gap": 0.3,
-   "minBeats": 8,
-   "texto": "A: El Museo del Mate, al lado del Tortoni. Más de diez mil mates antiguos, en el viejo Bazar Inglés."
+   "k": "c1",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Primera: la Casa Rosada."
   },
   {
-   "k": "b",
-   "gap": 0.3,
-   "minBeats": 8,
-   "texto": "B: El Museo Simik, en Chacarita. Cámaras de fotos de todas las épocas, adentro de un bar, y gratis."
-  },
-  {
-   "k": "duelo",
-   "gap": 0.5,
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
    "minBeats": 6,
-   "texto": "Mates contra cámaras. Centro contra barrio."
+   "texto": "Monserrat. El límite es Rivadavia, y queda del lado sur."
   },
   {
-   "k": "porteno",
-   "gap": 0.35,
+   "k": "c2",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Segunda: el edificio Kavanagh."
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
    "minBeats": 6,
-   "texto": "¿Qué porteño sos? Si siempre armás la ronda, sos A. Si no salís sin sacar una foto, sos B."
+   "texto": "Retiro. Es de 1936 y fue el más alto de Sudamérica."
+  },
+  {
+   "k": "c3",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Tercera, la más difícil: el Congreso."
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Balvanera. Congreso es una zona, no un barrio oficial."
   },
   {
    "k": "fin",
    "pad": 0.15,
    "gap": 0.35,
-   "minBeats": 5,
-   "texto": "Comentá A o B. Y defendé tu bando."
+   "minBeats": 4,
+   "texto": "Mandáselo a quien va a errar en todas."
   },
   {
    "k": "cierre",
    "cierre": true,
    "pad": 0,
-   "texto": "Los dos, en un toque. chehagamos punto com"
+   "texto": "Más juegos porteños en chehagamos punto com"
   }
  ],
- "drop": "@b",
+ "drop": "@v1",
  "corte": {
-  "gancho": {
-   "a": [
-    "¿EL",
-    "MATE"
+  "loop": 9.6,
+  "albus": "lupa",
+  "intro": {
+   "lineas": [
+    "¿DE QUÉ BARRIO ES?",
+    "¿CUÁNTOS UBICÁS?"
    ],
-   "b": [
-    "¿O LAS",
-    "CÁMARAS?"
-   ],
-   "enB": "@intro:Simik",
-   "tTibios": "@intro:Sin",
-   "sello": "SIN TIBIOS"
+   "tiempos": [
+    "@intro:De",
+    "@intro:Cuántos"
+   ]
   },
-  "lados": [
+  "items": [
    {
-    "letra": "A",
-    "nombre": [
-     "MUSEO DEL",
-     "MATE"
+    "lugar": "LA CASA ROSADA",
+    "opciones": [
+     "PUERTO MADERO",
+     "MONSERRAT",
+     "SAN NICOLÁS"
     ],
-    "tNombre": "@a:Mate",
-    "ilustrativa": false,
-    "t": "@a",
-    "fin": "@b",
-    "chips": [
+    "correcta": 1,
+    "geo": "Monserrat",
+    "punto": [
+     -34.60808,
+     -58.37028
+    ],
+    "datos": [
+     "AL SUR DE RIVADAVIA",
+     "YA ES MONSERRAT"
+    ],
+    "polaroid": {
+     "src": "@foto:r2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.252
+     },
+     "credito": "@credito:r2"
+    },
+    "planos": [
      {
-      "t": "+10.000 MATES",
-      "en": "@a:diez"
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.1
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.42,
+       "w": 0.084
+      },
+      "credito": "@credito:r2"
      },
      {
-      "t": "JUNTO AL TORTONI",
-      "en": "@a:Tortoni"
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.2
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.168
+      },
+      "credito": "@credito:r1"
      },
      {
-      "t": "BAZAR INGLÉS",
-      "en": "@a:Bazar"
+      "src": "@foto:r3",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.6
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.504
+      },
+      "credito": "@credito:r3"
+     },
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.302
+      },
+      "credito": "@credito:r1"
      }
     ],
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tClave": "@v1:Rivadavia",
+    "tFin": "@c2",
+    "veredicto": "VERDAD",
+    "titular": [
+     "LA CASA ROSADA"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "EL KAVANAGH",
+    "opciones": [
+     "RETIRO",
+     "RECOLETA",
+     "SAN NICOLÁS"
+    ],
+    "correcta": 0,
+    "geo": "Retiro",
+    "punto": [
+     -34.59533,
+     -58.37475
+    ],
+    "datos": [
+     "RASCACIELOS DE 1936",
+     "120 METROS DE ALTO"
+    ],
+    "polaroid": {
+     "src": "@foto:k2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:k2"
+    },
+    "planos": [
+     {
+      "src": "@foto:k1",
+      "a": {
+       "x": 0.62,
+       "y": 0.4,
+       "w": 0.2
+      },
+      "b": {
+       "x": 0.62,
+       "y": 0.37,
+       "w": 0.168
+      },
+      "credito": "@credito:k1"
+     },
+     {
+      "src": "@foto:k2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.3
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.252
+      },
+      "credito": "@credito:k2"
+     },
+     {
+      "src": "@foto:k1",
+      "a": {
+       "x": 0.6,
+       "y": 0.6,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.6,
+       "y": 0.57,
+       "w": 0.42
+      },
+      "credito": "@credito:k1"
+     },
+     {
+      "src": "@foto:k2",
+      "a": {
+       "x": 0.5,
+       "y": 0.55,
+       "w": 0.68
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.52,
+       "w": 0.571
+      },
+      "credito": "@credito:k2"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tClave": "@v2:1936",
+    "tFin": "@c3",
+    "veredicto": "VERDAD",
+    "titular": [
+     "EL KAVANAGH"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "EL CONGRESO",
+    "opciones": [
+     "MONSERRAT",
+     "SAN NICOLÁS",
+     "BALVANERA"
+    ],
+    "correcta": 2,
+    "geo": "Balvanera",
+    "punto": [
+     -34.60978,
+     -58.39257
+    ],
+    "datos": [
+     "CONGRESO ES UNA ZONA",
+     "EL BARRIO ES BALVANERA"
+    ],
+    "polaroid": {
+     "src": "@foto:c1",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.42,
+      "w": 0.588
+     },
+     "credito": "@credito:c1"
+    },
     "planos": [
      {
       "src": "@foto:c1",
       "a": {
        "x": 0.5,
-       "y": 0.55,
-       "w": 0.7
+       "y": 0.35,
+       "w": 0.3
       },
       "b": {
        "x": 0.5,
-       "y": 0.52,
-       "w": 0.588
+       "y": 0.32,
+       "w": 0.252
       },
       "credito": "@credito:c1"
      },
      {
       "src": "@foto:c2",
       "a": {
-       "x": 0.3,
-       "y": 0.5,
-       "w": 0.42
+       "x": 0.4,
+       "y": 0.4,
+       "w": 0.4
       },
       "b": {
-       "x": 0.3,
-       "y": 0.47,
-       "w": 0.353
+       "x": 0.4,
+       "y": 0.37,
+       "w": 0.336
       },
       "credito": "@credito:c2"
      },
      {
-      "src": "@foto:c3",
+      "src": "@foto:c1",
       "a": {
        "x": 0.5,
        "y": 0.5,
-       "w": 0.4
+       "w": 0.6
       },
       "b": {
        "x": 0.5,
        "y": 0.47,
-       "w": 0.336
+       "w": 0.504
       },
-      "credito": "@credito:c3"
-     }
-    ]
-   },
-   {
-    "letra": "B",
-    "nombre": [
-     "MUSEO",
-     "SIMIK"
-    ],
-    "tNombre": "@b:Simik",
-    "ilustrativa": false,
-    "t": "@b",
-    "fin": "@duelo",
-    "chips": [
-     {
-      "t": "CHACARITA",
-      "en": "@b:Chacarita"
+      "credito": "@credito:c1"
      },
      {
-      "t": "EN UN BAR",
-      "en": "@b:bar"
-     },
-     {
-      "t": "GRATIS",
-      "en": "@b:gratis"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:v1",
+      "src": "@foto:c2",
       "a": {
        "x": 0.5,
        "y": 0.5,
-       "w": 0.5
+       "w": 0.68
       },
       "b": {
        "x": 0.5,
-       "y": 0.46,
-       "w": 0.42
+       "y": 0.47,
+       "w": 0.571
       },
-      "credito": "@credito:v1"
-     },
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.4,
-       "y": 0.4,
-       "w": 0.34
-      },
-      "b": {
-       "x": 0.4,
-       "y": 0.36,
-       "w": 0.286
-      },
-      "credito": "@credito:v1"
-     },
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.6,
-       "y": 0.55,
-       "w": 0.36
-      },
-      "b": {
-       "x": 0.6,
-       "y": 0.51,
-       "w": 0.302
-      },
-      "credito": "@credito:v1"
+      "credito": "@credito:c2"
      }
-    ]
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tClave": "@v3:zona",
+    "tFin": "@fin",
+    "veredicto": "VERDAD",
+    "titular": [
+     "EL CONGRESO"
+    ],
+    "prueba": "colores"
    }
   ],
-  "duelo": {
-   "t": "@duelo",
-   "filas": [
-    {
-     "a": "MATES",
-     "b": "CÁMARAS",
-     "enA": "@duelo:Mates",
-     "enB": "@duelo:cámaras"
-    },
-    {
-     "a": "CENTRO",
-     "b": "BARRIO",
-     "enA": "@duelo:Centro",
-     "enB": "@duelo:barrio"
-    }
-   ]
-  },
-  "porteno": {
-   "t": "@porteno",
-   "a": [
-    "ARMÁS LA",
-    "RONDA"
-   ],
-   "b": [
-    "SACÁS LA",
-    "FOTO"
-   ],
-   "enA": "@porteno:A",
-   "enB": "@porteno:B"
-  },
   "fin": {
    "t": "@fin",
    "lineas": [
-    "COMENTÁ",
-    "A O B"
+    "MANDÁSELO A",
+    "QUIEN VA A ERRAR"
    ]
   },
   "web": {
    "voz": "",
    "desde": "@desde",
    "lineas": [
-    "Los dos,",
-    "en un toque"
+    "Más juegos",
+    "porteños"
    ],
    "marca": "@marca"
   }
@@ -283,63 +440,64 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Museo del Mate o Museo Simik? Sin tibios."
+     "texto": "¿De qué barrio es? Tres íconos porteños. ¿Cuántos ubicás?"
     },
     {
-     "k": "a",
-     "texto": "A: el del Mate, al lado del Tortoni. Diez mil mates en el viejo Bazar Inglés."
+     "k": "c1",
+     "minBeats": 3,
+     "texto": "La Casa Rosada."
     },
     {
-     "k": "b",
-     "texto": "B: el Simik, en Chacarita. Cámaras, adentro de un bar, gratis."
+     "k": "v1",
+     "minBeats": 5,
+     "texto": "Monserrat. El límite es Rivadavia, y queda del lado sur."
     },
     {
-     "k": "duelo",
-     "texto": "Mates contra cámaras. Centro contra barrio."
+     "k": "c2",
+     "minBeats": 3,
+     "texto": "El edificio Kavanagh."
     },
     {
-     "k": "porteno",
-     "texto": "¿Qué porteño sos? La ronda, A. La foto, B."
+     "k": "v2",
+     "minBeats": 5,
+     "texto": "Retiro. Es de 1936 y fue el más alto de Sudamérica."
+    },
+    {
+     "k": "c3",
+     "minBeats": 3,
+     "texto": "El Congreso."
+    },
+    {
+     "k": "v3",
+     "minBeats": 5,
+     "texto": "Balvanera. Congreso es una zona, no un barrio."
     },
     {
      "k": "fin",
-     "texto": "Comentá A o B."
+     "minBeats": 2,
+     "texto": "¿Cuántos ubicaste?"
     },
     {
      "k": "cierre",
-     "texto": "¿Mate o Simik? chehagamos punto com"
+     "texto": "chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+16%",
+   "rate": "+10%",
    "segmentos": [
     {
-     "k": "a",
-     "texto": "A: El Museo del Mate, al lado del Tortoni. Más de diez mil mates antiguos, en el viejo Bazar Inglés.",
-     "minBeats": 6
-    },
-    {
-     "k": "b",
-     "texto": "B: El Museo Simik, en Chacarita. Cámaras de fotos de todas las épocas, adentro de un bar, y gratis.",
-     "minBeats": 6
+     "k": "intro",
+     "texto": "¿De qué barrio es? Tres íconos porteños. ¿Cuántos ubicás?"
     },
     {
      "k": "fin",
-     "texto": "Comentá A o B. Suscribite y mirá el próximo.",
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "Mandáselo a quien va a errar y suscribite."
     },
     {
      "k": "cierre",
-     "texto": "Más lugares así en chehagamos punto com"
-    },
-    {
-     "k": "duelo",
-     "minBeats": 4
-    },
-    {
-     "k": "porteno",
-     "minBeats": 4
+     "texto": "Más juegos en chehagamos punto com"
     }
    ]
   }
