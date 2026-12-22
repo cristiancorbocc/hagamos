@@ -7,6 +7,8 @@
 - Los videos que sube el robot no disparan otra corrida: a las 09:45 los del 24/12 estaban armados en `salida/` pero ninguno en `public/redes/v/`.
 - 22/12 09:55: se despachó Moldes automáticos a mano (run 51062789779) y a las 10:02 pasó a la cola los 6 principales, los 6 de YouTube y los TikTok de `2026-12-24-3` y `-4` (commit 0a2bf4c). Los otros 4 TikTok entran cuando se sume este arreglo.
 - Pendiente (abierto desde el 21/12): que la rutina revise las marcas de cada corte antes de escribir la pieza. Sumarlo a `validate.mjs` tal cual frenaría la cola entera del día en `moldes-auto.yml`, no solo el corte.
+- 22/12 11:41: con el arreglo en main, el robot armó los 4 TikTok (entre 25 y 30 s) y una corrida manual (run 51082692827) los pasó a la cola: quedan los 18 videos del 24/12.
+
 ## Drive lleno y paquete para replicar en otra provincia (22/12/2026, dueño: «Ok. Pero debe ser actualizado con todas las mejoras que venimos haciendo»)
 
 - Causa: el respaldo diario copiaba `.git`, que pasó de 5 a 10,6 GB en 5 días; con 16,2 GB no entraba en los 15 GB de la cuenta (Drive + Gmail).
