@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-22T21:32:58.127Z",
+  "fetchedAt": "2026-12-22T21:49:31.470Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 88,
     "follows_count": 2,
-    "media_count": 129
+    "media_count": 130
   },
   "media": [
+    {
+      "id": "17918730480561895",
+      "caption": "¿Sin plan para esta semana? Tres cosas que se terminan y no vuelven.\n\nMiércoles 23: la última función de Disney Celebra, en el Movistar Arena (Villa Crespo).\nDo",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhRBwCltzJy/",
+      "timestamp": "2026-12-22T21:33:38+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18132428908661953",
       "caption": "¿Cuántas piezas cubren la fachada del Palacio de Aguas Corrientes? ¡Más de 300 mil!\n\nAdentro hay doce tanques de hierro, en tres pisos. Se inauguró en 1894 y de",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 22,
-        "views": 35,
+        "reach": 24,
+        "views": 37,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 4077,
-        "ig_reels_video_view_total_time": 97857
+        "ig_reels_avg_watch_time": 3864,
+        "ig_reels_video_view_total_time": 100488
       }
     },
     {
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 83,
-        "views": 97,
+        "reach": 87,
+        "views": 100,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6300,
-        "ig_reels_video_view_total_time": 560728
+        "ig_reels_avg_watch_time": 6464,
+        "ig_reels_video_view_total_time": 601175
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 568,
-        "views": 615,
+        "reach": 570,
+        "views": 618,
         "saved": 5,
         "shares": 18,
         "total_interactions": 38,
-        "ig_reels_avg_watch_time": 5795,
-        "ig_reels_video_view_total_time": 3297696
+        "ig_reels_avg_watch_time": 5787,
+        "ig_reels_video_view_total_time": 3316172
       }
     },
     {
@@ -71,12 +89,12 @@
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
         "reach": 256,
-        "views": 319,
+        "views": 320,
         "saved": 0,
         "shares": 1,
         "total_interactions": 10,
-        "ig_reels_avg_watch_time": 19576,
-        "ig_reels_video_view_total_time": 5305271
+        "ig_reels_avg_watch_time": 19509,
+        "ig_reels_video_view_total_time": 5306481
       }
     },
     {
@@ -217,16 +235,16 @@
       "id": "18035718737870762",
       "caption": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966.\n\n1. Andá al Parque Tres de Febrero, sobre Av. Sarmiento y Belisario Roldán.",
       "comments_count": 2,
-      "like_count": 4,
+      "like_count": 5,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
         "reach": 200,
-        "views": 228,
+        "views": 229,
         "saved": 1,
         "shares": 1,
-        "total_interactions": 8,
+        "total_interactions": 9,
         "ig_reels_avg_watch_time": 5145,
         "ig_reels_video_view_total_time": 1085707
       },
@@ -363,24 +381,6 @@
         "total_interactions": 5,
         "ig_reels_avg_watch_time": 7891,
         "ig_reels_video_view_total_time": 1199555
-      }
-    },
-    {
-      "id": "18122148755038414",
-      "caption": "¿MALBA o Bellas Artes? Sábado de museo. Elegí sin vueltas.\n\nA: MALBA, en Palermo desde 2001, con arte latinoamericano.\nB: Bellas Artes, en Recoleta desde 1895, ",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhIp3yMMNqk/",
-      "timestamp": "2026-12-19T15:31:11+0000",
-      "insights": {
-        "reach": 113,
-        "views": 134,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4110,
-        "ig_reels_video_view_total_time": 485054
       }
     }
   ]

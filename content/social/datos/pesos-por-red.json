@@ -1688,14 +1688,14 @@
     },
     "Agenda": {
      "n": 1,
-     "seguidores": 31,
+     "seguidores": 30,
      "indice": 0.81
     }
    },
    "turnos": {
     "noche": {
      "n": 51,
-     "seguidores": 6245,
+     "seguidores": 6244,
      "indice": 1.01
     },
     "tarde": {
@@ -1997,7 +1997,7 @@
     },
     "se-termina × Agenda": {
      "n": 1,
-     "seguidores": 31,
+     "seguidores": 30,
      "indice": 0.81
     }
    }
