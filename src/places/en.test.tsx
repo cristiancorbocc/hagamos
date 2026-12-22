@@ -82,11 +82,11 @@ describe('lugares en inglés (/en/places)', () => {
     expect(screen.getByRole('link', { name: 'Skip to content' })).toBeInTheDocument();
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/en');
-    expect(screen.getByRole('link', { name: 'Ver en español' })).toHaveAttribute('href', '/lugares/teatro-colon');
+    expect(screen.getByRole('link', { name: 'ES, ver en español' })).toHaveAttribute('href', '/lugares/teatro-colon');
     document.body.innerHTML = '';
     renderAt('/lugares/teatro-colon');
     // Cabecera: a la guía en inglés; cuerpo de la ficha: a la misma ficha en inglés.
-    const links = await screen.findAllByRole('link', { name: 'Read in English' });
+    const links = await screen.findAllByRole('link', { name: /read in english/i });
     expect(links.map((a) => a.getAttribute('href')).sort()).toEqual(['/en', '/en/places/teatro-colon']);
     expect(screen.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
   });

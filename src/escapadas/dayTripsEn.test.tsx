@@ -170,7 +170,7 @@ describe('/en/day-trips: marco, SEO e idioma', () => {
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Day trips from Buenos Aires');
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getByRole('link', { name: 'Day trips' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Ver en español' })).toHaveAttribute('href', ESCAPADAS_PATH);
+    expect(screen.getByRole('link', { name: 'ES, ver en español' })).toHaveAttribute('href', ESCAPADAS_PATH);
     expect(otherLanguagePath(ESCAPADAS_PATH)).toBe(EN_DAY_TRIPS_PATH);
     expect(otherLanguagePath(escapadaPath('tigre'))).toBe(EN_DAY_TRIPS_PATH);
   });

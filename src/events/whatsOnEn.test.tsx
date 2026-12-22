@@ -159,7 +159,7 @@ describe('/en/whats-on: marco, SEO e idioma', () => {
     expect(await screen.findByRole('heading', { level: 1 }, { timeout: 5000 })).toHaveTextContent('What’s on in Buenos Aires this week');
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(within(nav).getByRole('link', { name: 'What’s on' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Ver en español' })).toHaveAttribute('href', '/agenda');
+    expect(screen.getByRole('link', { name: 'ES, ver en español' })).toHaveAttribute('href', '/agenda');
     expect(otherLanguagePath('/agenda')).toBe(EN_WHATS_ON_PATH);
     expect(otherLanguagePath('/agenda/este-finde')).toBe(EN_WHATS_ON_PATH);
   });

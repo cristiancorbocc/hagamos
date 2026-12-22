@@ -52,7 +52,7 @@ describe('recorridos en inglés (/en/walks)', () => {
     expect(screen.getByRole('link', { name: 'Leer en español' })).toHaveAttribute('href', '/recorridos/san-telmo-y-la-boca');
     // Parada con ficha en inglés → a la ficha en inglés.
     expect(within(document.body).getAllByRole('link', { name: 'Caminito' }).some((a) => a.getAttribute('href') === '/en/places/caminito')).toBe(true);
-    expect(screen.getByRole('link', { name: 'Ver en español' })).toHaveAttribute('href', '/recorridos/san-telmo-y-la-boca');
+    expect(screen.getByRole('link', { name: 'ES, ver en español' })).toHaveAttribute('href', '/recorridos/san-telmo-y-la-boca');
   });
 
   it('SEO: en inglés, con hreflang de ida y vuelta, en el sitemap y en llms.txt', () => {

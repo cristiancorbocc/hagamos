@@ -512,3 +512,9 @@
     display: none;
   }
 }
+
+/* "Ver en el mapa" al lado del conteo de Agenda y Lugares: siempre en un renglón (UX-04, 22/12/2026). */
+.results-mapa {
+  flex: none;
+  white-space: nowrap;
+}
