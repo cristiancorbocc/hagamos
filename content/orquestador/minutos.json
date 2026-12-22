@@ -1,25 +1,30 @@
 {
-  "generadoEn": "2026-12-21T07:47:26.977Z",
+  "generadoEn": "2026-12-22T15:32:48.101Z",
   "mes": "2026-12",
-  "total": 14569,
-  "corridas": 2745,
-  "proyeccionMes": 21507,
+  "total": 18097,
+  "corridas": 3044,
+  "proyeccionMes": 25500,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 6264,
-      "corridas": 858
+      "minutos": 7191,
+      "corridas": 932
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 3075,
-      "corridas": 729
+      "minutos": 3835,
+      "corridas": 819
     },
     {
       "nombre": "Redes",
-      "minutos": 1870,
-      "corridas": 464
+      "minutos": 2280,
+      "corridas": 501
+    },
+    {
+      "nombre": "Moldes automáticos",
+      "minutos": 1623,
+      "corridas": 118
     },
     {
       "nombre": "Avisar a buscadores",
@@ -27,29 +32,34 @@
       "corridas": 243
     },
     {
-      "nombre": "Moldes automáticos",
-      "minutos": 965,
-      "corridas": 85
+      "nombre": "Voces",
+      "minutos": 575,
+      "corridas": 136
     },
     {
-      "nombre": "Voces",
-      "minutos": 521,
-      "corridas": 124
+      "nombre": "Banco de Commons",
+      "minutos": 484,
+      "corridas": 6
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 323,
-      "corridas": 28
+      "minutos": 378,
+      "corridas": 31
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 198,
-      "corridas": 26
+      "minutos": 273,
+      "corridas": 30
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 113,
-      "corridas": 74
+      "minutos": 139,
+      "corridas": 99
+    },
+    {
+      "nombre": "Analytics diario",
+      "minutos": 76,
+      "corridas": 35
     },
     {
       "nombre": "Prueba de video",
@@ -57,19 +67,34 @@
       "corridas": 12
     },
     {
-      "nombre": "Analytics diario",
-      "minutos": 55,
-      "corridas": 31
+      "nombre": "Pistas de redes",
+      "minutos": 48,
+      "corridas": 20
     },
     {
-      "nombre": "Pistas de redes",
-      "minutos": 35,
-      "corridas": 17
+      "nombre": "Fotos de lugares",
+      "minutos": 24,
+      "corridas": 3
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 19,
-      "corridas": 16
+      "minutos": 21,
+      "corridas": 17
+    },
+    {
+      "nombre": "Resumen semanal",
+      "minutos": 16,
+      "corridas": 5
+    },
+    {
+      "nombre": "Banco sin créditos",
+      "minutos": 15,
+      "corridas": 4
+    },
+    {
+      "nombre": "Reporte semanal",
+      "minutos": 11,
+      "corridas": 5
     },
     {
       "nombre": "Fotos de escena (temporal)",
@@ -77,19 +102,9 @@
       "corridas": 3
     },
     {
-      "nombre": "Fotos de lugares",
-      "minutos": 8,
-      "corridas": 1
-    },
-    {
       "nombre": "Worker de fichas",
       "minutos": 8,
       "corridas": 8
-    },
-    {
-      "nombre": "Banco sin créditos",
-      "minutos": 7,
-      "corridas": 3
     },
     {
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
@@ -107,19 +122,9 @@
       "corridas": 2
     },
     {
-      "nombre": "Resumen semanal",
-      "minutos": 5,
-      "corridas": 3
-    },
-    {
       "nombre": "Remotion prueba",
       "minutos": 3,
       "corridas": 1
-    },
-    {
-      "nombre": "Reporte semanal",
-      "minutos": 3,
-      "corridas": 3
     },
     {
       "nombre": "Sonda de métricas de Meta",
