@@ -1,13 +1,13 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 20:34 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 20:49 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 13 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-22 12:30 | ¿Mito o verdad? | – | 80 | 0 / 0 / 0 | 1.3 % | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 557 | 4 / 18 / 0 | 6.3 % | – | – | – |
-| 2026-12-21 22:00 | ¿Mito o verdad? | – | 251 | 0 / 1 / 0 | 3.2 % | – | – | – |
+| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 19 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-22 12:30 | ¿Mito o verdad? | – | 82 | 0 / 0 / 0 | 1.2 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 558 | 4 / 18 / 0 | 6.3 % | – | – | – |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | 252 | 0 / 1 / 0 | 4.0 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 103 | 1 / 4 / 0 | 6.8 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 122 | 2 / 0 / 0 | 3.3 % | – | – | – |
 | 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 100 | 0 / 0 / 0 | 0.0 % | – | – | – |
