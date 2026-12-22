@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2263879,
+  "bitrate": 3797971,
   "seconds": 41.4,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Danger Storm», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-21T16:26:37.929Z",
+  "at": "2026-12-22T15:36:13.737Z",
   "ok": true,
   "problems": [],
-  "sha256": "f9a9d5f417660891cecc5010fdbc23c4473c6eaec909504aed05cf15ca2a53ec"
+  "sha256": "c7a232b85bcaaadbc9cc35c5178902b95566dd2d765d691ef498ccecb86a9f09"
 }

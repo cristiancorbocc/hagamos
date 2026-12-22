@@ -25,7 +25,7 @@
    "file": "Obras renovación Autódromo Galvez Buenos Aires.jpg"
   },
   "a4": {
-   "file": "Gran Premio Buenos Aires Shell 2025. Domingo. Carrera - 10.jpg"
+   "file": "Chevy de Juan María Traverso, campeón 1995, 1996 y 1997 (4).jpg"
   }
  },
  "segmentos": [
@@ -293,42 +293,42 @@
      {
       "src": "@foto:a4",
       "a": {
-       "x": 0.34,
+       "x": 0.47,
        "y": 0.5,
-       "w": 0.31
+       "w": 0.42
       },
       "b": {
-       "x": 0.34,
+       "x": 0.47,
        "y": 0.47,
-       "w": 0.29
+       "w": 0.353
       },
       "credito": "@credito:a4"
      },
      {
-      "src": "@foto:a4",
+      "src": "@foto:a2",
       "a": {
-       "x": 0.32,
+       "x": 0.68,
        "y": 0.5,
-       "w": 0.31
+       "w": 0.41
       },
       "b": {
-       "x": 0.32,
+       "x": 0.68,
        "y": 0.47,
-       "w": 0.29
+       "w": 0.344
       },
-      "credito": "@credito:a4"
+      "credito": "@credito:a2"
      },
      {
       "src": "@foto:a4",
       "a": {
-       "x": 0.34,
+       "x": 0.4,
        "y": 0.5,
-       "w": 0.31
+       "w": 0.4
       },
       "b": {
-       "x": 0.34,
+       "x": 0.4,
        "y": 0.47,
-       "w": 0.29
+       "w": 0.336
       },
       "credito": "@credito:a4"
      },
