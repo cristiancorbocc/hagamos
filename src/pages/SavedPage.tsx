@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import './SavedPage.css';
 import { Albus } from '../components/Albus';
 import { ClearData } from '../components/ClearData';
@@ -30,7 +30,25 @@ const FEEDBACK_LABEL: Record<Feedback, string> = {
   'not-for-us': 'Ni ahí',
 };
 
+const sinCambios = () => () => {};
+
+/**
+ * Lo guardado vive en este navegador: el HTML pre-armado no lo conoce. Hasta leerlo se dice que está cargando; antes
+ * decía “Todavía no guardaste ningún plan” aunque hubiera planes (auditoría UX-02, 22/12/2026).
+ */
 export function SavedPage() {
+  const leida = useSyncExternalStore(sinCambios, () => true, () => false);
+  return leida ? (
+    <MiLista />
+  ) : (
+    <div className="saved">
+      <PageHeading title="Mi lista" />
+      <p role="status">Cargando tu lista…</p>
+    </div>
+  );
+}
+
+function MiLista() {
   const { guest, catalog, markDone, backToLater, remove, setPhase, toggleBookmark } = useAppState();
   const today = todayInBuenosAires(new Date());
   const finde = miFinde(guest, AGENDA_EVENTS, PLACES, today);
@@ -72,28 +90,33 @@ export function SavedPage() {
   };
 
   const items = sortedItems(guest, active);
+  const hayIdeas = TABS.some((t) => sortedItems(guest, t.status).length > 0);
 
   return (
     <div className="saved">
       <PageHeading title="Mi lista" />
       <p className="lead lead--small">Se guardan solo en este dispositivo; no se sincronizan.</p>
 
-      <section aria-labelledby="mi-finde-title">
-        <h2 id="mi-finde-title" className="section-title">
-          Mi finde
-        </h2>
-        {!hayFinde ? (
-          <>
-            <p>
-              Tocá “Guardar” en cualquier actividad de la <Link to="/agenda">agenda</Link>, en un <Link to="/lugares">lugar</Link> o en una{' '}
-              <Link to="/escapadas">escapada</Link> y armá acá tu finde, ordenado por fecha.
-            </p>
-            <p>
-              ¿Sin ganas de buscar? <Link to="/arma-tu-salida">Armá tu salida</Link>: elegís cuándo, con quién y por dónde, y te la proponemos completa.
-            </p>
-          </>
-        ) : (
-          <>
+      {/* Una sola lista: sin nada guardado, un solo aviso; con planes, no se muestra un bloque de ideas en cero (UX-02). */}
+      {!hayFinde && !hayIdeas && (
+        <div className="empty-state">
+          <Albus pose="duerme" size={80} />
+          <p className="empty-title">Todavía no guardaste ningún plan.</p>
+          <p>
+            Tocá “+ Mi lista” en cualquier actividad de la <Link to="/agenda">agenda</Link>, en un <Link to="/lugares">lugar</Link> o en una{' '}
+            <Link to="/escapadas">escapada</Link> y aparece acá, ordenado por fecha.
+          </p>
+          <Link to="/arma-tu-salida" className="btn btn--primary">
+            Armá tu salida
+          </Link>
+          <Link to="/ideas" className="btn btn--quiet" onClick={() => setPhase('selector')}>
+            Ver ideas para hoy
+          </Link>
+        </div>
+      )}
+
+      {hayFinde && (
+        <section aria-label="Planes guardados">
             <p className="saved-share">
               <button type="button" className="btn btn--secondary" onClick={abrirSalida} data-ev="salida_open" data-ev-label="desde_guardadas">
                 Armar una salida con esto<span className="visually-hidden"> (recorrido, WhatsApp y votación con las primeras 5)</span>
@@ -177,11 +200,14 @@ export function SavedPage() {
                 </ul>
               </details>
             )}
-          </>
-        )}
-      </section>
+        </section>
+      )}
 
-      <h2 className="section-title">Planes</h2>
+      {hayIdeas && (
+        <section aria-labelledby="mis-ideas-title">
+          <h2 id="mis-ideas-title" className="section-title">
+            Ideas
+          </h2>
 
       <div role="tablist" aria-label="Listas" className="tabs">
         {TABS.map((tab, index) => {
@@ -220,23 +246,8 @@ export function SavedPage() {
           <div className="empty-state">
             <Albus pose="duerme" size={80} />
             <p className="empty-title">
-              {active === 'saved'
-                ? hayFinde
-                  ? 'Todavía no tenés ideas guardadas para después.'
-                  : 'Todavía no guardaste ningún plan.'
-                : 'Todavía no marcaste ningún plan como hecho.'}
+              {active === 'saved' ? 'No te quedan ideas para después.' : 'Todavía no marcaste ninguna idea como hecha.'}
             </p>
-            <p>
-              {hayFinde
-                ? 'Lo que guardaste de la agenda, los lugares y las escapadas está arriba, en Mi finde. Acá van las ideas que dejes para después.'
-                : 'Cuando un plan te cope, tocá “Guardar” y aparece acá.'}
-            </p>
-            <Link
-              to="/arma-tu-salida"
-              className="btn btn--primary"
-            >
-              Armá tu salida
-            </Link>
             <Link
               to="/ideas"
               className="btn btn--quiet"
@@ -300,6 +311,8 @@ export function SavedPage() {
           </ul>
         )}
       </div>
+        </section>
+      )}
 
       <InstallApp />
 

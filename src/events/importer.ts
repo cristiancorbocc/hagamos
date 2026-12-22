@@ -411,18 +411,24 @@ const overlaps = (a: AgendaEvent, b: AgendaEvent) => a.start <= b.end && b.start
 /** El lugar sin la sala: lo que va antes de "·" o de un paréntesis ("Teatro Colón · Salón Dorado" → "teatro colon"). */
 const lugarBase = (venue: string | null | undefined) => titleKey((venue ?? '').split(/[·(]/)[0] ?? '');
 
-/** ¿Todas las palabras de `corta` están en `larga`? */
-const palabrasDentro = (corta: string, larga: string) => {
-  const enLarga = new Set(larga.split(' '));
-  return corta.split(' ').every((p) => enLarga.has(p));
+/** Un texto comparable con sus palabras ya separadas. */
+type Clave = { texto: string; lista: readonly string[]; palabras: ReadonlySet<string> };
+const clave = (texto: string): Clave => {
+  const lista = texto.split(' ');
+  return { texto, lista, palabras: new Set(lista) };
 };
 
+/** Título y lugar de una actividad, listos para comparar: se calculan una vez por actividad, no una vez por par. */
+type Claves = { titulo: Clave; lugar: Clave };
+const clavesDe = (e: AgendaEvent): Claves => ({ titulo: clave(titleKey(e.title)), lugar: clave(lugarBase(e.venue)) });
+
+/** ¿Todas las palabras de `corta` están en `larga`? */
+const palabrasDentro = (corta: Clave, larga: Clave) => corta.lista.every((p) => larga.palabras.has(p));
+
 /** Mismo lugar aunque una fuente sume la sala o el nombre completo ("Palacio Libertad" y "Palacio Libertad Domingo F. Sarmiento"). */
-const mismoLugar = (a: AgendaEvent, b: AgendaEvent) => {
-  const la = lugarBase(a.venue);
-  const lb = lugarBase(b.venue);
-  if (!la || !lb) return false;
-  return la.length <= lb.length ? palabrasDentro(la, lb) : palabrasDentro(lb, la);
+const mismoLugar = (a: Clave, b: Clave) => {
+  if (!a.texto || !b.texto) return false;
+  return a.texto.length <= b.texto.length ? palabrasDentro(a, b) : palabrasDentro(b, a);
 };
 
 /**
@@ -432,20 +438,21 @@ const mismoLugar = (a: AgendaEvent, b: AgendaEvent) => {
  * sábado, o "Atardecer en el Colón" y "Atardecer en el Teatro Colón". Una muestra de meses y una feria de un día con
  * el mismo nombre en la misma sala siguen siendo dos planes (empiezan lejos).
  */
-export const mismoPlan = (a: AgendaEvent, b: AgendaEvent) => {
+export const mismoPlan = (a: AgendaEvent, b: AgendaEvent) => mismoPlanConClaves(a, clavesDe(a), b, clavesDe(b));
+
+/** `mismoPlan` con las claves ya calculadas: corre en el navegador al abrir cada página (UX-01, 22/12/2026). */
+function mismoPlanConClaves(a: AgendaEvent, ca: Claves, b: AgendaEvent, cb: Claves): boolean {
   if (a.id === b.id) return true;
   if (!overlaps(a, b)) return false;
-  const ta = titleKey(a.title);
-  const tb = titleKey(b.title);
-  if (ta === tb) return true;
-  if (!mismoLugar(a, b)) return false;
-  const [corto, largo] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
+  if (ca.titulo.texto === cb.titulo.texto) return true;
+  if (!mismoLugar(ca.lugar, cb.lugar)) return false;
+  const [corto, largo] = ca.titulo.texto.length <= cb.titulo.texto.length ? [ca.titulo, cb.titulo] : [cb.titulo, ca.titulo];
   // La curada suma "en <sala>" al título: el mismo plan (regla del 09/12, sin límite de fechas).
-  if (corto.split(' ').length >= 3 && largo.startsWith(`${corto} en `)) return true;
+  if (corto.lista.length >= 3 && largo.texto.startsWith(`${corto.texto} en `)) return true;
   // Un título muy corto suelto ("Jazz") no alcanza para decir que es el mismo plan.
-  if (corto.replace(/ /g, '').length < 5) return false;
+  if (corto.texto.replace(/ /g, '').length < 5) return false;
   return palabrasDentro(corto, largo) && Math.abs(daysBetween(a.start, b.start)) <= 7;
-};
+}
 
 /** Cuánto aporta una ficha: entradas, descripción, dirección y la lectura más reciente. */
 const richness = (e: AgendaEvent) =>
@@ -476,13 +483,18 @@ export interface CopiaOculta {
  */
 export function dedupeDetallado(events: readonly AgendaEvent[]): { kept: AgendaEvent[]; ocultas: CopiaOculta[] } {
   const kept: AgendaEvent[] = [];
+  const claves: Claves[] = [];
   const ocultas: Array<{ oculta: AgendaEvent; lugar: number }> = [];
   for (const e of events) {
-    const i = kept.findIndex((k) => mismoPlan(k, e));
-    if (i === -1) kept.push(e);
-    else if (mejorCopia(e, kept[i]!)) {
+    const ce = clavesDe(e);
+    const i = kept.findIndex((k, n) => mismoPlanConClaves(k, claves[n]!, e, ce));
+    if (i === -1) {
+      kept.push(e);
+      claves.push(ce);
+    } else if (mejorCopia(e, kept[i]!)) {
       ocultas.push({ oculta: kept[i]!, lugar: i });
       kept[i] = e;
+      claves[i] = ce;
     } else ocultas.push({ oculta: e, lugar: i });
   }
   return { kept, ocultas: ocultas.map(({ oculta, lugar }) => ({ oculta, visible: kept[lugar]! })) };

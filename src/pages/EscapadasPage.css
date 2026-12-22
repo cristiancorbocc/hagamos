@@ -2,7 +2,7 @@
 
 /* ---------- Filtros ---------- */
 .escapada-filtros {
-  margin: var(--s3) 0 var(--s2);
+  margin-block: var(--s3) var(--s2);
 }
 
 .escapada-filtros .day {

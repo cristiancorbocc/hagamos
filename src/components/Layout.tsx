@@ -166,11 +166,11 @@ export function Layout({ children }: { children: ReactNode }) {
           {/* Idioma: texto y no banderas (una bandera es un país, no un idioma). Hoy en inglés hay una guía para visitantes. */}
           {/* Lleva a la misma página en el otro idioma cuando existe; si no, a la portada de ese idioma. */}
           {en ? (
-            <Link to={otherLang} className="header-lang" lang="es" hrefLang="es" aria-label="Ver en español">
+            <Link to={otherLang} className="header-lang" lang="es" hrefLang="es" aria-label="ES, ver en español">
               ES
             </Link>
           ) : (
-            <Link to={otherLang} className="header-lang" lang="en" hrefLang="en" aria-label="Read in English">
+            <Link to={otherLang} className="header-lang" lang="en" hrefLang="en" aria-label="EN, read in English">
               EN
             </Link>
           )}

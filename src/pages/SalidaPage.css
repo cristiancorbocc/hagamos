@@ -199,3 +199,8 @@
 .salida-ajustes .salida-form {
   padding: 0 var(--s3) var(--s3);
 }
+
+/* Aire entre la caja de ajustes y el plan (UX-08). */
+.salida-resultado {
+  margin-top: var(--s5);
+}

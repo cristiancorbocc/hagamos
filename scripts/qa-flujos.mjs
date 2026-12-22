@@ -59,6 +59,62 @@ async function open(page, origin, path) {
 
 const FLUJOS = [
   {
+    id: 'primera-pantalla',
+    nombre: 'Celular: planes a la vista en Agenda y Lugares, Mi lista sin vacío falso, textos y filas en su lugar (UX-02 a UX-08)',
+    async run(page, origin) {
+      // El HTML pre-armado no conoce lo guardado: nunca puede decir que no hay nada.
+      const html = await (await page.request.get(`${origin}/guardadas`)).text();
+      check(!html.includes('Todavía no guardaste'), 'el HTML de Mi lista dice que está vacía antes de leer lo guardado');
+
+      for (const [path, sel] of [
+        ['/agenda', '.agenda-results img'],
+        ['/lugares', '.places .card-list img'],
+      ]) {
+        await open(page, origin, path);
+        const caja = await page.locator(sel).first().boundingBox();
+        const nav = await page.locator('.site-header nav').boundingBox();
+        check(caja && nav && caja.y + 40 < nav.y, `${path}: el primer plan no se ve sin bajar (empieza en ${Math.round(caja?.y ?? -1)} px)`);
+      }
+
+      for (const path of ['/', '/escapadas', '/buscar?q=tango']) {
+        await open(page, origin, path);
+        const corridas = await page.evaluate(() =>
+          [...document.querySelectorAll('main .chip-row')]
+            .filter((f) => f.scrollWidth > f.clientWidth + 4 && f.scrollLeft === 0 && f.firstElementChild)
+            .map((f) => Math.round(f.firstElementChild.getBoundingClientRect().left))
+            .filter((x) => x > 20),
+        );
+        check(corridas.length === 0, `${path}: filas de botones corridas (empiezan en ${corridas.join(', ')} px)`);
+      }
+
+      const antes = page.viewportSize();
+      for (const width of [320, 360, 375]) {
+        await page.setViewportSize({ width, height: antes.height });
+        await open(page, origin, '/');
+        const salen = await page.evaluate(() =>
+          [...document.querySelectorAll('.who-option')].flatMap((c) => {
+            const t = c.querySelector('.who-title');
+            if (!t || t.getClientRects().length === 0) return [];
+            const r = document.createRange();
+            r.selectNodeContents(t);
+            return r.getBoundingClientRect().right > c.getBoundingClientRect().right - 2 ? [t.textContent] : [];
+          }),
+        );
+        check(salen.length === 0, `portada a ${width} px: textos fuera de su tarjeta (${salen.join(', ')})`);
+      }
+      await page.setViewportSize(antes);
+
+      await page.addInitScript(() => {
+        window.__cls = 0;
+        new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
+      });
+      await open(page, origin, '/arma-tu-salida');
+      await wait(800);
+      const cls = await page.evaluate(() => window.__cls);
+      check(cls < 0.1, `Armá tu salida salta al cargar (CLS ${cls.toFixed(2)})`);
+    },
+  },
+  {
     id: 'fecha-especial-acciones',
     nombre: 'Fecha especial: entra arriba y las acciones van en una fila sin WhatsApp repetido',
     async run(page, origin) {

@@ -1716,9 +1716,8 @@ dd .event-reconfirm {
     right: 0;
     bottom: 0;
     z-index: 15;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    /* Fondo sólido (auditoría UX-05, 22/12/2026): el desenfoque se perdía al armar el sitio y se leía el texto de atrás. */
+    background: var(--surface);
     border-top: 1px solid var(--border);
     padding-bottom: env(safe-area-inset-bottom);
   }
@@ -1798,9 +1797,7 @@ dd .event-reconfirm {
     bottom: 0;
     z-index: 16;
     padding: var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    background: var(--paper);
     border-top: 1px solid var(--border);
     animation: quick-in 220ms var(--ease);
   }
@@ -3875,8 +3872,27 @@ html:has(.toast--visible) .salida-fab {
 
 /* ---------- Portada más corta (dueño, 07/12/2026): públicos de a dos, fechas en una fila ---------- */
 @media (max-width: 767px) {
+  /* Arranca alineada con el título y llega al borde de la pantalla (UX-07): .when-links le pisaba el margen. */
   .when-links.chip-row {
     flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--s4));
+  }
+}
+
+/* Celulares angostos: "Con amigos" y "Planes empresariales" se salían de su tarjeta (UX-06). */
+@media (max-width: 400px) {
+  .who-options .who-option {
+    gap: 6px;
+    padding-inline: var(--s2);
+  }
+
+  .who-options .who-title {
+    font-size: 0.9375rem;
+  }
+
+  .who-options .who-icon {
+    width: 28px;
+    height: 28px;
   }
 }
 

@@ -51,6 +51,10 @@ const PAGE_CSS = [
   ['/ideas', FICHAS_CSS],
   ['/familia', FICHAS_CSS],
   ['/que-plan-va-con-vos', FICHAS_CSS],
+  // Armá tu salida (UX-08, 22/12/2026): sin su CSS en el HTML, el plan bajaba al llegar el diseño (CLS 0,16).
+  ['/arma-tu-salida', FICHAS_CSS],
+  ['/arma-tu-salida', SALIDA_CSS],
+  ['/arma-tu-salida', byName('SalidaPage-')],
 ];
 /** @param {string} html @param {string} path */
 const withPageCss = (html, path) => {

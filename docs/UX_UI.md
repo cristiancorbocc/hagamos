@@ -89,6 +89,11 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 22/12/2026 (auditoría UX, tanda 1; dueño: «Dale, arrancá»): **los planes van antes que el texto.** En Agenda y Lugares
+  el resumen va después de la lista (en las páginas de una fecha o de "hoy" sigue arriba: es la respuesta) y el mapa es
+  un enlace al lado del conteo. Lo que depende de lo guardado dice "Cargando…" hasta leerlo, nunca "vacío". Las barras
+  fijas del celular tienen fondo sólido. El botón se nombra "+ Mi lista" en todos los textos. Lo que corre al abrir cada
+  página compara con claves ya calculadas. Lo cuida el recorrido `primera-pantalla` de `qa:flujos`.
 - 11/12/2026: páginas de barrio sin planes con fecha nunca quedan sin salida: lugares fijos primero, "Planes cerca de <barrio>" con el barrio y la distancia (≤8 km, en línea recta entre centros) y "Barrios de al lado"; se indexan solo con intro escrita y 2 lugares o más (`src/places/barrios.ts`).
 - 11/12/2026 (auditoría PRO-03): **una herramienta para decidir y una lista de guardados.** Decidir = Armá tu salida
   (`/arma-tu-salida`, la más completa y la que usa la portada); Ideas (`/ideas`, 55 vistas, la más vista) y el test

@@ -137,9 +137,9 @@ describe('flujo invitado completo', () => {
 
     expect(heading()).toHaveTextContent(title);
     expect(screen.getByRole('heading', { name: 'Paso a paso' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     expect(screen.getByRole('status')).toHaveTextContent('Listo, quedó en “Para después” (en este dispositivo)');
-    expect(screen.getByRole('button', { name: /^Guardada/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /^Está en tu lista/ })).toHaveAttribute('aria-pressed', 'true');
     expect(local!.getItem(GUEST_STORAGE_KEY)).toContain('"status":"saved"');
 
     await user.click(screen.getByRole('link', { name: /Mi lista/ }));
@@ -248,9 +248,9 @@ describe('estados y degradación', () => {
   it('storage bloqueado: avisa y permite guardar en memoria', async () => {
     const { user } = setup({ local: null, path: '/idea/casa-juego' });
     expect(screen.getByText(/no nos deja guardar nada/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     expect(screen.getByRole('status')).toHaveTextContent('solo mientras esté abierta esta pestaña');
-    expect(screen.getByRole('button', { name: /^Guardada/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Está en tu lista/ })).toBeInTheDocument();
   });
 
   it('error de cuota al guardar se informa', async () => {
@@ -259,7 +259,7 @@ describe('estados y degradación', () => {
     local.setItem = () => {
       throw new DOMException('lleno', 'QuotaExceededError');
     };
-    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     expect(screen.getByRole('alert')).toHaveTextContent(/no pudimos guardar el último cambio/);
   });
 
@@ -280,19 +280,21 @@ describe('estados y degradación', () => {
     expect(screen.getAllByRole('link', { name: 'Armá tu salida' }).length).toBeGreaterThan(0);
   });
 
-  it('con algo guardado en Mi finde, la pestaña de planes no dice que no guardaste nada', () => {
+  it('con algo guardado y sin ideas, Mi lista muestra solo la lista: ningún aviso de vacío (UX-02)', () => {
     const local = memoryStore();
     local.setItem(GUEST_STORAGE_KEY, JSON.stringify({ version: 1, items: {}, bookmarks: { [`escapada:${ESCAPADAS[0]!.slug}`]: { kind: 'escapada', id: ESCAPADAS[0]!.slug, savedAt: '2026-12-11T10:00:00.000Z' } } }));
     setup({ local, path: '/guardadas' });
     expect(screen.queryByText('Todavía no guardaste ningún plan.')).not.toBeInTheDocument();
-    expect(screen.getByText('Todavía no tenés ideas guardadas para después.')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Planes guardados' })).toBeInTheDocument();
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    expect(document.querySelector('.empty-state')).toBeNull();
   });
 });
 
 describe('guardadas: quitar, deshacer y borrar datos', () => {
   it('quitar se puede deshacer', async () => {
     const { user } = setup({ path: '/idea/casa-arte' });
-    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     await user.click(screen.getByRole('button', { name: /Quitar “Arte en casa”/ }));
     expect(screen.queryByRole('link', { name: 'Arte en casa' })).not.toBeInTheDocument();
@@ -302,7 +304,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
 
   it('borrar datos pide confirmación, se puede cancelar y luego borra todo', async () => {
     const { user, local } = setup({ path: '/idea/casa-arte' });
-    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     await user.click(screen.getByRole('link', { name: /Mi lista/ }));
 
     await user.click(screen.getByRole('button', { name: 'Borrar mis datos de este dispositivo' }));
@@ -321,7 +323,7 @@ describe('guardadas: quitar, deshacer y borrar datos', () => {
   it('persiste entre recargas', async () => {
     const local = memoryStore();
     const first = setup({ local, path: '/idea/casa-calma' });
-    await first.user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await first.user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     first.unmount();
 
     setup({ local, path: '/guardadas' });
@@ -400,7 +402,7 @@ describe('accesibilidad básica', () => {
 describe('bugs corregidos (iteración 5)', () => {
   it('“← Volver” en el detalle vuelve a la pantalla de origen', async () => {
     const { user } = setup({ path: '/idea/casa-arte' });
-    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     await user.click(screen.getByRole('link', { name: /Mi lista/ }));
     await user.click(screen.getByRole('link', { name: 'Arte en casa' }));
     expect(screen.getByRole('link', { name: '← Volver' })).toHaveAttribute('href', '/guardadas');
@@ -413,7 +415,7 @@ describe('bugs corregidos (iteración 5)', () => {
 
   it('el aviso de una pantalla se cierra al navegar a otra', async () => {
     const { user } = setup({ path: '/idea/casa-arte' });
-    await user.click(screen.getByRole('button', { name: /^Guardar/ }));
+    await user.click(screen.getByRole('button', { name: /^Agregar a mi lista/ }));
     expect(screen.getByRole('status')).toHaveTextContent('Para después');
     await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Agenda' }));
     expect(document.querySelector('.toast-message')).toHaveTextContent('');

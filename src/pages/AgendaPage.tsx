@@ -518,14 +518,17 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           </p>
         </>
       )}
-      {(conResumen || !landing) && (
+      {/* En la agenda general el resumen va después de la lista (auditoría UX-04, 22/12/2026): en el celular ocupaba la
+          primera pantalla y no se veía ningún plan. En las páginas de una fecha o de "hoy" sigue arriba: es la respuesta. */}
+      {landing && conResumen && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
         </Suspense>
       )}
       {/* Una sola fila: Mandar al grupo (si hay planes) + mapa + Compartir. Si hay "Mandar al grupo", sobra el otro WhatsApp. */}
+      {landing && (
       <div className="acciones-fila">
-        {(conResumen || !landing) && (
+        {conResumen && (
           <Suspense fallback={null}>
             <Resumen landing={landing} events={events} today={today} parte="compartir" />
           </Suspense>
@@ -535,8 +538,9 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
             {selectedDay === today ? 'Ver lo de hoy en el mapa' : selectedDay ? 'Ver ese día en el mapa' : 'Ver la agenda en el mapa'}
           </Link>
         </p>
-        {conResumen && landing && <ShareGuide path={landing.path} title={landing.seoTitle} />}
+        {conResumen && <ShareGuide path={landing.path} title={landing.seoTitle} />}
       </div>
+      )}
       {conResumen && landing?.when === 'weekend' && <CalendarSubscribe />}
 
       {scoped.length === 0 ? (
@@ -786,6 +790,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                       : ''}
                 {aplicados.length > 0 && <strong className="results-filtros"> · {aplicados.join(' · ')}</strong>}
               </p>
+              {!landing && (
+                <Link to={mapaHref} className="results-mapa" data-ev="explore" data-ev-id="mapa" data-ev-label={selectedDay ? 'agenda_dia' : 'agenda'}>
+                  Ver en el mapa
+                </Link>
+              )}
               {narrowed && (
                 <button type="button" className="link-button" onClick={clearFilters}>
                   Limpiar filtros{aplicados.length > 1 ? ` (${aplicados.length})` : ''}
@@ -965,6 +974,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
         </Suspense>
       )}
 
+      {!landing && (
+        <Suspense fallback={null}>
+          <Resumen landing={landing} events={events} today={today} parte="resumen" />
+          <Resumen landing={landing} events={events} today={today} parte="compartir" />
+        </Suspense>
+      )}
       {(conResumen || !landing) && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="preguntas" />

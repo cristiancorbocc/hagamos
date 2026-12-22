@@ -228,16 +228,6 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   return (
     <div className="places">
       <PageHeading title="Lugares para ir en Buenos Aires" />
-      <p className="lead agenda-summary">{lugaresRespuesta().text}</p>
-      <p className="lead lead--small">
-        Museos, parques, parrillas, bodegones, pizzerías, bares, jazz, peñas, milongas y cosas para hacer que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.
-        Para lo que tiene fecha, mirá la agenda, o seguí un <Link to="/recorridos">recorrido a pie</Link>.
-      </p>
-      <p className="map-cta">
-        <Link to={tipo === 'all' || tipo === 'techo' ? '/mapa' : `/mapa?tipo=${tipo}`} className="btn btn--secondary" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
-          Ver los lugares en el mapa
-        </Link>
-      </p>
 
       {/* Franja de la página (07/12/2026): los filtros sobre blanco, separados de la lista. */}
       <div className="band">
@@ -369,6 +359,9 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
           {total === 0 && ' con esos filtros'}
           {abierto && total > 0 && ' abiertos ahora'}
         </p>
+        <Link to={tipo === 'all' || tipo === 'techo' ? '/mapa' : `/mapa?tipo=${tipo}`} className="results-mapa" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
+          Ver en el mapa
+        </Link>
         {(zone !== 'all' || tipo !== 'all' || abierto) && (
           <button
             type="button"
@@ -495,6 +488,12 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
       <p className="agenda-source">
         Lugares elegidos por Che, hagamos. No publicamos horarios ni precios porque cambian seguido: antes de ir, confirmá en
         el sitio oficial de cada lugar. Fotos de Wikimedia Commons: <Link to={PHOTO_CREDITS_PATH}>autores y licencias</Link>.
+      </p>
+      {/* El resumen va después de la lista (auditoría UX-04, 22/12/2026): arriba tapaba los lugares en el celular. */}
+      <p className="lead agenda-summary">{lugaresRespuesta().text}</p>
+      <p className="lead lead--small">
+        Museos, parques, parrillas, bodegones, pizzerías, bares, jazz, peñas, milongas y cosas para hacer que valen la pena cualquier día, barrio por barrio, y escapadas cerca de la ciudad.
+        Para lo que tiene fecha, mirá la agenda, o seguí un <Link to="/recorridos">recorrido a pie</Link>.
       </p>
       <Faq items={lugaresRespuesta().faq} />
       <TypeLinks />
