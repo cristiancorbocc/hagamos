@@ -89,6 +89,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 22/12/2026 (UX-14; dueño: «Si»): **el título dice qué es el plan.** Menos de cinco letras se completa con el tipo y la sala
+  («22/12» → «Fiesta en La Yerra»), sin destacarlo en la portada; los gritos se bajan aunque sean solo una parte del
+  título. Todo en `src/events/titulos.ts`; los datos de la fuente no se tocan.
 - 22/12/2026 (UX-10; dueño: «Si»): **nadie se queda sin salida.** La búsqueda sin resultados y la página de error muestran
   "Los 3 de hoy" y barrios (`PlanesDeRescate`); la de error suma un buscador. No decir "más buscados" sin datos que lo digan.
 - 22/12/2026 (UX-03; dueño: «Dale, arrancá»): **el buscador perdona errores de tipeo.** `src/search/corregir.ts` cambia solo

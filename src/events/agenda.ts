@@ -1,6 +1,7 @@
 // Lógica de la página Agenda: carga validada de content/events.json (fuentes abiertas) y
 // content/curated-events.json (agenda investigada y verificada), y filtros por momento.
 
+import { completarTitulo, sinGritos } from './titulos';
 import { SITE_URL } from '../config/site';
 import { addDays, armarAgenda, decodeEntities, diaPermitido, fromIso, inWindow, occursBetween, todayInBuenosAires, type AgendaEvent } from './importer';
 
@@ -37,13 +38,18 @@ export const needsReconfirm = (e: Pick<AgendaEvent, 'id' | 'fetchedAt'>, today: 
  * inicial): el navegador lo importa antes de mostrar la página; el pre-render y los tests, al arrancar.
  */
 export let AGENDA_EVENTS: readonly AgendaEvent[] = [];
+/** Planes con título completado por nosotros: no van primeros en la portada. */
+let TITULO_COMPLETADO: ReadonlySet<string> = new Set();
 
 export function setAgendaData(raw: readonly unknown[], curated: readonly unknown[], today: string = todayInBuenosAires()): void {
   // Solo lo que tiene alguna función de hoy en adelante, el mismo criterio que las páginas que se generan
   // (CURRENT_EVENTS en entry-server): una obra de jueves a domingo que termina el martes ya no se lista el lunes
   // (07/12/2026: Familia y la barra de categorías linkeaban a fichas que el build ya no generaba). Un plan repetido
   // se ve una sola vez, la copia que dura más; la otra sigue en los datos (dueño, 09/12/2026; `armarAgenda`).
-  AGENDA_EVENTS = armarAgenda(raw, curated, today).kept;
+  // Un título que no dice qué es («22/12») se completa con el tipo y la sala (UX-14).
+  const armada = armarAgenda(raw, curated, today).kept;
+  TITULO_COMPLETADO = new Set(armada.filter((e) => completarTitulo(e) !== e.title).map((e) => e.id));
+  AGENDA_EVENTS = armada.map((e) => (TITULO_COMPLETADO.has(e.id) ? { ...e, title: completarTitulo(e) } : e));
 }
 
 /** Último día en que se actualizó la agenda (para mostrar “actualizado el…”). */
@@ -275,28 +281,8 @@ export function formatDates(
   return `Del ${formatDayFrom(e.start, today, e.end)} al ${formatDayFrom(e.end, today, e.start)}`;
 }
 
-const SMALL_WORDS = new Set(['a', 'al', 'con', 'de', 'del', 'el', 'en', 'la', 'las', 'lo', 'los', 'o', 'para', 'por', 'un', 'una', 'y']);
-
-/**
- * Títulos que la fuente publica en MAYÚSCULAS → “Título Así”, conservando números romanos.
- * Solo para mostrar: el dato original no se toca. Títulos con mayúsculas y minúsculas quedan igual.
- */
-export function displayTitle(raw: string): string {
-  const title = decodeEntities(raw);
-  const letters = title.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
-  // Siglas sueltas (“FIBA”, “BAFICI”) quedan como están.
-  if (letters !== letters.toUpperCase() || (!/\s/.test(title.trim()) && letters.length <= 6)) return title;
-  return title
-    .toLocaleLowerCase('es-AR')
-    .split(/(\s+)/)
-    .map((word, i) => {
-      if (/^\s+$/.test(word)) return word;
-      if (i > 0 && /^[ivxlcdm]{1,4}$/.test(word)) return word.toUpperCase();
-      if (i > 0 && SMALL_WORDS.has(word)) return word;
-      return word.replace(/^([^a-záéíóúüñ]*)([a-záéíóúüñ])/, (_m, pre: string, ch: string) => pre + ch.toLocaleUpperCase('es-AR'));
-    })
-    .join('');
-}
+/** Título para mostrar: entidades HTML convertidas y sin gritos (`titulos.ts`). El dato original no se toca. */
+export const displayTitle = (raw: string): string => sinGritos(decodeEntities(raw));
 
 /** Ruta de la página propia de una actividad. */
 export const agendaPath = (id: string) => `/agenda/${encodeURIComponent(id)}`;
@@ -324,7 +310,7 @@ export function eventWhatsappUrl(e: AgendaEvent, today?: string): string {
 
 /** Destacados para la portada: próximos 7 días; primero funciones con fecha por venir, luego en curso, al final recurrentes. */
 export function highlights(events: readonly AgendaEvent[], today: string, max = 3): AgendaEvent[] {
-  const rank = (e: AgendaEvent) => (e.recurring ? 2 : e.start < today ? 1 : 0);
+  const rank = (e: AgendaEvent) => (TITULO_COMPLETADO.has(e.id) ? 3 : e.recurring ? 2 : e.start < today ? 1 : 0);
   const next = (e: AgendaEvent) => (e.start < today ? today : e.start);
   return filterEvents(events, 'week', today)
     .slice()
