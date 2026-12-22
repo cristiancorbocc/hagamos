@@ -18,10 +18,12 @@ Cuadros de videos de Pexels (21/12): `content/social/banco/pexels-videos.json` g
 en 4K/Full HD) y el armador saca el cuadro con ffmpeg al armar (`"cuadro"`); `pexels.com/download/video/<id>/` redirige
 al .mp4 en `videos.pexels.com` sin cuenta. Para sumar: buscar en `/search/videos/<q>/`, dos cuadros por video en hoja,
 mirar **en grande** y dejar solo lo que se reconoce sin dudas (la primera pasada, en miniatura, dejó entrar México, Chicago, San Pablo y Bakú).
-Flickr con licencia libre (dueño 21/12, «Sí, arrancá»): 189 fotos en `content/social/banco/flickr.json` (`"flickr"`). Para
+Flickr con licencia libre (dueño 21/12, «Sí, arrancá»): 254 fotos en `content/social/banco/flickr.json` (`"flickr"`). Para
 sumar: navegador integrado, nunca un script contra flickr.com; buscar con licencias 4, 5, 9 y 10 y lado corto ≥1080, mirar en
 hoja grande, **leer el título del autor** (la búsqueda «cementerio Recoleta» trajo Santiago de Chile) y abrir la página de cada
-elegida: la versión en alta y la licencia salen del menú de descarga; la búsqueda solo muestra 1024 px. Coverr: `coverr-videos.json`.
+elegida: la versión en alta y la licencia salen del menú de descarga; la búsqueda solo muestra 1024 px.
+**El barrio no se hereda de una avenida** (21/12): cruza la ciudad; en Commons 150 de las 154 fotos de «Almagro» eran de Corrientes
+(Obelisco incluido). Lo frena `barrioSeguro` en `banco-commons.mjs`. En Flickr, el barrio sale del título, la descripción o las etiquetas. Coverr: `coverr-videos.json`.
 Más fuentes medidas: `docs/FUENTES_IMAGENES.md`.
 Pexels ampliado a ~1100 fotos el 21/12 («más variedad»; ~240 de ambiente «Ilustrativa: …»): para sumar más, buscar en
 pexels.com desde el navegador integrado (el botón «Load more» trae ~25 por clic; el alt dice qué es), mirar en hoja de

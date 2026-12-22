@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
-import { buscarLocal, entradaDe, leerBanco, lugaresDelSitio, LICENCIA_OK } from '../../scripts/social/banco-commons.mjs';
+import { barrioSeguro, buscarLocal, entradaDe, leerBanco, lugaresDelSitio, LICENCIA_OK } from '../../scripts/social/banco-commons.mjs';
 import { PLACES } from '../places/places';
 
 const pagina = (titulo: string, w: number, h: number, md: Record<string, string>) => ({
@@ -43,6 +43,17 @@ describe('banco grande de Commons para redes', () => {
       expect(Math.min(f.w, f.h)).toBeGreaterThanOrEqual(1080);
       if (f.lugar) expect(ids.has(f.lugar)).toBe(true);
     }
+  });
+
+  it('no hereda el barrio de una avenida que cruza la ciudad (el Obelisco no es Almagro)', () => {
+    const f = { file: 'Obelisco.jpg', barrio: 'Almagro', cats: ['Avenida Corrientes, Buenos Aires', 'Obelisk of Buenos Aires'] };
+    expect(barrioSeguro(f)).toBeNull();
+    expect(barrioSeguro({ ...f, file: 'Avenida Corrientes en Almagro.jpg' })).toBe('Almagro');
+    expect(barrioSeguro({ ...f, cats: ['Las Violetas'] })).toBe('Almagro');
+    expect(barrioSeguro({ ...f, lugar: 'las-violetas' })).toBe('Almagro');
+    expect(barrioSeguro({ file: 'Avenida Belgrano 01.jpg', barrio: 'Belgrano', cats: ['Avenida Belgrano, Buenos Aires'] })).toBeNull();
+    const mal = leerBanco().fotos.filter((x: { barrio?: string }) => x.barrio && !barrioSeguro(x));
+    expect(mal).toHaveLength(0);
   });
 
   it('busca sin internet por texto y por lugar', () => {

@@ -38,6 +38,21 @@ export function sirve(f) {
   return !NO_SIRVE.test(txt) && !OTRO_LUGAR.test(txt) && !SIN_FOCO.test(txt) && !POLITICA.test(f.file);
 }
 
+/** Avenidas y autopistas: cruzan varios barrios. Commons las cuelga de todos y la foto puede ser de cualquier tramo. */
+const AVENIDA = /^(Avenidas?|Autopista|Diagonal)\b/i;
+const sinTildes = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/**
+ * El barrio de la foto, o null si solo lo heredó de una avenida (21/12/2026: 150 de las 154 de «Almagro» eran de la
+ * avenida Corrientes, muchas del Obelisco). Vale si el nombre o una categoría que no sea la avenida dice el barrio.
+ */
+export function barrioSeguro(f) {
+  if (!f.barrio || f.lugar || f.apto === true) return f.barrio ?? null;
+  const cats = f.cats ?? [];
+  if (!cats.some((c) => AVENIDA.test(c))) return f.barrio;
+  const txt = sinTildes([f.file, ...cats.filter((c) => !AVENIDA.test(c))].join(' | ')).replace(/\b(avenida|avda?\.?|av\.?) (general )?\w+/g, ' ');
+  return txt.includes(sinTildes(f.barrio)) ? f.barrio : null;
+}
+
 /** Commons marca así las fotos con personas reconocibles: no van (regla CON-01, 09/12). */
 const PERSONAS = /personality rights|derechos de imagen/i;
 
@@ -327,6 +342,7 @@ async function juntar({ solo, max }) {
 
 function guardar(banco) {
   banco.fotos = banco.fotos.filter((f) => f.apto === true || sirve(f));
+  for (const f of banco.fotos) if (f.barrio && !barrioSeguro(f)) delete f.barrio;
   banco.nota =
     'Fotos de Wikimedia Commons ya filtradas por licencia (CC0, dominio público, CC BY, CC BY-SA), autor, tamaño (lado corto ≥ 1080) y tipo (sin mapas, dibujos, archivo, IA ni derechos de imagen). calidad: 3 destacada, 2 de calidad, 1 valiosa (elegidas por la comunidad de Commons). lugar = id de src/places/places.ts cuando salió de buscar ese lugar: confirmá que la foto lo muestra antes de presentarla como el lugar; si no, va como «Foto ilustrativa». apto:false = mirada y descartada. La arma scripts/social/banco-commons.mjs.';
   banco.actualizado = new Date().toISOString().slice(0, 10);
