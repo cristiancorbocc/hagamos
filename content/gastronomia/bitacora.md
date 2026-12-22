@@ -11,7 +11,8 @@ Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronó
 - **Salió:** nadie.
 - **Gardiner (Núñez, Icónico):** Turismo BA abierto hoy confirma Av. Costanera R. Obligado 6311 y horarios, pero no el barrio ni la fecha; falta segunda fuente abierta (gardiner.com.ar pide anti-robot).
 - **Candidatos para mañana (24):** sin cambios (Gardiner, Café Ocho Esquinas, José El Carnicero, Nika, Osaka, Uni Omakase, Kalis Pizza, Nuvola, La Miralla, Di Berni, Los Maestros y barrios sin nada).
-- 👤 Para el dueño: ampliar el banco `ref-gastronomia` o conseguir fotos exactas de Commons; sin eso la guía no puede sumar lugares nuevos.
+- **Resuelto el mismo 21/12:** el banco `ref-gastronomia` pasó de 59 a 90 fotos (miradas una por una). Ya se puede volver a sumar.
+- **Sumados (37), tanda extra pedida por el dueño:** 24 Bares Notables, 7 bares ocultos o temáticos y 6 restos distintos; 11 que ya estaban recibieron el sello de Notable. Lo que quedó afuera y por qué: `content/curaduria/huecos-cobertura.md`.
 
 ## 2026-12-20 — curador gastronómico (corrida diaria)
 

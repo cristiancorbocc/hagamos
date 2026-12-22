@@ -2262,5 +2262,58 @@
   "id": "el-viejo-buzon",
   "name": "El Viejo Buzón",
   "file": "El Viejo Buzón, Buenos Aires (2026).jpg"
+ },
+ {
+  "id": "bar-iberia",
+  "name": "Bar Iberia",
+  "file": "Bar Iberia.jpg"
+ },
+ {
+  "id": "clasica-y-moderna",
+  "name": "Clásica y Moderna",
+  "file": "Clásica y Moderna.jpg"
+ },
+ {
+  "id": "el-hipopotamo",
+  "name": "El Hipopótamo",
+  "file": "Bar El Hipopótamo.jpg"
+ },
+ {
+  "id": "florida-garden",
+  "name": "Florida Garden",
+  "file": "Florida Garden.jpg"
+ },
+ {
+  "id": "la-flor-de-barracas",
+  "name": "La Flor de Barracas",
+  "file": "Bar La Flor de Barracas 01.JPG"
+ },
+ {
+  "id": "cafe-mar-azul",
+  "name": "Café Mar Azul",
+  "file": "Bar Mar Azul, interior.jpg"
+ },
+ {
+  "id": "varela-varelita",
+  "name": "Varela Varelita",
+  "file": "Café Bar Varela Varelita.jpg",
+  "position": "top"
+ },
+ {
+  "id": "barbaro-bar",
+  "name": "Bárbaro Bar",
+  "file": "Café pub Barbaro Bar O Bar Retiro 03.JPG"
+ },
+ {
+  "id": "bar-seddon",
+  "name": "Bar Seddon",
+  "file": "Bar Seddon.jpg",
+  "position": "bottom"
+ },
+ {
+  "id": "confiteria-saint-moritz",
+  "name": "Confitería Saint Moritz",
+  "file": "Confitería Saint Moritz - panoramio.jpg",
+  "position": "centre"
  }
 ]

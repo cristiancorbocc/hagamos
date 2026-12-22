@@ -2,19 +2,6 @@
   "proceso": "docs/PLAN_GASTRONOMIA.md. Nada leído de Google Maps: fuentes abiertas, sellos con lista pública y coordenadas de OpenStreetMap. Lo publicado sale de esta lista.",
   "candidatos": [
     {
-      "id": "cafe-ocho-esquinas",
-      "nombre": "Café Ocho Esquinas",
-      "rubro": "cafes",
-      "barrio": "Chacarita",
-      "direccion": "Av. Forest 1186",
-      "sello": "notable",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/caf%C3%A9-ocho-esquinas",
-        "https://www.c5n.com/lifestyle/el-bodegon-buenos-aires-que-tiene-especialidades-alemanas-y-cerveza-tirada-n120417"
-      ],
-      "falta": "Verificado el 18/12/2026 con dos fuentes (listas abajo) y coordenadas de OpenStreetMap; texto listo para places.ts/details.ts. Falta: foto exacta de Commons (la búsqueda estuvo con límite de uso) — sin foto propia el banco de referencia de comer está lleno y referencia.test.ts frena el check."
-    },
-    {
       "id": "jose-el-carnicero",
       "nombre": "José El Carnicero",
       "rubro": "restaurantes",
@@ -167,26 +154,6 @@
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
     },
     {
-      "id": "celta-bar",
-      "nombre": "Celta Bar",
-      "rubro": "bares",
-      "barrio": "San Nicolás",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/en/article/historic-cafes"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-    },
-    {
-      "id": "varela-varelita",
-      "nombre": "Varela Varelita",
-      "rubro": "bares",
-      "barrio": "Palermo",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/varela-varelita"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
-    },
-    {
       "id": "el-sanjuanino",
       "nombre": "El Sanjuanino",
       "rubro": "restaurantes",
@@ -256,16 +223,6 @@
     }
   ],
   "sellosPorConfirmar": [
-    {
-      "id": "el-tokio",
-      "sello": "notable",
-      "falta": "El nombre figura en el catálogo de Bares Notables: confirmar que la dirección del anexo sea la del sitio."
-    },
-    {
-      "id": "el-buzon",
-      "sello": "notable",
-      "falta": "El nombre figura en el catálogo de Bares Notables: confirmar que la dirección del anexo sea la del sitio."
-    },
     {
       "id": "floreria-atlantico",
       "sello": "ranking",

@@ -115,17 +115,17 @@ bares gamer o de cómics, shuffleboard o dardos con concepto. Volver a buscar en
 - **No se dejan leer:** Plateanet y Tuentrada (rechazan robots), EntradaUno (solo con JavaScript), Movistar Arena (400).
 - **Sin nada nuevo:** Palacio Libertad publica 42 bloques, pero son 12 muestras repetidas que ya tenemos; Livepass ya está leída casi entera.
 
-## Bares y restos con historia o concepto que faltan (21/12/2026, dueño: "¿están todos los bares notables?")
+## Bares Notables, ocultos, temáticos y restos distintos (21/12/2026, dueño: «Cargalos ahora»)
 
-Catálogo oficial vigente: Resolución 1225/2026 (Boletín Oficial, 90 nombres). En la guía hay unos 56. Antes de cargar: confirmar
-que sigue abierto en 2026 con dos fuentes. Prioridad: este bloque va antes que otros bares y cafés sin sello.
+Cargados 37 (24 Notables, 7 ocultos o temáticos, 6 restos). Catálogo oficial: Resolución 1225/2026 (Boletín Oficial).
+**Fuente que mejor prueba que un Notable sigue abierto:** el programa con actividad de la Noche de los Bares Notables (septiembre) y del
+Día de los Cafés (26 de octubre). El listado de direcciones de esas notas no alcanza: trae también bares cerrados.
 
-- **Notables que faltan:** Almacén y Bar Lavalle, Bárbaro, Bidou, bar del Alvear Palace, bar del Glorias, Iberia, 9 de Julio,
-  Olimpo, Plaza Dorrego, Quintino, Seddon, Boston City, Cabildo de Buenos Aires (el bar), Tabac, Celta, Claridge, Clásica y Moderna,
-  Saint Moritz, El Coleccionista, El Hipopótamo, Florida Garden, Savoy/Bar Imperio, La Buena Medida, La Flor de Barracas,
-  Le Caravelle, Mar Azul, Ocho Esquinas, Petit Colón, Plaza Bar, Roma del Abasto, Stylo, The New Brighton, Varela Varelita, Watson's.
-- **Ocultos y temáticos para verificar:** J.W. Bradley y The Rouge (Godoy Cruz 1875 y 1885), Airport Bar (Cabello 3601),
-  El bar de la Tía Polly (Patrón 7396; los tres primeros y este, en Perfil 17/12/2026), La Calle (Niceto Vega 4942), El Purgatorio (Arévalo),
-  Luzmala (Arcos 2950), Boca Arriba-Boca Abajo (Maipú 872), Bar Mágico, Punto Límite (cómics), Bar Invernadero (Biblioteca Nacional).
-- **Restos distintos (Time Out 05/12/2026):** El Molino Dorado (cocina eslava, Almagro), Winston Club, Nicky's Prime House, Nola,
-  Orei Ramen Bar, Tony Wu, Cang Tin, Sarkis. Aparte: Frenessi (cena en cápsula 360°).
+- **Notables sin cargar, falta una fuente de los últimos 12 meses:** Bidou (Av. Roque Sáenz Peña 858), Del Glorias (Andalgalá 1982), 9 de Julio
+  (Larrazábal 1276), Olimpo (Irigoyen 1491), Boston City (Florida 165), El Coleccionista (Av. Rivadavia 4929; foto en Commons),
+  Petit Colón (Libertad 505; fotos en Commons).
+- **Cerrados, no cargar salvo reapertura:** La Buena Medida (Canal 26, 03/12/2025) y Plaza Bar (Plaza Hotel cerrado). Roma del Abasto es
+  nuestro Café Roma (Balvanera).
+- **Ocultos y restos en espera:** El Purgatorio (dirección en conflicto y sin fuente reciente), Luzmala (Arcos 2950, sin fuente reciente), Winston Club
+  (Guido 1962, una sola fuente), Cang Tin (Av. Dorrego 2415, falta antigüedad), Tony Wu (Loyola 851, abrió en 2025: entra en 2027).
+- **Fuera de la Ciudad:** Punto Límite (Lanús) y Nicky's Prime House (Vicente López).

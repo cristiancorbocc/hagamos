@@ -3827,6 +3827,191 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Conviene reservar y ir al atardecer para aprovechar la vista. Los horarios se confirman en sus redes.',
     source: 'https://bairessecreta.com/mejores-rooftop-bars-buenos-aires/',
   },
+  'almacen-bar-lavalle': {
+    about: 'Almacén y Bar Lavalle es un Bar Notable de San Nicolás, en Lavalle 1693, a pocas cuadras de Tribunales. Un grupo de amigos lo recuperó y hoy suma música en vivo a la mesa de café. En octubre de 2026 fue sede de un concierto por el Día de los Cafés de Buenos Aires.',
+    tip: 'Las noches con música se anuncian con poca anticipación: conviene mirar sus redes antes de ir.',
+    source: 'https://www.lanacion.com.ar/que-sale/dia-de-los-cafes-de-buenos-aires-2026-cuando-y-donde-habra-conciertos-gratis-en-los-bares-notables-nid20102026/',
+  },
+  'barbaro-bar': {
+    about: 'Bárbaro Bar funciona en la calle Tres Sargentos, en Retiro. Lo fundó en 1969 un grupo de artistas de la Nueva Figuración encabezado por Luis Felipe Noé, y todavía conserva obras y un interior de madera de dos niveles. En la Noche de los Bares Notables de 2026 tuvo una muestra colectiva y música en vivo.',
+    tip: 'El entrepiso mira a la barra y es el rincón más tranquilo. Los días con música se confirman en sus redes.',
+    source: 'https://www.infogastronomica.com.ar/barbaro-la-renovacion-del-bar-notable-que-marco-tendencia-en-retiro/',
+  },
+  'lobby-bar-alvear': {
+    about: 'El Lobby Bar del Alvear Palace es el Bar Notable que funciona dentro del hotel, sobre la avenida Alvear, en Recoleta. Recibe gente desde 1932 y conserva la boiserie original de estilo francés. Se va por un aperitivo o un cóctel clásico y no hace falta estar alojado para conocerlo.',
+    tip: 'Es un salón formal: sirve para una ocasión especial. Reservas y horarios, por teléfono con el hotel.',
+    source: 'https://alvearpalace.com/en/restaurants-bars/lobby-bar',
+  },
+  'bar-iberia': {
+    about: 'Bar Iberia ocupa la esquina de Avenida de Mayo y Salta, en Monserrat, desde 1897. Durante la Guerra Civil Española fue el punto de reunión de los republicanos, enfrentado al bar de los franquistas, cruzando la calle. Cerró en 2020, lo restauraron y volvió con una carta de bodegón en la que mandan las tortillas de papa, en más de quince versiones.',
+    tip: 'Las tortillas son muy grandes: pedí una para compartir. Queda bien para cerrar una caminata por Avenida de Mayo.',
+    source: 'https://www.lanacion.com.ar/revista-lugares/de-refugio-republicano-a-templo-de-la-tortilla-el-historico-bar-iberia-vuelve-a-abrir-sus-puertas-nid06012025/',
+  },
+  'bar-plaza-dorrego': {
+    about: 'Bar Plaza Dorrego está en la esquina de Defensa y Humberto Primo, frente a la plaza más conocida de San Telmo. Funciona en una construcción de estilo italianizante de alrededor de 1880. Estuvo cinco años cerrado y reabrió en marzo de 2026 con el piso damero, el mostrador y las mesas originales recuperados.',
+    tip: 'Los domingos, con la feria de San Telmo en la puerta, se llena: un día de semana se disfruta más.',
+    source: 'https://www.canal26.com/historia/2026/05/03/san-telmo-revive-su-historia-el-bar-frente-a-una-plaza-emblematica-con-bodegas-de-jamones-y-el-legado-de-borges-y-sabato/',
+  },
+  'bar-quintino': {
+    about: 'Bar Quintino es un Bar Notable de Boedo que lleva el nombre de una de sus calles, Quintino Bocayuva. Empezó como pulpería y después fue almacén con despacho de bebidas y billares. Conserva carpinterías originales y objetos que donaron los vecinos, y suma tango en vivo en fechas especiales.',
+    tip: 'Combinalo con una caminata por la avenida Boedo y sus esquinas tangueras.',
+    source: 'https://www.buenosaires123.com.ar/noche-de-los-bares-notables.html',
+  },
+  'bar-seddon': {
+    about: 'Bar Seddon está en Defensa 695, en el borde de Monserrat con San Telmo. Su dueño, anticuario, lo ambientó con objetos rescatados de comercios que cerraban, y en las paredes hay obras de artistas argentinos. En la Noche de los Bares Notables de 2026 programó música y una cena show de tango.',
+    tip: 'Está sobre la calle de la feria: los domingos podés pasar antes o después de recorrer Defensa.',
+    source: 'https://www.buenosaires123.com.ar/noche-de-los-bares-notables.html',
+  },
+  'bar-cabildo-de-buenos-aires': {
+    about: 'Cabildo de Buenos Aires es un Bar Notable de Monserrat, en Perú 86, a la vuelta de la Avenida de Mayo y cerca de la Legislatura porteña. Antes se llamó Los Dos Cabildos; la familia que lo atiende desde los años setenta le puso el nombre actual. No hay que confundirlo con el museo del Cabildo, que está a pocas cuadras.',
+    tip: 'Sirve de parada para un café si estás recorriendo la Plaza de Mayo y la Manzana de las Luces.',
+    source: 'https://buenosaires.gob.ar/bar-cabildo',
+  },
+  'cafe-tabac': {
+    about: 'Café Tabac ocupa la esquina de avenida del Libertador y Coronel Díaz, en el límite de Palermo con Recoleta. Es un Bar Notable conocido por sus reuniones políticas y de negocios, y en 2026 también lo tomó un público más joven que va a conocer gente. Se va a tomar algo mirando la avenida.',
+    tip: 'Queda a pocas cuadras del MALBA y de los parques de Palermo: buena parada después de un museo.',
+    source: 'https://noticias.perfil.com/noticias/informacion-general/cafe-tabac-la-nueva-meca-del-levante.phtml',
+  },
+  'celta-bar': {
+    about: 'Celta Bar está en Sarmiento 1701, en San Nicolás. Lo abrió en 1941 el asturiano Claudio Fernández y desde 1998 tiene un subsuelo que funciona como café concert. Mantiene la vida de bar de esquina durante el día y suma shows los fines de semana, a una cuadra de los teatros de la avenida Corrientes.',
+    tip: 'Buen plan completo: algo para picar arriba y un show en el subsuelo. La cartelera se confirma en sus redes.',
+    source: 'https://www.canal26.com/historia/2026/01/03/entre-un-subsuelo-historico-y-el-fantasma-de-gardel-el-bar-notable-que-atesora-los-secretos-de-buenos-aires-en-pleno-microcentro/',
+  },
+  'claridges-bar': {
+    about: 'Claridge’s Bar es el piano bar del Hotel Claridge, en pleno Microcentro, y está en el catálogo de Bares Notables. Se inauguró en 1946 y en 2026 reabrió después de tres meses de obras que restauraron la boiserie de estilo Tudor, los vitrales, el piso damero y la barra. Tiene ciclos de jazz y de literatura.',
+    tip: 'Fijate qué noches hay jazz antes de ir: cambia la experiencia. No hace falta estar alojado en el hotel.',
+    source: 'https://www.infogastronomica.com.ar/el-legendario-bar-del-hotel-claridge-reabrio-despues-de-una-puesta-a-punto-80-anos-de-historias-famosos-y-tragos-en-microcentro/',
+  },
+  'clasica-y-moderna': {
+    about: 'Clásica y Moderna es una librería con bar en la avenida Callao, en Recoleta. Está en esa dirección desde 1938 y en los años ochenta le sumó el café, nacido de las tertulias literarias que se hacían entre los libros. Reabrió en diciembre de 2023 y tiene una agenda cargada de shows de tango, jazz y musicales.',
+    tip: 'La cartelera y las reservas de los shows están en su página: si vas por la música, mirala antes.',
+    source: 'https://clasicaymoderna.com.ar/',
+  },
+  'confiteria-saint-moritz': {
+    about: 'Confitería Saint Moritz está en la esquina de Esmeralda y Paraguay, en Retiro, y funciona desde 1959. Jorge Luis Borges y su madre, que vivían a pocas cuadras, venían seguido. Forma parte del catálogo de Bares Notables y en octubre de 2026 recibió un concierto por el Día de los Cafés.',
+    tip: 'Combina con una vuelta por la plaza San Martín y las galerías de la zona.',
+    source: 'https://www.lanacion.com.ar/que-sale/dia-de-los-cafes-de-buenos-aires-2026-cuando-y-donde-habra-conciertos-gratis-en-los-bares-notables-nid20102026/',
+  },
+  'el-hipopotamo': {
+    about: 'El Hipopótamo está en la esquina de Brasil y Defensa, frente al Parque Lezama. Nació en 1909 con otro nombre, La Estrella del Sur, y volvió a abrir en diciembre de 2024. Conserva la barra de madera y publicidades antiguas en las paredes, con una carta de bodegón en la que se destaca el bife de lomo a caballo.',
+    tip: 'En la misma esquina, cruzando, está el Bar Británico: se pueden conocer los dos en una tarde.',
+    source: 'https://www.canal26.com/turismo/2026/04/20/que-comer-en-san-telmo-el-historico-bar-con-aire-de-bodegon-que-es-famoso-por-su-bife-con-lomo-a-caballo/',
+  },
+  'florida-garden': {
+    about: 'Florida Garden abrió en 1962 en la esquina de Florida y Paraguay, en Retiro, y fue punto de encuentro de artistas y escritores de la vanguardia de esa década. Tiene dos plantas unidas por una escalera curva, columnas y barras con cobre, y una barra para tomar el café de parado, como hacen los habitués.',
+    tip: 'Pedí el café en la barra si estás de paso; si tenés tiempo, subí a la planta alta.',
+    source: 'https://www.infobae.com/sociedad/2025/11/30/cafetines-de-buenos-aires-el-origen-de-un-sitio-que-fue-vanguardia-y-rompio-con-lo-establecido-en-medio-de-un-entorno-conservador/',
+  },
+  'bar-imperio-savoy': {
+    about: 'El Bar Imperio es el salón notable del Hotel Savoy, sobre la avenida Callao y a pasos del Congreso. Funciona desde 1910 y conserva molduras y esculturas de esa época. Es un lugar tranquilo para un café, un té o un cóctel, y en septiembre de 2026 tuvo música en vivo por la Noche de los Bares Notables.',
+    tip: 'Combina bien con una visita a la zona del Congreso y la Confitería del Molino.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/lobby-bar-imperio',
+  },
+  'la-flor-de-barracas': {
+    about: 'La Flor de Barracas está en la esquina de Suárez y Arcamendia y cumplió 120 años en 2026. Fue fonda, bar y punto de encuentro de trabajadores del puerto y las fábricas. Cerró en 2020 y volvió en 2023, con los pisos y muebles originales, cocina de bodegón, un patio y tango.',
+    tip: 'Las milanesas son enormes: alcanzan para compartir. Los fines de semana a la noche conviene reservar.',
+    source: 'https://www.canal26.com/turismo/2026/11/23/cerro-en-2020-tras-114-anos-de-historia-y-reabrio-en-2023-el-bodegon-de-barracas-fundado-en-1906-que-conserva-pisos-originales-milanesas-gigantes-y-tango/',
+  },
+  'le-caravelle': {
+    about: 'Le Caravelle es un café a la italiana de la peatonal Lavalle, en el Microcentro, que parece detenido en 1962, el año en que abrió. El café se toma en la barra, de parado o en banquetas altas, y el capuchino con mucha espuma es la especialidad. Sus relojes marcan la hora de Buenos Aires, Roma, Madrid y Atenas.',
+    tip: 'Es una parada corta, no un lugar para quedarse horas: ideal entre un trámite y un paseo por el Centro.',
+    source: 'https://www.canal26.com/turismo/2026/07/14/el-bar-escondido-de-buenos-aires-que-parece-detenido-en-los-anos-60-y-sirve-un-capuchino-legendario/',
+  },
+  'cafe-mar-azul': {
+    about: 'Café Mar Azul abrió en 1939 en la esquina de Tucumán y Rodríguez Peña y nunca cambió de nombre ni de lugar. Estuvo cerrado un tiempo, hasta que un nuevo dueño lo recuperó. Conserva la barra y un sector con vidrios pintados, y en octubre de 2026 fue parte del circuito musical por el Día de los Cafés.',
+    tip: 'Queda a pocas cuadras de los teatros de Corrientes: sirve para un café antes de una función.',
+    source: 'https://www.lanacion.com.ar/que-sale/dia-de-los-cafes-de-buenos-aires-2026-cuando-y-donde-habra-conciertos-gratis-en-los-bares-notables-nid20102026/',
+  },
+  'ocho-esquinas': {
+    about: '8 Esquinas funciona en Forest 1186, en un cruce donde se tocan Chacarita, Colegiales y Villa Ortúzar. Los vecinos lo conocieron como «el bar alemán» por una carta que mezcla goulash y salchichas con platos de bodegón porteño, picadas y vermut. En 2026 fue sede de conciertos de tango de los Bares Notables.',
+    tip: 'La picada de quesos y fiambres es su marca de siempre: ideal para compartir con una cerveza tirada.',
+    source: 'https://ochoesquinas.com.ar/',
+  },
+  'stylo-cafe': {
+    about: 'Stylo Café es un Bar Notable de Villa Devoto con entrada por la calle Fernández de Enciso y también desde la Gran Galería Devoto. Lo abrió Guillermo Paladino en 1976 como una whiskería de amigos, y los socios que lo remodelaron en 2016 le mantuvieron el estilo. Es el café de siempre para la gente del barrio.',
+    tip: 'Combinalo con una vuelta por la plaza Arenales y el polo gastronómico de Devoto.',
+    source: 'https://www.canal26.com/turismo/2026/03/07/un-viaje-al-pasado-el-bar-notable-de-villa-devoto-con-mas-de-70-anos-que-mantiene-viva-la-tradicion-del-cafe-de-pocillo/',
+  },
+  'the-new-brighton': {
+    about: 'The New Brighton ocupa el local de una sastrería inglesa abierta en 1908 en Sarmiento 645, donde se vistió el príncipe de Gales. A comienzos de los 2000 reabrió como restaurante, con los vitrales, la boiserie y la barra restaurados. Es un Bar Notable con música en vivo, y sus responsables aclararon en 2026 que sigue abierto.',
+    tip: 'Mirá los vitrales y la boiserie de la vieja sastrería. Conviene confirmar la reserva antes de ir.',
+    source: 'https://www.baenegocios.com/negocios/the-new-brighton-historias-y-anecdotas-del-famoso-restaurante-que-se-salvo-de-la-quiebra/',
+  },
+  'varela-varelita': {
+    about: 'Varela Varelita es un café de barrio en la esquina de Scalabrini Ortiz y Paraguay, en Palermo. El nombre viene de su primer dueño, Varela, y de su hijo, Varelita. Fue la mesa habitual del escritor Héctor Libertella y la oficina informal de Chacho Álvarez. Mantiene el clima de bar porteño sin maquillaje.',
+    tip: 'Buscá una mesa junto a la ventana y quedate a leer: acá nadie apura.',
+    source: 'https://www.canal26.com/historia/2026/06/19/la-costumbre-que-vuelve-en-caba-los-bares-historicos-donde-ahora-podes-enviar-una-postal-escrita-a-mano/',
+  },
+  'watsons-belgrano': {
+    about: 'Watson’s funciona en la vieja recova de Belgrano, al lado de la iglesia de la Inmaculada Concepción, la Redonda. En la década de 1860 el inglés Thomas Watson levantó ahí un hotel con su apellido, y el edificio está protegido como patrimonio. En septiembre de 2026 tuvo música en vivo por la Noche de los Bares Notables.',
+    tip: 'Mirá la recova antes de entrar: es de lo más antiguo del barrio. Los museos Sarmiento y Larreta quedan a pasos.',
+    source: 'https://www.buenosaires123.com.ar/noche-de-los-bares-notables.html',
+  },
+  'jw-bradley': {
+    about: 'J.W. Bradley es un speakeasy de Godoy Cruz 1875, en Palermo, dedicado al Orient Express. La entrada es un vagón de época; adentro hay ladrillo a la vista, relojes antiguos, faroles y sillones ingleses. La carta imita un boleto de tren de los años 20 y cada cóctel es una estación. También se come.',
+    tip: 'Al lado está The Rouge, otro bar temático: se pueden hacer los dos en la misma noche. Reservá antes de ir.',
+    source: 'https://noticias.perfil.com/noticias/informacion-general/experiencias-el-auge-de-los-bares-tematicos.phtml',
+  },
+  'the-rouge': {
+    about: 'The Rouge recrea en Palermo la atmósfera del Moulin Rouge de París. Hay terciopelo, luces rojas, rosas y un molino que por dentro es la cava de vinos. La propuesta es de coctelería y abrió en 2023. Es un plan pensado para una cita o un festejo con fotos.',
+    tip: 'Se reserva desde su página, y ahí te confirman la dirección y el turno.',
+    source: 'https://noticias.perfil.com/noticias/informacion-general/experiencias-el-auge-de-los-bares-tematicos.phtml',
+  },
+  'airport-bar': {
+    about: 'Airport Bar convierte la salida en un viaje: al llegar se hace un check-in y recibe personal vestido de tripulación. Hay sectores como sala vip y cabinas, tragos con nombres de aeropuertos del mundo y, en la terraza, un avión de verdad, un Aero-45. Está en la esquina de Cabello al 3600, en Palermo.',
+    tip: 'Pedí mesa en la terraza para estar cerca del avión. Conviene reservar para el fin de semana.',
+    source: 'https://noticias.perfil.com/noticias/informacion-general/experiencias-el-auge-de-los-bares-tematicos.phtml',
+  },
+  'bar-de-la-tia-polly': {
+    about: 'El bar de la Tía Polly lleva a Liniers la estética de Peaky Blinders, la serie inglesa. Los muebles y la iluminación recrean los pubs de Birmingham de entreguerras, y algunos clientes van vestidos como los personajes. Abrió en 2022, con tragos de autor y comida, lejos del circuito habitual de Palermo.',
+    tip: 'Animate a la boina: es parte del juego. Horarios y reservas, en sus redes.',
+    source: 'https://noticias.perfil.com/noticias/informacion-general/experiencias-el-auge-de-los-bares-tematicos.phtml',
+  },
+  'la-calle-bar': {
+    about: 'La Calle se esconde detrás de una pizzería La Guitarrita, en Niceto Vega 4942, Palermo. Al cruzar la puerta aparece un bar que imita una calle, con grafitis, neones, plantas y luces de kermés, y música casi siempre latina. Por el ritmo es más para ir con amigos que para una charla tranquila.',
+    tip: 'Tiene otra sede en Gurruchaga 732: fijate cuál elegís al reservar en su página.',
+    source: 'https://lacallebar.com/',
+  },
+  'bar-magico': {
+    about: 'Bar Mágico es un café concert de Constitución dedicado por completo a la magia. Abrió en septiembre de 1997 y se presenta como el primero de su tipo en Latinoamérica. Lo conduce el mago Marcelo Insúa y funciona como bar y como teatro, con funciones para poco público en las que los trucos pasan muy cerca.',
+    tip: 'Las entradas se compran por función en su página. Llegá con tiempo para tomar algo antes del show.',
+    source: 'https://www.barmagico.com.ar/',
+  },
+  'bar-invernadero': {
+    about: 'Bar Invernadero está al pie de la Biblioteca Nacional, en Agüero 2502, Recoleta. De día es un café y de noche se vuelve un bar especializado en gin tonic tirado, que sale de varias canillas, con platitos para compartir. Es de los pocos lugares para tomar algo con el edificio de Clorindo Testa enfrente.',
+    tip: 'Sumalo después de una muestra gratis en la Biblioteca Nacional o de un paseo por las plazas de Recoleta.',
+    source: 'https://bairessecreta.com/mejores-bares-tematicos-buenos-aires/',
+  },
+  bocabajo: {
+    about: 'Bocabajo, también conocido como Boca Arriba-Boca Abajo, es un restaurante a puertas cerradas en Maipú 872, en el Centro. La fachada es una lavandería y el salón está en el subsuelo, iluminado solo con velas. Se come un menú por pasos con maridaje, acompañado de recursos audiovisuales, en muy pocas mesas.',
+    tip: 'Solo con reserva, que se hace por Instagram. Avisá ahí si tenés alguna restricción con la comida.',
+    source: 'https://mercado.com.ar/vida-y-estilo/bocabajo-propone-experiencias-sensoriales-a-puertas-cerradas-en-el-microcentro-de-buenos-aires',
+  },
+  frenessi: {
+    about: 'Frenessi es una cena inmersiva en Puerto Madero. Los comensales comparten una mesa central mientras las paredes cambian con proyecciones en 360 grados y hay actuaciones entre plato y plato. El menú es por pasos y una pantalla ayuda a quienes hablan otros idiomas. Es un plan de los que se hacen una vez y se cuentan.',
+    tip: 'Se reserva con anticipación en su página: confirmá ahí el turno y la dirección.',
+    source: 'https://frenessi.ar/',
+  },
+  'el-molino-dorado': {
+    about: 'El Molino Dorado es un restaurante de cocina eslava en una esquina tranquila de Almagro. Lo atiende una familia llegada de Járkov, Ucrania, con recetas de la casa: sopa borsch, pelmeni y golubtsí. El salón es muy chico, con lugar para unas veinte personas, y hay más de treinta variedades de vodka para probar.',
+    tip: 'Por el tamaño del salón conviene llamar y reservar antes de ir.',
+    source: 'https://www.timeout.com/es/buenos-aires/restaurantes-tematicos-comer-sentirte-viaje',
+  },
+  'nola-palermo': {
+    about: 'Nola trae a Palermo la cocina cajún y del sur de Estados Unidos, con Nueva Orleans como faro: el nombre es la sigla de la ciudad. El pollo frito es la especialidad, y también hay gumbo, pan de maíz y waffles. El local es chico, informal y suena jazz, soul y funk.',
+    tip: 'Es informal y se llena rápido: temprano se consigue lugar más fácil. Ideal para compartir varios platos.',
+    source: 'https://www.timeout.com/es/buenos-aires/restaurantes-tematicos-comer-sentirte-viaje',
+  },
+  'orei-ramen-bar': {
+    about: 'Orei Ramen Bar es una barra para unas diez personas en el local 8 del Pasaje Echeverría, en el Barrio Chino de Belgrano. Nació como una ventanilla para llevar durante la pandemia y hoy el chef Roy Asato sirve unas quince variedades de ramen. Se come codo a codo, como en los locales chicos de Japón.',
+    tip: 'Hay muy pocos lugares: andá temprano o en un horario raro, y evitá los domingos al mediodía.',
+    source: 'https://www.timeout.com/es/buenos-aires/restaurantes-tematicos-comer-sentirte-viaje',
+  },
+  sarkis: {
+    about: 'Sarkis es un clásico de la cocina armenia y de Medio Oriente en la esquina de Thames y Jufré, en Villa Crespo. Lo maneja la segunda generación de la familia y tiene unas cuatro décadas de historia. Se va en grupo a pedir varios platos al centro: hummus, cordero y mante, los ravioles armenios al horno.',
+    tip: 'No toma reservas y suele haber fila: llegá antes de que abra o andá un día de semana.',
+    source: 'https://www.timeout.com/es/buenos-aires/restaurantes-tematicos-comer-sentirte-viaje',
+  },
 };
 
 /** Introducción de cada barrio con página propia (/barrios/<slug>): los que tienen dos o más lugares en la guía. */
