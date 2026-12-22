@@ -5,15 +5,13 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 21/12/2026:
+Desde el 22/12/2026:
 
 - El Cascanueces: se ve `entradasba-45wxu0` (hasta el 27/12/2026); queda oculta `tba-5dc8ct` (hasta el 27/12/2026).
 - Colón para Niños: se ve `entradasba-w9u1l` (hasta el 22/12/2026); queda oculta `cur-un-sueno-navideno-colon-2026` (hasta el 22/12/2026).
-- Filarmónica de Buenos Aires: 80 años: se ve `tba-cralhj` (hasta el 21/12/2026); queda oculta `cur-filarmonica-80-anos-colon` (hasta el 21/12/2026).
 - Cumbia Konex: se ve `tba-lrff1e` (hasta el 26/12/2026); queda oculta `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026).
-- Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-1lmmoq2` (hasta el 21/12/2026).
+- Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-x3nx8z` (hasta el 28/12/2026).
 - Disney Celebra: Una Navidad Inolvidable: se ve `tba-1k8ldvn` (hasta el 23/12/2026); queda oculta `cur-disney-celebra-navidad-movistar-arena` (hasta el 23/12/2026).
-- Grito Sagrado: canciones indispensables del rock nacional: se ve `cur-grito-sagrado-bebop-2026` (hasta el 21/12/2026); queda oculta `teatrina-hu3z4t` (hasta el 21/12/2026).
 - Gingersoul: del soul clásico al funk contemporáneo: se ve `cur-gingersoul-bebop-2026` (hasta el 22/12/2026); queda oculta `bebop-club-ku86k9` (hasta el 22/12/2026).
 - Trío Sin Tiempo: New York Sessions, Vol. 2: se ve `cur-trio-sin-tiempo-new-york-sessions-bebop-2026` (hasta el 27/12/2026); queda oculta `teatrina-t1m4u2` (hasta el 26/12/2026).
 - Bourbon Sweethearts en Bebop: se ve `cur-bourbon-sweethearts-bebop-2026` (hasta el 25/12/2026); queda oculta `bebop-club-wfi6gn` (hasta el 25/12/2026).
@@ -27,10 +25,7 @@ Desde el 21/12/2026:
 - Candlelight: El Señor de los Anillos: se ve `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027); queda oculta `teatrina-wic2if` (hasta el 02/01/2027).
 - Ballet of Lights: La Bella Durmiente: se ve `konex-1onobtz` (hasta el 31/01/2027); queda oculta `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027).
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
-- Espectáculo de tango en Café de los Angelitos: se ve `cur-tango-cafe-de-los-angelitos` (hasta el 02/02/2027); queda oculta `teatrina-l7x41s` (hasta el 21/12/2026).
-- Espectáculo de tango en El Viejo Almacén: se ve `cur-tango-el-viejo-almacen` (hasta el 05/02/2027); queda oculta `teatrina-16stqee` (hasta el 21/12/2026).
 - Tango Porteño: show de tango: se ve `cur-tango-tango-porteno` (hasta el 02/02/2027); queda oculta `teatrina-16nx5zt` (hasta el 22/12/2026).
-- Espectáculo de tango en El Querandí: se ve `cur-tango-el-querandi` (hasta el 31/01/2027); queda oculta `teatrina-p2t3ck` (hasta el 21/12/2026).
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Estelares: se ve `tba-z5ornc` (hasta el 27/12/2026); queda oculta `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026).
@@ -50,7 +45,6 @@ Desde el 21/12/2026:
 - Rush: Fifty Something Tour en el Movistar Arena: se ve `cur-rush-movistar-arena-2027` (hasta el 15/01/2027); queda oculta `teatrina-18xs3ac` (hasta el 15/01/2027).
 - Chapeaux: primer show en vivo en el Movistar Arena: se ve `cur-chapeaux-movistar-arena-2027` (hasta el 21/01/2027); queda oculta `teatrina-k9ow7o` (hasta el 21/01/2027).
 - Cabra da Peste: cierre de año en Teatro Vorterix: se ve `cur-cabra-da-peste-cierre-anio-vorterix-2026` (hasta el 26/12/2026); queda oculta `allaccess-1krhvma` (hasta el 26/12/2026).
-- Nicolás Bonillo en Café Berlín: se ve `cur-nicolas-bonillo-cafe-berlin` (hasta el 21/12/2026); queda oculta `livepass-109tglu` (hasta el 21/12/2026).
 - Oscar Kreimer en Café Berlín: se ve `cur-oscar-kreimer-cafe-berlin` (hasta el 29/12/2026); queda oculta `livepass-1c6ddm9` (hasta el 29/12/2026).
 - Mario Parmisano en Café Berlín: se ve `cur-mario-parmisano-cafe-berlin` (hasta el 30/12/2026); queda oculta `livepass-1f63kfc` (hasta el 30/12/2026).
 - Los Charros en el Auditorio de Belgrano: se ve `cur-los-charros-auditorio-de-belgrano` (hasta el 30/12/2026); queda oculta `teatrina-18u0ezf` (hasta el 30/12/2026).
@@ -78,6 +72,8 @@ Desde el 21/12/2026:
 - Milonga de los Domingos: se ve `cur-milonga-milonga-de-los-domingos-el-beso` (hasta el 20/01/2027); queda oculta `hoymilonga-1ykged6` (hasta el 27/12/2026).
 - Una historia sencilla (ciclo Rutas salvajes): se ve `cur-una-historia-sencilla-recoleta-27-dic-2026` (hasta el 27/12/2026); queda oculta `entradasba-7ju4ty` (hasta el 27/12/2026).
 - Milonga de Campeones en la Casa de la Cultura: se ve `cur-milonga-de-campeones-casa-de-la-cultura-28-dic-2026` (hasta el 28/12/2026); queda oculta `hoymilonga-5y8jsz` (hasta el 28/12/2026).
+- Hot Wheels City Experience: se ve `cur-hot-wheels-city-experience` (hasta el 24/01/2027); queda oculta `tba-rqq75e` (hasta el 24/12/2026).
+- Mundo Gea: se ve `cur-mundo-gea-ecoparque` (hasta el 19/01/2027); queda oculta `tba-cx7mqr` (hasta el 27/12/2026).
 <!-- /repetidos -->
 
 
@@ -409,3 +405,10 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Fuente que funcionó (desde la PC, sin Firecrawl):** `linda.buenosaires.gob.ar/api/frontend/events/filter?fechaDesde=AAAA-MM-DD&fechaHasta=AAAA-MM-DD&limit=200` devuelve el listado; la ficha `linda.buenosaires.gob.ar/eventos/<slug>` muestra "Entrada" y "Días y horarios".
 - **Hueco:** 2 y 3/1 sin ningún plan gratis con fecha puntual todavía (Linda solo trae muestras largas); volver a consultar el 28/12.
 - **Sin sumar:** Peña de la Casa de la Cultura 30/12 (ya es lugar fijo), visitas guiadas de la Casa de la Cultura (pagas).
+
+## 2026-12-22 — corrida diaria de la nube
+- **Sumadas: 9** (Recoleta: 7 muestras gratis del Centro Cultural Recoleta; Palermo: Hot Wheels City Experience y Mundo Gea). Cada una con su ficha oficial abierta en `linda.buenosaires.gob.ar/eventos/<slug>` (WebFetch, sin Firecrawl). **Re-verificadas: 0. Sacadas: 0.**
+- **Fuente que funcionó:** `linda.buenosaires.gob.ar/api/frontend/events/filter?...` vía WebFetch (curl cae por el proxy); lista de 366 mil caracteres, se leyeron solo los primeros 100 mil (offset 100000 pendiente).
+- **No hecho hoy:** re-verificación, barrido de ticketeras y salas, descubrimiento, pistas de redes y radar de fuentes (corrida corta). Cuota 40/40/20: 0/9/0.
+- **Aviso:** las fichas de Recoleta traen en el encabezado "Desde el 03.12 / 29.10 | 18 h", que no coincide con las fechas listadas; se usó la lista de días y horarios.
+- **Hueco más grande:** agenda con fecha puntual del 24 al 31/12 y teatro independiente. **Idea:** leer el resto de la API de Linda (offset 100000) cada día.

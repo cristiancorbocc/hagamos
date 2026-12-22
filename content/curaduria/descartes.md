@@ -2,6 +2,13 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-22
+
+- Agenda `cur-filarmonica-80-anos-colon` (Filarmónica de Buenos Aires: 80 años, una celebración): [fecha] ya terminó
+- Agenda `cur-grito-sagrado-bebop-2026` (Grito Sagrado: canciones indispensables del rock nacional): [fecha] ya terminó
+- Agenda `cur-nicolas-bonillo-cafe-berlin` (Nicolás Bonillo en Café Berlín): [fecha] ya terminó
+- Agenda `cur-tata-cedron-repertorios-hasta-trilce` (Juan Tata Cedrón: Repertorios): [fecha] ya terminó
+
 ## 2026-12-21
 
 - Agenda `cur-nadia-larcher-santiago-arias-vinilo` (Nadia Larcher y Santiago Arias): [fecha] ya terminó
