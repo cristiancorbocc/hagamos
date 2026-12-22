@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "irl1": {
+   "medida": [
+    2047,
+    1364
+   ],
+   "autor": "GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Plaza Irlanda cartel microbosque 01.jpg"
+  },
+  "irl2": {
+   "medida": [
+    2047,
+    1364
+   ],
+   "autor": "GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Plaza Irlanda plantación microbosque.jpg"
+  },
+  "mod1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "MAMBA, San Telmo.jpg"
+  },
+  "mod2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Ampliación MAMBA 2018 (03).jpg"
+  },
+  "ech1": {
+   "medida": [
+    2400,
+    1357
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Monumento al General Justo José de Urquiza, Plaza Esteban Echeverría, frente.jpg"
+  },
+  "ech2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Madamebiblio",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "General Justo José de Urquiza.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Interloper",
+  "credito": "Música: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
