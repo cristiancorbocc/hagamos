@@ -420,7 +420,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Un museo adentro de un tanque de agua? Tres cosas del MARQ. Contá cuántas acertás."
+     "texto": "¿Un museo adentro de un tanque de agua? Tres cosas del MARQ, en Retiro. Contá cuántas acertás."
     },
     {
      "k": "c1",
@@ -460,7 +460,7 @@
     },
     {
      "k": "cierre",
-     "texto": "Más lugares en chehagamos punto com"
+     "texto": "chehagamos punto com"
     }
    ]
   }
