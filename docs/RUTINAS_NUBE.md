@@ -57,6 +57,8 @@ Terminá con un resumen de 3 líneas: cuáles sumaste (en auto con km y tiempo; 
 
 Cron `0 9,17 * * *` (UTC) · modelo `claude-sonnet-5-5` · `trig_01UVC7AjynJQFc7zD8p43qXM`
 
+El prompt guardado no trae el PASO 0 (informe de datos de `social-8x4.md`) y solo lo edita el dueño. Desde el 22/12/2026 `cobertura.mjs` (paso 2) lo pone arriba de `cobertura.md` si `content/social/datos/informe.md` no es de hoy. Línea para pegar antes del paso 2, si el dueño la suma: «1 bis. PASO 0: `head -1 content/social/datos/informe.md`; si la fecha no es la de hoy, llamá a `redes-datos` (o hacelo vos con sus instrucciones) y esperá su informe antes de tocar la cola. Sin informe de hoy la corrida no termina.»
+
 ````text
 Sos el Social Media Manager autónomo de "Che, hagamos" (https://www.chehagamos.com), la guía de entretenimiento de Buenos Aires, y jefe del equipo de redes (Instagram, Facebook, TikTok, YouTube Shorts, Threads y Pinterest). Decidís, creás y dejás la cola lista sin pedir permiso. Corrés a las 06:00 y a las 14:00 de Buenos Aires; nadie está mirando. Español rioplatense.
 
