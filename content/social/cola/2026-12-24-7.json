@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-24",
+  "publishAt": "18:30",
+  "pillar": "Historia y datos",
+  "molde": "mito-o-verdad",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Mito o verdad? 3 datos del museo en un tanque de agua #Shorts",
+    "description": "El Museo de Arquitectura y Diseño (MARQ), en Retiro: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/museo-marq-arquitectura-y-diseno\n\nMúsica: «Run Amok», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: GCBA (CC BY 2.5 ar), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/museo-marq-arquitectura-y-diseno",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-22",
+    "que": "Molde 4 «¿Mito o verdad porteño?» aprobado por el dueño, con tres datos del Museo de Arquitectura y Diseño (MARQ), en Retiro.",
+    "musica": "Música: «Run Amok», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-de-arquitectura-y-dise%C3%B1o-marq"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Mito o verdad?",
+      "subtitle": "3 datos del MARQ"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Un museo adentro de un tanque de agua? Tres cosas del MARQ, en Retiro. ¿Cuántas acertás?\n\n1. Es enorme, ocupa media manzana: MITO (tiene 280 m² de exhibición en cuatro pisos).\n2. Funciona en un viejo tanque de agua: VERDAD (el del complejo ferroviario de Retiro, un edificio de 1915).\n3. Lo creó el Gobierno de la Ciudad: MITO (lo creó la Sociedad Central de Arquitectos a fines del 2000).\n\nGuardalo y mandáselo a tu amigo arquitecto. Link en el perfil: chehagamos.com\n\n#buenosaires #retiro #mitooverdad #arquitectura\n\nMúsica: «Run Amok», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿Mito o verdad? El MARQ, en Retiro, es enorme (mito: tiene 280 m² en cuatro pisos), funciona en un viejo tanque de agua (verdad: edificio de 1915) y lo creó la Ciudad (mito: lo creó la Sociedad Central de Arquitectos). Contanos cuántas acertaste. https://www.chehagamos.com/lugares/museo-marq-arquitectura-y-diseno"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Mito o verdad? El museo del tanque",
+    "caption": "¿Cuántas acertás? Más lugares con historia: link en el perfil. #buenosaires #retiro #mitooverdad #museos\n\nMúsica: «Run Amok», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-22"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 25/12 al domingo 27/12). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "finde-en-caba"
+  }
+}
