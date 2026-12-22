@@ -1,142 +1,23 @@
 {
- "generatedAt": "2026-12-22T09:57:59.905Z",
+ "generatedAt": "2026-12-22T16:38:10.768Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 401,
+ "seconds": 384,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
- "deadSources": [],
+ "deadSources": [
+  {
+   "url": "https://www.infogastronomica.com.ar/barbaro-la-renovacion-del-bar-notable-que-marco-tendencia-en-retiro/",
+   "what": "lugar barbaro-bar",
+   "status": 404
+  }
+ ],
  "unreachableSources": [
   {
-   "url": "https://mercado.com.ar/vida-y-estilo/vr-arena-se-transforma-en-vr-parque-y-anuncia-una-nueva-etapa-de-expansion-en-latinoamerica",
-   "what": "lugar vr-parque",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://gridxkart.com.ar/",
-   "what": "lugar gridx-kart-lanus",
+   "url": "https://www.virasorobar.com.ar/eventos.php",
+   "what": "lugar virasoro-bar",
    "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://aracingsimuladores.com.ar/",
-   "what": "lugar a-racing-palermo",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://www.theargentineexperience.com/",
-   "what": "lugar the-argentine-experience",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://untref.edu.ar/muntref/wp-content/uploads/2026/03/Infancias.pdf",
-   "what": "lugar museo-de-la-inmigracion",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://www.bebopclub.com.ar/",
-   "what": "agenda cur-bourbon-sweethearts-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://standupclubarg.com/donde-ver-standup-buenos-aires-recoleta",
-   "what": "lugar stand-up-club",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://mercado.com.ar/vida-y-estilo/pulperia-argentina-abre-visitas-guiadas-y-agenda-cultural-en-una-casona-de-1714",
-   "what": "lugar pulperia-argentina",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://mercado.com.ar/protagonistas/raices-un-rincon-de-comida-casera-en-saavedra",
-   "what": "lugar raices-saavedra",
-   "status": "error: TimeoutError"
-  },
-  {
-   "url": "https://hacoaj.org.ar/amigos-a-la-pile/",
-   "what": "lugar hacoaj-tigre-maliar",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://elemergente.com.ar/",
-   "what": "lugar emergente-club-almagro",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://ruthbenzacar.com/",
-   "what": "lugar galeria-ruth-benzacar",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://museobarriodeflores.com.ar/",
-   "what": "lugar museo-barrio-de-flores",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://www.museonotarial.org.ar/",
-   "what": "lugar museo-notarial",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://www.buenosaires123.com.ar/noche-de-los-bares-notables.html",
-   "what": "lugar watsons-belgrano",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://afuego-fuerte.com/",
-   "what": "lugar a-fuego-fuerte",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
-   "what": "agenda cur-bebop-rb-collective-miercoles-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750",
-   "what": "agenda cur-gingersoul-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21",
-   "what": "agenda cur-trio-sin-tiempo-new-york-sessions-bebop-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20",
-   "what": "agenda cur-back-to-black-20-anos-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/0650eb7b-a21c-4f79-897a-20ce19820ca5",
-   "what": "agenda cur-marta-te-amo-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/d30b6ee5-a835-4073-bb15-cafba87f7c67",
-   "what": "agenda cur-coltrane-sound-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24",
-   "what": "agenda cur-burin-de-urquiza-giunta-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/58836775-a234-490a-922b-66896376fb71",
-   "what": "agenda cur-brazil-buraschi-bebop",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
-   "what": "agenda cur-blues-brothers-choco-mike-bebop-2027",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
-  {
-   "url": "https://www.cckonex.org/",
-   "what": "agenda cur-la-bomba-de-tiempo-konex-2026",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
@@ -147,46 +28,6 @@
    "url": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14",
    "what": "agenda cur-chapeaux-movistar-arena-2027",
    "status": "error: TypeError"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/insoluble/",
-   "what": "agenda cur-insoluble-el-extranjero",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/luna-halcon/",
-   "what": "agenda cur-luna-halcon-el-extranjero",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/visperas/",
-   "what": "agenda cur-visperas-el-extranjero",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/nido-de-lagarto/",
-   "what": "agenda cur-nido-de-lagarto-el-extranjero",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/el-reverso-de-la-memoria/",
-   "what": "agenda cur-el-reverso-de-la-memoria-el-extranjero",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/pivote/",
-   "what": "agenda cur-pivote-el-extranjero",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/amanece-de-noche/",
-   "what": "agenda cur-amanece-de-noche-el-extranjero",
-   "status": "error: ETIMEDOUT"
-  },
-  {
-   "url": "https://teatroelextranjero.com/elextranjero/gustavo-cortajerena-jazz/",
-   "what": "agenda cur-gustavo-cortajerena-jazz-el-extranjero",
-   "status": "error: ETIMEDOUT"
   }
  ],
  "slow": []
