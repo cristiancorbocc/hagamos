@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-24",
+  "publishAt": "08:00",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Esto es un pasillo? No: es la Casa Mínima #Shorts",
+    "description": "La Casa Mínima, en el Pasaje San Lorenzo 380 de San Telmo, es la casa más angosta de la ciudad: dos pisos, puerta verde y ladrillos a la vista. La encierran Chile, Independencia, Defensa y Balcarce, y siguiendo por Defensa llegás a la Plaza Dorrego. Más rincones así: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nMapa: © colaboradores de OpenStreetMap.\n\n#buenosaires #santelmo #findelargo"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/barrios/san-telmo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-22",
+    "que": "Molde 9 «El barrio que no te contaron» aprobado por el dueño el 13/12/2026 (piloto: Barrio Inglés de Caballito). Esta pieza: la Casa Mínima (Pasaje San Lorenzo 380, San Telmo), la casa más angosta de la ciudad, y la Plaza Dorrego siguiendo por Defensa.",
+    "musica": "Música: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://es.wikipedia.org/wiki/Casa_M%C3%ADnima",
+    "https://es.wikipedia.org/wiki/Plaza_Dorrego",
+    "https://www.openstreetmap.org/node/4440588689"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Esto es un pasillo?",
+      "subtitle": "San Telmo · mañana"
+    },
+    {
+      "kind": "closing",
+      "title": "Más rincones así",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Esto es un pasillo? No. Es una casa, en San Telmo.\n\nLa Casa Mínima, en el Pasaje San Lorenzo 380, es la más angosta de la ciudad: dos pisos, puerta verde y ladrillos a la vista. La encierran Chile, Independencia, Defensa y Balcarce, y siguiendo por Defensa llegás a la Plaza Dorrego. Arranca el finde largo: guardalo y mandáselo a quien no se lo va a creer. Más rincones de San Telmo en la web: link en el perfil.\n\nMúsica: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nMapa: © colaboradores de OpenStreetMap.\n\n#buenosaires #santelmo #findelargo #rinconesporteños"
+  },
+  "facebook": {
+    "text": "¿Esto es un pasillo? No: es la Casa Mínima, la más angosta de la ciudad, en el Pasaje San Lorenzo 380 de San Telmo. Para recorrer en el finde largo, siguiendo por Defensa hasta la Plaza Dorrego. Más rincones así: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Esto es un pasillo? No",
+    "caption": "La casa más angosta de Buenos Aires, en San Telmo. Guardalo. Más rincones de San Telmo en la web: link en el perfil. #buenosaires #santelmo #rincones\n\nMúsica: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "sin-auto",
+    "nombre": "Sin Auto",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-22"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 25/12 al domingo 27/12). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "radar-de-barrio"
+  }
+}
