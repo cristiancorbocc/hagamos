@@ -1,0 +1,327 @@
+{
+ "stem": "2026-12-24-8",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Stormfront",
+  "credito": "Música: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cabildo (verificada por la curaduría el 14/12/2026, ficha museo-nacional-del-cabildo; el sitio no abrió desde el entorno del robot el 22/12/2026: el edificio ocupa el mismo lugar desde 1580 y fue sede de la administración colonial; el museo abrió al público en 1939; se ven el Estandarte Real, el Arca de Caudales y el Reglamento de Milicias de 1801; dos pantallas táctiles muestran Buenos Aires en 1810 y en 2010)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Cabildo of Buenos Aires - tower.jpg"
+  },
+  "n2": {
+   "file": "Patio del Cabildo.jpg"
+  },
+  "n3": {
+   "file": "Galería del Cabildo.jpg"
+  },
+  "n4": {
+   "pexels": 33715860
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Desde cuándo está el Cabildo en su sitio? ¡Desde mil quinientos ochenta! Sobre la Plaza de Mayo."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "¿Y adentro? Tres piezas clave: el Estandarte Real, el Arca de Caudales y un reglamento de milicias."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Y el museo? Abrió en 1939. El reglamento es de 1801."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Dos pantallas táctiles muestran Buenos Aires en 1810 y en 2010."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Lo conocías por dentro? Guardalo y contalo en comentarios. Che, hagamos Plaza de Mayo."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Museo Nacional del Cabildo",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 1580,
+   "arriba": "EL CABILDO",
+   "tFin": "@intro:ochenta",
+   "abajo": {
+    "t": "EN SU SITIO DESDE",
+    "en": "@intro:Desde#2"
+   },
+   "chip": {
+    "t": "¡EN PLAZA DE MAYO!",
+    "en": "@intro:Plaza"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n2"
+    }
+   ],
+   "mas": false
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 3,
+   "titulo": "CADA PUNTO: UNA PIEZA",
+   "col": 3,
+   "p": 120,
+   "g": 24,
+   "partes": [
+    {
+     "n": 3,
+     "label": "PIEZAS CLAVE",
+     "en": "@desg:Tres",
+     "color": "#ffc21a"
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "ABRIÓ",
+     "en": "@dato:Abrió"
+    },
+    {
+     "t": "EN 1939",
+     "en": "@dato:1939"
+    }
+   ],
+   "sello": {
+    "t": "REGLAMENTO 1801",
+    "en": "@dato:1801"
+   },
+   "nombre": {
+    "t": "MUSEO",
+    "en": "@dato:museo"
+   },
+   "planos": [
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n2"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "DOS PANTALLAS",
+   "nombres": [
+    {
+     "t": "TÁCTILES",
+     "en": "@otras:táctiles"
+    },
+    {
+     "t": "1810",
+     "en": "@otras:1810"
+    },
+    {
+     "t": "2010",
+     "en": "@otras:2010"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n1"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿LO CONOCÍAS",
+    "POR DENTRO?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¡Mil quinientos ochenta! El Cabildo, en su sitio desde entonces."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres piezas clave guarda adentro."
+    },
+    {
+     "k": "dato",
+     "texto": "Museo desde 1939. Reglamento de 1801."
+    },
+    {
+     "k": "otras",
+     "texto": "Pantallas: Buenos Aires en 1810 y en 2010."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Lo conocías por dentro?"
+    },
+    {
+     "k": "cierre",
+     "texto": "El Cabildo. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "dato",
+     "texto": "¿Y el museo? Abrió en 1939, y el Cabildo fue sede de la administración colonial. El reglamento de milicias es de 1801."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Lo conocías por dentro? Contalo en comentarios, suscribite y mirá el próximo."
+    },
+    {
+     "k": "cierre",
+     "texto": "Más datos así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

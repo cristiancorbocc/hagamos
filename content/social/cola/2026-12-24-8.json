@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-24",
+ "publishAt": "20:30",
+ "pillar": "Historia y datos",
+ "molde": "ciudad-numeros",
+ "estilo": "noche",
+ "music": "ninguna",
+ "youtube": {
+  "title": "El Cabildo de Buenos Aires en números: 1580 #Shorts",
+  "description": "El Cabildo, en su sitio desde 1580 sobre la Plaza de Mayo: museo desde 1939, el Estandarte Real, el Arca de Caudales y un reglamento de milicias de 1801. https://www.chehagamos.com/lugares/museo-nacional-del-cabildo\n\nMúsica: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons y Pexels (créditos en el video).\n\n#cabildo #museos"
+ },
+ "pinterest": {
+  "skip": true
+ },
+ "x": {
+  "skip": true
+ },
+ "portada": {
+  "familia": "B",
+  "variante": "tipo-naranja"
+ },
+ "link": "https://www.chehagamos.com/lugares/museo-nacional-del-cabildo",
+ "piezaDelDueno": {
+  "aprobada": "2026-12-22",
+  "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el Cabildo en números.",
+  "musica": "Música: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "sources": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cabildo"
+ ],
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "El Cabildo en números",
+   "subtitle": "Monserrat"
+  },
+  {
+   "kind": "closing",
+   "title": "Che, hagamos",
+   "subtitle": "chehagamos.com"
+  }
+ ],
+ "instagram": {
+  "format": "reel",
+  "caption": "¿Desde cuándo está el Cabildo en su sitio? ¡Desde 1580! Sobre la Plaza de Mayo.\n\nGuarda el Estandarte Real, el Arca de Caudales y un reglamento de milicias de 1801. El museo abrió en 1939 y dos pantallas táctiles muestran Buenos Aires en 1810 y en 2010.\n\n¿Lo conocías por dentro? Guardalo y contanos. Más museos en la guía: link en el perfil.\n\nMúsica: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#cabildo #museos #buenosaires"
+ },
+ "facebook": {
+  "text": "¡Desde 1580 en su sitio! El Cabildo guarda el Estandarte Real y el Arca de Caudales; el museo abrió en 1939. ¿Lo conocías por dentro? https://www.chehagamos.com/lugares/museo-nacional-del-cabildo"
+ },
+ "tiktok": {
+  "format": "video",
+  "title": "El Cabildo en números",
+  "caption": "Desde 1580 en su sitio. ¿Lo conocías por dentro? Guardalo.\nMás museos en la guía: link en el perfil. #cabildo #museos #buenosaires #datos\n\nMúsica: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+ },
+ "revision": {
+  "por": "robot",
+  "fecha": "2026-12-22"
+ },
+ "contexto": {
+  "dia_semana": "jueves",
+  "franja": "noche",
+  "es_feriado": false,
+  "vispera_feriado": true,
+  "finde_largo": true,
+  "finde_xl": false,
+  "dias_libres_restantes": 0,
+  "after_office_ok": false,
+  "clima_caba": null,
+  "mood_calendario": "arranca-finde-largo",
+  "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 25/12 al domingo 27/12). Planes para la primera noche y escapadas para aprovecharlo.",
+  "serie": "finde-en-caba"
+ },
+ "hilo": {
+  "serie": "finde-en-caba",
+  "nombre": "Finde en CABA",
+  "posicion": 1,
+  "total": 2,
+  "rol": "abre"
+ }
+}
