@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T20:10:32.290Z",
+  "fetchedAt": "2026-12-22T20:34:32.055Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 88,
@@ -17,7 +17,7 @@
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
         "reach": 13,
-        "views": 19,
+        "views": 25,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 79,
-        "views": 90,
+        "reach": 80,
+        "views": 93,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5946,
-        "ig_reels_video_view_total_time": 493539
+        "ig_reels_avg_watch_time": 5939,
+        "ig_reels_video_view_total_time": 498901
       }
     },
     {
@@ -52,31 +52,31 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 553,
-        "views": 594,
+        "reach": 557,
+        "views": 598,
         "saved": 4,
         "shares": 18,
         "total_interactions": 36,
-        "ig_reels_avg_watch_time": 5797,
-        "ig_reels_video_view_total_time": 3205882
+        "ig_reels_avg_watch_time": 5777,
+        "ig_reels_video_view_total_time": 3218078
       }
     },
     {
       "id": "18114451448244735",
       "caption": "Tres cosas que juraste que eran porteñas. ¿Cuántas acertás?\n\n1. El colectivo nació acá: VERDAD (24/9/1928, unos taxistas desde Primera Junta).\n2. El dulce de le",
       "comments_count": 0,
-      "like_count": 6,
+      "like_count": 7,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
         "reach": 251,
-        "views": 313,
+        "views": 314,
         "saved": 0,
         "shares": 1,
-        "total_interactions": 7,
-        "ig_reels_avg_watch_time": 19518,
-        "ig_reels_video_view_total_time": 5172495
+        "total_interactions": 8,
+        "ig_reels_avg_watch_time": 19469,
+        "ig_reels_video_view_total_time": 5178774
       }
     },
     {
