@@ -24,7 +24,7 @@ hoja grande, **leer el título del autor** (la búsqueda «cementerio Recoleta»
 elegida: la versión en alta y la licencia salen del menú de descarga; la búsqueda solo muestra 1024 px.
 **El barrio no se hereda de una avenida** (21/12): cruza la ciudad; en Commons 150 de las 154 fotos de «Almagro» eran de Corrientes
 (Obelisco incluido). Lo frena `barrioSeguro` en `banco-commons.mjs`. En Flickr, el barrio sale del título, la descripción o las etiquetas.
-**Para un barrio flojo, buscar por coordenadas** (22/12, Almagro de 4 a 47 en Commons): Commons `list=geosearch` (3 círculos de 1100 m,
+**Para un barrio flojo, buscar por coordenadas** (22/12, Almagro de 4 a 53 en Commons): Commons `list=geosearch` (3 círculos de 1100 m,
 `gsnamespace=6`) y Flickr `search/?bbox=oeste,sur,este,norte`; quedarse con lo que cae dentro del límite oficial (`barrios.geojson` de
 Buenos Aires Data) y mirar cada una: vienen retratos, emblemas y alguna con las coordenadas mal. «Plaza de Almagro» en Flickr es de España. Coverr: `coverr-videos.json`.
 Más fuentes medidas: `docs/FUENTES_IMAGENES.md`.
