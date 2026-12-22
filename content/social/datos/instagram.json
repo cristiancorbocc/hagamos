@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-22T15:36:08.426Z",
+  "fetchedAt": "2026-12-22T15:49:38.720Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 87,
     "follows_count": 2,
-    "media_count": 127
+    "media_count": 128
   },
   "media": [
+    {
+      "id": "18091606106710680",
+      "caption": "¿Pasaste mil veces por la Plaza de Mayo? Tres cosas de la Pirámide. ¿Cuántas acertás?\n\n1. Es el primer monumento de Buenos Aires: VERDAD (1811, primer aniversar",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
+      "timestamp": "2026-12-22T15:37:08+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18145176694628082",
       "caption": "¿Fiestas y billetera flaca? Tres paseos gratis, sin pagar entrada.\n\nMartes 22: Avenida Melián, en Belgrano R, con tipas altísimas y mansiones de estilo inglés.\n",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 482,
-        "views": 523,
+        "reach": 485,
+        "views": 536,
         "saved": 4,
         "shares": 18,
         "total_interactions": 35,
-        "ig_reels_avg_watch_time": 5805,
-        "ig_reels_video_view_total_time": 2798269
+        "ig_reels_avg_watch_time": 5796,
+        "ig_reels_video_view_total_time": 2811155
       }
     },
     {
@@ -35,7 +53,7 @@
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
         "reach": 214,
-        "views": 268,
+        "views": 271,
         "saved": 0,
         "shares": 1,
         "total_interactions": 5,
@@ -363,24 +381,6 @@
         "total_interactions": 0,
         "ig_reels_avg_watch_time": 9349,
         "ig_reels_video_view_total_time": 1682994
-      }
-    },
-    {
-      "id": "18112180052190654",
-      "caption": "La 9 de Julio mide 140 metros de ancho, según la Ciudad. Y la cruzás corriendo igual.\n\n110 son la calzada central; los otros 30, las calles de costado. Arrancó ",
-      "comments_count": 0,
-      "like_count": 1,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhHGT1kNrG9/",
-      "timestamp": "2026-12-19T01:00:57+0000",
-      "insights": {
-        "reach": 125,
-        "views": 147,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4982,
-        "ig_reels_video_view_total_time": 657654
       }
     }
   ]

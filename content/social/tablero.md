@@ -1,11 +1,11 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 15:36 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 15:49 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 12:30 | ¿Mito o verdad? | – | – | – | – | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 482 | 4 / 18 / 0 | 7.1 % | – | – | – |
+| 2026-12-22 12:30 | ¿Mito o verdad? | – | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 485 | 4 / 18 / 0 | 7.0 % | – | – | – |
 | 2026-12-21 22:00 | ¿Mito o verdad? | – | 214 | 0 / 1 / 0 | 2.3 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 101 | 1 / 4 / 0 | 6.9 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 118 | 2 / 0 / 0 | 3.4 % | – | – | – |
@@ -26,7 +26,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-19 12:30 | ¿MALBA o Bellas Artes? | – | 113 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-19 08:00 | 48 barrios | – | 172 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-19 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | 125 | 0 / 0 / 0 | 0.8 % | – | – | – |
+| 2026-12-18 22:00 | La 9 de Julio: 140 metros | – | – | – | – | – | – | – |
 | 2026-12-18 20:30 | ¿Bombonera o Monumental? | – | – | – | – | – | – | – |
 | 2026-12-18 18:30 | El mirador de la Galería Güemes | – | – | – | – | – | – | – |
 | 2026-12-18 15:30 | 90 Bares Notables | – | – | – | – | – | – | – |
