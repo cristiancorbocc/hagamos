@@ -355,7 +355,7 @@
     {
      "k": "f",
      "minBeats": 3,
-     "texto": "Guardalo y mandáselo."
+     "texto": "Guardalo y mandáselo a quien no te lo va a creer."
     },
     {
      "k": "cierre",
@@ -368,11 +368,11 @@
    "segmentos": [
     {
      "k": "d",
-     "texto": "La dibujó un arquitecto ruso. Desde el 2000 es Monumento Histórico Nacional."
+     "texto": "Los planos son del arquitecto Mijaíl Preobrazhenski. Desde el 2000 es Monumento Histórico Nacional."
     },
     {
      "k": "f",
-     "texto": "Guardalo, mandáselo y suscribite."
+     "texto": "Guardalo, mandáselo a quien no te lo va a creer y suscribite."
     },
     {
      "k": "cierre",

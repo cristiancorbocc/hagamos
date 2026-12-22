@@ -66,7 +66,7 @@
    "k": "c3",
    "gap": 2.3,
    "minBeats": 4,
-   "texto": "Reutemann ganó ahí el día de su cumpleaños. ¿Mito o verdad?"
+   "texto": "Carlos Reutemann ganó ahí el día de su cumpleaños. ¿Mito o verdad?"
   },
   {
    "k": "v3",
@@ -402,13 +402,13 @@
     },
     {
      "k": "c3",
-     "texto": "¿Reutemann ganó en su cumple?",
+     "texto": "¿Carlos Reutemann ganó en su cumple?",
      "gap": 1.0,
      "minBeats": 3
     },
     {
      "k": "v3",
-     "texto": "Mito. En 1980 no ganó, pero cien mil le cantaron el cumpleaños."
+     "texto": "Mito. En 1980 no ganó, pero cien mil personas le cantaron."
     },
     {
      "k": "fin",
@@ -442,27 +442,29 @@
      "k": "c1",
      "gap": 1.5,
      "minBeats": 3,
-     "texto": "¿Siempre se llamó Oscar y Juan Gálvez? ¿Mito o verdad?"
+     "texto": "¿Siempre se llamó Oscar y Juan Gálvez?"
     },
     {
      "k": "c2",
      "gap": 1.5,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Lo construyeron sobre un bañado?"
     },
     {
      "k": "c3",
      "gap": 1.5,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Carlos Reutemann ganó ahí en su cumpleaños?"
     },
     {
      "k": "v2",
      "minBeats": 3,
-     "texto": "Verdad. En 2016 encontraron restos arqueológicos cerca."
+     "texto": "Verdad. Cerca encontraron, en 2016, restos arqueológicos."
     },
     {
      "k": "v3",
      "minBeats": 3,
-     "texto": "Mito. En 1980 no ganó. Cien mil le cantaron el cumpleaños."
+     "texto": "Mito. En 1980 no ganó. Cien mil personas le cantaron el cumpleaños."
     },
     {
      "k": "intro",

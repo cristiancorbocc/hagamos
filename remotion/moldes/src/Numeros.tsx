@@ -87,7 +87,7 @@ const Gancho: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
         <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(150, Math.round(1250 / g.abajo.t.length)), letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 8px 34px rgba(0,0,0,0.65)' }}>{g.abajo.t}</span>
       </div>
       <div style={{ position: 'absolute', top: 1150, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
-        <span style={{ fontFamily: F, fontWeight: 900, fontSize: 64, color: TIN, background: SOL, padding: '10px 32px 16px', borderRadius: 16, whiteSpace: 'nowrap', transform: `scale(${ch}) rotate(-3deg)`, opacity: ch }}>{g.chip.t}</span>
+        <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(64, Math.round(1330 / g.chip.t.length)), color: TIN, background: SOL, padding: '10px 32px 16px', borderRadius: 16, whiteSpace: 'nowrap', transform: `scale(${ch}) rotate(-3deg)`, opacity: ch }}>{g.chip.t}</span>
       </div>
     </AbsoluteFill>
   );
@@ -168,7 +168,7 @@ const Lista: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
     <AbsoluteFill>
       <Golpes planos={l.planos} dur={dur} paso={c.beat * FPS} oscuro={0.6} />
       <div style={{ position: 'absolute', top: 210, left: M, display: 'flex', alignItems: 'center', gap: 22 }}>
-        <Linea desde={0}><div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><span style={{ fontFamily: F, fontWeight: 900, fontSize: 110, letterSpacing: -4, color: '#fff', whiteSpace: 'nowrap' }}>{l.titulo}</span><Icono c={c} r={50} /></div></Linea>
+        <Linea desde={0}><div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(110, Math.round(1220 / l.titulo.length)), letterSpacing: -4, color: '#fff', whiteSpace: 'nowrap' }}>{l.titulo}</span><Icono c={c} r={50} /></div></Linea>
       </div>
       <div style={{ position: 'absolute', top: 420, left: M, right: M, display: 'flex', flexDirection: 'column', gap: 34 }}>
         {l.nombres.map((x, i) => {

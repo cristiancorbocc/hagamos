@@ -138,7 +138,8 @@ Historial de cambios de esta tabla:
 - 22/12/2026 · todas · primera versión, por criterio del dueño y prácticas de cada red; todavía sin cortes propios medidos.
 
 **Prueba antes de subir:** leer solo ese guion, sin ver los otros. Si falta un nombre, un lugar o el porqué de un dato, se
-reescribe. Ejemplo: «En 2016 hallaron restos arqueológicos» (mal, ¿dónde?) → «Y cerca hallaron, en 2016, restos arqueológicos».
+reescribe. «Mandáselo» siempre dice a quién y toda persona va con nombre y apellido (dueño, 22/12/2026; lo frena
+`scripts/social/detalles.mjs`). Ejemplo: «En 2016 hallaron restos arqueológicos» (mal, ¿dónde?) → «Y cerca hallaron, en 2016, restos arqueológicos».
 
 ### Pinterest: control de cada pin (dueño, 22/12/2026)
 

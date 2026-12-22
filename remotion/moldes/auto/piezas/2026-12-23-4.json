@@ -32,7 +32,7 @@
    "at": 0,
    "pad": 0.02,
    "gap": 0.25,
-   "texto": "¿Cuántas obras le donó un solo coleccionista al Museo de Arte Tigre? ¡Doscientas cincuenta! Las regaló un exrector de la UBA."
+   "texto": "¿Cuántas obras le donó una sola persona al Museo de Arte Tigre? ¡Doscientas cincuenta! Las regaló Guillermo Jaim Etcheverry, exrector de la UBA."
   },
   {
    "k": "desg",
@@ -48,7 +48,7 @@
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Tiene terrazas sobre el río Luján, jardines y obras de Berni y Quinquela."
+   "texto": "Tiene terrazas sobre el río Luján, jardines y obras de Antonio Berni y Benito Quinquela Martín."
   },
   {
    "k": "fin",
@@ -73,12 +73,12 @@
    "arriba": "MUSEO DE ARTE TIGRE",
    "tFin": "@intro:cincuenta",
    "abajo": {
-    "t": "OBRAS DONADAS",
+    "t": "DONADAS POR",
     "en": "@intro:regaló"
    },
    "chip": {
-    "t": "¡DE UN EXRECTOR!",
-    "en": "@intro:exrector"
+    "t": "GUILLERMO JAIM ETCHEVERRY",
+    "en": "@intro:Guillermo"
    },
    "planos": [
     {
@@ -284,7 +284,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¡Doscientas cincuenta obras! Se las regaló un exrector de la UBA al Museo de Arte Tigre."
+     "texto": "¡Doscientas cincuenta obras! Se las regaló Guillermo Jaim Etcheverry, exrector de la UBA, al Museo de Arte Tigre."
     },
     {
      "k": "desg",
@@ -296,7 +296,7 @@
     },
     {
      "k": "otras",
-     "texto": "Hay terrazas sobre el río, jardines y obras de Berni y Quinquela."
+     "texto": "Hay terrazas sobre el río, jardines y obras de Antonio Berni y Benito Quinquela Martín."
     },
     {
      "k": "fin",

@@ -1,81 +1,81 @@
 {
- "date": "2026-12-23",
- "publishAt": "22:00",
- "pillar": "Historia y datos",
- "molde": "ciudad-numeros",
- "estilo": "noche",
- "music": "ninguna",
- "youtube": {
-  "title": "Museo de Arte Tigre en números: 250 obras donadas #Shorts",
-  "description": "El Museo de Arte Tigre, en el ex Tigre Club: 250 obras donadas por un exrector de la UBA, siete salas, abierto en 2006 y con terrazas sobre el río Luján. https://www.chehagamos.com/lugares/museo-de-arte-tigre\n\nMúsica: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Lorena Barrionuevo (CC BY-SA 3.0), Aldo Arnez (CC0), ProtoplasmaKid (CC BY-SA 4.0), Wikimedia Commons.\n\n#tigre #museos"
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "C",
-  "variante": "contraste-noche"
- },
- "link": "https://www.chehagamos.com/lugares/museo-de-arte-tigre",
- "piezaDelDueno": {
-  "aprobada": "2026-12-21",
-  "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el Museo de Arte Tigre en números.",
-  "musica": "Música: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://mat.gob.ar/",
-  "https://www.zonanortediario.com.ar/24/04/2025/el-mat-incorporo-a-su-patrimonio-la-totalidad-de-la-coleccion-de-arte-del-dr-guillermo-jaim-etcheverry/"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "El Museo de Arte Tigre en números",
-   "subtitle": "Tigre"
+  "date": "2026-12-23",
+  "publishAt": "22:00",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Museo de Arte Tigre en números: 250 obras donadas #Shorts",
+    "description": "El Museo de Arte Tigre, en el ex Tigre Club: 250 obras donadas por Guillermo Jaim Etcheverry, exrector de la UBA, siete salas, abierto en 2006 y con terrazas sobre el río Luján. https://www.chehagamos.com/lugares/museo-de-arte-tigre\n\nMúsica: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Lorena Barrionuevo (CC BY-SA 3.0), Aldo Arnez (CC0), ProtoplasmaKid (CC BY-SA 4.0), Wikimedia Commons.\n\n#tigre #museos"
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/lugares/museo-de-arte-tigre",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-21",
+    "que": "Molde 11 «La ciudad en números» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el Museo de Arte Tigre en números.",
+    "musica": "Música: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://mat.gob.ar/",
+    "https://www.zonanortediario.com.ar/24/04/2025/el-mat-incorporo-a-su-patrimonio-la-totalidad-de-la-coleccion-de-arte-del-dr-guillermo-jaim-etcheverry/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Museo de Arte Tigre en números",
+      "subtitle": "Tigre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántas obras le donó una sola persona al Museo de Arte Tigre? ¡250! Las regaló Guillermo Jaim Etcheverry, exrector de la UBA.\n\nTiene siete salas, y en seis cuelga la colección de los 20 años. Abrió en 2006 en el ex Tigre Club, patrimonio histórico nacional, con terrazas sobre el río Luján.\n\n¿Fuiste o te lo debés? Guardalo y contanos. Más museos en la guía: link en el perfil.\n\nMúsica: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Lorena Barrionuevo (CC BY-SA 3.0), Aldo Arnez (CC0), ProtoplasmaKid (CC BY-SA 4.0), Wikimedia Commons.\n\n#tigre #museos #buenosaires"
+  },
+  "facebook": {
+    "text": "¡250 obras donó Guillermo Jaim Etcheverry, exrector de la UBA! El Museo de Arte Tigre, en el ex Tigre Club, abrió en 2006 y tiene siete salas y terrazas sobre el río Luján. ¿Fuiste o te lo debés? https://www.chehagamos.com/lugares/museo-de-arte-tigre"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Museo de Arte Tigre en números",
+    "caption": "250 obras donadas por Guillermo Jaim Etcheverry y terrazas al río. ¿Fuiste? Guardalo.\nMás museos en la guía: link en el perfil. #tigre #museos #buenosaires #datos\n\nMúsica: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Cuántas obras le donó un solo coleccionista al Museo de Arte Tigre? ¡250! Las regaló un exrector de la UBA.\n\nTiene siete salas, y en seis cuelga la colección de los 20 años. Abrió en 2006 en el ex Tigre Club, patrimonio histórico nacional, con terrazas sobre el río Luján.\n\n¿Fuiste o te lo debés? Guardalo y contanos. Más museos en la guía: link en el perfil.\n\nMúsica: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Lorena Barrionuevo (CC BY-SA 3.0), Aldo Arnez (CC0), ProtoplasmaKid (CC BY-SA 4.0), Wikimedia Commons.\n\n#tigre #museos #buenosaires"
- },
- "facebook": {
-  "text": "¡250 obras donadas de una vez! El Museo de Arte Tigre, en el ex Tigre Club, abrió en 2006 y tiene siete salas y terrazas sobre el río Luján. ¿Fuiste o te lo debés? https://www.chehagamos.com/lugares/museo-de-arte-tigre"
- },
- "tiktok": {
-  "format": "video",
-  "title": "El Museo de Arte Tigre en números",
-  "caption": "250 obras donadas y terrazas al río. ¿Fuiste? Guardalo.\nMás museos en la guía: link en el perfil. #tigre #museos #buenosaires #datos\n\nMúsica: «Severe Tire Damage», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
- },
- "hilo": {
-  "serie": "radar-de-barrio",
-  "nombre": "Radar de Barrio",
-  "posicion": 6,
-  "total": 6,
-  "rol": "cierra"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-21"
- },
- "contexto": {
-  "dia_semana": "miércoles",
-  "franja": "noche",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": false,
-  "finde_xl": false,
-  "dias_libres_restantes": 0,
-  "after_office_ok": true,
-  "clima_caba": null,
-  "mood_calendario": "semana",
-  "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-  "serie": "radar-de-barrio"
- }
 }
