@@ -42,6 +42,28 @@ export function estimarDuracion(pieza) {
 /** @param {string} [stem] */
 export const esPiezaNueva = (stem = '') => /^\d{4}-\d{2}-\d{2}/.test(stem) && stem.slice(0, 10) >= CORTES_DESDE;
 
+// Dueño, 22/12/2026: el corte de TikTok de la Pirámide de Mayo arrancaba «¿Pasás por la Pirámide?» y no decía cuál. En los
+// moldes de un solo lugar, la pieza lleva "nombre" (el completo) y la primera frase de cada versión lo dice entero.
+export const NOMBRE_DESDE = '2026-12-26';
+export const MOLDES_DE_UN_LUGAR = ['mito-o-verdad', 'ciudad-numeros', 'historia-detras'];
+const plano = (/** @type {any} */ t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9ñ]+/g, ' ').trim();
+
+/** Errores si el gancho del principal o de un corte no dice el nombre completo del lugar. @param {string} stem @param {any} pieza @param {(p: any, c: string) => any} conCorte */
+export function problemasDeNombre(stem, pieza, conCorte) {
+  if (!pieza?.nombre) {
+    const exige = MOLDES_DE_UN_LUGAR.includes(pieza?.molde) && esPiezaNueva(stem) && stem.slice(0, 10) >= NOMBRE_DESDE;
+    return exige ? ['falta "nombre": el nombre completo del lugar o tema (ej.: "Pirámide de Mayo"); el gancho de cada versión lo tiene que decir entero'] : [];
+  }
+  /** @type {string[]} */
+  const e = [];
+  for (const c of ['principal', ...NOMBRES_CORTE]) {
+    if (c !== 'principal' && !pieza.cortes?.[c]) continue;
+    const p = c === 'principal' ? pieza : conCorte(pieza, c);
+    if (!` ${plano(p.segmentos?.[0]?.texto)} `.includes(` ${plano(pieza.nombre)} `)) e.push(`${c === 'principal' ? 'el principal' : `cortes.${c}`}: la primera frase no dice «${pieza.nombre}» entero («${p.segmentos?.[0]?.texto ?? ''}»)`);
+  }
+  return e;
+}
+
 /**
  * Errores de los cortes de una pieza molde. `conCorte` se inyecta (cortes.mjs) para no importar en círculo.
  * Una pieza vieja (fecha < cortesDesde) sin cortes valida; una nueva sin `cortes.tiktok` y `cortes.youtube` no.
@@ -65,7 +87,8 @@ export function problemasDeCortes(stem, pieza, conCorte) {
       e.push(`cortes.${c}: ${err.message}`);
     }
   }
-  return e;
+  if (e.length) return e;
+  return problemasDeNombre(stem, pieza, conCorte);
 }
 
 /** Error claro para auto-pieza.mjs cuando el audio ya armado de un corte pasa el máximo de su red (nunca se publica uno largo). */

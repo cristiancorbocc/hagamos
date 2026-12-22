@@ -76,6 +76,19 @@ describe('buenas prácticas de video por red', () => {
     expect(problemasDeCortes('2026-12-22', pieza(8, 3, { cortes: { tiktok: {} } }), conCorte)).toHaveLength(1);
   });
 
+  it('el gancho de cada versión dice el nombre completo del lugar (dueño, 22/12/2026)', () => {
+    const con = (tiktok: string) => ({
+      stem: '2026-12-26', molde: 'mito-o-verdad', nombre: 'Pirámide de Mayo', rate: '+18%',
+      segmentos: [{ k: 'intro', texto: '¿Conocés la Pirámide de Mayo?' }, { k: 'fin', texto: 'Guardalo.' }],
+      cortes: { tiktok: { segmentos: [{ k: 'intro', texto: tiktok }] }, youtube: {} },
+    });
+    expect(problemasDeCortes('2026-12-26', con('¿Pasás por la Pirámide de Mayo, en Plaza de Mayo?'), conCorte)).toEqual([]);
+    expect(problemasDeCortes('2026-12-26', con('¿Pasás por la Pirámide? Tres datos.'), conCorte).join(' ')).toMatch(/cortes\.tiktok.*Pirámide de Mayo/);
+    const sinNombre = { ...con('x'), nombre: undefined };
+    expect(problemasDeCortes('2026-12-26', sinNombre, conCorte).join(' ')).toMatch(/falta "nombre"/);
+    expect(problemasDeCortes('2026-12-24', sinNombre, conCorte)).toEqual([]);
+  });
+
   it('avisa si una pieza comercial nueva no trae su 16:9 de YouTube', () => {
     expect(avisoComercialHorizontal('2026-12-23', { molde: 'marca' })).toHaveLength(1);
     expect(avisoComercialHorizontal('2026-12-23', { molde: 'marca', youtube: { formato: 'normal', video: 'public/redes/v/marca-5.mp4' } })).toEqual([]);
