@@ -768,6 +768,25 @@
     "fetchedAt": "2026-12-14"
   },
   {
+    "id": "bebop-club-1lmmoq2",
+    "title": "Bebop Big Band | Lunes de diciembre",
+    "description": "",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-21",
+    "end": "2026-12-21",
+    "schedule": "lun 21/12. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
+    "fetchedAt": "2026-12-21"
+  },
+  {
     "id": "cur-filarmonica-80-anos-colon",
     "title": "Filarmónica de Buenos Aires: 80 años, una celebración",
     "description": "Gala por los 80 años de la orquesta, dirigida por Giancarlo Guerrero, con un programa de danzas sinfónicas: Rachmaninov, West Side Story de Bernstein y Estancia de Ginastera.",
@@ -854,28 +873,5 @@
     "sourceName": "Hasta Trilce",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-18"
-  },
-  {
-    "id": "cur-candlelight-musica-ligera-asturiano",
-    "title": "Candlelight: De música ligera (Soda Stereo)",
-    "description": "Concierto de una hora a la luz de las velas con el repertorio que da nombre a la ficha, De música ligera, en el Centro Asturiano.",
-    "category": "Música",
-    "venue": "Centro Asturiano de Buenos Aires",
-    "address": "Solís 475",
-    "barrio": "Monserrat",
-    "lat": -34.61445,
-    "lng": -58.39052,
-    "free": null,
-    "start": "2026-12-20",
-    "end": "2026-12-20",
-    "days": [
-      "2026-12-20"
-    ],
-    "schedule": "Domingo 20 de diciembre a las 20:30 h. Dura una hora. Hay más fechas en enero y febrero en la ficha.",
-    "sourceUrl": "https://feverup.com/m/396299",
-    "sourceName": "Fever",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://feverup.com/m/396299"
   }
 ]
