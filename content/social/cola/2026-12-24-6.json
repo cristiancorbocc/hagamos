@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-24",
+  "publishAt": "15:30",
+  "pillar": "Agenda",
+  "molde": "se-termina",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis del finde largo que se terminan #Shorts",
+    "description": "Domingo 27: Sabe la Tierra en Plaza Irlanda (Caballito) y el taller de collage del Museo Moderno (San Telmo). Miércoles 30: último día del mercado navideño de Plaza Echeverría (Villa Urquiza). Confirmalo en la fuente. https://www.chehagamos.com/agenda/gratis\n\nMúsica: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: GCBA (CC BY 2.5 ar), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Ministerio de Desarrollo Urbano y Transporte de la Ciudad (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Madamebiblio (CC BY-SA 4.0), Wikimedia Commons."
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/gratis",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-22",
+    "que": "Molde 1 «Se termina» aprobado por el dueño, armado solo en GitHub con la vara del comercial: 3 planes gratis que se terminan entre el 27 y el 30 de diciembre.",
+    "musica": "Música: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/sabe-la-tierra-en-plaza-irlanda-0",
+    "https://linda.buenosaires.gob.ar/eventos/movimiento-invencion-tiempo-de-jugar-0",
+    "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-plaza-echeverria"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis que se terminan",
+      "subtitle": "Del 27 al 30 de diciembre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Finde largo sin plan? Tres planes gratis que se terminan y no vuelven.\n\nDomingo 27: Sabe la Tierra, el mercado de productores de Plaza Irlanda (Caballito). Se suspende si llueve.\nDomingo 27 a la tarde: taller de collage en el Museo Moderno (San Telmo), sin inscripción previa.\nMiércoles 30: último día del mercado navideño de Plaza Echeverría (Villa Urquiza).\n\nGuardalo y contame cuál vas. Confirmalo en la fuente antes de ir. Link en el perfil: chehagamos.com\n\nMúsica: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: GCBA (CC BY 2.5 ar), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Ministerio de Desarrollo Urbano y Transporte de la Ciudad (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Madamebiblio (CC BY-SA 4.0), Wikimedia Commons.\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres planes gratis que se terminan: Sabe la Tierra en Plaza Irlanda (domingo 27), el taller de collage del Museo Moderno (domingo 27) y el último día del mercado navideño de Plaza Echeverría (miércoles 30). Contame cuál vas. https://www.chehagamos.com/agenda/gratis"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis que se terminan",
+    "caption": "¿Finde largo sin plan? 3 planes gratis que se terminan. Guardalo. Link en el perfil: chehagamos.com #buenosaires #gratis #planes"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 2,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "jueves",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": true,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "arranca-finde-largo",
+    "angulo": "Hoy es el último día hábil: arranca un finde largo de 3 días (viernes 25/12 al domingo 27/12). Planes para la primera noche y escapadas para aprovecharlo.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-22"
+  }
+}

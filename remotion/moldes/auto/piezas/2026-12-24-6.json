@@ -1,0 +1,318 @@
+{
+ "stem": "2026-12-24-6",
+ "molde": "se-termina",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Interloper",
+  "credito": "Música: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/sabe-la-tierra-en-plaza-irlanda-0 (verificada por la curaduría el 21/12/2026: Sabe la Tierra, mercado de productores en Plaza Irlanda, Seguí entre Av. Gaona y Neuquén, Caballito; domingo 27/12, entrada libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/movimiento-invencion-tiempo-de-jugar-0 (verificada por la curaduría el 21/12/2026: Tiempo de jugar, taller de collage en el Museo Moderno, Av. San Juan 350, San Telmo; domingo 27/12, gratuito y sin inscripción previa)",
+  "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-plaza-echeverria (verificada por la curaduría el 21/12/2026: Mercado navideño en Plaza Echeverría, Dr. Pedro Rivera y Triunvirato, Villa Urquiza; del 18 al 30/12, entrada libre y gratuita)"
+ ],
+ "cierre": "Contame cuál vas. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "QUE SE TERMINAN"
+  ],
+  "en": [
+   "Tres",
+   "terminan"
+  ],
+  "sello": "GRATIS",
+  "enSello": "vuelven",
+  "fecha": "SE TERMINAN · 27 AL 30 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Domingo",
+   "tarde",
+   "Miércoles"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Contame cuál vas",
+   "en los comentarios"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "irl1": {
+   "file": "Plaza Irlanda cartel microbosque 01.jpg"
+  },
+  "irl2": {
+   "file": "Plaza Irlanda plantación microbosque.jpg"
+  },
+  "mod1": {
+   "file": "MAMBA, San Telmo.jpg"
+  },
+  "mod2": {
+   "file": "Ampliación MAMBA 2018 (03).jpg"
+  },
+  "ech1": {
+   "file": "Monumento al General Justo José de Urquiza, Plaza Esteban Echeverría, frente.jpg"
+  },
+  "ech2": {
+   "file": "General Justo José de Urquiza.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Plaza / Irlanda",
+   "barrio": "Caballito",
+   "que": "Mercado Sabe la Tierra",
+   "punto": [
+    -34.61466,
+    -58.45783
+   ],
+   "claves": [
+    "Sabe",
+    "Irlanda"
+   ],
+   "evento": "cur-sabe-la-tierra-plaza-irlanda-27-dic-2026",
+   "planos": [
+    {
+     "foto": "irl1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "irl2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "irl1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Museo / Moderno",
+   "barrio": "San Telmo",
+   "que": "Taller de collage",
+   "punto": [
+    -34.62191,
+    -58.37053
+   ],
+   "claves": [
+    "collage",
+    "Moderno"
+   ],
+   "evento": "cur-tiempo-de-jugar-moderno-27-dic-2026",
+   "planos": [
+    {
+     "foto": "mod1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "mod2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "mod1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "30",
+   "lugar": "Plaza / Echeverría",
+   "barrio": "Villa Urquiza",
+   "que": "Mercado navideño",
+   "punto": [
+    -34.57266,
+    -58.48933
+   ],
+   "claves": [
+    "navideño",
+    "Echeverría"
+   ],
+   "evento": "cur-mercado-navideno-plaza-echeverria-2026",
+   "planos": [
+    {
+     "foto": "ech1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "ech2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "ech1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Finde largo sin plan? Tres planes gratis que se terminan y no vuelven."
+  },
+  {
+   "k": "dom",
+   "texto": "Domingo a la mañana: Sabe la Tierra, el mercado de productores de Plaza Irlanda, en Caballito."
+  },
+  {
+   "k": "tarde",
+   "texto": "Y a la tarde: taller de collage en el Museo Moderno, en San Telmo."
+  },
+  {
+   "k": "mie",
+   "texto": "Miércoles: el último día del mercado navideño de Plaza Echeverría, en Villa Urquiza."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres, gratis y con fecha."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
+  }
+ ],
+ "etiqueta": "ÚLTIMO",
+ "total": [
+  "DESPUÉS",
+  "NO VUELVEN"
+ ],
+ "remate": "LAS 3, GRATIS",
+ "cortes": {
+  "tiktok": {
+   "rate": "+20%",
+   "bloques": [
+    "¿Finde largo sin plan? Tres planes gratis que se terminan.",
+    "Domingo: mercado Sabe la Tierra, en Plaza Irlanda.",
+    "Y a la tarde: collage en el Museo Moderno.",
+    "Miércoles: último día del mercado navideño de Plaza Echeverría.",
+    "Los tres, gratis y con fecha.",
+    "Guardalo. chehagamos punto com"
+   ]
+  },
+  "youtube": {
+   "rate": "+8%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires en el finde largo? Tres planes que se terminan y no vuelven."
+    },
+    {
+     "k": "dom",
+     "texto": "Domingo a la mañana: Sabe la Tierra, el mercado de productores de Plaza Irlanda, en Caballito. Se suspende si llueve."
+    },
+    {
+     "k": "tarde",
+     "texto": "Y a la tarde: taller de collage en el Museo Moderno, en San Telmo, sin inscripción previa."
+    },
+    {
+     "k": "mie",
+     "texto": "Miércoles: el último día del mercado navideño de Plaza Echeverría, en Villa Urquiza, con entrada libre."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo, suscribite y mirá el próximo. chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
