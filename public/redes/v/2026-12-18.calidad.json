@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2987817,
+  "bitrate": 2989605,
   "seconds": 45.9,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Hotrock», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-18T15:14:04.239Z",
+  "at": "2026-12-22T01:32:58.030Z",
   "ok": true,
   "problems": [],
-  "sha256": "23fbd5efbb682ec3c4773a073ffbb42a74b7bc8108a712e0942c04cf5535f5b1"
+  "sha256": "0bce0bf7d3ae2e76843a91748e7ea5ad1c609fbb702c2ed9eccfcee345c3422c"
 }
