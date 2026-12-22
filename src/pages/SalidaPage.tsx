@@ -4,7 +4,7 @@ import './SalidaPage.css';
 import { PageHeading } from '../components/PageHeading';
 import { Albus } from '../components/Albus';
 import { IdeasTabs } from '../components/IdeasTabs';
-import { PhotoScope, useCardImage } from '../components/PhotoScope';
+import { PhotoScope, ReservarFotos, useCardImage } from '../components/PhotoScope';
 import { SITE_URL } from '../config/site';
 import { whatsappHref } from '../domain/shareLinks';
 import type { Audience } from '../domain/types';
@@ -270,6 +270,7 @@ export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
             </p>
             {/* Fotos de referencia sin repetir dentro del plan; se reparten de nuevo con cada plan. */}
             <PhotoScope key={pasos.map(({ r }) => `${r.stop.k}-${r.stop.id}`).join('|')}>
+              <ReservarFotos fotos={pasos.map(({ r }) => r.photo)} />
               <ol className="salida-lista itinerario salida-pasos" aria-label="Pasos del plan">
                 {pasos.map(({ paso, r }, i) => {
                   const next = siguientes[paso.franja];

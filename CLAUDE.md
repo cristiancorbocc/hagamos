@@ -127,7 +127,7 @@ Node local en Windows: `C:\Users\ACER\.local\node`.
   (`content/social/voz_registro.json`, `voz-evolutiva.mjs`; dueño 06/12). Criterio en `chehagamos-creative-director`.
 - **Fotos:** nunca IA en el sitio, nunca Google Maps ni Unsplash, siempre mirarlas antes de publicar. Commons
   (CC0/PD primero; CC BY/BY-SA con © chico). 100% de las tarjetas y fichas con foto real (dueño, 06/12/2026): la
-  exacta del lugar/sala/escapada (única en el sitio) o una de **referencia de su categoría** ("Foto ilustrativa"),
+  exacta del lugar/sala/escapada (única en el sitio; los planes pueden usar la de la ficha de su sala, 22/12) o una de **referencia de su categoría** ("Foto ilustrativa"),
   sin repetir en la misma pantalla (`src/photos/referencia.ts`, bancos `ref-*`). La placa es solo red de seguridad.
   Pipeline: `zero-attribution-image-pipeline`.
 - **Contenido:** SEO/GEO/AEO primero y best-in-class (`docs/PLAN_BLOG.md`). Ante la duda, menos y mejor.

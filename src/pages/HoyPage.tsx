@@ -2,6 +2,7 @@ import '../components/MiSalida.css';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ElegiPorMi } from '../components/ElegiPorMi';
 import { Itinerario } from '../components/Itinerario';
+import { ReservarFotos } from '../components/PhotoScope';
 import { PageHeading } from '../components/PageHeading';
 import { SITE_URL } from '../config/site';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates } from '../events/agenda';
@@ -96,6 +97,7 @@ export function HoyPage({ slug }: { slug: string }) {
             {h.franjas.length === 1 ? 'Una salida' : `${h.franjas.length} salidas`} de dos paradas para hoy en {barrio}, cada una a menos de 20 minutos a pie. Tocá “Sumar a mi salida” o
             mandala al grupo.
           </p>
+          <ReservarFotos fotos={h.franjas.flatMap((f) => f.d.stops.map((r) => r.photo))} />
           <ul className="hoy-franjas">
             {h.franjas.map((f) => (
               <Franja key={f.franja.id} f={f} barrio={barrio} />

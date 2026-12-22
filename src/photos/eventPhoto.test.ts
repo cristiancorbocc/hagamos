@@ -2,11 +2,13 @@ import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { POSTS } from '../blog/posts';
 import { AGENDA_EVENTS } from '../events/agenda';
+import { PLACE_GALLERY } from '../places/gallery';
 import { PLACE_PHOTOS } from '../places/photos';
 import { PLACES, placePhotoSrc } from '../places/places';
 import { postCover } from './covers';
-import { allocateEventPhotos, poolSrc } from './eventPhoto';
+import { allocateEventPhotos, eventPhoto, fichaDeSala, poolSrc, VENUE_FICHAS } from './eventPhoto';
 import { POOL_CREDITS } from './poolCredits';
+import { crearAsignador } from './referencia';
 
 const ev = (id: string, category: string, venue = '', start = '2026-12-10') => ({ id, category, venue, start });
 
@@ -16,13 +18,14 @@ describe('fotos de la agenda: relacionadas y nunca repetidas', () => {
   it('foto exacta solo de la sala real, sin repetir; el resto va con foto de referencia', () => {
     const map = allocateEventPhotos([ev('a', 'Teatro', 'Teatro Colón'), ev('b', 'Teatro', 'Teatro Colón'), ev('c', 'Teatro')], index);
     expect(map.get('a')).toEqual({ src: poolSrc('sala-teatro-colon', '01'), illustrative: false });
-    // La sala tiene una sola foto: la segunda función y la de una sala sin banco no tienen foto exacta.
-    expect(map.has('b')).toBe(false);
+    // La sala tiene una sola foto propia: la segunda función usa las de la ficha; una sala sin banco ni ficha, nada.
+    expect(map.get('b')).toMatchObject({ src: '/lugares/teatro-colon.webp', illustrative: false });
+    expect(map.get('b')!.opciones).toHaveLength(2);
     expect(map.has('c')).toBe(false);
   });
 
-  it('con la agenda real: cada foto existe y ninguna se repite', () => {
-    const srcs = [...allocateEventPhotos(AGENDA_EVENTS).values()].map((p) => p.src);
+  it('con la agenda real: cada foto existe y ninguna propia se repite', () => {
+    const srcs = [...allocateEventPhotos(AGENDA_EVENTS).values()].filter((p) => !p.opciones).map((p) => p.src);
     expect(new Set(srcs).size).toBe(srcs.length);
     for (const s of srcs) expect(existsSync(`public${s}`), s).toBe(true);
   });
@@ -32,7 +35,8 @@ describe('ninguna foto se repite en todo el sitio', () => {
   it('lugares, actividades, portadas del blog y accesos del inicio usan imágenes distintas', () => {
     const all = [
       ...PLACES.filter((p) => p.photo !== false).map((p) => placePhotoSrc(p.id)),
-      ...[...allocateEventPhotos(AGENDA_EVENTS).values()].map((p) => p.src),
+      // Las de la ficha se comparten a propósito (dueño, 22/12/2026); que no se repitan en pantalla se prueba abajo.
+      ...[...allocateEventPhotos(AGENDA_EVENTS).values()].filter((p) => !p.opciones).map((p) => p.src),
       ...POSTS.filter((p) => p.status === 'published').map((p) => postCover(p.slug)),
       poolSrc('home-familia', '01'),
       poolSrc('home-visita', '01'),
@@ -51,6 +55,46 @@ describe('ninguna foto se repite en todo el sitio', () => {
     expect(files.filter((f, i) => files.indexOf(f) !== i)).toEqual([]);
     const onDisk = readdirSync('public/fotos/pool').map((f) => f.replace('.webp', ''));
     expect(onDisk.sort()).toEqual(Object.keys(POOL_CREDITS).sort());
+  });
+});
+
+describe('foto de la ficha de la sala en los planes (dueño, 22/12/2026)', () => {
+  it('cada ficha existe, tiene foto exacta con crédito y sus fotos de galería también', () => {
+    for (const [, id, galeria] of VENUE_FICHAS) {
+      const p = PLACES.find((x) => x.id === id);
+      expect(p && p.photo !== false && !p.photoIllustrative && PLACE_PHOTOS[id], id).toBeTruthy();
+      expect(existsSync(`public${placePhotoSrc(id)}`), id).toBe(true);
+      for (const n of galeria) {
+        const src = placePhotoSrc(`galeria/${id}-${n}`);
+        expect(PLACE_GALLERY[id]?.some((g) => g.src === src) && existsSync(`public${src}`), src).toBe(true);
+      }
+    }
+  });
+
+  it('no confunde salas parecidas y deja afuera las fichas con otra banda en la foto', () => {
+    expect(fichaDeSala('Teatro Vorterix')).toBe('teatro-vorterix');
+    for (const v of ['The Cavern Club (Paseo La Plaza)', 'Colón Fábrica', 'Niceto Club', 'Teatro Flores', 'Teatro San Martín', 'Bar Plaza Dorrego', '', undefined]) expect(fichaDeSala(v), v).toBeUndefined();
+  });
+
+  it('en una misma pantalla ninguna foto de ficha se repite, ni con la de un lugar ya mostrado', () => {
+    const a = crearAsignador();
+    a.marcar(placePhotoSrc('konex'));
+    const vistas = AGENDA_EVENTS.flatMap((e) => {
+      const p = eventPhoto(e, AGENDA_EVENTS);
+      return p?.opciones ? [a.tomarFicha(e.id, p.opciones)?.src] : [];
+    }).filter(Boolean);
+    expect(vistas.length).toBeGreaterThan(0);
+    expect(new Set(vistas).size).toBe(vistas.length);
+    expect(vistas).not.toContain(placePhotoSrc('konex'));
+  });
+
+  it('la misma tarjeta conserva su foto y una lista de adentro mira lo que ya se ve afuera', () => {
+    const afuera = crearAsignador();
+    const adentro = crearAsignador(undefined, afuera);
+    expect(afuera.tomarFicha('a', ['1', '2'])!.src).toBe('1');
+    expect(afuera.tomarFicha('a', ['1', '2'])!.src).toBe('1');
+    expect(adentro.tomarFicha('b', ['1', '2'])!.src).toBe('2');
+    expect(adentro.tomarFicha('c', ['1', '2'])).toBeNull();
   });
 });
 

@@ -56,7 +56,9 @@ evento o lugar, vale **solo** en la pieza que promociona ese plan, con «Foto: p
   verdad, no es crédito: se mantiene). Nunca se le saca color a ninguna foto, tampoco a las ilustrativas (dueño,
   12/12/2026: "le saca atractividad"); el pie alcanza para distinguirlas.
 - **Jerarquía (dueño, 06/12/2026: "100% de planes con referencia fotográfica, cero placas vacías y cero
-  repetición"):** 1) foto exacta del lugar, la sala o la escapada (única en todo el sitio); 2) si no hay, una foto
+  repetición"):** 1) foto exacta del lugar, la sala o la escapada (única en todo el sitio; dueño, 22/12/2026: si a la
+  sala no le quedan fotos propias, el plan usa la de su ficha, `VENUE_FICHAS` en `src/photos/eventPhoto.ts`, nunca dos
+  veces en la misma pantalla y nunca con otra banda en la foto); 2) si no hay, una foto
   real de **referencia de su categoría** (museos, escena, gastronomía, aire libre, escapadas y, desde el 08/12/2026,
   casa: `ref-casa-juegos`, `-cocina`, `-crear`, `-charla` para las ideas de Planes caseros; bancos `ref-*` y de tipo
   de actividad en `public/fotos/pool`), marcada "Foto ilustrativa"; 3) la placa queda solo como red de seguridad.

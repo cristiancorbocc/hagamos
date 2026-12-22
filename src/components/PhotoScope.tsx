@@ -9,8 +9,20 @@ import { crearAsignador, type Asignador, type CardImage } from '../photos/refere
 const ScopeContext = createContext<Asignador | null>(null);
 
 export function PhotoScope({ children }: { children: ReactNode }) {
-  const [asignador] = useState(() => crearAsignador());
+  // Una lista con reparto propio dentro de una pantalla también mira lo que ya se ve afuera de ella.
+  const padre = useContext(ScopeContext);
+  const [asignador] = useState(() => crearAsignador(undefined, padre));
   return <ScopeContext.Provider value={asignador}>{children}</ScopeContext.Provider>;
+}
+
+/**
+ * Aparta las fotos de los lugares que se dibujan más abajo, para que un plan no use la misma (la del lugar es fija; el
+ * plan tiene otras opciones). Va antes que las tarjetas.
+ */
+export function ReservarFotos({ fotos }: { fotos: ReadonlyArray<CardImage | null | undefined> }) {
+  const scope = useContext(ScopeContext);
+  for (const f of fotos) if (f && !f.opciones) scope?.marcar(f.src);
+  return null;
 }
 
 /**
@@ -33,6 +45,12 @@ export function useReferencias(id: string, clave: string, n: number): CardImage[
  */
 export function useCardImage(id: string, clave: string, own: CardImage | null): CardImage | null {
   const scope = useContext(ScopeContext);
-  if (own) return own;
+  if (own?.opciones) {
+    const ficha = scope ? scope.tomarFicha(id, own.opciones) : own;
+    if (ficha) return ficha;
+  } else if (own) {
+    scope?.marcar(own.src);
+    return own;
+  }
   return (scope ?? crearAsignador()).tomar(id, clave);
 }

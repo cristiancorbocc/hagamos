@@ -1,7 +1,8 @@
 // Foto de referencia por categoría (dueño, 06/12/2026: "100% de planes con referencia fotográfica, cero placas
 // vacías y cero repetición"). Jerarquía de cada tarjeta y ficha:
 //   1. Foto exacta: la del lugar (public/lugares), la de la escapada (public/escapadas) o la de la sala real del
-//      evento (bancos `sala-*`). Únicas en todo el sitio.
+//      evento (bancos `sala-*`). Únicas en todo el sitio. Si a la sala no le quedan, la de su ficha: esa sí se comparte
+//      entre la ficha y sus planes, pero nunca se ve dos veces en la misma pantalla (`tomarFicha`, dueño 22/12/2026).
 //   2. Foto de referencia: una foto real del banco de su familia (museos, escena, gastronomía, aire libre, escapadas),
 //      marcada "Foto ilustrativa". Nunca se repite dentro de una misma pantalla (`crearAsignador`, un asignador por
 //      vista en `PhotoScope`); entre pantallas distintas sí puede volver a aparecer.
@@ -18,6 +19,8 @@ export interface CardImage {
   illustrative: boolean;
   /** Imagen que no es de Commons (la que manda el organizador): a quién se le acredita. */
   credito?: string;
+  /** Fotos de la ficha de su sala, en orden: va la primera que no esté ya en la pantalla. */
+  opciones?: readonly string[];
 }
 
 export type Familia = 'museos' | 'escena' | 'gastronomia' | 'aire-libre' | 'escapadas' | 'casa' | 'otros';
@@ -109,6 +112,11 @@ export function candidatos(id: string, clave: string, index: Readonly<Record<str
 export interface Asignador {
   /** Foto de referencia para un plan: la misma si se vuelve a pedir; nunca una que ya tenga otra tarjeta de la vista. */
   tomar(id: string, clave: string): CardImage | null;
+  /** Foto de la ficha de la sala que no esté en la pantalla; null si ya se ven todas. */
+  tomarFicha(id: string, opciones: readonly string[]): CardImage | null;
+  /** Avisa que una foto exacta ya está (o va a estar) en la pantalla. */
+  marcar(src: string): void;
+  estaALaVista(src: string): boolean;
 }
 
 /**
@@ -120,11 +128,27 @@ export interface Asignador {
 export const VENTANA_SIN_REPETIR = 48;
 
 /** Un asignador por pantalla: reparte las fotos de referencia sin repetir entre las tarjetas de esa vista. */
-export function crearAsignador(index: Readonly<Record<string, readonly string[]>> = POOL_INDEX): Asignador {
+export function crearAsignador(index: Readonly<Record<string, readonly string[]>> = POOL_INDEX, padre: Asignador | null = null): Asignador {
   const usadaEn = new Map<string, number>();
   const memo = new Map<string, CardImage | null>();
   let vuelta = 0;
+  const exactas = new Set<string>();
+  const fichas = new Map<string, CardImage | null>();
+  const estaALaVista = (src: string): boolean => exactas.has(src) || (padre?.estaALaVista(src) ?? false);
   return {
+    estaALaVista,
+    marcar(src) {
+      exactas.add(src);
+    },
+    tomarFicha(id, opciones) {
+      const key = `${id}|${opciones.join()}`;
+      if (!fichas.has(key)) {
+        const src = opciones.find((s) => !estaALaVista(s));
+        if (src) exactas.add(src);
+        fichas.set(key, src ? { src, illustrative: false } : null);
+      }
+      return fichas.get(key)!;
+    },
     tomar(id, clave) {
       const key = `${clave}|${id}`;
       if (memo.has(key)) return memo.get(key)!;

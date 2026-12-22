@@ -4,7 +4,7 @@ import "../components/MiSalida.css";
 import { BrandPlaca } from "../components/BrandPlaca";
 import { CardPhoto } from "../components/CardPhoto";
 import { PageHeading } from "../components/PageHeading";
-import { useCardImage } from "../components/PhotoScope";
+import { ReservarFotos, useCardImage } from "../components/PhotoScope";
 import { SumarASalida } from "../components/SumarASalida";
 import { decodeVoto } from "../salida/miSalida";
 import { resolveStop, type ResolvedStop } from "../salida/resolve";
@@ -84,6 +84,7 @@ export function VotarPage() {
             mandá la tuya al grupo. Horarios y entradas, siempre en la fuente de
             cada uno.
           </p>
+          <ReservarFotos fotos={opciones.map((r) => r.photo)} />
           <ul className="card-list voto-lista">
             {opciones.map((r, i) => (
               <Opcion

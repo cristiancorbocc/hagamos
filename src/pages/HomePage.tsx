@@ -9,6 +9,9 @@ import { lazy, Suspense } from 'react';
 import { ssrComponents } from '../ssrComponents';
 import { PHOTO_CREDITS_HREF, eventPhoto } from '../photos/eventPhoto';
 import { PlanThumb } from '../components/PlanThumb';
+import { ReservarFotos } from '../components/PhotoScope';
+import { placeImage } from '../places/paths';
+import { CLIMA_PICKS } from '../weather/clima';
 import { PageHeading } from '../components/PageHeading';
 import { AUDIENCE_HINT, AUDIENCE_LABEL } from '../domain/labels';
 import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, formatDayFrom, highlights, ultimosDias } from '../events/agenda';
@@ -22,6 +25,7 @@ import { EspacioPublicitario } from '../monetizacion/Anuncio';
 import { Link } from '../router';
 import { useAppState } from '../state/AppState';
 
+const CLIMA_DE_LA_PORTADA = Object.values(CLIMA_PICKS).flatMap((c) => c.places.map((p) => placeImage(p)));
 const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 
 /**
@@ -80,6 +84,8 @@ export function HomePage() {
   const Fechas = ssrComponents.Fechas ?? LazyFechas;
   return (
     <div className="home">
+      {/* Los lugares del clima van más abajo y con foto fija: ningún plan de arriba usa la misma. */}
+      <ReservarFotos fotos={CLIMA_DE_LA_PORTADA} />
       <section className="hero">
         <div className="hero-top">
           <div>

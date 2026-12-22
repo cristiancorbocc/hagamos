@@ -14,7 +14,7 @@ import { placeImage } from '../places/paths';
 import { eventPhoto } from '../photos/eventPhoto';
 import type { CardImage } from '../photos/referencia';
 import { PlanesDeRescate } from '../components/PlanesDeRescate';
-import { PhotoScope } from '../components/PhotoScope';
+import { PhotoScope, ReservarFotos } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
 import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
 import { useAppState } from '../state/AppState';
@@ -536,6 +536,7 @@ export function SearchPage() {
       {leida && q.trim().length > 1 && todos === 0 && <PlanesDeRescate today={today} donde="buscar" />}
       {/* Lugares y agenda con miniatura (dueño, 07/12/2026): se reconocen de un vistazo. Fotos sin repetir por búsqueda. */}
       <PhotoScope key={q.trim()}>
+        <ReservarFotos fotos={groups.flatMap((g) => g.items.map((i) => i.thumb?.own))} />
         {groups.map((g) => {
           const abierta = busqueda.ver.includes(g.key) || g.items.length <= PRIMEROS + 3;
           const items = abierta ? g.items : g.items.slice(0, PRIMEROS);

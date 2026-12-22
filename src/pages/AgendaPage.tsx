@@ -6,7 +6,7 @@ import { CalendarSubscribe } from '../components/CalendarSubscribe';
 import { trackEvent } from '../analytics/analytics';
 import { BrandPlaca } from '../components/BrandPlaca';
 import { CardPhoto } from '../components/CardPhoto';
-import { eventPhoto } from '../photos/eventPhoto';
+import { eventPhoto, fichaDeSala } from '../photos/eventPhoto';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { EventActions } from '../components/EventActions';
 import { ScrollRail } from '../components/ScrollRail';
@@ -89,13 +89,13 @@ const buscadoDe = (search: string) => new URLSearchParams(search).get('q') ?? ''
 
 /**
  * Destacado de la semana (dueño, 07/12/2026): una foto grande arriba de la agenda sin filtros. Solo una actividad con
- * foto propia de su sala (nunca ilustrativa), la más próxima de la semana.
+ * foto propia de su sala (nunca ilustrativa ni la de la ficha, que se comparte), la más próxima de la semana.
  */
 export function pickDestacado(events: readonly AgendaEvent[], today: string): AgendaEvent | null {
   return (
     sortByNext(filterEvents(events, 'week', today), today).find((x) => {
       const p = eventPhoto(x, AGENDA_EVENTS);
-      return p && !p.illustrative;
+      return p && !p.illustrative && !p.opciones;
     }) ?? null
   );
 }
@@ -957,7 +957,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
       {pickedZone && (
         <Suspense fallback={null}>
-          <Nearby zone={pickedZone} barrio={pickedBarrio} label={whereLabel} />
+          <Nearby zone={pickedZone} barrio={pickedBarrio} label={whereLabel} evitar={visible.map((e) => fichaDeSala(e.venue))} />
         </Suspense>
       )}
 

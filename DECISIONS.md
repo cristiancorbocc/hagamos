@@ -109,6 +109,9 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
   Segunda tanda: 53 más, buscando por coordenadas, categoría y nombre de archivo en Commons. Se compara la dirección: quedaron afuera un Teatro Broadway de Rosario y sedes viejas. Sin clave ni cuenta: nada consulta flickr.com por script; el armador solo baja el archivo ya elegido.
   Tercera tanda: 12 más y fuentes nuevas para la web además de Commons: buenosaires.gob.ar (CC BY 2.5 AR) y Flickr con licencia libre, siempre con página, autor y licencia. turismo.buenosaires.gob.ar no aclara licencia: no se usa sin permiso escrito.
   Planes: 90 fotos más de salas (bancos `sala-*` con `elegidas`), distintas de las de las fichas porque la exacta sigue siendo única en el sitio. Nada de recitales de otra banda.
+  22/12, más tarde (dueño: «Sí, usá la foto de la ficha en los planes»): cuando a una sala no le quedan fotos propias, el plan usa las de su ficha y su galería
+  (`VENUE_FICHAS`). Pueden aparecer en la ficha y en varios planes, nunca dos veces en la misma pantalla. Afuera, las que muestran a otra banda u otro espectáculo
+  (Niceto, El Teatro Flores, San Martín, interior del Vorterix). El destacado de la semana sigue pidiendo una foto propia de la sala.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 

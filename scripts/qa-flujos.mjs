@@ -255,7 +255,7 @@ const FLUJOS = [
     async run(page, origin) {
       // Las vistas más cargadas: la categoría con más actividades, la agenda general, todos los lugares, escapadas,
       // la portada, un barrio y la página en inglés (dueño, 06/12/2026).
-      for (const path of ['/agenda/categoria/musica', '/agenda/categoria/teatro', '/agenda?cuando=todo', '/lugares', '/escapadas', '/', '/barrios/palermo', '/en', '/blog/que-hacer-en-palermo', '/blog/que-hacer-en-san-telmo', '/blog/que-hacer-con-chicos-en-buenos-aires']) {
+      for (const path of ['/agenda/categoria/musica', '/agenda/categoria/teatro', '/agenda?cuando=todo', '/lugares', '/escapadas', '/', '/barrios/palermo', '/en', '/blog/que-hacer-en-palermo', '/blog/que-hacer-en-san-telmo', '/blog/que-hacer-con-chicos-en-buenos-aires', '/buscar?q=konex', '/buscar?q=recoleta', '/agenda/zona/centro']) {
         await open(page, origin, path);
         await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
         await wait(300);

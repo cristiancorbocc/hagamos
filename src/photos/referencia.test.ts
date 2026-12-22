@@ -67,7 +67,12 @@ describe('fotos de referencia por categoría (dueño, 06/12/2026)', () => {
     const general = cats.flatMap((c) => AGENDA_EVENTS.filter((e) => e.category === c).slice(0, 4));
     for (const list of [...cats.map((c) => AGENDA_EVENTS.filter((e) => e.category === c)), general]) {
       const a = crearAsignador();
-      const srcs = list.map((e) => exact.get(e.id)?.src ?? a.tomar(e.id, e.category)?.src);
+      // Igual que `useCardImage`: la propia; si es de la ficha, una que no esté a la vista; si no, una de referencia.
+      const srcs = list.map((e) => {
+        const p = exact.get(e.id);
+        const propia = p?.opciones ? a.tomarFicha(e.id, p.opciones) : p;
+        return (propia ?? a.tomar(e.id, e.category))?.src;
+      });
       expect(srcs.filter((s) => !s)).toEqual([]);
       // Sin repetir en pantalla: entre dos tarjetas con la misma foto hay al menos 48 (17/12/2026, agenda de +800).
       for (let i = 0; i < srcs.length; i++) {

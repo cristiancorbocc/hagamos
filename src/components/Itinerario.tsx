@@ -1,5 +1,5 @@
 import './MiSalida.css';
-import { useCardImage } from './PhotoScope';
+import { ReservarFotos, useCardImage } from './PhotoScope';
 import { legLabel, legs, WALK_LIMIT_MIN, type ResolvedStop } from '../salida/resolve';
 import { Link } from '../router';
 
@@ -42,6 +42,7 @@ export function Itinerario({ stops, label }: { stops: readonly ResolvedStop[]; l
   return (
     <>
       <ol className="salida-lista itinerario" aria-label={label}>
+        <ReservarFotos fotos={stops.map((r) => r.photo)} />
         {stops.map((r, i) => (
           <li key={`${r.stop.k}:${r.stop.id}`}>
             {i > 0 && <p className="salida-tramo">{legLabel(tramos[i - 1]!)}</p>}

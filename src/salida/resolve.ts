@@ -82,7 +82,7 @@ export function resolveStop(stop: Stop, now: Date = new Date(), events: readonly
       day: puntual ? day : null,
       dates,
       free: e.free === true,
-      photo: photo ? { src: photo.src, illustrative: photo.illustrative } : null,
+      photo: photo ? { src: photo.src, illustrative: photo.illustrative, ...(photo.opciones ? { opciones: photo.opciones } : {}) } : null,
       coords: eventCoords(e),
       mapsHref: mapsUrl(e),
     };

@@ -1,11 +1,13 @@
 // Foto EXACTA de cada actividad de la agenda: la de su sala, si es una sala conocida con banco propio (sala-*,
 // Wikimedia Commons, revisadas a mano). Cada una se usa una sola vez en toda la agenda (dueño, 02/12/2026).
+// Cuando no quedan, usa las de la ficha de su sala (dueño, 22/12/2026: «usá la foto de la ficha en los planes»): esas se
+// pueden ver en la ficha y en varios planes, pero nunca dos veces en la misma pantalla (`tomarFicha`, referencia.ts).
 // Sin foto de la sala, la tarjeta lleva una foto de referencia de su tipo de actividad, sin repetir en la pantalla
 // (src/photos/referencia.ts y `useCardImage`, dueño 06/12/2026). Nunca fotos de las fuentes de la agenda (derechos
 // no claros) ni generadas por IA. Excepción: la imagen que el propio organizador nos manda para difundir su actividad
 // (campo `foto`, dueño 08/12/2026), que va primero.
 import type { AgendaEvent } from '../events/importer';
-import { PHOTO_CREDITS_ID, PHOTO_CREDITS_PATH } from '../places/paths';
+import { PHOTO_CREDITS_ID, PHOTO_CREDITS_PATH, placePhotoSrc } from '../places/paths';
 import { POOL_INDEX, REAL_POOLS } from './poolIndex';
 
 export interface EventPhoto {
@@ -14,6 +16,8 @@ export interface EventPhoto {
   illustrative: boolean;
   /** Imagen del organizador (no es de Commons): "Imagen: <organizador>". */
   credito?: string;
+  /** Fotos de la ficha de su sala: la pantalla muestra la primera que todavía no esté a la vista. */
+  opciones?: readonly string[];
 }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -69,6 +73,71 @@ const VENUE_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
   [/cafe de los angelitos/, 'sala-angelitos'],
 ];
 
+/**
+ * Salas con ficha en /lugares: patrón sobre el nombre → fotos de la ficha que sirven para cualquier plan de esa sala (la
+ * primera es siempre la ficha; `id-1` es la foto 1 de su galería). Miradas una por una: afuera quedan las que muestran a
+ * otra banda o a otro espectáculo (Niceto, El Teatro Flores, San Martín, el interior del Vorterix).
+ */
+export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string, galeria: readonly number[]]> = [
+  [/^teatro vorterix/, 'teatro-vorterix', []],
+  [/cultural konex/, 'konex', [1]],
+  [/^la trastienda/, 'la-trastienda', [1]],
+  [/^paseo la plaza/, 'paseo-la-plaza', [1, 2]],
+  [/^teatro picadero/, 'teatro-picadero', []],
+  [/^el beso\b/, 'el-beso', []],
+  [/^teatro metropolitan/, 'teatro-metropolitan', []],
+  [/^casa de la cultura$/, 'pena-casa-de-la-cultura', [1, 2]],
+  [/^teatro opera/, 'teatro-opera', [1]],
+  [/^parque de la estacion/, 'parque-de-la-estacion-balvanera', [1, 2]],
+  [/^multiteatro/, 'multiteatro', []],
+  [/^teatro gran rex/, 'gran-rex', []],
+  [/centro cultural recoleta/, 'centro-cultural-recoleta', [1, 2]],
+  [/^centro ana frank/, 'centro-ana-frank', [1]],
+  [/^torre monumental/, 'torre-monumental', []],
+  [/^cementerio de la recoleta/, 'cementerio-recoleta', [1, 2]],
+  [/^museo (benito )?quinquela/, 'quinquela', []],
+  [/^la viruta/, 'la-viruta', []],
+  [/^parque de los patricios/, 'parque-de-los-patricios', [1, 2]],
+  [/^centro cultural 25 de mayo/, 'centro-cultural-25-de-mayo', [1]],
+  [/^malba/, 'malba', []],
+  [/^parque de la ciudad$/, 'parque-de-la-ciudad', []],
+  [/^parque rivadavia/, 'parque-rivadavia', []],
+  [/^museo nacional de bellas artes/, 'bellas-artes', [1, 2]],
+  [/^plaza francia/, 'feria-plaza-francia', [1, 2]],
+  [/^plaza manuel belgrano/, 'feria-artesanal-plaza-manuel-belgrano', []],
+  [/^plaza houssay/, 'feria-plaza-houssay', []],
+  [/^parque lezama/, 'parque-lezama', [1, 2]],
+  [/^mercado de (las )?pulgas/, 'mercado-de-pulgas', [1, 2]],
+  [/^feria de mataderos/, 'feria-mataderos', []],
+  [/^parque sarmiento/, 'parque-sarmiento', [1, 2]],
+  [/^parque roca/, 'parque-roca', []],
+  [/^parque centenario/, 'parque-centenario', [1, 2]],
+  [/^parque saavedra/, 'parque-saavedra', [1, 2]],
+  [/^plaza irlanda/, 'plaza-irlanda', [1]],
+  [/^museo del cine/, 'museo-del-cine', [1, 2]],
+  [/^teatro colon\b/, 'teatro-colon', [1]],
+  [/^usina del arte/, 'usina-del-arte', [1, 2]],
+  [/^(palacio libertad|centro cultural kirchner)/, 'palacio-libertad', []],
+  [/^planetario/, 'planetario', [1]],
+  [/^museo (de arte )?moderno/, 'museo-moderno', [1, 2]],
+  [/^centro cultural de la cooperacion/, 'centro-cultural-de-la-cooperacion', []],
+  [/^teatro coliseo/, 'teatro-coliseo', []],
+  [/^biblioteca nacional/, 'biblioteca-nacional', [1, 2]],
+  [/^teatro presidente alvear/, 'teatro-presidente-alvear', []],
+  [/^fundacion proa/, 'proa', [1]],
+  [/^ecoparque/, 'ecoparque', [1, 2]],
+  [/^autodromo (de la ciudad|oscar)/, 'autodromo-galvez', []],
+  [/^la biela/, 'la-biela', []],
+];
+
+const fichaDe = (venue: string) => VENUE_FICHAS.find(([re]) => re.test(norm(venue)));
+/** Id de la ficha de la sala de un plan: "Combinar con algo cerca" no ofrece el mismo lugar al que ya vas. */
+export const fichaDeSala = (venue: string | undefined): string | undefined => fichaDe(venue ?? '')?.[1];
+const fotosDeFicha = (venue: string): string[] => {
+  const f = fichaDe(venue);
+  return f ? [placePhotoSrc(f[1]), ...f[2].map((n) => placePhotoSrc(`galeria/${f[1]}-${n}`))] : [];
+};
+
 /** Lo que el reparto de fotos necesita de cada actividad. */
 type FotoInput = Pick<AgendaEvent, 'id' | 'venue' | 'category' | 'start' | 'foto'> & { sourceName?: string };
 
@@ -84,6 +153,7 @@ export function allocateEventPhotos(
 ): Map<string, EventPhoto> {
   const used = new Set<string>();
   const out = new Map<string, EventPhoto>();
+  const turno = new Map<string, number>();
   const take = (pool: string | undefined) => {
     for (const n of (pool && index[pool]) || []) {
       const src = poolSrc(pool!, n);
@@ -102,7 +172,17 @@ export function allocateEventPhotos(
     }
     const vp = venuePool(e.venue ?? '');
     const real = take(vp);
-    if (real) out.set(e.id, { src: real, illustrative: !REAL_POOLS.includes(vp!) });
+    if (real) {
+      out.set(e.id, { src: real, illustrative: !REAL_POOLS.includes(vp!) });
+      continue;
+    }
+    // Sin fotos propias libres: las de la ficha, empezando cada plan por una distinta.
+    const fotos = fotosDeFicha(e.venue ?? '');
+    if (!fotos.length) continue;
+    const t = turno.get(fotos[0]!) ?? 0;
+    turno.set(fotos[0]!, t + 1);
+    const opciones = fotos.map((_, i) => fotos[(t + i) % fotos.length]!);
+    out.set(e.id, { src: opciones[0]!, illustrative: false, opciones });
   }
   return out;
 }
