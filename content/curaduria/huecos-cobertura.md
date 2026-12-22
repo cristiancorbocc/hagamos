@@ -114,3 +114,18 @@ bares gamer o de cómics, shuffleboard o dardos con concepto. Volver a buscar en
 - **Próximos candidatos a lector:** Teatro Cervantes, Casa del Bicentenario y Timbre 4 (falta medir cuántos planes suman).
 - **No se dejan leer:** Plateanet y Tuentrada (rechazan robots), EntradaUno (solo con JavaScript), Movistar Arena (400).
 - **Sin nada nuevo:** Palacio Libertad publica 42 bloques, pero son 12 muestras repetidas que ya tenemos; Livepass ya está leída casi entera.
+
+## Bares y restos con historia o concepto que faltan (21/12/2026, dueño: "¿están todos los bares notables?")
+
+Catálogo oficial vigente: Resolución 1225/2026 (Boletín Oficial, 90 nombres). En la guía hay unos 56. Antes de cargar: confirmar
+que sigue abierto en 2026 con dos fuentes. Prioridad: este bloque va antes que otros bares y cafés sin sello.
+
+- **Notables que faltan:** Almacén y Bar Lavalle, Bárbaro, Bidou, bar del Alvear Palace, bar del Glorias, Iberia, 9 de Julio,
+  Olimpo, Plaza Dorrego, Quintino, Seddon, Boston City, Cabildo de Buenos Aires (el bar), Tabac, Celta, Claridge, Clásica y Moderna,
+  Saint Moritz, El Coleccionista, El Hipopótamo, Florida Garden, Savoy/Bar Imperio, La Buena Medida, La Flor de Barracas,
+  Le Caravelle, Mar Azul, Ocho Esquinas, Petit Colón, Plaza Bar, Roma del Abasto, Stylo, The New Brighton, Varela Varelita, Watson's.
+- **Ocultos y temáticos para verificar:** J.W. Bradley y The Rouge (Godoy Cruz 1875 y 1885), Airport Bar (Cabello 3601),
+  El bar de la Tía Polly (Patrón 7396; los tres primeros y este, en Perfil 17/12/2026), La Calle (Niceto Vega 4942), El Purgatorio (Arévalo),
+  Luzmala (Arcos 2950), Boca Arriba-Boca Abajo (Maipú 872), Bar Mágico, Punto Límite (cómics), Bar Invernadero (Biblioteca Nacional).
+- **Restos distintos (Time Out 05/12/2026):** El Molino Dorado (cocina eslava, Almagro), Winston Club, Nicky's Prime House, Nola,
+  Orei Ramen Bar, Tony Wu, Cang Tin, Sarkis. Aparte: Frenessi (cena en cápsula 360°).
