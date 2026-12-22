@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Historia y datos",
   "molde": "mito-o-verdad",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "¿Mito o verdad? 3 datos del museo en un tanque de agua #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares/museo-marq-arquitectura-y-diseno",
   "piezaDelDueno": {
@@ -55,9 +55,9 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 2,
-    "total": 2,
-    "rol": "cierra"
+    "posicion": 1,
+    "total": 3,
+    "rol": "abre"
   },
   "revision": {
     "por": "robot",

@@ -17,6 +17,10 @@
 - **Prioridades del analista y blog:** no se tocaron hoy (el tiempo se fue en el peso y en la verificación). Sin artículos nuevos: menos y mejor. Sin propuesta aprobada para construir ni mejora de UX.
 - **Propuestas nuevas:** #47 Navidad con lluvia (planes bajo techo primero), #48 guía "Entre Navidad y Año Nuevo (26 al 30/12)", #49 video "Llueve hoy: 3 planes bajo techo". 👤 Para el dueño: elegir propuesta (Aprobado el #N).
 
+## 22/12/2026 — Qué barrio lleva una ficha
+
+El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_utiles?calle=…&altura=…`). Se mantiene otro solo si queda sobre una avenida límite o si Turismo de la Ciudad o el propio lugar lo nombran así (Monumental en Núñez, La Ventana en San Telmo, Casa de D10S en La Paternal). Las excepciones están en `src/places/barrioOficial.test.ts`.
+
 ## Redes: el circuito de aprendizaje se cierra solo (21/12/2026, dueño: «Sí, armalo»)
 
 - Antes los pesos eran un consejo que la rutina podía no seguir y nadie medía las pruebas en fecha.

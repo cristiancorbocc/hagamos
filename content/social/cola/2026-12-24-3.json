@@ -3,7 +3,7 @@
   "publishAt": "08:00",
   "pillar": "Barrios",
   "molde": "barrio-que-no",
-  "estilo": "naranja",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "¿Esto es un pasillo? No: es la Casa Mínima #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/barrios/san-telmo",
   "piezaDelDueno": {
@@ -55,10 +55,10 @@
     "caption": "La casa más angosta de Buenos Aires, en San Telmo. Guardalo. Más rincones de San Telmo en la web: link en el perfil. #buenosaires #santelmo #rincones\n\nMúsica: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "hilo": {
-    "serie": "sin-auto",
-    "nombre": "Sin Auto",
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
     "posicion": 1,
-    "total": 2,
+    "total": 3,
     "rol": "abre"
   },
   "revision": {

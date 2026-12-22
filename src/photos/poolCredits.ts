@@ -4416,5 +4416,12 @@ export const POOL_CREDITS: Readonly<Record<string, { file: string; author: strin
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:BoqueronesFritos01.jpg"
+ },
+ "blog-bares-tematicos-y-ocultos-en-buenos-aires-01": {
+  "file": "Cocktail-Bar (Kleines Phi) in Hamburg 3.jpg",
+  "author": "Achim Schleuning",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cocktail-Bar_(Kleines_Phi)_in_Hamburg_3.jpg"
  }
 };

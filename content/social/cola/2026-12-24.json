@@ -3,7 +3,7 @@
   "publishAt": "12:30",
   "pillar": "Gratis",
   "molde": "gratis-y-bueno",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "Chacarita, Palermo y San Telmo: 3 paseos gratis #Shorts",
@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/agenda/navidad",
   "piezaDelDueno": {
@@ -57,9 +57,9 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 1,
-    "total": 2,
-    "rol": "abre"
+    "posicion": 2,
+    "total": 3,
+    "rol": "sigue"
   },
   "revision": {
     "por": "robot",

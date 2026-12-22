@@ -22,6 +22,14 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-22 (martes): ronda diaria
+
+**Meta:** sin datos nuevos de Analytics (último corte 20/12: 523 sesiones en diciembre, 304 de Google, 165 directas, 43 de redes, 1 de IA). Ritmo de 7 días: 28 por día; proyección 831 contra la meta de 2.000; faltan unas 135 por día. No está en camino. Search Console (hasta el 19/12) igual que ayer: `/agenda/feriado-8-de-diciembre` 1.243 impr., 70 clics; piletas 543 impr., 16 clics (pos. 8,4); `/agenda/este-finde` 263 impr., 6 clics (pos. 9,3, se mide el 10/01). Lo más visto sigue siendo eventos terminados (polo 1.569 impr., 2 clics).
+
+**GEO (WebSearch, 22/12):** para "qué hacer en Buenos Aires Nochebuena 24 de diciembre 2026" salen Time Out (Parque de la Navidad, cenas), turismo.buenosaires.gob.ar, Forbes Argentina, Meteored y Ámbito; casi todo es de 2025 y chehagamos.com no aparece. Ninguna da una agenda del 24 a la noche con fecha de 2026: la ventaja sigue siendo `/agenda/nochebuena` y `/agenda/navidad` (se mide al 27/12). Dato que citan y conviene reflejar con fuente oficial: el Tranvía Histórico no circula el 24 y 25 (según su programación de 2025; falta confirmar 2026).
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (2.242 indexables, 0 huérfanas, 0 cortas, 0 repetidas, 0 cortadas); nada que cerrar. Datos: título nuevo en `quickWins.ts` para `casa-chillado-biaus` (110 impr., 2 clics, pos. 7,4), solo con datos de la ficha y sin precios; se mide desde el 05/01. `npm run check` en verde.
+
 ## 2026-12-21 (lunes): ronda diaria
 
 **Meta:** 523 sesiones en diciembre al 20/12 (304 de Google, 165 directas, 43 de redes, 10 sin asignar, 1 de IA). Ritmo de 7 días: 28 por día; proyección 831 contra la meta de 2.000; faltan unas 135 por día. No está en camino. Search Console (hasta el 19/12) sin cambios de fondo: `/agenda/feriado-8-de-diciembre` 1.243 impr., 70 clics; piletas 543 impr., 16 clics (2,9 %, pos. 8,4); `/agenda/gratis` 265 impr., 10 clics; `/agenda/este-finde` 263 impr., 6 clics (pos. 9,3, se mide el 10/01). Eventos terminados (polo 1.569 impr., 2 clics) siguen siendo lo más visto sin clics.

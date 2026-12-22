@@ -107,6 +107,7 @@ const post: Post = {
     },
     { type: 'plans', audience: 'friends', setting: 'out', limit: 3 },
     { type: 'plans', audience: 'couple', setting: 'out', limit: 3 },
+    { type: 'cta', to: '/blog/bares-tematicos-y-ocultos-en-buenos-aires', label: 'Bares temáticos y ocultos, por barrio' },
     { type: 'cta', to: '/agenda', label: 'Ver qué hay esta noche en la agenda' },
     {
       type: 'faq',

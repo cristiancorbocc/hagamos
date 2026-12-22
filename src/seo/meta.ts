@@ -26,7 +26,7 @@ import { PAGINAS_QUE_RESPONDEN } from './respuestas';
 import { landingSummary } from '../events/landingSummary';
 import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { FINDES_LARGOS_PATH, FINDES_LARGOS_TITLE, findesLargos } from '../events/findesLargos';
-import { PUBLICA_EVENTO_DESCRIPCION, PUBLICA_EVENTO_PATH, PUBLICA_EVENTO_TITULO, PUBLICA_EVENTO_VIEJO } from '../events/publicaEvento';
+import { PUBLICA_EVENTO_DESCRIPCION, PUBLICA_EVENTO_PATH, PUBLICA_EVENTO_TITULO, PUBLICA_EVENTO_VIEJO } from '../events/publicaEventoRuta';
 import { findesLargosResumen } from '../events/findesLargosResumen';
 import { fechaSummary } from '../events/fechaSummary';
 import { eventMetaDescription, titulosCortos, eventSummary } from '../events/eventSummary';

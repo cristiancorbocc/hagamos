@@ -1,0 +1,25 @@
+{
+  "guion": "f6b799fb119b6530",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2827111,
+  "seconds": 37.6,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-22",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-22T13:00:52.673Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "642e2ddb971e2f2098c3d5d921f2602ebde03b0a1fe72fa081a879ad0b7ebf15"
+}
