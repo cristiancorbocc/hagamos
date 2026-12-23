@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 1996930,
+  "bitrate": 2399855,
   "seconds": 40,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-23T13:58:27.478Z",
+  "at": "2026-12-23T17:38:00.439Z",
   "ok": true,
   "problems": [],
-  "sha256": "32f667ffbce3830a53a9d6c525c374e63f3dc0b2c1e3658d4dc43aaec9d3559f"
+  "sha256": "0c9621fe12c37770e077d976e2c9fbb5f22a912a92474fce320700e83ddb6dd0"
 }

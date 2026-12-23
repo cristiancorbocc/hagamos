@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4740993,
+  "bitrate": 4720532,
   "seconds": 38.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "se-termina",
     "musica": "Música: «Crusade», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-23T13:58:03.598Z",
+  "at": "2026-12-23T17:38:58.559Z",
   "ok": true,
   "problems": [],
-  "sha256": "87b7b23b194b5758c255e26cfbfb0b92d5e4bb0fdcb59eca5c67068ff13bc0c8"
+  "sha256": "ad749f206b434682d38560a4e21d35db36a19e8a8e458449744d498363bf598f"
 }
