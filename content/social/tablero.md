@@ -1,15 +1,16 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-22 23:52 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 00:58 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-22 20:30 | Luján sin auto | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-22 18:30 | 3 planes que se terminan | – | 105 | 0 / 0 / 0 | 1.0 % | – | – | – |
-| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 32 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-22 12:30 | ¿Mito o verdad? | – | 91 | 0 / 0 / 0 | 1.1 % | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 598 | 5 / 18 / 0 | 6.4 % | – | – | – |
-| 2026-12-21 22:00 | ¿Mito o verdad? | – | 260 | 0 / 1 / 0 | 3.8 % | – | – | – |
+| 2026-12-22 22:00 | ¿Borges o Rojas? | – | – | – | – | – | – | – |
+| 2026-12-22 20:30 | Luján sin auto | – | 37 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-22 18:30 | 3 planes que se terminan | – | 106 | 0 / 0 / 0 | 0.9 % | – | – | – |
+| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 34 | 0 / 0 / 0 | 2.9 % | – | – | – |
+| 2026-12-22 12:30 | ¿Mito o verdad? | – | 92 | 0 / 0 / 0 | 2.2 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 617 | 6 / 18 / 0 | 6.6 % | – | – | – |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | 262 | 0 / 1 / 0 | 3.8 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 103 | 1 / 4 / 0 | 6.8 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 123 | 2 / 0 / 0 | 3.3 % | – | – | – |
 | 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 100 | 0 / 0 / 0 | 0.0 % | – | – | – |

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-22T23:52:13.434Z",
+  "fetchedAt": "2026-12-23T01:02:01.492Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122112971307566504",
+      "createdAt": "2026-12-23T01:00:39+0000",
+      "url": "https://www.facebook.com/reel/4406765446281663/",
+      "text": "¿Centro Cultural Borges o Rojas? Uno dentro de Galerías Pacífico (1995), el otro de la UBA, sobre Corrientes (1984).\nContanos: ¿A o B? Más planes así: https://w",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112952893566504",
       "createdAt": "2026-12-22T23:33:28+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-19T23:32:12+0000",
       "url": "https://www.facebook.com/reel/1205066665321159/",
       "text": "¿Teatro Colón o Teatro Cervantes? A: el Colón, de 1908, con visitas guiadas y acústica de fama mundial. B:\nel Cervantes, Teatro Nacional de 1921, con fachada pl",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111791785566504",
-      "createdAt": "2026-12-19T21:31:34+0000",
-      "url": "https://www.facebook.com/reel/1696401175458470/",
-      "text": "La Línea A se inauguró el 1 de diciembre de 1913 entre Plaza de Mayo y Plaza Miserere: el primer subte de Latinoamérica.\nLa obra llevó 26 meses y sus coches bel",
       "reactions": 0,
       "comments": 0,
       "shares": 0

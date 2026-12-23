@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-22T23:52:13.857Z",
+  "fetchedAt": "2026-12-23T01:02:01.885Z",
   "account": {
     "viewCount": "14869",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "124"
+    "videoCount": "125"
   },
   "videos": [
+    {
+      "id": "9ko62uBN2n0",
+      "title": "¿Centro Cultural Borges o Rojas? #Shorts",
+      "publishedAt": "2026-12-23T01:00:33Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "2bb5zmJ_N0k",
       "title": "Luján sin auto: 3 planes en tren desde Once #Shorts",
@@ -23,7 +34,7 @@
       "title": "Disney, Vivaldi y la San Silvestre: últimos planes del año #Shorts",
       "publishedAt": "2026-12-22T21:34:36Z",
       "privacy": "public",
-      "viewCount": "1",
+      "viewCount": "8",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -78,7 +89,7 @@
       "title": "San Isidro sin auto: 3 planes en tren desde Retiro #Shorts",
       "publishedAt": "2026-12-21T23:37:39Z",
       "privacy": "public",
-      "viewCount": "23",
+      "viewCount": "32",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -133,7 +144,7 @@
       "title": "La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts",
       "publishedAt": "2026-12-21T01:00:25Z",
       "privacy": "public",
-      "viewCount": "90",
+      "viewCount": "91",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "96",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "9AJhT2pZ-qU",
-      "title": "¿Teatro Colón o Teatro Cervantes? Sin tibios #Shorts",
-      "publishedAt": "2026-12-19T23:32:30Z",
-      "privacy": "public",
-      "viewCount": "30",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
