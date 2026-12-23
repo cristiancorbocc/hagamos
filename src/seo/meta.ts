@@ -20,6 +20,7 @@ import { FAMOSOS as FAMOSOS_JUEGO } from '../juegos/famosos';
 import { FAMOSO_VIDEO } from '../juegos/famosoPorBarrio';
 import { DESAFIO_FAQ, DESAFIO_PATH } from '../juegos/desafio';
 import { FINDE_OG_PATH } from '../events/findeOg';
+import { esAtraccion, placeType } from './placeType';
 import { FECHAS, MINIMO_ACTIVIDADES, cuandoDe, estadoFecha, fechaChip, fechaLanding, fechasCercanas, fechasQueSiguen } from '../events/fechas';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
 import { PAGINAS_QUE_RESPONDEN } from './respuestas';
@@ -212,7 +213,7 @@ export function faqLd(entries: ReadonlyArray<{ question: string; answer: string 
 }
 
 /** Lugares recomendados como lista de atracciones turísticas (sin horarios ni precios). */
-/** Una página por lugar (TouristAttraction) y una por barrio con dos o más lugares (CollectionPage). */
+/** Una página por lugar (tipo de schema.org en placeType.ts) y una por barrio con dos o más lugares (CollectionPage). */
 function placeDetailPages(): PageMeta[] {
   const places = PLACES.map<PageMeta>((p) => {
     const d = PLACE_DETAILS[p.id];
@@ -226,7 +227,7 @@ function placeDetailPages(): PageMeta[] {
       jsonLd: [
         {
           '@context': 'https://schema.org',
-          '@type': 'TouristAttraction',
+          '@type': placeType(p.kind),
           '@id': `${absoluteUrl(placePath(p.id))}#place`,
           name: p.name,
           description: d ? `${p.why} ${d.about}` : p.why,
@@ -238,7 +239,7 @@ function placeDetailPages(): PageMeta[] {
           ...(p.photo === false || p.photoIllustrative ? {} : { image: absoluteUrl(placePhotoSrc(p.id)) }),
           isAccessibleForFree: p.free === true,
           address: { '@type': 'PostalAddress', addressLocality: p.zone === 'Escapadas' ? p.barrio : `${p.barrio}, Buenos Aires`, addressCountry: p.barrio === 'Colonia' ? 'UY' : 'AR' },
-          ...(p.kids ? { touristType: 'Familias con chicos' } : {}),
+          ...(p.kids && esAtraccion(p.kind) ? { touristType: 'Familias con chicos' } : {}),
           // Solo horarios confirmados en la fuente oficial y vigentes (src/places/horarios.ts).
           ...(horarioDe(p.id) ? { openingHoursSpecification: openingHoursLd(horarioDe(p.id)!) } : {}),
         },
@@ -319,7 +320,7 @@ function placeDetailPages(): PageMeta[] {
       jsonLd: [
         {
           '@context': 'https://schema.org',
-          '@type': 'TouristAttraction',
+          '@type': placeType(p.kind),
           name: p.name,
           description: `${en.why} ${en.about}`,
           url: absoluteUrl(enPlacePath(p.id)),
@@ -374,7 +375,7 @@ export function mapLd(): JsonLd {
       '@type': 'ListItem',
       position: i + 1,
       item: {
-        '@type': 'TouristAttraction',
+        '@type': placeType(p.kind),
         name: p.name,
         description: p.why,
         url: absoluteUrl(placePath(p.id)),
@@ -395,7 +396,7 @@ export function placesLd(): JsonLd {
       '@type': 'ListItem',
       position: i + 1,
       item: {
-        '@type': 'TouristAttraction',
+        '@type': placeType(p.kind),
         name: p.name,
         description: p.why,
         hasMap: placeMapUrl(p),
@@ -739,7 +740,8 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
   // Fechas especiales (feriados, Navidad…; SEO-01, 09/12/2026): se indexan desde DIAS_ANTES días antes con
   // MINIMO_ACTIVIDADES planes o más (en las de fin de año, solo los confirmados para ese día) y, cuando ya pasaron, la
   // misma URL sigue indexada derivando a lo que sigue. Si no, la página existe pero queda en "noindex, follow".
-  const fechas = FECHAS.map((f) => fechaLanding(f, today)).filter((l): l is Landing => l !== null);
+  // Un finde lejano todavía no tiene página: aparece solo, DIAS_ANTES días antes.
+  const fechas = FECHAS.filter((f) => !f.finde || estadoFecha(f, today) === 'cercana').map((f) => fechaLanding(f, today)).filter((l): l is Landing => l !== null);
   return [...LANDINGS.map((l) => datedLanding(l, today)), ...fechas].map<PageMeta>((l) => {
     const list = filterEvents(events, l.when, today, l.free === true).filter((e) => !l.zone || zoneOf(e) === l.zone);
     const summary = l.fecha ? fechaSummary(l, events, today) : landingSummary(l, events, today);
@@ -885,7 +887,7 @@ function monthPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
       {
         path: monthPath(ym),
         file: `agenda/${monthSlug(ym)}.html`,
-        title: seoTitle(title, SITE_NAME),
+        title: seoTitle([`${title}: ${monthEvents(events, ym, today).length} planes con fecha`, title], SITE_NAME),
         description: clip(summary.text),
         type: 'website' as const,
         jsonLd: [
@@ -1404,7 +1406,7 @@ export function seoPages(
             itemListElement: r.stops.map((s, i) => ({
               '@type': 'ListItem',
               position: i + 1,
-              item: { '@type': 'TouristAttraction', name: PLACES.find((p) => p.id === s.place)?.name, url: absoluteUrl(`/lugares/${s.place}`) },
+              item: { '@type': placeType(PLACES.find((p) => p.id === s.place)?.kind ?? 'Paseo'), name: PLACES.find((p) => p.id === s.place)?.name, url: absoluteUrl(`/lugares/${s.place}`) },
             })),
           },
         },
@@ -1454,7 +1456,7 @@ export function seoPages(
             itemListElement: w.stops.map((s, i) => ({
               '@type': 'ListItem',
               position: i + 1,
-              item: { '@type': 'TouristAttraction', name: PLACES.find((p) => p.id === s.place)?.name, url: absoluteUrl(EN_PLACES[s.place] ? enPlacePath(s.place) : `/lugares/${s.place}`) },
+              item: { '@type': placeType(PLACES.find((p) => p.id === s.place)?.kind ?? 'Paseo'), name: PLACES.find((p) => p.id === s.place)?.name, url: absoluteUrl(EN_PLACES[s.place] ? enPlacePath(s.place) : `/lugares/${s.place}`) },
             })),
           },
         },

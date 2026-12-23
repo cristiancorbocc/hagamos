@@ -71,13 +71,13 @@ Solo ~8 % de las sesiones de Google son de alguien que vuelve.
 5. ✅ (22/12, `src/seo/lastmod.ts`) Sacar de la huella del sitemap los bloques que cambian solos. **SA-03**
 
 ### Tanda 2 · 27/12 al 10/1
-6. **Fábrica de fechas:** cada finde y feriado con página enlazada 3 o 4 semanas antes. El 8/12 dio 65 clics en tres días.
+6. ✅ (22/12, `src/events/fechas.ts`) Findes automáticos hasta fin de 2028. De paso se arregló que la página de cada finde daba 404 desde el domingo, y Carnaval desde el martes feriado. **Fábrica de fechas:** cada finde y feriado con página enlazada 3 o 4 semanas antes. El 8/12 dio 65 clics en tres días.
    Próximas: findes de enero, Reyes (6/1), Carnaval (8 y 9/2), San Valentín.
-7. **Títulos: solo páginas de "qué hacer"** en posición 5 a 12 (gratis, este finde, diciembre/enero, piletas, planes por
+7. ✅ (22/12) Regla para el analista; título de los meses con cantidad de planes y "de noche" sin números chicos. **Títulos: solo páginas de "qué hacer"** en posición 5 a 12 (gratis, este finde, diciembre/enero, piletas, planes por
    barrio). Dejar de tocar títulos de fichas de marca. **SA-09**
-8. Teatrina sin hora ni descripción: se ve en el sitio, pero `noindex` hasta que tenga un dato propio. **SA-05**
-9. Tipo correcto de schema por lugar. **SA-07**
-10. 👤 Conectar Bing Webmaster (importa desde Search Console, gratis).
+8. ⏸ **No se hizo, por los datos** (Search Console, 22/12): en 4 días las fichas de Teatrina suman 235 impresiones y 4 clics en posición 10,7, y suben. Revisar el 05/01: las que lleven 14 días o más sin una sola impresión pasan a `noindex`. **SA-05**
+9. ✅ (22/12, `src/seo/placeType.ts`) Tipo correcto de schema por lugar. **SA-07**
+10. ✅ (22/12) Bing Webmaster: el sitio ya estaba dado de alta y chehagamos@gmail.com entra. Lo lee Claude todas las semanas.
 
 ### Tanda 3 · enero
 11. Bajar el JavaScript que bloquea portada y este finde. **SA-08**
@@ -100,10 +100,12 @@ Solo ~8 % de las sesiones de Google son de alguien que vuelve.
 
 **A. Search Console: hecho.** El dueño dio acceso a chehagamos@gmail.com el 22/12; lo revisa Claude.
 
-**B. Bing Webmaster (5 minutos, sin apuro).**
-1. Entrá a <https://www.bing.com/webmasters> y tocá **Iniciar sesión** con **Google**, con la cuenta de Google con la que diste de alta el sitio.
-2. Elegí **Importar** desde Google Search Console, aceptá el permiso, marcá chehagamos.com y confirmá.
-3. Salió bien si a los 2 o 3 días ves datos en **Search Performance** y en **AI Performance**.
+**B. Bing Webmaster: hecho.** Leído el 22/12 (datos al 20/12):
+- Sitemap sin errores, leído el 20/12, 1.800 URLs. 6 clics y 191 impresiones desde el 14/12.
+- **Copilot nos citó 17 veces** desde el 16/12 (10 el 20/12), en 4 fichas de evento; todavía no muestra con qué búsquedas.
+- Aviso "NOARCHIVE" en 34 fichas de lugares: **no está en el sitio** (código sin esa etiqueta y 5 de las 34 revisadas en vivo). No tocar nada; mirar si se va solo.
+- Aviso de 1 página fuera del sitemap (mercado navideño de Parque Patricios): hoy ya está adentro.
+- "Pocos enlaces de sitios de calidad": coincide con SA-10.
 
 ## 6. Qué no se pudo medir
 - Velocidad con usuarios reales: Google todavía no junta datos suficientes y la API de PageSpeed no tenía cupo.

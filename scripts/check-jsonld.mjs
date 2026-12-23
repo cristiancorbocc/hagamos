@@ -64,6 +64,13 @@ const RULES = {
   BlogPosting: (n, nested) => articleRules(n, nested),
   Article: (n, nested) => articleRules(n, nested),
   TouristAttraction: (n) => [!has(n, 'name') && 'TouristAttraction sin name'],
+  // Lugares por tipo (src/seo/placeType.ts): Google pide nombre y dirección para un negocio local.
+  ...Object.fromEntries(
+    ['Restaurant', 'BarOrPub', 'CafeOrCoffeeShop', 'IceCreamShop', 'Museum', 'Park', 'PerformingArtsTheater', 'MusicVenue', 'ComedyClub', 'NightClub', 'EntertainmentBusiness', 'AmusementPark', 'SportsActivityLocation', 'LocalBusiness'].map((t) => [
+      t,
+      (n, nested) => [!has(n, 'name') && `${t} sin name`, !nested && !has(n, 'address') && `${t} sin address`],
+    ]),
+  ),
   Place: (n) => [!has(n, 'name') && 'Place sin name'],
   Organization: (n) => [!has(n, 'name') && 'Organization sin name'],
   WebSite: (n) => [!has(n, 'name') && 'WebSite sin name', !has(n, 'url') && 'WebSite sin url'],

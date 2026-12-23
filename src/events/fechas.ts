@@ -37,10 +37,11 @@ export interface FechaEspecial {
 export const FERIADOS_FUENTE = 'https://www.argentina.gob.ar/feriados';
 
 /**
- * Sábados del verano 2027: cada uno es la página de su finde (sábado y domingo). Enero desde el 11/12/2026; febrero
- * desde el 18/12/2026 (camino B del dueño: ser dueños de las búsquedas por fecha, con la página publicada semanas antes).
+ * Fábrica de findes (22/12/2026, antes una lista a mano hasta febrero): todos los sábados desde el 2/1/2027 hasta fin de
+ * 2028. Cada página aparece sola DIAS_ANTES días antes, si junta MINIMO_ACTIVIDADES planes, y cuando pasa redirige a
+ * /agenda/este-finde (`findesPasados`). La ruta no lleva año: un mismo par de días no se repite en ese lapso (test).
  */
-const SABADOS_VERANO_2027 = ['2027-01-02', '2027-01-09', '2027-01-16', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-13', '2027-02-20', '2027-02-27'] as const;
+const SABADOS: readonly string[] = Array.from({ length: 104 }, (_, i) => new Date(Date.UTC(2027, 0, 2 + i * 7)).toISOString().slice(0, 10));
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** "el finde del 2 y 3 de enero", "el finde del 30 y 31 de enero": el nombre del finde que arranca ese sábado. */
@@ -53,13 +54,11 @@ const nombreFinde = (sabado: string) => {
     : `el finde del ${d.getUTCDate()} de ${mes(d)} y ${dom.getUTCDate()} de ${mes(dom)}`;
 };
 
-const FINDES_VERANO: readonly FechaEspecial[] = SABADOS_VERANO_2027.map((sabado) => {
+const FINDES: readonly FechaEspecial[] = SABADOS.map((sabado) => {
   const name = nombreFinde(sabado);
-  const dia = (iso: string) => Number(iso.slice(8));
-  const mes = MESES[Number(sabado.slice(5, 7)) - 1]!;
-  // Todos los sábados de la lista tienen el domingo en el mismo mes (el 30/1 cae sábado y el 31/1 domingo).
-  const slug = `finde-${dia(sabado)}-y-${dia(sabado) + 1}-de-${mes}`;
-  return { slug, name, motivo: `un fin de semana de ${mes}`, feriado: false, dates: [sabado], finde: true };
+  // "el finde del 2 y 3 de enero" → "finde-2-y-3-de-enero"; "…del 31 de julio y 1 de agosto" → "finde-31-de-julio-y-1-de-agosto".
+  const slug = name.replace('el finde del ', 'finde ').replace(/ /g, '-');
+  return { slug, name, motivo: `un fin de semana de ${MESES[Number(sabado.slice(5, 7)) - 1]!}`, feriado: false, dates: [sabado], finde: true };
 });
 
 export const FECHAS: readonly FechaEspecial[] = [
@@ -70,16 +69,17 @@ export const FECHAS: readonly FechaEspecial[] = [
   { slug: 'ano-nuevo', name: 'Año Nuevo', motivo: 'Año Nuevo', feriado: true, dates: ['2027-01-01', '2028-01-01'], estricta: true },
   { slug: 'dia-de-reyes', name: 'el Día de Reyes', motivo: 'la Epifanía, cuando los chicos esperan a los Reyes Magos', feriado: false, dates: ['2027-01-06', '2028-01-06'] },
   // Desde el 18/12/2026 (camino B): las fechas grandes de 2027 con decreto (content/feriados-ar.json). Carnaval y
-  // Semana Santa cambian de día cada año: la página mira el feriado principal (lunes de Carnaval, Viernes Santo).
-  { slug: 'carnaval', name: 'Carnaval', motivo: 'Carnaval', feriado: true, dates: ['2027-02-08'] },
-  { slug: 'san-valentin', name: 'San Valentín', motivo: 'el Día de los Enamorados', feriado: false, dates: ['2027-02-14'] },
-  { slug: 'feriado-24-de-marzo', name: 'el 24 de marzo', motivo: 'Día Nacional de la Memoria por la Verdad y la Justicia', feriado: true, dates: ['2027-03-24'] },
-  { slug: 'semana-santa', name: 'Semana Santa', motivo: 'el Viernes Santo', feriado: true, dates: ['2027-03-26'] },
-  { slug: 'feriado-2-de-abril', name: 'el 2 de abril', motivo: 'Día del Veterano y de los Caídos en la Guerra de Malvinas', feriado: true, dates: ['2027-04-02'] },
-  { slug: 'feriado-1-de-mayo', name: 'el 1 de mayo', motivo: 'el Día del Trabajador', feriado: true, dates: ['2027-05-01'] },
-  { slug: 'feriado-25-de-mayo', name: 'el 25 de mayo', motivo: 'la Revolución de Mayo', feriado: true, dates: ['2027-05-25'] },
-  { slug: 'feriado-9-de-julio', name: 'el 9 de julio', motivo: 'el Día de la Independencia', feriado: true, dates: ['2027-07-09'] },
-  ...FINDES_VERANO,
+  // Semana Santa cambian de día cada año: la página mira los feriados (lunes y martes de Carnaval, Viernes Santo).
+  // Con el año siguiente cargado (22/12/2026): sin próxima fecha la página dejaba de existir al día siguiente (404).
+  { slug: 'carnaval', name: 'Carnaval', motivo: 'Carnaval', feriado: true, dates: ['2027-02-08', '2027-02-09', '2028-02-28', '2028-02-29'] },
+  { slug: 'san-valentin', name: 'San Valentín', motivo: 'el Día de los Enamorados', feriado: false, dates: ['2027-02-14', '2028-02-14'] },
+  { slug: 'feriado-24-de-marzo', name: 'el 24 de marzo', motivo: 'Día Nacional de la Memoria por la Verdad y la Justicia', feriado: true, dates: ['2027-03-24', '2028-03-24'] },
+  { slug: 'semana-santa', name: 'Semana Santa', motivo: 'el Viernes Santo', feriado: true, dates: ['2027-03-26', '2028-04-14'] },
+  { slug: 'feriado-2-de-abril', name: 'el 2 de abril', motivo: 'Día del Veterano y de los Caídos en la Guerra de Malvinas', feriado: true, dates: ['2027-04-02', '2028-04-02'] },
+  { slug: 'feriado-1-de-mayo', name: 'el 1 de mayo', motivo: 'el Día del Trabajador', feriado: true, dates: ['2027-05-01', '2028-05-01'] },
+  { slug: 'feriado-25-de-mayo', name: 'el 25 de mayo', motivo: 'la Revolución de Mayo', feriado: true, dates: ['2027-05-25', '2028-05-25'] },
+  { slug: 'feriado-9-de-julio', name: 'el 9 de julio', motivo: 'el Día de la Independencia', feriado: true, dates: ['2027-07-09', '2028-07-09'] },
+  ...FINDES,
 ];
 
 /**
@@ -106,8 +106,8 @@ const sumarDias = (iso: string, n: number) => {
 /** Lo que mira la página de la fecha: el día, o "sábado..domingo" si es un finde (ver `finde`). */
 export const cuandoDe = (f: FechaEspecial, date: string): string => (f.finde ? `${date}..${sumarDias(date, 1)}` : date);
 
-/** La próxima vez que toca (hoy incluido) o null si la tabla no tiene una fecha futura. */
-export const proximaFecha = (f: FechaEspecial, today: string): string | null => f.dates.find((d) => d >= today) ?? null;
+/** La próxima vez que toca (hoy incluido; un finde vale también el domingo) o null si la tabla no tiene una fecha futura. */
+export const proximaFecha = (f: FechaEspecial, today: string): string | null => f.dates.find((d) => (f.finde ? sumarDias(d, 1) : d) >= today) ?? null;
 
 /** La última vez que tocó (antes de hoy) o null si todavía no tocó nunca. */
 export const ultimaFecha = (f: FechaEspecial, today: string): string | null => [...f.dates].reverse().find((d) => d < today) ?? null;
@@ -187,7 +187,7 @@ export const fechaConDia = (f: FechaEspecial, date: string) => `${fechaChip(f)} 
 /** Todas las rutas de fechas (fijas: el router las reconoce siempre). */
 export const FECHA_PATHS = FECHAS.map((f) => `/agenda/${f.slug}`);
 
-/** Fechas que tocan en los próximos DIAS_ANTES días (para el sitemap, la portada y la agenda). Los findes de enero (`finde`) van aparte: solo se enlazan si tienen planes (`findesListados`). */
+/** Fechas que tocan en los próximos DIAS_ANTES días (para el sitemap, la portada y la agenda). Los findes (`finde`) van aparte: solo se enlazan si tienen planes (`findesListados`). */
 export function fechasCercanas(today: string, dias = DIAS_ANTES, conFindes = false): Array<{ fecha: FechaEspecial; date: string }> {
   const until = sumarDias(today, dias);
   return FECHAS.filter((f) => conFindes || !f.finde).map((fecha) => ({ fecha, date: proximaFecha(fecha, today) }))
@@ -236,7 +236,10 @@ export function cuentaRegresiva(today: string): Cuenta | null {
   return { fecha: sig.fecha, dias, texto };
 }
 
-/** Findes de enero que hoy se indexan (cercanos y con MINIMO_ACTIVIDADES planes o más): los únicos que se enlazan. */
+/** Findes que hoy se indexan (cercanos y con MINIMO_ACTIVIDADES planes o más): los únicos que se enlazan. */
 export function findesListados(today: string, cuenta: (cuando: string) => number): Array<{ fecha: FechaEspecial; date: string }> {
   return fechasCercanas(today, DIAS_ANTES, true).filter((x) => x.fecha.finde && cuenta(cuandoDe(x.fecha, x.date)) >= MINIMO_ACTIVIDADES);
 }
+
+/** Findes que ya pasaron: su ruta no tiene más página y redirige a la del finde que viene (scripts/prerender.mjs). */
+export const findesPasados = (today: string): string[] => FECHAS.filter((f) => f.finde && proximaFecha(f, today) === null).map((f) => f.slug);

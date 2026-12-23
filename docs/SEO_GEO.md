@@ -64,7 +64,9 @@ ni generado en masa sin valor. Detalle completo en `.claude/agents/analista-seo-
 ## 5. Para cambiar algo
 
 - Una intención nueva de `/planes`: una entrada en `INTENCIONES` (`src/planes/planes.ts`) con filtro de datos reales.
-- Un título de lugar por datos: `src/seo/quickWins.ts`.
+- Un título de lugar por datos: `src/seo/quickWins.ts` (sin sumar fichas de marca desde el 22/12/2026, SA-09: rinden las páginas de "qué hacer").
+- Tipo de schema de cada lugar: `src/seo/placeType.ts` (SA-07). Tipo de lugar nuevo → sumarlo ahí.
+- Findes: se generan solos hasta fin de 2028 (`src/events/fechas.ts`), entran 45 días antes con 8+ planes y al pasar redirigen a `/agenda/este-finde`. Fecha anual nueva → siempre con el año siguiente cargado, o da 404 al día siguiente.
 - La cadencia o el prompt del analista: la rutina `trig_0198rWHC3DmnDLxdpXJL9WSo` (claude.ai/code/routines) y su rol.
 - Historial de decisiones: `DECISIONS.md` (sección "Tráfico orgánico" y "SEO/GEO diario").
 

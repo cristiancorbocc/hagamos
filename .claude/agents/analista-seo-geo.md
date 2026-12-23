@@ -59,8 +59,9 @@ con cambios verificables, nunca con texto de relleno.
   horarios") y las páginas `/planes/*`, `/agenda/hoy`, `/agenda/este-finde` y `/agenda/gratis`. Comparalos con la tabla
   "quick wins" de `content/seo/prioridades.md` (posición y CTR del 06/12). Con 14 días o más de datos desde el cambio:
   si una página bajó o no se movió, probá otra variante de título (una por vez, con la búsqueda exacta al principio y
-  datos de la ficha) y anotá cuál; si subió, dejala. Las búsquedas nuevas entre las posiciones 6 y 20 que pidan un
-  lugar suman su título a `quickWins.ts`. Si una combinación barrio + intención tiene búsquedas pero no llega a 4 planes,
+  datos de la ficha) y anotá cuál; si subió, dejala. **Los títulos se trabajan solo en páginas de
+  "qué hacer"** (agenda, fechas, meses, `/planes/*`, guías) en posición 5 a 12. Las fichas que se buscan por su nombre
+  ("albamonte": 251 apariciones y 0 clics) no se tocan más: esa persona quiere el Instagram o el mapa (SA-09, 22/12/2026). Si una combinación barrio + intención tiene búsquedas pero no llega a 4 planes,
   anotala para que la mejora diaria sume lugares en ese barrio (nunca bajes `MIN_PLANES`).
 
 ## Qué decidís

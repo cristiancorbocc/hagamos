@@ -151,6 +151,8 @@ for (const [path, data] of Object.entries(openData)) {
 const redirecciones = { ...server.AGENDA_REDIRECCIONES };
 // Las copias terminadas que quedaron sin página (arriba) también redirigen a la que se ve.
 for (const e of server.ENDED_EVENTS) if (!terminadas.includes(e)) redirecciones[e.id] ??= aliasAgenda[e.id].destino;
+// Y los findes que ya pasaron van al que viene, en vez de dar 404 (22/12/2026).
+for (const slug of server.findesPasados(today)) redirecciones[slug] ??= 'este-finde';
 const redireccionesFile = join(dist, server.AGENDA_REDIRECCIONES_PATH.slice(1));
 mkdirSync(dirname(redireccionesFile), { recursive: true });
 writeFileSync(redireccionesFile, `${JSON.stringify(redirecciones, null, 1)}

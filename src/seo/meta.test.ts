@@ -14,6 +14,7 @@ import { ESCAPADAS } from '../escapadas/escapadas';
 import { barrioSlug } from '../events/zones';
 import { BARRIOS_TODOS, barrioIndexable } from '../places/barrios';
 import { PLACES } from '../places/places';
+import { placeType } from './placeType';
 import { TYPE_PAGES } from '../places/typePages';
 import { EN_PLACE_IDS } from '../places/en';
 import { AGENDA_EVENTS } from '../events/agenda';
@@ -219,8 +220,11 @@ describe('archivos para buscadores', () => {
     expect((organizationLd() as unknown as Record<string, unknown>)['@id']).toBe('https://www.chehagamos.com/#organization');
     expect((websiteLd() as unknown as Record<string, unknown>).publisher).toMatchObject({ '@id': 'https://www.chehagamos.com/#organization' });
     for (const page of seoPages([mission]).filter((x) => x.path.startsWith('/lugares/') && x.file.startsWith('lugares/'))) {
-      const place = (page.jsonLd as Array<Record<string, unknown>>).find((j) => j['@type'] === 'TouristAttraction');
+      const place = (page.jsonLd as Array<Record<string, unknown>>).find((j) => String(j['@id'] ?? '').endsWith('#place'));
       if (!place) continue;
+      // SA-07 (22/12/2026): el tipo sale del tipo de lugar; touristType solo vale en TouristAttraction.
+      expect(place['@type']).toEqual(placeType(PLACES.find((p) => p.id === page.path.split('/').pop())!.kind));
+      if (place.touristType) expect(place['@type']).toBe('TouristAttraction');
       const id = page.path.split('/').pop()!;
       expect(place['@id']).toBe(`${SITE_URL}${page.path}#place`);
       expect(Boolean(place.geo)).toBe(Boolean(PLACE_COORDS[id]));

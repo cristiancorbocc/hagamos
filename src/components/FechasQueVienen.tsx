@@ -10,10 +10,10 @@ import { Link } from '../router';
  *   - bloque: con título (portada y páginas de fecha).
  */
 export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', donde, fila = false }: { today: string; excluir?: string; titulo?: string; donde: string; fila?: boolean }) {
-  // Los findes de enero solo se enlazan con planes de sobra (los mismos que entran al sitemap), los dos más cercanos.
+  // Los findes solo se enlazan con planes de sobra (los mismos que entran al sitemap), los cuatro más cercanos (un mes; 22/12/2026).
   const findes = findesListados(today, (cuando) => filterEvents(AGENDA_EVENTS, cuando, today).length)
     .filter((x) => x.fecha.slug !== excluir)
-    .slice(0, 2);
+    .slice(0, 4);
   const items = [...(excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today)), ...findes];
   // Sin agenda cargada (o sin fechas cerca) no se muestra nada: nunca una fila vacía.
   if (items.length === 0 || AGENDA_EVENTS.length === 0) return null;

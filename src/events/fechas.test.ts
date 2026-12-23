@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AgendaEvent } from './importer';
-import { FECHAS, MINIMO_ACTIVIDADES, cuandoDe, cuentaRegresiva, findesListados, estadoFecha, fechaChip, fechaConDia, fechaLanding, fechasCercanas, fechasQueSiguen, proximaFecha } from './fechas';
+import { copiaVisible } from '../../functions/_middleware';
+import { FECHAS, findesPasados, MINIMO_ACTIVIDADES, cuandoDe, cuentaRegresiva, findesListados, estadoFecha, fechaChip, fechaConDia, fechaLanding, fechasCercanas, fechasQueSiguen, proximaFecha } from './fechas';
 import { filterEvents } from './agenda';
 import { landingFromPath } from './landings';
 import { fechaSummary } from './fechaSummary';
@@ -24,7 +25,7 @@ const FIJAS: Record<string, string> = {
 };
 
 // Fechas que cambian de día cada año (Pascua): cada fecha tiene que estar en el calendario oficial de feriados.
-const MOVILES: Record<string, string[]> = { carnaval: ['2027-02-08'], 'semana-santa': ['2027-03-26'] };
+const MOVILES: Record<string, string[]> = { carnaval: ['2027-02-08', '2027-02-09', '2028-02-28', '2028-02-29'], 'semana-santa': ['2027-03-26', '2028-04-14'] };
 
 const ev = (id: string, start: string, end = start, free = true): AgendaEvent =>
   ({
@@ -185,18 +186,20 @@ describe('cuentaRegresiva (portada, #22)', () => {
 });
 
 // #23 (11/12/2026): una página por finde de enero de 2027, indexable solo con MINIMO_ACTIVIDADES planes confirmados.
-describe('findes del verano 2027', () => {
+describe('fábrica de findes', () => {
   const findes = FECHAS.filter((f) => f.finde);
   const hoy = '2026-12-11';
 
-  it('son cinco, cada uno el sábado y domingo de su finde, con rutas únicas y sin año repetido', () => {
-    expect(findes.map((f) => f.slug)).toEqual([
+  it('uno por semana hasta fin de 2028, cada uno el sábado y domingo de su finde, con rutas únicas', () => {
+    expect(new Set(findes.map((f) => f.slug)).size).toBe(findes.length);
+    expect(findes.at(-1)!.dates[0]!.slice(0, 7)).toBe('2028-12');
+    expect(findes.map((f) => f.slug)).toContain('finde-31-de-julio-y-1-de-agosto');
+    expect(findes.slice(0, 9).map((f) => f.slug)).toEqual([
       'finde-2-y-3-de-enero', 'finde-9-y-10-de-enero', 'finde-16-y-17-de-enero', 'finde-23-y-24-de-enero', 'finde-30-y-31-de-enero',
       'finde-6-y-7-de-febrero', 'finde-13-y-14-de-febrero', 'finde-20-y-21-de-febrero', 'finde-27-y-28-de-febrero',
     ]);
     for (const f of findes) {
       expect(new Date(`${f.dates[0]}T12:00:00Z`).getUTCDay(), f.slug).toBe(6);
-      expect(['2027-01', '2027-02']).toContain(f.dates[0]!.slice(0, 7));
       expect(matchRoute(`/agenda/${f.slug}`)).toEqual({ name: 'landing', path: `/agenda/${f.slug}` });
     }
     expect(cuandoDe(findes[0]!, '2027-01-02')).toBe('2027-01-02..2027-01-03');
@@ -230,7 +233,21 @@ describe('findes del verano 2027', () => {
     const otroDia = Array.from({ length: 10 }, (_, i) => ev(`o${i}`, '2027-01-04'));
     expect(seoPages([], otroDia, hoy).find((x) => x.path === '/agenda/finde-2-y-3-de-enero')!.noindex).toBe(true);
     const lejos = Array.from({ length: 10 }, (_, i) => ev(`l${i}`, '2027-01-30'));
-    expect(seoPages([], lejos, hoy).find((x) => x.path === '/agenda/finde-30-y-31-de-enero')!.listed).toBe(false);
+    expect(seoPages([], lejos, hoy).find((x) => x.path === '/agenda/finde-30-y-31-de-enero')).toBeUndefined();
+  });
+
+  // 22/12/2026: el domingo la página ya no existía (404) y cada finde pasado perdía lo ganado en Google.
+  it('el domingo sigue viva y desde el lunes redirige a este finde', () => {
+    const ruta = '/agenda/finde-2-y-3-de-enero';
+    expect(landingFromPath(ruta, '2027-01-03')?.title).toBe('Qué hacer el finde del 2 y 3 de enero en Buenos Aires');
+    expect(findesPasados('2027-01-03')).toEqual([]);
+    expect(findesPasados('2027-01-04')).toEqual(['finde-2-y-3-de-enero']);
+    expect(copiaVisible(`https://www.chehagamos.com${ruta}`, { 'finde-2-y-3-de-enero': 'este-finde' })).toBe('https://www.chehagamos.com/agenda/este-finde');
+  });
+
+  it('las fechas anuales nunca se quedan sin próxima: ninguna da 404 al día siguiente', () => {
+    for (const f of FECHAS.filter((x) => !x.finde)) expect(landingFromPath(`/agenda/${f.slug}`, '2027-12-01'), f.slug).not.toBeNull();
+    expect(landingFromPath('/agenda/carnaval', '2027-02-09')?.title).toContain('martes 9 de febrero');
   });
 
   it('solo se enlazan (y salen en llms.txt) los que tienen planes de sobra', () => {

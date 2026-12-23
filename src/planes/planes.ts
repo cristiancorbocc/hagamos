@@ -66,7 +66,8 @@ export const INTENCIONES: Record<Intencion, IntencionInfo> = {
   'de-noche': {
     label: 'De noche',
     title: (b) => `Qué hacer de noche en ${b}`,
-    seoTitle: (b, n) => `Qué hacer de noche en ${b}: ${n} bares y lugares para salir`,
+    // Un número chico (Belgrano: 4) espanta más de lo que ayuda: 121 apariciones y 1 clic (SA-09, 22/12/2026).
+    seoTitle: (b, n) => `Qué hacer de noche en ${b}: ${n >= 10 ? `${n} ` : ''}bares y lugares para salir`,
     lead: (b, pl) =>
       `Para salir de noche en ${b} hay ${plural(pl, 'lugar elegido', 'lugares elegidos')} en nuestra guía: bares, coctelerías, música en vivo, milongas y lugares para seguir la noche. Cambian seguido: confirmá en el sitio de cada uno si abre ese día.`,
     place: (p) => groupOf(p.kind) === 'noche',
