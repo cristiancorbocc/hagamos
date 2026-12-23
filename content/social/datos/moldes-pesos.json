@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-23",
  "metrica": "rendimiento por pieza",
- "observaciones": 53,
+ "observaciones": 54,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -11,9 +11,9 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.292,
-   "n": 4,
-   "indice": 2.06,
+   "peso": 0.285,
+   "n": 5,
+   "indice": 1.96,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -47,25 +47,25 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.158,
+   "peso": 0.159,
    "n": 9,
-   "indice": 1.03,
+   "indice": 1.02,
    "estado": "explotar"
   },
   "barrio-que-no": {
    "peso": 0.023,
    "n": 2,
-   "indice": 1.03,
+   "indice": 1.04,
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.165,
+   "peso": 0.167,
    "n": 9,
-   "indice": 1.09,
+   "indice": 1.08,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.177,
+   "peso": 0.181,
    "n": 10,
    "indice": 1.18,
    "estado": "explotar"
@@ -73,7 +73,7 @@
   "escapada-sin-auto": {
    "peso": 0.023,
    "n": 3,
-   "indice": 0.78,
+   "indice": 0.77,
    "estado": "explorar (pocos datos)"
   },
   "marca": {
@@ -86,13 +86,13 @@
  "temas": {
   "Plan para hoy": {
    "n": 6,
-   "seguidores": 3.8,
-   "indice": 0.78
+   "seguidores": 3.7,
+   "indice": 0.77
   },
   "Escapadas": {
    "n": 3,
-   "seguidores": 1.6,
-   "indice": 0.78
+   "seguidores": 1.5,
+   "indice": 0.77
   },
   "Historia": {
    "n": 1,
@@ -102,7 +102,7 @@
   "Marca": {
    "n": 7,
    "seguidores": 1.4,
-   "indice": 0.45
+   "indice": 0.44
   },
   "Caballito": {
    "n": 1,
@@ -111,13 +111,13 @@
   },
   "Comer y beber": {
    "n": 4,
-   "seguidores": 2.8,
-   "indice": 0.85
+   "seguidores": 2.7,
+   "indice": 0.84
   },
   "Gratis": {
-   "n": 5,
-   "seguidores": 11.2,
-   "indice": 1.86
+   "n": 6,
+   "seguidores": 12.4,
+   "indice": 1.79
   },
   "Historia y datos": {
    "n": 12,
@@ -126,13 +126,13 @@
   },
   "Paseos": {
    "n": 12,
-   "seguidores": 13.9,
-   "indice": 1.18
+   "seguidores": 13.8,
+   "indice": 1.17
   },
   "Barrios": {
    "n": 1,
    "seguidores": 1.2,
-   "indice": 1.06
+   "indice": 1.07
   },
   "Agenda": {
    "n": 1,
@@ -142,9 +142,9 @@
  },
  "turnos": {
   "mañana": {
-   "n": 12,
-   "seguidores": 8,
-   "indice": 0.76
+   "n": 13,
+   "seguidores": 9.9,
+   "indice": 0.84
   },
   "tarde": {
    "n": 16,
@@ -153,8 +153,8 @@
   },
   "noche": {
    "n": 25,
-   "seguidores": 28.2,
-   "indice": 1.17
+   "seguidores": 27.3,
+   "indice": 1.14
   }
  }
 }

@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-23T07:28:38.685Z",
+  "fetchedAt": "2026-12-23T11:04:04.580Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113098705566504",
+      "createdAt": "2026-12-23T11:03:39+0000",
+      "url": "https://www.facebook.com/reel/2528219441317576/",
+      "text": "Tres paseos gratis en Buenos Aires, uno por día:\nla Feria Plaza Houssay en Recoleta (miércoles 23), los pasajes de arte urbano de Palermo Soho (sábado 26) y la ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122112971307566504",
       "createdAt": "2026-12-23T01:00:39+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-20T01:02:52+0000",
       "url": "https://www.facebook.com/reel/1755701162843319/",
       "text": "El Rosedal un domingo, sin sufrir:\nocho mil rosales según la Ciudad, Jardín de los Poetas, puente blanco y el Patio Andaluz (regalo de Sevilla, 1929). Más plane",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111814627566504",
-      "createdAt": "2026-12-19T23:32:12+0000",
-      "url": "https://www.facebook.com/reel/1205066665321159/",
-      "text": "¿Teatro Colón o Teatro Cervantes? A: el Colón, de 1908, con visitas guiadas y acústica de fama mundial. B:\nel Cervantes, Teatro Nacional de 1921, con fachada pl",
       "reactions": 0,
       "comments": 0,
       "shares": 0

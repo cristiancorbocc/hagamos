@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-23",
-  "actualizado": "04:28",
+  "actualizado": "08:02",
   "piezas": {
     "2026-12-23": {
       "instagram": {
@@ -18,16 +18,29 @@
     },
     "2026-12-23-3": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "04:28"
+        "estado": "publicado",
+        "hora": "08:02"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "04:28"
+        "estado": "publicado",
+        "hora": "08:03"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "04:28"
+        "estado": "bandeja",
+        "hora": "08:03"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "08:04"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "08:03"
+      },
+      "threads": {
+        "estado": "omitido",
+        "motivo": "repetido: ya salió 2026-12-22-3 (2026-12-22)",
+        "hora": "08:03"
       }
     },
     "2026-12-23-4": {

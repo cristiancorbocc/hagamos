@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-23T07:29:00.751Z",
+ "fetchedAt": "2026-12-23T11:04:16.095Z",
  "dias": {
   "2026-12-24": {
    "generado": "2026-12-22",
@@ -110,21 +110,21 @@
      "stem": "2026-12-26",
      "molde": "sin-sufrir",
      "rol": "rinde",
-     "motivo": "rinde 1.09 (1 = promedio; 9 piezas)"
+     "motivo": "rinde 1.08 (1 = promedio; 9 piezas)"
     },
     {
      "hora": "15:30",
      "stem": "2026-12-26-6",
-     "molde": "a-o-b",
-     "rol": "rinde",
-     "motivo": "rinde 1.03 (1 = promedio; 9 piezas)"
+     "molde": "de-que-barrio",
+     "rol": "probar",
+     "motivo": "falta conocerlo (1 piezas medidas)"
     },
     {
      "hora": "18:30",
      "stem": "2026-12-26-7",
      "molde": "gratis-y-bueno",
      "rol": "rinde",
-     "motivo": "rinde 2.06 (1 = promedio; 4 piezas)"
+     "motivo": "rinde 1.96 (1 = promedio; 5 piezas)"
     },
     {
      "hora": "20:30",
@@ -136,9 +136,9 @@
     {
      "hora": "22:00",
      "stem": "2026-12-26-4",
-     "molde": "de-que-barrio",
-     "rol": "probar",
-     "motivo": "falta conocerlo (1 piezas medidas)"
+     "molde": "barrio-que-no",
+     "rol": "rinde",
+     "motivo": "rinde 1.04 (1 = promedio; 2 piezas)"
     }
    ]
   }
