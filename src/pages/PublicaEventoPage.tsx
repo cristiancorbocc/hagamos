@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageHeading } from '../components/PageHeading';
+import { SelloLugares } from './SelloLugares';
 import { PublicaEvento } from '../components/PublicaEvento';
 import { CONTACT_EMAIL } from '../config/site';
 import { DESTACAR_EVENTO_ACTIVO, PUBLICA_EVENTO_PATH, PUBLICA_EVENTO_TITULO } from '../events/publicaEvento';
@@ -135,6 +136,8 @@ export function PublicaEventoPage() {
       <div id="formulario" className="pe-ancla">
         <PublicaEvento />
       </div>
+
+      <SelloLugares de="evento" />
 
       <p className="pe-privacidad">
         Tu nombre y tu mail los usamos solo para responderte sobre este evento: no los publicamos ni los compartimos (

@@ -973,6 +973,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           <Fechas today={today} excluir={landing.fecha.slug} titulo="Otras fechas que vienen" donde="fecha" />
         </Suspense>
       )}
+      {fechasFila && landing?.when === 'weekend' && (
+        <Suspense fallback={null}>
+          <Fechas today={today} titulo="El próximo finde y lo que sigue" donde="finde" />
+        </Suspense>
+      )}
 
       {!landing && (
         <Suspense fallback={null}>

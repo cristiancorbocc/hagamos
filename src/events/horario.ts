@@ -53,8 +53,19 @@ function parseTimeInfo(text: string): TimeInfo | null {
   return unique.length > 0 ? { kind: 'times', times: unique } : null;
 }
 
+/** Los horarios ya leídos: una lista pregunta por el mismo texto muchas veces (SA-08, 22/12/2026). */
+const LEIDOS = new Map<string, readonly Segment[]>();
+
 /** Parte el texto en tramos (“Jueves, 21:30 h.” | “Sábados, 22 h.”) con sus días y horas. */
-export function scheduleSegments(schedule: string): Segment[] {
+export function scheduleSegments(schedule: string): readonly Segment[] {
+  const leido = LEIDOS.get(schedule);
+  if (leido) return leido;
+  const segmentos = leerTramos(schedule);
+  LEIDOS.set(schedule, segmentos);
+  return segmentos;
+}
+
+function leerTramos(schedule: string): Segment[] {
   const text = normalize(schedule);
   const parts = text
     // Punto que cierra un tramo (no el de “20.30”).

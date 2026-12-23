@@ -5,6 +5,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { selectBuildCatalog, shouldIncludeDrafts } from './src/content/selectCatalog.ts';
 import { interesDePortada, vistasDePortada } from './src/events/datosPortada.ts';
+import { armarAgenda, todayInBuenosAires } from './src/events/importer.ts';
 
 const CATALOG_SOURCES = [
   fileURLToPath(new URL('./content/missions_seed.json', import.meta.url)),
@@ -48,13 +49,30 @@ function datosPortadaPlugin(): Plugin {
   };
 }
 
+/** El navegador recibe la agenda ya validada y sin repetidos (SA-08). El HTML (--ssr) sigue con los datos enteros. */
+function agendaArmadaPlugin(): Plugin {
+  const curada = fileURLToPath(new URL('./content/curated-events.json', import.meta.url));
+  return {
+    name: 'hagamos-agenda-armada',
+    enforce: 'pre',
+    transform(code, id) {
+      const file = id.replaceAll('\\', '/');
+      if (file.endsWith('/content/events.json')) return { code: JSON.stringify(armarAgenda(JSON.parse(code), JSON.parse(readFileSync(curada, 'utf8')), todayInBuenosAires()).kept), map: null };
+      if (file.endsWith('/content/curated-events.json')) return { code: '[]', map: null };
+      return undefined;
+    },
+  };
+}
+
 // `npm run dev` y `npm run build:drafts` (--mode drafts) muestran borradores con etiqueta.
 // `npm run build` (producción) NUNCA incluye borradores en el bundle.
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ command, mode, isSsrBuild }) => {
+  const agendaArmada = command === 'build' && !isSsrBuild;
   const includeDrafts = shouldIncludeDrafts(command, mode);
   return {
-    plugins: [react(), catalogPlugin(includeDrafts), datosPortadaPlugin()],
+    plugins: [react(), catalogPlugin(includeDrafts), datosPortadaPlugin(), ...(agendaArmada ? [agendaArmadaPlugin()] : [])],
     define: {
+      __AGENDA_ARMADA__: JSON.stringify(agendaArmada),
       __INCLUDE_DRAFTS__: JSON.stringify(includeDrafts),
       // Día del armado en Buenos Aires (AAAA-MM-DD): elige qué anuncios salen, igual en el HTML y en el navegador.
       __FECHA_ARMADO__: JSON.stringify(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date())),

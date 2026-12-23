@@ -11,6 +11,8 @@ import { barrioPath, placePath } from '../places/paths';
 import { INTENCIONES, INTENCION_IDS, PLANES_PATH, planCount, planFaq, planFromSlug, planPath, planSet, planSets, type PlanSet } from '../planes/planes';
 import { Link } from '../router';
 import { hoyPath, tieneHoy } from '../hoy/paths';
+import { GRATIS_DATOS_PATH, GRATIS_DATOS_SLUG } from '../planes/gratisDatos';
+import { GratisDatosPage } from './GratisDatosPage';
 import { NotFoundPage } from './NotFoundPage';
 
 function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
@@ -133,6 +135,13 @@ function PlanDetail({ set: s, all }: { set: PlanSet; all: PlanSet[] }) {
           </ul>
         </nav>
       )}
+      {s.intencion === 'gratis' && (
+        <p>
+          <Link to={GRATIS_DATOS_PATH} className="btn btn--chip">
+            Cuántos planes gratis hay en cada barrio
+          </Link>
+        </p>
+      )}
       <Faq items={planFaq(s)} />
     </article>
   );
@@ -149,6 +158,11 @@ function PlanesIndex({ all }: { all: PlanSet[] }) {
         publicamos la combinación que tiene al menos cuatro planes.
       </p>
       <ElegiPorMi />
+      <p>
+        <Link to={GRATIS_DATOS_PATH} className="btn btn--chip">
+          Cuántos planes gratis hay en cada barrio
+        </Link>
+      </p>
       <DataTable
         caption="Actividades por barrio y tipo de actividad"
         head={['Barrio', ...INTENCION_IDS.map((i) => INTENCIONES[i].label)]}
@@ -171,6 +185,7 @@ function PlanesIndex({ all }: { all: PlanSet[] }) {
 export function PlanesPage({ slug }: { slug?: string }) {
   const all = planSets(AGENDA_EVENTS);
   if (!slug) return <PlanesIndex all={all} />;
+  if (slug === GRATIS_DATOS_SLUG) return <GratisDatosPage all={all} />;
   const found = planFromSlug(slug);
   if (!found) return <NotFoundPage />;
   return <PlanDetail key={slug} set={planSet(found.barrio, found.intencion, AGENDA_EVENTS)} all={all} />;

@@ -1,6 +1,7 @@
-import { AGENDA_EVENTS, filterEvents, formatDay } from '../events/agenda';
+import { AGENDA_EVENTS, filterEvents, filterRange, formatDay } from '../events/agenda';
 import { conDia, fechaChip, fechasCercanas, fechasQueSiguen, findesListados } from '../events/fechas';
 import { Link } from '../router';
+import { CalendarSubscribe } from './CalendarSubscribe';
 
 /**
  * Fechas que vienen (SEO-01, 09/12/2026: Navidad y Año Nuevo tenían un solo link interno cada una): Nochebuena,
@@ -8,11 +9,13 @@ import { Link } from '../router';
  * de una fecha, las otras ("Lo que sigue" si ya pasó). Se baja aparte para no sumar peso a la primera visita.
  *   - fila: una línea de botones sin título (arriba de la agenda);
  *   - bloque: con título (portada y páginas de fecha).
+ * Al final de una fecha (`donde="fecha"`) y de este finde (`donde="finde"`) van los motivos para volver (tanda 3 SEO,
+ * 22/12/2026): el finde que toca y, en las fechas, el calendario que se actualiza solo (en este finde ya está arriba).
  */
 export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', donde, fila = false }: { today: string; excluir?: string; titulo?: string; donde: string; fila?: boolean }) {
   // Los findes solo se enlazan con planes de sobra (los mismos que entran al sitemap), los cuatro más cercanos (un mes; 22/12/2026).
   const findes = findesListados(today, (cuando) => filterEvents(AGENDA_EVENTS, cuando, today).length)
-    .filter((x) => x.fecha.slug !== excluir)
+    .filter((x) => x.fecha.slug !== excluir && (donde !== 'finde' || x.date > filterRange('weekend', today)[1]))
     .slice(0, 4);
   const items = [...(excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today)), ...findes];
   // Sin agenda cargada (o sin fechas cerca) no se muestra nada: nunca una fila vacía.
@@ -40,11 +43,17 @@ export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', 
         ))}
       </ul>
       {/* Como botón (11/12/2026): un link de texto suelto medía menos de 24 px en el celular y frenaba qa:flujos. */}
-      <p>
+      <p className="chip-row">
+        {donde === 'fecha' && (
+          <Link to="/agenda/este-finde" className="btn btn--chip" data-ev="explore" data-ev-id="este-finde" data-ev-label={donde}>
+            Qué hacer este finde
+          </Link>
+        )}
         <Link to="/agenda/findes-largos" className="btn btn--chip" data-ev="explore" data-ev-id="findes-largos" data-ev-label={donde}>
           Todos los fines de semana largos
         </Link>
       </p>
+      {donde === 'fecha' && <CalendarSubscribe />}
     </nav>
   );
 }

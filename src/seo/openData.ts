@@ -9,6 +9,7 @@ import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { agendaPath, displayTitle } from '../events/agenda';
 import type { AgendaEvent } from '../events/importer';
+import { GRATIS_DATOS_PATH, GRATIS_DATOS_TITULO, GRATIS_METODO, gratisDatos, gratisResumen } from '../planes/gratisDatos';
 import { PLACE_DETAILS } from '../places/details';
 import { horarioDe, openingHoursLd } from '../places/horarios';
 import { PLACES, PLACES_PATH, placeMapUrl, placePhotoSrc } from '../places/places';
@@ -92,7 +93,16 @@ export function openDataFiles(missions: readonly Mission[], events: readonly Age
       url: abs(postPath(p.slug)),
     })),
   };
-  const datasets = { agenda, lugares, planes, guias };
+  const cuenta = gratisDatos(events, updated);
+  const gratis = {
+    name: `${GRATIS_DATOS_TITULO} · ${SITE_NAME}`,
+    updated,
+    note: `${NOTE} ${GRATIS_METODO.join(' ')}`,
+    summary: gratisResumen(cuenta),
+    items: cuenta.barrios.map((b) => ({ ...b, url: abs(GRATIS_DATOS_PATH) })),
+    findes: cuenta.findes,
+  };
+  const datasets = { agenda, lugares, planes, guias, gratis };
   const index = {
     name: `Datos abiertos de ${SITE_NAME}`,
     description: 'Planes, agenda, lugares y guías para salir en Buenos Aires, en JSON. Se actualizan con cada publicación.',

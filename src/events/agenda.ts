@@ -41,15 +41,20 @@ export let AGENDA_EVENTS: readonly AgendaEvent[] = [];
 /** Planes con título completado por nosotros: no van primeros en la portada. */
 let TITULO_COMPLETADO: ReadonlySet<string> = new Set();
 
-export function setAgendaData(raw: readonly unknown[], curated: readonly unknown[], today: string = todayInBuenosAires()): void {
+/**
+ * `armada` (SA-08, 22/12/2026): el navegador recibe la lista ya validada y sin repetidos (vite.config.ts la arma con
+ * `armarAgenda` en cada build). Rehacer esa cuenta en cada visita era un tercio del bloqueo en un celular lento; acá
+ * solo se saca lo que terminó desde el build.
+ */
+export function setAgendaData(raw: readonly unknown[], curated: readonly unknown[], today: string = todayInBuenosAires(), armada = false): void {
   // Solo lo que tiene alguna función de hoy en adelante, el mismo criterio que las páginas que se generan
   // (CURRENT_EVENTS en entry-server): una obra de jueves a domingo que termina el martes ya no se lista el lunes
   // (07/12/2026: Familia y la barra de categorías linkeaban a fichas que el build ya no generaba). Un plan repetido
   // se ve una sola vez, la copia que dura más; la otra sigue en los datos (dueño, 09/12/2026; `armarAgenda`).
   // Un título que no dice qué es («22/12») se completa con el tipo y la sala (UX-14).
-  const armada = armarAgenda(raw, curated, today).kept;
-  TITULO_COMPLETADO = new Set(armada.filter((e) => completarTitulo(e) !== e.title).map((e) => e.id));
-  AGENDA_EVENTS = armada.map((e) => (TITULO_COMPLETADO.has(e.id) ? { ...e, title: completarTitulo(e) } : e));
+  const lista = armada ? (raw as readonly AgendaEvent[]).filter((e) => occursBetween(e, today, e.end)) : armarAgenda(raw, curated, today).kept;
+  TITULO_COMPLETADO = new Set(lista.filter((e) => completarTitulo(e) !== e.title).map((e) => e.id));
+  AGENDA_EVENTS = lista.map((e) => (TITULO_COMPLETADO.has(e.id) ? { ...e, title: completarTitulo(e) } : e));
 }
 
 /** Último día en que se actualizó la agenda (para mostrar “actualizado el…”). */

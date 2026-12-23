@@ -59,6 +59,7 @@ import { WALKS, WALKS_PATH, walkOfRecorrido, walkPath } from '../places/walksEn'
 import { WALKS_DESCRIPTION, WALKS_TITLE } from '../pages/EnWalksPage';
 import { FAQ } from './faq';
 import { PLACE_SEO_DESCRIPTIONS, PLACE_SEO_TITLES } from './quickWins';
+import { GRATIS_DATOS_PATH, GRATIS_DATOS_TITULO, GRATIS_METODO, gratisDatos, gratisResumen } from '../planes/gratisDatos';
 import { INTENCIONES, MIN_PLANES, PLANES_PATH, planCount, planFaq, planPath, planSets } from '../planes/planes';
 import { postCover } from '../photos/covers';
 import { fechaHoy, hoyEn, hoyFaq, hoyOgPath } from '../hoy/hoy';
@@ -778,6 +779,35 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
 }
 
 /** /planes/<barrio>-<intención>: solo las combinaciones con 4 planes o más en este build (y el índice /planes). */
+/** Datos propios: planes gratis por barrio y por finde, con método, fecha y el archivo para bajar. */
+function gratisDatosPage(events: readonly AgendaEvent[], today: string): PageMeta {
+  const resumen = gratisResumen(gratisDatos(events, today));
+  return {
+    path: GRATIS_DATOS_PATH,
+    file: `${GRATIS_DATOS_PATH.slice(1)}.html`,
+    title: seoTitle([`${GRATIS_DATOS_TITULO}: cuántos hay hoy`, GRATIS_DATOS_TITULO], SITE_NAME),
+    description: clip(resumen),
+    type: 'website',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: GRATIS_DATOS_TITULO,
+        description: `${resumen} ${GRATIS_METODO.join(' ')}`,
+        url: absoluteUrl(GRATIS_DATOS_PATH),
+        inLanguage: 'es-AR',
+        dateModified: today,
+        isAccessibleForFree: true,
+        creator: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+        spatialCoverage: { '@type': 'Place', name: 'Ciudad Autónoma de Buenos Aires, Argentina' },
+        distribution: { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: absoluteUrl('/api/gratis.json') },
+      },
+      crumbsLd([['Planes por barrio', PLANES_PATH], [GRATIS_DATOS_TITULO, GRATIS_DATOS_PATH]]),
+    ],
+    listed: true,
+  };
+}
+
 function planPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
   const sets = planSets(events, today);
   if (sets.length === 0) return [];
@@ -829,6 +859,7 @@ function planPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
       ],
       listed: true,
     },
+    gratisDatosPage(events, today),
     ...detail,
   ];
 }

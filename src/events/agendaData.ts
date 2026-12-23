@@ -10,6 +10,7 @@ import { setTerminadasData } from './terminadas';
 /** Los datos tal como están, para el pre-render: las copias ocultas de planes repetidos y su 301 (entry-server.tsx). */
 export const AGENDA_CRUDA = { raw: rawEvents as unknown[], curated: curatedEvents as unknown[] };
 
-setAgendaData(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated);
+// En el navegador, content/events.json llega ya armado y la curada vacía (vite.config.ts, `agendaArmadaPlugin`).
+setAgendaData(AGENDA_CRUDA.raw, AGENDA_CRUDA.curated, undefined, typeof __AGENDA_ARMADA__ === 'boolean' && __AGENDA_ARMADA__);
 // Fichas de lo que terminó hace poco (propuesta #14): siguen abiertas con aviso y links a lo vigente.
 setTerminadasData(terminadasArchivo as unknown[], AGENDA_EVENTS, todayInBuenosAires());

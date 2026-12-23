@@ -59,6 +59,7 @@ import {
   paginasBn, paginasKonex, sinBajas, type LecturaAgenda,
 } from '../src/events/agendasPropias.ts';
 import { averiguarBarrios, completarBarrios, type Direcciones } from '../src/events/barrioPorDireccion.ts';
+import { conIdsLegibles } from '../src/events/idsLegibles.ts';
 import { importTeatrina, TEATRINA_INDICES, TEATRINA_SALAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, VENTI_API, type InformeSala } from '../src/events/salas.ts';
@@ -651,7 +652,9 @@ async function main(): Promise<void> {
     for (const [i, source] of ENABLED_SOURCES.filter((s) => !SOLO_FUENTES || SOLO_FUENTES.includes(s.id)).entries()) {
       if (i > 0) await sleep(10_000);
       try {
-        const { events, report } = await readSource(source, now, leidas);
+        const { events: leidos, report } = await readSource(source, now, leidas);
+        // Lo nuevo sale con dirección legible; lo guardado conserva la suya (SA-06).
+        const events = conIdsLegibles(leidos, existing);
         incoming.push(...events);
         existing = sinBajas(existing, events, source.id, today);
         reports.push(report);

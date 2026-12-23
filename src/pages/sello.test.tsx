@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { ALL_MISSIONS } from '../content/catalog';
+import { AGENDA_EVENTS, displayTitle } from '../events/agenda';
 import { memoryStore } from '../test/fixtures';
 import { buscarLugares, codigoSello } from './SelloLugares';
 
@@ -39,5 +40,14 @@ describe('sello Recomendado en Che, hagamos', () => {
     await waitFor(() => expect(screen.getByText('Copiado')).toBeInTheDocument());
     expect(copiar).toHaveBeenCalledWith(code);
     expect(container.querySelector('#sello')?.textContent).not.toMatch(/\bapp\b/i);
+  });
+
+  it('/agenda/publica-tu-evento: quien organiza arma el sello con el link a la ficha de su evento', async () => {
+    window.history.replaceState({}, '', '/agenda/publica-tu-evento');
+    const { container } = render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
+    const evento = AGENDA_EVENTS[0]!;
+    fireEvent.change(await screen.findByLabelText('Buscá tu evento'), { target: { value: displayTitle(evento.title) } });
+    fireEvent.click(container.querySelector('#sello ul button')!);
+    expect(container.querySelector('#sello pre code')?.textContent).toMatch(/https:\/\/www\.chehagamos\.com\/agenda\/[a-z0-9-]+"/);
   });
 });
