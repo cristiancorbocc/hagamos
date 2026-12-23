@@ -119,6 +119,7 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
   Las `elegidas` de `photo-pool.json` ya se miraron: no las frena la lista de palabras prohibidas («Museo del Libro»). Flickr responde 403 a nuestro robot en archivos nuevos: no se disfraza la identificación.
   22/12, más tarde (dueño: «1. Si. 2. Publica las fotos. 3. Seguí buscando…»): Niceto ya tiene foto (bola de espejos, Beatrice Murch, CC BY 2.0), bajada a mano y pasada con
   `place-photos.mjs --solo=<id> --archivo=<ruta>`: 285 → 316 planes. Afuera por la regla de personas: colonias de polideportivos (chicos), skatepark de Lugano, golf y Café San Bernardo. Afuera por mostrar lo de antes: ArtHaus (cartel del banco) y el Centro Cultural de España (sede vieja).
+- **22/12/2026, noche (dueño: «Seguí buscando fotos para reemplazar las ilustrativas»):** un lugar que funciona dentro de un edificio conocido usa la foto real de ese edificio (Trade en el Comega, Salón 1923 en el Barolo, Chuchú en el Museo Ferroviario, el bodegón de River en el Monumental): 25 fichas y 316 → 320 planes. No vale la foto de algo que solo está cerca o enfrente, ni la de la sede anterior. Panoramax (fotos de calle) no sirve: 2.386 en la Ciudad, casi todas de autopista.
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 

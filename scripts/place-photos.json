@@ -417,8 +417,8 @@
  },
  {
   "id": "bodegon-1901",
-  "name": "Bodegón 1901",
-  "file": "Milanesa napolitana con papas fritas rodajas de tomate y orégano.jpg"
+  "file": "Estadio Monumental, Buenos Aires ARG.jpg",
+  "position": "centre"
  },
  {
   "id": "feria-mataderos",
@@ -1263,8 +1263,7 @@
  },
  {
   "id": "acuario-bar",
-  "file": "Colorful cocktails with fresh ingredients displayed on a bar counter.jpg",
-  "ilustrativa": true
+  "file": "Casa de Estudios para Artistas, Buenos Aires (01).jpg"
  },
  {
   "id": "albamonte",
@@ -1273,8 +1272,7 @@
  },
  {
   "id": "alvear-roof-bar",
-  "file": "Saigon Saigon Rooftop Bar-March 2014.jpg",
-  "ilustrativa": true
+  "file": "Alvear Palace Hotel. 11-02-2025 (2).jpg"
  },
  {
   "id": "angelin",
@@ -1352,8 +1350,8 @@
  },
  {
   "id": "crystal-bar",
-  "file": "Eleven Rooftop Bar at 757 Ann Street, Fortiude Valley, Brisbane 14.jpg",
-  "ilustrativa": true
+  "file": "TorreAlvearIconHotel.jpg",
+  "position": "top"
  },
  {
   "id": "desarmadero",
@@ -1532,8 +1530,8 @@
  },
  {
   "id": "los-laureles",
-  "file": "BandoneonApart4.jpg",
-  "ilustrativa": true
+  "file": "Interior del bar Los Laureles.jpg",
+  "position": "centre"
  },
  {
   "id": "lumiverse",
@@ -1603,8 +1601,7 @@
  },
  {
   "id": "rabieta",
-  "file": "Dargett Craft Beer -Bières.JPG",
-  "ilustrativa": true
+  "file": "Hipódromo Argentino.jpg"
  },
  {
   "id": "salon-canning",
@@ -1642,8 +1639,7 @@
  },
  {
   "id": "sky-bar-pulitzer",
-  "file": "Bam-Bou, Fitzrovia, London (6504549041).jpg",
-  "ilustrativa": true
+  "file": "Transiciones urbanas - 22 11 21 - Hotel Pulitzer.jpg"
  },
  {
   "id": "stand-up-club",
@@ -3032,5 +3028,88 @@
    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
    "author": "Gobierno de la Ciudad de Buenos Aires"
   }
+ },
+ {
+  "id": "chuchu",
+  "file": "Ex Administración del FC Bartolomé Mitre y Museo Nacional Ferroviario.JPG",
+  "position": "top"
+ },
+ {
+  "id": "claridges-bar",
+  "file": "Buenos Aires - Claridge Hotel.jpg"
+ },
+ {
+  "id": "je-suis-raclette",
+  "file": "Mercado de San Telmo 2025 01.jpg"
+ },
+ {
+  "id": "le-club-bacan",
+  "file": "Torre Mihanovich - Hotel Sofitel.jpg",
+  "position": "top"
+ },
+ {
+  "id": "lobby-bar-alvear",
+  "file": "Buenos Aires - Avenida Alvear - 20090104-q.jpg"
+ },
+ {
+  "id": "miju-museo-imaginacion-y-juego",
+  "file": "Cervecería Munich (16).jpg"
+ },
+ {
+  "id": "museo-de-los-ninos-abasto",
+  "file": "Fachada abasto.jpg"
+ },
+ {
+  "id": "museo-jacobo-urso-san-lorenzo",
+  "file": "Platea Este Nuevo Gasometro 1.jpg",
+  "position": "centre"
+ },
+ {
+  "id": "parque-naciones-unidas",
+  "file": "Vista de Palermo desde el Parque Naciones Unidas.jpg"
+ },
+ {
+  "id": "playland-jump",
+  "file": "Unicenter Shopping.jpg",
+  "position": "top"
+ },
+ {
+  "id": "pony-line",
+  "file": "AlzagaUnzue4.jpg"
+ },
+ {
+  "id": "reserva-lago-lugano",
+  "file": "La Torre Espacial y la Reserva Ecológica (Villa Soldati y Villa Lugano).jpg",
+  "position": "centre"
+ },
+ {
+  "id": "obelisco-de-coghlan",
+  "file": "Coghlan, Chimenea cloacal.jpg",
+  "position": "top"
+ },
+ {
+  "id": "trade-sky-bar",
+  "file": "Edificio Comega2.jpg",
+  "position": "top"
+ },
+ {
+  "id": "salon-1923",
+  "file": "BAROLO.jpg",
+  "position": "centre"
+ },
+ {
+  "id": "ronda-dot-baires",
+  "file": "DotShopping5.jpg",
+  "position": "centre"
+ },
+ {
+  "id": "irondriver-dot-baires",
+  "file": "DotShopping2.jpg",
+  "position": "right"
+ },
+ {
+  "id": "bar-invernadero",
+  "file": "Biblioteca-nacional-de-argentina.jpg",
+  "position": "top"
  }
 ]

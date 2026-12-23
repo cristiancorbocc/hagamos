@@ -152,6 +152,7 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^el querandi/, 'el-querandi', []],
   [/^estadio (river plate|monumental)/, 'estadio-monumental-river', []],
   [/^visit caminito/, 'caminito', [1, 2]],
+  [/^(museo )?miju\b/, 'miju-museo-imaginacion-y-juego', []],
   [/^bar notable el estano/, 'bar-el-estano-1880', []],
 ];
 
