@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T19:50:42.809Z",
+  "fetchedAt": "2026-12-23T20:35:05.319Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 13,
-        "views": 17,
+        "reach": 24,
+        "views": 41,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 4747,
-        "ig_reels_video_view_total_time": 61722
+        "ig_reels_avg_watch_time": 7101,
+        "ig_reels_video_view_total_time": 170434
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 319,
-        "views": 370,
+        "reach": 326,
+        "views": 377,
         "saved": 3,
         "shares": 1,
         "total_interactions": 12,
-        "ig_reels_avg_watch_time": 6963,
-        "ig_reels_video_view_total_time": 2318832
+        "ig_reels_avg_watch_time": 6844,
+        "ig_reels_video_view_total_time": 2327035
       }
     },
     {
@@ -83,16 +83,16 @@
       "id": "18036662885684323",
       "caption": "¿Finde largo y sin auto? Desde Once, el Sarmiento te lleva a Moreno y de ahí sale el tren a Luján.\n\n1. La Basílica neogótica, con dos torres de 106 metros.\n2. E",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhRPY3Xtsni/",
       "timestamp": "2026-12-22T23:32:42+0000",
       "insights": {
         "reach": 111,
-        "views": 127,
+        "views": 128,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
+        "total_interactions": 1,
         "ig_reels_avg_watch_time": 5400,
         "ig_reels_video_view_total_time": 621041
       }
