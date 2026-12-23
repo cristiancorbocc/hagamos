@@ -1,35 +1,35 @@
 {
-  "generadoEn": "2026-12-23T13:31:04.542Z",
+  "generadoEn": "2026-12-23T15:02:59.317Z",
   "mes": "2026-12",
-  "total": 21260,
-  "corridas": 3239,
-  "proyeccionMes": 28655,
+  "total": 21683,
+  "corridas": 3274,
+  "proyeccionMes": 29225,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 8025,
-      "corridas": 984
+      "minutos": 8125,
+      "corridas": 991
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 4609,
-      "corridas": 885
+      "minutos": 4725,
+      "corridas": 896
     },
     {
       "nombre": "Redes",
-      "minutos": 2636,
-      "corridas": 525
+      "minutos": 2680,
+      "corridas": 529
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 2286,
-      "corridas": 136
+      "minutos": 2408,
+      "corridas": 141
     },
     {
       "nombre": "Avisar a buscadores",
-      "minutos": 987,
-      "corridas": 243
+      "minutos": 988,
+      "corridas": 244
     },
     {
       "nombre": "Banco de Commons",
@@ -38,8 +38,8 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 658,
-      "corridas": 145
+      "minutos": 674,
+      "corridas": 148
     },
     {
       "nombre": "Guardián del sitio",
@@ -48,18 +48,18 @@
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 295,
-      "corridas": 31
+      "minutos": 315,
+      "corridas": 32
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 157,
-      "corridas": 117
+      "minutos": 158,
+      "corridas": 118
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 81,
-      "corridas": 37
+      "minutos": 83,
+      "corridas": 38
     },
     {
       "nombre": "Pistas de redes",
@@ -173,6 +173,11 @@
     },
     {
       "nombre": "Prueba de audio de Instagram",
+      "minutos": 1,
+      "corridas": 1
+    },
+    {
+      "nombre": "Redes extra 23 h",
       "minutos": 1,
       "corridas": 1
     }
