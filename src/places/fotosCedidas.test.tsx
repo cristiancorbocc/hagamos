@@ -46,7 +46,8 @@ describe('registro real de fotos cedidas', () => {
     const real = await vi.importActual<typeof import('./fotosCedidas')>('./fotosCedidas');
     for (const [id, c] of Object.entries(real.FOTOS_CEDIDAS)) {
       expect(PLACES.some((p) => p.id === id), id).toBe(true);
-      expect(c.fotos, id).toBeGreaterThanOrEqual(3);
+      // A Café Berlín y Thelonious se les pidió una sola foto (dueño, 23/12/2026).
+      expect(c.fotos, id).toBeGreaterThanOrEqual(['cafe-berlin', 'thelonious'].includes(id) ? 1 : 3);
       expect(c.fotos, id).toBeLessThanOrEqual(5);
       expect(c.fecha, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       for (const f of [`/lugares/${id}.webp`, ...real.galeriaCedida(id)]) {

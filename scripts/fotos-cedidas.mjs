@@ -1,5 +1,5 @@
 // Publica las fotos que un lugar nos cedió (3 a 5, con autorización escrita) en su ficha.
-// Uso: node scripts/fotos-cedidas.mjs <id-del-lugar> <carpeta-con-fotos> [--dry-run] [--fecha=aaaa-mm-dd]
+// Uso: node scripts/fotos-cedidas.mjs <id-del-lugar> <carpeta-con-fotos> [--dry-run] [--fecha=aaaa-mm-dd] [--min=1]
 //   Ejemplo: node scripts/fotos-cedidas.mjs la-biela C:/fotos/la-biela
 // La primera foto (por nombre de archivo) es la principal: public/lugares/<id>.webp (gana sobre la de Commons).
 // Las demás van a public/lugares/galeria/<id>-<n>.webp y el lugar queda en src/places/fotosCedidas.ts.
@@ -9,8 +9,9 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { IMAGE_TYPES, MAX_IMAGE_BYTES, sniffType } from './lib/media-safety.mjs';
 
-const MIN = 3;
 const MAX = 5;
+// --min=1: solo para las salas a las que se les pidió una foto (Café Berlín y Thelonious, dueño 23/12/2026).
+const MIN = process.argv.includes('--min=1') ? 1 : 3;
 const REG = 'src/places/fotosCedidas.ts';
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
