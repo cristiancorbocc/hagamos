@@ -526,5 +526,17 @@
     "url": "https://www.pinterest.com/pin/222787512813954749/",
     "sandbox": true,
     "at": "2026-12-23T19:51:35.015Z"
+  },
+  {
+    "clave": "/escapadas/pilar#b",
+    "path": "/escapadas/pilar",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813956179",
+    "url": "https://www.pinterest.com/pin/222787512813956179/",
+    "sandbox": true,
+    "at": "2026-12-23T21:42:37.140Z"
   }
 ]

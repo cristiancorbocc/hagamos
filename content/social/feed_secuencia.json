@@ -3,20 +3,6 @@
  "actualizado": "2026-12-23",
  "entradas": [
   {
-   "stem": "2026-12-12-8",
-   "date": "2026-12-12",
-   "publishAt": "20:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "Chacarita",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-13T00:59:27.333Z"
-  },
-  {
    "stem": "2026-12-12-4",
    "date": "2026-12-12",
    "publishAt": "22:00",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T20:55:05.459Z"
+   "at": "2026-12-23T21:38:22.439Z"
   },
   {
    "stem": "2026-12-23",
@@ -980,7 +966,7 @@
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T20:55:05.424Z"
+   "at": "2026-12-23T21:38:22.413Z"
   },
   {
    "stem": "2026-12-23-6",
@@ -994,7 +980,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T20:55:05.564Z"
+   "at": "2026-12-23T21:38:22.525Z"
+  },
+  {
+   "stem": "2026-12-23-7",
+   "date": "2026-12-23",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-23T21:41:57.692Z"
   },
   {
    "stem": "2026-12-23-9",
