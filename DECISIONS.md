@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: dos videos extra a las 23:00, por única vez (23/12/2026)
+
+- Dueño: «Me gustaría que metas un video el 23/12 a las 23hs y también el 30/12 a las 23, sobre las fiestas disponibles en el 25 a la madrugada y el 1 de enero a la madrugada […]. Esto sería por unica vez.»
+- Van como piezas fuera de grilla (`-9`, `horarioDelDueno`): la cadencia de 6 por día no cambia. Solo fiestas leídas en su venta oficial; sin precios; si la fuente no dice la hora, no se dice.
+- El reloj de Cloudflare no dispara a las 23:00: lo hace `redes-extra-23.yml`, que en otro año no hace nada.
+
 ## UX: guardián por tareas y auditoría mensual (23/12/2026, dueño: «Dale, cambiá el guardián y dejá fija la auditoría mensual»)
 
 - Motivo: el guardián puso 18/20 el 21 y el 22/12 sin cambiar nada, y la auditoría del 22 encontró 17 problemas (14/20).

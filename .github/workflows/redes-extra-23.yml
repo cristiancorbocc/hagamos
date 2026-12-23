@@ -30,14 +30,12 @@ jobs:
       - name: Esperar hasta las 22:57 y pedir el turno
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENTO: ${{ github.event_name }}
-          REPO: ${{ github.repository }}
         run: |
           set -e
-          if [ "$EVENTO" = "schedule" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             case "$(TZ=America/Argentina/Buenos_Aires date +%F)" in 2026-12-23|2026-12-30) ;; *) echo "Hoy no toca."; exit 0;; esac
             meta=$(date -u -d "$(date -u +%F) 01:57:00" +%s); falta=$((meta - $(date -u +%s)))
             if [ "$falta" -gt 0 ]; then echo "Espero $falta s"; sleep "$falta"; fi
           fi
-          gh workflow run redes.yml --repo "$REPO" --ref main
+          gh workflow run redes.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo "Turno pedido: $(TZ=America/Argentina/Buenos_Aires date +%T)"

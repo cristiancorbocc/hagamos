@@ -59,7 +59,8 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 5. **Tono (dueño, 18/12):** power, ritmo, energía rockera, algo de rebeldía, motivador; como los comerciales («che,
    hagamos»). Nada naif. Gancho fuerte con «¿» o «¡» en los primeros 2 segundos. Frases cortas. Cierre que invite a
    comentar o guardar. Nunca la palabra «app». Español rioplatense (vos).
-6. **Música:** la que te asignan (Incompetech, CC BY 4.0). Comprobá que el mp3 existe:
+6. **Música:** la que te asignan (Incompetech, CC BY 4.0). Guardá una copia de los primeros 2 minutos en
+   `remotion/moldes/auto/musica/` (ver LEEME): el servidor se cae y deja videos sin armar. Comprobá que el mp3 existe:
    `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Título>.mp3` (si el archivo se llama distinto del
    título, poné `"archivo"` como en la pieza modelo). Poné `bpm` real si lo sabés (la página del tema lo dice).
 7. **Textos en pantalla:** cortos. Nombres de más de 12 letras o chips de más de 18 caracteres se acortan.
