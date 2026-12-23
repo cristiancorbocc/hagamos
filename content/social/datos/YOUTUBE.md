@@ -14,7 +14,7 @@
 | 207 | 1 | placas | 26 a 40 s | El Puente de la Mujer en números: 170 metros y gira 90 grados #Shorts |
 | 108 | 1 | placas | más de 40 s | ¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts |
 | 108 | 1 | placas | más de 40 s | La feria de Plaza Francia, sin sufrir #Shorts |
-| 91 | 1 | placas | 26 a 40 s | La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts |
+| 93 | 1 | placas | 26 a 40 s | La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts |
 | 72 | 0 | placas | 26 a 40 s | El Planetario sin sufrir: cómo ir y sacar entradas #Shorts |
 
 ## Render del video

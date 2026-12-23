@@ -490,5 +490,17 @@
     "url": "https://www.pinterest.com/pin/222787512813948520/",
     "sandbox": true,
     "at": "2026-12-23T12:10:36.160Z"
+  },
+  {
+    "clave": "/lugares/tipo/parrillas#a",
+    "path": "/lugares/tipo/parrillas",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "comer",
+    "id": "222787512813949758",
+    "url": "https://www.pinterest.com/pin/222787512813949758/",
+    "sandbox": true,
+    "at": "2026-12-23T14:06:21.284Z"
   }
 ]
