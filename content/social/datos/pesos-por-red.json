@@ -1442,9 +1442,9 @@
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.276,
+     "peso": 0.275,
      "n": 10,
-     "indice": 1.53,
+     "indice": 1.52,
      "estado": "explotar"
     },
     "escapada-sin-auto": {
@@ -1519,7 +1519,7 @@
     "Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.5
+     "indice": 1.49
     },
     "Cultura": {
      "n": 1,
@@ -1528,7 +1528,7 @@
     },
     "Escapadas": {
      "n": 5,
-     "seguidores": 333,
+     "seguidores": 334,
      "indice": 0.72
     },
     "Plan para hoy": {
@@ -1673,13 +1673,13 @@
     },
     "Historia y datos": {
      "n": 12,
-     "seguidores": 1849,
+     "seguidores": 1852,
      "indice": 1.23
     },
     "Paseos": {
      "n": 12,
-     "seguidores": 2505,
-     "indice": 1.59
+     "seguidores": 2514,
+     "indice": 1.6
     },
     "Barrios": {
      "n": 1,
@@ -1695,17 +1695,17 @@
    "turnos": {
     "noche": {
      "n": 53,
-     "seguidores": 6290,
+     "seguidores": 6294,
      "indice": 0.99
     },
     "tarde": {
      "n": 38,
-     "seguidores": 4785,
+     "seguidores": 4787,
      "indice": 1.05
     },
     "mañana": {
      "n": 26,
-     "seguidores": 2965,
+     "seguidores": 2972,
      "indice": 0.96
     }
    },
@@ -1743,7 +1743,7 @@
     "sin-molde × Gratis": {
      "n": 3,
      "seguidores": 1300,
-     "indice": 2.31
+     "indice": 2.3
     },
     "sin-molde × ¿Adiviná dónde es?": {
      "n": 2,
@@ -1768,7 +1768,7 @@
     "sin-molde × Salir": {
      "n": 2,
      "seguidores": 537,
-     "indice": 1.5
+     "indice": 1.49
     },
     "sin-molde × Cultura": {
      "n": 1,
@@ -1917,7 +1917,7 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 3,
-     "seguidores": 78,
+     "seguidores": 79,
      "indice": 0.61
     },
     "historia-detras × Historia": {
@@ -1962,8 +1962,8 @@
     },
     "mito-o-verdad × Historia y datos": {
      "n": 2,
-     "seguidores": 20,
-     "indice": 0.63
+     "seguidores": 23,
+     "indice": 0.64
     },
     "de-que-barrio × Historia y datos": {
      "n": 1,
@@ -1982,8 +1982,8 @@
     },
     "sin-sufrir × Paseos": {
      "n": 7,
-     "seguidores": 1408,
-     "indice": 1.47
+     "seguidores": 1415,
+     "indice": 1.48
     },
     "barrio-que-no × Barrios": {
      "n": 1,
@@ -1992,7 +1992,7 @@
     },
     "a-o-b × Paseos": {
      "n": 5,
-     "seguidores": 1097,
+     "seguidores": 1099,
      "indice": 1.52
     },
     "se-termina × Agenda": {

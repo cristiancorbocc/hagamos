@@ -1,4 +1,4 @@
-# Plan de redes (2026-12-22)
+# Plan de redes (2026-12-23)
 
 > Lo escribe `scripts/social/plan-dia.mjs`. La rutina escribe exactamente esto. Si un turno no se puede cumplir, va otro molde que no esté ese día, con el porqué en `"cambioDePlan"`: ningún turno queda vacío por el plan.
 
@@ -25,6 +25,17 @@ Turnos escritos que siguieron el plan: **6 de 6**.
 | 18:30 | 2026-12-25-7 | de-que-barrio | probar | falta conocerlo (1 piezas medidas) |
 | 20:30 | 2026-12-25-8 | sin-sufrir | rinde | rinde 1.09 (1 = promedio; 9 piezas) |
 | 22:00 | 2026-12-25-4 | se-termina | probar | falta conocerlo (2 piezas medidas) |
+
+## 2026-12-26
+
+| Turno | Archivo | Molde | Para qué | Por qué |
+|---|---|---|---|---|
+| 08:00 | 2026-12-26-3 | se-termina | probar | falta conocerlo (2 piezas medidas) |
+| 12:30 | 2026-12-26 | sin-sufrir | rinde | rinde 1.09 (1 = promedio; 9 piezas) |
+| 15:30 | 2026-12-26-6 | a-o-b | rinde | rinde 1.03 (1 = promedio; 9 piezas) |
+| 18:30 | 2026-12-26-7 | gratis-y-bueno | rinde | rinde 2.06 (1 = promedio; 4 piezas) |
+| 20:30 | 2026-12-26-8 | ciudad-numeros | rinde | rinde 1.18 (1 = promedio; 10 piezas) |
+| 22:00 | 2026-12-26-4 | de-que-barrio | probar | falta conocerlo (1 piezas medidas) |
 
 ## Pruebas
 
