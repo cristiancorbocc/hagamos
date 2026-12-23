@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3956056,
-  "seconds": 39,
+  "bitrate": 3956086,
+  "seconds": 39.4,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "gratis-y-bueno",
     "musica": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-23T12:04:13.785Z",
+  "at": "2026-12-23T16:52:18.636Z",
   "ok": true,
   "problems": [],
-  "sha256": "e5ed6a739f0ca2dde586e1ad7d89f889c09110321bc67bffa30dca0f12e8ffcd"
+  "sha256": "69c5166d0c85ba8d0b73af4466615fb547905a4542c5e01bb07b2a93522bc53e"
 }

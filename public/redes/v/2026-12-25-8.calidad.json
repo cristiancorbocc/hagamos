@@ -1,11 +1,11 @@
 {
-  "guion": "8211e789336da40b",
+  "guion": "c7eb9d256c67fef5",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3586015,
-  "seconds": 39.9,
+  "bitrate": 4078378,
+  "seconds": 42.6,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "sin-sufrir",
     "musica": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-23T13:58:20.395Z",
+  "at": "2026-12-23T16:55:42.341Z",
   "ok": true,
   "problems": [],
-  "sha256": "a9b8d8400459cb94371e53d467da2adc790884f1e7ede644c0089c0cacfbf409"
+  "sha256": "dcba21e07813c944e6cf44b8ebb3c3fe439e6dee91dd358d16433221a68475f4"
 }

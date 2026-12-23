@@ -169,12 +169,12 @@
    "t": "@dato",
    "lineas": [
     {
-     "t": "MONUMENTO",
-     "en": "@dato:Monumento"
-    },
-    {
      "t": "DESDE 1942",
      "en": "@dato:1942"
+    },
+    {
+     "t": "MONUMENTO",
+     "en": "@dato:Monumento"
     }
    ],
    "sello": {

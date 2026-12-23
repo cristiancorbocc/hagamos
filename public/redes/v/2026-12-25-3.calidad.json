@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3840732,
-  "seconds": 38.9,
+  "bitrate": 3839739,
+  "seconds": 41.2,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-23T12:01:57.397Z",
+  "at": "2026-12-23T16:49:02.357Z",
   "ok": true,
   "problems": [],
-  "sha256": "028da25e0de338440e674955c4a39a11a74c8568aa0164680afea04504b58433"
+  "sha256": "144c9987f29f3268216170f20ef1d7cca1237e548d08ecab364cb685a8ac4a09"
 }

@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Historia y datos",
   "molde": "de-que-barrio",
-  "estilo": "naranja",
+  "estilo": "papel",
   "music": "ninguna",
   "revision": {
     "por": "robot",
@@ -21,7 +21,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/juegos",
   "piezaDelDueno": {
