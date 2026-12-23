@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2563514,
-  "seconds": 55.2,
+  "bitrate": 3298977,
+  "seconds": 43.5,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "mito-o-verdad",
     "musica": "Música: «Heavy Interlude», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-21T17:44:09.238Z",
+  "at": "2026-12-23T05:45:03.458Z",
   "ok": true,
   "problems": [],
-  "sha256": "9a0896b5aa37bea6bce8cca68fa1a586bbac9ccd2fadd61820fabe9d3435181b"
+  "sha256": "bdf5b326273d0679a78b3beccf573c691856383fdc2c4e143a1453a2e1110262"
 }

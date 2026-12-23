@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3129576,
-  "seconds": 40.2,
+  "bitrate": 3367532,
+  "seconds": 39.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "Música: «Move Forward», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T16:43:24.430Z",
+  "at": "2026-12-23T05:45:17.259Z",
   "ok": true,
   "problems": [],
-  "sha256": "8c643325fb5baf8d3c81d423250801fc71333a1eab0394cc3c39688de8f8c89b"
+  "sha256": "8c3c165848560efe38a1c73b273a3cec582005d336eb8e2f9a4e202a98c1b942"
 }

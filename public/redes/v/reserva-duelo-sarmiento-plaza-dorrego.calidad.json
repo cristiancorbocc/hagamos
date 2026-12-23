@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2865079,
-  "seconds": 47.9,
+  "bitrate": 3103943,
+  "seconds": 44,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "a-o-b",
     "musica": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-21T16:28:22.366Z",
+  "at": "2026-12-23T05:42:49.078Z",
   "ok": true,
   "problems": [],
-  "sha256": "e600a005755f00b0c4e0304d8265916035ddfbaf48b4b2480e05214a37f85826"
+  "sha256": "77088b5fa70f86d07a64ecfae82b657b07e4407b79eaf9ef3aea61ada44b03ec"
 }
