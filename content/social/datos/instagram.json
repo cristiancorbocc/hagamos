@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-23T15:38:23.677Z",
+  "fetchedAt": "2026-12-23T15:49:49.435Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
     "follows_count": 2,
-    "media_count": 133
+    "media_count": 134
   },
   "media": [
+    {
+      "id": "17886006756543748",
+      "caption": "¿Esto es Moscú? No. Es San Telmo.\n\nLa Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita y es Monumento Histórico Nacional desde el 2000. Está en Bra",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhS9921yQ_a/",
+      "timestamp": "2026-12-23T15:39:10+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18023674586740353",
       "caption": "¿Fiestas encima y la billetera en cero? Tres paseos gratis, uno por día y sin pagar entrada.\n\nMiércoles 23: la Feria Plaza Houssay, en Recoleta, con unos 40 pue",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 285,
-        "views": 321,
+        "reach": 286,
+        "views": 324,
         "saved": 2,
         "shares": 1,
         "total_interactions": 10,
-        "ig_reels_avg_watch_time": 6175,
-        "ig_reels_video_view_total_time": 1827838
+        "ig_reels_avg_watch_time": 6156,
+        "ig_reels_video_view_total_time": 1828432
       }
     },
     {
@@ -363,24 +381,6 @@
         "total_interactions": 5,
         "ig_reels_avg_watch_time": 5483,
         "ig_reels_video_view_total_time": 943245
-      }
-    },
-    {
-      "id": "18007047765041678",
-      "caption": "¡Domingo a la mañana y sin plan! En Palermo hay ocho mil rosales. Y un patio que regaló Sevilla.\n\n1. Entrá al Rosedal, en el Parque Tres de Febrero.\n2. Caminá h",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhJrM9HBglQ/",
-      "timestamp": "2026-12-20T01:01:57+0000",
-      "insights": {
-        "reach": 271,
-        "views": 301,
-        "saved": 2,
-        "shares": 0,
-        "total_interactions": 6,
-        "ig_reels_avg_watch_time": 6319,
-        "ig_reels_video_view_total_time": 1769597
       }
     }
   ]

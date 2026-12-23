@@ -1,11 +1,11 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 15:38 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 15:49 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 12:30 | ¿Esto es Moscú? | Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada. | – | – | – | – | – | – |
-| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 285 | 2 / 1 / 0 | 3.5 % | – | – | – |
+| 2026-12-23 12:30 | ¿Esto es Moscú? | Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada. | 0 | 0 / 0 / 0 | – | – | – | – |
+| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 286 | 2 / 1 / 0 | 3.5 % | – | – | – |
 | 2026-12-22 22:00 | ¿Borges o Rojas? | – | 131 | 1 / 1 / 0 | 3.1 % | – | – | – |
 | 2026-12-22 20:30 | Luján sin auto | – | 108 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-22 18:30 | 3 planes que se terminan | – | 117 | 0 / 0 / 0 | 0.9 % | – | – | – |
@@ -25,7 +25,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 171 | 0 / 1 / 0 | 1.8 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 163 | 0 / 1 / 0 | 3.1 % | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |
-| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | 271 | 2 / 0 / 0 | 2.2 % | – | – | – |
+| 2026-12-19 22:00 | El Rosedal, un domingo sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-19 20:30 | ¿Teatro Colón o Teatro Cervantes? | – | – | – | – | – | – | – |
 | 2026-12-19 18:30 | 1913: el primer subte de Latinoamérica | – | – | – | – | – | – | – |
 | 2026-12-19 15:30 | El Jardín Japonés sin sufrir | – | – | – | – | – | – | – |
