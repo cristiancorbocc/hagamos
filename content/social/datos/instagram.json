@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-23T12:09:47.855Z",
+  "fetchedAt": "2026-12-23T13:32:51.984Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 91,
+    "followers_count": 94,
     "follows_count": 2,
     "media_count": 133
   },
@@ -11,36 +11,36 @@
       "id": "18023674586740353",
       "caption": "¿Fiestas encima y la billetera en cero? Tres paseos gratis, uno por día y sin pagar entrada.\n\nMiércoles 23: la Feria Plaza Houssay, en Recoleta, con unos 40 pue",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 7,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 77,
-        "views": 113,
-        "saved": 0,
+        "reach": 236,
+        "views": 272,
+        "saved": 1,
         "shares": 1,
-        "total_interactions": 4,
-        "ig_reels_avg_watch_time": 7058,
-        "ig_reels_video_view_total_time": 550587
+        "total_interactions": 9,
+        "ig_reels_avg_watch_time": 5872,
+        "ig_reels_video_view_total_time": 1427005
       }
     },
     {
       "id": "18001366320023192",
       "caption": "¿Borges o Rojas? Dos centros culturales para tu noche, cero tibios.\n\nA: el Centro Cultural Borges, abierto en 1995, más de 10.000 m² dentro de Galerías Pacífico",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhRZS_3iUgE/",
       "timestamp": "2026-12-23T00:59:18+0000",
       "insights": {
-        "reach": 128,
-        "views": 156,
+        "reach": 130,
+        "views": 158,
         "saved": 1,
         "shares": 1,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5157,
-        "ig_reels_video_view_total_time": 670467
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 5142,
+        "ig_reels_video_view_total_time": 678826
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhRPY3Xtsni/",
       "timestamp": "2026-12-22T23:32:42+0000",
       "insights": {
-        "reach": 106,
-        "views": 123,
+        "reach": 108,
+        "views": 124,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 5101,
-        "ig_reels_video_view_total_time": 561208
+        "ig_reels_avg_watch_time": 5335,
+        "ig_reels_video_view_total_time": 597520
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhRBwCltzJy/",
       "timestamp": "2026-12-22T21:33:38+0000",
       "insights": {
-        "reach": 116,
-        "views": 129,
+        "reach": 117,
+        "views": 130,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4392,
-        "ig_reels_video_view_total_time": 531490
+        "ig_reels_avg_watch_time": 4539,
+        "ig_reels_video_view_total_time": 553846
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 74,
-        "views": 94,
+        "reach": 80,
+        "views": 98,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4102,
-        "ig_reels_video_view_total_time": 324136
+        "ig_reels_avg_watch_time": 4280,
+        "ig_reels_video_view_total_time": 363814
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 100,
-        "views": 114,
+        "reach": 101,
+        "views": 115,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 7108,
-        "ig_reels_video_view_total_time": 760593
+        "ig_reels_avg_watch_time": 7072,
+        "ig_reels_video_view_total_time": 763866
       }
     },
     {
@@ -124,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 757,
-        "views": 811,
+        "reach": 758,
+        "views": 812,
         "saved": 7,
         "shares": 21,
         "total_interactions": 47,
-        "ig_reels_avg_watch_time": 5816,
-        "ig_reels_video_view_total_time": 4414479
+        "ig_reels_avg_watch_time": 5836,
+        "ig_reels_video_view_total_time": 4435974
       }
     },
     {
@@ -142,13 +142,13 @@
       "permalink": "https://www.instagram.com/reel/DhO0hcLSsO5/",
       "timestamp": "2026-12-22T00:59:50+0000",
       "insights": {
-        "reach": 264,
-        "views": 328,
+        "reach": 263,
+        "views": 330,
         "saved": 0,
         "shares": 1,
         "total_interactions": 10,
-        "ig_reels_avg_watch_time": 19312,
-        "ig_reels_video_view_total_time": 5407576
+        "ig_reels_avg_watch_time": 19249,
+        "ig_reels_video_view_total_time": 5409089
       }
     },
     {
@@ -160,13 +160,13 @@
       "permalink": "https://www.instagram.com/reel/DhOrDOfQLMe/",
       "timestamp": "2026-12-21T23:36:44+0000",
       "insights": {
-        "reach": 103,
-        "views": 126,
+        "reach": 104,
+        "views": 127,
         "saved": 1,
         "shares": 4,
         "total_interactions": 7,
-        "ig_reels_avg_watch_time": 5038,
-        "ig_reels_video_view_total_time": 574349
+        "ig_reels_avg_watch_time": 5016,
+        "ig_reels_video_view_total_time": 576893
       }
     },
     {
@@ -178,13 +178,13 @@
       "permalink": "https://www.instagram.com/reel/DhOdAejhy4_/",
       "timestamp": "2026-12-21T21:34:02+0000",
       "insights": {
-        "reach": 123,
-        "views": 141,
+        "reach": 124,
+        "views": 142,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 6020,
-        "ig_reels_video_view_total_time": 770605
+        "ig_reels_avg_watch_time": 6009,
+        "ig_reels_video_view_total_time": 775202
       }
     },
     {
@@ -196,13 +196,13 @@
       "permalink": "https://www.instagram.com/reel/DhOIb69qCV6/",
       "timestamp": "2026-12-21T18:34:15+0000",
       "insights": {
-        "reach": 100,
-        "views": 110,
+        "reach": 101,
+        "views": 111,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 5232,
-        "ig_reels_video_view_total_time": 528522
+        "ig_reels_avg_watch_time": 5188,
+        "ig_reels_video_view_total_time": 529200
       }
     },
     {
@@ -214,13 +214,13 @@
       "permalink": "https://www.instagram.com/reel/DhNzUuWADSW/",
       "timestamp": "2026-12-21T15:29:57+0000",
       "insights": {
-        "reach": 110,
-        "views": 126,
+        "reach": 111,
+        "views": 127,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 6456,
-        "ig_reels_video_view_total_time": 742520
+        "ig_reels_avg_watch_time": 6415,
+        "ig_reels_video_view_total_time": 744212
       }
     },
     {
@@ -232,13 +232,13 @@
       "permalink": "https://www.instagram.com/reel/DhNUhQEgar2/",
       "timestamp": "2026-12-21T11:00:35+0000",
       "insights": {
-        "reach": 273,
-        "views": 323,
+        "reach": 275,
+        "views": 324,
         "saved": 2,
         "shares": 2,
         "total_interactions": 12,
-        "ig_reels_avg_watch_time": 7265,
-        "ig_reels_video_view_total_time": 2085144
+        "ig_reels_avg_watch_time": 7244,
+        "ig_reels_video_view_total_time": 2086292
       }
     },
     {
@@ -250,13 +250,13 @@
       "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
       "timestamp": "2026-12-21T00:59:39+0000",
       "insights": {
-        "reach": 760,
-        "views": 903,
+        "reach": 762,
+        "views": 904,
         "saved": 2,
         "shares": 1,
         "total_interactions": 14,
-        "ig_reels_avg_watch_time": 9668,
-        "ig_reels_video_view_total_time": 7869762
+        "ig_reels_avg_watch_time": 9657,
+        "ig_reels_video_view_total_time": 7870517
       },
       "comments": [
         {
@@ -276,13 +276,13 @@
       "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
       "timestamp": "2026-12-20T23:31:19+0000",
       "insights": {
-        "reach": 149,
-        "views": 174,
+        "reach": 150,
+        "views": 175,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4397,
-        "ig_reels_video_view_total_time": 712350
+        "ig_reels_avg_watch_time": 4373,
+        "ig_reels_video_view_total_time": 712957
       }
     },
     {
@@ -294,13 +294,13 @@
       "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
       "timestamp": "2026-12-20T21:31:02+0000",
       "insights": {
-        "reach": 202,
-        "views": 231,
+        "reach": 203,
+        "views": 232,
         "saved": 1,
         "shares": 1,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5328,
-        "ig_reels_video_view_total_time": 1135061
+        "ig_reels_avg_watch_time": 5478,
+        "ig_reels_video_view_total_time": 1172477
       },
       "comments": [
         {

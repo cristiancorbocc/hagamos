@@ -1,25 +1,25 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 12:09 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 13:32 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 77 | 0 / 1 / 0 | 5.2 % | – | – | – |
-| 2026-12-22 22:00 | ¿Borges o Rojas? | – | 128 | 1 / 1 / 0 | 2.3 % | – | – | – |
-| 2026-12-22 20:30 | Luján sin auto | – | 106 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-22 18:30 | 3 planes que se terminan | – | 116 | 0 / 0 / 0 | 0.9 % | – | – | – |
-| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 74 | 0 / 0 / 0 | 1.4 % | – | – | – |
-| 2026-12-22 12:30 | ¿Mito o verdad? | – | 100 | 0 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 757 | 7 / 21 / 0 | 6.1 % | – | – | – |
-| 2026-12-21 22:00 | ¿Mito o verdad? | – | 264 | 0 / 1 / 0 | 3.8 % | – | – | – |
-| 2026-12-21 20:30 | San Isidro sin auto | – | 103 | 1 / 4 / 0 | 6.8 % | – | – | – |
-| 2026-12-21 18:30 | 3 planes que se terminan | – | 123 | 2 / 0 / 0 | 3.3 % | – | – | – |
-| 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 100 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 110 | 0 / 0 / 0 | 1.8 % | – | – | – |
-| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 273 | 2 / 2 / 0 | 4.4 % | – | – | – |
-| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 760 | 2 / 1 / 1 | 1.8 % | – | – | – |
-| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 149 | 1 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-20 18:30 | El Planetario sin sufrir | – | 202 | 1 / 1 / 2 | 4.5 % | – | – | – |
+| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 236 | 1 / 1 / 0 | 3.8 % | – | – | – |
+| 2026-12-22 22:00 | ¿Borges o Rojas? | – | 130 | 1 / 1 / 0 | 3.1 % | – | – | – |
+| 2026-12-22 20:30 | Luján sin auto | – | 108 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-22 18:30 | 3 planes que se terminan | – | 117 | 0 / 0 / 0 | 0.9 % | – | – | – |
+| 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 80 | 0 / 0 / 0 | 1.3 % | – | – | – |
+| 2026-12-22 12:30 | ¿Mito o verdad? | – | 101 | 0 / 0 / 0 | 2.0 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 758 | 7 / 21 / 0 | 6.1 % | – | – | – |
+| 2026-12-21 22:00 | ¿Mito o verdad? | – | 263 | 0 / 1 / 0 | 3.8 % | – | – | – |
+| 2026-12-21 20:30 | San Isidro sin auto | – | 104 | 1 / 4 / 0 | 6.7 % | – | – | – |
+| 2026-12-21 18:30 | 3 planes que se terminan | – | 124 | 2 / 0 / 0 | 3.2 % | – | – | – |
+| 2026-12-21 15:30 | El Edificio Kavanagh en números | – | 101 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-21 12:30 | ¿Fragata o Corbeta? | – | 111 | 0 / 0 / 0 | 1.8 % | – | – | – |
+| 2026-12-21 08:00 | Un ataúd egipcio en Monserrat | – | 275 | 2 / 2 / 0 | 4.4 % | – | – | – |
+| 2026-12-20 22:00 | La Rivadavia: 35 km | – | 762 | 2 / 1 / 1 | 1.8 % | – | – | – |
+| 2026-12-20 20:30 | 3 planes gratis esta semana | – | 150 | 1 / 0 / 0 | 2.0 % | – | – | – |
+| 2026-12-20 18:30 | El Planetario sin sufrir | – | 203 | 1 / 1 / 2 | 4.4 % | – | – | – |
 | 2026-12-20 15:30 | El Puente de la Mujer en números | – | 190 | 0 / 0 / 0 | 4.2 % | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | 171 | 0 / 1 / 0 | 1.8 % | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | 163 | 0 / 1 / 0 | 3.1 % | – | – | – |

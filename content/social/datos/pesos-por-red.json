@@ -324,7 +324,7 @@
     "Agenda": {
      "n": 1,
      "seguidores": 1,
-     "indice": 1
+     "indice": 1.01
     }
    },
    "turnos": {
@@ -562,7 +562,7 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 3,
-     "seguidores": 2.9,
+     "seguidores": 3,
      "indice": 0.99
     },
     "historia-detras × Historia": {
@@ -643,7 +643,7 @@
     "se-termina × Agenda": {
      "n": 1,
      "seguidores": 1,
-     "indice": 1
+     "indice": 1.01
     }
    }
   },
