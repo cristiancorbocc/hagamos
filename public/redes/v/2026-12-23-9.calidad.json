@@ -1,0 +1,25 @@
+{
+  "guion": "7c92e5bab4fc48b1",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2886547,
+  "seconds": 42,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-23",
+    "molde": "arma-tu-salida",
+    "musica": "Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-23T16:04:45.572Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "401115f751951bf8971fbd088116757fb208075e0ebd5547c1a44ef9543aa983"
+}
