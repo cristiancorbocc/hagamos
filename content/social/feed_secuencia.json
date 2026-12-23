@@ -3,20 +3,6 @@
  "actualizado": "2026-12-23",
  "entradas": [
   {
-   "stem": "2026-12-12-9",
-   "date": "2026-12-12",
-   "publishAt": "18:45",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "Palermo",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-13T00:59:27.338Z"
-  },
-  {
    "stem": "2026-12-12-5",
    "date": "2026-12-12",
    "publishAt": "19:00",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T14:05:29.495Z"
+   "at": "2026-12-23T15:08:24.174Z"
   },
   {
    "stem": "2026-12-23",
@@ -1009,6 +995,20 @@
    "serie": "radar-de-barrio",
    "estado": "planificada",
    "at": "2026-12-22T18:10:00.177Z"
+  },
+  {
+   "stem": "2026-12-23-9",
+   "date": "2026-12-23",
+   "publishAt": "23:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "planificada",
+   "at": "2026-12-23T15:05:54.420Z"
   }
  ]
 }

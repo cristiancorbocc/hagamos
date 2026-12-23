@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-23",
-  "actualizado": "11:05",
+  "actualizado": "12:08",
   "piezas": {
     "2026-12-23": {
       "instagram": {
@@ -97,6 +97,25 @@
       "tiktok": {
         "estado": "pendiente",
         "hora": "04:28"
+      }
+    },
+    "2026-12-23-9": {
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video public/redes/v/2026-12-23-9.mp4",
+        "hora": "12:08"
+      },
+      "instagram": {
+        "estado": "pendiente",
+        "hora": "12:08"
+      },
+      "facebook": {
+        "estado": "pendiente",
+        "hora": "12:08"
+      },
+      "tiktok": {
+        "estado": "pendiente",
+        "hora": "12:08"
       }
     }
   }

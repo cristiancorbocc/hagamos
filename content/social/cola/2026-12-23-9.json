@@ -1,63 +1,70 @@
 {
- "date": "2026-12-23",
- "publishAt": "23:00",
- "horarioDelDueno": true,
- "pillar": "Agenda",
- "molde": "arma-tu-salida",
- "estilo": "noche",
- "music": "ninguna",
- "youtube": {
-  "title": "4 fiestas en Buenos Aires para la madrugada de Navidad #Shorts",
-  "description": "1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23:59. +18.\n2. Santa Christmas, en Moscu y Creta (Costanera), de 23:55 a 7:00, con cinco escenarios. +18.\n3. Fiesta Obligado Navidad, en Club Social 911 (Palermo), desde las 23:45: cumbia, funk, house y clásicos de los ochenta.\n4. Fiesta Climax, en The Roxy Live: reggaetón. +18.\n\nSon con entrada: confirmá horario y edad mínima en la fuente antes de ir. Si tomás, no manejes. Fotos ilustrativas. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #fiestas #planes"
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "C",
-  "variante": "contraste-noche"
- },
- "link": "https://www.chehagamos.com/agenda/navidad",
- "piezaDelDueno": {
-  "aprobada": "2026-12-23",
-  "que": "Video extra pedido por el dueño el 23/12/2026 por única vez, a las 23:00: fiestas de la madrugada del 25 de diciembre.",
-  "musica": "Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://venti.live/evento/hiedrah-navidad-en-humboldt-niceto-club-18-a-os",
-  "https://events.flashpass.com.ar/eventos/santa-christmas-vol-4-moscu-creta-buenos-aires-jueves-24-diciembre-2160",
-  "https://teatrina.com/obras/fiesta-obligado-navidad",
-  "https://www.allaccess.com.ar/event/fiesta-climax-navidad"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "4 fiestas después del brindis",
-   "subtitle": "Madrugada del 25 de diciembre"
+  "date": "2026-12-23",
+  "publishAt": "23:00",
+  "horarioDelDueno": true,
+  "pillar": "Agenda",
+  "molde": "arma-tu-salida",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "4 fiestas en Buenos Aires para la madrugada de Navidad #Shorts",
+    "description": "1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23:59. +18.\n2. Santa Christmas, en Moscu y Creta (Costanera), de 23:55 a 7:00, con cinco escenarios. +18.\n3. Fiesta Obligado Navidad, en Club Social 911 (Palermo), desde las 23:45: cumbia, funk, house y clásicos de los ochenta.\n4. Fiesta Climax, en The Roxy Live: reggaetón. +18.\n\nSon con entrada: confirmá horario y edad mínima en la fuente antes de ir. Si tomás, no manejes. Fotos ilustrativas. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #fiestas #planes"
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-23",
+    "que": "Video extra pedido por el dueño el 23/12/2026 por única vez, a las 23:00: fiestas de la madrugada del 25 de diciembre.",
+    "musica": "Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://venti.live/evento/hiedrah-navidad-en-humboldt-niceto-club-18-a-os",
+    "https://events.flashpass.com.ar/eventos/santa-christmas-vol-4-moscu-creta-buenos-aires-jueves-24-diciembre-2160",
+    "https://teatrina.com/obras/fiesta-obligado-navidad",
+    "https://www.allaccess.com.ar/event/fiesta-climax-navidad"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "4 fiestas después del brindis",
+      "subtitle": "Madrugada del 25 de diciembre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Querés salir a bailar después del brindis? Cuatro fiestas para la madrugada del 25 en Buenos Aires:\n\n1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23:59. +18.\n2. Santa Christmas, en Moscu y Creta (Costanera), de 23:55 a 7:00, con cinco escenarios. +18.\n3. Fiesta Obligado Navidad, en Club Social 911 (Palermo), desde las 23:45: cumbia, funk, house y clásicos de los ochenta.\n4. Fiesta Climax, en The Roxy Live: reggaetón. +18.\n\nSon con entrada: confirmá horario y edad mínima en la fuente. Si tomás, no manejes. Guardalo y mandáselo a tu grupo de amigos. Más planes: link en el perfil.\n\nMúsica: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #fiestas #planes"
+  },
+  "facebook": {
+    "text": "¿Salís después del brindis? Para la madrugada del 25 hay Hiedrah Navidad en Niceto Club, Santa Christmas en Moscu y Creta, Fiesta Obligado en Club Social 911 y Fiesta Climax en The Roxy Live. Son con entrada: confirmá en la fuente antes de ir. ¿Con quién vas? Más planes: https://www.chehagamos.com/agenda/navidad"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "4 fiestas después del brindis",
+    "caption": "Cuatro fiestas para la madrugada del 25, después del brindis. ¿A quién arrastrás?\nMás planes: link en el perfil. #buenosaires #fiestas #planes\n\nMúsica: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-23"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 7,
+    "total": 7,
+    "rol": "cierra"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Querés salir a bailar después del brindis? Cuatro fiestas para la madrugada del 25 en Buenos Aires:\n\n1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23:59. +18.\n2. Santa Christmas, en Moscu y Creta (Costanera), de 23:55 a 7:00, con cinco escenarios. +18.\n3. Fiesta Obligado Navidad, en Club Social 911 (Palermo), desde las 23:45: cumbia, funk, house y clásicos de los ochenta.\n4. Fiesta Climax, en The Roxy Live: reggaetón. +18.\n\nSon con entrada: confirmá horario y edad mínima en la fuente. Si tomás, no manejes. Guardalo y mandáselo a tu grupo de amigos. Más planes: link en el perfil.\n\nMúsica: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #fiestas #planes"
- },
- "facebook": {
-  "text": "¿Salís después del brindis? Para la madrugada del 25 hay Hiedrah Navidad en Niceto Club, Santa Christmas en Moscu y Creta, Fiesta Obligado en Club Social 911 y Fiesta Climax en The Roxy Live. Son con entrada: confirmá en la fuente antes de ir. ¿Con quién vas? Más planes: https://www.chehagamos.com/agenda/navidad"
- },
- "tiktok": {
-  "format": "video",
-  "title": "4 fiestas después del brindis",
-  "caption": "Cuatro fiestas para la madrugada del 25, después del brindis. ¿A quién arrastrás?\nMás planes: link en el perfil. #buenosaires #fiestas #planes\n\nMúsica: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-23"
- }
 }
