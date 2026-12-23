@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-23T21:38:22.332Z",
+  "fetchedAt": "2026-12-23T21:49:23.886Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
     "follows_count": 2,
-    "media_count": 135
+    "media_count": 136
   },
   "media": [
+    {
+      "id": "18122498507332182",
+      "caption": "¿Fierrero o no? Tres cosas del Autódromo de Buenos Aires. ¿Cuántas acertás?\n\n1. Siempre se llamó Oscar y Juan Gálvez: MITO (en 1952 se inauguró como «17 de octu",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhTnKReBSo0/",
+      "timestamp": "2026-12-23T21:38:58+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "17918150349575203",
       "caption": "¿Miércoles pesado? Cortalo en Puerto Madero, en el Parque Micaela Bastidas.\n\n1. Entrá por Vera Peñaloza.\n2. Recorré las tres plazas: la del Huerto, la de los Ni",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 89,
-        "views": 134,
+        "reach": 110,
+        "views": 135,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 6374,
-        "ig_reels_video_view_total_time": 599198
+        "ig_reels_avg_watch_time": 6309,
+        "ig_reels_video_view_total_time": 731928
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 330,
+        "reach": 331,
         "views": 382,
         "saved": 3,
         "shares": 1,
         "total_interactions": 13,
-        "ig_reels_avg_watch_time": 6860,
-        "ig_reels_video_view_total_time": 2360048
+        "ig_reels_avg_watch_time": 6845,
+        "ig_reels_video_view_total_time": 2361528
       }
     },
     {
@@ -89,7 +107,7 @@
       "timestamp": "2026-12-22T23:32:42+0000",
       "insights": {
         "reach": 114,
-        "views": 129,
+        "views": 130,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
@@ -124,7 +142,7 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 94,
+        "reach": 95,
         "views": 116,
         "saved": 1,
         "shares": 0,
@@ -363,24 +381,6 @@
         "total_interactions": 8,
         "ig_reels_avg_watch_time": 6275,
         "ig_reels_video_view_total_time": 1223667
-      }
-    },
-    {
-      "id": "18490657069119733",
-      "caption": "¿Centenario o Rivadavia? Dos parques en Caballito, cero tibios.\n\nA: Centenario, con lago, anfiteatro a cielo abierto y observatorio.\nB: Rivadavia, con feria de ",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhLOqzfReY5/",
-      "timestamp": "2026-12-20T15:31:12+0000",
-      "insights": {
-        "reach": 171,
-        "views": 186,
-        "saved": 0,
-        "shares": 1,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 5565,
-        "ig_reels_video_view_total_time": 957237
       }
     }
   ]
