@@ -22,7 +22,7 @@ export const ESCENAS = [
   { voz: '¿Otra vez el mismo bar de siempre?', tipo: 'foto', foto: 'pexels-37919823.jpg' },
   { voz: 'Che, hagamos es la guía para encontrar qué hacer en Buenos Aires. Hoy.', tipo: 'pantalla', ruta: '/', etiqueta: 'chehagamos.com', scroll: 0.6 },
   { voz: 'La agenda: recitales, teatro, ferias, stand-up y planes gratis, todo verificado en su fuente.', tipo: 'pantalla', ruta: '/agenda', etiqueta: 'Agenda', scroll: 0.6 },
-  { voz: '¿No sabés por dónde arrancar? Tocás Elegí por mí y te arma dos paradas cerca.', tipo: 'pantalla', ruta: '/', accion: 'elegi', etiqueta: 'Elegí por mí' },
+  { voz: '¿No sabés por dónde arrancar? Tocás Elegí por mí y te arma dos paradas cerca.', tipo: 'pantalla', ruta: '/arma-tu-salida', accion: 'elegi', etiqueta: 'Elegí por mí' },
   { voz: 'Armá tu salida: sumás lugares, ves cuánto se camina y lo mandás al grupo para votar.', tipo: 'pantalla', ruta: '/arma-tu-salida', etiqueta: 'Armá tu salida', scroll: 0.9 },
   { voz: 'Bares notables, bodegones, museos y parques, barrio por barrio, con mapa.', tipo: 'pantalla', ruta: '/lugares/cafe-tortoni', etiqueta: 'Lugares y mapa', scroll: 0.45 },
   { voz: 'Escapadas a menos de cuatro horas, en auto o en avión.', tipo: 'pantalla', ruta: '/escapadas', etiqueta: 'Escapadas', scroll: 0.5 },

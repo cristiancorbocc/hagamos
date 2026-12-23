@@ -30,7 +30,7 @@ const AUDIENCES: Audience[] = ['couple', 'friends', 'group', 'family'];
 
 /**
  * Accesos compactos de la portada (sin fotos). Íconos de trazo, como los de "¿Con quién salís?". Seis: dos filas
- * parejas de a tres en la compu y tres de a dos en el celular. "¿Qué plan va con vos?" vive en las pestañas de Ideas.
+ * parejas de a tres en la compu y tres de a dos en el celular. "¿Qué plan va con vos?" y "Elegí por mí" viven en Armá tu salida.
  */
 const MAS_FORMAS: ReadonlyArray<{ id: string; to: string; titulo: string; hint: string; icon: string }> = [
   // Armá tu salida tiene su propia sección arriba desde el 18/12/2026: acá, los planes gratis.
@@ -51,8 +51,6 @@ const AUDIENCE_ICON: Record<Audience, string> = {
 };
 
 // Últimas guías del blog: se bajan aparte, sin sumar peso a la primera visita.
-// "Elegí por mí": necesita lugares y agenda; se baja aparte para no sumar peso a la primera visita.
-const LazyDecisor = lazy(() => import('../components/ElegiPorMi').then((m) => ({ default: m.ElegiPorMi })));
 const LazyGuides = lazy(() => import('./HomeGuides').then((m) => ({ default: m.HomeGuides })));
 // Fechas que vienen (SEO-01, 09/12/2026): Nochebuena, Navidad, el 31, Año Nuevo y Reyes enlazadas desde la portada.
 const LazyFechas = lazy(() => import('../components/FechasQueVienen').then((m) => ({ default: m.FechasQueVienen })));
@@ -80,7 +78,6 @@ export function HomePage() {
   ];
 
   const Guides = ssrComponents.Guides ?? LazyGuides;
-  const Decisor = ssrComponents.ElegiPorMi ?? LazyDecisor;
   const Fechas = ssrComponents.Fechas ?? LazyFechas;
   return (
     <div className="home">
@@ -258,14 +255,6 @@ export function HomePage() {
       <Suspense fallback={null}>
         <Fechas today={today} donde="portada" />
       </Suspense>
-
-      {/* Más formas de arrancar (dueño, 07/12/2026): debajo de los planes reales y junto a “Elegí por mí”, que ya no
-          repite la pregunta de con quién salís (la portada la hace una sola vez, arriba). */}
-      <section className="home-more" aria-label="Más formas de elegir">
-        <Suspense fallback={null}>
-          <Decisor sinPublico />
-        </Suspense>
-      </section>
 
       <HomeWeather />
 

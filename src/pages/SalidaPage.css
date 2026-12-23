@@ -204,3 +204,31 @@
 .salida-resultado {
   margin-top: var(--s5);
 }
+
+/* Otras formas de elegir (UX-12): dos atajos debajo de "Elegimos por vos". */
+.salida-atajos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--s2);
+  margin: 0 0 var(--s6);
+}
+
+.salida-atajos a {
+  display: grid;
+  gap: 2px;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.salida-atajos a:hover strong {
+  text-decoration: underline;
+}
+
+.salida-atajos span {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}

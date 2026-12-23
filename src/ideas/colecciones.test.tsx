@@ -82,11 +82,15 @@ describe('ideas para equipos (07/12/2026)', () => {
 describe('subsecciones de Ideas (07/12/2026)', () => {
   it('cada ruta de Ideas sabe en qué pestaña está', async () => {
     const { seccionIdeasDe, IDEAS_SECCIONES } = await import('./secciones');
-    expect(seccionIdeasDe('/ideas')?.label).toBe('A tu medida');
+    expect(seccionIdeasDe('/ideas')?.label).toBe('Todas las ideas');
+    // UX-12: Armá tu salida es la puerta única y el test, un atajo suyo.
+    expect(IDEAS_SECCIONES[0]?.to).toBe('/arma-tu-salida');
+    expect(IDEAS_SECCIONES.some((s) => s.to === '/que-plan-va-con-vos')).toBe(false);
+    expect(seccionIdeasDe('/que-plan-va-con-vos')?.label).toBe('Armá tu salida');
     expect(seccionIdeasDe('/ideas/en-casa/pareja')?.label).toBe('Planes caseros');
     expect(seccionIdeasDe('/ideas/equipos')?.label).toBe('Planes empresariales');
     expect(seccionIdeasDe('/familia/bebes')?.label).toBe('Planes familiares');
-    expect(seccionIdeasDe('/idea/casa-001')?.label).toBe('A tu medida');
+    expect(seccionIdeasDe('/idea/casa-001')?.label).toBe('Todas las ideas');
     expect(seccionIdeasDe('/agenda')).toBeNull();
     expect(seccionIdeasDe('/ideasx')).toBeNull();
     for (const s of IDEAS_SECCIONES) expect(matchRoute(s.to).name).not.toBe('not-found');

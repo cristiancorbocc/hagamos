@@ -3,6 +3,7 @@ import '../components/MiSalida.css';
 import './SalidaPage.css';
 import { PageHeading } from '../components/PageHeading';
 import { Albus } from '../components/Albus';
+import { ElegiPorMi } from '../components/ElegiPorMi';
 import { IdeasTabs } from '../components/IdeasTabs';
 import { PhotoScope, ReservarFotos, useCardImage } from '../components/PhotoScope';
 import { SITE_URL } from '../config/site';
@@ -13,6 +14,7 @@ import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { SALIDA_PATH, SALIDA_FAQ } from '../events/salidaPage';
 import { SALIDA_WHEN, SALIDA_WHO, salidaFromQuery, salidaQuery, type SalidaWhen } from '../events/salida';
 import { ZONES, type Zone } from '../events/zones';
+import { QUIZ_PATH } from '../domain/quiz';
 import { addStops, sameStop } from '../salida/miSalida';
 import { FRANJAS, FRANJA_LABEL, MOMENTO_LABEL, buildPlanes, cambiarPaso, planElegido, planFromQuery, planQueryExtra, type Fijos, type Franja, type Momento, type Plan, type PlanInput } from '../salida/plan';
 import { cuandoFrase, opcionesWhatsappText, planWhatsappText, totalAPie } from '../salida/planTexto';
@@ -330,6 +332,20 @@ export function SalidaPage({ events = AGENDA_EVENTS, now }: { events?: readonly 
           </div>
         )}
       </section>
+
+      {/* Puerta única (UX-12, 22/12/2026): las otras formas de elegir son atajos acá adentro. Con quién y gratis ya están
+          elegidos arriba; si cambian, se empieza de nuevo. */}
+      <ElegiPorMi key={`${input.who}-${input.free}`} audience={input.who} gratis={input.free} sinPublico />
+      <nav className="salida-atajos" aria-label="Otras formas de elegir">
+        <Link to={QUIZ_PATH} data-ev="explore" data-ev-id="quiz" data-ev-label="salida_atajo">
+          <strong>¿Qué plan va con vos?</strong>
+          <span>Cuatro preguntas y un plan</span>
+        </Link>
+        <Link to="/ideas" data-ev="explore" data-ev-id="ideas" data-ev-label="salida_atajo">
+          <strong>Todas las ideas</strong>
+          <span>Por tiempo, plata y energía, también para casa</span>
+        </Link>
+      </nav>
 
       <section className="agenda-faq" aria-labelledby="salida-faq">
         <h2 id="salida-faq" className="section-title">

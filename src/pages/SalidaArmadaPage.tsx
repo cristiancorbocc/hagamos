@@ -50,11 +50,11 @@ export function SalidaArmadaPage() {
         <PageHeading title="Te armaron una salida" />
         <p className="lead lead--small">
           {stops.length ? 'Las paradas de este link ya no están en la guía (puede que hayan terminado).' : 'Este link no trae paradas.'} Armá la tuya con “+ Sumar a mi salida” o
-          dejá que elijamos por vos.
+          dejá que te la armemos nosotros.
         </p>
         <p className="hero-more">
-          <Link to="/" className="btn btn--primary">
-            Elegí por mí
+          <Link to="/arma-tu-salida" className="btn btn--primary">
+            Armá tu salida
           </Link>{' '}
           <Link to="/agenda/hoy" className="btn btn--secondary">
             Qué hay hoy

@@ -540,3 +540,10 @@
   flex: none;
   white-space: nowrap;
 }
+
+/* "Contanos cómo salen" es angosta: con cinco baldosas por fila el texto no entraba (UX-12, 22/12/2026). */
+@media (min-width: 1024px) {
+  .selector .explore-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

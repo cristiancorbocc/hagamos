@@ -365,6 +365,24 @@ const FLUJOS = [
     },
   },
   {
+    id: 'una-sola-puerta',
+    nombre: 'Armá tu salida es la puerta única: "Elegí por mí" y los atajos viven adentro, no en la portada (UX-12)',
+    async run(page, origin) {
+      await open(page, origin, '/');
+      check((await page.locator('main .decisor').count()) === 0, '"Elegí por mí" sigue en la portada');
+      await open(page, origin, '/arma-tu-salida');
+      const links = () => page.locator('.decisor a[href^="/lugares/"], .decisor a[href^="/agenda/"]').count();
+      check((await links()) === 0, 'el atajo muestra paradas antes de tocarlo');
+      await page.getByRole('button', { name: 'Elegí por mí' }).click();
+      await page.locator('.decisor a[href^="/lugares/"], .decisor a[href^="/agenda/"]').first().waitFor({ timeout: 10_000 });
+      check((await links()) >= 2, 'no eligió dos paradas');
+      await page.locator('.salida-atajos a', { hasText: '¿Qué plan va con vos?' }).click();
+      await page.waitForURL((u) => u.pathname === '/que-plan-va-con-vos', { timeout: 10_000 });
+      const marcada = await page.locator('.ideas-tabs [aria-current="page"]').innerText();
+      check(marcada === 'Armá tu salida', `en el test la pestaña marcada es "${marcada}"`);
+    },
+  },
+  {
     id: 'salida-plan',
     nombre: 'Armá tu salida: plan de 2 o 3 pasos, "Cambiar este paso" toca uno solo y el link reproduce el mismo plan',
     async run(page, origin) {

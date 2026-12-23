@@ -7,13 +7,14 @@ export interface SeccionIdeas {
 }
 
 export const IDEAS_SECCIONES: readonly SeccionIdeas[] = [
-  { to: '/ideas', label: 'A tu medida' },
-  // Armá tu salida es subsección de Ideas (dueño, 18/12/2026); su dirección no cambia (links compartidos y SEO).
+  // La puerta única para que te armemos el plan (UX-12, 22/12/2026; dueño: «Dale, arrancá»). “Elegí por mí” y “¿Qué plan
+  // va con vos?” son atajos adentro de esa página. Su dirección no cambia (links compartidos y SEO).
   { to: '/arma-tu-salida', label: 'Armá tu salida' },
+  // Antes “A tu medida”: prometía lo mismo que Armá tu salida. Acá se eligen ideas sueltas.
+  { to: '/ideas', label: 'Todas las ideas' },
   { to: '/ideas/en-casa', label: 'Planes caseros' },
   { to: '/ideas/equipos', label: 'Planes empresariales' },
   { to: '/familia', label: 'Planes familiares' },
-  { to: '/que-plan-va-con-vos', label: '¿Qué plan va con vos?' },
   // Juegos salió de Ideas el 08/12/2026: es sección propia del menú (una sola puerta, recomendación de UX).
 ];
 
@@ -26,6 +27,9 @@ export function seccionIdeasDe(path: string): SeccionIdeas | null {
       if (!mejor || s.to.length > mejor.to.length) mejor = s;
     }
   }
-  if (!mejor && clean.startsWith('/idea/')) return IDEAS_SECCIONES[0] ?? null;
+  const de = (to: string) => IDEAS_SECCIONES.find((s) => s.to === to) ?? null;
+  if (!mejor && clean.startsWith('/idea/')) return de('/ideas');
+  // El test es un atajo de Armá tu salida: queda marcada esa pestaña.
+  if (clean === '/que-plan-va-con-vos') return de('/arma-tu-salida');
   return mejor;
 }

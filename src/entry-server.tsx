@@ -45,7 +45,6 @@ import { HoyPage } from './pages/HoyPage';
 import { HoyBarriosLinks } from './components/HoyBarriosLinks';
 import { FechasQueVienen } from './components/FechasQueVienen';
 import { ResumenLanding } from './components/ResumenLanding';
-import { ElegiPorMi } from './components/ElegiPorMi';
 import { ssrComponents } from './ssrComponents';
 
 ssrComponents.Blog = BlogRoute;
@@ -77,7 +76,6 @@ ssrComponents.HoyLinks = HoyBarriosLinks;
 ssrComponents.Fechas = FechasQueVienen;
 ssrComponents.Resumen = ResumenLanding;
 ssrComponents.Credits = PhotoCreditsPage;
-ssrComponents.ElegiPorMi = ElegiPorMi;
 ssrComponents.Map = MapPage;
 ssrComponents.Quiz = QuizPage;
 ssrComponents.Family = FamilyPage;

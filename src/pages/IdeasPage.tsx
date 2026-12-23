@@ -115,7 +115,7 @@ function SelectorView() {
   return (
     <div className="selector">
       <IdeasTabs />
-      <PageHeading title="Afinemos" />
+      <PageHeading title="Contanos cómo salen" />
       <p className="lead lead--small">Todo es opcional: si no tocás nada, igual te tiramos planes.</p>
 
       <form onSubmit={onSubmit} className="selector-form" noValidate>

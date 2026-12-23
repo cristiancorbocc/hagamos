@@ -12,9 +12,8 @@ export async function preloadRoute(path: string): Promise<void> {
   const route = matchRoute(path);
   switch (route.name) {
     case 'home': {
-      const [g, d, f] = await Promise.all([import('./pages/HomeGuides'), import('./components/ElegiPorMi'), import('./components/FechasQueVienen')]);
+      const [g, f] = await Promise.all([import('./pages/HomeGuides'), import('./components/FechasQueVienen')]);
       ssrComponents.Guides = g.HomeGuides;
-      ssrComponents.ElegiPorMi = d.ElegiPorMi;
       ssrComponents.Fechas = f.FechasQueVienen;
       return;
     }

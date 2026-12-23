@@ -66,7 +66,7 @@ actualización: 06/12/2026.
 | `EventActions` (`compact` en listas) | Acciones de la actividad en el orden de la regla 8 |
 | `QuickActions` | Barra fija del celular en las fichas |
 | `SumarASalida`, `MiSalidaAcceso`, `MiSalidaPanel` (`src/salida/`) | "+ Sumar a mi salida", acceso flotante y panel con caminata y votación |
-| `ElegiPorMi` | "Elegí por mí": 2 paradas cercanas para hoy (portada y /planes) |
+| `ElegiPorMi` | "Elegí por mí": 2 paradas cercanas para hoy (Armá tu salida, /planes y /hoy) |
 | `VotarPage` | /votar?p=…: "¿Cuál hacemos?" con "Voto por esta" por WhatsApp |
 | `Itinerario` | Paradas en orden con foto chica y minutos a pie (/hoy/<barrio>, /salida-armada) |
 | `HoyPage`, `HoyBarriosLinks` | "Qué hacer hoy en <barrio>" y los links desde /agenda/hoy |
@@ -90,6 +90,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 22/12/2026 (UX-12; dueño: «Dale, arrancá»): **una sola puerta para que te armemos el plan: Armá tu salida.** "Elegí por
+  mí" salió de la portada y vive ahí adentro (sigue en /planes y /hoy/<barrio>), con dos atajos: "¿Qué plan va con vos?" y
+  "Todas las ideas" (antes "A tu medida", título "Contanos cómo salen"). El test ya no es pestaña de Ideas.
 - 22/12/2026 (UX-16; dueño: «Si»): **páginas más cortas.** Escapadas muestra 12 y "Mostrar más escapadas" suma de a 12 (al
   volver de una ficha siguen abiertas; todas quedan con su link en "Todas las escapadas"). En la portada, hasta 1099 px
   "Esta semana" y "Últimos días" son una sola lista (en la compu siguen como los pidió el dueño el 07 y 08/12) y los

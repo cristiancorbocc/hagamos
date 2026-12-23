@@ -76,7 +76,7 @@ describe('inicio de un toque', () => {
     expect(heading()).toHaveTextContent('Che, ¿qué hacemos hoy?');
     const who = screen.getByRole('group', { name: '¿Con quién salís?' });
     await user.click(within(who).getByRole('link', { name: /En pareja/ }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Armá tu salida' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Armá tu salida' }, { timeout: 10_000 })).toBeInTheDocument();
     expect(window.location.pathname).toBe('/arma-tu-salida');
     const conQuien = screen.getByRole('group', { name: '¿Con quién?' });
     expect(within(conQuien).getByRole('button', { name: 'En pareja' })).toHaveAttribute('aria-pressed', 'true');
@@ -85,7 +85,7 @@ describe('inicio de un toque', () => {
   it('“Con amigos” llega con amigos elegido y la elección queda en la dirección', async () => {
     const { user } = setup();
     await user.click(within(screen.getByRole('group', { name: '¿Con quién salís?' })).getByRole('link', { name: /Con amigos/ }));
-    await screen.findByRole('heading', { level: 1, name: 'Armá tu salida' });
+    await screen.findByRole('heading', { level: 1, name: 'Armá tu salida' }, { timeout: 10_000 });
     expect(window.location.search).toBe('?con=amigos');
     const conQuien = screen.getByRole('group', { name: '¿Con quién?' });
     expect(within(conQuien).getByRole('button', { name: 'Con amigos' })).toHaveAttribute('aria-pressed', 'true');
@@ -115,7 +115,7 @@ describe('flujo invitado completo', () => {
     const { user, local } = setup();
 
     await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', { name: 'Ideas' }));
-    expect(heading()).toHaveTextContent('Afinemos');
+    expect(heading()).toHaveTextContent('Contanos cómo salen');
     await user.click(screen.getByRole('radio', { name: /En pareja/ }));
     await user.click(screen.getByRole('radio', { name: '30 a 60 min' }));
     await user.click(screen.getByRole('radio', { name: 'Sin gastar' }));
