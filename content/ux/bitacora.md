@@ -3,6 +3,15 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (23/12/2026) · lugares, barrios y ficha de lugar (miércoles)
+
+Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
+
+- Producción (6:00): `visual.json` (sin problemas) y `flujos.json` sin fallas. Local: `npm ci`, `build` y `qa:flujos` (20 de 20) en verde. `qa:visual` local repite el 429 de un recurso externo (/, /lugares, /lugares?tipo=comer, /arma-tu-salida; no sale en producción, es el límite de la nube). Hubo que correr `npx playwright install chromium` (versión nueva).
+- Mirado en celular oscuro: ficha de MALBA (datos clave, acciones Mandar al grupo → Cómo llegar, mapa, lugares cercanos, FAQ) y /barrios/palermo (lista con foto y botón "Mi lista", chips de tipos). Estructura ordenada, sin textos cortados visibles; las capturas de página entera salen muy reducidas, no se vio texto fino ni compu/claro al detalle.
+- `git pull origin main` se colgó en la nube (la copia local ya traía el reporte de las 6:00); se trabajó sobre lo local.
+- Sin arreglos hoy (mejor menos y bien); sin cambios de código, no se corrió `npm run check`.
+
 ## Guardián UX (22/12/2026) · agenda y sus filtros + accesibilidad (martes)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.
