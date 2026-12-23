@@ -1,0 +1,43 @@
+# Dos videos extra a las 23:00, por única vez (dueño, 23/12/2026): el 23/12 (fiestas de la madrugada del 25) y el 30/12
+# (fiestas de la madrugada del 1 de enero). Las 23:00 no son un turno de la grilla, así que el reloj de Cloudflare no
+# dispara a esa hora: este flujo arranca antes, espera hasta las 22:57 y le pide al robot de redes que corra. Hay tres
+# arranques porque GitHub larga tarde o saltea los programados; si corren varios, el robot no publica dos veces.
+# Se puede borrar después del 31/12/2026: en otro año no hace nada.
+name: Redes extra 23 h
+
+on:
+  schedule:
+    # 22:11, 22:31 y 22:49 de Buenos Aires del 23 y el 30 de diciembre (UTC−3: 24 y 31 a la 01).
+    - cron: '11 1 24,31 12 *'
+    - cron: '31 1 24,31 12 *'
+    - cron: '49 1 24,31 12 *'
+  # Al subir este archivo pide una corrida enseguida: prueba que el permiso anda (el robot no publica nada fuera de hora).
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/redes-extra-23.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pedir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: write
+    steps:
+      - name: Esperar hasta las 22:57 y pedir el turno
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          if [ "$EVENTO" = "schedule" ]; then
+            case "$(TZ=America/Argentina/Buenos_Aires date +%F)" in 2026-12-23|2026-12-30) ;; *) echo "Hoy no toca."; exit 0;; esac
+            meta=$(date -u -d "$(date -u +%F) 01:57:00" +%s); falta=$((meta - $(date -u +%s)))
+            if [ "$falta" -gt 0 ]; then echo "Espero $falta s"; sleep "$falta"; fi
+          fi
+          gh workflow run redes.yml --repo "$REPO" --ref main
+          echo "Turno pedido: $(TZ=America/Argentina/Buenos_Aires date +%T)"

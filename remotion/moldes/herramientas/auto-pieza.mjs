@@ -130,7 +130,10 @@ async function musica(m) {
   // En Incompetech el archivo no siempre se llama como el tema («Sax, Rock, and Roll» → Sax Rock and Roll.mp3): va en «archivo» si difiere.
   const u = m.fuente === 'incompetech' ? `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(m.archivo ?? m.titulo)}.mp3` : m.url;
   // Copia temporal por tema: las tres versiones de una pieza usan el mismo y el servidor corta la conexión de a ratos (23/12/2026).
-  const copia = join(tmpdir(), `moldes-musica-${limpia(m.titulo)}.mp3`);
+  // Si el tema está guardado en el repo (auto/musica, los primeros 2 minutos), no se le pide al servidor: el 23/12/2026 cayó
+  // justo con los videos del 25 y dejó cinco sin armar.
+  const propia = join(RAIZ, 'auto', 'musica', `${limpia(m.titulo)}.mp3`);
+  const copia = existsSync(propia) ? propia : join(tmpdir(), `moldes-musica-${limpia(m.titulo)}.mp3`);
   if (!existsSync(copia)) {
     const { buf } = await conReintentos(`música ${m.titulo}`, () => safeDownload(u, { kind: 'audio', headers: UA }));
     writeFileSync(copia, buf);

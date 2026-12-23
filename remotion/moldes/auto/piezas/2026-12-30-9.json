@@ -1,0 +1,455 @@
+{
+ "stem": "2026-12-30-9",
+ "molde": "arma-tu-salida",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Club Diver",
+  "credito": "Música: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://venti.live/evento/club-69-a-o-nuevo-en-niceto-club-18-a-os (venta oficial de Niceto, leída 23/12/2026: Club 69 Año Nuevo en Niceto Club, +18, 31/12 23:59 a 7:00, ingreso válido hasta las 4; entradas en venta. También en https://nicetoclub.com/agenda/)",
+  "https://events.flashpass.com.ar/eventos/the-factory-techno-external-new-year-9276 (venta oficial, leída 23/12/2026: The Factory Techno New Year, Saldías Arena, jueves 31/12 de 23:55 a 8:00, +18, techno)",
+  "https://venti.live/evento/nye-techno-edition-matador-live-bali-2gthr-31-12 (venta oficial de 2GTHR, leída 23/12/2026: NYE Techno Edition, Matador en vivo y Pampa, Bali Costanera, 31/12 23:59 a 7:00; entradas en venta)",
+  "https://venti.live/evento/chana-club-a-o-nuevo-jueves-31-de-diciembre-despu-s-de-las-2am (venta oficial de Chana, leída 23/12/2026: Año Nuevo en Chana Club, Pierina Dealessi 750, Puerto Madero, desde las 2 de la madrugada del 1/1; entradas en venta)"
+ ],
+ "fotos": {
+  "o": {
+   "pexels": 33476541
+  },
+  "a": {
+   "pexels": 5156622
+  },
+  "b": {
+   "pexels": 5156686
+  },
+  "c": {
+   "pexels": 5152546
+  },
+  "d": {
+   "pexels": 5192273
+  },
+  "e": {
+   "pexels": 5192289
+  },
+  "f": {
+   "pexels": 2747448
+  },
+  "g": {
+   "pexels": 2078071
+  },
+  "h": {
+   "pexels": 13283773
+  },
+  "i": {
+   "pexels": 325811
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Adónde ir a bailar después del brindis de Año Nuevo? En Buenos Aires hay cuatro fiestas para la madrugada del primero."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: en Palermo, Niceto Club recibe el año con Club 69, desde la medianoche."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: si te gusta el techno, The Factory suena en Saldías Arena hasta las ocho de la mañana."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: en la Costanera, Bali arranca el año con Matador, que toca en vivo."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Y de yapa, si el brindis se estira, Chana Club te espera en Puerto Madero después de las dos."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Todas son con entrada, así que comprala antes. Guardalo y mandáselo a tu grupo de amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más planes así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "MADRUGADA DEL 1/1",
+   "lineas": [
+    {
+     "t": "DESPUÉS DEL",
+     "en": 0
+    },
+    {
+     "t": "BRINDIS",
+     "en": "@intro:brindis"
+    }
+   ],
+   "tError": "@intro:cuatro",
+   "sello": [
+    "4",
+    "FIESTAS"
+   ],
+   "planos": [
+    {
+     "src": "@foto:o",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.6299999999999999
+     },
+     "credito": "@credito:o"
+    },
+    {
+     "src": "@foto:a",
+     "a": {
+      "x": 0.65,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.68,
+      "y": 0.5,
+      "w": 0.35
+     },
+     "credito": "@credito:a"
+    },
+    {
+     "src": "@foto:b",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:b"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "NICETO",
+     "CLUB"
+    ],
+    "tTitulo": "@uno:Niceto",
+    "chips": [
+     {
+      "t": "PALERMO",
+      "en": "@uno:Palermo"
+     },
+     {
+      "t": "CON CLUB 69",
+      "en": "@uno:69"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:c",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:c"
+     },
+     {
+      "src": "@foto:d",
+      "a": {
+       "x": 0.55,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.5800000000000001,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:d"
+     }
+    ],
+    "resumen": "CLUB 69 EN NICETO"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "SALDÍAS",
+     "ARENA"
+    ],
+    "tTitulo": "@dos:Saldías",
+    "chips": [
+     {
+      "t": "TECHNO",
+      "en": "@dos:techno"
+     },
+     {
+      "t": "THE FACTORY",
+      "en": "@dos:Factory"
+     },
+     {
+      "t": "HASTA LAS 8",
+      "en": "@dos:ocho"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:e",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:e"
+     },
+     {
+      "src": "@foto:b",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.35
+      },
+      "credito": "@credito:b"
+     }
+    ],
+    "resumen": "SALDÍAS ARENA"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "MATADOR",
+     "EN VIVO"
+    ],
+    "tTitulo": "@tres:vivo",
+    "chips": [
+     {
+      "t": "EN BALI",
+      "en": "@tres:Bali"
+     },
+     {
+      "t": "COSTANERA",
+      "en": "@tres:Costanera"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:f",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:f"
+     },
+     {
+      "src": "@foto:g",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:g"
+     }
+    ],
+    "resumen": "MATADOR EN BALI"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "CHANA",
+    "CLUB"
+   ],
+   "tTitulo": "@yapa:Chana",
+   "chips": [
+    {
+     "t": "PUERTO MADERO",
+     "en": "@yapa:Madero"
+    },
+    {
+     "t": "DESPUÉS DE LAS 2",
+     "en": "@yapa:dos"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:h",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.6299999999999999
+     },
+     "credito": "@credito:h"
+    },
+    {
+     "src": "@foto:i",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:i"
+    }
+   ],
+   "resumen": "CHANA CLUB"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "SACÁ ENTRADA",
+    "Y MANDÁSELO",
+    "A TU GRUPO"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más planes así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Ya sabés qué hacés después del brindis de Año Nuevo? Estas son cuatro fiestas para la madrugada del primero en Buenos Aires."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: en Palermo, Niceto Club arranca el año con un clásico, Club 69, desde la medianoche."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: si te gusta el techno, en Saldías Arena está The Factory, que sigue hasta las ocho de la mañana."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: si querés escuchar a Matador en vivo, andá a Bali, en la Costanera."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, para los que brindan sin apuro, Chana Club abre después de las dos en Puerto Madero."
+    },
+    {
+     "k": "fin",
+     "texto": "Todas son con entrada. ¿Con quién arrancás el año?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Nos vemos en la pista. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Dónde salir a bailar en Año Nuevo en Buenos Aires? Después del brindis, la madrugada del primero, tenés estas cuatro fiestas."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: en Palermo, Niceto Club recibe el año con Club 69, desde la medianoche y para mayores de 18."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: si te gusta el techno, The Factory ocupa Saldías Arena con una fiesta que sigue hasta las ocho de la mañana."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: en la Costanera, Bali también apuesta al techno, con Matador tocando en vivo."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, si tu brindis termina tarde, Chana Club te espera en Puerto Madero después de las dos de la madrugada."
+    },
+    {
+     "k": "fin",
+     "texto": "Todas son con entrada, así que comprala antes. Guardalo y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más planes así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

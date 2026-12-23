@@ -1,0 +1,452 @@
+{
+ "stem": "2026-12-23-9",
+ "molde": "arma-tu-salida",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Disco con Tutti",
+  "credito": "Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://venti.live/evento/hiedrah-navidad-en-humboldt-niceto-club-18-a-os (venta oficial de Niceto, leída 23/12/2026: Hiedrah Navidad en Niceto Club, +18, 24/12 23:59 a 6:00, Cnel. Niceto Vega 5510; entradas en venta. También en https://nicetoclub.com/agenda/)",
+  "https://events.flashpass.com.ar/eventos/santa-christmas-vol-4-moscu-creta-buenos-aires-jueves-24-diciembre-2160 (venta oficial, leída 23/12/2026: Santa Christmas en Moscu y Creta, dos salas conectadas, Av. Costanera Rafael Obligado, jueves 24/12 de 23:55 a 7:00, +18, cinco escenarios y más de 15 DJs)",
+  "https://teatrina.com/obras/fiesta-obligado-navidad (venta oficial, leída 23/12/2026: Fiesta Obligado Navidad, Club Social 911, Julián Álvarez 1272, Palermo, jueves 24/12 23:45, funk, house, cumbia y clásicos de los ochenta, disponible)",
+  "https://www.allaccess.com.ar/event/fiesta-climax-navidad (venta oficial, leída 23/12/2026: Fiesta Climax Navidad, reggaetón, +18, 24/12; la portada de AllAccess la lista en The Roxy Live; no se dice la hora porque no figura)"
+ ],
+ "fotos": {
+  "a": {
+   "pexels": 3379261
+  },
+  "b": {
+   "pexels": 2114365
+  },
+  "c": {
+   "pexels": 5610120
+  },
+  "d": {
+   "pexels": 417458
+  },
+  "e": {
+   "pexels": 5610123
+  },
+  "f": {
+   "pexels": 6202629
+  },
+  "g": {
+   "pexels": 5152573
+  },
+  "h": {
+   "pexels": 5610109
+  },
+  "o": {
+   "pexels": 33112815
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Querés salir a bailar después del brindis? En Buenos Aires hay fiestas la madrugada del 25, y acá van cuatro."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: en Palermo, Niceto Club arranca a la medianoche con Hiedrah Navidad."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: en la Costanera, Moscu y Creta se unen con cinco escenarios y música hasta las siete de la mañana."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: para bailar cumbia, funk y clásicos de los ochenta, andá a la Fiesta Obligado, en el Club Social 911."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Y de yapa, si lo tuyo es el reggaetón, la Fiesta Climax se hace en The Roxy Live."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Todas son con entrada, así que comprala antes. Guardalo y mandáselo a tu grupo de amigos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más planes así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "MADRUGADA DEL 25",
+   "lineas": [
+    {
+     "t": "DESPUÉS DEL",
+     "en": 0
+    },
+    {
+     "t": "BRINDIS",
+     "en": "@intro:brindis"
+    }
+   ],
+   "tError": "@intro:cuatro",
+   "sello": [
+    "4",
+    "FIESTAS"
+   ],
+   "planos": [
+    {
+     "src": "@foto:o",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.55
+     },
+     "credito": "@credito:o"
+    },
+    {
+     "src": "@foto:a",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.6299999999999999
+     },
+     "credito": "@credito:a"
+    },
+    {
+     "src": "@foto:b",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.35
+     },
+     "credito": "@credito:b"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "NICETO",
+     "CLUB"
+    ],
+    "tTitulo": "@uno:Niceto",
+    "chips": [
+     {
+      "t": "PALERMO",
+      "en": "@uno:Palermo"
+     },
+     {
+      "t": "HIEDRAH NAVIDAD",
+      "en": "@uno:Hiedrah"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:b",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:b"
+     },
+     {
+      "src": "@foto:c",
+      "a": {
+       "x": 0.4,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.43000000000000005,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:c"
+     }
+    ],
+    "resumen": "NICETO CLUB"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "MOSCU",
+     "Y CRETA"
+    ],
+    "tTitulo": "@dos:Moscu",
+    "chips": [
+     {
+      "t": "COSTANERA",
+      "en": "@dos:Costanera"
+     },
+     {
+      "t": "5 ESCENARIOS",
+      "en": "@dos:cinco"
+     },
+     {
+      "t": "HASTA LAS 7",
+      "en": "@dos:siete"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:d",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.53,
+       "y": 0.5,
+       "w": 0.43
+      },
+      "credito": "@credito:d"
+     },
+     {
+      "src": "@foto:e",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.48,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:e"
+     }
+    ],
+    "resumen": "MOSCU Y CRETA"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "FIESTA",
+     "OBLIGADO"
+    ],
+    "tTitulo": "@tres:Obligado",
+    "chips": [
+     {
+      "t": "CUMBIA Y FUNK",
+      "en": "@tres:cumbia"
+     },
+     {
+      "t": "CLUB SOCIAL 911",
+      "en": "@tres:Social"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:f",
+      "a": {
+       "x": 0.35,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.38,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:f"
+     },
+     {
+      "src": "@foto:g",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.45
+      },
+      "b": {
+       "x": 0.48,
+       "y": 0.5,
+       "w": 0.38
+      },
+      "credito": "@credito:g"
+     }
+    ],
+    "resumen": "FIESTA OBLIGADO"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "FIESTA",
+    "CLIMAX"
+   ],
+   "tTitulo": "@yapa:Climax",
+   "chips": [
+    {
+     "t": "REGGAETÓN",
+     "en": "@yapa:reggaetón"
+    },
+    {
+     "t": "THE ROXY LIVE",
+     "en": "@yapa:Roxy"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:h",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:h"
+    },
+    {
+     "src": "@foto:a",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.6
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.53
+     },
+     "credito": "@credito:a"
+    }
+   ],
+   "resumen": "FIESTA CLIMAX"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "SACÁ ENTRADA",
+    "Y MANDÁSELO",
+    "A TU GRUPO"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más planes así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "Comiste, hiciste el brindis, ¿y ahora qué? Estas son cuatro fiestas para la madrugada del 25 en Buenos Aires."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: empezá por Palermo, porque Niceto Club abre la medianoche con Hiedrah Navidad."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: si querés seguir hasta el desayuno, Moscu y Creta juntan cinco escenarios en la Costanera hasta las siete."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: si preferís cumbia, funk y clásicos de los ochenta, te espera la Fiesta Obligado, en el Club Social 911."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, para los del reggaetón, está la Fiesta Climax en The Roxy Live."
+    },
+    {
+     "k": "fin",
+     "texto": "Todas son con entrada. ¿A quién arrastrás después de las doce?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Nos vemos en la pista. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Dónde salir a bailar en Navidad en Buenos Aires? Después del brindis, la madrugada del 25, tenés estas cuatro fiestas."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: en Palermo, Niceto Club recibe la Navidad con Hiedrah, desde la medianoche y para mayores de 18."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: en la Costanera, Moscu y Creta se conectan para una sola fiesta, con cinco escenarios, más de quince DJs y música hasta las siete de la mañana."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: también en Palermo, el Club Social 911 recibe a la Fiesta Obligado, que mezcla funk, house y cumbia con clásicos de los ochenta."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, si lo tuyo es el reggaetón, la Fiesta Climax se hace en The Roxy Live."
+    },
+    {
+     "k": "fin",
+     "texto": "Todas son con entrada, así que comprala antes. Guardalo y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más planes así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
