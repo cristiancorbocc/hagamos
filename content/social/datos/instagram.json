@@ -1,28 +1,46 @@
 {
-  "fetchedAt": "2026-12-23T18:33:03.728Z",
+  "fetchedAt": "2026-12-23T18:49:58.409Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
     "follows_count": 2,
-    "media_count": 134
+    "media_count": 135
   },
   "media": [
+    {
+      "id": "17918150349575203",
+      "caption": "¿Miércoles pesado? Cortalo en Puerto Madero, en el Parque Micaela Bastidas.\n\n1. Entrá por Vera Peñaloza.\n2. Recorré las tres plazas: la del Huerto, la de los Ni",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
+      "timestamp": "2026-12-23T18:34:00+0000",
+      "insights": {
+        "reach": 0,
+        "views": 1,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "17886006756543748",
       "caption": "¿Esto es Moscú? No. Es San Telmo.\n\nLa Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita y es Monumento Histórico Nacional desde el 2000. Está en Bra",
       "comments_count": 0,
-      "like_count": 3,
+      "like_count": 4,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhS9921yQ_a/",
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
-        "reach": 109,
-        "views": 134,
+        "reach": 110,
+        "views": 135,
         "saved": 2,
         "shares": 2,
-        "total_interactions": 8,
-        "ig_reels_avg_watch_time": 5511,
-        "ig_reels_video_view_total_time": 639329
+        "total_interactions": 9,
+        "ig_reels_avg_watch_time": 5477,
+        "ig_reels_video_view_total_time": 640870
       }
     },
     {
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 312,
-        "views": 355,
+        "reach": 313,
+        "views": 359,
         "saved": 3,
         "shares": 1,
         "total_interactions": 12,
-        "ig_reels_avg_watch_time": 6425,
-        "ig_reels_video_view_total_time": 2088226
+        "ig_reels_avg_watch_time": 6559,
+        "ig_reels_video_view_total_time": 2138241
       }
     },
     {
@@ -106,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 92,
+        "reach": 94,
         "views": 115,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4607,
-        "ig_reels_video_view_total_time": 451548
+        "ig_reels_avg_watch_time": 4638,
+        "ig_reels_video_view_total_time": 459225
       }
     },
     {
@@ -363,24 +381,6 @@
         "total_interactions": 3,
         "ig_reels_avg_watch_time": 5565,
         "ig_reels_video_view_total_time": 957237
-      }
-    },
-    {
-      "id": "18122006264026120",
-      "caption": "¿Domingo sin plan? En Recoleta hay una feria de artesanos que la Legislatura declaró Hito Cultural y Turístico.\n\n1. Andá en fin de semana: sábados, domingos y f",
-      "comments_count": 0,
-      "like_count": 4,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhKvqcgsMUN/",
-      "timestamp": "2026-12-20T10:59:59+0000",
-      "insights": {
-        "reach": 163,
-        "views": 185,
-        "saved": 0,
-        "shares": 1,
-        "total_interactions": 5,
-        "ig_reels_avg_watch_time": 5483,
-        "ig_reels_video_view_total_time": 943245
       }
     }
   ]
