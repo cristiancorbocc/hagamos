@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:46:05.504Z",
+  "generatedAt": "2026-12-23T13:31:02.265Z",
   "goal": {
     "month": "2026-12",
     "target": 2000,
@@ -157,7 +157,7 @@
     "engagedSessions": 471,
     "screenPageViews": 1867,
     "engagementRate": 0.7798013245033113,
-    "averageSessionDuration": 189.60632171854306
+    "averageSessionDuration": 189.60632171854303
   },
   "daily": [
     {
@@ -1133,14 +1133,14 @@
       "sessionDefaultChannelGroup": "Direct",
       "sessions": 154,
       "engagementRate": 0.8181818181818182,
-      "averageSessionDuration": 356.18420655194797,
+      "averageSessionDuration": 356.184206551948,
       "screenPageViews": 696
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 34,
       "engagementRate": 0.8235294117647058,
-      "averageSessionDuration": 315.5573363529412,
+      "averageSessionDuration": 315.55733635294115,
       "screenPageViews": 166
     },
     {

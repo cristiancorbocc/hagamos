@@ -1,0 +1,248 @@
+{
+ "generado": "2026-12-23T13:31:04.503Z",
+ "desde": "2026-11-25",
+ "hasta": "2026-12-20",
+ "impresiones": 191,
+ "clics": 6,
+ "dias": [
+  {
+   "dia": "2026-12-10",
+   "impresiones": 0,
+   "clics": 0
+  },
+  {
+   "dia": "2026-12-11",
+   "impresiones": 0,
+   "clics": 0
+  },
+  {
+   "dia": "2026-12-12",
+   "impresiones": 0,
+   "clics": 0
+  },
+  {
+   "dia": "2026-12-13",
+   "impresiones": 0,
+   "clics": 0
+  },
+  {
+   "dia": "2026-12-14",
+   "impresiones": 4,
+   "clics": 0
+  },
+  {
+   "dia": "2026-12-15",
+   "impresiones": 11,
+   "clics": 0
+  },
+  {
+   "dia": "2026-12-16",
+   "impresiones": 24,
+   "clics": 0
+  },
+  {
+   "dia": "2026-12-17",
+   "impresiones": 51,
+   "clics": 1
+  },
+  {
+   "dia": "2026-12-18",
+   "impresiones": 61,
+   "clics": 1
+  },
+  {
+   "dia": "2026-12-19",
+   "impresiones": 27,
+   "clics": 3
+  },
+  {
+   "dia": "2026-12-20",
+   "impresiones": 13,
+   "clics": 1
+  }
+ ],
+ "busquedas": [
+  {
+   "clave": "margarita la gran fiesta real campo argentino de polo 18/12 a que hora se ingresa",
+   "impresiones": 1,
+   "clics": 1,
+   "posicion": 3
+  },
+  {
+   "clave": "allaccess margarita",
+   "impresiones": 4,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "parque naciones unidas las flores",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "polideportivo perreyra",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "blest palermo",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "imperial beer house",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "margarita horario campod e polo horario",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "polideportivo pomar",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 9
+  },
+  {
+   "clave": "show margarita campo de polo horairo",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "show margarita campo de polo horario",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "casa de hornero gigante",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "centro cultural julio cortazar",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
+   "clave": "margarita campo de polo horario",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "navidad en floralis",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 1
+  },
+  {
+   "clave": "nd ateneo dot baires",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "piegari carne",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 9
+  },
+  {
+   "clave": "telefono karting lanus",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "torre monumental retiro si paga per entrare?",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  }
+ ],
+ "paginas": [
+  {
+   "clave": "https://www.chehagamos.com/agenda/allaccess-cwtu8b",
+   "impresiones": 21,
+   "clics": 1,
+   "posicion": 5
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/gridx-kart-lanus",
+   "impresiones": 10,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "https://www.chehagamos.com/agenda/tba-16g6w8m",
+   "impresiones": 6,
+   "clics": 0,
+   "posicion": 4
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/polideportivo-pereyra",
+   "impresiones": 4,
+   "clics": 0,
+   "posicion": 6
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/parque-naciones-unidas",
+   "impresiones": 3,
+   "clics": 0,
+   "posicion": 3
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/piegari-ristorante",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 8
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/polideportivo-pomar",
+   "impresiones": 2,
+   "clics": 0,
+   "posicion": 9
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/cc-homero-manzi",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/cc-julio-cortazar",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 10
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/nd-ateneo-teatro",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/parque-carrasco",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 7
+  },
+  {
+   "clave": "https://www.chehagamos.com/lugares/torre-monumental",
+   "impresiones": 1,
+   "clics": 0,
+   "posicion": 5
+  }
+ ]
+}
