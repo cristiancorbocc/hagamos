@@ -11,6 +11,7 @@ import {
   AMARILLO, ROJO, SENALES, VERDE, armarParte, evaluarAgenda, evaluarColaManana, evaluarEstadoMd, evaluarMediciones, evaluarVencimientos, cerrarMedicion, evaluarFuentesAgenda, evaluarPisoPlanes, estadoSaldoFirecrawl, peor, evaluarGuardian, evaluarPuntualidad, evaluarSenal, evaluarTikTok, evaluarTurnos, fechaBitacora, kpis, pedidosAlDueno,
 } from './lib/orquestador.mjs';
 import { ERRORES, evaluarPinterest } from './lib/pinterest-semaforo.mjs';
+import { lineaIndexacion } from './lib/indexacion.mjs';
 import { lineaSeguidores } from './lib/seguidores.mjs';
 import { archivosEnv, loadKey } from './firecrawl-scrape.mjs';
 import { gastoPorQuien, lecturasDe, leerLibro } from './lib/firecrawl-gasto.mjs';
@@ -308,13 +309,15 @@ try {
 const mediciones = evaluarMediciones(leerJson('content/orquestador/mediciones.json'), hoy);
 const vencimientos = evaluarVencimientos(leerJson('content/orquestador/vencimientos.json'), hoy);
 const estadoMd = evaluarEstadoMd(leerTexto('ESTADO.md'));
-const { general, md } = armarParte({ mediciones, vencimientos, estadoMd, pinterest, seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
+// Páginas clave que dejaron de aparecer en Google (SA-02, 22/12/2026)
+const indexacion = lineaIndexacion(leerJson('content/analytics/indexacion.json'), hoy);
+const { general, md } = armarParte({ indexacion, mediciones, vencimientos, estadoMd, pinterest, seguidores, fallosRedes, minutos: leerJson('content/orquestador/minutos.json'), experimentos, fecha: hoy, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos, agenda, puntualidad, tiktok, relojes });
 mkdirSync('content/orquestador', { recursive: true });
 writeFileSync('content/orquestador/parte.md', md);
 writeFileSync(
   'content/orquestador/parte.json',
-  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes, pinterest, mediciones, vencimientos, estadoMd }, null, 2)}\n`,
+  `${JSON.stringify({ generadoEn: new Date(now).toISOString(), fecha: hoy, hora, general, senales, turnos, puntualidad, cobertura, feriados, guardian, produccion, kpi, agenda, pedidos, avisos, relojes, fallosRedes, pinterest, mediciones, vencimientos, estadoMd, indexacion }, null, 2)}\n`,
 );
-const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda, pinterest, mediciones, vencimientos].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
+const rojos = senales.filter((s) => s.estado === ROJO).length + [turnos, puntualidad, cobertura, guardian, kpi, produccion, agenda, pinterest, mediciones, vencimientos, indexacion].filter((x) => x?.estado === ROJO).length + relojes.filter((r) => r.estado === ROJO).length;
 console.log(`Parte ${hoy} ${hora}: ${general} (${rojos} en rojo) → content/orquestador/parte.md`);
 if (rojos && process.argv.includes('--estricto')) process.exit(1);

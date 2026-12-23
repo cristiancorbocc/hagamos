@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calcularLastmod, huellaDePagina } from './lastmod';
+import { VERSION_HUELLA, calcularLastmod, huellaDePagina, sinVivos } from './lastmod';
 import { sitemapArchivos, sitemapXml } from './meta';
 import type { PageMeta } from './meta';
 
@@ -20,8 +20,30 @@ describe('huella de cada página (SEO-02, 10/12/2026)', () => {
   });
 });
 
+describe('bloques que cambian solos (SA-03, 22/12/2026)', () => {
+  it('no mueven la huella; el texto, los links y el alt sí', () => {
+    const ficha = (vivo: string, foto: string, link = '/barrios/palermo', alt = '') =>
+      pagina('Ficha', `<h1 class="a">Obra</h1><div data-vivo=""><div>${vivo}</div><p>mié</p></div><img src="${foto}" alt="${alt}"/><a href="${link}">Barrio</a>`);
+    const base = huellaDePagina(ficha('Hoy: 21 h', '/a.webp'));
+    expect(huellaDePagina(ficha('Mañana', '/b.webp'))).toBe(base);
+    expect(huellaDePagina(ficha('Hoy: 21 h', '/a.webp', '/barrios/boedo'))).not.toBe(base);
+    expect(huellaDePagina(ficha('Hoy: 21 h', '/a.webp', '/barrios/palermo', 'Sala'))).not.toBe(base);
+  });
+
+  it('saca el bloque entero aunque tenga etiquetas iguales adentro', () => {
+    expect(sinVivos('<p>a</p><div class="x" data-vivo=""><div>b</div>c</div><p>d</p><li data-vivo="">e</li>')).toBe('<p>a</p><p>d</p>');
+  });
+
+  it('al cambiar la forma de calcular la huella se conservan las fechas publicadas', () => {
+    const m = calcularLastmod([{ ruta: '/', huella: 'otra' }, { ruta: '/nueva', huella: 'x' }], { paginas: { '/': { h: 'aaa', d: '2026-12-01' } } }, '2026-12-22');
+    expect(m.paginas['/']).toEqual({ h: 'otra', d: '2026-12-01' });
+    expect(m.cambios).toEqual(['/nueva']);
+  });
+});
+
 describe('fecha real de cambio contra lo publicado', () => {
   const anterior = {
+    v: VERSION_HUELLA,
     generado: '2026-12-09',
     paginas: { '/': { h: 'aaa', d: '2026-12-01' }, '/agenda': { h: 'bbb', d: '2026-12-05' }, '/viejo': { h: 'ccc', d: '2026-11-30' } },
     cambios: [],

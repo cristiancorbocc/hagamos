@@ -63,12 +63,12 @@ Solo ~8 % de las sesiones de Google son de alguien que vuelve.
 
 ### Tanda 1 · 23 al 26/12 (lo que más rinde por hora)
 1. ✅ Pedida a Google la relectura de fin de año, Nochebuena y finde 2 y 3/1 (**Solicitar indexación**, 22/12 a la noche, OK del dueño). Mirar el 24/12 la fecha de último rastreo y las impresiones. **SA-01**
-2. Reforzar `/agenda/fin-de-ano`, `/agenda/ano-nuevo` y `/agenda/finde-2-y-3-de-enero`: links desde la portada, este finde y
+2. ✅ (22/12) Reforzar `/agenda/fin-de-ano`, `/agenda/ano-nuevo` y `/agenda/finde-2-y-3-de-enero`: links desde la portada, este finde y
    las fichas del 31/12 y 1/1. **SA-01**
-3. Links fijos en el HTML de cada ficha de evento: barrio, categoría, su finde o fecha y la sala si tiene ficha. **SA-04**
-4. Alarma de indexación: clics e impresiones **por día** de las 30 páginas clave + inspección de URLs con la cuenta de servicio
+3. ✅ (22/12, `src/pages/EventEnlaces.tsx`) Links fijos en el HTML de cada ficha de evento: barrio, categoría, su finde o fecha y la sala si tiene ficha. **SA-04**
+4. ✅ (22/12, `scripts/indexacion.mjs`; primera corrida 23/12 04:30) Alarma de indexación: clics e impresiones **por día** de las 30 páginas clave + inspección de URLs con la cuenta de servicio
    que ya usa el robot; rojo si una deja de aparecer 3 días. **SA-02**
-5. Sacar de la huella del sitemap los bloques que cambian solos. **SA-03**
+5. ✅ (22/12, `src/seo/lastmod.ts`) Sacar de la huella del sitemap los bloques que cambian solos. **SA-03**
 
 ### Tanda 2 · 27/12 al 10/1
 6. **Fábrica de fechas:** cada finde y feriado con página enlazada 3 o 4 semanas antes. El 8/12 dio 65 clics en tres días.

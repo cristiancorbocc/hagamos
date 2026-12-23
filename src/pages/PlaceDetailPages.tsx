@@ -70,11 +70,13 @@ function guidesAbout(test: (p: Post) => boolean, limit = 3) {
   return visiblePosts(false).filter(test).slice(0, limit);
 }
 
-function AgendaList({ barrio }: { barrio: string }) {
+/** `vivo`: en la ficha de un lugar es un bloque que cambia solo todos los días; no cuenta como cambio de la ficha (lastmod.ts). */
+function AgendaList({ barrio, vivo = false }: { barrio: string; vivo?: boolean }) {
+  const marca = vivo ? { 'data-vivo': '' } : {};
   const { today, list } = agendaIn(barrio);
-  if (list.length === 0) return <AgendaCerca barrio={barrio} today={today} />;
+  if (list.length === 0) return <AgendaCerca barrio={barrio} today={today} marca={marca} />;
   return (
-    <section className="detail-section" aria-labelledby="agenda-cerca">
+    <section {...marca} className="detail-section" aria-labelledby="agenda-cerca">
       <h2 id="agenda-cerca">Qué hay en {barrio} los próximos días</h2>
       <ul className="link-list">
         {list.map((e) => (
@@ -98,7 +100,7 @@ function AgendaList({ barrio }: { barrio: string }) {
 }
 
 /** Barrio sin actividades con fecha en 30 días: los más cercanos de los barrios vecinos, con el barrio y la distancia. */
-function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
+function AgendaCerca({ barrio, today, marca }: { barrio: string; today: string; marca: { 'data-vivo'?: string } }) {
   const c = barrioCentro(barrio);
   const end = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10) + 30)).toISOString().slice(0, 10);
   const cerca = c
@@ -113,7 +115,7 @@ function AgendaCerca({ barrio, today }: { barrio: string; today: string }) {
         .slice(0, 6)
     : [];
   return (
-    <section className="detail-section" aria-labelledby="agenda-cerca">
+    <section {...marca} className="detail-section" aria-labelledby="agenda-cerca">
       <h2 id="agenda-cerca">Planes cerca de {barrio}</h2>
       {cerca.length > 0 ? (
         <>
@@ -398,7 +400,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
         </p>
       )}
       <CombineNearby from={p.zone === 'Escapadas' ? null : placeCoords(p.id)} excludeId={p.id} name={p.name} />
-      <AgendaList barrio={p.barrio} />
+      <AgendaList barrio={p.barrio} vivo />
       {near.length > 0 && (
         <section className="detail-section" aria-labelledby="cerca">
           <h2 id="cerca">Cerca de {p.name}</h2>

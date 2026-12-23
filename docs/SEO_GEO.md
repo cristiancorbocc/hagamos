@@ -11,8 +11,9 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 | 03:30 diario | Importa la agenda, aplica el Quality Gate y **publica siempre** (commit vacío si no hubo cambios): las páginas con fecha se rehacen todos los días | `.github/workflows/agenda-diaria.yml` | `content/events.json`, deploy de Cloudflare |
 | 04:30 diario | Baja GA4 y Search Console | `.github/workflows/analytics-diario.yml` | `content/analytics/latest.json` |
 | 04:30 diario | Qué busca la gente en el buscador del sitio (28 días, solo textos de ≥3 personas; se usa para guías y páginas solo con muestra de ≥400 personas y señal firme al 95 %; 21/12/2026) | `scripts/busquedas.mjs` | `content/analytics/busquedas.md` |
+| 04:30 diario | Páginas clave que dejan de aparecer en Google: impresiones por día e inspección de URLs (§ Alarma de indexación) | `scripts/indexacion.mjs` (reglas en `scripts/lib/indexacion.mjs`) | `content/analytics/indexacion.json`, parte del orquestador |
 | 10:00 diario | **Analista SEO/GEO**: auditoría técnica, datos de Search Console, control GEO, mejoras y publicación | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` (rol: `.claude/agents/analista-seo-geo.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
-| Cada subida a producción | Avisa a IndexNow (Bing, Yandex…) solo lo nuevo, cambiado o borrado (`scripts/indexnow.mjs --dist`). El sitemap es un índice (`/sitemap.xml`) con un archivo por tipo (`sitemap-agenda|lugares|guias|planes|escapadas|en|otras.xml`, `sitemapArchivos` en `src/seo/meta.ts`; cobertura por tipo en Search Console) y lleva la fecha real de cambio de cada página: huella del contenido en `/seo/lastmod.json` comparada con lo publicado (SEO-02, 10/12/2026). Nunca mandar el sitemap entero todos los días | `.github/workflows/subida-cloudflare.yml` (reintento a mano: `buscadores.yml`) | — |
+| Cada subida a producción | Avisa a IndexNow (Bing, Yandex…) solo lo nuevo, cambiado o borrado (`scripts/indexnow.mjs --dist`). El sitemap es un índice (`/sitemap.xml`) con un archivo por tipo (`sitemap-agenda|lugares|guias|planes|escapadas|en|otras.xml`, `sitemapArchivos` en `src/seo/meta.ts`; cobertura por tipo en Search Console) y lleva la fecha real de cambio de cada página: huella del contenido en `/seo/lastmod.json` comparada con lo publicado (SEO-02, 10/12/2026). Desde el 22/12/2026 (SA-03) la huella mira texto, links y alt, y saltea los bloques `data-vivo` (lo que cambia solo con el día: "Hoy: 21 h", "Qué hay en el barrio los próximos días"): todo bloque nuevo así va marcado. Nunca mandar el sitemap entero todos los días | `.github/workflows/subida-cloudflare.yml` (reintento a mano: `buscadores.yml`) | — |
 | Cada push a `main` | `npm run check` (incluye `npm run seo`) + deploy | `ci.yml` + Cloudflare Pages | — |
 
 ## 2. Piezas del sitio
@@ -26,6 +27,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 | Planes por barrio | `src/planes/planes.ts`, `src/pages/PlanesPage.tsx` | `/planes/<barrio>-<gratis\|lluvia\|con-chicos\|de-noche>` solo con **4+ planes reales** (`MIN_PLANES`, nunca bajarlo). Índice `/planes`, links desde cada barrio y `/lugares` |
 | Qué hacer hoy por barrio | `src/hoy/`, `src/pages/HoyPage.tsx` | `/hoy/<barrio>` (barrios con 6+ lugares ubicados): fecha real en el título, 3 salidas armadas + agenda del día + FAQ; noindex si hay menos de 2 salidas |
 | Colecciones de Ideas | `src/ideas/enCasa.ts`, `src/ideas/equipos.ts`, `src/pages/ColeccionesPage.tsx` | `/ideas/en-casa` (+ por público) y `/ideas/equipos` con tabla "de un vistazo" por objetivo y FAQ |
+| Enlaces de cada actividad | `src/pages/EventEnlaces.tsx` | "Seguí buscando planes": sala con ficha, barrio o zona, tipo, fechas especiales con 8+ planes, este finde y mes, en el HTML (SA-04, 22/12/2026) |
 | Página del mes | `src/pages/MonthPage.tsx` | Enlaza **todas** las actividades del mes y sus fechas especiales (nada huérfano) |
 | Fechas especiales (feriados y fiestas) | `FECHAS` en `src/events/fechas.ts`, `src/events/landingSummary.ts`, `src/components/FechasQueVienen.tsx` | `/agenda/<fecha>` se indexa y entra al sitemap **45 días antes** con **8+ planes** (`MINIMO_ACTIVIDADES`, nunca bajarlo); ya pasada y con la próxima lejos, sigue indexable sin año y lleva a las que siguen; lejana o con menos planes, `noindex, follow`. Nochebuena, Navidad, 31/12 y 1/1 son **estrictas**: cuenta solo lo que la fuente confirma para ese día (`docs/PROTOCOLO_CURADURIA.md`). Enlazadas desde la portada y la agenda ("Fechas que vienen"), la guía de fiestas y llms.txt (09/12/2026, SEO-01) |
 | Actividades publicadas | `CURRENT_EVENTS` en `src/entry-server.tsx` | Solo vigentes y con alguna función por delante |
@@ -44,6 +46,14 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 - `npm run jsonld` (datos estructurados según las reglas de Google), `npm run size` (peso), `npm run idioma` y
   `npm run ortografia`.
 - Tests: `src/planes/planes.test.ts`, `src/seo/meta.test.ts`, `src/blog/quality.test.ts`, `src/components/PageHeading.test.tsx` (título).
+
+### Alarma de indexación (SA-02, 22/12/2026)
+
+Sale en el parte del orquestador ("Páginas clave en Google"). 🔴 = 3 días sin impresiones en una página que tenía 5 o más
+por día, o fuera del índice habiendo aparecido. 🟡 = página de fecha que Google no relee hace más de 10 días, o nueva sin
+indexar. Qué hacer: (1) abrir la página en producción (200, canónica, planes); (2) sumarle links desde la portada y su hub;
+(3) en Search Console con chehagamos@gmail.com, inspeccionar la URL y, con el OK del dueño, "Solicitar indexación" una sola
+vez; (4) mirar a las 48 h el último rastreo. Comparar días, nunca totales de 28 días.
 
 ## 4. El estándar (lo aplica el analista todos los días)
 

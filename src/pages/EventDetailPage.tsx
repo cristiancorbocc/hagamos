@@ -25,6 +25,7 @@ const formatShort = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
 const LazyFichaTerminada = lazy(() => import('./FichaTerminada').then((m) => ({ default: m.FichaTerminada })));
 const LazyEventNearby = lazy(() => import('./EventNearby').then((m) => ({ default: m.EventNearby })));
+const LazyEventEnlaces = lazy(() => import('./EventEnlaces').then((m) => ({ default: m.EventEnlaces })));
 
 /** Página propia de una actividad: lo que se comparte por WhatsApp trae gente al sitio, no a la fuente. */
 export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED_EVENTS, now }: { id: string; events?: readonly AgendaEvent[]; terminadas?: readonly AgendaEvent[]; now?: Date }) {
@@ -49,6 +50,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
   }
 
   const Nearby = ssrComponents.EventNearby ?? LazyEventNearby;
+  const Enlaces = ssrComponents.EventEnlaces ?? LazyEventEnlaces;
   const zone = zoneOf(e);
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
   const summary = eventSummary(e, today);
@@ -79,7 +81,8 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
         {photo ? <CardPhoto src={photo.src} illustrative={photo.illustrative} alt={photo.illustrative ? '' : (e.venue ?? '')} credito={photo.credito} priority /> : <BrandPlaca kind={e.category} where={e.barrio ?? e.venue} seed={e.id} />}
       </div>
       <DatosRapidos datos={datos} />
-      <p className="lead event-when-lead">
+      {/* data-vivo: cambia sola con el día ("Hoy: 21 h"); el sitemap no lo cuenta como cambio de la ficha (lastmod.ts). */}
+      <p className="lead event-when-lead" data-vivo="">
         {formatDates(e, today)}
         {nextTime && ` · ${nextTime}`}
       </p>
@@ -93,12 +96,12 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
             {e.schedule}
             {sinHora(e) && <span className="event-reconfirm"> Hora de inicio a confirmar en la fuente.</span>}
             {needsReconfirm(e, today) && (
-              <span className="event-reconfirm"> Lo verificamos el {formatShort(e.fetchedAt)}: confirmalo en la fuente antes de ir.</span>
+              <span className="event-reconfirm" data-vivo=""> Lo verificamos el {formatShort(e.fetchedAt)}: confirmalo en la fuente antes de ir.</span>
             )}
           </dd>
         </div>
         {funciones.length > 1 && (
-          <div>
+          <div data-vivo="">
             <dt>Próximas funciones</dt>
             <dd>
               <ul className="funciones">
@@ -155,6 +158,10 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
 
       <Suspense fallback={null}>
         <Nearby event={e} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Enlaces event={e} today={today} />
       </Suspense>
 
       <section className="agenda-faq" aria-labelledby="event-faq-title">

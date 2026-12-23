@@ -373,8 +373,8 @@ export function pedidosAlDueno(textos) {
 }
 
 /** Arma content/orquestador/parte.md. */
-export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null, seguidores = null, pinterest = null, mediciones = null, vencimientos = null, estadoMd = null }) {
-  const general = peor(...senales.map((s) => s.estado), turnos.estado, pinterest?.estado ?? VERDE, fallosRedes?.estado ?? VERDE, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, mediciones?.estado ?? VERDE, vencimientos?.estado ?? VERDE, estadoMd?.estado ?? VERDE, ...relojes.map((r) => r.estado));
+export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, guardian, kpi, produccion, pedidos, avisos = [], agenda = null, puntualidad = null, tiktok = null, relojes = [], experimentos = null, minutos = null, fallosRedes = null, seguidores = null, pinterest = null, mediciones = null, vencimientos = null, estadoMd = null, indexacion = null }) {
+  const general = peor(...senales.map((s) => s.estado), turnos.estado, pinterest?.estado ?? VERDE, fallosRedes?.estado ?? VERDE, cobertura.estado, guardian.estado, kpi.estado, produccion.estado, agenda?.estado ?? VERDE, puntualidad?.estado ?? VERDE, tiktok?.estado ?? VERDE, mediciones?.estado ?? VERDE, vencimientos?.estado ?? VERDE, estadoMd?.estado ?? VERDE, indexacion?.estado ?? VERDE, ...relojes.map((r) => r.estado));
   const L = [
     `# Parte del orquestador · ${fecha} ${hora} (Buenos Aires)`,
     '',
@@ -414,6 +414,7 @@ export function armarParte({ fecha, hora, senales, turnos, cobertura, feriados, 
       : ['- Sin medir.']),
     ...(lineaMinutos(minutos) ? ['', `- ${lineaMinutos(minutos)}`] : []),
     '',
+    ...(indexacion ? ['## Páginas clave en Google', '', `- ${indexacion.estado} ${indexacion.nota}`, ''] : []),
     ...(experimentos ? ['## Experimentos (registro único)', '', `- ${experimentos}`, ''] : []),
     '## Sitio en producción',
     '',
