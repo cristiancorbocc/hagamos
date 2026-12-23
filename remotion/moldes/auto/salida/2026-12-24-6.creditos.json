@@ -2,21 +2,21 @@
  "fotos": {
   "irl1": {
    "medida": [
-    2047,
-    1364
+    3840,
+    2160
    ],
-   "autor": "GCBA",
-   "lic": "CC BY 2.5 ar",
-   "archivo": "Plaza Irlanda cartel microbosque 01.jpg"
+   "autor": "Banfield",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "Árbol de jacarandá en flor, Plaza Irlanda, Buenos Aires.jpg"
   },
   "irl2": {
    "medida": [
-    2047,
-    1364
+    1800,
+    2400
    ],
-   "autor": "GCBA",
-   "lic": "CC BY 2.5 ar",
-   "archivo": "Plaza Irlanda plantación microbosque.jpg"
+   "autor": "Fabiotell",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "La Caridad - Plaza Irlanda - CABA.jpg"
   },
   "mod1": {
    "medida": [
@@ -38,8 +38,8 @@
   },
   "ech1": {
    "medida": [
-    2400,
-    1357
+    3608,
+    2039
    ],
    "autor": "Roberto Fiadone",
    "lic": "CC BY-SA 4.0",
