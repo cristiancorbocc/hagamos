@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-23T11:02:14.115Z",
+  "fetchedAt": "2026-12-23T11:20:24.164Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 90,
     "follows_count": 2,
-    "media_count": 132
+    "media_count": 133
   },
   "media": [
+    {
+      "id": "18023674586740353",
+      "caption": "¿Fiestas encima y la billetera en cero? Tres paseos gratis, uno por día y sin pagar entrada.\n\nMiércoles 23: la Feria Plaza Houssay, en Recoleta, con unos 40 pue",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
+      "timestamp": "2026-12-23T11:02:50+0000",
+      "insights": {
+        "reach": 0,
+        "views": 5,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18001366320023192",
       "caption": "¿Borges o Rojas? Dos centros culturales para tu noche, cero tibios.\n\nA: el Centro Cultural Borges, abierto en 1995, más de 10.000 m² dentro de Galerías Pacífico",
@@ -53,12 +71,12 @@
       "timestamp": "2026-12-22T21:33:38+0000",
       "insights": {
         "reach": 113,
-        "views": 127,
+        "views": 128,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4476,
-        "ig_reels_video_view_total_time": 528258
+        "ig_reels_avg_watch_time": 4422,
+        "ig_reels_video_view_total_time": 530728
       }
     },
     {
@@ -70,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 73,
+        "reach": 74,
         "views": 92,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 3932,
-        "ig_reels_video_view_total_time": 306770
+        "ig_reels_avg_watch_time": 4102,
+        "ig_reels_video_view_total_time": 324136
       }
     },
     {
@@ -106,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 731,
-        "views": 810,
+        "reach": 750,
+        "views": 811,
         "saved": 7,
         "shares": 18,
         "total_interactions": 44,
-        "ig_reels_avg_watch_time": 5830,
-        "ig_reels_video_view_total_time": 4279380
+        "ig_reels_avg_watch_time": 5837,
+        "ig_reels_video_view_total_time": 4395530
       }
     },
     {
@@ -363,24 +381,6 @@
         "total_interactions": 6,
         "ig_reels_avg_watch_time": 6319,
         "ig_reels_video_view_total_time": 1769597
-      }
-    },
-    {
-      "id": "18051772919826493",
-      "caption": "¿Teatro Colón o Teatro Cervantes? Sábado a la noche, elegí bando. Sin tibios.\n\nA: El Colón, inaugurado en 1908, con visitas guiadas y una acústica famosa en tod",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhJg3ofizae/",
-      "timestamp": "2026-12-19T23:31:32+0000",
-      "insights": {
-        "reach": 115,
-        "views": 133,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 3167,
-        "ig_reels_video_view_total_time": 364259
       }
     }
   ]
