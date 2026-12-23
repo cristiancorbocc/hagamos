@@ -15,4 +15,5 @@ export const EN_PLACE_SLUGS: readonly string[] = [
   'planetario', 'museo-evita', 'usina-del-arte', 'centro-cultural-recoleta', 'el-viejo-almacen',
   'coleccion-fortabat', 'museo-moderno', 'museo-xul-solar', 'museo-arte-decorativo', 'museo-historico-nacional',
   'ateneo-grand-splendid', 'museo-casa-gardel', 'museo-larreta', 'ecoparque', 'museo-de-la-inmigracion',
+  'cementerio-chacarita', 'museo-fernandez-blanco', 'museo-de-la-casa-rosada', 'museo-ciencias-naturales', 'museo-del-mate',
 ];

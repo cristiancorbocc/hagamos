@@ -582,6 +582,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'It works in the building where newly arrived immigrants were housed at the port, and tells what that journey and arrival were like. It shares the space with a contemporary art center of the Universidad Nacional de Tres de Febrero. A good stop for anyone with immigrant grandparents and for curious visitors.',
     tip: 'If you have immigrant ancestors, bring names and dates: the tour helps you understand where they came from and how they arrived.',
   },
+  'cementerio-chacarita': {
+    section: 'Sights and walks',
+    why: 'The city’s largest cemetery, where Carlos Gardel rests: heritage, sculpture and silence.',
+    about:
+      'The largest cemetery in the city, where Carlos Gardel and other figures of Argentine culture rest. Its galleries, vaults and sculptures make for a quiet walk through the history of Buenos Aires.',
+    tip: 'Gardel’s tomb is the most visited; it is customary to leave a lit cigarette in the hand of his statue.',
+  },
+  'museo-fernandez-blanco': {
+    section: 'Museums',
+    why: 'Colonial silver and Hispanic American art in the Palacio Noel, a neocolonial mansion with its own garden.',
+    about:
+      'A city museum devoted to Hispanic American art, with one of the most important collections of colonial silver. It is housed in the Palacio Noel and has a second site, the Casa Fernández Blanco, in Monserrat. It often programs early-music concerts.',
+    tip: 'Check the concert schedule: hearing baroque music in these rooms is an experience of its own.',
+  },
+  'museo-de-la-casa-rosada': {
+    section: 'Museums',
+    why: 'A museum on the site of the Fort of Buenos Aires: about 200 years of Argentine history and a Siqueiros mural.',
+    about:
+      'It stands on the site of the 18th-century Fort of Buenos Aires and the Aduana Taylor, and keeps brick walls from an 1855 building. Its rooms trace some 200 years of Argentine history, from the May Revolution of 1810 to the present. An art section shows the mural “Ejercicio Plástico” by David Alfaro Siqueiros.',
+    tip: 'It sits right next to Plaza de Mayo, so it combines easily with the Cabildo and the Cathedral. Confirm days and hours at the source.',
+  },
+  'museo-ciencias-naturales': {
+    section: 'Museums',
+    why: 'Dinosaurs, minerals and animals: the natural science museum to visit with kids.',
+    about:
+      'The Bernardino Rivadavia Argentine Museum of Natural Sciences, facing Parque Centenario, has dinosaur skeletons, fossils, minerals and animals from all over the country. It is one of the favorite plans for families with children.',
+    tip: 'Ideal with kids: check the official site for which exhibits and rooms are open before you go.',
+  },
+  'museo-del-mate': {
+    section: 'Museums',
+    why: 'Over 10,000 mates and the story of yerba mate, in the old Bazar Inglés building next to the Tortoni.',
+    about:
+      'It occupies the building of the former Bazar Inglés on Avenida de Mayo, next to Café Tortoni. It gathers more than 10,000 mates, from the 18th and 19th centuries to current designs, with yerba containers, kettles and the commercial and cultural history of yerba mate, from Indigenous peoples and the Jesuit-Guaraní missions to today.',
+    tip: 'It is next to the Tortoni and a few blocks from Plaza de Mayo, so it makes an easy short outing along Avenida de Mayo. Confirm days and hours at the source.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */
