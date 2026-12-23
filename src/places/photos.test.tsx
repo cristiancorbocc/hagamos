@@ -18,7 +18,7 @@ describe('fotos de lugares', () => {
       expect(credit!.author.trim(), p.id).not.toBe('');
       expect(credit!.license, p.id).toMatch(/^(CC0|CC BY|Public domain)/i);
       expect(credit!.license, p.id).not.toMatch(/NC|ND/);
-      expect(credit!.page, p.id).toMatch(/^https:\/\/(commons\.wikimedia\.org|(www\.)?buenosaires\.gob\.ar|www\.flickr\.com\/photos)\//);
+      expect(credit!.page, p.id).toMatch(/^https:\/\/(commons\.wikimedia\.org|((www|turismo)\.)?buenosaires\.gob\.ar|web\.archive\.org\/web\/\d+\/https?:\/\/(www\.)?turismo\.buenosaires\.gob\.ar|www\.flickr\.com\/photos)\//);
     }
   });
 

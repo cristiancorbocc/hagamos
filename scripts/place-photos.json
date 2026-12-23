@@ -1123,13 +1123,26 @@
  },
  {
   "id": "bar-de-rodney",
-  "file": "Intérieur de l'extérieur couvert du Café français (Bourg-en-Bresse) décembre 2023.JPG",
-  "ilustrativa": true
+  "file": "GCBA Turismo rodney-bar-1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/rodney-bar-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/bar-de-rodney",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "bar-el-colonial",
-  "file": "Cortadoenjarra-anotherview.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo bar_el_colonial_1200.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/bar_el_colonial_1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/bar-el-colonial",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "bar-el-federal",
@@ -1145,8 +1158,15 @@
  },
  {
   "id": "bar-portuario",
-  "file": "Latte art 2026-11-06 1.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo elportuario1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/elportuario1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/bar-portuario",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "bar-via-71",
@@ -1182,8 +1202,15 @@
  },
  {
   "id": "cafe-san-bernardo",
-  "file": "Latte art 1 2019-06-09.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo cafe-san-bernardo-pool-1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/cafe-san-bernardo-pool-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/san-bernardo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "ciro-puerto-madero",
@@ -1267,8 +1294,14 @@
  },
  {
   "id": "albamonte",
-  "file": "Milanesa.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo albamonte-ristorante1500.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/albamonte-ristorante1500.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/albamonte-ristorante",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "alvear-roof-bar",
@@ -1286,8 +1319,15 @@
  },
  {
   "id": "bebop-club",
-  "file": "Dynacord PowerMate 600 powered mixer & trumpet (brass instrument, trumpet, electronics, audio, equipment) (2015-09-25 21.14.30 by hpgruesen @PIXNIO 251311).jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo bebop980.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/bebop980.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/bebop-club",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "bocanada",
@@ -1301,8 +1341,14 @@
  },
  {
   "id": "burgio",
-  "file": "Pizza-napoletana.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo p980_burgio.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_burgio.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/burgio",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "cafe-berlin",
@@ -1311,13 +1357,26 @@
  },
  {
   "id": "campo-golf-ciudad",
-  "file": "Bondues vue golf ciel.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo campo_de_golf_1200_c.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/campo_de_golf_1200_c.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/campo-de-golf-de-la-ciudad",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "centro-cultural-matienzo",
-  "file": "Puppet Showplace Theater stage - June 2021.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo centro_cultural_matienzo_980.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/centro_cultural_matienzo_980.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-matienzo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "cerveceria-unterturkheim",
@@ -1391,8 +1450,14 @@
  },
  {
   "id": "el-fortin",
-  "file": "Pizza Tradición Napolitana.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo p980_elfortin.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_elfortin.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-fort%C3%ADn",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "el-globito",
@@ -1401,8 +1466,14 @@
  },
  {
   "id": "el-imparcial",
-  "file": "Milanesa gigante.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo restaurante-el-Imparcial1500x610.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/restaurante-el-Imparcial1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-imparcial",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "el-obrero",
@@ -1420,8 +1491,15 @@
  },
  {
   "id": "el-puentecito",
-  "file": "Milanesa napolitana argentina (21565).jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo el_puentecito_1200.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/el_puentecito_1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-puentecito",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "el-querandi",
@@ -1435,8 +1513,14 @@
  },
  {
   "id": "el-tropezon",
-  "file": "Food on Mallorca 01.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo restaurante-el-tropezon1500-2.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/restaurante-el-tropezon1500-2.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-tropezon",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "floreria-atlantico",
@@ -1501,8 +1585,15 @@
  },
  {
   "id": "la-mezzetta",
-  "file": "Pizza Margherita ().JPG",
-  "ilustrativa": true
+  "file": "GCBA Turismo p980_lamezzeta.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_lamezzeta.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-mezzetta",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "la-morena",
@@ -1521,8 +1612,15 @@
  },
  {
   "id": "la-ventana",
-  "file": "Musikinstrumenten-Museum Berlin - Bandonion mit Registerschaltung - 1108912.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo la-ventana-tango-show-1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/la-ventana-tango-show-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/la-ventana",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "la-viruta",
@@ -1540,8 +1638,15 @@
  },
  {
   "id": "madero-tango",
-  "file": "Chemnitzer concertina Pearl Queen, Anglo-German concertina Bastari Stagi, bandoneon.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo madero-tango-2-1500x610.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/madero-tango-2-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/madero-tango",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "mandarine-park",
@@ -1576,8 +1681,14 @@
  },
  {
   "id": "pirilo",
-  "file": "Pizza Margherita ピザ・マルゲリータ.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo p980_pirilo.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_pirilo.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/pirilo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "presidente-bar",
@@ -1610,11 +1721,6 @@
  {
   "id": "salon-marabu",
   "file": "Buenos Aires - Classic tango dance ballroom - 6334.jpg",
-  "ilustrativa": true
- },
- {
-  "id": "salon-pueyrredon",
-  "file": "A close-up view of an electric guitar amplifier showcasing its controls and lights.jpg",
   "ilustrativa": true
  },
  {
@@ -1663,8 +1769,15 @@
  },
  {
   "id": "torquato-tasso",
-  "file": "Bandoneon.jpg",
-  "ilustrativa": true
+  "file": "GCBA Turismo tasso_980_.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/tasso_980_.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-torquato-tasso",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
  },
  {
   "id": "tres-monos",
@@ -3111,5 +3224,612 @@
   "id": "bar-invernadero",
   "file": "Biblioteca-nacional-de-argentina.jpg",
   "position": "top"
+ },
+ {
+  "id": "teatro-astros",
+  "file": "GCBA Turismo teatro-astros-escenario1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/teatro-astros-escenario1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-astros",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "los-inmortales",
+  "file": "GCBA Turismo p980_losinmortales.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_losinmortales.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/los-inmortales",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-palacio-de-la-pizza",
+  "file": "GCBA Turismo p980_elpalaciodelapizza.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_elpalaciodelapizza.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-palacio-de-la-pizza",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "mercado-soho",
+  "file": "GCBA Turismo mercado-soho-1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/mercado-soho-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-soho",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "mercado-san-nicolas",
+  "file": "GCBA Turismo mercado-san-nicolas-2023-cartel-1500x610.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/mercado-san-nicolas-2023-cartel-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-de-san-nicolas",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "la-casa-de-d10s",
+  "file": "GCBA Turismo lacasadedios-d10s-1500x610-02.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/lacasadedios-d10s-1500x610-02.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/la-casa-de-d1os",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "teatro-politeama",
+  "file": "GCBA Turismo teatropoliteama1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/teatropoliteama1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-politeama",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "doppelganger",
+  "file": "GCBA Turismo 980_Doppelganger.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/980_Doppelganger.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/doppelg%C3%A4nger",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "oviedo-restaurante",
+  "file": "GCBA Turismo restaurante-oviedo-salon1500.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/restaurante-oviedo-salon1500.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/restaurante-oviedo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "il-matterello",
+  "file": "GCBA Turismo _ilmatterello_1200.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/_ilmatterello_1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/il-matterello",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "marcelo-restaurante",
+  "file": "GCBA Turismo marcelo-cocina-italiana1500x610-fachada.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/marcelo-cocina-italiana1500x610-fachada.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/marcelo-restaurante",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "tancat",
+  "file": "GCBA Turismo tancat-salon-1500x610.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/tancat-salon-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/tancat",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-mirasol-de-boedo",
+  "file": "GCBA Turismo el-mirasol-boedo-1500x610.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/el-mirasol-boedo-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mirasol-de-boedo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "gran-pizzeria-jose",
+  "file": "GCBA Turismo p980_granpizzeriajose.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_granpizzeriajose.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/gran-pizzer%C3%ADa-jos%C3%A9",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "anasagasti",
+  "file": "GCBA Turismo Anasagasti.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/Anasagasti.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/anasagasti",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "lo-de-jesus",
+  "file": "GCBA Turismo lodejesus1200.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/lodejesus1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/lo-de-jes%C3%BAs",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-pobre-luis",
+  "file": "GCBA Turismo el_pobre_luis_parrilla_980.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/el_pobre_luis_parrilla_980.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-pobre-luis",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-secretito",
+  "file": "GCBA Turismo el_secretito_parrilla_980.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/el_secretito_parrilla_980.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-secretito",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "don-zoilo",
+  "file": "GCBA Turismo parrilla_don_zoilo_980_salon.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/parrilla_don_zoilo_980_salon.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/don-zoilo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-trebol-1969",
+  "file": "GCBA Turismo p980_eltrebol_generica_0.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_eltrebol_generica_0.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-trebol",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "pizzeria-san-antonio",
+  "file": "GCBA Turismo p980_sanantonio.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_sanantonio.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/san-antonio",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "arthaus-central",
+  "file": "GCBA Turismo arthaus1500x610.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/arthaus1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/arthaus",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "margen-del-mundo-museo-periodismo",
+  "file": "GCBA Turismo margendelmundo980_2.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/margendelmundo980_2.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/margen-del-mundo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "centro-cultural-luzuriaga",
+  "file": "GCBA Turismo luzuriaga_club_social_1200.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/luzuriaga_club_social_1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-luzuriaga",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "auditorio-de-belgrano",
+  "file": "GCBA Turismo auditorioDeBelgrano1500x610.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/auditorioDeBelgrano1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/auditorio-de-belgrano",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-camarin-de-las-musas",
+  "file": "GCBA Turismo elcamarindelasmusas-teatro-1500x610.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/elcamarindelasmusas-teatro-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-camar%C3%ADn-de-las-musas",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "nd-ateneo-teatro",
+  "file": "GCBA Turismo teatrondateneo-1500x610-butacas.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/teatrondateneo-1500x610-butacas.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/nd-ateneo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "happening",
+  "file": "GCBA Turismo happening1500x610.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/happening1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/happening",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "chacarerean-teatre",
+  "file": "GCBA Turismo chacarerean-teatro-telonazul-1500x610.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/chacarerean-teatro-telonazul-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/chacarerean-teatre",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "sorrento",
+  "file": "GCBA Turismo sorrento-puerto-madero-1500x610-vista.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/sorrento-puerto-madero-1500x610-vista.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/sorrento-0",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "museo-el-angel",
+  "file": "GCBA Turismo museo-el-angel-san-telmo-1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/museo-el-angel-san-telmo-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-el-angel",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "feria-plaza-julio-cortazar",
+  "file": "GCBA Turismo arte_plaza_cortazar_serrano_1200.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/arte_plaza_cortazar_serrano_1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-plaza-julio-cortázar",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "mural-frida-kahlo-palermo",
+  "file": "GCBA Turismo mural-frida-1500x610.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/mural-frida-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/article/atracciones-gratuitas-circuito-emergente",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "parque-deportivo-costanera-norte",
+  "file": "GCBA Turismo parque-costanera-norte-1500x610.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/parque-costanera-norte-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-deportivo-costanera-norte",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "teatro-multiescena-cpm",
+  "file": "GCBA Turismo teatro-multiescena-butacas1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/teatro-multiescena-butacas1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-multiescena-cpm",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "teatro-gran-rivadavia",
+  "file": "GCBA Turismo teatro-gran-rivadavia1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/teatro-gran-rivadavia1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-gran-rivadavia",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "teatro-regina",
+  "file": "GCBA Turismo teatro-regina1500x610.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/teatro-regina1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-regina",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-simbolo",
+  "file": "GCBA Turismo bar_el_simbolo1200.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/bar_el_simbolo1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-s%C3%ADmbolo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "lo-de-mary",
+  "file": "GCBA Turismo bodegon_de_mary_almagro_1200.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/bodegon_de_mary_almagro_1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/lo-de-mary",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-gran-paraiso",
+  "file": "GCBA Turismo gran_paraiso_parrilla_1200.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/gran_paraiso_parrilla_1200.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/el-gran-paraiso",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "teatro-ciego",
+  "file": "GCBA Turismo teatro-ciego-fachada-1500x610.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/teatro-ciego-fachada-1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-ciego",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "smart-plaza-parque-patricios",
+  "file": "GCBA Turismo patio-gastronomico-smart-plaza-atardecer-patricios-1500x610-2023.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/patio-gastronomico-smart-plaza-atardecer-patricios-1500x610-2023.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/smart-plaza-patio-parque-patricios",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "siamo-nel-forno",
+  "file": "GCBA Turismo p980_siamonelforno.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_siamonelforno.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/siamo-nel-forno",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "el-cedron",
+  "file": "GCBA Turismo p980_cedron.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/p980_cedron.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-cedr%C3%B3n",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "rey-de-copas",
+  "file": "GCBA Turismo 980_reydecopas.jpg",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/980_reydecopas.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/rey-de-copas",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "estilo-campo",
+  "file": "GCBA Turismo estilocampo-fachada-1500.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/estilocampo-fachada-1500.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/estilo-campo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "mercado-bonpland",
+  "file": "GCBA Turismo mercado-bonpland-1500x610-cartelinterno.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/mercado-bonpland-1500x610-cartelinterno.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercado-bonpland",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "gala-tango",
+  "file": "GCBA Turismo galatango.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/galatango.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/gala-tango",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "cafe-tabac",
+  "file": "GCBA Turismo Tabac_200411_298.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/Tabac_200411_298.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-tabac",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "le-caravelle",
+  "file": "GCBA Turismo Le Carabelle.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/Le%20Carabelle.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/gastronomico/confiteria-le-caravelle",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "verne",
+  "file": "GCBA Turismo 980_verne.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/980_verne.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/verne-club",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "mercat-villa-crespo",
+  "file": "GCBA Turismo mercat-villa-crespo-salon1500x610.jpg",
+  "position": "right",
+  "externa": {
+   "url": "https://turismo.buenosaires.gob.ar/sites/turismo/files/mercat-villa-crespo-salon1500x610.jpg",
+   "page": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/mercat-villa-crespo",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Ente de Turismo de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "salon-pueyrredon",
+  "file": "A close-up view of an electric guitar amplifier showcasing its controls and lights.jpg",
+  "ilustrativa": true
  }
 ]

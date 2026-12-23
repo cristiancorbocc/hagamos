@@ -22,7 +22,11 @@ const GALERIA = process.argv.includes('--galeria');
 const SOLO = process.argv.find((a) => a.startsWith('--solo='))?.slice(7).split(',').filter(Boolean);
 const ARCHIVO = process.argv.find((a) => a.startsWith('--archivo='))?.slice(10);
 if (ARCHIVO && SOLO?.length !== 1) throw new Error('--archivo va con un solo lugar: --solo=<id>');
-const args = process.argv.slice(2).filter((a) => a !== '--galeria' && !a.startsWith('--solo=') && !a.startsWith('--archivo='));
+// --carpeta=<dir>: toma <dir>/<id>.jpg ya bajados (sitios que piden esperar entre visitas, 23/12/2026); va con --solo.
+const CARPETA = process.argv.find((a) => a.startsWith('--carpeta='))?.slice(10);
+if (CARPETA && !SOLO?.length) throw new Error('--carpeta va con --solo=<ids>');
+const local = (id) => ARCHIVO ?? (CARPETA ? `${CARPETA}/${id}.jpg` : undefined);
+const args = process.argv.slice(2).filter((a) => a !== '--galeria' && !a.startsWith('--solo=') && !a.startsWith('--archivo=') && !a.startsWith('--carpeta='));
 // Los lugares con foto cedida (src/places/fotosCedidas.ts) no se tocan: la cedida gana sobre la de Commons.
 const CEDIDAS = new Set(fs.existsSync('src/places/fotosCedidas.ts') ? [...fs.readFileSync('src/places/fotosCedidas.ts', 'utf8').matchAll(/^ {2}"([^"]+)": \{/gm)].map((m) => m[1]) : []);
 const list = JSON.parse(fs.readFileSync(args[0], 'utf8')).filter((c) => !CEDIDAS.has(c.id));
@@ -32,9 +36,10 @@ const NAME = args[3] ?? 'PLACE_PHOTOS';
 
 /**
  * Foto de fuera de Commons (22/12/2026) con licencia libre declarada por su dueño: la web de la Ciudad (CC BY 2.5 AR) o
- * Flickr. Va en la lista como `externa: { url, page, author, license, licenseUrl }`: sin los cinco datos no se baja.
+ * Flickr. Los términos de la Ciudad (buenosaires.gob.ar/inicio/terminos-y-condiciones) nombran a turismo.buenosaires.gob.ar
+ * y licencian "todos sus contenidos" (leído el 23/12/2026). Va en la lista como `externa: { url, page, author, license, licenseUrl }`: sin los cinco datos no se baja.
  */
-const PAGINAS_EXTERNAS = /^https:\/\/((www\.)?buenosaires\.gob\.ar|www\.flickr\.com\/photos)\//;
+const PAGINAS_EXTERNAS = /^https:\/\/(((www|turismo)\.)?buenosaires\.gob\.ar|web\.archive\.org\/web\/\d+\/https?:\/\/(www\.)?turismo\.buenosaires\.gob\.ar|www\.flickr\.com\/photos)\//;
 async function bajarExterna(id, file, dest, position, { url, page, author, license, licenseUrl }) {
   if (!url || !author || !PAGINAS_EXTERNAS.test(page ?? '') || !/^https:\/\/creativecommons\.org\//.test(licenseUrl ?? '') || !/^(CC0|CC BY)/.test(license ?? '') || /NC|ND/.test(license)) {
     console.log('externa sin página, autor o licencia apta', id);
@@ -45,9 +50,9 @@ async function bajarExterna(id, file, dest, position, { url, page, author, licen
   // En una corrida general, si no se puede bajar y la foto ya está en el repo, queda la que está.
   let buf;
   try {
-    buf = ARCHIVO ? fs.readFileSync(ARCHIVO) : (await safeDownload(url, { headers: UA })).buf;
+    buf = local(id) ? fs.readFileSync(local(id)) : (await safeDownload(url, { headers: UA })).buf;
   } catch (e) {
-    if (ARCHIVO || SOLO || !fs.existsSync(dest)) throw e;
+    if (local(id) || SOLO || !fs.existsSync(dest)) throw e;
     console.log('no se pudo bajar, queda la que está:', id, e.message);
     return { file, author, license, licenseUrl, page };
   }

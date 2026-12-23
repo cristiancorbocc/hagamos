@@ -154,6 +154,20 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^visit caminito/, 'caminito', [1, 2]],
   [/^(museo )?miju\b/, 'miju-museo-imaginacion-y-juego', []],
   [/^bar notable el estano/, 'bar-el-estano-1880', []],
+  // Fotos de Turismo de la Ciudad (CC BY 2.5 AR, 23/12/2026).
+  [/^el camarin de las musas/, 'el-camarin-de-las-musas', []],
+  [/^auditorio de belgrano/, 'auditorio-de-belgrano', []],
+  [/^(club|centro) cultural matienzo/, 'centro-cultural-matienzo', []],
+  [/^la ventana$/, 'la-ventana', []],
+  [/^madero tango/, 'madero-tango', []],
+  [/^bebop club/, 'bebop-club', []],
+  [/^(centro cultural )?torquato tasso/, 'torquato-tasso', []],
+  [/^teatro ciego/, 'teatro-ciego', []],
+  [/^nd (ateneo|teatro)/, 'nd-ateneo-teatro', []],
+  [/^teatro (gran )?astros/, 'teatro-astros', []],
+  [/^teatro politeama/, 'teatro-politeama', []],
+  [/^teatro regina/, 'teatro-regina', []],
+  [/^multiescena/, 'teatro-multiescena-cpm', []],
 ];
 
 const fichaDe = (venue: string) => VENUE_FICHAS.find(([re]) => re.test(norm(venue)));
