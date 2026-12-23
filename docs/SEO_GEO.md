@@ -86,7 +86,7 @@ ni generado en masa sin valor. Detalle completo en `.claude/agents/analista-seo-
 
 - **Canibalización (11/12/2026):** una página por intención de búsqueda; los grupos y la decisión de cada uno viven en `content/seo/canibalizacion.md`. Una guía que repite a otra página se fusiona con 301 (`BLOG_REDIRECCIONES` en `functions/_middleware.ts`) o se diferencia en título, h1 e intro.
 
-- Fichas de agenda vencidas (11/12/2026, #14): se quedan abiertas 45 días (`content/curaduria/terminadas.json`, tope 40), con "Ya terminó" y "Lo que sigue de este tipo"; no van al sitemap. Detalle en `DECISIONS.md`.
+- Fichas de agenda vencidas (11/12/2026, #14): se quedan abiertas 45 días (`content/curaduria/terminadas.json`, tope 40), con "Ya terminó" y "Lo que sigue de este tipo"; no van al sitemap. Dentro del tope van primero las que traen gente (clics y sesiones); la que sale redirige con 301 a `/agenda/este-finde` (`content/curaduria/retiradas.json`, 23/12/2026). Detalle en `DECISIONS.md`.
 
 ## 7. Panel de citas en IAs (GEO-03, 12/12/2026)
 

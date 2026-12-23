@@ -155,6 +155,12 @@ const redirecciones = { ...server.AGENDA_REDIRECCIONES };
 for (const e of server.ENDED_EVENTS) if (!terminadas.includes(e)) redirecciones[e.id] ??= aliasAgenda[e.id].destino;
 // Y los findes que ya pasaron van al que viene, en vez de dar 404 (22/12/2026).
 for (const slug of server.findesPasados(today)) redirecciones[slug] ??= 'este-finde';
+// Lo que tuvo ficha y ya no la tiene (tope, 45 días o salió de los datos) tampoco da 404 (23/12/2026).
+const retiradas = ['retiradas', 'terminadas'].flatMap((n) => JSON.parse(readFileSync(`content/curaduria/${n}.json`, 'utf8')));
+for (const r of retiradas) {
+  const id = typeof r === 'string' ? r : r.id;
+  if (!conFicha.has(id)) redirecciones[id] ??= 'este-finde';
+}
 const redireccionesFile = join(dist, server.AGENDA_REDIRECCIONES_PATH.slice(1));
 mkdirSync(dirname(redireccionesFile), { recursive: true });
 writeFileSync(redireccionesFile, `${JSON.stringify(redirecciones, null, 1)}

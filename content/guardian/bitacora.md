@@ -6,6 +6,10 @@ Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y po
 - La corrida de las 06:45 UTC falló por «Salas con datos propios: robots.txt no deja leerla». Bebop Club no lo prohíbe (su robots.txt permite todo): no contestó al robot esa noche y el importador lo informaba como prohibición. La corrida de las 14:29 UTC la leyó (30 planes).
 - Arreglo: un reintento del robots.txt y mensaje propio («robots.txt no se pudo leer (…)», sigue en rojo); la prohibición real cuenta como rechazo (aviso solo si está anotada). Complejo Teatral y Entradas BA pasan a "ok"; AllAccess sigue en "bloquea" (volvió a dar 403 a las 14:36).
 
+## Guardián (2026-12-23, 2) — ficha con tráfico en 404 (nube)
+- `/agenda/cur-corporum-solidorum-cierre-nora-fisch` daba 404: se borró a mano el 10/12, antes de existir `terminadas.json`. Restaurada junto con otras 11 con visitas; las que salen redirigen (`retiradas.json`).
+- Pendiente: `curador-agenda` sigue diciendo «sacá lo terminado»; lo borrado a mano redirige, pero pierde la ficha «Ya terminó».
+
 ## Guardián (2026-12-23) — miércoles (nube)
 - Reporte del robot (22/12): 2000 páginas, 1 problema: fuente 404 de `barbaro-bar` (infogastronomica). Re-verificado: Bárbaro Bar (Tres Sargentos 415, Retiro) sigue abierto y es Bar Notable; fuente cambiada a fondodeolla.com. 3 sin responder (virasoro-bar ETIMEDOUT; 2 de movistararena TypeError, repetidas): red, no se saca nada.
 - Volátiles: re-verificados y puestos al 23/12 Niceto Club, La Viruta, Thelonious y Temaikèn (agenda/horarios de diciembre 2026 en fuentes). Quedan del 02/12 (21 días, tope 25): La Catedral, Salón Canning, Kartódromo, Laser Games, Eureka, Re-Saltar, Paloko, Kayak Delta, Tecnópolis: sin fecha de 2026 confirmable hoy; hacerlos mañana.

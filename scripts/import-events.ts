@@ -88,7 +88,7 @@ import {
   type Falla,
   type ResultadoGate,
 } from '../src/events/qualityGate.ts';
-import { archivoDeTerminadas, impresionesPorFicha } from '../src/events/terminadas.ts';
+import { archivoDeTerminadas, idsRetirados, traficoPorFicha } from '../src/events/terminadas.ts';
 import { ESCAPADAS, type Escapada } from '../src/escapadas/escapadas.ts';
 import { esFallaGraveRuta, OBELISCO, quitarEscapada, revisarRuta } from '../src/escapadas/qualityGate.ts';
 
@@ -109,6 +109,8 @@ const direccionesFile = join(root, 'content', 'curaduria', 'barrios-direcciones.
 const fichasFile = join(root, 'content', 'curaduria', 'fichas-agenda.json');
 // Fichas de lo que terminó hace poco (propuesta #14, 11/12/2026): siguen abiertas con aviso (src/events/terminadas.ts).
 const terminadasFile = join(root, 'content', 'curaduria', 'terminadas.json');
+// Ids que tuvieron ficha y ya no: el build los redirige en lugar de dar 404 (23/12/2026).
+const retiradasFile = join(root, 'content', 'curaduria', 'retiradas.json');
 // Fichas de boleterías ya leídas (12/12/2026): cuándo y qué dio cada una, para leer primero lo nuevo (src/events/boleterias.ts).
 const leidasFile = join(root, 'content', 'curaduria', 'boleterias-leidas.json');
 // Último día en que cada fuente abierta se leyó bien (17/12/2026): lo usa el parte del orquestador (evaluarFuentesAgenda).
@@ -707,11 +709,24 @@ async function main(): Promise<void> {
   const fichasLeidas = leerJson(fichasFile);
   const { alias, nuevos: aliasNuevos } = aliasDelDia(aliasDeArchivo(aliasLeido), fichasDeArchivo(fichasLeidas), conPagina, today);
   // Lo que terminó hoy y salió de los datos (fuentes abiertas y curaduría) pasa al archivo de fichas terminadas, que
-  // suma lo de ayer, suelta lo que pasó los 45 días y tiene tope de 40 (primero lo que Google ya muestra). Lo que sigue vigente con el mismo id no entra.
+  // suma lo de ayer, suelta lo que pasó los 45 días y tiene tope de 40 (primero lo que trae gente). Lo que sigue vigente con el mismo id no entra.
   const terminadasLeidas = leerJson(terminadasFile);
   const terminadasNuevas = Array.isArray(terminadasLeidas) || terminadasLeidas === undefined
     ? archivoDeTerminadas(terminadasLeidas ?? [], [...existing, ...cur.descartados.map((d) => d.event)], today, [...events, ...cur.aprobados],
-      impresionesPorFicha(leerJson(join(root, 'content', 'analytics', 'latest.json')) ?? null))
+      traficoPorFicha(leerJson(join(root, 'content', 'analytics', 'latest.json')) ?? null))
+    : null;
+  // Todo lo que tuvo ficha (archivo de ayer, lo que salió hoy y la foto de ayer, que ve también lo borrado a mano).
+  const retiradasLeidas = leerJson(retiradasFile);
+  const retiradas = terminadasNuevas && (Array.isArray(retiradasLeidas) || retiradasLeidas === undefined)
+    ? idsRetirados(
+      retiradasLeidas ?? [],
+      [
+        ...((terminadasLeidas ?? []) as { id: string }[]).map((e) => e.id),
+        ...[...existing, ...cur.descartados.map((d) => d.event)].map((e) => e.id),
+        ...Object.keys(fichasDeArchivo(fichasLeidas)?.fichas ?? {}),
+      ],
+      [...events, ...cur.aprobados, ...terminadasNuevas],
+    )
     : null;
   // Con un archivo roto no se escribe nada de esto: ni se pisa la lista ni se pierde la foto con la que se compara.
   const aliasSano = aliasLeido !== null && fichasLeidas !== null;
@@ -726,6 +741,9 @@ async function main(): Promise<void> {
     }
     if (terminadasNuevas && JSON.stringify(terminadasNuevas) !== JSON.stringify(terminadasLeidas ?? [])) {
       writeFileSync(terminadasFile, `${JSON.stringify(terminadasNuevas, null, 2)}\n`);
+    }
+    if (retiradas && JSON.stringify(retiradas) !== JSON.stringify(retiradasLeidas ?? [])) {
+      writeFileSync(retiradasFile, `${JSON.stringify(retiradas)}\n`);
     }
     const bitacora = existsSync(bitacoraFile) ? readFileSync(bitacoraFile, 'utf8') : '';
     const conRepetidos = bitacoraConRepetidos(bitacora, ocultas, today);

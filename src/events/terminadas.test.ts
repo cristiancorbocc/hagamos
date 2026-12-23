@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loQueSigue, cuandoFue, descripcionTerminada } from './siguen';
-import { archivoDeTerminadas, impresionesPorFicha, terminada, terminadasConPagina, TERMINADAS_DIAS, TERMINADAS_MAX } from './terminadas';
+import { archivoDeTerminadas, idsRetirados, traficoPorFicha, RETIRADAS_MAX, terminada, terminadasConPagina, TERMINADAS_DIAS, TERMINADAS_MAX } from './terminadas';
 import { addDays, type AgendaEvent } from './importer';
 
 const TODAY = '2026-12-11';
@@ -99,7 +99,7 @@ describe('tope de fichas terminadas: primero lo que Google ya muestra (orquestad
   it('una ficha con impresiones no la saca una tanda más nueva que llena el tope', () => {
     const polo = vencida('tba-polo', '2026-12-05');
     const nuevas = Array.from({ length: TERMINADAS_MAX }, (_, i) => vencida(`nueva-${String(i).padStart(2, '0')}`, '2026-12-10'));
-    const imp = impresionesPorFicha({ searchConsole: { pages: [{ page: 'https://www.chehagamos.com/agenda/tba-polo', impressions: 1435 }] } });
+    const imp = traficoPorFicha({ searchConsole: { pages: [{ page: 'https://www.chehagamos.com/agenda/tba-polo', impressions: 1435 }] } });
     const archivo = archivoDeTerminadas([polo], nuevas, TODAY, [], imp);
     expect(archivo).toHaveLength(TERMINADAS_MAX);
     expect(archivo[0]?.id).toBe('tba-polo');
@@ -108,13 +108,35 @@ describe('tope de fichas terminadas: primero lo que Google ya muestra (orquestad
   });
 
   it('lee solo fichas de agenda con impresiones y tolera un latest.json raro', () => {
-    const imp = impresionesPorFicha({ searchConsole: { pages: [
+    const imp = traficoPorFicha({ searchConsole: { pages: [
       { page: 'https://www.chehagamos.com/agenda/tba-x', impressions: 10 },
       { page: 'https://www.chehagamos.com/lugares/y', impressions: 50 },
       { page: 'https://www.chehagamos.com/agenda/tba-z', impressions: 0 },
     ] } });
-    expect([...imp]).toEqual([['tba-x', 10]]);
-    expect(impresionesPorFicha(null).size).toBe(0);
-    expect(impresionesPorFicha({ searchConsole: { pages: 'x' } }).size).toBe(0);
+    expect([...imp]).toEqual([['tba-x', { visitas: 0, impresiones: 10 }]]);
+    expect(traficoPorFicha(null).size).toBe(0);
+    expect(traficoPorFicha({ searchConsole: { pages: 'x' } }).size).toBe(0);
+  });
+});
+
+describe('fichas con gente y fichas que salen (orquestador, 23/12/2026)', () => {
+  it('con el tope lleno, una con clics o sesiones le gana a las nuevas y a las que solo tienen impresiones', () => {
+    const corporum = vencida('cur-corporum', '2026-12-05');
+    const nuevas = Array.from({ length: TERMINADAS_MAX }, (_, i) => vencida(`nueva-${String(i).padStart(2, '0')}`, '2026-12-10'));
+    const trafico = traficoPorFicha({
+      searchConsole: { pages: nuevas.map((e) => ({ page: `https://www.chehagamos.com/agenda/${e.id}`, clicks: 0, impressions: 500 })) },
+      landings: [{ landingPage: '/agenda/cur-corporum', sessions: 6 }],
+    });
+    const archivo = archivoDeTerminadas([corporum], nuevas, TODAY, [], trafico);
+    expect(archivo).toHaveLength(TERMINADAS_MAX);
+    expect(archivo[0]?.id).toBe('cur-corporum');
+  });
+
+  it('recuerda lo que se quedó sin página; lo que la tiene sale de la lista; con tope', () => {
+    expect(idsRetirados(['a', 'vuelve', 7], ['b', 'a', 'con-pagina', '../x'], [{ id: 'vuelve' }, { id: 'con-pagina' }])).toEqual(['a', 'b']);
+    const muchas = Array.from({ length: RETIRADAS_MAX + 2 }, (_, i) => `t-${i}`);
+    const lista = idsRetirados(muchas, [], []);
+    expect(lista).toHaveLength(RETIRADAS_MAX);
+    expect(lista[0]).toBe('t-2');
   });
 });
