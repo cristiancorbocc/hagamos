@@ -62,7 +62,7 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 |---|---|---|
 | GitHub Actions | `.github/workflows/*.yml` | Agenda diaria 03:30, CI, subida a producción, publicación en redes, guardián, reportes, alarma por mail |
 | Rutinas de Claude en la nube | IDs `trig_…` en `ESTADO.md` (son de la cuenta de Claude del dueño) | Curadores (agenda, escapadas, gastronomía), SEO/GEO, mejora diaria, orquestador 11:30 y 23:30, redes. **Prompts completos: `docs/RUTINAS_NUBE.md`** |
-| Agentes | `.claude/agents/*.md` | Roles con instrucciones: curador-agenda, curador-escapadas, curador-gastronomico, analista-seo-geo, guardian-sitio, guardian-ux, orquestador (COO), social-media-manager y su equipo de redes |
+| Agentes | `.claude/agents/*.md` | Roles con instrucciones: curador-agenda, curador-escapadas, curador-gastronomico, analista-seo-geo, guardian-sitio, guardian-ux (dos tareas reales por día con `scripts/ux-tarea.mjs`; auditoría a fondo una vez por mes, `docs/AUDITORIA_UX_MENSUAL.md`), orquestador (COO), social-media-manager y su equipo de redes |
 | Skills | `.claude/skills/*/SKILL.md` | Criterios de cada tema (marca, contenido, lugares, UX, SEO, redes, video, seguridad) |
 | Worker de Cloudflare | `infra/reloj-redes/`, `infra/fichas/` | Reloj que dispara las redes a horario; formulario "Mejorar mi ficha" |
 | Tareas de Windows (solo esta compu) | `scripts/respaldo/respaldo-drive.ps1` | Respaldo diario al Google Drive del proyecto (23:00), sin `.git`; `sin-github.mjs` guarda lo que falta subir y `paquete-provincias.mjs` rehace el ZIP para replicar |

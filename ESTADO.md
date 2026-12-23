@@ -19,7 +19,7 @@ Horas de Buenos Aires (UTC−3).
 | 06:00 | Social Media Manager + equipo (arma la cola; escribe 48 h antes y cierra con `cobertura.mjs --horas 48 --estricto`) | Rutina nube `trig_01UVC7AjynJQFc7zD8p43qXM` | `content/social/cola/` |
 | 06:00 | Robot guardián (recorre producción) | Actions `guardian.yml` | `content/guardian/` (+ `visual.json`, `flujos.json`) |
 | 06:30 | Agente guardián (arregla lo roto) | Rutina nube `trig_01FbqQKzyR4YvgwYDAL3GqXv` | `content/guardian/bitacora.md` |
-| 07:15 | Guardián de UX/UI (una superficie por día, arreglos con test) | Rutina nube (`docs/AGENTES.md`) | `content/ux/bitacora.md` |
+| 07:15 | Guardián de UX/UI (dos tareas reales por día, arreglos con test); día 5 de cada mes 17:00, auditoría de UX a fondo (`docs/AUDITORIA_UX_MENSUAL.md`) | Rutina nube (`docs/AGENTES.md`) | `content/ux/bitacora.md` |
 | 08:00 | Reporte diario (incluye planes nuevos del día; el repo privado `hagamos-operacion` espera al 01/01 por los minutos gratis, dueño 10/12: «Yo no quiero pagar») | Actions `reporte-diario.yml` | aviso (issue) |
 | ~cada 1,5–2 h | **Alarma de robots**: aviso por robot caído, mail a chehagamos@gmail.com, la despacha el orquestador; el Worker también la pide en cada turno de redes | Actions `alarma.yml` | avisos con etiqueta `alarma` |
 | 08:30 | Contactos comerciales (Gmail solo lectura → planilla privada de Drive) | Tarea **local** `che-hagamos-contactos-comerciales` (compu y app abiertas) | planilla en Drive del dueño |

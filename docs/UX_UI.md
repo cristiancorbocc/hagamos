@@ -90,6 +90,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 23/12/2026 (dueño: «Dale, cambiá el guardián y dejá fija la auditoría mensual»): el guardián **no puntúa páginas: hace
+  tareas**. Dos por día de `content/ux/tareas.json` con `scripts/ux-tarea.mjs`, tocando solo lo que está a la vista; cuenta
+  toques, pantallas y trabas. Auditoría a fondo el 5 de cada mes (`docs/AUDITORIA_UX_MENSUAL.md`).
 - 23/12/2026 (UX-13; dueño: «Dale, arrancá con Lugares en el menú»): menú **Inicio · Ideas · Agenda · Lugares · Escapadas ·
   Juegos**. El Mapa es la segunda vista de Lugares: pestañas Lista y Mapa arriba de las dos páginas (`LugaresTabs`) y
   desplegable en la compu. Sigue en la portada, en el pie y en "Ver en el mapa".

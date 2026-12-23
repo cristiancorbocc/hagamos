@@ -1,0 +1,100 @@
+[
+  {
+    "id": "gratis-hoy-palermo",
+    "tarea": "Encontrar algo gratis para hoy en Palermo",
+    "desde": "/",
+    "logro": "ficha de una actividad gratis de hoy en Palermo, o un aviso claro de que no hay con alternativas",
+    "toques": 5
+  },
+  {
+    "id": "finde-con-chicos",
+    "tarea": "Encontrar un plan para el finde con un nene de 6 años y mandárselo a la pareja",
+    "desde": "/",
+    "logro": "ficha abierta y botón de mandar a la vista",
+    "toques": 5
+  },
+  {
+    "id": "cena-y-show",
+    "tarea": "Armar una salida para dos: algo para ver hoy a la noche y dónde comer cerca",
+    "desde": "/",
+    "logro": "salida armada con las dos paradas",
+    "toques": 5
+  },
+  {
+    "id": "bar-abierto-ahora",
+    "tarea": "Encontrar un bar abierto ahora cerca de San Telmo",
+    "desde": "/",
+    "logro": "ficha de un bar de San Telmo o alrededores",
+    "toques": 5
+  },
+  {
+    "id": "como-llegar",
+    "tarea": "Desde un plan que vino por WhatsApp, saber cómo llegar y a qué hora es",
+    "desde": "/lugares/malba",
+    "logro": "Cómo llegar a la vista y el horario o dónde confirmarlo",
+    "toques": 2
+  },
+  {
+    "id": "buscar-con-error",
+    "tarea": "Buscar \"teatro colom\" (mal escrito) y llegar a su ficha",
+    "desde": "/",
+    "logro": "ficha del Teatro Colón",
+    "toques": 3
+  },
+  {
+    "id": "buscar-pregunta",
+    "tarea": "Buscar \"qué hago el domingo si llueve\" y terminar con un plan bajo techo",
+    "desde": "/",
+    "logro": "un plan bajo techo abierto",
+    "toques": 4
+  },
+  {
+    "id": "guardar-y-volver",
+    "tarea": "Guardar dos planes y volver a encontrarlos en Mi lista",
+    "desde": "/",
+    "logro": "los dos planes en Mi lista",
+    "toques": 6
+  },
+  {
+    "id": "escapada-en-el-dia",
+    "tarea": "Encontrar una escapada para ir y volver en el día, a menos de 2 horas",
+    "desde": "/",
+    "logro": "ficha de la escapada con el tiempo de viaje a la vista",
+    "toques": 4
+  },
+  {
+    "id": "mapa-cerca",
+    "tarea": "Ver en el mapa qué hay en Recoleta y abrir un lugar",
+    "desde": "/",
+    "logro": "ficha de un lugar de Recoleta abierta desde el mapa",
+    "toques": 5
+  },
+  {
+    "id": "volver-sin-perder",
+    "tarea": "Filtrar la agenda, entrar a tres planes y volver cada vez sin perder los filtros",
+    "desde": "/agenda",
+    "logro": "los filtros y el lugar de la lista siguen igual",
+    "toques": 8
+  },
+  {
+    "id": "turista-en-ingles",
+    "tarea": "Turista que solo lee inglés: encontrar qué hacer esta semana",
+    "desde": "/en",
+    "logro": "una actividad de esta semana en inglés, sin caer en español sin aviso",
+    "toques": 3
+  },
+  {
+    "id": "jugar-entre-amigos",
+    "tarea": "Empezar un juego con amigos",
+    "desde": "/",
+    "logro": "primera pregunta o turno en pantalla",
+    "toques": 4
+  },
+  {
+    "id": "publicar-evento",
+    "tarea": "Alguien que organiza algo quiere publicarlo",
+    "desde": "/",
+    "logro": "primer paso del formulario abierto",
+    "toques": 4
+  }
+]

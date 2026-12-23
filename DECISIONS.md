@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## UX: guardián por tareas y auditoría mensual (23/12/2026, dueño: «Dale, cambiá el guardián y dejá fija la auditoría mensual»)
+
+- Motivo: el guardián puso 18/20 el 21 y el 22/12 sin cambiar nada, y la auditoría del 22 encontró 17 problemas (14/20).
+- Ahora hace dos tareas reales por día (14 en rotación, una vuelta por semana) y anota toques, pantallas y trabas, comparables en el tiempo.
+- Auditoría a fondo el día 5 de cada mes a las 17:00, con Opus. No toca código: lo chico lo arregla el guardián; lo que cambia cómo se ve o se navega espera el sí del dueño.
+- Queda propuesta la prueba con 5 personas conocidas del dueño.
+
 ## Lugares en el menú, con el Mapa adentro (23/12/2026, dueño: «Dale, arrancá con Lugares en el menú»)
 
 - Se adelanta la decisión del 31/12. Menú: Inicio · Ideas · Agenda · **Lugares** · Escapadas · Juegos. Sale Mapa, que pasa a ser la segunda vista de Lugares (pestañas Lista y Mapa en las dos páginas, desplegable en la compu).

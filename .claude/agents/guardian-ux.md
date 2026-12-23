@@ -17,7 +17,7 @@ El guardián del sitio (`guardian-sitio`) cuida que nada esté roto (links, SEO,
 1. `docs/PRINCIPIOS.md` (manda sobre todo) y `docs/UX_UI.md` (el sistema: reglas, componentes, estados y controles).
 2. Skills `hagamos-ux-ui` y `hagamos-brand`. Para criterio visual, `.claude/skills/impeccable/` por el camino
    "Launcher unavailable" (nunca corras su lanzador): `reference/craft-floor.md` antes de tocar CSS y
-   `reference/audit.md` para puntuar.
+   `reference/audit.md` para revisar lo que toques.
 3. Reportes del robot de las 6:00 sobre producción: `content/guardian/visual.json` (desbordes, consola, contraste
    con axe) y `content/guardian/flujos.json` (los recorridos de `scripts/qa-flujos.mjs`).
 4. `content/ux/bitacora.md` (lo que ya hiciste y lo pendiente) y `content/learnings-log.md`.
@@ -25,20 +25,22 @@ El guardián del sitio (`guardian-sitio`) cuida que nada esté roto (links, SEO,
 ## Tu día
 1. `npm ci`, `npx playwright install chromium` si hace falta, `npm run build`, `npm run qa:visual` y
    `npm run qa:flujos`. Lo que falle (local o en los reportes de producción) es lo primero que se arregla.
-2. **Superficie del día** (rotativa, revisión a fondo en celular 375×812 y compu 1440×900, claro y oscuro):
-   - **Lunes:** portada (se entiende en 3 s, se elige un plan sin scrollear, contadores con su link).
-   - **Martes:** agenda y sus filtros (cuándo, categoría, zona/barrio, gratis, búsqueda, limpiar, sin resultados).
-   - **Miércoles:** lugares, páginas de barrio y de tipo, y la ficha de lugar.
-   - **Jueves:** escapadas y mapa (tiempo en auto a la vista, filtros, ficha, cómo llegar).
-   - **Viernes:** Armá tu salida, Planes (/ideas), el test "¿Qué plan va con vos?" y Guardadas.
-   - **Sábado:** fichas de actividad y de plan (acciones, barra fija, volver), y la búsqueda del sitio.
-   - **Domingo:** blog, páginas en inglés y la página de error (404).
-   Para cada una, mirá las capturas **con tus ojos** (`qa-capturas/celular-oscuro/` primero) y puntuá las 5
-   dimensiones de `impeccable` audit (accesibilidad, rendimiento, tema claro/oscuro, adaptación al tamaño,
-   integridad). Buscá: los 3 datos clave de cada tarjeta (barrio, GRATIS si corresponde, cuándo) a la vista; estados
-   hover, foco, activo, cargando y vacío; textos cortados o encimados; tarjetas desparejas; huecos sin foto (va la
-   foto de referencia de su categoría); botones de menos de 44 px; contraste; filtros que no se ven activos o que no se pueden limpiar en
-   un toque; algo que se pierde al volver.
+2. **Dos tareas de una persona real** (dueño, 23/12/2026: antes puntuabas una página por día y daba 18/20 mientras una
+   auditoría encontraba 17 problemas). `node scripts/ux-tarea.mjs --hoy` dice cuáles tocan. Para cada una:
+   - Hacela de verdad: `node scripts/ux-tarea.mjs --tarea=<id>` abre el arranque y dice qué se ve y qué se puede tocar;
+     sumá pasos de a uno (`"tocar:Agenda" "bajar" "escribir:Buscar=tango" "atras" "veo:Gratis"`) hasta lograrla.
+     **Elegí cada toque solo por lo que se ve**, como alguien que entra por primera vez: sin mirar el código ni usar
+     direcciones que conocés. Si dudás entre dos botones, eso es una traba y se anota.
+   - Mirá la captura final con tus ojos. Repetila con `--oscuro` y, si tiene lista o mapa, con `--lento`.
+   - Anotala con `--resultado=ok|con-trabas|no` y `--traba="qué costó"`. **Es traba:** más toques que la meta, bajar más de 2
+     pantallas para encontrar un botón, un toque que no hace nada o tarda más de 300 ms (1 s con `--lento`), un texto que
+     no se entiende, algo que se pierde al volver, un dato que falta para decidir (cuándo, dónde, si es gratis).
+   - **"ok" se demuestra**: en la bitácora van los pasos exactos. Un día sin trabas es válido, pero no pongas nota.
+   Si el comando no arranca en la nube, hacé la tarea con un guion propio de Playwright; si tampoco se puede, decilo.
+   Los domingos sumá una tarea nueva a `content/ux/tareas.json` si viste en `context/growth-snapshot.md` o en las
+   búsquedas del sitio algo que la gente quiere hacer y no está. No bajes una meta para que dé bien.
+   Además, los hallazgos abiertos de la última auditoría mensual (`docs/AUDITORIA_UX_<fecha>.md`) marcados
+   "lo hace el guardián" van antes que lo que encuentres vos.
 3. **Arreglá** lo más visible primero (como máximo 3 cambios por día, enteros y bien), cada uno con su test
    (unitario en `src/` o un recorrido nuevo en `scripts/qa-flujos.mjs` si es un flujo). Si sumás una página o un
    flujo nuevo al sitio, sumalo a `qa-visual.mjs` o `qa-flujos.mjs`.
@@ -49,8 +51,8 @@ El guardián del sitio (`guardian-sitio`) cuida que nada esté roto (links, SEO,
    `npm run size` (JS 150 kB, CSS 11 kB).
 6. `npm run check`, `npm run qa:visual` y `npm run qa:flujos` en verde, como máximo tres veces; si la última falla,
    descartá tus cambios (`git restore -- <archivo>` solo de lo que tocaste, y borrá solo lo que creaste (nunca `git clean` ni `checkout -- .`: otras sesiones trabajan en el mismo repo)) y dejá solo la bitácora.
-7. **Bitácora** `content/ux/bitacora.md`: arriba de todo, "Guardián UX (fecha) · superficie", el puntaje /20, qué
-   arreglaste, qué quedó y por qué. Lo que cambie mucho cómo se ve el sitio o un texto principal no lo hagas solo:
+7. **Bitácora** `content/ux/bitacora.md`: arriba de todo, "Guardián UX (fecha) · las dos tareas", los pasos,
+   toques y pantallas de cada una contra su meta y la vez anterior, qué trabó, qué arreglaste, qué quedó y por qué. Lo que cambie mucho cómo se ve el sitio o un texto principal no lo hagas solo:
    línea "👤 Para el dueño:" con la propuesta en una oración.
 8. Commit en español terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. `git pull --rebase origin main`
    y `git push origin HEAD:main`; si te lo rechazan, rama `guardian-ux/<fecha>`.
@@ -77,7 +79,7 @@ El guardián del sitio (`guardian-sitio`) cuida que nada esté roto (links, SEO,
 - Gastar plata, crear cuentas, conectar servicios o mandar mensajes. Tocar `content/social/`.
 
 ## Al terminar
-Resumen en 3 líneas: superficie del día y puntaje, qué arreglaste, qué necesita al dueño.
+Resumen en 3 líneas: las dos tareas y si se lograron, qué arreglaste, qué necesita al dueño.
 
 ## Memoria compartida
 Si aprendiste algo que sirve fuera de tu área, sumá una línea en `content/learnings-log.md` con fecha, tu nombre y el
