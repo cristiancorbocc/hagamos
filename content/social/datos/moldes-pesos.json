@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-23",
  "metrica": "rendimiento por pieza",
- "observaciones": 54,
+ "observaciones": 55,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -11,9 +11,9 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.286,
+   "peso": 0.287,
    "n": 5,
-   "indice": 1.97,
+   "indice": 2,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -24,8 +24,8 @@
   },
   "mito-o-verdad": {
    "peso": 0.023,
-   "n": 2,
-   "indice": 0.87,
+   "n": 3,
+   "indice": 0.8,
    "estado": "explorar (pocos datos)"
   },
   "de-que-barrio": {
@@ -49,7 +49,7 @@
   "a-o-b": {
    "peso": 0.159,
    "n": 9,
-   "indice": 1.02,
+   "indice": 1.03,
    "estado": "explotar"
   },
   "barrio-que-no": {
@@ -61,11 +61,11 @@
   "sin-sufrir": {
    "peso": 0.167,
    "n": 9,
-   "indice": 1.08,
+   "indice": 1.09,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.18,
+   "peso": 0.179,
    "n": 10,
    "indice": 1.18,
    "estado": "explotar"
@@ -86,8 +86,8 @@
  "temas": {
   "Plan para hoy": {
    "n": 6,
-   "seguidores": 3.7,
-   "indice": 0.77
+   "seguidores": 3.8,
+   "indice": 0.78
   },
   "Escapadas": {
    "n": 3,
@@ -111,23 +111,23 @@
   },
   "Comer y beber": {
    "n": 4,
-   "seguidores": 2.7,
-   "indice": 0.84
+   "seguidores": 2.8,
+   "indice": 0.85
   },
   "Gratis": {
    "n": 6,
-   "seguidores": 12.5,
-   "indice": 1.8
+   "seguidores": 12.7,
+   "indice": 1.82
   },
   "Historia y datos": {
-   "n": 12,
-   "seguidores": 12.5,
-   "indice": 1.08
+   "n": 13,
+   "seguidores": 13,
+   "indice": 1.05
   },
   "Paseos": {
    "n": 12,
-   "seguidores": 13.8,
-   "indice": 1.17
+   "seguidores": 13.9,
+   "indice": 1.18
   },
   "Barrios": {
    "n": 1,
@@ -143,18 +143,18 @@
  "turnos": {
   "mañana": {
    "n": 13,
-   "seguidores": 10,
-   "indice": 0.85
+   "seguidores": 10.2,
+   "indice": 0.86
   },
   "tarde": {
-   "n": 16,
-   "seguidores": 13.8,
-   "indice": 0.93
+   "n": 17,
+   "seguidores": 14.3,
+   "indice": 0.91
   },
   "noche": {
    "n": 25,
-   "seguidores": 27.2,
-   "indice": 1.14
+   "seguidores": 27.5,
+   "indice": 1.15
   }
  }
 }

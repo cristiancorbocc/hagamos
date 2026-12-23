@@ -1,4 +1,4 @@
-# Cobertura de la cola (2026-12-23 12:08 de Buenos Aires)
+# Cobertura de la cola (2026-12-23 12:41 de Buenos Aires)
 
 > Lo escribe `node scripts/social/cobertura.mjs`. Regla del dueño (07/12/2026): todo turno de las próximas 24 h tiene su pieza lista y validada.
 
@@ -10,5 +10,5 @@ Listas: barrio-casa-rosada-kavanagh-congreso, duelo-sarmiento-plaza-dorrego, mit
 
 ## Reservas para feriados (próximos 30 días; mínimo 2 que validen)
 
-- 2026-12-25 (Navidad): 6 ok (barrio-casa-rosada-kavanagh-congreso, duelo-sarmiento-plaza-dorrego, mito-parque-las-heras, numeros-monumento-espanoles, parque-sin-sufrir-los-andes, rincon-iglesia-rusa-san-telmo)
-- 2027-01-01 (Año Nuevo): 6 ok (barrio-casa-rosada-kavanagh-congreso, duelo-sarmiento-plaza-dorrego, mito-parque-las-heras, numeros-monumento-espanoles, parque-sin-sufrir-los-andes, rincon-iglesia-rusa-san-telmo)
+- 2026-12-25 (Navidad): 5 ok (barrio-casa-rosada-kavanagh-congreso, duelo-sarmiento-plaza-dorrego, mito-parque-las-heras, numeros-monumento-espanoles, parque-sin-sufrir-los-andes)
+- 2027-01-01 (Año Nuevo): 5 ok (barrio-casa-rosada-kavanagh-congreso, duelo-sarmiento-plaza-dorrego, mito-parque-las-heras, numeros-monumento-espanoles, parque-sin-sufrir-los-andes)

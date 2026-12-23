@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-23T15:08:26.576Z",
+  "fetchedAt": "2026-12-23T15:41:30.529Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113175511566504",
+      "createdAt": "2026-12-23T15:39:56+0000",
+      "url": "https://www.facebook.com/reel/2165072084109631/",
+      "text": "¿Esto es Moscú? No: es la Iglesia Ortodoxa Rusa de San Telmo, con cinco cúpulas de estilo moscovita, frente al Parque Lezama.\nMonumento Histórico Nacional desde",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113098705566504",
       "createdAt": "2026-12-23T11:03:39+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-20T11:00:50+0000",
       "url": "https://www.facebook.com/reel/1757053882703201/",
       "text": "La Feria Artesanal de Plaza Francia, en Recoleta, funciona sábados, domingos y feriados.\nVidrio, plata, telar, cuero y metal, con los artesanos para charlar. Má",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122111827251566504",
-      "createdAt": "2026-12-20T01:02:52+0000",
-      "url": "https://www.facebook.com/reel/1755701162843319/",
-      "text": "El Rosedal un domingo, sin sufrir:\nocho mil rosales según la Ciudad, Jardín de los Poetas, puente blanco y el Patio Andaluz (regalo de Sevilla, 1929). Más plane",
       "reactions": 0,
       "comments": 0,
       "shares": 0

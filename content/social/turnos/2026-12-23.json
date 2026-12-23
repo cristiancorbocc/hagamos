@@ -1,19 +1,31 @@
 {
   "fecha": "2026-12-23",
-  "actualizado": "12:08",
+  "actualizado": "12:38",
   "piezas": {
     "2026-12-23": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "04:28"
+        "estado": "publicado",
+        "hora": "12:39"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "04:28"
+        "estado": "publicado",
+        "hora": "12:39"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "04:28"
+        "estado": "bandeja",
+        "hora": "12:39"
+      },
+      "historia": {
+        "estado": "publicado",
+        "hora": "12:41"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "12:39"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "12:39"
       }
     },
     "2026-12-23-3": {
@@ -103,7 +115,7 @@
       "general": {
         "estado": "fallo",
         "motivo": "falta el video public/redes/v/2026-12-23-9.mp4",
-        "hora": "12:08"
+        "hora": "12:38"
       },
       "instagram": {
         "estado": "pendiente",

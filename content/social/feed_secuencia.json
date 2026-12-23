@@ -980,21 +980,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T15:08:24.174Z"
+   "at": "2026-12-23T15:41:29.406Z"
   },
   {
    "stem": "2026-12-23",
    "date": "2026-12-23",
    "publishAt": "12:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": null,
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": "San Telmo",
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-22T18:10:00.177Z"
+   "estado": "publicada",
+   "at": "2026-12-23T15:41:29.379Z"
   },
   {
    "stem": "2026-12-23-9",
