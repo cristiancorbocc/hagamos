@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3678049,
-  "seconds": 38.8,
+  "bitrate": 3478834,
+  "seconds": 41.6,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "escapada-sin-auto",
     "musica": "Música: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T16:18:35.393Z",
+  "at": "2026-12-23T00:25:30.130Z",
   "ok": true,
   "problems": [],
-  "sha256": "c82ef8c4a3b41764ffaaaa309aaebd5cc9936d31d54b699b688a81dabf098aef"
+  "sha256": "1ffad00abb783ffe8050747dfe289c697599604710095bbb08cb6d3adf6b2536"
 }

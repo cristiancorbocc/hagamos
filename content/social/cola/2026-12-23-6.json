@@ -1,81 +1,86 @@
 {
- "date": "2026-12-23",
- "publishAt": "15:30",
- "pillar": "Paseos",
- "molde": "sin-sufrir",
- "estilo": "noche",
- "music": "ninguna",
- "youtube": {
-  "title": "Parque Micaela Bastidas, Puerto Madero, sin sufrir #Shorts",
-  "description": "Cómo cortar un miércoles en el Parque Micaela Bastidas, en Puerto Madero: tres plazas (del Huerto, de los Niños y del Sol) unidas por escaleras y caminos. Inaugurado en 2003. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #puertomadero #parques"
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "C",
-  "variante": "contraste-noche"
- },
- "link": "https://www.chehagamos.com/agenda/navidad",
- "piezaDelDueno": {
-  "aprobada": "2026-12-21",
-  "que": "Molde 10 «Cómo hacer X sin sufrir» (aprobado por el dueño el 13/12/2026), pieza guardada por la conversación de redes el 19/12: el Parque Micaela Bastidas.",
-  "musica": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas",
-  "https://turismo.buenosaires.gob.ar/en/atractivo/parque-micaela-bastidas"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "Micaela Bastidas sin sufrir",
-   "subtitle": "Puerto Madero"
+  "date": "2026-12-23",
+  "publishAt": "15:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Parque Micaela Bastidas, Puerto Madero, sin sufrir #Shorts",
+    "description": "Cómo cortar un miércoles en el Parque Micaela Bastidas, en Puerto Madero: tres plazas (del Huerto, de los Niños y del Sol) unidas por escaleras y caminos. Inaugurado en 2003. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #puertomadero #parques"
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-21",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» (aprobado por el dueño el 13/12/2026), pieza guardada por la conversación de redes el 19/12: el Parque Micaela Bastidas.",
+    "musica": "Música: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-micaela-bastidas",
+    "https://turismo.buenosaires.gob.ar/en/atractivo/parque-micaela-bastidas"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Micaela Bastidas sin sufrir",
+      "subtitle": "Puerto Madero"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Miércoles pesado? Cortalo en Puerto Madero, en el Parque Micaela Bastidas.\n\n1. Entrá por Vera Peñaloza.\n2. Recorré las tres plazas: la del Huerto, la de los Niños y la del Sol.\n3. Subí y bajá por las escaleras y los caminos que unen cada sector.\nDe yapa: lo diseñaron Néstor Magariños, Irene Joselevich y Graciela Novoa (2003).\n\nGuardalo y mandáselo a tu compañero de oficina. Más planes para estas fiestas: link en el perfil.\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #puertomadero #parques"
+  },
+  "facebook": {
+    "text": "¿Miércoles pesado? El Parque Micaela Bastidas, en Puerto Madero, tiene tres plazas unidas por escaleras y caminos: la del Huerto, la de los Niños y la del Sol. Guardalo para cortar la semana. Más planes para estas fiestas: https://www.chehagamos.com/agenda/navidad"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Micaela Bastidas sin sufrir",
+    "caption": "Miércoles pesado, no. Parque Micaela Bastidas, Puerto Madero. Guardalo.\nMás planes para estas fiestas: link en el perfil. #buenosaires #puertomadero #parques\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue",
+    "ancla": {
+      "stem": "2026-12-23",
+      "publishAt": "12:30",
+      "barrio": "San Telmo"
+    }
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-21"
+  },
+  "contexto": {
+    "dia_semana": "miércoles",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Miércoles pesado? Cortalo en Puerto Madero, en el Parque Micaela Bastidas.\n\n1. Entrá por Vera Peñaloza.\n2. Recorré las tres plazas: la del Huerto, la de los Niños y la del Sol.\n3. Subí y bajá por las escaleras y los caminos que unen cada sector.\nDe yapa: lo diseñaron Néstor Magariños, Irene Joselevich y Graciela Novoa (2003).\n\nGuardalo y mandáselo a tu compañero de oficina. Más planes para estas fiestas: link en el perfil.\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #puertomadero #parques"
- },
- "facebook": {
-  "text": "¿Miércoles pesado? El Parque Micaela Bastidas, en Puerto Madero, tiene tres plazas unidas por escaleras y caminos: la del Huerto, la de los Niños y la del Sol. Guardalo para cortar la semana. Más planes para estas fiestas: https://www.chehagamos.com/agenda/navidad"
- },
- "tiktok": {
-  "format": "video",
-  "title": "Micaela Bastidas sin sufrir",
-  "caption": "Miércoles pesado, no. Parque Micaela Bastidas, Puerto Madero. Guardalo.\nMás planes para estas fiestas: link en el perfil. #buenosaires #puertomadero #parques\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
- },
- "hilo": {
-  "serie": "radar-de-barrio",
-  "nombre": "Radar de Barrio",
-  "posicion": 3,
-  "total": 6,
-  "rol": "sigue"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-21"
- },
- "contexto": {
-  "dia_semana": "miércoles",
-  "franja": "tarde",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": false,
-  "finde_xl": false,
-  "dias_libres_restantes": 0,
-  "after_office_ok": true,
-  "clima_caba": null,
-  "mood_calendario": "semana",
-  "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-  "serie": "radar-de-barrio"
- }
 }
