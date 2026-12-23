@@ -3,6 +3,15 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-23 — curador gastronómico (corrida diaria)
+
+- **Sumados (0):** hoy no se sumó ninguno. Gardiner (Icónico, Costanera Rafael Obligado 6311, 1989): el Gobierno de la Ciudad (04/09/2026) y Canal26 (04/09/2026) abren hoy y coinciden, pero el barrio no cierra (la nota dice "Costanera Norte", OSM resuelve la calle en Belgrano/Palermo y no hay punto exacto del local); sin barrio ni coordenadas confiables no se carga. El Parrillón de Versalles y Acacia Negra (Versalles): ninguna fuente abierta da el año de apertura; Acacia Negra además tiene direcciones que no coinciden.
+- **Re-verificados (2):** La Cocina de Batata's (Floresta; Canal26 04/05/2026 y C5N, Gaona 4438) y El Ferroviario (Liniers; Canal26 11/10/2026 y C5N 15/04/2025, Reservistas Argentinos 219), abiertos hoy: `verified` 2026-12-23.
+- **Sin confirmar:** Corrales (Mataderos, Av. de los Corrales 6802): una nota de buscador dice que Broccolino lo da por cerrado (esa página da 403 y no se pudo abrir); enmataderos.com.ar lo lista sin estado ni fecha. Se deja con su fecha vieja y queda primero para mañana: buscar una fuente de 2026 que diga si abre o cerró.
+- **Salió:** nadie.
+- **Fuentes que fallaron:** Turismo BA (503), Cuisine & Vins (403), Broccolino (403), buenosairesconnect (nota de 2016).
+- **Candidatos para mañana (20):** sin cambios; primero Corrales (estado), Gardiner (resolver barrio con una fuente que lo diga), Los Maestros y Di Berni.
+
 ## 2026-12-22 — curador gastronómico (corrida diaria)
 
 - **Sumados (0):** hoy no se sumó ninguno: ningún candidato llegó a dos fuentes abiertas hoy con el dato completo. Los Maestros (Recoleta, pizzería emblemática APYCE 2026, abierta en 1941): La Nación (27/05/2026) y Canal26 abren y coinciden, pero Canal26 da dos sedes (Paraná 1249 y Uriburu 1305), Nominatim solo resuelve la calle y no hay forma de confirmar cuál sigue abierta; no se carga con la dirección dudosa. Di Berni: solo iProfesional (02/08/2025) abre; el Cronista de la lista es de otro bodegón. Gardiner: Turismo BA confirma dirección y horarios, pero no barrio ni sello en la página; su sitio sigue pidiendo anti-robot.
