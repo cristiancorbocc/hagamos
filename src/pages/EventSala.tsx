@@ -17,8 +17,8 @@ export function EventSala({ event: e }: { event: AgendaEvent }) {
           </Link>
         ) : (
           <a href={sala.fuente} target="_blank" rel="noopener noreferrer" data-ev="explore" data-ev-type="sala" data-ev-id={e.id} data-ev-label="ficha_sala_fuente">
-            Fuente: {new URL(sala.fuente!).hostname.replace(/^www\./, '')}
-            <span className="visually-hidden"> (se abre en otra pestaña)</span>
+            Ver la fuente
+            <span className="visually-hidden"> de cómo es el lugar (se abre en otra pestaña)</span>
           </a>
         )}
       </p>
