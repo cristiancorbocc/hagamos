@@ -1,11 +1,11 @@
 {
-  "guion": "45a95da7b8492e86",
+  "guion": "ec1af7296ec800e5",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 5421804,
-  "seconds": 29.8,
+  "bitrate": 5319929,
+  "seconds": 30.9,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "barrio-que-no",
     "musica": "Música: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T12:58:41.534Z",
+  "at": "2026-12-23T04:44:14.233Z",
   "ok": true,
   "problems": [],
-  "sha256": "47c39f52fffaba076719ed9a720e27ffb67d0dd326f928d63c701dad51128ab6"
+  "sha256": "520336d4253cc445fae831141a3527a1015fedd8ed785eaa426a415742cad59a"
 }

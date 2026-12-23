@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 3504706,
-  "seconds": 34.5,
+  "bitrate": 3584611,
+  "seconds": 38.9,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "sin-sufrir",
     "musica": "Música: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T22:21:44.993Z",
+  "at": "2026-12-23T04:44:31.382Z",
   "ok": true,
   "problems": [],
-  "sha256": "153fe61c723fefc2faf5a579f4b38a412cca2d12a471947f4f7da864508f99a7"
+  "sha256": "fa40bf01198c45ec0199442ba3e902ed677125d0d39349f365df0dd70e20735f"
 }

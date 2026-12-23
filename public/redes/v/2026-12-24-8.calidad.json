@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2827111,
-  "seconds": 37.6,
+  "bitrate": 3088156,
+  "seconds": 39.1,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "ciudad-numeros",
     "musica": "Música: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T21:54:02.340Z",
+  "at": "2026-12-23T04:47:09.725Z",
   "ok": true,
   "problems": [],
-  "sha256": "642e2ddb971e2f2098c3d5d921f2602ebde03b0a1fe72fa081a879ad0b7ebf15"
+  "sha256": "a1d108f9d941ee77fca223561a9916a64969e5dc744c89ff15fb381d47523739"
 }

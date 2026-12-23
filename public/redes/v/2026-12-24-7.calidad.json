@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 2987348,
-  "seconds": 48.4,
+  "bitrate": 3624762,
+  "seconds": 40.9,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "mito-o-verdad",
     "musica": "Música: «Run Amok», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T22:37:52.186Z",
+  "at": "2026-12-23T04:46:50.555Z",
   "ok": true,
   "problems": [],
-  "sha256": "c5638382d79b1dc75cdd67ff705468ff1e4530528139c62716831a6c3b8c88e9"
+  "sha256": "bd71dfbf84fdd5a0d93d5797b358242ebc2f57c5b57ddb7c19aa058706782f3a"
 }
