@@ -9,7 +9,7 @@
   "titulo": "Heroic Age",
   "credito": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+14%",
+ "rate": "+18%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
@@ -35,30 +35,30 @@
    "at": 0,
    "pad": 0.02,
    "gap": 0.25,
-   "texto": "¿Cuántas columnas tiene la Catedral Metropolitana, en Plaza de Mayo? ¡Doce! Simbolizan a los doce apóstoles."
+   "texto": "¿Cuántas columnas tiene la Catedral Metropolitana, en Plaza de Mayo? ¡Doce, como los apóstoles!"
   },
   {
    "k": "desg",
    "gap": 0.3,
-   "texto": "¿Y cuánto tardó en hacerse? Tres fechas: en 1593, una capilla de adobe; en 1752 empezó la obra definitiva; y en 1852 la completaron."
+   "texto": "Se hizo en tres fechas: en 1593 era una capilla de adobe, en 1752 empezó la obra definitiva y en 1852 la terminaron."
   },
   {
    "k": "dato",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "En 1877 reformaron una nave lateral para el mausoleo del general José de San Martín. Y desde 1942 es Monumento Histórico Nacional."
+   "texto": "En 1877 reformaron una nave para el mausoleo de José de San Martín, y desde 1942 es Monumento Histórico Nacional."
   },
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Y es la catedral de la ciudad: Jorge Bergoglio, el futuro papa Francisco, fue arzobispo de Buenos Aires desde 1998 hasta 2013."
+   "texto": "Y Jorge Bergoglio, el futuro papa Francisco, fue arzobispo acá desde 1998 hasta 2013."
   },
   {
    "k": "fin",
    "pad": 0.1,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Si pasás por la plaza este finde largo, contalas vos. Guardalo y contanos en los comentarios."
+   "texto": "Este finde largo, contalas vos y contanos en los comentarios."
   },
   {
    "k": "cierre",
@@ -297,19 +297,19 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Cuántas columnas tiene la Catedral Metropolitana, en Plaza de Mayo? ¡Doce! Y no es casualidad: simbolizan a los doce apóstoles."
+     "texto": "¿Cuántas columnas tiene la Catedral Metropolitana, en Plaza de Mayo? ¡Doce, como los doce apóstoles!"
     },
     {
      "k": "desg",
-     "texto": "Pero la obra tardó: en 1593 era una capilla de adobe, en 1752 empezó la construcción definitiva y en 1852 la completaron."
+     "texto": "Y su historia tiene tres fechas: en 1593 era una capilla de adobe, en 1752 arrancó la obra definitiva y en 1852 la terminaron."
     },
     {
      "k": "dato",
-     "texto": "Y en 1877 reformaron una nave lateral para el mausoleo del general José de San Martín. Desde 1942, además, es Monumento Histórico Nacional."
+     "texto": "En 1877 reformaron una nave para el mausoleo de José de San Martín, y desde 1942 es Monumento Histórico Nacional."
     },
     {
      "k": "otras",
-     "texto": "Es la catedral de la ciudad: Jorge Bergoglio, el futuro papa Francisco, fue arzobispo de Buenos Aires desde 1998 hasta 2013."
+     "texto": "Y Jorge Bergoglio, el futuro papa Francisco, fue arzobispo acá desde 1998 hasta 2013."
     },
     {
      "k": "fin",
