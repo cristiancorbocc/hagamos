@@ -1,0 +1,37 @@
+{
+ "fotos": {
+  "res": {
+   "medida": [
+    2400,
+    1734
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Reserva Ecológica Costanera Sur, 01.jpg"
+  },
+  "cin": {
+   "medida": [
+    2400,
+    1731
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Museo del Cine Pablo Ducrós Hicken entrada interior.JPG"
+  },
+  "mat": {
+   "medida": [
+    2400,
+    1599
+   ],
+   "autor": "User:Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Baile Feria Mataderos.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Marty Gots a Plan",
+  "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0",
+  "archivo": "Marty Gots a Plan"
+ }
+}
