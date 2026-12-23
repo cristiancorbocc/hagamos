@@ -4,8 +4,8 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 5480773,
-  "seconds": 29.6,
+  "bitrate": 4285945,
+  "seconds": 32.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
   "motorVoz": "edge",
@@ -18,8 +18,8 @@
     "molde": "se-termina",
     "musica": "Música: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T21:53:54.267Z",
+  "at": "2026-12-23T05:39:42.147Z",
   "ok": true,
   "problems": [],
-  "sha256": "3c10a0d8526dd3cf11a3d4e6dff6b8df6eb1e4b3ed29be932990c0f76cd2bd0a"
+  "sha256": "d536d538b0051dd63be43a3c79f3fb3afbea1496148edb11eb792ce33be5932c"
 }
