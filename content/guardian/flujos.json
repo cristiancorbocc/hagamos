@@ -1,7 +1,12 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-22T16:45:50.792Z",
+  "fecha": "2026-12-23T10:03:55.913Z",
   "results": [
+    {
+      "id": "primera-pantalla",
+      "nombre": "Celular: planes a la vista en Agenda y Lugares, Mi lista sin vacío falso, textos y filas en su lugar (UX-02 a UX-08)",
+      "ok": true
+    },
     {
       "id": "fecha-especial-acciones",
       "nombre": "Fecha especial: entra arriba y las acciones van en una fila sin WhatsApp repetido",
@@ -53,6 +58,11 @@
       "ok": true
     },
     {
+      "id": "escapadas-de-a-12",
+      "nombre": "Escapadas: arranca con 12, \"Mostrar más\" suma 12 y al volver de una ficha siguen abiertas (UX-16)",
+      "ok": true
+    },
+    {
       "id": "escapadas-sin-auto",
       "nombre": "Escapadas: \"Sin auto\" deja solo las que tienen tren, micro o bondi",
       "ok": true
@@ -60,6 +70,11 @@
     {
       "id": "mi-salida",
       "nombre": "Guardadas (antes Mi salida): guardar lugares, el acceso no tapa pestañas ni barra fija, panel y link para votar",
+      "ok": true
+    },
+    {
+      "id": "una-sola-puerta",
+      "nombre": "Armá tu salida es la puerta única: \"Elegí por mí\" y los atajos viven adentro, no en la portada (UX-12)",
       "ok": true
     },
     {

@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-22T16:38:10.768Z",
+ "generatedAt": "2026-12-23T09:55:38.473Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 384,
+ "seconds": 478,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
@@ -18,6 +18,11 @@
    "url": "https://www.virasorobar.com.ar/eventos.php",
    "what": "lugar virasoro-bar",
    "status": "error: ETIMEDOUT"
+  },
+  {
+   "url": "https://maipo.com.ar",
+   "what": "lugar teatro-maipo",
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
