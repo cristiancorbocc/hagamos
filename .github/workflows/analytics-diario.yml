@@ -58,6 +58,12 @@ jobs:
         env:
           GA_SA_KEY: ${{ secrets.GA_SA_KEY }}
         run: node scripts/indexacion.mjs
+      - name: Bajar reporte de Bing Webmaster
+        # Dueño, 23/12/2026 → content/analytics/bing.json. Sin el secreto no hace nada; nunca frena el reporte de analytics.
+        continue-on-error: true
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: node scripts/bing-report.mjs
       - name: Medir los minutos de Actions del mes
         # AUT-09: suma la duración de las corridas por workflow en content/orquestador/minutos.json (lo lee el parte del
         # orquestador). Nunca frena el reporte de analytics.

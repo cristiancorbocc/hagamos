@@ -26,7 +26,7 @@ export const SECRET_PATTERNS = [
   // Los tokens de TikTok para empresas no tienen prefijo propio: se frena el valor pegado al lado de su nombre.
   ['Clave de TikTok para empresas', /TIKTOK_EMPRESA_(SECRET|REFRESH_TOKEN)\s*[=:]\s*["']?[A-Za-z0-9._~-]{16,}/],
   // Claves sin prefijo propio: se frena el valor pegado al lado de su nombre (no ${{ secrets.X }} ni $X).
-  ['Clave de los robots junto a su nombre', /\b(CLOUDFLARE_API_TOKEN|GH_SECRETS_TOKEN|FB_TOKEN|YT_REFRESH_TOKEN|THREADS_ACCESS_TOKEN|PINTEREST_REFRESH_TOKEN|PINTEREST_APP_SECRET|TIKTOK_REFRESH_TOKEN|TIKTOK_CLIENT_SECRET)\s*[=:]\s*["']?[A-Za-z0-9._~-]{20,}/],
+  ['Clave de los robots junto a su nombre', /\b(CLOUDFLARE_API_TOKEN|GH_SECRETS_TOKEN|FB_TOKEN|YT_REFRESH_TOKEN|THREADS_ACCESS_TOKEN|PINTEREST_REFRESH_TOKEN|PINTEREST_APP_SECRET|TIKTOK_REFRESH_TOKEN|TIKTOK_CLIENT_SECRET|BING_WEBMASTER_API_KEY)\s*[=:]\s*["']?[A-Za-z0-9._~-]{20,}/],
   ['Clave de Firecrawl', /\bfc-[a-f0-9]{32}\b/],
   ['Token de acceso de X', /\b\d{6,20}-[A-Za-z0-9]{35,50}\b/],
   ['Token de Pinterest', /\bpin[ar][._][A-Za-z0-9._-]{30,}/],

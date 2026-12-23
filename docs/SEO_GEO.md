@@ -10,6 +10,7 @@ acá corre solo: **no se le pregunta nada al dueño sobre SEO ni GEO** (solo pla
 |---|---|---|---|
 | 03:30 diario | Importa la agenda, aplica el Quality Gate y **publica siempre** (commit vacío si no hubo cambios): las páginas con fecha se rehacen todos los días | `.github/workflows/agenda-diaria.yml` | `content/events.json`, deploy de Cloudflare |
 | 04:30 diario | Baja GA4 y Search Console | `.github/workflows/analytics-diario.yml` | `content/analytics/latest.json` |
+| 04:30 diario | Baja Bing Webmaster: impresiones y clics por día, búsquedas y páginas de 28 días (dueño, 23/12/2026; secreto `BING_WEBMASTER_API_KEY`; las citas en Copilot no salen por la API) | `scripts/bing-report.mjs` | `content/analytics/bing.json` |
 | 04:30 diario | Qué busca la gente en el buscador del sitio (28 días, solo textos de ≥3 personas; se usa para guías y páginas solo con muestra de ≥400 personas y señal firme al 95 %; 21/12/2026) | `scripts/busquedas.mjs` | `content/analytics/busquedas.md` |
 | 04:30 diario | Páginas clave que dejan de aparecer en Google: impresiones por día e inspección de URLs (§ Alarma de indexación) | `scripts/indexacion.mjs` (reglas en `scripts/lib/indexacion.mjs`) | `content/analytics/indexacion.json`, parte del orquestador |
 | 10:00 diario | **Analista SEO/GEO**: auditoría técnica, datos de Search Console, control GEO, mejoras y publicación | Rutina nube `trig_0198rWHC3DmnDLxdpXJL9WSo` (rol: `.claude/agents/analista-seo-geo.md`) | `content/seo/prioridades.md`, `content/seo/auditoria.md` |
