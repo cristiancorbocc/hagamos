@@ -1,0 +1,36 @@
+{
+ "fotos": {
+  "c1": {
+   "medida": [
+    2400,
+    1597
+   ],
+   "autor": "Defensoría del Pueblo de la Ciudad de Buenos Aires",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "DefPuebloCABA - London City Bar Notable.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "JonySniuk",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Lámpara del bar London City.jpg"
+  },
+  "v1": {
+   "medida": [
+    2400,
+    1597
+   ],
+   "autor": "Defensoría del Pueblo de la Ciudad de Buenos Aires",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "DefPuebloCABA - Cafe Roma Bar Notable.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Killers",
+  "credito": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
