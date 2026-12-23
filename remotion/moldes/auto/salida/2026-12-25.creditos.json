@@ -29,12 +29,30 @@
   },
   "n4": {
    "medida": [
-    2400,
-    1627
+    2303,
+    1727
    ],
-   "autor": "Elemaki",
-   "lic": "CC BY 3.0",
-   "archivo": "Nacimiento BsAs.jpg"
+   "autor": "Fulviusbsas",
+   "lic": "Public domain",
+   "archivo": "SanMartinMausoleum.JPG"
+  },
+  "n5": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Jörn Wendland",
+   "lic": "Public domain",
+   "archivo": "Mausoleo de San Martin.jpg"
+  },
+  "n6": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Lars Curfs (Grashoofd)",
+   "lic": "CC BY-SA 3.0 nl",
+   "archivo": "Buenos Aires Metropolitan Cathedral Interior (2014).JPG"
   }
  },
  "musica": {
