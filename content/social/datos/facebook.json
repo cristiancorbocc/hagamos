@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-23T21:49:26.893Z",
+  "fetchedAt": "2026-12-23T23:43:24.708Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113276725566504",
+      "createdAt": "2026-12-23T23:42:14+0000",
+      "url": "https://www.facebook.com/reel/4802461413363702/",
+      "text": "Escapada sin auto: Brandsen, en tren.\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren a Chascomús, que para en Brandsen y Jeppener. Día de campo (sábado",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113258659566504",
       "createdAt": "2026-12-23T21:39:50+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-20T21:31:41+0000",
       "url": "https://www.facebook.com/reel/1847751886495585/",
       "text": "El Planetario Galileo Galilei, inaugurado en 1966, está en el Parque Tres de Febrero (Palermo).\nLas funciones y las entradas se miran en el sitio oficial. De ya",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112086937566504",
-      "createdAt": "2026-12-20T18:34:02+0000",
-      "url": "https://www.facebook.com/reel/1962815638032443/",
-      "text": "El Puente de la Mujer, de Santiago Calatrava, se inauguró en diciembre de 2001 en Puerto Madero:\n170 metros de largo y una parte central que gira 90 grados para",
       "reactions": 0,
       "comments": 0,
       "shares": 0
