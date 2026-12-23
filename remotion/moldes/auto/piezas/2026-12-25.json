@@ -1,0 +1,354 @@
+{
+ "stem": "2026-12-25",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "nombre": "Catedral Metropolitana",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Heroic Age",
+  "credito": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+14%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/catedral-metropolitana (oficial, leída 23/12/2026: «cuyas 12 columnas simbolizan a los doce apóstoles de Jesús»; la primera construcción, en 1593, fue una capilla de adobe; la construcción definitiva comenzó en 1752 y se completó en 1852; en 1877 el arquitecto Enrique Alberg reformó una nave lateral para dar lugar al mausoleo del general José de San Martín; en 1942 fue declarada Monumento Histórico Nacional; Jorge Bergoglio fue Arzobispo de Buenos Aires desde 1998 hasta su consagración como Sumo Pontífice, el 13 de marzo de 2013)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Catedral Metropolitana - Buenos Aires2.jpg"
+  },
+  "n2": {
+   "file": "Catedral Metropolitana - Buenos Aires.jpg"
+  },
+  "n3": {
+   "file": "Catedral de buenos aires.JPG"
+  },
+  "n4": {
+   "file": "Nacimiento BsAs.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuántas columnas tiene la Catedral Metropolitana, en Plaza de Mayo? ¡Doce! Simbolizan a los doce apóstoles."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "¿Y cuánto tardó en hacerse? Tres fechas: en 1593, una capilla de adobe; en 1752 empezó la obra definitiva; y en 1852 la completaron."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "En 1877 reformaron una nave lateral para el mausoleo del general José de San Martín. Y desde 1942 es Monumento Histórico Nacional."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Y es la catedral de la ciudad: Jorge Bergoglio, el futuro papa Francisco, fue arzobispo de Buenos Aires desde 1998 hasta 2013."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Si pasás por la plaza este finde largo, contalas vos. Guardalo y contanos en los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Turismo Buenos Aires",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 12,
+   "arriba": "LA CATEDRAL",
+   "tFin": "@intro:Doce",
+   "abajo": {
+    "t": "COLUMNAS EN LA FACHADA",
+    "en": "@intro:columnas"
+   },
+   "chip": {
+    "t": "¡EN PLAZA DE MAYO!",
+    "en": "@intro:Plaza"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n2"
+    }
+   ],
+   "mas": false
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 3,
+   "titulo": "CADA PUNTO: UNA FECHA",
+   "col": 3,
+   "p": 120,
+   "g": 24,
+   "partes": [
+    {
+     "n": 3,
+     "label": "FECHAS CLAVE",
+     "en": "@desg:Tres",
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "1593 CAPILLA DE ADOBE",
+       "en": "@desg:1593"
+      },
+      {
+       "t": "1752 OBRA DEFINITIVA",
+       "en": "@desg:1752"
+      },
+      {
+       "t": "1852 COMPLETADA",
+       "en": "@desg:1852"
+      }
+     ]
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "MONUMENTO",
+     "en": "@dato:Monumento"
+    },
+    {
+     "t": "DESDE 1942",
+     "en": "@dato:1942"
+    }
+   ],
+   "sello": {
+    "t": "MAUSOLEO 1877",
+    "en": "@dato:1877"
+   },
+   "nombre": {
+    "t": "SAN MARTÍN",
+    "en": "@dato:Martín"
+   },
+   "planos": [
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n3"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "ARZOBISPO DE BUENOS AIRES",
+   "nombres": [
+    {
+     "t": "BERGOGLIO",
+     "en": "@otras:Bergoglio"
+    },
+    {
+     "t": "1998",
+     "en": "@otras:1998"
+    },
+    {
+     "t": "2013",
+     "en": "@otras:2013"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.392
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n3"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿LAS CONTASTE?",
+    "SON DOCE"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántas columnas tiene la Catedral Metropolitana, en Plaza de Mayo? ¡Doce! Y no es casualidad: simbolizan a los doce apóstoles."
+    },
+    {
+     "k": "desg",
+     "texto": "Pero la obra tardó: en 1593 era una capilla de adobe, en 1752 empezó la construcción definitiva y en 1852 la completaron."
+    },
+    {
+     "k": "dato",
+     "texto": "Y en 1877 reformaron una nave lateral para el mausoleo del general José de San Martín. Desde 1942, además, es Monumento Histórico Nacional."
+    },
+    {
+     "k": "otras",
+     "texto": "Es la catedral de la ciudad: Jorge Bergoglio, el futuro papa Francisco, fue arzobispo de Buenos Aires desde 1998 hasta 2013."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Las contaste? Son doce. Contame en los comentarios."
+    },
+    {
+     "k": "cierre",
+     "texto": "Doce columnas para doce apóstoles. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántas columnas tiene la Catedral Metropolitana de Buenos Aires, en Plaza de Mayo? ¡Doce! Simbolizan a los doce apóstoles de Jesús."
+    },
+    {
+     "k": "desg",
+     "texto": "¿Y cuánto tardó en hacerse? Tres fechas: en 1593 fue una capilla de adobe; en 1752 empezó la construcción definitiva; y en 1852 la completaron."
+    },
+    {
+     "k": "dato",
+     "texto": "Con el tiempo, en 1877, reformaron una nave lateral para el mausoleo del general José de San Martín. Y desde 1942 es Monumento Histórico Nacional."
+    },
+    {
+     "k": "otras",
+     "texto": "Y es la catedral de la ciudad: Jorge Bergoglio, el futuro papa Francisco, fue arzobispo de Buenos Aires desde 1998 hasta 2013."
+    },
+    {
+     "k": "fin",
+     "texto": "Si pasás por la plaza este finde largo, contalas vos. Contanos en los comentarios y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-25",
+  "publishAt": "08:00",
+  "pillar": "Cultura",
+  "molde": "a-o-b",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿London City o Café Roma? Dos bares notables de Buenos Aires #Shorts",
+    "description": "Dos bares notables de Buenos Aires para el finde largo: el London City, en Avenida de Mayo (café desde 1954), contra el Café Roma, en La Boca (abierto desde 1905). ¿A o B? https://www.chehagamos.com/lugares/london-city\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #baresnotables"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/london-city",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-23",
+    "que": "Molde «A o B» (duelo): London City contra Café Roma, dos bares notables de Buenos Aires, para el finde largo.",
+    "musica": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/london-city",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-la-boca"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿London City o Café Roma?",
+      "subtitle": "Dos bares notables"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿London City o Café Roma? Dos bares notables de Buenos Aires para el finde largo, cero tibios.\n\nA: el London City, en Avenida de Mayo, café desde 1954 en un edificio de 1890. Julio Cortázar solía sentarse en sus mesas.\nB: el Café Roma, en La Boca, abierto desde 1905, con piso damero y ladrillo a la vista.\n\nComentá A o B. Y bancate los comentarios.\n\nMás bares notables en la guía: link en el perfil. Guardalo o mandáselo a quien siempre dice «no sé dónde tomar un café».\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #baresnotables #quehacer"
+  },
+  "facebook": {
+    "text": "¿London City o Café Roma? Uno sobre Avenida de Mayo (café desde 1954), el otro en La Boca (abierto desde 1905). Los dos son Bares Notables de la Ciudad. Contanos: ¿A o B? Más planes así: https://www.chehagamos.com/lugares/london-city\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿London City o Café Roma?",
+    "caption": "Dos bares notables, un solo bando. ¿A o B? Comentá.\nMás bares en la guía: link en el perfil. #buenosaires #baresnotables #quehacer"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-23"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 5,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "mañana",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  }
+}

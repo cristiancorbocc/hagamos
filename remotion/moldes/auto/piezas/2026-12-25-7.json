@@ -1,0 +1,527 @@
+{
+ "stem": "2026-12-25-7",
+ "molde": "de-que-barrio",
+ "tipo": "segmentos",
+ "componente": "barrio",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Overheat",
+  "credito": "Música: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/luna-park (oficial; leída 23/12/2026: barrio San Nicolás, Av. Eduardo Madero 420, nació el 5 de marzo de 1932, Monumento Histórico Nacional en 2007)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/luna-park (oficial; leída 23/12/2026: ficha en San Nicolás, nació en 1932, Monumento Histórico Nacional en 2007)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/facultad-de-derecho (oficial; leída 23/12/2026: barrio Recoleta, Figueroa Alcorta 2263, edificio de 1949, estilo dórico)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/facultad-de-derecho (oficial; leída 23/12/2026: barrio de Recoleta, edificio de 1949, estilo dórico)",
+  "https://www.derecho.uba.ar/institucional/rinstitucionales/asuntos_institucionales_guia_visitantes_01.php (oficial UBA; leída 23/12/2026: sede en Av. Pte. Figueroa Alcorta 2263)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/parroquia-inmaculada-concepci%C3%B3n (oficial; leída 23/12/2026: barrio de Belgrano, inspirado en el Panteón Romano de Agripa)",
+  "https://turismo.buenosaires.gob.ar/es/barrio-belgrano (oficial; leída 23/12/2026: la iglesia Redonda es un clásico del circuito 1 de Belgrano)",
+  "https://data.buenosaires.gob.ar/dataset/barrios (oficial; límites de barrios; comprobado por coordenadas el 23/12/2026: San Nicolás, Recoleta y Belgrano)"
+ ],
+ "fotos": {
+  "l1": {
+   "file": "Luna Park Desde Madero.jpg"
+  },
+  "f1": {
+   "file": "Faculdade de Direito da UBA.jpg"
+  },
+  "f2": {
+   "file": "Vista aérea de la Facultad de Derecho de la UBA 01.jpg"
+  },
+  "f3": {
+   "file": "Facultad de derecho de noche 1 - panoramio.jpg"
+  },
+  "r1": {
+   "file": "La Redonda.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿De qué barrio es? Van tres lugares porteños que casi todos ubican mal."
+  },
+  {
+   "k": "c1",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Arrancamos con el Luna Park."
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de San Nicolás. Nació en 1932 y es Monumento Histórico Nacional desde 2007."
+  },
+  {
+   "k": "c2",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Ahora, la Facultad de Derecho de la UBA."
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Recoleta. El edificio es de 1949 y su estilo es dórico."
+  },
+  {
+   "k": "c3",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Y cerramos con La Redonda, la iglesia de la Inmaculada Concepción."
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Belgrano. Se inspiró en el Panteón de Agripa, en Roma."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 4,
+   "texto": "Mandáselo a quien va a errar en todas."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más juegos porteños en chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 9.6,
+  "albus": "lupa",
+  "intro": {
+   "lineas": [
+    "¿DE QUÉ BARRIO ES?",
+    "CASI TODOS LO ERRAN"
+   ],
+   "tiempos": [
+    "@intro:De",
+    "@intro:casi"
+   ]
+  },
+  "items": [
+   {
+    "lugar": "EL LUNA PARK",
+    "opciones": [
+     "PUERTO MADERO",
+     "SAN NICOLÁS",
+     "MONSERRAT"
+    ],
+    "correcta": 1,
+    "geo": "San Nicolas",
+    "punto": [
+     -34.6021,
+     -58.3695
+    ],
+    "datos": [
+     "INAUGURADO EN 1932",
+     "MONUMENTO NACIONAL"
+    ],
+    "polaroid": {
+     "src": "@foto:l1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:l1"
+    },
+    "planos": [
+     {
+      "src": "@foto:l1",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.3
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.252
+      },
+      "credito": "@credito:l1"
+     },
+     {
+      "src": "@foto:l1",
+      "a": {
+       "x": 0.4,
+       "y": 0.55,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.52,
+       "w": 0.42
+      },
+      "credito": "@credito:l1"
+     },
+     {
+      "src": "@foto:l1",
+      "a": {
+       "x": 0.6,
+       "y": 0.45,
+       "w": 0.2
+      },
+      "b": {
+       "x": 0.6,
+       "y": 0.42,
+       "w": 0.168
+      },
+      "credito": "@credito:l1"
+     },
+     {
+      "src": "@foto:l1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.7
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.588
+      },
+      "credito": "@credito:l1"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tClave": "@v1:1932",
+    "tFin": "@c2",
+    "veredicto": "VERDAD",
+    "titular": [
+     "EL LUNA PARK"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "DERECHO UBA",
+    "opciones": [
+     "RETIRO",
+     "PALERMO",
+     "RECOLETA"
+    ],
+    "correcta": 2,
+    "geo": "Recoleta",
+    "punto": [
+     -34.5835,
+     -58.3921
+    ],
+    "datos": [
+     "EDIFICIO DE 1949",
+     "ESTILO DÓRICO"
+    ],
+    "polaroid": {
+     "src": "@foto:f1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.588
+     },
+     "credito": "@credito:f1"
+    },
+    "planos": [
+     {
+      "src": "@foto:f2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.3
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.252
+      },
+      "credito": "@credito:f2"
+     },
+     {
+      "src": "@foto:f1",
+      "a": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.42,
+       "w": 0.336
+      },
+      "credito": "@credito:f1"
+     },
+     {
+      "src": "@foto:f3",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:f3"
+     },
+     {
+      "src": "@foto:f2",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.7
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.588
+      },
+      "credito": "@credito:f2"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tClave": "@v2:1949",
+    "tFin": "@c3",
+    "veredicto": "VERDAD",
+    "titular": [
+     "LA FACULTAD DE DERECHO"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "LA REDONDA",
+    "opciones": [
+     "BELGRANO",
+     "NÚÑEZ",
+     "COLEGIALES"
+    ],
+    "correcta": 0,
+    "geo": "Belgrano",
+    "punto": [
+     -34.5628,
+     -58.4565
+    ],
+    "datos": [
+     "INSPIRADA EN ROMA",
+     "PANTEÓN DE AGRIPA"
+    ],
+    "polaroid": {
+     "src": "@foto:r1",
+     "a": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.7
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.42,
+      "w": 0.588
+     },
+     "credito": "@credito:r1"
+    },
+    "planos": [
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.35,
+       "w": 0.3
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.32,
+       "w": 0.252
+      },
+      "credito": "@credito:r1"
+     },
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.4,
+       "y": 0.4,
+       "w": 0.4
+      },
+      "b": {
+       "x": 0.4,
+       "y": 0.37,
+       "w": 0.336
+      },
+      "credito": "@credito:r1"
+     },
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.6
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.504
+      },
+      "credito": "@credito:r1"
+     },
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.7
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.588
+      },
+      "credito": "@credito:r1"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tClave": "@v3:Panteón",
+    "tFin": "@fin",
+    "veredicto": "VERDAD",
+    "titular": [
+     "LA REDONDA"
+    ],
+    "prueba": "colores"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN VA A ERRAR"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más juegos",
+    "porteños"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Te muestro tres lugares porteños que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "minBeats": 3,
+     "texto": "Arrancamos con el Luna Park, en la avenida Madero."
+    },
+    {
+     "k": "v1",
+     "minBeats": 5,
+     "texto": "Es de San Nicolás: nació en 1932 y es Monumento Histórico Nacional desde 2007."
+    },
+    {
+     "k": "c2",
+     "minBeats": 3,
+     "texto": "Ahora, la Facultad de Derecho de la UBA, en la avenida Figueroa Alcorta."
+    },
+    {
+     "k": "v2",
+     "minBeats": 5,
+     "texto": "Es de Recoleta: el edificio es de 1949 y su estilo es dórico."
+    },
+    {
+     "k": "c3",
+     "minBeats": 3,
+     "texto": "Y cerramos con La Redonda, la iglesia de la Inmaculada Concepción."
+    },
+    {
+     "k": "v3",
+     "minBeats": 5,
+     "texto": "Es de Belgrano, y se inspiró en el Panteón de Agripa, en Roma."
+    },
+    {
+     "k": "fin",
+     "minBeats": 2,
+     "texto": "Mandáselo a quien va a errar en todas."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Y vos, cuántas acertaste? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Van tres lugares porteños que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "texto": "Arrancamos con el Luna Park, en la avenida Madero."
+    },
+    {
+     "k": "v1",
+     "texto": "Es de San Nicolás. El Luna Park nació en 1932 en un predio que antes era del ferrocarril, y es Monumento Histórico Nacional desde 2007."
+    },
+    {
+     "k": "c2",
+     "texto": "Ahora, la Facultad de Derecho de la UBA, en la avenida Figueroa Alcorta."
+    },
+    {
+     "k": "v2",
+     "texto": "Es de Recoleta. El edificio de la Facultad de Derecho es de 1949, de estilo dórico, y queda sobre la avenida Figueroa Alcorta."
+    },
+    {
+     "k": "c3",
+     "texto": "Y cerramos con La Redonda, la iglesia de la Inmaculada Concepción."
+    },
+    {
+     "k": "v3",
+     "texto": "Es de Belgrano. La Redonda se inspiró en el Panteón de Agripa, en Roma, y es un clásico del circuito a pie por Belgrano."
+    },
+    {
+     "k": "fin",
+     "minBeats": 3,
+     "texto": "Mandáselo a quien va a errar en todas y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más juegos porteños en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

@@ -221,3 +221,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. "3 paseos gratis para las fiestas" (hoy 08:00): IG 442 de alcance y 18 compartidos en 3 h (promedio de 48 h: 152). Parcial.
 2. a-o-b de museos y teatros abajo: MALBA IG 113, TikTok 29, YouTube 28; Colón YouTube 30 (n=2). Bombonera sigue arriba (18 comentarios).
 3. El 25/12 no tiene piezas en la cola; el 24/12 manda 1 de 6 a `/agenda/navidad` (la regla pide 2).
+
+## 2026-12-23 (redes-datos, miércoles)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico; sin credenciales, datos del repo).
+1. "¿Mito o verdad?" y "¿Fragata o Corbeta?" arriba en TikTok (436 y 440 vistas, +60 %; promedio 273); "Kavanagh en números" abajo en IG (110, 0 interacciones; promedio 237).
+2. Sitio: 608 sesiones en 22 días (30,4 % de 2.000; proyección 914; necesita 155/día). Instagram trajo 27 personas, casi todas por la bio.
+3. El 25/12 sigue con 0 piezas en la cola.

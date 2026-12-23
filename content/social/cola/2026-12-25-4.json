@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-25",
+  "publishAt": "22:00",
+  "pillar": "Agenda",
+  "molde": "se-termina",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis que se terminan el 30 de diciembre #Shorts",
+    "description": "Sábado 26: Génesis, instalación textil en la Casa de la Cultura (San Nicolás). Domingo 27: mercado navideño del Parque de los Patricios. Miércoles 30: último día del mercado navideño del Parque Centenario (Caballito). Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Crusade», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-23",
+    "que": "Molde 1 «Se termina» aprobado por el dueño, armado solo en GitHub con la vara del comercial: 3 planes gratis que se terminan entre el 26 y el 30 de diciembre.",
+    "musica": "Música: «Crusade», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/genesis-casa-de-la-cultura",
+    "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-de-los-patricios",
+    "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-centenario"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis que se terminan",
+      "subtitle": "Del 26 al 30 de diciembre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Querés salir gratis y no sabés adónde? Tres planes que se terminan el 30 de diciembre.\n\nSábado 26: Génesis, una instalación tejida a dos agujas con etiquetas de bebidas recuperadas, en la Casa de la Cultura (San Nicolás).\nDomingo 27: mercado navideño en el Parque de los Patricios.\nMiércoles 30: último día del mercado navideño del Parque Centenario (Caballito).\n\nGuardalo y contame a cuál vas. Confirmalo en la fuente antes de ir. Más planes para Navidad: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Crusade», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres planes gratis que se terminan: Génesis en la Casa de la Cultura (sábado 26), el mercado navideño del Parque de los Patricios (domingo 27) y el último día del mercado navideño del Parque Centenario (miércoles 30). Contame a cuál vas. https://www.chehagamos.com/agenda/navidad"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis que se terminan",
+    "caption": "3 planes gratis que se terminan el 30 de diciembre. Guardalo. Más planes de Navidad: link en el perfil. #buenosaires #gratis #planes"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 5,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "noche",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-23"
+  }
+}

@@ -1,0 +1,337 @@
+{
+ "stem": "2026-12-25-4",
+ "molde": "se-termina",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Crusade",
+  "credito": "Música: «Crusade», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/genesis-casa-de-la-cultura (oficial, leída 23/12/2026: Génesis, instalación textil aérea de Mónica Casella, tejida a dos agujas con etiquetas de bebidas recuperadas, serie Multiverso; Casa de la Cultura, Av. de Mayo 575, San Nicolás; funciones el 23, 26, 28, 29 y 30 de diciembre a las 11 h; entrada libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-de-los-patricios (oficial, leída 23/12/2026: mercado navideño en el Parque de los Patricios, Av. Caseros al 3000, del 17 al 30 de diciembre, feriantes y emprendedores de las ferias de la Ciudad, regalos y comida; cerrado el 25; entrada libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-centenario (oficial, leída 23/12/2026: mercado navideño en el Parque Centenario, Av. Díaz Vélez al 4800, Caballito, del 17 al 30 de diciembre, cerrado el 25; entrada libre y gratuita)"
+ ],
+ "cierre": "Contame a cuál vas. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "QUE SE TERMINAN"
+  ],
+  "en": [
+   "Tres",
+   "terminan"
+  ],
+  "sello": "GRATIS",
+  "enSello": "diciembre",
+  "fecha": "SE TERMINAN · 26 AL 30 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Sábado",
+   "Domingo",
+   "Miércoles"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Contame a cuál vas",
+   "en los comentarios"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "cas1": {
+   "file": "Edificio \"La Prensa\" - Casa de la Cultura.jpg"
+  },
+  "pat1": {
+   "file": "ParqueDeLosPatricios-2.jpg"
+  },
+  "pat2": {
+   "file": "ParqueDeLosPatricios BuenosAires.jpg"
+  },
+  "cen1": {
+   "flickr": "26501182007"
+  },
+  "cen2": {
+   "flickr": "48596082016"
+  }
+ },
+ "dias": [
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "26",
+   "lugar": "Casa de la / Cultura",
+   "barrio": "San Nicolás",
+   "que": "Instalación Génesis",
+   "punto": [
+    -34.60843,
+    -58.37442
+   ],
+   "claves": [
+    "Cultura",
+    "Génesis"
+   ],
+   "evento": "cur-genesis-casa-de-la-cultura-casella",
+   "planos": [
+    {
+     "foto": "cas1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "cas1",
+     "a": {
+      "x": 0.5,
+      "y": 0.36,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.42,
+      "w": 0.62
+     }
+    },
+    {
+     "foto": "cas1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Parque / Patricios",
+   "barrio": "Parque Patricios",
+   "que": "Mercado navideño",
+   "punto": [
+    -34.63857,
+    -58.4071
+   ],
+   "claves": [
+    "Patricios",
+    "navideño"
+   ],
+   "evento": "cur-mercado-navideno-parque-patricios-2026",
+   "planos": [
+    {
+     "foto": "pat1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "pat2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "pat1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "30",
+   "lugar": "Parque / Centenario",
+   "barrio": "Caballito",
+   "que": "Mercado navideño",
+   "punto": [
+    -34.6068,
+    -58.4357
+   ],
+   "claves": [
+    "navideño",
+    "Centenario"
+   ],
+   "evento": "cur-mercado-navideno-parque-centenario-2026",
+   "planos": [
+    {
+     "foto": "cen1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "cen2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.34
+     }
+    },
+    {
+     "foto": "cen1",
+     "a": {
+      "x": 0.4,
+      "y": 0.45,
+      "w": 0.3
+     },
+     "b": {
+      "x": 0.4,
+      "y": 0.42,
+      "w": 0.25
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés salir gratis y no sabés adónde? Acá van tres planes que se terminan el 30 de diciembre."
+  },
+  {
+   "k": "sab",
+   "texto": "El sábado entrá a la Casa de la Cultura, en la Avenida de Mayo, y metete en Génesis, una instalación tejida a dos agujas con etiquetas de bebidas recuperadas."
+  },
+  {
+   "k": "dom",
+   "texto": "El domingo seguí en el Parque de los Patricios, con su mercado navideño: feriantes y emprendedores de las ferias de la Ciudad, para comer algo y buscar regalos."
+  },
+  {
+   "k": "mie",
+   "texto": "Y el miércoles es el último día del mercado navideño del Parque Centenario, en Caballito, así que no lo dejes para después."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis y tienen fecha."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
+  }
+ ],
+ "etiqueta": "GRATIS",
+ "total": [
+  "DESPUÉS",
+  "YA FUE"
+ ],
+ "remate": "LOS 3, GRATIS",
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Querés salir gratis en el finde largo y no sabés adónde? Tres planes se terminan el 30 de diciembre."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado entrá a la Casa de la Cultura, en la Avenida de Mayo, y mirá Génesis, la instalación que Mónica Casella tejió a dos agujas con etiquetas de bebidas recuperadas."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo seguí en el Parque de los Patricios, donde el mercado navideño junta feriantes y emprendedores de las ferias de la Ciudad."
+    },
+    {
+     "k": "mie",
+     "texto": "El miércoles cierra el mercado navideño del Parque Centenario, en Caballito, así que es tu última chance."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires en el finde largo? Acá van tres planes que se terminan el 30 de diciembre."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado podés ir a la Casa de la Cultura, en la Avenida de Mayo, a ver Génesis, la instalación textil de Mónica Casella: está tejida a dos agujas con etiquetas de bebidas recuperadas y forma parte de la serie Multiverso."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo seguí en el Parque de los Patricios, sobre la Avenida Caseros, donde el mercado navideño reúne feriantes y emprendedores de las ferias de la Ciudad, con puestos de regalos y comida."
+    },
+    {
+     "k": "mie",
+     "texto": "El miércoles es el último día del mercado navideño del Parque Centenario, en Caballito, que también tiene entrada libre."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine y suscribite."
+    }
+   ]
+  }
+ }
+}

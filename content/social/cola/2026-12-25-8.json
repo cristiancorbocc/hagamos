@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-25",
+  "publishAt": "20:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Costanera Norte en Navidad: la única avenida que da al río #Shorts",
+    "description": "Cómo caminar la Costanera Norte, entre Recoleta y Ciudad Universitaria, la única avenida de la Ciudad que da al río: carritos con choripanes y sándwiches de bondiola o asado, bancos de pescadores y un parque de deportes extremos con skatepark y luces LED solares. Hoy es feriado: mirá el horario de los carritos antes de ir. https://www.chehagamos.com/lugares/parque-deportivo-costanera-norte\n\nMúsica: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #costaneranorte #paseos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-deportivo-costanera-norte",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-23",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» (aprobado por el dueño el 13/12/2026): la Costanera Norte, entre Recoleta y Ciudad Universitaria, para la noche de Navidad.",
+    "musica": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/otros-establecimientos/costanera-norte",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-deportivo-costanera-norte"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Costanera Norte sin sufrir",
+      "subtitle": "Recoleta a Ciudad Universitaria"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Noche de Navidad sin plan? Caminá la Costanera Norte, junto al río.\n\nEs la única avenida de la Ciudad que da al río y va de Recoleta a Ciudad Universitaria.\n1. Arrancá en Recoleta y seguí por Palermo, con el río al lado.\n2. Parate en los carritos: choripanes y sándwiches de bondiola o asado.\n3. Pasá por los bancos de pescadores y mirá el río.\nDe yapa: el parque de deportes extremos tiene un skatepark de 2.500 m² y luces LED solares.\n\nOjo: hoy es feriado, mirá el horario de los carritos antes de ir. Guardalo y mandáselo a alguien sin plan. Más planes: link en el perfil.\n\nMúsica: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #costaneranorte #paseos"
+  },
+  "facebook": {
+    "text": "¿Noche de Navidad sin plan? La Costanera Norte, entre Recoleta y Ciudad Universitaria, es la única avenida de la Ciudad que da al río: carritos con choripanes y sándwiches de bondiola o asado, bancos de pescadores y un parque de deportes extremos. Hoy es feriado: mirá el horario de los carritos antes de ir. ¿Con quién la caminás? Más planes: https://www.chehagamos.com/lugares/parque-deportivo-costanera-norte"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Costanera Norte sin sufrir",
+    "caption": "¿Sabías que la Costanera Norte es la única avenida de la Ciudad que da al río? Hoy es feriado: mirá el horario de los carritos. ¿A quién arrastrás?\nMás planes: link en el perfil. #buenosaires #costaneranorte #paseos\n\nMúsica: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-23"
+  },
+  "contexto": {"dia_semana":"viernes","franja":"noche","es_feriado":true,"vispera_feriado":false,"finde_largo":true,"finde_xl":false,"dias_libres_restantes":2,"after_office_ok":false,"clima_caba":null,"mood_calendario":"finde-largo","angulo":"Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.","serie":"finde-en-caba"},
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 5,
+    "rol": "sigue"
+  }
+}

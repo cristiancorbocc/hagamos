@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-25",
+  "publishAt": "18:30",
+  "pillar": "Historia y datos",
+  "molde": "de-que-barrio",
+  "estilo": "noche",
+  "music": "ninguna",
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-23"
+  },
+  "youtube": {
+    "title": "¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts",
+    "description": "El Luna Park, la Facultad de Derecho de la UBA y La Redonda: ¿sabés en qué barrio está cada uno? Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-23",
+    "que": "Molde 5 «¿De qué barrio es?» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Luna Park, Facultad de Derecho de la UBA y La Redonda.",
+    "musica": "Música: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/luna-park",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/luna-park",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/facultad-de-derecho",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/facultad-de-derecho",
+    "https://www.derecho.uba.ar/institucional/rinstitucionales/asuntos_institucionales_guia_visitantes_01.php",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/parroquia-inmaculada-concepci%C3%B3n",
+    "https://turismo.buenosaires.gob.ar/es/barrio-belgrano",
+    "https://data.buenosaires.gob.ar/dataset/barrios"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿De qué barrio es?",
+      "subtitle": "Luna Park, Derecho y La Redonda"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿En qué barrio está el Luna Park? ¿Y la Facultad de Derecho de la UBA? ¿Y La Redonda?\n\n1. Luna Park: San Nicolás. Nació en 1932 y es Monumento Histórico Nacional desde 2007.\n2. Facultad de Derecho de la UBA: Recoleta. El edificio es de 1949 y su estilo es dórico.\n3. La Redonda, la iglesia de la Inmaculada Concepción: Belgrano. Se inspiró en el Panteón de Agripa, en Roma.\n\nMandáselo a quien va a errar en todas. Link en el perfil: más juegos porteños.\n\n#buenosaires #barriosporteños #sannicolas #recoleta #belgrano\n\nMúsica: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "¿En qué barrio está el Luna Park? En San Nicolás. ¿La Facultad de Derecho de la UBA? En Recoleta. ¿Y La Redonda, la iglesia de la Inmaculada Concepción? En Belgrano. Mandáselo a quien va a errar en todas. Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿De qué barrio es? Casi todos lo erran",
+    "caption": "¿De qué barrio es el Luna Park? ¿Y La Redonda? Contá cuántos errás. Link en el perfil: más juegos. #buenosaires #barriosporteños #porteños\n\nMúsica: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  }
+}

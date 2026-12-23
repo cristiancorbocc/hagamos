@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-25",
+  "publishAt": "15:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Puerto Madero, La Boca y Mataderos: 3 planes gratis #Shorts",
+    "description": "La Reserva Costanera Sur en Puerto Madero (viernes 25), El hombre mosca en el Museo del Cine de La Boca (sábado 26) y la Feria de Mataderos (domingo 27): tres planes gratis para el feriado. Confirmá días en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/navidad",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-23",
+    "que": "Molde 2 «Gratis y bueno» (aprobado por el dueño el 13/12/2026), armado solo en GitHub: Reserva Ecológica Costanera Sur, Museo del Cine (El hombre mosca) y Feria de Mataderos.",
+    "musica": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/en/article/costanera-sur-ecological-reserve",
+    "https://buenosaires.gob.ar/vicejefatura/reservas-ecologicas/reserva-ecologica-costanera-sur",
+    "https://linda.buenosaires.gob.ar/eventos/cineclub-infantil-el-hombre-mosca-safety-last",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis, uno por día",
+      "subtitle": "Feriado y fin de semana largo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Feriado, tres días libres y plata justa? Tres planes gratis, sin pagar entrada.\n\nViernes 25: la Reserva Ecológica Costanera Sur, en Puerto Madero: abre los feriados y tiene seis senderos entre cientos de especies de aves.\nSábado 26: El hombre mosca (1923) en el cineclub infantil del Museo del Cine, en La Boca, a las 16 h.\nDomingo 27: la Feria de Mataderos, con artesanías, comidas típicas y shows de folklore. Se suspende si llueve.\n\nGuardalo y contanos con cuál arrancás. Confirmá días en la fuente antes de ir. Más planes gratis para estas fiestas: link en el perfil.\n\n#buenosaires #gratis #planesgratis #quehacer\n\nMúsica: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "facebook": {
+    "text": "Tres planes gratis en Buenos Aires para el feriado: la Reserva Ecológica Costanera Sur en Puerto Madero (viernes 25), El hombre mosca en el Museo del Cine de La Boca (sábado 26 a las 16 h) y la Feria de Mataderos (domingo 27). ¿Con cuál arrancás? Más planes gratis: https://www.chehagamos.com/agenda/navidad"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis para el feriado",
+    "caption": "3 planes gratis para el feriado. Guardalo.\nMás planes gratis para estas fiestas: link en el perfil. #buenosaires #gratis #planesgratis\n\nMúsica: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 5,
+    "rol": "sigue"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-23"
+  },
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "tarde",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  }
+}
