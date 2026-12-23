@@ -1,0 +1,25 @@
+{
+  "guion": "8211e789336da40b",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3586015,
+  "seconds": 39.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-23",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-23T13:58:20.395Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "a9b8d8400459cb94371e53d467da2adc790884f1e7ede644c0089c0cacfbf409"
+}

@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "noche",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "Costanera Norte en Navidad: la única avenida que da al río #Shorts",
@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-naranja"
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/lugares/parque-deportivo-costanera-norte",
   "piezaDelDueno": {
@@ -57,12 +57,25 @@
     "por": "robot",
     "fecha": "2026-12-23"
   },
-  "contexto": {"dia_semana":"viernes","franja":"noche","es_feriado":true,"vispera_feriado":false,"finde_largo":true,"finde_xl":false,"dias_libres_restantes":2,"after_office_ok":false,"clima_caba":null,"mood_calendario":"finde-largo","angulo":"Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.","serie":"finde-en-caba"},
+  "contexto": {
+    "dia_semana": "viernes",
+    "franja": "noche",
+    "es_feriado": true,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 2,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
+    "serie": "finde-en-caba"
+  },
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 4,
-    "total": 5,
+    "posicion": 5,
+    "total": 6,
     "rol": "sigue"
   }
 }

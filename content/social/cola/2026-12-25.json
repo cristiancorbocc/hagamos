@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/lugares/plaza-de-mayo",
   "piezaDelDueno": {
@@ -74,7 +74,7 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 2,
-    "total": 5,
+    "total": 6,
     "rol": "sigue"
   }
 }
