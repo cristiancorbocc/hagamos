@@ -345,29 +345,6 @@
     "fetchedAt": "2026-12-10"
   },
   {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "days": [
-      "2026-12-13"
-    ],
-    "end": "2026-12-13",
-    "id": "cur-bingo-drag-binguisima-konex-2026",
-    "title": "Bingo Drag presenta Binguísima",
-    "description": "Bingo conducido por drag queens en el Konex: premios, humor y show en una tarde de domingo.",
-    "category": "Fiesta",
-    "venue": "Ciudad Cultural Konex",
-    "address": "Sarmiento 3131",
-    "barrio": "Balvanera",
-    "start": "2026-12-13",
-    "schedule": "Domingo 13 de diciembre: puertas a las 17.30 h y show a las 18.30 h.",
-    "sourceUrl": "https://www.cckonex.org/",
-    "sourceName": "Ciudad Cultural Konex",
-    "ticketUrl": "https://entradas.cckonex.org/event/bingusima",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-06"
-  },
-  {
     "id": "allaccess-1babtt4",
     "title": "CABALLEROS DE LA QUEMA",
     "description": "",
@@ -477,29 +454,6 @@
     "ticketUrl": "https://livepass.com.ar/events/jaf-en-cafe-berlin-2026-12-20-20-30-00-0300"
   },
   {
-    "id": "cur-bom-lali-miranda-movistar-arena",
-    "title": "BOM: Lali + Miranda! en el Movistar Arena",
-    "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
-    "category": "Música",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-17",
-    "end": "2026-12-17",
-    "days": [
-      "2026-12-17"
-    ],
-    "schedule": "Jueves 17 de diciembre, a las 21 h (hora tomada de la cuenta regresiva de la ficha oficial; la ficha suma 2 fechas más; confirmá en la fuente).",
-    "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
-    "sourceName": "Movistar Arena",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
-    "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
-  },
-  {
     "lat": -34.6285618,
     "lng": -58.3569582,
     "free": true,
@@ -605,31 +559,6 @@
     "sourceName": "Fernández Fierro",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-15"
-  },
-  {
-    "id": "cur-beatles-para-chicos-bebop",
-    "title": "Beatles para chicos, por Nube 9",
-    "description": "Las canciones de los Beatles en versión para chicos, al mediodía de los sábados en un club de jazz. Plan de familia para cantar juntos.",
-    "category": "Infantil",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-05",
-    "end": "2026-12-19",
-    "days": [
-      "2026-12-05",
-      "2026-12-12",
-      "2026-12-19"
-    ],
-    "schedule": "Sábados 5, 12 y 19 de diciembre a las 13.",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/aa7bf0df-00f6-4c17-87e7-107c6065cf17"
   },
   {
     "id": "cur-nadia-larcher-santiago-arias-vinilo",
@@ -857,5 +786,76 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-20",
     "ticketUrl": "https://livepass.com.ar/events/muestra-de-canto-2026-profesora-sofia-ieno-en-ccnu"
+  },
+  {
+    "id": "cur-beatles-para-chicos-bebop",
+    "title": "Beatles para chicos, por Nube 9",
+    "description": "Las canciones de los Beatles en versión para chicos, al mediodía de los sábados en un club de jazz. Plan de familia para cantar juntos.",
+    "category": "Infantil",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-05",
+    "end": "2026-12-19",
+    "days": [
+      "2026-12-05",
+      "2026-12-12",
+      "2026-12-19"
+    ],
+    "schedule": "Sábados 5, 12 y 19 de diciembre a las 13.",
+    "sourceUrl": "https://www.bebopclub.com.ar/",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-14",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/aa7bf0df-00f6-4c17-87e7-107c6065cf17"
+  },
+  {
+    "id": "cur-bom-lali-miranda-movistar-arena",
+    "title": "BOM: Lali + Miranda! en el Movistar Arena",
+    "description": "Lali y Miranda! presentan juntos \"Bailar o Morir\", su disco debut como BOM, en la primera de varias fechas.",
+    "category": "Música",
+    "venue": "Movistar Arena",
+    "address": "Humboldt 450",
+    "barrio": "Villa Crespo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "days": [
+      "2026-12-17"
+    ],
+    "schedule": "Jueves 17 de diciembre, a las 21 h (hora tomada de la cuenta regresiva de la ficha oficial; la ficha suma 2 fechas más; confirmá en la fuente).",
+    "sourceUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23",
+    "sourceName": "Movistar Arena",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-09",
+    "ticketUrl": "https://www.movistararena.com.ar/show/bdaa63bc-004b-463f-9df8-3bd00fee3e23"
+  },
+  {
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "days": [
+      "2026-12-13"
+    ],
+    "end": "2026-12-13",
+    "id": "cur-bingo-drag-binguisima-konex-2026",
+    "title": "Bingo Drag presenta Binguísima",
+    "description": "Bingo conducido por drag queens en el Konex: premios, humor y show en una tarde de domingo.",
+    "category": "Fiesta",
+    "venue": "Ciudad Cultural Konex",
+    "address": "Sarmiento 3131",
+    "barrio": "Balvanera",
+    "start": "2026-12-13",
+    "schedule": "Domingo 13 de diciembre: puertas a las 17.30 h y show a las 18.30 h.",
+    "sourceUrl": "https://www.cckonex.org/",
+    "sourceName": "Ciudad Cultural Konex",
+    "ticketUrl": "https://entradas.cckonex.org/event/bingusima",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-06"
   }
 ]
