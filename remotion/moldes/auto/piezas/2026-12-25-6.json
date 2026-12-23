@@ -1,327 +1,333 @@
 {
- "stem": "2026-12-25-6",
- "molde": "gratis-y-bueno",
- "componente": "gratis",
- "musica": {
-  "fuente": "incompetech",
-  "titulo": "Marty Gots a Plan",
-  "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0",
-  "archivo": "Marty Gots a Plan"
- },
- "rate": "+18%",
- "zonaAbajo": 420,
- "fuentes": [
-  "https://turismo.buenosaires.gob.ar/en/article/costanera-sur-ecological-reserve (oficial, leída 23/12/2026: la entrada es gratis; seis senderos que suman 10 km; cientos de especies de aves; abre de martes a domingo)",
-  "https://buenosaires.gob.ar/vicejefatura/reservas-ecologicas/reserva-ecologica-costanera-sur (oficial, leída 23/12/2026: la Reserva Ecológica Costanera Sur abre de martes a domingos y los feriados)",
-  "https://linda.buenosaires.gob.ar/eventos/cineclub-infantil-el-hombre-mosca-safety-last (oficial, leída 23/12/2026: cineclub infantil en el Museo del Cine Pablo Ducrós Hicken, Agustín R. Caffarena 51, La Boca; sábado 26 de diciembre a las 16 h; El hombre mosca (Safety Last!, 1923, Harold Lloyd), 73 minutos, recordada por la escena del reloj; entrada libre y gratuita)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos (oficial, leída 23/12/2026: feria de los domingos en Mataderos, de marzo a diciembre; cientos de puestos de artesanías, comidas típicas, shows de folklore y talleres gratuitos; más de 30 años; Patrimonio Cultural de la Ciudad; se suspende por lluvia)"
- ],
- "cierre": "Para que no falte plan. chehagamos punto com",
- "gancho": {
-  "lineas": [
-   "3 PLANES GRATIS",
-   "PARA ESTOS DÍAS"
+  "stem": "2026-12-25-6",
+  "molde": "gratis-y-bueno",
+  "componente": "gratis",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Marty Gots a Plan",
+    "credito": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0",
+    "archivo": "Marty Gots a Plan"
+  },
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/fuente-de-las-nereidas (oficial, leída 23/12/2026: obra de Lola Mora, inaugurada en 1903, en mármol blanco de Carrara; estuvo en Alem y Perón y después la trasladaron a su ubicación actual)",
+    "https://buenosaires.gob.ar/comuna-1/noticias/renovacion-de-la-fuente-de-las-nereidas (oficial, leída 23/12/2026: está en la Costanera Sur; mármol de Carrara; renovada en 2022)",
+    "https://linda.buenosaires.gob.ar/eventos/cineclub-infantil-el-hombre-mosca-safety-last (oficial, leída 23/12/2026: cineclub infantil en el Museo del Cine Pablo Ducrós Hicken, Agustín R. Caffarena 51, La Boca; sábado 26 de diciembre a las 16 h; El hombre mosca (Safety Last!, 1923, Harold Lloyd), 73 minutos, recordada por la escena del reloj; entrada libre y gratuita)",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/feria-de-mataderos (oficial, leída 23/12/2026: feria de los domingos en Mataderos, de marzo a diciembre; cientos de puestos de artesanías, comidas típicas, shows de folklore y talleres gratuitos; más de 30 años; Patrimonio Cultural de la Ciudad; se suspende por lluvia)"
   ],
-  "en": [
-   "Tres",
-   "días"
+  "cierre": "Para que no falte plan. chehagamos punto com",
+  "gancho": {
+    "lineas": [
+      "3 PLANES GRATIS",
+      "PARA ESTOS DÍAS"
+    ],
+    "en": [
+      "Tres",
+      "días"
+    ],
+    "sello": "SIN PAGAR ENTRADA",
+    "enSello": "entrada",
+    "fecha": "25 AL 27 DE DICIEMBRE"
+  },
+  "anclas": {
+    "dias": [
+      "Viernes",
+      "Sábado",
+      "Domingo"
+    ],
+    "tres": "Los",
+    "gratis": "gratis",
+    "guarda": "Guardalo"
+  },
+  "web": {
+    "lineas": [
+      "Para que no",
+      "falte plan"
+    ]
+  },
+  "guarda": [
+    "GUARDALO",
+    "y contanos / con cuál arrancás."
   ],
-  "sello": "SIN PAGAR ENTRADA",
-  "enSello": "entrada",
-  "fecha": "25 AL 27 DE DICIEMBRE"
- },
- "anclas": {
+  "icono": "guardar",
+  "fotos": {
+    "ner": {
+      "file": "Fuente de las Nereidas by Lola Mora 09.JPG"
+    },
+    "ner2": {
+      "file": "Fuente de las Nereidas by Lola Mora 02.JPG"
+    },
+    "ner3": {
+      "file": "Fuente de las Nereidas by Lola Mora 03.JPG"
+    },
+    "cin": {
+      "file": "Museo del Cine Pablo Ducrós Hicken entrada interior.JPG"
+    },
+    "mat": {
+      "file": "Baile Feria Mataderos.jpg"
+    }
+  },
   "dias": [
-   "Viernes",
-   "Sábado",
-   "Domingo"
+    {
+      "dia": "VIERNES",
+      "corto": "VIE",
+      "num": "25",
+      "lugar": "Fuente de / las Nereidas",
+      "barrio": "Puerto Madero",
+      "que": "Lola Mora · paseo",
+      "punto": [
+        -34.61694,
+        -58.35675
+      ],
+      "claves": [
+        "Nereidas",
+        "Lola"
+      ],
+      "planos": [
+        {
+          "foto": "ner",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.75
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.66
+          }
+        },
+        {
+          "foto": "ner2",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.7
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.6
+          }
+        },
+        {
+          "foto": "ner3",
+          "a": {
+            "x": 0.5,
+            "y": 0.45,
+            "w": 0.72
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.45,
+            "w": 0.62
+          }
+        }
+      ]
+    },
+    {
+      "dia": "SÁBADO",
+      "corto": "SÁB",
+      "num": "26",
+      "lugar": "Museo / del Cine",
+      "barrio": "La Boca",
+      "que": "Cine mudo · chicos",
+      "punto": [
+        -34.62918,
+        -58.35661
+      ],
+      "claves": [
+        "Museo",
+        "reloj"
+      ],
+      "evento": "cur-cineclub-hombre-mosca-26-dic-2026",
+      "planos": [
+        {
+          "foto": "cin",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.42
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.47,
+            "w": 0.336
+          }
+        },
+        {
+          "foto": "cin",
+          "a": {
+            "x": 0.4,
+            "y": 0.45,
+            "w": 0.302
+          },
+          "b": {
+            "x": 0.4,
+            "y": 0.42,
+            "w": 0.242
+          }
+        },
+        {
+          "foto": "cin",
+          "a": {
+            "x": 0.6,
+            "y": 0.55,
+            "w": 0.319
+          },
+          "b": {
+            "x": 0.6,
+            "y": 0.52,
+            "w": 0.255
+          }
+        }
+      ]
+    },
+    {
+      "dia": "DOMINGO",
+      "corto": "DOM",
+      "num": "27",
+      "lugar": "Feria / Mataderos",
+      "barrio": "Mataderos",
+      "que": "Folklore · feria",
+      "punto": [
+        -34.66246,
+        -58.50003
+      ],
+      "claves": [
+        "Mataderos",
+        "folklore"
+      ],
+      "evento": "cur-feria-de-mataderos-27-dic-2026",
+      "planos": [
+        {
+          "foto": "mat",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.42
+          },
+          "b": {
+            "x": 0.5,
+            "y": 0.47,
+            "w": 0.336
+          }
+        },
+        {
+          "foto": "mat",
+          "a": {
+            "x": 0.4,
+            "y": 0.45,
+            "w": 0.302
+          },
+          "b": {
+            "x": 0.4,
+            "y": 0.42,
+            "w": 0.242
+          }
+        },
+        {
+          "foto": "mat",
+          "a": {
+            "x": 0.6,
+            "y": 0.55,
+            "w": 0.319
+          },
+          "b": {
+            "x": 0.6,
+            "y": 0.52,
+            "w": 0.255
+          }
+        }
+      ]
+    }
   ],
-  "tres": "Los",
-  "gratis": "gratis",
-  "guarda": "Guardalo"
- },
- "web": {
-  "lineas": [
-   "Para que no",
-   "falte plan"
-  ]
- },
- "guarda": [
-  "GUARDALO",
-  "y contanos / con cuál arrancás."
- ],
- "icono": "guardar",
- "fotos": {
-  "res": {
-   "file": "Reserva Ecológica Costanera Sur, 01.jpg"
-  },
-  "cin": {
-   "file": "Museo del Cine Pablo Ducrós Hicken entrada interior.JPG"
-  },
-  "mat": {
-   "file": "Baile Feria Mataderos.jpg"
-  }
- },
- "dias": [
-  {
-   "dia": "VIERNES",
-   "corto": "VIE",
-   "num": "25",
-   "lugar": "Reserva / Costanera Sur",
-   "barrio": "Puerto Madero",
-   "que": "Senderos · aves",
-   "punto": [
-    -34.6115,
-    -58.3522
-   ],
-   "claves": [
-    "Reserva",
-    "senderos"
-   ],
-   "planos": [
+  "segmentos": [
     {
-     "foto": "res",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.336
-     }
+      "k": "gancho",
+      "texto": "¿Feriado, tres días libres y la plata justa? Acá van tres planes gratis, sin pagar entrada."
     },
     {
-     "foto": "res",
-     "a": {
-      "x": 0.4,
-      "y": 0.45,
-      "w": 0.302
-     },
-     "b": {
-      "x": 0.4,
-      "y": 0.42,
-      "w": 0.242
-     }
+      "k": "vie",
+      "texto": "El viernes andá a la Costanera Sur, en Puerto Madero, a ver la Fuente de las Nereidas: la hizo Lola Mora en mármol de Carrara y se inauguró en mil novecientos tres."
     },
     {
-     "foto": "res",
-     "a": {
-      "x": 0.6,
-      "y": 0.55,
-      "w": 0.319
-     },
-     "b": {
-      "x": 0.6,
-      "y": 0.52,
-      "w": 0.255
-     }
+      "k": "sab",
+      "texto": "El sábado a las cuatro andá al Museo del Cine, en La Boca: pasan El hombre mosca, una comedia muda de mil novecientos veintitrés, famosa por la escena del reloj."
+    },
+    {
+      "k": "dom",
+      "texto": "Y el domingo cerrá en la Feria de Mataderos, con cientos de puestos de artesanías, comidas típicas y shows de folklore."
+    },
+    {
+      "k": "tres",
+      "texto": "Los tres son gratis."
+    },
+    {
+      "k": "guarda",
+      "texto": "Guardalo y contanos con cuál arrancás."
     }
-   ]
-  },
-  {
-   "dia": "SÁBADO",
-   "corto": "SÁB",
-   "num": "26",
-   "lugar": "Museo / del Cine",
-   "barrio": "La Boca",
-   "que": "Cine mudo · chicos",
-   "punto": [
-    -34.62918,
-    -58.35661
-   ],
-   "claves": [
-    "Museo",
-    "reloj"
-   ],
-   "evento": "cur-cineclub-hombre-mosca-26-dic-2026",
-   "planos": [
-    {
-     "foto": "cin",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.336
-     }
+  ],
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "gancho",
+          "texto": "¿Feriado, sin un peso y con ganas de salir? Acá van tres planes gratis para estos días, sin pagar entrada."
+        },
+        {
+          "k": "vie",
+          "texto": "El viernes caminá la Costanera Sur, en Puerto Madero, hasta la Fuente de las Nereidas: Lola Mora la hizo en mármol de Carrara, y primero estuvo en el centro, hasta que la mudaron."
+        },
+        {
+          "k": "sab",
+          "texto": "El sábado a las cuatro, en el Museo del Cine, en La Boca, pasan El hombre mosca: una comedia muda de mil novecientos veintitrés, famosa por la escena del reloj."
+        },
+        {
+          "k": "dom",
+          "texto": "Y el domingo perdete en la Feria de Mataderos, entre cientos de puestos de artesanías, comidas típicas y folklore."
+        },
+        {
+          "k": "tres",
+          "texto": "Los tres son gratis."
+        },
+        {
+          "k": "guarda",
+          "texto": "Guardalo y decime con cuál arrancás."
+        }
+      ]
     },
-    {
-     "foto": "cin",
-     "a": {
-      "x": 0.4,
-      "y": 0.45,
-      "w": 0.302
-     },
-     "b": {
-      "x": 0.4,
-      "y": 0.42,
-      "w": 0.242
-     }
-    },
-    {
-     "foto": "cin",
-     "a": {
-      "x": 0.6,
-      "y": 0.55,
-      "w": 0.319
-     },
-     "b": {
-      "x": 0.6,
-      "y": 0.52,
-      "w": 0.255
-     }
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "gancho",
+          "texto": "¿Qué hacer gratis en Buenos Aires este feriado? Acá van tres planes para estos días, y en ninguno pagás entrada."
+        },
+        {
+          "k": "vie",
+          "texto": "El viernes empezá por la Fuente de las Nereidas, en la Costanera Sur, en Puerto Madero. Lola Mora la hizo en mármol blanco de Carrara y se inauguró en mil novecientos tres, pero en el centro: después la trasladaron a donde está hoy."
+        },
+        {
+          "k": "sab",
+          "texto": "El sábado a las cuatro, el Museo del Cine, en La Boca, tiene cineclub infantil con El hombre mosca. Es una comedia muda de mil novecientos veintitrés, de Harold Lloyd, famosa por la escena del reloj."
+        },
+        {
+          "k": "dom",
+          "texto": "Y el domingo terminá en la Feria de Mataderos. Hace más de treinta años que arma cientos de puestos de artesanías, comidas típicas y shows de folklore, pero se suspende si llueve."
+        },
+        {
+          "k": "tres",
+          "texto": "Los tres son gratis."
+        },
+        {
+          "k": "guarda",
+          "texto": "Guardalo para estos días y suscribite."
+        }
+      ]
     }
-   ]
   },
-  {
-   "dia": "DOMINGO",
-   "corto": "DOM",
-   "num": "27",
-   "lugar": "Feria / Mataderos",
-   "barrio": "Mataderos",
-   "que": "Folklore · feria",
-   "punto": [
-    -34.66246,
-    -58.50003
-   ],
-   "claves": [
-    "Mataderos",
-    "folklore"
-   ],
-   "evento": "cur-feria-de-mataderos-27-dic-2026",
-   "planos": [
-    {
-     "foto": "mat",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.42
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.336
-     }
-    },
-    {
-     "foto": "mat",
-     "a": {
-      "x": 0.4,
-      "y": 0.45,
-      "w": 0.302
-     },
-     "b": {
-      "x": 0.4,
-      "y": 0.42,
-      "w": 0.242
-     }
-    },
-    {
-     "foto": "mat",
-     "a": {
-      "x": 0.6,
-      "y": 0.55,
-      "w": 0.319
-     },
-     "b": {
-      "x": 0.6,
-      "y": 0.52,
-      "w": 0.255
-     }
-    }
-   ]
-  }
- ],
- "segmentos": [
-  {
-   "k": "gancho",
-   "texto": "¿Feriado, tres días libres y la plata justa? Acá van tres planes gratis, sin pagar entrada."
-  },
-  {
-   "k": "vie",
-   "texto": "El viernes salí a caminar por la Reserva Ecológica Costanera Sur, en Puerto Madero: abre los feriados y tiene seis senderos entre cientos de especies de aves."
-  },
-  {
-   "k": "sab",
-   "texto": "El sábado a las cuatro andá al Museo del Cine, en La Boca: pasan El hombre mosca, una comedia muda de mil novecientos veintitrés, famosa por la escena del reloj."
-  },
-  {
-   "k": "dom",
-   "texto": "Y el domingo cerrá en la Feria de Mataderos, con cientos de puestos de artesanías, comidas típicas y shows de folklore."
-  },
-  {
-   "k": "tres",
-   "texto": "Los tres son gratis."
-  },
-  {
-   "k": "guarda",
-   "texto": "Guardalo y contanos con cuál arrancás."
-  }
- ],
- "cortes": {
-  "tiktok": {
-   "rate": "+18%",
-   "segmentos": [
-    {
-     "k": "gancho",
-     "texto": "¿Feriado, sin un peso y con ganas de salir? Acá van tres planes gratis, sin pagar entrada."
-    },
-    {
-     "k": "vie",
-     "texto": "El viernes caminá la Reserva Ecológica Costanera Sur, en Puerto Madero: abre los feriados y tiene seis senderos entre cientos de especies de aves."
-    },
-    {
-     "k": "sab",
-     "texto": "El sábado a las cuatro, en el Museo del Cine, en La Boca, pasan El hombre mosca: una comedia muda de mil novecientos veintitrés, famosa por la escena del reloj."
-    },
-    {
-     "k": "dom",
-     "texto": "Y el domingo perdete en la Feria de Mataderos, entre cientos de puestos de artesanías, comidas típicas y folklore."
-    },
-    {
-     "k": "tres",
-     "texto": "Los tres son gratis."
-    },
-    {
-     "k": "guarda",
-     "texto": "Guardalo y decime con cuál arrancás."
-    }
-   ]
-  },
-  "youtube": {
-   "rate": "+14%",
-   "segmentos": [
-    {
-     "k": "gancho",
-     "texto": "¿Qué hacer gratis en Buenos Aires este feriado? Acá van tres planes, y en ninguno pagás entrada."
-    },
-    {
-     "k": "vie",
-     "texto": "El viernes empezá por la Reserva Ecológica Costanera Sur, en Puerto Madero. Abre los feriados y se recorre por seis senderos que suman diez kilómetros, entre cientos de especies de aves."
-    },
-    {
-     "k": "sab",
-     "texto": "El sábado a las cuatro, el Museo del Cine, en La Boca, tiene cineclub infantil con El hombre mosca. Es una comedia muda de mil novecientos veintitrés, de Harold Lloyd, famosa por la escena del reloj."
-    },
-    {
-     "k": "dom",
-     "texto": "Y el domingo terminá en la Feria de Mataderos. Hace más de treinta años que arma cientos de puestos de artesanías, comidas típicas y shows de folklore, pero se suspende si llueve."
-    },
-    {
-     "k": "tres",
-     "texto": "Los tres son gratis."
-    },
-    {
-     "k": "guarda",
-     "texto": "Guardalo para estos días y suscribite."
-    }
-   ]
-  }
- },
- "remate": "LOS 3, GRATIS"
+  "remate": "LOS 3, GRATIS"
 }

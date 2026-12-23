@@ -1,344 +1,344 @@
 {
- "stem": "2026-12-25-3",
- "molde": "a-o-b",
- "tipo": "segmentos",
- "componente": "duelo",
- "musica": {
-  "fuente": "incompetech",
-  "titulo": "Killers",
-  "credito": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "rate": "+18%",
- "zonaAbajo": 420,
- "cola": 1.3,
- "fuentes": [
-  "https://turismo.buenosaires.gob.ar/es/gastronomico/london-city (oficial, leída 23/12/2026: Bar Notable del Casco Histórico, inaugurado en 1954 como café; el edificio se levantó en 1890 y en 1910 el arquitecto Salvatore Mirate lo reformó e incorporó una gran cúpula; esquina de Av. de Mayo y Perú; el escritor Julio Cortázar solía sentarse en sus mesas y ahí escribió «Los Premios»)",
-  "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-la-boca (oficial, leída 23/12/2026: Bar Notable de La Boca, abierto desde 1905, anexado a un almacén de ramos generales, en Olavarría 409, esquina Almirante Brown; barra y vitrinas de madera y vidrio, piso damero y paredes de ladrillo a la vista; lo imperdible son las medialunas y los tostados)"
- ],
- "fotos": {
-  "c1": {
-   "file": "DefPuebloCABA - London City Bar Notable.jpg"
+  "stem": "2026-12-25-3",
+  "molde": "a-o-b",
+  "tipo": "segmentos",
+  "componente": "duelo",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Killers",
+    "credito": "Música: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "c2": {
-   "file": "Lámpara del bar London City.jpg"
-  },
-  "v1": {
-   "file": "DefPuebloCABA - Cafe Roma Bar Notable.jpg"
-  }
- },
- "segmentos": [
-  {
-   "k": "intro",
-   "at": 0,
-   "pad": 0.05,
-   "gap": 0.3,
-   "texto": "¿London City, en Avenida de Mayo, o Café Roma, en La Boca? Sin tibios."
-  },
-  {
-   "k": "a",
-   "gap": 0.3,
-   "minBeats": 8,
-   "texto": "A: el London City es café desde 1954, en un edificio de 1890, y Julio Cortázar se sentaba en sus mesas."
-  },
-  {
-   "k": "b",
-   "gap": 0.3,
-   "minBeats": 8,
-   "texto": "B: el Café Roma, en La Boca, abrió en 1905 y tiene piso damero y ladrillo a la vista."
-  },
-  {
-   "k": "duelo",
-   "gap": 0.5,
-   "minBeats": 6,
-   "texto": "El London City arrancó en mil novecientos cincuenta y cuatro; el Roma, en mil novecientos cinco."
-  },
-  {
-   "k": "porteno",
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "¿Qué porteño sos? Café de escritores, sos A. Bar de barrio, sos B."
-  },
-  {
-   "k": "fin",
-   "pad": 0.15,
-   "gap": 0.35,
-   "minBeats": 5,
-   "texto": "Comentá A o B."
-  },
-  {
-   "k": "cierre",
-   "cierre": true,
-   "pad": 0,
-   "texto": "Los dos, en un toque. chehagamos punto com"
-  }
- ],
- "drop": "@b",
- "corte": {
-  "gancho": {
-   "a": [
-    "¿LONDON CITY"
-   ],
-   "b": [
-    "¿O",
-    "CAFÉ ROMA?"
-   ],
-   "enB": "@intro:Roma",
-   "tTibios": "@intro:Sin",
-   "sello": "SIN TIBIOS"
-  },
-  "lados": [
-   {
-    "letra": "A",
-    "nombre": [
-     "EL",
-     "LONDON CITY"
-    ],
-    "tNombre": "@a:London",
-    "ilustrativa": false,
-    "t": "@a",
-    "fin": "@b",
-    "chips": [
-     {
-      "t": "CAFÉ DESDE 1954",
-      "en": "@a:1954"
-     },
-     {
-      "t": "EDIFICIO DE 1890",
-      "en": "@a:1890"
-     },
-     {
-      "t": "CORTÁZAR",
-      "en": "@a:Cortázar"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.8
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.62
-      },
-      "credito": "@credito:c1"
-     },
-     {
-      "src": "@foto:c1",
-      "a": {
-       "x": 0.45,
-       "y": 0.68,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.45,
-       "y": 0.7,
-       "w": 0.32
-      },
-      "credito": "@credito:c1"
-     },
-     {
-      "src": "@foto:c2",
-      "a": {
-       "x": 0.5,
-       "y": 0.45,
-       "w": 0.6
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.42,
-       "w": 0.5
-      },
-      "credito": "@credito:c2"
-     }
-    ]
-   },
-   {
-    "letra": "B",
-    "nombre": [
-     "EL",
-     "CAFÉ ROMA"
-    ],
-    "tNombre": "@b:Roma",
-    "ilustrativa": false,
-    "t": "@b",
-    "fin": "@duelo",
-    "chips": [
-     {
-      "t": "ABIERTO EN 1905",
-      "en": "@b:1905"
-     },
-     {
-      "t": "PISO DAMERO",
-      "en": "@b:damero"
-     },
-     {
-      "t": "LADRILLO VISTO",
-      "en": "@b:ladrillo"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.75
-      },
-      "b": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.6
-      },
-      "credito": "@credito:v1"
-     },
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.65,
-       "y": 0.32,
-       "w": 0.35
-      },
-      "b": {
-       "x": 0.66,
-       "y": 0.34,
-       "w": 0.28
-      },
-      "credito": "@credito:v1"
-     },
-     {
-      "src": "@foto:v1",
-      "a": {
-       "x": 0.25,
-       "y": 0.55,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.25,
-       "y": 0.55,
-       "w": 0.32
-      },
-      "credito": "@credito:v1"
-     }
-    ]
-   }
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/london-city (oficial, leída 23/12/2026: Bar Notable del Casco Histórico, inaugurado en 1954 como café; el edificio se levantó en 1890 y en 1910 el arquitecto Salvatore Mirate lo reformó e incorporó una gran cúpula; esquina de Av. de Mayo y Perú; el escritor Julio Cortázar solía sentarse en sus mesas y ahí escribió «Los Premios»)",
+    "https://turismo.buenosaires.gob.ar/es/gastronomico/cafe-roma-la-boca (oficial, leída 23/12/2026: Bar Notable de La Boca, abierto desde 1905, anexado a un almacén de ramos generales, en Olavarría 409, esquina Almirante Brown; barra y vitrinas de madera y vidrio, piso damero y paredes de ladrillo a la vista; lo imperdible son las medialunas y los tostados)"
   ],
-  "duelo": {
-   "t": "@duelo",
-   "filas": [
+  "fotos": {
+    "c1": {
+      "file": "DefPuebloCABA - London City Bar Notable.jpg"
+    },
+    "c2": {
+      "file": "Lámpara del bar London City.jpg"
+    },
+    "v1": {
+      "file": "DefPuebloCABA - Cafe Roma Bar Notable.jpg"
+    }
+  },
+  "segmentos": [
     {
-     "a": "LONDON CITY",
-     "b": "CAFÉ ROMA",
-     "enA": "@duelo:London",
-     "enB": "@duelo:Roma"
+      "k": "intro",
+      "at": 0,
+      "pad": 0.05,
+      "gap": 0.3,
+      "texto": "¿London City, en Avenida de Mayo, o Café Roma, en La Boca? Sin tibios."
     },
     {
-     "a": "CAFÉ DESDE 1954",
-     "b": "BAR DESDE 1905",
-     "enA": "@duelo:cincuenta",
-     "enB": "@duelo:cinco"
+      "k": "a",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "A: el London City es café desde 1954, en un edificio de 1890, y Julio Cortázar se sentaba en sus mesas a escribir."
+    },
+    {
+      "k": "b",
+      "gap": 0.3,
+      "minBeats": 8,
+      "texto": "B: el Café Roma, en La Boca, abrió en 1905 y conserva el piso damero y el ladrillo a la vista."
+    },
+    {
+      "k": "duelo",
+      "gap": 0.5,
+      "minBeats": 6,
+      "texto": "En edad gana el Roma: el London City arrancó en mil novecientos cincuenta y cuatro; el Roma, en mil novecientos cinco."
+    },
+    {
+      "k": "porteno",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "¿Qué porteño sos? Café de escritores, sos A. Bar de barrio, sos B."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 5,
+      "texto": "Comentá A o B."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Los dos, en un toque. chehagamos punto com"
     }
-   ]
+  ],
+  "drop": "@b",
+  "corte": {
+    "gancho": {
+      "a": [
+        "¿LONDON CITY"
+      ],
+      "b": [
+        "¿O",
+        "CAFÉ ROMA?"
+      ],
+      "enB": "@intro:Roma",
+      "tTibios": "@intro:Sin",
+      "sello": "SIN TIBIOS"
+    },
+    "lados": [
+      {
+        "letra": "A",
+        "nombre": [
+          "EL",
+          "LONDON CITY"
+        ],
+        "tNombre": "@a:London",
+        "ilustrativa": false,
+        "t": "@a",
+        "fin": "@b",
+        "chips": [
+          {
+            "t": "CAFÉ DESDE 1954",
+            "en": "@a:1954"
+          },
+          {
+            "t": "EDIFICIO DE 1890",
+            "en": "@a:1890"
+          },
+          {
+            "t": "CORTÁZAR",
+            "en": "@a:Cortázar"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.8
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.62
+            },
+            "credito": "@credito:c1"
+          },
+          {
+            "src": "@foto:c1",
+            "a": {
+              "x": 0.45,
+              "y": 0.68,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.45,
+              "y": 0.7,
+              "w": 0.32
+            },
+            "credito": "@credito:c1"
+          },
+          {
+            "src": "@foto:c2",
+            "a": {
+              "x": 0.5,
+              "y": 0.45,
+              "w": 0.6
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.42,
+              "w": 0.5
+            },
+            "credito": "@credito:c2"
+          }
+        ]
+      },
+      {
+        "letra": "B",
+        "nombre": [
+          "EL",
+          "CAFÉ ROMA"
+        ],
+        "tNombre": "@b:Roma",
+        "ilustrativa": false,
+        "t": "@b",
+        "fin": "@duelo",
+        "chips": [
+          {
+            "t": "ABIERTO EN 1905",
+            "en": "@b:1905"
+          },
+          {
+            "t": "PISO DAMERO",
+            "en": "@b:damero"
+          },
+          {
+            "t": "LADRILLO VISTO",
+            "en": "@b:ladrillo"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.75
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.6
+            },
+            "credito": "@credito:v1"
+          },
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.65,
+              "y": 0.32,
+              "w": 0.35
+            },
+            "b": {
+              "x": 0.66,
+              "y": 0.34,
+              "w": 0.28
+            },
+            "credito": "@credito:v1"
+          },
+          {
+            "src": "@foto:v1",
+            "a": {
+              "x": 0.25,
+              "y": 0.55,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.25,
+              "y": 0.55,
+              "w": 0.32
+            },
+            "credito": "@credito:v1"
+          }
+        ]
+      }
+    ],
+    "duelo": {
+      "t": "@duelo",
+      "filas": [
+        {
+          "a": "LONDON CITY",
+          "b": "CAFÉ ROMA",
+          "enA": "@duelo:London",
+          "enB": "@duelo:Roma"
+        },
+        {
+          "a": "CAFÉ DESDE 1954",
+          "b": "BAR DESDE 1905",
+          "enA": "@duelo:cincuenta",
+          "enB": "@duelo:cinco"
+        }
+      ]
+    },
+    "porteno": {
+      "t": "@porteno",
+      "a": [
+        "CAFÉ DE",
+        "ESCRITORES"
+      ],
+      "b": [
+        "BAR DE",
+        "BARRIO"
+      ],
+      "enA": "@porteno:A",
+      "enB": "@porteno:B"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "COMENTÁ",
+        "A O B"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Los dos,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
   },
-  "porteno": {
-   "t": "@porteno",
-   "a": [
-    "CAFÉ DE",
-    "ESCRITORES"
-   ],
-   "b": [
-    "BAR DE",
-    "BARRIO"
-   ],
-   "enA": "@porteno:A",
-   "enB": "@porteno:B"
-  },
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "COMENTÁ",
-    "A O B"
-   ]
-  },
-  "web": {
-   "voz": "",
-   "desde": "@desde",
-   "lineas": [
-    "Los dos,",
-    "en un toque"
-   ],
-   "marca": "@marca"
+  "cortes": {
+    "tiktok": {
+      "rate": "+20%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Tomás el café en el London City, en Avenida de Mayo, o en el Café Roma, en La Boca? Sin tibios, elegí uno."
+        },
+        {
+          "k": "a",
+          "texto": "Si vas por la A, el London City es café desde 1954, está en un edificio de 1890 y Julio Cortázar escribió ahí su novela Los premios."
+        },
+        {
+          "k": "b",
+          "texto": "Si vas por la B, el Café Roma abrió en 1905, y todavía te recibe con piso damero y ladrillo a la vista."
+        },
+        {
+          "k": "duelo",
+          "texto": "Ojo con la edad: el London City nació en mil novecientos cincuenta y cuatro, pero el Roma es de mil novecientos cinco."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Y vos qué porteño sos? Si te va el café de escritores, sos A. Si te va el bar de barrio, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y defendelo."
+        },
+        {
+          "k": "cierre",
+          "texto": "¿London City o Café Roma? chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+8%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Cuál bar notable de Buenos Aires elegís, el London City, en Avenida de Mayo, o el Café Roma, en La Boca? Sin tibios."
+        },
+        {
+          "k": "a",
+          "texto": "A: el London City abrió como café en 1954, en un edificio de 1890, y en una de sus mesas Julio Cortázar escribió Los premios."
+        },
+        {
+          "k": "b",
+          "texto": "B: el Café Roma, en La Boca, abrió en 1905 y conserva el piso damero y el ladrillo a la vista. Según la Ciudad, lo imperdible son las medialunas."
+        },
+        {
+          "k": "duelo",
+          "texto": "Los dos son bares notables, pero el London City es de mil novecientos cincuenta y cuatro, y el Roma, de mil novecientos cinco."
+        },
+        {
+          "k": "porteno",
+          "texto": "¿Qué porteño sos? Si te va el café de escritores, sos A. Si preferís el bar de barrio, sos B."
+        },
+        {
+          "k": "fin",
+          "texto": "Comentá A o B y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Más bares notables en chehagamos punto com"
+        }
+      ]
+    }
   }
- },
- "cortes": {
-  "tiktok": {
-   "rate": "+20%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿London City, en Avenida de Mayo, o Café Roma, en La Boca? Sin tibios, elegí."
-    },
-    {
-     "k": "a",
-     "texto": "A: el London City es café desde 1954, en un edificio de 1890, y Julio Cortázar se sentaba en sus mesas."
-    },
-    {
-     "k": "b",
-     "texto": "B: el Café Roma, en La Boca, abrió en 1905 y tiene piso damero y ladrillo a la vista."
-    },
-    {
-     "k": "duelo",
-     "texto": "El London City arrancó en mil novecientos cincuenta y cuatro; el Roma, en mil novecientos cinco."
-    },
-    {
-     "k": "porteno",
-     "texto": "¿Qué porteño sos? Café de escritores, sos A. Bar de barrio, sos B."
-    },
-    {
-     "k": "fin",
-     "texto": "Comentá A o B."
-    },
-    {
-     "k": "cierre",
-     "texto": "¿London City o Café Roma? chehagamos punto com"
-    }
-   ]
-  },
-  "youtube": {
-   "rate": "+8%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿London City, en Avenida de Mayo, o Café Roma, en La Boca? Sin tibios."
-    },
-    {
-     "k": "a",
-     "texto": "A: el London City es café desde 1954, en un edificio de 1890, y Julio Cortázar se sentaba en sus mesas."
-    },
-    {
-     "k": "b",
-     "texto": "B: el Café Roma, en La Boca, abrió en 1905 y tiene piso damero y ladrillo a la vista. Según la Ciudad, lo imperdible son las medialunas."
-    },
-    {
-     "k": "duelo",
-     "texto": "El London City arrancó en mil novecientos cincuenta y cuatro; el Roma, en mil novecientos cinco."
-    },
-    {
-     "k": "porteno",
-     "texto": "¿Qué porteño sos? Café de escritores, sos A. Bar de barrio, sos B."
-    },
-    {
-     "k": "fin",
-     "texto": "Comentá A o B y suscribite."
-    },
-    {
-     "k": "cierre",
-     "texto": "Más bares notables en chehagamos punto com"
-    }
-   ]
-  }
- }
 }

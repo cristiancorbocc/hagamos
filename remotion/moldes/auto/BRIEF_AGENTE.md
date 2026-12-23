@@ -83,6 +83,11 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      frena la versión con más de una frase sin verbo. Si no entra en el tope, sacá una parada entera.
    - **El relato primero (dueño, 22/12/2026: «No es sólo cortar por cortar u olvidarse las referencias. El relato tiene que mantenerse»):** cada corte se entiende solo, sin haber visto el principal. Conserva el nombre completo del lugar, su barrio, los números con su aclaración («más de», «unos») y el **remate** de cada dato. Se sacan adjetivos, saludos y repeticiones; nunca la referencia ni el porqué. Mal: «En 2016 hallaron restos arqueológicos», «Seis con la colección», «Fue cementerio.». Bien: «Y cerca hallaron, en 2016, restos arqueológicos». Al terminar, leé el corte entero en voz alta: si una frase necesita el principal para entenderse, se reescribe. Si no entra en el tope, sacá una parada entera (y su anuncio: «tres planes» pasa a «dos»), no media frase de cada una.
    - **Cuándo abre:** si un plan abre solo algunos días (findes, feriados) o queda lejos de la estación en una escapada «sin auto», va dicho en los tres guiones (Brandsen, 22/12).
+   - **Navidad y Año Nuevo (24, 25 y 31/12, 1/1):** «abre los feriados» no alcanza. Museos, reservas, jardines y parques con reja
+     cierran esos días: buscá el cronograma oficial de servicios de la Ciudad (y el del año pasado si el nuevo no salió) y, sin
+     confirmación, elegí un lugar de vía pública. El 25/12 casi sale la Reserva Costanera Sur, que en 2025 cerró (23/12/2026).
+   - **Cada paso muestra lo que nombra:** si dice «los carritos», la foto es de los carritos. Las fotos, en JPG: los PNG grandes
+     de Commons pesan más del tope y frenan el armado (23/12/2026).
    - **Detalles que se miran siempre antes de publicar (dueño, 22/12/2026):** «mandáselo» dice a quién («a quien no te lo
      va a creer»); si se habla de una persona, va con nombre y apellido de fuente oficial, en la voz, la pantalla y los
      textos (y el cartel final también: `corte.fin.lineas`; «un exrector» → «Guillermo Jaim Etcheverry, exrector de la UBA»; «Reutemann» → «Carlos Reutemann»). Lo frena `scripts/social/detalles.mjs`.

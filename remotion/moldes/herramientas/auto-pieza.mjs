@@ -17,6 +17,7 @@
 //     "@foto:clave" (ruta de la foto) y "@credito:clave" («Autor, licencia»).
 import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { safeDownload } from '../../../scripts/lib/media-safety.mjs';
@@ -128,8 +129,13 @@ async function musica(m) {
   const nombre = 'auto/' + limpia(m.titulo) + '.mp3';
   // En Incompetech el archivo no siempre se llama como el tema («Sax, Rock, and Roll» → Sax Rock and Roll.mp3): va en «archivo» si difiere.
   const u = m.fuente === 'incompetech' ? `https://incompetech.com/music/royalty-free/mp3-royaltyfree/${encodeURIComponent(m.archivo ?? m.titulo)}.mp3` : m.url;
-  const { buf } = await conReintentos(`música ${m.titulo}`, () => safeDownload(u, { kind: 'audio', headers: UA }));
-  writeFileSync(join(PUB, nombre), buf);
+  // Copia temporal por tema: las tres versiones de una pieza usan el mismo y el servidor corta la conexión de a ratos (23/12/2026).
+  const copia = join(tmpdir(), `moldes-musica-${limpia(m.titulo)}.mp3`);
+  if (!existsSync(copia)) {
+    const { buf } = await conReintentos(`música ${m.titulo}`, () => safeDownload(u, { kind: 'audio', headers: UA }));
+    writeFileSync(copia, buf);
+  }
+  cpSync(copia, join(PUB, nombre));
   execFileSync('node', [join(RAIZ, 'herramientas/cortina.mjs'), AUTO, limpia(m.titulo) + '.mp3'], { stdio: 'inherit' });
   const g = golpe(join(PUB, nombre), m.bpm);
   console.log(`música: ${m.titulo} · golpe ${(60 / g.beat).toFixed(1)} BPM desde ${g.musicaDesde} s`);

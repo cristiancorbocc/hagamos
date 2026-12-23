@@ -1,431 +1,437 @@
 {
- "stem": "2026-12-25-8",
- "molde": "sin-sufrir",
- "tipo": "segmentos",
- "componente": "guia",
- "musica": {
-  "fuente": "incompetech",
-  "titulo": "Newer Wave",
-  "credito": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "rate": "+18%",
- "zonaAbajo": 420,
- "cola": 1.3,
- "fuentes": [
-  "https://turismo.buenosaires.gob.ar/otros-establecimientos/costanera-norte (oficial, leída 23/12/2026: la única avenida de la Ciudad que da al río; une Recoleta con Ciudad Universitaria, pasando por Palermo; carritos de la costanera con choripanes y sándwiches de bondiola o asado; bancos de pescadores; parque de deportes extremos)",
-  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-deportivo-costanera-norte (oficial, leída 23/12/2026: Parque Deportivo Costanera Norte, en el actual Parque Saint Tropez, 7,5 hectáreas; skatepark de 2500 m²; más de 200 árboles; iluminación LED alimentada por energía solar; no informa horarios ni feriados)"
- ],
- "fotos": {
-  "atr": {
-   "file": "Vista de la costanera desde la escollera Norte.jpg"
+  "stem": "2026-12-25-8",
+  "molde": "sin-sufrir",
+  "tipo": "segmentos",
+  "componente": "guia",
+  "musica": {
+    "fuente": "incompetech",
+    "titulo": "Newer Wave",
+    "credito": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "cos": {
-   "file": "Rio-de-la-plata-waterfront-walkway.jpg"
-  },
-  "pes": {
-   "file": "Pescando en la Costanera Norte, Buenos Aires.JPG"
-  },
-  "bmx": {
-   "file": "Bax Deporte extremo bajo las estrellas.jpg"
-  }
- },
- "segmentos": [
-  {
-   "k": "intro",
-   "at": 0,
-   "pad": 0.02,
-   "gap": 0.3,
-   "texto": "¿Noche de Navidad sin plan? Caminá la Costanera Norte, entre Recoleta y Ciudad Universitaria, la única avenida de la Ciudad que da al río."
-  },
-  {
-   "k": "uno",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado."
-  },
-  {
-   "k": "dos",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Dos: parate en los carritos de la costanera, donde hay choripanes y sándwiches de bondiola o asado."
-  },
-  {
-   "k": "tres",
-   "gap": 0.35,
-   "minBeats": 7,
-   "texto": "Tres: pasá por los bancos de pescadores y mirá el río desde ahí."
-  },
-  {
-   "k": "yapa",
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark de dos mil quinientos metros cuadrados y luces LED solares."
-  },
-  {
-   "k": "fin",
-   "pad": 0.15,
-   "gap": 0.35,
-   "minBeats": 6,
-   "texto": "Hoy es feriado: mirá el horario de los carritos. Guardalo y mandáselo a alguien sin plan."
-  },
-  {
-   "k": "cierre",
-   "cierre": true,
-   "pad": 0,
-   "texto": "Más datos así, en un toque. chehagamos punto com"
-  }
- ],
- "drop": "@dos",
- "corte": {
-  "albus": "senala",
-  "gancho": {
-   "tema": "COSTANERA NORTE",
-   "lineas": [
-    {
-     "t": "NOCHE DE NAVIDAD",
-     "en": 0
-    },
-    {
-     "t": "JUNTO AL RÍO",
-     "en": "@intro:río"
-    }
-   ],
-   "tError": "@intro:única",
-   "sello": [
-    "ÚNICA",
-    "AVENIDA AL RÍO"
-   ],
-   "planos": [
-    {
-     "src": "@foto:atr",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.55
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.48
-     },
-     "credito": "@credito:atr"
-    },
-    {
-     "src": "@foto:cos",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.43
-     },
-     "credito": "@credito:cos"
-    },
-    {
-     "src": "@foto:pes",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.43
-     },
-     "credito": "@credito:pes"
-    }
-   ]
-  },
-  "pasos": [
-   {
-    "n": "1",
-    "t": "@uno",
-    "titulo": [
-     "ARRANCÁ EN",
-     "RECOLETA"
-    ],
-    "tTitulo": "@uno:Recoleta",
-    "chips": [
-     {
-      "t": "RECOLETA",
-      "en": "@uno:Recoleta"
-     },
-     {
-      "t": "PALERMO",
-      "en": "@uno:Palermo"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:cos",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.5
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.43
-      },
-      "credito": "@credito:cos"
-     },
-     {
-      "src": "@foto:atr",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.45
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.38
-      },
-      "credito": "@credito:atr"
-     }
-    ],
-    "resumen": "RECOLETA A PALERMO"
-   },
-   {
-    "n": "2",
-    "t": "@dos",
-    "titulo": [
-     "PARÁ EN LOS",
-     "CARRITOS"
-    ],
-    "tTitulo": "@dos:carritos",
-    "chips": [
-     {
-      "t": "CHORIPÁN",
-      "en": "@dos:choripanes"
-     },
-     {
-      "t": "BONDIOLA",
-      "en": "@dos:bondiola"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:cos",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.45
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.38
-      },
-      "credito": "@credito:cos"
-     },
-     {
-      "src": "@foto:pes",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.45
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.38
-      },
-      "credito": "@credito:pes"
-     }
-    ],
-    "resumen": "LOS CARRITOS"
-   },
-   {
-    "n": "3",
-    "t": "@tres",
-    "titulo": [
-     "PASÁ POR LOS",
-     "BANCOS"
-    ],
-    "tTitulo": "@tres:bancos",
-    "chips": [
-     {
-      "t": "PESCADORES",
-      "en": "@tres:pescadores"
-     },
-     {
-      "t": "EL RÍO",
-      "en": "@tres:río"
-     }
-    ],
-    "planos": [
-     {
-      "src": "@foto:pes",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.33
-      },
-      "credito": "@credito:pes"
-     },
-     {
-      "src": "@foto:atr",
-      "a": {
-       "x": 0.5,
-       "y": 0.5,
-       "w": 0.4
-      },
-      "b": {
-       "x": 0.53,
-       "y": 0.5,
-       "w": 0.33
-      },
-      "credito": "@credito:atr"
-     }
-    ],
-    "resumen": "BANCOS DE PESCADORES"
-   }
+  "rate": "+18%",
+  "zonaAbajo": 420,
+  "cola": 1.3,
+  "fuentes": [
+    "https://turismo.buenosaires.gob.ar/otros-establecimientos/costanera-norte (oficial, leída 23/12/2026: la única avenida de la Ciudad que da al río; une Recoleta con Ciudad Universitaria, pasando por Palermo; carritos de la costanera con choripanes y sándwiches de bondiola o asado; bancos de pescadores; parque de deportes extremos)",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-deportivo-costanera-norte (oficial, leída 23/12/2026: Parque Deportivo Costanera Norte, en el actual Parque Saint Tropez, 7,5 hectáreas; skatepark de 2500 m²; más de 200 árboles; iluminación LED alimentada por energía solar; no informa horarios ni feriados)"
   ],
-  "yapa": {
-   "n": "DE YAPA",
-   "t": "@yapa",
-   "titulo": [
-    "PARQUE DE",
-    "DEPORTES"
-   ],
-   "tTitulo": "@yapa:deportes",
-   "chips": [
+  "fotos": {
+    "atr": {
+      "file": "Costanera Norte - panoramio (1).jpg"
+    },
+    "cos": {
+      "file": "Rio-de-la-plata-waterfront-walkway.jpg"
+    },
+    "pes": {
+      "file": "Pescando en la Costanera Norte, Buenos Aires.JPG"
+    },
+    "bmx": {
+      "file": "Bax Deporte extremo bajo las estrellas.jpg"
+    },
+    "car": {
+      "file": "CarritosenCostaneraNorte-0009.jpg"
+    },
+    "rio": {
+      "file": "Vista al Rio de la Plata desde el muelle - Costanera - Buenos Aires - panoramio.jpg"
+    }
+  },
+  "segmentos": [
     {
-     "t": "SKATEPARK",
-     "en": "@yapa:skatepark"
+      "k": "intro",
+      "at": 0,
+      "pad": 0.02,
+      "gap": 0.3,
+      "texto": "¿Noche de Navidad sin plan? Caminá la Costanera Norte, entre Recoleta y Ciudad Universitaria, la única avenida de la Ciudad que da al río."
     },
     {
-     "t": "LUZ SOLAR",
-     "en": "@yapa:solares"
-    }
-   ],
-   "planos": [
-    {
-     "src": "@foto:bmx",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.33
-     },
-     "credito": "@credito:bmx"
+      "k": "uno",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado, hasta donde te den las piernas."
     },
     {
-     "src": "@foto:cos",
-     "a": {
-      "x": 0.5,
-      "y": 0.5,
-      "w": 0.4
-     },
-     "b": {
-      "x": 0.53,
-      "y": 0.5,
-      "w": 0.33
-     },
-     "credito": "@credito:cos"
+      "k": "dos",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Dos: parate en los carritos de la costanera, donde hay choripanes y sándwiches de bondiola o asado."
+    },
+    {
+      "k": "tres",
+      "gap": 0.35,
+      "minBeats": 7,
+      "texto": "Tres: pasá por los bancos de pescadores y mirá el río desde ahí."
+    },
+    {
+      "k": "yapa",
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark de dos mil quinientos metros cuadrados y luces LED solares."
+    },
+    {
+      "k": "fin",
+      "pad": 0.15,
+      "gap": 0.35,
+      "minBeats": 6,
+      "texto": "Ojo, que hoy es feriado: mirá el horario de los carritos. Guardalo y mandáselo a alguien sin plan."
+    },
+    {
+      "k": "cierre",
+      "cierre": true,
+      "pad": 0,
+      "texto": "Más datos así, en un toque. chehagamos punto com"
     }
-   ],
-   "resumen": "DEPORTES EXTREMOS"
+  ],
+  "drop": "@dos",
+  "corte": {
+    "albus": "senala",
+    "gancho": {
+      "tema": "COSTANERA NORTE",
+      "lineas": [
+        {
+          "t": "NOCHE DE NAVIDAD",
+          "en": 0
+        },
+        {
+          "t": "JUNTO AL RÍO",
+          "en": "@intro:río"
+        }
+      ],
+      "tError": "@intro:única",
+      "sello": [
+        "ÚNICA",
+        "AVENIDA AL RÍO"
+      ],
+      "planos": [
+        {
+          "src": "@foto:atr",
+          "a": {
+            "x": 0.74,
+            "y": 0.5,
+            "w": 0.37
+          },
+          "b": {
+            "x": 0.74,
+            "y": 0.5,
+            "w": 0.33
+          },
+          "credito": "@credito:atr"
+        },
+        {
+          "src": "@foto:cos",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.43
+          },
+          "credito": "@credito:cos"
+        },
+        {
+          "src": "@foto:pes",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.5
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.43
+          },
+          "credito": "@credito:pes"
+        }
+      ]
+    },
+    "pasos": [
+      {
+        "n": "1",
+        "t": "@uno",
+        "titulo": [
+          "ARRANCÁ EN",
+          "RECOLETA"
+        ],
+        "tTitulo": "@uno:Recoleta",
+        "chips": [
+          {
+            "t": "RECOLETA",
+            "en": "@uno:Recoleta"
+          },
+          {
+            "t": "PALERMO",
+            "en": "@uno:Palermo"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:cos",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.5
+            },
+            "b": {
+              "x": 0.53,
+              "y": 0.5,
+              "w": 0.43
+            },
+            "credito": "@credito:cos"
+          },
+          {
+            "src": "@foto:rio",
+            "a": {
+              "x": 0.3,
+              "y": 0.45,
+              "w": 0.37
+            },
+            "b": {
+              "x": 0.3,
+              "y": 0.45,
+              "w": 0.32
+            },
+            "credito": "@credito:rio"
+          }
+        ],
+        "resumen": "RECOLETA A PALERMO"
+      },
+      {
+        "n": "2",
+        "t": "@dos",
+        "titulo": [
+          "PARÁ EN LOS",
+          "CARRITOS"
+        ],
+        "tTitulo": "@dos:carritos",
+        "chips": [
+          {
+            "t": "CHORIPÁN",
+            "en": "@dos:choripanes"
+          },
+          {
+            "t": "BONDIOLA",
+            "en": "@dos:bondiola"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:car",
+            "a": {
+              "x": 0.47,
+              "y": 0.5,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.47,
+              "y": 0.5,
+              "w": 0.34
+            },
+            "credito": "@credito:car"
+          },
+          {
+            "src": "@foto:car",
+            "a": {
+              "x": 0.55,
+              "y": 0.48,
+              "w": 0.36
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.48,
+              "w": 0.31
+            },
+            "credito": "@credito:car"
+          }
+        ],
+        "resumen": "LOS CARRITOS"
+      },
+      {
+        "n": "3",
+        "t": "@tres",
+        "titulo": [
+          "PASÁ POR LOS",
+          "BANCOS"
+        ],
+        "tTitulo": "@tres:bancos",
+        "chips": [
+          {
+            "t": "PESCADORES",
+            "en": "@tres:pescadores"
+          },
+          {
+            "t": "EL RÍO",
+            "en": "@tres:río"
+          }
+        ],
+        "planos": [
+          {
+            "src": "@foto:pes",
+            "a": {
+              "x": 0.5,
+              "y": 0.5,
+              "w": 0.4
+            },
+            "b": {
+              "x": 0.53,
+              "y": 0.5,
+              "w": 0.33
+            },
+            "credito": "@credito:pes"
+          },
+          {
+            "src": "@foto:rio",
+            "a": {
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.38
+            },
+            "b": {
+              "x": 0.55,
+              "y": 0.5,
+              "w": 0.33
+            },
+            "credito": "@credito:rio"
+          }
+        ],
+        "resumen": "BANCOS DE PESCADORES"
+      }
+    ],
+    "yapa": {
+      "n": "DE YAPA",
+      "t": "@yapa",
+      "titulo": [
+        "PARQUE DE",
+        "DEPORTES"
+      ],
+      "tTitulo": "@yapa:deportes",
+      "chips": [
+        {
+          "t": "SKATEPARK",
+          "en": "@yapa:skatepark"
+        },
+        {
+          "t": "LUZ SOLAR",
+          "en": "@yapa:solares"
+        }
+      ],
+      "planos": [
+        {
+          "src": "@foto:bmx",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.4
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.33
+          },
+          "credito": "@credito:bmx"
+        },
+        {
+          "src": "@foto:cos",
+          "a": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.4
+          },
+          "b": {
+            "x": 0.53,
+            "y": 0.5,
+            "w": 0.33
+          },
+          "credito": "@credito:cos"
+        }
+      ],
+      "resumen": "DEPORTES EXTREMOS"
+    },
+    "fin": {
+      "t": "@fin",
+      "lineas": [
+        "MIRÁ EL HORARIO",
+        "MANDÁSELO A",
+        "ALGUIEN SIN PLAN"
+      ]
+    },
+    "web": {
+      "voz": "",
+      "desde": "@desde",
+      "lineas": [
+        "Más datos así,",
+        "en un toque"
+      ],
+      "marca": "@marca"
+    }
   },
-  "fin": {
-   "t": "@fin",
-   "lineas": [
-    "MIRÁ EL HORARIO",
-    "MANDÁSELO A",
-    "ALGUIEN SIN PLAN"
-   ]
-  },
-  "web": {
-   "voz": "",
-   "desde": "@desde",
-   "lineas": [
-    "Más datos así,",
-    "en un toque"
-   ],
-   "marca": "@marca"
+  "cortes": {
+    "tiktok": {
+      "rate": "+18%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Sabías que la Costanera Norte, entre Recoleta y Ciudad Universitaria, es la única avenida de la Ciudad que da al río? Y esta noche de Navidad se camina."
+        },
+        {
+          "k": "uno",
+          "texto": "Uno: entrá por Recoleta y caminá hacia Palermo, siempre con el río al lado, sin apuro."
+        },
+        {
+          "k": "dos",
+          "texto": "Dos: cuando te agarre hambre, frená en los carritos, que son famosos por los choripanes y los sándwiches de bondiola."
+        },
+        {
+          "k": "tres",
+          "texto": "Tres: buscá los bancos de pescadores y quedate un rato mirando el río."
+        },
+        {
+          "k": "yapa",
+          "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark enorme, iluminado con luces LED solares."
+        },
+        {
+          "k": "fin",
+          "texto": "Hoy es feriado, así que mirá el horario de los carritos. ¿A quién arrastrás?"
+        },
+        {
+          "k": "cierre",
+          "texto": "Y así se camina la Costanera Norte. chehagamos punto com"
+        }
+      ]
+    },
+    "youtube": {
+      "rate": "+14%",
+      "segmentos": [
+        {
+          "k": "intro",
+          "texto": "¿Qué hacer en Buenos Aires la noche de Navidad? Caminá la Costanera Norte, entre Recoleta y Ciudad Universitaria, la única avenida de la Ciudad que da al río."
+        },
+        {
+          "k": "uno",
+          "texto": "Uno: empezá en Recoleta y seguí por Palermo. Vas con el río al lado todo el paseo, así que elegís vos hasta dónde."
+        },
+        {
+          "k": "dos",
+          "texto": "Dos: hacé una parada en los carritos de la costanera, un clásico porteño para comer choripanes y sándwiches de bondiola o asado."
+        },
+        {
+          "k": "tres",
+          "texto": "Tres: antes de volver, pasá por los bancos de pescadores y mirá el río desde ahí."
+        },
+        {
+          "k": "yapa",
+          "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark de dos mil quinientos metros cuadrados y luces LED solares."
+        },
+        {
+          "k": "fin",
+          "texto": "Ojo, que hoy es feriado: mirá el horario de los carritos. Guardalo para el finde y suscribite."
+        },
+        {
+          "k": "cierre",
+          "texto": "Tenés más planes así en chehagamos punto com"
+        }
+      ]
+    }
   }
- },
- "cortes": {
-  "tiktok": {
-   "rate": "+18%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿Sabías que la Costanera Norte, entre Recoleta y Ciudad Universitaria, es la única avenida de la Ciudad que da al río? Y esta noche de Navidad se camina."
-    },
-    {
-     "k": "uno",
-     "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado."
-    },
-    {
-     "k": "dos",
-     "texto": "Dos: parate en los carritos de la costanera, donde hay choripanes y sándwiches de bondiola o asado."
-    },
-    {
-     "k": "tres",
-     "texto": "Tres: pasá por los bancos de pescadores y mirá el río desde ahí."
-    },
-    {
-     "k": "yapa",
-     "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark enorme y luces LED solares."
-    },
-    {
-     "k": "fin",
-     "texto": "Hoy es feriado, así que mirá el horario de los carritos. ¿A quién arrastrás?"
-    },
-    {
-     "k": "cierre",
-     "texto": "Y así se camina la Costanera Norte. chehagamos punto com"
-    }
-   ]
-  },
-  "youtube": {
-   "rate": "+14%",
-   "segmentos": [
-    {
-     "k": "intro",
-     "texto": "¿Qué hacer en Buenos Aires la noche de Navidad? Caminá la Costanera Norte, entre Recoleta y Ciudad Universitaria, la única avenida de la Ciudad que da al río."
-    },
-    {
-     "k": "uno",
-     "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado, hasta Ciudad Universitaria."
-    },
-    {
-     "k": "dos",
-     "texto": "Dos: parate en los carritos de la costanera, donde hay choripanes y sándwiches de bondiola o asado."
-    },
-    {
-     "k": "tres",
-     "texto": "Tres: pasá por los bancos de pescadores y mirá el río desde ahí."
-    },
-    {
-     "k": "yapa",
-     "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark de dos mil quinientos metros cuadrados y luces LED solares."
-    },
-    {
-     "k": "fin",
-     "texto": "Ojo, que hoy es feriado: mirá el horario de los carritos. Guardalo para el finde y suscribite."
-    },
-    {
-     "k": "cierre",
-     "texto": "Tenés más planes así en chehagamos punto com"
-    }
-   ]
-  }
- }
 }
