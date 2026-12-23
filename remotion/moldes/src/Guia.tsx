@@ -96,11 +96,11 @@ const PasoV: React.FC<{ c: CorteG; p: Paso; dur: number; total: number; i: numbe
       {f >= ft - 2 && <div style={{ position: 'absolute', top: yapa ? 340 : 470, left: M, right: M }}>
         {p.titulo.map((x, j) => <Linea key={j} desde={ft + j * 3}><div style={{ fontFamily: F, fontWeight: 900, fontSize: tamT, lineHeight: 0.98, letterSpacing: -5, color: j ? SOL : '#fff', whiteSpace: 'nowrap', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>{x}</div></Linea>)}
       </div>}
-      <div style={{ position: 'absolute', top: (yapa ? 340 : 470) + p.titulo.length * tamT + 50, left: M, right: M, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 16 }}>
+      <div style={{ position: 'absolute', top: (yapa ? 340 : 470) + p.titulo.length * tamT + 50, left: M, right: M, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: p.chips.length > 2 ? 30 : 16 }}>
         {p.chips.map((ch, j) => {
           const d = fr(ch.en - p.t);
           const a = interpolate(f, [d - 2, d + 5], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
-          return <span key={ch.t} style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(58, Math.round(900 / ch.t.length)), color: j % 2 ? TIN : '#fff', background: j % 2 ? SOL : 'rgba(18,18,18,0.85)', border: `4px solid ${SOL}`, padding: '8px 26px 12px', borderRadius: 14, transform: `scale(${a}) rotate(${j % 2 ? 2 : -2}deg)`, transformOrigin: 'left center', opacity: a, whiteSpace: 'nowrap' }}>{ch.t}</span>;
+          return <span key={ch.t} style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(58, Math.round(900 / ch.t.length)), color: j % 2 ? TIN : '#fff', background: j % 2 ? SOL : 'rgba(18,18,18,0.85)', border: `4px solid ${SOL}`, padding: '8px 26px 12px', borderRadius: 14, transform: `scale(${a}) rotate(${(j % 2 ? 1 : -1) * (p.chips.length > 2 ? 1 : 2)}deg)`, transformOrigin: 'left center', opacity: a, whiteSpace: 'nowrap' }}>{ch.t}</span>;
         })}
       </div>
       <Credito c={c} planos={p.planos} />
