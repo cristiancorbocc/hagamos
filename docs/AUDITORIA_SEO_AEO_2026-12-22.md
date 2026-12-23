@@ -80,11 +80,11 @@ Solo ~8 % de las sesiones de Google son de alguien que vuelve.
 10. ✅ (22/12) Bing Webmaster: el sitio ya estaba dado de alta y chehagamos@gmail.com entra. Lo lee Claude todas las semanas.
 
 ### Tanda 3 · enero
-11. Bajar el JavaScript que bloquea portada y este finde. **SA-08**
-12. Direcciones legibles **solo para eventos nuevos**; las viejas no se tocan, para no perder lo ganado. **SA-06**
-13. Página de datos propios, actualizada sola: planes gratis por barrio y por finde, con método y fecha.
-14. **Que vuelvan:** al final de cada página de fecha, "el próximo finde" y el calendario suscribible que ya existe.
-15. Autoridad sin mandar mensajes: sello "Recomendado" y link de la ficha a cada organizador que use "Publicá tu evento".
+11. ✅ (22/12, `vite.config.ts` y `src/events/horario.ts`) El navegador ya no valida ni compara los planes repetidos en cada visita: recibe la agenda armada. Celular lento simulado, 3 corridas, con la PC ocupada (indicio): bloqueo de la portada de 1,2–1,9 s a 0,8–1,0 s; este finde de 2,1–4,9 s a 1,7–1,9 s. Bajar el JavaScript que bloquea portada y este finde. **SA-08**
+12. ✅ (22/12, `src/events/idsLegibles.ts`; rige desde la importación del 23/12) Direcciones legibles **solo para eventos nuevos**; las viejas no se tocan, para no perder lo ganado. **SA-06**
+13. ✅ (22/12, `/planes/gratis-por-barrio` y `/api/gratis.json`) Página de datos propios, actualizada sola: planes gratis por barrio y por finde, con método y fecha.
+14. ✅ (22/12, `src/components/FechasQueVienen.tsx`) **Que vuelvan:** al final de cada página de fecha, "el próximo finde" y el calendario suscribible que ya existe.
+15. ✅ (22/12) El sello se arma solo en la página de Publicá tu evento; los mails de respuesta no cambiaron. Autoridad sin mandar mensajes: sello "Recomendado" y link de la ficha a cada organizador que use "Publicá tu evento".
 
 ### Qué esperar (estimación, no promesa)
 

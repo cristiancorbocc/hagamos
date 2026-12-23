@@ -81,12 +81,13 @@ describe('planes por barrio e intención', () => {
 
   it('cada página tiene ItemList, FAQPage y migas, y un título que entra en Google', () => {
     const pages = seoPages([], [], '2026-12-06').filter((p) => p.path.startsWith('/planes'));
-    expect(pages.length).toBe(planSets([], '2026-12-06').length + 1);
+    expect(pages.length).toBe(planSets([], '2026-12-06').length + 2);
     for (const p of pages) {
       expect(p.title.length).toBeLessThanOrEqual(70);
       const types = p.jsonLd.map((x) => (x as { '@type': string })['@type']);
       expect(types).toContain('BreadcrumbList');
-      if (p.path !== '/planes') expect(types).toEqual(['CollectionPage', 'FAQPage', 'BreadcrumbList']);
+      if (p.path === '/planes/gratis-por-barrio') expect(types).toEqual(['Dataset', 'BreadcrumbList']);
+      else if (p.path !== '/planes') expect(types).toEqual(['CollectionPage', 'FAQPage', 'BreadcrumbList']);
     }
   });
 });

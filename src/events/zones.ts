@@ -75,11 +75,20 @@ export function barrioForVenue(venue: string): string {
   return VENUE_BARRIO.find(([re]) => re.test(v))?.[1] ?? '';
 }
 
+/** Ya resueltos: la agenda pregunta por el mismo barrio y la misma sala cientos de veces al abrir (SA-08, 22/12/2026). */
+const RESUELTOS = new Map<string, string>();
+
 /** Barrio de una actividad, tal como se muestra (informado por la fuente o deducido de la sala). '' si no se sabe. */
 export function barrioOf(e: { barrio: string; venue: string }): string {
-  const b = (e.barrio || barrioForVenue(e.venue)).trim();
-  // Algunas fuentes ponen “CABA” en lugar del barrio: no es un barrio.
-  return BARRIO_ZONE[normalize(b)] ? b : '';
+  const clave = `${e.barrio}|${e.venue}`;
+  let barrio = RESUELTOS.get(clave);
+  if (barrio === undefined) {
+    const b = (e.barrio || barrioForVenue(e.venue)).trim();
+    // Algunas fuentes ponen “CABA” en lugar del barrio: no es un barrio.
+    barrio = BARRIO_ZONE[normalize(b)] ? b : '';
+    RESUELTOS.set(clave, barrio);
+  }
+  return barrio;
 }
 
 /** Zona a la que pertenece un barrio (por nombre, sin importar tildes). */
@@ -90,6 +99,6 @@ export const barrioSlug = (barrio: string) => normalize(barrio).replace(/\s+/g, 
 
 /** Zona de una actividad: por barrio informado o, si falta, por la sala. */
 export function zoneOf(e: { barrio: string; venue: string }): Zone | null {
-  const barrio = normalize(e.barrio || barrioForVenue(e.venue));
-  return BARRIO_ZONE[barrio] ?? null;
+  const barrio = barrioOf(e);
+  return barrio ? zoneOfBarrio(barrio) : null;
 }

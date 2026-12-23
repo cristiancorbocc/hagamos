@@ -29,7 +29,7 @@ const PLACE_PAGES = [
 ];
 /** Landings /planes/<barrio>-<intención> que salen solo con los lugares (sin agenda): índice + una por combinación. */
 const PLAN_SETS = planSets([]);
-const PLAN_PAGES = PLAN_SETS.length > 0 ? [[PLANES_PATH, 'planes.html'], ...PLAN_SETS.map((s) => [planPath(s.barrio, s.intencion), `${planPath(s.barrio, s.intencion).slice(1)}.html`])] : [];
+const PLAN_PAGES = PLAN_SETS.length > 0 ? [[PLANES_PATH, 'planes.html'], ['/planes/gratis-por-barrio', 'planes/gratis-por-barrio.html'], ...PLAN_SETS.map((s) => [planPath(s.barrio, s.intencion), `${planPath(s.barrio, s.intencion).slice(1)}.html`])] : [];
 // /hoy/<barrio>: una por barrio con 6+ lugares; con estos datos de prueba todas tienen 2+ salidas (se listan).
 const HOY_PAGES = HOY_BARRIOS.map((b) => [hoyPath(b), `${hoyPath(b).slice(1)}.html`]);
 const TAGS_USED = BLOG_TAG_IDS.filter((t) => POSTS.some((p) => p.status === 'published' && (p.lang ?? 'es') === 'es' && p.tags?.includes(t)));

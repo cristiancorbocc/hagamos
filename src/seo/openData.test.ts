@@ -11,7 +11,7 @@ type Dataset = { name: string; updated: string; note: string; items: Array<{ url
 
 describe('datos abiertos para agentes e IA', () => {
   it('publica índice, agenda, lugares, planes y guías con links absolutos al sitio', () => {
-    expect(Object.keys(files).sort()).toEqual(['/api/agenda.json', '/api/guias.json', '/api/index.json', '/api/lugares.json', '/api/planes.json']);
+    expect(Object.keys(files).sort()).toEqual(['/api/agenda.json', '/api/gratis.json', '/api/guias.json', '/api/index.json', '/api/lugares.json', '/api/planes.json']);
     for (const [path, data] of Object.entries(files)) {
       if (path.endsWith('index.json')) continue;
       const d = data as Dataset;
