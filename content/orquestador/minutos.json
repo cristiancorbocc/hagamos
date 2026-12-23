@@ -1,30 +1,30 @@
 {
-  "generadoEn": "2026-12-22T15:32:48.101Z",
+  "generadoEn": "2026-12-23T07:46:47.780Z",
   "mes": "2026-12",
-  "total": 18097,
-  "corridas": 3044,
-  "proyeccionMes": 25500,
+  "total": 20899,
+  "corridas": 3206,
+  "proyeccionMes": 28168,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 7191,
-      "corridas": 932
+      "minutos": 7902,
+      "corridas": 976
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 3835,
-      "corridas": 819
+      "minutos": 4512,
+      "corridas": 875
     },
     {
       "nombre": "Redes",
-      "minutos": 2280,
-      "corridas": 501
+      "minutos": 2590,
+      "corridas": 521
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 1623,
-      "corridas": 118
+      "minutos": 2232,
+      "corridas": 133
     },
     {
       "nombre": "Avisar a buscadores",
@@ -32,34 +32,34 @@
       "corridas": 243
     },
     {
-      "nombre": "Voces",
-      "minutos": 575,
-      "corridas": 136
-    },
-    {
       "nombre": "Banco de Commons",
-      "minutos": 484,
+      "minutos": 831,
       "corridas": 6
     },
     {
+      "nombre": "Voces",
+      "minutos": 650,
+      "corridas": 144
+    },
+    {
       "nombre": "Guardián del sitio",
-      "minutos": 378,
-      "corridas": 31
+      "minutos": 400,
+      "corridas": 32
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 273,
-      "corridas": 30
+      "minutos": 295,
+      "corridas": 31
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 139,
-      "corridas": 99
+      "minutos": 153,
+      "corridas": 113
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 76,
-      "corridas": 35
+      "minutos": 78,
+      "corridas": 36
     },
     {
       "nombre": "Prueba de video",
@@ -68,8 +68,8 @@
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 48,
-      "corridas": 20
+      "minutos": 59,
+      "corridas": 21
     },
     {
       "nombre": "Fotos de lugares",
@@ -78,8 +78,8 @@
     },
     {
       "nombre": "Reporte diario",
-      "minutos": 21,
-      "corridas": 17
+      "minutos": 23,
+      "corridas": 18
     },
     {
       "nombre": "Resumen semanal",
