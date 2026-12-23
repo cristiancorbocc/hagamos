@@ -1,0 +1,54 @@
+{
+ "fotos": {
+  "cas1": {
+   "medida": [
+    1215,
+    1791
+   ],
+   "autor": "Matías Profeta",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Edificio \"La Prensa\" - Casa de la Cultura.jpg"
+  },
+  "pat1": {
+   "medida": [
+    2400,
+    1596
+   ],
+   "autor": "Nicolasrnphoto",
+   "lic": "CC BY 3.0",
+   "archivo": "ParqueDeLosPatricios-2.jpg"
+  },
+  "pat2": {
+   "medida": [
+    1727,
+    2303
+   ],
+   "autor": "Nicolasrnphoto",
+   "lic": "CC BY 3.0",
+   "archivo": "ParqueDeLosPatricios BuenosAires.jpg"
+  },
+  "cen1": {
+   "medida": [
+    3840,
+    1646
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Laguna y fuente Parque Centenario, Buenos Aires.jpg"
+  },
+  "cen2": {
+   "medida": [
+    2400,
+    1796
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fuente Parque Centenario, Buenos Aires 02.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Crusade",
+  "credito": "Música: «Crusade», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
