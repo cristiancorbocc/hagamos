@@ -1,0 +1,54 @@
+{
+ "fotos": {
+  "l1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Jrivell",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Luna Park Desde Madero.jpg"
+  },
+  "f1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Boaventuravinicius",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Faculdade de Direito da UBA.jpg"
+  },
+  "f2": {
+   "medida": [
+    3840,
+    2160
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Vista aérea de la Facultad de Derecho de la UBA 01.jpg"
+  },
+  "f3": {
+   "medida": [
+    1535,
+    2047
+   ],
+   "autor": "Aleksandrs Timofejev…",
+   "lic": "CC BY 3.0",
+   "archivo": "Facultad de derecho de noche 1 - panoramio.jpg"
+  },
+  "r1": {
+   "medida": [
+    1599,
+    1199
+   ],
+   "autor": "Rcidte",
+   "lic": "Public domain",
+   "archivo": "La Redonda.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Overheat",
+  "credito": "Música: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
