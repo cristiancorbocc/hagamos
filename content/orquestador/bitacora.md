@@ -17,7 +17,9 @@ mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`
 
 **Resultado del curador (8ee59599):** la línea base estaba mal leída. `/agenda/navidad` ya tenía 49 planes, pero solo 1 gratis de verdad. Sumó 3 en San Nicolás: el árbol del Obelisco (gratis, 24 y 25) y las misas de Nochebuena y de Navidad en la Catedral (AICA; sin «gratis», porque la fuente no lo dice). El 24 queda con 5 gratis; el 25, con 2. Para el 25 no encontró más gratis verificable: casi todo cierra y el Parque de la Navidad no está confirmado para 2026. `test:agenda` 688 en verde. **Error de verdad encontrado:** `tba-1omm0cg` (Grand Splendid) sale el 25 y además gratis, aunque su horario dice «Viernes 25, cerrado». Despachado a `guardian-sitio`: el importador tiene que sacar los días que el horario marca cerrados, con test, y hay que corregir el plan ya.
 
-**A verificar (23:30):** el arreglo de los días cerrados en main y el Grand Splendid fuera del 25 en `/agenda/navidad`. La URL de Corporum Solidorum con 200 en producción; `M-1010` (inglés de Navidad) vence hoy y no se leyó; Threads en hora.
+**Días cerrados → `guardian-sitio` (31c40e00), verificado:** el importador de Turismo BA tomaba «Viernes 25, cerrado» como un día con función. También marcaba gratis por `precio_filtro=0`, aunque el enlace fuera una boletería. Ahora los días cerrados van a `cierra`; si no queda ningún día, el plan no sale, y con boletería solo es gratis si la fuente lo dice. Tiene test: `test:agenda` 692 en verde y `npm run check` en verde. Grand Splendid, Mirador Obelisco y Viva Frida quedan solo para el 24. Comprobé el Grand Splendid en `events.json`: `days` 24/12 y sin gratis. A Hot Wheels City le sacaron el gratis. **404 de Corporum Solidorum, verificado en producción:** da 200, y una ficha retirada (`tba-19xrp73`) da 301 a `/agenda/este-finde`.
+
+**A verificar (23:30):** la importación de las 03:30 del 24/12 con el arreglo de días cerrados; `M-1010` (inglés de Navidad) vence hoy y no se leyó; Threads en hora.
 
 Nada nuevo para el dueño. Sigue el PASO 0 de la rutina de redes, aunque hoy el informe salió solo.
 
