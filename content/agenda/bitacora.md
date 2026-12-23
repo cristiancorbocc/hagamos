@@ -411,3 +411,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **No hecho hoy:** re-verificación, barrido de ticketeras y salas, descubrimiento, pistas de redes y radar de fuentes (corrida corta). Cuota 40/40/20: 0/9/0.
 - **Aviso:** las fichas de Recoleta traen en el encabezado "Desde el 03.12 / 29.10 | 18 h", que no coincide con las fechas listadas; se usó la lista de días y horarios.
 - **Hueco más grande:** agenda con fecha puntual del 24 al 31/12 y teatro independiente. **Idea:** leer el resto de la API de Linda (offset 100000) cada día.
+
+## 2026-12-23 — corrida diaria de la nube
+- **Sumadas: 3** (Caballito: Materia – Huellas – Tiempo, Museo Perlotti; San Nicolás: Árbol y Génesis, Casa de la Cultura), todas gratis, con ficha oficial de Linda abierta por WebFetch. **Re-verificadas: 0. Sacadas: 0.**
+- **Fuente que funcionó:** API de Linda con WebFetch (offsets 0 y 100000 leídos; falta el 200000). Van Gogh Inmersivo ya estaba en events.json; La Ruta de las Jugueterías no se cargó (sin barrio ni dirección). Las muestras pagas de museos de la Ciudad (Moderno, MAP, Sívori, Proa, Malba) quedan pendientes.
+- **No hecho hoy:** re-verificación, barrido de ticketeras y salas, descubrimiento, pistas y radar (corrida corta). Cuota 40/40/20: 0/3/0.
+- **Hueco más grande:** fecha puntual del 24 al 31/12 y teatro independiente. **Idea:** leer el offset 200000 de la API de Linda y cargar las muestras pagas con "confirmá en la fuente".
