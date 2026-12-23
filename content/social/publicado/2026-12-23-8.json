@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-23T23:41:34.689Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "4802461413363702",
@@ -32,6 +32,8 @@
     "huella": "chehagamos-2026-12-23-8",
     "texto_final": "Escapada sin auto a Brandsen en tren: Roca hasta Alejandro Korn y de ahí el tren a Chascomús, que para en Brandsen y Jeppener. Día de campo (sábados, domingos y feriados, sobre la Ruta 215), el casco histórico de Jeppener y el museo del pueblo. Mirá el horario en Trenes Argentinos. https://www.chehagamos.com/escapadas/brandsen\n\nMúsica: «Metalmania», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)",
     "link_final": "https://www.chehagamos.com/escapadas/brandsen",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
