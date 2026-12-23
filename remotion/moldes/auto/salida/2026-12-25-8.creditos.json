@@ -1,0 +1,45 @@
+{
+ "fotos": {
+  "atr": {
+   "medida": [
+    2047,
+    1535
+   ],
+   "autor": "Marianogemin",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Vista de la costanera desde la escollera Norte.jpg"
+  },
+  "cos": {
+   "medida": [
+    1999,
+    1324
+   ],
+   "autor": "Dan DeLuca",
+   "lic": "CC BY 2.0",
+   "archivo": "Rio-de-la-plata-waterfront-walkway.jpg"
+  },
+  "pes": {
+   "medida": [
+    2400,
+    1544
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Pescando en la Costanera Norte, Buenos Aires.JPG"
+  },
+  "bmx": {
+   "medida": [
+    2047,
+    1364
+   ],
+   "autor": "Andres Perez Moreno / GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Bax Deporte extremo bajo las estrellas.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Newer Wave",
+  "credito": "Música: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
