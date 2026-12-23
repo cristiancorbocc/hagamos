@@ -1,0 +1,45 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    2400,
+    1666
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Catedral Metropolitana - Buenos Aires2.jpg"
+  },
+  "n2": {
+   "medida": [
+    2400,
+    1605
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Catedral Metropolitana - Buenos Aires.jpg"
+  },
+  "n3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Patcar61",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Catedral de buenos aires.JPG"
+  },
+  "n4": {
+   "medida": [
+    2400,
+    1627
+   ],
+   "autor": "Elemaki",
+   "lic": "CC BY 3.0",
+   "archivo": "Nacimiento BsAs.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Heroic Age",
+  "credito": "Música: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
