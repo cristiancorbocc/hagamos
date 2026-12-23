@@ -353,3 +353,31 @@ describe('erratas de las fuentes', () => {
     }
   });
 });
+
+describe('días cerrados (23/12/2026: Grand Splendid figuraba abierto el 25)', () => {
+  const navidad = { start: '2026-12-21', end: '2026-12-27' };
+  const leer = (s: string) => parseSchedule(s, navidad);
+
+  it('el día que el horario da cerrado no cuenta', () => {
+    const r = leer('Lunes a sábados, de 11 a 19 h. Domingos, de 13 a 19 h. (Jueves 24, de 10 a 16 h. Viernes 25, cerrado)');
+    expect(r).toEqual({ ok: true, start: '2026-12-24', end: '2026-12-24', cierra: ['2026-12-25'] });
+  });
+  it('“cerrado el 25” no corta el rango ni los días de la semana', () => {
+    expect(leer('Del 18 al 30 de diciembre (cerrado el 25), de 16 a 22 h.')).toMatchObject({ start: '2026-12-18', end: '2026-12-30', cierra: ['2026-12-25'] });
+    expect(leer('Martes a domingos, de 10 a 20 h. Viernes 25, cerrado.')).toMatchObject({ recurring: true, cierra: ['2026-12-25'] });
+  });
+  it('si no queda ningún día, el plan no sale', () => {
+    expect(leer('Viernes 25, cerrado.').ok).toBe(false);
+    expect(leer('Jueves 24 y viernes 25, cerrado').ok).toBe(false);
+  });
+  it('el “0” de precio no es gratis si el enlace vende entradas y la fuente no lo dice', () => {
+    const base = { nombre_actividad: 'Recorrido', dias_horarios: 'Jueves 24, 10 h.', precio_filtro: '0', url_boton: 'https://www.passline.com/eventos/x' };
+    const free = (extra: Partial<RawTurismoItem>) => {
+      const r = normalizeItem({ ...base, ...extra }, navidad, '2026-12-23');
+      return 'event' in r ? r.event.free : 'rechazado';
+    };
+    expect(free({})).toBeNull();
+    expect(free({ tags: 'gratis' })).toBe(true);
+    expect(free({ url_boton: 'https://turismo.buenosaires.gob.ar/x' })).toBe(true);
+  });
+});

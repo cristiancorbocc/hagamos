@@ -2050,16 +2050,18 @@
     "barrio": "Recoleta",
     "lat": -34.5959833,
     "lng": -58.3942285,
-    "free": true,
+    "free": null,
     "start": "2026-12-24",
-    "end": "2026-12-25",
+    "end": "2026-12-24",
     "schedule": "Lunes a sábados, de 11 a 19 h. Domingos, de 13 a 19 h. (Jueves 24, de 10 a 16 h. Viernes 25, cerrado)",
     "sourceUrl": "https://www.passline.com/eventos/experiencia-grand-splendid?srsltid=AY6E963a3uCGpBUu0r8-VPoAYIVUDKeYBPc2yGX7adXDgRO0cH0_5afI",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
     "fetchedAt": "2026-12-23",
     "days": [
-      "2026-12-24",
+      "2026-12-24"
+    ],
+    "cierra": [
       "2026-12-25"
     ]
   },
@@ -2131,7 +2133,7 @@
     "barrio": "Palermo",
     "lat": -34.5797805,
     "lng": -58.4209327,
-    "free": true,
+    "free": null,
     "start": "2026-12-24",
     "end": "2026-12-24",
     "schedule": "Lunes a miércoles y sábado y domingo, de 10 a 20 h. Jueves 24, de 10 a 15 h.",
@@ -2209,14 +2211,16 @@
     "lng": -58.3816213,
     "free": null,
     "start": "2026-12-24",
-    "end": "2026-12-25",
+    "end": "2026-12-24",
     "schedule": "Domingos a miércoles, de 9 a 21 h. Jueves a sábados, de 9 a 23:45 h. Jueves 24, de 9 a 14:45 h. Viernes 25, cerrado.",
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
     "fetchedAt": "2026-12-23",
     "days": [
-      "2026-12-24",
+      "2026-12-24"
+    ],
+    "cierra": [
       "2026-12-25"
     ]
   },
@@ -2417,14 +2421,16 @@
     "lng": -58.4033959,
     "free": null,
     "start": "2026-12-24",
-    "end": "2026-12-25",
+    "end": "2026-12-24",
     "schedule": "Lunes, miércoles, sábados y domingos, de 12 a 20 h. Jueves 24, de 12 a 18 h. Viernes 25, cerrado.",
     "sourceUrl": "https://malba.org.ar/evento/viva-frida/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
     "fetchedAt": "2026-12-23",
     "days": [
-      "2026-12-24",
+      "2026-12-24"
+    ],
+    "cierra": [
       "2026-12-25"
     ]
   },

@@ -194,8 +194,38 @@ export function parseSourceWeek(pageText: string, reference: string): { start: s
 }
 
 export type ScheduleResult =
-  | { ok: true; start: string; end: string; days?: string[]; recurring?: true; weekdays?: number[] }
+  | { ok: true; start: string; end: string; days?: string[]; recurring?: true; weekdays?: number[]; cierra?: string[] }
   | { ok: false; reason: string };
+
+const UNA_FECHA = `(?:(?:${WEEKDAY_RE}) )?\\d{1,2}(?: de (?:${MONTH_RE}))?`;
+const FECHAS = `${UNA_FECHA}(?:(?: y |, )(?:el )?${UNA_FECHA})*`;
+/** “Viernes 25, cerrado”, “25 de diciembre: cerrado” y “cerrado el 25”. Un número suelto sin día ni mes no cuenta antes de “cerrado” (es un horario). */
+const CERRADO_RE = new RegExp(
+  `(?<!\\b(?:al|del) )\\b(?=(?:${WEEKDAY_RE}) \\d|\\d{1,2} (?:de|y) )(${FECHAS})\\s*[,:–-]?\\s*(?:permanecera |estara )?cerrad[oa]s?\\b|\\bcerrad[oa]s?:? (?:el|los dias|los) (${FECHAS})\\b(?!\\s*(?:h\\b|hs\\b|:\\d))`,
+  'g',
+);
+
+/** Saca del texto los días que la fuente da cerrados (23/12/2026: “Viernes 25, cerrado” figuraba como día con función). */
+function separarCerrados(t: string, week: { start: string; end: string }): { resto: string; cerrados: string[] } {
+  const cerrados = new Set<string>();
+  const resto = t.replace(CERRADO_RE, (_m, antes?: string, despues?: string) => {
+    const fechas = [...(antes ?? despues ?? '').matchAll(new RegExp(`(?:(${WEEKDAY_RE}) )?(\\d{1,2})(?: de (${MONTH_RE}))?`, 'g'))];
+    let mes: string | undefined;
+    // De atrás para adelante: en “24 y 25 de diciembre” el mes del último vale para el anterior.
+    for (const [, dia, numero, propio] of fechas.reverse()) {
+      mes = propio ?? mes;
+      const n = Number(numero);
+      const iso = mes
+        ? resolveDayMonth(n, MONTHS.indexOf(mes), week.start)
+        : dia
+          ? resolveWeekdayDay(WEEKDAYS.indexOf(dia.replace(/^(sabado|domingo)s$/, '$1')), n, week)
+          : (Array.from({ length: 38 }, (_v, i) => addDays(week.start, i - 7)).find((d) => fromIso(d).getUTCDate() === n) ?? null);
+      if (iso) cerrados.add(iso);
+    }
+    return ' ';
+  });
+  return { resto: resto.replace(/\s+/g, ' ').trim(), cerrados: [...cerrados].sort() };
+}
 
 /**
  * Interpreta “dias_horarios”. Acepta solo:
@@ -203,9 +233,25 @@ export type ScheduleResult =
  * - “díaDeSemana DD” resuelto contra la semana publicada con el día de la semana verificado,
  * - textos recurrentes sin números de día (“Jueves a domingos, 20 h.”) → válidos solo esa semana.
  * Los números de horario (“20 h”, “de 16 a 20 h”) nunca se toman como fechas.
+ * Los días que el texto da cerrados no cuentan como fecha y salen en `cierra`; si no queda ninguno, se rechaza.
  */
 export function parseSchedule(text: string, week: { start: string; end: string }): ScheduleResult {
-  const t = normalize(text);
+  const completo = normalize(text);
+  if (!completo) return { ok: false, reason: 'sin días ni horarios' };
+  const { resto, cerrados } = separarCerrados(completo, week);
+  if (cerrados.length === 0) return leerFechas(completo, week);
+  const leido = leerFechas(resto, week);
+  const sinDias = { ok: false as const, reason: 'solo figuran días cerrados' };
+  if (!leido.ok) return resto ? leido : sinDias;
+  // Sin fechas abiertas ni días de la semana con función, no queda nada para ir.
+  if (leido.recurring && !leido.weekdays && !/\d{1,2} de |todos los/.test(resto)) return sinDias;
+  const days = leido.days?.filter((d) => !cerrados.includes(d));
+  if (days && days.length === 0) return sinDias;
+  if (!leido.recurring && leido.start === leido.end && cerrados.includes(leido.start)) return sinDias;
+  return { ...leido, ...(days ? { days } : {}), cierra: cerrados };
+}
+
+function leerFechas(t: string, week: { start: string; end: string }): ScheduleResult {
   if (!t) return { ok: false, reason: 'sin días ni horarios' };
 
   const dates = new Set<string>();
@@ -350,6 +396,8 @@ const coordinate = (v: unknown): number | null => {
   return Number.isFinite(n) && n !== 0 ? n : null;
 };
 
+const BOLETERIA_RE = /^https?:\/\/([^/?#]*\.)?[a-z]*(passline|ticket|tuentrada|plateanet|livepass|allaccess|entradaya)[a-z]*\./i;
+
 /** Solo enlaces http(s); si falta, se usa la página de la fuente. */
 const safeUrl = (u: unknown) => {
   const s = String(u ?? '').trim();
@@ -366,7 +414,8 @@ export function normalizeItem(
   const schedule = clean(raw.dias_horarios, 240);
   const parsed = parseSchedule(schedule, week);
   if (!parsed.ok) return { rejected: parsed.reason };
-  const free = raw.precio_filtro?.trim() === '0' || /\bgratis\b/i.test(raw.tags ?? '') ? true : null;
+  // El “0” del filtro de precio no alcanza si el enlace es una boletería: ahí se venden entradas (23/12/2026).
+  const free = /\bgratis\b/i.test(raw.tags ?? '') || (raw.precio_filtro?.trim() === '0' && !BOLETERIA_RE.test(safeUrl(raw.url_boton))) ? true : null;
   const event: AgendaEvent = {
     // Estable entre semanas: título + lugar + horario publicado.
     id: `tba-${hashId(`${title}|${raw.proveedor ?? ''}|${schedule}`)}`,
@@ -390,6 +439,7 @@ export function normalizeItem(
   if (parsed.days) event.days = parsed.days;
   if (parsed.recurring) event.recurring = true;
   if (parsed.weekdays) event.weekdays = parsed.weekdays;
+  if (parsed.cierra) event.cierra = parsed.cierra;
   return { event };
 }
 

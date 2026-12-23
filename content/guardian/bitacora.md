@@ -2,6 +2,10 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-23, 3) — «Viernes 25, cerrado» figuraba con función el 25 (nube)
+- El importador de Turismo BA contaba como fecha cualquier «día número», aunque dijera cerrado: Grand Splendid, Mirador Obelisco y Viva Frida salían en `/agenda/navidad`. Ahora esos días van a `cierra` y no cuentan; si no queda ninguno, el plan no sale. Corregidos los 3 en `events.json`.
+- El «0» del filtro de precio ya no marca gratis si el enlace es una boletería y la fuente no dice «gratis» (Grand Splendid y Hot Wheels City Experience). No se pudo releer la página de Turismo BA (cortó la conexión): mirar la importación del 24/12.
+
 ## Guardián (2026-12-22, 2) — agenda en rojo (nube)
 - La corrida de las 06:45 UTC falló por «Salas con datos propios: robots.txt no deja leerla». Bebop Club no lo prohíbe (su robots.txt permite todo): no contestó al robot esa noche y el importador lo informaba como prohibición. La corrida de las 14:29 UTC la leyó (30 planes).
 - Arreglo: un reintento del robots.txt y mensaje propio («robots.txt no se pudo leer (…)», sigue en rojo); la prohibición real cuenta como rechazo (aviso solo si está anotada). Complejo Teatral y Entradas BA pasan a "ok"; AllAccess sigue en "bloquea" (volvió a dar 403 a las 14:36).
