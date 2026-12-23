@@ -1,20 +1,20 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 23:40 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 23:55 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 20:30 | Brandsen sin auto | – | – | – | – | – | – | – |
+| 2026-12-23 20:30 | Brandsen sin auto | – | 0 | 0 / 0 / 0 | – | – | – | – |
 | 2026-12-23 18:30 | ¿Mito o verdad? | – | 28 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-23 15:30 | Micaela Bastidas sin sufrir | – | 125 | 0 / 0 / 0 | 0.8 % | – | – | – |
-| 2026-12-23 12:30 | ¿Esto es Moscú? | Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada. | 111 | 2 / 2 / 0 | 7.2 % | – | – | – |
+| 2026-12-23 12:30 | ¿Esto es Moscú? | Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada. | 113 | 2 / 2 / 0 | 7.1 % | – | – | – |
 | 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 333 | 3 / 1 / 0 | 3.9 % | – | – | – |
 | 2026-12-22 22:00 | ¿Borges o Rojas? | – | 132 | 1 / 1 / 0 | 3.0 % | – | – | – |
 | 2026-12-22 20:30 | Luján sin auto | – | 115 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-22 18:30 | 3 planes que se terminan | – | 118 | 0 / 0 / 0 | 0.8 % | – | – | – |
 | 2026-12-22 15:30 | El Palacio de Aguas Corrientes en números | – | 95 | 1 / 0 / 0 | 3.2 % | – | – | – |
 | 2026-12-22 12:30 | ¿Mito o verdad? | – | 101 | 0 / 0 / 0 | 2.0 % | – | – | – |
-| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 759 | 7 / 21 / 0 | 6.1 % | – | – | – |
+| 2026-12-22 08:00 | 3 paseos gratis para las fiestas | – | 760 | 7 / 21 / 0 | 6.1 % | – | – | – |
 | 2026-12-21 22:00 | ¿Mito o verdad? | – | 263 | 0 / 1 / 0 | 3.8 % | – | – | – |
 | 2026-12-21 20:30 | San Isidro sin auto | – | 104 | 1 / 4 / 0 | 6.7 % | – | – | – |
 | 2026-12-21 18:30 | 3 planes que se terminan | – | 124 | 2 / 0 / 0 | 3.2 % | – | – | – |
@@ -24,7 +24,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 | 2026-12-20 22:00 | La Rivadavia: 35 km | – | 762 | 2 / 1 / 1 | 1.8 % | – | – | – |
 | 2026-12-20 20:30 | 3 planes gratis esta semana | – | 150 | 1 / 0 / 0 | 2.0 % | – | – | – |
 | 2026-12-20 18:30 | El Planetario sin sufrir | – | 203 | 1 / 1 / 2 | 4.4 % | – | – | – |
-| 2026-12-20 15:30 | El Puente de la Mujer en números | – | 190 | 0 / 0 / 0 | 4.2 % | – | – | – |
+| 2026-12-20 15:30 | El Puente de la Mujer en números | – | – | – | – | – | – | – |
 | 2026-12-20 12:30 | ¿Parque Centenario o Parque Rivadavia? | – | – | – | – | – | – | – |
 | 2026-12-20 08:00 | La feria de Plaza Francia, sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-20 08:00 |  | – | – | – | – | – | – | – |

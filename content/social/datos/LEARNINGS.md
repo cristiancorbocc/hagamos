@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 9 · score 9.32
+- voz elena · ALWAYS_ON · pruebas 9 · score 9.12
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -91,7 +91,7 @@
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.78, n=3) · gratis-y-bueno (0.86, n=5); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=5); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=122
   - Rinde: moldes sin-sufrir (1.52, n=9) · ciudad-numeros (1.52, n=11) · a-o-b (1.34, n=9); temas Comer (1.86, n=2) · Paseos (1.64, n=12) · Salir (1.52, n=2); turnos tarde (1.04, n=40); gancho brecha de curiosidad (~138).
-  - Cambiar: moldes marca (0.4, n=8) · mito-o-verdad (0.61, n=3) · escapada-sin-auto (0.62, n=4); temas Marca (0.41, n=7) · Palermo (0.6, n=6) · San Telmo (0.6, n=5); molde × tema a evitar marca × Marca (0.41, n=7).
+  - Cambiar: moldes marca (0.4, n=8) · escapada-sin-auto (0.61, n=4) · mito-o-verdad (0.61, n=3); temas Marca (0.41, n=7) · Palermo (0.6, n=6) · San Telmo (0.6, n=5); molde × tema a evitar marca × Marca (0.41, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
 ## Ajustes de la semana por red (los lunes la rutina los aplica al guion de cada corte; máx. 1 por red)

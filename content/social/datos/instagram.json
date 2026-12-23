@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-23T23:40:46.903Z",
+  "fetchedAt": "2026-12-23T23:55:17.312Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
     "follows_count": 2,
-    "media_count": 136
+    "media_count": 137
   },
   "media": [
+    {
+      "id": "17904099336398986",
+      "caption": "¿Sin auto y con ganas de campo? Brandsen, en tren desde Constitución.\n\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren que para en Brandsen.\n\n1. Un día ",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhT1LFmCu4Y/",
+      "timestamp": "2026-12-23T23:41:23+0000",
+      "insights": {
+        "reach": 0,
+        "views": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 1044,
+        "ig_reels_video_view_total_time": 1044
+      }
+    },
     {
       "id": "18122498507332182",
       "caption": "¿Fierrero o no? Tres cosas del Autódromo de Buenos Aires. ¿Cuántas acertás?\n\n1. Siempre se llamó Oscar y Juan Gálvez: MITO (en 1952 se inauguró como «17 de octu",
@@ -52,7 +70,7 @@
       "permalink": "https://www.instagram.com/reel/DhS9921yQ_a/",
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
-        "reach": 111,
+        "reach": 113,
         "views": 138,
         "saved": 2,
         "shares": 2,
@@ -178,13 +196,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 759,
+        "reach": 760,
         "views": 813,
         "saved": 7,
         "shares": 21,
         "total_interactions": 47,
-        "ig_reels_avg_watch_time": 5836,
-        "ig_reels_video_view_total_time": 4435974
+        "ig_reels_avg_watch_time": 5829,
+        "ig_reels_video_view_total_time": 4436368
       }
     },
     {
@@ -364,24 +382,6 @@
           "answered": true
         }
       ]
-    },
-    {
-      "id": "18121795591821098",
-      "caption": "¿Cuánto mide el Puente de la Mujer? 170 metros de largo. ¡Y gira!\n\nLo diseñó Santiago Calatrava y se inauguró en diciembre de 2001. Tiene tres tramos: dos fijos",
-      "comments_count": 0,
-      "like_count": 8,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhLjg0tC0WY/",
-      "timestamp": "2026-12-20T18:33:04+0000",
-      "insights": {
-        "reach": 190,
-        "views": 209,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 8,
-        "ig_reels_avg_watch_time": 6275,
-        "ig_reels_video_view_total_time": 1223667
-      }
     }
   ]
 }

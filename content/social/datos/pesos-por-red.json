@@ -1450,7 +1450,7 @@
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 4,
-     "indice": 0.62,
+     "indice": 0.61,
      "estado": "explorar (rinde menos)"
     },
     "marca": {
@@ -1528,8 +1528,8 @@
     },
     "Escapadas": {
      "n": 6,
-     "seguidores": 394,
-     "indice": 0.71
+     "seguidores": 385,
+     "indice": 0.7
     },
     "Plan para hoy": {
      "n": 8,
@@ -1564,7 +1564,7 @@
     "Retiro": {
      "n": 1,
      "seguidores": 7,
-     "indice": 0.76
+     "indice": 0.77
     },
     "San Telmo": {
      "n": 5,
@@ -1673,8 +1673,8 @@
     },
     "Historia y datos": {
      "n": 14,
-     "seguidores": 1940,
-     "indice": 1.15
+     "seguidores": 1941,
+     "indice": 1.16
     },
     "Paseos": {
      "n": 12,
@@ -1695,7 +1695,7 @@
    "turnos": {
     "noche": {
      "n": 55,
-     "seguidores": 6374,
+     "seguidores": 6366,
      "indice": 0.99
     },
     "tarde": {
@@ -1813,7 +1813,7 @@
     "sin-molde × Retiro": {
      "n": 1,
      "seguidores": 7,
-     "indice": 0.76
+     "indice": 0.77
     },
     "sin-molde × San Telmo": {
      "n": 5,
@@ -1917,8 +1917,8 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 4,
-     "seguidores": 139,
-     "indice": 0.6
+     "seguidores": 130,
+     "indice": 0.59
     },
     "historia-detras × Historia": {
      "n": 1,
@@ -1928,7 +1928,7 @@
     "marca × Plan para hoy": {
      "n": 1,
      "seguidores": 21,
-     "indice": 0.79
+     "indice": 0.8
     },
     "plan-segun-el-cielo × Plan para hoy": {
      "n": 1,
@@ -1977,7 +1977,7 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 10,
-     "seguidores": 1867,
+     "seguidores": 1868,
      "indice": 1.46
     },
     "sin-sufrir × Paseos": {
