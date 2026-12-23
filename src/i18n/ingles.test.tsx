@@ -57,7 +57,7 @@ describe('menú en inglés', () => {
   it('en castellano el menú sigue igual: seis pestañas', async () => {
     renderAt('/lugares');
     const nav = await screen.findByRole('navigation', { name: 'Principal' });
-    expect(within(nav).getAllByRole('link', { name: /^(Inicio|Ideas|Agenda|Escapadas|Juegos|Mapa)$/ })).toHaveLength(6);
+    expect(within(nav).getAllByRole('link', { name: /^(Inicio|Ideas|Agenda|Lugares|Escapadas|Juegos)$/ })).toHaveLength(6);
     expect(screen.getByRole('link', { name: 'Che, hagamos: ir al inicio' })).toHaveAttribute('href', '/');
   });
 });

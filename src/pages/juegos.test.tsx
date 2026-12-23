@@ -328,8 +328,8 @@ describe('Juegos en el menú (dueño, 08/12/2026: "tiene que ser una sección y 
       </RouterProvider>,
     );
     const nav = screen.getByRole('navigation', { name: 'Principal' });
-    const tabs = within(nav).getAllByRole('link', { name: /Inicio|Ideas|Agenda|Escapadas|Juegos|Mapa/ }).filter((a) => a.classList.contains('nav-link'));
-    expect(tabs.map((a) => a.textContent)).toEqual(['Inicio', 'Ideas', 'Agenda', 'Escapadas', 'Juegos', 'Mapa']);
+    const tabs = within(nav).getAllByRole('link', { name: /Inicio|Ideas|Agenda|Lugares|Escapadas|Juegos/ }).filter((a) => a.classList.contains('nav-link'));
+    expect(tabs.map((a) => a.textContent)).toEqual(['Inicio', 'Ideas', 'Agenda', 'Lugares', 'Escapadas', 'Juegos']);
     expect(IDEAS_SECCIONES.some((s) => s.to === '/juegos')).toBe(false);
     expect(screen.getByRole('link', { name: 'Mi lista' }).getAttribute('href')).toBe('/guardadas');
     // El pie, en tres columnas con todos los links de antes.

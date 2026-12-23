@@ -47,6 +47,8 @@ const PAGE_CSS = [
   ['/agenda', FICHAS_CSS],
   // /lugares también (08/12/2026): sus tarjetas y la regla de "sin tarjetas sueltas" por zona viven ahí.
   ['/lugares', FICHAS_CSS],
+  // Pestañas Lista y Mapa (UX-13, 23/12/2026).
+  ['/mapa', FICHAS_CSS],
   // Pestañas de Ideas (07/12/2026): van en el HTML de cada página de Ideas para no saltar al llegar.
   ['/ideas', FICHAS_CSS],
   ['/familia', FICHAS_CSS],

@@ -5,6 +5,11 @@ const ESCAPADAS_SUB = [
   ['/escapadas', 'En auto'],
   ['/escapadas/en-avion', 'En avión'],
 ] as const;
+/** Las dos vistas de Lugares (UX-13, 23/12/2026); en el celular, las pestañas de `LugaresTabs`. */
+const LUGARES_SUB = [
+  ['/lugares', 'Lista'],
+  ['/mapa', 'Mapa'],
+] as const;
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { SOCIAL_PROFILES } from '../config/site';
 import { ConsentBar } from './ConsentBar';
@@ -23,8 +28,8 @@ const LazyEnFooter = lazy(() => import('./EnglishFooter').then((m) => ({ default
 
 // En el celular, la navegación es una barra de pestañas fija abajo (al alcance del pulgar). Seis pestañas como máximo
 // (Escapadas entró el 05/12/2026 por pedido del dueño). Juegos es sección propia desde el 08/12/2026 (dueño: "tiene que
-// estar en la parte superior"); Guardadas pasó a ícono al lado de la lupa, igual en compu y celular, y Mapa sigue en
-// la barra (el dueño ya había dicho que no lo encontraba).
+// estar en la parte superior"); Guardadas pasó a ícono al lado de la lupa, igual en compu y celular. Lugares entró el
+// 23/12/2026 (UX-13) en el lugar de Mapa, que ahora es su segunda vista: pestaña arriba de la lista y desplegable.
 // “Cómo funciona” vive en el pie de página para no partir la barra en dos líneas.
 type NavItem = { to: string; label: string; icon: ReactNode };
 const ICON_HOME = <path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />;
@@ -45,6 +50,7 @@ const NAV: NavItem[] = [
     label: 'Agenda',
     icon: ICON_CALENDAR,
   },
+  { to: '/lugares', label: 'Lugares', icon: ICON_PIN },
   {
     to: '/escapadas',
     label: 'Escapadas',
@@ -55,7 +61,6 @@ const NAV: NavItem[] = [
     label: 'Juegos',
     icon: <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8.5 8.5h0M15.5 8.5h0M12 12h0M8.5 15.5h0M15.5 15.5h0" />,
   },
-  { to: '/mapa', label: 'Mapa', icon: ICON_PIN },
 ];
 
 /**
@@ -213,9 +218,10 @@ export function Layout({ children }: { children: ReactNode }) {
                     ? path === '/'
                     : path === item.to ||
                       (item.to === '/ideas' && seccionIdeasDe(path) !== null) ||
+                      (item.to === '/lugares' && path === '/mapa') ||
                       (item.to !== '/ideas' && path.startsWith(`${item.to}/`));
                 return (
-                  <li key={item.to} className={item.to === '/ideas' || item.to === '/escapadas' ? 'nav-has-sub' : undefined}>
+                  <li key={item.to} className={item.to === '/ideas' || item.to === '/escapadas' || item.to === '/lugares' ? 'nav-has-sub' : undefined}>
                     <Link
                       to={item.to}
                       className="nav-link"
@@ -237,6 +243,17 @@ export function Layout({ children }: { children: ReactNode }) {
                           <li key={s.to}>
                             <Link to={s.to} aria-current={seccionIdeasDe(path)?.to === s.to ? 'page' : undefined} data-ev="nav" data-ev-id={navId(s.to)} data-ev-label="menu">
                               {s.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {item.to === '/lugares' && (
+                      <ul className="nav-sub" aria-label="Cómo ver los lugares">
+                        {LUGARES_SUB.map(([to, label]) => (
+                          <li key={to}>
+                            <Link to={to} aria-current={path === to ? 'page' : undefined} data-ev="nav" data-ev-id={navId(to)} data-ev-label="menu">
+                              {label}
                             </Link>
                           </li>
                         ))}

@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Lugares en el menú, con el Mapa adentro (23/12/2026, dueño: «Dale, arrancá con Lugares en el menú»)
+
+- Se adelanta la decisión del 31/12. Menú: Inicio · Ideas · Agenda · **Lugares** · Escapadas · Juegos. Sale Mapa, que pasa a ser la segunda vista de Lugares (pestañas Lista y Mapa en las dos páginas, desplegable en la compu).
+- Datos del 10 al 23/12 (pocos): toques en el menú del celular, por personas: Juegos 8, Agenda 7, Inicio 6, Ideas 4, Escapadas 3, Mapa 3. A Lugares llegaron 5 personas, con más de 800 fichas.
+- Se controla el 31/12 con `nav`: `lugares` y `mapa` con label `menu` (menú) y `vista` (pestañas). Si el Mapa cae mucho, se revisa.
+
 ## Mejora diaria (23/12/2026): ronda acotada, solo control y lote de mañana
 
 - `npm run check` en verde (2.274 páginas indexables, 0 avisos de SEO, seguridad ok). Lote del día armado en `content/producto/revision.md` (7 guías, 3 lugares): **no se marcó ningún ítem como revisado** porque la sesión no abrió las fuentes oficiales (turismo.buenosaires.gob.ar no responde desde la nube) y no se inventa verificación.

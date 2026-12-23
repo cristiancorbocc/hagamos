@@ -90,6 +90,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 23/12/2026 (UX-13; dueño: «Dale, arrancá con Lugares en el menú»): menú **Inicio · Ideas · Agenda · Lugares · Escapadas ·
+  Juegos**. El Mapa es la segunda vista de Lugares: pestañas Lista y Mapa arriba de las dos páginas (`LugaresTabs`) y
+  desplegable en la compu. Sigue en la portada, en el pie y en "Ver en el mapa".
 - 22/12/2026 (UX-15; dueño: «Dale, arrancá»): **ninguna ficha de la agenda se queda en repetir el título.** Bloque "Cómo es
   el lugar" (`EventSala`, `src/events/sala.ts`): texto de la sala con fuente (`content/agenda/salas-fichas.json`) o la frase
   de su ficha en Lugares. De la obra no se inventa nada. El barrio sale de la dirección oficial (`barrioPorDireccion.ts`).

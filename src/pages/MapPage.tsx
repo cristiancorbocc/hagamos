@@ -7,6 +7,7 @@ import { trackEvent } from '../analytics/analytics';
 import type { LatLng } from '../places/nearby';
 import { AbiertoAhora } from '../components/AbiertoAhora';
 import { BookmarkToggle } from '../components/BookmarkToggle';
+import { LugaresTabs } from '../components/LugaresTabs';
 import { PageHeading } from '../components/PageHeading';
 import { PhotoScope } from '../components/PhotoScope';
 import { PlanThumb } from '../components/PlanThumb';
@@ -606,6 +607,7 @@ export function MapPage({ now }: { now?: Date }) {
   return (
     <div className="places map-page">
       <PageHeading title="Mapa de planes en Buenos Aires" />
+      <LugaresTabs actual="mapa" />
 
       {/* Capas = leyenda: cada color se prende y se apaga. Los filtros finos van plegados. */}
       <div className="quick-audience chip-row map-layers" role="group" aria-label="Qué mostrar">

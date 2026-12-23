@@ -90,7 +90,7 @@ eso está `--accent`. Nunca violeta, degradés en texto ni colores fijos en el C
 ## 8. Diseño de la página
 
 - Celular primero (375 px), después compu; siempre revisado en claro y oscuro.
-- Menú arriba: Inicio · Ideas · Agenda · Escapadas · Juegos · Mapa. Pestañas abajo en el celular.
+- Menú arriba: Inicio · Ideas · Agenda · Lugares (Lista y Mapa) · Escapadas · Juegos. Pestañas abajo en el celular.
 - Nunca más de 24 tarjetas en el HTML inicial ("Mostrar más" de a 24).
 - Presupuesto: JS inicial ≤150 kB y CSS ≤11 kB gzip (`npm run size`).
 

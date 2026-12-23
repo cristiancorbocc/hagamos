@@ -6,6 +6,7 @@ import { ESCAPADAS } from '../escapadas/escapadas';
 import { ESCAPADA_PHOTOS } from '../escapadas/photos';
 import { ESCAPADAS_AVION } from '../escapadas/avion';
 import { AVION_PHOTOS } from '../escapadas/avionPhotos';
+import { LugaresTabs } from '../components/LugaresTabs';
 import { PageHeading } from '../components/PageHeading';
 import { useChipALaVista } from '../components/useChipALaVista';
 import { Link, escribirDireccion, useEstadoDeLaDireccion } from '../router';
@@ -215,6 +216,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
     };
   }, [comer, zone, gastro, abierto, at, feriado]);
   const total = lists.reduce((n, l) => n + l.length, 0);
+  const mapaHref = tipo === 'all' || tipo === 'techo' ? '/mapa' : `/mapa?tipo=${tipo}`;
   const shown = shareBudget(
     lists.map((l) => l.length),
     visible,
@@ -228,6 +230,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
   return (
     <div className="places">
       <PageHeading title="Lugares para ir en Buenos Aires" />
+      <LugaresTabs actual="lista" mapa={mapaHref} />
 
       {/* Franja de la página (07/12/2026): los filtros sobre blanco, separados de la lista. */}
       <div className="band">
@@ -359,7 +362,7 @@ export function PlacesPage({ now }: { now?: Date } = {}) {
           {total === 0 && ' con esos filtros'}
           {abierto && total > 0 && ' abiertos ahora'}
         </p>
-        <Link to={tipo === 'all' || tipo === 'techo' ? '/mapa' : `/mapa?tipo=${tipo}`} className="results-mapa" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
+        <Link to={mapaHref} className="results-mapa" data-ev="explore" data-ev-id="mapa" data-ev-label="lugares">
           Ver en el mapa
         </Link>
         {(zone !== 'all' || tipo !== 'all' || abierto) && (
