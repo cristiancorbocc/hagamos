@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-23T15:39:22.563Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2165072084109631",
@@ -32,6 +32,8 @@
     "huella": "chehagamos-2026-12-23",
     "texto_final": "La Iglesia Ortodoxa Rusa de la Santísima Trinidad, en San Telmo, frente al Parque Lezama. San Telmo en el sitio: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)",
     "link_final": "https://www.chehagamos.com/barrios/san-telmo",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
   }
 }
