@@ -1,18 +1,12 @@
 {
- "generatedAt": "2026-12-23T09:55:38.473Z",
+ "generatedAt": "2026-12-23T16:27:41.568Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 478,
+ "seconds": 474,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
- "deadSources": [
-  {
-   "url": "https://www.infogastronomica.com.ar/barbaro-la-renovacion-del-bar-notable-que-marco-tendencia-en-retiro/",
-   "what": "lugar barbaro-bar",
-   "status": 404
-  }
- ],
+ "deadSources": [],
  "unreachableSources": [
   {
    "url": "https://www.virasorobar.com.ar/eventos.php",
@@ -20,8 +14,8 @@
    "status": "error: ETIMEDOUT"
   },
   {
-   "url": "https://maipo.com.ar",
-   "what": "lugar teatro-maipo",
+   "url": "https://www.museonotarial.org.ar/",
+   "what": "lugar museo-notarial",
    "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
