@@ -7,12 +7,6 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- 👤 **Che, falta la clave de Bing** (23/12/2026). Sin ella el robot de las 04:30 no puede bajar las búsquedas y páginas
-  de Bing. Paso a paso: 1) entrá a bing.com/webmasters con chehagamos@gmail.com; 2) arriba a la derecha tocá **Settings**
-  (el engranaje) → **API Access**; si pide aceptar los términos, leelos y aceptalos; 3) tocá **API Key** → **Generate API
-  Key** y copiala (no la pegues en ningún chat); 4) entrá a github.com/cristiancorbocc/hagamos/settings/secrets/actions →
-  **New repository secret**; 5) en **Name** poné `BING_WEBMASTER_API_KEY`, en **Secret** pegá la clave y tocá **Add
-  secret**. Salió bien si aparece en la lista y, después de correr «Analytics diario», existe `content/analytics/bing.json`.
 - 👤 **Che, falta pegar un paso en la rutina de redes de la nube** (sigue pendiente desde el 20/12/2026; actualizado 22/12 11:30: el 22/12 el informe lo volvió a escribir a mano el manager). Del 19 al 22/12
   la rutina de las 06:00 y 14:00 no escribió el informe de datos, así que las piezas se eligieron sin mirar qué
   funcionó. La causa: el prompt de la rutina no trae el PASO 0 (solo lo tiene `social-8x4.md`) y solo vos lo podés
