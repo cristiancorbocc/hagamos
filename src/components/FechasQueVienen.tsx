@@ -17,7 +17,8 @@ export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', 
   const findes = findesListados(today, (cuando) => filterEvents(AGENDA_EVENTS, cuando, today).length)
     .filter((x) => x.fecha.slug !== excluir && (donde !== 'finde' || x.date > filterRange('weekend', today)[1]))
     .slice(0, 4);
-  const items = [...(excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today)), ...findes];
+  const fechas = excluir ? fechasQueSiguen(today, excluir) : fechasCercanas(today);
+  const items = donde === 'finde' ? [...findes, ...fechas] : [...fechas, ...findes];
   // Sin agenda cargada (o sin fechas cerca) no se muestra nada: nunca una fila vacía.
   if (items.length === 0 || AGENDA_EVENTS.length === 0) return null;
   const chips = items.map(({ fecha, date }) => (
@@ -43,12 +44,14 @@ export function FechasQueVienen({ today, excluir, titulo = 'Fechas que vienen', 
         ))}
       </ul>
       {/* Como botón (11/12/2026): un link de texto suelto medía menos de 24 px en el celular y frenaba qa:flujos. */}
-      <p className="chip-row">
-        {donde === 'fecha' && (
+      {donde === 'fecha' && (
+        <p>
           <Link to="/agenda/este-finde" className="btn btn--chip" data-ev="explore" data-ev-id="este-finde" data-ev-label={donde}>
             Qué hacer este finde
           </Link>
-        )}
+        </p>
+      )}
+      <p>
         <Link to="/agenda/findes-largos" className="btn btn--chip" data-ev="explore" data-ev-id="findes-largos" data-ev-label={donde}>
           Todos los fines de semana largos
         </Link>

@@ -1,7 +1,7 @@
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { DataTable } from '../components/DataTable';
 import { PageHeading } from '../components/PageHeading';
-import { AGENDA_EVENTS, formatDay } from '../events/agenda';
+import { AGENDA_EVENTS } from '../events/agenda';
 import { fromIso, todayInBuenosAires } from '../events/importer';
 import { barrioSlug } from '../events/zones';
 import { BARRIO_INTROS } from '../places/details';
@@ -11,6 +11,11 @@ import { PLANES_PATH, planFromSlug, planPath, type PlanSet } from '../planes/pla
 import { Link } from '../router';
 
 const FECHA = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const DIA_MES = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+/** "2 y 3 de enero"; si cruza de mes, "30 de enero y 1 de febrero". */
+const finde = (desde: string, hasta: string) =>
+  `${desde.slice(5, 7) === hasta.slice(5, 7) ? Number(desde.slice(8)) : DIA_MES.format(fromIso(desde))} y ${DIA_MES.format(fromIso(hasta))}`;
 
 /** /planes/gratis-por-barrio: datos propios que se cuentan solos en cada publicación. Va en el trozo de /planes. */
 export function GratisDatosPage({ all }: { all: readonly PlanSet[] }) {
@@ -33,9 +38,9 @@ export function GratisDatosPage({ all }: { all: readonly PlanSet[] }) {
       <section className="detail-section" aria-labelledby="gratis-barrios">
         <h2 id="gratis-barrios">En qué barrio hay más para hacer gratis</h2>
         <DataTable
-          caption={`Planes gratis por barrio: lugares y actividades de los próximos ${GRATIS_DIAS} días`}
-          head={['Barrio', 'Lugares', 'Actividades', 'Total']}
-          rows={d.barrios.map((b) => ({ key: b.barrio, cells: [enlace(b.barrio), b.lugares, b.actividades, b.total] }))}
+          caption={`Planes gratis, próximos ${GRATIS_DIAS} días`}
+          head={['Barrio', 'Total', 'Lugares', 'Agenda']}
+          rows={d.barrios.map((b) => ({ key: b.barrio, cells: [enlace(b.barrio), b.total, b.lugares, b.actividades] }))}
         />
         {d.sinBarrio > 0 && (
           <p>
@@ -51,7 +56,7 @@ export function GratisDatosPage({ all }: { all: readonly PlanSet[] }) {
           rows={d.findes.map((f, i) => ({
             key: f.hasta,
             cells: [
-              i === 0 ? <Link to="/agenda/este-finde">Este finde</Link> : `${formatDay(f.desde)} y ${formatDay(f.hasta)}`,
+              i === 0 ? <Link to="/agenda/este-finde">Este finde</Link> : finde(f.desde, f.hasta),
               f.gratis,
               f.todas,
             ],
