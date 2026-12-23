@@ -79,7 +79,8 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      va a creer»); si se habla de una persona, va con nombre y apellido de fuente oficial, en la voz, la pantalla y los
      textos (y el cartel final también: `corte.fin.lineas`; «un exrector» → «Guillermo Jaim Etcheverry, exrector de la UBA»; «Reutemann» → «Carlos Reutemann»). Lo frena `scripts/social/detalles.mjs`.
      «Guardalo» se escribe sin tilde; la voz lo dice «guardálo» sola (`voz.py`). Leé cada versión en voz alta: si queda
-     una pregunta sin responder (¿a quién?, ¿quién?, ¿dónde?), se completa.
+     una pregunta sin responder (¿a quién?, ¿quién?, ¿dónde?), se completa. Si se anuncia una cantidad («las tres
+     plazas», «por tres»), los carteles las muestran todas.
    - **Cada red tiene su guion, no un recorte (dueño, 22/12/2026: «Adapta las guías a cada red social para que no queden
      solamente cortadas»):** mismo tema y mismos datos, contados para quien mira ahí. Escribilo de cero desde la pregunta
      de la columna «La persona viene a…» de `docs/REDES_BUENAS_PRACTICAS.md` («Cómo se cuenta en cada red»), no borrando

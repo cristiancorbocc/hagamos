@@ -205,6 +205,10 @@
       "en": "@dos:Huerto"
      },
      {
+      "t": "PLAZA DE LOS NIÑOS",
+      "en": "@dos:Niños"
+     },
+     {
       "t": "PLAZA DEL SOL",
       "en": "@dos:Sol"
      }
@@ -308,6 +312,10 @@
     {
      "t": "IRENE JOSELEVICH",
      "en": "@yapa:Joselevich"
+    },
+    {
+     "t": "GRACIELA NOVOA",
+     "en": "@yapa:Novoa"
     }
    ],
    "planos": [

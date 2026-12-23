@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: módulo .mjs sin tipos
-import { problemasDeDetalles, problemasDeTexto } from '../../scripts/social/detalles.mjs';
+import { problemasDeDetalles, problemasDeListas, problemasDeTexto } from '../../scripts/social/detalles.mjs';
 // @ts-expect-error: módulo .mjs sin tipos
 import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
 
@@ -28,6 +28,13 @@ describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
     const pieza = (lineas: string[]) => ({ segmentos: [], corte: { fin: { lineas } } });
     expect(problemasDeDetalles('2026-12-25', pieza(['GUARDALO', 'Y MANDÁSELO']), conCorte)).toHaveLength(1);
     expect(problemasDeDetalles('2026-12-25', pieza(['GUARDALO Y', 'MANDÁSELO A', 'TU OFICINA']), conCorte)).toEqual([]);
+  });
+  it('si anuncia tres, muestra los tres', () => {
+    const pieza = (titulo: string[], texto: string, n: number) => ({ segmentos: [{ k: 'dos', texto }], corte: { pasos: [{ t: '@dos', titulo, chips: Array.from({ length: n }, (_, i) => ({ t: String(i) })) }] } });
+    expect(problemasDeListas(pieza(['RECORRÉ', 'LAS TRES'], '', 2))).toHaveLength(1);
+    expect(problemasDeListas(pieza(['RECORRÉ'], 'Dos: recorré las tres plazas: la del Huerto, la de los Niños y la del Sol.', 2))).toHaveLength(1);
+    expect(problemasDeListas(pieza(['RECORRÉ', 'LAS TRES'], '', 3))).toEqual([]);
+    expect(problemasDeListas(pieza(['SUBÍ AL', 'MIRADOR'], 'Dos: subí al mirador.', 1))).toEqual([]);
   });
   it('la voz recibe «guardálo» y el subtítulo queda «guardalo»', () => {
     const py = readFileSync('remotion/moldes/herramientas/voz.py', 'utf8');
