@@ -5087,5 +5087,73 @@
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/genesis-casa-de-la-cultura",
     "lat": -34.60843,
     "lng": -58.37442
+  },
+  {
+    "id": "cur-arbol-navidad-obelisco-2026",
+    "title": "Árbol de Navidad del Obelisco",
+    "description": "Árbol gigante iluminado junto al Obelisco, con las letras de BA Verde. Está al aire libre, en plena plaza, para la foto navideña con chicos o visitas.",
+    "category": "Paseo",
+    "venue": "Plaza de la República",
+    "address": "Av. 9 de Julio y Av. Corrientes",
+    "barrio": "San Nicolás",
+    "lat": -34.60374,
+    "lng": -58.38157,
+    "free": true,
+    "start": "2026-12-12",
+    "end": "2026-12-30",
+    "abre": [
+      "2026-12-24",
+      "2026-12-25"
+    ],
+    "schedule": "Al aire libre en la plaza durante las Fiestas, también el 24 y el 25.",
+    "fuenteFechas": "https://buenosaires.gob.ar/sites/default/files/2026-12/LINDA%20759%20WEB.pdf",
+    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad",
+    "sourceName": "Turismo de la Ciudad de Buenos Aires",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-23"
+  },
+  {
+    "id": "cur-misa-nochebuena-catedral-2026",
+    "title": "Misa de Nochebuena en la Catedral Metropolitana",
+    "description": "La celebración de Nochebuena de la Catedral, presidida por el arzobispo Jorge García Cuerva, con vísperas a la tarde. Para pasar la víspera frente a Plaza de Mayo.",
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "days": [
+      "2026-12-24"
+    ],
+    "schedule": "Jueves 24: primeras vísperas a las 17.30 h y misa a las 20 h.",
+    "venue": "Catedral Metropolitana de Buenos Aires",
+    "address": "San Martín 27, frente a Plaza de Mayo",
+    "barrio": "San Nicolás",
+    "lat": -34.60752,
+    "lng": -58.37318,
+    "free": null,
+    "category": "Otros",
+    "sourceUrl": "https://www.aica.org/noticia-la-catedral-de-buenos-aires-anuncio-su-programacion-para-el-tiempo-de-navidad",
+    "sourceName": "Catedral Metropolitana, anunciado por AICA",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-23"
+  },
+  {
+    "id": "cur-misa-navidad-catedral-2026",
+    "title": "Misa de Navidad en la Catedral Metropolitana",
+    "description": "La misa solemne del día de Navidad, presidida por el obispo auxiliar Alejandro Pardo, con la música de la Capilla Musical de la Catedral.",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "days": [
+      "2026-12-25"
+    ],
+    "schedule": "Viernes 25: la Catedral abre a las 9.30 h y la misa solemne es a las 11.30 h.",
+    "venue": "Catedral Metropolitana de Buenos Aires",
+    "address": "San Martín 27, frente a Plaza de Mayo",
+    "barrio": "San Nicolás",
+    "lat": -34.60752,
+    "lng": -58.37318,
+    "free": null,
+    "category": "Otros",
+    "sourceUrl": "https://www.aica.org/noticia-la-catedral-de-buenos-aires-anuncio-su-programacion-para-el-tiempo-de-navidad",
+    "sourceName": "Catedral Metropolitana, anunciado por AICA",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-23"
   }
 ]

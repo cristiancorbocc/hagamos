@@ -411,3 +411,8 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Fuente que funcionó:** API de Linda con WebFetch (offsets 0 y 100000 leídos; falta el 200000). Van Gogh Inmersivo ya estaba en events.json; La Ruta de las Jugueterías no se cargó (sin barrio ni dirección). Las muestras pagas de museos de la Ciudad (Moderno, MAP, Sívori, Proa, Malba) quedan pendientes.
 - **No hecho hoy:** re-verificación, barrido de ticketeras y salas, descubrimiento, pistas y radar (corrida corta). Cuota 40/40/20: 0/3/0.
 - **Hueco más grande:** fecha puntual del 24 al 31/12 y teatro independiente. **Idea:** leer el offset 200000 de la API de Linda y cargar las muestras pagas con "confirmá en la fuente".
+
+## 2026-12-23 — despacho del orquestador (Navidad, M-2312)
+- **Sumadas: 3** (San Nicolás): árbol de Navidad del Obelisco (gratis, al aire libre; turismo.buenosaires.gob.ar y LINDA 759), misa de Nochebuena y misa de Navidad en la Catedral (programa 2026 anunciado por AICA el 17/12). El 25 quedan 49 planes; el 24, 44.
+- **Gratis del 25: no se llegó a 5.** Mercados navideños, museos, Ecoparque, reservas, Botánico, Usina, Colón y centros culturales cierran el 25 (El Economista, 22/12); la API de Linda filtrada al 25 trae un solo evento, pago. Parque Navideño 2026 sin confirmación. Las misas no llevan `free` porque la fuente no dice "gratis".
+- **Aviso:** `tba-1omm0cg` (Experiencia Grand Splendid, events.json) sale el 25 como gratis, pero su propio horario dice "Viernes 25, cerrado": hay que corregirlo en el importador.
