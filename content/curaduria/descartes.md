@@ -2,6 +2,13 @@
 
 Lo que salió por una falla grave (terminado, repetido, fuente caída, sin hora de inicio o a más de 4 h; src/events/qualityGate.ts). Lo que solo tiene avisos se publica igual. Lo último arriba.
 
+## 2026-12-23
+
+- Agenda `cur-un-sueno-navideno-colon-2026` (Un sueño navideño (Colón para niños)): [fecha] ya terminó
+- Agenda `cur-gingersoul-bebop-2026` (Gingersoul: del soul clásico al funk contemporáneo): [fecha] ya terminó
+- Agenda `cur-miguel-botafogo-cafe-berlin` (Miguel Botafogo en Café Berlín): [fecha] ya terminó
+- Agenda `cur-los-fuegos-artificiales-timbre4` (Los fuegos artificiales en Timbre 4): [fecha] ya terminó
+
 ## 2026-12-22
 
 - Agenda `cur-filarmonica-80-anos-colon` (Filarmónica de Buenos Aires: 80 años, una celebración): [fecha] ya terminó

@@ -30,30 +30,6 @@
     "fetchedAt": "2026-12-14"
   },
   {
-    "id": "cur-un-sueno-navideno-colon-2026",
-    "title": "Un sueño navideño (Colón para niños)",
-    "description": "Versión corta de El cascanueces pensada para chicos desde 5 años, con jóvenes bailarines, la Orquesta Académica y el Coro de Niños del Colón. Dura alrededor de una hora.",
-    "category": "Infantil",
-    "venue": "Teatro Colón",
-    "address": "Tucumán 1171",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-19",
-    "end": "2026-12-22",
-    "days": [
-      "2026-12-19",
-      "2026-12-20",
-      "2026-12-22"
-    ],
-    "schedule": "Sábado 19 a las 15, domingo 20 a las 11 y martes 22 a las 15. Sala principal.",
-    "sourceUrl": "https://teatrocolon.org.ar/produccion/un-sueno-navideno/",
-    "sourceName": "Teatro Colón",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
-  },
-  {
     "id": "cur-cumbia-konex-damas-gratis",
     "title": "Cumbia Konex a cielo abierto: Damas Gratis y Nico Mattioli",
     "description": "Noche de cumbia en el patio del Konex con Damas Gratis y Nico Mattioli, para bailar después de Navidad. Solo mayores de 18.",
@@ -559,26 +535,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-14",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4"
-  },
-  {
-    "id": "cur-gingersoul-bebop-2026",
-    "title": "Gingersoul: del soul clásico al funk contemporáneo",
-    "description": "Banda de seis músicos de distintas generaciones con soul, R&B, neo soul, funk y jazz, entre clásicos y temas actuales.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-22",
-    "end": "2026-12-22",
-    "schedule": "Martes 22 de diciembre a las 20 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/90c24015-eb56-4d76-a0ec-b4c612583750"
   },
   {
     "id": "cur-trio-sin-tiempo-new-york-sessions-bebop-2026",
@@ -2425,29 +2381,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-21",
-    "id": "cur-miguel-botafogo-cafe-berlin",
-    "title": "Miguel Botafogo en Café Berlín",
-    "description": "Show en vivo de Miguel Botafogo en la semana de Navidad, en Villa Devoto.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-22",
-    "end": "2026-12-22",
-    "days": [
-      "2026-12-22"
-    ],
-    "schedule": "Martes 22 de diciembre, a las 20.45 h.",
-    "sourceUrl": "https://livepass.com.ar/events/miguel-botafogo-en-cafe-berlin-2026-12-22-20-45-00-0300",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/miguel-botafogo-en-cafe-berlin-2026-12-22-20-45-00-0300"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21",
     "id": "cur-sergio-pangaro-baccarat-cafe-berlin",
     "title": "Sergio Pangaro y Baccarat en Café Berlín",
     "description": "Show en vivo de Sergio Pangaro con Baccarat, en la víspera de Nochebuena.",
@@ -3783,29 +3716,6 @@
     "sourceName": "Ticketek (ficha de venta oficial)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-18"
-  },
-  {
-    "id": "cur-los-fuegos-artificiales-timbre4",
-    "title": "Los fuegos artificiales en Timbre 4",
-    "description": "Obra de un grupo de adolescentes que atraviesa solo el último día del año en La Boca bajo un régimen que controla palabras, estudio y ocio. Dos funciones en la Sala Boedo.",
-    "category": "Teatro",
-    "venue": "Timbre 4 (Sala Boedo)",
-    "address": "Boedo 640",
-    "barrio": "Boedo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-19",
-    "end": "2026-12-22",
-    "days": [
-      "2026-12-19",
-      "2026-12-22"
-    ],
-    "schedule": "Sábado 19/12 a las 19:30 h y martes 22/12 a las 19 h.",
-    "sourceUrl": "https://www.timbre4.com/teatro/1272-los-fuegos-artificiales.html",
-    "sourceName": "Timbre 4",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-19"
   },
   {
     "id": "cur-insoluble-el-extranjero",

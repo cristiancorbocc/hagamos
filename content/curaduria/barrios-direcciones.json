@@ -49,6 +49,11 @@
   "lat": -34.570539,
   "lng": -58.398008
  },
+ "av. costanera rafael obligado 6151": {
+  "barrio": "Belgrano",
+  "lat": -34.551012,
+  "lng": -58.428954
+ },
  "av. costanera rafael obligado 6551": {
   "barrio": "Belgrano",
   "lat": -34.548135,
@@ -271,6 +276,11 @@
   "lat": -34.586337,
   "lng": -58.417006
  },
+ "honduras 5624": {
+  "barrio": "Palermo",
+  "lat": -34.583946,
+  "lng": -58.436659
+ },
  "humahuaca 4267": {
   "barrio": "Almagro",
   "lat": -34.601466,
@@ -341,6 +351,11 @@
   "lat": -34.623947,
   "lng": -58.407085
  },
+ "laprida 1423": {
+  "barrio": "Recoleta",
+  "lat": -34.592435,
+  "lng": -58.405858
+ },
  "loyola 788": {
   "barrio": "Villa Crespo",
   "lat": -34.593722,
@@ -390,6 +405,11 @@
   "barrio": "Monserrat",
   "lat": -34.614624,
   "lng": -58.374656
+ },
+ "pierina dealessi 750": {
+  "barrio": "Puerto Madero",
+  "lat": -34.605965,
+  "lng": -58.364336
  },
  "riobamba 345": {
   "barrio": "Balvanera",
