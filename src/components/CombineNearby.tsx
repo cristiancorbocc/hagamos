@@ -2,7 +2,7 @@ import { nearbyCombos, type LatLng } from '../places/nearby';
 import { PlaceCard } from './PlaceCard';
 
 /** "Combinar con algo cerca": 1 o 2 lugares a menos de 15 minutos a pie, para armar la salida completa. */
-export function CombineNearby({ from, excludeId, name }: { from: LatLng | null; excludeId?: string; name: string }) {
+export function CombineNearby({ from, excludeId, name }: { from: LatLng | null; excludeId?: string | readonly (string | undefined)[]; name: string }) {
   const combos = from ? nearbyCombos(from, { excludeId }) : [];
   if (combos.length === 0) return null;
   return (

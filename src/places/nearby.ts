@@ -33,10 +33,11 @@ export interface Combo {
  * Hasta `max` lugares de la Ciudad a menos de 15 minutos a pie, el más cerca primero. Si hay para elegir, el segundo
  * es de otro tipo de salida que el primero (un museo y un café, no dos museos): así la combinación suma.
  */
-export function nearbyCombos(from: LatLng, opts: { excludeId?: string; max?: number; maxMinutes?: number; places?: readonly Place[] } = {}): Combo[] {
+export function nearbyCombos(from: LatLng, opts: { excludeId?: string | readonly (string | undefined)[]; max?: number; maxMinutes?: number; places?: readonly Place[] } = {}): Combo[] {
   const { excludeId, max = 2, maxMinutes = MAX_WALK_MINUTES, places = PLACES } = opts;
+  const fuera = typeof excludeId === 'string' ? [excludeId] : (excludeId ?? []);
   const all = places
-    .filter((p) => p.id !== excludeId && p.zone !== 'Escapadas' && PLACE_COORDS[p.id])
+    .filter((p) => !fuera.includes(p.id) && p.zone !== 'Escapadas' && PLACE_COORDS[p.id])
     .map((p) => ({ place: p, minutes: walkMinutes(distanceKm(from, PLACE_COORDS[p.id]!)) }))
     .filter((c) => c.minutes <= maxMinutes)
     .sort((a, b) => a.minutes - b.minutes || a.place.name.localeCompare(b.place.name));

@@ -3,11 +3,11 @@ import { CATEGORY_INFO, categoryPath } from '../events/categories';
 import { MINIMO_ACTIVIDADES, cuandoDe, enFecha, fechasCercanas } from '../events/fechas';
 import type { AgendaEvent, Category } from '../events/importer';
 import { zonePath } from '../events/landings';
+import { lugarDeSala } from '../events/lugarDeSala';
 import { monthName, monthPath, monthsFor } from '../events/month';
 import { barrioOf, barrioSlug, zoneOf } from '../events/zones';
-import { fichaDeSala } from '../photos/eventPhoto';
 import { barrioPaginaDeSlug } from '../places/barrios';
-import { PLACES, barrioPath, placePath } from '../places/places';
+import { barrioPath, placePath } from '../places/places';
 import { Link } from '../router';
 
 const MAX_FECHAS = 3;
@@ -31,7 +31,7 @@ export interface Enlace {
 
 /** A dónde sigue una ficha de actividad: su sala, su barrio (o zona), su tipo, las fechas especiales en que se hace y su mes. */
 export function enlacesDeEvento(e: AgendaEvent, today: string, events: readonly AgendaEvent[] = AGENDA_EVENTS): Enlace[] {
-  const sala = PLACES.find((p) => p.id === fichaDeSala(e.venue));
+  const sala = lugarDeSala(e.venue);
   const barrio = barrioOf(e);
   const zona = zoneOf(e);
   const categoria: Category = e.category in CATEGORY_INFO ? (e.category as Category) : 'Otros';

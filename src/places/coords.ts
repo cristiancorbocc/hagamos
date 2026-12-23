@@ -244,7 +244,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'el-querandi': [-34.6123, -58.3737],
   'el-viejo-almacen': [-34.61705, -58.37004],
   'la-ventana': [-34.61274, -58.37063],
-  'madero-tango': [-34.6122, -58.3628],
+  'madero-tango': [-34.62367, -58.36494],
   'confiteria-la-ideal': [-34.6029, -58.3753],
   'museo-de-los-ninos-abasto': [-34.6032, -58.4106],
   'bar-de-rodney': [-34.59121, -58.45322],
