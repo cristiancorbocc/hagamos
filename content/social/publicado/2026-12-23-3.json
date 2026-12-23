@@ -20,5 +20,18 @@
     "at": "2026-12-23T11:03:14.493Z",
     "texto_final": "Tres paseos gratis en Buenos Aires, uno por día:\nla Feria Plaza Houssay en Recoleta (miércoles 23), los pasajes de arte urbano de Palermo Soho (sábado 26) y la Plaza Mafalda en Colegiales (domingo 27). ¿Con cuál arrancás? Más planes gratis: https://www.chehagamos.com/fb/agenda/navidad",
     "link_final": "https://www.chehagamos.com/fb/agenda/navidad"
+  },
+  "youtube": {
+    "id": "ie_TlNB-3Qg",
+    "url": "https://www.youtube.com/shorts/ie_TlNB-3Qg",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-23T11:03:18.201Z",
+    "titulo": "Recoleta, Palermo y Colegiales: 3 paseos gratis #Shorts",
+    "huella": "chehagamos-2026-12-23-3",
+    "texto_final": "La Feria Plaza Houssay en Recoleta, los pasajes de arte urbano de Palermo Soho y la Plaza Mafalda en Colegiales: tres paseos gratis, uno por día. Confirmá días en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Matias Garabedian (CC BY-SA 2.0), Silvanro (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons.",
+    "link_final": "https://www.chehagamos.com/agenda/navidad",
+    "corte": "youtube"
   }
 }
