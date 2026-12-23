@@ -15,7 +15,9 @@ mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`
 
 **Mejora del día (M-2312):** Navidad es mañana y `/agenda/navidad` tiene 1 solo plan gratis → `curador-agenda`. Tiene que cargar lo que confirme la fuente oficial para el 24 y 25. Meta: ≥ 8 planes vigentes (≥ 5 gratis) hoy y ≥ 5 clics en la página del 23 al 27/12 (en `experimentos.json`).
 
-**A verificar (23:30):** la URL de Corporum Solidorum con 200 en producción; el informe y el commit del curador para Navidad (contar los planes de `/agenda/navidad` en el build); `M-1010` (inglés de Navidad) vence hoy y no se leyó; Threads en hora.
+**Resultado del curador (8ee59599):** la línea base estaba mal leída. `/agenda/navidad` ya tenía 49 planes, pero solo 1 gratis de verdad. Sumó 3 en San Nicolás: el árbol del Obelisco (gratis, 24 y 25) y las misas de Nochebuena y de Navidad en la Catedral (AICA; sin «gratis», porque la fuente no lo dice). El 24 queda con 5 gratis; el 25, con 2. Para el 25 no encontró más gratis verificable: casi todo cierra y el Parque de la Navidad no está confirmado para 2026. `test:agenda` 688 en verde. **Error de verdad encontrado:** `tba-1omm0cg` (Grand Splendid) sale el 25 y además gratis, aunque su horario dice «Viernes 25, cerrado». Despachado a `guardian-sitio`: el importador tiene que sacar los días que el horario marca cerrados, con test, y hay que corregir el plan ya.
+
+**A verificar (23:30):** el arreglo de los días cerrados en main y el Grand Splendid fuera del 25 en `/agenda/navidad`. La URL de Corporum Solidorum con 200 en producción; `M-1010` (inglés de Navidad) vence hoy y no se leyó; Threads en hora.
 
 Nada nuevo para el dueño. Sigue el PASO 0 de la rutina de redes, aunque hoy el informe salió solo.
 
