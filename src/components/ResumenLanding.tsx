@@ -7,6 +7,8 @@ import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { categoryFromSlug } from '../events/categories';
 import { useRouter } from '../router';
 import type { FechaEspecial } from '../events/fechas';
+import { PlanesPorHora } from './PlanesPorHora';
+import { queAbre } from '../events/queAbre31';
 import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
 
 /**
@@ -15,10 +17,11 @@ import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' }) {
+export function ResumenLanding({ landing, events, today, parte }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' | 'por-hora' }) {
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
+  if (parte === 'por-hora') return landing ? <PlanesPorHora events={events} day={landing.when} today={today} /> : null;
   if (parte === 'compartir') {
     if (!landing) return null;
     // Mandar al grupo: el finde y el día de cada fecha especial (no si ya pasó: no hay a qué invitar).
@@ -48,7 +51,28 @@ export function ResumenLanding({ landing, events, today, parte }: { landing?: La
   const s = !landing ? (categoria ? categoriaSummary(categoria, events, today) : agendaSummary(events, today)) : landing.fecha ? fechaSummary(landing, events, today) : landingSummary(landing, events, today);
   if (!s) return null;
   if (parte === 'resumen') return <p className="lead agenda-summary">{s.text}</p>;
+  const abre = landing ? queAbre(landing.when) : [];
   return (
+    <>
+    {abre.length > 0 && (
+      <section className="agenda-faq" aria-labelledby="que-abre-title">
+        <h2 id="que-abre-title">Qué abre y qué cierra ese día</h2>
+        <dl>
+          {abre.map((d) => (
+            <Fragment key={d.que}>
+              <dt>{d.que}</dt>
+              <dd>
+                {d.dato.charAt(0).toUpperCase() + d.dato.slice(1)}{' '}
+                <a href={d.url} target="_blank" rel="noopener noreferrer">
+                  Fuente: {d.fuente}
+                  <span className="visually-hidden"> (se abre en otra pestaña)</span>
+                </a>
+              </dd>
+            </Fragment>
+          ))}
+        </dl>
+      </section>
+    )}
     <section className="agenda-faq" aria-labelledby="agenda-faq-title">
       <h2 id="agenda-faq-title">Preguntas frecuentes</h2>
       <dl>
@@ -60,5 +84,6 @@ export function ResumenLanding({ landing, events, today, parte }: { landing?: La
         ))}
       </dl>
     </section>
+    </>
   );
 }

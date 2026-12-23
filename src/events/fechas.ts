@@ -133,6 +133,8 @@ export const enFecha = (f: FechaEspecial) => (f.name.startsWith('el ') ? f.name 
 const SEO_TITULO_ESTRICTA: Record<string, (year: string) => string> = {
   navidad: (y) => `Qué hacer en Navidad ${y} en Buenos Aires: planes del 25/12`,
   nochebuena: (y) => `Qué hacer en Nochebuena ${y} en Buenos Aires: planes del 24/12`,
+  // 23/12/2026 (SA-01): las que salen primero dicen "Año Nuevo 2027"; la noche del 31 se busca con el año que llega.
+  'fin-de-ano': (y) => `Qué hacer el 31 de diciembre en Buenos Aires: Año Nuevo ${Number(y) + 1}`,
   'ano-nuevo': (y) => `Qué hacer el 1 de enero de ${y} en Buenos Aires: Año Nuevo`,
 };
 

@@ -1,0 +1,41 @@
+/* La noche del 31 por hora (SA-01, 23/12/2026). */
+.por-hora {
+  margin-bottom: var(--s4);
+}
+.por-hora h3 {
+  margin: var(--s3) 0 0;
+  font-size: 1rem;
+}
+.por-hora ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.por-hora li a {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+  min-height: 44px;
+  padding: var(--s1) 0;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.por-hora li a:hover strong {
+  text-decoration: underline;
+}
+.por-hora-hora {
+  flex: 0 0 3.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.por-hora-lugar {
+  display: block;
+  color: var(--ink-muted);
+}
+.por-hora summary {
+  min-height: 44px;
+  padding: var(--s2) 0;
+  font-weight: 600;
+  cursor: pointer;
+}

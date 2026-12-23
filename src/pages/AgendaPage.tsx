@@ -523,6 +523,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
       {landing && conResumen && (
         <Suspense fallback={null}>
           <Resumen landing={landing} events={events} today={today} parte="resumen" />
+          {landing.path === '/agenda/fin-de-ano' && !landing.pasada && <Resumen landing={landing} events={events} today={today} parte="por-hora" />}
         </Suspense>
       )}
       {/* Una sola fila: Mandar al grupo (si hay planes) + mapa + Compartir. Si hay "Mandar al grupo", sobra el otro WhatsApp. */}

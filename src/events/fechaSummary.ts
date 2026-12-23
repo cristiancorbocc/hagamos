@@ -6,6 +6,7 @@ import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
 import { FERIADOS_FUENTE, conDia, diaLargo, enFecha, fechaChip, fechaConDia, fechasQueSiguen, proximaFecha, type FechaEspecial } from './fechas';
 import type { Landing } from './landings';
+import { queAbre, queAbreTexto } from './queAbre31';
 import { join, label, plural, specific, type LandingSummary } from './landingSummary';
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -128,14 +129,22 @@ export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], t
     description = `${cuandoCorto} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente${cats2 ? `, entre ellos ${cats2}` : ''}. Qué abre y qué cierra ese día, con fuente.`;
     const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}: ${join(free.slice(0, 3).map(label))}.` : '';
     text = `${cuando} ${what}. Muchos museos, teatros y salas cierran o cambian el horario, así que acá van solo los planes que su fuente confirma para ese día: ${list.length}${cats ? `, entre ellos ${cats}` : ''}.${freeText} Abajo están todos, con horario, lugar y enlace a la fuente oficial.`;
+    // El 31 se busca por el año que llega ("Año Nuevo 2027"): se nombra en la primera frase (SA-01, 23/12/2026).
+    if (f.slug === 'fin-de-ano') {
+      const nuevo = Number(year) + 1;
+      text = `${cuando} ${what}. Para recibir el Año Nuevo ${nuevo} en Buenos Aires hay ${plural(list.length, 'plan confirmado', 'planes confirmados')} por su fuente${cats ? `, entre ellos ${cats}` : ''}.${freeText} Acá van por hora; más abajo, con filtros por barrio.`;
+      description = `Año Nuevo ${nuevo} en Buenos Aires: ${plural(list.length, 'plan', 'planes')} para el ${formatLongDay(day)}, por hora y con fuente oficial${cats2 ? `: ${cats2}` : ''}.`;
+    }
+    // De ejemplo, primero lo que es solo de esa fecha (una muestra en cartelera no es "el plan" del 31).
+    const ejemplos = [...list.filter((e) => e.start === e.end), ...list.filter((e) => e.start !== e.end)];
     faq.push(
       {
         q: `¿Qué hacer ${en} en Buenos Aires?`,
-        a: `${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente para el ${formatLongDay(day)}${cats ? `: ${cats}` : ''}. Algunos: ${join(list.slice(0, 4).map(label))}.`,
+        a: `${plural(list.length, 'plan', 'planes')} con función confirmada por su fuente para el ${formatLongDay(day)}${cats ? `: ${cats}` : ''}. Algunos: ${join(ejemplos.slice(0, 4).map(label))}.`,
       },
       {
-        q: `¿Qué abre ${en} en Buenos Aires?`,
-        a: `Lo que su fuente confirma para ese día: ${join(list.slice(0, 6).map(label))}. Si un museo o una sala no está en esta página, no confirmamos que abra: consultá su página oficial antes de ir.`,
+        q: queAbre(day).length > 0 ? `¿Qué abre y qué cierra ${en} en Buenos Aires?` : `¿Qué abre ${en} en Buenos Aires?`,
+        a: `${queAbre(day).length > 0 ? queAbreTexto(day) : `Lo que su fuente confirma para ese día: ${join(ejemplos.slice(0, 6).map(label))}.`} Si un museo o una sala no está en esta página, no confirmamos que abra: consultá su página oficial antes de ir.`,
       },
     );
   } else {

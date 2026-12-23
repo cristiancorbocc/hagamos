@@ -416,3 +416,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Sumadas: 3** (San Nicolás): árbol de Navidad del Obelisco (gratis, al aire libre; turismo.buenosaires.gob.ar y LINDA 759), misa de Nochebuena y misa de Navidad en la Catedral (programa 2026 anunciado por AICA el 17/12). El 25 quedan 49 planes; el 24, 44.
 - **Gratis del 25: no se llegó a 5.** Mercados navideños, museos, Ecoparque, reservas, Botánico, Usina, Colón y centros culturales cierran el 25 (El Economista, 22/12); la API de Linda filtrada al 25 trae un solo evento, pago. Parque Navideño 2026 sin confirmación. Las misas no llevan `free` porque la fuente no dice "gratis".
 - **Aviso:** `tba-1omm0cg` (Experiencia Grand Splendid, events.json) sale el 25 como gratis, pero su propio horario dice "Viernes 25, cerrado": hay que corregirlo en el importador.
+
+## 2026-12-23 — tanda de la noche del 31 (pedido del dueño, /agenda/fin-de-ano)
+- Sumadas 5: Gala Tango, Alvear Icon, Gorriti Art Center, Crobar (Willengton) y Groove (Bússola; fecha en el flyer de la web de la sala). KILOMBO en Niceto Bar quedó afuera: la organización pide confirmar la fecha en Instagram (re-mirar el 29 o 30/12).
+- Hora completada: La Ventana (20 y 22 h) y 5Ritmos en Fuel (11 a 13 h). El Querandí: su "Programa" 19.30-22.45 parece el del show diario, no se usó.
+- Sin fuente oficial abierta que confirme el 31/12/2026: Homero Manzi, Viejo Almacén, Rojo Tango, Enero, Mishiguene, La Mar, Todo Mundo!, La Parolaccia, Sagardi, Casal; Soundexile, Omnia, Bayside, Museum, Kika, Réquiem, RHEO y Milhouse (solo Passline). La 36.ª Milla es en 25 de Mayo (PBA). Cocoloco (CentralTicket) sin lugar informado: mirar de nuevo.
+- Pendiente: `import-events.ts --solo-curaduria` corta por `tba-1omm0cg`, `tba-2mz0f1`, `tba-xc19h6` de events.json (`cierra` 25/12 fuera de start/end).

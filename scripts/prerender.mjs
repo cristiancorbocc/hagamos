@@ -45,6 +45,8 @@ const PAGE_CSS = [
   ['/lugares/', bySelector('.place-gallery-list')],
   // Tarjetas de la agenda y fichas (07/12/2026): fecha tipo calendario, "Empieza pronto", fichas a dos columnas.
   ['/agenda', FICHAS_CSS],
+  // La noche del 31 por hora (SA-01, 23/12/2026).
+  ['/agenda/fin-de-ano', bySelector('.por-hora')],
   // /lugares también (08/12/2026): sus tarjetas y la regla de "sin tarjetas sueltas" por zona viven ahí.
   ['/lugares', FICHAS_CSS],
   // Pestañas Lista y Mapa (UX-13, 23/12/2026).
