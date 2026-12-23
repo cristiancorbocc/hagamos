@@ -502,5 +502,17 @@
     "url": "https://www.pinterest.com/pin/222787512813949758/",
     "sandbox": true,
     "at": "2026-12-23T14:06:21.284Z"
+  },
+  {
+    "clave": "/lugares/planetario#a",
+    "path": "/lugares/planetario",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "museos",
+    "id": "222787512813952621",
+    "url": "https://www.pinterest.com/pin/222787512813952621/",
+    "sandbox": true,
+    "at": "2026-12-23T17:21:56.022Z"
   }
 ]

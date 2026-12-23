@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-23",
-  "actualizado": "12:49",
+  "actualizado": "14:21",
   "piezas": {
     "2026-12-23": {
       "instagram": {
@@ -112,11 +112,6 @@
       }
     },
     "2026-12-23-9": {
-      "general": {
-        "estado": "fallo",
-        "motivo": "falta el video public/redes/v/2026-12-23-9.mp4",
-        "hora": "12:49"
-      },
       "instagram": {
         "estado": "pendiente",
         "hora": "12:08"

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T15:49:49.435Z",
+  "fetchedAt": "2026-12-23T17:21:13.136Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
@@ -11,18 +11,18 @@
       "id": "17886006756543748",
       "caption": "¿Esto es Moscú? No. Es San Telmo.\n\nLa Iglesia Ortodoxa Rusa tiene cinco cúpulas de estilo moscovita y es Monumento Histórico Nacional desde el 2000. Está en Bra",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhS9921yQ_a/",
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
-        "reach": 0,
-        "views": 1,
-        "saved": 0,
-        "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "reach": 66,
+        "views": 104,
+        "saved": 2,
+        "shares": 2,
+        "total_interactions": 8,
+        "ig_reels_avg_watch_time": 5385,
+        "ig_reels_video_view_total_time": 371623
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 286,
-        "views": 324,
-        "saved": 2,
+        "reach": 298,
+        "views": 343,
+        "saved": 3,
         "shares": 1,
-        "total_interactions": 10,
-        "ig_reels_avg_watch_time": 6156,
-        "ig_reels_video_view_total_time": 1828432
+        "total_interactions": 11,
+        "ig_reels_avg_watch_time": 6093,
+        "ig_reels_video_view_total_time": 1894932
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhRZS_3iUgE/",
       "timestamp": "2026-12-23T00:59:18+0000",
       "insights": {
-        "reach": 131,
-        "views": 161,
+        "reach": 132,
+        "views": 162,
         "saved": 1,
         "shares": 1,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 5334,
-        "ig_reels_video_view_total_time": 714809
+        "ig_reels_avg_watch_time": 5308,
+        "ig_reels_video_view_total_time": 716594
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhRPY3Xtsni/",
       "timestamp": "2026-12-22T23:32:42+0000",
       "insights": {
-        "reach": 108,
-        "views": 124,
+        "reach": 109,
+        "views": 125,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 5335,
-        "ig_reels_video_view_total_time": 597520
+        "ig_reels_avg_watch_time": 5444,
+        "ig_reels_video_view_total_time": 615222
       }
     },
     {
@@ -101,18 +101,18 @@
       "id": "18132428908661953",
       "caption": "¿Cuántas piezas cubren la fachada del Palacio de Aguas Corrientes? ¡Más de 300 mil!\n\nAdentro hay doce tanques de hierro, en tres pisos. Se inauguró en 1894 y de",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 86,
-        "views": 106,
+        "reach": 89,
+        "views": 111,
         "saved": 1,
         "shares": 0,
-        "total_interactions": 2,
-        "ig_reels_avg_watch_time": 4533,
-        "ig_reels_video_view_total_time": 417083
+        "total_interactions": 3,
+        "ig_reels_avg_watch_time": 4605,
+        "ig_reels_video_view_total_time": 437494
       }
     },
     {
