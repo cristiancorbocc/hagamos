@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-22T15:24:13.639Z",
+  "generadoEn": "2026-12-23T02:43:55.650Z",
   "fecha": "2026-12-22",
-  "hora": "12:24",
+  "hora": "23:43",
   "general": "🔴",
   "senales": [
     {
@@ -89,8 +89,8 @@
       "area": "Medición",
       "nombre": "Reporte de GA4 y Search Console (04:30)",
       "arregla": "workflow analytics-diario.yml (secretos GA_*)",
-      "estado": "🔴",
-      "nota": "sin correr hace 32 h"
+      "estado": "🟢",
+      "nota": "al día"
     },
     {
       "id": "redes-datos",
@@ -118,9 +118,24 @@
     }
   ],
   "turnos": {
-    "estado": "🟢",
-    "vencidos": 1,
-    "problemas": []
+    "estado": "🔴",
+    "vencidos": 6,
+    "problemas": [
+      {
+        "fecha": "2026-12-22",
+        "hora": "12:30",
+        "stem": "2026-12-22",
+        "grave": true,
+        "falta": "salió 83 min tarde"
+      },
+      {
+        "fecha": "2026-12-22",
+        "hora": "15:30",
+        "stem": "2026-12-22-6",
+        "grave": false,
+        "falta": "salió 8 min tarde"
+      }
+    ]
   },
   "puntualidad": {
     "estado": "🟡",
@@ -132,59 +147,59 @@
   },
   "feriados": [],
   "guardian": {
-    "estado": "🟢",
-    "nota": "2000 páginas sin problemas"
+    "estado": "🟡",
+    "nota": "1 fuentes caídas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 411 ms) · 1754 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 361 ms) · 1784 planes en la guía (piso 1000)"
   },
   "kpi": {
-    "estado": "🔴",
+    "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "194 (▲ 12 %)"
+        "221 (▲ 28 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "136 (▲ 11 %)"
+        "160 (▲ 30 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "70 %"
+        "72 %"
       ],
       [
         "Permanencia promedio",
-        "209 s (▲ 2 %)"
+        "200 s (▼ 3 %)"
       ],
       [
         "Meta del mes",
-        "523 de 2000 (26.2 %) · ritmo 7 d 28/día · hace falta 135/día"
+        "559 de 2000 (28 %) · ritmo 7 d 32/día · hace falta 145/día"
       ],
       [
         "↳ Google",
-        "124 sesiones (▼ 11 %) · 43 s · rebote 27 %"
+        "141 sesiones (▲ 37 %) · 43 s · rebote 26 %"
       ],
       [
         "↳ Bing",
-        "6 sesiones · 15 s · rebote 67 %"
+        "7 sesiones · 14 s · rebote 71 %"
       ],
       [
         "↳ Otros buscadores",
-        "1 sesiones · 4 s · rebote 100 %"
+        "2 sesiones · 42 s · rebote 50 %"
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "1 sesiones · 12 s · rebote 0 %"
+        "3 sesiones · 82 s · rebote 0 %"
       ],
       [
         "↳ Redes sociales",
-        "27 sesiones (▲ 145 %) · 131 s · rebote 15 %"
+        "27 sesiones (▲ 125 %) · 141 s · rebote 15 %"
       ],
       [
         "↳ Directo",
-        "39 sesiones (▼ 47 %) · 78 s · rebote 49 %"
+        "46 sesiones (▼ 15 %) · 67 s · rebote 43 %"
       ],
       [
         "↳ Otros sitios",
@@ -192,9 +207,7 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 831 contra 2000.",
-      "Directo cayó 47 % contra la semana anterior.",
-      "El reporte de GA4 tiene 32 h: la medición no está al día."
+      "Meta del mes fuera de ritmo: proyección 879 contra 2000."
     ]
   },
   "agenda": {
@@ -218,51 +231,54 @@
     }
   },
   "pedidos": [
-    "Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified. _(content/escapadas/bitacora.md)_"
+    "Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified. _(content/escapadas/bitacora.md)_",
+    "👤 Para el dueño / redes:** agregar \"ubicás\" a `.cspell/palabras.txt` o corregir ese texto; frena el check de todos. _(content/gastronomia/bitacora.md)_"
   ],
-  "avisos": [],
+  "avisos": [
+    "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
+  ],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
       "estado": "🟢",
-      "atrasoMin": 25,
-      "nota": "tocaba 12-22 03:30 ART; guardó 12-22 04:07, atraso 25 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
-      "estado": "🔴",
-      "atrasoMin": 471,
-      "nota": "tocaba 12-22 04:30 ART y no llegó (van 471 min); lo último fue 12-21 04:48"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 54,
-      "nota": "tocaba 12-22 06:00 ART; guardó 12-22 07:06, atraso 54 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 30,
-      "nota": "tocaba 12-22 00:20 ART; guardó 12-22 00:51, atraso 30 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
-      "estado": "🔴",
-      "atrasoMin": 184,
-      "nota": "tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
-      "estado": "🟢",
+      "estado": "🔴",
       "atrasoMin": null,
-      "nota": "subió hace 24 h"
+      "nota": "nunca subió: revisar la tarea de Windows y agenda-pc.log"
     }
   ],
   "fallosRedes": {
@@ -271,10 +287,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 12:24), último pin 2026-12-22 10:11.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-22 10:11",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:43), último pin 2026-12-22 19:03.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-22 19:03",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -289,7 +305,11 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 107,
-    "nota": "107 líneas, dentro de la regla."
+    "lineas": 114,
+    "nota": "114 líneas, dentro de la regla."
+  },
+  "indexacion": {
+    "estado": "🟡",
+    "nota": "sin medir todavía (content/analytics/indexacion.json, workflow \"Analytics diario\")"
   }
 }
