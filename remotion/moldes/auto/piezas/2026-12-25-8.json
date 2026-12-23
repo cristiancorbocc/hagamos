@@ -17,7 +17,7 @@
  ],
  "fotos": {
   "atr": {
-   "file": "Atardecer en el río de la Plata.png"
+   "file": "Vista de la costanera desde la escollera Norte.jpg"
   },
   "cos": {
    "file": "Rio-de-la-plata-waterfront-walkway.jpg"
@@ -41,7 +41,7 @@
    "k": "uno",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado, hasta Ciudad Universitaria."
+   "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado."
   },
   {
    "k": "dos",
@@ -66,7 +66,7 @@
    "pad": 0.15,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Ojo, que hoy es feriado: mirá el horario de los carritos. Guardalo y mandáselo a alguien sin plan."
+   "texto": "Hoy es feriado: mirá el horario de los carritos. Guardalo y mandáselo a alguien sin plan."
   },
   {
    "k": "cierre",
@@ -370,7 +370,7 @@
     },
     {
      "k": "uno",
-     "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado, hasta Ciudad Universitaria."
+     "texto": "Uno: arrancá en Recoleta y seguí por Palermo, con el río al lado."
     },
     {
      "k": "dos",
@@ -382,7 +382,7 @@
     },
     {
      "k": "yapa",
-     "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark enorme y luces LED que funcionan con energía solar."
+     "texto": "Y de yapa, el parque de deportes extremos tiene un skatepark enorme y luces LED solares."
     },
     {
      "k": "fin",
