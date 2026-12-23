@@ -14,7 +14,7 @@
   "https://linda.buenosaires.gob.ar/eventos/movimiento-invencion-tiempo-de-jugar-0 (verificada por la curaduría el 21/12/2026: Tiempo de jugar, taller de collage en el Museo Moderno, Av. San Juan 350, San Telmo; domingo 27/12, gratuito y sin inscripción previa)",
   "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-plaza-echeverria (verificada por la curaduría el 21/12/2026: Mercado navideño en Plaza Echeverría, Dr. Pedro Rivera y Triunvirato, Villa Urquiza; del 18 al 30/12, entrada libre y gratuita)"
  ],
- "cierre": "Contame cuál vas. chehagamos punto com",
+ "cierre": "Contame a cuál vas. chehagamos punto com",
  "gancho": {
   "lineas": [
    "3 PLANES",
@@ -25,7 +25,7 @@
    "terminan"
   ],
   "sello": "GRATIS",
-  "enSello": "vuelven",
+  "enSello": "diciembre",
   "fecha": "SE TERMINAN · 27 AL 30 DE DICIEMBRE"
  },
  "anclas": {
@@ -40,7 +40,7 @@
  },
  "web": {
   "lineas": [
-   "Contame cuál vas",
+   "Contame a cuál vas",
    "en los comentarios"
   ]
  },
@@ -51,10 +51,10 @@
  "icono": "guardar",
  "fotos": {
   "irl1": {
-   "file": "Plaza Irlanda cartel microbosque 01.jpg"
+   "file": "Árbol de jacarandá en flor, Plaza Irlanda, Buenos Aires.jpg"
   },
   "irl2": {
-   "file": "Plaza Irlanda plantación microbosque.jpg"
+   "file": "La Caridad - Plaza Irlanda - CABA.jpg"
   },
   "mod1": {
    "file": "MAMBA, San Telmo.jpg"
@@ -90,40 +90,40 @@
     {
      "foto": "irl1",
      "a": {
-      "x": 0.5,
+      "x": 0.55,
       "y": 0.5,
-      "w": 0.42
+      "w": 0.31
      },
      "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.34
+      "x": 0.53,
+      "y": 0.49,
+      "w": 0.28
      }
     },
     {
      "foto": "irl2",
      "a": {
       "x": 0.5,
-      "y": 0.5,
-      "w": 0.42
+      "y": 0.48,
+      "w": 0.7
      },
      "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.34
+      "x": 0.52,
+      "y": 0.42,
+      "w": 0.58
      }
     },
     {
      "foto": "irl1",
      "a": {
-      "x": 0.4,
-      "y": 0.45,
-      "w": 0.3
+      "x": 0.5,
+      "y": 0.48,
+      "w": 0.28
      },
      "b": {
-      "x": 0.4,
-      "y": 0.42,
-      "w": 0.25
+      "x": 0.56,
+      "y": 0.5,
+      "w": 0.31
      }
     }
    ]
@@ -248,69 +248,91 @@
  "segmentos": [
   {
    "k": "gancho",
-   "texto": "¿Finde largo sin plan? Tres planes gratis que se terminan y no vuelven."
+   "texto": "¿Finde largo sin plan? Acá van tres planes gratis que se terminan en diciembre."
   },
   {
    "k": "dom",
-   "texto": "Domingo a la mañana: Sabe la Tierra, el mercado de productores de Plaza Irlanda, en Caballito."
+   "texto": "El domingo a la mañana date una vuelta por Sabe la Tierra, el mercado de productores que se arma en Plaza Irlanda, en Caballito."
   },
   {
    "k": "tarde",
-   "texto": "Y a la tarde: taller de collage en el Museo Moderno, en San Telmo."
+   "texto": "Y a la tarde seguí en San Telmo, con un taller de collage en el Museo Moderno."
   },
   {
    "k": "mie",
-   "texto": "Miércoles: el último día del mercado navideño de Plaza Echeverría, en Villa Urquiza."
+   "texto": "El miércoles es el último día del mercado navideño de Plaza Echeverría, en Villa Urquiza, así que no lo dejes para después."
   },
   {
    "k": "tres",
-   "texto": "Los tres, gratis y con fecha."
+   "texto": "Los tres son gratis y tienen fecha."
   },
   {
    "k": "guarda",
    "texto": "Guardalo antes de que se termine."
   }
  ],
- "etiqueta": "ÚLTIMO",
+ "etiqueta": "GRATIS",
  "total": [
   "DESPUÉS",
-  "NO VUELVEN"
+  "YA FUE"
  ],
- "remate": "LAS 3, GRATIS",
+ "remate": "LOS 3, GRATIS",
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
-   "bloques": [
-    "¿Finde largo sin plan? Tres planes gratis que se terminan y no vuelven.",
-    "Domingo a la mañana: el mercado Sabe la Tierra, en Plaza Irlanda, Caballito.",
-    "Y a la tarde: taller de collage en el Museo Moderno, en San Telmo.",
-    "Miércoles: último día del mercado navideño de Plaza Echeverría, en Villa Urquiza.",
-    "Los tres, gratis y con fecha.",
-    "Guardalo. chehagamos punto com"
-   ]
-  },
-  "youtube": {
-   "rate": "+8%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "gancho",
-     "texto": "¿Qué hacer gratis en Buenos Aires en el finde largo? Tres planes que se terminan y no vuelven."
+     "texto": "¿Querés salir gratis y no sabés adónde? Acá van tres planes que se terminan en diciembre."
     },
     {
      "k": "dom",
-     "texto": "Domingo a la mañana: Sabe la Tierra, el mercado de productores de Plaza Irlanda, en Caballito. Se suspende si llueve."
+     "texto": "El domingo a la mañana hacé las compras en Sabe la Tierra, el mercado de productores de Plaza Irlanda, en Caballito."
     },
     {
      "k": "tarde",
-     "texto": "Y a la tarde: taller de collage en el Museo Moderno, en San Telmo, sin inscripción previa."
+     "texto": "Y a la tarde andá a San Telmo, que hay taller de collage en el Museo Moderno."
     },
     {
      "k": "mie",
-     "texto": "Miércoles: el último día del mercado navideño de Plaza Echeverría, en Villa Urquiza, con entrada libre."
+     "texto": "El miércoles cierra el mercado navideño de Plaza Echeverría, en Villa Urquiza, así que es tu última oportunidad."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
     },
     {
      "k": "guarda",
-     "texto": "Guardalo, suscribite y mirá el próximo. chehagamos punto com"
+     "texto": "Guardalo antes de que se termine."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires el finde largo? Acá van tres planes que se terminan en diciembre."
+    },
+    {
+     "k": "dom",
+     "texto": "El domingo a la mañana podés ir a Sabe la Tierra, el mercado de productores de Plaza Irlanda, en Caballito. Tené en cuenta que se suspende si llueve."
+    },
+    {
+     "k": "tarde",
+     "texto": "Y a la tarde seguí en San Telmo, con un taller de collage en el Museo Moderno, al que entrás sin inscribirte antes."
+    },
+    {
+     "k": "mie",
+     "texto": "El miércoles es el último día del mercado navideño de Plaza Echeverría, en Villa Urquiza, que también tiene entrada libre."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine y suscribite."
     }
    ]
   }

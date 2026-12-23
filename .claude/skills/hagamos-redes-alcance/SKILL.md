@@ -28,7 +28,7 @@ sitio** por pieza (`por-pieza.mjs`); después, retención y compartidos. Los "me
 | Red | Dónde nos ve gente nueva | Pieza | Qué no sirve hoy |
 |---|---|---|---|
 | Instagram | Reels (pestaña y Explorar) y **reels de prueba** (solo no seguidores) | Reel 12–20 s, en loop | Carrusel: prohibido desde el 14/12/2026 (dueño; 5 a 8 de alcance contra ~70 de los reels) |
-| TikTok | "Para ti" y **buscador** | Video 20–35 s o modo foto (también entra al "Para ti") | Videos sin palabras de búsqueda |
+| TikTok | "Para ti" y **buscador** | Video de hasta 45 s con relato completo (dueño, 22/12) o modo foto (también entra al "Para ti") | Videos sin palabras de búsqueda |
 | YouTube | Feed de Shorts, **búsqueda** y Google; tráiler del canal | Short con título buscable + video largo atemporal | Resumen del finde (vence y nadie lo busca) |
 | Facebook | Reels recomendados | Reel con subtítulos y más datos útiles (público 35–65) | Post de texto o link solo |
 | Threads | Recomendados y etiqueta de tema | Texto primero (`threads.mjs`); opinión editorial con argumento OK (dueño, 13/12/2026) | Rankings inventados |

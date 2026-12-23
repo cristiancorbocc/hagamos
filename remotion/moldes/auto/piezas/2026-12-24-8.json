@@ -34,30 +34,30 @@
    "at": 0,
    "pad": 0.02,
    "gap": 0.25,
-   "texto": "¿Desde cuándo está el Cabildo en su sitio? ¡Desde mil quinientos ochenta! Sobre la Plaza de Mayo."
+   "texto": "¿Desde cuándo está el Cabildo en su sitio? ¡Desde mil quinientos ochenta! Y sigue ahí, sobre la Plaza de Mayo."
   },
   {
    "k": "desg",
    "gap": 0.3,
-   "texto": "¿Y adentro? Tres piezas clave: el Estandarte Real, el Arca de Caudales y un reglamento de milicias."
+   "texto": "¿Y qué hay adentro? Tres piezas clave: el Estandarte Real, el Arca de Caudales y un reglamento de milicias."
   },
   {
    "k": "dato",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "¿Y el museo? Abrió en 1939. El reglamento es de 1801."
+   "texto": "El museo abrió en 1939, pero guarda cosas mucho más viejas: ese reglamento, por ejemplo, es de 1801."
   },
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Dos pantallas táctiles muestran Buenos Aires en 1810 y en 2010."
+   "texto": "Y para viajar en el tiempo, dos pantallas táctiles te muestran Buenos Aires en 1810 y en 2010."
   },
   {
    "k": "fin",
    "pad": 0.1,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "¿Lo conocías por dentro? Guardalo y contalo en comentarios. Che, hagamos Plaza de Mayo."
+   "texto": "¿Lo conocías por dentro? Guardalo y contanos en los comentarios."
   },
   {
    "k": "cierre",
@@ -140,7 +140,21 @@
      "n": 3,
      "label": "PIEZAS CLAVE",
      "en": "@desg:Tres",
-     "color": "#ffc21a"
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "ESTANDARTE REAL",
+       "en": "@desg:Estandarte"
+      },
+      {
+       "t": "ARCA DE CAUDALES",
+       "en": "@desg:Arca"
+      },
+      {
+       "t": "REGLAMENTO DE MILICIAS",
+       "en": "@desg:reglamento"
+      }
+     ]
     }
    ]
   },
@@ -278,48 +292,60 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Desde cuándo está el Cabildo? ¡Desde mil quinientos ochenta! Sobre la Plaza de Mayo."
+     "texto": "¿Desde cuándo está el Cabildo en el mismo lugar? ¡Desde mil quinientos ochenta! Y ahí sigue, sobre la Plaza de Mayo."
     },
     {
      "k": "desg",
-     "texto": "Adentro, tres piezas clave: el Estandarte Real, el Arca de Caudales y un reglamento de milicias."
+     "texto": "Si entrás, vas a ver tres piezas clave: el Estandarte Real, el Arca de Caudales y un reglamento de milicias."
     },
     {
      "k": "dato",
-     "texto": "¿Y el museo? Abrió en 1939. El reglamento es de 1801."
+     "texto": "El museo abrió en 1939, pero guarda cosas mucho más viejas: ese reglamento, por ejemplo, es de 1801."
     },
     {
      "k": "otras",
-     "texto": "Dos pantallas táctiles muestran Buenos Aires en 1810 y en 2010."
+     "texto": "Y para viajar en el tiempo, dos pantallas táctiles te muestran Buenos Aires en 1810 y en 2010."
     },
     {
      "k": "fin",
-     "texto": "¿Lo conocías por dentro?"
+     "texto": "¿Lo conocías por dentro? Contame en los comentarios."
     },
     {
      "k": "cierre",
-     "texto": "El Cabildo. chehagamos punto com"
+     "texto": "La próxima vez que pases por el Cabildo, entrá. chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+8%",
+   "rate": "+14%",
    "segmentos": [
     {
+     "k": "intro",
+     "texto": "¿Desde cuándo está el Cabildo de Buenos Aires en su sitio? ¡Desde mil quinientos ochenta! Y sigue ahí, sobre la Plaza de Mayo."
+    },
+    {
+     "k": "desg",
+     "texto": "¿Y qué se puede ver adentro? Tres piezas clave: el Estandarte Real, el Arca de Caudales y un reglamento de milicias."
+    },
+    {
      "k": "dato",
-     "texto": "¿Y el museo? Abrió en 1939, y el Cabildo fue sede de la administración colonial. El reglamento de milicias es de 1801."
+     "texto": "El museo abrió en 1939, en el edificio que fue sede de la administración colonial. Pero guarda cosas mucho más viejas: ese reglamento, por ejemplo, es de 1801."
+    },
+    {
+     "k": "otras",
+     "texto": "Y para viajar en el tiempo, dos pantallas táctiles te muestran Buenos Aires en 1810 y en 2010."
     },
     {
      "k": "fin",
-     "texto": "¿Lo conocías por dentro? Contalo en comentarios, suscribite y mirá el próximo."
+     "texto": "¿Lo conocías por dentro? Contalo en los comentarios y suscribite."
     },
     {
      "k": "cierre",
-     "texto": "Más datos así en chehagamos punto com"
+     "texto": "Tenés más museos así en chehagamos punto com"
     }
    ]
   }

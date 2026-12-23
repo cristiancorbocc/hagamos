@@ -282,7 +282,7 @@ medirse; con los datos se ajustan los que flojean y se crean moldes nuevos.
   de armar el mismo contenido para TikTok, para Instagram y para YouTube»).** Ese día Instagram rondaba 80 seguidores y
   TikTok 23. El mismo tema y los mismos datos, armados distinto por red, y medidos por separado para aprender qué
   funciona en cada una. Punto de partida (se ajusta con los números):
-  - **TikTok:** más corto (20–30 s), gancho en el primer segundo con texto grande, cortes más rápidos, voz a +22 %,
+  - **TikTok:** relato completo de hasta 45 s (dueño, 22/12), gancho en el primer segundo con texto grande, cortes más rápidos, voz a +22 %,
     pregunta que invite a comentar.
   - **Instagram:** la versión actual (la que viene funcionando), portada cuidada para el feed y cierre para guardar.
   - **YouTube Shorts:** un poco más larga y explicativa (35–50 s), título que se busca, un dato extra y cierre que
@@ -365,7 +365,7 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
 Sirve dentro de las 6 h del turno. Solo toca TikTok: las otras redes conservan su registro y no se repiten.
 
 1. Corregir `cortes.tiktok` en `remotion/moldes/auto/piezas/<stem>.json` y medirlo con `auto-pieza.mjs <pieza> tiktok`:
-   frena si pasa de 35 s (dejar un segundo de margen).
+   frena si pasa de 45 s (dejar un segundo de margen).
 2. Borrar `remotion/moldes/auto/salida/<stem>.tiktok.mp4` y subir: `moldes-auto.yml` lo arma de nuevo (10 a 15 min).
 3. Mirar el video nuevo y pasarlo a `public/redes/v/<stem>.tiktok.mp4` a -14 LUFS (`copiarConVolumen`, `pieza-molde.mjs`).
 4. En el mismo commit, sacar la clave `tiktok` de `content/social/publicado/<stem>.json`. Nunca antes de tener el video

@@ -9,7 +9,7 @@
   "bpm": 128,
   "credito": "Música: «Riptide», Kevin MacLeod (incompetech.com), CC BY 4.0"
  },
- "rate": "+14%",
+ "rate": "+18%",
  "zonaAbajo": 420,
  "cola": 1.3,
  "fuentes": [
@@ -30,25 +30,25 @@
    "at": 0,
    "pad": 0.05,
    "gap": 0.3,
-   "texto": "¿Parque Sarmiento o Plaza Dorrego? Un parque enorme contra una plaza con historia. Sin tibios."
+   "texto": "¿Parque Sarmiento o Plaza Dorrego? Hay que elegir uno solo. Sin tibios."
   },
   {
    "k": "a",
    "gap": 0.3,
    "minBeats": 8,
-   "texto": "A: Parque Sarmiento. Setenta hectáreas en Saavedra, con doce canchas de tenis y dos piscinas olímpicas."
+   "texto": "La opción A es el Parque Sarmiento, en Saavedra: setenta hectáreas con doce canchas de tenis y dos piscinas olímpicas."
   },
   {
    "k": "b",
    "gap": 0.3,
    "minBeats": 8,
-   "texto": "B: Plaza Dorrego. En San Telmo, en 1816 se juntó la gente a escuchar la Independencia. Es monumento nacional y de las pocas plazas totalmente pavimentadas."
+   "texto": "La opción B es la Plaza Dorrego, en San Telmo, donde la gente se juntó en 1816 para escuchar la Independencia. Hoy es monumento nacional y es de las pocas plazas totalmente pavimentadas."
   },
   {
    "k": "duelo",
    "gap": 0.5,
    "minBeats": 6,
-   "texto": "Deporte contra historia. Setenta hectáreas contra una plaza pavimentada."
+   "texto": "Es deporte contra historia: setenta hectáreas contra una plaza pavimentada."
   },
   {
    "k": "porteno",
@@ -61,7 +61,7 @@
    "pad": 0.15,
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Comentá A o B. Y bancate los comentarios."
+   "texto": "Comentá A o B, y bancate los comentarios."
   },
   {
    "k": "cierre",
@@ -272,78 +272,78 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Parque Sarmiento o Plaza Dorrego? Sin tibios."
+     "texto": "¿Parque Sarmiento o Plaza Dorrego? Hay que elegir uno solo. Sin tibios."
     },
     {
      "k": "a",
-     "texto": "A: Sarmiento. Setenta hectáreas, doce canchas de tenis y dos piscinas olímpicas.",
-     "minBeats": 6
+     "minBeats": 6,
+     "texto": "La opción A es el Parque Sarmiento, en Saavedra, que tiene setenta hectáreas, con doce canchas de tenis y dos piscinas olímpicas."
     },
     {
      "k": "b",
-     "texto": "B: Dorrego, San Telmo. En 1816 la gente se juntó acá. Hoy es monumento y está pavimentada.",
-     "minBeats": 6
+     "minBeats": 6,
+     "texto": "La opción B es la Plaza Dorrego, en San Telmo, donde la gente se juntó en 1816 para escuchar la Independencia. Hoy es monumento nacional y es de las pocas plazas totalmente pavimentadas."
     },
     {
      "k": "duelo",
-     "texto": "Deporte contra historia. Setenta hectáreas contra una plaza pavimentada.",
-     "minBeats": 4
+     "minBeats": 4,
+     "texto": "Es deporte contra historia: setenta hectáreas contra una plaza pavimentada."
     },
     {
      "k": "porteno",
-     "texto": "¿Qué porteño sos? De moverte, A. De sentarte, B.",
-     "minBeats": 4
+     "minBeats": 4,
+     "texto": "¿Qué porteño sos? Si sos de moverte y no parar, sos A. Si sos de sentarte a mirar pasar la vida, sos B."
     },
     {
      "k": "fin",
-     "texto": "Comentá A o B.",
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "Comentá A o B, y bancate los comentarios."
     },
     {
      "k": "cierre",
-     "texto": "¿Sarmiento o Dorrego? chehagamos punto com"
+     "texto": "¿Con cuál te quedás? chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+16%",
+   "rate": "+14%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Parque Sarmiento o Plaza Dorrego? Un parque enorme contra una plaza con historia. Sin tibios."
+     "texto": "¿Parque Sarmiento o Plaza Dorrego? Hay que elegir entre un parque enorme y una plaza con historia. Sin tibios."
     },
     {
      "k": "a",
-     "texto": "A: Parque Sarmiento, en Saavedra. Setenta hectáreas, con doce canchas de tenis y dos piscinas olímpicas.",
-     "minBeats": 6
+     "minBeats": 6,
+     "texto": "La opción A es el Parque Sarmiento, en Saavedra, que tiene setenta hectáreas, con doce canchas de tenis y dos piscinas olímpicas."
     },
     {
      "k": "b",
-     "texto": "B: Plaza Dorrego, en San Telmo. En 1816 se juntó la gente a escuchar la Independencia. Hoy es monumento y está pavimentada.",
-     "minBeats": 6
+     "minBeats": 6,
+     "texto": "La opción B es la Plaza Dorrego, en San Telmo, donde la gente se juntó en 1816 para escuchar la Independencia. Hoy es monumento nacional y es de las pocas plazas totalmente pavimentadas."
     },
     {
      "k": "duelo",
-     "texto": "Deporte contra historia. Setenta hectáreas contra una plaza pavimentada.",
-     "minBeats": 4
+     "minBeats": 4,
+     "texto": "Es deporte contra historia: setenta hectáreas contra una plaza pavimentada."
     },
     {
      "k": "porteno",
-     "texto": "¿Qué porteño sos? Si sos de moverte, sos A. Si sos de sentarte a mirar pasar la vida, sos B.",
-     "minBeats": 4
+     "minBeats": 4,
+     "texto": "¿Qué porteño sos? Si sos de moverte y no parar, sos A. Si sos de sentarte a mirar pasar la vida, sos B."
     },
     {
      "k": "fin",
-     "texto": "Comentá A o B. Suscribite.",
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "Comentá A o B y suscribite."
     },
     {
      "k": "cierre",
-     "texto": "Más parques y paseos en chehagamos punto com"
+     "texto": "Tenés más parques y paseos en chehagamos punto com"
     }
    ]
   }

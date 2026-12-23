@@ -57,13 +57,13 @@
    "k": "b",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Es la Iglesia Ortodoxa Rusa. Cinco cúpulas de estilo moscovita, frente a un parque porteño."
+   "texto": "Es la Iglesia Ortodoxa Rusa, y tiene cinco cúpulas de estilo moscovita frente a un parque porteño."
   },
   {
    "k": "c",
    "gap": 1.0,
    "minBeats": 8,
-   "texto": "La encierran Garay, Balcarce, Brasil y Defensa."
+   "texto": "La vas a encontrar en la manzana que forman Garay, Balcarce, Brasil y Defensa."
   },
   {
    "k": "d",
@@ -75,7 +75,7 @@
    "k": "e",
    "gap": 0.4,
    "minBeats": 5,
-   "texto": "Enfrente tenés el Parque Lezama para seguir el paseo."
+   "texto": "Y enfrente tenés el Parque Lezama para seguir el paseo."
   },
   {
    "k": "f",
@@ -330,28 +330,32 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es Moscú? No. Es San Telmo."
+    },
     {
      "k": "b",
      "minBeats": 5,
-     "texto": "Es la Iglesia Ortodoxa Rusa. Cinco cúpulas de estilo moscovita."
+     "texto": "Es la Iglesia Ortodoxa Rusa, y tiene cinco cúpulas de estilo moscovita frente a un parque porteño."
     },
     {
      "k": "c",
      "minBeats": 6,
      "gap": 0.7,
-     "texto": "Entre Garay, Balcarce, Brasil y Defensa."
+     "texto": "La vas a encontrar en la manzana que forman Garay, Balcarce, Brasil y Defensa."
     },
     {
      "k": "d",
      "minBeats": 4,
-     "texto": "Monumento Histórico Nacional desde el 2000."
+     "texto": "Desde el 2000 es Monumento Histórico Nacional."
     },
     {
      "k": "e",
      "minBeats": 4,
-     "texto": "Enfrente, el Parque Lezama."
+     "texto": "Y enfrente tenés el Parque Lezama para seguir el paseo."
     },
     {
      "k": "f",
@@ -360,16 +364,32 @@
     },
     {
      "k": "cierre",
-     "texto": "No es Moscú. chehagamos punto com"
+     "texto": "¿Viste que no era Moscú? chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+8%",
+   "rate": "+14%",
    "segmentos": [
     {
+     "k": "a",
+     "texto": "¿Esto es Moscú? No. Es San Telmo."
+    },
+    {
+     "k": "b",
+     "texto": "Es la Iglesia Ortodoxa Rusa, y tiene cinco cúpulas de estilo moscovita frente a un parque porteño."
+    },
+    {
+     "k": "c",
+     "texto": "La vas a encontrar en la manzana que forman Garay, Balcarce, Brasil y Defensa."
+    },
+    {
      "k": "d",
-     "texto": "Los planos son del arquitecto Mijaíl Preobrazhenski. Desde el 2000 es Monumento Histórico Nacional."
+     "texto": "Los planos son del arquitecto Mijaíl Preobrazhenski, y desde el 2000 es Monumento Histórico Nacional."
+    },
+    {
+     "k": "e",
+     "texto": "Y enfrente tenés el Parque Lezama para seguir el paseo."
     },
     {
      "k": "f",
@@ -377,7 +397,7 @@
     },
     {
      "k": "cierre",
-     "texto": "Más rincones así en chehagamos punto com"
+     "texto": "Tenés más rincones así en chehagamos punto com"
     }
    ]
   }

@@ -78,7 +78,7 @@ lunes la rutina de redes escribe los «Ajustes de la semana» del brief de molde
 
 - **Redes que aprenden solas:** `scripts/social/plan-dia.mjs` arma el plan del día (~70 % de los turnos a lo que más
   rinde, ~30 % a probar) y las pruebas se cierran solas. Lo que mejor anduvo: «gratis este finde» con eventos con fecha.
-- **Moldes de video sin aprobación diaria:** se escriben 48 h antes, con reservas listas y un corte por red
+- **Moldes de video sin aprobación diaria:** se escriben 48 h antes, con reservas listas y un guion propio por red (historia completa, sin palabras sueltas)
   (`scripts/social/video-por-red.json`). Las fotos no cambian a cada golpe de música: la gente se quejó.
 - **Doble chequeo de datos** antes de publicar cada pieza.
 - **Fotos:** además de Commons, se suman Flickr con licencia libre, Pexels y Coverr para las redes, siempre miradas antes.

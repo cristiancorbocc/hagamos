@@ -31,7 +31,7 @@ describe('buenas prácticas de video por red', () => {
     expect(VIDEO_POR_RED.redes.tiktok.cierre.tipo).toBe('loop-natural');
     expect(VIDEO_POR_RED.redes.instagram_facebook.cierre.tipo).toBe('link-en-perfil');
     // Los números de los cortes son los de siempre (misma regla de trabajo) y salen del JSON.
-    expect(RATE_CORTE).toEqual({ tiktok: '+20%', youtube: '+8%' });
+    expect(RATE_CORTE).toEqual({ tiktok: '+18%', youtube: '+14%' });
     expect(CORTES_DESDE).toBe('2026-12-22');
   });
 
@@ -58,10 +58,10 @@ describe('buenas prácticas de video por red', () => {
     expect(problemasDeCortes('2026-12-22', ok, conCorte).filter((x: string) => /tiktok/.test(x) && /máximo/.test(x))).toEqual([]);
     const largo = pieza(30, 6, { cortes: { tiktok: { bloques: corto(30, 6) }, youtube: { bloques: corto(30, 6) } } });
     const e = problemasDeCortes('2026-12-22', largo, conCorte);
-    expect(e.some((x: string) => /cortes\.tiktok.*máximo de tiktok es 35 s/.test(x))).toBe(true);
-    expect(e.some((x: string) => /cortes\.youtube.*máximo de youtube es 45 s/.test(x))).toBe(true);
+    expect(e.some((x: string) => /cortes\.tiktok.*máximo de tiktok es 45 s/.test(x))).toBe(true);
+    expect(e.some((x: string) => /cortes\.youtube.*máximo de youtube es 55 s/.test(x))).toBe(true);
     // El control con el audio ya armado (auto-pieza.mjs) corta en el mismo máximo.
-    expect(errorDeDuracion('tiktok', 36)).toMatch(/máximo de tiktok es 35 s/);
+    expect(errorDeDuracion('tiktok', 46)).toMatch(/máximo de tiktok es 45 s/);
     expect(errorDeDuracion('tiktok', 30)).toBeNull();
     expect(errorDeDuracion('youtube', 44.9)).toBeNull();
   });

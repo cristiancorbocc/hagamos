@@ -32,59 +32,59 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.3,
-   "texto": "¿Cuánto sabés del Parque Las Heras, en Palermo? Tres frases. Contá cuántas acertás."
+   "texto": "¿Cuánto sabés del Parque Las Heras, en Palermo? Van tres frases. Contá cuántas acertás."
   },
   {
    "k": "c1",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "El Parque Las Heras fue una cárcel. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿El parque fue una cárcel?"
   },
   {
    "k": "v1",
    "pad": 0.12,
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Verdad. Ahí funcionó la Penitenciaría Nacional, inaugurada en 1877. La derribaron en 1962."
+   "texto": "Verdad. Ahí funcionó la Penitenciaría Nacional desde 1877, y la derribaron en 1962."
   },
   {
    "k": "c2",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "Los presos charlaban todo el día. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿Los presos charlaban todo el día?"
   },
   {
    "k": "v2",
    "pad": 0.12,
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Mito. Celda individual, un número en vez de nombre y trabajo de día sin hablar con nadie."
+   "texto": "Mito. Les daban un número en vez de nombre y trabajaban sin hablar entre ellos."
   },
   {
    "k": "c3",
-   "gap": 2.3,
-   "minBeats": 4,
-   "texto": "La derribaron y ahí mismo nació el parque. ¿Mito o verdad?"
+   "gap": 1.5,
+   "minBeats": 3,
+   "texto": "¿La derribaron y ahí mismo nació el parque?"
   },
   {
    "k": "v3",
    "pad": 0.12,
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Mito. Recién en 1983 lo declararon parque urbano. Veintiún años después."
+   "texto": "Mito. Recién en 1983 lo declararon parque urbano."
   },
   {
    "k": "fin",
    "pad": 0.15,
    "gap": 0.35,
    "minBeats": 5,
-   "texto": "Guardalo y comentá cuántas acertaste."
+   "texto": "Guardalo y contanos cuántas acertaste."
   },
   {
    "k": "cierre",
    "cierre": true,
    "pad": 0,
-   "texto": "Más lugares así, link en el perfil. chehagamos punto com"
+   "texto": "Más lugares así, en un toque. chehagamos punto com"
   }
  ],
  "drop": "@v1",
@@ -371,98 +371,101 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Sabías que el Parque Las Heras fue una cárcel? Contá cuántas acertás."
+     "texto": "¿Sabías que el Parque Las Heras, en Palermo, tiene un pasado pesado? Contá cuántas acertás de tres."
     },
     {
      "k": "c1",
-     "texto": "¿Fue una cárcel?",
      "minBeats": 3,
-     "gap": 1.6
+     "gap": 1.6,
+     "texto": "¿El parque fue una cárcel?"
     },
     {
      "k": "v1",
-     "texto": "Verdad. Desde 1877 hasta 1962."
+     "texto": "Verdad. Ahí funcionó la Penitenciaría Nacional desde 1877, y la derribaron en 1962."
     },
     {
      "k": "c2",
-     "texto": "¿Los presos charlaban?",
      "minBeats": 3,
-     "gap": 1.6
+     "gap": 1.6,
+     "texto": "¿Los presos charlaban todo el día?"
     },
     {
      "k": "v2",
-     "texto": "Mito. Silencio, solo un número."
+     "texto": "Mito. Les daban un número en vez de nombre y trabajaban sin hablar entre ellos."
     },
     {
      "k": "c3",
-     "texto": "¿Parque apenas la derribaron?",
      "minBeats": 3,
-     "gap": 1.6
+     "gap": 1.6,
+     "texto": "¿La derribaron y ahí mismo nació el parque?"
     },
     {
      "k": "v3",
-     "texto": "Mito. Tardó hasta 1983."
+     "texto": "Mito. Recién en 1983 lo declararon parque urbano."
     },
     {
      "k": "fin",
-     "texto": "¿Cuántas acertaste?",
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Cuántas acertaste? Dejalo en los comentarios."
     },
     {
      "k": "cierre",
-     "texto": "Las Heras. chehagamos punto com"
+     "texto": "¿Te lo imaginabas? chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+16%",
+   "rate": "+14%",
    "segmentos": [
     {
-     "k": "v1",
-     "texto": "Verdad. Desde 1877. La derribaron en 1962.",
-     "minBeats": 3
-    },
-    {
-     "k": "v2",
-     "texto": "Mito. Celda individual y un número en vez de nombre.",
-     "minBeats": 3
-    },
-    {
-     "k": "fin",
-     "texto": "Guardalo y contá cuántas acertaste.",
-     "minBeats": 2
-    },
-    {
-     "k": "cierre",
-     "texto": "Más lugares en chehagamos punto com"
+     "k": "intro",
+     "texto": "¿Conocés la historia del Parque Las Heras, en Palermo? Van tres frases. Contá cuántas acertás."
     },
     {
      "k": "c1",
      "gap": 1.5,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿El parque fue una cárcel?"
+    },
+    {
+     "k": "v1",
+     "minBeats": 3,
+     "texto": "Verdad. Ahí funcionó la Penitenciaría Nacional desde 1877, y la derribaron en 1962."
     },
     {
      "k": "c2",
      "gap": 1.5,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Los presos charlaban todo el día?"
+    },
+    {
+     "k": "v2",
+     "minBeats": 3,
+     "texto": "Mito. Les daban un número en vez de nombre y trabajaban sin hablar entre ellos."
     },
     {
      "k": "c3",
      "gap": 1.5,
-     "minBeats": 3
-    },
-    {
-     "k": "intro",
-     "texto": "¿Cuánto sabés del Parque Las Heras? Contá cuántas acertás."
+     "minBeats": 3,
+     "texto": "¿La derribaron y ahí mismo nació el parque?"
     },
     {
      "k": "v3",
-     "texto": "Mito. Recién en 1983 lo declararon parque urbano.",
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "Mito. Recién en 1983 lo declararon parque urbano."
+    },
+    {
+     "k": "fin",
+     "minBeats": 2,
+     "texto": "Contá cuántas acertaste y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
     }
    ]
   }

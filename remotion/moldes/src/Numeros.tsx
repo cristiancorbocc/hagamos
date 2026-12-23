@@ -19,7 +19,7 @@ const EXPO = Easing.bezier(0.16, 1, 0.3, 1);
 const POP = Easing.out(Easing.back(2.2));
 const fr = (s: number) => Math.round(s * FPS);
 
-export type Parte = { n: number; label: string; en: number; color: string; estrella?: boolean };
+export type Parte = { /** Lo que la voz nombra: se muestra entero, uno debajo del otro (dueño, 22/12/2026). */ nombres?: { t: string; en: number }[]; n: number; label: string; en: number; color: string; estrella?: boolean };
 export type CorteN = {
   red: string; zonaAbajo: number; musica: string; musicaDesde: number; beat: number;
   segs: { src: string; at: number }[]; palabras: { t: number; d: number; w: string }[];
@@ -98,7 +98,7 @@ const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
   const f = useCurrentFrame();
   // Grilla configurable: con 300 y pico de puntos (uno por sala oficial) va más chica y las etiquetas bajan solas.
   const d = c.desg; const COL = d.col ?? 10, P = d.p ?? 70, G = d.g ?? 18;
-  const topEtiquetas = Math.max(880, 300 + Math.ceil(d.total / COL) * (P + G) + 40);
+  const topEtiquetas = Math.max(d.partes.some((p) => p.nombres) ? 520 : 880, 300 + Math.ceil(d.total / COL) * (P + G) + 40);
   let base = 0;
   const color: (string | null)[] = Array(d.total).fill(null); const desde: number[] = Array(d.total).fill(0);
   d.partes.forEach((p) => { const e = fr(p.en - d.t); for (let i = 0; i < p.n; i++) { color[base + i] = p.color; desde[base + i] = e + Math.round((i / Math.max(1, p.n)) * 10); } base += p.n; });
@@ -122,6 +122,13 @@ const Desglose: React.FC<{ c: CorteN; dur: number }> = ({ c }) => {
             <span style={{ fontFamily: F, fontWeight: 900, fontSize: 150, lineHeight: 0.9, letterSpacing: -6, color: p.color, minWidth: 210, fontVariantNumeric: 'tabular-nums', textShadow: '0 6px 24px rgba(0,0,0,0.5)' }}>{p.n}</span>
             <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(70, Math.round(820 / p.label.length)), color: '#fff', whiteSpace: 'nowrap', letterSpacing: -1 }}>{p.label}</span>
             {p.estrella && <Estrella r={36} />}
+            {p.nombres && <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 22 }}>
+              {p.nombres.map((x) => {
+                const en = fr(x.en - d.t);
+                const b = interpolate(f, [en - 2, en + 5], [0, 1], { ...clamp, easing: EXPO });
+                return <span key={x.t} style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(76, Math.round(1200 / x.t.length)), lineHeight: 1, color: TIN, background: SOL, padding: '10px 26px 16px', borderRadius: 14, whiteSpace: 'nowrap', opacity: b, transform: `translateX(${(1 - b) * -140}px)` }}>{x.t}</span>;
+              })}
+            </div>}
           </div>;
         })}
       </div>

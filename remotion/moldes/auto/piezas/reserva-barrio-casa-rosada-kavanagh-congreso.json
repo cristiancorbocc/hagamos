@@ -48,46 +48,46 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.3,
-   "texto": "¿De qué barrio es? Tres íconos porteños que casi todos ubican mal."
+   "texto": "¿De qué barrio es? Van tres íconos porteños que casi todos ubican mal."
   },
   {
    "k": "c1",
    "gap": 2.0,
    "minBeats": 4,
-   "texto": "Primera: la Casa Rosada."
+   "texto": "Arrancamos con la Casa Rosada."
   },
   {
    "k": "v1",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 6,
-   "texto": "Monserrat. El límite es Rivadavia, y queda del lado sur."
+   "texto": "Es de Monserrat: el límite es la avenida Rivadavia, y queda del lado sur."
   },
   {
    "k": "c2",
    "gap": 2.0,
    "minBeats": 4,
-   "texto": "Segunda: el edificio Kavanagh."
+   "texto": "Ahora, el edificio Kavanagh."
   },
   {
    "k": "v2",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 6,
-   "texto": "Retiro. Es de 1936 y fue el más alto de Sudamérica."
+   "texto": "Es de Retiro. El edificio es de 1936 y llegó a ser el más alto de Sudamérica."
   },
   {
    "k": "c3",
    "gap": 2.0,
    "minBeats": 4,
-   "texto": "Tercera, la más difícil: el Congreso."
+   "texto": "Y la más difícil: el Congreso."
   },
   {
    "k": "v3",
    "pad": 0.12,
    "gap": 0.4,
    "minBeats": 6,
-   "texto": "Balvanera. Congreso es una zona, no un barrio oficial."
+   "texto": "Es de Balvanera, porque Congreso es una zona y no un barrio oficial."
   },
   {
    "k": "fin",
@@ -438,64 +438,92 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿De qué barrio es? Casi todos los erran."
+     "texto": "¿De qué barrio es? Te muestro tres íconos porteños que casi todos ubican mal."
     },
     {
      "k": "c1",
      "minBeats": 3,
-     "texto": "La Casa Rosada."
+     "texto": "Arrancamos con la Casa Rosada."
     },
     {
      "k": "v1",
      "minBeats": 5,
-     "texto": "Monserrat. El límite es Rivadavia."
+     "texto": "Es de Monserrat: el límite es la avenida Rivadavia, y queda del lado sur."
     },
     {
      "k": "c2",
      "minBeats": 3,
-     "texto": "El Kavanagh."
+     "texto": "Ahora, el edificio Kavanagh."
     },
     {
      "k": "v2",
      "minBeats": 5,
-     "texto": "Retiro, desde 1936."
+     "texto": "Es de Retiro. El edificio es de 1936 y llegó a ser el más alto de Sudamérica."
     },
     {
      "k": "c3",
      "minBeats": 3,
-     "texto": "El Congreso."
+     "texto": "Y la más difícil: el Congreso."
     },
     {
      "k": "v3",
      "minBeats": 5,
-     "texto": "Balvanera. Congreso es una zona."
+     "texto": "Es de Balvanera, porque Congreso es una zona y no un barrio oficial."
     },
     {
      "k": "fin",
      "minBeats": 2,
-     "texto": "Mandáselo a quien va a errar."
+     "texto": "Mandáselo a quien va a errar en todas."
     },
     {
      "k": "cierre",
-     "texto": "chehagamos punto com"
+     "texto": "¿Y vos, cuántas acertaste? chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+10%",
+   "rate": "+14%",
    "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Van tres íconos porteños que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "texto": "Arrancamos con la Casa Rosada."
+    },
+    {
+     "k": "v1",
+     "texto": "Es de Monserrat: el límite es la avenida Rivadavia, y queda del lado sur."
+    },
+    {
+     "k": "c2",
+     "texto": "Ahora, el edificio Kavanagh."
+    },
+    {
+     "k": "v2",
+     "texto": "Es de Retiro. El edificio es de 1936 y llegó a ser el más alto de Sudamérica."
+    },
+    {
+     "k": "c3",
+     "texto": "Y la más difícil: el Congreso."
+    },
+    {
+     "k": "v3",
+     "texto": "Es de Balvanera, porque Congreso es una zona y no un barrio oficial."
+    },
     {
      "k": "fin",
      "minBeats": 3,
-     "texto": "Mandáselo a quien va a errar y suscribite."
+     "texto": "Mandáselo a quien va a errar en todas y suscribite."
     },
     {
      "k": "cierre",
-     "texto": "Más juegos en chehagamos punto com"
+     "texto": "Tenés más juegos porteños en chehagamos punto com"
     }
    ]
   }

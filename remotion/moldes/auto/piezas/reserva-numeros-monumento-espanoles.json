@@ -42,30 +42,30 @@
    "at": 0,
    "pad": 0.02,
    "gap": 0.25,
-   "texto": "¿Cuánto mide el Monumento de los Españoles? ¡Más de veinticuatro metros! Todo en mármol."
+   "texto": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Y la figura de arriba es de mármol."
   },
   {
    "k": "desg",
    "gap": 0.3,
-   "texto": "¿Y las figuras de bronce? Cuatro. La Pampa, Los Andes, El Chaco y el Río de la Plata."
+   "texto": "Lo acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata."
   },
   {
    "k": "dato",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "¿Por qué está ahí? Fue un regalo de la colectividad española en 1910. Y desde 2019 es Monumento Histórico Nacional."
+   "texto": "¿Y por qué está ahí? Fue un regalo de la colectividad española en 1910, y desde 2019 es Monumento Histórico Nacional."
   },
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Arriba, la República: cinco metros y medio. Mármol, sobre granito."
+   "texto": "Esa figura es la República, y ella sola mide cinco metros y medio. Es de mármol y se apoya sobre granito."
   },
   {
    "k": "fin",
    "pad": 0.1,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "¿Lo viste de cerca alguna vez? Contalo en comentarios. Che, hagamos Palermo."
+   "texto": "¿Lo viste de cerca alguna vez? Contanos en los comentarios."
   },
   {
    "k": "cierre",
@@ -148,7 +148,25 @@
      "n": 4,
      "label": "FIGURAS DE BRONCE",
      "en": "@desg:Cuatro",
-     "color": "#ffc21a"
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "LA PAMPA",
+       "en": "@desg:Pampa"
+      },
+      {
+       "t": "LOS ANDES",
+       "en": "@desg:Andes"
+      },
+      {
+       "t": "EL CHACO",
+       "en": "@desg:Chaco"
+      },
+      {
+       "t": "RÍO DE LA PLATA",
+       "en": "@desg:Plata"
+      }
+     ]
     }
    ]
   },
@@ -291,30 +309,60 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
-   "bloques": [
-    "¿Cuánto mide el Monumento de los Españoles? ¡Más de veinticuatro metros! Todo en mármol.",
-    "¿Y el bronce? Cuatro figuras. La Pampa, Los Andes, El Chaco y el Plata.",
-    "Un regalo de 1910. Monumento desde 2019.",
-    "La República, arriba: cinco metros y medio. Mármol, sobre granito.",
-    "¿Lo viste de cerca? Hagamos Palermo.",
-    "Veinticuatro metros de mármol. chehagamos punto com"
-   ]
-  },
-  "youtube": {
-   "rate": "+12%",
+   "rate": "+18%",
    "segmentos": [
     {
+     "k": "intro",
+     "texto": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Y la figura de arriba es de mármol."
+    },
+    {
+     "k": "desg",
+     "texto": "Lo acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y por qué está ahí? Fue un regalo de la colectividad española en 1910, y desde 2019 es Monumento Histórico Nacional."
+    },
+    {
      "k": "otras",
-     "texto": "Arriba, la República: cinco metros y medio. Mármol, sobre granito. Queda en el Parque Tres de Febrero, en Palermo."
+     "texto": "Esa figura es la República, y ella sola mide cinco metros y medio. Es de mármol y se apoya sobre granito."
     },
     {
      "k": "fin",
-     "texto": "¿Lo viste de cerca alguna vez? Contalo en comentarios. Suscribite y mirá el próximo. Che, hagamos Palermo."
+     "texto": "¿Lo viste de cerca alguna vez? Contame en los comentarios."
     },
     {
      "k": "cierre",
-     "texto": "Más lugares así en chehagamos punto com"
+     "texto": "La próxima vez que pases por Palermo, mirá para arriba. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Y la figura de arriba es de mármol."
+    },
+    {
+     "k": "desg",
+     "texto": "Lo acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y por qué está ahí? Fue un regalo de la colectividad española en 1910, y desde 2019 es Monumento Histórico Nacional."
+    },
+    {
+     "k": "otras",
+     "texto": "Esa figura es la República, y ella sola mide cinco metros y medio. Es de mármol, se apoya sobre granito y la ves en el Parque Tres de Febrero."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Lo viste de cerca alguna vez? Contalo en los comentarios y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
     }
    ]
   }

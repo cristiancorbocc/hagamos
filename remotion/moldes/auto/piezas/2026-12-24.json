@@ -237,23 +237,23 @@
  "segmentos": [
   {
    "k": "gancho",
-   "texto": "¿Plata justa? Tres paseos gratis para estos días. Cero entrada."
+   "texto": "¿Estás con la plata justa? Acá van tres paseos gratis para estos días, sin pagar entrada."
   },
   {
    "k": "vie",
-   "texto": "Viernes: el Parque Los Andes, en Chacarita. Fue cementerio hasta mil ochocientos ochenta y seis, y hoy tiene jacarandás y tipas."
+   "texto": "El viernes arrancá por el Parque Los Andes, en Chacarita, que fue cementerio hasta mil ochocientos ochenta y seis y hoy tiene jacarandás y tipas."
   },
   {
    "k": "sab",
-   "texto": "Sábado: la Plaza Armenia, en Palermo. Calles adoquinadas, una fuente y feria de artesanías los fines de semana."
+   "texto": "El sábado seguí en la Plaza Armenia, en Palermo, entre calles adoquinadas: tiene una fuente y los fines de semana se arma una feria de artesanías."
   },
   {
    "k": "dom",
-   "texto": "Domingo: la Feria de San Telmo, por la calle Defensa y la Plaza Dorrego. Antigüedades, artesanías y tango."
+   "texto": "Y el domingo cerrá en la Feria de San Telmo, que llena la calle Defensa y la Plaza Dorrego de antigüedades, artesanías y tango."
   },
   {
    "k": "tres",
-   "texto": "Los tres, gratis."
+   "texto": "Los tres son gratis."
   },
   {
    "k": "guarda",
@@ -262,34 +262,60 @@
  ],
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
-   "bloques": [
-    "¿Plata justa? Tres paseos gratis para estos días. Cero entrada.",
-    "Viernes: el Parque Los Andes, en Chacarita. Fue cementerio y hoy tiene jacarandás.",
-    "Sábado: Plaza Armenia, en Palermo. Calles adoquinadas.",
-    "Domingo: Feria de San Telmo, por la calle Defensa. Antigüedades y tango.",
-    "Los tres, gratis.",
-    "Guardalo. ¿Con cuál arrancás?"
-   ]
-  },
-  "youtube": {
-   "rate": "+8%",
+   "rate": "+18%",
    "segmentos": [
     {
+     "k": "gancho",
+     "texto": "¿No te queda un peso y querés salir igual? Acá van tres paseos para estos días, sin pagar entrada."
+    },
+    {
      "k": "vie",
-     "texto": "Viernes: el Parque Los Andes, en Chacarita. Fue cementerio hasta mil ochocientos ochenta y seis, y hoy tiene jacarandás, tipas, plátanos y arces."
+     "texto": "El viernes andá al Parque Los Andes, en Chacarita: donde hoy ves jacarandás, antes hubo un cementerio."
     },
     {
      "k": "sab",
-     "texto": "Sábado: la Plaza Armenia, en Palermo. Calles adoquinadas, una fuente donde sentarse y feria de artesanías los fines de semana."
+     "texto": "El sábado cruzate a Palermo, a la Plaza Armenia, que está entre calles adoquinadas y arma feria los fines de semana."
     },
     {
      "k": "dom",
-     "texto": "Domingo: la Feria de San Telmo. En la calle Defensa y la Plaza Dorrego hay antigüedades, artesanías, músicos y bailarines de tango."
+     "texto": "Y el domingo perdete en la Feria de San Telmo, por la calle Defensa, entre antigüedades y tango."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
     },
     {
      "k": "guarda",
-     "texto": "Guardalo y suscribite."
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires? Acá van tres paseos para estos días, y en ninguno pagás entrada."
+    },
+    {
+     "k": "vie",
+     "texto": "El viernes empezá por el Parque Los Andes, en Chacarita. Fue cementerio hasta mil ochocientos ochenta y seis, y hoy es un parque con jacarandás, tipas, plátanos y arces."
+    },
+    {
+     "k": "sab",
+     "texto": "El sábado seguí en Palermo, en la Plaza Armenia. Está entre calles adoquinadas, tiene una fuente donde sentarse y los fines de semana suma una feria de artesanías."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo terminá en la Feria de San Telmo. Entre la calle Defensa y la Plaza Dorrego vas a encontrar antigüedades, artesanías, músicos y bailarines de tango."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para estos días y suscribite."
     }
    ]
   }

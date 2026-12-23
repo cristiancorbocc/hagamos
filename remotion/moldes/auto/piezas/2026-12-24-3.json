@@ -45,31 +45,31 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.35,
-   "texto": "¿Esto es un pasillo? No. Es una casa. Es San Telmo."
+   "texto": "¿Esto es un pasillo? No. Es una casa, y está en San Telmo."
   },
   {
    "k": "b",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Es la Casa Mínima, la más angosta de la ciudad."
+   "texto": "Se llama Casa Mínima y es la más angosta de la ciudad."
   },
   {
    "k": "c",
    "gap": 1.0,
    "minBeats": 8,
-   "texto": "La encierran Chile, Independencia, Defensa y Balcarce."
+   "texto": "La vas a encontrar en la manzana que forman Chile, Independencia, Defensa y Balcarce."
   },
   {
    "k": "d",
    "gap": 0.4,
    "minBeats": 6,
-   "texto": "Pasaje San Lorenzo 380. Todavía se ven sus ladrillos."
+   "texto": "Está en el Pasaje San Lorenzo 380, y todavía se ven sus ladrillos."
   },
   {
    "k": "e",
    "gap": 0.4,
    "minBeats": 5,
-   "texto": "Siguiendo por Defensa, llegás a la Plaza Dorrego."
+   "texto": "Y si seguís por Defensa, llegás caminando a la Plaza Dorrego."
   },
   {
    "k": "f",
@@ -261,7 +261,8 @@
      },
      "credito": "@credito:i3"
     }
-   ]
+   ],
+   "etiqueta": "PASAJE SAN LORENZO"
   },
   "cerca": {
    "t": "@e",
@@ -323,28 +324,32 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es un pasillo? No. Es una casa, y está en San Telmo."
+    },
     {
      "k": "b",
      "minBeats": 5,
-     "texto": "Es la Casa Mínima, la más angosta de la ciudad."
+     "texto": "Es la Casa Mínima, la más angosta de la ciudad: tiene dos metros y medio de frente."
     },
     {
      "k": "c",
      "minBeats": 6,
      "gap": 0.7,
-     "texto": "Entre Chile, Independencia, Defensa y Balcarce."
+     "texto": "Está escondida en la manzana de Chile, Independencia, Defensa y Balcarce."
     },
     {
      "k": "d",
      "minBeats": 4,
-     "texto": "Pasaje San Lorenzo 380. Ladrillos a la vista."
+     "texto": "Buscala en el Pasaje San Lorenzo 380, que tiene los ladrillos a la vista."
     },
     {
      "k": "e",
      "minBeats": 4,
-     "texto": "Por Defensa, la Plaza Dorrego."
+     "texto": "Y ya que estás, seguí por Defensa hasta la Plaza Dorrego."
     },
     {
      "k": "f",
@@ -353,16 +358,32 @@
     },
     {
      "k": "cierre",
-     "texto": "No es un pasillo. chehagamos punto com"
+     "texto": "¿Viste que no era un pasillo? chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+8%",
+   "rate": "+14%",
    "segmentos": [
     {
+     "k": "a",
+     "texto": "¿Esto es un pasillo? No. Es una casa, y está en San Telmo."
+    },
+    {
+     "k": "b",
+     "texto": "Se llama Casa Mínima y es la más angosta de la ciudad: tiene apenas dos metros y medio de frente."
+    },
+    {
+     "k": "c",
+     "texto": "Queda en la manzana que forman Chile, Independencia, Defensa y Balcarce."
+    },
+    {
      "k": "d",
-     "texto": "Pasaje San Lorenzo 380. Dos pisos, puerta verde y ladrillos a la vista."
+     "texto": "Cuando llegues al Pasaje San Lorenzo 380, buscá la puerta verde, el balcón y los ladrillos a la vista."
+    },
+    {
+     "k": "e",
+     "texto": "Y si después seguís por Defensa, llegás a la Plaza Dorrego y ya tenés el paseo armado."
     },
     {
      "k": "f",
@@ -370,7 +391,7 @@
     },
     {
      "k": "cierre",
-     "texto": "Más rincones así en chehagamos punto com"
+     "texto": "Tenés más rincones así en chehagamos punto com"
     }
    ]
   }

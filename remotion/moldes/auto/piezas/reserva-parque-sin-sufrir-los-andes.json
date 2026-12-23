@@ -34,7 +34,7 @@
   {
    "k": "intro",
    "gap": 0.3,
-   "texto": "¿Día libre y cero plan? En Chacarita hay un parque con un taller de subte abajo.",
+   "texto": "¿Día libre y cero plan? Andá al Parque Los Andes, en Chacarita, que tiene un taller de subte abajo.",
    "at": 0,
    "pad": 0.02
   },
@@ -42,31 +42,31 @@
    "k": "uno",
    "gap": 0.35,
    "minBeats": 12,
-   "texto": "Uno: andá por el verde. Jacarandás, tipas, plátanos, y el eucalipto de mayor porte, sobre Guzmán."
+   "texto": "Uno: andá por el verde, entre jacarandás y tipas, hasta el eucalipto más grande, que está sobre Guzmán."
   },
   {
    "k": "dos",
    "gap": 0.35,
    "minBeats": 12,
-   "texto": "Dos: buscá el bronce de Perlotti sobre Corrientes. Tres figuras más grandes que una persona. Y el santuario del Gauchito Gil."
+   "texto": "Dos: buscá sobre Corrientes el bronce de Luis Perlotti, que mide más de tres metros, y seguí hasta el santuario del Gauchito Gil."
   },
   {
    "k": "tres",
    "gap": 0.35,
    "minBeats": 12,
-   "texto": "Tres: cruzá al Barrio Parque Los Andes. Son 130 departamentos, Área de Protección Histórica."
+   "texto": "Tres: cruzá al Barrio Parque Los Andes, que tiene 130 departamentos y es Área de Protección Histórica."
   },
   {
    "k": "yapa",
    "gap": 0.35,
    "minBeats": 10,
-   "texto": "De yapa: esto fue cementerio tras la fiebre amarilla de 1871. Y hoy, bajo el parque, hay un taller del subte."
+   "texto": "Y de yapa, la historia: acá hubo un cementerio, por la fiebre amarilla de 1871, y hoy el subte tiene su taller abajo."
   },
   {
    "k": "fin",
    "gap": 0.35,
    "minBeats": 10,
-   "texto": "Guardalo y mandáselo al que no tiene plan. Confirmá en la fuente.",
+   "texto": "Guardalo y mandáselo al que no tiene plan.",
    "pad": 0.15
   },
   {
@@ -363,70 +363,78 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Cero plan? Un parque de Chacarita con un taller de subte abajo."
+     "texto": "¿Sabías que en Chacarita hay un parque con un taller de subte abajo? Es el Parque Los Andes."
     },
     {
      "k": "uno",
-     "texto": "Uno: andá por el verde. Jacarandás y el eucalipto de mayor porte.",
-     "minBeats": 7
+     "minBeats": 7,
+     "texto": "Uno: andá por el verde, entre jacarandás, tipas y plátanos, hasta el eucalipto de mayor porte, que está sobre Guzmán."
     },
     {
      "k": "dos",
-     "texto": "Dos: el bronce de Perlotti sobre Corrientes. Y el Gauchito Gil.",
-     "minBeats": 8
+     "minBeats": 8,
+     "texto": "Dos: buscá sobre Corrientes el bronce de Luis Perlotti, con tres figuras más grandes que una persona, y seguí hasta el santuario del Gauchito Gil."
     },
     {
      "k": "tres",
-     "texto": "Tres: Barrio Parque Los Andes. 130 departamentos, Protección Histórica.",
-     "minBeats": 7
+     "minBeats": 7,
+     "texto": "Tres: cruzá al Barrio Parque Los Andes, que tiene 130 departamentos y es Área de Protección Histórica."
     },
     {
      "k": "yapa",
-     "texto": "De yapa: fue cementerio por la fiebre amarilla. Y abajo, el subte.",
-     "minBeats": 6
+     "minBeats": 6,
+     "texto": "Y de yapa, la historia: acá hubo un cementerio, por la fiebre amarilla de 1871, y hoy hay un taller del subte bajo el parque."
     },
     {
      "k": "fin",
-     "texto": "Un parque con un subte abajo. Guardalo.",
-     "minBeats": 4
+     "minBeats": 4,
+     "texto": "Guardalo y mandáselo al que no tiene plan."
     },
     {
      "k": "cierre",
-     "texto": "Más datos así. chehagamos punto com"
+     "texto": "La próxima vez que lo cruces, acordate del subte. chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+16%",
+   "rate": "+14%",
    "segmentos": [
     {
-     "k": "yapa",
-     "texto": "De yapa: fue cementerio tras la fiebre amarilla de 1871. Y hoy, bajo el parque, hay un taller del subte.",
-     "minBeats": 6
-    },
-    {
-     "k": "fin",
-     "texto": "Guardalo y suscribite. Confirmá en la fuente.",
-     "minBeats": 4
+     "k": "intro",
+     "texto": "¿Qué hacer en Chacarita? Andá al Parque Los Andes, que tiene un taller de subte abajo."
     },
     {
      "k": "uno",
      "minBeats": 8,
-     "texto": "Uno: andá por el verde. Jacarandás, tipas, y el eucalipto de mayor porte."
+     "texto": "Uno: andá por el verde, entre jacarandás, tipas y plátanos, hasta el eucalipto de mayor porte, que está sobre Guzmán."
     },
     {
      "k": "dos",
      "minBeats": 9,
-     "texto": "Dos: buscá el bronce de Perlotti sobre Corrientes. Tres figuras más grandes que una persona. Y el Gauchito Gil."
+     "texto": "Dos: buscá sobre Corrientes el bronce de Luis Perlotti, con tres figuras más grandes que una persona, y seguí hasta el santuario del Gauchito Gil."
     },
     {
      "k": "tres",
      "minBeats": 8,
-     "texto": "Tres: cruzá al Barrio Parque Los Andes. 130 departamentos, Protección Histórica."
+     "texto": "Tres: cruzá al Barrio Parque Los Andes, que tiene 130 departamentos y es Área de Protección Histórica."
+    },
+    {
+     "k": "yapa",
+     "minBeats": 6,
+     "texto": "Y de yapa, la historia: acá hubo un cementerio, por la fiebre amarilla de 1871, y hoy hay un taller del subte bajo el parque."
+    },
+    {
+     "k": "fin",
+     "minBeats": 4,
+     "texto": "Guardalo para tu próximo día libre y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más parques así en chehagamos punto com"
     }
    ]
   }

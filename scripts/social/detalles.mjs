@@ -3,8 +3,27 @@
 //   1. «Mandáselo» siempre dice a quién («… a quien no te lo va a creer», «… a tu amigo fierrero»).
 //   2. Si la voz habla de una persona por lo que hizo o fue («un exrector», «un arquitecto»), dice nombre y apellido.
 //   3. Lo que se anuncia con un número se muestra entero: «las tres plazas» lleva los tres carteles.
+//   4. Relato, no palabras sueltas (dueño, 22/12/2026: «palabras sueltas en la locución sin una narrativa marcada»): cada
+//      frase tiene su verbo. «Calles adoquinadas.» no; «está entre calles adoquinadas» sí. Rige desde el 24/12.
 // La pronunciación («guardálo») la resuelve remotion/moldes/herramientas/voz.py.
 export const DETALLES_DESDE = '2026-12-23';
+export const RELATO_DESDE = '2026-12-24';
+
+const VERBOS = new Set(('es son era eran fue fueron ser hay hubo había tiene tienen tenés tenían tuvo mide miden queda quedan abre abren cierra cierran '
+  + 'cuesta sale salen llega llegan lleva llevan toca suena funciona funcionó va van vas voy viene vienen ve ven ves muestra muestran guarda guardan '
+  + 'forman forma arma arman llena llenan suma suman conserva conservan ocupa ocupan encierran pasa pasan nace vive viven espera esperan sirve sirven '
+  + 'hace hacen hizo dice dicen puede pueden podés querés sabés conocés acordate perdete quedate cruzate subite bajate date tomate andate sentate animate '
+  + 'sigue siguen seguimos muestro ubican bancate juntó juntaron arrancamos armás armá '
+  + 'guardalo guardala contalo comentalo dejalo buscala buscalo mandalo mandáselo pasáselo decime contame contanos suscribite abrió une unen cruza bordea rodea rodean '
+  + 'termina terminan empieza empiezan acompañan acompaña apoya nació donó regaló diseñaron creó sos son estás vio vino dio').split(' '));
+const NO_VERBO = new Set('así acá ahí allí allá también quizá quizás más detrás además atrás jamás café té ombú perú josé belén panamá aquí mamá papá sofá canapé paté comité después través qué sí mí maté bebé jacarandá'.split(' '));
+/** ¿La frase tiene un verbo? Reconoce los comunes, el voseo (andá, subí, seguí) y los pasados (abrió, donaron). @param {string} frase */
+const tieneVerbo = (frase) => (frase.toLowerCase().match(/\p{L}+/gu) ?? []).some((w) => VERBOS.has(w) || (!NO_VERBO.has(w) && /(?:[áéíó]|[áéí]s|aron|ieron|aban?|ían|aste|iste|amos|emos|[aei]ndo|(?:á|é|í)[ln][ao]s?)$/u.test(w)));
+/** Frases sin verbo de un guion: listas y datos tirados. No cuentan preguntas, exclamaciones, «Mito.», «Verdad.», «No.» ni la respuesta a una pregunta. @param {string[]} textos */
+export function frasesSueltas(textos) {
+  return textos.filter(Boolean).flatMap((t) => String(t).replace(/chehagamos punto com/gi, '').match(/[^.!?]+[.!?]*/g) ?? [])
+    .map((x) => x.trim()).filter((x, i, l) => !(i && /\?$/.test(l[i - 1])) && /\p{L}/u.test(x) && !/[!?]$/.test(x) && !/^(?:mito|verdad|no|sí)\.?$/i.test(x) && !tieneVerbo(x));
+}
 
 const ENVIAR = /(?:mand|pas|envi|compart|reenvi)[áí]sel[oa]s?\b(?!\s+(?:a|al)\s)/iu;
 const PERSONA = /(?:^|[^\p{L}])(?:un|una)\s+(?:solo\s+|sola\s+)?(?:ex\s?)?(?:rector|presidente|intendente|arquitect|ingenier|pintor|escultor|artista|coleccionista|escritor|poeta|músic|cantante|actor|actriz|futbolista|médic|empresari|inmigrante|vecin)\p{L}*/iu;
@@ -26,6 +45,13 @@ export function problemasDeListas(pieza) {
       ?? voz.toLowerCase().match(/\s(dos|tres|cuatro|cinco|seis)\s+\p{L}+:/u)?.[1];
     if (palabra && x.chips.length < NUMEROS[palabra]) e.push(`«${x.titulo.join(' ')}» anuncia ${palabra} y en pantalla hay ${x.chips.length}: mostralos todos (chips)`);
   }
+  // Cabildo (22/12/2026): «tres piezas clave: el Estandarte Real, el Arca…» y en pantalla solo «3 PIEZAS CLAVE».
+  const desg = (pieza.segmentos ?? []).find((/** @type {any} */ s) => s.k === 'desg')?.texto ?? '';
+  const lista = desg.match(/(?:^|\s)(dos|tres|cuatro|cinco|seis)(?:\s+\p{L}+){0,3}[.:]\s+([^.]*\sy\s[^.]*)/iu);
+  const nombres = (c.desg?.partes ?? []).flatMap((/** @type {any} */ p) => p.nombres ?? []).length;
+  if (c.desg && lista && nombres < NUMEROS[lista[1].toLowerCase()]) e.push(`la voz nombra ${lista[1].toLowerCase()} («${lista[2].trim()}») y en pantalla se ven ${nombres}: sumalos en desg.partes[].nombres`);
+  // Casa Mínima (22/12/2026): «DESDE 380» era la altura de la calle.
+  if (c.prot?.anio && !c.prot.etiqueta && !/^(1[5-9]|20)\d\d$/.test(c.prot.anio)) e.push(`«DESDE ${c.prot.anio}» no es un año: decí qué es en prot.etiqueta`);
   return e;
 }
 
@@ -50,5 +76,10 @@ export function problemasDeDetalles(stem, pieza, conCorte) {
   // La pantalla también: «GUARDALO Y MANDÁSELO» solo deja la misma pregunta sin responder aunque la voz lo diga.
   const cartel = (pieza.corte?.fin?.lineas ?? []).join(' ');
   const pantalla = ENVIAR.test(cartel) ? [`pantalla: «${cartel}» no dice a quién mandárselo (corte.fin.lineas)`] : [];
-  return pantalla.concat(problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
+  // Una sola frase sin verbo por versión se permite (un golpe: «Sin tibios.»); con dos ya es una lista y no un relato.
+  const relato = !/^\d{4}/.test(stem) || stem.slice(0, 10) >= RELATO_DESDE ? versiones.flatMap(([n, p]) => {
+    const s = frasesSueltas((p.segmentos ?? []).filter((/** @type {any} */ x) => !/^(?:cierre|c\d)$/.test(x.k)).map((/** @type {any} */ x) => x.texto ?? ''));
+    return s.length > 1 ? [`${n}: palabras sueltas, no un relato: ${s.map((x) => `«${x}»`).join(', ')}. Escribilas como frase entera, enganchada con la anterior`] : [];
+  }) : [];
+  return pantalla.concat(relato, problemasDeListas(pieza).map((x) => `pantalla: ${x}`), versiones.flatMap(([n, p]) => problemasDeTexto((p.segmentos ?? []).map((/** @type {any} */ s) => s.texto ?? '')).map((x) => `${n}: ${x}`)));
 }

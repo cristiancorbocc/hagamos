@@ -34,38 +34,38 @@
    "at": 0,
    "pad": 0.02,
    "gap": 0.3,
-   "texto": "¿Finde largo sin plan? Subí a la Torre Monumental, en Retiro, de 1916."
+   "texto": "¿Finde largo sin plan? Subí a la Torre Monumental, en Retiro, que está en pie desde 1916."
   },
   {
    "k": "uno",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Uno: andá el sábado o el domingo a avenida del Libertador 49, en Retiro."
+   "texto": "Uno: andá el sábado o el domingo, que es cuando abre, a avenida del Libertador 49, en Retiro."
   },
   {
    "k": "dos",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Dos: subí al mirador, donde están el carrillón y cinco campanas de bronce."
+   "texto": "Dos: subí al mirador, donde están el carrillón y sus cinco campanas de bronce."
   },
   {
    "k": "tres",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Tres: mirá Retiro y el puerto desde arriba."
+   "texto": "Tres: quedate un rato arriba, porque desde ahí se ven Retiro y el puerto."
   },
   {
    "k": "yapa",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "De yapa: el reloj toca la misma melodía que el Big Ben."
+   "texto": "Y de yapa, escuchá el reloj, que toca la misma melodía que el Big Ben."
   },
   {
    "k": "fin",
    "pad": 0.15,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "El viernes 25 cierra. Guardalo y mandáselo a tu grupo del finde."
+   "texto": "Ojo, que el viernes 25 cierra. Guardalo y mandáselo a tu grupo del finde."
   },
   {
    "k": "cierre",
@@ -361,48 +361,68 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Finde largo sin plan? Subí a la Torre Monumental, en Retiro, de 1916."
+     "texto": "¿Sabías que en Retiro hay una torre que suena como el Big Ben? Es la Torre Monumental, y está ahí desde 1916."
     },
     {
      "k": "uno",
-     "texto": "Uno: andá sábado o domingo a Libertador 49, en Retiro."
+     "texto": "Uno: andá un sábado o un domingo, que es cuando abre, a Libertador 49, en Retiro."
     },
     {
      "k": "dos",
-     "texto": "Dos: subí al mirador. Hay un carrillón y cinco campanas de bronce."
+     "texto": "Dos: subí al mirador y vas a ver el carrillón y sus cinco campanas de bronce."
     },
     {
      "k": "tres",
-     "texto": "Tres: mirá Retiro y el puerto desde arriba."
+     "texto": "Tres: quedate un rato arriba, porque desde ahí se ven Retiro y el puerto."
     },
     {
      "k": "yapa",
-     "texto": "¿Y el reloj? Toca la misma melodía que el Big Ben."
+     "texto": "Y de yapa, esperá a que suene el reloj, porque toca la misma melodía que el Big Ben."
     },
     {
      "k": "fin",
-     "texto": "El viernes 25 cierra. ¿Con quién subís?"
+     "texto": "El viernes 25 cierra, así que andá el finde. ¿Con quién subís?"
     },
     {
      "k": "cierre",
-     "texto": "Torre Monumental. chehagamos punto com"
+     "texto": "Nos vemos en la Torre Monumental. chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+8%",
+   "rate": "+14%",
    "segmentos": [
     {
+     "k": "intro",
+     "texto": "¿Qué hacer en Buenos Aires el finde largo? Subí a la Torre Monumental, en Retiro, que está en pie desde 1916."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: andá el sábado o el domingo, que es cuando abre, a avenida del Libertador 49, en Retiro."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: subí al mirador, donde están el carrillón y sus cinco campanas de bronce."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: quedate un rato arriba, porque desde ahí se ven Retiro y el puerto."
+    },
+    {
      "k": "yapa",
-     "texto": "De yapa: el reloj toca la misma melodía que el Big Ben, y la torre tiene sesenta metros."
+     "texto": "Y de yapa, un dato: la torre mide sesenta metros y toca la misma melodía que otro reloj famoso, el Big Ben."
     },
     {
      "k": "fin",
-     "texto": "El viernes 25 cierra. Guardalo y suscribite. Mirá el próximo."
+     "texto": "Ojo, que el viernes 25 cierra. Guardalo para el finde y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más planes así en chehagamos punto com"
     }
    ]
   }

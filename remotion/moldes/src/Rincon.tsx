@@ -27,7 +27,8 @@ export type CorteI = {
   gancho: { pregunta: [string, string]; tNo: number; tLugar: number; lugar: string; planos: Plano[] };
   nombre: { t: number; tTitulo: number; titulo: [string, string]; tChip: number; chip: [string, string]; planos: Plano[] };
   mapa: { t: number; m: MapaI; calles: Calle[]; tLleno: number; rotulo: string };
-  prot: { t: number; tAnio: number; anio: string; tSello: number; sello: string[]; planos: Plano[] };
+  /** «anio» puede ser otro número (la altura de la calle): ahí «etiqueta» dice qué es, porque «DESDE 380» mentía (22/12/2026). */
+  prot: { t: number; tAnio: number; anio: string; etiqueta?: string; tSello: number; sello: string[]; planos: Plano[] };
   cerca: { t: number; tChip: number; chip: string; tTitulo: number; titulo: [string, string]; planos: Plano[] };
   fin: { t: number; lineas: string[] }; web: { voz: string; desde: number; lineas: [string, string]; marca: number }; fin2: number;
   albus?: Accion;
@@ -165,7 +166,7 @@ const Prot: React.FC<{ c: CorteI; dur: number }> = ({ c, dur }) => {
     <AbsoluteFill>
       <Golpes planos={p.planos} dur={dur} paso={c.beat * FPS} oscuro={0.4} />
       {f >= fa - 1 && <div style={{ position: 'absolute', top: 230, left: M }}>
-        <Linea desde={fa}><div style={{ fontFamily: F, fontWeight: 900, fontSize: 70, lineHeight: 1, color: '#fff', letterSpacing: -2 }}>DESDE</div></Linea>
+        <Linea desde={fa}><div style={{ fontFamily: F, fontWeight: 900, fontSize: 70, lineHeight: 1, color: '#fff', letterSpacing: -2, whiteSpace: 'nowrap' }}>{p.etiqueta ?? 'DESDE'}</div></Linea>
       </div>}
       {f >= fa - 1 && <Sacudir en={fa} fuerza={14}><div style={{ position: 'absolute', top: 310, left: M, fontFamily: F, fontWeight: 900, fontSize: 300, lineHeight: 0.9, color: SOL, letterSpacing: -12, transform: `scale(${interpolate(f, [fa, fa + 6], [1.3, 1], { ...clamp, easing: EXPO })})`, transformOrigin: 'left center' }}>{p.anio}</div></Sacudir>}
       {f >= fs - 1 && <Sacudir en={fs} fuerza={26}>

@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Redes: una historia completa en cada red, nunca palabras sueltas (22/12/2026, dueño, rige desde el jueves 24/12)
+
+- Dueño: «no quiero palabras sueltas sino más bien el relato como veníamos haciendo antes… Tiene que haber una narrativa». El 23/12 sale como estaba aprobado.
+- Causa: la ficha de TikTok pedía frases cortas y 35 s, y eso podaba el relato. Ahora TikTok llega a 45 s y YouTube a 55 (`video-por-red.json`); voz a +18 % y +14 %.
+- `detalles.mjs` frena la versión con más de una frase sin verbo, lo que la voz enumera y no se ve, y un «DESDE» que no es un año. Reescritas las 18 versiones del 24/12 y las reservas.
+
 ## Monetización: Booking y Mercado Libre esperan las 100 visitas por día (22/12/2026, dueño: «Esperar con las dos»)
 
 - Quedaban abiertas cuatro ideas de la estrategia del 20/12 (`docs/ESTRATEGIA_TRAFICO_Y_MONETIZACION.md` §4). Dos ya estaban decididas el 20/12: el **sello «Recomendado»** (aprobado y activo, es gratis) y **«Destacar mi evento»** (construido y apagado hasta 100 visitas por día, `docs/MONETIZAR_DESDE_100.md`).

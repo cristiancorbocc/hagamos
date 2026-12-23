@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: módulo .mjs sin tipos
-import { problemasDeDetalles, problemasDeListas, problemasDeTexto } from '../../scripts/social/detalles.mjs';
+import { frasesSueltas, problemasDeDetalles, problemasDeListas, problemasDeTexto } from '../../scripts/social/detalles.mjs';
 // @ts-expect-error: módulo .mjs sin tipos
 import { conCorte } from '../../remotion/moldes/herramientas/cortes.mjs';
 
@@ -35,6 +35,21 @@ describe('Detalles antes de publicar (dueño, 22/12/2026)', () => {
     expect(problemasDeListas(pieza(['RECORRÉ'], 'Dos: recorré las tres plazas: la del Huerto, la de los Niños y la del Sol.', 2))).toHaveLength(1);
     expect(problemasDeListas(pieza(['RECORRÉ', 'LAS TRES'], '', 3))).toEqual([]);
     expect(problemasDeListas(pieza(['SUBÍ AL', 'MIRADOR'], 'Dos: subí al mirador.', 1))).toEqual([]);
+  });
+  it('lo que la voz enumera se ve, y «DESDE» solo va con un año', () => {
+    const cabildo = (nombres?: object[]) => ({ segmentos: [{ k: 'desg', texto: '¿Y adentro? Tres piezas clave: el Estandarte Real, el Arca de Caudales y un reglamento de milicias.' }], corte: { desg: { partes: [{ n: 3, nombres }] } } });
+    expect(problemasDeListas(cabildo())).toHaveLength(1);
+    expect(problemasDeListas(cabildo([{}, {}, {}]))).toEqual([]);
+    expect(problemasDeListas({ corte: { prot: { anio: '380' } } })).toHaveLength(1);
+    expect(problemasDeListas({ corte: { prot: { anio: '380', etiqueta: 'PASAJE SAN LORENZO' } } })).toEqual([]);
+    expect(problemasDeListas({ corte: { prot: { anio: '1901' } } })).toEqual([]);
+  });
+  it('cuenta un relato y no palabras sueltas', () => {
+    expect(frasesSueltas(['Sábado: Plaza Armenia, en Palermo. Calles adoquinadas.', 'Pasaje San Lorenzo 380. Ladrillos a la vista.'])).toHaveLength(4);
+    expect(frasesSueltas(['El sábado seguí en la Plaza Armenia, en Palermo, entre calles adoquinadas.', 'Mito. Lo creó la Sociedad Central de Arquitectos.', '¿Plata justa?', 'Está en el Pasaje San Lorenzo 380, y todavía se ven sus ladrillos.'])).toEqual([]);
+    const pieza = { segmentos: [{ k: 'a', texto: 'Calles adoquinadas. Una fuente.' }] };
+    expect(problemasDeDetalles('2026-12-24-3', pieza, (p: unknown) => p).some((x: string) => /palabras sueltas/.test(x))).toBe(true);
+    expect(problemasDeDetalles('2026-12-23-3', pieza, (p: unknown) => p)).toEqual([]);
   });
   it('la voz recibe «guardálo» y el subtítulo queda «guardalo»', () => {
     const py = readFileSync('remotion/moldes/herramientas/voz.py', 'utf8');

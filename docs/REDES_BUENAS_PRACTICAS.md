@@ -114,12 +114,14 @@ mapa; nunca un esquema de referencia.
 ### Cómo se cuenta en cada red (dueño, 22/12/2026)
 
 «No es sólo cortar por cortar u olvidarse las referencias. El relato tiene que mantenerse.» Un mismo tema, un guion por
-red. En todas: nombre completo del lugar en la primera frase, barrio, el dato con su aclaración y el remate.
+red. **Cada versión cuenta una historia completa, con frases enteras que se enganchan; nunca palabras sueltas** (dueño,
+22/12/2026, desde el jueves 24/12: «el relato como veníamos haciendo antes… Tiene que haber una narrativa»; lo frena
+`scripts/social/detalles.mjs`). En todas: nombre completo del lugar en la primera frase, barrio, el dato con su aclaración y el remate.
 
 | Red | La persona viene a… | Cómo se cuenta | Qué se deja afuera | Cierre |
 |---|---|---|---|---|
 | Instagram (y Facebook, mismo video) | descubrir y pasarle el plan a alguien | Promesa útil → 3 paradas claras → resumen para guardar | Contexto largo | Guardalo o mandáselo a alguien concreto |
-| TikTok | entretenerse; se va en 2 s | Empieza por lo más raro o discutible, una idea por frase y el remate antes del final | Paradas enteras si no entran, nunca media frase | Pregunta que se responde en comentarios; vuelve al inicio |
+| TikTok | entretenerse; se va en 2 s | Empieza por lo más raro o discutible y sigue con la historia completa, sin podar frases; el remate, antes del final | Paradas enteras si no entran, nunca media frase | Pregunta que se responde en comentarios; vuelve al inicio |
 | YouTube Shorts | buscar y entender | Dice en voz alta lo que se busca (lugar + barrio) y suma un porqué o un dato más de la misma fuente | Chistes internos y apuro | Suscribite o mirá el próximo |
 | Facebook (texto) | leer y opinar | Todo el dato en el texto, con el link y una pregunta concreta | Jerga y exceso de hashtags | Pregunta |
 | Threads | conversar | Una observación con el dato y una pregunta; se entiende sin video | El anuncio («nuevo video») | Pregunta abierta |
@@ -135,6 +137,7 @@ seguir iterando»).** Es el punto de partida, no una ley. Cómo cambia:
 - **Dónde se anota:** se corrige la fila de esta tabla y se suma una línea acá abajo: fecha, red, qué cambió y el número que lo respalda.
 
 Historial de cambios de esta tabla:
+- 22/12/2026 (noche) · TikTok y YouTube · por pedido del dueño, no por datos: relato completo; TikTok pasa de 35 a 45 s de máximo y YouTube de 45 a 55. Mirar retención a la semana.
 - 22/12/2026 · todas · primera versión, por criterio del dueño y prácticas de cada red; todavía sin cortes propios medidos.
 
 **Prueba antes de subir:** leer solo ese guion, sin ver los otros. Si falta un nombre, un lugar o el porqué de un dato, se

@@ -150,6 +150,8 @@ async function fotoCommons(archivo, destino) {
   let info = await pedir(2400);
   // Si el original entra en 2400×2400, Commons devuelve el original entero (puede pesar decenas de MB): se pide uno apenas más chico.
   if (info && info.width <= 2400 && info.height <= 2400) info = await pedir(Math.max(800, info.width - 1));
+  // Las muy apaisadas (16:9 o más) se piden más grandes: el recorte vertical de 2400 de ancho daba 759 px y se estiraba (22/12/2026).
+  else if (info && info.width > 2400 && info.width / info.height > 1.6) info = await pedir(Math.min(3840, info.width - 1));
   if (!info) throw new Error(`Commons no tiene «${archivo}»`);
   const md = info.extmetadata ?? {};
   const lic = sinHtml(md.LicenseShortName?.value);

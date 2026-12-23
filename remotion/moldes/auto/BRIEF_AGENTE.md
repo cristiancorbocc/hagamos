@@ -73,6 +73,14 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
 9. **Cortes por red (dueño 19/12; desde 20/12 TODA pieza nueva los lleva):** agregá a la pieza `"cortes": { "tiktok": {…}, "youtube": {…} }`.
    Instagram, Facebook y Threads usan el guion principal. Los mismos datos verificados: **nada nuevo inventado**.
    - **Las prácticas de video de cada red están en `scripts/social/video-por-red.json`** (fuente única; leelo): gancho, ritmo, voz, cierre, zona segura y duración (objetivo y máximo). Un corte que pasa el máximo de su red NO sale: `validate.mjs` y `auto-pieza.mjs` lo frenan con el motivo (acortá sin romper el relato, ver abajo). Desde el 22/12, una pieza sin `cortes.tiktok` y `cortes.youtube` no valida.
+   - **Una historia completa en cada red, nunca palabras sueltas (dueño, 22/12/2026, rige desde el 24/12: «más prolijas, no
+     quiero palabras sueltas sino más bien el relato… Tiene que haber una narrativa»):** las TRES versiones se escriben como
+     le contarías el plan a alguien: apertura → qué hay → por qué vale la pena → cierre. Cada frase lleva verbo y se
+     engancha con la anterior («y a la tarde», «porque desde ahí», «pero guarda», «si seguís por»). Partí del relato
+     entero y cambiá la entrada, el ángulo y el cierre para cada red; no lo podes. Mal: «Sábado: Plaza Armenia, en Palermo.
+     Calles adoquinadas.» Bien: «El sábado seguí en la Plaza Armenia, en Palermo, entre calles adoquinadas». Mal: «Mito.
+     Tardó hasta 1983.» Bien: «Mito. Recién en 1983 lo declararon parque urbano, veintiún años después». `detalles.mjs`
+     frena la versión con más de una frase sin verbo. Si no entra en el tope, sacá una parada entera.
    - **El relato primero (dueño, 22/12/2026: «No es sólo cortar por cortar u olvidarse las referencias. El relato tiene que mantenerse»):** cada corte se entiende solo, sin haber visto el principal. Conserva el nombre completo del lugar, su barrio, los números con su aclaración («más de», «unos») y el **remate** de cada dato. Se sacan adjetivos, saludos y repeticiones; nunca la referencia ni el porqué. Mal: «En 2016 hallaron restos arqueológicos», «Seis con la colección», «Fue cementerio.». Bien: «Y cerca hallaron, en 2016, restos arqueológicos». Al terminar, leé el corte entero en voz alta: si una frase necesita el principal para entenderse, se reescribe. Si no entra en el tope, sacá una parada entera (y su anuncio: «tres planes» pasa a «dos»), no media frase de cada una.
    - **Cuándo abre:** si un plan abre solo algunos días (findes, feriados) o queda lejos de la estación en una escapada «sin auto», va dicho en los tres guiones (Brandsen, 22/12).
    - **Detalles que se miran siempre antes de publicar (dueño, 22/12/2026):** «mandáselo» dice a quién («a quien no te lo
@@ -80,14 +88,15 @@ solo en video. No hagas commit, no pushees, no toques otros archivos salvo el bo
      textos (y el cartel final también: `corte.fin.lineas`; «un exrector» → «Guillermo Jaim Etcheverry, exrector de la UBA»; «Reutemann» → «Carlos Reutemann»). Lo frena `scripts/social/detalles.mjs`.
      «Guardalo» se escribe sin tilde; la voz lo dice «guardálo» sola (`voz.py`). Leé cada versión en voz alta: si queda
      una pregunta sin responder (¿a quién?, ¿quién?, ¿dónde?), se completa. Si se anuncia una cantidad («las tres
-     plazas», «por tres»), los carteles las muestran todas.
+     plazas», «por tres») o la voz enumera, los carteles las muestran todas (en `ciudad-numeros`, `desg.partes[].nombres`).
+     En `barrio-que-no`, si `prot.anio` no es un año, `prot.etiqueta` dice qué es («PASAJE SAN LORENZO» / 380).
    - **Cada red tiene su guion, no un recorte (dueño, 22/12/2026: «Adapta las guías a cada red social para que no queden
      solamente cortadas»):** mismo tema y mismos datos, contados para quien mira ahí. Escribilo de cero desde la pregunta
      de la columna «La persona viene a…» de `docs/REDES_BUENAS_PRACTICAS.md` («Cómo se cuenta en cada red»), no borrando
      palabras del principal.
-   - **TikTok:** gancho en el primer segundo y medio, frases más cortas que el principal, `"rate": "+20%"`, objetivo ≈ 22 s, máx. 35 s; cierre en loop natural (una línea que vuelve al gancho + «chehagamos punto com», sin CTA largo). Lo publica el dueño desde la bandeja de TikTok (notificación).
+   - **TikTok:** gancho en el primer segundo y medio y después la historia completa, con frases enteras; `"rate": "+18%"`, objetivo ≈ 35 s, máx. 45 s; cierre en loop natural (una línea que vuelve al gancho + «chehagamos punto com», sin CTA largo). Lo publica el dueño desde la bandeja de TikTok (notificación).
    - **El nombre completo, siempre (dueño 22/12: «¿Pasás por la Pirámide?» no decía cuál):** la primera frase de CADA versión nombra el lugar entero y, si entra, dónde queda («la Pirámide de Mayo, en Plaza de Mayo»); nunca «este palacio» ni «este monumento». También en el cartel del gancho. En `mito-o-verdad`, `ciudad-numeros` e `historia-detras` agregá `"nombre": "Pirámide de Mayo"` a la pieza: obligatorio desde el 26/12, el robot frena si una versión no lo dice.
-   - **YouTube Shorts:** un bloque más de contexto útil o de por qué ir (con dato de la misma fuente), `"rate": "+8%"`, objetivo ≈ 30 s, máx. 45 s; cierre «suscribite / mirá el próximo» + web; la búsqueda va en el título.
+   - **YouTube Shorts:** un bloque más de contexto útil o de por qué ir (con dato de la misma fuente), `"rate": "+14%"`, objetivo ≈ 45 s, máx. 55 s; cierre «suscribite / mirá el próximo» + web; la búsqueda va en el título.
    - **Instagram, Facebook y Threads** (el principal): cierre «link en el perfil» + guardar o compartir con alguien; máx. 45 s.
    - **Elegí cada corte con lo que rinde en ESA red:** `content/social/datos/pesos-por-red.json` y las secciones «Aprendizaje por red» y «Ajustes de la semana por red» de `LEARNINGS.md` (molde, tema, turno y gancho que más rinde en TikTok, YouTube, Instagram, Facebook). El molde y el tema del día los fija el principal; el corte adapta gancho, largo y cierre con lo que funciona en su red.
    - **Comercial (molde `marca`, formato 14):** además sale en 16:9 para YouTube como video normal (no Short) con su miniatura (`MarcaH2/3/4.tsx`, `MiniaturasH.tsx`; skill `hagamos-video-comercial`); `validate.mjs` avisa si falta.
@@ -118,5 +127,5 @@ Los reescribe la rutina de redes los lunes a las 06:00 a partir de `content/soci
 - Semana del 21/12/2026 (muestra de 9 piezas: pistas, no leyes; fuente: LEARNINGS «Reglas para el próximo guion»).
 - Semana pasada: primera revisión, nada que comprobar todavía.
 1. **Gancho con número o lista** («3 planes gratis…», «¿A o B?» con dos nombres): índice 46.9 (n=2) contra 3.6 de la afirmación (n=4). Meta: al menos 4 de cada 6 piezas del día abren con número o con duelo; el lunes 28/12 comparar el índice de esos ganchos contra el 19.54 de la cuenta.
-2. **Duración del principal de 40 a 45 s** (índice 23.7, n=3) contra 25 a 40 s (17.5, n=6). Meta: la mayoría de los principales entre 40 y 45 s (sin pasar el máximo de 45 s); TikTok sigue corto. Comparar el 28/12.
+2. **Duración del principal de 40 a 45 s** (índice 23.7, n=3) contra 25 a 40 s (17.5, n=6). Meta: la mayoría de los principales entre 40 y 45 s (sin pasar el máximo de 45 s); TikTok va con el relato completo, hasta 45 s (dueño, 22/12). Comparar el 28/12.
 3. **Turno de las 08:00 con «Gratis y bueno»** (índice 92.4, n=1) como prueba, y como mucho 1 «La ciudad en números» por día (índice 0.9, n=3). Meta: 3 piezas de Gratis y bueno a las 08:00 esta semana para pasar de n=1 a n=4.

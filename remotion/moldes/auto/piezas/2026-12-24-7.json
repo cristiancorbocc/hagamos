@@ -28,20 +28,20 @@
    "at": 0.05,
    "pad": 0.05,
    "gap": 0.3,
-   "texto": "¿Un museo adentro de un tanque de agua? Tres cosas del MARQ, en Retiro. Contá cuántas acertás."
+   "texto": "¿Un museo adentro de un tanque de agua? Es el MARQ, en Retiro. Van tres frases. Contá cuántas acertás."
   },
   {
    "k": "c1",
    "gap": 1.5,
    "minBeats": 3,
-   "texto": "¿Es enorme y ocupa media manzana?"
+   "texto": "¿Ocupa media manzana?"
   },
   {
    "k": "v1",
    "pad": 0.12,
    "gap": 0.35,
    "minBeats": 3,
-   "texto": "Mito. Tiene 280 metros cuadrados repartidos en cuatro pisos."
+   "texto": "Mito. Es más bien chico: tiene 280 metros cuadrados en cuatro pisos."
   },
   {
    "k": "c2",
@@ -80,7 +80,7 @@
    "k": "cierre",
    "cierre": true,
    "pad": 0,
-   "texto": "Más lugares así, en un toque. chehagamos punto com"
+   "texto": "Hay más lugares así en chehagamos punto com"
   }
  ],
  "drop": "@v1",
@@ -368,85 +368,87 @@
  },
  "cortes": {
   "tiktok": {
-   "rate": "+20%",
+   "rate": "+18%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Un museo en un tanque? Tres del MARQ, en Retiro. Contá cuántas acertás."
+     "texto": "¿Sabías que en Retiro hay un museo adentro de un tanque de agua? Es el MARQ. Van tres frases. Contá cuántas acertás."
     },
     {
      "k": "c1",
-     "texto": "¿Es enorme?",
      "gap": 1.0,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Ocupa media manzana?"
     },
     {
      "k": "v1",
-     "texto": "Mito. Son 280 metros cuadrados en cuatro pisos."
+     "texto": "Mito. Es más bien chico: tiene 280 metros cuadrados en cuatro pisos."
     },
     {
      "k": "c2",
-     "texto": "¿Fue un tanque de agua?",
      "gap": 1.0,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Funciona en un viejo tanque de agua?"
     },
     {
      "k": "v2",
-     "texto": "Verdad. Es el viejo tanque de Retiro, de 1915."
+     "texto": "Verdad. Es el antiguo tanque de agua de Retiro, un edificio de 1915."
     },
     {
      "k": "c3",
-     "texto": "¿Lo creó la Ciudad?",
      "gap": 1.0,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Lo creó el Gobierno de la Ciudad?"
     },
     {
      "k": "v3",
-     "texto": "Mito. Fue la Sociedad Central de Arquitectos, en el 2000."
+     "texto": "Mito. Lo creó la Sociedad Central de Arquitectos, a fines del 2000."
     },
     {
      "k": "fin",
-     "texto": "¿Cuántas acertaste?",
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Cuántas acertaste? Dejalo en los comentarios."
     },
     {
      "k": "cierre",
-     "texto": "El MARQ. chehagamos punto com"
+     "texto": "El museo del tanque te espera en Retiro. chehagamos punto com"
     }
    ]
   },
   "youtube": {
-   "rate": "+16%",
+   "rate": "+14%",
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Un museo adentro de un tanque de agua? Tres cosas del MARQ, en Retiro. Contá cuántas acertás."
+     "texto": "¿Conocés el MARQ, el Museo de Arquitectura y Diseño de Retiro? Van tres frases. Contá cuántas acertás."
     },
     {
      "k": "c1",
      "gap": 1.5,
      "minBeats": 3,
-     "texto": "Es enorme: ocupa media manzana. ¿Mito o verdad?"
+     "texto": "¿Es enorme y ocupa media manzana?"
     },
     {
      "k": "v1",
      "minBeats": 3,
-     "texto": "Mito. Tiene 280 metros cuadrados en cuatro pisos."
+     "texto": "Mito. Es más bien chico: tiene 280 metros cuadrados de exhibición, repartidos en cuatro pisos."
     },
     {
      "k": "c2",
      "gap": 1.5,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Funciona en un viejo tanque de agua?"
     },
     {
      "k": "v2",
      "minBeats": 3,
-     "texto": "Verdad. Es el antiguo tanque de agua de Retiro, de 1915."
+     "texto": "Verdad. Está en el antiguo tanque de agua del complejo ferroviario de Retiro, un edificio de 1915."
     },
     {
      "k": "c3",
      "gap": 1.5,
-     "minBeats": 3
+     "minBeats": 3,
+     "texto": "¿Lo creó el Gobierno de la Ciudad?"
     },
     {
      "k": "v3",
@@ -456,11 +458,11 @@
     {
      "k": "fin",
      "minBeats": 3,
-     "texto": "Suscribite y contá cuántas acertaste."
+     "texto": "Contá cuántas acertaste y suscribite."
     },
     {
      "k": "cierre",
-     "texto": "chehagamos punto com"
+     "texto": "Tenés más museos así en chehagamos punto com"
     }
    ]
   }
