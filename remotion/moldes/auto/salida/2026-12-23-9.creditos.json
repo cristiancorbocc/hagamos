@@ -1,0 +1,108 @@
+{
+ "fotos": {
+  "a": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-3379261",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "b": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2114365",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "c": {
+   "medida": [
+    2400,
+    1602
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5610120",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "d": {
+   "medida": [
+    2400,
+    1350
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-417458",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "e": {
+   "medida": [
+    2400,
+    1602
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5610123",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "f": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-6202629",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "g": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5152573",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "h": {
+   "medida": [
+    2400,
+    1602
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5610109",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "o": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33112815",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Disco con Tutti",
+  "credito": "Música: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
