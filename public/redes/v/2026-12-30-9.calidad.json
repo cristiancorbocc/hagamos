@@ -1,0 +1,25 @@
+{
+  "guion": "2d1be1200a276172",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2772187,
+  "seconds": 39.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-23",
+    "molde": "arma-tu-salida",
+    "musica": "Música: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-23T17:17:49.651Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "6cbd06256baa0c53a8d9a06f76e92e9d778bc96b2603350682ba3ca6da7499ec"
+}
