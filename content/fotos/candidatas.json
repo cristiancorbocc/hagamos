@@ -582,5 +582,221 @@
         "alto": 2448
       }
     ]
+  },
+  {
+    "id": "la-conga-once",
+    "nombre": "La Conga",
+    "candidatas": [
+      {
+        "archivo": "Mausoleo de Rivadavia - Plano general.JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Rivadavia_-_Plano_general.JPG",
+        "autor": "El mausoleo es obra de Rogelio Yrurtia. La fotografía es otra obra de Gelpgim22 ",
+        "licencia": "Public domain",
+        "ancho": 3296,
+        "alto": 2472
+      },
+      {
+        "archivo": "Mural Republica Cromañon.JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:Mural_Republica_Croma%C3%B1on.JPG",
+        "autor": "No machine-readable author provided. Thanos assumed (based on copyright claims).",
+        "licencia": "Public domain",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "Peatonal en memoria de la tragedia de Cromañón.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Peatonal_en_memoria_de_la_tragedia_de_Croma%C3%B1%C3%B3n.jpg",
+        "autor": "Frodar",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4032,
+        "alto": 3024
+      }
+    ]
+  },
+  {
+    "id": "kefi-estiatorio",
+    "nombre": "Kéfi",
+    "candidatas": [
+      {
+        "archivo": "Palermo Argentina 2025 0222.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Palermo_Argentina_2025_0222.jpg",
+        "autor": "Pedu0303",
+        "licencia": "CC0",
+        "ancho": 5712,
+        "alto": 3214
+      },
+      {
+        "archivo": "Palermo Argentina 2025.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Palermo_Argentina_2025.jpg",
+        "autor": "Pedu0303",
+        "licencia": "CC0",
+        "ancho": 5712,
+        "alto": 3213
+      }
+    ]
+  },
+  {
+    "id": "nani-cocina-armenia",
+    "nombre": "Naní",
+    "candidatas": [
+      {
+        "archivo": "Plaza Gurruchaga.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plaza_Gurruchaga.jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Escuela Ecos, fachada.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Escuela_Ecos,_fachada.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4514,
+        "alto": 3368
+      },
+      {
+        "archivo": "Edificio los eucaliptos Escalera.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Edificio_los_eucaliptos_Escalera.jpg",
+        "autor": "CAMILAI",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 2336,
+        "alto": 4160
+      }
+    ]
+  },
+  {
+    "id": "orno-pizzeria",
+    "nombre": "Orno",
+    "candidatas": [
+      {
+        "archivo": "Don Julio 01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Don_Julio_01.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY 4.0",
+        "ancho": 4640,
+        "alto": 3472
+      },
+      {
+        "archivo": "Centro de Salud Nivel 1 Palermo 2 (CeSAC N° 26).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Centro_de_Salud_Nivel_1_Palermo_2_(CeSAC_N%C2%B0_26).jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Plazoleta Luna de Enfrente.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plazoleta_Luna_de_Enfrente.jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      }
+    ]
+  },
+  {
+    "id": "kronopios-cantobar",
+    "nombre": "Kronopios Cantobar",
+    "candidatas": [
+      {
+        "archivo": "25Agosto2.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:25Agosto2.jpg",
+        "autor": "Marianobarraco",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 2560,
+        "alto": 1920
+      },
+      {
+        "archivo": "25Agosto.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:25Agosto.jpg",
+        "autor": "Marianobarraco",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 2560,
+        "alto": 1920
+      },
+      {
+        "archivo": "Av. Elcano 3665 (8612989368).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Av._Elcano_3665_(8612989368).jpg",
+        "autor": "@mrtngrsbch",
+        "licencia": "CC BY 2.0",
+        "ancho": 2400,
+        "alto": 1800
+      }
+    ]
+  },
+  {
+    "id": "kenis-bar",
+    "nombre": "Keni’s Bar",
+    "candidatas": [
+      {
+        "archivo": "Argentinian flag - Flickr - empty007.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Argentinian_flag_-_Flickr_-_empty007.jpg",
+        "autor": "empty007",
+        "licencia": "CC BY-SA 2.0",
+        "ancho": 4124,
+        "alto": 2739
+      },
+      {
+        "archivo": "Buenos Aires - Flickr - empty007 (21).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Flickr_-_empty007_(21).jpg",
+        "autor": "empty007",
+        "licencia": "CC BY-SA 2.0",
+        "ancho": 4057,
+        "alto": 2703
+      },
+      {
+        "archivo": "Buenos Aires - Flickr - empty007 (27).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Flickr_-_empty007_(27).jpg",
+        "autor": "empty007",
+        "licencia": "CC BY-SA 2.0",
+        "ancho": 3885,
+        "alto": 2590
+      }
+    ]
+  },
+  {
+    "id": "mastropueblo-karaoke",
+    "nombre": "Mastropueblo",
+    "candidatas": [
+      {
+        "archivo": "El Cano De los Incas Virrey del Pino.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:El_Cano_De_los_Incas_Virrey_del_Pino.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 2560,
+        "alto": 1440
+      },
+      {
+        "archivo": "Plazoleta Portugal.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plazoleta_Portugal.jpg",
+        "autor": "Canopus49",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 2304,
+        "alto": 1728
+      },
+      {
+        "archivo": "Paso a nivel de la calle Virrey Avilés.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Paso_a_nivel_de_la_calle_Virrey_Avil%C3%A9s.jpg",
+        "autor": "Canopus49",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 2304,
+        "alto": 1728
+      }
+    ]
+  },
+  {
+    "id": "mp3-norebang",
+    "nombre": "MP3 Norebang",
+    "candidatas": [
+      {
+        "archivo": "Pasaje Timbó, Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Pasaje_Timb%C3%B3,_Buenos_Aires.jpg",
+        "autor": "Banfield",
+        "licencia": "CC BY-SA 2.5 ar",
+        "ancho": 4000,
+        "alto": 2250
+      }
+    ]
   }
 ]
