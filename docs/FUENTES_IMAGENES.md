@@ -22,3 +22,7 @@ el banco de videos que figura en los buscadores.
 
 **Regla nueva:** que una búsqueda diga «Buenos Aires» no prueba nada. Solo entra lo que se reconoce sin dudas o lo que el
 autor ubica en la ciudad; si no, va como «Ilustrativa: …» o no va.
+
+**23/12/2026, búsqueda por ubicación:** Flickr con licencia libre a ±60 m de las 427 fichas con coordenadas, más 110 búsquedas
+por nombre: 560 fotos cercanas miradas y solo 8 servían. No repetir. Panoramax (fotos de calle, CC BY-SA 4.0) quedó afuera:
+solo 3 fichas tienen fotos cerca. Lo que falta se cubre con fotos propias o de los lugares.

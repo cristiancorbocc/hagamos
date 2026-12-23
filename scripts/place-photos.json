@@ -1435,8 +1435,15 @@
  },
  {
   "id": "desarmadero",
-  "file": "Dargett Craft Beer (1).jpg",
-  "ilustrativa": true
+  "file": "Flickr 51800515521_b9e521af08_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/65535/51800515521_b9e521af08_b.jpg",
+   "page": "https://www.flickr.com/photos/dnevill/51800515521/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "lamblukas"
+  }
  },
  {
   "id": "doda",
@@ -1742,8 +1749,15 @@
  },
  {
   "id": "pulperia-argentina",
-  "file": "Bombo legüero.jpg",
-  "ilustrativa": true
+  "file": "Flickr 52541412736_d6cd5858a6_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/65535/52541412736_d6cd5858a6_b.jpg",
+   "page": "https://www.flickr.com/photos/loneyss/52541412736/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Laurent Neyssensas"
+  }
  },
  {
   "id": "rabieta",
@@ -2221,8 +2235,15 @@
  },
  {
   "id": "lab-tostadores",
-  "file": "Manual Brew V60.jpg",
-  "ilustrativa": true
+  "file": "Flickr 16106530258_a15f71f07e_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/7561/16106530258_a15f71f07e_b.jpg",
+   "page": "https://www.flickr.com/photos/nanpalmero/16106530258/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Nan Palmero"
+  }
  },
  {
   "id": "malcriada",
@@ -3967,6 +3988,66 @@
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
    "author": "Beatrice Murch"
+  }
+ },
+ {
+  "id": "napoles-bar",
+  "file": "Flickr 48240853142_3cab3d010b_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/65535/48240853142_3cab3d010b_b.jpg",
+   "page": "https://www.flickr.com/photos/nh53/48240853142/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Nigel Hoult"
+  }
+ },
+ {
+  "id": "nikkai-shokudo",
+  "file": "Flickr 53316138338_c09458de6b_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/65535/53316138338_c09458de6b_b.jpg",
+   "page": "https://www.flickr.com/photos/loneyss/53316138338/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Laurent Neyssensas"
+  }
+ },
+ {
+  "id": "jw-bradley",
+  "file": "Flickr 28741613832_625ab55c96_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/8851/28741613832_625ab55c96_b.jpg",
+   "page": "https://www.flickr.com/photos/blmurch/28741613832/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Beatrice Murch"
+  }
+ },
+ {
+  "id": "la-glorieta-de-quique",
+  "file": "Flickr 52542659014_c1a306c59f_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/65535/52542659014_c1a306c59f_b.jpg",
+   "page": "https://www.flickr.com/photos/loneyss/52542659014/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Laurent Neyssensas"
+  }
+ },
+ {
+  "id": "rojo-tango",
+  "file": "Flickr 18470702693_58bbb37c49_z.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/3809/18470702693_58bbb37c49_z.jpg",
+   "page": "https://www.flickr.com/photos/leduardo/18470702693/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Luiz Eduardo"
   }
  }
 ]
