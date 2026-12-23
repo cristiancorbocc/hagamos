@@ -3850,7 +3850,7 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
   'barbaro-bar': {
     about: 'Bárbaro Bar funciona en la calle Tres Sargentos, en Retiro. Lo fundó en 1969 un grupo de artistas de la Nueva Figuración encabezado por Luis Felipe Noé, y todavía conserva obras y un interior de madera de dos niveles. En la Noche de los Bares Notables de 2026 tuvo una muestra colectiva y música en vivo.',
     tip: 'El entrepiso mira a la barra y es el rincón más tranquilo. Los días con música se confirman en sus redes.',
-    source: 'https://www.infogastronomica.com.ar/barbaro-la-renovacion-del-bar-notable-que-marco-tendencia-en-retiro/',
+    source: 'https://www.fondodeolla.com/nota/barbaro-el-bar-o-bar-tres-sargentos-retiro/',
   },
   'lobby-bar-alvear': {
     about: 'El Lobby Bar del Alvear Palace es el Bar Notable que funciona dentro del hotel, sobre la avenida Alvear, en Recoleta. Recibe gente desde 1932 y conserva la boiserie original de estilo francés. Se va por un aperitivo o un cóctel clásico y no hace falta estar alojado para conocerlo.',
