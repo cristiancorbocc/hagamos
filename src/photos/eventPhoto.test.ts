@@ -88,6 +88,16 @@ describe('foto de la ficha de la sala en los planes (dueño, 22/12/2026)', () =>
     expect(vistas).not.toContain(placePhotoSrc('konex'));
   });
 
+  it('una sala sin ficha comparte su banco cuando no alcanza, y nunca repite en pantalla (23/12/2026)', () => {
+    const plan = (n: number) => ({ id: `m${n}`, venue: 'Movistar Arena', category: 'Música' as const, start: `2027-01-0${n}` });
+    const m = allocateEventPhotos([1, 2, 3, 4].map(plan), { 'sala-movistar': ['01', '02'] });
+    expect([1, 2, 3, 4].every((n) => m.get(`m${n}`)?.opciones?.length === 2)).toBe(true);
+    const a = crearAsignador();
+    const vistas = [1, 2, 3, 4].map((n) => a.tomarFicha(`m${n}`, m.get(`m${n}`)!.opciones!)?.src).filter(Boolean);
+    expect(new Set(vistas).size).toBe(2);
+    expect(vistas).toHaveLength(2);
+  });
+
   it('la misma tarjeta conserva su foto y una lista de adentro mira lo que ya se ve afuera', () => {
     const afuera = crearAsignador();
     const adentro = crearAsignador(undefined, afuera);

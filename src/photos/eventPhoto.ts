@@ -145,7 +145,7 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^ecoparque/, 'ecoparque', [1, 2]],
   [/^autodromo (de la ciudad|oscar)/, 'autodromo-galvez', []],
   [/^la biela/, 'la-biela', []],
-  [/^club (villa )?malcolm/, 'club-villa-malcolm', []],
+  [/^club (villa )?malcol?m/, 'club-villa-malcolm', []],
   [/^casa brandon/, 'casa-brandon', []],
   [/^niceto (club|bar)|niceto club$|^humboldt 1358/, 'niceto-club', []],
   [/^salon canning/, 'salon-canning', []],
@@ -168,6 +168,9 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^teatro politeama/, 'teatro-politeama', []],
   [/^teatro regina/, 'teatro-regina', []],
   [/^multiescena/, 'teatro-multiescena-cpm', []],
+  [/^gala tango/, 'gala-tango', []],
+  [/^museo de esculturas luis perlotti/, 'museo-perlotti', []],
+  [/^plaza julio cortazar/, 'feria-plaza-julio-cortazar', []],
 ];
 
 const fichaDe = (venue: string) => VENUE_FICHAS.find(([re]) => re.test(norm(venue)));
@@ -194,6 +197,11 @@ export function allocateEventPhotos(
   const used = new Set<string>();
   const out = new Map<string, EventPhoto>();
   const turno = new Map<string, number>();
+  const compartidos = new Set<string>();
+  const conOpciones = (fotos: readonly string[], t: number): EventPhoto => {
+    const opciones = fotos.map((_, i) => fotos[(t + i) % fotos.length]!);
+    return { src: opciones[0]!, illustrative: false, opciones };
+  };
   const take = (pool: string | undefined) => {
     for (const n of (pool && index[pool]) || []) {
       const src = poolSrc(pool!, n);
@@ -216,13 +224,24 @@ export function allocateEventPhotos(
       out.set(e.id, { src: real, illustrative: !REAL_POOLS.includes(vp!) });
       continue;
     }
-    // Sin fotos propias libres: las de la ficha, empezando cada plan por una distinta.
-    const fotos = fotosDeFicha(e.venue ?? '');
+    // Sin fotos propias libres: las de la ficha o, si la sala no tiene, las de su banco (23/12/2026: el Movistar Arena
+    // tenía 5 fotos y 15 planes), empezando cada plan por una distinta.
+    const ficha = fotosDeFicha(e.venue ?? '');
+    const banco = !ficha.length && vp && REAL_POOLS.includes(vp) ? (index[vp] ?? []).map((n) => poolSrc(vp, n)) : [];
+    if (banco.length) compartidos.add(vp!);
+    const fotos = ficha.length ? ficha : banco;
     if (!fotos.length) continue;
     const t = turno.get(fotos[0]!) ?? 0;
     turno.set(fotos[0]!, t + 1);
-    const opciones = fotos.map((_, i) => fotos[(t + i) % fotos.length]!);
-    out.set(e.id, { src: opciones[0]!, illustrative: false, opciones });
+    out.set(e.id, conOpciones(fotos, t));
+  }
+  // En un banco compartido, los planes que estrenaron cada foto también eligen según lo que ya está en pantalla.
+  for (const e of sorted) {
+    const vp = venuePool(e.venue ?? '');
+    const p = out.get(e.id);
+    if (!vp || !p || p.opciones || e.foto || !compartidos.has(vp)) continue;
+    const banco = (index[vp] ?? []).map((n) => poolSrc(vp, n));
+    out.set(e.id, conOpciones(banco, banco.indexOf(p.src)));
   }
   return out;
 }
