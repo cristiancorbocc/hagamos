@@ -1,13 +1,31 @@
 {
  "fotos": {
-  "res": {
+  "ner": {
    "medida": [
-    2400,
-    1734
+    1800,
+    2400
    ],
-   "autor": "Roberto Fiadone",
+   "autor": "Jonathan Cardy",
    "lic": "CC BY-SA 4.0",
-   "archivo": "Reserva Ecológica Costanera Sur, 01.jpg"
+   "archivo": "Fuente de las Nereidas by Lola Mora 09.JPG"
+  },
+  "ner2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Jonathan Cardy",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fuente de las Nereidas by Lola Mora 02.JPG"
+  },
+  "ner3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Jonathan Cardy",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Fuente de las Nereidas by Lola Mora 03.JPG"
   },
   "cin": {
    "medida": [
