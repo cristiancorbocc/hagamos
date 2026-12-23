@@ -12,7 +12,7 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 207 | 1 | placas | 26 a 40 s | El Puente de la Mujer en números: 170 metros y gira 90 grados #Shorts |
-| 107 | 1 | placas | más de 40 s | ¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts |
+| 108 | 1 | placas | más de 40 s | ¿La Fragata Sarmiento o la Corbeta Uruguay? #Shorts |
 | 93 | 1 | placas | 26 a 40 s | La Rivadavia mide 35 km: ¿es la más larga del mundo? #Shorts |
 | 72 | 0 | placas | 26 a 40 s | El Planetario sin sufrir: cómo ir y sacar entradas #Shorts |
 | 71 | 0 | placas | 26 a 40 s | 3 planes gratis en Buenos Aires esta semana #Shorts |
