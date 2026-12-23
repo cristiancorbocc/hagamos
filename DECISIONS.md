@@ -1,5 +1,11 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Mejora diaria (23/12/2026): ronda acotada, solo control y lote de mañana
+
+- `npm run check` en verde (2.274 páginas indexables, 0 avisos de SEO, seguridad ok). Lote del día armado en `content/producto/revision.md` (7 guías, 3 lugares): **no se marcó ningún ítem como revisado** porque la sesión no abrió las fuentes oficiales (turismo.buenosaires.gob.ar no responde desde la nube) y no se inventa verificación.
+- No se sumaron lugares, fotos, artículos ni propuestas nuevas del motor de crecimiento hoy.
+- 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube para turismo.buenosaires.gob.ar y las fuentes de curaduría (docs/AGENTES.md).
+
 ## Redes: una historia completa en cada red, nunca palabras sueltas (22/12/2026, dueño, rige desde el jueves 24/12)
 
 - Dueño: «no quiero palabras sueltas sino más bien el relato como veníamos haciendo antes… Tiene que haber una narrativa». El 23/12 sale como estaba aprobado.
