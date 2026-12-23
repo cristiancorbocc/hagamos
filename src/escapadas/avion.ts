@@ -286,7 +286,7 @@ export const ESCAPADAS_AVION: readonly EscapadaAvion[] = [
     ],
     coords: [-32.8895, -68.8458],
     fuentes: ['https://www.mendoza.tur.ar', VUELOS_AEROLINEAS, FRECUENCIAS_VERANO],
-    verified: '2026-12-11',
+    verified: '2026-12-23',
   },
   {
     slug: 'san-juan',

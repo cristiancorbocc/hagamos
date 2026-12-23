@@ -265,3 +265,13 @@ Sumada: Villa Lía, partido de San Antonio de Areco (130 km, 94 min por OSRM; No
 Corregida: Luján (pendiente de la mañana). Saqué la casa del Virrey, el primer tren y los paseos en bote; fuente de apoyo Wikipedia; verified 22/12. Ojo: Wikipedia sí nombra la Casa del Virrey como parte del Museo Colonial, así que se puede reponer.
 
 En avión sin cambio. Candidatas en auto: Pergamino (falta fuente oficial o de 2026).
+
+## 2026-12-23
+
+No sumé escapada nueva hoy, ni en auto ni en avión: no llegué a tener fuente, ruta y foto verificadas para ninguna. Mejor ninguna que una dudosa.
+
+Re-verificada (en auto): Pilar. Las dos fuentes abiertas hoy confirman reserva (aves, caminatas nocturnas gratuitas, se suspende con lluvia, abre todos los días en invierno), iglesia, museo y golf; ninguna dice "hoteles con spa", así que lo saqué. verified 23/12.
+
+Re-verificada (en avión): Mendoza. Forbes Argentina (frecuencias verano 2027) cita 56 frecuencias semanales desde Buenos Aires; no dice "directo" textual, pero es desde Buenos Aires. verified 23/12.
+
+Candidatas: Pergamino (230 km, 158 min). Ahora hay fuente oficial abierta: pergamino.tur.ar (museos Municipal, Batallas de Cepeda, Bellas Artes, Casa Natal Illia; Paseo Ribereño González Gattone, Parque San Martín, Parque España; Festival Yupanquiano el 06/02/2027 en la Casa de la Cultura de J. A. de la Peña); falta foto de Commons y OSRM. En avión: Catamarca, La Rioja, San Rafael, Malargüe, Comodoro Rivadavia, Río Grande, Santa Rosa.

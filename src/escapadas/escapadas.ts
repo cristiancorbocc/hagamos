@@ -155,14 +155,14 @@ export const ESCAPADAS: readonly Escapada[] = [
     actividades: [
       { titulo: 'Reserva Natural del Pilar', texto: 'Bañados y bosque nativo junto al río Luján, con senderos para caminar y mirar aves. Organiza caminatas guiadas, incluso nocturnas, que suelen ser gratis.' },
       { titulo: 'Casco histórico', texto: 'La plaza, la iglesia de Nuestra Señora del Pilar y el Museo Histórico Municipal, para sumar algo de historia a la salida.' },
-      { titulo: 'Para descansar', texto: 'La zona tiene hoteles con spa y golf para quien quiera una noche sin manejar de vuelta.' },
+      { titulo: 'Para descansar', texto: 'Pilar también es conocida por el golf y el polo, para quien quiera sumar otro plan a la salida.' },
     ],
     comer: 'El centro y los alrededores tienen parrillas y restaurantes de todo tipo; llevá mate y algo para comer si vas a pasar la mañana en la reserva.',
     llegar: 'En auto por el Acceso Norte (Panamericana), ramal Pilar. En tren, la línea San Martín llega desde Retiro.',
     tips: ['Las actividades de la reserva se suspenden con lluvia: mirá su agenda antes de ir.', 'Repelente en verano.'],
     coords: [-34.45709, -58.91416],
     fuentes: ['https://www.pilaradiario.com/reserva-natural-pilar-a25759', 'https://jetsmart.com/blog/que-visitar-en-pilar'],
-    verified: '2026-12-08',
+    verified: '2026-12-23',
   },
   {
     slug: 'lujan',
