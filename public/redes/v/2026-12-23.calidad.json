@@ -4,7 +4,7 @@
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4591965,
+  "bitrate": 4598965,
   "seconds": 28.5,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "barrio-que-no",
     "musica": "Música: «Stringed Disco», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-22T20:51:54.376Z",
+  "at": "2026-12-23T00:26:44.709Z",
   "ok": true,
   "problems": [],
-  "sha256": "3ecb59cda742422a099790485eaff84dc5b3eba200a1c52c74f306ee73eafec7"
+  "sha256": "fdc00f77c13f501d266e7f35b26b13e595f9c85f12c8e3e80d476d790e7a65e4"
 }
