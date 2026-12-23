@@ -114,8 +114,8 @@
       "umbral": { "texto": "3 clics o más en total en esas 3 páginas (y CTR mayor a 0 en cada una: se mira a mano en Search Console)" },
       "inicio": "2026-12-11",
       "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
-      "estado": "abierto",
-      "decision": null,
+      "estado": "perdio",
+      "decision": "Perdió (23/12/2026, Search Console 23/11 a 21/12): 0 clics en las 3 páginas (Al Fondo 343 impr. pos. 8,5; Lacadé 247 impr. pos. 8,3; streamers 412 impr. pos. 9,4). No se hacen más títulos para fichas que se buscan por su nombre (SA-09).",
       "origen": "content/orquestador/mejoras.md (11/12), content/seo/prioridades.md tarea 10"
     },
     {

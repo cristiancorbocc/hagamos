@@ -22,6 +22,21 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-23 (miércoles 11:30): control del orquestador (SEO, GEO y AEO)
+
+**Cambié:** la ficha de la final de polo (`/agenda/tba-qw6co2`, 1.573 impr., 2 clics; "a que hora es la final de polo" 63 + 37 impr., 0 clics) ahora contesta la pregunta en título, descripción y aviso: sábado 12/12, anunciada a las 16:30 (Turismo BA). Se mide el 06/01. `/lugares/al-fondo-bar` y `/lugares/albamonte` **no se tocaron** (SA-09 y llevan menos de 14 días con título nuevo).
+
+**Experimentos leídos (Search Console 23/11 a 21/12; la ventana incluye días previos a los cambios):**
+- `clics-fichas-titulos` (medición del parte): **no funcionó.** Al Fondo Bar 0 clics en 343 impr. (pos. 8,5), Lacadé 0 en 247 (pos. 8,3), streamers 0 en 412 (pos. 9,4), Albamonte 0 en 251 (pos. 10,5), Hormiga Negra Almagro 0 en 303 (pos. 12,5); Café Plaza Caballito 1 en 55 (pos. 9,3). Decisión: no se hacen más títulos para fichas que se buscan por su nombre.
+- `M-1111-cero-clics`: perdió (0 clics en sus 3 páginas, meta 3).
+
+**AEO (WebSearch, 23/12): chehagamos.com no aparece en las 3.**
+| Consulta | Citan | Acción concreta (una) |
+|---|---|---|
+| qué hacer hoy en Buenos Aires | Time Out (12 planes atemporales), turismo.buenosaires.gob.ar (semana, actualizada el 20/11) | En `/agenda/hoy`, debajo de la respuesta, H2 "¿Qué hacer gratis hoy en Buenos Aires?" con lista de 5 planes del día (nombre, barrio, fuente); medir el 06/01 |
+| qué hacer en Navidad 2026 en Buenos Aires | Forbes Argentina, Time Out (Parque de la Navidad), Ciudad ("Navidad en la Ciudad", revista LINDA), iProfesional, Meteored, Fever | Curador hoy o mañana: cargar en `/agenda/navidad` lo que la Ciudad confirme para el 24 y 25 (LINDA 759, "Navidad en la Ciudad"), que hoy trae 1 solo plan gratis; medir el 27/12 |
+| qué hacer el 31 de diciembre en Buenos Aires | iProfesional, Time Out, Forbes Argentina, Vinetur (2025), Ciudad (agenda de diciembre) | En `/agenda/fin-de-ano`, H2 "¿Dónde pasar Año Nuevo sin cena?" con lo gratis o de calle que tenga fuente oficial de 2026 (curador); medir el 02/01 |
+
 ## 2026-12-23 (miércoles): ronda diaria
 
 **Meta:** 608 sesiones en diciembre al 22/12 (356 de Google, 185 directas, 45 de redes, 10 de IA, 12 sin asignar). Ritmo de 7 días: 34 por día; proyección 914 contra la meta de 2.000; faltan unas 155 por día. No está en camino. Search Console (hasta ~20/12): `/agenda/feriado-8-de-diciembre` 1.243 impr., 70 clics; piletas 690 impr., 19 clics (pos. 8,7); `/agenda/diciembre-2026` 357 impr., 7 clics (CTR 2 %, pos. 8,3); `/agenda/enero-2027` 78 impr., 7 clics (pos. 5,2); `/agenda/este-finde` 267 impr., 6 clics (pos. 9,2, se mide el 10/01). **Bing:** no existe `content/analytics/bing.json` (el robot de Bing todavía no lo generó); sin datos de Bing hoy.

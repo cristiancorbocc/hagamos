@@ -29,8 +29,22 @@ export function cuandoFue(e: Pick<AgendaEvent, 'start' | 'end'>): string {
   return e.start === e.end ? `Fue el ${formatLongDay(e.end)} de ${anio}` : `Fue del ${formatLongDay(e.start)} al ${formatLongDay(e.end)} de ${anio}`;
 }
 
+/**
+ * Fichas terminadas que se siguen buscando como pregunta: el título y la descripción la responden con el dato que publicó
+ * la fuente, y la misma respuesta se ve en la ficha. "a que hora es la final de polo": 63 + 37 impr., 0 clics (23/12/2026).
+ */
+export const RESPUESTAS_TERMINADAS: Readonly<Record<string, { titulos: string[]; descripcion: string; visible: string }>> = {
+  'tba-qw6co2': {
+    titulos: ['A qué hora fue la final de polo en Palermo: sábado 12/12, 16:30', 'A qué hora fue la final de polo: 12/12, 16:30'],
+    descripcion: 'Ya terminó. La final de polo se anunció para el sábado 12 de diciembre de 2026 a las 16:30 en el Campo de Palermo, según Turismo BA. Mirá qué sigue.',
+    visible: 'La final se anunció para las 16:30 en el Campo Argentino de Polo, en Palermo, según Turismo BA.',
+  },
+};
+
 /** Descripción para buscadores de una ficha terminada (≤160): empieza con "Ya terminó" (nunca se corta) y manda a lo que sigue. */
 export function descripcionTerminada(e: AgendaEvent): string {
+  const respuesta = RESPUESTAS_TERMINADAS[e.id];
+  if (respuesta) return respuesta.descripcion;
   const tipo = (CATEGORY_INFO[e.category as Category]?.label ?? e.category).toLowerCase();
   const lugar = e.venue ? ` en ${e.venue.split(' · ')[0]!.trim()}` : e.barrio ? ` en ${e.barrio}` : '';
   const titulo = displayTitle(e.title);

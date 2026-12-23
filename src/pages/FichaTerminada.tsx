@@ -6,7 +6,7 @@ import { PageHeading } from '../components/PageHeading';
 import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, nextDate } from '../events/agenda';
 import { CATEGORY_INFO, categoryPath } from '../events/categories';
 import type { AgendaEvent, Category } from '../events/importer';
-import { cuandoFue, loQueSigue } from '../events/siguen';
+import { cuandoFue, loQueSigue, RESPUESTAS_TERMINADAS } from '../events/siguen';
 import { eventTimeLine } from '../events/times';
 import { useCardImage } from '../components/PhotoScope';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -73,7 +73,7 @@ export function FichaTerminada({ event: e, agenda = AGENDA_EVENTS, today, photo 
         </BackLink>
       </p>
       <p className="notice notice--warn" role="note">
-        <strong>Ya terminó.</strong> {cuandoFue(e)}. Abajo tenés lo que sigue de este tipo.
+        <strong>Ya terminó.</strong> {cuandoFue(e)}. {RESPUESTAS_TERMINADAS[e.id]?.visible} Abajo tenés lo que sigue de este tipo.
       </p>
       {arriba.length > 0 && (
         <section className="detail-section ficha-vigentes" aria-labelledby="vigentes-titulo">

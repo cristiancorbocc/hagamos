@@ -7,7 +7,7 @@ import { audiencesOf } from '../domain/recommender';
 import { ideaPath } from '../domain/share';
 import type { Mission } from '../domain/types';
 import { AGENDA_EVENTS, agendaPath, displayTitle } from '../events/agenda';
-import { descripcionTerminada } from '../events/siguen';
+import { RESPUESTAS_TERMINADAS, descripcionTerminada } from '../events/siguen';
 import { EN_WHATS_ON_PATH, EN_WHATS_ON_TITLE, whatsOnDescription, whatsOnWeek } from '../events/whatsOnEn';
 import { CATEGORY_INFO, categoryPath, presentCategories } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
@@ -1191,7 +1191,7 @@ export function seoPages(
       return {
         path: `/agenda/${e.id}`,
         file: `agenda/${e.id}.html`,
-        title: seoTitle([`${t}: ya terminó, mirá qué sigue`, `${t}: ya terminó`, t], SITE_NAME),
+        title: seoTitle(RESPUESTAS_TERMINADAS[e.id]?.titulos ?? [`${t}: ya terminó, mirá qué sigue`, `${t}: ya terminó`, t], SITE_NAME),
         description: descripcionTerminada(e),
         type: 'article',
         jsonLd: [
