@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/lugares/london-city",
   "piezaDelDueno": {
@@ -61,7 +61,7 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 1,
-    "total": 5,
+    "total": 6,
     "rol": "abre"
   },
   "contexto": {

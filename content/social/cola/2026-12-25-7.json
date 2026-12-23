@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Historia y datos",
   "molde": "de-que-barrio",
-  "estilo": "noche",
+  "estilo": "naranja",
   "music": "ninguna",
   "revision": {
     "por": "robot",
@@ -20,8 +20,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/juegos",
   "piezaDelDueno": {
@@ -76,5 +76,12 @@
     "mood_calendario": "finde-largo",
     "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 2 días libres (sábado y domingo). Planes para exprimirlos en Baires o una escapada; hoy también es día libre.",
     "serie": "finde-en-caba"
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 4,
+    "total": 6,
+    "rol": "sigue"
   }
 }

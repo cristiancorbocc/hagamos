@@ -1,0 +1,25 @@
+{
+  "guion": "f0d5688c849b1694",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3956056,
+  "seconds": 39,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-23",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Marty Gots a Plan», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-23T12:04:13.785Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "e5ed6a739f0ca2dde586e1ad7d89f889c09110321bc67bffa30dca0f12e8ffcd"
+}
