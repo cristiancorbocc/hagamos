@@ -1,0 +1,119 @@
+{
+ "fotos": {
+  "o": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-33476541",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "a": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5156622",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "b": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5156686",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "c": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5152546",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "d": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5192273",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "e": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-5192289",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "f": {
+   "medida": [
+    2400,
+    1602
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2747448",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "g": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2078071",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "h": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-13283773",
+   "fuente": "Pexels",
+   "lugar": "puerto-madero"
+  },
+  "i": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-325811",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Club Diver",
+  "credito": "Música: «Club Diver», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
