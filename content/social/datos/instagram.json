@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-23T11:20:24.164Z",
+  "fetchedAt": "2026-12-23T12:09:47.855Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 90,
+    "followers_count": 91,
     "follows_count": 2,
     "media_count": 133
   },
@@ -11,18 +11,18 @@
       "id": "18023674586740353",
       "caption": "¿Fiestas encima y la billetera en cero? Tres paseos gratis, uno por día y sin pagar entrada.\n\nMiércoles 23: la Feria Plaza Houssay, en Recoleta, con unos 40 pue",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 3,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 0,
-        "views": 5,
+        "reach": 77,
+        "views": 113,
         "saved": 0,
-        "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "shares": 1,
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 7058,
+        "ig_reels_video_view_total_time": 550587
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhRPY3Xtsni/",
       "timestamp": "2026-12-22T23:32:42+0000",
       "insights": {
-        "reach": 105,
-        "views": 121,
+        "reach": 106,
+        "views": 123,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 5142,
-        "ig_reels_video_view_total_time": 560517
+        "ig_reels_avg_watch_time": 5101,
+        "ig_reels_video_view_total_time": 561208
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhRBwCltzJy/",
       "timestamp": "2026-12-22T21:33:38+0000",
       "insights": {
-        "reach": 113,
-        "views": 128,
+        "reach": 116,
+        "views": 129,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 4422,
-        "ig_reels_video_view_total_time": 530728
+        "ig_reels_avg_watch_time": 4392,
+        "ig_reels_video_view_total_time": 531490
       }
     },
     {
@@ -89,7 +89,7 @@
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
         "reach": 74,
-        "views": 92,
+        "views": 94,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhQY6nhNosC/",
       "timestamp": "2026-12-22T15:37:08+0000",
       "insights": {
-        "reach": 99,
-        "views": 113,
+        "reach": 100,
+        "views": 114,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 7169,
-        "ig_reels_video_view_total_time": 759930
+        "ig_reels_avg_watch_time": 7108,
+        "ig_reels_video_view_total_time": 760593
       }
     },
     {
@@ -124,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 750,
+        "reach": 757,
         "views": 811,
         "saved": 7,
-        "shares": 18,
-        "total_interactions": 44,
-        "ig_reels_avg_watch_time": 5837,
-        "ig_reels_video_view_total_time": 4395530
+        "shares": 21,
+        "total_interactions": 47,
+        "ig_reels_avg_watch_time": 5816,
+        "ig_reels_video_view_total_time": 4414479
       }
     },
     {

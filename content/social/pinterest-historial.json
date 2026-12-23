@@ -478,5 +478,17 @@
     "url": "https://www.pinterest.com/pin/222787512813940820/",
     "sandbox": true,
     "at": "2026-12-22T22:03:08.382Z"
+  },
+  {
+    "clave": "/barrios/monserrat#a",
+    "path": "/barrios/monserrat",
+    "tipo": "lista",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512813948520",
+    "url": "https://www.pinterest.com/pin/222787512813948520/",
+    "sandbox": true,
+    "at": "2026-12-23T12:10:36.160Z"
   }
 ]

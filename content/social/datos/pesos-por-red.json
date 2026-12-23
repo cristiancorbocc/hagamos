@@ -15,7 +15,7 @@
     "gratis-y-bueno": {
      "peso": 0.723,
      "n": 5,
-     "indice": 4.29,
+     "indice": 4.31,
      "estado": "explotar"
     },
     "historia-detras": {
@@ -75,7 +75,7 @@
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 3,
-     "indice": 0.73,
+     "indice": 0.72,
      "estado": "explorar (pocos datos)"
     },
     "marca": {
@@ -138,8 +138,8 @@
     },
     "Gratis": {
      "n": 9,
-     "seguidores": 71.6,
-     "indice": 6.22
+     "seguidores": 71.9,
+     "indice": 6.24
     },
     "Comer": {
      "n": 3,
@@ -169,7 +169,7 @@
     "Escapadas": {
      "n": 4,
      "seguidores": 3.3,
-     "indice": 0.9
+     "indice": 0.89
     },
     "Plan para mañana": {
      "n": 1,
@@ -298,8 +298,8 @@
     },
     "Marca": {
      "n": 3,
-     "seguidores": 4.1,
-     "indice": 1.18
+     "seguidores": 4,
+     "indice": 1.17
     },
     "Comer y beber": {
      "n": 4,
@@ -309,12 +309,12 @@
     "Historia y datos": {
      "n": 12,
      "seguidores": 7.7,
-     "indice": 0.72
+     "indice": 0.71
     },
     "Paseos": {
      "n": 12,
-     "seguidores": 13.3,
-     "indice": 1.09
+     "seguidores": 13.2,
+     "indice": 1.08
     },
     "Barrios": {
      "n": 1,
@@ -330,18 +330,18 @@
    "turnos": {
     "noche": {
      "n": 60,
-     "seguidores": 76.6,
-     "indice": 1.26
+     "seguidores": 75.7,
+     "indice": 1.25
     },
     "tarde": {
      "n": 45,
-     "seguidores": 14.4,
+     "seguidores": 14.3,
      "indice": 0.36
     },
     "mañana": {
      "n": 24,
-     "seguidores": 38,
-     "indice": 1.52
+     "seguidores": 38.9,
+     "indice": 1.55
     }
    },
    "moldeTema": {
@@ -562,8 +562,8 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 3,
-     "seguidores": 3,
-     "indice": 1
+     "seguidores": 2.9,
+     "indice": 0.99
     },
     "historia-detras × Historia": {
      "n": 1,
@@ -587,8 +587,8 @@
     },
     "marca × Marca": {
      "n": 3,
-     "seguidores": 4.1,
-     "indice": 1.18
+     "seguidores": 4,
+     "indice": 1.17
     },
     "barrio-que-no × Caballito": {
      "n": 1,
@@ -602,12 +602,12 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 5,
-     "seguidores": 68.8,
-     "indice": 8.98
+     "seguidores": 69.2,
+     "indice": 9.02
     },
     "mito-o-verdad × Historia y datos": {
      "n": 2,
-     "seguidores": 1.5,
+     "seguidores": 1.4,
      "indice": 0.89
     },
     "de-que-barrio × Historia y datos": {
@@ -618,7 +618,7 @@
     "sin-sufrir × Gratis": {
      "n": 1,
      "seguidores": 1.2,
-     "indice": 1.05
+     "indice": 1.04
     },
     "ciudad-numeros × Historia y datos": {
      "n": 9,
@@ -627,8 +627,8 @@
     },
     "sin-sufrir × Paseos": {
      "n": 7,
-     "seguidores": 8.7,
-     "indice": 1.17
+     "seguidores": 8.6,
+     "indice": 1.16
     },
     "barrio-que-no × Barrios": {
      "n": 1,
@@ -637,8 +637,8 @@
     },
     "a-o-b × Paseos": {
      "n": 5,
-     "seguidores": 4.7,
-     "indice": 0.96
+     "seguidores": 4.6,
+     "indice": 0.95
     },
     "se-termina × Agenda": {
      "n": 1,
