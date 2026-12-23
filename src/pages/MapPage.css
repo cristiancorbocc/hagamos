@@ -2,6 +2,8 @@
 .map-wrap {
   position: relative;
   margin-top: var(--s3);
+  /* Sus botones quedan debajo de la barra del celular al bajar la página (23/12/2026). */
+  isolation: isolate;
 }
 
 .map-canvas {
@@ -302,7 +304,7 @@ html.map-lock body {
 
 @media (max-width: 767px) {
   .map-canvas {
-    height: calc(100svh - 300px);
+    height: calc(100svh - 360px); /* con las pestañas Lista y Mapa, entero arriba de la barra */
   }
 
   .map-page .chip-row {
