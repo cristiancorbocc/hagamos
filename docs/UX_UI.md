@@ -90,6 +90,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 22/12/2026 (UX-15; dueño: «Dale, arrancá»): **ninguna ficha de la agenda se queda en repetir el título.** Bloque "Cómo es
+  el lugar" (`EventSala`, `src/events/sala.ts`): texto de la sala con fuente (`content/agenda/salas-fichas.json`) o la frase
+  de su ficha en Lugares. De la obra no se inventa nada. El barrio sale de la dirección oficial (`barrioPorDireccion.ts`).
 - 22/12/2026 (UX-12; dueño: «Dale, arrancá»): **una sola puerta para que te armemos el plan: Armá tu salida.** "Elegí por
   mí" salió de la portada y vive ahí adentro (sigue en /planes y /hoy/<barrio>), con dos atajos: "¿Qué plan va con vos?" y
   "Todas las ideas" (antes "A tu medida", título "Contanos cómo salen"). El test ya no es pestaña de Ideas.

@@ -25,6 +25,7 @@ const formatShort = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
 const LazyFichaTerminada = lazy(() => import('./FichaTerminada').then((m) => ({ default: m.FichaTerminada })));
 const LazyEventNearby = lazy(() => import('./EventNearby').then((m) => ({ default: m.EventNearby })));
+const LazyEventSala = lazy(() => import('./EventSala').then((m) => ({ default: m.EventSala })));
 const LazyEventEnlaces = lazy(() => import('./EventEnlaces').then((m) => ({ default: m.EventEnlaces })));
 
 /** Página propia de una actividad: lo que se comparte por WhatsApp trae gente al sitio, no a la fuente. */
@@ -50,6 +51,7 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
   }
 
   const Nearby = ssrComponents.EventNearby ?? LazyEventNearby;
+  const Sala = ssrComponents.EventSala ?? LazyEventSala;
   const Enlaces = ssrComponents.EventEnlaces ?? LazyEventEnlaces;
   const zone = zoneOf(e);
   const nextTime = eventTimeLine(e, nextDate(e, today), today);
@@ -155,6 +157,10 @@ export function EventDetailPage({ id, events = AGENDA_EVENTS, terminadas = ENDED
 
       <p className="event-summary">{summary.text}</p>
       {e.description && <p>{e.description}</p>}
+
+      <Suspense fallback={null}>
+        <Sala event={e} />
+      </Suspense>
 
       <Suspense fallback={null}>
         <Nearby event={e} />

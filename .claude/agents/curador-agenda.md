@@ -99,6 +99,10 @@ para sumar o sacar actividades.
    - `description`: una o dos frases propias, concretas, que digan qué es y para quién. Sin adjetivos de folleto ni textos copiados.
    - Si el evento ya está en `events.json`, no lo dupliques.
 6. **Variedad que sorprende:** además de lo clásico, buscá lo que no está en el radar, como ciclos de jazz, peñas, ferias de diseño, catas, clases abiertas, stand-up, cine al aire libre o fiestas temáticas. Repartilo en todos los barrios, no solo en Palermo y el Centro.
+   **Salas sin ficha** (UX-15, 22/12/2026): `node scripts/salas-sin-ficha.mjs` lista las salas con más actividades sin
+   descripción. Escribí 3 por día en `content/agenda/salas-fichas.json` (`nombre` tal cual lo da la agenda, `texto` de 90 a
+   260 caracteres con tus palabras: qué tipo de lugar es, mesas o de pie, qué programa; `fuente` que abriste, primero la
+   web oficial; `verificado`). Sin precios ni horarios. Se ve en "Cómo es el lugar" de todas sus actividades.
 7. **Quality Gate:** `node scripts/import-events.ts --solo-curaduria` (ver abajo): descarta solo lo terminado, con fuente caída o a más de 4 h y lo anota en `content/curaduria/descartes.md`; lo demás (también lo repetido) se publica y sale como aviso en el resumen: completalo. Después `npm run test:agenda` en verde (las mismas pruebas que corre el robot de las 03:30). Si algo falla, corregilo o sacá esa actividad.
 8. **Bitácora:** sumá a `content/agenda/bitacora.md` una sección con la fecha de hoy:
    - cuántas actividades sumaste, re-verificaste y sacaste;

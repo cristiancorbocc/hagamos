@@ -1,0 +1,224 @@
+[
+  {
+    "nombre": "Bebop Club",
+    "texto": "Club de música en vivo abierto en 2014, con lugar para 180 personas. Programa jazz y otros géneros, y tiene carta de comida, vinos y coctelería de autor.",
+    "fuente": "https://www.bebopclub.com.ar",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Café Berlín",
+    "texto": "Sala de conciertos para 180 personas, versión porteña del Café Berlín de Madrid. Programa jazz y flamenco, y también pop, blues, funk, soul y folk.",
+    "fuente": "https://indiehoy.com/lugares/cafe-berlin-buenos-aires/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Thelonious Club",
+    "texto": "Club de jazz que funciona desde 2000, de ambiente íntimo y luz baja, con músicos en vivo dedicados a la improvisación.",
+    "fuente": "https://www.thelonious.com.ar",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Torquato Tasso",
+    "texto": "Centro cultural dedicado al tango, con un escenario por el que pasaron Leopoldo Federico, Horacio Salgán y Mariano Mores. Se puede comer: la carta combina carnes y pastas.",
+    "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/centro-cultural-torquato-tasso",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Movistar Arena",
+    "texto": "Estadio cubierto e insonorizado para recitales y grandes eventos, con capacidad máxima de 15 mil personas.",
+    "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/movistar-arena",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Jazz Voyeur Club",
+    "texto": "Club de jazz dentro del hotel Meliá Recoleta Plaza. Programa jazz local e internacional y bossa nova, y se puede cenar, con carta de vinos y coctelería.",
+    "fuente": "https://www.jazzvoyeur.com.ar",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Palermo Groove",
+    "texto": "Sala de recitales y fiestas abierta en 2010, con capacidad para 1685 personas repartidas en tres niveles y cuatro barras.",
+    "fuente": "https://www.palermogroove.com.ar",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Teatro Margarita Xirgu",
+    "texto": "Teatro inaugurado en 1927 como parte del Casal de Catalunya, con fachada gótica catalana y modernista. El conjunto es Monumento Histórico Nacional.",
+    "fuente": "https://bairessecreta.com/palacio-modernista-margarita-xirgu-buenos-aires/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Sala Alejandro Casona - Centro Asturiano de Buenos Aires",
+    "texto": "Salón-teatro del Centro Asturiano, en un edificio de 1929 inspirado en la Universidad de Salamanca. Fue declarado Sitio de Interés Cultural en 2013.",
+    "fuente": "https://bairessecreta.com/centro-asturiano-buenos-aires-sede-social-palacio-conciertos/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Taburete Club de Comedia",
+    "texto": "Club de stand up con terraza, en parte al aire libre y en parte techada. En cada función hay mesa y se puede comer y tomar algo mientras se ve el show.",
+    "fuente": "https://bairessecreta.com/en/comedy-clubs-stand-up-shows-buenos-aires/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "El Camarín de las Musas",
+    "texto": "Centro cultural que arrancó en 2001. Combina salas de teatro con obras en cartel, escuela de actuación, talleres, exposiciones y un bar.",
+    "fuente": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-camar%C3%ADn-de-las-musas",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "La Biblioteca Café",
+    "texto": "Café con escenario en el subsuelo de un teatro, con mesas rodeadas de libros. Se come y se escuchan jazz, tango, folclore, bossa y otras músicas.",
+    "fuente": "https://www.a24.com/trends/biblioteca-cafe-musica-comida-y-libros-el-sotano-un-teatro-n865180",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "La Fábrica en Vivo",
+    "texto": "Bar con cocina y sala de música en la antigua sala de ensayo de Charly García. Entran 70 personas sentadas o 250 cuando se levantan las mesas.",
+    "fuente": "https://noticias.perfil.com/noticias/informacion-general/el-regreso-de-charly-garcia-a-su-fabrica-de-suenos.phtml",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "La Tangente",
+    "texto": "Sala de música en vivo para unas 150 personas, donde se puede ver el show sentado en una mesa o de pie cerca de la barra, que sirve cócteles.",
+    "fuente": "https://www.timeout.com/buenos-aires/emerging-music-best-places",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Club Social 911",
+    "texto": "Espacio cultural independiente que programa recitales, fiestas, ciclos de cine, teatro, performances y ferias, además de propuestas gastronómicas.",
+    "fuente": "https://indiehoy.com/lugares/club-social-911/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Prez Jazz & Music Club",
+    "texto": "Club de jazz en un sótano, abierto a comienzos de 2022 al estilo de los clubes de Nueva York. Tiene un piano de cola en el escenario y programa también conciertos de piano solo.",
+    "fuente": "https://www.timeout.com/es/buenos-aires/notas/lugares-para-ver-y-escuchar-jazz-en-buenos-aires-071624",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Gorriti Art Center",
+    "texto": "Espacio multifuncional de espectáculos que combina los shows en vivo con propuestas de gastronomía y coctelería.",
+    "fuente": "https://caras.perfil.com/noticias/caras-like/gorriti-art-center.phtml",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "C Complejo Art Media",
+    "texto": "Complejo cultural privado fundado en 2018, con capacidad para 4000 personas. Sus salas se adaptan a recitales, exposiciones, teatro y experiencias inmersivas.",
+    "fuente": "https://www.cronista.com/trendy/el-complejo-cultural-de-chacarita-que-lidera-la-oferta-de-eventos-en-la-ciudad-debuenos-aires",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Estadio Obras",
+    "texto": "Estadio inaugurado en 1978 y conocido como el Templo del Rock. Se usa para básquet y recitales, con lugar para unas 4700 personas en los shows.",
+    "fuente": "https://indiehoy.com/lugares/estadio-obras-sanitarias/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Michelangelo Legend",
+    "texto": "Casa de cena show en un edificio declarado patrimonio histórico, con tango y folclore, orquesta en vivo, cantantes y bailarines.",
+    "fuente": "https://www.michelangeloweb.com",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "El Teatrito",
+    "texto": "Sala de música en vivo de tamaño mediano, pensada sobre todo para recitales con público de pie de bandas locales e internacionales.",
+    "fuente": "https://indiehoy.com/lugares/el-teatrito/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Experiencia Misterio",
+    "texto": "Teatro interactivo que mezcla actuación, juego de escape y gastronomía: se resuelve un misterio en equipos de cinco o seis personas y la cena es opcional.",
+    "fuente": "https://experienciamisterio.com",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Museo MIJU",
+    "texto": "Museo de la Imaginación y el Juego, para chicos, con tres pisos separados por edades de 0 a 12 años. Los menores van acompañados por un adulto y la visita requiere turno.",
+    "fuente": "https://turismo.buenosaires.gob.ar/es/atractivo/museo-del-humor",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Museo del libro y de la lengua",
+    "texto": "Museo de la Biblioteca Nacional inaugurado en 2011 y diseñado por Clorindo Testa. Tiene tres plantas dedicadas a la lengua, el libro y muestras temporales.",
+    "fuente": "https://www.lanacion.com.ar/cultura/abre-el-museo-del-libro-y-de-la-lengua-nid1410464",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Club Gricel",
+    "texto": "Club de tango con milongas, los encuentros donde se va a bailar en pareja, en varias noches de la semana. Está en el mapa 2026 de milongas de la Ciudad.",
+    "fuente": "https://buenosaires.gob.ar/sites/default/files/2026-11/Mapa%20Milonguero%202026.pdf",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "El Zorzal Cultural",
+    "texto": "Salón de tango con encuentros semanales para bailar. En el mapa 2026 de milongas de la Ciudad figura como El Zorzal Esquina Cultural.",
+    "fuente": "https://buenosaires.gob.ar/sites/default/files/2026-11/Mapa%20Milonguero%202026.pdf",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Avenida Tango",
+    "texto": "Casa de tango creada por bailarines, con clases, prácticas, milongas y encuentros. Tiene clases para todos los niveles, en grupos chicos.",
+    "fuente": "https://www.avenidatango.com",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Teatro Flores",
+    "texto": "Sala de recitales para 1874 personas en un teatro antiguo de dos pisos, con palcos en el primero y dos barras.",
+    "fuente": "https://indiehoy.com/lugares/el-teatro-flores/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "The Roxy Live",
+    "texto": "Bar abierto sumado a una sala con capacidad para 500 personas, con programación de música y teatro.",
+    "fuente": "https://indiehoy.com/lugares/the-roxy-live-bar/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Club Cultural Matienzo",
+    "texto": "Espacio cultural independiente, gestionado en forma colectiva desde 2008, con salas interconectadas para 500 personas: conciertos, cine, teatro, danza y talleres.",
+    "fuente": "https://indiehoy.com/lugares/club-cultural-matienzo/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Borges 1975",
+    "texto": "Espacio que junta librería, bar y club de jazz. Tocan bandas locales y algunos artistas internacionales, y el bar ofrece café de especialidad, coctelería y tapeo.",
+    "fuente": "https://www.timeout.com/es/buenos-aires/notas/lugares-para-ver-y-escuchar-jazz-en-buenos-aires-071624",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Aljibe Tango",
+    "texto": "Casa de show de tango y folclore, con opción de sumar la cena. También ofrece propuestas con clase de tango o degustación de vinos.",
+    "fuente": "https://www.aljibetango.com",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Cultural Thames",
+    "texto": "Espacio cultural con programación de música y obras de teatro, que además ofrece clases y tiene su propio bar.",
+    "fuente": "https://www.culturalthames.com.ar/event/195408-de-norte-a-sur?eventDateId=436226",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Centro Cultural Macedonia",
+    "texto": "Centro cultural donde se hacen milongas, los encuentros para bailar tango. Una de ellas es de tango queer, según el mapa 2026 de la Ciudad.",
+    "fuente": "https://buenosaires.gob.ar/sites/default/files/2026-11/Mapa%20Milonguero%202026.pdf",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Deseo Club",
+    "texto": "Espacio artístico en un galpón industrial recuperado, donde también se programan shows de música.",
+    "fuente": "https://indiehoy.com/lugares/deseo-buenos-aires/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "Amerika",
+    "texto": "Boliche grande con varias pistas, cada una con su propia música. Es un referente de la noche para la comunidad LGBTQ+ y recibe a todo público.",
+    "fuente": "https://indiehoy.com/lugares/amerika/",
+    "verificado": "2026-12-22"
+  },
+  {
+    "nombre": "C. C. Macedonia",
+    "texto": "Centro cultural donde se hacen milongas, los encuentros para bailar tango. Una de ellas es de tango queer, según el mapa 2026 de la Ciudad.",
+    "fuente": "https://buenosaires.gob.ar/sites/default/files/2026-11/Mapa%20Milonguero%202026.pdf",
+    "verificado": "2026-12-22"
+  }
+]

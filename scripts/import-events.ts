@@ -58,6 +58,7 @@ import {
   ENTRADAS_BA_SITEMAP, fichasEntradasBa, HOY_MILONGA_URL, importBibliotecaNacional, importEntradasBa, importHoyMilonga, importKonex,
   paginasBn, paginasKonex, sinBajas, type LecturaAgenda,
 } from '../src/events/agendasPropias.ts';
+import { averiguarBarrios, completarBarrios, type Direcciones } from '../src/events/barrioPorDireccion.ts';
 import { importTeatrina, TEATRINA_INDICES, TEATRINA_SALAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
 import { importCartelera, importIcs, importTribe, importVenti, SALAS_ABIERTAS, urlTribe, VENTI_API, type InformeSala } from '../src/events/salas.ts';
@@ -102,6 +103,8 @@ const descartesFile = join(root, 'content', 'curaduria', 'descartes.md');
 const bitacoraFile = join(root, 'content', 'agenda', 'bitacora.md');
 // En content/curaduria/, que el workflow de la agenda ya publica (agenda-diaria.yml).
 const aliasFile = join(root, 'content', 'curaduria', 'alias-agenda.json');
+// Barrio y punto de cada calle con altura, según el servicio oficial de la Ciudad (UX-15, src/events/barrioPorDireccion.ts).
+const direccionesFile = join(root, 'content', 'curaduria', 'barrios-direcciones.json');
 const fichasFile = join(root, 'content', 'curaduria', 'fichas-agenda.json');
 // Fichas de lo que terminó hace poco (propuesta #14, 11/12/2026): siguen abiertas con aviso (src/events/terminadas.ts).
 const terminadasFile = join(root, 'content', 'curaduria', 'terminadas.json');
@@ -668,7 +671,21 @@ async function main(): Promise<void> {
     }
   }
 
-  const events = SOLO_CURADURIA ? existing : mergeEvents(existing, incoming, today);
+  let events = SOLO_CURADURIA ? existing : mergeEvents(existing, incoming, today);
+  // Fichas sin barrio (UX-15, 22/12/2026): se completa con la dirección oficial. Si el servicio no contesta, sigue sin barrio.
+  const direccionesLeidas = leerJson(direccionesFile);
+  let direcciones = (direccionesLeidas && typeof direccionesLeidas === 'object' ? direccionesLeidas : {}) as Direcciones;
+  if (!SOLO_CURADURIA) {
+    if (!SIN_RED) {
+      direcciones = await averiguarBarrios(events, direcciones, async (url) => {
+        const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(20_000) });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        await sleep(300);
+        return r.json();
+      });
+    }
+    events = completarBarrios(events, direcciones);
+  }
   const invalid = events.flatMap((e) => validateEvent(e).map((err) => `${e.id}: ${err}`));
   if (invalid.length > 0) throw new Error(`Eventos inválidos, no se publica nada:\n${invalid.join('\n')}`);
 
@@ -715,6 +732,8 @@ async function main(): Promise<void> {
     }
     if (!SOLO_CURADURIA) {
       writeFileSync(eventsFile, `${JSON.stringify(events, null, 2)}\n`);
+      // Con el archivo roto (null) no se pisa.
+      if (direccionesLeidas !== null) writeFileSync(direccionesFile, `${JSON.stringify(Object.fromEntries(Object.entries(direcciones).sort(([a], [b]) => a.localeCompare(b))), null, 1)}\n`);
       // Con el anotador roto no se pisa: mañana se vuelve a intentar leerlo (leerJson ya avisó).
       if (leidasArchivo !== null && !SIN_RED) writeFileSync(leidasFile, `${JSON.stringify(podarLeidas(leidas, today), null, 2)}\n`);
       if (!SIN_RED) {

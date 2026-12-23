@@ -1,0 +1,447 @@
+{
+ "11 de septiembre de 1800": {
+  "barrio": "Belgrano",
+  "lat": -34.561704,
+  "lng": -58.448704
+ },
+ "20 de septiembre 234": {
+  "barrio": "La Boca",
+  "lat": -34.628993,
+  "lng": -58.361917
+ },
+ "adolfo alsina 1465": {
+  "barrio": "Monserrat",
+  "lat": -34.611099,
+  "lng": -58.386877
+ },
+ "agrelo 3399": {
+  "barrio": "Almagro",
+  "lat": -34.618172,
+  "lng": -58.41398
+ },
+ "agustin r. caffarena 51": {
+  "barrio": "La Boca",
+  "lat": -34.629607,
+  "lng": -58.356989
+ },
+ "araoz 2424": {
+  "barrio": "Palermo",
+  "lat": -34.586512,
+  "lng": -58.41629
+ },
+ "aristobulo del valle 1100": {
+  "barrio": "La Boca",
+  "lat": -34.635408,
+  "lng": -58.36821
+ },
+ "armenia 1366": {
+  "barrio": "Palermo",
+  "lat": -34.591661,
+  "lng": -58.430751
+ },
+ "arregui 6400": {
+  "barrio": "Versalles",
+  "lat": -34.628475,
+  "lng": -58.524017
+ },
+ "av. costanera rafael obligado 1221": {
+  "barrio": "Palermo",
+  "lat": -34.570539,
+  "lng": -58.398008
+ },
+ "av. costanera rafael obligado 6551": {
+  "barrio": "Belgrano",
+  "lat": -34.548135,
+  "lng": -58.431048
+ },
+ "av. costanera rafael obligado 6600": {
+  "barrio": "Belgrano",
+  "lat": -34.547756,
+  "lng": -58.43102
+ },
+ "av. de los italianos 851": {
+  "barrio": "Puerto Madero",
+  "lat": -34.607272,
+  "lng": -58.360625
+ },
+ "av. dr. jose maria ramos mejia 1315": {
+  "barrio": "Retiro",
+  "lat": -34.59194,
+  "lng": -58.374498
+ },
+ "av. federico lacroze 3455": {
+  "barrio": "Colegiales",
+  "lat": -34.580135,
+  "lng": -58.450839
+ },
+ "av. lincoln 4300": {
+  "barrio": "Villa Devoto",
+  "lat": -34.599066,
+  "lng": -58.515179
+ },
+ "av. pres. figueroa alcorta 7597": {
+  "barrio": "Núñez",
+  "lat": -34.54669,
+  "lng": -58.449446
+ },
+ "avenida boedo 843": {
+  "barrio": "Boedo",
+  "lat": -34.623076,
+  "lng": -58.416394
+ },
+ "avenida callao 1082": {
+  "barrio": "Recoleta",
+  "lat": -34.596095,
+  "lng": -58.393418
+ },
+ "avenida caseros 3000": {
+  "barrio": "Parque Patricios",
+  "lat": -34.637087,
+  "lng": -58.40503
+ },
+ "avenida cordoba 5064": {
+  "barrio": "Villa Crespo",
+  "lat": -34.5911,
+  "lng": -58.435062
+ },
+ "avenida coronel roca 6902": {
+  "barrio": "Villa Riachuelo",
+  "lat": -34.697331,
+  "lng": -58.469089
+ },
+ "avenida corrientes 4534": {
+  "barrio": "Almagro",
+  "lat": -34.602445,
+  "lng": -58.429136
+ },
+ "avenida costanera rafael obligado 4801": {
+  "barrio": "Palermo",
+  "lat": -34.554512,
+  "lng": -58.417953
+ },
+ "avenida costanera rafael obligado 6151": {
+  "barrio": "Belgrano",
+  "lat": -34.551012,
+  "lng": -58.428954
+ },
+ "avenida de mayo 575": {
+  "barrio": "Monserrat",
+  "lat": -34.608487,
+  "lng": -58.374405
+ },
+ "avenida de mayo 881": {
+  "barrio": "Monserrat",
+  "lat": -34.608879,
+  "lng": -58.378925
+ },
+ "avenida del libertador 7801": {
+  "barrio": "Núñez",
+  "lat": -34.54258,
+  "lng": -58.462027
+ },
+ "avenida doctor ricardo balbin 4221": {
+  "barrio": "Saavedra",
+  "lat": -34.555058,
+  "lng": -58.491808
+ },
+ "avenida doctor ricardo balbin 4699": {
+  "barrio": "Saavedra",
+  "lat": -34.553507,
+  "lng": -58.497273
+ },
+ "avenida general fernandez de la cruz 4000": {
+  "barrio": "Villa Soldati",
+  "lat": -34.668958,
+  "lng": -58.454323
+ },
+ "avenida hipolito yrigoyen 1173": {
+  "barrio": "Monserrat",
+  "lat": -34.609703,
+  "lng": -58.382962
+ },
+ "avenida hipolito yrigoyen 1650": {
+  "barrio": "Monserrat",
+  "lat": -34.61017,
+  "lng": -58.389679
+ },
+ "avenida raul scalabrini ortiz 1331": {
+  "barrio": "Palermo",
+  "lat": -34.592699,
+  "lng": -58.427486
+ },
+ "avenida raul scalabrini ortiz 2273": {
+  "barrio": "Palermo",
+  "lat": -34.587217,
+  "lng": -58.419082
+ },
+ "avenida rivadavia 1132": {
+  "barrio": "Monserrat",
+  "lat": -34.608526,
+  "lng": -58.382487
+ },
+ "avenida rivadavia 4127": {
+  "barrio": "Almagro",
+  "lat": -34.612725,
+  "lng": -58.424078
+ },
+ "avenida rivadavia 4900": {
+  "barrio": "Caballito",
+  "lat": -34.617199,
+  "lng": -58.433779
+ },
+ "avenida santa fe 2516": {
+  "barrio": "Recoleta",
+  "lat": -34.594432,
+  "lng": -58.402695
+ },
+ "avenida triunvirato 4444": {
+  "barrio": "Villa Urquiza",
+  "lat": -34.576177,
+  "lng": -58.483568
+ },
+ "bulnes 1011": {
+  "barrio": "Almagro",
+  "lat": -34.599677,
+  "lng": -58.417765
+ },
+ "castro barros 874": {
+  "barrio": "Boedo",
+  "lat": -34.622376,
+  "lng": -58.419261
+ },
+ "chubut 1186": null,
+ "cnel. niceto vega 5507": {
+  "barrio": "Palermo",
+  "lat": -34.587295,
+  "lng": -58.438376
+ },
+ "cnel. niceto vega 5510": {
+  "barrio": "Palermo",
+  "lat": -34.587241,
+  "lng": -58.438732
+ },
+ "cnel. niceto vega 5542": {
+  "barrio": "Palermo",
+  "lat": -34.587098,
+  "lng": -58.438938
+ },
+ "cnel. ramon l. falcon 2750": {
+  "barrio": "Flores",
+  "lat": -34.631602,
+  "lng": -58.467067
+ },
+ "defensa 1100": {
+  "barrio": "San Telmo",
+  "lat": -34.620576,
+  "lng": -58.371395
+ },
+ "defensa 1350": {
+  "barrio": "San Telmo",
+  "lat": -34.623572,
+  "lng": -58.371206
+ },
+ "doctor romulo naon 3023": null,
+ "doctor tomas manuel de anchorena 647": {
+  "barrio": "Balvanera",
+  "lat": -34.601795,
+  "lng": -58.409475
+ },
+ "federico lacroze 4181": {
+  "barrio": "Chacarita",
+  "lat": -34.587135,
+  "lng": -58.455102
+ },
+ "florida 656": {
+  "barrio": "San Nicolás",
+  "lat": -34.600404,
+  "lng": -58.375423
+ },
+ "gascon 1040": {
+  "barrio": "Almagro",
+  "lat": -34.598689,
+  "lng": -58.423562
+ },
+ "gral. manuel a. rodriguez 1191": {
+  "barrio": "Caballito",
+  "lat": -34.607685,
+  "lng": -58.448289
+ },
+ "guemes 3941": {
+  "barrio": "Palermo",
+  "lat": -34.586337,
+  "lng": -58.417006
+ },
+ "humahuaca 4267": {
+  "barrio": "Almagro",
+  "lat": -34.601466,
+  "lng": -58.424889
+ },
+ "humberto primo 1783": {
+  "barrio": "Constitución",
+  "lat": -34.621504,
+  "lng": -58.391307
+ },
+ "humboldt 1358": {
+  "barrio": "Palermo",
+  "lat": -34.587637,
+  "lng": -58.438947
+ },
+ "humboldt 1620": {
+  "barrio": "Palermo",
+  "lat": -34.585433,
+  "lng": -58.436122
+ },
+ "humboldt 1853": {
+  "barrio": "Palermo",
+  "lat": -34.583815,
+  "lng": -58.434096
+ },
+ "jose antonio cabrera 4625": {
+  "barrio": "Palermo",
+  "lat": -34.592676,
+  "lng": -58.428384
+ },
+ "jose leon suarez 1103": {
+  "barrio": "Liniers",
+  "lat": -34.65154,
+  "lng": -58.526891
+ },
+ "jufre 160": {
+  "barrio": "Villa Crespo",
+  "lat": -34.597669,
+  "lng": -58.430554
+ },
+ "julian alvarez 1272": {
+  "barrio": "Palermo",
+  "lat": -34.5945,
+  "lng": -58.426725
+ },
+ "julian alvarez 1315": {
+  "barrio": "Palermo",
+  "lat": -34.594125,
+  "lng": -58.426013
+ },
+ "junin 1760": {
+  "barrio": "Recoleta",
+  "lat": -34.588138,
+  "lng": -58.392385
+ },
+ "junin 1787": {
+  "barrio": "Recoleta",
+  "lat": -34.588431,
+  "lng": -58.392393
+ },
+ "junin 1930": {
+  "barrio": "Recoleta",
+  "lat": -34.586496,
+  "lng": -58.391578
+ },
+ "la rioja 1180": {
+  "barrio": "San Cristóbal",
+  "lat": -34.623947,
+  "lng": -58.407085
+ },
+ "loyola 788": {
+  "barrio": "Villa Crespo",
+  "lat": -34.593722,
+  "lng": -58.43769
+ },
+ "loyola 828": {
+  "barrio": "Villa Crespo",
+  "lat": -34.593253,
+  "lng": -58.438128
+ },
+ "maipu 365": {
+  "barrio": "San Nicolás",
+  "lat": -34.603945,
+  "lng": -58.376597
+ },
+ "manzoni 201": {
+  "barrio": "Villa Luro",
+  "lat": -34.640069,
+  "lng": -58.499007
+ },
+ "maza 457": {
+  "barrio": "Almagro",
+  "lat": -34.616526,
+  "lng": -58.415697
+ },
+ "montevideo 236": {
+  "barrio": "San Nicolás",
+  "lat": -34.606243,
+  "lng": -58.38937
+ },
+ "navarro 3974": {
+  "barrio": "Villa Devoto",
+  "lat": -34.60272,
+  "lng": -58.508583
+ },
+ "pedro calderon de la barca 2385": {
+  "barrio": "Villa Devoto",
+  "lat": -34.618554,
+  "lng": -58.516326
+ },
+ "pedro de mendoza 1835": {
+  "barrio": "La Boca",
+  "lat": -34.63908,
+  "lng": -58.360936
+ },
+ "peru 571": {
+  "barrio": "Monserrat",
+  "lat": -34.614624,
+  "lng": -58.374656
+ },
+ "riobamba 345": {
+  "barrio": "Balvanera",
+  "lat": -34.605027,
+  "lng": -58.39375
+ },
+ "riobamba 416": {
+  "barrio": "Balvanera",
+  "lat": -34.604253,
+  "lng": -58.393932
+ },
+ "rodriguez pena 1074": {
+  "barrio": "Recoleta",
+  "lat": -34.596423,
+  "lng": -58.391945
+ },
+ "san jose 224": null,
+ "san lorenzo 365": {
+  "barrio": "San Telmo",
+  "lat": -34.616605,
+  "lng": -58.371126
+ },
+ "sarmiento 3131": null,
+ "sarmiento 3632": null,
+ "teniente general juan domingo peron 3326": {
+  "barrio": "Balvanera",
+  "lat": -34.607511,
+  "lng": -58.413265
+ },
+ "tucuman 1171": {
+  "barrio": "San Nicolás",
+  "lat": -34.601435,
+  "lng": -58.38344
+ },
+ "tucuman 3428": {
+  "barrio": "Almagro",
+  "lat": -34.599916,
+  "lng": -58.413995
+ },
+ "uriarte 1289": {
+  "barrio": "Palermo",
+  "lat": -34.589729,
+  "lng": -58.435387
+ },
+ "venezuela 2937": {
+  "barrio": "Balvanera",
+  "lat": -34.616358,
+  "lng": -58.407341
+ },
+ "zelaya 3002": {
+  "barrio": "Balvanera",
+  "lat": -34.602002,
+  "lng": -58.408352
+ }
+}
