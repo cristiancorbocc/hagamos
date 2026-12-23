@@ -33,8 +33,8 @@ Turnos escritos que siguieron el plan: **12 de 12**.
 | 08:00 | 2026-12-26-3 | se-termina | probar | falta conocerlo (2 piezas medidas) |
 | 12:30 | 2026-12-26 | sin-sufrir | rinde | rinde 1.09 (1 = promedio; 9 piezas) |
 | 15:30 | 2026-12-26-6 | de-que-barrio | probar | falta conocerlo (1 piezas medidas) |
-| 18:30 | 2026-12-26-7 | gratis-y-bueno | rinde | rinde 2 (1 = promedio; 5 piezas) |
-| 20:30 | 2026-12-26-8 | ciudad-numeros | rinde | rinde 1.18 (1 = promedio; 10 piezas) |
+| 18:30 | 2026-12-26-7 | gratis-y-bueno | rinde | rinde 2.02 (1 = promedio; 5 piezas) |
+| 20:30 | 2026-12-26-8 | ciudad-numeros | rinde | rinde 1.15 (1 = promedio; 11 piezas) |
 | 22:00 | 2026-12-26-4 | barrio-que-no | rinde | rinde 1.04 (1 = promedio; 2 piezas) |
 
 ## Pruebas

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T18:09:37.799Z",
+  "fetchedAt": "2026-12-23T18:33:03.728Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
@@ -16,13 +16,13 @@
       "permalink": "https://www.instagram.com/reel/DhS9921yQ_a/",
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
-        "reach": 108,
-        "views": 132,
+        "reach": 109,
+        "views": 134,
         "saved": 2,
         "shares": 2,
         "total_interactions": 8,
-        "ig_reels_avg_watch_time": 5549,
-        "ig_reels_video_view_total_time": 638232
+        "ig_reels_avg_watch_time": 5511,
+        "ig_reels_video_view_total_time": 639329
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 310,
-        "views": 351,
+        "reach": 312,
+        "views": 355,
         "saved": 3,
         "shares": 1,
         "total_interactions": 12,
-        "ig_reels_avg_watch_time": 6454,
-        "ig_reels_video_view_total_time": 2084922
+        "ig_reels_avg_watch_time": 6425,
+        "ig_reels_video_view_total_time": 2088226
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhQthfPI3go/",
       "timestamp": "2026-12-22T18:37:05+0000",
       "insights": {
-        "reach": 91,
-        "views": 113,
+        "reach": 92,
+        "views": 115,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4629,
-        "ig_reels_video_view_total_time": 449087
+        "ig_reels_avg_watch_time": 4607,
+        "ig_reels_video_view_total_time": 451548
       }
     },
     {
@@ -142,7 +142,7 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 758,
+        "reach": 759,
         "views": 812,
         "saved": 7,
         "shares": 21,
