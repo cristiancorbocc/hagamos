@@ -1552,7 +1552,14 @@
  },
  {
   "id": "niceto-club",
-  "file": "Las Tussi en Niceto Club - BugWarp 02.jpg"
+  "file": "Disco Ball (Flickr 3996597866).jpg",
+  "externa": {
+   "url": "https://live.staticflickr.com/2585/3996597866_b4681041cd_c.jpg",
+   "page": "https://www.flickr.com/photos/blmurch/3996597866/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Beatrice Murch"
+  }
  },
  {
   "id": "paracaidismo-lobos",
@@ -2962,5 +2969,68 @@
  {
   "id": "casa-brandon",
   "file": "BRANDON WIKIPEDIA.jpg"
+ },
+ {
+  "id": "skatepark-villa-luro",
+  "file": "GCBA Skatepark Villa Luro.jpg",
+  "externa": {
+   "url": "https://static.buenosaires.gob.ar/sites/default/files/styles/full_width/public/2023-09/DSC_9340.jpg?itok=M0b2fLO_",
+   "page": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-inauguro-el-nuevo-polo-joven-y-la-pista-de-skate-mas-grande-de-la",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Gobierno de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "plaza-rusia",
+  "file": "GCBA Plaza Rusia.jpg",
+  "externa": {
+   "url": "https://static.buenosaires.gob.ar/sites/default/files/styles/full_width/public/2025-01/PLAZA%20RUSIA.jpg?itok=u-Bl_FBL",
+   "page": "https://buenosaires.gob.ar/gcaba_historico/noticias/revalorizacion-de-los-parques-plazas-y-plazoletas-de-la-ciudad",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Gobierno de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "parque-espana-plaza-portuaria",
+  "file": "GCBA Parque España.png",
+  "externa": {
+   "url": "https://static.buenosaires.gob.ar/sites/default/files/inline-images/C4.%20Parque%20Espana_0.png",
+   "page": "https://buenosaires.gob.ar/gcaba_historico/noticias/nuevas-atracciones-en-los-patios-de-juegos-de-la-ciudad",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Gobierno de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "parque-rabanal",
+  "file": "GCBA Parque Rabanal.jpg",
+  "externa": {
+   "url": "https://static.buenosaires.gob.ar/sites/default/files/inline-images/C8%20Rabanal.JPG",
+   "page": "https://buenosaires.gob.ar/gcaba_historico/noticias/nuevas-atracciones-en-los-patios-de-juegos-de-la-ciudad",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Gobierno de la Ciudad de Buenos Aires"
+  }
+ },
+ {
+  "id": "experiencia-molino-confiteria",
+  "file": "Confitería del Molino, interior 01.jpg"
+ },
+ {
+  "id": "casal-de-catalunya-restaurante",
+  "file": "Casal de Catalunya (Buenos Aires).JPG"
+ },
+ {
+  "id": "plazoleta-ludica-villa-urquiza",
+  "file": "GCBA Plazoleta Lúdica Villa Urquiza.jpg",
+  "externa": {
+   "url": "https://static.buenosaires.gob.ar/sites/default/files/styles/full_width/public/2024-02/DJI_0502.JPG?itok=BF4tDwIC",
+   "page": "https://buenosaires.gob.ar/gcaba_historico/noticias/nueva-plazoleta-con-juegos-innovadores-en-villa-urquiza",
+   "license": "CC BY 2.5 AR",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/ar/",
+   "author": "Gobierno de la Ciudad de Buenos Aires"
+  }
  }
 ]

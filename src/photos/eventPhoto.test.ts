@@ -73,7 +73,7 @@ describe('foto de la ficha de la sala en los planes (dueño, 22/12/2026)', () =>
 
   it('no confunde salas parecidas y deja afuera las fichas con otra banda en la foto', () => {
     expect(fichaDeSala('Teatro Vorterix')).toBe('teatro-vorterix');
-    for (const v of ['The Cavern Club (Paseo La Plaza)', 'Colón Fábrica', 'Niceto Club', 'Teatro Flores', 'Teatro San Martín', 'Bar Plaza Dorrego', '', undefined]) expect(fichaDeSala(v), v).toBeUndefined();
+    for (const v of ['The Cavern Club (Paseo La Plaza)', 'Colón Fábrica', 'Teatro Flores', 'Teatro San Martín', 'Bar Plaza Dorrego', '', undefined]) expect(fichaDeSala(v), v).toBeUndefined();
   });
 
   it('en una misma pantalla ninguna foto de ficha se repite, ni con la de un lugar ya mostrado', () => {

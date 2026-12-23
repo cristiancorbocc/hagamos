@@ -20,7 +20,9 @@ import sharp from 'sharp';
 const UA = { 'user-agent': 'CheHagamosBot/1.0 (https://www.chehagamos.com)' };
 const GALERIA = process.argv.includes('--galeria');
 const SOLO = process.argv.find((a) => a.startsWith('--solo='))?.slice(7).split(',').filter(Boolean);
-const args = process.argv.slice(2).filter((a) => a !== '--galeria' && !a.startsWith('--solo='));
+const ARCHIVO = process.argv.find((a) => a.startsWith('--archivo='))?.slice(10);
+if (ARCHIVO && SOLO?.length !== 1) throw new Error('--archivo va con un solo lugar: --solo=<id>');
+const args = process.argv.slice(2).filter((a) => a !== '--galeria' && !a.startsWith('--solo=') && !a.startsWith('--archivo='));
 // Los lugares con foto cedida (src/places/fotosCedidas.ts) no se tocan: la cedida gana sobre la de Commons.
 const CEDIDAS = new Set(fs.existsSync('src/places/fotosCedidas.ts') ? [...fs.readFileSync('src/places/fotosCedidas.ts', 'utf8').matchAll(/^ {2}"([^"]+)": \{/gm)].map((m) => m[1]) : []);
 const list = JSON.parse(fs.readFileSync(args[0], 'utf8')).filter((c) => !CEDIDAS.has(c.id));
@@ -39,7 +41,16 @@ async function bajarExterna(id, file, dest, position, { url, page, author, licen
     process.exitCode = 1;
     return null;
   }
-  const { buf } = await safeDownload(url, { headers: UA });
+  // Flickr puede negarle el archivo al robot (22/12/2026): se baja a mano con el botón de la página y se pasa con --archivo.
+  // En una corrida general, si no se puede bajar y la foto ya está en el repo, queda la que está.
+  let buf;
+  try {
+    buf = ARCHIVO ? fs.readFileSync(ARCHIVO) : (await safeDownload(url, { headers: UA })).buf;
+  } catch (e) {
+    if (ARCHIVO || SOLO || !fs.existsSync(dest)) throw e;
+    console.log('no se pudo bajar, queda la que está:', id, e.message);
+    return { file, author, license, licenseUrl, page };
+  }
   await sharp(buf).rotate().resize(640, 400, { fit: 'cover', position: position ?? 'attention' }).webp({ quality: 62 }).toFile(dest);
   console.log('ok', id, license, fs.statSync(dest).size);
   return { file, author, license, licenseUrl, page };

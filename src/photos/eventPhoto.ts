@@ -93,7 +93,7 @@ const VENUE_POOLS: ReadonlyArray<readonly [RegExp, string]> = [
 /**
  * Salas con ficha en /lugares: patrón sobre el nombre → fotos de la ficha que sirven para cualquier plan de esa sala (la
  * primera es siempre la ficha; `id-1` es la foto 1 de su galería). Miradas una por una: afuera quedan las que muestran a
- * otra banda o a otro espectáculo (Niceto, El Teatro Flores, San Martín, el interior del Vorterix).
+ * otra banda o a otro espectáculo (El Teatro Flores, San Martín, el interior del Vorterix).
  */
 export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string, galeria: readonly number[]]> = [
   [/^teatro vorterix/, 'teatro-vorterix', []],
@@ -147,6 +147,7 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^la biela/, 'la-biela', []],
   [/^club (villa )?malcolm/, 'club-villa-malcolm', []],
   [/^casa brandon/, 'casa-brandon', []],
+  [/^niceto (club|bar)|niceto club$|^humboldt 1358/, 'niceto-club', []],
   [/^salon canning/, 'salon-canning', []],
   [/^el querandi/, 'el-querandi', []],
   [/^estadio (river plate|monumental)/, 'estadio-monumental-river', []],

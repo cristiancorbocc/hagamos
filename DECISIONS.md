@@ -114,9 +114,11 @@ El barrio oficial de su dirección (`https://ws.usig.buenosaires.gob.ar/datos_ut
   Planes: 90 fotos más de salas (bancos `sala-*` con `elegidas`), distintas de las de las fichas porque la exacta sigue siendo única en el sitio. Nada de recitales de otra banda.
   22/12, más tarde (dueño: «Sí, usá la foto de la ficha en los planes»): cuando a una sala no le quedan fotos propias, el plan usa las de su ficha y su galería
   (`VENUE_FICHAS`). Pueden aparecer en la ficha y en varios planes, nunca dos veces en la misma pantalla. Afuera, las que muestran a otra banda u otro espectáculo
-  (Niceto, El Teatro Flores, San Martín, interior del Vorterix). El destacado de la semana sigue pidiendo una foto propia de la sala.
+  (El Teatro Flores, San Martín, interior del Vorterix). El destacado de la semana sigue pidiendo una foto propia de la sala.
   22/12, noche («Seguí buscando fotos para los planes que faltan»): 42 planes más (243 → 285) con Commons, por categoría y nombre de archivo cuando el buscador está saturado.
   Las `elegidas` de `photo-pool.json` ya se miraron: no las frena la lista de palabras prohibidas («Museo del Libro»). Flickr responde 403 a nuestro robot en archivos nuevos: no se disfraza la identificación.
+  22/12, más tarde (dueño: «1. Si. 2. Publica las fotos. 3. Seguí buscando…»): Niceto ya tiene foto (bola de espejos, Beatrice Murch, CC BY 2.0), bajada a mano y pasada con
+  `place-photos.mjs --solo=<id> --archivo=<ruta>`: 285 → 316 planes. Afuera por la regla de personas: colonias de polideportivos (chicos), skatepark de Lugano, golf y Café San Bernardo. Afuera por mostrar lo de antes: ArtHaus (cartel del banco) y el Centro Cultural de España (sede vieja).
 
 ## Redes: el miércoles 23/12 armado y la rutina ya no frena sin fotos (21/12/2026, dueño 19/12: «Necesito resuelvas y que las cosas pasen según el plan»)
 
