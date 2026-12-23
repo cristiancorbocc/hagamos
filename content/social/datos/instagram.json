@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T20:35:05.319Z",
+  "fetchedAt": "2026-12-23T20:55:05.324Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
@@ -11,18 +11,18 @@
       "id": "17918150349575203",
       "caption": "¿Miércoles pesado? Cortalo en Puerto Madero, en el Parque Micaela Bastidas.\n\n1. Entrá por Vera Peñaloza.\n2. Recorré las tres plazas: la del Huerto, la de los Ni",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 24,
-        "views": 41,
+        "reach": 44,
+        "views": 81,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 7101,
-        "ig_reels_video_view_total_time": 170434
+        "total_interactions": 1,
+        "ig_reels_avg_watch_time": 6709,
+        "ig_reels_video_view_total_time": 315333
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 326,
+        "reach": 328,
         "views": 377,
         "saved": 3,
         "shares": 1,
         "total_interactions": 12,
-        "ig_reels_avg_watch_time": 6844,
-        "ig_reels_video_view_total_time": 2327035
+        "ig_reels_avg_watch_time": 6895,
+        "ig_reels_video_view_total_time": 2358106
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhRPY3Xtsni/",
       "timestamp": "2026-12-22T23:32:42+0000",
       "insights": {
-        "reach": 111,
-        "views": 128,
+        "reach": 112,
+        "views": 129,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 5400,
-        "ig_reels_video_view_total_time": 621041
+        "ig_reels_avg_watch_time": 5557,
+        "ig_reels_video_view_total_time": 644679
       }
     },
     {
