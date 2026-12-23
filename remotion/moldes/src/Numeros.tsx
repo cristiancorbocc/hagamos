@@ -159,7 +159,7 @@ const Dato: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
       </Sacudir>}
       {f >= en - 1 && <Sacudir en={en} fuerza={36}>
         <div style={{ position: 'absolute', top: 980, left: 0, right: 0, textAlign: 'center', transform: `scale(${n})` }}>
-          <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(180, Math.round(1200 / d.nombre.t.length)), letterSpacing: -8, color: SOL, whiteSpace: 'nowrap', textShadow: '0 10px 40px rgba(0,0,0,0.7)' }}>{d.nombre.t}</span>
+          <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(180, Math.round(1200 / d.nombre.t.length)), letterSpacing: d.nombre.t.length > 12 ? -2 : -8, color: SOL, whiteSpace: 'nowrap', textShadow: '0 10px 40px rgba(0,0,0,0.7)' }}>{d.nombre.t}</span>
         </div>
       </Sacudir>}
       <Pie c={c} planos={d.planos} />
@@ -188,7 +188,7 @@ const Lista: React.FC<{ c: CorteN; dur: number }> = ({ c, dur }) => {
             <div style={{ transform: `scale(${st}) rotate(${(1 - st) * -120}deg)` }}><Icono c={c} r={46} /></div>
             {/* El chip va DEBAJO del nombre, nunca al costado: al costado de «CERVANTES» se salía del cuadro (dueño 15/12/2026). */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
-              <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(120, Math.round(1250 / x.t.length)), lineHeight: 1, letterSpacing: -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>{x.t}</span>
+              <span style={{ fontFamily: F, fontWeight: 900, fontSize: Math.min(120, Math.round((x.t.length > 12 ? 1120 : 1250) / x.t.length)), lineHeight: 1, letterSpacing: x.t.length > 12 ? -3 : -5, color: '#fff', whiteSpace: 'nowrap', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>{x.t}</span>
               {x.chip && <span style={{ fontFamily: F, fontWeight: 900, fontSize: 52, color: TIN, background: SOL, padding: '6px 22px 10px', borderRadius: 12, whiteSpace: 'nowrap', transform: `scale(${ca}) rotate(-4deg)`, transformOrigin: 'left center', opacity: ca }}>{x.chip.t}</span>}
             </div>
           </div>;
