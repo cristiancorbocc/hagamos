@@ -20,7 +20,7 @@ export function monthFromSlug(slug: string): string | null {
   return i < 0 ? null : `${m[2]}-${String(i + 1).padStart(2, '0')}`;
 }
 
-const lastDay = (ym: string) => {
+export const lastDay = (ym: string) => {
   const [y, m] = ym.split('-').map(Number) as [number, number];
   return `${ym}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`;
 };

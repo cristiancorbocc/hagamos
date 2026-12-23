@@ -40,7 +40,7 @@ import { ESCAPADAS, ESCAPADAS_PATH, escapadaFaq, escapadaPath, escapadasPorDista
 import { AVION_PATH, ESCAPADAS_AVION, avionFaq, avionPath, avionPorVuelo } from '../escapadas/avion';
 import { EN_DAY_TRIPS_PATH, EN_DAY_TRIPS_TITLE, dayTrips, dayTripsDescription, dayTripsFaq } from '../escapadas/dayTripsEn';
 import { ESCAPADAS_FAQ } from '../pages/EscapadasPage';
-import { monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
+import { lastDay as monthLastDay, monthEvents, monthName, monthPath, monthSlug, monthSummary, monthsFor } from '../events/month';
 import { barrioOf, barrioSlug, zoneOf } from '../events/zones';
 import { VISIT_FAQ, VISIT_PATH } from '../visit/visit';
 import { SALIDA_DESCRIPTION, SALIDA_FAQ, SALIDA_PATH, SALIDA_TITLE } from '../events/salidaPage';
@@ -918,7 +918,17 @@ function monthPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
       {
         path: monthPath(ym),
         file: `agenda/${monthSlug(ym)}.html`,
-        title: seoTitle([`${title}: ${monthEvents(events, ym, today).length} planes con fecha`, title], SITE_NAME),
+        title: seoTitle(
+          [
+            // Mes en curso: la fecha de cierre en el título (SA-10, 23/12/2026; se mide desde el 06/01).
+            ...(today.slice(0, 7) === ym
+              ? [`${title}: ${monthEvents(events, ym, today).length} planes hasta el ${Number(monthLastDay(ym).slice(8))}/${monthLastDay(ym).slice(5, 7)}`]
+              : []),
+            `${title}: ${monthEvents(events, ym, today).length} planes con fecha`,
+            title,
+          ],
+          SITE_NAME,
+        ),
         description: clip(summary.text),
         type: 'website' as const,
         jsonLd: [

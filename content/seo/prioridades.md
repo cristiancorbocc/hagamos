@@ -22,6 +22,16 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-23 (miércoles): ronda diaria
+
+**Meta:** 608 sesiones en diciembre al 22/12 (356 de Google, 185 directas, 45 de redes, 10 de IA, 12 sin asignar). Ritmo de 7 días: 34 por día; proyección 914 contra la meta de 2.000; faltan unas 155 por día. No está en camino. Search Console (hasta ~20/12): `/agenda/feriado-8-de-diciembre` 1.243 impr., 70 clics; piletas 690 impr., 19 clics (pos. 8,7); `/agenda/diciembre-2026` 357 impr., 7 clics (CTR 2 %, pos. 8,3); `/agenda/enero-2027` 78 impr., 7 clics (pos. 5,2); `/agenda/este-finde` 267 impr., 6 clics (pos. 9,2, se mide el 10/01). **Bing:** no existe `content/analytics/bing.json` (el robot de Bing todavía no lo generó); sin datos de Bing hoy.
+
+**GEO (WebSearch, 23/12):** para "qué hacer en Buenos Aires fin de semana largo 25 al 27 de diciembre 2026" salen Forbes Argentina, Meteored (con guías de 2025), Perfil (encendido del árbol en el Obelisco, fecha sin confirmar), Time Out y la guía oficial LINDA; chehagamos.com no aparece. Casi nada es de 2026: la ventaja sigue siendo `/agenda/este-finde` (26 y 27/12, 261 planes) y `/agenda/navidad` con fecha y fuente.
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (2.274 indexables; 0 huérfanas, cortas ni repetidas); nada que cerrar. Datos (SA-10): la página del mes en curso ahora lleva la fecha de cierre en el título, "Qué hacer en diciembre 2026 en Buenos Aires: 463 planes hasta el 31/12" (`monthPages` en `src/seo/meta.ts`; `lastDay` exportado desde `src/events/month.ts`); se mide el 06/01 contra 357 impr., 2 % CTR y pos. 8,3. En enero pasa solo a "planes hasta el 31/1" cuando sea el mes en curso.
+
+**Próximas 3:** (1) medir `/agenda/este-finde` y `/agenda/navidad` el 27/12 y el 10/01; (2) Carnaval 8 y 9/02/2027 y San Valentín: páginas con fuente 3 a 4 semanas antes (curador); (3) probar variante de título en piletas (690 impr., CTR 2,8 %) cuando la Ciudad confirme la temporada.
+
 ## 2026-12-22 (martes): ronda diaria
 
 **Meta:** sin datos nuevos de Analytics (último corte 20/12: 523 sesiones en diciembre, 304 de Google, 165 directas, 43 de redes, 1 de IA). Ritmo de 7 días: 28 por día; proyección 831 contra la meta de 2.000; faltan unas 135 por día. No está en camino. Search Console (hasta el 19/12) igual que ayer: `/agenda/feriado-8-de-diciembre` 1.243 impr., 70 clics; piletas 543 impr., 16 clics (pos. 8,4); `/agenda/este-finde` 263 impr., 6 clics (pos. 9,3, se mide el 10/01). Lo más visto sigue siendo eventos terminados (polo 1.569 impr., 2 clics).
