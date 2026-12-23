@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-23T11:03:03.554Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2528219441317576",
@@ -32,6 +32,12 @@
     "huella": "chehagamos-2026-12-23-3",
     "texto_final": "La Feria Plaza Houssay en Recoleta, los pasajes de arte urbano de Palermo Soho y la Plaza Mafalda en Colegiales: tres paseos gratis, uno por día. Confirmá días en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Cyborg Ninja», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Matias Garabedian (CC BY-SA 2.0), Silvanro (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 3.0), Wikimedia Commons.",
     "link_final": "https://www.chehagamos.com/agenda/navidad",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-22-3 (2026-12-22)",
+    "at": "2026-12-23T11:03:22.956Z"
   }
 }
