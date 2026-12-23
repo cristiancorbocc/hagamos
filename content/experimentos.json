@@ -535,6 +535,29 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (22/12/2026)"
+    },
+    {
+      "id": "M-2312-navidad-completa",
+      "area": "seo",
+      "titulo": "La página de Navidad con planes de verdad para el 24 y 25",
+      "hipotesis": "Si /agenda/navidad pasa de 1 plan gratis a 8 o más planes vigentes del 24 y 25/12 con fuente oficial, la página gana clics en la semana de más demanda.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "Build (planes de /agenda/navidad) y Search Console (Rendimiento, página /agenda/navidad)"
+      },
+      "fuente": "Search Console",
+      "linea_base": {
+        "valor": 1,
+        "nota": "1 plan gratis en /agenda/navidad el 23/12; «qué hacer en Navidad 2026 en Buenos Aires» sin chehagamos.com"
+      },
+      "umbral": {
+        "texto": "≥ 8 planes vigentes del 24/25 (≥ 5 gratis) el 23/12 y ≥ 5 clics en /agenda/navidad del 23 al 27/12"
+      },
+      "inicio": "2026-12-23",
+      "lectura": "2026-12-27",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (23/12/2026)"
     }
   ]
 }

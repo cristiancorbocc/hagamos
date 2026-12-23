@@ -101,6 +101,11 @@ describe('agenda desde la PC del dueño (18/12/2026)', () => {
     expect(evaluarAgendaPc({ ahoraMs: 200 * h, ultimaMs: 50 * h }).estado).toBe(ROJO);
     expect(evaluarAgendaPc({ ahoraMs: 100 * h, ultimaMs: null }).estado).toBe(ROJO);
   });
+  it('en una copia corta del repo, sin commit visible no afirma rojo (falsa alarma del 23/12/2026)', () => {
+    const r = evaluarAgendaPc({ ahoraMs: 100 * 3600e3, ultimaMs: null, copiaCorta: true });
+    expect(r.estado).toBe(AMARILLO);
+    expect(r.nota).toMatch(/copia del repo es corta/);
+  });
 });
 
 describe('falsas alarmas de puntualidad (18/12/2026)', () => {

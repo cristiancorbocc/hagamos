@@ -111,7 +111,8 @@ const relojes = ROBOTS_RELOJ.map((r) => {
 // 1c) Agenda desde la PC del dueño (tarea de Windows, sin cron de Actions): por su último commit.
 try {
   const ultima = git('log', '-1', '-E', '--grep=^Agenda desde la PC: [0-9]+ de fuentes', '--format=%ct').trim();
-  relojes.push(evaluarAgendaPc({ ahoraMs: now, ultimaMs: ultima ? Number(ultima) * 1000 : null }));
+  const copiaCorta = git('rev-parse', '--is-shallow-repository').trim() === 'true';
+  relojes.push(evaluarAgendaPc({ ahoraMs: now, ultimaMs: ultima ? Number(ultima) * 1000 : null, copiaCorta }));
 } catch (e) {
   relojes.push({ id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)', estado: AMARILLO, atrasoMin: null, nota: `no se pudo medir (${e.message.slice(0, 80)})` });
 }

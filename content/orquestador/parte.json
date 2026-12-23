@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-23T02:43:55.650Z",
-  "fecha": "2026-12-22",
-  "hora": "23:43",
+  "generadoEn": "2026-12-23T15:19:35.124Z",
+  "fecha": "2026-12-23",
+  "hora": "12:19",
   "general": "🔴",
   "senales": [
     {
@@ -118,28 +118,13 @@
     }
   ],
   "turnos": {
-    "estado": "🔴",
-    "vencidos": 6,
-    "problemas": [
-      {
-        "fecha": "2026-12-22",
-        "hora": "12:30",
-        "stem": "2026-12-22",
-        "grave": true,
-        "falta": "salió 83 min tarde"
-      },
-      {
-        "fecha": "2026-12-22",
-        "hora": "15:30",
-        "stem": "2026-12-22-6",
-        "grave": false,
-        "falta": "salió 8 min tarde"
-      }
-    ]
+    "estado": "🟢",
+    "vencidos": 1,
+    "problemas": []
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "15/12 al 21/12: 94 % en hora (202 de 216; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 98 %, YouTube 96 %, Threads 79 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "16/12 al 22/12: 93 % en hora (200 de 214; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 95 %, YouTube 98 %, Threads 79 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -152,18 +137,18 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 361 ms) · 1784 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 315 ms) · 1776 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "221 (▲ 28 %)"
+        "232 (▲ 57 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "160 (▲ 30 %)"
+        "168 (▲ 66 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
@@ -171,35 +156,35 @@
       ],
       [
         "Permanencia promedio",
-        "200 s (▼ 3 %)"
+        "179 s (▼ 36 %)"
       ],
       [
         "Meta del mes",
-        "559 de 2000 (28 %) · ritmo 7 d 32/día · hace falta 145/día"
+        "603 de 2000 (30.2 %) · ritmo 7 d 33/día · hace falta 156/día"
       ],
       [
         "↳ Google",
-        "141 sesiones (▲ 37 %) · 43 s · rebote 26 %"
+        "144 sesiones (▲ 82 %) · 42 s · rebote 24 %"
       ],
       [
         "↳ Bing",
-        "7 sesiones · 14 s · rebote 71 %"
+        "8 sesiones · 14 s · rebote 63 %"
       ],
       [
         "↳ Otros buscadores",
-        "2 sesiones · 42 s · rebote 50 %"
+        "4 sesiones · 51 s · rebote 25 %"
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "3 sesiones · 82 s · rebote 0 %"
+        "10 sesiones · 45 s · rebote 20 %"
       ],
       [
         "↳ Redes sociales",
-        "27 sesiones (▲ 125 %) · 141 s · rebote 15 %"
+        "18 sesiones (▼ 18 %) · 195 s · rebote 17 %"
       ],
       [
         "↳ Directo",
-        "46 sesiones (▼ 15 %) · 67 s · rebote 43 %"
+        "48 sesiones (▲ 4 %) · 52 s · rebote 40 %"
       ],
       [
         "↳ Otros sitios",
@@ -207,24 +192,26 @@
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 879 contra 2000."
+      "Meta del mes fuera de ritmo: proyección 900 contra 2000.",
+      "Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos, Buenos Aires): 4 sesiones, 0 % con interacción, 2 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md).",
+      "Posible robot en Analytics: pantalla 440x956, Spanish, Argentina (Buenos Aires): 3 sesiones, 0 % con interacción, 0 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md)."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "949 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 8",
+    "nota": "940 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 10",
     "cuenta": {
-      "total": 949,
+      "total": 940,
       "stand-up": 16,
-      "Exposición": 56,
-      "Teatro": 126,
-      "Música": 578,
-      "Otros": 19,
-      "Paseo": 20,
+      "Exposición": 59,
+      "Otros": 21,
+      "Paseo": 21,
+      "Música": 562,
       "Deporte": 3,
-      "Danza": 12,
-      "Infantil": 21,
-      "Fiesta": 69,
+      "Teatro": 122,
+      "Infantil": 20,
+      "Danza": 9,
+      "Fiesta": 78,
       "Cine": 13,
       "Gastronomía": 18,
       "Feria": 14
@@ -276,21 +263,21 @@
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
-      "estado": "🔴",
+      "estado": "🟡",
       "atrasoMin": null,
-      "nota": "nunca subió: revisar la tarea de Windows y agenda-pc.log"
+      "nota": "no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí)"
     }
   ],
   "fallosRedes": {
-    "estado": "🟢",
-    "nota": "sin fallos sin recuperar (ayer y hoy)"
+    "estado": "🟡",
+    "nota": "1 fallo(s) sin recuperar entre ayer y hoy: general ×1 (2026-12-23-9: falta el video public/redes/v/2026-12-23-9.mp4)"
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 5/5 (tocaban 5 a las 23:43), último pin 2026-12-22 19:03.",
-    "hoy": 5,
-    "esperados": 5,
-    "ultimo": "2026-12-22 19:03",
+    "nota": "hoy 2/5 (tocaban 1 a las 12:19), último pin 2026-12-23 11:06.",
+    "hoy": 2,
+    "esperados": 1,
+    "ultimo": "2026-12-23 11:06",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -305,11 +292,11 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 114,
-    "nota": "114 líneas, dentro de la regla."
+    "lineas": 119,
+    "nota": "119 líneas, dentro de la regla."
   },
   "indexacion": {
-    "estado": "🟡",
-    "nota": "sin medir todavía (content/analytics/indexacion.json, workflow \"Analytics diario\")"
+    "estado": "🔴",
+    "nota": "2 de 30 páginas clave para mirar: 🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch`: Google no la tiene indexada (No se ha encontrado (404)) · 🟡 `/agenda/finde-6-y-7-de-febrero`: Google no la tiene indexada (Google no reconoce esta URL). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
   }
 }

@@ -3,6 +3,22 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (23/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
+
+**Estado: 🔴 → 🟡** (de los 2 rojos, uno era falso y se arregló el control; el otro quedó arreglado y commiteado, falta verlo en producción cuando termine la subida).
+
+- **Verificado de ayer:** el reporte de GA4 (M-2212) da 🟢 al día. El informe de redes trae fecha 23/12, escrito por la rutina sin tocarlo a mano. Pinterest 🟢. Cola de 24 h completa y validada. Puntualidad semanal 93 %, Threads 79 % (🟡, sigue en observación). Alarma abierta: solo «Resumen semanal» (#63), que se cierra con la corrida del lunes 28/12.
+- **🔴 falso: «Agenda desde la PC (Teatrina): nunca subió»** → lo resolví yo. La copia del repo era corta (`git fetch --unshallow` no terminó en 10 min, ~5,5 GB) y no veía el commit de la PC. Según la API de GitHub, la PC subió el 21/12 a las 12:01 (48 h: 🟡). Ahora `evaluarAgendaPc` da 🟡 «no se pudo medir: copia corta», en lugar de rojo, si no hay historia completa. Tiene test en `horarios.test.ts` (13 en verde). Teatrina real: 🟡, 2 días sin subir, porque depende de que la PC esté prendida.
+- **🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch` en 404** (2 clics y 6 sesiones de entrada) → `guardian-sitio` (71ab759). La causa: se borró a mano de la curaduría el 10/12, antes de que existiera `terminadas.json`. Ahora, dentro del tope de 40 (45 días y tope, sin cambios), van primero las fichas terminadas que traen gente. La que sale redirige a `/agenda/este-finde` desde el prerender, sin middleware. Verificado en el build: `dist/agenda/cur-corporum-…html` existe con «ya terminó». **Producción seguía en 404 a las 12:20**, porque la subida a Cloudflare de 60199dc estaba en curso. Verificarlo a las 23:30.
+- **Control del miércoles (SEO/GEO/AEO)** → `analista-seo-geo` (2f1f527). Las 2 búsquedas con más impresiones son de marca y dan 0 clics: «al fondo bar» (255 impr., pos. 8,3) y «albamonte» (251, pos. 10,5). No se les tocó el título, por SA-09 (22/12) y porque tienen título nuevo de hace menos de 14 días; decisión correcta. A la final de polo (`/agenda/tba-qw6co2`, «a qué hora es la final», 100 impr., 0 clics) ahora la ficha le contesta la pregunta: sábado 12/12, anunciada a las 16:30 según Turismo BA. `clics-fichas-titulos` se cerró ❌ (0 clics en 5 fichas de marca) y `M-1111-cero-clics` también ❌. **AEO:** en las 3 consultas tipo IA («qué hacer hoy», «Navidad 2026», «31 de diciembre») no salimos. Citan Time Out, la Ciudad, Forbes, iProfesional y Fever. Hay una acción por consulta en `content/seo/prioridades.md`. `check-seo` sin avisos (2.277 indexables).
+- **Check:** `npm run check` en verde (con mis cambios y los de los agentes).
+
+**Mejora del día (M-2312):** Navidad es mañana y `/agenda/navidad` tiene 1 solo plan gratis → `curador-agenda`. Tiene que cargar lo que confirme la fuente oficial para el 24 y 25. Meta: ≥ 8 planes vigentes (≥ 5 gratis) hoy y ≥ 5 clics en la página del 23 al 27/12 (en `experimentos.json`).
+
+**A verificar (23:30):** la URL de Corporum Solidorum con 200 en producción; el informe y el commit del curador para Navidad (contar los planes de `/agenda/navidad` en el build); `M-1010` (inglés de Navidad) vence hoy y no se leyó; Threads en hora.
+
+Nada nuevo para el dueño. Sigue el PASO 0 de la rutina de redes, aunque hoy el informe salió solo.
+
 ## Orquestador (22/12/2026 11:30) · corrida completa (martes: UX/UI)
 
 **Estado: 🔴 → 🟡** (de los 5 rojos, 3 quedaron resueltos y verificados; los otros 2, GA4 y el resumen semanal, ya tienen arreglo en el workflow y se verifican en su próxima corrida).

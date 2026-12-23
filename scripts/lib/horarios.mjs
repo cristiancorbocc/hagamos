@@ -115,8 +115,12 @@ export const peorReloj = (rs) => (rs.some((r) => r.estado === ROJO) ? ROJO : rs.
  * ("Agenda desde la PC: …"). Hasta 36 h, verde; hasta 4 días (PC apagada un finde largo), amarillo; después, rojo:
  * Teatrina deja de sumar lo nuevo (lo ya importado sigue mientras esté vigente).
  */
-export function evaluarAgendaPc({ ahoraMs, ultimaMs }) {
+export function evaluarAgendaPc({ ahoraMs, ultimaMs, copiaCorta = false }) {
   const base = { id: 'agenda-pc', nombre: 'Agenda desde la PC (Teatrina)' };
+  // 23/12/2026: en una copia corta (shallow) el último commit de la PC puede no estar en la historia local: el 23/12
+  // dio «nunca subió» (rojo) cuando había subido el 21/12. Sin historia completa no se afirma un rojo.
+  if (ultimaMs == null && copiaCorta)
+    return { ...base, estado: AMARILLO, atrasoMin: null, nota: 'no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí)' };
   if (ultimaMs == null) return { ...base, estado: ROJO, atrasoMin: null, nota: 'nunca subió: revisar la tarea de Windows y agenda-pc.log' };
   const horas = Math.round((ahoraMs - ultimaMs) / 3_600_000);
   if (horas <= 36) return { ...base, estado: VERDE, atrasoMin: null, nota: `subió hace ${horas} h` };
