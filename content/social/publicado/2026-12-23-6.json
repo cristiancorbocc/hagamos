@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-23T18:34:10.829Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2235707147018360",
@@ -32,6 +32,12 @@
     "huella": "chehagamos-2026-12-23-6",
     "texto_final": "Cómo cortar un miércoles en el Parque Micaela Bastidas, en Puerto Madero: tres plazas (del Huerto, de los Niños y del Sol) unidas por escaleras y caminos. Inaugurado en 2003. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Fast Talkin», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #puertomadero #parques",
     "link_final": "https://www.chehagamos.com/agenda/navidad",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-22-3 (2026-12-22)",
+    "at": "2026-12-23T18:34:30.294Z"
   }
 }
