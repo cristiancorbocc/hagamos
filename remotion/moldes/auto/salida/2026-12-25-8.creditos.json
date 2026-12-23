@@ -2,12 +2,12 @@
  "fotos": {
   "atr": {
    "medida": [
-    2047,
-    1535
+    2400,
+    1596
    ],
-   "autor": "Marianogemin",
-   "lic": "CC BY-SA 4.0",
-   "archivo": "Vista de la costanera desde la escollera Norte.jpg"
+   "autor": "Pedro Iriso",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Costanera Norte - panoramio (1).jpg"
   },
   "cos": {
    "medida": [
@@ -35,6 +35,24 @@
    "autor": "Andres Perez Moreno / GCBA",
    "lic": "CC BY 2.5 ar",
    "archivo": "Bax Deporte extremo bajo las estrellas.jpg"
+  },
+  "car": {
+   "medida": [
+    2400,
+    1765
+   ],
+   "autor": "ezarate",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "CarritosenCostaneraNorte-0009.jpg"
+  },
+  "rio": {
+   "medida": [
+    2400,
+    1714
+   ],
+   "autor": "Dario Krapp",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Vista al Rio de la Plata desde el muelle - Costanera - Buenos Aires - panoramio.jpg"
   }
  },
  "musica": {
