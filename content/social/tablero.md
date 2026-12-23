@@ -1,10 +1,10 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 13:32 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-23 13:50 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 236 | 1 / 1 / 0 | 3.8 % | – | – | – |
+| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 245 | 1 / 1 / 0 | 3.7 % | – | – | – |
 | 2026-12-22 22:00 | ¿Borges o Rojas? | – | 130 | 1 / 1 / 0 | 3.1 % | – | – | – |
 | 2026-12-22 20:30 | Luján sin auto | – | 108 | 0 / 0 / 0 | 0.0 % | – | – | – |
 | 2026-12-22 18:30 | 3 planes que se terminan | – | 117 | 0 / 0 / 0 | 0.9 % | – | – | – |
