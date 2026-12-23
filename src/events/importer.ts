@@ -439,7 +439,9 @@ export function normalizeItem(
   if (parsed.days) event.days = parsed.days;
   if (parsed.recurring) event.recurring = true;
   if (parsed.weekdays) event.weekdays = parsed.weekdays;
-  if (parsed.cierra) event.cierra = parsed.cierra;
+  // Solo los cerrados dentro de sus fechas: uno de afuera (abre el 24, "25 cerrado") hacía fallar la importación entera.
+  const cierra = parsed.cierra?.filter((d) => d >= parsed.start && d <= parsed.end) ?? [];
+  if (cierra.length > 0) event.cierra = cierra;
   return { event };
 }
 

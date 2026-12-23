@@ -358,6 +358,11 @@ describe('días cerrados (23/12/2026: Grand Splendid figuraba abierto el 25)', (
   const navidad = { start: '2026-12-21', end: '2026-12-27' };
   const leer = (s: string) => parseSchedule(s, navidad);
 
+  it('un día cerrado fuera de sus fechas no invalida la actividad (cortaba la importación entera)', () => {
+    const r = normalizeItem({ nombre_actividad: 'Experiencia Grand Splendid', dias_horarios: 'Jueves 24, de 10 a 16 h. Viernes 25, cerrado', categoria_actividad_filtro: 'Paseos' } as RawTurismoItem, navidad, '2026-12-23');
+    expect('event' in r && validateEvent(r.event).filter((x) => x.startsWith('cierra'))).toEqual([]);
+  });
+
   it('el día que el horario da cerrado no cuenta', () => {
     const r = leer('Lunes a sábados, de 11 a 19 h. Domingos, de 13 a 19 h. (Jueves 24, de 10 a 16 h. Viernes 25, cerrado)');
     expect(r).toEqual({ ok: true, start: '2026-12-24', end: '2026-12-24', cierra: ['2026-12-25'] });
