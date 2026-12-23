@@ -62,7 +62,7 @@ Solo ~8 % de las sesiones de Google son de alguien que vuelve.
 ## 4. Plan para subir sesiones por día
 
 ### Tanda 1 · 23 al 26/12 (lo que más rinde por hora)
-1. ✅ Pedida a Google la relectura de fin de año, Nochebuena y finde 2 y 3/1 (**Solicitar indexación**, 22/12 a la noche, OK del dueño). Mirar el 24/12 la fecha de último rastreo y las impresiones. **SA-01**
+1. ✅ Pedida a Google la relectura de fin de año, Nochebuena y finde 2 y 3/1 (**Solicitar indexación**, 22/12 a la noche, OK del dueño). Google las releyó las tres esa misma noche (23:24 a 23:57), siguen indexadas (visto el 23/12). Falta ver si vuelven las impresiones: datos del 23 y 24/12 desde el 26/12. **SA-01**
 2. ✅ (22/12) Reforzar `/agenda/fin-de-ano`, `/agenda/ano-nuevo` y `/agenda/finde-2-y-3-de-enero`: links desde la portada, este finde y
    las fichas del 31/12 y 1/1. **SA-01**
 3. ✅ (22/12, `src/pages/EventEnlaces.tsx`) Links fijos en el HTML de cada ficha de evento: barrio, categoría, su finde o fecha y la sala si tiene ficha. **SA-04**
