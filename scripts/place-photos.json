@@ -1180,8 +1180,15 @@
  },
  {
   "id": "cafe-cortazar",
-  "file": "DSC 5422 (37253406064).jpg",
-  "ilustrativa": true
+  "file": "Flickr 42265283490_b6c9e1da48_b.jpg",
+  "position": "left",
+  "externa": {
+   "url": "https://live.staticflickr.com/1777/42265283490_b6c9e1da48_b.jpg",
+   "page": "https://www.flickr.com/photos/culturaargentina/42265283490/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Mauro Rico / Ministerio de Cultura de la Nación"
+  }
  },
  {
   "id": "cafe-de-los-angelitos",
@@ -1336,8 +1343,15 @@
  },
  {
   "id": "buller",
-  "file": "Beer Flight.jpg",
-  "ilustrativa": true
+  "file": "Flickr 7082653307_ebe9732e49_z.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/5468/7082653307_ebe9732e49_z.jpg",
+   "page": "https://www.flickr.com/photos/morrissey/7082653307/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Jorge Gobbi"
+  }
  },
  {
   "id": "burgio",
@@ -1385,8 +1399,15 @@
  },
  {
   "id": "club-eros",
-  "file": "Milanesa con puré de papas, empanadas de jamón y queso y pickles de pepinos.jpg",
-  "ilustrativa": true
+  "file": "Flickr 2561765940_b816d1cb2a_z.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/3016/2561765940_b816d1cb2a_z.jpg",
+   "page": "https://www.flickr.com/photos/scaredykat/2561765940/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Krista"
+  }
  },
  {
   "id": "club-gricel",
@@ -1477,8 +1498,15 @@
  },
  {
   "id": "el-obrero",
-  "file": "Milanesa a caballo - tradicional plato argentino (95934).jpg",
-  "ilustrativa": true
+  "file": "Flickr 6083967667_9377ff2bf1_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/6200/6083967667_9377ff2bf1_b.jpg",
+   "page": "https://www.flickr.com/photos/travelwayoflife/6083967667/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "travelwayoflife"
+  }
  },
  {
   "id": "el-piave",
@@ -1564,8 +1592,15 @@
  },
  {
   "id": "la-cabrera",
-  "file": "Huit merguez et trois saucisses en début de cuisson au barbecue en mars 2020.jpg",
-  "ilustrativa": true
+  "file": "Flickr 5269878998_5e58dd8aa5_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/5241/5269878998_5e58dd8aa5_b.jpg",
+   "page": "https://www.flickr.com/photos/davidberkowitz/5269878998/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "David Berkowitz"
+  }
  },
  {
   "id": "la-catedral-club",
@@ -2032,9 +2067,15 @@
  },
  {
   "id": "ferro-pileta",
-  "name": "Pileta de Ferro Carril Oeste",
-  "file": "Heiden-Schwimmbad.jpg",
-  "ilustrativa": true
+  "file": "Flickr 2564953173_9d9dd7baa6_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/3077/2564953173_9d9dd7baa6_b.jpg",
+   "page": "https://www.flickr.com/photos/blmurch/2564953173/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Beatrice Murch"
+  }
  },
  {
   "id": "hacoaj-tigre-maliar",
@@ -3831,5 +3872,101 @@
   "id": "salon-pueyrredon",
   "file": "A close-up view of an electric guitar amplifier showcasing its controls and lights.jpg",
   "ilustrativa": true
+ },
+ {
+  "id": "galeria-vasari",
+  "file": "Flickr 30029193480_6710a4ecb9_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/8134/30029193480_6710a4ecb9_b.jpg",
+   "page": "https://www.flickr.com/photos/culturaargentina/30029193480/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Romina Santarelli / Ministerio de Cultura de la Nación"
+  }
+ },
+ {
+  "id": "piegari-ristorante",
+  "file": "Flickr 46106823624_b59c33ba0f_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/4907/46106823624_b59c33ba0f_b.jpg",
+   "page": "https://www.flickr.com/photos/jorgecasru/46106823624/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Jorge Castro Ruso"
+  }
+ },
+ {
+  "id": "la-pipeta",
+  "file": "Flickr 54746948412_e402f24c19_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/65535/54746948412_e402f24c19_b.jpg",
+   "page": "https://www.flickr.com/photos/tomislavmedak/54746948412/",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "author": "tomislav medak"
+  }
+ },
+ {
+  "id": "cabana-las-lilas",
+  "file": "Flickr 6013469420_0492d9f0f3_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/6138/6013469420_0492d9f0f3_b.jpg",
+   "page": "https://www.flickr.com/photos/mstrniste/6013469420/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "mstrniste"
+  }
+ },
+ {
+  "id": "jerome",
+  "file": "Flickr 49479677076_64a2121d8e_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/65535/49479677076_64a2121d8e_b.jpg",
+   "page": "https://www.flickr.com/photos/amanderson/49479677076/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "amanderson"
+  }
+ },
+ {
+  "id": "arte-de-mafia",
+  "file": "Flickr 410788386_cdeaf03251_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/128/410788386_cdeaf03251_b.jpg",
+   "page": "https://www.flickr.com/photos/blmurch/410788386/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Beatrice Murch"
+  }
+ },
+ {
+  "id": "gibraltar-bar",
+  "file": "Flickr 375709050_059f94a043_b.jpg",
+  "position": "top",
+  "externa": {
+   "url": "https://live.staticflickr.com/169/375709050_059f94a043_b.jpg",
+   "page": "https://www.flickr.com/photos/blmurch/375709050/",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "author": "Beatrice Murch"
+  }
+ },
+ {
+  "id": "uniclub-balvanera",
+  "file": "Flickr 3027506083_1b983e4e8c_b.jpg",
+  "position": "centre",
+  "externa": {
+   "url": "https://live.staticflickr.com/3025/3027506083_1b983e4e8c_b.jpg",
+   "page": "https://www.flickr.com/photos/blmurch/3027506083/",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "author": "Beatrice Murch"
+  }
  }
 ]

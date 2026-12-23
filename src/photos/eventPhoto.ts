@@ -169,6 +169,7 @@ export const VENUE_FICHAS: ReadonlyArray<readonly [patron: RegExp, ficha: string
   [/^teatro regina/, 'teatro-regina', []],
   [/^multiescena/, 'teatro-multiescena-cpm', []],
   [/^gala tango/, 'gala-tango', []],
+  [/^uniclub/, 'uniclub-balvanera', []],
   [/^museo de esculturas luis perlotti/, 'museo-perlotti', []],
   [/^plaza julio cortazar/, 'feria-plaza-julio-cortazar', []],
 ];
