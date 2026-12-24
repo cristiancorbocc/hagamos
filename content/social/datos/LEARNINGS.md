@@ -81,7 +81,7 @@
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica alcance, envíos y guardados · n=134
-  - Rinde: moldes gratis-y-bueno (4.62, n=5); temas Gratis (6.38, n=9) · Marca (1.18, n=3) · Paseos (1.1, n=12); turnos mañana (1.58, n=24) · noche (1.24, n=63); gancho número / lista (~344).
+  - Rinde: moldes gratis-y-bueno (4.62, n=5); temas Gratis (6.38, n=9) · Marca (1.18, n=3) · Paseos (1.1, n=12); turnos mañana (1.58, n=24) · noche (1.24, n=63); gancho número / lista (~345).
   - Cambiar: moldes ciudad-numeros (0.48, n=11) · a-o-b (0.56, n=10) · mito-o-verdad (0.64, n=3); temas San Telmo (0.47, n=5) · Palermo (0.55, n=6) · ¿Adiviná dónde es? (0.57, n=3); molde × tema a evitar sin-molde × San Telmo (0.47, n=5).
 - **Facebook** · métrica interacciones · n=1
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho sin comparar.

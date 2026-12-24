@@ -1,16 +1,16 @@
 # Tablero de redes
 
-Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-24 03:11 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
+Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-24 07:33 UTC. Tasa = (likes + comentarios + guardados + compartidos) / alcance en Instagram, y (likes + comentarios + compartidos) / vistas en TikTok. TikTok aparece cuando el dueño ya publicó desde la bandeja.
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 0 | 0 / 0 / 0 | – | – | – | – |
-| 2026-12-23 22:00 | El Museo de Arte Tigre en números | – | 31 | 1 / 0 / 0 | 6.5 % | – | – | – |
-| 2026-12-23 20:30 | Brandsen sin auto | – | 122 | 1 / 0 / 0 | 1.6 % | – | – | – |
-| 2026-12-23 18:30 | ¿Mito o verdad? | – | 35 | 0 / 0 / 0 | 0.0 % | – | – | – |
-| 2026-12-23 15:30 | Micaela Bastidas sin sufrir | – | 146 | 0 / 0 / 0 | 0.7 % | – | – | – |
-| 2026-12-23 12:30 | ¿Esto es Moscú? | Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada. | 113 | 2 / 2 / 0 | 7.1 % | – | – | – |
-| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 346 | 4 / 1 / 0 | 4.0 % | – | – | – |
+| 2026-12-23 23:00 | 4 fiestas después del brindis | – | 1949 | 26 / 20 / 0 | 4.6 % | – | – | – |
+| 2026-12-23 22:00 | El Museo de Arte Tigre en números | – | 112 | 1 / 0 / 0 | 2.7 % | – | – | – |
+| 2026-12-23 20:30 | Brandsen sin auto | – | 155 | 2 / 0 / 0 | 1.9 % | – | – | – |
+| 2026-12-23 18:30 | ¿Mito o verdad? | – | 75 | 0 / 0 / 0 | 0.0 % | – | – | – |
+| 2026-12-23 15:30 | Micaela Bastidas sin sufrir | – | 180 | 1 / 0 / 0 | 1.1 % | – | – | – |
+| 2026-12-23 12:30 | ¿Esto es Moscú? | Reserva rincon-iglesia-rusa-san-telmo en lugar de la pieza planificada. | 115 | 2 / 2 / 0 | 7.0 % | – | – | – |
+| 2026-12-23 08:00 | 3 paseos gratis, uno por día | – | 381 | 5 / 1 / 0 | 4.2 % | – | – | – |
 | 2026-12-22 22:00 | ¿Borges o Rojas? | – | 132 | 1 / 1 / 0 | 3.0 % | – | – | – |
 | 2026-12-22 20:30 | Luján sin auto | – | 115 | 0 / 0 / 0 | 0.9 % | – | – | – |
 | 2026-12-22 18:30 | 3 planes que se terminan | – | 118 | 0 / 0 / 0 | 0.8 % | – | – | – |
