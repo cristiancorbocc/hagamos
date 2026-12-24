@@ -10,6 +10,7 @@ export interface FotoCedida {
 }
 
 export const FOTOS_CEDIDAS: Readonly<Record<string, FotoCedida>> = {
+  "don-zoilo": {"fecha":"2026-12-24","fotos":5},
   "la-brigada": {"fecha":"2026-12-19","fotos":5},
 };
 
