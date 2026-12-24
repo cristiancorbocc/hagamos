@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Lugares, parques y museos para salir con chicos en Buenos Aires, de bebés a más de 6 años. Los planes completos por edad están en la sección En familia.',
   published: '2026-11-30',
+  updated: '2026-12-24',
   status: 'published',
   query: 'qué hacer con chicos en buenos aires',
   cover: 'planetario',

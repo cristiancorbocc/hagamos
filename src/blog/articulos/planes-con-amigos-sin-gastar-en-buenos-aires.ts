@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Planes para salir con amigos sin gastar dinero en Buenos Aires: parques, ferias, museos y planes armados para grupo, con la agenda gratuita de la semana.',
   published: '2026-12-01',
+  updated: '2026-12-24',
   status: 'published',
   query: 'planes con amigos sin gastar en buenos aires',
   cover: 'palermo-soho',
