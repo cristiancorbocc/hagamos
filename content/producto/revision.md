@@ -2,22 +2,22 @@
 
 Lo arma `scripts/revision-rotativa.mjs` el 2026-12-24. 971 ítems: 84 planes, 848 lugares y 39 guías. Con 10 por día, el ciclo completo es de 98 días.
 
-Lo más viejo: 2026-12-02. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
+Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
 ## Lote de hoy
 
 | # | Tipo | Ítem | Última revisión | Dónde se edita |
 |---|---|---|---|---|
-| 1 | lugar | [Laser Games](https://www.chehagamos.com/lugares/laser-games) (`laser-games`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 2 | lugar | [Paloko](https://www.chehagamos.com/lugares/paloko-bowling) (`paloko-bowling`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 3 | lugar | [Re-Saltar](https://www.chehagamos.com/lugares/re-saltar) (`re-saltar`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 4 | lugar | [Salón Canning](https://www.chehagamos.com/lugares/salon-canning) (`salon-canning`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 5 | lugar | [Tecnópolis](https://www.chehagamos.com/lugares/tecnopolis) (`tecnopolis`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 6 | guia | [3 days in Buenos Aires: a first-timer’s itinerary](https://www.chehagamos.com/blog/3-days-in-buenos-aires) (`3-days-in-buenos-aires`) | 2026-12-02 | src/blog/articulos/ |
-| 7 | guia | [Barrios de Buenos Aires: qué hay en cada zona si estás de visita](https://www.chehagamos.com/blog/barrios-de-buenos-aires-para-turistas) (`barrios-de-buenos-aires-para-turistas`) | 2026-12-02 | src/blog/articulos/ |
-| 8 | guia | [Buenos Aires nightlife: tango, jazz, bars and late nights](https://www.chehagamos.com/blog/buenos-aires-nightlife-guide) (`buenos-aires-nightlife-guide`) | 2026-12-02 | src/blog/articulos/ |
-| 9 | guia | [Free things to do in Buenos Aires: a local’s list](https://www.chehagamos.com/blog/free-things-to-do-in-buenos-aires) (`free-things-to-do-in-buenos-aires`) | 2026-12-02 | src/blog/articulos/ |
-| 10 | guia | [Qué hacer en Buenos Aires de noche: planes con día y horario](https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-de-noche) (`que-hacer-en-buenos-aires-de-noche`) | 2026-12-02 | src/blog/articulos/ |
+| 1 | guia | [Salir con chicos en Buenos Aires: lugares, parques y museos por edad](https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires) (`que-hacer-con-chicos-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 2 | guia | [Qué hacer en Buenos Aires un día de lluvia](https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia) (`que-hacer-en-buenos-aires-con-lluvia`) | 2026-11-30 | src/blog/articulos/ |
+| 3 | guia | [Qué hacer en verano en Buenos Aires si te quedás en la ciudad](https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires) (`que-hacer-en-verano-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 4 | guia | [Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar](https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires) (`que-hacer-gratis-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 5 | guia | [Planes con amigos sin gastar plata en Buenos Aires](https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires) (`planes-con-amigos-sin-gastar-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
+| 6 | guia | [Qué hacer en Navidad y Año Nuevo en Buenos Aires](https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires) (`que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
+| 7 | lugar | [Laser Games](https://www.chehagamos.com/lugares/laser-games) (`laser-games`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 8 | lugar | [Paloko](https://www.chehagamos.com/lugares/paloko-bowling) (`paloko-bowling`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 9 | lugar | [Re-Saltar](https://www.chehagamos.com/lugares/re-saltar) (`re-saltar`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 10 | lugar | [Salón Canning](https://www.chehagamos.com/lugares/salon-canning) (`salon-canning`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,6 +29,12 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
+- lugar · Tecnópolis (2026-12-02)
+- guia · 3 days in Buenos Aires: a first-timer’s itinerary (2026-12-02)
+- guia · Barrios de Buenos Aires: qué hay en cada zona si estás de visita (2026-12-02)
+- guia · Buenos Aires nightlife: tango, jazz, bars and late nights (2026-12-02)
+- guia · Free things to do in Buenos Aires: a local’s list (2026-12-02)
+- guia · Qué hacer en Buenos Aires de noche: planes con día y horario (2026-12-02)
 - guia · Things to do in Buenos Aires in December 2026 (2026-12-02)
 - guia · What to do in Buenos Aires when it rains (2026-12-02)
 - lugar · El Ateneo Grand Splendid (2026-12-03)
@@ -53,9 +59,3 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Doda (2026-12-03)
 - lugar · El Beso (2026-12-03)
 - lugar · El Cuartito (2026-12-03)
-- lugar · El Desnivel (2026-12-03)
-- lugar · El Destello (2026-12-03)
-- lugar · El Globito (2026-12-03)
-- lugar · El Imparcial (2026-12-03)
-- lugar · El Imperio de la Pizza (2026-12-03)
-- lugar · El Obrero (2026-12-03)
