@@ -1422,7 +1422,7 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 4,
-     "indice": 0.59,
+     "indice": 0.6,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
@@ -1444,9 +1444,9 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.232,
+     "peso": 0.231,
      "n": 10,
-     "indice": 1.26,
+     "indice": 1.25,
      "estado": "explotar"
     },
     "barrio-que-no": {
@@ -1458,11 +1458,11 @@
     "sin-sufrir": {
      "peso": 0.26,
      "n": 10,
-     "indice": 1.43,
+     "indice": 1.42,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.277,
+     "peso": 0.278,
      "n": 11,
      "indice": 1.53,
      "estado": "explotar"
@@ -1513,7 +1513,7 @@
     },
     "Gratis": {
      "n": 10,
-     "seguidores": 1543,
+     "seguidores": 1544,
      "indice": 1.26
     },
     "¿Adiviná dónde es?": {
@@ -1529,7 +1529,7 @@
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.93
+     "indice": 2.92
     },
     "Hoy": {
      "n": 1,
@@ -1693,7 +1693,7 @@
     },
     "Historia y datos": {
      "n": 15,
-     "seguidores": 1990,
+     "seguidores": 1996,
      "indice": 1.12
     },
     "Paseos": {
@@ -1708,14 +1708,14 @@
     },
     "Agenda": {
      "n": 2,
-     "seguidores": 50,
+     "seguidores": 51,
      "indice": 0.69
     }
    },
    "turnos": {
     "noche": {
      "n": 57,
-     "seguidores": 6451,
+     "seguidores": 6458,
      "indice": 0.98
     },
     "tarde": {
@@ -1725,7 +1725,7 @@
     },
     "mañana": {
      "n": 28,
-     "seguidores": 2989,
+     "seguidores": 2990,
      "indice": 0.93
     }
    },
@@ -1778,7 +1778,7 @@
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.93
+     "indice": 2.92
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1977,12 +1977,12 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 6,
-     "seguidores": 221,
+     "seguidores": 222,
      "indice": 0.55
     },
     "mito-o-verdad × Historia y datos": {
      "n": 4,
-     "seguidores": 119,
+     "seguidores": 125,
      "indice": 0.58
     },
     "de-que-barrio × Historia y datos": {
@@ -2017,7 +2017,7 @@
     },
     "se-termina × Agenda": {
      "n": 2,
-     "seguidores": 50,
+     "seguidores": 51,
      "indice": 0.69
     },
     "a-o-b × Cultura": {

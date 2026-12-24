@@ -586,5 +586,17 @@
     "url": "https://www.pinterest.com/pin/222787512813968676/",
     "sandbox": true,
     "at": "2026-12-24T19:44:28.295Z"
+  },
+  {
+    "clave": "/escapadas/tomas-jofre#b",
+    "path": "/escapadas/tomas-jofre",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813969901",
+    "url": "https://www.pinterest.com/pin/222787512813969901/",
+    "sandbox": true,
+    "at": "2026-12-24T21:37:16.473Z"
   }
 ]
