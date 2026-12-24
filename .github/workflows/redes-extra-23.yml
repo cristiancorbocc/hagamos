@@ -2,6 +2,7 @@
 # (fiestas de la madrugada del 1 de enero). Las 23:00 no son un turno de la grilla, así que el reloj de Cloudflare no
 # dispara a esa hora: este flujo arranca antes, espera hasta las 22:57 y le pide al robot de redes que corra. Hay tres
 # arranques porque GitHub larga tarde o saltea los programados; si corren varios, el robot no publica dos veces.
+# El 23/12 GitHub no largó ninguno de los tres arranques y la pieza se pidió a mano a las 23:46 (subiendo este archivo).
 # Se puede borrar después del 31/12/2026: en otro año no hace nada.
 name: Redes extra 23 h
 
