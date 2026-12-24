@@ -1,11 +1,11 @@
 # Qué busca la gente en el sitio
 
-Del 2026-11-25 al 2026-12-22 (últimos 28 días, solo personas). Lo arma `scripts/busquedas.mjs` todos los días.
+Del 2026-11-26 al 2026-12-23 (últimos 28 días, solo personas). Lo arma `scripts/busquedas.mjs` todos los días.
 
-**Muestra: TODAVÍA NO ALCANZA** (3 de 400 personas). Nada de este reporte se usa para armar guías ni páginas hasta llegar a 400.
+**Muestra: TODAVÍA NO ALCANZA** (4 de 400 personas). Nada de este reporte se usa para armar guías ni páginas hasta llegar a 400.
 
-- **12** búsquedas; **3** sin resultado (25 %).
-- Por privacidad solo se muestran los textos que buscaron 3 personas o más. Quedaron sin mostrar 1 búsquedas.
+- **13** búsquedas; **3** sin resultado (23 %).
+- Por privacidad solo se muestran los textos que buscaron 3 personas o más. Quedaron sin mostrar 2 búsquedas.
 - Señal firme = 10 personas o más y, con 95 % de confianza, al menos 2 de cada 100 personas que buscan piden eso ("Piso 95 %", intervalo de Wilson).
 
 ## Para armar guías y páginas (solo señal firme)

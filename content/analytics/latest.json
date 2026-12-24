@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-23T15:02:16.879Z",
+  "generatedAt": "2026-12-24T07:46:10.854Z",
   "goal": {
     "month": "2026-12",
     "target": 2000,
     "base": null,
     "regla": "2.000 en diciembre",
-    "sessions": 603,
-    "engagedSessions": 473,
-    "pct": 30.2,
-    "daysElapsed": 22,
-    "daysLeft": 9,
-    "neededPerDay": 156,
-    "pace7": 33,
-    "projection": 900,
+    "sessions": 661,
+    "engagedSessions": 516,
+    "pct": 33.1,
+    "daysElapsed": 23,
+    "daysLeft": 8,
+    "neededPerDay": 168,
+    "pace7": 38,
+    "projection": 965,
     "onTrack": false,
     "byChannel": {
-      "Organic Search": 357,
-      "Direct": 185,
-      "Organic Social": 45,
-      "AI Assistant": 10,
-      "Unassigned": 6
+      "Organic Search": 386,
+      "Direct": 189,
+      "Organic Social": 48,
+      "AI Assistant": 24,
+      "Unassigned": 14
     },
     "daily": [
       {
@@ -109,14 +109,18 @@
       {
         "date": "20261222",
         "sessions": 49
+      },
+      {
+        "date": "20261223",
+        "sessions": 58
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
-    "sessions": 1091,
-    "engagedSessions": 842,
-    "personasPct": 55
+    "sessions": 1142,
+    "engagedSessions": 885,
+    "personasPct": 57
   },
   "robotsSospechosos": [
     {
@@ -130,34 +134,23 @@
       "sesiones": 4,
       "segundosPromedio": 2,
       "interaccion": 0
-    },
-    {
-      "pantalla": "440x956",
-      "idioma": "Spanish",
-      "pais": "Argentina",
-      "ciudades": [
-        "Buenos Aires"
-      ],
-      "sesiones": 3,
-      "segundosPromedio": 0,
-      "interaccion": 0
     }
   ],
   "last7": {
-    "activeUsers": 195,
-    "sessions": 232,
-    "engagedSessions": 168,
-    "screenPageViews": 540,
-    "engagementRate": 0.7241379310344828,
-    "averageSessionDuration": 178.5479244655172
+    "activeUsers": 223,
+    "sessions": 256,
+    "engagedSessions": 194,
+    "screenPageViews": 623,
+    "engagementRate": 0.7578125,
+    "averageSessionDuration": 158.09920419531252
   },
   "last28": {
-    "activeUsers": 461,
-    "sessions": 603,
-    "engagedSessions": 473,
-    "screenPageViews": 1867,
-    "engagementRate": 0.7844112769485904,
-    "averageSessionDuration": 206.8615604527363
+    "activeUsers": 508,
+    "sessions": 655,
+    "engagedSessions": 516,
+    "screenPageViews": 2007,
+    "engagementRate": 0.7877862595419848,
+    "averageSessionDuration": 197.97897160305342
   },
   "daily": [
     {
@@ -269,15 +262,20 @@
       "date": "20261222",
       "activeUsers": 42,
       "screenPageViews": 83
+    },
+    {
+      "date": "20261223",
+      "activeUsers": 48,
+      "screenPageViews": 140
     }
   ],
   "pages": [
     {
       "pagePath": "/",
-      "screenPageViews": 391,
-      "activeUsers": 88,
-      "userEngagementDuration": 3453,
-      "engagementRate": 0.8493975903614458
+      "screenPageViews": 395,
+      "activeUsers": 90,
+      "userEngagementDuration": 3586,
+      "engagementRate": 0.8520710059171598
     },
     {
       "pagePath": "/agenda/feriado-8-de-diciembre",
@@ -288,10 +286,10 @@
     },
     {
       "pagePath": "/agenda",
-      "screenPageViews": 126,
-      "activeUsers": 34,
-      "userEngagementDuration": 1785,
-      "engagementRate": 0.9375
+      "screenPageViews": 133,
+      "activeUsers": 36,
+      "userEngagementDuration": 1896,
+      "engagementRate": 0.9264705882352942
     },
     {
       "pagePath": "/mapa",
@@ -309,45 +307,52 @@
     },
     {
       "pagePath": "/agenda/categoria/musica",
-      "screenPageViews": 42,
-      "activeUsers": 16,
-      "userEngagementDuration": 2037,
-      "engagementRate": 1
+      "screenPageViews": 54,
+      "activeUsers": 21,
+      "userEngagementDuration": 2514,
+      "engagementRate": 0.9696969696969697
     },
     {
       "pagePath": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
-      "screenPageViews": 41,
-      "activeUsers": 21,
-      "userEngagementDuration": 1569,
-      "engagementRate": 0.9090909090909091
-    },
-    {
-      "pagePath": "/arma-tu-salida",
-      "screenPageViews": 38,
-      "activeUsers": 17,
-      "userEngagementDuration": 499,
-      "engagementRate": 1
+      "screenPageViews": 42,
+      "activeUsers": 22,
+      "userEngagementDuration": 1707,
+      "engagementRate": 0.9130434782608695
     },
     {
       "pagePath": "/agenda/categoria/teatro",
-      "screenPageViews": 35,
-      "activeUsers": 8,
-      "userEngagementDuration": 1827,
+      "screenPageViews": 41,
+      "activeUsers": 9,
+      "userEngagementDuration": 1940,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/arma-tu-salida",
+      "screenPageViews": 39,
+      "activeUsers": 18,
+      "userEngagementDuration": 571,
       "engagementRate": 1
     },
     {
       "pagePath": "/agenda/diciembre-2026",
-      "screenPageViews": 33,
-      "activeUsers": 14,
-      "userEngagementDuration": 939,
-      "engagementRate": 0.7647058823529411
+      "screenPageViews": 36,
+      "activeUsers": 16,
+      "userEngagementDuration": 953,
+      "engagementRate": 0.7368421052631579
     },
     {
       "pagePath": "/agenda/gratis",
+      "screenPageViews": 28,
+      "activeUsers": 19,
+      "userEngagementDuration": 1118,
+      "engagementRate": 0.9
+    },
+    {
+      "pagePath": "/agenda/este-finde",
       "screenPageViews": 25,
-      "activeUsers": 18,
-      "userEngagementDuration": 1017,
-      "engagementRate": 0.8947368421052632
+      "activeUsers": 12,
+      "userEngagementDuration": 688,
+      "engagementRate": 1
     },
     {
       "pagePath": "/escapadas",
@@ -357,11 +362,18 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/este-finde",
-      "screenPageViews": 20,
-      "activeUsers": 9,
-      "userEngagementDuration": 443,
-      "engagementRate": 1
+      "pagePath": "/agenda/nochebuena",
+      "screenPageViews": 21,
+      "activeUsers": 12,
+      "userEngagementDuration": 613,
+      "engagementRate": 0.9166666666666666
+    },
+    {
+      "pagePath": "/buscar",
+      "screenPageViews": 21,
+      "activeUsers": 8,
+      "userEngagementDuration": 101,
+      "engagementRate": 0.75
     },
     {
       "pagePath": "/agenda/tba-1yuxv07",
@@ -378,18 +390,11 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/buscar",
-      "screenPageViews": 19,
-      "activeUsers": 7,
-      "userEngagementDuration": 97,
-      "engagementRate": 0.7272727272727273
-    },
-    {
       "pagePath": "/agenda/fin-de-ano",
-      "screenPageViews": 18,
-      "activeUsers": 13,
-      "userEngagementDuration": 381,
-      "engagementRate": 0.8461538461538461
+      "screenPageViews": 19,
+      "activeUsers": 14,
+      "userEngagementDuration": 478,
+      "engagementRate": 0.8571428571428571
     },
     {
       "pagePath": "/agenda/cur-planetario-agujeros-negros-2026",
@@ -399,11 +404,25 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/agenda/enero-2027",
+      "screenPageViews": 17,
+      "activeUsers": 12,
+      "userEngagementDuration": 378,
+      "engagementRate": 0.6923076923076923
+    },
+    {
       "pagePath": "/agenda/hoy",
+      "screenPageViews": 17,
+      "activeUsers": 8,
+      "userEngagementDuration": 537,
+      "engagementRate": 0.8888888888888888
+    },
+    {
+      "pagePath": "/agenda/navidad",
       "screenPageViews": 16,
-      "activeUsers": 7,
-      "userEngagementDuration": 522,
-      "engagementRate": 0.875
+      "activeUsers": 10,
+      "userEngagementDuration": 461,
+      "engagementRate": 1
     },
     {
       "pagePath": "/en",
@@ -420,11 +439,11 @@
       "engagementRate": 1
     },
     {
-      "pagePath": "/agenda/enero-2027",
+      "pagePath": "/agenda/categoria/exposiciones",
       "screenPageViews": 11,
-      "activeUsers": 9,
-      "userEngagementDuration": 169,
-      "engagementRate": 0.7
+      "activeUsers": 8,
+      "userEngagementDuration": 493,
+      "engagementRate": 1
     },
     {
       "pagePath": "/juegos/famoso-por-barrio",
@@ -466,13 +485,6 @@
       "screenPageViews": 8,
       "activeUsers": 5,
       "userEngagementDuration": 163,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/nochebuena",
-      "screenPageViews": 8,
-      "activeUsers": 5,
-      "userEngagementDuration": 106,
       "engagementRate": 1
     },
     {
@@ -518,24 +530,17 @@
       "engagementRate": 0.6666666666666666
     },
     {
+      "pagePath": "/agenda/finde-2-y-3-de-enero",
+      "screenPageViews": 7,
+      "activeUsers": 2,
+      "userEngagementDuration": 134,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/ideas/en-casa",
       "screenPageViews": 7,
       "activeUsers": 1,
       "userEngagementDuration": 24,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/categoria/exposiciones",
-      "screenPageViews": 6,
-      "activeUsers": 4,
-      "userEngagementDuration": 204,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/navidad",
-      "screenPageViews": 6,
-      "activeUsers": 5,
-      "userEngagementDuration": 167,
       "engagementRate": 1
     },
     {
@@ -551,6 +556,27 @@
       "activeUsers": 2,
       "userEngagementDuration": 53,
       "engagementRate": 0.75
+    },
+    {
+      "pagePath": "/agenda/ano-nuevo",
+      "screenPageViews": 5,
+      "activeUsers": 5,
+      "userEngagementDuration": 182,
+      "engagementRate": 0.8333333333333334
+    },
+    {
+      "pagePath": "/agenda/categoria/ferias",
+      "screenPageViews": 5,
+      "activeUsers": 3,
+      "userEngagementDuration": 118,
+      "engagementRate": 1
+    },
+    {
+      "pagePath": "/agenda/cur-fiestas-palacio-duhau-2026",
+      "screenPageViews": 5,
+      "activeUsers": 5,
+      "userEngagementDuration": 48,
+      "engagementRate": 1
     },
     {
       "pagePath": "/agenda/cur-paseo-de-navidad-plaza-sicilia-2026",
@@ -630,6 +656,13 @@
       "engagementRate": 0.6666666666666666
     },
     {
+      "pagePath": "/agenda/cur-tango-piazzolla",
+      "screenPageViews": 4,
+      "activeUsers": 2,
+      "userEngagementDuration": 10,
+      "engagementRate": 0.75
+    },
+    {
       "pagePath": "/agenda/finde-9-y-10-de-enero",
       "screenPageViews": 4,
       "activeUsers": 3,
@@ -644,61 +677,26 @@
       "engagementRate": 1
     },
     {
+      "pagePath": "/agenda/teatrina-1gm810x",
+      "screenPageViews": 4,
+      "activeUsers": 4,
+      "userEngagementDuration": 23,
+      "engagementRate": 1
+    },
+    {
       "pagePath": "/blog",
       "screenPageViews": 4,
       "activeUsers": 2,
       "userEngagementDuration": 19,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/blog/que-hacer-en-buenos-aires-de-noche",
-      "screenPageViews": 4,
-      "activeUsers": 2,
-      "userEngagementDuration": 1,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/blog/que-hacer-un-domingo-en-buenos-aires",
-      "screenPageViews": 4,
-      "activeUsers": 1,
-      "userEngagementDuration": 0,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/lugares/cafe-tortoni",
-      "screenPageViews": 4,
-      "activeUsers": 1,
-      "userEngagementDuration": 0,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/lugares/teatro-colon",
-      "screenPageViews": 4,
-      "activeUsers": 2,
-      "userEngagementDuration": 0,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/lugares/tipo/bares-notables",
-      "screenPageViews": 4,
-      "activeUsers": 1,
-      "userEngagementDuration": 0,
-      "engagementRate": 1
-    },
-    {
-      "pagePath": "/agenda/cur-angela-torres-movistar-arena-2026",
-      "screenPageViews": 3,
-      "activeUsers": 2,
-      "userEngagementDuration": 59,
       "engagementRate": 1
     }
   ],
   "landings": [
     {
       "landingPage": "/",
-      "sessions": 150,
-      "engagementRate": 0.84,
-      "bounceRate": 0.16
+      "sessions": 153,
+      "engagementRate": 0.8431372549019608,
+      "bounceRate": 0.1568627450980392
     },
     {
       "landingPage": "/agenda/feriado-8-de-diciembre",
@@ -708,15 +706,27 @@
     },
     {
       "landingPage": "/blog/piletas-en-buenos-aires-para-pasar-el-dia",
-      "sessions": 22,
-      "engagementRate": 0.9090909090909091,
-      "bounceRate": 0.09090909090909091
+      "sessions": 23,
+      "engagementRate": 0.9130434782608695,
+      "bounceRate": 0.08695652173913043
     },
     {
       "landingPage": "/agenda/diciembre-2026",
-      "sessions": 16,
-      "engagementRate": 0.8125,
-      "bounceRate": 0.1875
+      "sessions": 18,
+      "engagementRate": 0.7777777777777778,
+      "bounceRate": 0.2222222222222222
+    },
+    {
+      "landingPage": "/agenda",
+      "sessions": 14,
+      "engagementRate": 0.8571428571428571,
+      "bounceRate": 0.14285714285714285
+    },
+    {
+      "landingPage": "/agenda/fin-de-ano",
+      "sessions": 14,
+      "engagementRate": 0.8571428571428571,
+      "bounceRate": 0.14285714285714285
     },
     {
       "landingPage": "/agenda/gratis",
@@ -725,34 +735,40 @@
       "bounceRate": 0.14285714285714285
     },
     {
-      "landingPage": "/agenda/fin-de-ano",
-      "sessions": 13,
-      "engagementRate": 0.8461538461538461,
-      "bounceRate": 0.15384615384615385
-    },
-    {
       "landingPage": "(not set)",
       "sessions": 12,
       "engagementRate": 0.16666666666666666,
       "bounceRate": 0.8333333333333334
     },
     {
-      "landingPage": "/agenda",
-      "sessions": 12,
-      "engagementRate": 0.9166666666666666,
-      "bounceRate": 0.08333333333333333
-    },
-    {
       "landingPage": "/agenda/enero-2027",
-      "sessions": 9,
-      "engagementRate": 0.7777777777777778,
-      "bounceRate": 0.2222222222222222
+      "sessions": 12,
+      "engagementRate": 0.75,
+      "bounceRate": 0.25
     },
     {
       "landingPage": "/agenda/este-finde",
+      "sessions": 11,
+      "engagementRate": 1,
+      "bounceRate": 0
+    },
+    {
+      "landingPage": "/agenda/nochebuena",
+      "sessions": 9,
+      "engagementRate": 0.8888888888888888,
+      "bounceRate": 0.1111111111111111
+    },
+    {
+      "landingPage": "/agenda/navidad",
       "sessions": 8,
       "engagementRate": 1,
       "bounceRate": 0
+    },
+    {
+      "landingPage": "",
+      "sessions": 7,
+      "engagementRate": 0.14285714285714285,
+      "bounceRate": 0.8571428571428571
     },
     {
       "landingPage": "/agenda/cur-corporum-solidorum-cierre-nora-fisch",
@@ -773,7 +789,7 @@
       "bounceRate": 0.2
     },
     {
-      "landingPage": "/agenda/navidad",
+      "landingPage": "/agenda/ano-nuevo",
       "sessions": 4,
       "engagementRate": 1,
       "bounceRate": 0
@@ -795,6 +811,12 @@
       "sessions": 4,
       "engagementRate": 1,
       "bounceRate": 0
+    },
+    {
+      "landingPage": "/buscar",
+      "sessions": 4,
+      "engagementRate": 0.5,
+      "bounceRate": 0.5
     },
     {
       "landingPage": "/lugares",
@@ -849,92 +871,73 @@
       "sessions": 3,
       "engagementRate": 0.6666666666666666,
       "bounceRate": 0.3333333333333333
-    },
-    {
-      "landingPage": "/agenda/finde-9-y-10-de-enero",
-      "sessions": 3,
-      "engagementRate": 0.6666666666666666,
-      "bounceRate": 0.3333333333333333
-    },
-    {
-      "landingPage": "/blog/things-to-do-in-buenos-aires-in-december",
-      "sessions": 3,
-      "engagementRate": 1,
-      "bounceRate": 0
-    },
-    {
-      "landingPage": "/buscar",
-      "sessions": 3,
-      "engagementRate": 0.3333333333333333,
-      "bounceRate": 0.6666666666666666
-    },
-    {
-      "landingPage": "/lugares/fundacion-beethoven",
-      "sessions": 3,
-      "engagementRate": 0.6666666666666666,
-      "bounceRate": 0.3333333333333333
     }
   ],
   "events": [
     {
       "eventName": "page_view",
-      "eventCount": 1867,
-      "totalUsers": 460
+      "eventCount": 2007,
+      "totalUsers": 507
     },
     {
       "eventName": "albus",
-      "eventCount": 716,
-      "totalUsers": 202
+      "eventCount": 900,
+      "totalUsers": 243
     },
     {
       "eventName": "session_start",
-      "eventCount": 598,
-      "totalUsers": 459
+      "eventCount": 649,
+      "totalUsers": 506
     },
     {
       "eventName": "first_visit",
-      "eventCount": 459,
-      "totalUsers": 459
+      "eventCount": 506,
+      "totalUsers": 506
     },
     {
       "eventName": "user_engagement",
-      "eventCount": 345,
-      "totalUsers": 277
+      "eventCount": 373,
+      "totalUsers": 305
     },
     {
       "eventName": "scroll",
-      "eventCount": 281,
-      "totalUsers": 180
+      "eventCount": 303,
+      "totalUsers": 198
     },
     {
       "eventName": "select_content",
-      "eventCount": 83,
-      "totalUsers": 37
+      "eventCount": 106,
+      "totalUsers": 46
     },
     {
       "eventName": "filtro",
-      "eventCount": 72,
-      "totalUsers": 31
+      "eventCount": 94,
+      "totalUsers": 41
     },
     {
       "eventName": "explore",
-      "eventCount": 65,
-      "totalUsers": 31
-    },
-    {
-      "eventName": "nav",
-      "eventCount": 48,
-      "totalUsers": 20
+      "eventCount": 70,
+      "totalUsers": 34
     },
     {
       "eventName": "click",
-      "eventCount": 47,
-      "totalUsers": 30
+      "eventCount": 54,
+      "totalUsers": 33
+    },
+    {
+      "eventName": "nav",
+      "eventCount": 49,
+      "totalUsers": 21
     },
     {
       "eventName": "blog_read_50",
-      "eventCount": 27,
-      "totalUsers": 26
+      "eventCount": 29,
+      "totalUsers": 28
+    },
+    {
+      "eventName": "ticket_click",
+      "eventCount": 23,
+      "totalUsers": 15
     },
     {
       "eventName": "generate_plans",
@@ -942,24 +945,19 @@
       "totalUsers": 10
     },
     {
-      "eventName": "ticket_click",
-      "eventCount": 17,
-      "totalUsers": 12
-    },
-    {
       "eventName": "weather_pick",
       "eventCount": 14,
       "totalUsers": 2
     },
     {
+      "eventName": "site_search",
+      "eventCount": 10,
+      "totalUsers": 4
+    },
+    {
       "eventName": "blog_read_100",
       "eventCount": 9,
       "totalUsers": 9
-    },
-    {
-      "eventName": "site_search",
-      "eventCount": 9,
-      "totalUsers": 3
     },
     {
       "eventName": "cerca",
@@ -978,13 +976,13 @@
     },
     {
       "eventName": "compartir_whatsapp",
-      "eventCount": 6,
-      "totalUsers": 6
+      "eventCount": 7,
+      "totalUsers": 7
     },
     {
       "eventName": "share",
-      "eventCount": 6,
-      "totalUsers": 6
+      "eventCount": 7,
+      "totalUsers": 7
     },
     {
       "eventName": "toc_click",
@@ -992,14 +990,14 @@
       "totalUsers": 6
     },
     {
-      "eventName": "gallery_open",
+      "eventName": "directions_click",
       "eventCount": 5,
       "totalUsers": 5
     },
     {
-      "eventName": "directions_click",
-      "eventCount": 4,
-      "totalUsers": 4
+      "eventName": "gallery_open",
+      "eventCount": 5,
+      "totalUsers": 5
     },
     {
       "eventName": "quiz",
@@ -1080,13 +1078,13 @@
   "devices": [
     {
       "deviceCategory": "mobile",
-      "activeUsers": 324,
-      "engagementRate": 0.8096330275229358
+      "activeUsers": 360,
+      "engagementRate": 0.8126315789473684
     },
     {
       "deviceCategory": "desktop",
-      "activeUsers": 142,
-      "engagementRate": 0.7318435754189944
+      "activeUsers": 153,
+      "engagementRate": 0.743455497382199
     },
     {
       "deviceCategory": "tablet",
@@ -1097,74 +1095,74 @@
   "channels": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 356,
-      "engagementRate": 0.7837078651685393
+      "sessions": 386,
+      "engagementRate": 0.7953367875647669
     },
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 185,
-      "engagementRate": 0.7891891891891892
+      "sessions": 189,
+      "engagementRate": 0.7777777777777778
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
-      "sessions": 45,
-      "engagementRate": 0.8444444444444444
+      "sessions": 48,
+      "engagementRate": 0.8333333333333334
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 10,
-      "engagementRate": 0.8
+      "sessions": 24,
+      "engagementRate": 0.8333333333333334
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 6,
-      "engagementRate": 0.16666666666666666
+      "sessions": 14,
+      "engagementRate": 0.07142857142857142
     }
   ],
   "channelsArgentina": [
     {
       "sessionDefaultChannelGroup": "Organic Search",
-      "sessions": 338,
-      "engagementRate": 0.7810650887573964,
-      "averageSessionDuration": 145.99594237573965,
-      "screenPageViews": 793
+      "sessions": 364,
+      "engagementRate": 0.7939560439560439,
+      "averageSessionDuration": 143.53799481868134,
+      "screenPageViews": 876
     },
     {
       "sessionDefaultChannelGroup": "Direct",
-      "sessions": 154,
-      "engagementRate": 0.8246753246753247,
-      "averageSessionDuration": 362.93462864935066,
-      "screenPageViews": 697
+      "sessions": 158,
+      "engagementRate": 0.810126582278481,
+      "averageSessionDuration": 354.0918326582278,
+      "screenPageViews": 701
     },
     {
       "sessionDefaultChannelGroup": "Organic Social",
-      "sessions": 34,
-      "engagementRate": 0.8235294117647058,
-      "averageSessionDuration": 315.5573363529412,
-      "screenPageViews": 166
+      "sessions": 37,
+      "engagementRate": 0.8108108108108109,
+      "averageSessionDuration": 304.1780877567568,
+      "screenPageViews": 185
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
-      "sessions": 9,
-      "engagementRate": 0.7777777777777778,
-      "averageSessionDuration": 68.52625766666668,
-      "screenPageViews": 33
+      "sessions": 19,
+      "engagementRate": 0.8421052631578947,
+      "averageSessionDuration": 54.704543894736844,
+      "screenPageViews": 49
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 6,
-      "engagementRate": 0.16666666666666666,
-      "averageSessionDuration": 54.42863416666666,
-      "screenPageViews": 26
+      "sessions": 12,
+      "engagementRate": 0.08333333333333333,
+      "averageSessionDuration": 76.36598533333334,
+      "screenPageViews": 32
     }
   ],
   "traffic": {
     "last7": {
       "google": {
-        "sessions": 144,
-        "engagedSessions": 110,
-        "secondsPerSession": 42,
-        "bouncePct": 24
+        "sessions": 155,
+        "engagedSessions": 126,
+        "secondsPerSession": 53,
+        "bouncePct": 19
       },
       "bing": {
         "sessions": 8,
@@ -1179,22 +1177,22 @@
         "bouncePct": 25
       },
       "ias": {
-        "sessions": 10,
-        "engagedSessions": 8,
-        "secondsPerSession": 45,
+        "sessions": 25,
+        "engagedSessions": 20,
+        "secondsPerSession": 36,
         "bouncePct": 20
       },
       "redes": {
-        "sessions": 18,
-        "engagedSessions": 15,
-        "secondsPerSession": 195,
-        "bouncePct": 17
+        "sessions": 15,
+        "engagedSessions": 13,
+        "secondsPerSession": 231,
+        "bouncePct": 13
       },
       "directo": {
-        "sessions": 48,
+        "sessions": 56,
         "engagedSessions": 29,
-        "secondsPerSession": 52,
-        "bouncePct": 40
+        "secondsPerSession": 53,
+        "bouncePct": 48
       },
       "otros": {
         "sessions": 0,
@@ -1205,10 +1203,10 @@
     },
     "prev7": {
       "google": {
-        "sessions": 79,
-        "engagedSessions": 49,
-        "secondsPerSession": 49,
-        "bouncePct": 38
+        "sessions": 83,
+        "engagedSessions": 51,
+        "secondsPerSession": 45,
+        "bouncePct": 39
       },
       "bing": {
         "sessions": 0,
@@ -1229,22 +1227,22 @@
         "bouncePct": null
       },
       "redes": {
-        "sessions": 22,
-        "engagedSessions": 19,
-        "secondsPerSession": 127,
-        "bouncePct": 14
+        "sessions": 27,
+        "engagedSessions": 22,
+        "secondsPerSession": 123,
+        "bouncePct": 19
       },
       "directo": {
-        "sessions": 46,
-        "engagedSessions": 32,
-        "secondsPerSession": 33,
+        "sessions": 37,
+        "engagedSessions": 26,
+        "secondsPerSession": 39,
         "bouncePct": 30
       },
       "otros": {
-        "sessions": 1,
-        "engagedSessions": 1,
-        "secondsPerSession": 20,
-        "bouncePct": 0
+        "sessions": 0,
+        "engagedSessions": 0,
+        "secondsPerSession": 0,
+        "bouncePct": null
       }
     }
   },
@@ -1257,9 +1255,9 @@
         "screenPageViews": 15
       },
       "instagram": {
-        "sessions": 35,
-        "engagedSessions": 31,
-        "screenPageViews": 202
+        "sessions": 38,
+        "engagedSessions": 33,
+        "screenPageViews": 221
       },
       "threads": {
         "sessions": 1,
@@ -1714,14 +1712,53 @@
         "engagedAR": 0,
         "pagesPerSession": 1,
         "avgSeconds": 9
+      },
+      {
+        "date": "2026-12-23",
+        "network": "instagram",
+        "campaign": null,
+        "content": "link_in_bio",
+        "landingPage": "/",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "sessionsAR": 1,
+        "engagedAR": 1,
+        "pagesPerSession": 4,
+        "avgSeconds": 118
+      },
+      {
+        "date": "2026-12-23",
+        "network": "instagram",
+        "campaign": null,
+        "content": "link_in_bio",
+        "landingPage": "/agenda",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "sessionsAR": 1,
+        "engagedAR": 1,
+        "pagesPerSession": 14,
+        "avgSeconds": 408
+      },
+      {
+        "date": "2026-12-23",
+        "network": "instagram",
+        "campaign": null,
+        "content": "link_in_bio",
+        "landingPage": "/agenda/categoria/musica",
+        "sessions": 1,
+        "engagedSessions": 0,
+        "sessionsAR": 1,
+        "engagedAR": 0,
+        "pagesPerSession": 1,
+        "avgSeconds": 0
       }
     ],
     "byNetworkArgentina": {
       "instagram": {
-        "sessions": 27,
-        "engagedSessions": 23,
-        "screenPageViews": 150,
-        "avgSeconds": 304
+        "sessions": 30,
+        "engagedSessions": 25,
+        "screenPageViews": 169,
+        "avgSeconds": 291
       },
       "whatsapp": {
         "sessions": 5,
@@ -1760,12 +1797,12 @@
         "temporada",
         "familia"
       ],
-      "views": 41,
-      "users": 21,
-      "blog_read_50": 10,
+      "views": 42,
+      "users": 22,
+      "blog_read_50": 11,
       "toc_click": 4,
       "blog_read_100": 3,
-      "readHalfPct": 24,
+      "readHalfPct": 26,
       "readEndPct": 7
     },
     {
@@ -1850,6 +1887,18 @@
       "views": 2,
       "users": 1,
       "readHalfPct": 0,
+      "readEndPct": 0
+    },
+    {
+      "slug": "que-hacer-en-buenos-aires-en-enero",
+      "tags": [
+        "temporada",
+        "gratis"
+      ],
+      "views": 2,
+      "users": 1,
+      "blog_read_50": 1,
+      "readHalfPct": 50,
       "readEndPct": 0
     },
     {
@@ -1966,17 +2015,17 @@
     {
       "tag": "familia",
       "posts": 3,
-      "views": 46,
+      "views": 47,
       "readEnd": 3,
-      "viewsPerPost": 15.3,
-      "readEndPct": 7
+      "viewsPerPost": 15.7,
+      "readEndPct": 6
     },
     {
       "tag": "temporada",
-      "posts": 4,
-      "views": 49,
+      "posts": 5,
+      "views": 52,
       "readEnd": 4,
-      "viewsPerPost": 12.3,
+      "viewsPerPost": 10.4,
       "readEndPct": 8
     },
     {
@@ -2005,11 +2054,11 @@
     },
     {
       "tag": "gratis",
-      "posts": 3,
-      "views": 7,
+      "posts": 4,
+      "views": 9,
       "readEnd": 1,
       "viewsPerPost": 2.3,
-      "readEndPct": 14
+      "readEndPct": 11
     },
     {
       "tag": "pareja",
@@ -2035,8 +2084,15 @@
     }
   ],
   "searchConsole": {
-    "range": "2026-11-23 a 2026-12-21",
+    "range": "2026-11-24 a 2026-12-22",
     "queries": [
+      {
+        "query": "bib gourmand buenos aires",
+        "clicks": 3,
+        "impressions": 35,
+        "ctr": 8.6,
+        "position": 6.4
+      },
       {
         "query": "que hacer el 31 de diciembre en buenos aires",
         "clicks": 3,
@@ -2052,13 +2108,6 @@
         "position": 8.1
       },
       {
-        "query": "bib gourmand buenos aires",
-        "clicks": 2,
-        "impressions": 32,
-        "ctr": 6.3,
-        "position": 6.4
-      },
-      {
         "query": "planes para el 31 de diciembre",
         "clicks": 2,
         "impressions": 7,
@@ -2068,9 +2117,9 @@
       {
         "query": "a racing palermo",
         "clicks": 1,
-        "impressions": 6,
-        "ctr": 16.7,
-        "position": 6.5
+        "impressions": 7,
+        "ctr": 14.3,
+        "position": 6.3
       },
       {
         "query": "actividades enero 2027",
@@ -2117,8 +2166,8 @@
       {
         "query": "centro cultural belgrano r",
         "clicks": 1,
-        "impressions": 9,
-        "ctr": 11.1,
+        "impressions": 11,
+        "ctr": 9.1,
         "position": 5.2
       },
       {
@@ -2131,23 +2180,30 @@
       {
         "query": "chapeaux movistar arena",
         "clicks": 1,
-        "impressions": 26,
-        "ctr": 3.8,
-        "position": 12.3
+        "impressions": 27,
+        "ctr": 3.7,
+        "position": 12.2
       },
       {
         "query": "colonia parque roca",
         "clicks": 1,
-        "impressions": 15,
-        "ctr": 6.7,
-        "position": 6.7
+        "impressions": 16,
+        "ctr": 6.3,
+        "position": 7
+      },
+      {
+        "query": "de autor",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 100,
+        "position": 6
       },
       {
         "query": "el limón ciudad autónoma de buenos aires",
         "clicks": 1,
-        "impressions": 12,
-        "ctr": 8.3,
-        "position": 8.5
+        "impressions": 15,
+        "ctr": 6.7,
+        "position": 8.3
       },
       {
         "query": "eventos 9 de enero 2027",
@@ -2157,6 +2213,13 @@
         "position": 3
       },
       {
+        "query": "eventos enero 2027",
+        "clicks": 1,
+        "impressions": 4,
+        "ctr": 25,
+        "position": 4.5
+      },
+      {
         "query": "feria libros plaza italia",
         "clicks": 1,
         "impressions": 2,
@@ -2164,11 +2227,25 @@
         "position": 11.5
       },
       {
+        "query": "fotos de strummer bar",
+        "clicks": 1,
+        "impressions": 6,
+        "ctr": 16.7,
+        "position": 10
+      },
+      {
         "query": "hedwig argentina",
         "clicks": 1,
         "impressions": 3,
         "ctr": 33.3,
         "position": 9.7
+      },
+      {
+        "query": "la bumm",
+        "clicks": 1,
+        "impressions": 3,
+        "ctr": 33.3,
+        "position": 6.7
       },
       {
         "query": "la pater",
@@ -2180,16 +2257,16 @@
       {
         "query": "las cañitas buenos aires como llegar",
         "clicks": 1,
-        "impressions": 4,
-        "ctr": 25,
-        "position": 4.8
+        "impressions": 7,
+        "ctr": 14.3,
+        "position": 6.1
       },
       {
         "query": "melian calle",
         "clicks": 1,
-        "impressions": 3,
-        "ctr": 33.3,
-        "position": 6.7
+        "impressions": 5,
+        "ctr": 20,
+        "position": 7
       },
       {
         "query": "miracle trio",
@@ -2201,9 +2278,9 @@
       {
         "query": "parque indoamericano",
         "clicks": 1,
-        "impressions": 21,
-        "ctr": 4.8,
-        "position": 11
+        "impressions": 23,
+        "ctr": 4.3,
+        "position": 10.9
       },
       {
         "query": "pileta parque sarmiento 2027",
@@ -2215,9 +2292,9 @@
       {
         "query": "pileta polideportivo martin fierro",
         "clicks": 1,
-        "impressions": 7,
-        "ctr": 14.3,
-        "position": 9.9
+        "impressions": 8,
+        "ctr": 12.5,
+        "position": 11.9
       },
       {
         "query": "piletas en buenos aires para pasar el día",
@@ -2236,9 +2313,9 @@
       {
         "query": "plaza toscaneras",
         "clicks": 1,
-        "impressions": 10,
-        "ctr": 10,
-        "position": 8.3
+        "impressions": 11,
+        "ctr": 9.1,
+        "position": 8.4
       },
       {
         "query": "plaza villa pueyrredon",
@@ -2271,9 +2348,9 @@
       {
         "query": "restaurante aramburu",
         "clicks": 1,
-        "impressions": 1,
-        "ctr": 100,
-        "position": 23
+        "impressions": 2,
+        "ctr": 50,
+        "position": 20.5
       },
       {
         "query": "sabado 12 de diciembre",
@@ -2360,6 +2437,13 @@
         "position": 5
       },
       {
+        "query": "3 cafe",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
         "query": "3 days in buenos aires",
         "clicks": 0,
         "impressions": 1,
@@ -2390,9 +2474,9 @@
       {
         "query": "70 30 bar recoleta",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 6,
         "ctr": 0,
-        "position": 10.2
+        "position": 10.8
       },
       {
         "query": "70 30 nuñez",
@@ -2670,9 +2754,9 @@
       {
         "query": "a raja cincha",
         "clicks": 0,
-        "impressions": 13,
+        "impressions": 14,
         "ctr": 0,
-        "position": 9.5
+        "position": 9.6
       },
       {
         "query": "a raja cincha parrilla",
@@ -2743,6 +2827,13 @@
         "impressions": 5,
         "ctr": 0,
         "position": 9
+      },
+      {
+        "query": "acid bar",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 6
       },
       {
         "query": "acido buenos aires",
@@ -2831,9 +2922,16 @@
       {
         "query": "actividades en el hipodromo de palermo",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 8,
         "ctr": 0,
-        "position": 45.6
+        "position": 47.5
+      },
+      {
+        "query": "actividades en enero 2027",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
       },
       {
         "query": "actividades en palermo",
@@ -2859,9 +2957,9 @@
       {
         "query": "actividades familiares",
         "clicks": 0,
-        "impressions": 6,
+        "impressions": 7,
         "ctr": 0,
-        "position": 36.8
+        "position": 37.1
       },
       {
         "query": "actividades gobierno de la ciudad hoy",
@@ -2950,9 +3048,9 @@
       {
         "query": "acuña de figueroa 1030",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 32
+        "position": 21.5
       },
       {
         "query": "addicted shore near me",
@@ -3006,9 +3104,9 @@
       {
         "query": "aeropark",
         "clicks": 0,
-        "impressions": 8,
+        "impressions": 10,
         "ctr": 0,
-        "position": 14.9
+        "position": 15.3
       },
       {
         "query": "aeropark argentina",
@@ -3046,11 +3144,25 @@
         "position": 13.3
       },
       {
+        "query": "aeropark glh",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
+      },
+      {
         "query": "afraid summer near me",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 9
+      },
+      {
+        "query": "after santa",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
       },
       {
         "query": "agarrate catalina argentina 2026",
@@ -3195,9 +3307,9 @@
       {
         "query": "ahora buenos aires",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 12,
         "ctr": 0,
-        "position": 10.1
+        "position": 9.8
       },
       {
         "query": "ahora restaurante",
@@ -3230,16 +3342,23 @@
       {
         "query": "ajo negro buenos aires",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 9
+        "position": 19
+      },
+      {
+        "query": "ajo negro restaurante",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 8.5
       },
       {
         "query": "al fondo bar",
         "clicks": 0,
-        "impressions": 255,
+        "impressions": 325,
         "ctr": 0,
-        "position": 8.3
+        "position": 8.4
       },
       {
         "query": "al fondo bar fotos",
@@ -3251,9 +3370,9 @@
       {
         "query": "al fondo bar nuñez",
         "clicks": 0,
-        "impressions": 18,
+        "impressions": 19,
         "ctr": 0,
-        "position": 9.2
+        "position": 9.3
       },
       {
         "query": "al fondo hay sitio bar",
@@ -3366,92 +3485,29 @@
         "impressions": 1,
         "ctr": 0,
         "position": 19
-      },
-      {
-        "query": "almagna",
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "position": 8.3
-      },
-      {
-        "query": "almagro bares",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 12
-      },
-      {
-        "query": "alparamis",
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "position": 16.5
-      },
-      {
-        "query": "alparamis desfile",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "query": "alparamis horario",
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "position": 8.5
-      },
-      {
-        "query": "alparamis horarios",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "query": "alparamis rosedal",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 11
-      },
-      {
-        "query": "alquiler de juegos de mesa",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 30
-      },
-      {
-        "query": "altar cafe",
-        "clicks": 0,
-        "impressions": 14,
-        "ctr": 0,
-        "position": 8.2
-      },
-      {
-        "query": "altar cafe caballito",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 7
       }
     ],
     "pages": [
       {
         "page": "https://www.chehagamos.com/agenda/feriado-8-de-diciembre",
         "clicks": 70,
-        "impressions": 1243,
+        "impressions": 1245,
         "ctr": 5.6,
         "position": 8.4
       },
       {
         "page": "https://www.chehagamos.com/blog/piletas-en-buenos-aires-para-pasar-el-dia",
         "clicks": 19,
-        "impressions": 690,
-        "ctr": 2.8,
+        "impressions": 755,
+        "ctr": 2.5,
         "position": 8.7
+      },
+      {
+        "page": "https://www.chehagamos.com/",
+        "clicks": 12,
+        "impressions": 108,
+        "ctr": 11.1,
+        "position": 14
       },
       {
         "page": "https://www.chehagamos.com/agenda/fin-de-ano",
@@ -3461,88 +3517,81 @@
         "position": 6.1
       },
       {
-        "page": "https://www.chehagamos.com/",
-        "clicks": 11,
-        "impressions": 96,
-        "ctr": 11.5,
-        "position": 12.3
-      },
-      {
         "page": "https://www.chehagamos.com/agenda/gratis",
         "clicks": 10,
-        "impressions": 278,
-        "ctr": 3.6,
-        "position": 8.9
+        "impressions": 285,
+        "ctr": 3.5,
+        "position": 9.5
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/enero-2027",
+        "clicks": 9,
+        "impressions": 116,
+        "ctr": 7.8,
+        "position": 5.5
       },
       {
         "page": "https://www.chehagamos.com/agenda/diciembre-2026",
         "clicks": 7,
-        "impressions": 357,
-        "ctr": 2,
-        "position": 8.3
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/enero-2027",
-        "clicks": 7,
-        "impressions": 78,
-        "ctr": 9,
-        "position": 5.2
+        "impressions": 374,
+        "ctr": 1.9,
+        "position": 8.5
       },
       {
         "page": "https://www.chehagamos.com/agenda/este-finde",
-        "clicks": 6,
-        "impressions": 267,
-        "ctr": 2.2,
+        "clicks": 7,
+        "impressions": 288,
+        "ctr": 2.4,
         "position": 9.2
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-mercado-navideno-parque-patricios-2026",
         "clicks": 5,
-        "impressions": 220,
-        "ctr": 2.3,
-        "position": 8
+        "impressions": 249,
+        "ctr": 2,
+        "position": 8.1
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-paseo-de-navidad-plaza-sicilia-2026",
         "clicks": 5,
-        "impressions": 41,
-        "ctr": 12.2,
-        "position": 5.2
+        "impressions": 42,
+        "ctr": 11.9,
+        "position": 5.3
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/bib-gourmand-buenos-aires",
+        "clicks": 5,
+        "impressions": 109,
+        "ctr": 4.6,
+        "position": 9
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-random-navidad-centro-galicia-2026",
         "clicks": 4,
-        "impressions": 30,
-        "ctr": 13.3,
-        "position": 6.4
-      },
-      {
-        "page": "https://www.chehagamos.com/blog/bib-gourmand-buenos-aires",
-        "clicks": 4,
-        "impressions": 104,
-        "ctr": 3.8,
-        "position": 9.1
+        "impressions": 31,
+        "ctr": 12.9,
+        "position": 6.5
       },
       {
         "page": "https://www.chehagamos.com/planes/palermo-lluvia",
         "clicks": 4,
-        "impressions": 44,
-        "ctr": 9.1,
-        "position": 7.1
+        "impressions": 48,
+        "ctr": 8.3,
+        "position": 7
       },
       {
         "page": "https://www.chehagamos.com/planes/recoleta-de-noche",
         "clicks": 4,
-        "impressions": 78,
+        "impressions": 79,
         "ctr": 5.1,
         "position": 11.1
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-brunch-navidad-ano-nuevo-alvear-2026",
         "clicks": 3,
-        "impressions": 20,
-        "ctr": 15,
-        "position": 6.3
+        "impressions": 22,
+        "ctr": 13.6,
+        "position": 6.2
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-feria-kawaii-navidena-colegio-san-jose-2026",
@@ -3554,9 +3603,16 @@
       {
         "page": "https://www.chehagamos.com/agenda/finde-9-y-10-de-enero",
         "clicks": 3,
-        "impressions": 22,
-        "ctr": 13.6,
-        "position": 3.5
+        "impressions": 23,
+        "ctr": 13,
+        "position": 3.4
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/navidad",
+        "clicks": 3,
+        "impressions": 161,
+        "ctr": 1.9,
+        "position": 8.5
       },
       {
         "page": "https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
@@ -3564,6 +3620,13 @@
         "impressions": 165,
         "ctr": 1.8,
         "position": 9.2
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/ano-nuevo",
+        "clicks": 2,
+        "impressions": 56,
+        "ctr": 3.6,
+        "position": 11.8
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-corporum-solidorum-cierre-nora-fisch",
@@ -3575,8 +3638,8 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-fiestas-palacio-duhau-2026",
         "clicks": 2,
-        "impressions": 77,
-        "ctr": 2.6,
+        "impressions": 83,
+        "ctr": 2.4,
         "position": 9.6
       },
       {
@@ -3589,23 +3652,16 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-nochebuena-navidad-four-seasons-2026",
         "clicks": 2,
-        "impressions": 92,
+        "impressions": 93,
         "ctr": 2.2,
-        "position": 8.4
+        "position": 8.3
       },
       {
         "page": "https://www.chehagamos.com/agenda/finde-23-y-24-de-enero",
         "clicks": 2,
-        "impressions": 7,
-        "ctr": 28.6,
-        "position": 7.6
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/navidad",
-        "clicks": 2,
-        "impressions": 138,
-        "ctr": 1.4,
-        "position": 8.5
+        "impressions": 8,
+        "ctr": 25,
+        "position": 7.4
       },
       {
         "page": "https://www.chehagamos.com/agenda/pl-1f4v0h0",
@@ -3617,7 +3673,7 @@
       {
         "page": "https://www.chehagamos.com/agenda/tba-1amf7xu",
         "clicks": 2,
-        "impressions": 506,
+        "impressions": 509,
         "ctr": 0.4,
         "position": 9.2
       },
@@ -3638,51 +3694,51 @@
       {
         "page": "https://www.chehagamos.com/escapadas/san-vicente",
         "clicks": 2,
-        "impressions": 26,
-        "ctr": 7.7,
-        "position": 13.5
+        "impressions": 27,
+        "ctr": 7.4,
+        "position": 13.4
       },
       {
         "page": "https://www.chehagamos.com/lugares/avenida-melian-belgrano-r",
         "clicks": 2,
-        "impressions": 250,
-        "ctr": 0.8,
-        "position": 7.7
+        "impressions": 277,
+        "ctr": 0.7,
+        "position": 7.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/casa-chillado-biaus",
         "clicks": 2,
-        "impressions": 115,
+        "impressions": 118,
         "ctr": 1.7,
         "position": 7.4
       },
       {
+        "page": "https://www.chehagamos.com/lugares/cimino-r",
+        "clicks": 2,
+        "impressions": 86,
+        "ctr": 2.3,
+        "position": 9.8
+      },
+      {
         "page": "https://www.chehagamos.com/lugares/plaza-mafalda",
         "clicks": 2,
-        "impressions": 105,
-        "ctr": 1.9,
-        "position": 9.5
+        "impressions": 115,
+        "ctr": 1.7,
+        "position": 9.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/the-hole",
         "clicks": 2,
-        "impressions": 101,
-        "ctr": 2,
-        "position": 18.4
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/ano-nuevo",
-        "clicks": 1,
-        "impressions": 52,
+        "impressions": 104,
         "ctr": 1.9,
-        "position": 12.3
+        "position": 18
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-ale-sergi-crobar-2026-12-26",
         "clicks": 1,
-        "impressions": 17,
-        "ctr": 5.9,
-        "position": 7.2
+        "impressions": 19,
+        "ctr": 5.3,
+        "position": 7.1
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-angela-torres-movistar-arena-2026",
@@ -3720,6 +3776,13 @@
         "position": 8.7
       },
       {
+        "page": "https://www.chehagamos.com/agenda/cur-candlelight-charly-aca",
+        "clicks": 1,
+        "impressions": 25,
+        "ctr": 4,
+        "position": 8
+      },
+      {
         "page": "https://www.chehagamos.com/agenda/cur-candlelight-clasicos-rock-aca",
         "clicks": 1,
         "impressions": 8,
@@ -3729,23 +3792,23 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-chapeaux-movistar-arena-2027",
         "clicks": 1,
-        "impressions": 75,
+        "impressions": 76,
         "ctr": 1.3,
         "position": 10.5
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-colonia-verano-2027-parque-roca",
         "clicks": 1,
-        "impressions": 46,
-        "ctr": 2.2,
-        "position": 7.9
+        "impressions": 49,
+        "ctr": 2,
+        "position": 8
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-colonia-verano-2027-polideportivo-avellaneda",
         "clicks": 1,
-        "impressions": 25,
-        "ctr": 4,
-        "position": 9.4
+        "impressions": 26,
+        "ctr": 3.8,
+        "position": 9.2
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-colonia-verano-2027-polideportivo-chacabuco",
@@ -3806,9 +3869,9 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-estelares-constelacion-de-canciones-trastienda",
         "clicks": 1,
-        "impressions": 2,
-        "ctr": 50,
-        "position": 8
+        "impressions": 3,
+        "ctr": 33.3,
+        "position": 10.3
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-feria-de-mataderos-20-dic-2026",
@@ -3820,16 +3883,16 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-feria-de-mataderos-27-dic-2026",
         "clicks": 1,
-        "impressions": 4,
-        "ctr": 25,
-        "position": 4.8
+        "impressions": 8,
+        "ctr": 12.5,
+        "position": 4.3
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-fernandez-fierro-caff-19-dic",
         "clicks": 1,
-        "impressions": 7,
-        "ctr": 14.3,
-        "position": 10.3
+        "impressions": 8,
+        "ctr": 12.5,
+        "position": 10.1
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-fiesta-fa-c-art-media-2026",
@@ -3848,23 +3911,30 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-fin-de-ano-alvear-palace-2026",
         "clicks": 1,
-        "impressions": 67,
-        "ctr": 1.5,
-        "position": 9.1
+        "impressions": 69,
+        "ctr": 1.4,
+        "position": 9.2
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-fin-de-ano-faena-masquerade-2026",
         "clicks": 1,
-        "impressions": 13,
-        "ctr": 7.7,
-        "position": 7
+        "impressions": 15,
+        "ctr": 6.7,
+        "position": 7.5
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-fin-de-ano-madero-tango-2026",
         "clicks": 1,
-        "impressions": 70,
+        "impressions": 73,
         "ctr": 1.4,
-        "position": 10
+        "position": 10.3
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/cur-gala-enchantee-fin-de-ano-reconquista-2026",
+        "clicks": 1,
+        "impressions": 20,
+        "ctr": 5,
+        "position": 7.1
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-jaf-cafe-berlin",
@@ -3883,7 +3953,7 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-mercado-navideno-parque-centenario-2026",
         "clicks": 1,
-        "impressions": 156,
+        "impressions": 165,
         "ctr": 0.6,
         "position": 9.4
       },
@@ -3904,9 +3974,16 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-nochebuena-nh-lancaster-2026",
         "clicks": 1,
-        "impressions": 18,
-        "ctr": 5.6,
-        "position": 6.8
+        "impressions": 20,
+        "ctr": 5,
+        "position": 6.4
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/cur-recorrido-futbol-casco-historico-2026",
+        "clicks": 1,
+        "impressions": 5,
+        "ctr": 20,
+        "position": 6
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-red-bull-rodando-buenos-aires-2026",
@@ -3925,9 +4002,9 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-tango-piazzolla",
         "clicks": 1,
-        "impressions": 16,
-        "ctr": 6.3,
-        "position": 11.1
+        "impressions": 18,
+        "ctr": 5.6,
+        "position": 11.7
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-vigilia-di-natale-cucina-donore-2026",
@@ -3944,11 +4021,18 @@
         "position": 6
       },
       {
+        "page": "https://www.chehagamos.com/agenda/finde-16-y-17-de-enero",
+        "clicks": 1,
+        "impressions": 9,
+        "ctr": 11.1,
+        "position": 3.1
+      },
+      {
         "page": "https://www.chehagamos.com/agenda/nochebuena",
         "clicks": 1,
-        "impressions": 28,
-        "ctr": 3.6,
-        "position": 7.6
+        "impressions": 29,
+        "ctr": 3.4,
+        "position": 7.7
       },
       {
         "page": "https://www.chehagamos.com/agenda/tba-1ehvya8",
@@ -4009,16 +4093,23 @@
       {
         "page": "https://www.chehagamos.com/agenda/teatrina-1gm810x",
         "clicks": 1,
-        "impressions": 4,
-        "ctr": 25,
-        "position": 6.8
+        "impressions": 5,
+        "ctr": 20,
+        "position": 7
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/teatrina-1u12yus",
+        "clicks": 1,
+        "impressions": 5,
+        "ctr": 20,
+        "position": 2.4
       },
       {
         "page": "https://www.chehagamos.com/agenda/teatrina-cydeet",
         "clicks": 1,
-        "impressions": 1,
-        "ctr": 100,
-        "position": 14
+        "impressions": 2,
+        "ctr": 50,
+        "position": 19
       },
       {
         "page": "https://www.chehagamos.com/agenda/teatrina-h606cg",
@@ -4026,6 +4117,20 @@
         "impressions": 1,
         "ctr": 100,
         "position": 2
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/teatrina-s4cvjy",
+        "clicks": 1,
+        "impressions": 6,
+        "ctr": 16.7,
+        "position": 7.5
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/venti-2qs9ik",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 100,
+        "position": 20
       },
       {
         "page": "https://www.chehagamos.com/agenda/zona/norte",
@@ -4051,16 +4156,16 @@
       {
         "page": "https://www.chehagamos.com/blog/bodegones-de-buenos-aires",
         "clicks": 1,
-        "impressions": 46,
-        "ctr": 2.2,
-        "position": 13.2
+        "impressions": 52,
+        "ctr": 1.9,
+        "position": 14.3
       },
       {
         "page": "https://www.chehagamos.com/blog/playas-y-rios-cerca-de-buenos-aires",
         "clicks": 1,
-        "impressions": 149,
-        "ctr": 0.7,
-        "position": 10.2
+        "impressions": 169,
+        "ctr": 0.6,
+        "position": 10.6
       },
       {
         "page": "https://www.chehagamos.com/blog/que-hacer-en-san-telmo",
@@ -4072,9 +4177,9 @@
       {
         "page": "https://www.chehagamos.com/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
         "clicks": 1,
-        "impressions": 113,
-        "ctr": 0.9,
-        "position": 6.9
+        "impressions": 131,
+        "ctr": 0.8,
+        "position": 6.6
       },
       {
         "page": "https://www.chehagamos.com/blog/things-to-do-in-buenos-aires-in-december",
@@ -4086,16 +4191,16 @@
       {
         "page": "https://www.chehagamos.com/contacto",
         "clicks": 1,
-        "impressions": 4,
-        "ctr": 25,
-        "position": 7.5
+        "impressions": 5,
+        "ctr": 20,
+        "position": 6.4
       },
       {
         "page": "https://www.chehagamos.com/en",
         "clicks": 1,
-        "impressions": 41,
-        "ctr": 2.4,
-        "position": 22
+        "impressions": 43,
+        "ctr": 2.3,
+        "position": 21.4
       },
       {
         "page": "https://www.chehagamos.com/en/places/teatro-politeama",
@@ -4114,9 +4219,9 @@
       {
         "page": "https://www.chehagamos.com/familia",
         "clicks": 1,
-        "impressions": 36,
-        "ctr": 2.8,
-        "position": 35.6
+        "impressions": 40,
+        "ctr": 2.5,
+        "position": 34.7
       },
       {
         "page": "https://www.chehagamos.com/hoy/retiro",
@@ -4128,44 +4233,44 @@
       {
         "page": "https://www.chehagamos.com/ideas/equipos",
         "clicks": 1,
-        "impressions": 29,
-        "ctr": 3.4,
-        "position": 23.4
+        "impressions": 31,
+        "ctr": 3.2,
+        "position": 25.6
       },
       {
         "page": "https://www.chehagamos.com/lugares/a-racing-palermo",
         "clicks": 1,
-        "impressions": 34,
+        "impressions": 35,
         "ctr": 2.9,
         "position": 7.9
       },
       {
         "page": "https://www.chehagamos.com/lugares/aramburu",
         "clicks": 1,
-        "impressions": 48,
-        "ctr": 2.1,
-        "position": 18
+        "impressions": 51,
+        "ctr": 2,
+        "position": 19.1
       },
       {
         "page": "https://www.chehagamos.com/lugares/autodromo-galvez",
         "clicks": 1,
-        "impressions": 186,
+        "impressions": 193,
         "ctr": 0.5,
-        "position": 12.2
+        "position": 12.1
       },
       {
         "page": "https://www.chehagamos.com/lugares/bar-conde",
         "clicks": 1,
-        "impressions": 8,
-        "ctr": 12.5,
-        "position": 10.9
+        "impressions": 12,
+        "ctr": 8.3,
+        "position": 10.3
       },
       {
         "page": "https://www.chehagamos.com/lugares/barrio-boliviano-liniers",
         "clicks": 1,
-        "impressions": 70,
-        "ctr": 1.4,
-        "position": 7.7
+        "impressions": 76,
+        "ctr": 1.3,
+        "position": 7.9
       },
       {
         "page": "https://www.chehagamos.com/lugares/cafe-plaza-caballito",
@@ -4177,30 +4282,30 @@
       {
         "page": "https://www.chehagamos.com/lugares/cc-belgrano-r",
         "clicks": 1,
-        "impressions": 21,
-        "ctr": 4.8,
-        "position": 8
+        "impressions": 24,
+        "ctr": 4.2,
+        "position": 7.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/cc-cepna",
         "clicks": 1,
-        "impressions": 6,
-        "ctr": 16.7,
-        "position": 5.5
+        "impressions": 7,
+        "ctr": 14.3,
+        "position": 9.3
       },
       {
         "page": "https://www.chehagamos.com/lugares/cc-discepolin",
         "clicks": 1,
-        "impressions": 17,
-        "ctr": 5.9,
+        "impressions": 18,
+        "ctr": 5.6,
         "position": 6.2
       },
       {
         "page": "https://www.chehagamos.com/lugares/cc-el-taller",
         "clicks": 1,
-        "impressions": 20,
-        "ctr": 5,
-        "position": 9.2
+        "impressions": 21,
+        "ctr": 4.8,
+        "position": 9
       },
       {
         "page": "https://www.chehagamos.com/lugares/cc-julio-cortazar",
@@ -4212,79 +4317,72 @@
       {
         "page": "https://www.chehagamos.com/lugares/cc-la-paternal",
         "clicks": 1,
-        "impressions": 23,
-        "ctr": 4.3,
-        "position": 7.5
+        "impressions": 27,
+        "ctr": 3.7,
+        "position": 8
       },
       {
         "page": "https://www.chehagamos.com/lugares/cc-lola-mora",
         "clicks": 1,
-        "impressions": 28,
-        "ctr": 3.6,
-        "position": 7.7
-      },
-      {
-        "page": "https://www.chehagamos.com/lugares/cimino-r",
-        "clicks": 1,
-        "impressions": 78,
-        "ctr": 1.3,
-        "position": 9.7
+        "impressions": 35,
+        "ctr": 2.9,
+        "position": 7.6
       },
       {
         "page": "https://www.chehagamos.com/lugares/clorindo",
         "clicks": 1,
-        "impressions": 62,
-        "ctr": 1.6,
+        "impressions": 70,
+        "ctr": 1.4,
         "position": 9
       },
       {
         "page": "https://www.chehagamos.com/lugares/don-zoilo",
         "clicks": 1,
-        "impressions": 46,
-        "ctr": 2.2,
-        "position": 13.3
+        "impressions": 50,
+        "ctr": 2,
+        "position": 13
       },
       {
         "page": "https://www.chehagamos.com/lugares/el-limon",
         "clicks": 1,
-        "impressions": 29,
-        "ctr": 3.4,
+        "impressions": 33,
+        "ctr": 3,
         "position": 8.7
       },
       {
         "page": "https://www.chehagamos.com/lugares/feria-plaza-italia-libros",
         "clicks": 1,
-        "impressions": 17,
-        "ctr": 5.9,
-        "position": 9.8
+        "impressions": 21,
+        "ctr": 4.8,
+        "position": 9.5
       },
       {
         "page": "https://www.chehagamos.com/lugares/jobs-bar-palermo",
         "clicks": 1,
-        "impressions": 83,
-        "ctr": 1.2,
-        "position": 11.3
+        "impressions": 92,
+        "ctr": 1.1,
+        "position": 11.6
       },
       {
         "page": "https://www.chehagamos.com/lugares/la-board-game-house",
         "clicks": 1,
-        "impressions": 77,
+        "impressions": 79,
         "ctr": 1.3,
-        "position": 11.6
+        "position": 11.7
       },
       {
         "page": "https://www.chehagamos.com/lugares/marcelo-restaurante",
         "clicks": 1,
-        "impressions": 55,
-        "ctr": 1.8,
-        "position": 12.5
+        "impressions": 67,
+        "ctr": 1.5,
+        "position": 13.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/margen-del-mundo-museo-periodismo",
         "clicks": 1,
-        "impressions": 2,
-        "ctr": 50,
-        "position": 5.5
+        "impressions": 6,
+        "ctr": 16.7,
+        "position": 9.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/museo-fotografico-simik",
@@ -4296,63 +4394,70 @@
       {
         "page": "https://www.chehagamos.com/lugares/oak-bar",
         "clicks": 1,
-        "impressions": 14,
-        "ctr": 7.1,
-        "position": 7.6
+        "impressions": 16,
+        "ctr": 6.3,
+        "position": 9.9
       },
       {
         "page": "https://www.chehagamos.com/lugares/open-park-land",
         "clicks": 1,
-        "impressions": 627,
-        "ctr": 0.2,
+        "impressions": 746,
+        "ctr": 0.1,
         "position": 11.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/parque-indoamericano",
         "clicks": 1,
-        "impressions": 200,
+        "impressions": 213,
         "ctr": 0.5,
-        "position": 8.5
+        "position": 8.6
       },
       {
         "page": "https://www.chehagamos.com/lugares/pena-casa-de-la-cultura",
         "clicks": 1,
-        "impressions": 12,
-        "ctr": 8.3,
-        "position": 5.3
+        "impressions": 13,
+        "ctr": 7.7,
+        "position": 5.8
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/plaza-armenia",
+        "clicks": 1,
+        "impressions": 72,
+        "ctr": 1.4,
+        "position": 10.5
       },
       {
         "page": "https://www.chehagamos.com/lugares/plaza-de-la-estacion-villa-pueyrredon",
         "clicks": 1,
-        "impressions": 19,
-        "ctr": 5.3,
-        "position": 5
+        "impressions": 20,
+        "ctr": 5,
+        "position": 4.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/plaza-de-la-television",
         "clicks": 1,
-        "impressions": 30,
-        "ctr": 3.3,
+        "impressions": 32,
+        "ctr": 3.1,
         "position": 6.1
       },
       {
         "page": "https://www.chehagamos.com/lugares/plaza-las-canitas",
         "clicks": 1,
-        "impressions": 36,
-        "ctr": 2.8,
-        "position": 9.1
+        "impressions": 39,
+        "ctr": 2.6,
+        "position": 9
       },
       {
         "page": "https://www.chehagamos.com/lugares/plaza-las-toscaneras",
         "clicks": 1,
-        "impressions": 90,
-        "ctr": 1.1,
-        "position": 8.2
+        "impressions": 97,
+        "ctr": 1,
+        "position": 8.4
       },
       {
         "page": "https://www.chehagamos.com/lugares/polideportivo-colegiales",
         "clicks": 1,
-        "impressions": 70,
+        "impressions": 71,
         "ctr": 1.4,
         "position": 9.7
       },
@@ -4366,43 +4471,57 @@
       {
         "page": "https://www.chehagamos.com/lugares/polideportivo-martin-fierro",
         "clicks": 1,
-        "impressions": 100,
-        "ctr": 1,
-        "position": 10.4
+        "impressions": 106,
+        "ctr": 0.9,
+        "position": 10.6
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/polideportivo-pereyra",
+        "clicks": 1,
+        "impressions": 80,
+        "ctr": 1.3,
+        "position": 8.4
       },
       {
         "page": "https://www.chehagamos.com/lugares/rush-monte-grande",
         "clicks": 1,
-        "impressions": 95,
-        "ctr": 1.1,
-        "position": 9.6
+        "impressions": 106,
+        "ctr": 0.9,
+        "position": 9.7
       },
       {
         "page": "https://www.chehagamos.com/lugares/skatepark-mataderos",
         "clicks": 1,
-        "impressions": 38,
-        "ctr": 2.6,
-        "position": 7.8
+        "impressions": 40,
+        "ctr": 2.5,
+        "position": 7.9
       },
       {
         "page": "https://www.chehagamos.com/lugares/smart-plaza-parque-patricios",
         "clicks": 1,
-        "impressions": 50,
-        "ctr": 2,
-        "position": 9.6
+        "impressions": 53,
+        "ctr": 1.9,
+        "position": 9.7
+      },
+      {
+        "page": "https://www.chehagamos.com/lugares/strummer-bar-palermo",
+        "clicks": 1,
+        "impressions": 110,
+        "ctr": 0.9,
+        "position": 9.5
       },
       {
         "page": "https://www.chehagamos.com/lugares/the-roxy-live-palermo",
         "clicks": 1,
-        "impressions": 60,
-        "ctr": 1.7,
-        "position": 9.8
+        "impressions": 79,
+        "ctr": 1.3,
+        "position": 9.5
       },
       {
         "page": "https://www.chehagamos.com/lugares/tipo/teatros",
         "clicks": 1,
-        "impressions": 16,
-        "ctr": 6.3,
+        "impressions": 17,
+        "ctr": 5.9,
         "position": 9.5
       },
       {
@@ -4415,30 +4534,37 @@
       {
         "page": "https://www.chehagamos.com/planes/balvanera-de-noche",
         "clicks": 1,
-        "impressions": 11,
-        "ctr": 9.1,
-        "position": 8.5
+        "impressions": 12,
+        "ctr": 8.3,
+        "position": 8.7
       },
       {
         "page": "https://www.chehagamos.com/planes/belgrano-con-chicos",
         "clicks": 1,
-        "impressions": 48,
-        "ctr": 2.1,
-        "position": 8.3
+        "impressions": 54,
+        "ctr": 1.9,
+        "position": 8.2
       },
       {
         "page": "https://www.chehagamos.com/planes/belgrano-de-noche",
         "clicks": 1,
-        "impressions": 140,
+        "impressions": 153,
         "ctr": 0.7,
-        "position": 9.2
+        "position": 9.5
       },
       {
         "page": "https://www.chehagamos.com/planes/san-telmo-de-noche",
         "clicks": 1,
-        "impressions": 139,
+        "impressions": 149,
         "ctr": 0.7,
-        "position": 12.8
+        "position": 13.2
+      },
+      {
+        "page": "https://www.chehagamos.com/planes/villa-devoto-con-chicos",
+        "clicks": 1,
+        "impressions": 36,
+        "ctr": 2.8,
+        "position": 8.5
       },
       {
         "page": "https://www.chehagamos.com/planes/villa-urquiza-lluvia",
@@ -4462,11 +4588,18 @@
         "position": 1
       },
       {
+        "page": "https://chehagamos.com/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
         "page": "https://www.chehagamos.com/agenda",
         "clicks": 0,
-        "impressions": 107,
+        "impressions": 128,
         "ctr": 0,
-        "position": 33.6
+        "position": 36.8
       },
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-12eygqa",
@@ -4492,9 +4625,16 @@
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-16vo6t0",
         "clicks": 0,
-        "impressions": 3,
+        "impressions": 4,
         "ctr": 0,
-        "position": 8.3
+        "position": 8.8
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/allaccess-192ulnb",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
       },
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-1babtt4",
@@ -4506,16 +4646,23 @@
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-1fqtirb",
         "clicks": 0,
-        "impressions": 7,
+        "impressions": 10,
         "ctr": 0,
-        "position": 10.3
+        "position": 10.8
       },
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-1juhp1k",
         "clicks": 0,
-        "impressions": 319,
+        "impressions": 320,
         "ctr": 0,
         "position": 9.3
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/allaccess-1ne807j",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 18
       },
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-1nkl4au",
@@ -4541,16 +4688,23 @@
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-1xc6l1r",
         "clicks": 0,
-        "impressions": 31,
+        "impressions": 32,
         "ctr": 0,
-        "position": 8.1
+        "position": 8
       },
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-22h7r1",
         "clicks": 0,
-        "impressions": 4,
+        "impressions": 5,
         "ctr": 0,
         "position": 8.8
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/allaccess-9p9yye",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 12
       },
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-b2hgfc",
@@ -4597,9 +4751,9 @@
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-wkyf7f",
         "clicks": 0,
-        "impressions": 4,
+        "impressions": 6,
         "ctr": 0,
-        "position": 10.5
+        "position": 9.8
       },
       {
         "page": "https://www.chehagamos.com/agenda/allaccess-xug6gn",
@@ -4618,9 +4772,9 @@
       {
         "page": "https://www.chehagamos.com/agenda/bebop-club-187um2v",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 9
+        "position": 8
       },
       {
         "page": "https://www.chehagamos.com/agenda/bebop-club-jewvr0",
@@ -4628,6 +4782,13 @@
         "impressions": 1,
         "ctr": 0,
         "position": 10
+      },
+      {
+        "page": "https://www.chehagamos.com/agenda/bebop-club-lb80pd",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
       },
       {
         "page": "https://www.chehagamos.com/agenda/bebop-club-nicpr5",
@@ -4726,152 +4887,26 @@
         "impressions": 42,
         "ctr": 0,
         "position": 11.8
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-actrices-cine-japones-lugones-2026",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-agarrate-catalina-gran-rex-2026",
-        "clicks": 0,
-        "impressions": 15,
-        "ctr": 0,
-        "position": 8.7
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-agus-bernasconi-teatro-opera",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 8.3
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-airbag-river-plate-diciembre",
-        "clicks": 0,
-        "impressions": 23,
-        "ctr": 0,
-        "position": 9.8
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-alejo-igoa-rescatando-la-navidad-movistar-arena",
-        "clicks": 0,
-        "impressions": 12,
-        "ctr": 0,
-        "position": 9.1
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-andres-pellican-jaco-pastorius-bebop-2026",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 8.5
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-ano-nuevo-la-ventana-2026",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 10
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-arbol-konex-2026",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 8.5
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-asmik-grigorian-grandes-interpretes-colon-2026",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 14
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-back-to-black-20-anos-bebop",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 6.3
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-baglietto-vitale-auditorio-belgrano",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 8.9
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-bailaromorir-aftershow-humboldt-2026",
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 7.5
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-ballet-hispania-teatro-santa-maria",
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "position": 9.8
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-ballet-of-lights-la-bella-durmiente",
-        "clicks": 0,
-        "impressions": 46,
-        "ctr": 0,
-        "position": 8.6
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-banda-sinfonica-navidad-usina-del-arte-2026",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 7.7
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/cur-baptiste-herbin-minino-garay-bebop-2026",
-        "clicks": 0,
-        "impressions": 5,
-        "ctr": 0,
-        "position": 6.2
       }
     ],
     "seguidas": {
       "pages": [
-        {
-          "page": "https://www.chehagamos.com/agenda/cur-generacion-festival-de-streamers-ba-ferial",
-          "clicks": 0,
-          "impressions": 412,
-          "ctr": 0,
-          "position": 9.4
-        },
         {
           "page": "https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires",
           "clicks": 0,
           "impressions": 25,
           "ctr": 0,
           "position": 66
-        },
-        {
-          "page": "https://www.chehagamos.com/lugares/al-fondo-bar",
-          "clicks": 0,
-          "impressions": 343,
-          "ctr": 0,
-          "position": 8.5
-        },
-        {
-          "page": "https://www.chehagamos.com/lugares/lacade",
-          "clicks": 0,
-          "impressions": 247,
-          "ctr": 0,
-          "position": 8.3
         }
       ],
       "queries": [
+        {
+          "query": "buenos aires new year",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 51
+        },
         {
           "query": "fotos de hormiga negra almagro",
           "clicks": 0,
@@ -4952,9 +4987,9 @@
         {
           "query": "que hacer en buenos aires hoy",
           "clicks": 0,
-          "impressions": 5,
+          "impressions": 6,
           "ctr": 0,
-          "position": 26
+          "position": 25.5
         },
         {
           "query": "que hacer en buenos aires hoy a la noche",
@@ -4969,6 +5004,13 @@
           "impressions": 1,
           "ctr": 0,
           "position": 71
+        },
+        {
+          "query": "que hacer hoy",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 86
         },
         {
           "query": "que hacer hoy 8 de diciembre",
@@ -4997,6 +5039,13 @@
           "impressions": 2,
           "ctr": 0,
           "position": 18
+        },
+        {
+          "query": "que hacer hoy domingo",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 77
         },
         {
           "query": "que hacer hoy en bsas",
@@ -5047,9 +5096,9 @@
         "query": "al fondo bar",
         "page": "https://www.chehagamos.com/lugares/al-fondo-bar",
         "clicks": 0,
-        "impressions": 255,
+        "impressions": 325,
         "ctr": 0,
-        "position": 8.3
+        "position": 8.4
       },
       {
         "query": "albamonte",
@@ -5086,18 +5135,18 @@
       {
         "query": "bib gourmand buenos aires",
         "page": "https://www.chehagamos.com/blog/bib-gourmand-buenos-aires",
-        "clicks": 2,
-        "impressions": 27,
-        "ctr": 7.4,
+        "clicks": 3,
+        "impressions": 29,
+        "ctr": 10.3,
         "position": 6.8
       },
       {
         "query": "chapeaux movistar arena",
         "page": "https://www.chehagamos.com/agenda/cur-chapeaux-movistar-arena-2027",
         "clicks": 1,
-        "impressions": 26,
-        "ctr": 3.8,
-        "position": 12.3
+        "impressions": 27,
+        "ctr": 3.7,
+        "position": 12.2
       },
       {
         "query": "avenida melian",
@@ -5116,6 +5165,14 @@
         "position": 17
       },
       {
+        "query": "parque indoamericano",
+        "page": "https://www.chehagamos.com/lugares/parque-indoamericano",
+        "clicks": 1,
+        "impressions": 23,
+        "ctr": 4.3,
+        "position": 10.9
+      },
+      {
         "query": "bares belgrano",
         "page": "https://www.chehagamos.com/planes/belgrano-de-noche",
         "clicks": 0,
@@ -5132,36 +5189,20 @@
         "position": 9.3
       },
       {
-        "query": "parque indoamericano",
-        "page": "https://www.chehagamos.com/lugares/parque-indoamericano",
-        "clicks": 1,
-        "impressions": 21,
-        "ctr": 4.8,
-        "position": 11
-      },
-      {
-        "query": "bib gourmand",
-        "page": "https://www.chehagamos.com/blog/bib-gourmand-buenos-aires",
+        "query": "arenales plaza",
+        "page": "https://www.chehagamos.com/lugares/plaza-arenales",
         "clicks": 0,
-        "impressions": 19,
+        "impressions": 21,
         "ctr": 0,
-        "position": 6.8
+        "position": 11.2
       },
       {
         "query": "al fondo bar nuñez",
         "page": "https://www.chehagamos.com/lugares/al-fondo-bar",
         "clicks": 0,
-        "impressions": 18,
+        "impressions": 19,
         "ctr": 0,
-        "position": 9.2
-      },
-      {
-        "query": "basilio mataderos",
-        "page": "https://www.chehagamos.com/lugares/basilio-mataderos",
-        "clicks": 0,
-        "impressions": 18,
-        "ctr": 0,
-        "position": 8.6
+        "position": 9.3
       },
       {
         "query": "que hacer el 31 de diciembre en buenos aires",
@@ -5191,9 +5232,17 @@
         "query": "colonia parque roca",
         "page": "https://www.chehagamos.com/agenda/cur-colonia-verano-2027-parque-roca",
         "clicks": 1,
+        "impressions": 16,
+        "ctr": 6.3,
+        "position": 7
+      },
+      {
+        "query": "el limón ciudad autónoma de buenos aires",
+        "page": "https://www.chehagamos.com/lugares/el-limon",
+        "clicks": 1,
         "impressions": 15,
         "ctr": 6.7,
-        "position": 6.7
+        "position": 8.3
       },
       {
         "query": "a qué hora es la final de polo en palermo",
@@ -5204,18 +5253,10 @@
         "position": 9.8
       },
       {
-        "query": "arenales plaza",
-        "page": "https://www.chehagamos.com/lugares/plaza-arenales",
-        "clicks": 0,
-        "impressions": 15,
-        "ctr": 0,
-        "position": 11.1
-      },
-      {
         "query": "altar cafe",
         "page": "https://www.chehagamos.com/lugares/altar-cafe-caballito",
         "clicks": 0,
-        "impressions": 14,
+        "impressions": 15,
         "ctr": 0,
         "position": 8.2
       },
@@ -5223,15 +5264,15 @@
         "query": "a raja cincha",
         "page": "https://www.chehagamos.com/lugares/a-raja-cincha",
         "clicks": 0,
-        "impressions": 13,
+        "impressions": 14,
         "ctr": 0,
-        "position": 9.5
+        "position": 9.6
       },
       {
         "query": "autodromo galvez donde queda",
         "page": "https://www.chehagamos.com/lugares/autodromo-galvez",
         "clicks": 0,
-        "impressions": 13,
+        "impressions": 14,
         "ctr": 0,
         "position": 9.6
       },
@@ -5244,20 +5285,36 @@
         "position": 11.1
       },
       {
-        "query": "el limón ciudad autónoma de buenos aires",
-        "page": "https://www.chehagamos.com/lugares/el-limon",
-        "clicks": 1,
+        "query": "ahora buenos aires",
+        "page": "https://www.chehagamos.com/lugares/ahora-buenos-aires",
+        "clicks": 0,
         "impressions": 12,
-        "ctr": 8.3,
-        "position": 8.5
+        "ctr": 0,
+        "position": 9.8
+      },
+      {
+        "query": "centro cultural belgrano r",
+        "page": "https://www.chehagamos.com/lugares/cc-belgrano-r",
+        "clicks": 1,
+        "impressions": 11,
+        "ctr": 9.1,
+        "position": 5.2
       },
       {
         "query": "plaza toscaneras",
         "page": "https://www.chehagamos.com/lugares/plaza-las-toscaneras",
         "clicks": 1,
+        "impressions": 11,
+        "ctr": 9.1,
+        "position": 8.4
+      },
+      {
+        "query": "aeropark",
+        "page": "https://www.chehagamos.com/lugares/aeropark",
+        "clicks": 0,
         "impressions": 10,
-        "ctr": 10,
-        "position": 8.3
+        "ctr": 0,
+        "position": 15.3
       },
       {
         "query": "albamonte fotos",
@@ -5274,14 +5331,6 @@
         "impressions": 10,
         "ctr": 0,
         "position": 8.8
-      },
-      {
-        "query": "bares en belgrano",
-        "page": "https://www.chehagamos.com/planes/belgrano-de-noche",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 10.5
       }
     ],
     "lowCtr": [
@@ -5295,44 +5344,58 @@
       {
         "page": "https://www.chehagamos.com/lugares/open-park-land",
         "clicks": 1,
-        "impressions": 627,
-        "ctr": 0.2,
+        "impressions": 746,
+        "ctr": 0.1,
         "position": 11.8
       },
       {
         "page": "https://www.chehagamos.com/agenda/tba-1amf7xu",
         "clicks": 2,
-        "impressions": 506,
+        "impressions": 509,
         "ctr": 0.4,
         "position": 9.2
       },
       {
+        "page": "https://www.chehagamos.com/agenda/diciembre-2026",
+        "clicks": 7,
+        "impressions": 374,
+        "ctr": 1.9,
+        "position": 8.5
+      },
+      {
         "page": "https://www.chehagamos.com/agenda/allaccess-1juhp1k",
         "clicks": 0,
-        "impressions": 319,
+        "impressions": 320,
         "ctr": 0,
         "position": 9.3
       },
       {
         "page": "https://www.chehagamos.com/lugares/avenida-melian-belgrano-r",
         "clicks": 2,
-        "impressions": 250,
-        "ctr": 0.8,
-        "position": 7.7
+        "impressions": 277,
+        "ctr": 0.7,
+        "position": 7.8
       },
       {
         "page": "https://www.chehagamos.com/lugares/parque-indoamericano",
         "clicks": 1,
-        "impressions": 200,
+        "impressions": 213,
         "ctr": 0.5,
-        "position": 8.5
+        "position": 8.6
       },
       {
         "page": "https://www.chehagamos.com/lugares/autodromo-galvez",
         "clicks": 1,
-        "impressions": 186,
+        "impressions": 193,
         "ctr": 0.5,
-        "position": 12.2
+        "position": 12.1
+      },
+      {
+        "page": "https://www.chehagamos.com/blog/playas-y-rios-cerca-de-buenos-aires",
+        "clicks": 1,
+        "impressions": 169,
+        "ctr": 0.6,
+        "position": 10.6
       },
       {
         "page": "https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
@@ -5344,16 +5407,30 @@
       {
         "page": "https://www.chehagamos.com/agenda/cur-mercado-navideno-parque-centenario-2026",
         "clicks": 1,
-        "impressions": 156,
+        "impressions": 165,
         "ctr": 0.6,
         "position": 9.4
       },
       {
-        "page": "https://www.chehagamos.com/blog/playas-y-rios-cerca-de-buenos-aires",
+        "page": "https://www.chehagamos.com/agenda/navidad",
+        "clicks": 3,
+        "impressions": 161,
+        "ctr": 1.9,
+        "position": 8.5
+      },
+      {
+        "page": "https://www.chehagamos.com/planes/belgrano-de-noche",
+        "clicks": 1,
+        "impressions": 153,
+        "ctr": 0.7,
+        "position": 9.5
+      },
+      {
+        "page": "https://www.chehagamos.com/planes/san-telmo-de-noche",
         "clicks": 1,
         "impressions": 149,
         "ctr": 0.7,
-        "position": 10.2
+        "position": 13.2
       },
       {
         "page": "https://www.chehagamos.com/agenda/tba-qwdhdj",
@@ -5370,25 +5447,11 @@
         "position": 8.8
       },
       {
-        "page": "https://www.chehagamos.com/planes/belgrano-de-noche",
+        "page": "https://www.chehagamos.com/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
         "clicks": 1,
-        "impressions": 140,
-        "ctr": 0.7,
-        "position": 9.2
-      },
-      {
-        "page": "https://www.chehagamos.com/planes/san-telmo-de-noche",
-        "clicks": 1,
-        "impressions": 139,
-        "ctr": 0.7,
-        "position": 12.8
-      },
-      {
-        "page": "https://www.chehagamos.com/agenda/navidad",
-        "clicks": 2,
-        "impressions": 138,
-        "ctr": 1.4,
-        "position": 8.5
+        "impressions": 131,
+        "ctr": 0.8,
+        "position": 6.6
       },
       {
         "page": "https://www.chehagamos.com/agenda/cur-escalandrum-piazzolla-74-centenario-2026",
@@ -5398,32 +5461,18 @@
         "position": 7.4
       },
       {
-        "page": "https://www.chehagamos.com/lugares/casa-chillado-biaus",
-        "clicks": 2,
-        "impressions": 115,
-        "ctr": 1.7,
-        "position": 7.4
-      },
-      {
-        "page": "https://www.chehagamos.com/blog/que-hacer-un-dia-de-calor-en-buenos-aires",
-        "clicks": 1,
-        "impressions": 113,
-        "ctr": 0.9,
-        "position": 6.9
-      },
-      {
         "page": "https://www.chehagamos.com/agenda",
         "clicks": 0,
-        "impressions": 107,
+        "impressions": 128,
         "ctr": 0,
-        "position": 33.6
+        "position": 36.8
       },
       {
-        "page": "https://www.chehagamos.com/agenda/tba-1ehvya8",
-        "clicks": 1,
-        "impressions": 106,
-        "ctr": 0.9,
-        "position": 9.6
+        "page": "https://www.chehagamos.com/lugares/casa-chillado-biaus",
+        "clicks": 2,
+        "impressions": 118,
+        "ctr": 1.7,
+        "position": 7.4
       }
     ]
   }
