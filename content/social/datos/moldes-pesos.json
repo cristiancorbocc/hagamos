@@ -7,13 +7,13 @@
   "se-termina": {
    "peso": 0.023,
    "n": 3,
-   "indice": 0.71,
+   "indice": 0.7,
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.282,
+   "peso": 0.283,
    "n": 6,
-   "indice": 1.93,
+   "indice": 1.94,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -116,7 +116,7 @@
   },
   "Gratis": {
    "n": 7,
-   "seguidores": 14.1,
+   "seguidores": 14.2,
    "indice": 1.79
   },
   "Historia y datos": {
@@ -147,7 +147,7 @@
   "San Telmo": {
    "n": 1,
    "seguidores": 1.5,
-   "indice": 1.14
+   "indice": 1.15
   }
  },
  "turnos": {
@@ -163,7 +163,7 @@
   },
   "noche": {
    "n": 28,
-   "seguidores": 29.7,
+   "seguidores": 29.6,
    "indice": 1.1
   }
  }

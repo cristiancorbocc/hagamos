@@ -13,7 +13,7 @@
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 42 (antes 50).
-- Vistas por pieza: **612** (antes 285) ↑
+- Vistas por pieza: **613** (antes 285) ↑
 - Alcance por pieza (cuentas únicas, Instagram): **238** (antes 91) ↑
 - Retención media: **17 %** (antes 40 %) ↓
 - Guardados + compartidos + comentarios cada 1.000 vistas: **7.5** (antes 4.7) ↑
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1747 |
 | 2026-12-15-8 | render: placas | 3 planes gratis este finde | 134.8 | 18 | 19 | 1 | 1769 |
-| 2026-12-22-3 | render: placas | 3 paseos gratis para las fiestas | 108.8 | 7 | 21 | 1 | 1175 |
+| 2026-12-22-3 | render: placas | 3 paseos gratis para las fiestas | 108.8 | 7 | 21 | 1 | 1214 |
 | 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1814 |
 | 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2117 |
 
@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 10 · score 16.64
+- voz elena · ALWAYS_ON · pruebas 8 · score 20.8
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -87,8 +87,8 @@
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho sin comparar.
   - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
 - **TikTok** · métrica vistas · n=135
-  - Rinde: moldes ciudad-numeros (1.33, n=11) · mito-o-verdad (1.14, n=3) · a-o-b (1.12, n=10); temas Experiencia distinta (1.73, n=2) · Historia y datos (1.47, n=14) · ¿Adiviná dónde es? (1.21, n=3); turnos tarde (1.15, n=46); gancho brecha de curiosidad (~223).
-  - Cambiar: moldes marca (0.59, n=5) · se-termina (0.79, n=3) · gratis-y-bueno (0.84, n=6); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
+  - Rinde: moldes ciudad-numeros (1.33, n=11) · mito-o-verdad (1.13, n=3) · a-o-b (1.11, n=10); temas Experiencia distinta (1.73, n=2) · Historia y datos (1.47, n=14) · ¿Adiviná dónde es? (1.21, n=3); turnos tarde (1.15, n=46); gancho brecha de curiosidad (~223).
+  - Cambiar: moldes marca (0.59, n=5) · se-termina (0.79, n=3) · gratis-y-bueno (0.86, n=6); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=125
   - Rinde: moldes barrio-que-no (1.53, n=3) · sin-sufrir (1.51, n=9) · ciudad-numeros (1.51, n=11); temas Comer (1.86, n=2) · Paseos (1.64, n=12) · Salir (1.52, n=2); turnos tarde (1.08, n=41); gancho brecha de curiosidad (~158).
   - Cambiar: moldes marca (0.4, n=8) · gratis-y-bueno (0.57, n=6) · mito-o-verdad (0.61, n=3); temas Marca (0.41, n=7) · Palermo (0.6, n=6) · Monserrat (0.65, n=3); molde × tema a evitar marca × Marca (0.41, n=7).

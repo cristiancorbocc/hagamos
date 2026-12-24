@@ -775,7 +775,7 @@
     "gratis-y-bueno": {
      "peso": 0.023,
      "n": 6,
-     "indice": 0.84,
+     "indice": 0.86,
      "estado": "explorar (rinde menos)"
     },
     "historia-detras": {
@@ -787,7 +787,7 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 3,
-     "indice": 1.14,
+     "indice": 1.13,
      "estado": "explorar (pocos datos)"
     },
     "de-que-barrio": {
@@ -799,7 +799,7 @@
     "plan-segun-el-cielo": {
      "peso": 0.023,
      "n": 1,
-     "indice": 0.91,
+     "indice": 0.9,
      "estado": "explorar (pocos datos)"
     },
     "arma-tu-salida": {
@@ -809,9 +809,9 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.343,
+     "peso": 0.342,
      "n": 10,
-     "indice": 1.12,
+     "indice": 1.11,
      "estado": "explotar"
     },
     "barrio-que-no": {
@@ -827,7 +827,7 @@
      "estado": "explorar (rinde menos)"
     },
     "ciudad-numeros": {
-     "peso": 0.403,
+     "peso": 0.405,
      "n": 11,
      "indice": 1.33,
      "estado": "explotar"
@@ -894,12 +894,12 @@
     "Noche": {
      "n": 3,
      "seguidores": 409,
-     "indice": 0.86
+     "indice": 0.85
     },
     "Gratis": {
      "n": 10,
-     "seguidores": 1865,
-     "indice": 0.98
+     "seguidores": 1905,
+     "indice": 0.99
     },
     "Comer": {
      "n": 3,
@@ -958,7 +958,7 @@
     },
     "San Telmo": {
      "n": 6,
-     "seguidores": 687,
+     "seguidores": 691,
      "indice": 0.73
     },
     "Palermo": {
@@ -1058,7 +1058,7 @@
     },
     "Historia y datos": {
      "n": 14,
-     "seguidores": 4226,
+     "seguidores": 4229,
      "indice": 1.47
     },
     "Paseos": {
@@ -1085,13 +1085,13 @@
     },
     "tarde": {
      "n": 46,
-     "seguidores": 10225,
+     "seguidores": 10232,
      "indice": 1.15
     },
     "mañana": {
      "n": 24,
-     "seguidores": 4084,
-     "indice": 0.9
+     "seguidores": 4124,
+     "indice": 0.91
     }
    },
    "moldeTema": {
@@ -1143,7 +1143,7 @@
     "sin-molde × Noche": {
      "n": 3,
      "seguidores": 409,
-     "indice": 0.86
+     "indice": 0.85
     },
     "sin-molde × Gratis": {
      "n": 3,
@@ -1303,7 +1303,7 @@
     "sin-sufrir × Plan para hoy": {
      "n": 1,
      "seguidores": 311,
-     "indice": 1.16
+     "indice": 1.15
     },
     "escapada-sin-auto × Escapadas": {
      "n": 4,
@@ -1342,13 +1342,13 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 6,
-     "seguidores": 1023,
-     "indice": 0.93
+     "seguidores": 1063,
+     "indice": 0.95
     },
     "mito-o-verdad × Historia y datos": {
      "n": 3,
      "seguidores": 859,
-     "indice": 1.25
+     "indice": 1.24
     },
     "de-que-barrio × Historia y datos": {
      "n": 1,
@@ -1362,8 +1362,8 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 10,
-     "seguidores": 3080,
-     "indice": 1.47
+     "seguidores": 3083,
+     "indice": 1.46
     },
     "sin-sufrir × Paseos": {
      "n": 7,
@@ -1392,8 +1392,8 @@
     },
     "barrio-que-no × San Telmo": {
      "n": 1,
-     "seguidores": 147,
-     "indice": 0.94
+     "seguidores": 151,
+     "indice": 0.95
     }
    }
   },
@@ -1513,7 +1513,7 @@
     },
     "Gratis": {
      "n": 10,
-     "seguidores": 1545,
+     "seguidores": 1543,
      "indice": 1.25
     },
     "¿Adiviná dónde es?": {
@@ -1548,7 +1548,7 @@
     },
     "Escapadas": {
      "n": 6,
-     "seguidores": 398,
+     "seguidores": 397,
      "indice": 0.71
     },
     "Plan para hoy": {
@@ -1694,7 +1694,7 @@
     "Historia y datos": {
      "n": 14,
      "seguidores": 1940,
-     "indice": 1.15
+     "indice": 1.16
     },
     "Paseos": {
      "n": 12,
@@ -1715,7 +1715,7 @@
    "turnos": {
     "noche": {
      "n": 56,
-     "seguidores": 6398,
+     "seguidores": 6397,
      "indice": 0.98
     },
     "tarde": {
@@ -1725,7 +1725,7 @@
     },
     "mañana": {
      "n": 28,
-     "seguidores": 2991,
+     "seguidores": 2989,
      "indice": 0.92
     }
    },
@@ -1937,7 +1937,7 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 4,
-     "seguidores": 143,
+     "seguidores": 142,
      "indice": 0.6
     },
     "historia-detras × Historia": {
@@ -1977,8 +1977,8 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 6,
-     "seguidores": 223,
-     "indice": 0.55
+     "seguidores": 221,
+     "indice": 0.54
     },
     "mito-o-verdad × Historia y datos": {
      "n": 3,
