@@ -538,5 +538,17 @@
     "url": "https://www.pinterest.com/pin/222787512813956179/",
     "sandbox": true,
     "at": "2026-12-23T21:42:37.140Z"
+  },
+  {
+    "clave": "/barrios/retiro#a",
+    "path": "/barrios/retiro",
+    "tipo": "lista",
+    "origen": "dia",
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512813963695",
+    "url": "https://www.pinterest.com/pin/222787512813963695/",
+    "sandbox": true,
+    "at": "2026-12-24T12:20:02.472Z"
   }
 ]
