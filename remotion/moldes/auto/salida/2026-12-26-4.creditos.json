@@ -1,0 +1,72 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Nicolas Solop",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Basilica de Maria Auxiliadora (21899377555).jpg"
+  },
+  "i2": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Basílica María Auxiliadora y San Carlos, Buenos Aires 02.jpg"
+  },
+  "i3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Fede glodo",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Cúpula de la Basílica María Auxiliadora y San Carlos.jpg"
+  },
+  "i4": {
+   "medida": [
+    1730,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Basílica María Auxiliadora y San Carlos, Buenos Aires 04.jpg"
+  },
+  "i5": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Basílica María Auxiliadora y San Carlos, Buenos Aires 01.jpg"
+  },
+  "p1": {
+   "medida": [
+    1733,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Basílica María Auxiliadora y San Carlos, Buenos Aires 03.jpg"
+  },
+  "p2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Fede glodo",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Vista elevada de la Basílica María Auxiliadora y San Carlos.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hidden Agenda",
+  "credito": "Música: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
