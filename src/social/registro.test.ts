@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { guardarEnMain, registrosSinSubir, rutaRegistro, salio, subirPendientes, textoRegistro, unirRegistro } from '../../scripts/social/registro.mjs';
@@ -198,5 +199,26 @@ describe('registro por red en main (git de verdad)', { timeout: ESPERA_GIT }, ()
     expect(r.restaurado).toMatch(/ilegible/);
     expect(readFileSync(join(corrida, rutaRegistro('2026-12-09')), 'utf8')).toBe(textoRegistro({ instagram: ig, youtube: yt }));
     expect(enMain('2026-12-09')).toEqual({ instagram: ig, youtube: yt });
+  });
+
+  it('en una copia parcial (la del turno) anota sin bajar los archivos que faltan', () => {
+    const { primera, enMain } = repos('primera');
+    writeFileSync(join(primera, 'video.mp4'), 'un video pesado');
+    git(primera, 'add', '-A');
+    git(primera, 'commit', '--quiet', '-m', 'video');
+    git(primera, 'push', '--quiet', 'origin', 'HEAD:main');
+    const raiz = join(primera, '..');
+    const origen = join(raiz, 'origen.git');
+    git(origen, 'config', 'uploadpack.allowFilter', 'true');
+    git(origen, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+    git(raiz, 'clone', '--quiet', '--no-checkout', '--filter=blob:none', pathToFileURL(origen).href, 'parcial');
+    const parcial = join(raiz, 'parcial');
+    const faltan = () => git(parcial, 'rev-list', '--objects', '--missing=print', 'HEAD').split('\n').filter((l) => l.startsWith('?')).sort();
+    const video = git(primera, 'rev-parse', 'HEAD:video.mp4');
+    expect(faltan()).toContain(`?${video}`);
+    expect(guardarEnMain('2026-12-24-3', { instagram: ig }, { cwd: parcial, ...sinEspera })).toMatchObject({ ok: true, subido: true });
+    expect(enMain('2026-12-24-3')).toEqual({ instagram: ig });
+    expect(git(origen, 'rev-parse', 'main:video.mp4')).toBe(video);
+    expect(faltan()).toContain(`?${video}`);
   });
 });

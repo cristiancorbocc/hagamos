@@ -133,7 +133,9 @@ export function guardarEnMain(stem, local, { cwd = '.', remoto = 'origin', rama 
       const conIndice = { GIT_INDEX_FILE: indice };
       git(['read-tree', base], { cwd, env: conIndice });
       git(['update-index', '--add', '--cacheinfo', `100644,${blob},${ruta}`], { cwd, env: conIndice });
-      const arbol = git(['write-tree'], { cwd, env: conIndice });
+      // --missing-ok: en la copia parcial del turno (redes.yml), sin esto git baja TODOS los videos del repo para armar el
+      // árbol (24/12/2026: 11 minutos entre Instagram y TikTok). Lo que falta ya está en main.
+      const arbol = git(['write-tree', '--missing-ok'], { cwd, env: conIndice });
       const commit = git(['commit-tree', arbol, '-p', base, '-m', `[skip ci] Redes: registro de ${stem}${motivo ? ` (${motivo})` : ''}`], { cwd });
       antesDeSubir?.(i);
       git(['push', '--quiet', remoto, `${commit}:refs/heads/${rama}`], { cwd });
