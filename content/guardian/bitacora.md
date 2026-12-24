@@ -2,6 +2,11 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-24) — jueves (nube)
+- Reporte del robot (23/12): 2000 páginas, 0 problemas, 0 links/imágenes rotas, 0 fuentes caídas. 4 sin responder (virasoro-bar ETIMEDOUT, museo-notarial timeout, 2 de movistararena TypeError repetidas varios días): red, no 404; no se saca nada.
+- Jueves (llms.txt y /api): no revisado a fondo. Volátiles del 02/12 (22 días, tope 25): La Catedral, Salón Canning, Kartódromo, Laser Games, Eureka, Re-Saltar, Paloko, Kayak Delta, Tecnópolis siguen sin re-verificar: el entorno no llega a sus sitios (502 del proxy). Sin código tocado, `npm run check` no corrido. 
+- 👤 Para el dueño: si mañana siguen sin poder re-verificarse, esos 9 lugares llegan a 23 días; conviene que una sesión con red los mire antes del 27/12.
+
 ## Guardián (2026-12-23, 3) — «Viernes 25, cerrado» figuraba con función el 25 (nube)
 - El importador de Turismo BA contaba como fecha cualquier «día número», aunque dijera cerrado: Grand Splendid, Mirador Obelisco y Viva Frida salían en `/agenda/navidad`. Ahora esos días van a `cierra` y no cuentan; si no queda ninguno, el plan no sale. Corregidos los 3 en `events.json`.
 - El «0» del filtro de precio ya no marca gratis si el enlace es una boletería y la fuente no dice «gratis» (Grand Splendid y Hot Wheels City Experience). No se pudo releer la página de Turismo BA (cortó la conexión): mirar la importación del 24/12.
