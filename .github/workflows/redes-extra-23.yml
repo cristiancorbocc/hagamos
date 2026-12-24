@@ -1,6 +1,6 @@
 # Dos videos extra a las 23:00, por única vez (dueño, 23/12/2026): el 23/12 (fiestas de la madrugada del 25) y el 30/12
 # (fiestas de la madrugada del 1 de enero). Las 23:00 no son un turno de la grilla, así que el reloj de Cloudflare no
-# dispara a esa hora: este flujo arranca antes, espera hasta las 22:49 (el robot tarda unos 10 minutos en bajar el repo) y le pide al robot de redes que corra. Hay tres
+# dispara a esa hora: este flujo arranca antes, espera hasta las 22:45 (el robot tarda de 10 a 14 minutos en bajar el repo) y le pide al robot de redes que corra. Hay tres
 # arranques porque GitHub larga tarde o saltea los programados; si corren varios, el robot no publica dos veces.
 # El 23/12 GitHub no largó ninguno de los tres arranques y la pieza se pidió a mano a las 23:46 (subiendo este archivo).
 # Para el 30/12 el arranque seguro es otro: el turno de las 22:00, que dispara el reloj de Cloudflare, pide este flujo
@@ -31,14 +31,14 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Esperar hasta las 22:49 y pedir el turno
+      - name: Esperar hasta las 22:45 y pedir el turno
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           if [ "$GITHUB_EVENT_NAME" != "push" ]; then
             case "$(TZ=America/Argentina/Buenos_Aires date +%F)" in 2026-12-23|2026-12-30) ;; *) echo "Hoy no toca."; exit 0;; esac
-            meta=$(date -u -d "$(date -u +%F) 01:49:00" +%s); falta=$((meta - $(date -u +%s)))
+            meta=$(date -u -d "$(date -u +%F) 01:45:00" +%s); falta=$((meta - $(date -u +%s)))
             if [ "$falta" -gt 0 ]; then echo "Espero $falta s"; sleep "$falta"; fi
           fi
           gh workflow run redes.yml --repo "$GITHUB_REPOSITORY" --ref main
