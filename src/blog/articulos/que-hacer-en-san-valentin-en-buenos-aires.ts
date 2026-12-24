@@ -17,7 +17,7 @@ const post: Post = {
     { name: 'Ámbito: San Valentín en CABA, planes creativos y alternativos', url: 'https://www.ambito.com/lifestyle/dia-los-enamorados-alternativo-planes-romantizar-la-vida-la-ciudad-n6112824' },
     { name: 'Turismo Buenos Aires: sitio oficial de la Ciudad', url: 'https://turismo.buenosaires.gob.ar' },
   ],
-  status: 'draft',
+  status: 'published',
   query: 'qué hacer en san valentín en buenos aires',
   cover: 'rosedal',
   tags: ['pareja', 'temporada'],
