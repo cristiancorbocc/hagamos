@@ -448,3 +448,9 @@ llegue del robot de las 06:00; que `informe.md` tenga fecha 09/12; que el tráfi
 - Redes 🔴 (solo puntualidad): los 6 turnos de hoy salieron; 12:30 con 83 min de atraso y 15:30 con 8. Pinterest 5/5, sin fallos sin recuperar.
 - Cola de las próximas 24 h completa (`cobertura.mjs --horas 24`). Sin despachos.
 - Abierto 🔴: Agenda desde la PC (Teatrina) nunca subió: revisar la tarea de Windows y agenda-pc.log. Threads 79 % en hora en la semana.
+
+## Orquestador (23/12/2026 23:30)
+- Redes: turnos de hoy salieron, con 9 a 13 min de atraso (🟡 normal de Actions). Pinterest 5/5. TikTok sin perdidos. Sin fallos sin recuperar.
+- Cola: `cobertura.mjs --horas 24` completa, todos los turnos validan hasta mañana 23:30. No hizo falta despachar nada.
+- Único rojo del parte: 2 páginas de agenda no indexadas en Google (`/agenda/cur-corporum-solidorum-cierre-nora-fisch` da 404 y `/agenda/finde-6-y-7-de-febrero` sin reconocer). Es tema del analista SEO/GEO (docs/SEO_GEO.md § Alarma de indexación); no se tocó nada.
+- Threads puntualidad semanal 79 %: a vigilar.

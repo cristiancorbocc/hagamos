@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-23 12:19 (Buenos Aires)
+# Parte del orquestador · 2026-12-23 23:41 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,10 +7,14 @@
 
 ## Redes (relojito)
 
-- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
-- 🟡 Fallos de ayer y hoy (`content/social/turnos/`): 1 fallo(s) sin recuperar entre ayer y hoy: general ×1 (2026-12-23-9: falta el video public/redes/v/2026-12-23-9.mp4)
+- 🟡 Turnos de hoy ya vencidos: 6.
+  - 12:30 (`publicado/2026-12-23.json`): salió 10 min tarde
+  - 18:30 (`publicado/2026-12-23-7.json`): salió 10 min tarde
+  - 20:30 (`publicado/2026-12-23-8.json`): salió 13 min tarde
+  - 22:00 (`publicado/2026-12-23-4.json`): salió 9 min tarde
+- 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
 - 🟡 Puntualidad de la semana: 16/12 al 22/12: 93 % en hora (200 de 214; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 95 %, YouTube 98 %, Threads 79 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 2/5 (tocaban 1 a las 12:19), último pin 2026-12-23 11:06.
+- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-23 18:42.
 - Seguidores (la meta de las redes): Instagram 94 (sin 7 días) · Facebook 2 (sin 7 días) · YouTube 17 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 31 (sin 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
@@ -59,9 +63,9 @@
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 315 ms) · 1776 planes en la guía (piso 1000)
-- 🟡 Recorrido del robot guardián: 1 fuentes caídas
-- 🟡 Cobertura de la agenda: 940 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 10
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 371 ms) · 1784 planes en la guía (piso 1000)
+- 🟢 Recorrido del robot guardián: 2000 páginas sin problemas
+- 🟡 Cobertura de la agenda: 945 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 39
 
 ## Números (medición)
 
@@ -93,12 +97,11 @@
 ## Vencimientos y orden
 
 - 🟢 Vencimiento de tokens: 2 al día.
-- 🟢 ESTADO.md: 119 líneas, dentro de la regla.
+- 🟢 ESTADO.md: 120 líneas, dentro de la regla.
 
 ## 👤 Para charlar con el dueño
 
 - Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified. _(content/escapadas/bitacora.md)_
-- 👤 Para el dueño / redes:** agregar "ubicás" a `.cspell/palabras.txt` o corregir ese texto; frena el check de todos. _(content/gastronomia/bitacora.md)_
 
 ## Avisos del parte
 

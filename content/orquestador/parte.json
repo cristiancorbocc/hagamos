@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-23T15:19:35.124Z",
+  "generadoEn": "2026-12-24T02:41:53.574Z",
   "fecha": "2026-12-23",
-  "hora": "12:19",
+  "hora": "23:41",
   "general": "🔴",
   "senales": [
     {
@@ -118,9 +118,38 @@
     }
   ],
   "turnos": {
-    "estado": "🟢",
-    "vencidos": 1,
-    "problemas": []
+    "estado": "🟡",
+    "vencidos": 6,
+    "problemas": [
+      {
+        "fecha": "2026-12-23",
+        "hora": "12:30",
+        "stem": "2026-12-23",
+        "grave": false,
+        "falta": "salió 10 min tarde"
+      },
+      {
+        "fecha": "2026-12-23",
+        "hora": "18:30",
+        "stem": "2026-12-23-7",
+        "grave": false,
+        "falta": "salió 10 min tarde"
+      },
+      {
+        "fecha": "2026-12-23",
+        "hora": "20:30",
+        "stem": "2026-12-23-8",
+        "grave": false,
+        "falta": "salió 13 min tarde"
+      },
+      {
+        "fecha": "2026-12-23",
+        "hora": "22:00",
+        "stem": "2026-12-23-4",
+        "grave": false,
+        "falta": "salió 9 min tarde"
+      }
+    ]
   },
   "puntualidad": {
     "estado": "🟡",
@@ -132,12 +161,12 @@
   },
   "feriados": [],
   "guardian": {
-    "estado": "🟡",
-    "nota": "1 fuentes caídas"
+    "estado": "🟢",
+    "nota": "2000 páginas sin problemas"
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 315 ms) · 1776 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 371 ms) · 1784 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -199,27 +228,26 @@
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "940 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 10",
+    "nota": "945 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 39",
     "cuenta": {
-      "total": 940,
+      "total": 945,
       "stand-up": 16,
       "Exposición": 59,
       "Otros": 21,
       "Paseo": 21,
-      "Música": 562,
+      "Música": 563,
       "Deporte": 3,
       "Teatro": 122,
       "Infantil": 20,
       "Danza": 9,
-      "Fiesta": 78,
+      "Fiesta": 81,
       "Cine": 13,
-      "Gastronomía": 18,
+      "Gastronomía": 19,
       "Feria": 14
     }
   },
   "pedidos": [
-    "Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified. _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño / redes:** agregar \"ubicás\" a `.cspell/palabras.txt` o corregir ese texto; frena el check de todos. _(content/gastronomia/bitacora.md)_"
+    "Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified. _(content/escapadas/bitacora.md)_"
   ],
   "avisos": [
     "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
@@ -269,15 +297,15 @@
     }
   ],
   "fallosRedes": {
-    "estado": "🟡",
-    "nota": "1 fallo(s) sin recuperar entre ayer y hoy: general ×1 (2026-12-23-9: falta el video public/redes/v/2026-12-23-9.mp4)"
+    "estado": "🟢",
+    "nota": "sin fallos sin recuperar (ayer y hoy)"
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 2/5 (tocaban 1 a las 12:19), último pin 2026-12-23 11:06.",
-    "hoy": 2,
-    "esperados": 1,
-    "ultimo": "2026-12-23 11:06",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-23 18:42.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-23 18:42",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -292,8 +320,8 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 119,
-    "nota": "119 líneas, dentro de la regla."
+    "lineas": 120,
+    "nota": "120 líneas, dentro de la regla."
   },
   "indexacion": {
     "estado": "🔴",
