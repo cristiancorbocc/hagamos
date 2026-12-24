@@ -20,6 +20,7 @@ const post: Post = {
       type: 'p',
       text: 'Las páginas se actualizan todos los días y desde cada una se pasa a la fecha que sigue.' },
     { type: 'cta', to: '/agenda/navidad', label: 'Qué abre en Navidad' },
+    { type: 'cta', to: '/agenda/fin-de-ano', label: 'Qué hacer el 31 de diciembre' },
     { type: 'cta', to: '/agenda/ano-nuevo', label: 'Qué abre en Año Nuevo' },
     { type: 'h2', text: '¿Dónde pasear al aire libre en las fiestas?' },
     { type: 'p', text: 'Con el calor de diciembre y los días largos, un paseo al atardecer es un plan seguro. Puerto Madero y la Reserva Ecológica Costanera Sur dan agua y espacio, y los parques grandes sirven para estirar la sobremesa. Son espacios abiertos, así que no dependen de una entrada, aunque conviene llevar agua y protector solar.' },

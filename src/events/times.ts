@@ -1,11 +1,22 @@
 // Hora de inicio: se lee del texto de horarios que publica la fuente
 // (“Jueves, 21:30 h. Viernes, 21 h. Sábados, 22 h.”). Regla: ante la duda, no se inventa una hora.
 import { formatDay } from './agenda';
-import { fromIso, type AgendaEvent } from './importer';
+import { fromIso, normalize, type AgendaEvent } from './importer';
 import { scheduleSegments, type TimeInfo } from './horario.ts';
 
 export { scheduleSegments, sinHora, type TimeInfo } from './horario.ts';
 
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIA_CON_NUMERO = /\b(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+(\d{1,2})\b/g;
+
+/** Los días puntuales que nombra una frase ("jueves 24 y jueves 31 de diciembre" → 24/12 y 31/12). Un rango o una frase sin fechas, null. */
+function diasPuntuales(frase: string): string[] | null {
+  if (/\b(?:del|al|desde|hasta)\b/.test(frase)) return null;
+  const mes = MESES.findIndex((m) => new RegExp(`\\d de ${m}\\b`).test(frase)) + 1;
+  const dias = [...frase.matchAll(DIA_CON_NUMERO)].map((m) => `${String(mes).padStart(2, '0')}-${m[1]!.padStart(2, '0')}`);
+  return mes > 0 && dias.length > 0 ? dias : null;
+}
 
 /**
  * Hora de un día puntual. Si el texto distingue días, usa el tramo de ese día de la semana;
@@ -17,7 +28,15 @@ export function timeOn(e: Pick<AgendaEvent, 'schedule'>, iso: string): TimeInfo 
   const weekday = fromIso(iso).getUTCDay();
   const match = segments.filter((s) => s.weekdays?.includes(weekday));
   if (match.length === 1) return match[0]!.info;
-  if (match.length > 1) return null;
+  if (match.length > 1) {
+    // Una frase con la fecha exacta gana ese día y no cuenta los demás (24/12/2026): "Jueves a lunes de 12 a 20 h. Jueves
+    // 24 y jueves 31 de diciembre de 12 a 18 h" daba dos horarios para todos los jueves y ninguno salía.
+    const frases = e.schedule.split(/\.(?!\d)\s*/).map((texto) => ({ texto, dias: diasPuntuales(normalize(texto)) }));
+    if (!frases.some((x) => x.dias)) return null;
+    const deEseDia = frases.filter((x) => x.dias?.includes(iso.slice(5)));
+    const quedan = deEseDia.length > 0 ? deEseDia : frases.filter((x) => !x.dias);
+    return quedan.length < frases.length ? timeOn({ schedule: quedan.map((x) => x.texto).join('. ') }, iso) : null;
+  }
   const generic = segments.filter((s) => !s.weekdays);
   return segments.length === 1 && generic.length === 1 ? generic[0]!.info : null;
 }

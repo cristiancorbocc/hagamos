@@ -6,7 +6,7 @@ import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
 import { FERIADOS_FUENTE, conDia, diaLargo, enFecha, fechaChip, fechaConDia, fechasQueSiguen, proximaFecha, type FechaEspecial } from './fechas';
 import type { Landing } from './landings';
-import { queAbre, queAbreTexto } from './queAbre31';
+import { preguntasDelDia, queAbre, queAbreTexto } from './queAbre31';
 import { join, label, plural, specific, type LandingSummary } from './landingSummary';
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -78,13 +78,17 @@ function findeSummary(landing: Landing, f: FechaEspecial, events: readonly Agend
     },
   ];
   if (free.length > 0)
-    faq.push({ q: `¿Qué hay gratis ${en} en Buenos Aires?`, a: `${plural(free.length, 'actividad gratis', 'actividades gratis')}, entre ellas ${join(free.slice(0, 5).map(label))}.` });
+    faq.push({ q: `¿Qué hay gratis ${en} en Buenos Aires?`, a: gratisTexto(free) });
   faq.push({
     q: '¿De dónde salen estas actividades?',
     a: 'De fuentes oficiales: Turismo BA, el Complejo Teatral de Buenos Aires y el Palacio Libertad, entre otras, y de la agenda que verificamos en la página de cada sala. Se actualiza todos los días; antes de ir, confirmá el horario en la fuente.',
   });
   return { text, description, faq };
 }
+
+/** "Un plan gratis…: X" con uno solo, "3 actividades gratis, entre ellas…" con más. */
+const gratisTexto = (free: readonly AgendaEvent[]) =>
+  free.length === 1 ? `Un plan gratis confirmado por su fuente: ${label(free[0]!)}.` : `${free.length} actividades gratis, entre ellas ${join(free.slice(0, 5).map(label))}.`;
 
 /** Página de una fecha especial: respuesta directa arriba (qué es ese día y qué hay), para Google y las IA. */
 export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], today: string): LandingSummary | null {
@@ -146,6 +150,7 @@ export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], t
         q: queAbre(day).length > 0 ? `¿Qué abre y qué cierra ${en} en Buenos Aires?` : `¿Qué abre ${en} en Buenos Aires?`,
         a: `${queAbre(day).length > 0 ? queAbreTexto(day) : `Lo que su fuente confirma para ese día: ${join(ejemplos.slice(0, 6).map(label))}.`} Si un museo o una sala no está en esta página, no confirmamos que abra: consultá su página oficial antes de ir.`,
       },
+      ...preguntasDelDia(day),
     );
   } else {
     const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 3).map(label))}.` : '';
@@ -158,7 +163,7 @@ export function fechaSummary(landing: Landing, events: readonly AgendaEvent[], t
     });
   }
   if (free.length > 0)
-    faq.push({ q: `¿Qué hay gratis ${en} en Buenos Aires?`, a: `${plural(free.length, 'actividad gratis', 'actividades gratis')}, entre ellas ${join(free.slice(0, 5).map(label))}.` });
+    faq.push({ q: `¿Qué hay gratis ${en} en Buenos Aires?`, a: gratisTexto(free) });
   const aviso = f.estricta
     ? 'Muchos museos, teatros y salas cierran o cambian el horario: en esta página van solo los planes que su fuente confirma para ese día.'
     : f.feriado

@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { AgendaEvent } from './importer';
 import { fechaSummary } from './fechaSummary';
 import { planesPorHora } from './finDeAno';
-import { queAbre } from './queAbre31';
+import { preguntasDelDia, queAbre } from './queAbre31';
 import { landingFromPath } from './landings';
+import { timeOn } from './times';
 
 const HOY = '2026-12-23';
 const DIA = '2026-12-31';
@@ -37,6 +38,20 @@ describe('El 31 de diciembre, por hora', () => {
     expect(queAbre('2027-12-31')).toEqual([]);
     const faq = fechaSummary(landingFromPath('/agenda/fin-de-ano', HOY)!, evs, HOY)!.faq;
     expect(faq.find((x) => x.q.startsWith('¿Qué abre y qué cierra'))?.a).toContain('Subte: de 6 a 21:30 h');
+  });
+
+  it('si el horario trae la fecha exacta, vale esa hora y no la de todos los jueves', () => {
+    const muestra = plan('muestra', 'Jueves a lunes de 12 a 20 h; miércoles de 11 a 20 h. Jueves 24 y jueves 31 de diciembre de 10 a 13 h. Cerrado el 25 de diciembre.', { start: '2026-09-20', end: '2027-03-15', recurring: true, weekdays: [0, 1, 3, 4, 5, 6], abre: [DIA] });
+    const sinHoraEseDia = plan('cena', 'Jueves 24 y jueves 31 de diciembre, cena. Hora a confirmar en la fuente.');
+    expect(planesPorHora([muestra, sinHoraEseDia], DIA, HOY).map((x) => [x.id, x.planes[0]!.hora])).toEqual([['dia', '10:00'], ['cena', null]]);
+    // Los demás jueves, el horario de siempre.
+    expect(timeOn(muestra, '2027-01-07')).toEqual({ kind: 'range', from: '12:00', to: '20:00' });
+  });
+
+  it('responde por los fuegos y la vuelta, solo para la fecha verificada', () => {
+    const preguntas = fechaSummary(landingFromPath('/agenda/fin-de-ano', HOY)!, evs, HOY)!.faq.map((x) => x.q);
+    expect(preguntas.filter((q) => /fuegos artificiales|Cómo volver/.test(q))).toHaveLength(2);
+    expect(preguntasDelDia('2027-12-31')).toEqual([]);
   });
 
   it('título y texto nombran el Año Nuevo que llega', () => {
