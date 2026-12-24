@@ -574,5 +574,17 @@
     "url": "https://www.pinterest.com/pin/222787512813967541/",
     "sandbox": true,
     "at": "2026-12-24T17:53:30.208Z"
+  },
+  {
+    "clave": "/blog/bib-gourmand-buenos-aires#b",
+    "path": "/blog/bib-gourmand-buenos-aires",
+    "tipo": "guia",
+    "origen": null,
+    "temporada": null,
+    "tablero": "guias",
+    "id": "222787512813968676",
+    "url": "https://www.pinterest.com/pin/222787512813968676/",
+    "sandbox": true,
+    "at": "2026-12-24T19:44:28.295Z"
   }
 ]

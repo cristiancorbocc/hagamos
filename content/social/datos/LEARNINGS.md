@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1747 |
 | 2026-12-15-8 | render: placas | 3 planes gratis este finde | 134.8 | 18 | 19 | 1 | 1769 |
-| 2026-12-22-3 | render: placas | 3 paseos gratis para las fiestas | 108.8 | 7 | 21 | 1 | 1221 |
+| 2026-12-22-3 | render: placas | 3 paseos gratis para las fiestas | 108.8 | 7 | 21 | 1 | 1222 |
 | 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1814 |
 | 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2117 |
 
@@ -90,7 +90,7 @@
   - Rinde: moldes ciudad-numeros (1.33, n=11) · mito-o-verdad (1.13, n=3) · a-o-b (1.11, n=10); temas Experiencia distinta (1.72, n=2) · Historia y datos (1.47, n=14) · ¿Adiviná dónde es? (1.21, n=3); turnos tarde (1.15, n=47); gancho brecha de curiosidad (~223).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.79, n=3) · gratis-y-bueno (0.86, n=6); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=6); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=126
-  - Rinde: moldes barrio-que-no (1.63, n=3) · ciudad-numeros (1.52, n=11) · sin-sufrir (1.42, n=10); temas Comer (1.86, n=2) · Paseos (1.55, n=13) · Salir (1.52, n=2); turnos tarde (1.07, n=42); gancho brecha de curiosidad (~164).
+  - Rinde: moldes barrio-que-no (1.62, n=3) · ciudad-numeros (1.52, n=11) · sin-sufrir (1.41, n=10); temas Comer (1.86, n=2) · Paseos (1.55, n=13) · Salir (1.52, n=2); turnos tarde (1.07, n=42); gancho brecha de curiosidad (~164).
   - Cambiar: moldes marca (0.4, n=8) · gratis-y-bueno (0.57, n=6) · mito-o-verdad (0.61, n=3); temas Marca (0.41, n=7) · Palermo (0.61, n=6) · Monserrat (0.65, n=3); molde × tema a evitar marca × Marca (0.41, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
