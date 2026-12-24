@@ -228,3 +228,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. "¿Mito o verdad?" y "¿Fragata o Corbeta?" arriba en TikTok (436 y 440 vistas, +60 %; promedio 273); "Kavanagh en números" abajo en IG (110, 0 interacciones; promedio 237).
 2. Sitio: 608 sesiones en 22 días (30,4 % de 2.000; proyección 914; necesita 155/día). Instagram trajo 27 personas, casi todas por la bio.
 3. El 25/12 sigue con 0 piezas en la cola.
+
+## 2026-12-24 (redes-datos, jueves)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico; sin credenciales, datos del repo).
+1. "4 fiestas después del brindis" (23/12 23:00): IG 1.949 de alcance, 26 guardados y 20 compartidos (4,6 %); los 08:00 de "3 paseos gratis" dan 762 y 381. Parcial; sospecha de empuje externo sin confirmar.
+2. "En números" abajo otra vez: Museo de Arte Tigre 112 y Kavanagh 110 en IG (promedio 237); "Mito o verdad" 18:30 del 23/12 con 75 y 0 interacciones. Hoy 24-8 repite el molde: cambiar el gancho.
+3. Sitio: 661 sesiones en 23 días (33,1 % de 2.000; proyección 965; necesita 168/día). Instagram 30 sesiones en 28 días, casi todas por la bio; 0 atribuibles por pieza. El 25/12 ya tiene 6 piezas en la cola.

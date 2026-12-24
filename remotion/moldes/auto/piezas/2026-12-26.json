@@ -1,0 +1,437 @@
+{
+ "stem": "2026-12-26",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Pamgaea",
+  "credito": "Música: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/parque-rivadavia-0 (oficial, leída 24/12/2026: Parque Rivadavia, Caballito, Av. Rivadavia 4800; abrió en 1928; seis hectáreas; diseño del paisajista Charles Thays; monumento a las madres de Luis Perlotti, pieza monumental a Simón Bolívar y una antigua noria, único resto de la propiedad de la familia Lezica, que funciona como fuente; feria de libros, revistas y discos usados; lago artificial, anfiteatro y zona de patinaje para chicos)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-libros-del-parque-rivadavia (oficial, leída 24/12/2026: feria de libros, revistas y discos usados, todos los días a partir de las 10 h; se entra por Av. Rivadavia 4800 o por la calle Rosario a la altura de Beauchef; hay ediciones agotadas y también ejemplares nuevos; el parque se llamó Plaza Lezica)"
+ ],
+ "fotos": {
+  "ent": {
+   "file": "Entrada al Parque rivadavia.JPG"
+  },
+  "lib": {
+   "pexels": 256431
+  },
+  "mon": {
+   "file": "Parque Rivadavia - Monumento 02.JPG"
+  },
+  "fue": {
+   "file": "Fuente Parque Rivadavia.JPG"
+  },
+  "par": {
+   "file": "Parque rivadavia.jpg"
+  },
+  "don": {
+   "file": "Escultura Fuente de la Doncella de Llimona Brughera II.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Sábado de finde largo y sin plan? Caminá el Parque Rivadavia, en Caballito: seis hectáreas que abrieron en 1928."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: entrá por la avenida Rivadavia al cuatro mil ochocientos y buscá la feria de libros, revistas y discos usados."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: seguí hasta la antigua noria, el único resto de la propiedad de la familia Lezica, que hoy funciona como fuente."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Y de yapa, el parque tiene un lago artificial, un anfiteatro y una zona de patinaje para chicos."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Ojo con el horario de la feria: mirá cuándo abre. Guardalo y mandáselo a alguien sin plan."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "PARQUE RIVADAVIA",
+   "lineas": [
+    {
+     "t": "FINDE LARGO",
+     "en": 0
+    },
+    {
+     "t": "SIN PLAN",
+     "en": "@intro:plan"
+    }
+   ],
+   "tError": "@intro:seis",
+   "sello": [
+    "SEIS",
+    "HECTÁREAS"
+   ],
+   "planos": [
+    {
+     "src": "@foto:ent",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     },
+     "credito": "@credito:ent"
+    },
+    {
+     "src": "@foto:par",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     },
+     "credito": "@credito:par"
+    },
+    {
+     "src": "@foto:ent",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     },
+     "credito": "@credito:ent"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "ENTRÁ POR",
+     "RIVADAVIA"
+    ],
+    "tTitulo": "@uno:Rivadavia",
+    "chips": [
+     {
+      "t": "FERIA DE LIBROS",
+      "en": "@uno:feria"
+     },
+     {
+      "t": "DISCOS USADOS",
+      "en": "@uno:discos"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:ent",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.5
+      },
+      "credito": "@credito:ent"
+     },
+     {
+      "src": "@foto:lib",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.66
+      },
+      "credito": "@credito:lib"
+     }
+    ],
+    "resumen": "FERIA DE LIBROS"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "LA ANTIGUA",
+     "NORIA"
+    ],
+    "tTitulo": "@dos:noria",
+    "chips": [
+     {
+      "t": "FAMILIA LEZICA",
+      "en": "@dos:Lezica"
+     },
+     {
+      "t": "HOY, FUENTE",
+      "en": "@dos:fuente"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:fue",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.5
+      },
+      "credito": "@credito:fue"
+     },
+     {
+      "src": "@foto:fue",
+      "a": {
+       "x": 0.45,
+       "y": 0.4,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.37,
+       "w": 0.42
+      },
+      "credito": "@credito:fue"
+     }
+    ],
+    "resumen": "LA NORIA"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "LOS",
+     "MONUMENTOS"
+    ],
+    "tTitulo": "@tres:monumento",
+    "chips": [
+     {
+      "t": "A LAS MADRES",
+      "en": "@tres:madres"
+     },
+     {
+      "t": "A BOLÍVAR",
+      "en": "@tres:Bolívar"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:mon",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.5
+      },
+      "credito": "@credito:mon"
+     },
+     {
+      "src": "@foto:mon",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.62
+      },
+      "credito": "@credito:mon"
+     }
+    ],
+    "resumen": "LOS MONUMENTOS"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "LAGO Y",
+    "ANFITEATRO"
+   ],
+   "tTitulo": "@yapa:lago",
+   "chips": [
+    {
+     "t": "LAGO ARTIFICIAL",
+     "en": "@yapa:lago"
+    },
+    {
+     "t": "PATINAJE",
+     "en": "@yapa:patinaje"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:par",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     },
+     "credito": "@credito:par"
+    },
+    {
+     "src": "@foto:par",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     },
+     "credito": "@credito:par"
+    }
+   ],
+   "resumen": "LAGO Y ANFITEATRO"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MIRÁ EL HORARIO",
+    "MANDÁSELO A",
+    "ALGUIEN SIN PLAN"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Sabías que el Parque Rivadavia, en Caballito, abrió en 1928 y tiene seis hectáreas? Y hoy, sábado de finde largo, se camina."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: entrá por la avenida Rivadavia y buscá la feria de libros, revistas y discos usados, con ediciones que no conseguís en ningún otro lado."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: seguí hasta la antigua noria, lo único que quedó de la propiedad de la familia Lezica, que hoy funciona como fuente."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, hay un lago artificial, un anfiteatro y una zona de patinaje para chicos."
+    },
+    {
+     "k": "fin",
+     "texto": "Mirá el horario de la feria antes de ir. ¿A quién arrastrás?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Y así se camina el Parque Rivadavia. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Qué hacer un sábado de finde largo en Buenos Aires? Caminá el Parque Rivadavia, en Caballito: seis hectáreas que abrieron en 1928 y diseñó el paisajista Charles Thays."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: entrá por la avenida Rivadavia al cuatro mil ochocientos, o por la calle Rosario, y buscá la feria de libros, revistas y discos usados, con ediciones agotadas y también ejemplares nuevos."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: seguí hasta la antigua noria, el único resto de la propiedad de la familia Lezica, que hoy funciona como fuente."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, el parque tiene un lago artificial, un anfiteatro y una zona de patinaje para chicos."
+    },
+    {
+     "k": "fin",
+     "texto": "Mirá el horario de la feria antes de ir. Guardalo para el finde y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más planes así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

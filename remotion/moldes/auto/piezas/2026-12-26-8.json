@@ -1,0 +1,370 @@
+{
+ "stem": "2026-12-26-8",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Final Count",
+  "credito": "Música: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://www.argentina.gob.ar/escultura-la-carta-magna-y-las-cuatro-regiones-argentinas (leída 20/12/2026: desde su base mide 24,50 m; figura superior de 5,50 m; La República en mármol sobre basamento de granito; cuatro esculturas de bronce, La Pampa, Los Andes, El Chaco y El Plata, que reemplazan a las originales perdidas en un naufragio; Monumento Histórico Nacional por Decreto 769/2019; en el Parque Tres de Febrero)",
+  "https://turismo.buenosaires.gob.ar/es/article/monumentos-en-palermo (leída 20/12/2026: donación de la colectividad española en los festejos del Centenario, 1910; la inició Querol y la concluyó Moliné; estatua de la República en la cima; bronces Los Andes, El Río de la Plata, La Pampa y El Chaco)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "WLM 2013 - Monumento de los Españoles 4.jpg"
+  },
+  "n2": {
+   "file": "WLM 2013 - Monumento de los Españoles 6.jpg"
+  },
+  "n3": {
+   "file": "WLM 2013 - Monumento de los Españoles 11.jpg"
+  },
+  "n4": {
+   "file": "WLM 2013 - Monumento de los Españoles 8.jpg"
+  },
+  "n5": {
+   "file": "WLM 2013 - Monumento de los Españoles 9.jpg"
+  },
+  "n6": {
+   "file": "WLM 2013 - Monumento de los Españoles 13.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Y la figura de arriba es de mármol."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "Lo acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Y por qué está ahí? Fue un regalo de la colectividad española en 1910, y desde 2019 es Monumento Histórico Nacional."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Esa figura es la República, y ella sola mide cinco metros y medio. Es de mármol y se apoya sobre granito."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Lo viste de cerca alguna vez? Contanos en los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Argentina.gob.ar y Ciudad de Buenos Aires",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 24,
+   "arriba": "MONUMENTO DE LOS ESPAÑOLES",
+   "tFin": "@intro:veinticuatro",
+   "abajo": {
+    "t": "METROS DE ALTURA",
+    "en": "@intro:metros"
+   },
+   "chip": {
+    "t": "¡TODO DE MÁRMOL!",
+    "en": "@intro:mármol"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n6",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n6"
+    }
+   ],
+   "mas": true
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 4,
+   "titulo": "CADA PUNTO: UN BRONCE",
+   "col": 4,
+   "p": 92,
+   "g": 18,
+   "partes": [
+    {
+     "n": 4,
+     "label": "FIGURAS DE BRONCE",
+     "en": "@desg:Cuatro",
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "LA PAMPA",
+       "en": "@desg:Pampa"
+      },
+      {
+       "t": "LOS ANDES",
+       "en": "@desg:Andes"
+      },
+      {
+       "t": "EL CHACO",
+       "en": "@desg:Chaco"
+      },
+      {
+       "t": "RÍO DE LA PLATA",
+       "en": "@desg:Plata"
+      }
+     ]
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "REGALO",
+     "en": "@dato:regalo"
+    },
+    {
+     "t": "EN 1910",
+     "en": "@dato:1910"
+    }
+   ],
+   "sello": {
+    "t": "DESDE 2019",
+    "en": "@dato:2019"
+   },
+   "nombre": {
+    "t": "MONUMENTO",
+    "en": "@dato:Monumento"
+   },
+   "planos": [
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n4"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "TRES DETALLES",
+   "nombres": [
+    {
+     "t": "LA REPÚBLICA",
+     "en": "@otras:República",
+     "chip": {
+      "t": "5,50 METROS",
+      "en": "@otras:medio"
+     }
+    },
+    {
+     "t": "MÁRMOL",
+     "en": "@otras:Mármol"
+    },
+    {
+     "t": "GRANITO",
+     "en": "@otras:granito"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n6",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n6"
+    },
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n5"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿LO VISTE",
+    "DE CERCA",
+    "ALGUNA VEZ?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Y la figura de arriba es de mármol."
+    },
+    {
+     "k": "desg",
+     "texto": "Lo acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y por qué está ahí? Fue un regalo de la colectividad española en 1910, y desde 2019 es Monumento Histórico Nacional."
+    },
+    {
+     "k": "otras",
+     "texto": "Esa figura es la República, y ella sola mide cinco metros y medio. Es de mármol y se apoya sobre granito."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Lo viste de cerca alguna vez? Contame en los comentarios."
+    },
+    {
+     "k": "cierre",
+     "texto": "La próxima vez que pases por Palermo, mirá para arriba. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Y la figura de arriba es de mármol."
+    },
+    {
+     "k": "desg",
+     "texto": "Lo acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y por qué está ahí? Fue un regalo de la colectividad española en 1910, y desde 2019 es Monumento Histórico Nacional."
+    },
+    {
+     "k": "otras",
+     "texto": "Esa figura es la República, y ella sola mide cinco metros y medio. Es de mármol, se apoya sobre granito y la ves en el Parque Tres de Febrero."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Lo viste de cerca alguna vez? Contalo en los comentarios y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ },
+ "nombre": "Monumento de los Españoles"
+}

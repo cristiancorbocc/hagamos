@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-26",
+ "publishAt": "08:00",
+ "pillar": "Agenda",
+ "molde": "se-termina",
+ "estilo": "foto",
+ "music": "ninguna",
+ "youtube": {
+  "title": "3 planes gratis que se terminan en diciembre en Buenos Aires #Shorts",
+  "description": "Sábado 26: el Mago Ursini, magia y humor en la Chacra de los Remedios (Parque Avellaneda). Domingo 27: mercado de productores Sabe la Tierra en el Parque Saavedra. Martes 29: Tertulias Líricas en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+ },
+ "pinterest": {
+  "skip": true
+ },
+ "x": {
+  "skip": true
+ },
+ "portada": {
+  "familia": "A",
+  "variante": "foto-velo"
+ },
+ "link": "https://www.chehagamos.com/agenda/fin-de-ano",
+ "piezaDelDueno": {
+  "aprobada": "2026-12-24",
+  "que": "Molde «Se termina»: 3 planes gratis que se terminan entre el 26 y el 29 de diciembre (Mago Ursini, Sabe la Tierra y Tertulias Líricas).",
+  "musica": "Música: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "sources": [
+  "https://linda.buenosaires.gob.ar/eventos/mago-ursini-en-la-chacra-de-los-remedios",
+  "https://linda.buenosaires.gob.ar/eventos/sabe-la-tierra-en-parque-saavedra",
+  "https://linda.buenosaires.gob.ar/eventos/tertulias-liricas"
+ ],
+ "slides": [
+  {
+   "kind": "cover",
+   "title": "3 planes gratis que se terminan",
+   "subtitle": "Del 26 al 29 de diciembre"
+  },
+  {
+   "kind": "closing",
+   "title": "Che, hagamos",
+   "subtitle": "chehagamos.com"
+  }
+ ],
+ "instagram": {
+  "format": "reel",
+  "caption": "¿Querés salir gratis y no sabés adónde? Tres planes que se terminan en diciembre.\n\nSábado 26, 17 h: el Mago Ursini, con magia y humor, en la Chacra de los Remedios (Parque Avellaneda). Si llueve, se suspende.\nDomingo 27, de 9 a 15 h: el mercado de productores Sabe la Tierra, en el Parque Saavedra.\nMartes 29, 19 h: Tertulias Líricas, ópera y canto en formato café concert, en la Casa de la Cultura (Avenida de Mayo).\n\nGuardalo y contame a cuál vas. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+ },
+ "facebook": {
+  "text": "Tres planes gratis que se terminan en diciembre: el Mago Ursini en la Chacra de los Remedios (sábado 26, 17 h), el mercado Sabe la Tierra en el Parque Saavedra (domingo 27) y Tertulias Líricas en la Casa de la Cultura (martes 29, 19 h). Contame a cuál vas. https://www.chehagamos.com/agenda/fin-de-ano"
+ },
+ "tiktok": {
+  "format": "video",
+  "title": "3 planes gratis que se terminan",
+  "caption": "3 planes gratis que se terminan en diciembre. Guardalo. Más planes: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+ },
+ "hilo": {
+  "serie": "sin-auto",
+  "nombre": "Sin Auto",
+  "posicion": 1,
+  "total": 2,
+  "rol": "abre"
+ },
+ "contexto": {
+  "dia_semana": "sábado",
+  "franja": "mañana",
+  "es_feriado": false,
+  "vispera_feriado": false,
+  "finde_largo": true,
+  "finde_xl": false,
+  "dias_libres_restantes": 1,
+  "after_office_ok": false,
+  "clima_caba": null,
+  "mood_calendario": "finde-largo",
+  "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+  "serie": "finde-en-caba"
+ },
+ "revision": {
+  "por": "robot",
+  "fecha": "2026-12-24"
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "stem": "2026-12-26-7",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Impact Moderato",
+  "credito": "Música: «Impact Moderato», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/homenaje-renata-schussheim (oficial, leída 24/12/2026: homenaje a Renata Schussheim en la Sala Histórica del Centro Cultural Recoleta, Junín 1930; del 26/12/2026 al 28/02/2027; documentación y fotos de sus trabajos, desde Travesía (1984) hasta Al rojo vivo (2024), y dos esculturas conocidas como Anubis; entrada libre y gratuita)",
+  "https://www.centrocultural.coop/eventos/vivir-la-muerte (oficial, leída 24/12/2026: muestra Vivir la muerte, de Juan Carlos Romero (1931-2017), en la Sala Abraham Vigo del Centro Cultural de la Cooperación Floreal Gorini, Av. Corrientes 1543; visitas de lunes a viernes de 12 a 20 h y sábados y domingos de 14 a 22 h; libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/alicia-damico-la-poesia-de-lo-cotidiano (oficial, leída 24/12/2026: retrospectiva de la fotógrafa Alicia D'Amico (1933-2001) del 26/12/2026 al 31/01/2027 en la FotoGalería Sara Facio del Teatro San Martín, Av. Corrientes 1530; retratos de Borges, Cortázar, Neruda y Pizarnik; martes a viernes de 14 a 21 h; libre y gratuita)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 MUESTRAS GRATIS",
+   "PARA CERRAR EL AÑO"
+  ],
+  "en": [
+   "Tres",
+   "año"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "27 AL 29 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Domingo",
+   "Lunes",
+   "Martes"
+  ],
+  "tres": "Las",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "re1": {
+   "file": "Centro Cultural Recoleta, Buenos Aires.jpg"
+  },
+  "re2": {
+   "file": "CCRecoleta001.JPG"
+  },
+  "co1": {
+   "file": "Buenos Aires - Centro Cultural de la Cooperación - 20071215a.jpg"
+  },
+  "co2": {
+   "file": "Centro Cultural de Cooperación (fachada).JPG"
+  },
+  "ts1": {
+   "file": "GCBA - Inauguración sala Martín Coronado del Teatro San Martín (02).jpg"
+  },
+  "ts2": {
+   "file": "GCBA - Sala Lugones del Teatro San Martín (02).jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Centro Cultural / Recoleta",
+   "barrio": "Recoleta",
+   "que": "Renata Schussheim",
+   "punto": [
+    -34.5863,
+    -58.39251
+   ],
+   "claves": [
+    "Renata",
+    "Anubis"
+   ],
+   "evento": "cur-homenaje-renata-schussheim-recoleta-2026",
+   "planos": [
+    {
+     "foto": "re1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "re2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "re1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "LUNES",
+   "corto": "LUN",
+   "num": "28",
+   "lugar": "Centro Cultural / Cooperación",
+   "barrio": "San Nicolás",
+   "que": "Vivir la muerte",
+   "punto": [
+    -34.60373,
+    -58.3887
+   ],
+   "claves": [
+    "Cooperación",
+    "calaveras"
+   ],
+   "evento": "cur-vivir-la-muerte-cooperacion-2026",
+   "planos": [
+    {
+     "foto": "co1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "co2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "co1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "29",
+   "lugar": "Teatro / San Martín",
+   "barrio": "San Nicolás",
+   "que": "Alicia D'Amico",
+   "punto": [
+    -34.60385,
+    -58.38856
+   ],
+   "claves": [
+    "FotoGalería",
+    "Borges"
+   ],
+   "evento": "cur-alicia-damico-poesia-cotidiano-2026",
+   "planos": [
+    {
+     "foto": "ts1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ts2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ts1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés cerrar el año con cultura y sin pagar entrada? Acá van tres muestras gratis."
+  },
+  {
+   "k": "dom",
+   "texto": "El domingo, en el Centro Cultural Recoleta, mirá el homenaje a Renata Schussheim: documentos, fotos y dos esculturas Anubis."
+  },
+  {
+   "k": "lun",
+   "texto": "El lunes, en el Centro Cultural de la Cooperación, sobre la avenida Corrientes, entrá a Vivir la muerte: obra gráfica, máscaras y calaveras de Juan Carlos Romero."
+  },
+  {
+   "k": "mar",
+   "texto": "Y el martes, en la FotoGalería Sara Facio del Teatro San Martín, también sobre Corrientes, mirá los retratos de Borges, Cortázar y Neruda de Alicia D'Amico."
+  },
+  {
+   "k": "tres",
+   "texto": "Las tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Querés cerrar el año con cultura y sin gastar? Acá van tres muestras gratis para estos días."
+    },
+    {
+     "k": "dom",
+     "texto": "El domingo, en el Centro Cultural Recoleta, recorré el homenaje a Renata Schussheim, con documentos, fotos y dos esculturas Anubis."
+    },
+    {
+     "k": "lun",
+     "texto": "El lunes, en el Centro Cultural de la Cooperación, en la avenida Corrientes, entrá a Vivir la muerte: máscaras y calaveras de Juan Carlos Romero."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el martes, en la FotoGalería Sara Facio del Teatro San Martín, mirá los retratos de Borges, Cortázar y Neruda que sacó Alicia D'Amico."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires para cerrar el año? Acá van tres muestras donde no pagás entrada."
+    },
+    {
+     "k": "dom",
+     "texto": "El domingo, el Centro Cultural Recoleta, en Junín 1930, tiene el homenaje a Renata Schussheim en la Sala Histórica: documentos y fotos de sus trabajos, desde Travesía hasta Al rojo vivo, y dos esculturas Anubis."
+    },
+    {
+     "k": "lun",
+     "texto": "El lunes, el Centro Cultural de la Cooperación, en la avenida Corrientes, tiene Vivir la muerte, con obra gráfica, fotos de acciones, máscaras y calaveras de Juan Carlos Romero."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el martes, la FotoGalería Sara Facio del Teatro San Martín, también sobre Corrientes, muestra una retrospectiva de Alicia D'Amico, con retratos de Borges, Cortázar, Neruda y Pizarnik."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para estos días y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}

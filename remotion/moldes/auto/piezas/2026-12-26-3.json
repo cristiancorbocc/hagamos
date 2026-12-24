@@ -1,0 +1,340 @@
+{
+ "stem": "2026-12-26-3",
+ "molde": "se-termina",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Dangerous",
+  "credito": "Música: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/mago-ursini-en-la-chacra-de-los-remedios (oficial, leída 24/12/2026: sábado 26 de diciembre a las 17 h en el Espacio Cultural Chacra de los Remedios, Av. Directorio 3980, Parque Avellaneda; espectáculo de ilusionismo y comedia para todas las edades; entrada gratuita; se suspende por lluvia)",
+  "https://linda.buenosaires.gob.ar/eventos/sabe-la-tierra-en-parque-saavedra (oficial, leída 24/12/2026: domingo 27/12/2026 a las 9 h, de 9 a 15 h; Parque Saavedra, García del Río entre Pino y Freire; productores locales venden alimentos naturales y artesanales, plantas, cosmética natural y diseño sustentable; libre y gratuita; se suspende por lluvia)",
+  "https://linda.buenosaires.gob.ar/eventos/tertulias-liricas (oficial, leída 24/12/2026: martes 29/12/2026 a las 19 h en la Casa de la Cultura, Avenida de Mayo 575; función de Tertulias Líricas, música lírica en formato café concert, con el barítono Víctor Torres y el pianista Mariano Manzanelli; libre y gratuita)"
+ ],
+ "cierre": "Contame a cuál vas. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "QUE SE TERMINAN"
+  ],
+  "en": [
+   "Tres",
+   "terminan"
+  ],
+  "sello": "GRATIS",
+  "enSello": "diciembre",
+  "fecha": "SE TERMINAN · 26 AL 29 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Sábado",
+   "Domingo",
+   "Martes"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Contame",
+   "a cuál vas"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "av1": {
+   "file": "Parque Avellaneda 113.jpg"
+  },
+  "av2": {
+   "file": "Parque Avellaneda pérgola.jpg"
+  },
+  "sa1": {
+   "file": "Parque Saavedra 02.jpg"
+  },
+  "sa2": {
+   "file": "Busto cornelio saavedra en el parque.jpg"
+  },
+  "cu1": {
+   "file": "Fachada del Diario La Prensa.jpg"
+  },
+  "cu2": {
+   "file": "Buenos Aires Argentina (5269193185).jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "SÁBADO",
+   "corto": "SÁB",
+   "num": "26",
+   "lugar": "Chacra de / los Remedios",
+   "barrio": "Parque Avellaneda",
+   "que": "Magia y humor",
+   "punto": [
+    -34.64117,
+    -58.4795
+   ],
+   "claves": [
+    "Ursini",
+    "Chacra"
+   ],
+   "evento": "cur-mago-ursini-chacra-remedios-2026",
+   "planos": [
+    {
+     "foto": "av1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "av2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "av1",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Parque / Saavedra",
+   "barrio": "Saavedra",
+   "que": "Mercado de productores",
+   "punto": [
+    -34.5555,
+    -58.4867
+   ],
+   "claves": [
+    "Saavedra",
+    "productores"
+   ],
+   "evento": "cur-sabe-la-tierra-parque-saavedra-27-dic-2026",
+   "planos": [
+    {
+     "foto": "sa1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "sa2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "sa1",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "29",
+   "lugar": "Casa de la / Cultura",
+   "barrio": "San Nicolás",
+   "que": "Ópera y canto",
+   "punto": [
+    -34.60843,
+    -58.37442
+   ],
+   "claves": [
+    "Tertulias",
+    "ópera"
+   ],
+   "evento": "cur-tertulias-liricas-casa-de-la-cultura-29-dic-2026",
+   "planos": [
+    {
+     "foto": "cu1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "cu2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "cu1",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés salir gratis y no sabés adónde? Acá van tres planes que se terminan en diciembre."
+  },
+  {
+   "k": "sab",
+   "texto": "Hoy sábado, a las cinco, el Mago Ursini actúa en la Chacra de los Remedios, en Parque Avellaneda: magia y humor para ir en familia."
+  },
+  {
+   "k": "dom",
+   "texto": "El domingo, de nueve a tres, el mercado Sabe la Tierra llena el Parque Saavedra de productores: alimentos, plantas, cosmética natural y diseño."
+  },
+  {
+   "k": "mar",
+   "texto": "Y el martes a las siete de la tarde, la Casa de la Cultura, en la Avenida de Mayo, tiene Tertulias Líricas: ópera y canto, en formato café concert."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis y tienen fecha."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
+  }
+ ],
+ "etiqueta": "GRATIS",
+ "total": [
+  "DESPUÉS",
+  "YA FUE"
+ ],
+ "remate": "LOS 3, GRATIS",
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Querés salir gratis en el finde largo y no sabés adónde? Tres planes se terminan en diciembre."
+    },
+    {
+     "k": "sab",
+     "texto": "Hoy sábado, a las cinco, mirá al Mago Ursini en la Chacra de los Remedios, en Parque Avellaneda, con magia y humor para toda la familia."
+    },
+    {
+     "k": "dom",
+     "texto": "Y el domingo, de nueve a tres, el mercado Sabe la Tierra junta productores en el Parque Saavedra: alimentos, plantas y diseño."
+    },
+    {
+     "k": "mar",
+     "texto": "El martes a las siete de la tarde, la Casa de la Cultura, en la Avenida de Mayo, suma Tertulias Líricas: ópera y canto, sin pagar entrada."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires en el finde largo? Acá van tres planes que se terminan en diciembre."
+    },
+    {
+     "k": "sab",
+     "texto": "Hoy sábado, a las cinco, el Mago Ursini hace su espectáculo de ilusionismo y comedia en la Chacra de los Remedios, en Parque Avellaneda: trucos, juegos e intriga para todas las edades. Si llueve, se suspende."
+    },
+    {
+     "k": "dom",
+     "texto": "El domingo, de nueve a tres, el mercado Sabe la Tierra llena el Parque Saavedra de productores locales que venden sin intermediarios: alimentos naturales y artesanales, plantas, cosmética natural y diseño sustentable."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el martes a las siete de la tarde, la Casa de la Cultura, en la Avenida de Mayo, tiene Tertulias Líricas: ópera y canto en formato café concert, con un barítono y un pianista."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine y suscribite."
+    }
+   ]
+  }
+ }
+}

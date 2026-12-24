@@ -1,0 +1,405 @@
+{
+ "stem": "2026-12-26-4",
+ "molde": "barrio-que-no",
+ "tipo": "segmentos",
+ "componente": "rincon",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hidden Agenda",
+  "credito": "Música: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "rincon": {
+  "centro": [
+   -34.6143,
+   -58.42289
+  ]
+ },
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/en/atractivo/bas%C3%ADlica-de-san-carlos-y-mar%C3%ADa-auxiliadora (oficial, leída 24/12/2026: Basílica de San Carlos y María Auxiliadora, en Almagro, Hipólito Yrigoyen 3999; terminada en 1910, la construyó Ernesto Vespignani; Jorge Mario Bergoglio, luego papa Francisco, fue bautizado ahí el 25 de diciembre de 1936)",
+  "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/bas%C3%ADlica-de-san-carlos-y-mar%C3%ADa-auxiliadora-0 (oficial, ficha del establecimiento, leída 24/12/2026: dirección HIPOLITO YRIGOYEN AV. 3999, finalizada en 1910, constructor Ernesto Vespignani, bautismo de Bergoglio el 25 de diciembre de 1936; el barrio, Almagro, se comprobó por coordenadas con los límites oficiales de la Ciudad)",
+  "https://www.openstreetmap.org/ (calles de la manzana: avenida Hipólito Yrigoyen, Quintino Bocayuva, Yapeyú y Don Bosco, ODbL)"
+ ],
+ "fotos": {
+  "i1": {
+   "file": "Basilica de Maria Auxiliadora (21899377555).jpg"
+  },
+  "i2": {
+   "file": "Basílica María Auxiliadora y San Carlos, Buenos Aires 02.jpg"
+  },
+  "i3": {
+   "file": "Cúpula de la Basílica María Auxiliadora y San Carlos.jpg"
+  },
+  "i4": {
+   "file": "Basílica María Auxiliadora y San Carlos, Buenos Aires 04.jpg"
+  },
+  "i5": {
+   "file": "Basílica María Auxiliadora y San Carlos, Buenos Aires 01.jpg"
+  },
+  "p1": {
+   "file": "Basílica María Auxiliadora y San Carlos, Buenos Aires 03.jpg"
+  },
+  "p2": {
+   "file": "Vista elevada de la Basílica María Auxiliadora y San Carlos.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "a",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.35,
+   "texto": "¿Esto es una catedral europea? No. Es Almagro."
+  },
+  {
+   "k": "b",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Es la Basílica de San Carlos y María Auxiliadora, en la avenida Hipólito Yrigoyen 3999, con torres y una cúpula que se ven desde la calle."
+  },
+  {
+   "k": "c",
+   "gap": 1.0,
+   "minBeats": 8,
+   "texto": "La vas a encontrar en la manzana que forman Hipólito Yrigoyen, Quintino Bocayuva, Yapeyú y Don Bosco."
+  },
+  {
+   "k": "d",
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Se terminó en 1910, y la construyó Ernesto Vespignani."
+  },
+  {
+   "k": "e",
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Y ahí bautizaron, un 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco."
+  },
+  {
+   "k": "f",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más rincones así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@c",
+ "corte": {
+  "albus": "lupa",
+  "gancho": {
+   "pregunta": [
+    "¿CATEDRAL",
+    "EUROPEA?"
+   ],
+   "tNo": "@a:No",
+   "tLugar": "@a:Almagro",
+   "lugar": "ES ALMAGRO",
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "nombre": {
+   "t": "@b",
+   "tTitulo": "@b:Basílica",
+   "titulo": [
+    "BASÍLICA",
+    "SAN CARLOS"
+   ],
+   "tChip": "@b:torres",
+   "chip": [
+    "TORRES Y",
+    "CÚPULA"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.5,
+      "y": 0.30000000000000004,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:i2"
+    },
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.45,
+      "y": 0.4,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.37,
+      "w": 0.42
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.55,
+      "y": 0.35,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.31999999999999995,
+      "w": 0.62
+     },
+     "credito": "@credito:i4"
+    }
+   ]
+  },
+  "mapa": {
+   "t": "@c",
+   "rotulo": "BASÍLICA",
+   "tLleno": "@c:Bosco+0.5",
+   "calles": [
+    {
+     "n": "Don Bosco",
+     "label": [
+      "DON BOSCO"
+     ],
+     "en": "@c:Bosco",
+     "lado": "n"
+    },
+    {
+     "n": "Yapeyú",
+     "label": [
+      "YAPEYÚ"
+     ],
+     "en": "@c:Yapeyú",
+     "lado": "e"
+    },
+    {
+     "n": "Avenida Hipólito Yrigoyen",
+     "label": [
+      "YRIGOYEN"
+     ],
+     "en": "@c:Yrigoyen",
+     "lado": "s"
+    },
+    {
+     "n": "Quintino Bocayuva",
+     "label": [
+      "BOCAYUVA"
+     ],
+     "en": "@c:Bocayuva",
+     "lado": "o"
+    }
+   ]
+  },
+  "prot": {
+   "t": "@d",
+   "tAnio": "@d:1910",
+   "anio": "1910",
+   "tSello": "@d:Vespignani",
+   "sello": [
+    "CONSTRUIDA POR",
+    "ERNESTO",
+    "VESPIGNANI"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i5",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i5"
+    },
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.5,
+      "y": 0.30000000000000004,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:i4"
+    }
+   ]
+  },
+  "cerca": {
+   "t": "@e",
+   "tChip": "@e:bautizaron",
+   "chip": "NAVIDAD DE 1936",
+   "tTitulo": "@e:Francisco",
+   "titulo": [
+    "PAPA",
+    "FRANCISCO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:p1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:p1"
+    },
+    {
+     "src": "@foto:p2",
+     "a": {
+      "x": 0.5,
+      "y": 0.30000000000000004,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:p2"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@f",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO A QUIEN",
+    "NO TE LO CREE"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más rincones así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es una catedral europea? No. Es Almagro."
+    },
+    {
+     "k": "b",
+     "minBeats": 5,
+     "texto": "Es la Basílica de San Carlos y María Auxiliadora, en la avenida Hipólito Yrigoyen 3999, con sus torres y su cúpula."
+    },
+    {
+     "k": "c",
+     "minBeats": 6,
+     "gap": 0.7,
+     "texto": "La vas a encontrar en la manzana que forman Hipólito Yrigoyen, Quintino Bocayuva, Yapeyú y Don Bosco."
+    },
+    {
+     "k": "d",
+     "minBeats": 4,
+     "texto": "Se terminó en 1910, y la construyó Ernesto Vespignani."
+    },
+    {
+     "k": "e",
+     "minBeats": 4,
+     "texto": "Y ahí bautizaron, un 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco."
+    },
+    {
+     "k": "f",
+     "minBeats": 3,
+     "texto": "Guardalo y mandáselo a quien no te lo va a creer."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Viste que no era Europa? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es una catedral europea? No. Es Almagro."
+    },
+    {
+     "k": "b",
+     "texto": "Es la Basílica de San Carlos y María Auxiliadora, en la avenida Hipólito Yrigoyen 3999, con sus torres y su cúpula."
+    },
+    {
+     "k": "c",
+     "texto": "La vas a encontrar en la manzana que forman Hipólito Yrigoyen, Quintino Bocayuva, Yapeyú y Don Bosco."
+    },
+    {
+     "k": "d",
+     "texto": "Se terminó en 1910, la construyó Ernesto Vespignani y queda en pleno Almagro."
+    },
+    {
+     "k": "e",
+     "texto": "Y ahí bautizaron, un 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco."
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo, mandáselo a quien no te lo va a creer y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más rincones así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

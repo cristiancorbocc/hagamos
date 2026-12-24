@@ -77,3 +77,7 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 ## 22/12/2026 (social-media-manager como redes-datos, exploración)
 - a-o-b de museos o teatros quedó abajo dos veces (19/12: IG 113 y 115 contra 152; YouTube 28 y 30): no repetir ese par.
 - El 22:00 ya no pierde en TikTok (296 contra 241, n=2): no se mueve el turno.
+
+## 24/12/2026 (redes-datos, exploración)
+- Gratis + fecha + varios planes en el 08:00: IG 762 de alcance (22/12) y 381 (23/12); "4 fiestas después del brindis" 1.949 de alcance con 26 guardados y 20 compartidos (23/12 23:00, sin confirmar impulso). Repetir.
+- "En números" sin pregunta: Kavanagh 110 y Museo de Arte Tigre 112 de vistas/alcance en IG (promedio 237), 0 interacciones (n=2, pista): no repetir sin gancho de pregunta.
