@@ -11,7 +11,7 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.283,
+   "peso": 0.284,
    "n": 6,
    "indice": 1.94,
    "estado": "explotar"
@@ -55,13 +55,13 @@
   "barrio-que-no": {
    "peso": 0.023,
    "n": 3,
-   "indice": 1.14,
+   "indice": 1.17,
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.172,
+   "peso": 0.171,
    "n": 9,
-   "indice": 1.11,
+   "indice": 1.1,
    "estado": "explotar"
   },
   "ciudad-numeros": {
@@ -86,7 +86,7 @@
  "temas": {
   "Plan para hoy": {
    "n": 6,
-   "seguidores": 3.9,
+   "seguidores": 3.8,
    "indice": 0.78
   },
   "Escapadas": {
@@ -122,17 +122,17 @@
   "Historia y datos": {
    "n": 14,
    "seguidores": 13.9,
-   "indice": 1.04
+   "indice": 1.03
   },
   "Paseos": {
    "n": 12,
-   "seguidores": 14.4,
-   "indice": 1.21
+   "seguidores": 14.3,
+   "indice": 1.2
   },
   "Barrios": {
    "n": 1,
    "seguidores": 1.2,
-   "indice": 1.08
+   "indice": 1.07
   },
   "Agenda": {
    "n": 2,
@@ -146,8 +146,8 @@
   },
   "San Telmo": {
    "n": 1,
-   "seguidores": 1.5,
-   "indice": 1.15
+   "seguidores": 1.7,
+   "indice": 1.19
   }
  },
  "turnos": {
@@ -158,12 +158,12 @@
   },
   "tarde": {
    "n": 19,
-   "seguidores": 16.8,
-   "indice": 0.94
+   "seguidores": 16.9,
+   "indice": 0.95
   },
   "noche": {
    "n": 28,
-   "seguidores": 29.6,
+   "seguidores": 29.5,
    "indice": 1.1
   }
  }

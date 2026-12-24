@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-24T15:44:42.701Z",
+  "fetchedAt": "2026-12-24T17:52:43.521Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113508757566504",
+      "createdAt": "2026-12-24T15:44:55+0000",
+      "url": "https://www.facebook.com/reel/1727055878811644/",
+      "text": "Tres paseos gratis en Buenos Aires para los días libres:\nel Parque Los Andes en Chacarita (viernes 25), la Plaza Armenia en Palermo (sábado 26) y la Feria de Sa",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113434015566504",
       "createdAt": "2026-12-24T11:12:43+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-21T15:30:54+0000",
       "url": "https://www.facebook.com/reel/2369586397216400/",
       "text": "¿Fragata Sarmiento o Corbeta Uruguay? Dos barcos museo de Puerto Madero:\nuno con 37 viajes alrededor del mundo, el otro la nave argentina más antigua que aún fl",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112327981566504",
-      "createdAt": "2026-12-21T11:01:13+0000",
-      "url": "https://www.facebook.com/reel/1065407096587966/",
-      "text": "Un ataúd egipcio en Monserrat.\nEl Museo Etnográfico Ambrosetti (Moreno 350) guarda además arte plumario del Chaco y figuras de la Isla de Pascua. Confirmá días ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

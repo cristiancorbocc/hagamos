@@ -562,5 +562,17 @@
     "url": "https://www.pinterest.com/pin/222787512813965480/",
     "sandbox": true,
     "at": "2026-12-24T15:30:34.616Z"
+  },
+  {
+    "clave": "/lugares/cadore#a",
+    "path": "/lugares/cadore",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "cafes",
+    "id": "222787512813967541",
+    "url": "https://www.pinterest.com/pin/222787512813967541/",
+    "sandbox": true,
+    "at": "2026-12-24T17:53:30.208Z"
   }
 ]
