@@ -422,3 +422,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - Hora completada: La Ventana (20 y 22 h) y 5Ritmos en Fuel (11 a 13 h). El Querandí: su "Programa" 19.30-22.45 parece el del show diario, no se usó.
 - Sin fuente oficial abierta que confirme el 31/12/2026: Homero Manzi, Viejo Almacén, Rojo Tango, Enero, Mishiguene, La Mar, Todo Mundo!, La Parolaccia, Sagardi, Casal; Soundexile, Omnia, Bayside, Museum, Kika, Réquiem, RHEO y Milhouse (solo Passline). La 36.ª Milla es en 25 de Mayo (PBA). Cocoloco (CentralTicket) sin lugar informado: mirar de nuevo.
 - Pendiente: `import-events.ts --solo-curaduria` corta por `tba-1omm0cg`, `tba-2mz0f1`, `tba-xc19h6` de events.json (`cierra` 25/12 fuera de start/end).
+
+## 2026-12-24 — corrida diaria de la nube
+- **Sumadas: 6** (Recoleta: Homenaje a Renata Schussheim; San Nicolás: Alicia D'Amico en la FotoGalería Sara Facio, Estado de Asamblea en ArtHaus, Final de fiesta y presentación del libro "El bueno, el malo y el feo" en la Casa de la Cultura; Parque Avellaneda: Mago Ursini en la Chacra de los Remedios). Todas gratis, con ficha oficial de Linda abierta por WebFetch. **Re-verificadas: 0. Sacadas: 5** (terminaron el 23/12: Disney celebra Navidad, Marta te amo, Dolina, Pangaro, Tadd Dameron).
+- **Fuente que funcionó:** API de Linda con WebFetch, offset 200000 (falta el 300000). La ficha de la presentación del libro dice barrio San Cristóbal pero la sala es la Casa de la Cultura (Av. de Mayo 575): se cargó San Nicolás como el resto de sus actividades.
+- **No hecho hoy:** re-verificación, barrido de ticketeras y salas, descubrimiento, pistas y radar (corrida corta). Cuota 40/40/20: 0/6/0.
+- **Hueco más grande:** fecha puntual del 27 al 31/12 y teatro independiente. **Idea:** leer el offset 300000 de la API de Linda y repetir el filtro por fecha.

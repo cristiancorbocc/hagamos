@@ -75,29 +75,6 @@
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f"
   },
   {
-    "id": "cur-disney-celebra-navidad-movistar-arena",
-    "title": "Disney Celebra: una Navidad inolvidable",
-    "description": "Show navideño con personajes de Disney en el Movistar Arena, para ir en familia.",
-    "category": "Infantil",
-    "venue": "Movistar Arena",
-    "address": "Humboldt 450",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-22",
-    "end": "2026-12-23",
-    "days": [
-      "2026-12-22",
-      "2026-12-23"
-    ],
-    "schedule": "Martes 22 a las 15 y a las 20; miércoles 23 a las 20.",
-    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/disney-celebra-una-navidad-inolvidable",
-    "sourceName": "Ciudad de Buenos Aires · Linda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
-  },
-  {
     "id": "cur-ccr-ano-2000-carrera-mortal",
     "title": "Año 2000: carrera mortal (ciclo Rutas salvajes)",
     "description": "Película de culto sobre una carrera donde atropellar suma puntos, en el ciclo Rutas salvajes. Dos funciones en diciembre.",
@@ -633,29 +610,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20"
-  },
-  {
-    "id": "cur-marta-te-amo-bebop",
-    "title": "Marta Te Amo, jazz con ritmos latinoamericanos",
-    "description": "Orquesta que mezcla jazz y ritmos de Latinoamérica con arreglos propios, standards de distintas épocas e improvisación.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": -34.58701,
-    "lng": -58.43157,
-    "free": null,
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "days": [
-      "2026-12-23"
-    ],
-    "schedule": "Miércoles 23 de diciembre a las 20 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/0650eb7b-a21c-4f79-897a-20ce19820ca5",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/0650eb7b-a21c-4f79-897a-20ce19820ca5"
   },
   {
     "id": "cur-coltrane-sound-bebop",
@@ -1487,29 +1441,6 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20",
     "ticketUrl": "https://www.tuentrada.com/visita-guiada-amia"
-  },
-  {
-    "id": "cur-dolina-venganza-sera-terrible-trastienda",
-    "title": "Alejandro Dolina y Patricio Barton: La venganza será terrible",
-    "description": "Alejandro Dolina y Patricio Barton llevan al escenario de La Trastienda el programa radial en versión de show en vivo.",
-    "category": "Música",
-    "venue": "La Trastienda",
-    "address": "Balcarce 460",
-    "barrio": "Monserrat",
-    "lat": -34.61311,
-    "lng": -58.37058,
-    "free": null,
-    "start": "2026-12-09",
-    "end": "2026-12-23",
-    "days": [
-      "2026-12-09",
-      "2026-12-23"
-    ],
-    "schedule": "Miércoles 9 de diciembre a las 21 h (entradas agotadas) y función nueva el miércoles 23 a las 21 h.",
-    "sourceUrl": "https://www.latrastienda.com/",
-    "sourceName": "La Trastienda",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
   },
   {
     "id": "cur-estelares-constelacion-de-canciones-trastienda",
@@ -2381,29 +2312,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-21",
-    "id": "cur-sergio-pangaro-baccarat-cafe-berlin",
-    "title": "Sergio Pangaro y Baccarat en Café Berlín",
-    "description": "Show en vivo de Sergio Pangaro con Baccarat, en la víspera de Nochebuena.",
-    "category": "Música",
-    "venue": "Café Berlín",
-    "address": "Av. San Martín 6656",
-    "barrio": "Villa Devoto",
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "days": [
-      "2026-12-23"
-    ],
-    "schedule": "Miércoles 23 de diciembre, a las 20.45 h.",
-    "sourceUrl": "https://livepass.com.ar/events/sergio-pangaro-baccarat-en-cafe-berlin-2026-12-23-20-45-00-0300",
-    "sourceName": "Café Berlín (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/sergio-pangaro-baccarat-en-cafe-berlin-2026-12-23-20-45-00-0300"
-  },
-  {
-    "lat": -34.59295,
-    "lng": -58.50816,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21",
     "id": "cur-santiago-molina-cafe-berlin",
     "title": "Santiago Molina en Café Berlín",
     "description": "Show en vivo de Santiago Molina en Café Berlín, Villa Devoto.",
@@ -3037,29 +2945,6 @@
     "sourceUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin",
     "sourceName": "Café Berlín (venta en Livepass)",
     "ticketUrl": "https://livepass.com.ar/events/mario-parmisano-en-cafe-berlin"
-  },
-  {
-    "lat": -34.589729,
-    "lng": -58.435387,
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
-    "id": "cur-tadd-dameron-ccnu",
-    "title": "The music of Tadd Dameron en el Centro Cultural Nueva Uriarte",
-    "description": "Concierto de jazz con el repertorio del compositor Tadd Dameron, en la sala de Uriarte.",
-    "category": "Música",
-    "venue": "Centro Cultural Nueva Uriarte",
-    "address": "Uriarte 1289",
-    "barrio": "Palermo",
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "days": [
-      "2026-12-23"
-    ],
-    "schedule": "Miércoles 23 de diciembre, a las 22.30 h.",
-    "sourceUrl": "https://livepass.com.ar/events/the-music-of-tadd-dameron-en-ccnu",
-    "sourceName": "Centro Cultural Nueva Uriarte (venta en Livepass)",
-    "ticketUrl": "https://livepass.com.ar/events/the-music-of-tadd-dameron-en-ccnu"
   },
   {
     "lat": -34.589729,
@@ -5252,5 +5137,133 @@
     "sourceUrl": "https://www.palermogroove.com.ar/",
     "sourceName": "Groove",
     "ticketUrl": "https://www.passline.com/eventos/happy-new-year-2027-javier-bussola-open-to-close-groove"
+  },
+  {
+    "id": "cur-homenaje-renata-schussheim-recoleta-2026",
+    "title": "Homenaje a Renata Schussheim",
+    "description": "Muestra en la Sala Histórica del Centro Cultural Recoleta con documentos, fotos y dos esculturas Anubis de la artista que acompañó al centro por más de cuatro décadas.",
+    "category": "Exposición",
+    "venue": "Centro Cultural Recoleta",
+    "address": "Junín 1930",
+    "barrio": "Recoleta",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2027-02-28",
+    "schedule": "Del 26/12/2026 al 28/02/2027, entrada libre y gratuita. Martes a viernes a las 12 h; sábados y domingos a las 11 h según la lista de fechas de la ficha. Confirmá en la fuente.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/homenaje-renata-schussheim",
+    "sourceName": "Centro Cultural Recoleta",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "cur-alicia-damico-poesia-cotidiano-2026",
+    "title": "Alicia D'Amico: La poesía de lo cotidiano",
+    "description": "Retrospectiva de series de la fotógrafa Alicia D'Amico, varias poco exhibidas, en la FotoGalería Sara Facio del Teatro San Martín.",
+    "category": "Exposición",
+    "venue": "FotoGalería Sara Facio (Teatro San Martín)",
+    "address": "Av. Corrientes 1530",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2027-01-31",
+    "schedule": "Del 26/12/2026 al 31/01/2027. Martes a viernes de 14 a 21 h; sábados y domingos de 13 a 20 h. Libre y gratuita.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/alicia-damico-la-poesia-de-lo-cotidiano",
+    "sourceName": "Teatro San Martín",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "cur-estado-de-asamblea-arthaus-2026",
+    "title": "Estado de Asamblea, de Gabriela Golder",
+    "description": "Videoinstalaciones, archivos, textos y testimonios que piensan la asamblea como forma de acción colectiva, con acciones en vivo.",
+    "category": "Exposición",
+    "venue": "ArtHaus",
+    "address": "Bartolomé Mitre 434",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2027-01-17",
+    "days": [
+      "2026-12-26",
+      "2026-12-27",
+      "2026-12-29"
+    ],
+    "schedule": "Funciones a las 13 h: 26, 27 y 29/12 y, en enero, del 2 al 17 según la ficha. Libre y gratuita. Confirmá en la fuente.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/estado-de-asamblea-0",
+    "sourceName": "ArtHaus",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "cur-mago-ursini-chacra-remedios-2026",
+    "title": "Mago Ursini en la Chacra de los Remedios",
+    "description": "Show de magia y humor para ir en familia, con trucos, juegos y suspenso. Se suspende si llueve.",
+    "category": "Infantil",
+    "venue": "Espacio Cultural Chacra de los Remedios",
+    "address": "Av. Directorio 3980",
+    "barrio": "Parque Avellaneda",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 17 h. Libre y gratuita; con lluvia se suspende.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/mago-ursini-en-la-chacra-de-los-remedios",
+    "sourceName": "Chacra de los Remedios",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "cur-final-de-fiesta-folklore-casa-cultura-2026",
+    "title": "Final de fiesta: folklore en la Casa de la Cultura",
+    "description": "Cierre de año con folklore en vivo y danza: chacareras, gatos, zambas y carnavalitos con Oscar Laiguera, Emiliano Ferrer y otros artistas.",
+    "category": "Música",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 18 h. Libre y gratuita, hasta completar la capacidad.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/final-de-fiesta-casa-de-la-cultura",
+    "sourceName": "Casa de la Cultura",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "cur-libro-el-bueno-el-malo-y-el-feo-casa-cultura-2026",
+    "title": "Presentación del libro \"El bueno, el malo y el feo\"",
+    "description": "Presentación de un libro por los 60 años de la película: su producción, el elenco, la banda sonora y anécdotas. Para cinéfilos.",
+    "category": "Otros",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 16 h. Libre y gratuita, hasta completar la capacidad.",
+    "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/presentacion-del-libro-el-bueno-el-malo-y-el-feo",
+    "sourceName": "Casa de la Cultura",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24"
   }
 ]
