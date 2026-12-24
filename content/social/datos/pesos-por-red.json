@@ -1444,7 +1444,7 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.231,
+     "peso": 0.232,
      "n": 10,
      "indice": 1.26,
      "estado": "explotar"
@@ -1456,13 +1456,13 @@
      "estado": "explorar (pocos datos)"
     },
     "sin-sufrir": {
-     "peso": 0.261,
+     "peso": 0.26,
      "n": 10,
-     "indice": 1.44,
+     "indice": 1.43,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.277,
+     "peso": 0.278,
      "n": 11,
      "indice": 1.54,
      "estado": "explotar"
@@ -1470,7 +1470,7 @@
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 5,
-     "indice": 0.6,
+     "indice": 0.61,
      "estado": "explorar (rinde menos)"
     },
     "marca": {
@@ -1529,7 +1529,7 @@
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.94
+     "indice": 2.93
     },
     "Hoy": {
      "n": 1,
@@ -1548,8 +1548,8 @@
     },
     "Escapadas": {
      "n": 7,
-     "seguidores": 439,
-     "indice": 0.68
+     "seguidores": 446,
+     "indice": 0.69
     },
     "Plan para hoy": {
      "n": 8,
@@ -1693,7 +1693,7 @@
     },
     "Historia y datos": {
      "n": 15,
-     "seguidores": 1996,
+     "seguidores": 1998,
      "indice": 1.13
     },
     "Paseos": {
@@ -1715,7 +1715,7 @@
    "turnos": {
     "noche": {
      "n": 58,
-     "seguidores": 6496,
+     "seguidores": 6505,
      "indice": 0.97
     },
     "tarde": {
@@ -1778,7 +1778,7 @@
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.94
+     "indice": 2.93
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1937,8 +1937,8 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 5,
-     "seguidores": 184,
-     "indice": 0.57
+     "seguidores": 191,
+     "indice": 0.58
     },
     "historia-detras × Historia": {
      "n": 1,
@@ -1982,8 +1982,8 @@
     },
     "mito-o-verdad × Historia y datos": {
      "n": 4,
-     "seguidores": 125,
-     "indice": 0.58
+     "seguidores": 127,
+     "indice": 0.59
     },
     "de-que-barrio × Historia y datos": {
      "n": 1,
@@ -2003,7 +2003,7 @@
     "sin-sufrir × Paseos": {
      "n": 8,
      "seguidores": 1436,
-     "indice": 1.41
+     "indice": 1.4
     },
     "barrio-que-no × Barrios": {
      "n": 1,
