@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-24",
  "metrica": "rendimiento por pieza",
- "observaciones": 63,
+ "observaciones": 64,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -13,7 +13,7 @@
   "gratis-y-bueno": {
    "peso": 0.287,
    "n": 6,
-   "indice": 1.98,
+   "indice": 1.99,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -55,31 +55,31 @@
   "barrio-que-no": {
    "peso": 0.023,
    "n": 3,
-   "indice": 1.17,
+   "indice": 1.18,
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.167,
+   "peso": 0.168,
    "n": 10,
-   "indice": 1.08,
+   "indice": 1.09,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.179,
+   "peso": 0.178,
    "n": 11,
    "indice": 1.17,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
    "peso": 0.023,
-   "n": 4,
-   "indice": 0.74,
+   "n": 5,
+   "indice": 0.76,
    "estado": "explorar (rinde menos)"
   },
   "marca": {
    "peso": 0.023,
    "n": 9,
-   "indice": 0.45,
+   "indice": 0.44,
    "estado": "explorar (rinde menos)"
   }
  },
@@ -87,12 +87,12 @@
   "Plan para hoy": {
    "n": 6,
    "seguidores": 3.9,
-   "indice": 0.79
+   "indice": 0.78
   },
   "Escapadas": {
-   "n": 4,
-   "seguidores": 2.1,
-   "indice": 0.74
+   "n": 5,
+   "seguidores": 2.9,
+   "indice": 0.76
   },
   "Historia": {
    "n": 1,
@@ -127,7 +127,7 @@
   "Paseos": {
    "n": 13,
    "seguidores": 15.2,
-   "indice": 1.18
+   "indice": 1.19
   },
   "Barrios": {
    "n": 1,
@@ -137,12 +137,12 @@
   "Agenda": {
    "n": 2,
    "seguidores": 0.8,
-   "indice": 0.77
+   "indice": 0.76
   },
   "Cultura": {
    "n": 1,
    "seguidores": 0.6,
-   "indice": 0.91
+   "indice": 0.9
   },
   "San Telmo": {
    "n": 1,
@@ -153,7 +153,7 @@
  "turnos": {
   "mañana": {
    "n": 14,
-   "seguidores": 11.8,
+   "seguidores": 11.9,
    "indice": 0.91
   },
   "tarde": {
@@ -162,8 +162,8 @@
    "indice": 0.94
   },
   "noche": {
-   "n": 29,
-   "seguidores": 30.5,
+   "n": 30,
+   "seguidores": 31.4,
    "indice": 1.09
   }
  }

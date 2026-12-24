@@ -4,6 +4,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-24 20:30 | El Cabildo en números | – | – | – | – | – | – | – |
 | 2026-12-24 18:30 | ¿Mito o verdad? | – | – | – | – | – | – | – |
 | 2026-12-24 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
 | 2026-12-24 12:30 | 3 paseos gratis, uno por día | – | – | – | – | – | – | – |

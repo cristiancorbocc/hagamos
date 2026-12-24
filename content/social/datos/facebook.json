@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-24T21:44:20.001Z",
+  "fetchedAt": "2026-12-24T23:31:04.393Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113604217566504",
+      "createdAt": "2026-12-24T23:30:58+0000",
+      "url": "https://www.facebook.com/reel/1489100776644028/",
+      "text": "¡Desde 1580 en su sitio! El Cabildo guarda el Estandarte Real y el Arca de Caudales; el museo abrió en 1939.\n¿Lo conocías por dentro? https://www.chehagamos.com",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113583493566504",
       "createdAt": "2026-12-24T21:30:36+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-21T23:37:28+0000",
       "url": "https://www.facebook.com/reel/1679764913524755/",
       "text": "Escapada sin auto: San Isidro en el tren Mitre (ramal Tigre).\nLa Catedral de 1898, la plaza Mitre sobre la barranca y Villa Ocampo. Antes de salir, mirá si el r",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112536799566504",
-      "createdAt": "2026-12-21T21:34:39+0000",
-      "url": "https://www.facebook.com/reel/1880470560042483/",
-      "text": "Tres planes que se terminan esta semana:\nUn sueño navideño en el Colón (martes 22), Agujeros negros en el Planetario (hasta el jueves 24) y la Colección Amalita",
       "reactions": 0,
       "comments": 0,
       "shares": 0
