@@ -1,21 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-23",
+ "actualizado": "2026-12-24",
  "entradas": [
-  {
-   "stem": "2026-12-13-3",
-   "date": "2026-12-13",
-   "publishAt": "08:00",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "Belgrano",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-14T02:34:20.853Z"
-  },
   {
    "stem": "2026-12-13",
    "date": "2026-12-13",
@@ -938,7 +924,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T23:55:17.403Z"
+   "at": "2026-12-24T01:07:21.374Z"
   },
   {
    "stem": "2026-12-23",
@@ -952,7 +938,7 @@
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T23:55:17.377Z"
+   "at": "2026-12-24T01:07:21.348Z"
   },
   {
    "stem": "2026-12-23-6",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T23:55:17.473Z"
+   "at": "2026-12-24T01:10:01.811Z"
   },
   {
    "stem": "2026-12-23-7",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T23:55:17.492Z"
+   "at": "2026-12-24T01:10:01.837Z"
   },
   {
    "stem": "2026-12-23-8",
@@ -994,7 +980,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-23T23:55:17.514Z"
+   "at": "2026-12-24T01:10:01.861Z"
+  },
+  {
+   "stem": "2026-12-23-4",
+   "date": "2026-12-23",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-24T01:10:01.785Z"
   },
   {
    "stem": "2026-12-23-9",

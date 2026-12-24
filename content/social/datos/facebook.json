@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-23T23:55:18.999Z",
+  "fetchedAt": "2026-12-24T01:10:02.638Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113290465566504",
+      "createdAt": "2026-12-24T01:08:43+0000",
+      "url": "https://www.facebook.com/reel/1143560861819967/",
+      "text": "¡250 obras donó Guillermo Jaim Etcheverry, exrector de la UBA!\nEl Museo de Arte Tigre, en el ex Tigre Club, abrió en 2006 y tiene siete salas y terrazas sobre e",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113276725566504",
       "createdAt": "2026-12-23T23:42:14+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-20T23:31:56+0000",
       "url": "https://www.facebook.com/reel/2268524787061576/",
       "text": "Tres planes gratis esta semana en Buenos Aires:\nmercado navideño en Parque de los Patricios (lunes 21), la muestra de Libertablas en el Cooperación (martes 22) ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112128097566504",
-      "createdAt": "2026-12-20T21:31:41+0000",
-      "url": "https://www.facebook.com/reel/1847751886495585/",
-      "text": "El Planetario Galileo Galilei, inaugurado en 1966, está en el Parque Tres de Febrero (Palermo).\nLas funciones y las entradas se miran en el sitio oficial. De ya",
       "reactions": 0,
       "comments": 0,
       "shares": 0

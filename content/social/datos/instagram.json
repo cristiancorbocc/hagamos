@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T23:55:17.312Z",
+  "fetchedAt": "2026-12-24T01:07:21.274Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
@@ -11,18 +11,18 @@
       "id": "17904099336398986",
       "caption": "¿Sin auto y con ganas de campo? Brandsen, en tren desde Constitución.\n\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren que para en Brandsen.\n\n1. Un día ",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhT1LFmCu4Y/",
       "timestamp": "2026-12-23T23:41:23+0000",
       "insights": {
-        "reach": 0,
-        "views": 3,
-        "saved": 0,
+        "reach": 95,
+        "views": 112,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 1044,
-        "ig_reels_video_view_total_time": 1044
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 4820,
+        "ig_reels_video_view_total_time": 472392
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhTnKReBSo0/",
       "timestamp": "2026-12-23T21:38:58+0000",
       "insights": {
-        "reach": 28,
-        "views": 30,
+        "reach": 30,
+        "views": 32,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 1812,
-        "ig_reels_video_view_total_time": 50748
+        "ig_reels_avg_watch_time": 1962,
+        "ig_reels_video_view_total_time": 58871
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 125,
-        "views": 150,
+        "reach": 128,
+        "views": 155,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 8656,
-        "ig_reels_video_view_total_time": 1159952
+        "ig_reels_avg_watch_time": 8588,
+        "ig_reels_video_view_total_time": 1176643
       }
     },
     {
@@ -71,12 +71,12 @@
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
         "reach": 113,
-        "views": 138,
+        "views": 139,
         "saved": 2,
         "shares": 2,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5466,
-        "ig_reels_video_view_total_time": 650481
+        "ig_reels_avg_watch_time": 5461,
+        "ig_reels_video_view_total_time": 660834
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 333,
-        "views": 385,
+        "reach": 336,
+        "views": 389,
         "saved": 3,
         "shares": 1,
         "total_interactions": 13,
-        "ig_reels_avg_watch_time": 6994,
-        "ig_reels_video_view_total_time": 2441104
+        "ig_reels_avg_watch_time": 7045,
+        "ig_reels_video_view_total_time": 2479982
       }
     },
     {
