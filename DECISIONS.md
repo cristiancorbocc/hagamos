@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Con chicos, arriba en la portada y con el finde primero en Familia (24/12/2026, propuesta del guardián de UX; dueño: «Publicar»)
+
+- Motivo: buscando un plan para un nene de 6 años, el acceso a Familia estaba a 3.321 px en el celular (375×812), en la quinta pantalla, y en `/familia` y sus edades lo que hay en la ciudad quedaba después de los planes caseros.
+- Portada: tarjeta "¿Salís con chicos?" debajo de "Los 3 de hoy" (862 px, un solo desliz). No va más arriba para no bajar los planes de hoy (dueño, 07/12). Dice cuántas actividades para chicos hay este finde, contadas de la agenda. Sigue también en "Explorá Buenos Aires".
+- `/familia` y cada edad: "Este finde para chicos" (hasta 4, primero lo que pasa un solo día) antes de los planes caseros, con foto; "Más para chicos en la ciudad" sigue abajo sin repetir. Sin nada para el finde, la página queda como antes.
+- Lo cuida `primera-pantalla` de `qa:flujos`. Se mide con `explore` → `familia`, label `portada_arriba` (el de abajo sigue como `portada`).
+
 ## 24/12/2026 — Instagram: cuenta nueva y subida a mano
 
 Meta inhabilitó @chehagamos. Según lo que el soporte le dijo al dueño, el problema fue usar la API en una cuenta nueva. Decisión del dueño: abrir otra cuenta, subir a mano el primer y el segundo mes y recién después automatizar por API. Las demás redes siguen con el robot. Proceso: `docs/INSTAGRAM_MANUAL.md`. La cuenta nueva es @chehagamos.ba (dueño: «cambiala en todos lados»); TikTok y Threads siguen en @chehagamos, por eso el pie del sitio ya no nombra un solo usuario.

@@ -76,6 +76,12 @@ const FLUJOS = [
         check(caja && nav && caja.y + 40 < nav.y, `${path}: el primer plan no se ve sin bajar (empieza en ${Math.round(caja?.y ?? -1)} px)`);
       }
 
+      // Con chicos (24/12/2026): en la portada estaba recién en la quinta pantalla, y en Familia lo del finde, al final.
+      await open(page, origin, '/');
+      const alto = page.viewportSize().height;
+      const chicos = await page.locator('main a[href="/familia"]').first().boundingBox();
+      check(chicos && chicos.y < alto * 1.5, `portada: "¿Salís con chicos?" quedó muy abajo (${Math.round(chicos?.y ?? -1)} px)`);
+
       for (const path of ['/', '/escapadas', '/buscar?q=tango']) {
         await open(page, origin, path);
         const corridas = await page.evaluate(() =>
