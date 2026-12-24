@@ -896,6 +896,12 @@ a:hover {
   font-size: 0.9375rem;
 }
 
+.results-nota {
+  margin: 0.25rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
 .results-intro {
   font-weight: 500;
 }

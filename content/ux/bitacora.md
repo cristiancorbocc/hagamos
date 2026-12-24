@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (24/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm run check` en verde, `qa:flujos` 21 de 21 (suma `agenda-gratis-sin-planes`). `qa:visual` no corre en esta nube hoy (`Target.createTarget: Not supported` al abrir página), no es del sitio; sin Lighthouse.
+- **Tarea 1 · gratis hoy en Palermo (meta 5 toques): con trabas, 3 toques y 1 pantalla.** Pasos: tocar "Todo lo de hoy" (/agenda/hoy) → bajar → tocar "Solo gratis" (4 planes) → tocar "Filtros" → la zona es un desplegable donde "Palermo · 0" sale deshabilitado. Hoy Palermo no tiene gratis (la meta admite aviso claro con alternativas). Traba: con Palermo elegido, el interruptor "Gratis 0" quedaba apagado sin decir por qué. **Arreglado:** aviso "Con estos filtros no hay planes gratis. Tocá "Limpiar filtros"…" (`results-nota` en `AgendaPage.tsx`) + recorrido nuevo en `qa-flujos.mjs`. Mirado en celular oscuro.
+- **Tarea 2 · finde con un nene de 6 años y mandarlo (meta 5): con trabas, 2 toques pero 5 pantallas bajadas.** Pasos: portada → bajar ×5 → "Con chicos" (/familia) → "6 años o más" (/familia/6-o-mas): fichas con "WhatsApp: mandar…" a la vista. Trabas: "Con chicos" recién aparece tras 5 bajadas en la portada; en la lista por edad salen primero planes caseros (pizza, carpa) y lo de la agenda para chicos queda al final (otra bajada); "En familia" en Ideas devuelve solo planes caseros, sin finde. El helper `ux-tarea.mjs` no lista las opciones de ¿Quiénes van? (radios), usé un guion propio.
+- Quedó: subir "Con chicos" en la portada y mostrar planes del finde en /familia (cambia mucho cómo se ve).
+- 👤 Para el dueño: proponemos poner "Con chicos" arriba en la portada y, en /familia, un bloque "Este finde para chicos" antes de los planes caseros.
+
 ## Guardián UX (22/12/2026) · agenda y sus filtros + accesibilidad (martes)
 
 Puntaje 18/20: accesibilidad 4, rendimiento 3, tema claro/oscuro 4, adaptación 4, integridad 3.

@@ -165,6 +165,17 @@ const FLUJOS = [
     },
   },
   {
+    id: 'agenda-gratis-sin-planes',
+    nombre: 'Agenda: si "Gratis" está apagado por falta de planes, un aviso dice por qué y qué hacer',
+    async run(page, origin) {
+      await open(page, origin, '/agenda/hoy?cuando=hoy&barrio=palermo');
+      const sw = page.getByRole('switch', { name: 'Solo gratis' });
+      await sw.waitFor({ timeout: 10_000 });
+      if (await sw.isEnabled()) return; // hoy Palermo sí tiene gratis: nada que avisar
+      check((await page.getByTestId('sin-gratis').count()) === 1, '"Gratis" apagado sin explicar por qué');
+    },
+  },
+  {
     id: 'lugares-limpiar',
     nombre: 'Lugares: "Limpiar filtros" en un toque',
     async run(page, origin) {

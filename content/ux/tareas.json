@@ -4,14 +4,28 @@
     "tarea": "Encontrar algo gratis para hoy en Palermo",
     "desde": "/",
     "logro": "ficha de una actividad gratis de hoy en Palermo, o un aviso claro de que no hay con alternativas",
-    "toques": 5
+    "toques": 5,
+    "ultima": {
+      "fecha": "2026-12-24",
+      "resultado": "con-trabas",
+      "toques": 3,
+      "pantallas": 1,
+      "traba": "Palermo no tiene gratis hoy: la opción y el interruptor Gratis aparecían apagados sin decir por qué (arreglado con aviso); la zona es un desplegable donde Palermo sale deshabilitado"
+    }
   },
   {
     "id": "finde-con-chicos",
     "tarea": "Encontrar un plan para el finde con un nene de 6 años y mandárselo a la pareja",
     "desde": "/",
     "logro": "ficha abierta y botón de mandar a la vista",
-    "toques": 5
+    "toques": 5,
+    "ultima": {
+      "fecha": "2026-12-24",
+      "resultado": "con-trabas",
+      "toques": 2,
+      "pantallas": 5,
+      "traba": "Con chicos está a 5 pantallas de bajada en la portada; en la ficha de edad salen planes caseros primero y los de la agenda para chicos quedan al final (6 bajadas); 'En familia' en Ideas devuelve planes caseros sin finde"
+    }
   },
   {
     "id": "cena-y-show",

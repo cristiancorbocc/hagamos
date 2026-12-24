@@ -802,6 +802,11 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                 </button>
               )}
             </div>
+            {!onlyFree && freeCount === 0 && narrowed && (
+              <p className="results-nota" data-testid="sin-gratis">
+                Con estos filtros no hay planes gratis. Tocá "Limpiar filtros" para ver los gratis de toda la ciudad.
+              </p>
+            )}
           </div>
 
           {/* Cada combinación de filtros es una pantalla nueva: sus fotos de referencia no se repiten entre sí. */}
