@@ -79,7 +79,6 @@ const post: Post = {
       type: 'p',
       text: 'Sí, y suelen agotarse. Según guías de Time Out y de clubes de stand-up, cada año hay funciones especiales de humor, música y teatro, y para 2027 ya se anuncian cuatro funciones de un stand-up de parejas ese domingo. Mirá la agenda del sitio y confirmá fecha y entradas en el sitio oficial de cada sala, porque sale y se agota rápido.',
     },
-    { type: 'cta', to: '/agenda/stand-up', label: 'Ver stand-up en la agenda' },
     { type: 'cta', to: '/agenda/este-finde', label: 'Ver qué hay este finde' },
     { type: 'h2', text: '¿Qué escapada corta conviene en pareja?' },
     {

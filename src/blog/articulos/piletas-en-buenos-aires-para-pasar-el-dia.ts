@@ -172,15 +172,11 @@ const post: Post = {
         },
         {
           q: '¿Cuándo abren las piletas públicas de la Ciudad de Buenos Aires en 2026-2027?',
-          a: 'Al 24 de diciembre de 2026 la Ciudad no anunció la fecha. El verano pasado abrieron el lunes 5 de enero de 2026. Parque Norte, que no es de la Ciudad, ya abrió el 28 de noviembre de 2026.',
+          a: 'Al 24 de diciembre de 2026 la Ciudad no anunció la fecha. El verano pasado abrieron el lunes 5 de enero de 2026. Parque Norte, que no es de la Ciudad, ya abrió el 28 de noviembre de 2026. Las colonias deportivas gratuitas de enero, para chicos de 4 a 12 años, son otra cosa: tienen su propia inscripción.',
         },
         {
           q: '¿Cuánto sale pasar el día en la pileta de Parque Norte?',
           a: 'Para quien no es afiliado al Sindicato de Empleados de Comercio, la entrada con pileta cuesta $20.000 de lunes a viernes y $24.000 los fines de semana y feriados. Los menores de hasta 11 años pagan $14.000 y $16.000.',
-        },
-        {
-          q: '¿Las colonias de verano de la Ciudad son lo mismo que abrir las piletas?',
-          a: 'No. Las colonias deportivas gratuitas de enero de 2027 son para chicos de 4 a 12 años y tienen su propia inscripción. La apertura de las piletas públicas para el público general se anuncia aparte y, al 24 de diciembre de 2026, no tenía fecha.',
         },
         {
           q: '¿Hay piletas gratis en la Ciudad de Buenos Aires?',
