@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-24",
  "metrica": "rendimiento por pieza",
- "observaciones": 61,
+ "observaciones": 62,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -11,9 +11,9 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.284,
+   "peso": 0.286,
    "n": 6,
-   "indice": 1.94,
+   "indice": 1.95,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -59,9 +59,9 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.171,
-   "n": 9,
-   "indice": 1.1,
+   "peso": 0.168,
+   "n": 10,
+   "indice": 1.08,
    "estado": "explotar"
   },
   "ciudad-numeros": {
@@ -86,7 +86,7 @@
  "temas": {
   "Plan para hoy": {
    "n": 6,
-   "seguidores": 3.8,
+   "seguidores": 3.9,
    "indice": 0.78
   },
   "Escapadas": {
@@ -116,23 +116,23 @@
   },
   "Gratis": {
    "n": 7,
-   "seguidores": 14.2,
-   "indice": 1.79
+   "seguidores": 14.3,
+   "indice": 1.8
   },
   "Historia y datos": {
    "n": 14,
    "seguidores": 13.9,
-   "indice": 1.03
+   "indice": 1.04
   },
   "Paseos": {
-   "n": 12,
-   "seguidores": 14.3,
-   "indice": 1.2
+   "n": 13,
+   "seguidores": 15,
+   "indice": 1.17
   },
   "Barrios": {
    "n": 1,
    "seguidores": 1.2,
-   "indice": 1.07
+   "indice": 1.08
   },
   "Agenda": {
    "n": 2,
@@ -147,23 +147,23 @@
   "San Telmo": {
    "n": 1,
    "seguidores": 1.7,
-   "indice": 1.19
+   "indice": 1.2
   }
  },
  "turnos": {
   "mañana": {
    "n": 14,
-   "seguidores": 11.6,
-   "indice": 0.89
+   "seguidores": 11.7,
+   "indice": 0.9
   },
   "tarde": {
-   "n": 19,
-   "seguidores": 16.9,
-   "indice": 0.95
+   "n": 20,
+   "seguidores": 17.7,
+   "indice": 0.94
   },
   "noche": {
    "n": 28,
-   "seguidores": 29.5,
+   "seguidores": 29.7,
    "indice": 1.1
   }
  }
