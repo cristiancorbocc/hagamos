@@ -27,7 +27,7 @@ Causa del caso `corporum-solidorum`: borrada a mano de la curaduría el 10/12, a
 ## Mejora diaria (24/12/2026): ronda acotada, lote revisado
 
 - `npm run check` en verde al arrancar (2.257 páginas indexables, 0 avisos de SEO, seguridad ok).
-- Lote revisado y marcado con fecha de hoy: 4 lugares (Eureka, Kartódromo de Villa Riachuelo, Kayak en el Delta, La Catedral Club: una búsqueda web confirmó que siguen activos y que dirección y descripción coinciden con la ficha; sin cambios de texto) y 6 guías (sin precios ni datos con fecha; `updated` = hoy). Lote de mañana armado en `content/producto/revision.md`.
+- Lote revisado y marcado con fecha de hoy: 4 lugares (Eureka, Kartódromo de Villa Riachuelo, Kayak en el Delta, La Catedral Club: una búsqueda web confirmó que siguen activos y que dirección y descripción coinciden con la ficha; sin cambios de texto) y 5 guías (sin precios ni datos con fecha; `updated` = hoy). La guía "Planes con amigos sin gastar" quedó sin fecha nueva: tiene 452 palabras y el test pide 600 para las revisadas; hay que ampliarla antes. Lote de mañana armado en `content/producto/revision.md`.
 - No se sumaron lugares, fotos, artículos ni propuestas del motor de crecimiento hoy (ronda corta). Pendientes del analista en `content/seo/prioridades.md` sin tocar (son del curador).
 
 ## Mejora diaria (23/12/2026): ronda acotada, solo control y lote de mañana
