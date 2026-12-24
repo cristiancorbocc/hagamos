@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-24T02:59:44.982Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2052298209061647",
@@ -32,6 +32,12 @@
     "huella": "chehagamos-2026-12-23-9",
     "texto_final": "1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23:59. +18.\n2. Santa Christmas, en Moscu y Creta (Costanera), de 23:55 a 7:00, con cinco escenarios. +18.\n3. Fiesta Obligado Navidad, en Club Social 911 (Palermo), desde las 23:45: cumbia, funk, house y clásicos de los ochenta.\n4. Fiesta Climax, en The Roxy Live: reggaetón. +18.\n\nSon con entrada: confirmá horario y edad mínima en la fuente antes de ir. Si tomás, no manejes. Fotos ilustrativas. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Disco con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos ilustrativas: Pexels\n\n#buenosaires #fiestas #planes",
     "link_final": "https://www.chehagamos.com/agenda/navidad",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-22-3 (2026-12-22)",
+    "at": "2026-12-24T03:00:12.166Z"
   }
 }
