@@ -428,3 +428,10 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Fuente que funcionó:** API de Linda con WebFetch, offset 200000 (falta el 300000). La ficha de la presentación del libro dice barrio San Cristóbal pero la sala es la Casa de la Cultura (Av. de Mayo 575): se cargó San Nicolás como el resto de sus actividades.
 - **No hecho hoy:** re-verificación, barrido de ticketeras y salas, descubrimiento, pistas y radar (corrida corta). Cuota 40/40/20: 0/6/0.
 - **Hueco más grande:** fecha puntual del 27 al 31/12 y teatro independiente. **Idea:** leer el offset 300000 de la API de Linda y repetir el filtro por fecha.
+
+## 2026-12-24 — despacho del orquestador (31/12 y 1/1, M-2412)
+- **Línea base** (filtro del sitio): 31/12, 41 planes y 0 gratis; 1/1, 16 y 0. **Final:** 31/12, 53 y 1 gratis; 1/1, 28 y 1.
+- **Sumadas: 12.** 10 árboles de Navidad de la Ciudad por barrio (nota oficial de los 17 árboles; "hasta Reyes" en la nota del encendido), misa con Te Deum del 31 y misa por la paz del 1/1 en la Catedral (AICA, 17/12). **Actualizada:** árbol del Obelisco (hasta el 6/1). Los árboles nuevos y las misas van sin `free`: las fuentes no dicen "gratis".
+- **Gratis: no se llegó a 4.** La Ciudad solo publicó el cronograma del 24 y 25 (museos, reservas, parques y centros culturales cerrados); el de Año Nuevo 2027 no está. La API de Linda del 1/1 trae un solo evento (pago); la del 31 solo marca sin costo dos muestras de museos (cierre probable) y la Ruta de las Jugueterías (sin barrio). LINDA 759 no trae nada gratis para esos días. Los free walking tours piden verificación anti-robot: no se cargaron.
+- **Cerrados:** ningún plan con `abre` 31/12 o 1/1 contradice su horario.
+- **Pendiente (29 y 30/12):** releer `buenosaires.gob.ar/noticias` (cronograma de Año Nuevo 2027) y la API de Linda; sumar ferias, reservas y museos solo si figuran abiertos.
