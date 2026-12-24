@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-24T01:07:21.274Z",
+  "fetchedAt": "2026-12-24T01:17:06.613Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
     "follows_count": 2,
-    "media_count": 137
+    "media_count": 138
   },
   "media": [
+    {
+      "id": "18150896392578451",
+      "caption": "¿Cuántas obras le donó una sola persona al Museo de Arte Tigre? ¡250! Las regaló Guillermo Jaim Etcheverry, exrector de la UBA.\n\nTiene siete salas, y en seis cu",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhT_E3YS4BP/",
+      "timestamp": "2026-12-24T01:07:56+0000",
+      "insights": {
+        "reach": 0,
+        "views": 2,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "17904099336398986",
       "caption": "¿Sin auto y con ganas de campo? Brandsen, en tren desde Constitución.\n\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren que para en Brandsen.\n\n1. Un día ",
@@ -16,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhT1LFmCu4Y/",
       "timestamp": "2026-12-23T23:41:23+0000",
       "insights": {
-        "reach": 95,
-        "views": 112,
+        "reach": 98,
+        "views": 120,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 4820,
-        "ig_reels_video_view_total_time": 472392
+        "ig_reels_avg_watch_time": 4734,
+        "ig_reels_video_view_total_time": 478174
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 128,
+        "reach": 129,
         "views": 155,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 8588,
-        "ig_reels_video_view_total_time": 1176643
+        "ig_reels_avg_watch_time": 8541,
+        "ig_reels_video_view_total_time": 1178674
       }
     },
     {
@@ -89,7 +107,7 @@
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
         "reach": 336,
-        "views": 389,
+        "views": 391,
         "saved": 3,
         "shares": 1,
         "total_interactions": 13,
@@ -356,32 +374,6 @@
         "ig_reels_avg_watch_time": 4373,
         "ig_reels_video_view_total_time": 712957
       }
-    },
-    {
-      "id": "18035718737870762",
-      "caption": "¿Una nave espacial en Palermo? Es el Planetario Galileo Galilei, inaugurado en 1966.\n\n1. Andá al Parque Tres de Febrero, sobre Av. Sarmiento y Belisario Roldán.",
-      "comments_count": 2,
-      "like_count": 5,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhL31HxCYgV/",
-      "timestamp": "2026-12-20T21:31:02+0000",
-      "insights": {
-        "reach": 203,
-        "views": 232,
-        "saved": 1,
-        "shares": 1,
-        "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5478,
-        "ig_reels_video_view_total_time": 1172477
-      },
-      "comments": [
-        {
-          "id": "18086622578350248",
-          "text": "Hace falta ese efecto horrible? Hay que hacer un esfuerzo para no sacar la publicación",
-          "timestamp": "2026-12-21T03:04:20+0000",
-          "answered": true
-        }
-      ]
     }
   ]
 }

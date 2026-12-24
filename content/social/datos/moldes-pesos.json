@@ -73,7 +73,7 @@
   "escapada-sin-auto": {
    "peso": 0.023,
    "n": 4,
-   "indice": 0.74,
+   "indice": 0.73,
    "estado": "explorar (rinde menos)"
   },
   "marca": {
@@ -92,7 +92,7 @@
   "Escapadas": {
    "n": 4,
    "seguidores": 2,
-   "indice": 0.74
+   "indice": 0.73
   },
   "Historia": {
    "n": 1,
@@ -137,7 +137,7 @@
   "Agenda": {
    "n": 2,
    "seguidores": 0.8,
-   "indice": 0.77
+   "indice": 0.76
   },
   "Cultura": {
    "n": 1,
@@ -154,7 +154,7 @@
   "tarde": {
    "n": 18,
    "seguidores": 15.4,
-   "indice": 0.91
+   "indice": 0.92
   },
   "noche": {
    "n": 28,
