@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-24T18:30:02.069Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1063368033449168",
@@ -29,6 +29,12 @@
     "huella": "chehagamos-2026-12-24-6",
     "texto_final": "Domingo 27: Sabe la Tierra en Plaza Irlanda (Caballito) y el taller de collage del Museo Moderno (San Telmo). Miércoles 30: último día del mercado navideño de Plaza Echeverría (Villa Urquiza). Confirmalo en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Interloper», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nFotos: Banfield (CC BY-SA 2.5 ar), Fabiotell (CC BY-SA 4.0), Gobierno de la Ciudad de Buenos Aires (CC BY 2.5 ar), Ministerio de Desarrollo Urbano y Transporte de la Ciudad (CC BY-SA 4.0), Roberto Fiadone (CC BY-SA 4.0), Madamebiblio (CC BY-SA 4.0), Wikimedia Commons.",
     "link_final": "https://www.chehagamos.com/agenda/navidad",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-22-3 (2026-12-22)",
+    "at": "2026-12-24T18:30:24.607Z"
   }
 }
