@@ -275,6 +275,10 @@
     "leida": "2026-12-22",
     "resultado": "ok"
   },
+  "https://events.flashpass.com.ar/eventos/2501-wasabi-fest-en-miramar-5362": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/2512-navidad-oso-3415": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
@@ -301,6 +305,14 @@
   },
   "https://events.flashpass.com.ar/eventos/2701-wasabi-fest-en-pinamar-1695": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/2801-wasabi-after-beach-en-mar-del-plata-6532": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/3001-wasabi-fest-en-mar-del-plata-2482": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/31-dic-ano-nuevo-9252": {
@@ -335,6 +347,14 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/after-polo-by-ppp-8411": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/after-polo-by-ppp-9839": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/aftersanta-26-2279": {
     "leida": "2026-12-21",
     "resultado": "ok"
@@ -366,6 +386,14 @@
   "https://events.flashpass.com.ar/eventos/ano-nuevo-mata-3112-3121": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/apertura-de-temporada-3554": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/atr-sabado-2-de-enero-2330": {
+    "leida": "2026-12-24",
+    "resultado": "sin localidad"
   },
   "https://events.flashpass.com.ar/eventos/atr-sabado-26-de-diciembre-6770": {
     "leida": "2026-12-23",
@@ -399,9 +427,17 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/aybak-after-beach-6516": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/aybak-in-buzios-6626": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/babilon-en-punta-del-este-4968": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (Punta del Este)"
   },
   "https://events.flashpass.com.ar/eventos/bagunca-by-kabul-x-spot-people-5613": {
     "leida": "2026-12-22",
@@ -471,6 +507,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/coral-studio-09-01-760": {
+    "leida": "2026-12-24",
+    "resultado": "ok"
+  },
   "https://events.flashpass.com.ar/eventos/corona-sunsets-1483": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
@@ -489,6 +529,10 @@
   },
   "https://events.flashpass.com.ar/eventos/delirio-kemet-after-beach-7514": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/dembow-20-389": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/dembow-356": {
@@ -515,12 +559,20 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/eclipse-lunes-181-bqe-beach-x-back-pool-2027-3022": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/el-gran-brindis-3827": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/electronic-nights-sarraxis-2531": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/electronic-nights-sarraxis-8894": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/escandalito-501-1730": {
@@ -531,8 +583,20 @@
     "leida": "2026-12-22",
     "resultado": "sin localidad"
   },
+  "https://events.flashpass.com.ar/eventos/estacion-sur-crisa-set-extendido-330": {
+    "leida": "2026-12-24",
+    "resultado": "sin localidad"
+  },
+  "https://events.flashpass.com.ar/eventos/fede-cyrulnik-en-valinor-7037": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/feelling-6144": {
     "leida": "2026-12-21",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/felipe-barroso-intoxicados-en-oktubre-garin-8075": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/fuego-in-praia-9711": {
@@ -543,9 +607,21 @@
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/halley-experience-new-year-8815": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/igounet-rullansky-9373": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/imperium-la-carmela-tantrarosa-5545": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/indoor-261226-8236": {
+    "leida": "2026-12-24",
+    "resultado": "sin localidad"
   },
   "https://events.flashpass.com.ar/eventos/isla-bonita-2222": {
     "leida": "2026-12-22",
@@ -623,6 +699,14 @@
     "leida": "2026-12-22",
     "resultado": "ok"
   },
+  "https://events.flashpass.com.ar/eventos/legendaria-abasto-especial-navidad-2612-banda-sorpresa-funes-tatu-carreta-4769": {
+    "leida": "2026-12-24",
+    "resultado": "sin localidad"
+  },
+  "https://events.flashpass.com.ar/eventos/lima-bruma-tantrarosa-4935": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/lino-1477": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
@@ -653,6 +737,10 @@
   },
   "https://events.flashpass.com.ar/eventos/maloys-xmas-3005": {
     "leida": "2026-12-22",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/marduk-the-last-dance-6680": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/mare-4969": {
@@ -707,6 +795,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/moscu-garden-open-air-sabado-02-enero-moscu-buenos-aires-8548": {
+    "leida": "2026-12-24",
+    "resultado": "ok"
+  },
   "https://events.flashpass.com.ar/eventos/motinha-958": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
@@ -743,6 +835,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/navidad-en-uhmeda-6970": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/navidad-x-chango-7360": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
@@ -775,12 +871,20 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/news-saturday-2-social-club-7126": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/nicho-x-mar-del-rosa-2201-4092": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/nigeria-x-bs-8007": {
     "leida": "2026-12-21",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/nokeo-24d-noche-buena-9025": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/oak-by-point-7354": {
@@ -802,6 +906,10 @@
   "https://events.flashpass.com.ar/eventos/ondera-experience-navidad-2027-8783": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/picheo-5078": {
+    "leida": "2026-12-24",
+    "resultado": "sin localidad"
   },
   "https://events.flashpass.com.ar/eventos/picheo-808-ano-nuevo-295": {
     "leida": "2026-12-21",
@@ -831,6 +939,14 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/reggaeton-night-fiebre-1150": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/reggaeton-night-fiebre-4397": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sabado-0201-bqe-beach-2027-3588": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
@@ -847,6 +963,10 @@
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/sabado-2612-cachengue-20": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sabado-3001-bqe-beach-2027-411": {
     "leida": "2026-12-21",
     "resultado": "fuera de CABA (coordenadas)"
@@ -861,6 +981,10 @@
   },
   "https://events.flashpass.com.ar/eventos/sunday-funday-cachengue-el-calamar-loco-casa-pampa-playa-8722": {
     "leida": "2026-12-22",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunet-bardo-los-ilustres-domingo-7-2-5057": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sunset-bardo-1-5-8721": {
@@ -943,6 +1067,10 @@
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-1950": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-2226": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
@@ -951,8 +1079,16 @@
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-3277": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-3485": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-3635": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-3932": {
@@ -1003,6 +1139,10 @@
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-9243": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-963": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
@@ -1047,6 +1187,18 @@
     "leida": "2026-12-23",
     "resultado": "sin localidad"
   },
+  "https://events.flashpass.com.ar/eventos/tributo-viejas-locas-intoxicados-21-9758": {
+    "leida": "2026-12-24",
+    "resultado": "sin localidad"
+  },
+  "https://events.flashpass.com.ar/eventos/tropilla-la-mercedina-2599": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/tropilla-la-mercedina-domingo-21022027-5169": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/universitaria-new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-copia-7703": {
     "leida": "2026-12-22",
     "resultado": "ok"
@@ -1073,6 +1225,10 @@
   },
   "https://events.flashpass.com.ar/eventos/viernes-2901-bqe-beach-2027-5440": {
     "leida": "2026-12-21",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/vinchu-rivera-mariano-potel-en-valinor-3135": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/vitel-tone-5493": {
@@ -1113,6 +1269,10 @@
   },
   "https://events.flashpass.com.ar/eventos/x-mas-festival-seven-x-bronx-2412-en-fisa-6825": {
     "leida": "2026-12-21",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/y-todo-nuestro-rock-3049": {
+    "leida": "2026-12-24",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/zara-navidad-7778": {
@@ -1583,9 +1743,17 @@
     "leida": "2026-12-15",
     "resultado": "fuera de los próximos 90 días"
   },
+  "https://www.allaccess.com.ar/event/ekisde-fest-8-5-1": {
+    "leida": "2026-12-24",
+    "resultado": "ok"
+  },
   "https://www.allaccess.com.ar/event/el-cumple-del-facha": {
     "leida": "2026-12-21",
     "resultado": "ok"
+  },
+  "https://www.allaccess.com.ar/event/eslavos-en-vorterix": {
+    "leida": "2026-12-24",
+    "resultado": "fuera de los próximos 90 días"
   },
   "https://www.allaccess.com.ar/event/fiesta-climax-navidad": {
     "leida": "2026-12-22",
@@ -1702,6 +1870,10 @@
   "https://www.allaccess.com.ar/event/queen-celebration-xp": {
     "leida": "2026-12-15",
     "resultado": "fuera de los próximos 90 días"
+  },
+  "https://www.allaccess.com.ar/event/republica-folklore-2027": {
+    "leida": "2026-12-24",
+    "resultado": "sin fecha de inicio"
   },
   "https://www.allaccess.com.ar/event/rose-girls-bailar-o-morir": {
     "leida": "2026-12-21",
