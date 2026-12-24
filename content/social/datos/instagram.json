@@ -1,28 +1,46 @@
 {
-  "fetchedAt": "2026-12-24T11:00:19.346Z",
+  "fetchedAt": "2026-12-24T11:15:28.520Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 115,
     "follows_count": 2,
-    "media_count": 139
+    "media_count": 140
   },
   "media": [
+    {
+      "id": "18152485495598875",
+      "caption": "¿Esto es un pasillo? No. Es una casa, en San Telmo.\n\nLa Casa Mínima, en el Pasaje San Lorenzo 380, es la más angosta de la ciudad: dos pisos, puerta verde y lad",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhVC-Y0h_wv/",
+      "timestamp": "2026-12-24T11:01:17+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "17914812258670464",
       "caption": "¿Querés salir a bailar después del brindis? Cuatro fiestas para la madrugada del 25 en Buenos Aires:\n\n1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23",
       "comments_count": 0,
-      "like_count": 56,
+      "like_count": 58,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhUL2aZxOku/",
       "timestamp": "2026-12-24T02:59:34+0000",
       "insights": {
-        "reach": 2251,
-        "views": 2618,
-        "saved": 34,
+        "reach": 2277,
+        "views": 2665,
+        "saved": 35,
         "shares": 36,
-        "total_interactions": 126,
-        "ig_reels_avg_watch_time": 10241,
-        "ig_reels_video_view_total_time": 23996876
+        "total_interactions": 129,
+        "ig_reels_avg_watch_time": 10240,
+        "ig_reels_video_view_total_time": 24352356
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhT1LFmCu4Y/",
       "timestamp": "2026-12-23T23:41:23+0000",
       "insights": {
-        "reach": 200,
-        "views": 247,
+        "reach": 203,
+        "views": 254,
         "saved": 2,
         "shares": 0,
         "total_interactions": 4,
-        "ig_reels_avg_watch_time": 7468,
-        "ig_reels_video_view_total_time": 1620585
+        "ig_reels_avg_watch_time": 7388,
+        "ig_reels_video_view_total_time": 1640141
       }
     },
     {
@@ -88,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 217,
-        "views": 258,
+        "reach": 219,
+        "views": 272,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 8364,
-        "ig_reels_video_view_total_time": 1923746
+        "ig_reels_avg_watch_time": 8374,
+        "ig_reels_video_view_total_time": 1959517
       }
     },
     {
@@ -107,7 +125,7 @@
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
         "reach": 116,
-        "views": 142,
+        "views": 143,
         "saved": 2,
         "shares": 2,
         "total_interactions": 9,
@@ -124,13 +142,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 413,
-        "views": 504,
+        "reach": 433,
+        "views": 513,
         "saved": 7,
-        "shares": 1,
-        "total_interactions": 18,
-        "ig_reels_avg_watch_time": 7435,
-        "ig_reels_video_view_total_time": 3338630
+        "shares": 2,
+        "total_interactions": 19,
+        "ig_reels_avg_watch_time": 7380,
+        "ig_reels_video_view_total_time": 3387805
       }
     },
     {
@@ -348,32 +366,6 @@
         "ig_reels_avg_watch_time": 7244,
         "ig_reels_video_view_total_time": 2086292
       }
-    },
-    {
-      "id": "18134692744699105",
-      "caption": "¿La Rivadavia, la más larga del mundo? Mentira. Mide 35 km, de Plaza de Mayo a Moreno, y la más larga es otra, según Guinness.\n\nEn la Ciudad cruza diez barrios,",
-      "comments_count": 1,
-      "like_count": 10,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhMPvWiiu1H/",
-      "timestamp": "2026-12-21T00:59:39+0000",
-      "insights": {
-        "reach": 762,
-        "views": 904,
-        "saved": 2,
-        "shares": 1,
-        "total_interactions": 14,
-        "ig_reels_avg_watch_time": 9657,
-        "ig_reels_video_view_total_time": 7870517
-      },
-      "comments": [
-        {
-          "id": "17915926272310415",
-          "text": "Mira un mapa y fijate que después es ruta 7",
-          "timestamp": "2026-12-21T21:26:21+0000",
-          "answered": false
-        }
-      ]
     }
   ]
 }

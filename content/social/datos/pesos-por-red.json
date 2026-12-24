@@ -27,7 +27,7 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 3,
-     "indice": 0.64,
+     "indice": 0.63,
      "estado": "explorar (pocos datos)"
     },
     "de-que-barrio": {
@@ -51,7 +51,7 @@
     "a-o-b": {
      "peso": 0.023,
      "n": 10,
-     "indice": 0.56,
+     "indice": 0.55,
      "estado": "explorar (rinde menos)"
     },
     "barrio-que-no": {
@@ -138,8 +138,8 @@
     },
     "Gratis": {
      "n": 10,
-     "seguidores": 75.9,
-     "indice": 6.07
+     "seguidores": 76,
+     "indice": 6.08
     },
     "Comer": {
      "n": 3,
@@ -154,7 +154,7 @@
     "Hoy": {
      "n": 1,
      "seguidores": 1.1,
-     "indice": 1.02
+     "indice": 1.01
     },
     "Salir": {
      "n": 3,
@@ -168,7 +168,7 @@
     },
     "Escapadas": {
      "n": 5,
-     "seguidores": 3.6,
+     "seguidores": 3.5,
      "indice": 0.82
     },
     "Plan para mañana": {
@@ -299,7 +299,7 @@
     "Marca": {
      "n": 3,
      "seguidores": 4,
-     "indice": 1.17
+     "indice": 1.16
     },
     "Comer y beber": {
      "n": 4,
@@ -309,12 +309,12 @@
     "Historia y datos": {
      "n": 14,
      "seguidores": 8.5,
-     "indice": 0.68
+     "indice": 0.67
     },
     "Paseos": {
      "n": 12,
-     "seguidores": 13.2,
-     "indice": 1.08
+     "seguidores": 13.1,
+     "indice": 1.07
     },
     "Barrios": {
      "n": 1,
@@ -330,7 +330,7 @@
    "turnos": {
     "noche": {
      "n": 63,
-     "seguidores": 77.2,
+     "seguidores": 76.9,
      "indice": 1.21
     },
     "tarde": {
@@ -340,8 +340,8 @@
     },
     "mañana": {
      "n": 25,
-     "seguidores": 42.8,
-     "indice": 1.64
+     "seguidores": 43.1,
+     "indice": 1.65
     }
    },
    "moldeTema": {
@@ -413,7 +413,7 @@
     "sin-molde × Hoy": {
      "n": 1,
      "seguidores": 1.1,
-     "indice": 1.02
+     "indice": 1.01
     },
     "sin-molde × Salir": {
      "n": 3,
@@ -562,7 +562,7 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 4,
-     "seguidores": 3.3,
+     "seguidores": 3.2,
      "indice": 0.89
     },
     "historia-detras × Historia": {
@@ -588,7 +588,7 @@
     "marca × Marca": {
      "n": 3,
      "seguidores": 4,
-     "indice": 1.17
+     "indice": 1.16
     },
     "barrio-que-no × Caballito": {
      "n": 1,
@@ -602,8 +602,8 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 6,
-     "seguidores": 73.1,
-     "indice": 8.46
+     "seguidores": 73.3,
+     "indice": 8.48
     },
     "mito-o-verdad × Historia y datos": {
      "n": 3,
@@ -618,7 +618,7 @@
     "sin-sufrir × Gratis": {
      "n": 1,
      "seguidores": 1.2,
-     "indice": 1.05
+     "indice": 1.04
     },
     "ciudad-numeros × Historia y datos": {
      "n": 10,
