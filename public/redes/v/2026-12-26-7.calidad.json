@@ -1,0 +1,25 @@
+{
+  "guion": "56f8df6daef5ffa9",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3173487,
+  "seconds": 40.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-24",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Impact Moderato», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-24T12:16:57.116Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "ceb734da419a7bc2aed02df08a36ad41726c31317649404bb40d2be57354b5bd"
+}

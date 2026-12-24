@@ -1,80 +1,80 @@
 {
- "date": "2026-12-26",
- "publishAt": "22:00",
- "pillar": "Barrios",
- "molde": "barrio-que-no",
- "estilo": "noche",
- "music": "ninguna",
- "youtube": {
-  "title": "¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts",
-  "description": "La Basílica de San Carlos y María Auxiliadora, en Almagro (avenida Hipólito Yrigoyen 3999), se terminó en 1910 y la construyó Ernesto Vespignani. Ahí bautizaron, el 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco. https://www.chehagamos.com/barrios/almagro\n\nMúsica: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #almagro #rincones"
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "C",
-  "variante": "contraste-noche"
- },
- "link": "https://www.chehagamos.com/barrios/almagro",
- "piezaDelDueno": {
-  "aprobada": "2026-12-24",
-  "que": "Molde «El barrio que no te contaron»: la Basílica de San Carlos y María Auxiliadora, en Almagro, con el mapa de su manzana.",
-  "musica": "Música: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://turismo.buenosaires.gob.ar/en/atractivo/bas%C3%ADlica-de-san-carlos-y-mar%C3%ADa-auxiliadora"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "¿Esto es una catedral europea?",
-   "subtitle": "No. Es Almagro"
+  "date": "2026-12-26",
+  "publishAt": "22:00",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Esto es Europa? No, es Almagro: la Basílica de María Auxiliadora #Shorts",
+    "description": "La Basílica de San Carlos y María Auxiliadora, en Almagro (avenida Hipólito Yrigoyen 3999), se terminó en 1910 y la construyó Ernesto Vespignani. Ahí bautizaron, el 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco. https://www.chehagamos.com/barrios/almagro\n\nMúsica: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #almagro #rincones"
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/barrios/almagro",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-24",
+    "que": "Molde «El barrio que no te contaron»: la Basílica de San Carlos y María Auxiliadora, en Almagro, con el mapa de su manzana.",
+    "musica": "Música: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/en/atractivo/bas%C3%ADlica-de-san-carlos-y-mar%C3%ADa-auxiliadora"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Esto es una catedral europea?",
+      "subtitle": "No. Es Almagro"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Esto es una catedral europea? No. Es Almagro.\n\nLa Basílica de San Carlos y María Auxiliadora, en la avenida Hipólito Yrigoyen 3999, se terminó en 1910 y la construyó Ernesto Vespignani. Ahí bautizaron, el 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco.\n\nGuardalo y mandáselo a quien no te lo va a creer. Más rincones así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #almagro #rincones"
+  },
+  "facebook": {
+    "text": "¿Esto es una catedral europea? No: es la Basílica de San Carlos y María Auxiliadora, en Almagro (Hipólito Yrigoyen 3999). Se terminó en 1910 y ahí bautizaron, el 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco. ¿La conocías? Almagro en el sitio: https://www.chehagamos.com/barrios/almagro"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Esto es una catedral europea? No. Es Almagro",
+    "caption": "¿Esto es una catedral europea? No. Es Almagro. ¿La conocías? Link en el perfil: más rincones. #buenosaires #almagro #rincones\n\nMúsica: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 6,
+    "total": 6,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-24"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Esto es una catedral europea? No. Es Almagro.\n\nLa Basílica de San Carlos y María Auxiliadora, en la avenida Hipólito Yrigoyen 3999, se terminó en 1910 y la construyó Ernesto Vespignani. Ahí bautizaron, el 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco.\n\nGuardalo y mandáselo a quien no te lo va a creer. Más rincones así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #almagro #rincones"
- },
- "facebook": {
-  "text": "¿Esto es una catedral europea? No: es la Basílica de San Carlos y María Auxiliadora, en Almagro (Hipólito Yrigoyen 3999). Se terminó en 1910 y ahí bautizaron, el 25 de diciembre de 1936, a Jorge Mario Bergoglio, el futuro papa Francisco. ¿La conocías? Almagro en el sitio: https://www.chehagamos.com/barrios/almagro"
- },
- "tiktok": {
-  "format": "video",
-  "title": "¿Esto es una catedral europea? No. Es Almagro",
-  "caption": "¿Esto es una catedral europea? No. Es Almagro. ¿La conocías? Link en el perfil: más rincones. #buenosaires #almagro #rincones\n\nMúsica: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors."
- },
- "hilo": {
-  "serie": "finde-en-caba",
-  "nombre": "Finde en CABA",
-  "posicion": 4,
-  "total": 4,
-  "rol": "cierra"
- },
- "contexto": {
-  "dia_semana": "sábado",
-  "franja": "noche",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": true,
-  "finde_xl": false,
-  "dias_libres_restantes": 1,
-  "after_office_ok": false,
-  "clima_caba": null,
-  "mood_calendario": "finde-largo",
-  "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
-  "serie": "finde-en-caba"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-24"
- }
 }

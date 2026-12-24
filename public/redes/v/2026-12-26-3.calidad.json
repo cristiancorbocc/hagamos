@@ -1,0 +1,25 @@
+{
+  "guion": "fc7e1d6f77002a1c",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4254690,
+  "seconds": 39.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-24",
+    "molde": "se-termina",
+    "musica": "Música: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-24T12:16:30.895Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "c97711cfef9c67643f2ccdf2fac384425ae0a053c7182c6813d76e4b7505a29e"
+}
