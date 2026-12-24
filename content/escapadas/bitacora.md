@@ -265,3 +265,12 @@ Sumada: Villa Lía, partido de San Antonio de Areco (130 km, 94 min por OSRM; No
 Corregida: Luján (pendiente de la mañana). Saqué la casa del Virrey, el primer tren y los paseos en bote; fuente de apoyo Wikipedia; verified 22/12. Ojo: Wikipedia sí nombra la Casa del Virrey como parte del Museo Colonial, así que se puede reponer.
 
 En avión sin cambio. Candidatas en auto: Pergamino (falta fuente oficial o de 2026).
+
+## 2026-12-24
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato y foto verificadas. Mejor ninguna que una dudosa.
+
+Re-verificadas (en auto): Carlos Keen (airedesantafe confirma estación de 1881 y El Granero, Museo Rural, feria Pueblo del Sol, viñedo de 4 ha y asado; iProfesional, 88 km y fachadas protegidas). Pilar (pilaradiario: reserva abierta todos los días, observación de aves y caminata a la luz de la luna gratuitas; no habla de senderos ni de guías, así que saqué "senderos" y "guiadas"). verified 24/12.
+
+### En avión
+Intenté re-verificar San Juan: turismo.sanjuan.gob.ar no está permitido en la red del entorno. Sin cambios (verified 11/12). 👤 Para el dueño: habilitar ese dominio en el acceso a internet del entorno de la nube (docs/AGENTES.md). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino (falta fuente oficial o de 2026).
