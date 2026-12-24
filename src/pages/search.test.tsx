@@ -142,9 +142,19 @@ describe('resultados completos y filtros (dueño, 10/12/2026)', () => {
 
 describe('sin resultados con todo junto (dueño, 21/12/2026)', () => {
   it('ofrece sacar una parte y dice cuánto aparece', () => {
-    window.history.replaceState({}, '', '/buscar?q=' + encodeURIComponent('stand up en villa crespo'));
-    render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
-    const botones = screen.getAllByRole('button', { name: /^Sin “/ });
+    // La agenda crece a diario: una combinación fija deja de dar cero (24/12/2026, "stand up en villa crespo"
+    // empezó a tener resultados y el CI de main quedó rojo). Se usa la primera de la lista que hoy da cero.
+    const candidatas = ['stand up en villa crespo', 'stand up en villa riachuelo', 'tango en villa soldati', 'jazz en villa riachuelo', 'opera en villa riachuelo'];
+    let botones: HTMLElement[] = [];
+    for (const consulta of candidatas) {
+      window.history.replaceState({}, '', '/buscar?q=' + encodeURIComponent(consulta));
+      const { unmount } = render(<App catalog={[...ALL_MISSIONS]} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()} />);
+      if (screen.queryByText('No encontramos nada con todo eso junto. Probá sacando una parte:')) {
+        botones = screen.getAllByRole('button', { name: /^Sin “/ });
+        break;
+      }
+      unmount();
+    }
     expect(botones.length).toBeGreaterThan(0);
     expect(botones[0]!.textContent).toMatch(/resultados?$/);
   });

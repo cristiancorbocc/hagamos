@@ -558,6 +558,29 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (23/12/2026)"
+    },
+    {
+      "id": "M-2412-ano-nuevo-completo",
+      "area": "seo",
+      "titulo": "Fin de año y Año Nuevo con planes de verdad antes del pico",
+      "hipotesis": "Si /agenda/fin-de-ano y /agenda/ano-nuevo llegan a la semana del 28/12 con más planes vigentes y verificados del 31/12 y el 1/1, ganan clics en la semana de más demanda.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "Build (planes de /agenda/fin-de-ano y /agenda/ano-nuevo) y Search Console (Rendimiento, esas 2 páginas)"
+      },
+      "fuente": "Search Console",
+      "linea_base": {
+        "valor": 57,
+        "nota": "24/12: 41 planes el 31/12 y 16 el 1/1, 0 gratis en ambas; tras el curador, 53 y 28 (1 gratis cada una)"
+      },
+      "umbral": {
+        "texto": "≥ 25 clics sumados en /agenda/fin-de-ano y /agenda/ano-nuevo del 28/12 al 02/01"
+      },
+      "inicio": "2026-12-24",
+      "lectura": "2027-01-03",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (24/12/2026)"
     }
   ]
 }

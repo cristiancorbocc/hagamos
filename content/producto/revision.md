@@ -1,6 +1,6 @@
 # Revisión rotativa del contenido
 
-Lo arma `scripts/revision-rotativa.mjs` el 2026-12-23. 970 ítems: 84 planes, 848 lugares y 38 guías. Con 10 por día, el ciclo completo es de 97 días.
+Lo arma `scripts/revision-rotativa.mjs` el 2026-12-24. 971 ítems: 84 planes, 848 lugares y 39 guías. Con 10 por día, el ciclo completo es de 98 días.
 
 Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al final de la fila.
 
@@ -10,14 +10,14 @@ Lo más viejo: 2026-11-30. Cada ítem revisado lleva la fecha de hoy y baja al f
 |---|---|---|---|---|
 | 1 | guia | [Salir con chicos en Buenos Aires: lugares, parques y museos por edad](https://www.chehagamos.com/blog/que-hacer-con-chicos-en-buenos-aires) (`que-hacer-con-chicos-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
 | 2 | guia | [Qué hacer en Buenos Aires un día de lluvia](https://www.chehagamos.com/blog/que-hacer-en-buenos-aires-con-lluvia) (`que-hacer-en-buenos-aires-con-lluvia`) | 2026-11-30 | src/blog/articulos/ |
-| 3 | guia | [Planes en pareja en Buenos Aires: ideas originales para salir](https://www.chehagamos.com/blog/que-hacer-en-pareja-en-buenos-aires) (`que-hacer-en-pareja-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 4 | guia | [Qué hacer en verano en Buenos Aires si te quedás en la ciudad](https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires) (`que-hacer-en-verano-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 5 | guia | [Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar](https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires) (`que-hacer-gratis-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
-| 6 | guia | [Planes con amigos sin gastar plata en Buenos Aires](https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires) (`planes-con-amigos-sin-gastar-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
-| 7 | guia | [Qué hacer en Navidad y Año Nuevo en Buenos Aires](https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires) (`que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
-| 8 | lugar | [Eureka, desafío de escape](https://www.chehagamos.com/lugares/eureka-escape) (`eureka-escape`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 9 | lugar | [Kartódromo de Villa Riachuelo](https://www.chehagamos.com/lugares/kartodromo-villa-riachuelo) (`kartodromo-villa-riachuelo`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
-| 10 | lugar | [Kayak en el Delta de Tigre](https://www.chehagamos.com/lugares/kayak-delta) (`kayak-delta`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 3 | guia | [Qué hacer en verano en Buenos Aires si te quedás en la ciudad](https://www.chehagamos.com/blog/que-hacer-en-verano-en-buenos-aires) (`que-hacer-en-verano-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 4 | guia | [Qué hacer gratis en Buenos Aires: parques, paseos y planes sin gastar](https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires) (`que-hacer-gratis-en-buenos-aires`) | 2026-11-30 | src/blog/articulos/ |
+| 5 | guia | [Planes con amigos sin gastar plata en Buenos Aires](https://www.chehagamos.com/blog/planes-con-amigos-sin-gastar-en-buenos-aires) (`planes-con-amigos-sin-gastar-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
+| 6 | guia | [Qué hacer en Navidad y Año Nuevo en Buenos Aires](https://www.chehagamos.com/blog/que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires) (`que-hacer-en-navidad-y-ano-nuevo-en-buenos-aires`) | 2026-12-01 | src/blog/articulos/ |
+| 7 | lugar | [Laser Games](https://www.chehagamos.com/lugares/laser-games) (`laser-games`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 8 | lugar | [Paloko](https://www.chehagamos.com/lugares/paloko-bowling) (`paloko-bowling`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 9 | lugar | [Re-Saltar](https://www.chehagamos.com/lugares/re-saltar) (`re-saltar`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
+| 10 | lugar | [Salón Canning](https://www.chehagamos.com/lugares/salon-canning) (`salon-canning`) | 2026-12-02 | src/places/places.ts y src/places/details.ts |
 
 ## Qué se revisa en cada uno
 
@@ -29,11 +29,6 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 
 ## Lo que sigue (próximos 3 días)
 
-- lugar · La Catedral Club (2026-12-02)
-- lugar · Laser Games (2026-12-02)
-- lugar · Paloko (2026-12-02)
-- lugar · Re-Saltar (2026-12-02)
-- lugar · Salón Canning (2026-12-02)
 - lugar · Tecnópolis (2026-12-02)
 - guia · 3 days in Buenos Aires: a first-timer’s itinerary (2026-12-02)
 - guia · Barrios de Buenos Aires: qué hay en cada zona si estás de visita (2026-12-02)
@@ -59,3 +54,8 @@ Nunca inventar datos: lo que no se puede verificar en la fuente se saca o se dej
 - lugar · Corrales (2026-12-03)
 - lugar · Crobar (2026-12-03)
 - lugar · Crystal Bar (Alvear Icon) (2026-12-03)
+- lugar · Cuervo Café (2026-12-03)
+- lugar · Desarmadero (2026-12-03)
+- lugar · Doda (2026-12-03)
+- lugar · El Beso (2026-12-03)
+- lugar · El Cuartito (2026-12-03)

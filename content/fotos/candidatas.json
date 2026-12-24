@@ -798,5 +798,241 @@
         "alto": 2250
       }
     ]
+  },
+  {
+    "id": "la-catedral-del-pisco",
+    "nombre": "La Catedral del Pisco",
+    "candidatas": [
+      {
+        "archivo": "WLM2013 PasajeCGardel (1).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_PasajeCGardel_(1).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      },
+      {
+        "archivo": "WLM2013 RestoEsquinaCarlosGardel (1).JPG",
+        "url": "https://commons.wikimedia.org/wiki/File:WLM2013_RestoEsquinaCarlosGardel_(1).JPG",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 2592
+      }
+    ]
+  },
+  {
+    "id": "musgo-palermo",
+    "nombre": "Musgo",
+    "candidatas": [
+      {
+        "archivo": "Street signs in Buenos Aires, Argentina. (34617572205).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Street_signs_in_Buenos_Aires,_Argentina._(34617572205).jpg",
+        "autor": "Ralf Steinberger from Milan, Berlin + Munich, Italy + Germany",
+        "licencia": "CC BY 2.0",
+        "ancho": 6000,
+        "alto": 4000
+      },
+      {
+        "archivo": "Centro de Salud Nivel 1 Palermo 2 (CeSAC N° 26).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Centro_de_Salud_Nivel_1_Palermo_2_(CeSAC_N%C2%B0_26).jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Plazoleta Luna de Enfrente.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plazoleta_Luna_de_Enfrente.jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      }
+    ]
+  },
+  {
+    "id": "w-karaoke",
+    "nombre": "W Karaoke",
+    "candidatas": [
+      {
+        "archivo": "Locales coreanos en Flores - BugWarp 07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Locales_coreanos_en_Flores_-_BugWarp_07.jpg",
+        "autor": "BugWarp",
+        "licencia": "CC BY 4.0",
+        "ancho": 3072,
+        "alto": 4080
+      }
+    ]
+  },
+  {
+    "id": "knowhere-cafe",
+    "nombre": "Knowhere Café",
+    "candidatas": [
+      {
+        "archivo": "EDIFICIO BONPLAND 1548.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:EDIFICIO_BONPLAND_1548.jpg",
+        "autor": "Lucio Pasolini",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3607,
+        "alto": 2815
+      },
+      {
+        "archivo": "Fusión del exterior con el interior.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Fusi%C3%B3n_del_exterior_con_el_interior.jpg",
+        "autor": "Matías Brinville",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3024,
+        "alto": 4032
+      },
+      {
+        "archivo": "EDIFICIO BONPLAND 1548 b.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:EDIFICIO_BONPLAND_1548_b.jpg",
+        "autor": "Lucio Pasolini",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3024,
+        "alto": 4032
+      }
+    ]
+  },
+  {
+    "id": "ao-kuma-cafe",
+    "nombre": "Ao Kuma Café",
+    "candidatas": [
+      {
+        "archivo": "Ferrocarril Buenos Aires al Pacífico (29125380344).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Ferrocarril_Buenos_Aires_al_Pac%C3%ADfico_(29125380344).jpg",
+        "autor": "Juan Kulichevsky",
+        "licencia": "CC0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "Distrito Arcos, Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Distrito_Arcos,_Buenos_Aires.jpg",
+        "autor": "Banfield",
+        "licencia": "CC BY-SA 2.5 ar",
+        "ancho": 9248,
+        "alto": 6944
+      },
+      {
+        "archivo": "Templo evangélico, Iglesia San Pablo, Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Templo_evang%C3%A9lico,_Iglesia_San_Pablo,_Buenos_Aires.jpg",
+        "autor": "Roberto Fiadone",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4640,
+        "alto": 3472
+      }
+    ]
+  },
+  {
+    "id": "yatai-yatoi",
+    "nombre": "Yatai Yatoi",
+    "candidatas": [
+      {
+        "archivo": "FCCA - Metropolitan Vickers-BTH.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:FCCA_-_Metropolitan_Vickers-BTH.jpg",
+        "autor": "Autor desconocido",
+        "licencia": "Public domain",
+        "ancho": 4032,
+        "alto": 2268
+      },
+      {
+        "archivo": "Belgrano C nueva.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Belgrano_C_nueva.jpg",
+        "autor": "Ojota",
+        "licencia": "CC0",
+        "ancho": 3968,
+        "alto": 2976
+      },
+      {
+        "archivo": "Belgrano C nueva-001.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Belgrano_C_nueva-001.jpg",
+        "autor": "Ojota",
+        "licencia": "CC0",
+        "ancho": 3968,
+        "alto": 2976
+      }
+    ]
+  },
+  {
+    "id": "gran-dabbang",
+    "nombre": "Gran Dabbang",
+    "candidatas": [
+      {
+        "archivo": "PH Scalabrini Ortiz. Atardecer en la habitación.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:PH_Scalabrini_Ortiz._Atardecer_en_la_habitaci%C3%B3n.jpg",
+        "autor": "Sofia Macluf",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3024,
+        "alto": 4032
+      }
+    ]
+  },
+  {
+    "id": "cang-tin",
+    "nombre": "Cang Tin",
+    "candidatas": [
+      {
+        "archivo": "Plazoleta Miguel Abuelo.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Plazoleta_Miguel_Abuelo.jpg",
+        "autor": "Gobonobo",
+        "licencia": "CC BY-SA 3.0",
+        "ancho": 4608,
+        "alto": 3456
+      },
+      {
+        "archivo": "La majestuosidad arquitectónica que se logra explicar sola.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:La_majestuosidad_arquitect%C3%B3nica_que_se_logra_explicar_sola.jpg",
+        "autor": "Maraggi",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4160,
+        "alto": 3120
+      },
+      {
+        "archivo": "El vacío previo.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:El_vac%C3%ADo_previo.jpg",
+        "autor": "Maraggi",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4160,
+        "alto": 3120
+      }
+    ]
+  },
+  {
+    "id": "mash-british-curry-house",
+    "nombre": "Mash British Curry House",
+    "candidatas": [
+      {
+        "archivo": "2011.10.16.124619 Old house Defensa San Telmo Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2011.10.16.124619_Old_house_Defensa_San_Telmo_Buenos_Aires.jpg",
+        "autor": "Hermann Luyken",
+        "licencia": "CC0",
+        "ancho": 1920,
+        "alto": 1280
+      },
+      {
+        "archivo": "2011.10.16.124702 Pizzeria Defensa San Telmo Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2011.10.16.124702_Pizzeria_Defensa_San_Telmo_Buenos_Aires.jpg",
+        "autor": "Hermann Luyken",
+        "licencia": "CC0",
+        "ancho": 1920,
+        "alto": 1280
+      }
+    ]
+  },
+  {
+    "id": "saigon-noodle-bar",
+    "nombre": "Saigón Noodle Bar",
+    "candidatas": [
+      {
+        "archivo": "2011.10.16.123350 Flea market Defensa San Telmo Buenos Aires.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2011.10.16.123350_Flea_market_Defensa_San_Telmo_Buenos_Aires.jpg",
+        "autor": "Hermann Luyken",
+        "licencia": "CC0",
+        "ancho": 1920,
+        "alto": 1280
+      }
+    ]
   }
 ]

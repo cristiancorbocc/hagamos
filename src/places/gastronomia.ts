@@ -88,6 +88,8 @@ export const SELLOS_DE: Readonly<Record<string, readonly SelloDe[]>> = {
   crizia: [{ ...estrella, fuente: fichaMichelin('crizia') }],
   han: [{ ...estrella, fuente: fichaMichelin('han') }],
   anchoita: [recomendado],
+  'nika-club-omakase': [{ ...recomendado, fuente: fichaMichelin('nika-club-omakase') }],
+  'uni-omakase': [{ ...recomendado, fuente: fichaMichelin('uni-omakase') }],
   'narda-comedor': [recomendado],
   'nino-gordo': [recomendado],
   mishiguene: [recomendado],

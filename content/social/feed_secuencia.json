@@ -3,34 +3,6 @@
  "actualizado": "2026-12-24",
  "entradas": [
   {
-   "stem": "2026-12-13-6",
-   "date": "2026-12-13",
-   "publishAt": "15:30",
-   "familia": "C",
-   "variante": "contraste-noche",
-   "dominante": "noche",
-   "densidad": "media",
-   "encuadre": "dividido",
-   "barrio": "Recoleta",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-14T02:34:20.872Z"
-  },
-  {
-   "stem": "2026-12-13-7",
-   "date": "2026-12-13",
-   "publishAt": "18:30",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "Villa Devoto",
-   "serie": "finde-en-caba",
-   "estado": "publicada",
-   "at": "2026-12-14T02:34:20.881Z"
-  },
-  {
    "stem": "2026-12-13-8",
    "date": "2026-12-13",
    "publishAt": "20:30",
@@ -1008,7 +980,35 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T11:15:28.698Z"
+   "at": "2026-12-24T20:44:19.447Z"
+  },
+  {
+   "stem": "2026-12-24",
+   "date": "2026-12-24",
+   "publishAt": "12:30",
+   "familia": "B",
+   "variante": "tipo-naranja",
+   "dominante": "naranja",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-24T20:44:19.419Z"
+  },
+  {
+   "stem": "2026-12-24-6",
+   "date": "2026-12-24",
+   "publishAt": "15:30",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "radar-de-barrio",
+   "estado": "publicada",
+   "at": "2026-12-24T20:44:19.537Z"
   }
  ]
 }

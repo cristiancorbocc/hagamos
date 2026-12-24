@@ -610,6 +610,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'The Bernardino Rivadavia Argentine Museum of Natural Sciences, facing Parque Centenario, has dinosaur skeletons, fossils, minerals and animals from all over the country. It is one of the favorite plans for families with children.',
     tip: 'Ideal with kids: check the official site for which exhibits and rooms are open before you go.',
   },
+  'san-antonio-de-areco': {
+    section: 'Day trips',
+    why: 'The town of gaucho tradition: pulperías, craftsmen’s workshops and a riverside promenade.',
+    about:
+      'A town in Buenos Aires province with a historic center of quiet streets, old pulperías (country general stores) and artisans’ workshops. It has the Ricardo Güiraldes Museum, a riverside promenade and estancias that offer a country day out. Buses run from Retiro.',
+    tip: 'Step into a craftsmen’s workshop in the center and have lunch at a pulpería; then take a shaded siesta by the river.',
+  },
+  'la-plata': {
+    section: 'Day trips',
+    why: 'The city of diagonals, with a huge neo-Gothic cathedral and a major natural science museum.',
+    about:
+      'The capital of Buenos Aires province, about an hour from the city, is a planned city laid out with diagonal avenues. Its neo-Gothic cathedral and the La Plata Museum, with a large natural science collection, are the must-sees.',
+    tip: 'The La Plata Museum is a great outing with kids; confirm opening days before you travel.',
+  },
+  'parque-memoria': {
+    section: 'Parks',
+    why: 'A riverside memorial to the victims of state terrorism, with sculptures and a monument bearing thousands of names.',
+    about:
+      'A memorial space on the river in Núñez, dedicated to the victims of state terrorism. It includes a monument with thousands of names, sculptures chosen in an international competition, an information center and the PAyS room (Presentes Ahora y Siempre).',
+    tip: 'A place to walk through slowly and in silence; the view over the river adds to the reflection.',
+  },
+  'feria-plaza-francia': {
+    section: 'Sights and walks',
+    why: 'One of the city’s oldest craft fairs, under the trees by Plaza Francia in Recoleta.',
+    about:
+      'One of the oldest craft fairs in the city, started in 1970 in Plaza Intendente Alvear, next to Plaza Francia. Stalls sell leather, wood, silver and textile crafts, with musicians and people relaxing on the grass. It runs mostly on weekends.',
+    tip: 'Combine it with the Recoleta Cemetery and the Centro Cultural Recoleta, both right next door.',
+  },
+  'barrio-chino': {
+    section: 'Sights and walks',
+    why: 'A few blocks of Asian groceries, restaurants and street food, marked by an entrance arch.',
+    about:
+      'A few blocks of Belgrano with Asian grocery stores, restaurants and street food, marked by an entrance arch. It is the place to try different flavors and buy ingredients you will not find elsewhere.',
+    tip: 'It gets crowded on weekends: for a calmer visit, go on a weekday.',
+  },
   'museo-del-mate': {
     section: 'Museums',
     why: 'Over 10,000 mates and the story of yerba mate, in the old Bazar Inglés building next to the Tortoni.',

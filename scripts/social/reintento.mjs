@@ -42,6 +42,12 @@ export const PODADO = 'content/social/podado.json';
 export const REDES_REINTENTO = ['instagram', 'facebook', 'tiktok', 'youtube', 'threads'];
 /** Las que no necesitan credenciales propias del turno: siempre se ofrecen. YouTube y Threads solo si publish.mjs las tiene listas. */
 export const REDES_BASE = ['instagram', 'facebook', 'tiktok'];
+/** Freno de mano solo de Instagram (dueño, 24/12/2026: "Pausa sólo instagram"; Meta inhabilitó la cuenta). Con este
+ * archivo el robot no toca la API de Instagram y las demás redes siguen. Para volver: borrar el archivo. */
+export const PAUSA_IG = 'content/social/PAUSA-instagram';
+export const igPausado = (archivo = PAUSA_IG) => existsSync(archivo);
+/** Las redes sin Instagram si está en pausa. @param {string[]} redes @param {boolean} [pausado] */
+export const sinPausadas = (redes, pausado = igPausado()) => (pausado ? redes.filter((r) => r !== 'instagram') : redes);
 /** Ventana normal de Threads en publish.mjs (THREADS_TARDE_MIN: un test los compara). Las demás redes: 6 h (isDue). */
 export const THREADS_VENTANA_MIN = 60;
 /** Redes que se ofrecen para reintentar según lo que hay configurado: las de base siempre; YouTube con sus tres claves (o el

@@ -1,0 +1,25 @@
+{
+  "guion": "84bbac712e494792",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3280332,
+  "seconds": 39.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-24",
+    "molde": "de-que-barrio",
+    "musica": "Música: «Sneaky Adventure», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-24T12:16:49.774Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "7ce915c1f9a64fc8c54a90d6afe954f4b903a89b704fde8b7c09b1b59a093f48"
+}

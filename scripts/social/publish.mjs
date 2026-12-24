@@ -21,6 +21,7 @@
 //     (por defecto) o video. Sin credenciales se saltea limpio. El token vence a los 60 días y se renueva solo cada 7.
 //   X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET → X (ex Twitter; x.mjs): texto primero como Threads. Pago por
 //     uso: X_LINK = perfil (por defecto, sin link) o post; X_TOPE_USD = tope de gasto del mes (por defecto 5).
+//   content/social/PAUSA-instagram → pausa solo Instagram.
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { problemasDeVideo } from './huella-video.mjs';
@@ -32,7 +33,7 @@ import { SPECS, ganchoAparte, recortarHashtags } from './buenas-practicas.mjs';
 import { FEED_DESDE, SERIES, anotarSecuencia, hiloDe, serieDe } from './feed-armonia.mjs';
 import { qualityProblems } from './calidad.mjs';
 import { estaPodada } from './podar-medios.mjs';
-import { REDES_BASE, anotarReintento, cerrada, planDelReintento } from './reintento.mjs';
+import { REDES_BASE, anotarReintento, cerrada, igPausado, planDelReintento, sinPausadas } from './reintento.mjs';
 import { registrar as registrarVisuales } from './visual-history.mjs';
 import { anotarHistorial, goesToThreads, leerAgenda, vigencia, leerHistorial, mostrarPrueba, prepararThreads, publicarThreads, thBorrar, thMode, thReady, thRefreshIfOld, thResponder, thSync } from './threads.mjs';
 import * as X from './x.mjs';
@@ -183,7 +184,7 @@ async function api(url, { method = 'GET', token, form, json } = {}) {
 }
 
 // ---------- Instagram ----------
-const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID);
+const igReady = () => Boolean(env.IG_TOKEN && env.IG_USER_ID) && !igPausado();
 /**
  * @param {any} path
  * @param {any} [opts]
@@ -1149,7 +1150,7 @@ export async function main() {
     }
     if (!DRY) writeJson(repliesPath, replies);
     report.push(`Instagram: ${sent} respuestas enviadas`);
-  } else report.push('Instagram: sin credenciales (no se publica)');
+  } else report.push(igPausado() ? 'Instagram: en pausa (content/social/PAUSA-instagram); las demás redes siguen' : 'Instagram: sin credenciales (no se publica)');
 
   // 1b) Threads: renovar el token largo (60 días) cada 7. Un error acá no frena a las otras redes.
   if (thReady() && !DRY) {
@@ -1183,7 +1184,7 @@ export async function main() {
   const trabajos = stems.map((/** @type {string} */ stem) => ({ stem, soloRed: null }));
   /** @type {any} */ let reint = null;
   try {
-    const redes = [...REDES_BASE, ...(ytReady() && !state.ytLocked ? ['youtube'] : []), ...(thReady() ? ['threads'] : [])];
+    const redes = [...sinPausadas(REDES_BASE), ...(ytReady() && !state.ytLocked ? ['youtube'] : []), ...(thReady() ? ['threads'] : [])];
     const plan = planDelReintento({ now, agenda: (thAgenda ??= leerAgenda()), redes });
     if (plan.accion === 'original') {
       reint = plan;
@@ -1285,6 +1286,11 @@ export async function main() {
     const vTT = videoDeRed(stem, 'tiktok');
     const vYT = videoDeRed(stem, 'youtube');
     const tamVideo = Object.fromEntries([[videoUrl, videoFile], [vTT.url, vTT.file]].filter(([, f]) => existsSync(f)).map(([u, f]) => [u, statSync(f).size]));
+    // En pausa queda anotado como omitido: al volver no salen de golpe las piezas viejas.
+    if (post.instagram && igPausado() && dueRed(post, 'instagram', published.instagram)) {
+      if (DRY) log(`[prueba] ${stem}: Instagram en pausa`);
+      else anotar('instagram', { omitido: 'Instagram en pausa', at: new Date().toISOString() });
+    }
     if (post.instagram && !post.instagram.manual && dueRed(post, 'instagram', published.instagram) && igReady()) {
       const reel = post.instagram.format === 'reel';
       if (DRY) log(`[prueba] publicaría en Instagram ${reel ? 'un reel' : `${images.length} placas`}`);

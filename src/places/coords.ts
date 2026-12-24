@@ -347,6 +347,8 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'aramburu': [-34.59168, -58.38904],
   'crizia': [-34.58325, -58.43518],
   'han': [-34.59498, -58.44165],
+  'nika-club-omakase': [-34.57892, -58.43714],
+  'uni-omakase': [-34.57858, -58.43429],
   'olivera-parque-avellaneda': [-34.64844, -58.48418],
   'yiyo-el-zeneize': [-34.65379, -58.47407],
   'puchero-villa-luro': [-34.63898, -58.50853],

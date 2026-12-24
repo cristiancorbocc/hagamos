@@ -31,8 +31,8 @@
   "par": {
    "file": "Parque rivadavia.jpg"
   },
-  "don": {
-   "file": "Escultura Fuente de la Doncella de Llimona Brughera II.jpg"
+  "bol": {
+   "file": "Parque Rivadavia Monumento a Simón Bolivar (Buenos Aires).jpg"
   }
  },
  "segmentos": [
@@ -53,26 +53,26 @@
    "k": "dos",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Dos: seguí hasta la antigua noria, el único resto de la propiedad de la familia Lezica, que hoy funciona como fuente."
+   "texto": "Dos: seguí hasta la antigua noria, lo único que quedó de la propiedad de la familia Lezica, que hoy es una fuente."
   },
   {
    "k": "tres",
    "gap": 0.35,
    "minBeats": 7,
-   "texto": "Tres: pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar."
+   "texto": "Tres: pasá por el homenaje a Simón Bolívar y por el monumento a las madres, de Luis Perlotti."
   },
   {
    "k": "yapa",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Y de yapa, el parque tiene un lago artificial, un anfiteatro y una zona de patinaje para chicos."
+   "texto": "Y de yapa, hay un lago artificial, un anfiteatro y una zona de patinaje para chicos."
   },
   {
    "k": "fin",
    "pad": 0.15,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "Ojo con el horario de la feria: mirá cuándo abre. Guardalo y mandáselo a alguien sin plan."
+   "texto": "Mirá el horario de la feria antes de ir. Guardalo y mandáselo a alguien sin plan."
   },
   {
    "k": "cierre",
@@ -254,45 +254,45 @@
      "LOS",
      "MONUMENTOS"
     ],
-    "tTitulo": "@tres:monumento",
+    "tTitulo": "@tres:homenaje",
     "chips": [
-     {
-      "t": "A LAS MADRES",
-      "en": "@tres:madres"
-     },
      {
       "t": "A BOLÍVAR",
       "en": "@tres:Bolívar"
+     },
+     {
+      "t": "A LAS MADRES",
+      "en": "@tres:madres"
      }
     ],
     "planos": [
      {
       "src": "@foto:mon",
       "a": {
-       "x": 0.5,
+       "x": 0.82,
        "y": 0.5,
-       "w": 0.62
+       "w": 0.36
       },
       "b": {
-       "x": 0.5,
-       "y": 0.47,
-       "w": 0.5
+       "x": 0.83,
+       "y": 0.46,
+       "w": 0.31
       },
       "credito": "@credito:mon"
      },
      {
-      "src": "@foto:mon",
+      "src": "@foto:bol",
       "a": {
-       "x": 0.55,
-       "y": 0.45,
-       "w": 0.75
+       "x": 0.36,
+       "y": 0.5,
+       "w": 0.42
       },
       "b": {
-       "x": 0.55,
-       "y": 0.42,
-       "w": 0.62
+       "x": 0.36,
+       "y": 0.48,
+       "w": 0.36
       },
-      "credito": "@credito:mon"
+      "credito": "@credito:bol"
      }
     ],
     "resumen": "LOS MONUMENTOS"
@@ -318,32 +318,32 @@
    ],
    "planos": [
     {
-     "src": "@foto:par",
+     "src": "@foto:bol",
      "a": {
-      "x": 0.5,
+      "x": 0.78,
       "y": 0.5,
-      "w": 0.62
-     },
-     "b": {
-      "x": 0.5,
-      "y": 0.47,
-      "w": 0.5
-     },
-     "credito": "@credito:par"
-    },
-    {
-     "src": "@foto:par",
-     "a": {
-      "x": 0.45,
-      "y": 0.5,
-      "w": 0.5
-     },
-     "b": {
-      "x": 0.45,
-      "y": 0.47,
       "w": 0.42
      },
-     "credito": "@credito:par"
+     "b": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:bol"
+    },
+    {
+     "src": "@foto:ent",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:ent"
     }
    ],
    "resumen": "LAGO Y ANFITEATRO"
@@ -372,19 +372,19 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Sabías que el Parque Rivadavia, en Caballito, abrió en 1928 y tiene seis hectáreas? Y hoy, sábado de finde largo, se camina."
+     "texto": "¿Finde largo y sin plan? En el Parque Rivadavia, en Caballito, quedó una noria más vieja que el parque: son seis hectáreas que abrieron en 1928."
     },
     {
      "k": "uno",
-     "texto": "Uno: entrá por la avenida Rivadavia y buscá la feria de libros, revistas y discos usados, con ediciones que no conseguís en ningún otro lado."
+     "texto": "Uno: entrá por la avenida Rivadavia y buscá la feria de libros, revistas y discos usados."
     },
     {
      "k": "dos",
-     "texto": "Dos: seguí hasta la antigua noria, lo único que quedó de la propiedad de la familia Lezica, que hoy funciona como fuente."
+     "texto": "Dos: seguí hasta esa noria, lo único que quedó de la propiedad de la familia Lezica, que hoy es una fuente."
     },
     {
      "k": "tres",
-     "texto": "Tres: pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar."
+     "texto": "Tres: pasá por el homenaje a Simón Bolívar y por el monumento a las madres, de Luis Perlotti."
     },
     {
      "k": "yapa",
@@ -405,7 +405,7 @@
    "segmentos": [
     {
      "k": "intro",
-     "texto": "¿Qué hacer un sábado de finde largo en Buenos Aires? Caminá el Parque Rivadavia, en Caballito: seis hectáreas que abrieron en 1928 y diseñó el paisajista Charles Thays."
+     "texto": "¿Buscás plan para un sábado de finde largo en Buenos Aires? Caminá el Parque Rivadavia, en Caballito: seis hectáreas que abrieron en 1928 y diseñó el paisajista Charles Thays."
     },
     {
      "k": "uno",
@@ -417,7 +417,7 @@
     },
     {
      "k": "tres",
-     "texto": "Tres: pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar."
+     "texto": "Tres: pasá por el homenaje a Simón Bolívar y por el monumento a las madres, de Luis Perlotti."
     },
     {
      "k": "yapa",

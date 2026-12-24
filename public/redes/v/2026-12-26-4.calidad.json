@@ -1,0 +1,25 @@
+{
+  "guion": "16d7165cfee8f085",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4242617,
+  "seconds": 40.2,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-24",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Hidden Agenda», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-24T12:16:40.000Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "515b33b364b043f342c9004c0e3b56bf4e568a64d6cad910bc4175c5c76b1201"
+}

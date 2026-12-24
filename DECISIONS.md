@@ -1,11 +1,15 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## Con chicos, arriba en la portada y con el finde primero en Familia (24/12/2026, propuesta del guardián de UX; se suma con el sí del dueño)
+## Con chicos, arriba en la portada y con el finde primero en Familia (24/12/2026, propuesta del guardián de UX; dueño: «Publicar»)
 
 - Motivo: buscando un plan para un nene de 6 años, el acceso a Familia estaba a 3.321 px en el celular (375×812), en la quinta pantalla, y en `/familia` y sus edades lo que hay en la ciudad quedaba después de los planes caseros.
 - Portada: tarjeta "¿Salís con chicos?" debajo de "Los 3 de hoy" (862 px, un solo desliz). No va más arriba para no bajar los planes de hoy (dueño, 07/12). Dice cuántas actividades para chicos hay este finde, contadas de la agenda. Sigue también en "Explorá Buenos Aires".
 - `/familia` y cada edad: "Este finde para chicos" (hasta 4, primero lo que pasa un solo día) antes de los planes caseros, con foto; "Más para chicos en la ciudad" sigue abajo sin repetir. Sin nada para el finde, la página queda como antes.
 - Lo cuida `primera-pantalla` de `qa:flujos`. Se mide con `explore` → `familia`, label `portada_arriba` (el de abajo sigue como `portada`).
+
+## 24/12/2026 — Instagram: cuenta nueva y subida a mano
+
+Meta inhabilitó @chehagamos. Según lo que el soporte le dijo al dueño, el problema fue usar la API en una cuenta nueva. Decisión del dueño: abrir otra cuenta, subir a mano el primer y el segundo mes y recién después automatizar por API. Las demás redes siguen con el robot. Proceso: `docs/INSTAGRAM_MANUAL.md`.
 
 ## Redes: dos videos extra a las 23:00, por única vez (23/12/2026)
 
@@ -30,6 +34,12 @@ Causa del caso `corporum-solidorum`: borrada a mano de la curaduría el 10/12, a
 - Se adelanta la decisión del 31/12. Menú: Inicio · Ideas · Agenda · **Lugares** · Escapadas · Juegos. Sale Mapa, que pasa a ser la segunda vista de Lugares (pestañas Lista y Mapa en las dos páginas, desplegable en la compu).
 - Datos del 10 al 23/12 (pocos): toques en el menú del celular, por personas: Juegos 8, Agenda 7, Inicio 6, Ideas 4, Escapadas 3, Mapa 3. A Lugares llegaron 5 personas, con más de 800 fichas.
 - Se controla el 31/12 con `nav`: `lugares` y `mapa` con label `menu` (menú) y `vista` (pestañas). Si el Mapa cae mucho, se revisa.
+
+## Mejora diaria (24/12/2026): ronda acotada, lote revisado
+
+- `npm run check` en verde al arrancar (2.257 páginas indexables, 0 avisos de SEO, seguridad ok).
+- Lote revisado y marcado con fecha de hoy: 4 lugares (Eureka, Kartódromo de Villa Riachuelo, Kayak en el Delta, La Catedral Club: una búsqueda web confirmó que siguen activos y que dirección y descripción coinciden con la ficha; sin cambios de texto) y las 6 guías se leyeron (sin precios ni datos con fecha), pero NO se les puso `updated`: las 6 tienen entre 450 y 540 palabras y `quality.test.ts` exige 600 a las guías con fecha de revisión. 👤 Pendiente: ampliarlas a 600+ palabras. Lote de mañana armado en `content/producto/revision.md`.
+- No se sumaron lugares, fotos, artículos ni propuestas del motor de crecimiento hoy (ronda corta). Pendientes del analista en `content/seo/prioridades.md` sin tocar (son del curador).
 
 ## Mejora diaria (23/12/2026): ronda acotada, solo control y lote de mañana
 

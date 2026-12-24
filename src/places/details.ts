@@ -1856,6 +1856,16 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'La entrada es discreta: andá con la dirección a mano. Es un plan para una ocasión especial; reservá con anticipación y confirmá días y horarios en la fuente.',
     source: 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/buenos-aires_777009/restaurante/han',
   },
+  'nika-club-omakase': {
+    about: 'Es un restaurante de sushi omakase en Palermo Hollywood, en el primer piso de un edificio chico al que se entra tocando el timbre. Su propuesta es japonesa y sin gluten, con menús que decide el chef, y figura entre los recomendados de la Guía Michelin Buenos Aires 2026.',
+    tip: 'Se come en menú cerrado y con reserva: avisá de antemano si tenés alguna restricción y confirmá días y horarios en la fuente antes de ir.',
+    source: 'https://www.enprimeurclub.com/restaurants/nika-club-omakase-buenos-aires-restaurant',
+  },
+  'uni-omakase': {
+    about: 'Es un omakase japonés a puertas cerradas en Palermo, con una barra de apenas 12 lugares y un menú de unos 14 pasos con maridaje de bebidas japonesas. Abrió en 2022 y la Guía Michelin lo incluyó entre los recomendados de la edición 2026 de Buenos Aires.',
+    tip: 'Hay que reservar con anticipación porque la barra es muy chica; confirmá días, horarios y modalidad en la fuente antes de ir.',
+    source: 'https://www.cronista.com/clase/gourmet/como-en-japon-pero-en-buenos-aires-como-es-uni-omakase-recomendado-por-la-guia-michelin/',
+  },
   'olivera-parque-avellaneda': {
     about: 'Es un bodegón de Parque Avellaneda sobre la avenida Olivera, en un local que desde 1943 fue café de barrio y reabrió en 2022 con mesas de madera. Sirve empanadas fritas, pastas, platos de olla y carnes a la parrilla, y en el subsuelo tiene un bar oculto de estética años cincuenta.',
     tip: 'Los jueves y viernes hay tango en vivo: confirmá en la fuente días y horarios antes de ir, y de paso mirá cerca el Parque Avellaneda.',

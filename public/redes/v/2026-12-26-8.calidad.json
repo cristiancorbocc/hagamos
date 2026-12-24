@@ -1,0 +1,25 @@
+{
+  "guion": "61e793f750219a6a",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3369991,
+  "seconds": 37.3,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-24",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-24T12:17:05.754Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "3e83e9a14aa3251d83c15f7f03c3e828c9a2398223b7e01257b43ea8eaf1be85"
+}
