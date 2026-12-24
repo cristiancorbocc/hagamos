@@ -7,6 +7,7 @@ Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. L
 
 Desde el 24/12/2026:
 
+- El Cascanueces: se ve `entradasba-el-cascanueces-4gysyu` (hasta el 29/12/2026); queda oculta `entradasba-45wxu0` (hasta el 27/12/2026).
 - Cumbia Konex: se ve `tba-lrff1e` (hasta el 26/12/2026); queda oculta `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-x3nx8z` (hasta el 28/12/2026).
 - Bebop R&B Collective: miércoles de diciembre: se ve `cur-bebop-rb-collective-miercoles-2026` (hasta el 30/12/2026); queda oculta `teatrina-bebop-r-b-collective-miercoles-de-diciembre-1uim2he` (hasta el 30/12/2026).

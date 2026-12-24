@@ -3168,23 +3168,28 @@
     "fetchedAt": "2026-12-24"
   },
   {
-    "id": "teatrina-el-cascanueces-10h1ob5",
-    "title": "El cascanueces",
+    "id": "entradasba-el-cascanueces-4gysyu",
+    "title": "El Cascanueces",
     "description": "",
-    "category": "Teatro",
+    "category": "Danza",
     "venue": "Teatro Colón",
-    "address": "Cerrito 628",
+    "address": "Tucumán 1171",
     "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
+    "lat": -34.601435,
+    "lng": -58.38344,
     "free": null,
     "start": "2026-12-26",
-    "end": "2026-12-26",
-    "schedule": "Próxima función: sáb 26/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/el-cascanueces-6e7f6d",
-    "sourceName": "Teatrina",
+    "end": "2026-12-29",
+    "schedule": "sáb 26/12 y mar 29/12, 20:00 h. Confirmá en Entradas BA.",
+    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d",
+    "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-24",
+    "days": [
+      "2026-12-26",
+      "2026-12-29"
+    ],
+    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d"
   },
   {
     "id": "teatrina-xd0xyd",
@@ -6794,25 +6799,6 @@
     "fetchedAt": "2026-12-24"
   },
   {
-    "id": "hoymilonga-1fojdo0",
-    "title": "Tangos en deudas",
-    "description": "Milonga para bailar tango en Las Deudas.",
-    "category": "Música",
-    "venue": "Las Deudas",
-    "address": "Agrelo 3399",
-    "barrio": "Almagro",
-    "lat": -34.618172,
-    "lng": -58.41398,
-    "free": null,
-    "start": "2026-12-30",
-    "end": "2026-12-30",
-    "schedule": "mié 30/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503541/Tangos-en-deudas",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
     "id": "teatrina-1wxfq9r",
     "title": "Tobogán Andaluz",
     "description": "",
@@ -8868,6 +8854,25 @@
     "sourceUrl": "https://teatrina.com/obras/tardes-de-opera",
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "venti-y2k-indie-rock-alternativo-en-niceto-bar-9d5nxq",
+    "title": "Y2K Indie Rock alternativo en Niceto Bar",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Niceto Bar",
+    "address": "Cnel. Niceto Vega 5507",
+    "barrio": "Palermo",
+    "lat": -34.587295,
+    "lng": -58.438376,
+    "free": null,
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "schedule": "sáb 09/01, 20:00 h. Entradas en Venti.",
+    "sourceUrl": "https://venti.live/evento/y2k-indie-rock-alternativo-en-niceto-bar",
+    "sourceName": "Venti",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
     "fetchedAt": "2026-12-24"
   },
   {

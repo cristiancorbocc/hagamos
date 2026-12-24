@@ -263,8 +263,8 @@
     "entradasba-13b43bj": {"titulo":"Visita Guiada en Museo Quinquela","start":"2026-12-26","end":"2026-12-28"},
     "entradasba-19nf57i": {"titulo":"JENUFA","start":"2027-03-13","end":"2027-03-16"},
     "entradasba-1a68gjk": {"titulo":"Visita Cementerio de la Recoleta","start":"2026-12-25","end":"2026-12-28"},
-    "entradasba-45wxu0": {"titulo":"El Cascanueces","start":"2026-12-27","end":"2026-12-27"},
     "entradasba-6lkg0": {"titulo":"Filarmónica BA EXT - Apertura de temporada | Mahler, una sinfonía abierta","start":"2027-02-20","end":"2027-02-20"},
+    "entradasba-el-cascanueces-4gysyu": {"titulo":"El Cascanueces","start":"2026-12-26","end":"2026-12-29"},
     "entradasba-museo-de-la-imaginacion-y-el-juego-sala-de-0-a-3-anos-1u98v9x": {"titulo":"Museo de la Imaginación y el Juego - Sala de 0 a 3 años","start":"2026-12-26","end":"2026-12-26"},
     "entradasba-museo-de-la-imaginacion-y-el-juego-sala-de-4-a-7-anos-13vrjpb": {"titulo":"Museo de la Imaginación y el Juego - Sala de 4 a 7 años","start":"2026-12-26","end":"2026-12-26"},
     "entradasba-museo-de-la-imaginacion-y-el-juego-sala-de-8-a-12-anos-502rzm": {"titulo":"Museo de la Imaginación y el Juego - Sala de 8 a 12 años","start":"2026-12-26","end":"2026-12-26"},
@@ -304,7 +304,6 @@
     "hoymilonga-1cg5x1": {"titulo":"Tango y Amigos","start":"2026-12-26","end":"2026-12-26"},
     "hoymilonga-1eb18c9": {"titulo":"Vení Raquel Milonga","start":"2026-12-25","end":"2026-12-25"},
     "hoymilonga-1fjylku": {"titulo":"Nuestra Milonga","start":"2026-12-25","end":"2026-12-25"},
-    "hoymilonga-1fojdo0": {"titulo":"Tangos en deudas","start":"2026-12-30","end":"2026-12-30"},
     "hoymilonga-1fv862": {"titulo":"El Entrerriano","start":"2026-12-29","end":"2026-12-29"},
     "hoymilonga-1gpxdlo": {"titulo":"El Rodriguez","start":"2026-12-30","end":"2026-12-30"},
     "hoymilonga-1h8dqvh": {"titulo":"Che che Tango","start":"2026-12-26","end":"2026-12-26"},
@@ -695,7 +694,6 @@
     "teatrina-e9mvak": {"titulo":"Especial Noche Buena en Michelangelo","start":"2026-12-24","end":"2026-12-24"},
     "teatrina-egi95b": {"titulo":"Jerry Rivera","start":"2027-03-19","end":"2027-03-19"},
     "teatrina-eh65qf": {"titulo":"El pulpo","start":"2027-01-08","end":"2027-01-08"},
-    "teatrina-el-cascanueces-10h1ob5": {"titulo":"El cascanueces","start":"2026-12-26","end":"2026-12-26"},
     "teatrina-espectaculo-de-tango-el-aljibe-1coqgtc": {"titulo":"Espectáculo de tango El Aljibe","start":"2026-12-25","end":"2026-12-25"},
     "teatrina-ever-green-canciones-para-siempre-1ot0th4": {"titulo":"Ever Green - Canciones para siempre","start":"2027-01-09","end":"2027-01-09"},
     "teatrina-ewngx2": {"titulo":"Semillero de Stand Up","start":"2027-01-07","end":"2027-01-07"},
@@ -904,6 +902,7 @@
     "venti-technosis-renacer-1qfdkp3": {"titulo":"Technosis \"Renacer\"","start":"2027-02-20","end":"2027-02-20"},
     "venti-under-club-igneum-18o2p8e": {"titulo":"UNDER CLUB & IGNEUM","start":"2027-01-02","end":"2027-01-02"},
     "venti-xxgxqd": {"titulo":"WILD NOTHING en Niceto Club (+ 18 años)","start":"2027-02-11","end":"2027-02-11"},
+    "venti-y2k-indie-rock-alternativo-en-niceto-bar-9d5nxq": {"titulo":"Y2K Indie Rock alternativo en Niceto Bar","start":"2027-01-09","end":"2027-01-09"},
     "venti-zzoy57": {"titulo":"ANJUNADEEP Buenos Aires @ ARCHI open air by 2GTHR - 20/02","start":"2027-02-20","end":"2027-02-20"}
   }
 }
