@@ -550,5 +550,17 @@
     "url": "https://www.pinterest.com/pin/222787512813963695/",
     "sandbox": true,
     "at": "2026-12-24T12:20:02.472Z"
+  },
+  {
+    "clave": "/lugares/tipo/coctelerias#a",
+    "path": "/lugares/tipo/coctelerias",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "bares",
+    "id": "222787512813965480",
+    "url": "https://www.pinterest.com/pin/222787512813965480/",
+    "sandbox": true,
+    "at": "2026-12-24T15:30:34.616Z"
   }
 ]

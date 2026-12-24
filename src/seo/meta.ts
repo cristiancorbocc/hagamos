@@ -914,6 +914,7 @@ function monthPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
     if (!summary) return [];
     const name = monthName(ym);
     const title = `Qué hacer en ${name} en Buenos Aires`;
+    const cats = summary.text.split(', entre ellas ')[1]?.split('.')[0] ?? '';
     return [
       {
         path: monthPath(ym),
@@ -929,7 +930,10 @@ function monthPages(events: readonly AgendaEvent[], today: string): PageMeta[] {
           ],
           SITE_NAME,
         ),
-        description: clip(summary.text),
+        // SA-11 (24/12/2026): la descripción abre con el número y lo gratis, y cierra con la frescura (se mide desde el 07/01).
+        description: clip(
+          `${summary.count} planes en ${name} en Buenos Aires${summary.free ? `, ${summary.free} gratis` : ''}. Con fecha, lugar y fuente oficial.${cats ? ` Entre ellos ${cats}.` : ''} Actualizado hoy.`,
+        ),
         type: 'website' as const,
         jsonLd: [
           ...monthEvents(events, ym, today).slice(0, 30).map(eventLd),

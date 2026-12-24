@@ -49,9 +49,17 @@ jobs:
     timeout-minutes: 25
     steps:
       # Sin el token en .git/config (auditoría SEG-02): npm ci y el build no lo ven. Lo recibe solo el paso que guarda.
+      # Sin los videos (24/12/2026): el checkout completo bajaba ~5,9 GB y tardaba 5 a 11 min; el 24/12 la corrida de las
+      # 06:45 UTC se cortó por el tope de 25 min en «Verificar». Este robot no usa remotion/moldes/auto ni public/redes/v
+      # (5,5 GB); el sitio lo arma subida-cloudflare.yml con todo.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/
+            !/public/redes/v/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc

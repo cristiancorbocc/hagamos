@@ -7,7 +7,7 @@ algo tiene que venir con el paso a paso detallado»): dónde entrar, qué tocar 
 copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la ruta completa de Node
 (`& "C:\Users\ACER\.local\node\node.exe" …`), porque en la PowerShell del dueño `node` solo no anda.
 
-- 👤 **Che, falta pegar un paso en la rutina de redes de la nube** (sigue pendiente desde el 20/12/2026; actualizado 23/12 11:30: hoy el informe del 23/12 salió solo; si sigue así hasta el 26/12, este punto sale). Del 19 al 22/12
+- 👤 **Che, falta pegar un paso en la rutina de redes de la nube** (sigue pendiente desde el 20/12/2026; actualizado 24/12 11:30: el informe del 23 y del 24/12 salió solo; si sigue así hasta el 26/12, este punto sale). Del 19 al 22/12
   la rutina de las 06:00 y 14:00 no escribió el informe de datos, así que las piezas se eligieron sin mirar qué
   funcionó. La causa: el prompt de la rutina no trae el PASO 0 (solo lo tiene `social-8x4.md`) y solo vos lo podés
   editar. Desde el 22/12 `cobertura.mjs` lo avisa arriba de `cobertura.md`, que la rutina lee siempre; pegarlo en la

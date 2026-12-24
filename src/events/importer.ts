@@ -684,6 +684,7 @@ export const ERRATAS: Record<string, string> = {
   cafeteria: 'cafetería',
   'super luna': 'superluna',
   catidad: 'cantidad',
+  reune: 'reúne',
   filósoficos: 'filosóficos',
   guieadas: 'guiadas',
   pronpone: 'propone',

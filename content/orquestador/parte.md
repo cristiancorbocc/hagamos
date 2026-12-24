@@ -1,4 +1,4 @@
-# Parte del orquestador · 2026-12-23 23:41 (Buenos Aires)
+# Parte del orquestador · 2026-12-24 11:39 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
@@ -7,16 +7,13 @@
 
 ## Redes (relojito)
 
-- 🟡 Turnos de hoy ya vencidos: 6.
-  - 12:30 (`publicado/2026-12-23.json`): salió 10 min tarde
-  - 18:30 (`publicado/2026-12-23-7.json`): salió 10 min tarde
-  - 20:30 (`publicado/2026-12-23-8.json`): salió 13 min tarde
-  - 22:00 (`publicado/2026-12-23-4.json`): salió 9 min tarde
+- 🟡 Turnos de hoy ya vencidos: 1.
+  - 08:00 (`publicado/2026-12-24-3.json`): salió 13 min tarde (facebook, tiktok, youtube, threads)
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
-- 🟡 Puntualidad de la semana: 16/12 al 22/12: 93 % en hora (200 de 214; Instagram 98 %, Facebook 98 %, TikTok (bandeja) 95 %, YouTube 98 %, Threads 79 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:41), último pin 2026-12-23 18:42.
-- Seguidores (la meta de las redes): Instagram 94 (sin 7 días) · Facebook 2 (sin 7 días) · YouTube 17 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 31 (sin 7 días)
-- 🟢 TikTok (lo publica el dueño desde la bandeja): 19 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 20 enviados. Se publican desde la notificación de TikTok.
+- 🟡 Puntualidad de la semana: 17/12 al 23/12: 89 % en hora (194 de 219; Instagram 93 %, Facebook 93 %, TikTok (bandeja) 91 %, YouTube 94 %, Threads 72 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:39), último pin 2026-12-24 09:20.
+- Seguidores (la meta de las redes): Instagram 117 (sin 7 días) · Facebook 2 (sin 7 días) · YouTube 18 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 31 (sin 7 días)
+- 🟢 TikTok (lo publica el dueño desde la bandeja): 18 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 19 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
 
 ## Robots y agentes
@@ -44,28 +41,28 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🟢 | Agenda + Quality Gate | cron cambiado después de la última hora programada: se mide desde la próxima |
-| 🟢 | Analytics diario | cron cambiado después de la última hora programada: se mide desde la próxima |
-| 🟢 | Robot guardián | cron cambiado después de la última hora programada: se mide desde la próxima |
-| 🟢 | Pistas de redes | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🔴 | Agenda + Quality Gate | tocaba 12-24 03:30 ART; guardó 12-24 11:33, atraso 471 min |
+| 🟢 | Analytics diario | tocaba 12-24 04:30 ART; guardó 12-24 04:48, atraso 15 min |
+| 🟢 | Robot guardián | tocaba 12-24 06:00 ART; guardó 12-24 07:07, atraso 56 min |
+| 🟢 | Pistas de redes | tocaba 12-24 00:20 ART; guardó 12-24 00:52, atraso 31 min |
 | 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
-| 🟡 | Agenda desde la PC (Teatrina) | no se pudo medir: la copia del repo es corta (git fetch --unshallow y repetí) |
+| 🟢 | Agenda desde la PC (Teatrina) | subió hace 1 h |
 
-- Actions: 21683 min en 2026-12 en 3274 corridas (top 3: CI 8125 min, Subida a Cloudflare 4725 min, Redes 2680 min)
+- Actions: 23223 min en 2026-12 en 3380 corridas (top 3: CI 8446 min, Subida a Cloudflare 5104 min, Redes 3056 min)
 
 ## Páginas clave en Google
 
-- 🔴 2 de 30 páginas clave para mirar: 🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch`: Google no la tiene indexada (No se ha encontrado (404)) · 🟡 `/agenda/finde-6-y-7-de-febrero`: Google no la tiene indexada (Google no reconoce esta URL). Qué hacer: docs/SEO_GEO.md § Alarma de indexación
+- 🔴 1 de 30 páginas clave para mirar: 🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch`: Google no la tiene indexada (No se ha encontrado (404)). Qué hacer: docs/SEO_GEO.md § Alarma de indexación
 
 ## Experimentos (registro único)
 
-- 22 experimentos para leer esta semana, 10 sin datos (10 con la fecha ya vencida; detalle en content/experimentos.md)
+- 22 experimentos para leer esta semana, 9 sin datos (11 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 371 ms) · 1784 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 272 ms) · 1823 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 2000 páginas sin problemas
-- 🟡 Cobertura de la agenda: 945 planes vigentes · bloqueadas conocidas (403 al robot, las cubre el curador): Teatrina, Palacio Libertad, AllAccess · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 39
+- 🟡 Cobertura de la agenda: 994 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 40
 
 ## Números (medición)
 
@@ -73,22 +70,21 @@
 
 | Indicador | Valor |
 |---|---|
-| Sesiones (7 días) | 232 (▲ 57 %) |
-| Sesiones con interacción (7 días) | 168 (▲ 66 %) |
-| Tasa de interacción (1 − rebote) | 72 % |
-| Permanencia promedio | 179 s (▼ 36 %) |
-| Meta del mes | 603 de 2000 (30.2 %) · ritmo 7 d 33/día · hace falta 156/día |
-| ↳ Google | 144 sesiones (▲ 82 %) · 42 s · rebote 24 % |
+| Sesiones (7 días) | 256 (▲ 74 %) |
+| Sesiones con interacción (7 días) | 194 (▲ 96 %) |
+| Tasa de interacción (1 − rebote) | 76 % |
+| Permanencia promedio | 158 s (▼ 47 %) |
+| Meta del mes | 661 de 2000 (33.1 %) · ritmo 7 d 38/día · hace falta 168/día |
+| ↳ Google | 155 sesiones (▲ 87 %) · 53 s · rebote 19 % |
 | ↳ Bing | 8 sesiones · 14 s · rebote 63 % |
 | ↳ Otros buscadores | 4 sesiones · 51 s · rebote 25 % |
-| ↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude) | 10 sesiones · 45 s · rebote 20 % |
-| ↳ Redes sociales | 18 sesiones (▼ 18 %) · 195 s · rebote 17 % |
-| ↳ Directo | 48 sesiones (▲ 4 %) · 52 s · rebote 40 % |
-| ↳ Otros sitios | 0 sesiones (▼ 100 %) · 0 s · rebote — % |
+| ↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude) | 25 sesiones · 36 s · rebote 20 % |
+| ↳ Redes sociales | 15 sesiones (▼ 44 %) · 231 s · rebote 13 % |
+| ↳ Directo | 56 sesiones (▲ 51 %) · 53 s · rebote 48 % |
 
-- 🟡 Meta del mes fuera de ritmo: proyección 900 contra 2000.
+- 🟡 Meta del mes fuera de ritmo: proyección 965 contra 2000.
+- 🟡 Redes sociales cayó 44 % contra la semana anterior.
 - 🟡 Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos, Buenos Aires): 4 sesiones, 0 % con interacción, 2 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md).
-- 🟡 Posible robot en Analytics: pantalla 440x956, Spanish, Argentina (Buenos Aires): 3 sesiones, 0 % con interacción, 0 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md).
 
 ## Mediciones de hoy y vencidas
 
@@ -101,7 +97,9 @@
 
 ## 👤 Para charlar con el dueño
 
-- Nota: `npm run check` falló por el peso del JS (151,0 kB, límite 150 kB), ajeno a Escapadas (igual que el 21/12). Descarté las correcciones de Luján y dejo solo la bitácora. 👤 Para el dueño: bajar el JS inicial por debajo de 150 kB. ✅ Resuelto (22/12, segunda corrida: JS 147,6 kB, check de peso en verde). Pendiente para mañana: aplicar el texto corregido de Luján (sin casa del Virrey, primer tren ni paseos en bote; fuente de apoyo Wikipedia) y verified. _(content/escapadas/bitacora.md)_
+- Intenté re-verificar San Juan: turismo.sanjuan.gob.ar no está permitido en la red del entorno. Sin cambios (verified 11/12). 👤 Para el dueño: habilitar ese dominio en el acceso a internet del entorno de la nube (docs/AGENTES.md). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino (falta fuente oficial o de 2026). _(content/escapadas/bitacora.md)_
+- 👤 Para el dueño: si mañana siguen sin poder re-verificarse, esos 9 lugares llegan a 23 días; conviene que una sesión con red los mire antes del 27/12. _(content/guardian/bitacora.md)_
+- 👤 Para el dueño: proponemos poner "Con chicos" arriba en la portada y, en /familia, un bloque "Este finde para chicos" antes de los planes caseros. _(content/ux/bitacora.md)_
 
 ## Avisos del parte
 

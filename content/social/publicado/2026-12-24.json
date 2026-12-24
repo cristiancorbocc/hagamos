@@ -1,0 +1,40 @@
+{
+  "instagram": {
+    "omitido": "Instagram en pausa",
+    "at": "2026-12-24T15:44:20.253Z"
+  },
+  "tiktok": {
+    "publish_id": "v_inbox_url~v2.7722896545808533522",
+    "mode": "bandeja",
+    "format": "video",
+    "at": "2026-12-24T15:44:22.182Z",
+    "estado": "SEND_TO_USER_INBOX"
+  },
+  "facebook": {
+    "id": "1727055878811644",
+    "url": "https://www.facebook.com/reel/1727055878811644",
+    "format": "reel",
+    "at": "2026-12-24T15:44:34.010Z",
+    "texto_final": "Tres paseos gratis en Buenos Aires para los días libres:\nel Parque Los Andes en Chacarita (viernes 25), la Plaza Armenia en Palermo (sábado 26) y la Feria de San Telmo (domingo 27). ¿Con cuál arrancás? Más planes gratis: https://www.chehagamos.com/fb/agenda/navidad",
+    "link_final": "https://www.chehagamos.com/fb/agenda/navidad"
+  },
+  "youtube": {
+    "id": "X9tLNzUi_II",
+    "url": "https://www.youtube.com/shorts/X9tLNzUi_II",
+    "privacy": "public",
+    "requested": "public",
+    "locked": false,
+    "at": "2026-12-24T15:44:37.621Z",
+    "titulo": "Chacarita, Palermo y San Telmo: 3 paseos gratis #Shorts",
+    "huella": "chehagamos-2026-12-24",
+    "texto_final": "El Parque Los Andes en Chacarita, la Plaza Armenia en Palermo y la Feria de San Telmo: tres paseos gratis para el viernes 25, el sábado 26 y el domingo 27. Confirmá días en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)",
+    "link_final": "https://www.chehagamos.com/agenda/navidad",
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-22-3 (2026-12-22)",
+    "at": "2026-12-24T15:44:41.740Z"
+  }
+}
