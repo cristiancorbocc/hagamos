@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-24T07:46:10.854Z",
+  "generatedAt": "2026-12-24T14:59:26.249Z",
   "goal": {
     "month": "2026-12",
     "target": 2000,
     "base": null,
     "regla": "2.000 en diciembre",
-    "sessions": 661,
-    "engagedSessions": 516,
-    "pct": 33.1,
+    "sessions": 654,
+    "engagedSessions": 517,
+    "pct": 32.7,
     "daysElapsed": 23,
     "daysLeft": 8,
-    "neededPerDay": 168,
-    "pace7": 38,
-    "projection": 965,
+    "neededPerDay": 169,
+    "pace7": 37,
+    "projection": 950,
     "onTrack": false,
     "byChannel": {
       "Organic Search": 386,
       "Direct": 189,
       "Organic Social": 48,
       "AI Assistant": 24,
-      "Unassigned": 14
+      "Unassigned": 7
     },
     "daily": [
       {
@@ -112,14 +112,14 @@
       },
       {
         "date": "20261223",
-        "sessions": 58
+        "sessions": 51
       }
     ]
   },
   "note": "Datos agregados de GA4, solo personas: www.chehagamos.com sin pantallas ni ciudades de robots (docs/AUDITORIA_ANALYTICS.md). El número principal es engagedSessions (sesiones con interacción). Rangos: hasta ayer.",
   "bruto28": {
     "sessions": 1142,
-    "engagedSessions": 885,
+    "engagedSessions": 886,
     "personasPct": 57
   },
   "robotsSospechosos": [
@@ -139,18 +139,18 @@
   "last7": {
     "activeUsers": 223,
     "sessions": 256,
-    "engagedSessions": 194,
+    "engagedSessions": 195,
     "screenPageViews": 623,
-    "engagementRate": 0.7578125,
-    "averageSessionDuration": 158.09920419531252
+    "engagementRate": 0.76171875,
+    "averageSessionDuration": 158.62415330078127
   },
   "last28": {
     "activeUsers": 508,
     "sessions": 655,
-    "engagedSessions": 516,
+    "engagedSessions": 517,
     "screenPageViews": 2007,
-    "engagementRate": 0.7877862595419848,
-    "averageSessionDuration": 197.97897160305342
+    "engagementRate": 0.7893129770992366,
+    "averageSessionDuration": 198.184142551145
   },
   "daily": [
     {
@@ -408,7 +408,7 @@
       "screenPageViews": 17,
       "activeUsers": 12,
       "userEngagementDuration": 378,
-      "engagementRate": 0.6923076923076923
+      "engagementRate": 0.7692307692307693
     },
     {
       "pagePath": "/agenda/hoy",
@@ -660,7 +660,7 @@
       "screenPageViews": 4,
       "activeUsers": 2,
       "userEngagementDuration": 10,
-      "engagementRate": 0.75
+      "engagementRate": 1
     },
     {
       "pagePath": "/agenda/finde-9-y-10-de-enero",
@@ -736,15 +736,15 @@
     },
     {
       "landingPage": "(not set)",
-      "sessions": 12,
-      "engagementRate": 0.16666666666666666,
-      "bounceRate": 0.8333333333333334
+      "sessions": 13,
+      "engagementRate": 0.23076923076923078,
+      "bounceRate": 0.7692307692307693
     },
     {
       "landingPage": "/agenda/enero-2027",
       "sessions": 12,
-      "engagementRate": 0.75,
-      "bounceRate": 0.25
+      "engagementRate": 0.8333333333333334,
+      "bounceRate": 0.16666666666666666
     },
     {
       "landingPage": "/agenda/este-finde",
@@ -763,12 +763,6 @@
       "sessions": 8,
       "engagementRate": 1,
       "bounceRate": 0
-    },
-    {
-      "landingPage": "",
-      "sessions": 7,
-      "engagementRate": 0.14285714285714285,
-      "bounceRate": 0.8571428571428571
     },
     {
       "landingPage": "/agenda/cur-corporum-solidorum-cierre-nora-fisch",
@@ -868,6 +862,12 @@
     },
     {
       "landingPage": "/agenda/cur-random-navidad-centro-galicia-2026",
+      "sessions": 3,
+      "engagementRate": 0.6666666666666666,
+      "bounceRate": 0.3333333333333333
+    },
+    {
+      "landingPage": "/agenda/finde-9-y-10-de-enero",
       "sessions": 3,
       "engagementRate": 0.6666666666666666,
       "bounceRate": 0.3333333333333333
@@ -1079,7 +1079,7 @@
     {
       "deviceCategory": "mobile",
       "activeUsers": 360,
-      "engagementRate": 0.8126315789473684
+      "engagementRate": 0.8147368421052632
     },
     {
       "deviceCategory": "desktop",
@@ -1096,7 +1096,7 @@
     {
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 386,
-      "engagementRate": 0.7953367875647669
+      "engagementRate": 0.7979274611398963
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -1115,8 +1115,8 @@
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 14,
-      "engagementRate": 0.07142857142857142
+      "sessions": 7,
+      "engagementRate": 0.14285714285714285
     }
   ],
   "channelsArgentina": [
@@ -1124,8 +1124,8 @@
       "sessionDefaultChannelGroup": "Organic Search",
       "sessions": 364,
       "engagementRate": 0.7939560439560439,
-      "averageSessionDuration": 143.53799481868134,
-      "screenPageViews": 876
+      "averageSessionDuration": 144.00757606318678,
+      "screenPageViews": 877
     },
     {
       "sessionDefaultChannelGroup": "Direct",
@@ -1138,31 +1138,31 @@
       "sessionDefaultChannelGroup": "Organic Social",
       "sessions": 37,
       "engagementRate": 0.8108108108108109,
-      "averageSessionDuration": 304.1780877567568,
-      "screenPageViews": 185
+      "averageSessionDuration": 306.3106655405405,
+      "screenPageViews": 188
     },
     {
       "sessionDefaultChannelGroup": "AI Assistant",
       "sessions": 19,
       "engagementRate": 0.8421052631578947,
-      "averageSessionDuration": 54.704543894736844,
-      "screenPageViews": 49
+      "averageSessionDuration": 73.99366089473683,
+      "screenPageViews": 50
     },
     {
       "sessionDefaultChannelGroup": "Unassigned",
-      "sessions": 12,
-      "engagementRate": 0.08333333333333333,
-      "averageSessionDuration": 76.36598533333334,
-      "screenPageViews": 32
+      "sessions": 7,
+      "engagementRate": 0.14285714285714285,
+      "averageSessionDuration": 46.653115,
+      "screenPageViews": 27
     }
   ],
   "traffic": {
     "last7": {
       "google": {
         "sessions": 155,
-        "engagedSessions": 126,
-        "secondsPerSession": 53,
-        "bouncePct": 19
+        "engagedSessions": 127,
+        "secondsPerSession": 55,
+        "bouncePct": 18
       },
       "bing": {
         "sessions": 8,
@@ -1179,20 +1179,20 @@
       "ias": {
         "sessions": 25,
         "engagedSessions": 20,
-        "secondsPerSession": 36,
+        "secondsPerSession": 41,
         "bouncePct": 20
       },
       "redes": {
         "sessions": 15,
         "engagedSessions": 13,
-        "secondsPerSession": 231,
+        "secondsPerSession": 236,
         "bouncePct": 13
       },
       "directo": {
-        "sessions": 56,
+        "sessions": 49,
         "engagedSessions": 29,
-        "secondsPerSession": 53,
-        "bouncePct": 48
+        "secondsPerSession": 50,
+        "bouncePct": 41
       },
       "otros": {
         "sessions": 0,
@@ -1257,7 +1257,7 @@
       "instagram": {
         "sessions": 38,
         "engagedSessions": 33,
-        "screenPageViews": 221
+        "screenPageViews": 224
       },
       "threads": {
         "sessions": 1,
@@ -1736,8 +1736,8 @@
         "engagedSessions": 1,
         "sessionsAR": 1,
         "engagedAR": 1,
-        "pagesPerSession": 14,
-        "avgSeconds": 408
+        "pagesPerSession": 17,
+        "avgSeconds": 482
       },
       {
         "date": "2026-12-23",
@@ -1750,15 +1750,15 @@
         "sessionsAR": 1,
         "engagedAR": 0,
         "pagesPerSession": 1,
-        "avgSeconds": 0
+        "avgSeconds": 5
       }
     ],
     "byNetworkArgentina": {
       "instagram": {
         "sessions": 30,
         "engagedSessions": 25,
-        "screenPageViews": 169,
-        "avgSeconds": 291
+        "screenPageViews": 172,
+        "avgSeconds": 294
       },
       "whatsapp": {
         "sessions": 5,

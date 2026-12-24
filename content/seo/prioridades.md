@@ -22,6 +22,18 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-24 (jueves): ronda diaria
+
+**Meta:** 661 sesiones en diciembre al 23/12 (386 orgánicas de Google/Bing, 189 directas, 48 de redes, 24 de asistentes de IA, 14 sin asignar). Ritmo de 7 días: 38 por día (sube desde 28); proyección 965 contra la meta de 2.000; faltan unas 168 por día. No está en camino. Search Console (24/11 a 22/12): las páginas con más clics son `/agenda/feriado-8-de-diciembre` (70 clics, 1.245 impr., ya terminada), el blog de piletas (19 clics, 755 impr., pos. 8,7), `/agenda/fin-de-ano` (12 clics, pos. 6,1) y `/agenda/enero-2027` (9 clics, pos. 5,5). Bing (`bing.json`, generado hoy 24/12; datos hasta el 21/12): 239 impr. y 8 clics en 28 días, subiendo desde el 14/12; muestra chica, sin señal para decidir.
+
+**GEO (WebSearch, 24/12):** para "qué hacer en Año Nuevo 31 de diciembre 2026 Buenos Aires gratis" salen iProfesional, Time Out, Forbes Argentina, Meteored, Vinetur (2025) y la agenda oficial de la Ciudad (Obelisco el 31/12); para "fin de semana largo 25 al 27 de diciembre 2026" salen Perfil, Meteored (nota del 26 al 28/12, probablemente de 2025), Tiempo Argentino y Time Out. chehagamos.com no aparece en ninguna. Casi todo lo que se cita mezcla años 2025/2026: la ventaja es la frescura con fecha de 2026 y fuente oficial de `/agenda/fin-de-ano` y `/agenda/este-finde` (26 y 27 de diciembre).
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (2.257 indexables, 0 huérfanas, 0 cortas, 0 repetidas); nada que cerrar. Además `npm run check` frenaba por la palabra "contributors" (texto de crédito de OpenStreetMap en `/redes/p/textos`) y la sumé a `.cspell/palabras.txt`. Datos: SA-11, la descripción de las páginas de mes (`/agenda/diciembre-2026`, 374 impr., 7 clics, pos. 8,5; `/agenda/enero-2027`, 116 impr., pos. 5,5) ahora abre con el número de planes y los gratis, sin repetir el texto de la página; se mide desde el 07/01 (14 días).
+
+**Próximas 3:** (1) curador: cargar en `/agenda/navidad` y `/agenda/fin-de-ano` lo que la Ciudad confirme para el 24, 25 y 31/12 (mide el 27/12 y el 02/01); (2) calendario de fechas: Carnaval 8 y 9/02/2027, San Valentín y Reyes Magos (5/01) con planes reales y fuente; (3) podio semanal: blog de piletas (755 impr., 2,5 % de CTR, pos. 8,7) con respuesta en las 2 primeras líneas y FAQ.
+
+**Bitácora:** el ritmo de 7 días subió de 28 a 38 sesiones por día entre el 21 y el 24/12, con Navidad en el medio; Google sigue siendo el 58 % de diciembre. Las IAs ya mandan 24 sesiones (3,6 %). Las fichas que se buscan por su nombre siguen sin clics (no se tocan, SA-09).
+
 ## 2026-12-23 (miércoles 11:30): control del orquestador (SEO, GEO y AEO)
 
 **Cambié:** la ficha de la final de polo (`/agenda/tba-qw6co2`, 1.573 impr., 2 clics; "a que hora es la final de polo" 63 + 37 impr., 0 clics) ahora contesta la pregunta en título, descripción y aviso: sábado 12/12, anunciada a las 16:30 (Turismo BA). Se mide el 06/01. `/lugares/al-fondo-bar` y `/lugares/albamonte` **no se tocaron** (SA-09 y llevan menos de 14 días con título nuevo).

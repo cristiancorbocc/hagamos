@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-24T07:46:53.109Z",
+ "generado": "2026-12-24T15:00:08.874Z",
  "hasta": "2026-12-22",
  "paginas": [
   {
@@ -142,7 +142,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-24T05:38:16Z",
+    "ultimoRastreo": "2026-12-24T13:33:51Z",
     "canonica": "https://www.chehagamos.com/agenda/este-finde"
    }
   },
@@ -826,7 +826,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-12T17:14:17Z",
+    "ultimoRastreo": "2026-12-24T09:45:21Z",
     "canonica": "https://www.chehagamos.com/blog/bib-gourmand-buenos-aires"
    }
   },
@@ -1012,8 +1012,10 @@
   },
   {
    "ruta": "/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires",
-   "estado": "🟢",
-   "motivos": [],
+   "estado": "🔴",
+   "motivos": [
+    "Google no la tiene indexada (Página con redirección)"
+   ],
    "clics": 3,
    "dias": {
     "2026-12-01": 0,
@@ -1040,10 +1042,10 @@
     "2026-12-22": 0
    },
    "inspeccion": {
-    "veredicto": "PASS",
-    "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-09T02:45:39Z",
-    "canonica": "https://www.chehagamos.com/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires"
+    "veredicto": "NEUTRAL",
+    "cobertura": "Página con redirección",
+    "ultimoRastreo": "2026-12-24T01:12:11Z",
+    "canonica": "https://www.chehagamos.com/agenda/feriado-8-de-diciembre"
    }
   },
   {

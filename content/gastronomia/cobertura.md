@@ -1,12 +1,12 @@
-# Cobertura de comer y beber (2026-12-23)
+# Cobertura de comer y beber (2026-12-24)
 
 Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso: `docs/PLAN_GASTRONOMIA.md`.
 
-**381 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
+**383 lugares de comer y beber** en la guía. Un lugar puede contar en dos rubros (un bar notable es café y bar).
 
 | Rubro | Lugares |
 |---|---|
-| Restaurantes | 70 |
+| Restaurantes | 72 |
 | Parrillas | 27 |
 | Bodegones | 44 |
 | Pizzerías | 28 |
@@ -16,7 +16,7 @@ Generado por `node scripts/gastronomia-cobertura.mjs`. No editar a mano. Proceso
 
 | Sello | Lugares |
 |---|---|
-| Guía Michelin | 26 |
+| Guía Michelin | 28 |
 | Ranking internacional | 3 |
 | Restaurante Icónico | 23 |
 | Bar Notable | 77 |
@@ -75,11 +75,13 @@ los barrios de arriba y los rubros en 0.
 | San Telmo | Sur | 19 | 5 | 2 | 0 | 1 | 8 | 11 | 0 | 0 |
 | Villa Crespo | Palermo y Chacarita | 20 | 6 | 2 | 1 | 3 | 5 | 4 | 1 | 1 |
 | San Nicolás | Centro | 33 | 2 | 1 | 3 | 5 | 17 | 20 | 1 | 2 |
-| Palermo | Palermo y Chacarita | 74 | 16 | 5 | 2 | 3 | 14 | 38 | 4 | 2 |
+| Palermo | Palermo y Chacarita | 76 | 18 | 5 | 2 | 3 | 14 | 38 | 4 | 1 |
 
 ## Candidatos
 
-20 en `content/gastronomia/candidatos.json` (7 con sello, 4 sin barrio todavía: lo da OpenStreetMap).
+18 en `content/gastronomia/candidatos.json` (5 con sello, 3 sin barrio todavía: lo da OpenStreetMap).
+
+**Quedan menos de 20: sumar candidatos con fuente abierta antes de la tanda.**
 
 ## Sellos por confirmar
 

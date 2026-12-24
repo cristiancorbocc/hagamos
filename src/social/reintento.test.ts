@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 // @ts-expect-error módulo .mjs sin tipos
 import { THREADS_TARDE_MIN, decidirYoutube, isDue } from '../../scripts/social/publish.mjs';
 // @ts-expect-error módulo .mjs sin tipos
-import { REDES_BASE, THREADS_VENTANA_MIN, anotarReintento, cerrada, enVentanaNormal, pendientes, problemasDeReintento, planDelReintento, redesListas, redesPendientes, turnoActual } from '../../scripts/social/reintento.mjs';
+import { REDES_BASE, THREADS_VENTANA_MIN, anotarReintento, cerrada, enVentanaNormal, pendientes, problemasDeReintento, planDelReintento, redesListas, redesPendientes, igPausado, sinPausadas, turnoActual } from '../../scripts/social/reintento.mjs';
 // @ts-expect-error módulo .mjs sin tipos
 import { prepararReserva } from '../../scripts/social/reintento-reserva.mjs';
 
@@ -272,5 +272,13 @@ describe('RED-14: reintento de un reel sin voz', () => {
     expect(problemasDeReintento({}, 'x', o)).toEqual([]);
     expect(problemasDeReintento({ voz: { texto: 'hola' } }, 'sin-sello', o)).toEqual([]);
     rmSync(root, { recursive: true, force: true });
+  });
+
+  it('la pausa de Instagram saca solo a Instagram (dueño, 24/12/2026)', () => {
+    expect(sinPausadas(TODAS, true)).toEqual(['facebook', 'tiktok', 'youtube', 'threads']);
+    expect(sinPausadas(TODAS, false)).toEqual(TODAS);
+    expect(igPausado('content/social/no-existe')).toBe(false);
+    const pub = { instagram: { omitido: 'Instagram en pausa', at: '2026-12-24T15:30:00Z' } };
+    expect(cerrada(pub.instagram)).toBe(true); // al volver no sale de golpe
   });
 });

@@ -4,7 +4,7 @@ import type { Post } from '../posts';
 // - Parque Norte: parquenorte.com (temporada de piletas 28/11/2026 al 28/02/2027) y parquenorte.com/tarifas (precios PARTICULAR).
 // - Piletas de la Ciudad: buenosaires.gob.ar, noticia del 02/02/2026 "Desde este lunes las piletas de la Ciudad pueden
 //   disfrutarse todo el día" (sedes, direcciones, horarios, precios y turnos del verano 2026) y La Nación, 07/01/2026
-//   (apertura el 05/01/2026 y turnos con miBA). Al 19/12/2026 la Ciudad no anunció la temporada 2026-2027.
+//   (apertura el 05/01/2026 y turnos con miBA). Al 24/12/2026 la Ciudad seguía sin anunciar la temporada 2026-2027 (búsqueda del 24/12 sin nota oficial nueva).
 // - Clubes para no socios (verificados el 11/12/2026 en la web oficial de cada club): Club Comunicaciones
 //   (clubcomunicaciones.com.ar/pileta), La Quemita de Huracán (cahuracan.com, nota del 01/12/2026), Ferro Carril Oeste
 //   (ferrocarriloeste.org.ar, nota del 01/12/2026), Hacoaj (hacoaj.org.ar, carnets 2026-2027) y Club Lanús (clublanus.com,
@@ -15,8 +15,8 @@ const post: Post = {
   description:
     'Piletas para pasar el día en Buenos Aires: Parque Norte, clubes con pileta para no socios y los 12 natatorios públicos de la Ciudad, con direcciones y turnos.',
   published: '2026-12-02',
-  updated: '2026-12-19',
-  verified: '2026-12-19',
+  updated: '2026-12-24',
+  verified: '2026-12-24',
   sources: [
     { name: 'Parque Norte: temporada de verano 2026-2027', url: 'https://www.parquenorte.com/' },
     { name: 'Parque Norte: tarifas', url: 'https://parquenorte.com/tarifas/' },
@@ -148,6 +148,10 @@ const post: Post = {
       text: 'Si la pileta queda lejos o se llena, estos lugares al aire libre sirven para un día de verano con poca plata: el Parque Avellaneda, a metros del polideportivo, el Parque Saavedra, la Reserva Ecológica Costanera Sur y, fuera de la Ciudad, el Delta de Tigre.',
     },
     { type: 'places', ids: ['parque-avellaneda', 'parque-saavedra', 'reserva-costanera-sur', 'tigre'] },
+    {
+      type: 'p',
+      text: 'Un dato para no confundirse: la Ciudad ya publica las colonias deportivas gratuitas de enero de 2027 (para chicos de 4 a 12 años), pero eso no es la apertura de las piletas públicas para el público general. Hasta que haya anuncio oficial, tomá los horarios y precios de arriba como los del verano 2026. Si hace mucho calor y todavía no abrieron, mirá la guía de qué hacer en Buenos Aires en enero.',
+    },
     { type: 'h2', text: '¿Qué hacer cuando no hay pileta?' },
     {
       type: 'p',
@@ -158,6 +162,7 @@ const post: Post = {
     { type: 'cta', to: '/agenda/este-finde', label: 'Ver qué hacer este finde' },
     { type: 'cta', to: '/blog/que-hacer-un-dia-de-calor-en-buenos-aires', label: 'Leer la guía de qué hacer un día de calor' },
     { type: 'cta', to: '/blog/que-hacer-en-verano-en-buenos-aires', label: 'Leer la guía de qué hacer en verano' },
+    { type: 'cta', to: '/blog/que-hacer-en-buenos-aires-en-enero', label: 'Leer la guía de qué hacer en enero' },
     {
       type: 'faq',
       items: [
@@ -167,7 +172,7 @@ const post: Post = {
         },
         {
           q: '¿Cuándo abren las piletas públicas de la Ciudad de Buenos Aires en 2026-2027?',
-          a: 'Al 19 de diciembre de 2026 la Ciudad no anunció la fecha. El verano pasado abrieron el lunes 5 de enero de 2026. Parque Norte, que no es de la Ciudad, ya abrió el 28 de noviembre de 2026.',
+          a: 'Al 24 de diciembre de 2026 la Ciudad no anunció la fecha. El verano pasado abrieron el lunes 5 de enero de 2026. Parque Norte, que no es de la Ciudad, ya abrió el 28 de noviembre de 2026. Las colonias deportivas gratuitas de enero, para chicos de 4 a 12 años, son otra cosa: tienen su propia inscripción.',
         },
         {
           q: '¿Cuánto sale pasar el día en la pileta de Parque Norte?',

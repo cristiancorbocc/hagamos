@@ -1,30 +1,30 @@
 {
-  "generadoEn": "2026-12-24T07:46:54.646Z",
+  "generadoEn": "2026-12-24T15:00:10.000Z",
   "mes": "2026-12",
-  "total": 23223,
-  "corridas": 3380,
-  "proyeccionMes": 29996,
+  "total": 23828,
+  "corridas": 3427,
+  "proyeccionMes": 30778,
   "nota": "Duración de cada corrida (run_started_at a updated_at) redondeada hacia arriba; aproximación, no la factura.",
   "porWorkflow": [
     {
       "nombre": "CI",
-      "minutos": 8446,
-      "corridas": 1009
+      "minutos": 8653,
+      "corridas": 1023
     },
     {
       "nombre": "Subida a Cloudflare",
-      "minutos": 5104,
-      "corridas": 931
+      "minutos": 5256,
+      "corridas": 945
     },
     {
       "nombre": "Redes",
-      "minutos": 3056,
-      "corridas": 548
+      "minutos": 3125,
+      "corridas": 553
     },
     {
       "nombre": "Moldes automáticos",
-      "minutos": 2586,
-      "corridas": 144
+      "minutos": 2692,
+      "corridas": 147
     },
     {
       "nombre": "Avisar a buscadores",
@@ -38,33 +38,33 @@
     },
     {
       "nombre": "Voces",
-      "minutos": 743,
-      "corridas": 153
+      "minutos": 757,
+      "corridas": 154
     },
     {
       "nombre": "Guardián del sitio",
-      "minutos": 443,
-      "corridas": 34
+      "minutos": 466,
+      "corridas": 35
     },
     {
       "nombre": "Agenda diaria (03:30)",
-      "minutos": 341,
-      "corridas": 33
+      "minutos": 360,
+      "corridas": 34
     },
     {
       "nombre": "Alarma de robots",
-      "minutos": 173,
-      "corridas": 133
+      "minutos": 178,
+      "corridas": 138
     },
     {
       "nombre": "Analytics diario",
-      "minutos": 86,
-      "corridas": 39
+      "minutos": 89,
+      "corridas": 40
     },
     {
       "nombre": "Pistas de redes",
-      "minutos": 73,
-      "corridas": 23
+      "minutos": 79,
+      "corridas": 24
     },
     {
       "nombre": "Prueba de video",
@@ -107,14 +107,14 @@
       "corridas": 8
     },
     {
+      "nombre": "Redes extra 23 h",
+      "minutos": 7,
+      "corridas": 7
+    },
+    {
       "nombre": "Graph Update: pip in /scripts/social #1777334327",
       "minutos": 6,
       "corridas": 1
-    },
-    {
-      "nombre": "Redes extra 23 h",
-      "minutos": 6,
-      "corridas": 6
     },
     {
       "nombre": "Retención de YouTube",

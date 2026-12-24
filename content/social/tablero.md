@@ -4,6 +4,8 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-24 15:30 | 3 planes gratis que se terminan | – | – | – | – | – | – | – |
+| 2026-12-24 12:30 | 3 paseos gratis, uno por día | – | – | – | – | – | – | – |
 | 2026-12-24 08:00 | ¿Esto es un pasillo? | – | 88 | 0 / 0 / 0 | 1.1 % | – | – | – |
 | 2026-12-23 23:00 | 4 fiestas después del brindis | – | 2445 | 35 / 36 / 0 | 5.4 % | – | – | – |
 | 2026-12-23 22:00 | El Museo de Arte Tigre en números | – | 117 | 1 / 0 / 0 | 2.6 % | – | – | – |

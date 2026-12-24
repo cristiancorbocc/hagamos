@@ -1,6 +1,6 @@
 {
   "origin": "https://www.chehagamos.com",
-  "fecha": "2026-12-24T10:07:36.539Z",
+  "fecha": "2026-12-24T16:22:04.008Z",
   "results": [
     {
       "id": "primera-pantalla",
@@ -20,6 +20,11 @@
     {
       "id": "agenda-sin-resultados",
       "nombre": "Una búsqueda sin resultados ofrece planes, no una pantalla vacía",
+      "ok": true
+    },
+    {
+      "id": "agenda-gratis-sin-planes",
+      "nombre": "Agenda: si \"Gratis\" está apagado por falta de planes, un aviso dice por qué y qué hacer",
       "ok": true
     },
     {

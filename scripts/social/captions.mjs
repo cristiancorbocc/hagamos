@@ -8,7 +8,8 @@ import { QUEUE_FILE } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { cortarPorPalabra } from './buenas-practicas.mjs';
 import { linkMedido, medirLinks, tieneLinkA } from './link-medido.mjs';
-import { aplicar, conDestino, motivoDe } from './motivo-link.mjs';
+import { aplicar, aplicarInstagram, conDestino, motivoDe } from './motivo-link.mjs';
+import { igPausado } from './reintento.mjs';
 
 /**
  * @param {any} s
@@ -83,7 +84,7 @@ export function captionEntries(dir = 'content/social/cola', now = new Date()) {
 /**
  * @param {any} entries
  */
-export function captionsHtml(entries) {
+export function captionsHtml(entries, { igAMano = igPausado() } = {}) {
   const cards = entries
     .map(({ stem, post }, /** @type {any} */ i) => {
       const d = new Date(`${post.date}T12:00:00Z`);
@@ -104,6 +105,19 @@ export function captionsHtml(entries) {
   <button type="button" data-copy="l${i}">Copiar link</button>`
           : '';
       // Reel manual: el dueño lo sube desde el celular con un audio de Instagram (la API no permite música).
+      // Con Instagram en pausa (24/12/2026, cuenta nueva sin API) todas las piezas se ofrecen para subir a mano: video,
+      // portada y el mismo texto que mandaba el robot. La de las 12:30 (<fecha>.json) va marcada: es una por día.
+      const elegida = igAMano && /^\d{4}-\d{2}-\d{2}$/.test(stem) && post.instagram;
+      const aMano = igAMano && post.instagram?.format === 'reel' && !post.instagram.manual;
+      const igTexto = aMano ? [aplicarInstagram(post.instagram.caption, post), postCredits(post, true)].filter(Boolean).join('\n\n') : '';
+      const paraInstagram = aMano
+        ? `
+  <p class="label">Instagram: reel para subir vos</p>
+  <a class="download" href="/redes/v/${esc(stem)}.mp4" download>Descargar video</a>
+  <a class="download" href="/redes/p/${esc(stem)}/portada.jpg" download>Descargar portada</a>
+  <textarea id="i${i}" readonly rows="6">${esc(igTexto)}</textarea>
+  <button type="button" data-copy="i${i}">Copiar texto de Instagram</button>`
+        : '';
       const manual = post.instagram?.manual
         ? `
   <p class="label">Instagram: reel para subir vos, con música</p>
@@ -123,8 +137,8 @@ export function captionsHtml(entries) {
   <button type="button" data-copy="d${i}">Copiar descripción</button>`
         : '';
       return `<article>
-  <p class="when">${esc(when)}</p>
-  <h2>${esc(post.slides[0]?.title ?? stem)}</h2>${tiktok}${manual}${story}${youtube}
+  <p class="when">${esc(when)}${elegida ? ' · ⭐ La de Instagram' : ''}</p>
+  <h2>${esc(post.slides[0]?.title ?? stem)}</h2>${paraInstagram}${tiktok}${manual}${story}${youtube}
 </article>`;
     })
     .join('\n');
