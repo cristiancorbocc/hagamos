@@ -1,5 +1,9 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## 24/12/2026 — Instagram: cuenta nueva y subida a mano
+
+Meta inhabilitó @chehagamos. Según lo que el soporte le dijo al dueño, el problema fue usar la API en una cuenta nueva. Decisión del dueño: abrir otra cuenta, subir a mano el primer y el segundo mes y recién después automatizar por API. Las demás redes siguen con el robot. Proceso: `docs/INSTAGRAM_MANUAL.md`.
+
 ## Redes: dos videos extra a las 23:00, por única vez (23/12/2026)
 
 - Dueño: «Me gustaría que metas un video el 23/12 a las 23hs y también el 30/12 a las 23, sobre las fiestas disponibles en el 25 a la madrugada y el 1 de enero a la madrugada […]. Esto sería por unica vez.»

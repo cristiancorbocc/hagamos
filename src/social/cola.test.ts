@@ -318,6 +318,20 @@ describe('historias y textos de TikTok', () => {
   });
 });
 
+describe('Instagram a mano con la cuenta nueva (dueño, 24/12/2026)', () => {
+  const pieza = (stem: string) => ({ stem, post: { date: '2026-12-25', publishAt: '12:30', slides: [{ title: 'X' }], instagram: { format: 'reel', caption: 'Hola BA' } } });
+  it('con Instagram en pausa da video, portada y texto, y marca una por día', async () => {
+    // @ts-expect-error módulo JS de scripts sin tipos
+    const { captionsHtml } = await import('../../scripts/social/captions.mjs');
+    const html = captionsHtml([pieza('2026-12-25'), pieza('2026-12-25-3')], { igAMano: true });
+    expect(html).toContain('href="/redes/v/2026-12-25-3.mp4" download');
+    expect(html).toContain('href="/redes/p/2026-12-25/portada.jpg" download');
+    expect(html).toContain('Hola BA');
+    expect(html.match(/La de Instagram/g)).toHaveLength(1);
+    expect(captionsHtml([pieza('2026-12-25')], { igAMano: false })).not.toContain('reel para subir vos');
+  });
+});
+
 describe('YouTube Shorts', () => {
   const versus = JSON.parse(readFileSync('content/social/ejemplos/versus.json', 'utf8'));
   it('sube todo video con título #Shorts, link medido y sin marcar para niños', () => {
