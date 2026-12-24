@@ -1,0 +1,25 @@
+{
+  "guion": "ec931f69ce970234",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3449299,
+  "seconds": 43.9,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-24",
+    "molde": "sin-sufrir",
+    "musica": "Música: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-24T21:34:53.514Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "f8300e6190bcacd07887be9c0860cbd86b9ae591147737fa8b6f5433b12c8e1e"
+}

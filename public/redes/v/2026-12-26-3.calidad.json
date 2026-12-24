@@ -1,10 +1,10 @@
 {
-  "guion": "fc7e1d6f77002a1c",
+  "guion": "ef7ae4378b3df347",
   "version": "v2-crf18",
   "zonas": "2026-12-11-maqueta",
   "width": 1080,
   "height": 1920,
-  "bitrate": 4254690,
+  "bitrate": 4253122,
   "seconds": 39.3,
   "music": null,
   "voz": "es-AR-ElenaNeural",
@@ -18,8 +18,8 @@
     "molde": "se-termina",
     "musica": "Música: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
-  "at": "2026-12-24T12:16:30.895Z",
+  "at": "2026-12-24T21:34:24.470Z",
   "ok": true,
   "problems": [],
-  "sha256": "c97711cfef9c67643f2ccdf2fac384425ae0a053c7182c6813d76e4b7505a29e"
+  "sha256": "2db55c417313911eb200f15339e85e62dcf42c8389fa5e794aa8c3c89c007e41"
 }

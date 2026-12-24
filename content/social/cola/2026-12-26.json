@@ -1,81 +1,81 @@
 {
- "date": "2026-12-26",
- "publishAt": "12:30",
- "pillar": "Paseos",
- "molde": "sin-sufrir",
- "estilo": "papel",
- "music": "ninguna",
- "youtube": {
-  "title": "Parque Rivadavia, Caballito: feria de libros y paseo gratis #Shorts",
-  "description": "Cómo caminar el Parque Rivadavia, en Caballito: seis hectáreas que abrieron en 1928, feria de libros, revistas y discos usados, la antigua noria de la familia Lezica convertida en fuente, monumentos, lago artificial y anfiteatro. Mirá el horario de la feria antes de ir. https://www.chehagamos.com/lugares/parque-rivadavia\n\nMúsica: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #caballito #paseos"
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "B",
-  "variante": "tipo-papel"
- },
- "link": "https://www.chehagamos.com/lugares/parque-rivadavia",
- "piezaDelDueno": {
-  "aprobada": "2026-12-24",
-  "que": "Molde «Sin sufrir»: cómo caminar el Parque Rivadavia, en Caballito, en tres pasos y una yapa.",
-  "musica": "Música: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/parque-rivadavia-0",
-  "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-libros-del-parque-rivadavia"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "Parque Rivadavia sin sufrir",
-   "subtitle": "Caballito"
+  "date": "2026-12-26",
+  "publishAt": "12:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Parque Rivadavia, Caballito: feria de libros y paseo gratis #Shorts",
+    "description": "Cómo caminar el Parque Rivadavia, en Caballito: seis hectáreas que abrieron en 1928, feria de libros, revistas y discos usados, la antigua noria de la familia Lezica convertida en fuente, monumentos, lago artificial y anfiteatro. Mirá el horario de la feria antes de ir. https://www.chehagamos.com/lugares/parque-rivadavia\n\nMúsica: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #caballito #paseos"
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-rivadavia",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-24",
+    "que": "Molde «Sin sufrir»: cómo caminar el Parque Rivadavia, en Caballito, en tres pasos y una yapa.",
+    "musica": "Música: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/parque-rivadavia-0",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/feria-de-libros-del-parque-rivadavia"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Parque Rivadavia sin sufrir",
+      "subtitle": "Caballito"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Sábado de finde largo y sin plan? Caminá el Parque Rivadavia, en Caballito.\n\nAbrió en 1928, tiene seis hectáreas y lo diseñó Charles Thays.\n1. Entrá por la avenida Rivadavia y buscá la feria de libros, revistas y discos usados.\n2. Seguí hasta la antigua noria, único resto de la propiedad de la familia Lezica: hoy es una fuente.\n3. Pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar.\nDe yapa: lago artificial, anfiteatro y zona de patinaje para chicos.\n\nMirá el horario de la feria antes de ir. Guardalo y mandáselo a alguien sin plan. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #caballito #paseos"
+  },
+  "facebook": {
+    "text": "¿Sábado de finde largo y sin plan? El Parque Rivadavia, en Caballito, abrió en 1928 y tiene feria de libros, revistas y discos usados, una antigua noria que hoy es fuente, monumentos, un lago artificial y un anfiteatro. Mirá el horario de la feria antes de ir. ¿Con quién lo caminás? https://www.chehagamos.com/lugares/parque-rivadavia"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Parque Rivadavia sin sufrir",
+    "caption": "¿Sabías que el Parque Rivadavia abrió en 1928 y tiene feria de libros usados? Mirá el horario antes de ir. ¿A quién arrastrás?\nMás planes: link en el perfil. #buenosaires #caballito #paseos\n\nMúsica: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-24"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Sábado de finde largo y sin plan? Caminá el Parque Rivadavia, en Caballito.\n\nAbrió en 1928, tiene seis hectáreas y lo diseñó Charles Thays.\n1. Entrá por la avenida Rivadavia y buscá la feria de libros, revistas y discos usados.\n2. Seguí hasta la antigua noria, único resto de la propiedad de la familia Lezica: hoy es una fuente.\n3. Pasá por el monumento a las madres, de Luis Perlotti, y por el homenaje a Simón Bolívar.\nDe yapa: lago artificial, anfiteatro y zona de patinaje para chicos.\n\nMirá el horario de la feria antes de ir. Guardalo y mandáselo a alguien sin plan. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #caballito #paseos"
- },
- "facebook": {
-  "text": "¿Sábado de finde largo y sin plan? El Parque Rivadavia, en Caballito, abrió en 1928 y tiene feria de libros, revistas y discos usados, una antigua noria que hoy es fuente, monumentos, un lago artificial y un anfiteatro. Mirá el horario de la feria antes de ir. ¿Con quién lo caminás? https://www.chehagamos.com/lugares/parque-rivadavia"
- },
- "tiktok": {
-  "format": "video",
-  "title": "Parque Rivadavia sin sufrir",
-  "caption": "¿Sabías que el Parque Rivadavia abrió en 1928 y tiene feria de libros usados? Mirá el horario antes de ir. ¿A quién arrastrás?\nMás planes: link en el perfil. #buenosaires #caballito #paseos\n\nMúsica: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
- },
- "hilo": {
-  "serie": "finde-en-caba",
-  "nombre": "Finde en CABA",
-  "posicion": 1,
-  "total": 4,
-  "rol": "abre"
- },
- "contexto": {
-  "dia_semana": "sábado",
-  "franja": "tarde",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": true,
-  "finde_xl": false,
-  "dias_libres_restantes": 1,
-  "after_office_ok": false,
-  "clima_caba": null,
-  "mood_calendario": "finde-largo",
-  "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
-  "serie": "finde-en-caba"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-24"
- }
 }
