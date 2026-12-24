@@ -10,7 +10,7 @@ const REVISADOS = new Set([
   'estadio-monumental-river', 'bodegon-1901', 'reserva-ciudad-universitaria-costanera-norte', 'museo-ciencias-naturales',
   'josephinas-cafe', 'presidente-bar', 'a-racing-palermo', 'paseo-de-la-historieta', 'teatro-nacional-cervantes',
   'la-ventana', 'la-casa-de-d10s', 'barrio-coreano',
-  're-saltar', // sin dirección publicada: falta fuente
+  're-saltar', // Av. Independencia 4141 (USIG, 24/12/2026): cae en la avenida límite; la ficha y los medios dicen Boedo
   'angelin', 'uga-coffee-house', 'museo-jacobo-urso-san-lorenzo', // la dirección es del barrio de la ficha; el punto cae en la calle límite
 ]);
 const corto = (s: string) => normal(s).replace('villageneralmitre', 'villagralmitre').replace(/^lapaternal$/, 'paternal');

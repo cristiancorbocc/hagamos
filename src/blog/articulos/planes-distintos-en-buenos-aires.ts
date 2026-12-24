@@ -7,7 +7,7 @@ const post: Post = {
   description:
     'Planes distintos en Buenos Aires para salir de lo de siempre: karting, escape rooms, escalada, realidad virtual, simuladores, bowling y juegos con amigos.',
   published: '2026-12-12',
-  updated: '2026-12-12',
+  updated: '2026-12-24',
   status: 'published',
   query: 'planes distintos en buenos aires',
   cover: 'kartodromo-villa-riachuelo',
@@ -39,7 +39,7 @@ const post: Post = {
     { type: 'h2', text: '¿Dónde hacer karting en Buenos Aires?' },
     {
       type: 'p',
-      text: 'El Kartódromo de Villa Riachuelo tiene un circuito de unos 900 metros, con alquiler de karts y escuela de manejo. Go Karts, en San Cristóbal, tiene una pista totalmente techada, con pool y bar para ir con amigos. Es un plan que sirve con lluvia solo en el segundo caso; confirmalo en la fuente.',
+      text: 'El Kartódromo de Villa Riachuelo, dentro del Autódromo, alquila karts en una pista provisoria al aire libre mientras se construye la nueva; se corre desde los 15 años. Go Karts, en San Cristóbal, tiene una pista totalmente techada, con pool y bar para ir con amigos. Es un plan que sirve con lluvia solo en el segundo caso; confirmalo en la fuente.',
     },
     { type: 'places', ids: ['kartodromo-villa-riachuelo', 'go-karts-san-cristobal'] },
     { type: 'h2', text: '¿Qué escape rooms hay en Buenos Aires?' },
@@ -89,7 +89,7 @@ const post: Post = {
         },
         {
           q: '¿Dónde hay karting en Buenos Aires?',
-          a: 'En el Kartódromo de Villa Riachuelo, con circuito de unos 900 metros, y en Go Karts, en San Cristóbal, con pista techada.',
+          a: 'En el Kartódromo de Villa Riachuelo, con una pista provisoria al aire libre, y en Go Karts, en San Cristóbal, con pista techada.',
         },
         {
           q: '¿Se puede probar escalada sin experiencia?',
