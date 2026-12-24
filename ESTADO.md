@@ -41,6 +41,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
 
+- **24/12 (Instagram en pausa, dueño: «Pausa sólo instagra»):** Meta inhabilitó @chehagamos (24/12, sin más revisión según su pantalla; no dijo qué norma). Desde entonces las corridas de redes terminaban en error: leer Instagram iba primero y cortaba todo. Freno nuevo `content/social/PAUSA-instagram`: el robot no toca esa API, anota la pieza como omitida y sigue con las demás. Para volver, borrar ese archivo.
 - 23/12/2026: los días que la agenda da «cerrado» ya no cuentan como función (Navidad) y una boletería no se marca gratis sola.
 - 23/12/2026: fichas de agenda terminadas sin 404: priorizan las que traen gente y las que salen redirigen a `/agenda/este-finde`.
 - **23/12 (SEO/GEO, dueño: «Dale. Además […] que baje también de Bing»):** el analista de las 10:00 apunta a la meta real (2.000, sale de `goal`) y empieza por páginas de fechas y de "qué hacer". «Analytics diario» baja también Bing (`scripts/bing-report.mjs` → `content/analytics/bing.json`); secreto cargado por el dueño y primera corrida bien (10:31): 191 impresiones y 6 clics del 14 al 20/12, igual que el panel; todavía ninguna página de fechas aparece en Bing.
