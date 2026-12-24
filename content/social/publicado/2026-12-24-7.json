@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-24T21:30:02.459Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1774389320795757",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-24-7",
     "texto_final": "El Museo de Arquitectura y Diseño (MARQ), en Retiro: qué es verdad y qué es mito. https://www.chehagamos.com/lugares/museo-marq-arquitectura-y-diseno\n\nMúsica: «Run Amok», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: GCBA (CC BY 2.5 ar), Wikimedia Commons.",
     "link_final": "https://www.chehagamos.com/lugares/museo-marq-arquitectura-y-diseno",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
