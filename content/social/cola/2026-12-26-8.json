@@ -1,81 +1,81 @@
 {
- "date": "2026-12-26",
- "publishAt": "20:30",
- "pillar": "Historia y datos",
- "molde": "ciudad-numeros",
- "estilo": "naranja",
- "music": "ninguna",
- "youtube": {
-  "title": "Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts",
-  "description": "El Monumento de los Españoles, en el Parque Tres de Febrero (Palermo), mide más de 24 metros: la República de mármol mide 5,50 m y la acompañan cuatro figuras de bronce. Fue un regalo de la colectividad española en 1910 y desde 2019 es Monumento Histórico Nacional. https://www.chehagamos.com/barrios/palermo\n\nMúsica: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #palermo #datos"
- },
- "pinterest": {
-  "skip": true
- },
- "x": {
-  "skip": true
- },
- "portada": {
-  "familia": "B",
-  "variante": "tipo-naranja"
- },
- "link": "https://www.chehagamos.com/barrios/palermo",
- "piezaDelDueno": {
-  "aprobada": "2026-12-24",
-  "que": "Molde «La ciudad en números»: el Monumento de los Españoles, en Palermo, con sus 24 metros, sus cuatro bronces y su República de mármol.",
-  "musica": "Música: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0"
- },
- "sources": [
-  "https://www.argentina.gob.ar/escultura-la-carta-magna-y-las-cuatro-regiones-argentinas",
-  "https://turismo.buenosaires.gob.ar/es/article/monumentos-en-palermo"
- ],
- "slides": [
-  {
-   "kind": "cover",
-   "title": "El Monumento de los Españoles en números",
-   "subtitle": "Palermo"
+  "date": "2026-12-26",
+  "publishAt": "20:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts",
+    "description": "El Monumento de los Españoles, en el Parque Tres de Febrero (Palermo), mide más de 24 metros: la República de mármol mide 5,50 m y la acompañan cuatro figuras de bronce. Fue un regalo de la colectividad española en 1910 y desde 2019 es Monumento Histórico Nacional. https://www.chehagamos.com/barrios/palermo\n\nMúsica: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #palermo #datos"
   },
-  {
-   "kind": "closing",
-   "title": "Che, hagamos",
-   "subtitle": "chehagamos.com"
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/barrios/palermo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-24",
+    "que": "Molde «La ciudad en números»: el Monumento de los Españoles, en Palermo, con sus 24 metros, sus cuatro bronces y su República de mármol.",
+    "musica": "Música: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/escultura-la-carta-magna-y-las-cuatro-regiones-argentinas",
+    "https://turismo.buenosaires.gob.ar/es/article/monumentos-en-palermo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Monumento de los Españoles en números",
+      "subtitle": "Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros!\n\nLa figura de arriba es la República, de mármol, y mide cinco metros y medio. La acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata.\nFue un regalo de la colectividad española en 1910 y desde 2019 es Monumento Histórico Nacional. Está en el Parque Tres de Febrero.\n\n¿Lo viste de cerca alguna vez? Contanos en los comentarios. Más datos así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #palermo #datos"
+  },
+  "facebook": {
+    "text": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Lo regaló la colectividad española en 1910, la República de arriba es de mármol y lo acompañan cuatro figuras de bronce. Desde 2019 es Monumento Histórico Nacional. ¿Lo viste de cerca alguna vez? Palermo en el sitio: https://www.chehagamos.com/barrios/palermo"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Monumento de los Españoles en números",
+    "caption": "Monumento de los Españoles: 24 metros y 4 bronces. ¿Lo viste de cerca? Guardalo. Más datos: link en el perfil. #buenosaires #palermo #datos\n\nMúsica: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "sábado",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 1,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-24"
   }
- ],
- "instagram": {
-  "format": "reel",
-  "caption": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros!\n\nLa figura de arriba es la República, de mármol, y mide cinco metros y medio. La acompañan cuatro figuras de bronce: La Pampa, Los Andes, El Chaco y el Río de la Plata.\nFue un regalo de la colectividad española en 1910 y desde 2019 es Monumento Histórico Nacional. Está en el Parque Tres de Febrero.\n\n¿Lo viste de cerca alguna vez? Contanos en los comentarios. Más datos así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #palermo #datos"
- },
- "facebook": {
-  "text": "¿Cuánto mide el Monumento de los Españoles, en Palermo? ¡Más de veinticuatro metros! Lo regaló la colectividad española en 1910, la República de arriba es de mármol y lo acompañan cuatro figuras de bronce. Desde 2019 es Monumento Histórico Nacional. ¿Lo viste de cerca alguna vez? Palermo en el sitio: https://www.chehagamos.com/barrios/palermo"
- },
- "tiktok": {
-  "format": "video",
-  "title": "El Monumento de los Españoles en números",
-  "caption": "Monumento de los Españoles: 24 metros y 4 bronces. ¿Lo viste de cerca? Guardalo. Más datos: link en el perfil. #buenosaires #palermo #datos\n\nMúsica: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
- },
- "hilo": {
-  "serie": "finde-en-caba",
-  "nombre": "Finde en CABA",
-  "posicion": 3,
-  "total": 4,
-  "rol": "sigue"
- },
- "contexto": {
-  "dia_semana": "sábado",
-  "franja": "noche",
-  "es_feriado": false,
-  "vispera_feriado": false,
-  "finde_largo": true,
-  "finde_xl": false,
-  "dias_libres_restantes": 1,
-  "after_office_ok": false,
-  "clima_caba": null,
-  "mood_calendario": "finde-largo",
-  "angulo": "Finde largo (viernes 25/12 al domingo 27/12): todavía quedan 1 día libre (domingo). Planes para exprimirlos en Baires o una escapada; esta noche tiene vibra de sábado.",
-  "serie": "finde-en-caba"
- },
- "revision": {
-  "por": "robot",
-  "fecha": "2026-12-24"
- }
 }

@@ -17,7 +17,7 @@
 - Alcance por pieza (cuentas únicas, Instagram): **241** (antes 91) ↑
 - Retención media: **17 %** (antes 40 %) ↓
 - Guardados + compartidos + comentarios cada 1.000 vistas: **7.6** (antes 4.7) ↑
-- Índice medio: **16.89** (antes 4.54) ↑
+- Índice medio: **16.9** (antes 4.54) ↑
 - La rutina de los lunes (06:00) convierte esto en hasta 3 «Ajustes de la semana» en `remotion/moldes/auto/BRIEF_AGENTE.md`.
 
 ## Reglas para el próximo guion
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-16-8 | render: placas | 3 planes de Navidad gratis | 174.8 | 24 | 25 | 0 | 1747 |
 | 2026-12-15-8 | render: placas | 3 planes gratis este finde | 134.8 | 18 | 19 | 1 | 1769 |
-| 2026-12-22-3 | render: placas | 3 paseos gratis para las fiestas | 108.8 | 7 | 21 | 1 | 1173 |
+| 2026-12-22-3 | render: placas | 3 paseos gratis para las fiestas | 108.8 | 7 | 21 | 1 | 1175 |
 | 2026-12-18-3 | render: placas | 3 planes culturales gratis | 92.4 | 18 | 9 | 0 | 1814 |
 | 2026-12-18-8 | render: placas | ¿Bombonera o Monumental? | 46.5 | 0 | 2 | 18 | 2117 |
 
@@ -68,7 +68,7 @@
 - perfil aprobada · ALWAYS_ON · pruebas 0 · score 2.71
 - perfil charla · TESTING · pruebas 0 · score 0
 - perfil entusiasta · TESTING · pruebas 0 · score 0
-- voz elena · ALWAYS_ON · pruebas 9 · score 18.32
+- voz elena · ALWAYS_ON · pruebas 9 · score 18.33
 - voz tomas · TESTING · pruebas 0 · score 3
 - voz chatterbox · TESTING · pruebas 0 · score 0
 - voz chatterbox-elena · TESTING · pruebas 0 · score 0
@@ -82,7 +82,7 @@
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica alcance, envíos y guardados · n=135
   - Rinde: moldes gratis-y-bueno (4.26, n=6); temas Gratis (6.08, n=10) · Marca (1.16, n=3) · Paseos (1.07, n=12); turnos mañana (1.65, n=25) · noche (1.21, n=63); gancho número / lista (~352).
-  - Cambiar: moldes ciudad-numeros (0.47, n=11) · a-o-b (0.55, n=10) · mito-o-verdad (0.63, n=3); temas San Telmo (0.47, n=5) · Palermo (0.54, n=6) · Noche (0.57, n=4); molde × tema a evitar sin-molde × San Telmo (0.47, n=5).
+  - Cambiar: moldes ciudad-numeros (0.47, n=11) · a-o-b (0.55, n=10) · mito-o-verdad (0.64, n=3); temas San Telmo (0.47, n=5) · Palermo (0.54, n=6) · Noche (0.57, n=4); molde × tema a evitar sin-molde × San Telmo (0.47, n=5).
 - **Facebook** · métrica interacciones · n=1
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho sin comparar.
   - Cambiar: moldes nada claro todavía; temas nada claro todavía; molde × tema a evitar nada claro todavía.
