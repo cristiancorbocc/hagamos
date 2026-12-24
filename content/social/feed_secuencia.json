@@ -3,20 +3,6 @@
  "actualizado": "2026-12-24",
  "entradas": [
   {
-   "stem": "2026-12-13-8",
-   "date": "2026-12-13",
-   "publishAt": "20:30",
-   "familia": "B",
-   "variante": "tipo-naranja",
-   "dominante": "naranja",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": "Boedo",
-   "serie": "finde-en-caba",
-   "estado": "planificada",
-   "at": "2026-12-12T11:02:22.485Z"
-  },
-  {
    "stem": "2026-12-13-4",
    "date": "2026-12-13",
    "publishAt": "22:00",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T20:44:19.447Z"
+   "at": "2026-12-24T21:30:00.344Z"
   },
   {
    "stem": "2026-12-24",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T20:44:19.419Z"
+   "at": "2026-12-24T21:30:00.309Z"
   },
   {
    "stem": "2026-12-24-6",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T20:44:19.537Z"
+   "at": "2026-12-24T21:30:00.457Z"
+  },
+  {
+   "stem": "2026-12-24-7",
+   "date": "2026-12-24",
+   "publishAt": "18:30",
+   "familia": "B",
+   "variante": "tipo-papel",
+   "dominante": "papel",
+   "densidad": "alta",
+   "encuadre": "tipografico",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-24T21:31:13.987Z"
   }
  ]
 }
