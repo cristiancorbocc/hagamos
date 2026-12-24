@@ -171,10 +171,10 @@
       "lider": "elena",
       "fija": true,
       "estado": "ALWAYS_ON",
-      "pruebas_realizadas": 9,
-      "score_promedio": 18.33,
+      "pruebas_realizadas": 10,
+      "score_promedio": 16.64,
       "origen": "dueño 07/12/2026: \"Siempre Elena primero 70%, luego 30% rotando con otras voces\"",
-      "piezas_con_datos": 7
+      "piezas_con_datos": 8
     },
     {
       "id": "tomas",
