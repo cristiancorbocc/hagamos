@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-24 — curador gastronómico (corrida diaria)
+
+- **Sumados (2):** Nika Club Omakase (Palermo, restaurante japonés omakase, Recomendado Guía Michelin 2026; Nicaragua 5952) y Uni Omakase (Palermo, restaurante japonés omakase, Recomendado Guía Michelin 2026; Guatemala 5820). Dos por Palermo (el tope): entraron por el sello vigente; ningún candidato de los barrios sin nada llegó a dos fuentes con antigüedad confirmada. Fotos de referencia (`photo: false`). Total: 850 lugares.
+- **Fuentes abiertas hoy:** Nika: Time Out (20/07/2026, Michelin 2026) y En Primeur Club (dirección y Michelin Plate 2026). Uni: Cronista (31/07/2026, lista Michelin 2026 con Uni) más Cronista (12/09/2025), Time Out y Buenos Aires Herald (dirección y barrio, Guatemala 5820). Coordenadas de Nominatim (ambas Palermo Hollywood, Palermo).
+- **Re-verificados (3):** Café Margot (Boedo; Turismo BA y Canal26 18/09/2026, Av. Boedo 857), Ciro (Puerto Madero; Canal26 16/09/2026 y C5N, Pierina Dealessi 1350) y Club Eros (Palermo; iProfesional 16/03/2026 y Cronista 29/01/2025, Uriarte 1609): `verified` 2026-12-24.
+- **Salió:** nadie.
+- **Sin cargar:** La Miralla (Lugano), Di Berni (Parque Patricios) y El Parrillón de Versalles siguen sin año de apertura en ninguna fuente abierta; Corrales (Mataderos) sigue sin fuente de 2026 sobre si abre o cerró.
+- **Fuentes que fallaron:** ninguna hoy; Time Out Uni (2024) no menciona Michelin 2026.
+- **Candidatos para mañana (18):** primero Osaka Buenos Aires (Michelin, falta dirección y segunda fuente), José El Carnicero (Villa Crespo, Michelin; falta dirección), Kalis Pizza y Nuvola (50 Top Pizza), y los barrios sin nada (Agronomía, Vélez Sarsfield, Villa Real, Villa Riachuelo, Villa Soldati).
+
 ## 2026-12-23 — curador gastronómico (corrida diaria)
 
 - **Sumados (0):** hoy no se sumó ninguno. Gardiner (Icónico, Costanera Rafael Obligado 6311, 1989): el Gobierno de la Ciudad (04/09/2026) y Canal26 (04/09/2026) abren hoy y coinciden, pero el barrio no cierra (la nota dice "Costanera Norte", OSM resuelve la calle en Belgrano/Palermo y no hay punto exacto del local); sin barrio ni coordenadas confiables no se carga. El Parrillón de Versalles y Acacia Negra (Versalles): ninguna fuente abierta da el año de apertura; Acacia Negra además tiene direcciones que no coinciden.
