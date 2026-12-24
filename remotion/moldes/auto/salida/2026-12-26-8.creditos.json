@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Osmar Valdebenito",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "WLM 2013 - Monumento de los Españoles 4.jpg"
+  },
+  "n2": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Osmar Valdebenito",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "WLM 2013 - Monumento de los Españoles 6.jpg"
+  },
+  "n3": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Osmar Valdebenito",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "WLM 2013 - Monumento de los Españoles 11.jpg"
+  },
+  "n4": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Osmar Valdebenito",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "WLM 2013 - Monumento de los Españoles 8.jpg"
+  },
+  "n5": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Osmar Valdebenito",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "WLM 2013 - Monumento de los Españoles 9.jpg"
+  },
+  "n6": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Osmar Valdebenito",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "WLM 2013 - Monumento de los Españoles 13.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Final Count",
+  "credito": "Música: «Final Count», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
