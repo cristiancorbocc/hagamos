@@ -1460,7 +1460,7 @@
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 4,
-     "indice": 0.61,
+     "indice": 0.63,
      "estado": "explorar (rinde menos)"
     },
     "marca": {
@@ -1519,7 +1519,7 @@
     "Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.93
+     "indice": 2.92
     },
     "Hoy": {
      "n": 1,
@@ -1538,8 +1538,8 @@
     },
     "Escapadas": {
      "n": 6,
-     "seguidores": 387,
-     "indice": 0.7
+     "seguidores": 398,
+     "indice": 0.71
     },
     "Plan para hoy": {
      "n": 8,
@@ -1705,8 +1705,8 @@
    "turnos": {
     "noche": {
      "n": 56,
-     "seguidores": 6382,
-     "indice": 0.98
+     "seguidores": 6393,
+     "indice": 0.99
     },
     "tarde": {
      "n": 40,
@@ -1768,7 +1768,7 @@
     "sin-molde × Ferias": {
      "n": 1,
      "seguidores": 1008,
-     "indice": 2.93
+     "indice": 2.92
     },
     "sin-molde × Hoy": {
      "n": 1,
@@ -1927,8 +1927,8 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 4,
-     "seguidores": 132,
-     "indice": 0.59
+     "seguidores": 143,
+     "indice": 0.6
     },
     "historia-detras × Historia": {
      "n": 1,
