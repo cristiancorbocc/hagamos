@@ -1,0 +1,81 @@
+{
+ "fotos": {
+  "r1": {
+   "medida": [
+    2400,
+    1612
+   ],
+   "autor": "Dennis G. Jarvis",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Argentina-01804 - Casa Rosada (49005439407).jpg"
+  },
+  "r2": {
+   "medida": [
+    3693,
+    2143
+   ],
+   "autor": "Diego Delso",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Casa Rosada, Buenos Aires, Argentina.jpg"
+  },
+  "r3": {
+   "medida": [
+    1590,
+    2400
+   ],
+   "autor": "The Cosmonaut",
+   "lic": "CC BY-SA 2.5 ca",
+   "archivo": "Patio de las Palmeras, Casa Rosada1.jpeg"
+  },
+  "t1": {
+   "medida": [
+    2400,
+    1595
+   ],
+   "autor": "GameOfLight",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Palacio de Justicia de la Nación 01.jpg"
+  },
+  "t2": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Dennis G. Jarvis",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Argentina-01819 - Palace of Justice (49005437392).jpg"
+  },
+  "t3": {
+   "medida": [
+    2047,
+    1535
+   ],
+   "autor": "Elsapucai (photo)Norbert Maillart (1856–1928) (building)",
+   "lic": "Public domain",
+   "archivo": "Palacio de Justicia (iluminación nocturna).JPG"
+  },
+  "c1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Felipe Restrepo Acosta",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "2019 Buenos Aires - Cúpula del Palacio del Congreso.jpg"
+  },
+  "c2": {
+   "medida": [
+    1920,
+    2400
+   ],
+   "autor": "Carolfly photo",
+   "lic": "CC BY 4.0",
+   "archivo": "Congreso de la Nacion - Perspectiva.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Sneaky Adventure",
+  "credito": "Música: «Sneaky Adventure», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
