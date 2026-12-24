@@ -151,7 +151,7 @@ export const IDEAS_EQUIPOS: readonly IdeaEquipo[] = [
     tamanios: ['chico', 'mediano'],
     formato: 'after',
     pasos: [
-      'Reservá varias pistas juntas para que el grupo no quede separado.',
+      'Preguntá antes si separan pistas juntas para grupos: en Paloko van por orden de llegada.',
       'Mezclá los equipos por sorteo y rotá a mitad del torneo.',
       'Premiá también el peor tiro de la noche: baja la tensión.',
     ],

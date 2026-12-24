@@ -17,6 +17,12 @@ Meta inhabilitó @chehagamos. Según lo que el soporte le dijo al dueño, el pro
 - Van como piezas fuera de grilla (`-9`, `horarioDelDueno`): la cadencia de 6 por día no cambia. Solo fiestas leídas en su venta oficial; sin precios; si la fuente no dice la hora, no se dice.
 - El reloj de Cloudflare no dispara a las 23:00: lo hace `redes-extra-23.yml`, que en otro año no hace nada.
 
+## Lugares: los 9 que el guardián no podía revisar (24/12/2026)
+
+- Revisados en la página de cada lugar o en medios y mapas de 2026: ninguno cerró. Tecnópolis queda publicado porque abre por temporadas, con el aviso de que hoy no tiene fechas.
+- El Kartódromo se mudó de pista dentro del Autódromo (obras del Gálvez, julio de 2026). Cuando abra el definitivo, en el Parque Ribera Sur, hay que rehacer la ficha y el punto del mapa.
+- Causa del aviso: el guardián probaba con `curl` direcciones que adivinaba. Ahora busca, abre con WebFetch y, si no puede, usa `scripts/firecrawl-scrape.mjs`; para anotar «no se pudo» tiene que decir qué páginas probó.
+
 ## Fichas terminadas: ninguna queda en 404 (23/12/2026, orquestador)
 
 45 días y tope 40 sin cambios. Dentro del tope van primero las que traen gente; la que sale redirige (301) a `/agenda/este-finde`.

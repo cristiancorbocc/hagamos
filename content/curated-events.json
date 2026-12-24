@@ -1516,11 +1516,20 @@
       5,
       6
     ],
-    "schedule": "Jueves a lunes de 12 a 20 h; miércoles de 11 a 20 h; martes cerrado. Visitas guiadas: miércoles, viernes y sábados a las 17 h. El 24, 25 y 31 de diciembre y el 1 de enero no figura abierta: confirmá en la fuente.",
+    "schedule": "Jueves a lunes de 12 a 20 h; miércoles de 11 a 20 h; martes cerrado. Visitas guiadas: miércoles, viernes y sábados a las 17 h. Jueves 24 y jueves 31 de diciembre de 12 a 18 h. Cerrado el 25 de diciembre y el 1 de enero.",
     "sourceUrl": "https://www.malba.org.ar/evento/viva-frida/",
     "sourceName": "MALBA",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
+    "fetchedAt": "2026-12-24",
+    "abre": [
+      "2026-12-24",
+      "2026-12-31"
+    ],
+    "cierra": [
+      "2026-12-25",
+      "2027-01-01"
+    ],
+    "fuenteFechas": "https://malba.org.ar/visitar"
   },
   {
     "id": "cur-mafalda-inmersiva-centro-cultural-recoleta-2026",
@@ -5571,5 +5580,81 @@
     "sourceName": "Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-24"
+  },
+  {
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24",
+    "id": "cur-ano-nuevo-aljibe-tango-2026",
+    "title": "Año Nuevo en Aljibe Tango",
+    "description": "Noche de fin de año con show de tango y folklore, cocina criolla y brindis, en la calle Balcarce. Qué incluye la entrada se confirma con la sala.",
+    "category": "Música",
+    "venue": "Aljibe Tango",
+    "address": "Balcarce 431",
+    "barrio": "Monserrat",
+    "lat": -34.61274,
+    "lng": -58.37063,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "Jueves 31 de diciembre, 20:15 h.",
+    "sourceUrl": "https://teatrina.com/obras/ano-nuevo-en-aljibe-tango",
+    "sourceName": "Teatrina"
+  },
+  {
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24",
+    "id": "cur-ano-nuevo-biblioteca-cafe-2026",
+    "title": "Año Nuevo en La Biblioteca Café",
+    "description": "Patricia Malanca y Fede Mizrahi comparten el escenario, con artistas invitados, en una noche que combina música en vivo, cena y brindis de medianoche.",
+    "category": "Música",
+    "venue": "La Biblioteca Café",
+    "address": "Marcelo T. de Alvear 1155",
+    "barrio": "Retiro",
+    "lat": null,
+    "lng": null,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "Jueves 31 de diciembre, 21:30 h.",
+    "sourceUrl": "https://teatrina.com/obras/ano-nuevo-en-la-biblioteca-cafe",
+    "sourceName": "Teatrina"
+  },
+  {
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24",
+    "id": "cur-ano-nuevo-michelangelo-2026",
+    "title": "Especial Año Nuevo en Michelangelo",
+    "description": "Show de tango y folklore con el sexteto que dirige Nicolás Ledesma, cantantes y parejas de baile. Después sigue con brindis y baile con DJ.",
+    "category": "Música",
+    "venue": "Michelangelo Legend",
+    "address": "Balcarce 433",
+    "barrio": "Monserrat",
+    "lat": -34.61274,
+    "lng": -58.37063,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "Jueves 31 de diciembre, 21:30 h.",
+    "sourceUrl": "https://teatrina.com/obras/especial-ano-nuevo-en-michelangelo",
+    "sourceName": "Teatrina"
+  },
+  {
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-24",
+    "id": "cur-ano-nuevo-polenta-deseo-2026",
+    "title": "Polenta",
+    "description": "Fiesta pop para recibir el 2027 en la pista de Deseo, con láseres y luces. Solo para mayores de 18.",
+    "category": "Fiesta",
+    "venue": "Deseo Club",
+    "address": "Av. Chorroarín 1040",
+    "barrio": "Villa Ortúzar",
+    "lat": -34.59157,
+    "lng": -58.47582,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "Jueves 31 de diciembre, 23:59 h.",
+    "sourceUrl": "https://teatrina.com/obras/polenta",
+    "sourceName": "Teatrina"
   }
 ]

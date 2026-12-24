@@ -435,3 +435,8 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Gratis: no se llegó a 4.** La Ciudad solo publicó el cronograma del 24 y 25 (museos, reservas, parques y centros culturales cerrados); el de Año Nuevo 2027 no está. La API de Linda del 1/1 trae un solo evento (pago); la del 31 solo marca sin costo dos muestras de museos (cierre probable) y la Ruta de las Jugueterías (sin barrio). LINDA 759 no trae nada gratis para esos días. Los free walking tours piden verificación anti-robot: no se cargaron.
 - **Cerrados:** ningún plan con `abre` 31/12 o 1/1 contradice su horario.
 - **Pendiente (29 y 30/12):** releer `buenosaires.gob.ar/noticias` (cronograma de Año Nuevo 2027) y la API de Linda; sumar ferias, reservas y museos solo si figuran abiertos.
+
+## 2026-12-24 — página del 31 (dueño: «Hacer y publicar»)
+- **Hora completada: 4**, leídas en su ficha de Teatrina: Aljibe Tango 20:15, La Biblioteca Café 21:30, Michelangelo 21:30 y Polenta en Deseo 23:59 (copias curadas; las importadas quedan ocultas).
+- **Re-verificada: 1.** Viva Frida en MALBA: el 24 y el 31 abre de 12 a 18 h; cerrado el 25/12 y el 1/1 (malba.org.ar).
+- **Siguen sin hora publicada:** Crizia, Roux, Faena, Alvear Icon, Madero Tango y Crobar (Willengton). Mirar de nuevo el 29 o 30/12.

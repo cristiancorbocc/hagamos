@@ -1,0 +1,65 @@
+{
+ "fotos": {
+  "ent": {
+   "medida": [
+    2400,
+    1807
+   ],
+   "autor": "user:Sking",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Entrada al Parque rivadavia.JPG"
+  },
+  "lib": {
+   "medida": [
+    2400,
+    1684
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-256431",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "mon": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque Rivadavia - Monumento 02.JPG"
+  },
+  "fue": {
+   "medida": [
+    1348,
+    2400
+   ],
+   "autor": "Yo mismo",
+   "lic": "Public domain",
+   "archivo": "Fuente Parque Rivadavia.JPG"
+  },
+  "par": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Elbarcohundido",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Parque rivadavia.jpg"
+  },
+  "bol": {
+   "medida": [
+    2400,
+    1798
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Parque Rivadavia Monumento a Simón Bolivar (Buenos Aires).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Pamgaea",
+  "credito": "Música: «Pamgaea», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

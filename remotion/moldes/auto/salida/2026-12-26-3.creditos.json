@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "av1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Claudio Elias",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Parque Avellaneda 113.jpg"
+  },
+  "av2": {
+   "medida": [
+    1737,
+    2400
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Parque Avellaneda pérgola.jpg"
+  },
+  "sa1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Sergio Moises Panei Pitrau",
+   "lic": "CC BY 4.0",
+   "archivo": "Parque Saavedra 02.jpg"
+  },
+  "sa2": {
+   "medida": [
+    2400,
+    1782
+   ],
+   "autor": "Fma12",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Busto cornelio saavedra en el parque.jpg"
+  },
+  "cu1": {
+   "medida": [
+    2400,
+    1914
+   ],
+   "autor": "Kaled Naya",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Fachada del Diario La Prensa.jpg"
+  },
+  "cu2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "David Berkowitz from New York, NY, USA",
+   "lic": "CC BY 2.0",
+   "archivo": "Buenos Aires Argentina (5269193185).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Dangerous",
+  "credito": "Música: «Dangerous», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}

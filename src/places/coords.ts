@@ -96,7 +96,7 @@ export const PLACE_COORDS: Readonly<Record<string, readonly [number, number]>> =
   'escape-games': [-34.58549, -58.44318],
   'club-del-escape': [-34.59625, -58.42662],
   'altitude-trampoline': [-34.55424, -58.45322],
-  're-saltar': [-34.62125, -58.42444],
+  're-saltar': [-34.62149, -58.42439],
   'paloko-bowling': [-34.57185, -58.44145],
   'thelonious': [-34.58199, -58.43302],
   'borges-1975': [-34.58627, -58.42626],
