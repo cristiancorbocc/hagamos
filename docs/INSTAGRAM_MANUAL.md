@@ -8,7 +8,9 @@ abre otra cuenta y **el primer y el segundo mes se sube a mano**; después se ev
 ## Reglas
 - `content/social/PAUSA-instagram` queda puesto hasta que el dueño diga que se vuelve a la API. La cuenta nueva no se conecta a la
   App, a los secretos (`IG_TOKEN`, `IG_USER_ID`) ni a ninguna herramienta de terceros.
-- Un reel por día (criterio de Claude, no un tope de Meta). La pieza es la de las 12:30 (`<fecha>.json`), marcada con ⭐.
+- **Misma frecuencia que las otras redes desde el 25/12/2026** (dueño, 24/12). Dos tareas de la PC le mandan al dueño, en cada turno,
+  «el video, la imagen de portada, el texto y nada más» (`che-hagamos-reel-instagram-en-punto` y `-y-media`; bajan con
+  `C:\Users\ACER\HAGAMOS_reels-a-mano\bajar.mjs`). Necesitan la PC prendida y Claude abierto. Claude había sugerido uno por día.
 - **Texto corto siempre** (dueño, 24/12/2026: «Mandame breve descripción y hashtag siempre»): una o dos frases, 4 hashtags y una
   línea de créditos de música y fotos (la pide la licencia).
 - Todo sale de https://www.chehagamos.com/redes/p/textos: video, portada y texto. La arma `scripts/social/captions.mjs`.
