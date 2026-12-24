@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-24T23:30:28.647Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1489100776644028",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-24-8",
     "texto_final": "El Cabildo, en su sitio desde 1580 sobre la Plaza de Mayo: museo desde 1939, el Estandarte Real, el Arca de Caudales y un reglamento de milicias de 1801. https://www.chehagamos.com/lugares/museo-nacional-del-cabildo\n\nMúsica: «Stormfront», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons y Pexels (créditos en el video).\n\n#cabildo #museos",
     "link_final": "https://www.chehagamos.com/lugares/museo-nacional-del-cabildo",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
