@@ -161,6 +161,11 @@ export function estaPodada(stem, root = '.') {
 if (process.argv[1]?.endsWith('podar-medios.mjs')) {
   const dryRun = process.argv.includes('--dry-run');
   const ahora = Date.now();
+  // redes.yml pregunta antes de traer los videos por podar (videos-del-turno.mjs podables).
+  if (process.argv.includes('--toca')) {
+    console.log(leer(PODADO, {})._ultimaCorrida !== fechaBA(ahora) && horaBA(ahora) >= 22 ? 'si' : 'no');
+    process.exit(0);
+  }
   if (process.argv.includes('--una-vez-por-dia')) {
     const ya = leer(PODADO, {})._ultimaCorrida === fechaBA(ahora);
     if (ya || horaBA(ahora) < 22) {

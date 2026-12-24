@@ -295,7 +295,9 @@ function destrabar(cwd, config, resueltos, errorGit) {
  */
 export function guardar({ cwd = '.', mensaje = 'Redes: guardado [skip ci]', rutas = [], intentos = 4, remoto = 'origin', rama = 'main', esperar = esperarSync, antesDeSubir, soloRelease = MEDIOS_SOLO_RELEASE } = {}) {
   if (rebaseEnCurso(cwd)) git(cwd, ['rebase', '--abort']);
-  for (const ruta of rutas) git(cwd, ['add', '-A', '--', ruta]);
+  // --sparse: el turno trabaja con un checkout parcial (redes.yml) y sin esto git no agrega un video nuevo que quede afuera
+  // de los patrones. Lo que no se bajó no se toca: no cuenta como borrado.
+  for (const ruta of rutas) git(cwd, ['add', '-A', '--sparse', '--', ruta]);
   // Fase B de medios fuera de git (apagada, MEDIOS_SOLO_RELEASE en medios-vivos.mjs): los binarios de piezas van solo al
   // Release; acá se sacan de lo que se commitea (los JSON, .vtt y demás datos de public/redes siguen en git).
   if (soloRelease) {

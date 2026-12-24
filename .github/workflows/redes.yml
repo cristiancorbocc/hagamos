@@ -64,6 +64,14 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          # Solo lo que usa el turno (24/12/2026): sin esto bajaba 5 GB de videos y salía de 5 a 14 minutos tarde. Los
+          # videos del turno y las reservas los trae el paso "Traer los videos del turno".
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/
+            !/public/redes/v/*.mp4
+            !/content/youtube/*.mp4
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
@@ -71,6 +79,9 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             remotion/package-lock.json
+      # Si algo falla al traerlos, se baja todo como antes: tarda más, pero el turno sale.
+      - name: Traer los videos del turno
+        run: node scripts/social/videos-del-turno.mjs traer || { echo "::warning::No se pudieron traer solo los videos del turno; bajo todo."; git sparse-checkout disable; }
       # Reemplazo en el mismo horario (dueño, 07/12/2026: "Siempre hay que mantener la hora de publicación"): una pieza
       # de hoy que no llega a la regla de 4 h se cambia por una del banco de reserva (content/social/reserva/) antes de
       # armar placas y video; la original queda en content/social/reemplazadas/.
@@ -213,6 +224,11 @@ jobs:
           git config user.name "hagamos-redes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/social/guardar.mjs -m "Redes: video del turno" public/redes/v || echo "::warning::El video del turno queda para el guardado del final del turno."
+      # El reloj dispara 3 minutos antes y ahora la bajada es corta: se espera a la hora exacta de la pieza (6 min como mucho).
+      - name: Esperar la hora exacta
+        if: ${{ !cancelled() && github.event_name != 'push' }}
+        continue-on-error: true
+        run: node scripts/social/videos-del-turno.mjs esperar
       # Publicar corre aunque un paso de preparación haya fallado (08/12/2026: un video roto dejó el turno de las 15:30
       # sin salir en ninguna red). publish.mjs no sube un video sin sello ni placas que el sitio no sirva todavía.
       - name: Publicar, responder y bajar datos
@@ -337,6 +353,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           (
+            # Los videos por podar no están en el checkout: se traen solo si hoy toca (la poda borra lo que ve en disco).
+            if [ "$(node scripts/social/podar-medios.mjs --toca)" = "si" ]; then node scripts/social/videos-del-turno.mjs podables || exit 1; fi
             node scripts/social/podar-medios.mjs --una-vez-por-dia
             if [ -z "$(git status --porcelain -- public/redes content/social/podado.json)" ]; then exit 0; fi
             git config user.name "hagamos-redes-bot"
@@ -380,6 +398,11 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          # Las salidas de los moldes (3 GB) no se usan acá: los videos listos ya están en public/redes/v.
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/salida/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc

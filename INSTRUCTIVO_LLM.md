@@ -64,7 +64,7 @@ medición: GA4 + píxel de Meta (sin datos personales) → reportes diarios/sema
 | Rutinas de Claude en la nube | IDs `trig_…` en `ESTADO.md` (son de la cuenta de Claude del dueño) | Curadores (agenda, escapadas, gastronomía), SEO/GEO, mejora diaria, orquestador 11:30 y 23:30, redes. **Prompts completos: `docs/RUTINAS_NUBE.md`** |
 | Agentes | `.claude/agents/*.md` | Roles con instrucciones: curador-agenda, curador-escapadas, curador-gastronomico, analista-seo-geo, guardian-sitio, guardian-ux (dos tareas reales por día con `scripts/ux-tarea.mjs`; auditoría a fondo una vez por mes, `docs/AUDITORIA_UX_MENSUAL.md`), orquestador (COO), social-media-manager y su equipo de redes |
 | Skills | `.claude/skills/*/SKILL.md` | Criterios de cada tema (marca, contenido, lugares, UX, SEO, redes, video, seguridad) |
-| Worker de Cloudflare | `infra/reloj-redes/`, `infra/fichas/` | Reloj que dispara las redes a horario; formulario "Mejorar mi ficha" |
+| Worker de Cloudflare | `infra/reloj-redes/`, `infra/fichas/` | Reloj que dispara las redes a horario (el turno baja solo sus videos, `scripts/social/videos-del-turno.mjs`, y espera la hora exacta); formulario "Mejorar mi ficha" |
 | Tareas de Windows (solo esta compu) | `scripts/respaldo/respaldo-drive.ps1` | Respaldo diario al Google Drive del proyecto (23:00), sin `.git`; `sin-github.mjs` guarda lo que falta subir y `paquete-provincias.mjs` rehace el ZIP para replicar |
 | Tareas de Windows (solo esta compu) | `scripts/agenda-pc/importar-agenda-pc.ps1` | Importación diaria de la agenda desde una conexión argentina (10:00): Teatrina bloquea los servidores de GitHub. En otra provincia, hace falta si alguna fuente clave bloquea a GitHub; se instala con `scripts/agenda-pc/instalar.ps1` |
 
