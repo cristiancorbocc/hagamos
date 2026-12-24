@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-24, 2) — los 9 lugares del 02/12, revisados (pedido del dueño)
+- Los 9 siguen existiendo. Abiertos: La Catedral, Salón Canning, Kartódromo, Laser Games, Eureka, Re-Saltar, Paloko y kayak en el Delta. Tecnópolis abre por temporadas (última: 20/7 al 2/8/2026) y no se encontraron fechas nuevas; el predio está en proceso de concesión.
+- Fichas corregidas: el Kartódromo dejó la pista de 900 metros en julio y alquila en una provisoria; Eureka tiene tres sedes; Paloko no toma reservas (dos medios de 2026); Re-Saltar, dirección y punto oficiales. Fuentes viejas cambiadas por la página del lugar en 6 de los 9.
+- Por qué el robot «no llegaba»: la corrida de las 06:30 probó con `curl` solo dos direcciones inventadas (una de otro lugar, un parque de ciencias) y anotó los 9 como inaccesibles. El entorno de la nube tiene internet completo. Regla nueva en `guardian-sitio.md`: buscar, abrir con WebFetch y, si no, con el lector propio; anotar qué se probó.
+- El tope real para que un lugar falle el control es de 45 días (16/01); 25 días es solo cuándo empezar a mirarlo.
+
 ## Guardián (2026-12-24) — jueves (nube)
 - Reporte del robot (23/12): 2000 páginas, 0 problemas, 0 links/imágenes rotas, 0 fuentes caídas. 4 sin responder (virasoro-bar ETIMEDOUT, museo-notarial timeout, 2 de movistararena TypeError repetidas varios días): red, no 404; no se saca nada.
 - Jueves (llms.txt y /api): no revisado a fondo. Volátiles del 02/12 (22 días, tope 25): La Catedral, Salón Canning, Kartódromo, Laser Games, Eureka, Re-Saltar, Paloko, Kayak Delta, Tecnópolis siguen sin re-verificar: el entorno no llega a sus sitios (502 del proxy). Sin código tocado, `npm run check` no corrido. 
