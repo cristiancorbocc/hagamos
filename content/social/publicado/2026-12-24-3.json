@@ -11,7 +11,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-24T11:12:08.629Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1493469862138982",
@@ -32,6 +32,12 @@
     "huella": "chehagamos-2026-12-24-3",
     "texto_final": "La Casa Mínima, en el Pasaje San Lorenzo 380 de San Telmo, es la casa más angosta de la ciudad: dos pisos, puerta verde y ladrillos a la vista. La encierran Chile, Independencia, Defensa y Balcarce, y siguiendo por Defensa llegás a la Plaza Dorrego. Más rincones así: https://www.chehagamos.com/barrios/san-telmo\n\nMúsica: «Black Vortex», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\nMapa: © colaboradores de OpenStreetMap.\n\n#buenosaires #santelmo #findelargo",
     "link_final": "https://www.chehagamos.com/barrios/san-telmo",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Radar de Barrio"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-23 (2026-12-23)",
+    "at": "2026-12-24T11:12:35.301Z"
   }
 }
