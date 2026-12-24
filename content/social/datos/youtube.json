@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-24T03:00:53.861Z",
+  "fetchedAt": "2026-12-24T03:05:27.915Z",
   "account": {
     "viewCount": "15157",
     "subscriberCount": "17",
     "hiddenSubscriberCount": false,
-    "videoCount": "131"
+    "videoCount": "132"
   },
   "videos": [
     {
@@ -34,8 +34,8 @@
       "title": "Brandsen sin auto: 3 planes en tren desde Constitución #Shorts",
       "publishedAt": "2026-12-23T23:42:17Z",
       "privacy": "public",
-      "viewCount": "1",
-      "likeCount": "0",
+      "viewCount": "14",
+      "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"
@@ -67,7 +67,7 @@
       "title": "¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts",
       "publishedAt": "2026-12-23T15:40:10Z",
       "privacy": "public",
-      "viewCount": "169",
+      "viewCount": "172",
       "likeCount": "4",
       "dislikeCount": "0",
       "favoriteCount": "0",

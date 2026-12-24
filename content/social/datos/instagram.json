@@ -1,12 +1,30 @@
 {
-  "fetchedAt": "2026-12-24T02:58:58.023Z",
+  "fetchedAt": "2026-12-24T03:05:25.116Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
     "follows_count": 2,
-    "media_count": 138
+    "media_count": 139
   },
   "media": [
+    {
+      "id": "17914812258670464",
+      "caption": "¿Querés salir a bailar después del brindis? Cuatro fiestas para la madrugada del 25 en Buenos Aires:\n\n1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhUL2aZxOku/",
+      "timestamp": "2026-12-24T02:59:34+0000",
+      "insights": {
+        "reach": 0,
+        "views": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "ig_reels_avg_watch_time": 0,
+        "ig_reels_video_view_total_time": 0
+      }
+    },
     {
       "id": "18150896392578451",
       "caption": "¿Cuántas obras le donó una sola persona al Museo de Arte Tigre? ¡250! Las regaló Guillermo Jaim Etcheverry, exrector de la UBA.\n\nTiene siete salas, y en seis cu",
@@ -17,7 +35,7 @@
       "timestamp": "2026-12-24T01:07:56+0000",
       "insights": {
         "reach": 31,
-        "views": 40,
+        "views": 45,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
@@ -34,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhT1LFmCu4Y/",
       "timestamp": "2026-12-23T23:41:23+0000",
       "insights": {
-        "reach": 121,
-        "views": 145,
+        "reach": 122,
+        "views": 146,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 5982,
-        "ig_reels_video_view_total_time": 759738
+        "ig_reels_avg_watch_time": 5940,
+        "ig_reels_video_view_total_time": 760431
       }
     },
     {
@@ -52,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhTnKReBSo0/",
       "timestamp": "2026-12-23T21:38:58+0000",
       "insights": {
-        "reach": 33,
+        "reach": 35,
         "views": 39,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 2874,
-        "ig_reels_video_view_total_time": 94842
+        "ig_reels_avg_watch_time": 2954,
+        "ig_reels_video_view_total_time": 103418
       }
     },
     {
@@ -71,7 +89,7 @@
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
         "reach": 141,
-        "views": 172,
+        "views": 173,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
@@ -107,7 +125,7 @@
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
         "reach": 343,
-        "views": 399,
+        "views": 401,
         "saved": 4,
         "shares": 1,
         "total_interactions": 14,
@@ -356,24 +374,6 @@
           "answered": false
         }
       ]
-    },
-    {
-      "id": "18140034367676214",
-      "caption": "¿La billetera en rojo por las fiestas? Tres planes esta semana y no pagás ni una entrada.\n\nLunes 21: mercado navideño en Parque de los Patricios.\nMartes 22: Lib",
-      "comments_count": 0,
-      "like_count": 2,
-      "media_type": "VIDEO",
-      "permalink": "https://www.instagram.com/reel/DhMFohyBHTt/",
-      "timestamp": "2026-12-20T23:31:19+0000",
-      "insights": {
-        "reach": 150,
-        "views": 175,
-        "saved": 1,
-        "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4373,
-        "ig_reels_video_view_total_time": 712957
-      }
     }
   ]
 }
