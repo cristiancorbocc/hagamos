@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T01:21:24.484Z",
+  "fetchedAt": "2026-12-24T02:58:58.023Z",
   "account": {
     "id": "17841440453287173",
     "followers_count": 94,
@@ -11,18 +11,18 @@
       "id": "18150896392578451",
       "caption": "¿Cuántas obras le donó una sola persona al Museo de Arte Tigre? ¡250! Las regaló Guillermo Jaim Etcheverry, exrector de la UBA.\n\nTiene siete salas, y en seis cu",
       "comments_count": 0,
-      "like_count": 0,
+      "like_count": 1,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhT_E3YS4BP/",
       "timestamp": "2026-12-24T01:07:56+0000",
       "insights": {
-        "reach": 0,
-        "views": 2,
-        "saved": 0,
+        "reach": 31,
+        "views": 40,
+        "saved": 1,
         "shares": 0,
-        "total_interactions": 0,
-        "ig_reels_avg_watch_time": 0,
-        "ig_reels_video_view_total_time": 0
+        "total_interactions": 2,
+        "ig_reels_avg_watch_time": 4713,
+        "ig_reels_video_view_total_time": 146118
       }
     },
     {
@@ -34,13 +34,13 @@
       "permalink": "https://www.instagram.com/reel/DhT1LFmCu4Y/",
       "timestamp": "2026-12-23T23:41:23+0000",
       "insights": {
-        "reach": 98,
-        "views": 121,
+        "reach": 121,
+        "views": 145,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 4734,
-        "ig_reels_video_view_total_time": 478174
+        "ig_reels_avg_watch_time": 5982,
+        "ig_reels_video_view_total_time": 759738
       }
     },
     {
@@ -52,13 +52,13 @@
       "permalink": "https://www.instagram.com/reel/DhTnKReBSo0/",
       "timestamp": "2026-12-23T21:38:58+0000",
       "insights": {
-        "reach": 30,
-        "views": 32,
+        "reach": 33,
+        "views": 39,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 1962,
-        "ig_reels_video_view_total_time": 58871
+        "ig_reels_avg_watch_time": 2874,
+        "ig_reels_video_view_total_time": 94842
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 129,
-        "views": 156,
+        "reach": 141,
+        "views": 172,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "ig_reels_avg_watch_time": 8541,
-        "ig_reels_video_view_total_time": 1178674
+        "ig_reels_avg_watch_time": 8394,
+        "ig_reels_video_view_total_time": 1259186
       }
     },
     {
@@ -89,7 +89,7 @@
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
         "reach": 113,
-        "views": 139,
+        "views": 140,
         "saved": 2,
         "shares": 2,
         "total_interactions": 9,
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 337,
-        "views": 393,
-        "saved": 3,
+        "reach": 343,
+        "views": 399,
+        "saved": 4,
         "shares": 1,
-        "total_interactions": 13,
-        "ig_reels_avg_watch_time": 7045,
-        "ig_reels_video_view_total_time": 2479982
+        "total_interactions": 14,
+        "ig_reels_avg_watch_time": 7193,
+        "ig_reels_video_view_total_time": 2582514
       }
     },
     {
@@ -214,13 +214,13 @@
       "permalink": "https://www.instagram.com/reel/DhP5rvUoaHr/",
       "timestamp": "2026-12-22T11:03:49+0000",
       "insights": {
-        "reach": 760,
+        "reach": 762,
         "views": 814,
         "saved": 7,
         "shares": 21,
         "total_interactions": 47,
-        "ig_reels_avg_watch_time": 5829,
-        "ig_reels_video_view_total_time": 4436368
+        "ig_reels_avg_watch_time": 5835,
+        "ig_reels_video_view_total_time": 4446811
       }
     },
     {

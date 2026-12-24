@@ -924,7 +924,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T01:21:24.563Z"
+   "at": "2026-12-24T02:58:58.158Z"
   },
   {
    "stem": "2026-12-23",
@@ -938,7 +938,7 @@
    "barrio": "San Telmo",
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T01:21:24.542Z"
+   "at": "2026-12-24T02:58:58.123Z"
   },
   {
    "stem": "2026-12-23-6",
@@ -952,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T01:21:24.599Z"
+   "at": "2026-12-24T02:58:58.203Z"
   },
   {
    "stem": "2026-12-23-7",
@@ -966,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T01:21:24.618Z"
+   "at": "2026-12-24T02:58:58.235Z"
   },
   {
    "stem": "2026-12-23-8",
@@ -980,7 +980,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T01:21:24.641Z"
+   "at": "2026-12-24T02:58:58.254Z"
   },
   {
    "stem": "2026-12-23-4",
@@ -994,7 +994,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T01:21:24.577Z"
+   "at": "2026-12-24T02:58:58.182Z"
   },
   {
    "stem": "2026-12-23-9",
@@ -1007,8 +1007,8 @@
    "encuadre": "dividido",
    "barrio": null,
    "serie": "radar-de-barrio",
-   "estado": "planificada",
-   "at": "2026-12-23T15:05:54.420Z"
+   "estado": "publicada",
+   "at": "2026-12-24T03:00:52.587Z"
   }
  ]
 }

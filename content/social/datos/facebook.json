@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-24T01:21:26.807Z",
+  "fetchedAt": "2026-12-24T03:00:53.575Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113316787566504",
+      "createdAt": "2026-12-24T03:00:17+0000",
+      "url": "https://www.facebook.com/reel/2052298209061647/",
+      "text": "¿Salís después del brindis?\nPara la madrugada del 25 hay Hiedrah Navidad en Niceto Club, Santa Christmas en Moscu y Creta, Fiesta Obligado en Club Social 911 y ",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113290465566504",
       "createdAt": "2026-12-24T01:08:43+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-21T01:00:18+0000",
       "url": "https://www.facebook.com/reel/1229516052974729/",
       "text": "La Rivadavia no es la avenida más larga del mundo: mide 35 km, de Plaza de Mayo a Moreno, y en la Ciudad cruza diez barrios.\n¿En qué barrio de Rivadavia vivís? ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112149823566504",
-      "createdAt": "2026-12-20T23:31:56+0000",
-      "url": "https://www.facebook.com/reel/2268524787061576/",
-      "text": "Tres planes gratis esta semana en Buenos Aires:\nmercado navideño en Parque de los Patricios (lunes 21), la muestra de Libertablas en el Cooperación (martes 22) ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

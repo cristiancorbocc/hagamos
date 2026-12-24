@@ -77,11 +77,11 @@
 | Red | Corte | n | Vistas medias |
 |---|---|---|---|
 | tiktok | propio (tiktok) | 0 | sin datos |
-| tiktok | principal | 133 | 192 |
+| tiktok | principal | 133 | 193 |
 
 ## Aprendizaje por red (cada red contra su propio promedio; la métrica sale de lo que da cada red)
 - **Instagram** · métrica alcance, envíos y guardados · n=134
-  - Rinde: moldes gratis-y-bueno (4.62, n=5); temas Gratis (6.37, n=9) · Marca (1.18, n=3) · Paseos (1.1, n=12); turnos mañana (1.58, n=24) · noche (1.24, n=63); gancho número / lista (~344).
+  - Rinde: moldes gratis-y-bueno (4.62, n=5); temas Gratis (6.38, n=9) · Marca (1.18, n=3) · Paseos (1.1, n=12); turnos mañana (1.58, n=24) · noche (1.24, n=63); gancho número / lista (~344).
   - Cambiar: moldes ciudad-numeros (0.48, n=11) · a-o-b (0.56, n=10) · mito-o-verdad (0.64, n=3); temas San Telmo (0.47, n=5) · Palermo (0.55, n=6) · ¿Adiviná dónde es? (0.57, n=3); molde × tema a evitar sin-molde × San Telmo (0.47, n=5).
 - **Facebook** · métrica interacciones · n=1
   - Rinde: moldes nada claro todavía; temas nada claro todavía; turnos nada claro todavía; gancho sin comparar.
@@ -90,7 +90,7 @@
   - Rinde: moldes ciudad-numeros (1.32, n=11) · barrio-que-no (1.15, n=2) · mito-o-verdad (1.13, n=3); temas Experiencia distinta (1.73, n=2) · Historia y datos (1.47, n=14) · ¿Adiviná dónde es? (1.21, n=3); turnos tarde (1.15, n=45); gancho brecha de curiosidad (~229).
   - Cambiar: moldes marca (0.59, n=5) · se-termina (0.78, n=3) · gratis-y-bueno (0.86, n=5); temas Marca (0.65, n=3) · Presentación (0.72, n=3) · San Telmo (0.73, n=5); molde × tema a evitar marca × Marca (0.65, n=3).
 - **YouTube** · métrica vistas · n=123
-  - Rinde: moldes sin-sufrir (1.54, n=9) · ciudad-numeros (1.54, n=11) · a-o-b (1.26, n=10); temas Comer (1.87, n=2) · Paseos (1.65, n=12) · Salir (1.53, n=2); turnos tarde (1.05, n=40); gancho brecha de curiosidad (~138).
+  - Rinde: moldes ciudad-numeros (1.54, n=11) · sin-sufrir (1.53, n=9) · a-o-b (1.26, n=10); temas Comer (1.87, n=2) · Paseos (1.65, n=12) · Salir (1.53, n=2); turnos tarde (1.05, n=40); gancho brecha de curiosidad (~138).
   - Cambiar: moldes marca (0.4, n=8) · mito-o-verdad (0.61, n=3) · se-termina (0.62, n=3); temas Marca (0.41, n=7) · San Telmo (0.6, n=5) · Palermo (0.61, n=6); molde × tema a evitar marca × Marca (0.41, n=7).
 - **Threads**: sin datos medidos (métrica sin datos) → explorar: moldes y ganchos distintos, sin descartar nada.
 
@@ -98,13 +98,13 @@
 - Instagram: repetir gratis-y-bueno; cambiar ciudad-numeros; gancho número / lista; sin corte propio medido.
 - Facebook: repetir lo que sale (sin ganador claro); cambiar nada todavía; sin corte propio medido.
 - TikTok: repetir ciudad-numeros; cambiar marca; gancho brecha de curiosidad; sin corte propio medido.
-- YouTube: repetir sin-sufrir; cambiar marca; gancho brecha de curiosidad; el corte propio rinde menos que el principal: revisar gancho, largo y cierre.
+- YouTube: repetir ciudad-numeros; cambiar marca; gancho brecha de curiosidad; el corte propio rinde menos que el principal: revisar gancho, largo y cierre.
 - Threads: explorar (sin datos); seguir con el corte de su ficha.
 
 ## Qué moldes rinden más (2026-12-24)
 
 - 59 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): gratis-y-bueno 29 % ↑ · ciudad-numeros 18 % ↑ · sin-sufrir 17 % ↑ · a-o-b 16 % ↑ · se-termina 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · barrio-que-no 2 % · escapada-sin-auto 2 % · marca 2 %.
-- Temas que más rinden: Gratis (índice 1.91, n=6) · Paseos (índice 1.22, n=12) · Historia y datos (índice 1.04, n=14).
+- Temas que más rinden: Gratis (índice 1.9, n=6) · Paseos (índice 1.22, n=12) · Historia y datos (índice 1.04, n=14).
 - Turnos que más rinden: noche (índice 1.11, n=28) · tarde (índice 0.91, n=18) · mañana (índice 0.89, n=13).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

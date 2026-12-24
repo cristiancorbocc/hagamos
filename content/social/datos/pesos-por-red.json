@@ -139,7 +139,7 @@
     "Gratis": {
      "n": 9,
      "seguidores": 73.5,
-     "indice": 6.37
+     "indice": 6.38
     },
     "Comer": {
      "n": 3,
@@ -788,7 +788,7 @@
     "de-que-barrio": {
      "peso": 0.023,
      "n": 1,
-     "indice": 1.07,
+     "indice": 1.06,
      "estado": "explorar (pocos datos)"
     },
     "plan-segun-el-cielo": {
@@ -804,9 +804,9 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.341,
+     "peso": 0.343,
      "n": 10,
-     "indice": 1.1,
+     "indice": 1.11,
      "estado": "explotar"
     },
     "barrio-que-no": {
@@ -822,7 +822,7 @@
      "estado": "explorar (rinde menos)"
     },
     "ciudad-numeros": {
-     "peso": 0.405,
+     "peso": 0.403,
      "n": 11,
      "indice": 1.32,
      "estado": "explotar"
@@ -830,7 +830,7 @@
     "escapada-sin-auto": {
      "peso": 0.023,
      "n": 4,
-     "indice": 0.89,
+     "indice": 0.9,
      "estado": "explorar (rinde menos)"
     },
     "marca": {
@@ -893,7 +893,7 @@
     },
     "Gratis": {
      "n": 9,
-     "seguidores": 1733,
+     "seguidores": 1734,
      "indice": 1
     },
     "Comer": {
@@ -913,13 +913,13 @@
     },
     "Cultura": {
      "n": 2,
-     "seguidores": 408,
-     "indice": 1.02
+     "seguidores": 422,
+     "indice": 1.04
     },
     "Escapadas": {
      "n": 5,
-     "seguidores": 871,
-     "indice": 0.94
+     "seguidores": 882,
+     "indice": 0.95
     },
     "Plan para mañana": {
      "n": 2,
@@ -944,7 +944,7 @@
     "Parque Patricios": {
      "n": 1,
      "seguidores": 127,
-     "indice": 0.92
+     "indice": 0.91
     },
     "Retiro": {
      "n": 2,
@@ -1053,12 +1053,12 @@
     },
     "Historia y datos": {
      "n": 14,
-     "seguidores": 4222,
+     "seguidores": 4223,
      "indice": 1.47
     },
     "Paseos": {
      "n": 12,
-     "seguidores": 2819,
+     "seguidores": 2821,
      "indice": 1.18
     },
     "Barrios": {
@@ -1075,17 +1075,17 @@
    "turnos": {
     "noche": {
      "n": 65,
-     "seguidores": 11565,
+     "seguidores": 11590,
      "indice": 0.93
     },
     "tarde": {
      "n": 45,
-     "seguidores": 10074,
+     "seguidores": 10075,
      "indice": 1.15
     },
     "mañana": {
      "n": 23,
-     "seguidores": 3940,
+     "seguidores": 3943,
      "indice": 0.9
     }
    },
@@ -1193,7 +1193,7 @@
     "sin-molde × Parque Patricios": {
      "n": 1,
      "seguidores": 127,
-     "indice": 0.92
+     "indice": 0.91
     },
     "sin-molde × Retiro": {
      "n": 2,
@@ -1302,7 +1302,7 @@
     },
     "escapada-sin-auto × Escapadas": {
      "n": 4,
-     "seguidores": 737,
+     "seguidores": 748,
      "indice": 0.98
     },
     "historia-detras × Historia": {
@@ -1337,7 +1337,7 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 5,
-     "seguidores": 891,
+     "seguidores": 892,
      "indice": 0.95
     },
     "mito-o-verdad × Historia y datos": {
@@ -1357,12 +1357,12 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 10,
-     "seguidores": 3076,
+     "seguidores": 3077,
      "indice": 1.46
     },
     "sin-sufrir × Paseos": {
      "n": 7,
-     "seguidores": 1491,
+     "seguidores": 1493,
      "indice": 1.08
     },
     "barrio-que-no × Barrios": {
@@ -1382,8 +1382,8 @@
     },
     "a-o-b × Cultura": {
      "n": 1,
-     "seguidores": 218,
-     "indice": 1.03
+     "seguidores": 232,
+     "indice": 1.05
     }
    }
   },
@@ -1434,7 +1434,7 @@
      "estado": "explorar (pocos datos)"
     },
     "a-o-b": {
-     "peso": 0.226,
+     "peso": 0.227,
      "n": 10,
      "indice": 1.26,
      "estado": "explotar"
@@ -1446,13 +1446,13 @@
      "estado": "explorar (pocos datos)"
     },
     "sin-sufrir": {
-     "peso": 0.271,
+     "peso": 0.27,
      "n": 9,
-     "indice": 1.54,
+     "indice": 1.53,
      "estado": "explotar"
     },
     "ciudad-numeros": {
-     "peso": 0.271,
+     "peso": 0.272,
      "n": 11,
      "indice": 1.54,
      "estado": "explotar"
@@ -1533,8 +1533,8 @@
     },
     "Cultura": {
      "n": 2,
-     "seguidores": 245,
-     "indice": 1.02
+     "seguidores": 249,
+     "indice": 1.03
     },
     "Escapadas": {
      "n": 6,
@@ -1698,14 +1698,14 @@
     },
     "Agenda": {
      "n": 2,
-     "seguidores": 49,
-     "indice": 0.68
+     "seguidores": 50,
+     "indice": 0.69
     }
    },
    "turnos": {
     "noche": {
      "n": 56,
-     "seguidores": 6393,
+     "seguidores": 6398,
      "indice": 0.99
     },
     "tarde": {
@@ -2007,13 +2007,13 @@
     },
     "se-termina × Agenda": {
      "n": 2,
-     "seguidores": 49,
-     "indice": 0.68
+     "seguidores": 50,
+     "indice": 0.69
     },
     "a-o-b × Cultura": {
      "n": 1,
-     "seguidores": 16,
-     "indice": 0.78
+     "seguidores": 20,
+     "indice": 0.79
     }
    }
   },
