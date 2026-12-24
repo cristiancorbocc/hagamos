@@ -68,6 +68,7 @@ export function HomePage() {
   // La próxima fecha especial (feriado, Navidad…) si toca en las próximas dos semanas.
   const fecha = fechasCercanas(today, 14)[0];
   const nToday = filterEvents(AGENDA_EVENTS, 'today', today).length;
+  const nChicos = filterEvents(AGENDA_EVENTS, 'weekend', today).filter((e) => e.category === 'Infantil').length;
   const nWeek = filterEvents(AGENDA_EVENTS, 'week', today).length;
   // Agenda vigente + lugares + escapadas: todo lo que está en la guía (piso de 1000, dueño 14/12/2026).
   const nAll = filterEvents(AGENDA_EVENTS, 'all', today).length + PLACES_COUNT + ESCAPADAS_COUNT;
@@ -126,6 +127,20 @@ export function HomePage() {
       </section>
 
       <HomeDestacados today={today} lista={destacados} />
+
+      {/* Con chicos (24/12/2026): estaba recién en la quinta pantalla del celular. Va debajo de los 3 de hoy, sin
+          empujarlos, y dice cuántas actividades para chicos hay este finde. */}
+      <Link to="/familia" className="who-option home-chicos" data-ev="explore" data-ev-id="familia" data-ev-label="portada_arriba">
+        <span className="who-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+            <path d={AUDIENCE_ICON.family} />
+          </svg>
+        </span>
+        <span className="who-text">
+          <span className="who-title">¿Salís con chicos?</span>
+          <span className="who-hint">{nChicos > 1 ? `Este finde hay ${nChicos} actividades` : 'Actividades y planes por edad'}</span>
+        </span>
+      </Link>
 
       {/* Armá tu salida (dueño, 18/12/2026: "no tiene visibilidad"): con nombre propio, debajo de los 3 de hoy. Primero
           la inspiración (tres planes); si ninguno convence, la salida entera a medida. */}

@@ -4060,7 +4060,8 @@ a.who-option {
   }
 }
 
-.mas-formas {
+.mas-formas,
+.home-chicos {
   margin-top: var(--s4);
 }
 

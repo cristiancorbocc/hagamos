@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **23/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **24/12/2026**.
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
@@ -41,6 +41,7 @@ Horas de Buenos Aires (UTC−3).
 
 ## Cambios recientes (el detalle está en `DECISIONS.md`)
 
+- 24/12/2026 (UX, propuesta del guardián): «¿Salís con chicos?» sube en la portada, debajo de «Los 3 de hoy», y `/familia` abre con «Este finde para chicos». Próximo: comparar el 07/01 los toques `familia` con label `portada_arriba` y `portada`.
 - 23/12/2026: los días que la agenda da «cerrado» ya no cuentan como función (Navidad) y una boletería no se marca gratis sola.
 - 23/12/2026: fichas de agenda terminadas sin 404: priorizan las que traen gente y las que salen redirigen a `/agenda/este-finde`.
 - **23/12 (SEO/GEO, dueño: «Dale. Además […] que baje también de Bing»):** el analista de las 10:00 apunta a la meta real (2.000, sale de `goal`) y empieza por páginas de fechas y de "qué hacer". «Analytics diario» baja también Bing (`scripts/bing-report.mjs` → `content/analytics/bing.json`); secreto cargado por el dueño y primera corrida bien (10:31): 191 impresiones y 6 clics del 14 al 20/12, igual que el panel; todavía ninguna página de fechas aparece en Bing.

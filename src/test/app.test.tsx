@@ -91,6 +91,14 @@ describe('inicio de un toque', () => {
     expect(within(conQuien).getByRole('button', { name: 'Con amigos' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('“¿Salís con chicos?” está arriba, entre los 3 de hoy y Armá tu salida, y lleva a Familia (24/12/2026)', () => {
+    setup();
+    const chicos = screen.getByRole('link', { name: /¿Salís con chicos\?/ });
+    expect(chicos).toHaveAttribute('href', '/familia');
+    const salida = screen.getByRole('group', { name: '¿Con quién salís?' });
+    expect(chicos.compareDocumentPosition(salida) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('cada público de la portada arma un link que Armá tu salida entiende', () => {
     for (const a of ['couple', 'friends', 'group', 'family'] as const) {
       expect(salidaFromQuery(new URL(salidaConPath(a), 'https://www.chehagamos.com').search).who).toBe(a);

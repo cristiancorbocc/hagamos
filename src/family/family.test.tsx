@@ -8,8 +8,10 @@ import { ALL_MISSIONS } from '../content/catalog';
 import { agesLabel } from '../domain/labels';
 import { validateMission } from '../domain/schema';
 import { sanitizePreferences } from '../storage/guestStorage';
-import { matchRoute } from '../router';
+import type { AgendaEvent } from '../events/importer';
+import { RouterProvider, matchRoute } from '../router';
 import { seoPages } from '../seo/meta';
+import { AppStateProvider } from '../state/AppState';
 import { makeMission, memoryStore } from '../test/fixtures';
 import { FamilyPage } from '../pages/FamilyPage';
 import { ssrComponents } from '../ssrComponents';
@@ -132,5 +134,66 @@ describe('familia: recorrido', () => {
   it('una edad que no existe es una página no encontrada', () => {
     setup('/familia/adolescentes');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/no existe/i);
+  });
+});
+
+// Guardián de UX, 24/12/2026: en /familia lo del finde quedaba al final, después de los planes caseros.
+describe('familia: este finde para chicos', () => {
+  const evento = (id: string, start: string, end: string, extra: Partial<AgendaEvent> = {}): AgendaEvent => ({
+    id,
+    title: id,
+    description: '',
+    category: 'Infantil',
+    venue: 'Sala',
+    address: '',
+    barrio: '',
+    lat: null,
+    lng: null,
+    free: null,
+    start,
+    end,
+    schedule: '',
+    sourceUrl: 'https://x',
+    sourceName: 'X',
+    sourceLicense: 'L',
+    fetchedAt: '2026-12-24',
+    ...extra,
+  });
+  // Jueves 24/12: el finde es 26 y 27.
+  const now = new Date('2026-12-24T15:00:00Z');
+  const mostrar = (events: AgendaEvent[], age?: 'kid') =>
+    render(
+      <RouterProvider initialPath="/familia">
+        <AppStateProvider catalog={FAMILY} includesDrafts={false} localStore={memoryStore()} sessionStore={memoryStore()}>
+          <FamilyPage events={events} now={now} age={age} />
+        </AppStateProvider>
+      </RouterProvider>,
+    );
+  const titulos = (region: string) =>
+    within(screen.getByRole('region', { name: region }))
+      .getAllByRole('listitem')
+      .map((li) => li.querySelector('.city-title')?.textContent);
+
+  it('va antes que los planes por edad: primero lo de un solo día, después la cartelera, sin repetir abajo', () => {
+    mostrar(
+      [
+        evento('Muestra larga', '2026-12-01', '2027-01-20'),
+        evento('Títeres del domingo', '2026-12-27', '2026-12-27'),
+        evento('Mago del sábado', '2026-12-26', '2026-12-26'),
+        evento('Colonia de enero', '2027-01-04', '2027-01-29'),
+        evento('Recital', '2026-12-26', '2026-12-26', { category: 'Música' }),
+      ],
+      'kid',
+    );
+    expect(titulos('Este finde para chicos')).toEqual(['Mago del sábado', 'Títeres del domingo', 'Muestra larga']);
+    expect(titulos('Más para chicos en la ciudad')).toEqual(['Colonia de enero']);
+    const orden = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(orden.indexOf('Este finde para chicos')).toBeLessThan(orden.indexOf('Planes para 6 años o más'));
+  });
+
+  it('sin nada para el finde, el bloque no aparece y la lista de la ciudad queda como siempre', () => {
+    mostrar([evento('Colonia de enero', '2027-01-04', '2027-01-29')]);
+    expect(screen.queryByRole('heading', { name: 'Este finde para chicos' })).not.toBeInTheDocument();
+    expect(titulos('Para chicos en la ciudad')).toEqual(['Colonia de enero']);
   });
 });

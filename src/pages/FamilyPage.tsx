@@ -4,16 +4,20 @@ import { IdeasTabs } from '../components/IdeasTabs';
 import { AGE_BANDS } from '../domain/labels';
 import { SURPRISE_PREFERENCES } from '../domain/recommender';
 import type { AgeBand } from '../domain/types';
-import { AGENDA_EVENTS, agendaPath, displayTitle, formatDates, sortByNext, vigente } from '../events/agenda';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, filterRange, formatDates, sortByNext, vigente } from '../events/agenda';
 import { categoryPath } from '../events/categories';
 import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
 import { AGE_INFO, FAMILY_FAQ, FAMILY_PATH, agePath, familyPlans } from '../family/family';
+import { PlanThumb } from '../components/PlanThumb';
+import { eventPhoto } from '../photos/eventPhoto';
 import { Link, useRouter } from '../router';
 import { useAppState } from '../state/AppState';
 
 /** Cuántos planes se muestran por edad en la página general antes de “Ver los N”. */
 const AGE_PREVIEW = 3;
 const EVENTS_PREVIEW = 6;
+/** Las del finde van arriba de todo: pocas, para no alejar los planes por edad. */
+const FINDE_PREVIEW = 4;
 
 interface FamilyPageProps {
   /** Página de una sola edad (/familia/:slug). */
@@ -29,6 +33,42 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
   const kidsEvents = sortByNext(
     events.filter((e) => e.category === 'Infantil' && vigente(e, today)),
     today,
+  );
+
+  // Este finde para chicos (24/12/2026): lo que tiene fecha va antes que los planes caseros. Primero lo que pasa solo
+  // ese día y después lo que está en cartelera; abajo, "Para chicos en la ciudad" sigue con el resto, sin repetir.
+  const [sabado] = filterRange('weekend', today);
+  const finde = sortByNext(filterEvents(kidsEvents, 'weekend', today), sabado)
+    .sort((a, b) => Number(a.start !== a.end) - Number(b.start !== b.end))
+    .slice(0, FINDE_PREVIEW);
+  const enFinde = new Set(finde.map((e) => e.id));
+  const masEventos = kidsEvents.filter((e) => !enFinde.has(e.id)).slice(0, EVENTS_PREVIEW);
+  const verTodo = (
+    <Link to={categoryPath('Infantil')} className="section-link">
+      Ver todo<span className="visually-hidden"> lo que hay para chicos en la agenda</span>
+    </Link>
+  );
+  const lista = (eventos: readonly AgendaEvent[]) => (
+    <ul className="city-list">
+      {eventos.map((e) => (
+        <li key={e.id}>
+          <Link to={agendaPath(e.id)} className="city-item">
+            <PlanThumb id={e.id} clave={e.category} own={eventPhoto(e, AGENDA_EVENTS)} />
+            <span className="city-when">{formatDates(e, today)}</span>
+            <span className="city-title">{displayTitle(e.title)}</span>
+            <span className="city-where">
+              {e.free === true ? 'Gratis' : 'Para chicos'}
+              {e.venue ? ` · ${e.venue}` : ''}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+  const avisoEdades = (
+    <p className="agenda-source">
+      La agenda no indica edades: antes de ir, confirmá en la fuente si la actividad es para la edad de tus chicos.
+    </p>
   );
 
   const shown = new Set<string>();
@@ -69,6 +109,19 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
           Tirame tres planes
         </button>
       </p>
+
+      {finde.length > 0 && (
+        <section className="home-city" aria-labelledby="family-finde">
+          <div className="section-head">
+            <h2 id="family-finde" className="section-title">
+              Este finde para chicos
+            </h2>
+            {verTodo}
+          </div>
+          {lista(finde)}
+          {avisoEdades}
+        </section>
+      )}
 
       {age ? (
         <section className="agenda-section" aria-labelledby="family-plans">
@@ -117,33 +170,16 @@ export function FamilyPage({ age, events = AGENDA_EVENTS, now }: FamilyPageProps
         })
       )}
 
-      {kidsEvents.length > 0 && (
+      {masEventos.length > 0 && (
         <section className="home-city" aria-labelledby="family-agenda">
           <div className="section-head">
             <h2 id="family-agenda" className="section-title">
-              Para chicos en la ciudad
+              {finde.length > 0 ? 'Más para chicos en la ciudad' : 'Para chicos en la ciudad'}
             </h2>
-            <Link to={categoryPath('Infantil')} className="section-link">
-              Ver todo<span className="visually-hidden"> lo que hay para chicos en la agenda</span>
-            </Link>
+            {finde.length === 0 && verTodo}
           </div>
-          <ul className="city-list">
-            {kidsEvents.slice(0, EVENTS_PREVIEW).map((e) => (
-              <li key={e.id}>
-                <Link to={agendaPath(e.id)} className="city-item">
-                  <span className="city-when">{formatDates(e, today)}</span>
-                  <span className="city-title">{displayTitle(e.title)}</span>
-                  <span className="city-where">
-                    {e.free === true ? 'Gratis' : 'Para chicos'}
-                    {e.venue ? ` · ${e.venue}` : ''}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="agenda-source">
-            La agenda no indica edades: antes de ir, confirmá en la fuente si la actividad es para la edad de tus chicos.
-          </p>
+          {lista(masEventos)}
+          {finde.length === 0 && avisoEdades}
         </section>
       )}
 
