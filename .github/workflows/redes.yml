@@ -347,6 +347,25 @@ jobs:
   # Producción pesada fuera del carril de publicar (RED-09). Corre cuando el turno terminó (needs; always() para que
   # también corra si el turno falló: antes "Adelantar" corría igual con continue-on-error). Si falla, el turno ya
   # publicó y guardó; lo que no se adelantó se reintenta en la corrida siguiente, horas antes de su turno.
+  # Extra de fiestas del 30/12 a las 23:00 (dueño, 23/12/2026). El 23/12 GitHub no largó los programados de
+  # redes-extra-23.yml; el turno de las 22:00 lo dispara Cloudflare y es puntual, así que lo pide él. No baja el repo ni
+  # publica nada. Borrarlo después del 31/12/2026 junto con redes-extra-23.yml.
+  extra-fiestas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Pedir el extra de las 23 h si es el 30/12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ahora="$(TZ=America/Argentina/Buenos_Aires date +%F-%H%M)"
+          if [[ "$ahora" > "2026-12-30-2130" && "$ahora" < "2026-12-30-2245" ]]; then
+            gh workflow run redes-extra-23.yml --repo "$GITHUB_REPOSITORY" --ref main
+          else
+            echo "No toca ($ahora)."
+          fi
   producir:
     needs: turno
     if: ${{ always() && github.event_name != 'push' }}
