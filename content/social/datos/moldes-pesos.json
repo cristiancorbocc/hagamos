@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-24",
  "metrica": "rendimiento por pieza",
- "observaciones": 59,
+ "observaciones": 60,
  "directas": 0,
  "moldes": {
   "se-termina": {
@@ -11,9 +11,9 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.294,
-   "n": 5,
-   "indice": 2.09,
+   "peso": 0.28,
+   "n": 6,
+   "indice": 1.93,
    "estado": "explotar"
   },
   "historia-detras": {
@@ -47,7 +47,7 @@
    "estado": "explorar (pocos datos)"
   },
   "a-o-b": {
-   "peso": 0.155,
+   "peso": 0.159,
    "n": 10,
    "indice": 1.02,
    "estado": "explotar"
@@ -59,15 +59,15 @@
    "estado": "explorar (pocos datos)"
   },
   "sin-sufrir": {
-   "peso": 0.168,
+   "peso": 0.172,
    "n": 9,
    "indice": 1.12,
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.175,
+   "peso": 0.18,
    "n": 11,
-   "indice": 1.17,
+   "indice": 1.18,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -111,23 +111,23 @@
   },
   "Comer y beber": {
    "n": 4,
-   "seguidores": 2.8,
+   "seguidores": 2.9,
    "indice": 0.86
   },
   "Gratis": {
-   "n": 6,
-   "seguidores": 13.4,
-   "indice": 1.9
+   "n": 7,
+   "seguidores": 14.1,
+   "indice": 1.79
   },
   "Historia y datos": {
    "n": 14,
-   "seguidores": 14,
-   "indice": 1.04
+   "seguidores": 14.1,
+   "indice": 1.05
   },
   "Paseos": {
    "n": 12,
-   "seguidores": 14.5,
-   "indice": 1.22
+   "seguidores": 14.6,
+   "indice": 1.23
   },
   "Barrios": {
    "n": 1,
@@ -147,14 +147,14 @@
  },
  "turnos": {
   "mañana": {
-   "n": 13,
-   "seguidores": 10.7,
+   "n": 14,
+   "seguidores": 11.6,
    "indice": 0.89
   },
   "tarde": {
    "n": 18,
-   "seguidores": 15.4,
-   "indice": 0.91
+   "seguidores": 15.5,
+   "indice": 0.92
   },
   "noche": {
    "n": 28,

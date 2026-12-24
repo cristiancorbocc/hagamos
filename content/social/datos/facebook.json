@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-24T07:33:53.745Z",
+  "fetchedAt": "2026-12-24T11:13:19.085Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113434015566504",
+      "createdAt": "2026-12-24T11:12:43+0000",
+      "url": "https://www.facebook.com/reel/1493469862138982/",
+      "text": "¿Esto es un pasillo? No: es la Casa Mínima, la más angosta de la ciudad, en el Pasaje San Lorenzo 380 de San Telmo.\nPara recorrer en el finde largo, siguiendo p",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113316787566504",
       "createdAt": "2026-12-24T03:00:17+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-21T11:01:13+0000",
       "url": "https://www.facebook.com/reel/1065407096587966/",
       "text": "Un ataúd egipcio en Monserrat.\nEl Museo Etnográfico Ambrosetti (Moreno 350) guarda además arte plumario del Chaco y figuras de la Isla de Pascua. Confirmá días ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112165219566504",
-      "createdAt": "2026-12-21T01:00:18+0000",
-      "url": "https://www.facebook.com/reel/1229516052974729/",
-      "text": "La Rivadavia no es la avenida más larga del mundo: mide 35 km, de Plaza de Mayo a Moreno, y en la Ciudad cruza diez barrios.\n¿En qué barrio de Rivadavia vivís? ",
       "reactions": 0,
       "comments": 0,
       "shares": 0

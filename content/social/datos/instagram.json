@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-24T07:33:52.003Z",
+  "fetchedAt": "2026-12-24T11:00:19.346Z",
   "account": {
     "id": "17841440453287173",
-    "followers_count": 109,
+    "followers_count": 115,
     "follows_count": 2,
     "media_count": 139
   },
@@ -11,18 +11,18 @@
       "id": "17914812258670464",
       "caption": "¿Querés salir a bailar después del brindis? Cuatro fiestas para la madrugada del 25 en Buenos Aires:\n\n1. Hiedrah Navidad, en Niceto Club (Palermo), desde las 23",
       "comments_count": 0,
-      "like_count": 43,
+      "like_count": 56,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhUL2aZxOku/",
       "timestamp": "2026-12-24T02:59:34+0000",
       "insights": {
-        "reach": 1949,
-        "views": 2251,
-        "saved": 26,
-        "shares": 20,
-        "total_interactions": 89,
-        "ig_reels_avg_watch_time": 10095,
-        "ig_reels_video_view_total_time": 20130781
+        "reach": 2251,
+        "views": 2618,
+        "saved": 34,
+        "shares": 36,
+        "total_interactions": 126,
+        "ig_reels_avg_watch_time": 10241,
+        "ig_reels_video_view_total_time": 23996876
       }
     },
     {
@@ -34,31 +34,31 @@
       "permalink": "https://www.instagram.com/reel/DhT_E3YS4BP/",
       "timestamp": "2026-12-24T01:07:56+0000",
       "insights": {
-        "reach": 112,
-        "views": 127,
+        "reach": 114,
+        "views": 129,
         "saved": 1,
         "shares": 0,
         "total_interactions": 3,
-        "ig_reels_avg_watch_time": 4490,
-        "ig_reels_video_view_total_time": 511925
+        "ig_reels_avg_watch_time": 4479,
+        "ig_reels_video_view_total_time": 519576
       }
     },
     {
       "id": "17904099336398986",
       "caption": "¿Sin auto y con ganas de campo? Brandsen, en tren desde Constitución.\n\nEl Roca te lleva a Alejandro Korn y de ahí sale el tren que para en Brandsen.\n\n1. Un día ",
       "comments_count": 0,
-      "like_count": 1,
+      "like_count": 2,
       "media_type": "VIDEO",
       "permalink": "https://www.instagram.com/reel/DhT1LFmCu4Y/",
       "timestamp": "2026-12-23T23:41:23+0000",
       "insights": {
-        "reach": 155,
-        "views": 184,
+        "reach": 200,
+        "views": 247,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 3,
-        "ig_reels_avg_watch_time": 6109,
-        "ig_reels_video_view_total_time": 1001998
+        "total_interactions": 4,
+        "ig_reels_avg_watch_time": 7468,
+        "ig_reels_video_view_total_time": 1620585
       }
     },
     {
@@ -70,13 +70,13 @@
       "permalink": "https://www.instagram.com/reel/DhTnKReBSo0/",
       "timestamp": "2026-12-23T21:38:58+0000",
       "insights": {
-        "reach": 75,
-        "views": 84,
+        "reach": 83,
+        "views": 92,
         "saved": 0,
         "shares": 0,
         "total_interactions": 0,
-        "ig_reels_avg_watch_time": 4785,
-        "ig_reels_video_view_total_time": 368456
+        "ig_reels_avg_watch_time": 4461,
+        "ig_reels_video_view_total_time": 388117
       }
     },
     {
@@ -88,13 +88,13 @@
       "permalink": "https://www.instagram.com/reel/DhTSAPhB7w-/",
       "timestamp": "2026-12-23T18:34:00+0000",
       "insights": {
-        "reach": 180,
-        "views": 210,
+        "reach": 217,
+        "views": 258,
         "saved": 1,
         "shares": 0,
         "total_interactions": 2,
-        "ig_reels_avg_watch_time": 7838,
-        "ig_reels_video_view_total_time": 1481396
+        "ig_reels_avg_watch_time": 8364,
+        "ig_reels_video_view_total_time": 1923746
       }
     },
     {
@@ -106,13 +106,13 @@
       "permalink": "https://www.instagram.com/reel/DhS9921yQ_a/",
       "timestamp": "2026-12-23T15:39:10+0000",
       "insights": {
-        "reach": 115,
-        "views": 141,
+        "reach": 116,
+        "views": 142,
         "saved": 2,
         "shares": 2,
         "total_interactions": 9,
-        "ig_reels_avg_watch_time": 5391,
-        "ig_reels_video_view_total_time": 663101
+        "ig_reels_avg_watch_time": 5365,
+        "ig_reels_video_view_total_time": 665328
       }
     },
     {
@@ -124,13 +124,13 @@
       "permalink": "https://www.instagram.com/reel/DhSeXFsRLsU/",
       "timestamp": "2026-12-23T11:02:50+0000",
       "insights": {
-        "reach": 381,
-        "views": 446,
-        "saved": 5,
+        "reach": 413,
+        "views": 504,
+        "saved": 7,
         "shares": 1,
-        "total_interactions": 16,
-        "ig_reels_avg_watch_time": 7373,
-        "ig_reels_video_view_total_time": 2956695
+        "total_interactions": 18,
+        "ig_reels_avg_watch_time": 7435,
+        "ig_reels_video_view_total_time": 3338630
       }
     },
     {

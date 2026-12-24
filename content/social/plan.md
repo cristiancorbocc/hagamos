@@ -2,7 +2,7 @@
 
 > Lo escribe `scripts/social/plan-dia.mjs`. La rutina escribe exactamente esto. Si un turno no se puede cumplir, va otro molde que no esté ese día, con el porqué en `"cambioDePlan"`: ningún turno queda vacío por el plan.
 
-Turnos escritos que siguieron el plan: **12 de 12**.
+Turnos escritos que siguieron el plan: **18 de 18**.
 
 ## 2026-12-25
 
@@ -30,12 +30,12 @@ Turnos escritos que siguieron el plan: **12 de 12**.
 
 | Turno | Archivo | Molde | Para qué | Por qué |
 |---|---|---|---|---|
-| 08:00 | 2026-12-27-3 | ciudad-numeros | rinde | rinde 1.17 (1 = promedio; 11 piezas) |
+| 08:00 | 2026-12-27-3 | ciudad-numeros | rinde | rinde 1.18 (1 = promedio; 11 piezas) |
 | 12:30 | 2026-12-27 | de-que-barrio | probar | falta conocerlo (1 piezas medidas) |
 | 15:30 | 2026-12-27-6 | se-termina | probar | falta conocerlo (3 piezas medidas) |
 | 18:30 | 2026-12-27-7 | barrio-que-no | rinde | rinde 1.05 (1 = promedio; 2 piezas) |
 | 20:30 | 2026-12-27-8 | sin-sufrir | rinde | rinde 1.12 (1 = promedio; 9 piezas) |
-| 22:00 | 2026-12-27-4 | gratis-y-bueno | rinde | rinde 2.09 (1 = promedio; 5 piezas) |
+| 22:00 | 2026-12-27-4 | gratis-y-bueno | rinde | rinde 1.93 (1 = promedio; 6 piezas) |
 
 ## Pruebas
 
