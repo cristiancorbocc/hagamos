@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "re1": {
+   "medida": [
+    2047,
+    1361
+   ],
+   "autor": "Gobierno de la Ciudad de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "Centro Cultural Recoleta, Buenos Aires.jpg"
+  },
+  "re2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Claudio Elias",
+   "lic": "Public domain",
+   "archivo": "CCRecoleta001.JPG"
+  },
+  "co1": {
+   "medida": [
+    2400,
+    1657
+   ],
+   "autor": "Taken by the uploader, w:es:Usuario:Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Centro Cultural de la Cooperación - 20071215a.jpg"
+  },
+  "co2": {
+   "medida": [
+    1535,
+    2047
+   ],
+   "autor": "Elsapucai",
+   "lic": "Public domain",
+   "archivo": "Centro Cultural de Cooperación (fachada).JPG"
+  },
+  "ts1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "GCBA - Inauguración sala Martín Coronado del Teatro San Martín (02).jpg"
+  },
+  "ts2": {
+   "medida": [
+    2400,
+    1597
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "GCBA - Sala Lugones del Teatro San Martín (02).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Impact Moderato",
+  "credito": "Música: «Impact Moderato», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
