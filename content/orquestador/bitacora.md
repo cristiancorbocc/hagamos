@@ -3,6 +3,23 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (24/12/2026 11:30) · corrida completa (jueves: medición)
+
+**Estado: 🔴 → 🟡** (2 rojos reales resueltos con arreglo y test; el rojo de Google es dato viejo de Search Console).
+
+- **Verificado de ayer:** la importación de hoy aplicó el arreglo de días cerrados: el Grand Splendid (`tba-1omm0cg`) sale solo el 24/12 (su «gratis» viene de la etiqueta de Turismo BA, no del filtro de precio: correcto por la regla). Corporum Solidorum da 200 en producción; el 🔴 «Google no la tiene indexada (404)» es Search Console viejo, se va solo cuando Google vuelva a pasar. Cola de 24 h completa y validada, Pinterest 🟢, sitio 272 ms la más lenta, guardián 2000 páginas sin problemas.
+- **🔴 CI de main rojo (alarma #78, 13:28 UTC)** → lo resolví yo. `search.test.tsx` buscaba «stand up en villa crespo» esperando cero resultados; la agenda creció y ahora tiene. El test usa la primera de una lista de combinaciones que hoy da cero y sigue fallando si ninguna da (16 en verde). La alarma se cierra sola con el próximo CI verde.
+- **🔴 Agenda de las 03:30 cortada** (la corrida de las 06:45 UTC se canceló por el tope de 25 min; la de las 14:14 salió bien, 471 min tarde) → lo resolví yo. El checkout bajaba ~5,9 GB y tardaba 5 a 11 min (hoy 10,7). `agenda-diaria.yml` ahora hace checkout sin `remotion/moldes/auto` ni `public/redes/v` (5,5 GB que este robot no usa; mismo arreglo que M-2212 en GA4). **A verificar:** la próxima corrida con checkout < 2 min y total < 15 min.
+- **Check (intento 1) frenó por ortografía de la agenda importada:** «reune» es errata (sumada a `ERRATAS` del importador y corregida en `events.json`); «studio» es nombre de bar (Coral bar studio) y «combinás» (voseo, de una ficha nueva del curador) van al diccionario. `npm run check` en verde al tercer intento.
+- **Control del jueves (medición):** `latest.json` de hoy 04:46 ART, con `traffic` (7 fuentes) y redes por red con UTM. Los 4 eventos clave llegan: `select_content` 106, `compartir_whatsapp` 7, `directions_click` 5, `blog_cta` 2 (bajo: queda anotado). Robot sospechoso 432x984 (San Nicolás/BA, 4 sesiones, 2 s): es una resolución común de celular Android; **no lo filtro** para no sacar personas reales, lo miro el domingo (si sube a ≥ 8 sesiones, va al filtro).
+- **Amarillos anotados:** Threads 72 % en hora (sigue en observación, arriba del 70 %); Firecrawl sin saldo hasta el 06/01 (los curadores usan el lector propio); permanencia ▼ 47 % (158 s, sigue arriba de la meta de 90 s); redes → web ▼ 44 % (15 sesiones).
+
+**Mejora del día (M-2412):** fin de año y Año Nuevo → `curador-agenda` (2b1d0d5). Línea base con el filtro del sitio: 31/12 = 41 planes y 1/1 = 16, **0 gratis**. Sumó 12: 10 árboles de Navidad de barrio (la Ciudad: 17 árboles «hasta Reyes») + Te Deum y misa de Año Nuevo en la Catedral (AICA); el árbol del Obelisco extendido al 6/1. Quedan 53 y 28. Meta de ≥ 4 gratis no alcanzada, con evidencia: la Ciudad no publicó aún el cronograma de Año Nuevo y la API de LINDA del 1/1 trae 1 evento pago. Árboles y misas van sin «gratis» porque la fuente no lo dice (regla de verdad, sin cambio de criterio). Meta: ≥ 25 clics sumados del 28/12 al 02/01 (`experimentos.json`).
+
+**A verificar (23:30 y mañana):** alarma #78 cerrada con el CI verde; la corrida de la agenda del 25/12 con el checkout liviano; el «gratis» del árbol del Obelisco (el curador de hoy no vio la palabra en la fuente: re-verificar o sacarlo); releer el 29-30/12 el cronograma oficial de Año Nuevo.
+
+Nada nuevo para el dueño.
+
 ## Orquestador (23/12/2026 11:30) · corrida completa (miércoles: SEO/GEO/AEO)
 
 **Estado: 🔴 → 🟡** (de los 2 rojos, uno era falso y se arregló el control; el otro quedó arreglado y commiteado, falta verlo en producción cuando termine la subida).
