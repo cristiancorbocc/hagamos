@@ -16,7 +16,7 @@ Sistema completo (reglas, componentes, controles y decisiones): `docs/UX_UI.md`.
 - Números que dan confianza (contadores), siempre con su link.
 - Nada de "app" en los textos.
 - Redes (06/12/2026): en el pie, una fila de botones (ícono + nombre, ≥44 px; grilla de 5 en el celular), el usuario
-  "@chehagamos" una sola vez en el título. Una red nueva se suma solo en `SOCIAL_PROFILES` (`src/config/site.ts`) y su
+  de cada red en el botón (`title`), no en el título: Instagram es @chehagamos.ba desde el 24/12/2026. Una red nueva se suma solo en `SOCIAL_PROFILES` (`src/config/site.ts`) y su
   ícono en `SocialIcon` (Layout.tsx): sale sola en el pie y en `sameAs`.
 - Filtros siempre en la URL (`replaceState`) y "← Volver" con `BackLink` (`src/router.tsx`): la persona vuelve a la
   lista con sus filtros y al mismo lugar del scroll (06/12/2026).

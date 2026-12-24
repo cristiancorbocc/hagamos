@@ -1,7 +1,7 @@
 # Identidad de perfiles y armonía de feed — Che, hagamos
 
-Decisión del dueño, 06/12/2026: "el perfil completo es nuestra vidriera editorial". Quien entra a `@chehagamos` en
-Instagram, TikTok, YouTube, Facebook o Threads tiene que ver **una sola marca**:
+Decisión del dueño, 06/12/2026: "el perfil completo es nuestra vidriera editorial". Quien entra a `@chehagamos`
+(en Instagram, `@chehagamos.ba` desde el 24/12/2026) en Instagram, TikTok, YouTube, Facebook o Threads tiene que ver **una sola marca**:
 
 - una grilla armónica, no una "ensalada de contenido";
 - piezas que se hablan entre sí, no planes sueltos.

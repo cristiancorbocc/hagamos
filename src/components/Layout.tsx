@@ -313,7 +313,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="container footer-inner">
           <nav className="footer-social" aria-label={en ? 'Follow us' : 'Nuestras redes'}>
             <span className="footer-social__label">
-              {en ? 'Follow @chehagamos: a new plan every day (in Spanish)' : 'Seguinos en @chehagamos: un plan nuevo todos los días'}
+              {en ? 'Follow us: a new plan every day (in Spanish)' : 'Seguinos en redes: un plan nuevo todos los días'}
             </span>
             <span className="footer-social__links">
               {SOCIAL_PROFILES.map((s) => (

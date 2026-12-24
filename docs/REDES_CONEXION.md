@@ -19,7 +19,7 @@ Decisión del dueño (02/12/2026): el agente trabaja con autonomía, o sea que p
 
 ## Antes: crear las cuentas (las creás vos)
 Usá el mismo perfil en las dos redes, porque la consistencia ayuda a que buscadores e IAs reconozcan la marca:
-- **Usuario:** `@chehagamos`. Si no está libre, usá `@chehagamos.ba` o `@chehagamosba` y avisame cuál quedó.
+- **Usuario:** Instagram `@chehagamos.ba` (cuenta nueva, 24/12/2026; no conectarla a la API: `docs/INSTAGRAM_MANUAL.md`). TikTok y Threads `@chehagamos`.
 - **Nombre:** `Che, hagamos · Qué hacer en Buenos Aires`. Instagram busca también por el nombre.
 - **Foto de perfil:** `brand/assets/perfil-redes.png` (la burbuja de la marca sobre naranja).
 - **Bio (Instagram, hasta 150 caracteres):** `Qué hacer en Buenos Aires, todos los días: planes, agenda, lugares y experiencias. Gratis primero. 👇`
@@ -34,9 +34,9 @@ Usá el mismo perfil en las dos redes, porque la consistencia ayuda a que buscad
 2. En **developers.facebook.com** entrá con tu Facebook. La primera vez te pide registrarte como desarrollador, que también es gratis.
 3. Andá a **Mis apps → Crear app**. Como caso de uso elegí *"Administrar mensajes y contenido en Instagram"* (Instagram API) y como nombre poné "Che hagamos". Va a ser la misma app para los anuncios.
 4. Dentro de la app, entrá a **Casos de uso → Personalizar → API setup with Unified login**. Te pide un **portfolio comercial**: se usó el de la agencia del dueño. El 10/12/2026 el dueño pidió mudarla al portfolio *Che, Hagamos.*: ver "Todo Meta en el portfolio *Che, Hagamos.*".
-5. En **Roles de la app**, agregá `chehagamos` como **Evaluador de Instagram** y aceptá la invitación en instagram.com/accounts/manage_access/ (pestaña *Invitaciones de prueba*).
+5. En **Roles de la app**, agregá `chehagamos.ba` como **Evaluador de Instagram** y aceptá la invitación en instagram.com/accounts/manage_access/ (pestaña *Invitaciones de prueba*).
 6. En el paso 1, creá la configuración desde la plantilla *API de Instagram (inicio de sesión unificado)*: token de **usuario del sistema**, que **no vence**. En los permisos tiene que figurar `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments` e `instagram_manage_insights`. Como URL de redireccionamiento poné `https://www.chehagamos.com/redes`.
-7. En **Generar tokens de acceso**, tocá **Agregar cuenta**, entrá con @chehagamos y después **Generar token**. El token empieza con `EAA…` y se muestra una sola vez.
+7. En **Generar tokens de acceso**, tocá **Agregar cuenta**, entrá con @chehagamos.ba y después **Generar token**. El token empieza con `EAA…` y se muestra una sola vez.
 8. Cargalos en GitHub: entrá a **github.com/cristiancorbocc/hagamos → Settings → Secrets and variables → Actions → New repository secret**:
    - `IG_TOKEN`: el token
    - `IG_USER_ID`: el número que aparece al lado de la cuenta (17841440453287173)
@@ -88,7 +88,7 @@ El robot publica en la página lo mismo que en Instagram y en el mismo turno: el
    - **Sitio web:** https://www.chehagamos.com
    - **Correo:** el de la marca
    - **Nombre de usuario:** @chehagamos
-7. En **Configuración → Cuentas vinculadas**, vinculá el Instagram @chehagamos.
+7. En **Configuración → Cuentas vinculadas**, vinculá el Instagram @chehagamos.ba (recién cuando se vuelva a la API).
 
 **2. Sumar la página al portfolio comercial.** Es el mismo portfolio que usa Instagram.
 1. Entrá a **business.facebook.com → Configuración → Cuentas → Páginas → Agregar → Agregar una página** y elegí Che, hagamos.

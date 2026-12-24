@@ -39,7 +39,7 @@ export const ESPECIFICACIONES_PDF = '/publicidad/especificaciones-che-hagamos.pd
 
 /** Redes oficiales (las maneja el Social Media Manager). Van en el pie y en los datos estructurados (sameAs). */
 export const SOCIAL_PROFILES = [
-  { name: 'Instagram', handle: '@chehagamos', url: 'https://www.instagram.com/chehagamos/' },
+  { name: 'Instagram', handle: '@chehagamos.ba', url: 'https://www.instagram.com/chehagamos.ba/' },
   { name: 'TikTok', handle: '@chehagamos', url: 'https://www.tiktok.com/@chehagamos' },
   { name: 'YouTube', handle: '@CheHagamos', url: 'https://www.youtube.com/@CheHagamos' },
   { name: 'Facebook', handle: 'Che, Hagamos.', url: 'https://www.facebook.com/profile.php?id=61596995138508' },

@@ -2,7 +2,7 @@
 
 ## 24/12/2026 — Instagram: cuenta nueva y subida a mano
 
-Meta inhabilitó @chehagamos. Según lo que el soporte le dijo al dueño, el problema fue usar la API en una cuenta nueva. Decisión del dueño: abrir otra cuenta, subir a mano el primer y el segundo mes y recién después automatizar por API. Las demás redes siguen con el robot. Proceso: `docs/INSTAGRAM_MANUAL.md`.
+Meta inhabilitó @chehagamos. Según lo que el soporte le dijo al dueño, el problema fue usar la API en una cuenta nueva. Decisión del dueño: abrir otra cuenta, subir a mano el primer y el segundo mes y recién después automatizar por API. Las demás redes siguen con el robot. Proceso: `docs/INSTAGRAM_MANUAL.md`. La cuenta nueva es @chehagamos.ba (dueño: «cambiala en todos lados»); TikTok y Threads siguen en @chehagamos, por eso el pie del sitio ya no nombra un solo usuario.
 
 ## Redes: dos videos extra a las 23:00, por única vez (23/12/2026)
 
