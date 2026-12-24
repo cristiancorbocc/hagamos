@@ -6,6 +6,7 @@ const post: Post = {
   description:
     'Planes para el verano en Buenos Aires: parques y agua, escapadas cerca, museos con aire y salidas al aire libre cuando baja el sol.',
   published: '2026-11-30',
+  updated: '2026-12-24',
   verified: '2026-12-22',
   sources: [
     { name: 'Parque Norte: temporada de piletas', url: 'https://parquenorte.com/tarifas/' },

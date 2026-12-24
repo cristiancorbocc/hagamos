@@ -24,6 +24,12 @@ Causa del caso `corporum-solidorum`: borrada a mano de la curaduría el 10/12, a
 - Datos del 10 al 23/12 (pocos): toques en el menú del celular, por personas: Juegos 8, Agenda 7, Inicio 6, Ideas 4, Escapadas 3, Mapa 3. A Lugares llegaron 5 personas, con más de 800 fichas.
 - Se controla el 31/12 con `nav`: `lugares` y `mapa` con label `menu` (menú) y `vista` (pestañas). Si el Mapa cae mucho, se revisa.
 
+## Mejora diaria (24/12/2026): ronda acotada, lote revisado
+
+- `npm run check` en verde al arrancar (2.257 páginas indexables, 0 avisos de SEO, seguridad ok).
+- Lote revisado y marcado con fecha de hoy: 4 lugares (Eureka, Kartódromo de Villa Riachuelo, Kayak en el Delta, La Catedral Club: una búsqueda web confirmó que siguen activos y que dirección y descripción coinciden con la ficha; sin cambios de texto) y 5 guías (sin precios ni datos con fecha; `updated` = hoy). La guía "Planes con amigos sin gastar" quedó sin fecha nueva: tiene 452 palabras y el test pide 600 para las revisadas; hay que ampliarla antes. Lote de mañana armado en `content/producto/revision.md`.
+- No se sumaron lugares, fotos, artículos ni propuestas del motor de crecimiento hoy (ronda corta). Pendientes del analista en `content/seo/prioridades.md` sin tocar (son del curador).
+
 ## Mejora diaria (23/12/2026): ronda acotada, solo control y lote de mañana
 
 - `npm run check` en verde (2.274 páginas indexables, 0 avisos de SEO, seguridad ok). Lote del día armado en `content/producto/revision.md` (7 guías, 3 lugares): **no se marcó ningún ítem como revisado** porque la sesión no abrió las fuentes oficiales (turismo.buenosaires.gob.ar no responde desde la nube) y no se inventa verificación.
