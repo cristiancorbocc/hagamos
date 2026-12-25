@@ -3,7 +3,7 @@
   "publishAt": "22:00",
   "pillar": "Agenda",
   "molde": "se-termina",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "3 planes gratis que se terminan el 30 de diciembre #Shorts",
@@ -57,8 +57,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 6,
-    "total": 6,
+    "posicion": 7,
+    "total": 7,
     "rol": "cierra"
   },
   "contexto": {

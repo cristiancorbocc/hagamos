@@ -3,7 +3,7 @@
   "publishAt": "20:30",
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "naranja",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "Costanera Norte en Navidad: la única avenida que da al río #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/lugares/parque-deportivo-costanera-norte",
   "piezaDelDueno": {
@@ -74,8 +74,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 5,
-    "total": 6,
+    "posicion": 6,
+    "total": 7,
     "rol": "sigue"
   }
 }

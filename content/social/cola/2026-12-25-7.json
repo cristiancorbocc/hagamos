@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Historia y datos",
   "molde": "de-que-barrio",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "revision": {
     "por": "robot",
@@ -21,7 +21,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/juegos",
   "piezaDelDueno": {
@@ -80,8 +80,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 4,
-    "total": 6,
+    "posicion": 5,
+    "total": 7,
     "rol": "sigue"
   }
 }
