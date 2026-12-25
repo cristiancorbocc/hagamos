@@ -82,7 +82,7 @@ barrios»): **este formato es el molde vertical de todos los capítulos.**
 ## Bitácora de La Boca (capítulo 2, 28/12/2026)
 
 - **Idea:** ¿quién pintó La Boca? El medio pañuelo y la pintura de los astilleros se plantan al principio y vuelven en el remate. Ficha:
-  `remotion/moldes/piezas/youtube-04-la-boca.md`. Estado: terminado el 25/12, esperando el sí del dueño.
+  `remotion/moldes/piezas/youtube-04-la-boca.md`. Aprobado por el dueño el 25/12 a la primera («Amé el de La Boca»): cola `2026-12-28-9`.
 - **Nuevo:** doce escenas dibujadas en la historia (antes eran fotos con texto); las fotos quedan para lo histórico real y los planes.
 - **Vertical:** cada escena se dibuja centrada y se ubica sola en el orden en que la cuenta la voz: la cámara siempre avanza, aunque Instagram y
   TikTok cuenten en distinto orden (`vertical/BarrioBoca.tsx`). Es la base para los próximos.

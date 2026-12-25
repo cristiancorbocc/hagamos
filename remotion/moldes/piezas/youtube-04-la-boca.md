@@ -1,6 +1,6 @@
 # YouTube horizontal 04 — «La Boca: la historia del barrio y 5 planes para hacer»
 
-**Estado:** terminado el 25/12/2026, esperando la aprobación del dueño. Sale el lunes 28/12: sube 15:30, público 18:00. Bitácora: `docs/SERIE_BARRIOS.md`.
+**Estado:** aprobado por el dueño el 25/12/2026 («Amé el de La Boca»). Cola `2026-12-28-9`, lunes 28/12: sube 15:30, público 18:00. Bitácora: `docs/SERIE_BARRIOS.md`.
 **Serie:** «Buenos Aires, barrio por barrio» (`youtube.lista: "barrio-por-barrio"`), capítulo 2. **Link:** `/yt/barrios/la-boca`.
 **Pregunta:** ¿quién pintó La Boca? **Hilo:** el medio pañuelo y la pintura que sobraba en los astilleros («acordate de esa pintura») vuelven al final.
 **Orden:** apertura ilustrada → dónde queda → historia → 5 planes → remate → chehagamos.com. **Albus:** apariciones cortas, siempre reaccionando.
