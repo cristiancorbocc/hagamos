@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-25) — viernes (nube)
+- Reporte del robot (24/12): 2000 páginas, 0 problemas, 0 rotos, 0 fuentes caídas; 3 sin responder (virasoro-bar ETIMEDOUT, 2 de movistararena TypeError repetidas): red, no 404, no se saca nada.
+- Volátiles del 03/12 (22 días): re-verificados con 2026 y puestos al 25/12: El Destello (iProfesional 2026, abre diario desde las 19), Pinbar10 (Kineticist, jun 2026), Jobs Núñez (Forbes Argentina 2026; abrió nov 2025).
+- No concluyentes (WebSearch sin dato de 2026; sin tiempo de WebFetch en la oficial): La Ópera (solo notas de 2022), Doda, Game House, Lumiverse, VR Parque, V_ONCE, Campo de Golf, Paracaidismo Lobos, The Argentine Experience. Siguen al 03/12; faltan 20 días para el tope de 45 (16/01). Retomar mañana con WebFetch a la web oficial de cada uno.
+- Viernes: fotos sin foto propia 329/850 lugares (van con referencia), agenda 442/894; `fotos-cobertura` refrescó content/fotos/cobertura.*. `npm run check` en verde.
+
 ## Guardián (2026-12-24, 2) — los 9 lugares del 02/12, revisados (pedido del dueño)
 - Los 9 siguen existiendo. Abiertos: La Catedral, Salón Canning, Kartódromo, Laser Games, Eureka, Re-Saltar, Paloko y kayak en el Delta. Tecnópolis abre por temporadas (última: 20/7 al 2/8/2026) y no se encontraron fechas nuevas; el predio está en proceso de concesión.
 - Fichas corregidas: el Kartódromo dejó la pista de 900 metros en julio y alquila en una provisoria; Eureka tiene tres sedes; Paloko no toma reservas (dos medios de 2026); Re-Saltar, dirección y punto oficiales. Fuentes viejas cambiadas por la página del lugar en 6 de los 9.
