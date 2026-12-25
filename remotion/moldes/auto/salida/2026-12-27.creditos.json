@@ -1,0 +1,73 @@
+{
+ "fotos": {
+  "r1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Carlos Zito",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "ID 1174 Gran Rex L0210.jpg"
+  },
+  "r2": {
+   "medida": [
+    2400,
+    1798
+   ],
+   "autor": "User:Roberto Fiadone",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Teatro Gran Rex Avenida Corrientes.jpg"
+  },
+  "r3": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Carlos Zito",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "ID 1174 Gran Rex L0210.jpg"
+  },
+  "t1": {
+   "medida": [
+    2400,
+    1601
+   ],
+   "autor": "Arboreamagna",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Detalle focos lumínicos en ramas de Arbórea Magna de Nicola Costantino en el Parque de Innovación.Créditos Cortesía GCBA - Fotógrafo Felipe Bozzani.jpg"
+  },
+  "c1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Arzam879",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Estadio La Bombonera.jpg"
+  },
+  "c2": {
+   "medida": [
+    2400,
+    1736
+   ],
+   "autor": "Diego Delso",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "La Bombonera - Buenos Aires - Argentina.jpg"
+  },
+  "c3": {
+   "medida": [
+    1350,
+    2400
+   ],
+   "autor": "Tomás T.",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "LaBombonera2022.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Scheming Weasel",
+  "archivo": "Scheming Weasel faster",
+  "credito": "Música: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
