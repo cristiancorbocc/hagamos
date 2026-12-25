@@ -3395,3 +3395,9 @@ Texto completo de lo que ESTADO.md resumía en "Cambios recientes", para que el 
 - **Corrida acotada:** `npm run check` en verde (1.870 páginas indexables, 0 errores de seguridad). `turismo.buenosaires.gob.ar` no abre desde la nube (túnel cerrado por el proxy), así que no se verificó nada en fuente.
 - **No hecho hoy:** revisión del lote (8 guías, Club del Escape y Ecoparque: sin fuente no se marcan fechas), lugares y fotos nuevos, blog y propuestas nuevas del motor. No había propuestas aprobadas; siguen pendientes #29 a #46. Solo quedó armado el lote de mañana en `content/producto/revision.md`.
 - 👤 Para el dueño: habilitar el acceso a internet del entorno de la nube (docs/AGENTES.md). Elegir propuesta (Aprobado el #N).
+
+## Mejora diaria (25/12/2026) — ronda acotada
+- `npm run check` frenaba por 3 palabras rioplatenses de `/redes/p/textos` (laburó, labura, desafiás): sumadas a `.cspell/palabras.txt`. Check en verde.
+- Lote de revisión rotativa (10 guías): NO se revisó a fondo en esta ronda; no se cambiaron fechas `updated` sin verificar en la fuente. Queda para la próxima corrida.
+- Lugares nuevos, fotos, guías nuevas y propuestas del motor de crecimiento: no hechos hoy. Podio de piletas ya hecho el 24/12.
+- 👤 Para el dueño: no hay propuestas aprobadas pendientes; elegir propuesta (Aprobado el #47 o #48).
