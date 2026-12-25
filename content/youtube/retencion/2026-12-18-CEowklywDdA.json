@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-25T19:10:52.509Z",
+  "video": {
+    "id": "CEowklywDdA",
+    "titulo": "5 escapadas a menos de 2 horas de Buenos Aires (Tigre, Lobos, Areco y más)",
+    "publicado": "2026-12-18T12:00:30Z",
+    "duracionSeg": 222
+  },
+  "periodo": {
+    "desde": "2026-12-18",
+    "hasta": "2026-12-25"
+  },
+  "totales": {
+    "views": 9,
+    "averageViewDuration": 176,
+    "averageViewPercentage": 79.6,
+    "estimatedMinutesWatched": 20
+  },
+  "curva": []
+}
