@@ -54,8 +54,21 @@ listo **el día anterior**. Si uno no llega con esta calidad, se corre la fecha:
 **Aprendido:** la apertura es lo que más pesa; se le muestra primero al dueño. Nada de texto gigante para abrir. Ilustración propia antes que
 fotos quietas. El relato y la visual se corrigen por separado.
 
-## Instagram y TikTok (dueño, 25/12: «¿podemos tener algo así para Instagram y para TikTok también?»)
+## Versión vertical para Instagram y TikTok
 
-Propuesta, 👤 a confirmar: una versión **vertical hecha para el celular** por barrio, no el horizontal recortado. De 60 a 75 s: gancho con el
-secreto en la primera frase, apertura ilustrada redibujada en 9:16, la historia más fuerte y el cierre al capítulo completo. Guion propio por
-red. Instagram se le manda al dueño para subir a mano (la cuenta nueva no usa API); TikTok, a la bandeja de entrada.
+Dueño, 25/12/2026: «¿podemos tener algo así para Instagram y para TikTok también?», y al proponérselo: «Si». **Es contenido adicional a los
+6 videos diarios ya programados** (dueño, 25/12): nunca reemplaza un turno.
+
+- **No es el horizontal recortado:** es una pieza propia de **60 a 70 s**, sin fotos. La primera medía 42 s, por el máximo de 45 de
+  `video-por-red.json`; el dueño la vio corta (25/12: «No es poco? No deberían ser más largos?»). Ese máximo sigue para los videos de
+  planes, no para esta serie. Se alarga con más historia, nunca con relleno. Voz de Elena a +7 %, más pausada.
+- **Una sola imagen que cambia de época.** En San Telmo, una casa cortada al medio: la vereda arriba y lo que hay bajo tierra abajo. A la
+  derecha de la cuadra aparecen el puerto y el arroyo.
+  Cada barrio busca la suya (La Boca puede ser un conventillo de chapa y el Riachuelo).
+- **Una sola historia, la más fuerte del capítulo**, con los mismos datos y fuentes. El resto queda para el video completo.
+- **Un guion por red.** Instagram la cuenta en orden y cierra con «guardalo» y «mandáselo a alguien que ame la historia». TikTok empieza
+  por lo más raro («Un hombre compró una casa abandonada…») y termina en una pregunta que vuelve al inicio. Barrio y ciudad en la primera frase.
+- **Cierre:** «Historia completa en YouTube», en pantalla y en el texto.
+- **Cómo sale:** el dueño sube los dos archivos a mano. Instagram, porque la cuenta nueva no usa API; TikTok, porque su bandeja acepta
+  hasta 5 envíos sin publicar en 24 h y ya la usan los 6 diarios.
+- **Fuentes:** `remotion/moldes/herramientas/barrios/vertical/` (usa los dibujos de `AperturaBarrio.tsx`).

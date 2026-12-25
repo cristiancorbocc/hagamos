@@ -17,9 +17,9 @@ const reb = (t: number, a: number, damping = 11) => (t < a ? 0 : spring({ frame:
 export type TiemposApertura = { tango: number; casonas: number; partida: number; plaza: number; secretoCasa: number; secreto: number; titulo: number; historia: number; final: number; cinco: number; fin: number };
 
 /* ---------- casas ---------- */
-type C = { x: number; w: number; h: number; c: string; n: number; p: number; techo?: 'baranda' | 'teja' | 'fronton'; pos?: string; puerta?: number };
+export type C = { x: number; w: number; h: number; c: string; n: number; p: number; techo?: 'baranda' | 'teja' | 'fronton'; pos?: string; puerta?: number };
 type V = { x: number; y: number; w: number; h: number; puerta: boolean; piso: number; i: number };
-const vanos = (k: C): V[] => {
+export const vanos = (k: C): V[] => {
   const cw = k.w / k.n, alto = (k.h - 70) / k.p, r: V[] = [], d = k.puerta ?? Math.floor(k.n / 2);
   for (let q = 0; q < k.p; q++) for (let i = 0; i < k.n; i++) {
     const baja = q === k.p - 1, puerta = baja && i === d, w = Math.min(cw * 0.46, 86) * (puerta ? 1.2 : 1), h = puerta ? alto * 0.86 : alto * 0.62;
@@ -27,7 +27,7 @@ const vanos = (k: C): V[] => {
   }
   return r;
 };
-const Casa: React.FC<{ k: C }> = memo(({ k }) => {
+export const Casa: React.FC<{ k: C }> = memo(({ k }) => {
   const y0 = G - k.h, alto = (k.h - 70) / k.p, pos = k.pos ?? '#2f6b52';
   return (
     <g>
@@ -90,7 +90,7 @@ const FINAL: C[] = [
 const TODAS = [...CALLE, ...LADO, CASONA, ...COLONIA, ...FINAL];
 
 /* ---------- piso, faroles, árboles ---------- */
-const Adoquines: React.FC<{ alto: number }> = memo(({ alto }) => {
+export const Adoquines: React.FC<{ alto: number }> = memo(({ alto }) => {
   const filas = [[828, 15], [845, 18], [865, 22], [889, 27], [918, 32]];
   return (
     <g>
@@ -100,11 +100,11 @@ const Adoquines: React.FC<{ alto: number }> = memo(({ alto }) => {
     </g>
   );
 });
-const Farol: React.FC<{ x: number; y?: number; s?: number; c?: string }> = ({ x, y = G + 22, s = 1, c = '#15151d' }) => (
+export const Farol: React.FC<{ x: number; y?: number; s?: number; c?: string }> = ({ x, y = G + 22, s = 1, c = '#15151d' }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} fill={c}><rect x={-6} y={-330} width={12} height={330} /><path d="M-20,0 L-11,-60 H11 L20,0 Z" /><rect x={-12} y={-250} width={24} height={9} /><path d="M-26,-392 H26 L17,-332 H-17 Z" fill="#ffd977" stroke={c} strokeWidth={6} /><path d="M-34,-392 H34 L14,-420 H-14 Z" /><circle cy={-428} r={7} /></g>
 );
 const FAROLES = [-60, 470, 1010, 1560, 2140, 3010, 3650, 3960, 5700, 8120, 9150];
-const Arbol: React.FC<{ x: number; s?: number; v: string; seed: string }> = memo(({ x, s = 1, v, seed }) => (
+export const Arbol: React.FC<{ x: number; s?: number; v: string; seed: string }> = memo(({ x, s = 1, v, seed }) => (
   <g transform={`translate(${x} ${G + 4}) scale(${s})`}>
     <path d="M-20,0 Q-8,-120 -26,-230 M0,-120 Q30,-190 74,-250 M-14,-150 Q-60,-210 -92,-250" stroke="#4b3123" strokeWidth={30} strokeLinecap="round" fill="none" />
     {Array.from({ length: 20 }, (_, i) => { const a = random(seed + i) * 6.28, r = 40 + random(seed + 'r' + i) * 120; return <circle key={i} cx={Math.cos(a) * r * 1.25} cy={-330 + Math.sin(a) * r * 0.72} r={56 + random(seed + 's' + i) * 34} fill={v} opacity={1} />; })}
@@ -113,7 +113,7 @@ const Arbol: React.FC<{ x: number; s?: number; v: string; seed: string }> = memo
 ));
 
 /* ---------- gente ---------- */
-const Persona: React.FC<{ x: number; y?: number; s?: number; c: string; piel?: string; sombrero?: 'copa' | 'ala' | 'no'; falda?: boolean; brazo?: number; f: number; id: number }> = ({ x, y = G + 30, s = 1, c, piel = '#c98d66', sombrero = 'ala', falda, brazo = 0, f, id }) => {
+export const Persona: React.FC<{ x: number; y?: number; s?: number; c: string; piel?: string; sombrero?: 'copa' | 'ala' | 'no'; falda?: boolean; brazo?: number; f: number; id: number }> = ({ x, y = G + 30, s = 1, c, piel = '#c98d66', sombrero = 'ala', falda, brazo = 0, f, id }) => {
   const b = Math.sin(f / 7 + id * 1.7) * 3 * (0.4 + brazo);
   return (
     <g transform={`translate(${x} ${y + b}) scale(${s})`}>
@@ -158,7 +158,7 @@ const Pareja: React.FC<{ x: number; f: number; s?: number }> = ({ x, f, s = 1.3 
     </g>
   );
 };
-const Carruaje: React.FC<{ x: number; f: number; anda: number }> = ({ x, f, anda }) => {
+export const Carruaje: React.FC<{ x: number; f: number; anda: number }> = ({ x, f, anda }) => {
   const g = (x / 58) * 57.3, tr = anda > 0 ? Math.sin(f * 0.75) : 0, b = anda > 0 ? Math.abs(Math.sin(f * 0.75)) * 5 : 0;
   const pata = (px: number, fase: number) => { const s = anda > 0 ? Math.sin(f * 0.75 + fase) * 24 : 0; return <path d={`M${px},-108 L${px + s * 0.5},-56 L${px + s},-2`} stroke="#2a1b16" strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" fill="none" />; };
   const Rueda = ({ cx, r }: { cx: number; r: number }) => <g transform={`translate(${cx} ${-r})`}><circle r={r - 5} fill="none" stroke={TIN} strokeWidth={10} /><g transform={`rotate(${g})`}>{[0, 45, 90, 135].map((q) => <path key={q} d={`M0,${-r + 6} V${r - 6}`} stroke={SOL} strokeWidth={6} transform={`rotate(${q})`} />)}</g><circle r={10} fill={NAR} /></g>;
