@@ -16,9 +16,9 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   `2. \`node scripts/social/cobertura.mjs` y, justo arriba, pegá la línea «1 bis. PASO 0 …» de la sección de redes de
   `docs/RUTINAS_NUBE.md`; 4) tocá **Guardar**. Salió bien si después de la corrida siguiente la primera línea de
   `content/social/datos/informe.md` dice la fecha de ese día.
-- 👤 **Che, faltan las destacadas de Instagram con Albus** (11/12/2026). Son la vidriera del perfil para quien llega
+- 👤 **Che, faltan las destacadas de Instagram en @chehagamos.ba** (tapas nuevas del 25/12/2026, con la palabra adentro). Son la vidriera del perfil para quien llega
   por un reel. Instagram no deja crearlas por la API y vos elegiste armarlas desde la app (DECISIONS 11/12). Tapas:
   `content/social/presentacion/albus/destacadas/` (Qué es, Hoy, Gratis, Barrios, Historias, Escapadas). Paso a paso:
   1) subí una historia (para "Qué es", el video de presentación vertical) y tocá **Destacar**, después **Nueva**, y
   ponele el nombre; 2) mantené apretada la destacada y tocá **Editar destacada**; 3) tocá **Editar portada** y elegí
-  la tapa. Sale bien si en el perfil se ven las seis con Albus.
+  la tapa. Sale bien si en el perfil se ven las seis, cada una con su palabra.
