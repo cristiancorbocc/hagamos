@@ -3276,9 +3276,9 @@
     "end": "2027-01-10",
     "sourceName": "Teatro El Extranjero",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
-    "schedule": "Viernes 21 h; en cartelera según la web del teatro al 20/12. Confirmá en la fuente.",
+    "schedule": "Viernes 21 h, según la web del teatro al 25/12. Confirmá en la fuente si hay función en feriados.",
     "sourceUrl": "https://teatroelextranjero.com/elextranjero/el-reverso-de-la-memoria/",
     "weekdays": [
       5
@@ -3739,7 +3739,7 @@
     "sourceUrl": "https://buenosaires.gob.ar/sites/default/files/2026-11/Mapa%20Milonguero%202026.pdf",
     "sourceName": "Mapa Milonguero 2026, Gobierno de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-21",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       4
@@ -4550,7 +4550,7 @@
     "barrio": "San Nicolás",
     "lat": -34.60374,
     "lng": -58.38157,
-    "free": true,
+    "free": null,
     "start": "2026-12-12",
     "end": "2027-01-06",
     "abre": [
@@ -4559,12 +4559,12 @@
       "2026-12-31",
       "2027-01-01"
     ],
-    "schedule": "Al aire libre en la plaza hasta Reyes (6 de enero), también el 31 de diciembre y el 1 de enero. Confirmá en la fuente.",
+    "schedule": "Al aire libre en la plaza. La Ciudad anuncia la Navidad en las calles hasta Reyes (6 de enero). Confirmá en la fuente.",
     "fuenteFechas": "https://buenosaires.gob.ar/noticias/la-navidad-ilumino-el-obelisco-y-puso-en-marcha-un-mes-de-celebraciones-en-la-ciudad-mas",
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad",
     "sourceName": "Turismo de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "cur-misa-navidad-catedral-2026",

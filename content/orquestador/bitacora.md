@@ -3,6 +3,25 @@
 Lo más nuevo arriba. Cada entrada: estado general, qué se despachó a quién, qué se verificó (con el número), la
 mejora del día y lo que queda a verificar. Rol: `.claude/agents/orquestador.md`.
 
+## Orquestador (25/12/2026 11:30) · corrida completa (viernes: contenido)
+
+**Estado: 🟡** (0 rojos en el parte; encontré 1 falla real en Threads que el parte daba como amarillo y la arreglé con test).
+
+- **Verificado de ayer:** alarma #78 (CI) cerrada; solo queda #63 (resumen semanal), que se cierra el lunes 28/12. La agenda del 25/12 con checkout liviano tardó **14 min** (06:45 UTC, manual) y **13 min** (14:11 UTC, cron), por debajo del tope de 25 min. El «gratis» del árbol del Obelisco → `curador-agenda`: ni Turismo BA ni la nota de la Ciudad lo dicen, así que **se lo sacó** (regla de verdad). Fin 6/1 sostenido por «hasta Reyes», sin fecha de desarme. Cronograma oficial de Año Nuevo: **todavía no publicado** (se relee el 29-30/12).
+- **Sitio:** 376 ms la más lenta, 1825 planes, guardián 2000 páginas sin problemas, cola de 24 h completa y validada, Pinterest 🟢. `/agenda/carnaval` en noindex es a propósito (fecha que todavía no toca: «noindex, follow»).
+- **🟡→ arreglo propio: Threads 70 % en hora** (18-24/12, la peor red, al borde del rojo). Con `puntualidad.mjs` vi 7 turnos «⊘ repetido», 5 de ellos piezas a `/agenda/navidad`: `claveThreads` trataba las páginas de fecha especial como un plan (clave por URL, 7 días), así que la pieza 22-3 bloqueó 23-3, 24 y 24-6 en Nochebuena. La semana que viene iba a pasar lo mismo con `/agenda/ano-nuevo`. Ahora las fechas especiales (`FECHAS`), los meses, `/barrios/<b>` y `/hoy/<b>` son listas: se repiten por texto, no por URL. Test nuevo en `threads.test.ts` (28 en verde).
+- **Control del viernes (contenido), 5 fichas al azar:** *El reverso de la memoria* (El Extranjero) y *La Previa de los Jueves* (Mapa Milonguero 2026): fuente viva y confirmada, solo se refrescó la fecha. **Saigón Noodle Bar**: fuente Instagram, foto ilustrativa de su categoría, texto limpio. **Guía de jazz en vivo**: actualizada el 13/12, sin relleno. **Escapada Uribelarrea**: fuentes vivas, pero con 4 frases sin respaldo («favoritos para un domingo largo de asado», «casas de ladrillo», «el domingo es el día más lindo», «picnic») → `curador-escapadas`, **corregido**: se sacaron las 4 frases o se ajustaron a lo que dice la fuente (Canal 26 y iProfesional). Además sumó **Gouin** (Carmen de Areco, 170 km, 125 min), con foto ilustrativa porque Commons devolvió 429: la foto propia queda pendiente.
+- **Mediciones vencidas → `analista-seo-geo`, cerradas:** fichas terminadas (#14) ✅ (37 fichas, 3.642 impr. y 46 clics en 28 días; va a learnings); Colón EN (#11) y Bib Gourmand EN (#20) ❌ (sin filas en Search Console ni GA4). P2 ❌ (7 WhatsApp contra 10) y P4 ❌ (12 personas desde redes contra 25); el ciclo lo cierra `semanal.mjs` el 28/12.
+- **Amarillos anotados:** redes → web ▼ 56 % (12 sesiones, semana de fiestas; P4 tampoco llegó): se mira en la retro del domingo 27/12. Robot 432x984: sigue en 4 sesiones, no se filtra. Meta del mes: 735 de 2000, proyección 1043.
+
+- **Check:** `npm run check` en verde al tercer intento. El primero frenó por el contador de Escapadas (71 → 72 con Gouin) y por 1 error de tipos de mi cambio en `threads.mjs`; el segundo, por ortografía («sumale», voseo, y el dominio «economiasustentable», sumados al diccionario).
+
+**Mejora del día (M-2512):** Threads a horario en la semana de Año Nuevo (arreglo de arriba). Meta: ≥ 85 % en hora y 0 «repetido» en listas del 26/12 al 01/01 (`experimentos.json`, lectura el 02/01). **Además, SEO** (`analista-seo-geo`): `/blog/playas-y-rios-cerca-de-buenos-aires` (179 impr., 1 clic, CTR 0,6 %, pos. 11,8) con título «Playas cerca de Buenos Aires: adónde ir por el día o el finde» y descripción nueva. Meta: CTR ≥ 1,5 % y ≥ 3 clics (`S-2512-playas-titulo`, 01/01).
+
+**A verificar (23:30 y mañana):** que Threads salga en los turnos de hoy y de mañana que linkean listas (sin «⊘ repetido» en `puntualidad.mjs`); la foto propia de Gouin; los planes del 26 y 27/12 de la Casa de la Cultura y Colón Fábrica (nota «imperdibles» de la Ciudad, que el curador dejó anotada); el cronograma de Año Nuevo el 29-30/12.
+
+Nada nuevo para el dueño. Saqué de `pendientes-dueno.md` el pedido viejo del 18/12 (ok a los videos de ese día): está vencido, y desde el 22/12 `moldes-auto` arma los videos y la cola sale completa.
+
 ## Orquestador (24/12/2026 11:30) · corrida completa (jueves: medición)
 
 **Estado: 🔴 → 🟡** (2 rojos reales resueltos con arreglo y test; el rojo de Google es dato viejo de Search Console).

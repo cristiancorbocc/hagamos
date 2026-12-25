@@ -16,14 +16,6 @@ copiar y dónde pegarlo, y cómo saber que salió bien. Los comandos van con la 
   `2. \`node scripts/social/cobertura.mjs` y, justo arriba, pegá la línea «1 bis. PASO 0 …» de la sección de redes de
   `docs/RUTINAS_NUBE.md`; 4) tocá **Guardar**. Salió bien si después de la corrida siguiente la primera línea de
   `content/social/datos/informe.md` dice la fecha de ese día.
-- 👤 **Che, falta tu ok a los videos de hoy que esperan revisión** (18/12/2026; reemplaza el pedido de moldes del
-  16/12: desde hoy los arma solo `moldes-auto.yml`, gracias). A las 11:37 la cola del viernes tenía 08:00 (salió 10:16,
-  138 min tarde), 18:30 Galería Güemes y el largo de YouTube; **12:30, 15:30, 20:30 y 22:00 seguían sin pieza** y el
-  sábado 08:00 también. Un turno sin tu ok queda vacío (tu regla). Lo que propongo: que la rutina de redes escriba los
-  archivos de contenido un día antes (próximo paso de ESTADO) así el ok lo das la noche anterior y no a la hora del
-  turno. Paso a paso para hoy: 1) en GitHub entrá a `remotion/moldes/auto/salida/` y abrí cada `2026-12-18….hoja.jpg`
-  y su `.mp4`; 2) en tu sesión de Claude Code en la compu decí «ok al video 2026-12-18-X» (o qué cambiar); 3) salió
-  bien si en GitHub → `content/social/cola/` aparece `2026-12-18-X.json` antes de la hora del turno.
 - 👤 **Che, faltan las destacadas de Instagram con Albus** (11/12/2026). Son la vidriera del perfil para quien llega
   por un reel. Instagram no deja crearlas por la API y vos elegiste armarlas desde la app (DECISIONS 11/12). Tapas:
   `content/social/presentacion/albus/destacadas/` (Qué es, Hoy, Gratis, Barrios, Historias, Escapadas). Paso a paso:

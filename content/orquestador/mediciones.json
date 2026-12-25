@@ -24,16 +24,16 @@
       "fecha": "2026-12-25",
       "que": "Fichas vencidas (#14), Teatro Colón EN (#11), Bib Gourmand EN (#20)",
       "como": "Search Console / Analytics",
-      "hecha": false,
-      "resultado": null
+      "hecha": true,
+      "resultado": "25/12 (Search Console 25/11 a 23/12 y GA4 28 días). #14 fichas vencidas: FUNCIONÓ, queda como estándar. Antes (09/12): /agenda/tba-1t1ckhb 124 impresiones, 0 clics y 404. Hoy 37 fichas terminadas abiertas suman 3.642 impresiones y 46 clics (la ventana incluye días en que seguían vigentes; no hay evento que mida «Lo que sigue»). #11 Teatro Colón EN: sin efecto medible (no figura en las 200 páginas de Search Console, ni en las 60 páginas ni en las 30 entradas de GA4; no hay línea base de impresiones); se deja como está. #20 Bib Gourmand EN: no funcionó (sin filas en Search Console ni en GA4; la versión en español tiene 118 impresiones, 5 clics, posición 9, y 4 sesiones de entrada); se deja, sin más trabajo en la inglesa."
     },
     {
       "id": "pruebas-p2-p4",
       "fecha": "2026-12-25",
       "que": "Pruebas P2 y P4 del ciclo semanal",
       "como": "content/experimentos.json y Search Console / Analytics",
-      "hecha": false,
-      "resultado": null
+      "hecha": true,
+      "resultado": "25/12: ninguna pasa, no se hacen estándar. P2 (compartir_whatsapp): 7 en 28 días contra umbral 10 (18/12: 6). P4 (personas desde redes por semana, N3): 12 en los últimos 7 días contra umbral 25 (base 10; 27 en la semana anterior), y solo 1 pieza identificada con personas (se pedían 3; 37 de 38 sin pieza, 31 por bio o perfil). Las dos ya se habían repetido una vez: el ciclo semanal del lunes 28/12 las cierra con ese criterio. El botón y el cierre con link quedan como están."
     },
     {
       "id": "google-fechas-1",

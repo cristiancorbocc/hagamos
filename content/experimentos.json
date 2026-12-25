@@ -1,22 +1,102 @@
 {
   "nota": "Registro único de experimentos de Che, hagamos (12/12/2026, hallazgo LOOP-05). Todo experimento nuevo entra acá con hipótesis, métrica, fuente, línea base (null si no hay dato), umbral, fecha de inicio y de lectura; al cerrarlo se escribe la decisión. Lo evalúa scripts/experimentos.mjs (propone el estado, no lo escribe) y deja content/experimentos.md. Las pruebas P1 a P5 viven en context/ciclo-semanal.json (las cierra semanal.mjs cada lunes): acá solo se apuntan. Tipos: src/domain/experimentos.ts. Estados: abierto, gano, perdio, sin_datos. Los umbrales con fijado_12_12 no los tenía el experimento y se pusieron al migrar.",
   "experimentos": [
-    {"id": "M-2012-experimentos-sin-ceguera", "area": "medicion", "titulo": "El registro de experimentos lee las páginas y búsquedas de pocas impresiones", "hipotesis": "Si ga-report.mjs guarda las filas de Search Console de los experimentos abiertos que quedan fuera del top 200, los experimentos de SEO dejan de quedar sin datos y se pueden cerrar con decisión a tiempo.", "metrica": {"tipo": "manual", "como": "content/experimentos.md: experimentos de SEO con «Search Console no trae …» en la columna del dato"}, "fuente": "content/analytics/latest.json → searchConsole.seguidas; content/experimentos.md", "linea_base": {"valor": 5, "nota": "5 experimentos de SEO decían «Search Console no trae …» el 20/12 (M-1010, M-1111, M-1212, S-0612-guia-pareja, S-0612-penon-aguila); 12 sin datos en total"}, "umbral": {"texto": "0 experimentos con «Search Console no trae …» por falta de fila (los que sigan sin fila tienen 0 impresiones de verdad en 5000 filas)"}, "inicio": "2026-12-20", "lectura": "2026-12-23", "estado": "abierto", "decision": null, "origen": "content/orquestador/mejoras.md (20/12)"},
-    { "id": "P1", "area": "seo", "ciclo": "P1", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
-    { "id": "P2", "area": "producto", "ciclo": "P2", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
-    { "id": "P3", "area": "redes", "ciclo": "P3", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
-    { "id": "P4", "area": "redes", "ciclo": "P4", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
-    { "id": "P5", "area": "redes", "ciclo": "P5", "metrica": { "tipo": "ciclo" }, "estado": "abierto", "decision": null, "origen": "context/ciclo-semanal.json" },
-
+    {
+      "id": "M-2012-experimentos-sin-ceguera",
+      "area": "medicion",
+      "titulo": "El registro de experimentos lee las páginas y búsquedas de pocas impresiones",
+      "hipotesis": "Si ga-report.mjs guarda las filas de Search Console de los experimentos abiertos que quedan fuera del top 200, los experimentos de SEO dejan de quedar sin datos y se pueden cerrar con decisión a tiempo.",
+      "metrica": {
+        "tipo": "manual",
+        "como": "content/experimentos.md: experimentos de SEO con «Search Console no trae …» en la columna del dato"
+      },
+      "fuente": "content/analytics/latest.json → searchConsole.seguidas; content/experimentos.md",
+      "linea_base": {
+        "valor": 5,
+        "nota": "5 experimentos de SEO decían «Search Console no trae …» el 20/12 (M-1010, M-1111, M-1212, S-0612-guia-pareja, S-0612-penon-aguila); 12 sin datos en total"
+      },
+      "umbral": {
+        "texto": "0 experimentos con «Search Console no trae …» por falta de fila (los que sigan sin fila tienen 0 impresiones de verdad en 5000 filas)"
+      },
+      "inicio": "2026-12-20",
+      "lectura": "2026-12-23",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (20/12)"
+    },
+    {
+      "id": "P1",
+      "area": "seo",
+      "ciclo": "P1",
+      "metrica": {
+        "tipo": "ciclo"
+      },
+      "estado": "abierto",
+      "decision": null,
+      "origen": "context/ciclo-semanal.json"
+    },
+    {
+      "id": "P2",
+      "area": "producto",
+      "ciclo": "P2",
+      "metrica": {
+        "tipo": "ciclo"
+      },
+      "estado": "abierto",
+      "decision": null,
+      "origen": "context/ciclo-semanal.json"
+    },
+    {
+      "id": "P3",
+      "area": "redes",
+      "ciclo": "P3",
+      "metrica": {
+        "tipo": "ciclo"
+      },
+      "estado": "abierto",
+      "decision": null,
+      "origen": "context/ciclo-semanal.json"
+    },
+    {
+      "id": "P4",
+      "area": "redes",
+      "ciclo": "P4",
+      "metrica": {
+        "tipo": "ciclo"
+      },
+      "estado": "abierto",
+      "decision": null,
+      "origen": "context/ciclo-semanal.json"
+    },
+    {
+      "id": "P5",
+      "area": "redes",
+      "ciclo": "P5",
+      "metrica": {
+        "tipo": "ciclo"
+      },
+      "estado": "abierto",
+      "decision": null,
+      "origen": "context/ciclo-semanal.json"
+    },
     {
       "id": "M-0812-redes-por-pieza",
       "area": "medicion",
       "titulo": "Redes al sitio con la pieza en la URL (utm_content en todas las redes)",
       "hipotesis": "Con utm_source, utm_medium=social y utm_content=<pieza> en todos los links, se sabe qué pieza trae a cada persona.",
-      "metrica": { "tipo": "social_pieza_pct", "op": ">=", "valor": 80 },
+      "metrica": {
+        "tipo": "social_pieza_pct",
+        "op": ">=",
+        "valor": 80
+      },
       "fuente": "content/analytics/latest.json → social.rows (sesiones con content / sesiones desde redes); scripts/social/por-pieza.mjs",
-      "linea_base": { "valor": 0, "nota": "Orquestador 08/12: UTM solo en Facebook y en las historias de IG, sin la pieza; 3 de 166 sesiones desde Argentina eran de redes y no se sabía cuál. Orquestador 15/12: a la lectura había solo 3 sesiones desde redes (33 %), sin muestra para decidir: se extiende una semana" },
-      "umbral": { "texto": "La pieza figura en 80 % o más de las sesiones desde redes" },
+      "linea_base": {
+        "valor": 0,
+        "nota": "Orquestador 08/12: UTM solo en Facebook y en las historias de IG, sin la pieza; 3 de 166 sesiones desde Argentina eran de redes y no se sabía cuál. Orquestador 15/12: a la lectura había solo 3 sesiones desde redes (33 %), sin muestra para decidir: se extiende una semana"
+      },
+      "umbral": {
+        "texto": "La pieza figura en 80 % o más de las sesiones desde redes"
+      },
       "inicio": "2026-12-08",
       "lectura": "2026-12-22",
       "estado": "abierto",
@@ -28,10 +108,19 @@
       "area": "medicion",
       "titulo": "Citas en IAs: % de 20 preguntas fijas donde ChatGPT, Copilot, Perplexity, Gemini o Google AI Overviews nos nombran",
       "hipotesis": "Con respuestas directas de 40 a 60 palabras, tablas y fechas de verificación en las guías, las IAs empiezan a nombrarnos o linkearnos en preguntas de planes en Buenos Aires.",
-      "metrica": { "tipo": "manual", "fuente": "content/geo/citas.json (node scripts/geo/citas.mjs --sumar) → meses → pct_preguntas_citadas; preguntas en content/geo/preguntas.json" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "content/geo/citas.json (node scripts/geo/citas.mjs --sumar) → meses → pct_preguntas_citadas; preguntas en content/geo/preguntas.json"
+      },
       "fuente": "content/geo/citas-AAAA-MM-DD.md, anotado a mano o por la rutina SEO/GEO (docs/SEO_GEO.md §7)",
-      "linea_base": { "valor": null, "nota": "primera medición 14/12" },
-      "umbral": { "texto": "Enero 2027: al menos 10 % de las 20 preguntas con una cita (nombre o link) en alguna IA, o subir 5 puntos sobre la primera medición si esa ya fue 10 % o más", "fijado_12_12": true },
+      "linea_base": {
+        "valor": null,
+        "nota": "primera medición 14/12"
+      },
+      "umbral": {
+        "texto": "Enero 2027: al menos 10 % de las 20 preguntas con una cita (nombre o link) en alguna IA, o subir 5 puntos sobre la primera medición si esa ya fue 10 % o más",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-14",
       "lectura": "2027-01-01",
       "estado": "abierto",
@@ -46,14 +135,38 @@
       "metrica": {
         "tipo": "gsc_checks",
         "checks": [
-          { "tipo": "pagina", "match": "/agenda/feriado-8-de-diciembre", "campo": "ctr", "op": ">=", "valor": 4, "nota": "la guía del finde largo del 8/12" },
-          { "tipo": "pagina", "match": "/agenda/navidad", "campo": "position", "op": "<=", "valor": 10 },
-          { "tipo": "pagina", "match": "/agenda/fin-de-ano", "campo": "position", "op": "<=", "valor": 10 }
+          {
+            "tipo": "pagina",
+            "match": "/agenda/feriado-8-de-diciembre",
+            "campo": "ctr",
+            "op": ">=",
+            "valor": 4,
+            "nota": "la guía del finde largo del 8/12"
+          },
+          {
+            "tipo": "pagina",
+            "match": "/agenda/navidad",
+            "campo": "position",
+            "op": "<=",
+            "valor": 10
+          },
+          {
+            "tipo": "pagina",
+            "match": "/agenda/fin-de-ano",
+            "campo": "position",
+            "op": "<=",
+            "valor": 10
+          }
         ]
       },
       "fuente": "content/analytics/latest.json → searchConsole.pages (CTR en %, posición media)",
-      "linea_base": { "valor": 1.6, "nota": "CTR 1,6 % en pos. 9,1 de la guía del finde largo (orquestador 09/12); sin línea base para navidad y fin-de-ano" },
-      "umbral": { "texto": "CTR de la guía del 8/12 de 1,6 % a 4 % o más y /agenda/navidad y /agenda/fin-de-ano en posición 10 o mejor" },
+      "linea_base": {
+        "valor": 1.6,
+        "nota": "CTR 1,6 % en pos. 9,1 de la guía del finde largo (orquestador 09/12); sin línea base para navidad y fin-de-ano"
+      },
+      "umbral": {
+        "texto": "CTR de la guía del 8/12 de 1,6 % a 4 % o más y /agenda/navidad y /agenda/fin-de-ano en posición 10 o mejor"
+      },
       "inicio": "2026-12-09",
       "lectura": "2026-12-16",
       "estado": "gano",
@@ -67,13 +180,32 @@
       "hipotesis": "La guía en inglés con hreflang trae turistas en temporada alta que hoy no llegan (Bing e IAs siguen en 0 sesiones).",
       "metrica": {
         "tipo": "gsc_checks",
-        "checks": [{ "tipo": "consultas", "match": ["christmas", "new year", "nochevieja", "new years"], "campo": "impressions", "op": ">=", "valor": 50 }]
+        "checks": [
+          {
+            "tipo": "consultas",
+            "match": [
+              "christmas",
+              "new year",
+              "nochevieja",
+              "new years"
+            ],
+            "campo": "impressions",
+            "op": ">=",
+            "valor": 50
+          }
+        ]
       },
       "fuente": "content/analytics/latest.json → searchConsole.queries; las 5 sesiones de Google a esas páginas se confirman en GA4 (landings)",
-      "linea_base": { "valor": null, "nota": "sin línea base: no había páginas en inglés de fechas antes del 11/12" },
-      "umbral": { "texto": "50 impresiones o más en Search Console para búsquedas en inglés de Navidad o Año Nuevo en Buenos Aires y 5 sesiones o más de Google a esas páginas" },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: no había páginas en inglés de fechas antes del 11/12"
+      },
+      "umbral": {
+        "texto": "50 impresiones o más en Search Console para búsquedas en inglés de Navidad o Año Nuevo en Buenos Aires y 5 sesiones o más de Google a esas páginas"
+      },
       "inicio": "2026-12-11",
-      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
+      "lectura": "2026-12-23",
+      "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (10/12), content/seo/prioridades.md tarea 5"
@@ -86,12 +218,27 @@
       "metrica": {
         "tipo": "gsc_checks",
         "checks": [
-          { "tipo": "pagina", "match": ["/agenda/cur-margarita-en-vivo-campo-de-polo", "/agenda/cur-concierto-de-navidad-floralis-2026"], "campo": "clicks", "op": ">=", "valor": 4, "nota": "total de las 2 fichas" }
+          {
+            "tipo": "pagina",
+            "match": [
+              "/agenda/cur-margarita-en-vivo-campo-de-polo",
+              "/agenda/cur-concierto-de-navidad-floralis-2026"
+            ],
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 4,
+            "nota": "total de las 2 fichas"
+          }
         ]
       },
       "fuente": "content/analytics/latest.json → searchConsole.pages",
-      "linea_base": { "valor": 1, "nota": "Margarita 80 impr., 0 clics, pos. 9,7; Floralis 67 impr., 1 clic, pos. 7,9 (Search Console hasta el 11/12; orquestador 13/12)" },
-      "umbral": { "texto": "4 clics o más en total en esas 2 fichas" },
+      "linea_base": {
+        "valor": 1,
+        "nota": "Margarita 80 impr., 0 clics, pos. 9,7; Floralis 67 impr., 1 clic, pos. 7,9 (Search Console hasta el 11/12; orquestador 13/12)"
+      },
+      "umbral": {
+        "texto": "4 clics o más en total en esas 2 fichas"
+      },
       "inicio": "2026-12-13",
       "lectura": "2026-12-20",
       "estado": "perdio",
@@ -106,14 +253,31 @@
       "metrica": {
         "tipo": "gsc_checks",
         "checks": [
-          { "tipo": "pagina", "match": ["/lugares/lacade", "/lugares/al-fondo-bar", "/agenda/cur-generacion-festival-de-streamers-ba-ferial"], "campo": "clicks", "op": ">=", "valor": 3, "nota": "total de las 3 páginas" }
+          {
+            "tipo": "pagina",
+            "match": [
+              "/lugares/lacade",
+              "/lugares/al-fondo-bar",
+              "/agenda/cur-generacion-festival-de-streamers-ba-ferial"
+            ],
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 3,
+            "nota": "total de las 3 páginas"
+          }
         ]
       },
       "fuente": "content/analytics/latest.json → searchConsole.pages",
-      "linea_base": { "valor": 0, "nota": "0 clics con 16, 15 y 56 impresiones (orquestador 11/12)" },
-      "umbral": { "texto": "3 clics o más en total en esas 3 páginas (y CTR mayor a 0 en cada una: se mira a mano en Search Console)" },
+      "linea_base": {
+        "valor": 0,
+        "nota": "0 clics con 16, 15 y 56 impresiones (orquestador 11/12)"
+      },
+      "umbral": {
+        "texto": "3 clics o más en total en esas 3 páginas (y CTR mayor a 0 en cada una: se mira a mano en Search Console)"
+      },
       "inicio": "2026-12-11",
-      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
+      "lectura": "2026-12-23",
+      "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "perdio",
       "decision": "Perdió (23/12/2026, Search Console 23/11 a 21/12): 0 clics en las 3 páginas (Al Fondo 343 impr. pos. 8,5; Lacadé 247 impr. pos. 8,3; streamers 412 impr. pos. 9,4). No se hacen más títulos para fichas que se buscan por su nombre (SA-09).",
       "origen": "content/orquestador/mejoras.md (11/12), content/seo/prioridades.md tarea 10"
@@ -126,15 +290,33 @@
       "metrica": {
         "tipo": "gsc_checks",
         "checks": [
-          { "tipo": "consultas", "match": "hormiga negra", "campo": "position", "op": "<=", "valor": 9.9 },
-          { "tipo": "consultas", "match": "hormiga negra", "campo": "clicks", "op": ">=", "valor": 3 }
+          {
+            "tipo": "consultas",
+            "match": "hormiga negra",
+            "campo": "position",
+            "op": "<=",
+            "valor": 9.9
+          },
+          {
+            "tipo": "consultas",
+            "match": "hormiga negra",
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 3
+          }
         ]
       },
       "fuente": "content/analytics/latest.json → searchConsole.queries (4 búsquedas de la marca)",
-      "linea_base": { "valor": 11.7, "nota": "pos. 10 a 11,7 con 133 impresiones y 0 clics en 4 búsquedas (orquestador 12/12)" },
-      "umbral": { "texto": "Posición media menor que 10 y 3 clics o más en esas 4 búsquedas" },
+      "linea_base": {
+        "valor": 11.7,
+        "nota": "pos. 10 a 11,7 con 133 impresiones y 0 clics en 4 búsquedas (orquestador 12/12)"
+      },
+      "umbral": {
+        "texto": "Posición media menor que 10 y 3 clics o más en esas 4 búsquedas"
+      },
       "inicio": "2026-12-12",
-      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
+      "lectura": "2026-12-23",
+      "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (12/12), content/seo/prioridades.md tarea 12"
@@ -144,12 +326,30 @@
       "area": "seo",
       "titulo": "Otra variante de título en la guía de pareja",
       "hipotesis": "El título nuevo (06/12) saca a la guía \"qué hacer en pareja\" del puesto 66 de Google.",
-      "metrica": { "tipo": "gsc_checks", "checks": [{ "tipo": "pagina", "match": "/blog/que-hacer-en-pareja-en-buenos-aires", "campo": "position", "op": "<=", "valor": 50 }] },
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          {
+            "tipo": "pagina",
+            "match": "/blog/que-hacer-en-pareja-en-buenos-aires",
+            "campo": "position",
+            "op": "<=",
+            "valor": 50
+          }
+        ]
+      },
       "fuente": "content/analytics/latest.json → searchConsole.pages",
-      "linea_base": { "valor": 66.7, "nota": "pos. 66,7 en la búsqueda \"planes en pareja\" (prioridades SEO, tarea 7)" },
-      "umbral": { "texto": "Posición media 50 o mejor (umbral fijado 12/12)", "fijado_12_12": true },
+      "linea_base": {
+        "valor": 66.7,
+        "nota": "pos. 66,7 en la búsqueda \"planes en pareja\" (prioridades SEO, tarea 7)"
+      },
+      "umbral": {
+        "texto": "Posición media 50 o mejor (umbral fijado 12/12)",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-06",
-      "lectura": "2026-12-23", "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
+      "lectura": "2026-12-23",
+      "nota_lectura": "Corrida al 23/12 (orquestador 20/12/2026): Search Console se guardaba con tope de 200 filas (corte en ~32 impresiones) y esto quedaba afuera; desde el 21/12 ga-report.mjs guarda las filas de los experimentos abiertos en searchConsole.seguidas.",
       "estado": "abierto",
       "decision": null,
       "origen": "content/seo/prioridades.md tarea 7"
@@ -162,13 +362,31 @@
       "metrica": {
         "tipo": "gsc_checks",
         "checks": [
-          { "tipo": "pagina", "match": "/lugares/cafe-plaza-caballito", "campo": "position", "op": "<=", "valor": 8 },
-          { "tipo": "pagina", "match": "/lugares/cafe-plaza-caballito", "campo": "clicks", "op": ">=", "valor": 2 }
+          {
+            "tipo": "pagina",
+            "match": "/lugares/cafe-plaza-caballito",
+            "campo": "position",
+            "op": "<=",
+            "valor": 8
+          },
+          {
+            "tipo": "pagina",
+            "match": "/lugares/cafe-plaza-caballito",
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 2
+          }
         ]
       },
       "fuente": "content/analytics/latest.json → searchConsole.pages",
-      "linea_base": { "valor": 9.2, "nota": "Café Plaza: pos. 9,2 con 49 impresiones y 1 clic; Acuario Bar: pos. 7 con 2 impresiones (no entra en el top de Search Console)" },
-      "umbral": { "texto": "Café Plaza en posición 8 o mejor y 2 clics o más (umbral fijado 12/12); Acuario Bar tiene muy pocas impresiones: se mira a mano", "fijado_12_12": true },
+      "linea_base": {
+        "valor": 9.2,
+        "nota": "Café Plaza: pos. 9,2 con 49 impresiones y 1 clic; Acuario Bar: pos. 7 con 2 impresiones (no entra en el top de Search Console)"
+      },
+      "umbral": {
+        "texto": "Café Plaza en posición 8 o mejor y 2 clics o más (umbral fijado 12/12); Acuario Bar tiene muy pocas impresiones: se mira a mano",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-09",
       "lectura": "2026-12-23",
       "estado": "abierto",
@@ -180,10 +398,30 @@
       "area": "seo",
       "titulo": "Quick win del 08/12 en el Peñón del Águila",
       "hipotesis": "El título y la descripción nuevos mejoran la posición de las búsquedas del Peñón del Águila.",
-      "metrica": { "tipo": "gsc_checks", "checks": [{ "tipo": "consultas", "match": ["peñón del águila", "penon del aguila"], "campo": "position", "op": "<=", "valor": 9.9 }] },
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          {
+            "tipo": "consultas",
+            "match": [
+              "peñón del águila",
+              "penon del aguila"
+            ],
+            "campo": "position",
+            "op": "<=",
+            "valor": 9.9
+          }
+        ]
+      },
       "fuente": "content/analytics/latest.json → searchConsole.queries",
-      "linea_base": { "valor": null, "nota": "sin línea base: prioridades SEO no anotó la posición del Peñón del Águila antes del cambio" },
-      "umbral": { "texto": "Posición media menor que 10 (umbral fijado 12/12)", "fijado_12_12": true },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: prioridades SEO no anotó la posición del Peñón del Águila antes del cambio"
+      },
+      "umbral": {
+        "texto": "Posición media menor que 10 (umbral fijado 12/12)",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-08",
       "lectura": "2026-12-22",
       "estado": "abierto",
@@ -195,10 +433,18 @@
       "area": "seo",
       "titulo": "Páginas de fechas (Nochebuena, Navidad, 31/12, Año Nuevo, Reyes): sesiones de Google en su día",
       "hipotesis": "Cada página de fecha trae tanto como el feriado del 8/12 (74 sesiones de Google en los dos días previos y en su día).",
-      "metrica": { "tipo": "manual", "fuente": "GA4: sessionSource = google y landingPage = cada página, por fecha (el 26/12 las del 24 y 25; el 02/01 las del 31 y 1/1; el 07/01 Reyes). latest.json no trae ese cruce" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "GA4: sessionSource = google y landingPage = cada página, por fecha (el 26/12 las del 24 y 25; el 02/01 las del 31 y 1/1; el 07/01 Reyes). latest.json no trae ese cruce"
+      },
       "fuente": "GA4 (sesiones de Google por página y día) y Search Console por URL",
-      "linea_base": { "valor": 74, "nota": "/agenda/feriado-8-de-diciembre: 74 sesiones de Google del 06 al 08/12 (GA4 al 09/12)" },
-      "umbral": { "texto": "74 sesiones o más de Google por página en los tres días" },
+      "linea_base": {
+        "valor": 74,
+        "nota": "/agenda/feriado-8-de-diciembre: 74 sesiones de Google del 06 al 08/12 (GA4 al 09/12)"
+      },
+      "umbral": {
+        "texto": "74 sesiones o más de Google por página en los tres días"
+      },
       "inicio": "2026-12-09",
       "lectura": "2026-12-26",
       "estado": "abierto",
@@ -210,10 +456,19 @@
       "area": "redes",
       "titulo": "Prueba A/B del flujo nuevo: pieza 05/12 08:00 \"Sábado sin gastar\" (3 parques gratis)",
       "hipotesis": "Con el gancho de lugar y momento, foto de portada distinta de las placas y un dato nuevo por placa, la pieza B trae más vistas que lo que sale normalmente.",
-      "metrica": { "tipo": "manual", "fuente": "vistas de la pieza 2026-12-05-3 en content/social/datos/{tiktok,instagram,youtube}.json (se cruzan por título; no hay cálculo automático) contra el promedio de las piezas de la semana en content/social/postmortem.md" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "vistas de la pieza 2026-12-05-3 en content/social/datos/{tiktok,instagram,youtube}.json (se cruzan por título; no hay cálculo automático) contra el promedio de las piezas de la semana en content/social/postmortem.md"
+      },
       "fuente": "content/social/datos/*.json y content/social/postmortem.md",
-      "linea_base": { "valor": null, "nota": "sin línea base: el archivo del A/B no anotó el número de la versión A ni el promedio de referencia" },
-      "umbral": { "texto": "Vistas totales (TikTok, Instagram y YouTube) iguales o mayores al promedio de las piezas de esa semana (umbral fijado 12/12)", "fijado_12_12": true },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: el archivo del A/B no anotó el número de la versión A ni el promedio de referencia"
+      },
+      "umbral": {
+        "texto": "Vistas totales (TikTok, Instagram y YouTube) iguales o mayores al promedio de las piezas de esa semana (umbral fijado 12/12)",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-05",
       "lectura": "2026-12-07",
       "estado": "sin_datos",
@@ -225,10 +480,18 @@
       "area": "redes",
       "titulo": "Lab F17: pregunta binaria \"¿mate o café?\" con 2 planes por respuesta",
       "hipotesis": "Una pregunta binaria de costumbres porteñas con 2 planes por respuesta genera más comentarios que una lista.",
-      "metrica": { "tipo": "manual", "fuente": "comentarios por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del formato en la semana" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "comentarios por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del formato en la semana"
+      },
       "fuente": "content/social/datos/instagram.json y tiktok.json",
-      "linea_base": { "valor": null, "nota": "sin línea base: la bitácora no anotó la mediana de comentarios de las estrellas" },
-      "umbral": { "texto": "Mejor que la mediana de los formatos estrella en comentarios por 1.000 vistas, dos semanas seguidas (regla de context/format-evolution-log.md)" },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: la bitácora no anotó la mediana de comentarios de las estrellas"
+      },
+      "umbral": {
+        "texto": "Mejor que la mediana de los formatos estrella en comentarios por 1.000 vistas, dos semanas seguidas (regla de context/format-evolution-log.md)"
+      },
       "inicio": "2026-12-05",
       "lectura": "2026-12-14",
       "estado": "sin_datos",
@@ -240,10 +503,18 @@
       "area": "redes",
       "titulo": "Lab F18: tres fotos sin texto y el plan en la última",
       "hipotesis": "Tres fotos sin texto con el plan revelado en la última suben la retención por curiosidad.",
-      "metrica": { "tipo": "manual", "fuente": "retención media % (TikTok Studio / Instagram), mínimo 3 publicaciones del formato en la semana" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "retención media % (TikTok Studio / Instagram), mínimo 3 publicaciones del formato en la semana"
+      },
       "fuente": "TikTok Studio e Instagram Insights (a mano; los json de datos no traen retención)",
-      "linea_base": { "valor": null, "nota": "sin línea base: sin retención media anotada de los formatos estrella" },
-      "umbral": { "texto": "Retención mejor que la mediana de los formatos estrella, dos semanas seguidas (regla de context/format-evolution-log.md)" },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: sin retención media anotada de los formatos estrella"
+      },
+      "umbral": {
+        "texto": "Retención mejor que la mediana de los formatos estrella, dos semanas seguidas (regla de context/format-evolution-log.md)"
+      },
       "inicio": "2026-12-05",
       "lectura": "2026-12-14",
       "estado": "sin_datos",
@@ -255,10 +526,18 @@
       "area": "redes",
       "titulo": "Lab F19: consejos prácticos verificados (cómo llegar, qué llevar)",
       "hipotesis": "Los consejos prácticos verificados del sitio se guardan más que los planes.",
-      "metrica": { "tipo": "manual", "fuente": "guardados por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del formato en la semana" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "guardados por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del formato en la semana"
+      },
       "fuente": "content/social/datos/instagram.json y tiktok.json",
-      "linea_base": { "valor": null, "nota": "sin línea base: sin guardados por 1.000 vistas anotados de los formatos estrella" },
-      "umbral": { "texto": "Mejor que la mediana de los formatos estrella en guardados por 1.000 vistas, dos semanas seguidas (regla de context/format-evolution-log.md)" },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: sin guardados por 1.000 vistas anotados de los formatos estrella"
+      },
+      "umbral": {
+        "texto": "Mejor que la mediana de los formatos estrella en guardados por 1.000 vistas, dos semanas seguidas (regla de context/format-evolution-log.md)"
+      },
       "inicio": "2026-12-05",
       "lectura": "2026-12-14",
       "estado": "sin_datos",
@@ -270,10 +549,18 @@
       "area": "redes",
       "titulo": "Lab F20: responder en video a una pregunta real de un comentario",
       "hipotesis": "Responder en video a una pregunta real de un comentario genera más compartidos.",
-      "metrica": { "tipo": "manual", "fuente": "compartidos por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del formato en la semana" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "compartidos por 1.000 vistas en content/social/datos/{instagram,tiktok}.json, mínimo 3 publicaciones del formato en la semana"
+      },
       "fuente": "content/social/datos/instagram.json y tiktok.json",
-      "linea_base": { "valor": null, "nota": "sin línea base: sin compartidos por 1.000 vistas anotados de los formatos estrella" },
-      "umbral": { "texto": "Mejor que la mediana de los formatos estrella en compartidos por 1.000 vistas, dos semanas seguidas (regla de context/format-evolution-log.md)" },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: sin compartidos por 1.000 vistas anotados de los formatos estrella"
+      },
+      "umbral": {
+        "texto": "Mejor que la mediana de los formatos estrella en compartidos por 1.000 vistas, dos semanas seguidas (regla de context/format-evolution-log.md)"
+      },
       "inicio": "2026-12-05",
       "lectura": "2026-12-14",
       "estado": "sin_datos",
@@ -288,11 +575,25 @@
       "metrica": {
         "tipo": "gsc_checks",
         "impresionesMin": 50,
-        "checks": [{ "tipo": "pagina", "match": "/blog/bib-gourmand-buenos-aires", "campo": "position", "op": "<=", "valor": 15 }]
+        "checks": [
+          {
+            "tipo": "pagina",
+            "match": "/blog/bib-gourmand-buenos-aires",
+            "campo": "position",
+            "op": "<=",
+            "valor": 15
+          }
+        ]
       },
       "fuente": "content/analytics/latest.json → searchConsole.pages",
-      "linea_base": { "valor": null, "nota": "sin línea base: la guía se publicó el 10/12" },
-      "umbral": { "texto": "50 impresiones o más y posición 15 o mejor (umbral fijado 12/12)", "fijado_12_12": true },
+      "linea_base": {
+        "valor": null,
+        "nota": "sin línea base: la guía se publicó el 10/12"
+      },
+      "umbral": {
+        "texto": "50 impresiones o más y posición 15 o mejor (umbral fijado 12/12)",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-10",
       "lectura": "2026-12-24",
       "estado": "abierto",
@@ -304,10 +605,19 @@
       "area": "producto",
       "titulo": "Páginas de los findes de enero con planes confirmados por su fuente",
       "hipotesis": "Las páginas de findes de enero traen sesiones desde Google antes de las fechas.",
-      "metrica": { "tipo": "manual", "fuente": "GA4: sesiones de Google a las páginas de findes de enero (latest.json no trae el cruce por página y canal) y Search Console por URL" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "GA4: sesiones de Google a las páginas de findes de enero (latest.json no trae el cruce por página y canal) y Search Console por URL"
+      },
       "fuente": "GA4 y Search Console por URL",
-      "linea_base": { "valor": 0, "nota": "las páginas no existían antes del 11/12" },
-      "umbral": { "texto": "10 sesiones o más de Google en total a esas páginas en los 14 días (umbral fijado 12/12)", "fijado_12_12": true },
+      "linea_base": {
+        "valor": 0,
+        "nota": "las páginas no existían antes del 11/12"
+      },
+      "umbral": {
+        "texto": "10 sesiones o más de Google en total a esas páginas en los 14 días (umbral fijado 12/12)",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-11",
       "lectura": "2026-12-25",
       "estado": "abierto",
@@ -319,10 +629,21 @@
       "area": "producto",
       "titulo": "\"Nos vemos el 31\": invitación por WhatsApp desde la página de fin de año",
       "hipotesis": "La invitación lista para mandar por WhatsApp genera compartidos desde la página de fin de año.",
-      "metrica": { "tipo": "ga4_evento", "evento": "share", "op": ">=", "valor": 10 },
+      "metrica": {
+        "tipo": "ga4_evento",
+        "evento": "share",
+        "op": ">=",
+        "valor": 10
+      },
       "fuente": "content/analytics/latest.json → events (eventName = share, últimos 28 días)",
-      "linea_base": { "valor": 4, "nota": "4 eventos share en 28 días (latest.json del 12/12; incluye otros botones)" },
-      "umbral": { "texto": "10 eventos share o más en 28 días (umbral fijado 12/12)", "fijado_12_12": true },
+      "linea_base": {
+        "valor": 4,
+        "nota": "4 eventos share en 28 días (latest.json del 12/12; incluye otros botones)"
+      },
+      "umbral": {
+        "texto": "10 eventos share o más en 28 días (umbral fijado 12/12)",
+        "fijado_12_12": true
+      },
       "inicio": "2026-12-11",
       "lectura": "2026-12-25",
       "estado": "abierto",
@@ -334,10 +655,18 @@
       "area": "redes",
       "titulo": "Threads a horario: reintento en la misma corrida cuando rechaza la tarjeta del link",
       "hipotesis": "El atraso de Threads (~15 min) viene del error \"Invalid Link Attachment\" del primer intento; reintentar a los 30 y 60 s lo publica en su turno.",
-      "metrica": { "tipo": "manual", "fuente": "node scripts/social/puntualidad.mjs (Threads en hora, 15 al 21/12)" },
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "node scripts/social/puntualidad.mjs (Threads en hora, 15 al 21/12)"
+      },
       "fuente": "node scripts/social/puntualidad.mjs (Threads en hora, 15 al 21/12) y corridas de Redes en GitHub Actions",
-      "linea_base": { "valor": 76, "nota": "76 % en hora del 10 al 13/12 (parte del 14/12); 9 corridas de Redes en rojo por este error del 11 al 14/12" },
-      "umbral": { "texto": "Threads ≥ 95 % en hora del 15 al 21/12 y ninguna corrida de Redes en rojo por \"Invalid Link Attachment\"" },
+      "linea_base": {
+        "valor": 76,
+        "nota": "76 % en hora del 10 al 13/12 (parte del 14/12); 9 corridas de Redes en rojo por este error del 11 al 14/12"
+      },
+      "umbral": {
+        "texto": "Threads ≥ 95 % en hora del 15 al 21/12 y ninguna corrida de Redes en rojo por \"Invalid Link Attachment\""
+      },
       "inicio": "2026-12-14",
       "lectura": "2026-12-21",
       "estado": "abierto",
@@ -349,13 +678,35 @@
       "area": "seo",
       "titulo": "Fichas terminadas que Google ya muestra no se caen por el tope",
       "hipotesis": "Si dentro del tope de 40 fichas terminadas van primero las que tienen impresiones en Search Console, las URLs que Google conoce (final de polo, 1435 impr.) llevan a lo que sigue en vez de dar 404.",
-      "metrica": { "tipo": "gsc_checks", "checks": [
-        { "tipo": "pagina", "match": "/agenda/tba-qw6co2", "campo": "clicks", "op": ">=", "valor": 3, "nota": "final del Abierto de Polo, recuperada el 15/12" },
-        { "tipo": "pagina", "match": "/agenda/tba-1amf7xu", "campo": "clicks", "op": ">=", "valor": 3, "nota": "Fiesta La Mágica, recuperada el 15/12" }
-      ] },
+      "metrica": {
+        "tipo": "gsc_checks",
+        "checks": [
+          {
+            "tipo": "pagina",
+            "match": "/agenda/tba-qw6co2",
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 3,
+            "nota": "final del Abierto de Polo, recuperada el 15/12"
+          },
+          {
+            "tipo": "pagina",
+            "match": "/agenda/tba-1amf7xu",
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 3,
+            "nota": "Fiesta La Mágica, recuperada el 15/12"
+          }
+        ]
+      },
       "fuente": "content/analytics/latest.json → searchConsole.pages",
-      "linea_base": { "valor": 2, "nota": "2 clics cada una en 28 días (CTR 0,1 % y 0,5 %); desde el 13/12 fuera del build por el tope (iban a 404 con el próximo deploy)" },
-      "umbral": { "texto": "3 clics o más en cada una de las dos fichas recuperadas" },
+      "linea_base": {
+        "valor": 2,
+        "nota": "2 clics cada una en 28 días (CTR 0,1 % y 0,5 %); desde el 13/12 fuera del build por el tope (iban a 404 con el próximo deploy)"
+      },
+      "umbral": {
+        "texto": "3 clics o más en cada una de las dos fichas recuperadas"
+      },
       "inicio": "2026-12-15",
       "lectura": "2026-12-22",
       "estado": "abierto",
@@ -372,7 +723,13 @@
         "checks": [
           {
             "tipo": "consultas",
-            "match": ["que hacer hoy", "qué hacer hoy", "planes hoy", "agenda buenos aires hoy", "que hacer en buenos aires hoy"],
+            "match": [
+              "que hacer hoy",
+              "qué hacer hoy",
+              "planes hoy",
+              "agenda buenos aires hoy",
+              "que hacer en buenos aires hoy"
+            ],
             "campo": "impressions",
             "op": ">=",
             "valor": 30,
@@ -436,7 +793,12 @@
         "checks": [
           {
             "tipo": "pagina",
-            "match": ["/agenda/navidad", "/agenda/nochebuena", "/agenda/ano-nuevo", "/agenda/fin-de-ano"],
+            "match": [
+              "/agenda/navidad",
+              "/agenda/nochebuena",
+              "/agenda/ano-nuevo",
+              "/agenda/fin-de-ano"
+            ],
             "campo": "clicks",
             "op": ">=",
             "valor": 40,
@@ -581,6 +943,68 @@
       "estado": "abierto",
       "decision": null,
       "origen": "content/orquestador/mejoras.md (24/12/2026)"
+    },
+    {
+      "id": "S-2512-playas-titulo",
+      "area": "seo",
+      "titulo": "Título y descripción de la guía de playas cerca de Buenos Aires con la búsqueda al principio",
+      "hipotesis": "Con «Playas cerca de Buenos Aires» al principio del título, el día o el finde como promesa y 8 opciones con distancias en la descripción, sube el CTR de /blog/playas-y-rios-cerca-de-buenos-aires en la temporada de calor.",
+      "metrica": {
+        "tipo": "gsc_checks",
+        "impresionesMin": 100,
+        "checks": [
+          {
+            "tipo": "pagina",
+            "match": "/blog/playas-y-rios-cerca-de-buenos-aires",
+            "campo": "ctr",
+            "op": ">=",
+            "valor": 1.5
+          },
+          {
+            "tipo": "pagina",
+            "match": "/blog/playas-y-rios-cerca-de-buenos-aires",
+            "campo": "clicks",
+            "op": ">=",
+            "valor": 3
+          }
+        ]
+      },
+      "fuente": "content/analytics/latest.json → searchConsole.pages",
+      "linea_base": {
+        "valor": 0.6,
+        "nota": "Search Console 25/11 a 23/12: 179 impresiones, 1 clic, CTR 0,6 %, posición 11,8"
+      },
+      "umbral": {
+        "texto": "CTR ≥ 1,5 % y 3 clics o más en los 28 días (con 100 impresiones o más). A la lectura hay unos 5 días de datos con el título nuevo"
+      },
+      "inicio": "2026-12-25",
+      "lectura": "2027-01-01",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "despacho del orquestador (25/12/2026)"
+    },
+    {
+      "id": "M-2512-threads-listas",
+      "area": "redes",
+      "titulo": "Threads sale en los turnos que linkean una página de lista",
+      "hipotesis": "Si las fechas especiales, los meses, los barrios y /hoy/<barrio> se cuentan como listas (repetido por texto, no por URL), Threads deja de saltear turnos por «repetido» y sube la puntualidad en la semana de Año Nuevo.",
+      "metrica": {
+        "tipo": "manual",
+        "fuente": "node scripts/social/puntualidad.mjs (fila Threads, 26/12 al 01/01)"
+      },
+      "fuente": "puntualidad.mjs",
+      "linea_base": {
+        "valor": 70,
+        "nota": "18 al 24/12: Threads 70 % en hora (30 de 43); 7 turnos ⊘ repetido, 5 por /agenda/navidad (22-3 bloqueó 23-3, 24, 24-6…)"
+      },
+      "umbral": {
+        "texto": "Threads ≥ 85 % en hora y 0 ⊘ repetido en páginas de lista del 26/12 al 01/01"
+      },
+      "inicio": "2026-12-25",
+      "lectura": "2027-01-02",
+      "estado": "abierto",
+      "decision": null,
+      "origen": "content/orquestador/mejoras.md (25/12/2026)"
     }
   ]
 }

@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { createHash } from 'node:crypto';
 import { findSecrets } from '../security/gate.mjs';
 import { agendaConPagina, todayInBuenosAires } from '../../src/events/importer.ts';
+import { FECHAS } from '../../src/events/fechas.ts';
 import { cabeceraHilo, retomaTexto } from './feed-armonia.mjs';
 import { conUtm, linkMedido, medirLinks } from './link-medido.mjs';
 import { aplicar, conDestino, motivoDe } from './motivo-link.mjs';
@@ -359,13 +360,25 @@ export function vigencia(post, agenda, nowMs, hoy) {
 }
 
 // ---------- Repetidos ----------
+/** Fechas especiales (/agenda/navidad, /agenda/ano-nuevo…), meses (/agenda/enero-2027), barrios (/barrios/<b>) y
+ * /hoy/<barrio> son listas, no un plan: antes caían en la clave por URL y la página de Navidad frenó 5 turnos de
+ * Threads del 23 y 24/12/2026 por «repetido» (orquestador, 25/12/2026).
+ * @param {string} path
+ */
+const FECHAS_PATH = new Set(FECHAS.map((f) => `/agenda/${f.slug}`));
+const MES_PATH = /^\/agenda\/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)-\d{4}$/;
+export function esListaFija(/** @type {string} */ path) {
+  const p = path.replace(/\/$/, '');
+  return FECHAS_PATH.has(p) || MES_PATH.test(p) || /^\/(barrios|hoy)\/[a-z0-9-]+$/.test(p);
+}
+
 /** Clave de repetido: la URL del plan; en páginas de lista (agenda de hoy, gratis…), el texto.
  * @param {Post} post
  * @param {any} text
  */
 export function claveThreads(post, text) {
   const path = new URL(post.link).pathname;
-  if (HUB.test(path)) return `texto:${createHash('sha256').update(text).digest('hex').slice(0, 16)}`;
+  if (HUB.test(path) || esListaFija(path)) return `texto:${createHash('sha256').update(text).digest('hex').slice(0, 16)}`;
   return `url:${path.replace(/\/$/, '')}`;
 }
 /**

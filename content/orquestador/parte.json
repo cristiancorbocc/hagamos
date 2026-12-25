@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-25T02:45:42.454Z",
-  "fecha": "2026-12-24",
-  "hora": "23:45",
-  "general": "🔴",
+  "generadoEn": "2026-12-25T14:45:02.067Z",
+  "fecha": "2026-12-25",
+  "hora": "11:45",
+  "general": "🟡",
   "senales": [
     {
       "id": "agenda-robot",
@@ -118,28 +118,13 @@
     }
   ],
   "turnos": {
-    "estado": "🟡",
-    "vencidos": 6,
-    "problemas": [
-      {
-        "fecha": "2026-12-24",
-        "hora": "08:00",
-        "stem": "2026-12-24-3",
-        "grave": false,
-        "falta": "salió 13 min tarde (facebook, tiktok, youtube, threads)"
-      },
-      {
-        "fecha": "2026-12-24",
-        "hora": "12:30",
-        "stem": "2026-12-24",
-        "grave": false,
-        "falta": "salió 15 min tarde"
-      }
-    ]
+    "estado": "🟢",
+    "vencidos": 1,
+    "problemas": []
   },
   "puntualidad": {
     "estado": "🟡",
-    "nota": "17/12 al 23/12: 89 % en hora (194 de 219; Instagram 93 %, Facebook 93 %, TikTok (bandeja) 91 %, YouTube 94 %, Threads 72 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
+    "nota": "18/12 al 24/12: 83 % en hora (181 de 218; Instagram 81 %, Facebook 88 %, TikTok (bandeja) 86 %, YouTube 89 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`."
   },
   "cobertura": {
     "estado": "🟢",
@@ -152,38 +137,38 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 271 ms) · 1836 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 350 ms) · 1825 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
     "filas": [
       [
         "Sesiones (7 días)",
-        "256 (▲ 74 %)"
+        "293 (▲ 85 %)"
       ],
       [
         "Sesiones con interacción (7 días)",
-        "195 (▲ 97 %)"
+        "215 (▲ 97 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
-        "76 %"
+        "73 %"
       ],
       [
         "Permanencia promedio",
-        "159 s (▼ 47 %)"
+        "131 s (▼ 57 %)"
       ],
       [
         "Meta del mes",
-        "654 de 2000 (32.7 %) · ritmo 7 d 37/día · hace falta 169/día"
+        "735 de 2000 (36.8 %) · ritmo 7 d 44/día · hace falta 181/día"
       ],
       [
         "↳ Google",
-        "155 sesiones (▲ 87 %) · 55 s · rebote 18 %"
+        "169 sesiones (▲ 76 %) · 49 s · rebote 21 %"
       ],
       [
         "↳ Bing",
-        "8 sesiones · 14 s · rebote 63 %"
+        "6 sesiones (▲ 200 %) · 17 s · rebote 50 %"
       ],
       [
         "↳ Otros buscadores",
@@ -191,90 +176,92 @@
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "25 sesiones · 41 s · rebote 20 %"
+        "47 sesiones · 41 s · rebote 32 %"
       ],
       [
         "↳ Redes sociales",
-        "15 sesiones (▼ 44 %) · 236 s · rebote 13 %"
+        "12 sesiones (▼ 56 %) · 232 s · rebote 17 %"
       ],
       [
         "↳ Directo",
-        "49 sesiones (▲ 32 %) · 50 s · rebote 41 %"
+        "69 sesiones (▲ 109 %) · 42 s · rebote 52 %"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 950 contra 2000.",
-      "Redes sociales cayó 44 % contra la semana anterior.",
+      "Meta del mes fuera de ritmo: proyección 1043 contra 2000.",
+      "Redes sociales cayó 56 % contra la semana anterior.",
       "Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos, Buenos Aires): 4 sesiones, 0 % con interacción, 2 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md)."
     ]
   },
   "agenda": {
-    "estado": "🟡",
-    "nota": "1010 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 40",
+    "estado": "🟢",
+    "nota": "979 planes vigentes · Firecrawl: quedan 999 de 1000 hasta el 06/01 (81 por día) · gasto del período por quién: import-events 1, navegador 0 · lecturas gratis por el navegador propio: 42",
     "cuenta": {
-      "total": 1010,
-      "stand-up": 19,
-      "Exposición": 63,
-      "Otros": 25,
+      "total": 979,
+      "stand-up": 17,
+      "Exposición": 61,
+      "Otros": 19,
       "Paseo": 30,
-      "Música": 577,
+      "Música": 583,
       "Deporte": 3,
-      "Teatro": 135,
-      "Infantil": 20,
-      "Danza": 10,
-      "Fiesta": 96,
-      "Cine": 18,
-      "Gastronomía": 19,
+      "Teatro": 123,
+      "Infantil": 17,
+      "Danza": 9,
+      "Cine": 19,
+      "Fiesta": 86,
+      "Gastronomía": 15,
       "Feria": 14
     }
   },
   "pedidos": [
-    "Intenté re-verificar San Juan: turismo.sanjuan.gob.ar no está permitido en la red del entorno. Sin cambios (verified 11/12). 👤 Para el dueño: habilitar ese dominio en el acceso a internet del entorno de la nube (docs/AGENTES.md). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino (falta fuente oficial o de 2026). _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño: proponemos poner \"Con chicos\" arriba en la portada y, en /familia, un bloque \"Este finde para chicos\" antes de los planes caseros. _(content/ux/bitacora.md)_"
+    "Sin cambios hoy (no la re-verifiqué: prioricé las de auto). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. 👤 Para el dueño: habilitar turismo.sanjuan.gob.ar en el acceso a internet del entorno de la nube (docs/AGENTES.md). _(content/escapadas/bitacora.md)_",
+    "👤 Para el dueño: proponemos que el barrio del filtro de Lugares no saque de la lista (que sume el barrio y conserve \"Salir de noche\" y \"Abierto ahora\"), y poner \"Armá tu salida\" a la vista en la portada. _(content/ux/bitacora.md)_"
   ],
-  "avisos": [],
+  "avisos": [
+    "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
+  ],
   "relojes": [
     {
       "id": "agenda-diaria",
       "nombre": "Agenda + Quality Gate",
-      "estado": "🔴",
-      "atrasoMin": 471,
-      "nota": "tocaba 12-24 03:30 ART; guardó 12-24 11:33, atraso 471 min"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "analytics-diario",
       "nombre": "Analytics diario",
       "estado": "🟢",
-      "atrasoMin": 15,
-      "nota": "tocaba 12-24 04:30 ART; guardó 12-24 04:48, atraso 15 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "guardian",
       "nombre": "Robot guardián",
       "estado": "🟢",
-      "atrasoMin": 56,
-      "nota": "tocaba 12-24 06:00 ART; guardó 12-24 07:07, atraso 56 min"
+      "atrasoMin": 57,
+      "nota": "tocaba 12-25 06:00 ART; guardó 12-25 07:09, atraso 57 min"
     },
     {
       "id": "pistas-redes",
       "nombre": "Pistas de redes",
       "estado": "🟢",
-      "atrasoMin": 31,
-      "nota": "tocaba 12-24 00:20 ART; guardó 12-24 00:52, atraso 31 min"
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
-      "estado": "🔴",
-      "atrasoMin": 184,
-      "nota": "tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min"
+      "estado": "🟢",
+      "atrasoMin": null,
+      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
     },
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 13 h"
+      "nota": "subió hace 2 h"
     }
   ],
   "fallosRedes": {
@@ -283,16 +270,19 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 5/5 (tocaban 5 a las 23:45), último pin 2026-12-24 18:37.",
-    "hoy": 5,
-    "esperados": 5,
-    "ultimo": "2026-12-24 18:37",
+    "nota": "hoy 1/5 (tocaban 1 a las 11:45), último pin 2026-12-25 10:30.",
+    "hoy": 1,
+    "esperados": 1,
+    "ultimo": "2026-12-25 10:30",
     "errorsSeguidos": 0
   },
   "mediciones": {
-    "estado": "🟢",
-    "nota": "ninguna para hoy ni vencida.",
-    "filas": []
+    "estado": "🟡",
+    "nota": "2 para mirar hoy o vencidas.",
+    "filas": [
+      "🟡 `fichas-vencidas-colon-bib` (25/12, es hoy): Fichas vencidas (#14), Teatro Colón EN (#11), Bib Gourmand EN (#20) → Search Console / Analytics",
+      "🟡 `pruebas-p2-p4` (25/12, es hoy): Pruebas P2 y P4 del ciclo semanal → content/experimentos.json y Search Console / Analytics"
+    ]
   },
   "vencimientos": {
     "estado": "🟢",
@@ -301,11 +291,11 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 124,
-    "nota": "124 líneas, dentro de la regla."
+    "lineas": 125,
+    "nota": "125 líneas, dentro de la regla."
   },
   "indexacion": {
-    "estado": "🔴",
-    "nota": "2 de 30 páginas clave para mirar: 🔴 `/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires`: Google no la tiene indexada (Página con redirección) · 🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch`: Google no la tiene indexada (No se ha encontrado (404)). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
+    "estado": "🟡",
+    "nota": "1 de 30 páginas clave para mirar: 🟡 `/agenda/carnaval`: Google no la tiene indexada (Excluida por una etiqueta \"noindex\"). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
   }
 }

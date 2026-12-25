@@ -7,10 +7,11 @@ import type { Post } from '../posts';
 // Sin precios ni horarios: se confirman en la fuente. Verificado el 11/12/2026.
 const post: Post = {
   slug: 'playas-y-rios-cerca-de-buenos-aires',
-  title: 'Playas y ríos cerca de Buenos Aires: adónde ir en verano',
+  title: 'Playas cerca de Buenos Aires: adónde ir por el día o el finde',
   description:
-    'Playas de río, lagunas y costas a pocas horas de Buenos Aires: cuáles sirven para el día, cuáles para el finde y por qué no se puede bañar frente a la Ciudad.',
+    'Playas cerca de Buenos Aires: 8 opciones de río y laguna, del Delta (25 minutos) a Colón (4 horas). Cuáles sirven para el día y dónde no se puede nadar.',
   published: '2026-12-11',
+  updated: '2026-12-25',
   verified: '2026-12-11',
   sources: [
     { name: 'Meteored: por qué está prohibido bañarse en el Río de la Plata', url: 'https://www.meteored.com.ar/noticias/ciencia/por-que-esta-prohibido-banarse-rio-de-la-plata-costa-buenos-aires-san-isidro-quilmes-tigre-vicente-lopez.html' },

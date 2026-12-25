@@ -283,3 +283,11 @@ Re-verificadas (en auto): Lobos (iProfesional y Canal 26: laguna de 800 ha, kaya
 
 ### En avión
 Sin cambios hoy (no la re-verifiqué: prioricé las de auto). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. 👤 Para el dueño: habilitar turismo.sanjuan.gob.ar en el acceso a internet del entorno de la nube (docs/AGENTES.md).
+
+## 2026-12-25 (segunda corrida, despacho del orquestador)
+
+Corregida Uribelarrea (control del viernes), releyendo Canal 26 (25/09/2026) e iProfesional: saqué del `lead` "favoritos para un domingo largo de asado", las "casas de ladrillo de hace más de un siglo" (ahora construcciones de fines del siglo XIX), el "picnic en las afueras" y el tip del domingo. Sumé el tip de Lobos (iProfesional). verified 25/12. Queda por confirmar en `llegar` el "pocas frecuencias" del tren (ninguna de las dos notas lo dice).
+
+Sumada: Gouin, partido de Carmen de Areco (170 km, 125 min por OSRM; Nominatim -34.4935, -59.80142; banda `finde`). Fuentes abiertas hoy: Canal 26 (27/06/2026) y economiasustentable (10/02/2026); difieren en la distancia (150 y 130 km), usé la de OSRM. Ninguna publica días de apertura: quedó dicho en la ficha. Sin foto propia todavía (Commons devolvió 429 en API y descarga): sale con foto ilustrativa del banco de Escapadas. Pendiente: `Estación de Gouin, convertida en restaurante.jpg` (Mauricio Genta, CC BY-SA 2.0) o `Callecita de Gouin.JPG` (CC BY-SA 4.0), categoría "Gouin train station" de Commons. No corrí `--solo-curaduria` (toca archivos de la agenda con cambios de otros).
+
+Candidatas: Del Carril (Saladillo, 16 y 17/01/2027), Vagues (Areco), Pergamino. En avión sin cambio.

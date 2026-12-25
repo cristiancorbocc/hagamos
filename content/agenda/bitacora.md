@@ -444,3 +444,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Por qué no se sumó nada:** las fichas oficiales de Linda de los planes de enero (La Ratonera, Rocky, Cuestión de Género) dan 404 o "ya finalizó"; la agenda anual trae solo título, fecha y sala, sin barrio ni ficha. Rosca de Reyes y Corrientes 24 hs de enero no tienen página oficial abierta; Una Navidad de Mierda solo figura en ticketeras y reventas de terceros (ubican la sala en el Premier, no en el Metropolitan que dice la agenda anual). Sin ficha oficial abierta, no se publica.
 - **No hecho hoy:** barrido de ticketeras y salas, descubrimiento, pistas y radar (día de Navidad, corrida corta).
 - **Pendiente:** del 27 al 31/12, ferias y cartelera con ficha oficial; releer el cronograma de Año Nuevo en buenosaires.gob.ar. **Idea:** pedir a Linda las fichas por su API en vez de adivinar la URL.
+
+## 2026-12-25 — despacho del orquestador (control del viernes)
+- **Obelisco:** sin "gratis": ni Turismo BA ni la nota del encendido lo dicen del árbol (LINDA 759 por API: 404). Se sacó `free: true`. El "hasta Reyes" (6/1) sale de la nota oficial y habla de las celebraciones y los adornos; no hay fecha de desarme propia del árbol (Turismo BA da "12 al 30 de diciembre" para el programa).
+- **Control de 3 fichas:** El reverso de la memoria (web del teatro: viernes 21 h, sin fecha de cierre) y La Previa de los Jueves (PDF Mapa Milonguero 2026: jueves 20 h, Av. Belgrano 2608) siguen bien. Escapada Uribelarrea: fuentes responden; observaciones de texto pasadas al orquestador.
+- **Año Nuevo 2027:** no publicado el cronograma de festejos (buenosaires.gob.ar/noticias, nota "imperdibles" del 24/12 y dos búsquedas). Sí hay horarios de servicios para el 31 y el 1 (Infobae, 23/12). Releer el 29 y 30/12.
+- **Pendiente:** nota oficial "imperdibles" (24/12) trae planes del 26 y 27 en la Casa de la Cultura y Colón Fábrica; cruzarlos en la próxima corrida.

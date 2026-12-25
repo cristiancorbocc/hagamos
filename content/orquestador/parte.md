@@ -1,18 +1,16 @@
-# Parte del orquestador · 2026-12-24 23:45 (Buenos Aires)
+# Parte del orquestador · 2026-12-25 11:45 (Buenos Aires)
 
 > Lo escribe `node scripts/orquestador.mjs`. Lo lee el orquestador (`.claude/agents/orquestador.md`), que despacha a
 > cada responsable, verifica y le deja al dueño solo lo que necesita una charla o una decisión.
 
-**Estado general: 🔴**
+**Estado general: 🟡**
 
 ## Redes (relojito)
 
-- 🟡 Turnos de hoy ya vencidos: 6.
-  - 08:00 (`publicado/2026-12-24-3.json`): salió 13 min tarde (facebook, tiktok, youtube, threads)
-  - 12:30 (`publicado/2026-12-24.json`): salió 15 min tarde
+- 🟢 Turnos de hoy ya vencidos: 1, todos salieron en las 5 redes del robot (TikTok, a la bandeja).
 - 🟢 Fallos de ayer y hoy (`content/social/turnos/`): sin fallos sin recuperar (ayer y hoy)
-- 🟡 Puntualidad de la semana: 17/12 al 23/12: 89 % en hora (194 de 219; Instagram 93 %, Facebook 93 %, TikTok (bandeja) 91 %, YouTube 94 %, Threads 72 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
-- 🟢 Pinterest (5 pines por día): hoy 5/5 (tocaban 5 a las 23:45), último pin 2026-12-24 18:37.
+- 🟡 Puntualidad de la semana: 18/12 al 24/12: 83 % en hora (181 de 218; Instagram 81 %, Facebook 88 %, TikTok (bandeja) 86 %, YouTube 89 %, Threads 70 %). Misma pieza dos veces a la vista: 0. En la red sin registro: 0. Detalle: `node scripts/social/puntualidad.mjs`.
+- 🟢 Pinterest (5 pines por día): hoy 1/5 (tocaban 1 a las 11:45), último pin 2026-12-25 10:30.
 - Seguidores (la meta de las redes): Instagram 117 (sin 7 días) · Facebook 2 (sin 7 días) · YouTube 19 (sin 7 días) · Threads 1 (sin 7 días) · TikTok 31 (sin 7 días)
 - 🟢 TikTok (lo publica el dueño desde la bandeja): 18 publicados, 1 en bandeja, 0 perdidos (más de 24 h sin publicar) de 19 enviados. Se publican desde la notificación de TikTok.
 - 🟢 Cola de las próximas 24 h: todos los turnos tienen pieza y validan.
@@ -42,28 +40,28 @@
 
 | | Robot | Detalle |
 |---|---|---|
-| 🔴 | Agenda + Quality Gate | tocaba 12-24 03:30 ART; guardó 12-24 11:33, atraso 471 min |
-| 🟢 | Analytics diario | tocaba 12-24 04:30 ART; guardó 12-24 04:48, atraso 15 min |
-| 🟢 | Robot guardián | tocaba 12-24 06:00 ART; guardó 12-24 07:07, atraso 56 min |
-| 🟢 | Pistas de redes | tocaba 12-24 00:20 ART; guardó 12-24 00:52, atraso 31 min |
-| 🔴 | Resumen semanal (lunes) | tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min |
-| 🟢 | Agenda desde la PC (Teatrina) | subió hace 13 h |
+| 🟢 | Agenda + Quality Gate | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Analytics diario | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Robot guardián | tocaba 12-25 06:00 ART; guardó 12-25 07:09, atraso 57 min |
+| 🟢 | Pistas de redes | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Resumen semanal (lunes) | cron cambiado después de la última hora programada: se mide desde la próxima |
+| 🟢 | Agenda desde la PC (Teatrina) | subió hace 2 h |
 
-- Actions: 23828 min en 2026-12 en 3427 corridas (top 3: CI 8653 min, Subida a Cloudflare 5256 min, Redes 3125 min)
+- Actions: 24621 min en 2026-12 en 3510 corridas (top 3: CI 8930 min, Subida a Cloudflare 5491 min, Redes 3271 min)
 
 ## Páginas clave en Google
 
-- 🔴 2 de 30 páginas clave para mirar: 🔴 `/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires`: Google no la tiene indexada (Página con redirección) · 🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch`: Google no la tiene indexada (No se ha encontrado (404)). Qué hacer: docs/SEO_GEO.md § Alarma de indexación
+- 🟡 1 de 30 páginas clave para mirar: 🟡 `/agenda/carnaval`: Google no la tiene indexada (Excluida por una etiqueta "noindex"). Qué hacer: docs/SEO_GEO.md § Alarma de indexación
 
 ## Experimentos (registro único)
 
-- 22 experimentos para leer esta semana, 9 sin datos (11 con la fecha ya vencida; detalle en content/experimentos.md)
+- 23 experimentos para leer esta semana, 10 sin datos (15 con la fecha ya vencida; detalle en content/experimentos.md)
 
 ## Sitio en producción
 
-- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 271 ms) · 1836 planes en la guía (piso 1000)
+- 🟢 www.chehagamos.com responde (6 páginas clave, la más lenta 350 ms) · 1825 planes en la guía (piso 1000)
 - 🟢 Recorrido del robot guardián: 2000 páginas sin problemas
-- 🟡 Cobertura de la agenda: 1010 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 40
+- 🟢 Cobertura de la agenda: 979 planes vigentes · Firecrawl: quedan 999 de 1000 hasta el 06/01 (81 por día) · gasto del período por quién: import-events 1, navegador 0 · lecturas gratis por el navegador propio: 42
 
 ## Números (medición)
 
@@ -71,32 +69,38 @@
 
 | Indicador | Valor |
 |---|---|
-| Sesiones (7 días) | 256 (▲ 74 %) |
-| Sesiones con interacción (7 días) | 195 (▲ 97 %) |
-| Tasa de interacción (1 − rebote) | 76 % |
-| Permanencia promedio | 159 s (▼ 47 %) |
-| Meta del mes | 654 de 2000 (32.7 %) · ritmo 7 d 37/día · hace falta 169/día |
-| ↳ Google | 155 sesiones (▲ 87 %) · 55 s · rebote 18 % |
-| ↳ Bing | 8 sesiones · 14 s · rebote 63 % |
+| Sesiones (7 días) | 293 (▲ 85 %) |
+| Sesiones con interacción (7 días) | 215 (▲ 97 %) |
+| Tasa de interacción (1 − rebote) | 73 % |
+| Permanencia promedio | 131 s (▼ 57 %) |
+| Meta del mes | 735 de 2000 (36.8 %) · ritmo 7 d 44/día · hace falta 181/día |
+| ↳ Google | 169 sesiones (▲ 76 %) · 49 s · rebote 21 % |
+| ↳ Bing | 6 sesiones (▲ 200 %) · 17 s · rebote 50 % |
 | ↳ Otros buscadores | 4 sesiones · 51 s · rebote 25 % |
-| ↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude) | 25 sesiones · 41 s · rebote 20 % |
-| ↳ Redes sociales | 15 sesiones (▼ 44 %) · 236 s · rebote 13 % |
-| ↳ Directo | 49 sesiones (▲ 32 %) · 50 s · rebote 41 % |
+| ↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude) | 47 sesiones · 41 s · rebote 32 % |
+| ↳ Redes sociales | 12 sesiones (▼ 56 %) · 232 s · rebote 17 % |
+| ↳ Directo | 69 sesiones (▲ 109 %) · 42 s · rebote 52 % |
 
-- 🟡 Meta del mes fuera de ritmo: proyección 950 contra 2000.
-- 🟡 Redes sociales cayó 44 % contra la semana anterior.
+- 🟡 Meta del mes fuera de ritmo: proyección 1043 contra 2000.
+- 🟡 Redes sociales cayó 56 % contra la semana anterior.
 - 🟡 Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos, Buenos Aires): 4 sesiones, 0 % con interacción, 2 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md).
 
 ## Mediciones de hoy y vencidas
 
-- 🟢 ninguna para hoy ni vencida.
+- 🟡 2 para mirar hoy o vencidas.
+  - 🟡 `fichas-vencidas-colon-bib` (25/12, es hoy): Fichas vencidas (#14), Teatro Colón EN (#11), Bib Gourmand EN (#20) → Search Console / Analytics
+  - 🟡 `pruebas-p2-p4` (25/12, es hoy): Pruebas P2 y P4 del ciclo semanal → content/experimentos.json y Search Console / Analytics
 
 ## Vencimientos y orden
 
 - 🟢 Vencimiento de tokens: 2 al día.
-- 🟢 ESTADO.md: 124 líneas, dentro de la regla.
+- 🟢 ESTADO.md: 125 líneas, dentro de la regla.
 
 ## 👤 Para charlar con el dueño
 
-- Intenté re-verificar San Juan: turismo.sanjuan.gob.ar no está permitido en la red del entorno. Sin cambios (verified 11/12). 👤 Para el dueño: habilitar ese dominio en el acceso a internet del entorno de la nube (docs/AGENTES.md). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino (falta fuente oficial o de 2026). _(content/escapadas/bitacora.md)_
-- 👤 Para el dueño: proponemos poner "Con chicos" arriba en la portada y, en /familia, un bloque "Este finde para chicos" antes de los planes caseros. _(content/ux/bitacora.md)_
+- Sin cambios hoy (no la re-verifiqué: prioricé las de auto). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. 👤 Para el dueño: habilitar turismo.sanjuan.gob.ar en el acceso a internet del entorno de la nube (docs/AGENTES.md). _(content/escapadas/bitacora.md)_
+- 👤 Para el dueño: proponemos que el barrio del filtro de Lugares no saque de la lista (que sume el barrio y conserve "Salir de noche" y "Abierto ahora"), y poner "Armá tu salida" a la vista en la portada. _(content/ux/bitacora.md)_
+
+## Avisos del parte
+
+- 🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí.
