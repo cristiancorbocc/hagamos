@@ -1,0 +1,65 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    1585,
+    2400
+   ],
+   "autor": "Beatrice Murch from Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225d.jpg"
+  },
+  "n2": {
+   "medida": [
+    1586,
+    2400
+   ],
+   "autor": "Beatrice Murch from Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225f.jpg"
+  },
+  "n3": {
+   "medida": [
+    1586,
+    2400
+   ],
+   "autor": "Beatrice Murch from Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225g.jpg"
+  },
+  "n4": {
+   "medida": [
+    1558,
+    2400
+   ],
+   "autor": "Beatrice Murch from Buenos Aires, Argentina",
+   "lic": "CC BY 2.0",
+   "archivo": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225e.jpg"
+  },
+  "n5": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Santiago Lap",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - La Boca - vista Riachuelo - panoramio.jpg"
+  },
+  "n6": {
+   "medida": [
+    1600,
+    2400
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-11793406",
+   "fuente": "Pexels",
+   "lugar": null
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hyperfun",
+  "credito": "Música: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
