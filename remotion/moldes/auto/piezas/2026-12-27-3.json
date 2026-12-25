@@ -18,16 +18,16 @@
  ],
  "fotos": {
   "n1": {
-   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225d.jpg"
+   "file": "Puente Transbordador Nicolás Avellaneda foto tomada desde lado \"La Boca\".jpg"
   },
   "n2": {
-   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225f.jpg"
+   "file": "Puente Transbordador and Nicolás Avellaneda bridge in 2026.jpg"
   },
   "n3": {
-   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225g.jpg"
+   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 200807c.jpg"
   },
   "n4": {
-   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225e.jpg"
+   "file": "Puente Transbordador Nicolás Avellaneda 03.jpg"
   },
   "n5": {
    "file": "Buenos Aires - La Boca - vista Riachuelo - panoramio.jpg"
@@ -96,12 +96,12 @@
      "a": {
       "x": 0.5,
       "y": 0.5,
-      "w": 0.45
+      "w": 0.74
      },
      "b": {
-      "x": 0.53,
+      "x": 0.52,
       "y": 0.5,
-      "w": 0.39
+      "w": 0.68
      },
      "credito": "@credito:n1"
     },
@@ -110,7 +110,7 @@
      "a": {
       "x": 0.5,
       "y": 0.5,
-      "w": 0.45
+      "w": 0.42
      },
      "b": {
       "x": 0.53,
@@ -190,28 +190,28 @@
     {
      "src": "@foto:n3",
      "a": {
-      "x": 0.45,
+      "x": 0.42,
       "y": 0.5,
-      "w": 0.4
+      "w": 0.37
      },
      "b": {
-      "x": 0.48,
+      "x": 0.45,
       "y": 0.5,
-      "w": 0.34
+      "w": 0.33
      },
      "credito": "@credito:n3"
     },
     {
      "src": "@foto:n4",
      "a": {
-      "x": 0.5,
+      "x": 0.66,
       "y": 0.5,
-      "w": 0.45
+      "w": 0.42
      },
      "b": {
-      "x": 0.53,
+      "x": 0.63,
       "y": 0.5,
-      "w": 0.39
+      "w": 0.38
      },
      "credito": "@credito:n4"
     }
@@ -242,14 +242,14 @@
     {
      "src": "@foto:n4",
      "a": {
-      "x": 0.5,
+      "x": 0.66,
       "y": 0.5,
-      "w": 0.45
+      "w": 0.42
      },
      "b": {
-      "x": 0.53,
+      "x": 0.63,
       "y": 0.5,
-      "w": 0.39
+      "w": 0.38
      },
      "credito": "@credito:n4"
     },
