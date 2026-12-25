@@ -32,14 +32,28 @@
     "tarea": "Armar una salida para dos: algo para ver hoy a la noche y dónde comer cerca",
     "desde": "/",
     "logro": "salida armada con las dos paradas",
-    "toques": 5
+    "toques": 5,
+    "ultima": {
+      "fecha": "2026-12-25",
+      "resultado": "ok",
+      "toques": 2,
+      "pantallas": 0,
+      "traba": "Armá tu salida no está en la portada: se llega por Ideas; las paradas no dicen cuál es el show y cuál la comida"
+    }
   },
   {
     "id": "bar-abierto-ahora",
     "tarea": "Encontrar un bar abierto ahora cerca de San Telmo",
     "desde": "/",
     "logro": "ficha de un bar de San Telmo o alrededores",
-    "toques": 5
+    "toques": 5,
+    "ultima": {
+      "fecha": "2026-12-25",
+      "resultado": "con-trabas",
+      "toques": 5,
+      "pantallas": 2,
+      "traba": "San Telmo en Filtros de Salir de noche lleva a /barrios/san-telmo y se pierde el filtro; ahí no hay Abierto ahora; la lista mezcla parque y museos con el bar"
+    }
   },
   {
     "id": "como-llegar",

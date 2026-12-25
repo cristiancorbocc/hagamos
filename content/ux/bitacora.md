@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (25/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `build` y `qa:flujos` 21 de 21 en verde. No se corrió `qa:visual` ni `check`: sin cambios de código hoy.
+- **Tarea 1 · cena y show para dos (meta 5): ok, 2 toques, 1 pantalla bajada.** Pasos: portada → tocar "Ideas" → tocar "Armá tu salida" (hoy a la noche, en pareja, 3 opciones) → bajar: paradas Sifón Sodería, A las Brasas y El Imperio de la Pizza, con "Mandar al grupo". Trabas menores: "Armá tu salida" no está a la vista en la portada (6 bajadas sin verlo) y se llega por Ideas; las paradas no dicen cuál es el show y cuál la comida. Mirada en celular claro.
+- **Tarea 2 · bar abierto cerca de San Telmo (meta 5): lograda con trabas, 5 toques y 2 pantallas.** Pasos: "Lugares" → "Salir de noche" → "Filtros" → "San Telmo" (lleva a /barrios/san-telmo) → bajar ×2 → subir un poco → "Bar El Federal" (ficha). Trabas: (a) en Comer y beber, San Telmo está dentro del desplegable "Todos los barrios" y no se ve; (b) en Salir de noche el chip del barrio saca de /lugares y se pierde el filtro; (c) en la página del barrio no hay "Abierto ahora" y los bares se mezclan con parque y museos; el botón "Abierto ahora" quedó sin usar. Mirada en celular oscuro (5 toques también).
+- Sin arreglos hoy: lo de la tarea 2 cambia cómo funcionan los filtros (mejor decidirlo antes). Nota del helper: `ux-tarea.mjs` no elige en desplegables (`select`).
+- 👤 Para el dueño: proponemos que el barrio del filtro de Lugares no saque de la lista (que sume el barrio y conserve "Salir de noche" y "Abierto ahora"), y poner "Armá tu salida" a la vista en la portada.
+
 ## Guardián UX (24/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `npm run check` en verde, `qa:flujos` 21 de 21 (suma `agenda-gratis-sin-planes`). `qa:visual` no corre en esta nube hoy (`Target.createTarget: Not supported` al abrir página), no es del sitio; sin Lighthouse.
