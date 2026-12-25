@@ -5,15 +5,15 @@
 - Muestra: 14 Shorts; promedio de la cuenta **77 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (102 vistas, n=8); menos **más de 40 s** (45, n=6).
+- Duración: más **26 a 40 s** (103 vistas, n=8); menos **más de 40 s** (44, n=6).
 - Cómo arranca el título: más **pregunta** (168 vistas, n=5); menos **otro** (29, n=8).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 372 | 4 | placas | 26 a 40 s | ¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts |
-| 321 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
-| 83 | 0 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
+| 325 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
+| 78 | 0 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
 | 61 | 0 | placas | más de 40 s | Luján sin auto: 3 planes en tren desde Once #Shorts |
 | 46 | 1 | placas | más de 40 s | Brandsen sin auto: 3 planes en tren desde Constitución #Shorts |
 
@@ -25,8 +25,8 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 8 | 102 | 0.8 |
-| más de 40 s | 6 | 45 | 0.3 |
+| 26 a 40 s | 8 | 103 | 0.8 |
+| más de 40 s | 6 | 44 | 0.3 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |

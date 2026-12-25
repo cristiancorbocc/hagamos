@@ -1432,7 +1432,7 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 4,
-     "indice": 0.64,
+     "indice": 0.63,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
@@ -1703,7 +1703,7 @@
     },
     "Historia y datos": {
      "n": 16,
-     "seguidores": 2046,
+     "seguidores": 2041,
      "indice": 1.09
     },
     "Paseos": {
@@ -1713,7 +1713,7 @@
     },
     "Barrios": {
      "n": 2,
-     "seguidores": 616,
+     "seguidores": 620,
      "indice": 1.67
     },
     "Agenda": {
@@ -1725,7 +1725,7 @@
    "turnos": {
     "noche": {
      "n": 60,
-     "seguidores": 6565,
+     "seguidores": 6560,
      "indice": 0.95
     },
     "tarde": {
@@ -1735,7 +1735,7 @@
     },
     "mañana": {
      "n": 29,
-     "seguidores": 3311,
+     "seguidores": 3315,
      "indice": 0.99
     }
    },
@@ -1992,8 +1992,8 @@
     },
     "mito-o-verdad × Historia y datos": {
      "n": 4,
-     "seguidores": 152,
-     "indice": 0.62
+     "seguidores": 147,
+     "indice": 0.61
     },
     "de-que-barrio × Historia y datos": {
      "n": 1,
@@ -2017,7 +2017,7 @@
     },
     "barrio-que-no × Barrios": {
      "n": 2,
-     "seguidores": 616,
+     "seguidores": 620,
      "indice": 1.67
     },
     "a-o-b × Paseos": {
