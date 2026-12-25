@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-25T15:30:06.383Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2236799063937540",
@@ -29,6 +29,12 @@
     "huella": "chehagamos-2026-12-25",
     "texto_final": "La Catedral Metropolitana, en Plaza de Mayo: 12 columnas que simbolizan a los doce apóstoles, obra definitiva de 1752 a 1852, mausoleo de José de San Martín reformado en 1877 y Monumento Histórico Nacional desde 1942. https://www.chehagamos.com/lugares/plaza-de-mayo\n\nMúsica: «Heroic Age», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video).\n\n#catedral #buenosaires",
     "link_final": "https://www.chehagamos.com/lugares/plaza-de-mayo",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
+  },
+  "threads": {
+    "omitido": "repetido: ya salió 2026-12-22 (2026-12-22)",
+    "at": "2026-12-25T15:30:27.644Z"
   }
 }
