@@ -1,18 +1,13 @@
 {
- "generatedAt": "2026-12-25T10:01:26.071Z",
+ "generatedAt": "2026-12-25T16:26:23.685Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 356,
+ "seconds": 524,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
-  {
-   "url": "https://www.virasorobar.com.ar/eventos.php",
-   "what": "lugar virasoro-bar",
-   "status": "error: UND_ERR_CONNECT_TIMEOUT"
-  },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
    "what": "agenda cur-rush-movistar-arena-2027",
