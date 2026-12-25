@@ -274,3 +274,12 @@ Re-verificadas (en auto): Carlos Keen (airedesantafe confirma estación de 1881 
 
 ### En avión
 Intenté re-verificar San Juan: turismo.sanjuan.gob.ar no está permitido en la red del entorno. Sin cambios (verified 11/12). 👤 Para el dueño: habilitar ese dominio en el acceso a internet del entorno de la nube (docs/AGENTES.md). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino (falta fuente oficial o de 2026).
+
+## 2026-12-25
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato y foto verificadas. Mejor ninguna que una dudosa. Pergamino: pergamino.gob.ar abre pero no devolvió contenido legible de turismo; sigue pendiente.
+
+Re-verificadas (en auto): Lobos (iProfesional y Canal 26: laguna de 800 ha, kayak, remo, kitesurf, SUP, pejerrey y tararira, Aero Club Fortín Lobos, estancias y asado). Saqué lo que ninguna fuente dice: camping del Club de Pesca con proveeduría y duchas, licencia gratis para menores de 14 y "saltos en tándem". Zárate (C5N 06/03/2026: costanera sur, puente Mitre, Isla Botija con campings y kayak, sin cambios). verified 25/12.
+
+### En avión
+Sin cambios hoy (no la re-verifiqué: prioricé las de auto). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. 👤 Para el dueño: habilitar turismo.sanjuan.gob.ar en el acceso a internet del entorno de la nube (docs/AGENTES.md).
