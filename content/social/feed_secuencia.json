@@ -1,21 +1,7 @@
 {
  "_nota": "Secuencia visual del perfil (familias A/B/C de portada). La escribe scripts/social/feed-armonia.mjs (guardia al dibujar) y publish.mjs (al publicar). Docs: docs/IDENTIDAD_PERFILES_REDES.md.",
- "actualizado": "2026-12-24",
+ "actualizado": "2026-12-25",
  "entradas": [
-  {
-   "stem": "2026-12-14-3",
-   "date": "2026-12-14",
-   "publishAt": "08:00",
-   "familia": "B",
-   "variante": "tipo-papel",
-   "dominante": "papel",
-   "densidad": "alta",
-   "encuadre": "tipografico",
-   "barrio": null,
-   "serie": "radar-de-barrio",
-   "estado": "publicada",
-   "at": "2026-12-15T02:05:53.261Z"
-  },
   {
    "stem": "2026-12-14",
    "date": "2026-12-14",
@@ -952,7 +938,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T23:44:09.688Z"
+   "at": "2026-12-25T01:00:00.318Z"
   },
   {
    "stem": "2026-12-24",
@@ -966,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T23:44:09.650Z"
+   "at": "2026-12-25T01:00:00.285Z"
   },
   {
    "stem": "2026-12-24-6",
@@ -980,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-24T23:44:09.794Z"
+   "at": "2026-12-25T01:00:38.799Z"
   },
   {
    "stem": "2026-12-24-7",
@@ -994,7 +980,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-24T23:44:09.824Z"
+   "at": "2026-12-25T01:00:38.832Z"
   },
   {
    "stem": "2026-12-24-8",
@@ -1008,7 +994,21 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-24T23:44:09.842Z"
+   "at": "2026-12-25T01:00:38.859Z"
+  },
+  {
+   "stem": "2026-12-24-4",
+   "date": "2026-12-24",
+   "publishAt": "22:00",
+   "familia": "C",
+   "variante": "contraste-noche",
+   "dominante": "noche",
+   "densidad": "media",
+   "encuadre": "dividido",
+   "barrio": null,
+   "serie": "finde-en-caba",
+   "estado": "publicada",
+   "at": "2026-12-25T01:00:38.768Z"
   }
  ]
 }

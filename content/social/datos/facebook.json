@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-24T23:44:11.336Z",
+  "fetchedAt": "2026-12-25T01:00:39.960Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113616571566504",
+      "createdAt": "2026-12-25T01:00:32+0000",
+      "url": "https://www.facebook.com/reel/1064223180056740/",
+      "text": "¿Finde largo sin plan?\nLa Torre Monumental, en Retiro, tiene un mirador con vista al barrio y al puerto, y su reloj toca la misma melodía que el Big Ben. El vie",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113604217566504",
       "createdAt": "2026-12-24T23:30:58+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-22T01:00:38+0000",
       "url": "https://www.facebook.com/reel/1494104969595284/",
       "text": "¿Mito o verdad? El colectivo nació en Buenos Aires en 1928 (verdad), el dulce de leche se inventó en Cañuelas en 1829 (mito:\nya se pedía en 1814) y la birome es",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112553251566504",
-      "createdAt": "2026-12-21T23:37:28+0000",
-      "url": "https://www.facebook.com/reel/1679764913524755/",
-      "text": "Escapada sin auto: San Isidro en el tren Mitre (ramal Tigre).\nLa Catedral de 1898, la plaza Mitre sobre la barranca y Villa Ocampo. Antes de salir, mirá si el r",
       "reactions": 0,
       "comments": 0,
       "shares": 0
