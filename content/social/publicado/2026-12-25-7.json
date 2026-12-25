@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-25T21:30:02.765Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2420780108458712",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-25-7",
     "texto_final": "El Luna Park, la Facultad de Derecho de la UBA y La Redonda: ¿sabés en qué barrio está cada uno? Más juegos porteños: https://www.chehagamos.com/juegos\n\nMúsica: «Overheat», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)",
     "link_final": "https://www.chehagamos.com/juegos",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
