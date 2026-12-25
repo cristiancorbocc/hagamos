@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-25T01:00:02.124Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1064223180056740",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-24-4",
     "texto_final": "Cómo subir a la Torre Monumental, en Retiro: mirador con vista al barrio y al puerto, carrillón y cinco campanas de bronce. Construida en 1916. El viernes 25 de diciembre cierra: confirmá el horario en la fuente. https://www.chehagamos.com/lugares/torre-monumental\n\nMúsica: «Voxel Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #torremonumental #retiro",
     "link_final": "https://www.chehagamos.com/lugares/torre-monumental",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
