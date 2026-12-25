@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-25T07:47:43.623Z",
+  "fetchedAt": "2026-12-25T11:01:12.592Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113747923566504",
+      "createdAt": "2026-12-25T11:00:35+0000",
+      "url": "https://www.facebook.com/reel/1157713956889737/",
+      "text": "¿London City o Café Roma? Uno sobre Avenida de Mayo (café desde 1954), el otro en La Boca (abierto desde 1905).\nLos dos son Bares Notables de la Ciudad. Contano",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113616571566504",
       "createdAt": "2026-12-25T01:00:32+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-22T11:04:32+0000",
       "url": "https://www.facebook.com/reel/1531459565526576/",
       "text": "Tres paseos gratis para las fiestas en Buenos Aires:\nla Avenida Melián en Belgrano R (martes 22), el fileteado porteño del Abasto (miércoles 23) y el Hipódromo ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112567963566504",
-      "createdAt": "2026-12-22T01:00:38+0000",
-      "url": "https://www.facebook.com/reel/1494104969595284/",
-      "text": "¿Mito o verdad? El colectivo nació en Buenos Aires en 1928 (verdad), el dulce de leche se inventó en Cañuelas en 1829 (mito:\nya se pedía en 1814) y la birome es",
       "reactions": 0,
       "comments": 0,
       "shares": 0
