@@ -11,7 +11,7 @@
    "estado": "explorar (pocos datos)"
   },
   "gratis-y-bueno": {
-   "peso": 0.257,
+   "peso": 0.258,
    "n": 6,
    "indice": 1.71,
    "estado": "explotar"
@@ -55,7 +55,7 @@
   "barrio-que-no": {
    "peso": 0.194,
    "n": 4,
-   "indice": 1.25,
+   "indice": 1.24,
    "estado": "explotar"
   },
   "sin-sufrir": {
@@ -65,9 +65,9 @@
    "estado": "explotar"
   },
   "ciudad-numeros": {
-   "peso": 0.174,
+   "peso": 0.173,
    "n": 12,
-   "indice": 1.1,
+   "indice": 1.09,
    "estado": "explotar"
   },
   "escapada-sin-auto": {
@@ -132,7 +132,7 @@
   "Barrios": {
    "n": 2,
    "seguidores": 2.9,
-   "indice": 1.22
+   "indice": 1.21
   },
   "Agenda": {
    "n": 3,
@@ -153,7 +153,7 @@
  "turnos": {
   "mañana": {
    "n": 15,
-   "seguidores": 12.4,
+   "seguidores": 12.3,
    "indice": 0.88
   },
   "tarde": {

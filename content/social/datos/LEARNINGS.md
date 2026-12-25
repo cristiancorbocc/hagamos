@@ -105,6 +105,6 @@
 
 - 67 piezas con 24 h o más, por alcance, envíos, guardados y vistas. Índice 1 = promedio de la red; con pocos datos se acerca a 1 (shrinkage).
 - Moldes (peso para elegir el próximo): gratis-y-bueno 26 % ↑ · barrio-que-no 19 % ↑ · ciudad-numeros 17 % ↑ · sin-sufrir 17 % ↑ · se-termina 2 % · historia-detras 2 % · mito-o-verdad 2 % · de-que-barrio 2 % · plan-segun-el-cielo 2 % · arma-tu-salida 2 % · a-o-b 2 % · escapada-sin-auto 2 % · marca 2 %.
-- Temas que más rinden: Gratis (índice 1.58, n=7) · Agenda (índice 1.46, n=3) · Barrios (índice 1.22, n=2).
+- Temas que más rinden: Gratis (índice 1.58, n=7) · Agenda (índice 1.46, n=3) · Barrios (índice 1.21, n=2).
 - Turnos que más rinden: noche (índice 1.11, n=32) · tarde (índice 0.92, n=20) · mañana (índice 0.88, n=15).
 - Regla: ~70 % a los que ganan, ~30 % a explorar; sin repetir molde 14 días y máximo 2 por formato por día (no se relajan).

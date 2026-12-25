@@ -598,5 +598,17 @@
     "url": "https://www.pinterest.com/pin/222787512813969901/",
     "sandbox": true,
     "at": "2026-12-24T21:37:16.473Z"
+  },
+  {
+    "clave": "/lugares/fundacion-klemm#a",
+    "path": "/lugares/fundacion-klemm",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "museos",
+    "id": "222787512813977390",
+    "url": "https://www.pinterest.com/pin/222787512813977390/",
+    "sandbox": true,
+    "at": "2026-12-25T13:30:12.901Z"
   }
 ]
