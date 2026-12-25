@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-24T15:00:09.959Z",
- "desde": "2026-11-26",
- "hasta": "2026-12-22",
- "impresiones": 269,
+ "generado": "2026-12-25T07:46:50.504Z",
+ "desde": "2026-11-27",
+ "hasta": "2026-12-23",
+ "impresiones": 299,
  "clics": 10,
  "dias": [
   {
@@ -69,6 +69,11 @@
    "dia": "2026-12-22",
    "impresiones": 30,
    "clics": 2
+  },
+  {
+   "dia": "2026-12-23",
+   "impresiones": 30,
+   "clics": 0
   }
  ],
  "busquedas": [
