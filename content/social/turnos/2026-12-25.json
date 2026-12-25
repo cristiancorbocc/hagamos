@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-25",
-  "actualizado": "17:44",
+  "actualizado": "18:30",
   "piezas": {
     "2026-12-25": {
       "instagram": {
@@ -88,16 +88,25 @@
     },
     "2026-12-25-7": {
       "instagram": {
-        "estado": "pendiente",
-        "hora": "04:47"
+        "estado": "omitido",
+        "motivo": "Instagram en pausa",
+        "hora": "18:30"
       },
       "facebook": {
-        "estado": "pendiente",
-        "hora": "04:47"
+        "estado": "publicado",
+        "hora": "18:30"
       },
       "tiktok": {
-        "estado": "pendiente",
-        "hora": "04:47"
+        "estado": "bandeja",
+        "hora": "18:30"
+      },
+      "youtube": {
+        "estado": "publicado",
+        "hora": "18:30"
+      },
+      "threads": {
+        "estado": "publicado",
+        "hora": "18:31"
       }
     },
     "2026-12-25-8": {
@@ -130,6 +139,11 @@
       "youtube": {
         "estado": "publicado",
         "hora": "15:30"
+      },
+      "general": {
+        "estado": "fallo",
+        "motivo": "falta el video content/youtube/san-telmo-historia-y-5-planes.mp4",
+        "hora": "18:30"
       }
     }
   }

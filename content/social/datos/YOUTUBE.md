@@ -5,16 +5,16 @@
 - Muestra: 13 Shorts; promedio de la cuenta **82 vistas**. **Muestra chica: pista, no ley.**
 
 ## Reglas para el próximo guion (lo que YouTube premia)
-- Duración: más **26 a 40 s** (106 vistas, n=8); menos **más de 40 s** (45, n=5).
-- Cómo arranca el título: más **pregunta** (212 vistas, n=4); menos **otro** (29, n=7).
+- Duración: más **26 a 40 s** (118 vistas, n=7); menos **más de 40 s** (40, n=6).
+- Cómo arranca el título: más **pregunta** (173 vistas, n=5); menos **otro** (30, n=6).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 373 | 4 | placas | 26 a 40 s | ¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts |
-| 368 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
-| 88 | 0 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
-| 61 | 0 | placas | más de 40 s | Luján sin auto: 3 planes en tren desde Once #Shorts |
+| 369 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
+| 92 | 0 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
+| 60 | 0 | placas | más de 40 s | Luján sin auto: 3 planes en tren desde Once #Shorts |
 | 46 | 1 | placas | más de 40 s | Brandsen sin auto: 3 planes en tren desde Constitución #Shorts |
 
 ## Render del video
@@ -25,14 +25,14 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 8 | 106 | 0.8 |
-| más de 40 s | 5 | 45 | 0.2 |
+| 26 a 40 s | 7 | 118 | 0.9 |
+| más de 40 s | 6 | 40 | 0.2 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| pregunta | 4 | 212 | 1.5 |
-| otro | 7 | 29 | 0.1 |
+| pregunta | 5 | 173 | 1.2 |
+| otro | 6 | 30 | 0.2 |
 | número + categoría ("3 mercados…") | 2 (poco) | 11 | 0 |
 
 ## Momento en el título
