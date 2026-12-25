@@ -35,8 +35,9 @@ listo **el día anterior**. Si uno no llega con esta calidad, se corre la fecha:
 1. Investigar: oficial primero (Turismo de la Ciudad, Gobierno, Nación); lo dudoso queda afuera. Ficha en `remotion/moldes/piezas/`.
 2. `guion.json` por bloques → `voces.py` → `puntuar.py` (tiempos de cada palabra: todas las escenas se atan a la voz).
 3. Fotos con `bajar.mjs` y `prep.py`; escenas en `partes/` → `armar.py` genera el `Doc`. Copias en `remotion/moldes/herramientas/barrios/`.
-4. Apertura: `remotion/moldes/src/AperturaBarrio.tsx` recibe los tiempos de la voz, nombre, capítulo, lugar y fecha. **Falta separar los
-   dibujos de San Telmo** (tango, casona, 1816, túnel) para que cada barrio traiga los suyos: es lo primero de La Boca.
+4. Apertura: `remotion/moldes/src/AperturaBarrio.tsx` recibe los tiempos de la voz, nombre, capítulo, lugar y fecha. **Desde La Boca, cada
+   barrio trae su propia apertura y sus dibujos** (`herramientas/barrios/la-boca/`: `Boca.tsx`, `AperturaBoca.tsx`; las escenas de la historia
+   en `escenas.tsx`). Copiar esa carpeta para el siguiente.
 5. Mirar cuadros (`cuadros.mjs`, `hoja.py`) antes de renderizar; `render.mjs`, `control.sh` y dos pasadas a menos de 100 MB.
 6. Mandarle al dueño copia 720p (<30 MB) y miniatura. Con su sí: pieza `AAAA-MM-DD-9`, `lista: "barrio-por-barrio"`, sello y huella.
 7. Después de publicado, borrar el mp4 de `content/youtube/`.
@@ -77,6 +78,16 @@ programados** (dueño, 25/12): nunca reemplaza un turno.
 barrio entero con el cierre de marca. **Idea guardada:** «El secreto bajo la casa» (El Zanjón, v2) está terminado y el dueño lo quiere como
 video a futuro; le falta el cierre con chehagamos.com. Archivos en `HAGAMOS_fuentes/vertical-san-telmo/entregado-zanjon/`. **v3 aprobada** (dueño, 25/12: «Enamorado del contenido. Documenta todo para los próximos
 barrios»): **este formato es el molde vertical de todos los capítulos.**
+
+## Bitácora de La Boca (capítulo 2, 28/12/2026)
+
+- **Idea:** ¿quién pintó La Boca? El medio pañuelo y la pintura de los astilleros se plantan al principio y vuelven en el remate. Ficha:
+  `remotion/moldes/piezas/youtube-04-la-boca.md`. Estado: terminado el 25/12, esperando el sí del dueño.
+- **Nuevo:** doce escenas dibujadas en la historia (antes eran fotos con texto); las fotos quedan para lo histórico real y los planes.
+- **Vertical:** cada escena se dibuja centrada y se ubica sola en el orden en que la cuenta la voz: la cámara siempre avanza, aunque Instagram y
+  TikTok cuenten en distinto orden (`vertical/BarrioBoca.tsx`). Es la base para los próximos.
+- **Aprendido:** la búsqueda de Commons se satura: bajar por categorías (`buscar2.mjs`), y pedir miniaturas de 960, 1280 o 1920 px, porque los
+  originales chicos dan 429. Si una foto no baja, se dibuja la escena. Leyendas (colores de Boca) siempre dichas como leyenda.
 
 ### Molde vertical, escena por escena
 
