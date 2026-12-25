@@ -10,11 +10,12 @@
 // Uso: node scripts/social/pieza-molde.mjs <AAAA-MM-DD-N> <video.mp4>
 import { execFileSync, spawnSync } from 'node:child_process';
 import { ffmpegBin } from './tempo.mjs';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { VIDEO_QUALITY } from './calidad.mjs';
 import { ZONAS_VERSION } from './zonas-seguras.mjs';
 import { guionDe, probe } from './video.mjs';
 import { sha256 } from './huella-video.mjs';
+import { problemaDeMp4 } from './mp4-sano.mjs';
 
 /** Los moldes aprobados por el dueño (13/12/2026). Un molde nuevo entra acá cuando el dueño lo aprueba. */
 export const MOLDES = ['se-termina', 'gratis-y-bueno', 'historia-detras', 'mito-o-verdad', 'de-que-barrio', 'plan-segun-el-cielo', 'arma-tu-salida', 'a-o-b', 'barrio-que-no','sin-sufrir','ciudad-numeros','escapada-sin-auto','marca'];
@@ -92,13 +93,25 @@ export const problemasDeReserva = (post) => (post?.atemporal === true ? [] : ['u
 /** Los cortes por red que se copian junto al video principal (dueño 19/12/2026). */
 export const CORTES_RED = ['tiktok', 'youtube'];
 
-/** Copia un video a su destino llevándolo a -14 LUFS si hace falta (los comerciales van tal cual). */
+/**
+ * Copia un video a su destino llevándolo a -14 LUFS si hace falta (los comerciales van tal cual). Primero lo arma al lado
+ * y lo controla: si se corta a la mitad, el destino queda como estaba y falla (25/12/2026: un corte de TikTok a medio
+ * escribir llegó a la cola).
+ */
 export function copiarConVolumen(video, destino, post, etiqueta) {
   const antes = medirVolumen(video);
-  if (!antes || !ajustaVolumen(post, Number(antes.input_i))) copyFileSync(video, destino);
-  else {
-    execFileSync(ffmpegBin(), ['-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-c:v', 'copy', '-af', filtroDeVolumen(antes), '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', destino]);
-    console.log(`${etiqueta}: volumen ${antes.input_i} → ${medirVolumen(destino)?.input_i ?? '?'} LUFS`);
+  const parcial = destino.replace(/\.mp4$/, '.parcial.mp4');
+  try {
+    if (!antes || !ajustaVolumen(post, Number(antes.input_i))) copyFileSync(video, parcial);
+    else {
+      execFileSync(ffmpegBin(), ['-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-c:v', 'copy', '-af', filtroDeVolumen(antes), '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', parcial]);
+      console.log(`${etiqueta}: volumen ${antes.input_i} → ${medirVolumen(parcial)?.input_i ?? '?'} LUFS`);
+    }
+    const problema = problemaDeMp4(parcial);
+    if (problema) throw new Error(`${etiqueta}: el video ${problema}; no se guarda`);
+    renameSync(parcial, destino);
+  } finally {
+    rmSync(parcial, { force: true });
   }
 }
 

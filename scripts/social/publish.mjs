@@ -25,6 +25,7 @@
 //   SOCIAL_PAUSED=true o el archivo content/social/PAUSA → no publica ni responde (freno de mano).
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { problemasDeVideo } from './huella-video.mjs';
+import { mp4Sano, videosRotos } from './mp4-sano.mjs';
 import { esFormatoViejo, queueStems, soloReels, validatePost, validateReply } from './validate.mjs';
 import { postCredits, withPlayedMusic } from './musica.mjs';
 import { youtubeText } from './captions.mjs';
@@ -782,13 +783,13 @@ export const ytProgramada = (post, ahora = Date.now()) => {
 export const ytArchivo = (post, videoFile) => (ytNormal(post) ? post.youtube.video : videoFile);
 /**
  * Un corte de video por red (dueño 19/12/2026): TikTok usa `<stem>.tiktok.mp4` y YouTube Shorts `<stem>.youtube.mp4` si
- * existen; si no (o en las demás redes), el video de siempre. Nunca frena un turno por falta de corte.
+ * existen y se pueden abrir; si no (o en las demás redes), el video de siempre. Nunca frena un turno por falta de corte.
  * @param {string} stem
  * @param {string} red
  * @param {{ existe?: (f: string) => boolean, site?: string }} [o]
  * @returns {{ url: string, file: string, corte: 'tiktok' | 'youtube' | 'principal' }}
  */
-export function videoDeRed(stem, red, { existe = existsSync, site = SITE } = {}) {
+export function videoDeRed(stem, red, { existe = mp4Sano, site = SITE } = {}) {
   const corte = red === 'tiktok' || red === 'youtube' ? red : null;
   if (corte && existe(`public/redes/v/${stem}.${corte}.mp4`)) return { url: `${site}/redes/v/${stem}.${corte}.mp4`, file: `public/redes/v/${stem}.${corte}.mp4`, corte };
   return { url: `${site}/redes/v/${stem}.mp4`, file: `public/redes/v/${stem}.mp4`, corte: 'principal' };
@@ -1231,6 +1232,13 @@ export async function main() {
       failures.push(`${stem} no sale: ${videoMal.join('; ')}`);
       continue;
     }
+    // Video roto (25/12/2026): el principal no sale a ninguna red; un corte roto se reemplaza por el principal (videoDeRed).
+    const rotos = videosRotos(stem);
+    if (rotos.some((r) => r.corte === 'principal')) {
+      failures.push(`${stem} no sale: el video principal ${rotos[0].problema}`);
+      continue;
+    }
+    for (const r of rotos) report.push(`Aviso: ${stem}: el corte de ${r.corte} ${r.problema}; esa red usa el video principal`);
     const problems = controlDelTurno(queued, published, now, { stem });
     if (problems.length) {
       failures.push(`${stem} no pasa el control: ${problems.join('; ')}`);

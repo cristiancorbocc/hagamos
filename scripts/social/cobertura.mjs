@@ -19,6 +19,7 @@ import { mapaRealSvg } from './mapa-real.mjs';
 import { leerFeriados } from './contexto-temporal.mjs';
 import { MINIMO_RESERVAS, leerReservas, piezaDeReserva, reservaSirve, reservasQueSirven } from './reemplazo.mjs';
 import { SLOT_STEM, slotsFor, validatePost } from './validate.mjs';
+import { problemasDeArchivo } from './mp4-sano.mjs';
 
 export const ANTICIPACION_HORAS = 24;
 export const REPORTE = 'content/social/cobertura.md';
@@ -204,7 +205,7 @@ if (process.argv[1]?.endsWith('cobertura.mjs')) {
     for (const s of sinPlacas(now, { stems: stemsCola(), leer })) console.log(s);
     process.exit(0);
   }
-  const falta = faltantes(now, { horas, leer, placas: tienePlacas });
+  const falta = faltantes(now, { horas, leer, placas: tienePlacas, validar: (p, o) => [...problemasDeArchivo(o.stem), ...validatePost(p, o)] });
   const fer = reservasFeriados(now);
   const pasado = pasadoMananaSinPieza(now, leer);
   const reservas = reservasQueSirven(now);

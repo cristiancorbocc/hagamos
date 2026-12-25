@@ -380,6 +380,9 @@ Todo esto lo corrigió el dueño el 18/12. Una pieza que falle un punto **no sal
    pasadas, lineal: la cortina queda igual de abajo que la voz), salvo los comerciales (`marca`), que entran tal cual
    (RED-46, dueño 16/12/2026: «Sí, solo los nuevos»).
 4. **Controlar:** `node scripts/social/validate.mjs <fecha>` tiene que dar ✓.
+   Desde el 25/12/2026 también frena un video o corte que no se puede abrir (`mp4-sano.mjs`; dueño: «Que no vuelva a
+   pasar»): se borra de `public/redes/v/` y se vuelve a pasar desde `salida/`. Un envío publicado a mano se anota en su
+   registro con `estado: PUBLICADO_A_MANO`, sin borrar la clave `tiktok`.
 
 ## Corregir y reenviar un TikTok que ya está en la bandeja (22/12/2026)
 
