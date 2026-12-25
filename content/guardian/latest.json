@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-24T16:13:35.384Z",
+ "generatedAt": "2026-12-25T10:01:26.071Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 479,
+ "seconds": 356,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
@@ -11,7 +11,7 @@
   {
    "url": "https://www.virasorobar.com.ar/eventos.php",
    "what": "lugar virasoro-bar",
-   "status": "error: ETIMEDOUT"
+   "status": "error: UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
