@@ -1866,6 +1866,26 @@ export const PLACE_DETAILS: Readonly<Record<string, PlaceDetail>> = {
     tip: 'Hay que reservar con anticipación porque la barra es muy chica; confirmá días, horarios y modalidad en la fuente antes de ir.',
     source: 'https://www.cronista.com/clase/gourmet/como-en-japon-pero-en-buenos-aires-como-es-uni-omakase-recomendado-por-la-guia-michelin/',
   },
+  'jose-el-carnicero': {
+    about: 'Es una parrilla moderna de Palermo Soho que cocina carnes lentamente sobre brasas, con ventana a la calle, barra con banquetas y una cámara de maduración visible desde el salón. La carta es corta, con bife ancho con hueso y una milanesa grande, y la Guía Michelin lo incluyó entre los recomendados de 2026.',
+    tip: 'La carta es chica y se arma alrededor del fuego: mirá el menú vigente y confirmá días, horarios y reservas en la fuente antes de ir.',
+    source: 'https://www.enprimeurclub.com/restaurants/jose-el-carnicero-buenos-aires-restaurant',
+  },
+  'osaka-buenos-aires': {
+    about: 'Es el restaurante de cocina fusión entre Perú y Japón que la cadena Osaka tiene en Concepción Arenal al 2900, en Colegiales. Tiene una barra de sushi destacada y una terraza agradable, y la Guía Michelin lo incluyó entre los recomendados de la edición 2026 de Buenos Aires.',
+    tip: 'Conviene reservar y pedir la terraza si el clima acompaña; confirmá días, horarios y la carta vigente en la fuente antes de ir.',
+    source: 'https://www.argentina.travel/en/news/michelin-recommended-restaurants-in-the-palermo-neighborhood',
+  },
+  'el-gato-negro': {
+    about: 'Es una casa de especias, cafés y tés de la avenida Corrientes que abrió en 1927 y conserva mostradores y estantes de roble de principios del siglo XX. Además de vender especias de todo el mundo, tiene un sector con mesas y sillas Thonet donde se toma café o té.',
+    tip: 'Es un buen alto en el Microcentro para llevarte especias y tomar algo; confirmá días y horarios en la fuente antes de ir.',
+    source: 'https://turismo.buenosaires.gob.ar/es/gastronomico/el-gato-negro-don-victoriano',
+  },
+  'los-maestros': {
+    about: 'Es una pizzería de Barrio Norte y Recoleta que abrió en 1941 y mantiene el espíritu de las pizzerías clásicas de barrio, con elaboración propia y variedad de pizzas al molde y a la piedra. En 2026 entró en la lista de pizzerías emblemáticas de Buenos Aires.',
+    tip: 'Tiene dos locales, uno sobre Paraná y otro sobre Uriburu: confirmá cuál te queda más cómodo, y sus días y horarios, en la fuente antes de ir.',
+    source: 'https://www.canal26.com/turismo/2026/05/27/las-10-pizzerias-que-entraron-al-salon-de-la-fama-porteno-historia-barrio-por-barrio-direcciones-y-precios-guia-para-ir-ya/',
+  },
   'olivera-parque-avellaneda': {
     about: 'Es un bodegón de Parque Avellaneda sobre la avenida Olivera, en un local que desde 1943 fue café de barrio y reabrió en 2022 con mesas de madera. Sirve empanadas fritas, pastas, platos de olla y carnes a la parrilla, y en el subsuelo tiene un bar oculto de estética años cincuenta.',
     tip: 'Los jueves y viernes hay tango en vivo: confirmá en la fuente días y horarios antes de ir, y de paso mirá cerca el Parque Avellaneda.',

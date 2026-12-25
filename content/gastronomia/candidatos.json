@@ -2,27 +2,6 @@
   "proceso": "docs/PLAN_GASTRONOMIA.md. Nada leído de Google Maps: fuentes abiertas, sellos con lista pública y coordenadas de OpenStreetMap. Lo publicado sale de esta lista.",
   "candidatos": [
     {
-      "id": "jose-el-carnicero",
-      "nombre": "José El Carnicero",
-      "rubro": "restaurantes",
-      "barrio": "Villa Crespo",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.forbesargentina.com/lifestyle/guia-michelin-2026-uno-uno-14-restaurantes-argentinos-estrellas-michelin-n93727"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
-      "id": "osaka-buenos-aires",
-      "nombre": "Osaka Buenos Aires",
-      "rubro": "restaurantes",
-      "sello": "michelin",
-      "fuentes": [
-        "https://www.cronista.com/clase/gourmet/la-ciudad-celebro-a-los-58-restaurantes-distinguidos-por-la-guia-michelin-2026/"
-      ],
-      "falta": "Recomendado, Guía Michelin 2026. Falta: dirección y barrio (la ficha de la Guía Michelin abre en un navegador, no con WebFetch: usar OpenStreetMap por nombre o el sitio oficial); una fuente independiente que confirme que sigue abierto; foto exacta de Commons o de referencia."
-    },
-    {
       "id": "kalis-pizza",
       "nombre": "Kalis Pizza",
       "rubro": "pizzerias",
@@ -30,7 +9,7 @@
       "fuentes": [
         "https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/"
       ],
-      "falta": "Confirmar en la lista 2026 la mención y su sección; dirección y barrio en su sitio o redes oficiales; una fuente independiente."
+      "falta": "25/12: la lista 50 Top Pizza Latinoamérica 2026 (Infobae 16/04/2026) no trae a Kalis ni a Nuvola entre las argentinas (Ti Amo, Atte, Chichilo's, Siamo nel Forno, Il Gatto Nero): sin sello hasta confirmar. Kalis: O'Higgins 3578, Núñez (Time Out lo ubica 8 en mejores pizzerías del mundo, no es sello). Falta: año de apertura (2 años o más) y segunda fuente."
     },
     {
       "id": "nuvola",
@@ -40,7 +19,7 @@
       "fuentes": [
         "https://www.50toppizza.it/50-top-pizza-latin-america-2026-leggera-pizza-napoletana-is-the-best-pizzeria-in-latin-america-for-the-year-2026/"
       ],
-      "falta": "Confirmar en la lista 2026 la mención y su sección; dirección y barrio en su sitio o redes oficiales; una fuente independiente."
+      "falta": "25/12: la lista 50 Top Pizza Latinoamérica 2026 (Infobae 16/04/2026) no trae a Kalis ni a Nuvola entre las argentinas (Ti Amo, Atte, Chichilo's, Siamo nel Forno, Il Gatto Nero): sin sello hasta confirmar. Kalis: O'Higgins 3578, Núñez (Time Out lo ubica 8 en mejores pizzerías del mundo, no es sello). Falta: año de apertura (2 años o más) y segunda fuente."
     },
     {
       "id": "el-parrillon-de-versalles",
@@ -83,16 +62,6 @@
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
     },
     {
-      "id": "mr-ho-floresta",
-      "nombre": "Mr. Ho",
-      "rubro": "restaurantes",
-      "barrio": "Floresta",
-      "fuentes": [
-        "https://www.infogastronomica.com.ar/los-mejores-restaurantes-baratos-de-cada-barrio-porteno-segun-tripadvisor/"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Sin sello: confirmar 2 años o más abierto."
-    },
-    {
       "id": "parrilla-los-martinez",
       "nombre": "Parrilla Los Martínez",
       "rubro": "parrillas",
@@ -111,16 +80,6 @@
         "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/el-mazacote"
       ],
       "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Confirmar barrio en la fuente. Sin sello: confirmar 2 años o más abierto."
-    },
-    {
-      "id": "el-gato-negro",
-      "nombre": "El Gato Negro",
-      "rubro": "cafes",
-      "barrio": "San Nicolás",
-      "fuentes": [
-        "https://turismo.buenosaires.gob.ar/es/gastronomico/el-gato-negro-don-victoriano"
-      ],
-      "falta": "Una segunda fuente independiente que confirme que sigue abierto (sitio o redes oficiales, Turismo BA o un medio con fecha). Ver si figura en el catálogo de Bares Notables. Sin sello: confirmar 2 años o más abierto."
     },
     {
       "id": "petit-colon",
@@ -179,15 +138,86 @@
       "falta": "14/12: Turismo BA lo lista como Icónico (categoría, pág. 2) y restaurantesdebuenosaires.ar coincide en Av. Costanera Rafael Obligado 6311; gardiner.com.ar pide verificación anti-robot. Falta: el barrio por OSM (Nominatim no ubica el número ni 'Gardiner'; Tripadvisor dice Palermo, otras fuentes Núñez) y foto de referencia."
     },
     {
-      "id": "los-maestros",
-      "nombre": "Los Maestros",
-      "rubro": "pizzerias",
-      "barrio": "Recoleta",
+      "id": "kobito",
+      "nombre": "Kobito",
+      "rubro": "restaurantes",
+      "sello": "michelin",
       "fuentes": [
-        "https://www.lanacion.com.ar/sabado/cuales-son-las-10-que-se-suman-a-la-lista-de-pizzerias-emblematicas-de-buenos-aires-nid26052026/",
-        "https://www.canal26.com/turismo/2026/05/27/las-10-pizzerias-que-entraron-al-salon-de-la-fama-porteno-historia-barrio-por-barrio-direcciones-y-precios-guia-para-ir-ya/"
+        "https://www.iprofesional.com/recreo/459841-un-restaurante-escondido-de-villa-crespo-logro-una-estrella-michelin-y-esto-cuesta-comer"
       ],
-      "falta": "Pizzería emblemática 2026 (1941). Falta: confirmar cuál de las sedes sigue abierta (Paraná 1249 o Uriburu 1305; una nota dice que una cerró) y una fuente que confirme que sigue abierta."
+      "falta": "Recomendado, Guía Michelin 2026 (nuevo; iProfesional lo nombra junto a Casa Palanti, Casa Veltri, José El Carnicero, Ness, Nika y Presencia). Falta: dirección, barrio y una segunda fuente."
+    },
+    {
+      "id": "buri-omakase",
+      "nombre": "Buri Omakase",
+      "rubro": "restaurantes",
+      "barrio": "Palermo",
+      "direccion": "Guatemala 5781",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
+      ],
+      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente que confirme el sello y que sigue abierto. Palermo ya tiene tope diario."
+    },
+    {
+      "id": "mercado-de-liniers",
+      "nombre": "Mercado de Liniers",
+      "rubro": "restaurantes",
+      "barrio": "Palermo",
+      "direccion": "Gorriti 6012",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
+      ],
+      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente. Palermo ya tiene tope diario."
+    },
+    {
+      "id": "sacro",
+      "nombre": "Sacro",
+      "rubro": "restaurantes",
+      "barrio": "Palermo",
+      "direccion": "Costa Rica 6038",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
+      ],
+      "falta": "Recomendado Michelin según argentina.travel (25/12), cocina vegetariana. Falta una segunda fuente."
+    },
+    {
+      "id": "fogon-asado",
+      "nombre": "Fogón Asado",
+      "rubro": "parrillas",
+      "barrio": "Palermo",
+      "direccion": "Uriarte 1423",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
+      ],
+      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente."
+    },
+    {
+      "id": "raggio-osteria",
+      "nombre": "Raggio Osteria",
+      "rubro": "restaurantes",
+      "barrio": "Palermo",
+      "direccion": "Gurruchaga 2121",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
+      ],
+      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente."
+    },
+    {
+      "id": "sal-palermo",
+      "nombre": "Sál",
+      "rubro": "restaurantes",
+      "barrio": "Palermo",
+      "direccion": "Thames 2450",
+      "sello": "michelin",
+      "fuentes": [
+        "https://www.argentina.travel/es/novedades/restaurantes-recomendados-por-la-guia-michelin-en-el-barrio-de-palermo"
+      ],
+      "falta": "Recomendado Michelin según argentina.travel (25/12). Falta una segunda fuente."
     }
   ],
   "sellosPorConfirmar": [

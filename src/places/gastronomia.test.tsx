@@ -218,7 +218,7 @@ describe('gastronomía: candidatos y cobertura', () => {
     expect(c.barrios.every((b) => b.zona !== 'Escapadas')).toBe(true);
     expect(c.barrios[0]!.total).toBeLessThanOrEqual(c.barrios.at(-1)!.total);
     // Guía Michelin 2026: 5 con estrella, 12 recomendados cargados y 11 Bib Gourmand.
-    expect(c.sellos.michelin).toBe(28);
+    expect(c.sellos.michelin).toBe(30);
     const md: string = coberturaMarkdown(c, RUBROS, SELLOS, { candidatos: [{ id: 'x', nombre: 'X', rubro: 'cafes', barrio: 'Barrio Nuevo', fuentes: ['https://example.com'], falta: 'todo' }], sellosPorConfirmar: [] }, '2026-12-09');
     expect(md).toContain('| Barrio Nuevo | — | 0 |');
     expect(md.indexOf('| Barrio Nuevo |')).toBeLessThan(md.indexOf(`| ${c.barrios.at(-1)!.barrio} |`));

@@ -3,6 +3,16 @@
 Una entrada por corrida, lo último arriba (`## AAAA-MM-DD — curador gastronómico`). Proceso:
 `docs/PLAN_GASTRONOMIA.md`; rol: `.claude/agents/curador-gastronomico.md`. La lee el parte del orquestador.
 
+## 2026-12-25 — curador gastronómico (corrida diaria)
+
+- **Sumados (4):** José El Carnicero (Palermo, parrilla, Recomendado Guía Michelin 2026; Thames 2316), Osaka (Colegiales, restaurante de cocina peruano-japonesa, Recomendado Guía Michelin 2026; Concepción Arenal 2913), El Gato Negro (San Nicolás, café, abierto desde 1927; Corrientes 1669) y Los Maestros (Recoleta, pizzería, desde 1941, emblemática 2026; Uriburu 1305). Quedó corta: ninguna zona Sur ni Oeste llegó a dos fuentes con antigüedad confirmada. Fotos de referencia (`photo: false`). Total: 854 lugares.
+- **Fuentes abiertas hoy:** José: En Primeur Club (dirección, Michelin Plate 2026) e Infobae 13/07/2026 (lista Michelin 2026); OSM lo ubica en Palermo Soho (el candidato decía Villa Crespo: era un error). Osaka: argentina.travel (Michelin Recomendado, Concepción Arenal 2913) y Caras 15/07/2026 (Michelin, Colegiales); OSM da Colegiales. Gato Negro: Turismo BA (1927, Corrientes 1669) y Prensa Mercosur 21/02/2026. Los Maestros: La Nación 26/05/2026 y Canal26 27/05/2026 (1941, Uriburu 1305 y Paraná 1249; OSM ubica Uriburu 1305).
+- **Re-verificados (3):** El Desnivel (San Telmo; Canal26 12/05/2026 y En Primeur abril 2026, Defensa 855), El Puentecito (Barracas; Turismo BA y Canal26 10/01/2026) y Corrales (Mataderos; Canal26 01/03/2026 y C5N 16/08/2024, Av. de los Corrales 6802): `verified` 2026-12-25. Corrales queda con reserva: una nota de buscador decía que Broccolino lo da por cerrado y esa página no abre; si mañana aparece una fuente de cierre, sale.
+- **Salió:** nadie. Mr. Ho (Floresta) salió de candidatos: una fuente dice que se mudó a Retiro (Paraguay 884) en 2020.
+- **Sellos:** Kalis Pizza y Nuvola no figuran en 50 Top Pizza Latinoamérica 2026 (Infobae 16/04/2026: Ti Amo, Atte, Chichilo's, Siamo nel Forno, Il Gatto Nero); quedan como candidatos sin sello. Florería Atlántico sigue sin confirmar. El test de Michelin ahora cuenta 30.
+- **Fuentes que fallaron:** infogastronomica (captcha, El Sanjuanino), Turismo BA en inglés para El Desnivel (404). El Cronista del Buffet GEVS (Santa Rita, 2011) es la única fuente de 2023: no entra.
+- **Candidatos para mañana (20):** Kobito (Michelin 2026, falta dirección y segunda fuente) y seis recomendados Michelin de Palermo (Buri Omakase, Mercado de Liniers, Sacro, Fogón Asado, Raggio Osteria, Sál; argentina.travel, falta segunda fuente); para Sur y Oeste: Di Berni, La Miralla, El Parrillón de Versalles, Los Martínez (sin año de apertura).
+
 ## 2026-12-24 — curador gastronómico (corrida diaria)
 
 - **Sumados (2):** Nika Club Omakase (Palermo, restaurante japonés omakase, Recomendado Guía Michelin 2026; Nicaragua 5952) y Uni Omakase (Palermo, restaurante japonés omakase, Recomendado Guía Michelin 2026; Guatemala 5820). Dos por Palermo (el tope): entraron por el sello vigente; ningún candidato de los barrios sin nada llegó a dos fuentes con antigüedad confirmada. Fotos de referencia (`photo: false`). Total: 850 lugares.
