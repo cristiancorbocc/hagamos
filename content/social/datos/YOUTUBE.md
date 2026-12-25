@@ -12,7 +12,7 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 373 | 4 | placas | 26 a 40 s | ¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts |
-| 369 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
+| 368 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
 | 92 | 0 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
 | 60 | 0 | placas | más de 40 s | Luján sin auto: 3 planes en tren desde Once #Shorts |
 | 46 | 1 | placas | más de 40 s | Brandsen sin auto: 3 planes en tren desde Constitución #Shorts |

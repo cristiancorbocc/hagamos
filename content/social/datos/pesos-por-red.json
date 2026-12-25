@@ -1703,7 +1703,7 @@
     },
     "Historia y datos": {
      "n": 17,
-     "seguidores": 2066,
+     "seguidores": 2067,
      "indice": 1.06
     },
     "Paseos": {
@@ -1713,8 +1713,8 @@
     },
     "Barrios": {
      "n": 2,
-     "seguidores": 664,
-     "indice": 1.77
+     "seguidores": 663,
+     "indice": 1.76
     },
     "Agenda": {
      "n": 4,
@@ -1725,7 +1725,7 @@
    "turnos": {
     "noche": {
      "n": 61,
-     "seguidores": 6583,
+     "seguidores": 6584,
      "indice": 0.95
     },
     "tarde": {
@@ -1735,7 +1735,7 @@
     },
     "mañana": {
      "n": 29,
-     "seguidores": 3359,
+     "seguidores": 3358,
      "indice": 1.02
     }
    },
@@ -1992,8 +1992,8 @@
     },
     "mito-o-verdad × Historia y datos": {
      "n": 5,
-     "seguidores": 173,
-     "indice": 0.56
+     "seguidores": 174,
+     "indice": 0.57
     },
     "de-que-barrio × Historia y datos": {
      "n": 1,
@@ -2017,8 +2017,8 @@
     },
     "barrio-que-no × Barrios": {
      "n": 2,
-     "seguidores": 664,
-     "indice": 1.77
+     "seguidores": 663,
+     "indice": 1.76
     },
     "a-o-b × Paseos": {
      "n": 5,
