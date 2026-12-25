@@ -3,14 +3,6 @@
     "omitido": "Instagram en pausa",
     "at": "2026-12-25T18:30:00.700Z"
   },
-  "tiktok": {
-    "publish_id": "v_inbox_url~v2.7723310478134478854",
-    "mode": "bandeja",
-    "format": "video",
-    "at": "2026-12-25T18:30:07.936Z",
-    "estado": "FAILED",
-    "fail_reason": "file_format_check_failed"
-  },
   "facebook": {
     "id": "2492941374776232",
     "url": "https://www.facebook.com/reel/2492941374776232",
