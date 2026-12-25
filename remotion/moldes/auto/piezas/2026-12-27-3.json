@@ -47,25 +47,25 @@
   {
    "k": "desg",
    "gap": 0.3,
-   "texto": "Tres fechas lo cuentan: 1914, cuando lo inauguraron; 1960, cuando dejó de funcionar; y 2023, cuando volvió a abrir al público."
+   "texto": "Tres fechas lo cuentan: 1914, lo inauguraron; 1960, dejó de funcionar; y 2023, volvió a abrir al público."
   },
   {
    "k": "dato",
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "¿Y cómo funcionaba? Su plataforma móvil iba cargada de peatones, coches o tranvías. En 2023 volvió con viajes para veinticinco personas."
+   "texto": "¿Y cómo funcionaba? Su plataforma móvil llevaba peatones, coches o tranvías. En 2023 volvió con viajes para veinticinco personas."
   },
   {
    "k": "otras",
    "gap": 0.3,
-   "texto": "Tres detalles más: lo inauguró el Ferrocarril del Sud en 1914, es Monumento Histórico Nacional y es una colosal estructura de hierro."
+   "texto": "Tres detalles más: lo inauguró el Ferrocarril del Sud en 1914, es Monumento Histórico Nacional y es una mole de hierro."
   },
   {
    "k": "fin",
    "pad": 0.1,
    "gap": 0.35,
    "minBeats": 6,
-   "texto": "¿Lo viste de cerca alguna vez? Contanos en los comentarios."
+   "texto": "¿Lo viste de cerca alguna vez? Contanos."
   },
   {
    "k": "cierre",
@@ -313,19 +313,20 @@
     },
     {
      "k": "desg",
-     "texto": "Tres fechas lo cuentan: 1914, cuando lo inauguraron; 1960, cuando dejó de funcionar; y 2023, cuando volvió a abrir al público."
+     "texto": "Tres fechas lo cuentan: 1914, lo inauguraron; 1960, dejó de funcionar; y 2023, volvió a abrir al público."
     },
     {
      "k": "dato",
-     "texto": "¿Y cómo funcionaba? Su plataforma móvil iba cargada de peatones, coches o tranvías. En 2023 volvió con viajes para veinticinco personas."
+     "texto": "¿Y cómo funcionaba? Su plataforma móvil llevaba peatones, coches o tranvías. En 2023 volvió con viajes para veinticinco personas."
     },
     {
      "k": "otras",
-     "texto": "Tres detalles más: lo inauguró el Ferrocarril del Sud en 1914, es Monumento Histórico Nacional y es una colosal estructura de hierro."
+     "texto": "Tres detalles más: lo inauguró el Ferrocarril del Sud en 1914, es Monumento Histórico Nacional y es una mole de hierro."
     },
     {
      "k": "fin",
-     "texto": "¿Lo viste de cerca alguna vez? Contame en los comentarios."
+     "texto": "¿Alguna vez lo viste de cerca? Contame.",
+     "minBeats": 4
     },
     {
      "k": "cierre",

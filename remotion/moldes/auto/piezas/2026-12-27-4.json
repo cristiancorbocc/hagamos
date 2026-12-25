@@ -11,8 +11,9 @@
  "rate": "+18%",
  "zonaAbajo": 420,
  "fuentes": [
-  "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-centenario (oficial, verificada por la curaduría el 21/12/2026: mercado navideño con feriantes y emprendedores de las ferias de la Ciudad, en Av. Díaz Vélez y Campichuelo, Caballito; hasta el 30/12, de lunes a miércoles de 16 a 22 h; entrada libre y gratuita)",
-  "https://linda.buenosaires.gob.ar/eventos/estado-de-asamblea-0 (oficial, verificada por la curaduría el 24/12/2026: exposición de Gabriela Golder en ArtHaus, Bartolomé Mitre 434, San Nicolás; videoinstalaciones, archivos, textos y testimonios sobre la asamblea, con acciones en vivo; función el martes 29/12 a las 13 h; libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/arbol-casa-de-la-cultura (oficial, leída 25/12/2026: Árbol, fotos de Ángela Copello en la Casa de la Cultura, Av. de Mayo 575; retratos de árboles como seres vivos y testigos silenciosos del paso del tiempo; lunes 28/12 desde las 11 h; sin costo; hasta el 30/1/2027)",
+  "https://linda.buenosaires.gob.ar/eventos/estado-de-asamblea-0 (oficial, verificada por la curaduría el 24/12/2026: proyecto de Gabriela Golder en ArtHaus, Bartolomé Mitre 434, San Nicolás; videoinstalaciones, archivos, textos y testimonios sobre la asamblea; martes 29/12 a las 13 h; libre y gratuita)",
+  "https://arthaus.ar/events/estado-de-asamblea-de-gabriela-golder-en-arthaus/ (la casa, leída 25/12/2026: entrada libre y gratuita, del 15/9/2026 al 17/1/2027)",
   "https://linda.buenosaires.gob.ar/eventos/el-otro-perotta-recorrido-dialogado-por-la-exposicion (oficial, leída 25/12/2026: miércoles 30/12/2026 a las 15.30 h en el Museo de la Ciudad, Defensa; recorrido dialogado por la muestra sobre José Luis Perotta y su fotografía de moda, publicidad y música entre 1965 y 1989; entrada libre y gratuita)"
  ],
  "cierre": "Para que no falte plan. chehagamos punto com",
@@ -52,13 +53,10 @@
  "icono": "guardar",
  "fotos": {
   "me1": {
-   "flickr": "48596082016"
+   "file": "2025.11.04 Arbolado Tipas 020 Avenida Melián.jpg"
   },
   "me2": {
-   "flickr": "26501182007"
-  },
-  "me3": {
-   "flickr": "48596217602"
+   "file": "Fachada del Diario La Prensa.jpg"
   },
   "as1": {
    "pexels": 1666667
@@ -67,7 +65,7 @@
    "pexels": 2574476
   },
   "pe1": {
-   "file": "Buenos Aires Museo.jpg"
+   "file": "Buenos Aires Museo, Altos de Elorriaga.jpg"
   },
   "pe2": {
    "file": "Defensa y San Juan, San Telmo.jpg"
@@ -78,18 +76,18 @@
    "dia": "LUNES",
    "corto": "LUN",
    "num": "28",
-   "lugar": "Parque Centenario",
-   "barrio": "Caballito",
-   "que": "Mercado navideño",
+   "lugar": "Casa de la / Cultura",
+   "barrio": "Monserrat",
+   "que": "Fotos de árboles",
    "punto": [
-    -34.6068,
-    -58.4357
+    -34.60843,
+    -58.37442
    ],
    "claves": [
-    "feria",
-    "navidad"
+    "árboles",
+    "fotos"
    ],
-   "evento": "cur-mercado-navideno-parque-centenario-2026",
+   "evento": "cur-arbol-casa-de-la-cultura-copello",
    "planos": [
     {
      "foto": "me1",
@@ -118,7 +116,7 @@
      }
     },
     {
-     "foto": "me3",
+     "foto": "me1",
      "a": {
       "x": 0.55,
       "y": 0.45,
@@ -144,8 +142,8 @@
     -58.3745
    ],
    "claves": [
-    "video",
-    "exposición"
+    "videoinstalaciones",
+    "testimonios"
    ],
    "evento": "cur-estado-de-asamblea-arthaus-2026",
    "planos": [
@@ -256,11 +254,11 @@
   },
   {
    "k": "dom",
-   "texto": "El lunes, en el Parque Centenario, en Caballito, pasá por el Mercado navideño: feriantes y emprendedores de las ferias de la Ciudad, para pasear y buscar regalos."
+   "texto": "El lunes, en la Casa de la Cultura, en la Avenida de Mayo, mirá Árbol: las fotos de Ángela Copello, que retrata árboles como testigos del paso del tiempo."
   },
   {
    "k": "lun",
-   "texto": "El martes, en ArtHaus, en San Nicolás, sumate a Estado de Asamblea: videoinstalaciones, archivos y testimonios de Gabriela Golder."
+   "texto": "El martes, en ArtHaus, en San Nicolás, sumate a Estado de Asamblea, el proyecto de Gabriela Golder: videoinstalaciones, archivos y testimonios."
   },
   {
    "k": "mar",
@@ -285,11 +283,11 @@
     },
     {
      "k": "dom",
-     "texto": "El lunes, en el Parque Centenario, en Caballito, recorré el Mercado navideño, con feriantes y emprendedores de la Ciudad."
+     "texto": "El lunes, la Casa de la Cultura, en la Avenida de Mayo, te muestra Árbol: las fotos de Ángela Copello, que retrata árboles como seres vivos."
     },
     {
      "k": "lun",
-     "texto": "El martes, en ArtHaus, en San Nicolás, mirá Estado de Asamblea, con videoinstalaciones y testimonios de Gabriela Golder."
+     "texto": "El martes, en ArtHaus, en San Nicolás, mirá Estado de Asamblea, de Gabriela Golder, con videoinstalaciones y testimonios."
     },
     {
      "k": "mar",
@@ -310,11 +308,11 @@
    "segmentos": [
     {
      "k": "gancho",
-     "texto": "¿Qué hacer gratis en Buenos Aires esta semana? Acá van tres planes donde no pagás entrada."
+     "texto": "¿Qué hacer gratis en Buenos Aires para arrancar la semana? Acá van tres planes donde no pagás entrada."
     },
     {
      "k": "dom",
-     "texto": "El lunes, el Parque Centenario, en Caballito, tiene el Mercado navideño, desde las cuatro de la tarde: feriantes y emprendedores de las ferias de la Ciudad, para pasear, comer algo y buscar regalos."
+     "texto": "El lunes, desde las once de la mañana, la Casa de la Cultura, en la Avenida de Mayo, muestra Árbol: fotos de Ángela Copello, que retrata árboles como testigos silenciosos del paso del tiempo."
     },
     {
      "k": "lun",
@@ -330,7 +328,7 @@
     },
     {
      "k": "guarda",
-     "texto": "Guardalo para esta semana y suscribite."
+     "texto": "Guardalo para estos días y suscribite."
     }
    ]
   }

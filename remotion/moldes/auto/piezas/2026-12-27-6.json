@@ -10,7 +10,7 @@
  "rate": "+18%",
  "zonaAbajo": 420,
  "fuentes": [
-  "https://linda.buenosaires.gob.ar/eventos/le-wazzou-polygame-de-oumarou-ganda-0 (oficial, verificada por la curaduría el 21/12/2026: domingo 27 de diciembre a las 18 h en el Museo del Cine Pablo Ducrós Hicken, Agustín R. Caffarena 51, La Boca; película de Oumarou Ganda, un hombre vuelve de La Meca y quiere sumar una segunda esposa; entrada libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/le-wazzou-polygame-de-oumarou-ganda-0 (oficial, verificada por la curaduría el 21/12/2026: domingo 27 de diciembre a las 18 h en el Museo del Cine Pablo Ducrós Hicken, Agustín R. Caffarena 51, La Boca; película de Oumarou Ganda, un hombre vuelve de La Meca y se fija en una joven, a la que su segunda esposa no acepta; entrada libre y gratuita)",
   "https://linda.buenosaires.gob.ar/eventos/milonga-de-campeones (oficial, verificada por la curaduría el 21/12/2026: lunes 28 de diciembre a las 18 h en la Casa de la Cultura, Av. de Mayo 575; clase de tango, pista abierta y exhibiciones, para todos los niveles; entrada libre y gratuita, sujeta a capacidad)",
   "https://linda.buenosaires.gob.ar/eventos/leer-y-escribir-la-vida (oficial, verificada por la curaduría el 21/12/2026: martes 29 de diciembre a las 18 h en la Casa de la Cultura, Av. de Mayo 575; encuentro para leer, conversar y, si querés, escribir algo propio; entrada gratuita sujeta a capacidad, sin inscripción previa)"
  ],
@@ -316,15 +316,15 @@
     },
     {
      "k": "sab",
-     "texto": "Hoy domingo, a las seis de la tarde, el Museo del Cine Pablo Ducrós Hicken, en La Boca, pasa Le Wazzou polygame, de Oumarou Ganda: un hombre vuelve de La Meca y quiere sumar una segunda esposa. Cine africano poco visto."
+     "texto": "Hoy domingo, a las seis de la tarde, el Museo del Cine Pablo Ducrós Hicken, en La Boca, pasa Le Wazzou polygame, de Oumarou Ganda, sobre un hombre que vuelve de La Meca y se fija en una joven. Es cine africano poco visto."
     },
     {
      "k": "dom",
-     "texto": "Mañana lunes, a las seis de la tarde, la Casa de la Cultura, en la Avenida de Mayo, tiene la Milonga de Campeones: clase de tango, pista abierta y exhibiciones, para todos los niveles. La entrada es libre, sujeta a capacidad."
+     "texto": "Mañana lunes, a las seis, la Casa de la Cultura, en la Avenida de Mayo, tiene la Milonga de Campeones: clase de tango, pista abierta y exhibiciones, para todos los niveles, hasta completar la capacidad."
     },
     {
      "k": "mar",
-     "texto": "Y el martes, a las seis de la tarde, en esa misma Casa de la Cultura, hay un encuentro para leer, conversar y, si querés, escribir algo propio, sin inscripción previa."
+     "texto": "Y el martes, también a las seis, en esa misma Casa de la Cultura, hay un taller para leer, conversar y, si querés, escribir algo propio, sin inscripción previa."
     },
     {
      "k": "tres",
