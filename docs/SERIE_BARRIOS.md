@@ -56,19 +56,23 @@ fotos quietas. El relato y la visual se corrigen por separado.
 
 ## Versión vertical para Instagram y TikTok
 
-Dueño, 25/12/2026: «¿podemos tener algo así para Instagram y para TikTok también?», y al proponérselo: «Si». **Es contenido adicional a los
-6 videos diarios ya programados** (dueño, 25/12): nunca reemplaza un turno.
+Dueño, 25/12/2026: «¿podemos tener algo así para Instagram y para TikTok también?». **Es contenido adicional a los 6 videos diarios ya
+programados** (dueño, 25/12): nunca reemplaza un turno.
 
-- **No es el horizontal recortado:** es una pieza propia de **60 a 70 s**, sin fotos. La primera medía 42 s, por el máximo de 45 de
-  `video-por-red.json`; el dueño la vio corta (25/12: «No es poco? No deberían ser más largos?»). Ese máximo sigue para los videos de
-  planes, no para esta serie. Se alarga con más historia, nunca con relleno. Voz de Elena a +7 %, más pausada.
-- **Una sola imagen que cambia de época.** En San Telmo, una casa cortada al medio: la vereda arriba y lo que hay bajo tierra abajo. A la
-  derecha de la cuadra aparecen el puerto y el arroyo.
-  Cada barrio busca la suya (La Boca puede ser un conventillo de chapa y el Riachuelo).
-- **Una sola historia, la más fuerte del capítulo**, con los mismos datos y fuentes. El resto queda para el video completo.
-- **Un guion por red.** Instagram la cuenta en orden y cierra con «guardalo» y «mandáselo a alguien que ame la historia». TikTok empieza
-  por lo más raro («Un hombre compró una casa abandonada…») y termina en una pregunta que vuelve al inicio. Barrio y ciudad en la primera frase.
-- **Cierre:** «Historia completa en YouTube», en pantalla y en el texto.
+- **Es un mini documental del barrio, no de un caso puntual** (dueño, 25/12: «que haga más referencia al barrio… que mantenga algo más en
+  formato documental»). Orden: el barrio hoy, dónde queda (mapa), el nombre, tres o cuatro momentos de su historia, los planes y el cierre.
+- **Cierra siempre con chehagamos.com** (dueño: «tampoco está el cierre que tenemos siempre»): fondo oscuro, «Más planes en <barrio>»,
+  la web en el bloque naranja, «Che, hagamos.», Albus con la pelotita y una línea chica al capítulo de YouTube.
+- **De 70 a 85 s** (dueño: «extender un poquito más, siempre y cuando cumpla con las buenas prácticas»; el tope de `buenas-practicas.mjs`
+  es 90). Se alarga con historia, nunca con relleno. Voz de Elena a +4 %.
+- **Ilustrado, sin fotos,** con el mundo de la apertura: la cámara viaja de una época a otra. Arriba, la franja «BUENOS AIRES, BARRIO POR
+  BARRIO»; cada momento lleva su dato en una placa chica (lugar o año, y una línea).
+- **Un guion por red.** Instagram abre como el documental («Hay un barrio de Buenos Aires que…») y pide mandárselo a alguien que ame la
+  Ciudad. TikTok abre con la pregunta («¿Por qué las familias más ricas de Buenos Aires abandonaron San Telmo?») y cierra con otra.
 - **Cómo sale:** el dueño sube los dos archivos a mano. Instagram, porque la cuenta nueva no usa API; TikTok, porque su bandeja acepta
   hasta 5 envíos sin publicar en 24 h y ya la usan los 6 diarios.
-- **Fuentes:** `remotion/moldes/herramientas/barrios/vertical/` (usa los dibujos de `AperturaBarrio.tsx`).
+- **Fuentes:** `remotion/moldes/herramientas/barrios/vertical/` (`Barrio.tsx`; usa los dibujos de `AperturaBarrio.tsx`).
+
+**Cambios de San Telmo vertical (25/12):** v1 de 42 s («No es poco?») → v2 de 65 s, sobre El Zanjón («se basa mucho en el zanjón») → v3, el
+barrio entero con el cierre de marca. **Idea guardada:** «El secreto bajo la casa» (El Zanjón, v2) está terminado y el dueño lo quiere como
+video a futuro; le falta el cierre con chehagamos.com. Archivos en `HAGAMOS_fuentes/vertical-san-telmo/entregado-zanjon/`.

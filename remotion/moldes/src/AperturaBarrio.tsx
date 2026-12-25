@@ -67,7 +67,7 @@ export const Casa: React.FC<{ k: C }> = memo(({ k }) => {
   );
 });
 
-const CALLE: C[] = [
+export const CALLE: C[] = [
   { x: -260, w: 430, h: 470, c: '#d9a066', n: 3, p: 2, puerta: 0 },
   { x: 170, w: 380, h: 330, c: '#e8d9bd', n: 3, p: 1, techo: 'teja', pos: '#234c78' },
   { x: 550, w: 520, h: 560, c: '#c96f4a', n: 4, p: 3, techo: 'fronton', puerta: 1 },
@@ -75,12 +75,12 @@ const CALLE: C[] = [
   { x: 1490, w: 470, h: 520, c: '#e2b04a', n: 4, p: 2, puerta: 2, pos: '#2b4f45' },
   { x: 1960, w: 330, h: 380, c: '#b98a9c', n: 2, p: 2, puerta: 0 },
 ];
-const PLAZA: C[] = [
+export const PLAZA: C[] = [
   { x: 2480, w: 420, h: 400, c: '#c98f6a', n: 4, p: 2 }, { x: 2900, w: 380, h: 340, c: '#d8c6a4', n: 3, p: 2, pos: '#234c78' }, { x: 3280, w: 460, h: 420, c: '#a96a55', n: 4, p: 2, puerta: 1 },
 ];
 const CASONA: C = { x: 4060, w: 1500, h: 530, c: '#e9d3a4', n: 8, p: 2, techo: 'fronton', puerta: 4, pos: '#8d6a3a' };
 const LADO: C[] = [{ x: 3800, w: 260, h: 400, c: '#9d7b6c', n: 2, p: 2, puerta: 0 }, { x: 5560, w: 300, h: 430, c: '#7f8f8c', n: 2, p: 2, puerta: 1 }];
-const COLONIA: C[] = [
+export const COLONIA: C[] = [
   { x: 6000, w: 430, h: 250, c: '#f4ecdb', n: 4, p: 1, techo: 'teja', puerta: 1, pos: '#2f6b52' }, { x: 6480, w: 360, h: 230, c: '#eadcc0', n: 3, p: 1, techo: 'teja', puerta: 0 },
   { x: 6890, w: 480, h: 270, c: '#f4ecdb', n: 4, p: 1, techo: 'teja', puerta: 2, pos: '#7a2f22' }, { x: 7420, w: 330, h: 240, c: '#e6d3b0', n: 3, p: 1, techo: 'teja' },
 ];
@@ -129,7 +129,7 @@ export const Persona: React.FC<{ x: number; y?: number; s?: number; c: string; p
     </g>
   );
 };
-const Pareja: React.FC<{ x: number; f: number; s?: number }> = ({ x, f, s = 1.3 }) => {
+export const Pareja: React.FC<{ x: number; f: number; s?: number }> = ({ x, f, s = 1.3 }) => {
   const a = Math.sin(f / 17), k = Math.max(0, Math.sin(f / 17 + 0.7)), dx = 46 * Math.sin(f / 34);
   const piel = '#d79a72', traje = '#1b1b26';
   return (
@@ -207,7 +207,7 @@ const Horizonte: React.FC = memo(() => (
     {Array.from({ length: 62 }, (_, i) => { const w = 60 + random('hw' + i) * 80, h = 130 + random('hh' + i) * 150, x = -300 + i * 88; return <g key={i}><rect x={x} y={G - h} width={w} height={h + 200} />{i % 5 === 2 && <path d={`M${x + 6},${G - h} Q${x + w / 2},${G - h - 80} ${x + w - 6},${G - h} Z M${x + w / 2 - 3},${G - h - 78} h6 v40 h-6 Z`} />}{i % 7 === 3 && <rect x={x + w * 0.3} y={G - h - 34} width={24} height={34} />}</g>; })}
   </g>
 ));
-const Iglesia: React.FC<{ x: number }> = memo(({ x }) => (
+export const Iglesia: React.FC<{ x: number }> = memo(({ x }) => (
   <g transform={`translate(${x} ${G})`}>
     {[-190, 110].map((q) => <g key={q}><rect x={q} y={-560} width={80} height={560} /><rect x={q - 10} y={-566} width={100} height={14} /><rect x={q + 10} y={-650} width={60} height={90} /><path d={`M${q + 6},${-650} Q${q + 40},${-740} ${q + 74},${-650} Z`} /><rect x={q + 37} y={-770} width={6} height={60} /><rect x={q + 25} y={-754} width={30} height={6} /></g>)}
     <rect x={-120} y={-420} width={240} height={420} /><path d="M-130,-420 L0,-510 L130,-420 Z" /><path d="M150,-440 Q260,-620 370,-440 Z" /><rect x={160} y={-446} width={200} height={446} /><rect x={256} y={-590} width={8} height={60} />
@@ -215,7 +215,7 @@ const Iglesia: React.FC<{ x: number }> = memo(({ x }) => (
 ));
 
 /* ---------- íconos de los cinco planes ---------- */
-const ICONOS: React.ReactNode[] = [
+export const ICONOS: React.ReactNode[] = [
   <g key="h"><path d="M-34,-30 H34 Q42,-30 42,-22 V12 Q42,20 34,20 H4 L-14,40 V20 H-34 Q-42,20 -42,12 V-22 Q-42,-30 -34,-30 Z" fill="#fff" stroke={TIN} strokeWidth={6} /><path d="M-22,-12 H22 M-22,4 H8" stroke={NAR} strokeWidth={7} strokeLinecap="round" /></g>,
   <g key="m"><path d="M-44,-8 L0,-42 L44,-8 Z" fill={NAR} stroke={TIN} strokeWidth={6} strokeLinejoin="round" /><rect x={-34} y={-8} width={68} height={42} fill="#fff" stroke={TIN} strokeWidth={6} /><path d="M-14,34 V8 Q0,-6 14,8 V34" fill="#20283d" /></g>,
   <g key="s"><path d="M-18,38 V-8 Q-18,-22 -8,-26 H8 Q18,-22 18,-8 V38 Z" fill="#69c1cc" stroke={TIN} strokeWidth={6} /><path d="M-9,-26 V-40 H16 L34,-24" fill="none" stroke={TIN} strokeWidth={9} strokeLinejoin="round" /></g>,

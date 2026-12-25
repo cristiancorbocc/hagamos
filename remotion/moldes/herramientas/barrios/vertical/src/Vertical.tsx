@@ -69,7 +69,7 @@ const Barco: React.FC<{ x: number; y: number; s: number; f: number }> = ({ x, y,
     <path d="M-190,-100 H-130 L-120,-76 H210 L240,-104 L250,-96 Q216,10 150,24 H-130 Q-184,-10 -190,-100 Z" fill="#6b3a1e" /><path d="M-180,-46 H234" stroke={SOL} strokeWidth={8} />{[-110, -50, 10, 70, 130].map((q) => <circle key={q} cx={q} cy={-22} r={9} fill={TIN} />)}
   </g>
 );
-const Agua: React.FC<{ f: number; t: number; rio: number; cruce: number; a: number }> = ({ f, t, rio, cruce, a }) => {
+export const Agua: React.FC<{ f: number; t: number; rio: number; cruce: number; a: number }> = ({ f, t, rio, cruce, a }) => {
   const onda = (y: number, x0: number, x1: number, k: number) => `M${x0},${y} ${Array.from({ length: Math.round((x1 - x0) / 60) }, (_, i) => `q15,${10 * Math.sin(f / 8 + i + k)} 30,0 t30,0`).join(' ')}`;
   const u = Math.max(0, t - a - 0.5), carro = 1030 + 190 * u;
   return <g>
@@ -85,7 +85,7 @@ const Agua: React.FC<{ f: number; t: number; rio: number; cruce: number; a: numb
       {carro > 1330 && carro < 1960 && Array.from({ length: 10 }, (_, i) => { const v = (t * 1.7 + i / 10) % 1; return <circle key={i} cx={carro + (i % 2 ? 330 : 0) + (random('g' + i) - 0.5) * 220 * v} cy={866 - 130 * v + 150 * v * v} r={9 * (1 - v) + 3} fill="#d8f0fa" opacity={1 - v} />; })}</g>}
   </g>;
 };
-const Mosquito: React.FC<{ x: number; y: number; s: number; f: number }> = ({ x, y, s, f }) => (
+export const Mosquito: React.FC<{ x: number; y: number; s: number; f: number }> = ({ x, y, s, f }) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${6 * Math.sin(f / 9)})`}>
     {[-1, 1].map((q) => <ellipse key={q} cx={-26} cy={-54} rx={84} ry={25} fill="#dfeef5" opacity={0.6} stroke={TIN} strokeWidth={4} transform={`rotate(${-34 + q * 13 + 22 * Math.sin(f * 1.9 + q)} 0 -10)`} />)}
     <path d="M14,14 L40,64 L30,122 M-6,16 L2,74 L-18,126 M-30,16 L-44,72 L-76,112 M-52,10 L-88,50 L-124,66" stroke={TIN} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
