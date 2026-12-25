@@ -31,7 +31,10 @@ const NIGHT = '#1D1B1A';
 const GLOBO = 'M16 3C8.8 3 3 8.2 3 14.6c0 3.6 1.8 6.8 4.7 8.9L6.5 29l6.1-3.3c1.1.3 2.2.4 3.4.4 7.2 0 13-5.2 13-11.5S23.2 3 16 3z';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Texto con Archivo; achica hasta que entre en maxH. espaciado en px (versalitas). */
+/**
+ * Texto con Archivo; achica hasta que entre en maxH y en width. espaciado en px (versalitas). El ancho también cuenta: una
+ * palabra sola no se corta en dos renglones, y «Transbordador» se salía del cuadro y frenaba la cola (25/12/2026).
+ */
 async function texto(str, { size, color, weight = 800, width = GRILLA.ancho, maxH = 600, espaciado = 0, align = 'left' }) {
   for (let s = size; s >= 24; s -= 4) {
     const ls = espaciado ? ` letter_spacing="${Math.round(espaciado * 1024)}"` : '';
@@ -40,7 +43,7 @@ async function texto(str, { size, color, weight = 800, width = GRILLA.ancho, max
     })
       .png()
       .toBuffer({ resolveWithObject: true });
-    if (info.height <= maxH || s <= 28) return { input: data, width: info.width, height: info.height };
+    if ((info.height <= maxH && info.width <= width) || s <= 28) return { input: data, width: info.width, height: info.height };
   }
 }
 
