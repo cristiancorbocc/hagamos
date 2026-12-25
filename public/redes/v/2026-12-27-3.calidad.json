@@ -1,0 +1,25 @@
+{
+  "guion": "82dcc3b8064b96ad",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3280669,
+  "seconds": 42.8,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-25",
+    "molde": "ciudad-numeros",
+    "musica": "Música: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-25T23:53:07.081Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "43ef7de4ca99d83c345671e9927afcb83e225b487108663b1f58aeefc755b423"
+}

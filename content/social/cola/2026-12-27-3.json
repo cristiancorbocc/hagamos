@@ -3,7 +3,7 @@
   "publishAt": "08:00",
   "pillar": "Historia y datos",
   "molde": "ciudad-numeros",
-  "estilo": "papel",
+  "estilo": "naranja",
   "music": "ninguna",
   "youtube": {
     "title": "Puente Transbordador de La Boca en números: 112 años #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/barrios/la-boca",
   "piezaDelDueno": {
@@ -58,7 +58,7 @@
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
     "posicion": 1,
-    "total": 5,
+    "total": 6,
     "rol": "abre"
   },
   "contexto": {
