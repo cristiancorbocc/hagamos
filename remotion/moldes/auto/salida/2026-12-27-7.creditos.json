@@ -1,0 +1,72 @@
+{
+ "fotos": {
+  "i1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Banfield",
+   "lic": "CC BY-SA 2.5 ar",
+   "archivo": "Biblioteca Miguel Cané, Buenos Aires.jpg"
+  },
+  "i2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Biblioteca Miguel Cané 05.jpg"
+  },
+  "i3": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Biblioteca Miguel Cané 02.jpg"
+  },
+  "i4": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Biblioteca Miguel Cané 03.jpg"
+  },
+  "i5": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Biblioteca Miguel Cané 04.jpg"
+  },
+  "p1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Despacho de Jorge Luis Borges en la Biblioteca Miguel Cané.jpg"
+  },
+  "p2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "ProtoplasmaKid",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Biblioteca Miguel Cané 18.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Jet Fueled Vixen",
+  "credito": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
