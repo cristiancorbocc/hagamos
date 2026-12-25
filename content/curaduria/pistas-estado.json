@@ -1168,7 +1168,7 @@
   },
   "creditos": {},
   "meta": {
-    "ultimo": "2026-12-24",
-    "resultado": "ok"
+    "ultimo": "2026-12-25",
+    "resultado": "Meta 100: Unsupported get request. Object with ID '17841440453287173' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Ple"
   }
 }
