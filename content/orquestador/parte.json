@@ -1,7 +1,7 @@
 {
-  "generadoEn": "2026-12-24T14:39:11.256Z",
+  "generadoEn": "2026-12-25T02:45:42.454Z",
   "fecha": "2026-12-24",
-  "hora": "11:39",
+  "hora": "23:45",
   "general": "🔴",
   "senales": [
     {
@@ -119,7 +119,7 @@
   ],
   "turnos": {
     "estado": "🟡",
-    "vencidos": 1,
+    "vencidos": 6,
     "problemas": [
       {
         "fecha": "2026-12-24",
@@ -127,6 +127,13 @@
         "stem": "2026-12-24-3",
         "grave": false,
         "falta": "salió 13 min tarde (facebook, tiktok, youtube, threads)"
+      },
+      {
+        "fecha": "2026-12-24",
+        "hora": "12:30",
+        "stem": "2026-12-24",
+        "grave": false,
+        "falta": "salió 15 min tarde"
       }
     ]
   },
@@ -145,7 +152,7 @@
   },
   "produccion": {
     "estado": "🟢",
-    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 272 ms) · 1823 planes en la guía (piso 1000)"
+    "nota": "www.chehagamos.com responde (6 páginas clave, la más lenta 271 ms) · 1836 planes en la guía (piso 1000)"
   },
   "kpi": {
     "estado": "🟡",
@@ -156,7 +163,7 @@
       ],
       [
         "Sesiones con interacción (7 días)",
-        "194 (▲ 96 %)"
+        "195 (▲ 97 %)"
       ],
       [
         "Tasa de interacción (1 − rebote)",
@@ -164,15 +171,15 @@
       ],
       [
         "Permanencia promedio",
-        "158 s (▼ 47 %)"
+        "159 s (▼ 47 %)"
       ],
       [
         "Meta del mes",
-        "661 de 2000 (33.1 %) · ritmo 7 d 38/día · hace falta 168/día"
+        "654 de 2000 (32.7 %) · ritmo 7 d 37/día · hace falta 169/día"
       ],
       [
         "↳ Google",
-        "155 sesiones (▲ 87 %) · 53 s · rebote 19 %"
+        "155 sesiones (▲ 87 %) · 55 s · rebote 18 %"
       ],
       [
         "↳ Bing",
@@ -184,38 +191,38 @@
       ],
       [
         "↳ IAs (ChatGPT, Perplexity, Gemini, Copilot, Claude)",
-        "25 sesiones · 36 s · rebote 20 %"
+        "25 sesiones · 41 s · rebote 20 %"
       ],
       [
         "↳ Redes sociales",
-        "15 sesiones (▼ 44 %) · 231 s · rebote 13 %"
+        "15 sesiones (▼ 44 %) · 236 s · rebote 13 %"
       ],
       [
         "↳ Directo",
-        "56 sesiones (▲ 51 %) · 53 s · rebote 48 %"
+        "49 sesiones (▲ 32 %) · 50 s · rebote 41 %"
       ]
     ],
     "alertas": [
-      "Meta del mes fuera de ritmo: proyección 965 contra 2000.",
+      "Meta del mes fuera de ritmo: proyección 950 contra 2000.",
       "Redes sociales cayó 44 % contra la semana anterior.",
       "Posible robot en Analytics: pantalla 432x984, Spanish, Argentina (San Nicolas de los Arroyos, Buenos Aires): 4 sesiones, 0 % con interacción, 2 s. Sumar la firma al filtro (docs/AUDITORIA_ANALYTICS.md)."
     ]
   },
   "agenda": {
     "estado": "🟡",
-    "nota": "994 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 40",
+    "nota": "1010 planes vigentes · Firecrawl: quedan 0 de 1000 hasta el 06/01 (0 por día), curadores en pausa por ritmo · gasto del período por quién: navegador 0 · lecturas gratis por el navegador propio: 40",
     "cuenta": {
-      "total": 994,
+      "total": 1010,
       "stand-up": 19,
       "Exposición": 63,
-      "Otros": 23,
-      "Paseo": 20,
-      "Música": 574,
+      "Otros": 25,
+      "Paseo": 30,
+      "Música": 577,
       "Deporte": 3,
       "Teatro": 135,
       "Infantil": 20,
       "Danza": 10,
-      "Fiesta": 95,
+      "Fiesta": 96,
       "Cine": 18,
       "Gastronomía": 19,
       "Feria": 14
@@ -223,12 +230,9 @@
   },
   "pedidos": [
     "Intenté re-verificar San Juan: turismo.sanjuan.gob.ar no está permitido en la red del entorno. Sin cambios (verified 11/12). 👤 Para el dueño: habilitar ese dominio en el acceso a internet del entorno de la nube (docs/AGENTES.md). Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino (falta fuente oficial o de 2026). _(content/escapadas/bitacora.md)_",
-    "👤 Para el dueño: si mañana siguen sin poder re-verificarse, esos 9 lugares llegan a 23 días; conviene que una sesión con red los mire antes del 27/12. _(content/guardian/bitacora.md)_",
     "👤 Para el dueño: proponemos poner \"Con chicos\" arriba en la portada y, en /familia, un bloque \"Este finde para chicos\" antes de los planes caseros. _(content/ux/bitacora.md)_"
   ],
-  "avisos": [
-    "🟡 El repo es una copia corta (shallow): las edades pueden salir falsas. Corré `git fetch --unshallow` y repetí."
-  ],
+  "avisos": [],
   "relojes": [
     {
       "id": "agenda-diaria",
@@ -261,16 +265,16 @@
     {
       "id": "semanal",
       "nombre": "Resumen semanal (lunes)",
-      "estado": "🟢",
-      "atrasoMin": null,
-      "nota": "cron cambiado después de la última hora programada: se mide desde la próxima"
+      "estado": "🔴",
+      "atrasoMin": 184,
+      "nota": "tocaba 12-21 08:47 ART; guardó 12-21 11:54, atraso 184 min"
     },
     {
       "id": "agenda-pc",
       "nombre": "Agenda desde la PC (Teatrina)",
       "estado": "🟢",
       "atrasoMin": null,
-      "nota": "subió hace 1 h"
+      "nota": "subió hace 13 h"
     }
   ],
   "fallosRedes": {
@@ -279,10 +283,10 @@
   },
   "pinterest": {
     "estado": "🟢",
-    "nota": "hoy 1/5 (tocaban 1 a las 11:39), último pin 2026-12-24 09:20.",
-    "hoy": 1,
-    "esperados": 1,
-    "ultimo": "2026-12-24 09:20",
+    "nota": "hoy 5/5 (tocaban 5 a las 23:45), último pin 2026-12-24 18:37.",
+    "hoy": 5,
+    "esperados": 5,
+    "ultimo": "2026-12-24 18:37",
     "errorsSeguidos": 0
   },
   "mediciones": {
@@ -297,11 +301,11 @@
   },
   "estadoMd": {
     "estado": "🟢",
-    "lineas": 120,
-    "nota": "120 líneas, dentro de la regla."
+    "lineas": 124,
+    "nota": "124 líneas, dentro de la regla."
   },
   "indexacion": {
     "estado": "🔴",
-    "nota": "1 de 30 páginas clave para mirar: 🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch`: Google no la tiene indexada (No se ha encontrado (404)). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
+    "nota": "2 de 30 páginas clave para mirar: 🔴 `/blog/que-hacer-el-fin-de-semana-largo-de-diciembre-en-buenos-aires`: Google no la tiene indexada (Página con redirección) · 🔴 `/agenda/cur-corporum-solidorum-cierre-nora-fisch`: Google no la tiene indexada (No se ha encontrado (404)). Qué hacer: docs/SEO_GEO.md § Alarma de indexación"
   }
 }
