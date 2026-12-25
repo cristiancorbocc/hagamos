@@ -92,7 +92,7 @@ lunes la rutina de redes escribe los «Ajustes de la semana» del brief de molde
 | Genérico (sirve tal cual) | Atado a Buenos Aires (hay que rehacer) |
 |---|---|
 | Todo el código del sitio, el prerender, la seguridad y los tests | Datos: `content/curated-events.json`, `content/events.json`, `src/places/` (lista, detalles, coordenadas, fotos), `src/escapadas/`, `src/blog/articulos/` |
-| Quality Gate, recomendador, filtros, mapa (Leaflet + OpenStreetMap) | Fuentes de curaduría: `content/fuentes-curaduria.json`, importador `scripts/import-events.ts` (Turismo BA, Complejo Teatral, etc.), `docs/FUENTES.md` |
+| Quality Gate, recomendador, filtros, mapa (Leaflet + OpenStreetMap) | Fuentes de curaduría: `content/fuentes-curaduria.json`, importador `scripts/import-events.ts` (Turismo BA, Complejo Teatral, LINDA, etc.; la agenda completa de la Ciudad va última y suma solo lo que falta: buscar la equivalente de la provincia), `docs/FUENTES.md` |
 | Pipeline de redes (cola, validación, video, voz, música, publicación) | Barrios y textos: `BARRIO_INTROS` en `src/places/details.ts`, landings `/planes/<barrio>-…`, páginas EN, llms.txt |
 | Pipeline de fotos (`scripts/lib/media-safety.mjs`, Commons) | Centro del mapa, radio de Escapadas (≤4 h en auto desde la Ciudad), escapadas en avión |
 | Agentes, skills, orquestador, reportes, alarma | Feriados: `content/feriados-ar.json` es nacional; sumar los provinciales y municipales |

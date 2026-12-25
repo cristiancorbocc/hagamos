@@ -1995,12 +1995,13 @@
       "barrio": "Varios",
       "tipo": "oficial",
       "estado": "ok",
-      "nota": "Sumada 25/12/2026 al comparar el finde con otras carteleras. Es la única que trae todas las muestras de los museos de la Ciudad con su fecha de cierre. Un solo pedido público, sin JavaScript: https://linda.buenosaires.gob.ar/api/frontend/events/filter?limit=200 (123 actividades el 25/12, con fechas, horarios, dirección y coordenadas); cada ficha en /eventos/<slug>. Creative Commons BY 2.5 AR. Ojo: contrastar con el sitio del museo o la boletería; Guillermo Kuitca (Moderno) figuraba desde enero y abre el 8 de mayo. El campo «acceso» a veces dice sin costo y el texto da precio: manda el texto.",
+      "nota": "Sumada 25/12/2026 al comparar el finde con otras carteleras. Es la única que trae todas las muestras de los museos de la Ciudad con su fecha de cierre. Un solo pedido público, sin JavaScript: https://linda.buenosaires.gob.ar/api/frontend/events/filter?limit=200 (123 actividades el 25/12, con fechas, horarios, dirección y coordenadas); cada ficha en /eventos/<slug>. Creative Commons BY 2.5 AR. Ojo: contrastar con el sitio del museo o la boletería; Guillermo Kuitca (Moderno) figuraba desde enero y abre el 8 de mayo. El campo «acceso» a veces dice sin costo y el texto da precio: manda el texto. Desde el 25/12 la lee el robot diario (src/events/linda.ts) y suma solo lo que falta.",
       "vertical": "agenda-publica",
       "acceso": "libre",
       "revisado": "2026-12-25",
       "alta": "2026-12-25",
-      "origen": "radar"
+      "origen": "radar",
+      "importador": "linda"
     },
     {
       "id": "ferias-y-congresos",

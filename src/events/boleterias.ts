@@ -5,7 +5,8 @@
 // Cómo lee, sin cargar a nadie (1 pedido cada 2 s, tope de fichas por día):
 // 1. los listados de cada boletería (home, rubros y salas) → links a fichas;
 // 2. elige qué fichas leer hoy: primero las que nunca leyó, después las más viejas. Una ficha ya cargada se vuelve a
-//    leer a los 7 días y una descartada (fuera de CABA, sin fecha) a los 30. Lo leído queda anotado en
+//    leer a los 7 días y una descartada (fuera de CABA, sin fecha) a los 30. En AllAccess, la que estaba a más de 90
+//    días también vuelve a los 7, aunque ya no esté en los listados (dueño, 25/12/2026: así faltaba U2). Lo leído queda anotado en
 //    content/curaduria/boleterias-leidas.json; lo ya cargado sigue en la agenda hasta que termina (mergeEvents);
 // 3. cada ficha pasa por el filtro de CABA estricto: "Buenos Aires" como provincia no alcanza (Livepass vende mucho
 //    en La Plata, Quilmes y San Miguel).
@@ -34,6 +35,8 @@ export interface Boleteria {
   fechaIso?: (texto: string) => string | null;
   /** Fecha AAAA-MM-DD que trae el link de la ficha, si la trae (para no pedir lo que ya pasó). */
   fechaEnLink?: (camino: string) => string | null;
+  /** Volver a leer cada semana lo que estaba a más de 90 días, siga o no en los listados (dueño, 25/12/2026). */
+  relecturaLejanas?: true;
 }
 
 const MESES_CORTOS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
@@ -72,6 +75,7 @@ export const BOLETERIAS: Record<Boleteria['id'], Boleteria> = {
       { url: 'https://www.allaccess.com.ar/venue/the-roxy-bar-live', categoria: 'Música' },
     ],
     ficha: /^\/event\/[a-z0-9-]+$/,
+    relecturaLejanas: true,
   },
   // Sitemap en lugar de listados (17/12/2026). Alpogo: su robots.txt deja todo a los robots comunes (bloquea solo a los
   // de IA). Eventbrite Argentina: el propio robots.txt declara el sitemap de eventos y las fichas /e/ no están vedadas.
@@ -140,6 +144,9 @@ export function linksDeSitemap(xml: string, b: Boleteria): string[] {
   return out;
 }
 
+/** Resultado de una ficha en CABA cuya fecha todavía está fuera de la ventana de la agenda. */
+export const FICHA_LEJANA = 'fuera de los próximos 90 días';
+
 export interface FichaLeida {
   /** Día en que se leyó (AAAA-MM-DD). */
   leida: string;
@@ -154,19 +161,23 @@ const sumarDias = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:
 /**
  * Qué fichas leer hoy: las que nunca se leyeron (en el orden del listado), después las más viejas. Saltea las que
  * ya pasaron o están a más de 90 días (si el link trae la fecha), las cargadas hace menos de 7 días y las
- * descartadas hace menos de 30.
+ * descartadas hace menos de 30. Con `relecturaLejanas`, lo que estaba a más de 90 días vuelve a los 7, y se suma
+ * aunque haya salido de los listados.
  */
 export function elegirFichas(caminos: string[], b: Boleteria, leidas: FichasLeidas, hoy: string, tope = TOPE_FICHAS): string[] {
   const nuevas: string[] = [];
   const viejas: Array<{ url: string; leida: string }> = [];
   const limite = sumarDias(hoy, 90);
-  for (const camino of caminos) {
+  const recordadas = b.relecturaLejanas
+    ? Object.keys(leidas).filter((u) => u.startsWith(`${b.base}/`) && leidas[u]!.resultado === FICHA_LEJANA).map((u) => u.slice(b.base.length))
+    : [];
+  for (const camino of new Set([...caminos, ...recordadas])) {
     const fecha = b.fechaEnLink?.(camino);
     if (fecha && (fecha < hoy || fecha > limite)) continue;
     const url = `${b.base}${camino}`;
     const previa = leidas[url];
     if (!previa) nuevas.push(url);
-    else if (previa.leida <= sumarDias(hoy, previa.resultado === 'ok' ? -7 : -30)) viejas.push({ url, leida: previa.leida });
+    else if (previa.leida <= sumarDias(hoy, previa.resultado === 'ok' || (b.relecturaLejanas && previa.resultado === FICHA_LEJANA) ? -7 : -30)) viejas.push({ url, leida: previa.leida });
   }
   viejas.sort((x, y) => x.leida.localeCompare(y.leida));
   return [...nuevas, ...viejas.map((v) => v.url)].slice(0, tope);
@@ -230,6 +241,21 @@ export function horarioDeFicha(start: string, end: string, hora: string | null, 
   return hora ? `${diaDe(start)} ${ddmm(start)}, ${hora} h. Entradas en ${nombre}.` : `${diaDe(start)} ${ddmm(start)}. Hora a confirmar en la fuente.`;
 }
 
+const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+/**
+ * Las fechas de una gira escritas en la ficha: "23, 25, 27 y 29 DE MARZO 2027". AllAccess pone en schema.org una sola
+ * (la última): se usan solo si la lista incluye ese día, así no se toman las de otra ciudad.
+ */
+export function fechasDeGira(html: string, dia: string): string[] {
+  for (const m of html.matchAll(/((?:\d{1,2},\s*)*\d{1,2}\s+y\s+\d{1,2})\s+de\s+([a-z]+)(?:\s+de)?\s+(\d{4})/gi)) {
+    const mes = MESES_LARGOS.indexOf(m[2]!.toLowerCase()) + 1;
+    if (mes === 0) continue;
+    const dias = m[1]!.match(/\d{1,2}/g)!.map((d) => `${m[3]}-${String(mes).padStart(2, '0')}-${d.padStart(2, '0')}`);
+    if (dias.includes(dia)) return [...new Set(dias)].sort();
+  }
+  return [];
+}
+
 /** "Moscu Garden | Sabado 26 Diciembre" → "Moscu Garden": lo que sigue a la barra repite la fecha o el código interno. */
 const tituloDeFiesta = (v: unknown) => String(v ?? '').split(' | ')[0]!.trim();
 
@@ -263,11 +289,15 @@ export function eventosDeFicha(
       continue;
     }
     const start = localDate(nodo.startDate) ?? r.event.start;
+    const gira = b.relecturaLejanas && nodos.length === 1 && start === r.event.end ? fechasDeGira(html, start) : [];
     const event: AgendaEvent = {
       ...r.event,
+      ...(gira.length > 1 ? { start: gira[0]!, end: gira[gira.length - 1]!, days: gira } : {}),
       description: '', // nunca el texto de la boletería (trae precios y textos ajenos)
       barrio: lugar.barrio,
-      schedule: horarioDeFicha(start, r.event.end, horaLocal(nodo.startDate), b.nombre),
+      schedule: gira.length > 1
+        ? `${gira.slice(0, -1).map(ddmm).join(', ')} y ${ddmm(gira[gira.length - 1]!)}. Hora de cada función a confirmar en ${b.nombre}.`
+        : horarioDeFicha(start, r.event.end, horaLocal(nodo.startDate), b.nombre),
       sourceUrl: url,
       ticketUrl: url,
     };

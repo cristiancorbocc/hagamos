@@ -320,7 +320,7 @@ export function importBibliotecaNacional(paginas: string[], hoy: string): Lectur
 // ---------- Bajas ----------
 
 /** Prefijos de id de las fuentes que se leen enteras: lo que ya no está en la lectura de hoy, la fuente lo sacó. */
-export const LECTURA_ENTERA: Readonly<Record<string, string>> = { 'hoy-milonga': 'hoymilonga-', konex: 'konex-', bn: 'bn-' };
+export const LECTURA_ENTERA: Readonly<Record<string, string>> = { 'hoy-milonga': 'hoymilonga-', konex: 'konex-', bn: 'bn-', linda: 'linda-' };
 
 /**
  * Lo guardado sin lo que una fuente leída entera ya no publica (una milonga que se suspendió). Si la lectura de hoy trae

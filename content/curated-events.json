@@ -5968,7 +5968,8 @@
       "2027-03-29"
     ],
     "schedule": "23, 25, 27 y 29 de marzo de 2027. Hora a confirmar en la fuente.",
-    "sourceUrl": "https://www.allaccess.com.ar/event/u2"
+    "sourceUrl": "https://www.allaccess.com.ar/event/u2",
+    "ticketUrl": "https://www.allaccess.com.ar/event/u2"
   },
   {
     "free": null,
@@ -6056,6 +6057,7 @@
     "end": "2027-03-23",
     "schedule": "Martes 23 de marzo de 2027, 21 h.",
     "sourceUrl": "https://www.allaccess.com.ar/event/kasabian",
+    "ticketUrl": "https://www.allaccess.com.ar/event/kasabian",
     "sourceName": "AllAccess"
   },
   {

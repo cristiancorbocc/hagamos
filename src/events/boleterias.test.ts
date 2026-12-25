@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOLETERIAS, elegirFichas, eventosDeFicha, horaLocal, linksAFichas, lugarEnCaba, podarLeidas } from './boleterias';
+import { BOLETERIAS, elegirFichas, eventosDeFicha, FICHA_LEJANA, fechasDeGira, horaLocal, linksAFichas, lugarEnCaba, podarLeidas } from './boleterias';
 import { validateEvent } from './importer';
 import { robotsPermite } from './robots';
 
@@ -68,6 +68,40 @@ describe('boleterías: links a fichas', () => {
 
   it('el anotador suelta lo leído hace más de 60 días', () => {
     expect(Object.keys(podarLeidas({ a: { leida: '2026-10-01', resultado: 'ok' }, b: { leida: '2026-12-01', resultado: 'ok' } }, HOY))).toEqual(['b']);
+  });
+});
+
+describe('boleterías: relectura semanal de AllAccess (dueño, 25/12/2026)', () => {
+  const b = BOLETERIAS.allaccess;
+  const u2 = 'https://www.allaccess.com.ar/event/u2';
+  const lejana = (leida: string) => ({ [u2]: { leida, resultado: FICHA_LEJANA } });
+
+  it('lo que estaba a más de 90 días vuelve a los 7, aunque ya no esté en la portada', () => {
+    expect(elegirFichas(['/event/u2'], b, lejana('2026-12-15'), '2026-12-22')).toEqual([u2]);
+    expect(elegirFichas([], b, lejana('2026-12-15'), '2026-12-22')).toEqual([u2]);
+    expect(elegirFichas(['/event/u2'], b, lejana('2026-12-15'), '2026-12-21')).toEqual([]);
+  });
+
+  it('los otros descartes siguen a los 30 días y las otras boleterías no cambian', () => {
+    expect(elegirFichas(['/event/u2'], b, { [u2]: { leida: '2026-12-15', resultado: 'fuera de CABA (Mar del Plata)' } }, '2026-12-22')).toEqual([]);
+    const url = 'https://livepass.com.ar/events/x';
+    expect(elegirFichas(['/events/x'], BOLETERIAS.livepass, { [url]: { leida: '2026-12-15', resultado: FICHA_LEJANA } }, '2026-12-22')).toEqual([]);
+  });
+
+  it('lo nunca leído va primero y se respeta el tope', () => {
+    expect(elegirFichas(['/event/nueva'], b, lejana('2026-12-01'), '2026-12-22', 1)).toEqual(['https://www.allaccess.com.ar/event/nueva']);
+  });
+
+  it('una gira con varias fechas entra entera, aunque schema.org traiga solo la última', () => {
+    const ficha = `${ld({ '@type': 'Event', name: 'U2', startDate: '2027-03-29T22:30:00Z', location: { name: 'Estadio River Plate', address: { streetAddress: 'Av. Pres. Figueroa Alcorta 7597', addressLocality: 'CABA' } } })}<p>23, 25, 27 y 29 DE MARZO 2027</p>`;
+    const { events } = eventosDeFicha(ficha, u2, b, 'Música', '2026-12-25');
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ start: '2027-03-23', end: '2027-03-29', days: ['2027-03-23', '2027-03-25', '2027-03-27', '2027-03-29'] });
+    expect(validateEvent(events[0]!)).toEqual([]);
+  });
+
+  it('las fechas de otra ciudad no se toman', () => {
+    expect(fechasDeGira('<p>10 y 12 de marzo de 2027 en São Paulo</p>', '2027-03-29')).toEqual([]);
   });
 });
 

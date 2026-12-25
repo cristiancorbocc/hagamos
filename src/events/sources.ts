@@ -221,6 +221,19 @@ export const SOURCES: SourceEntry[] = [
     license: 'CC BY 2.5 AR',
     defaultCategory: 'Paseo',
   },
+  // Al final a propósito: suma solo lo que ninguna otra fuente trajo ese día (soloLoQueFalta en src/events/linda.ts).
+  {
+    id: 'linda',
+    name: 'LINDA, agenda de la Ciudad',
+    url: 'https://linda.buenosaires.gob.ar/agenda',
+    kind: 'oficial',
+    covers: 'Agenda completa de la Ciudad: muestras de los museos con su cierre, centros culturales, ferias, visitas y shows grandes',
+    permission: 'open-license',
+    evidence: 'Contenidos del GCBA bajo CC BY 2.5 AR (buenosaires.gob.ar/terminos-y-condiciones). Un pedido por día al listado público que usa su propia página; no publica robots.txt (relevado el 25/12/2026).',
+    reader: 'agenda-propia',
+    license: 'CC BY 2.5 AR',
+    defaultCategory: 'Otros',
+  },
   // ---- Privadas: listas para importar apenas den permiso por escrito ----
   {
     id: 'alt',

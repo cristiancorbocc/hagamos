@@ -48,6 +48,7 @@ import {
   elegirFichas,
   eventosDeFicha,
   linksAFichas,
+  FICHA_LEJANA,
   linksDeSitemap,
   PAUSA_FICHAS_MS,
   podarLeidas,
@@ -59,6 +60,7 @@ import {
   paginasBn, paginasKonex, sinBajas, type LecturaAgenda,
 } from '../src/events/agendasPropias.ts';
 import { averiguarBarrios, completarBarrios, type Direcciones } from '../src/events/barrioPorDireccion.ts';
+import { importLinda, LINDA_API, soloLoQueFalta } from '../src/events/linda.ts';
 import { conIdsLegibles } from '../src/events/idsLegibles.ts';
 import { importTeatrina, TEATRINA_INDICES, TEATRINA_SALAS } from '../src/events/teatrina.ts';
 import { importPalacioLibertad } from '../src/events/palacioLibertad.ts';
@@ -339,6 +341,7 @@ async function readAgendaPropia(source: SourceEntry, now: Date): Promise<{ event
   if (source.id === 'hoy-milonga') lectura = importHoyMilonga(await fetchPermitido(HOY_MILONGA_URL), today);
   else if (source.id === 'konex') lectura = importKonex(await variasPaginas(paginasKonex(today)), today);
   else if (source.id === 'bn') lectura = importBibliotecaNacional(await variasPaginas(paginasBn(today)), today);
+  else if (source.id === 'linda') lectura = importLinda((await pedirBytes(LINDA_API, 'application/json')).toString('utf8'), today);
   else if (source.id === 'entradas-ba') {
     lectura = { events: [], report: { totalInSource: 0, accepted: 0, rejected: [] } };
     for (const url of fichasEntradasBa(await fetchSitemap(ENTRADAS_BA_SITEMAP)).slice(0, 80)) {
@@ -401,7 +404,7 @@ async function readBoleteria(source: SourceEntry, now: Date, leidas: FichasLeida
       const vigentes = r.events.filter((e) => inWindow(e, today));
       events.push(...vigentes);
       rejected += r.motivos.length;
-      leidas[url] = { leida: today, resultado: vigentes.length > 0 ? 'ok' : (r.motivos[0] ?? 'fuera de los próximos 90 días') };
+      leidas[url] = { leida: today, resultado: vigentes.length > 0 ? 'ok' : (r.motivos[0] ?? FICHA_LEJANA) };
     } catch (error) {
       rejected += 1;
       leidas[url] = { leida: today, resultado: error instanceof Error ? error.message : String(error) };
@@ -654,7 +657,11 @@ async function main(): Promise<void> {
     for (const [i, source] of ENABLED_SOURCES.filter((s) => !SOLO_FUENTES || SOLO_FUENTES.includes(s.id)).entries()) {
       if (i > 0) await sleep(10_000);
       try {
-        const { events: leidos, report } = await readSource(source, now, leidas);
+        const { events: enteros, report } = await readSource(source, now, leidas);
+        // LINDA repite mucho de lo que ya traen las otras fuentes y la curaduría: entra solo lo que falta.
+        const curados = leerJson(curatedFile);
+        const leidos = source.id === 'linda' ? soloLoQueFalta(enteros, existing, [...existing, ...incoming, ...(Array.isArray(curados) ? curados : [])]) : enteros;
+        if (source.id === 'linda') console.log(`LINDA: ${enteros.length} vigentes, ${leidos.length} que no tenía otra fuente`);
         // Lo nuevo sale con dirección legible; lo guardado conserva la suya (SA-06).
         const events = conIdsLegibles(leidos, existing);
         incoming.push(...events);

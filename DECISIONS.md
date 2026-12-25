@@ -1,5 +1,10 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## LINDA todos los días y AllAccess cada semana (25/12/2026)
+
+- Dueño: «Armá los dos / Robot diario de LINDA y relectura semanal de AllAccess, con tests». Motivo: al comparar el finde faltaban las muestras de los museos de la Ciudad y giras grandes (U2, Karol G).
+- LINDA entra última en la importación y suma solo lo que ninguna otra fuente ni la curaduría tiene; ante la duda no dice gratis. AllAccess vuelve a leer a los 7 días lo que estaba a más de 90; las otras boleterías siguen igual.
+
 ## YouTube: un mini documental por barrio, cada 3 días (25/12/2026)
 
 - **Ritmo nuevo** (dueño, 25/12, con San Telmo aprobado: «uno cada 3 días en vez de cada semana»): reemplaza los viernes y el 01/01 de La Boca. 28/12 La Boca · 31/12 Palermo · 03/01 Recoleta · 06/01 Chacarita · 09/01 Belgrano · 12/01 Barracas · 15/01 Retiro.

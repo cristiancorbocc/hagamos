@@ -74,7 +74,7 @@ Desde el 25/12/2026:
 - **Sumados 37:** 19 muestras (Moderno, Sívori, Larreta, Museo de Arte Popular, Fernández Blanco, Saavedra, Quinquela, Perlotti, Museo de la Ciudad y Recoleta incluida), actividades gratis del finde en Chacra de los Remedios y Casa de la Cultura, visitas guiadas, y Karol G, U2, María Becerra, Alejandro Sanz, Serú Girán, Kasabian, dos funciones del Colón y el documental de ArtHaus.
 - **Corregidos:** Teorías Peluche, Slip Touch y Antes que se pudra el corazón cierran el 28/03/2027; Materia – Huellas – Tiempo pasa de gratis a con entrada (la ficha hermana del mismo museo publica tarifa).
 - **Afuera:** Guillermo Kuitca (LINDA dice enero; el museo, 8 de mayo), Lali + Miranda! (agotado), Slipknot (la ficha no da día), Lollapalooza (San Isidro), Noche de Cúpulas (la boletería no se deja leer) y las fiestas chicas de Passline (regla).
-- **Para revisar:** las fichas de AllAccess leídas como "fuera de los próximos 90 días" no se releen por 30 días; así se perdieron giras grandes.
+- **Arreglado el mismo día:** las fichas de AllAccess a más de 90 días no se releían por 30; ahora vuelven cada 7. LINDA la lee el robot todos los días: el curador ya no la recorre entera, solo contrasta con el museo lo que el robot marca sin costo confirmado.
 
 ## 2026-12-12 — búsqueda a pedido del dueño
 
