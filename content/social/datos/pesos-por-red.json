@@ -1432,7 +1432,7 @@
     "mito-o-verdad": {
      "peso": 0.023,
      "n": 4,
-     "indice": 0.64,
+     "indice": 0.65,
      "estado": "explorar (rinde menos)"
     },
     "de-que-barrio": {
@@ -1598,7 +1598,7 @@
     },
     "San Telmo": {
      "n": 6,
-     "seguidores": 579,
+     "seguidores": 578,
      "indice": 0.89
     },
     "Palermo": {
@@ -1703,7 +1703,7 @@
     },
     "Historia y datos": {
      "n": 16,
-     "seguidores": 2050,
+     "seguidores": 2051,
      "indice": 1.09
     },
     "Paseos": {
@@ -1713,7 +1713,7 @@
     },
     "Barrios": {
      "n": 2,
-     "seguidores": 662,
+     "seguidores": 663,
      "indice": 1.75
     },
     "Agenda": {
@@ -1725,17 +1725,17 @@
    "turnos": {
     "noche": {
      "n": 60,
-     "seguidores": 6568,
+     "seguidores": 6569,
      "indice": 0.95
     },
     "tarde": {
      "n": 43,
-     "seguidores": 5297,
+     "seguidores": 5296,
      "indice": 1.06
     },
     "mañana": {
      "n": 29,
-     "seguidores": 3357,
+     "seguidores": 3358,
      "indice": 1
     }
    },
@@ -1992,7 +1992,7 @@
     },
     "mito-o-verdad × Historia y datos": {
      "n": 4,
-     "seguidores": 156,
+     "seguidores": 158,
      "indice": 0.62
     },
     "de-que-barrio × Historia y datos": {
@@ -2007,7 +2007,7 @@
     },
     "ciudad-numeros × Historia y datos": {
      "n": 11,
-     "seguidores": 1890,
+     "seguidores": 1889,
      "indice": 1.38
     },
     "sin-sufrir × Paseos": {
@@ -2017,7 +2017,7 @@
     },
     "barrio-que-no × Barrios": {
      "n": 2,
-     "seguidores": 662,
+     "seguidores": 663,
      "indice": 1.75
     },
     "a-o-b × Paseos": {
@@ -2042,8 +2042,8 @@
     },
     "barrio-que-no × San Telmo": {
      "n": 1,
-     "seguidores": 372,
-     "indice": 1.56
+     "seguidores": 371,
+     "indice": 1.55
     }
    }
   },

@@ -622,5 +622,17 @@
     "url": "https://www.pinterest.com/pin/222787512813978785/",
     "sandbox": true,
     "at": "2026-12-25T15:31:43.328Z"
+  },
+  {
+    "clave": "/lugares/cafe-de-garcia#b",
+    "path": "/lugares/cafe-de-garcia",
+    "tipo": "lugar",
+    "origen": null,
+    "temporada": null,
+    "tablero": "cafes",
+    "id": "222787512813980741",
+    "url": "https://www.pinterest.com/pin/222787512813980741/",
+    "sandbox": true,
+    "at": "2026-12-25T17:56:27.543Z"
   }
 ]
