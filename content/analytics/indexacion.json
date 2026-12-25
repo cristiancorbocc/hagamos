@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T07:46:49.642Z",
+ "generado": "2026-12-25T14:59:29.538Z",
  "hasta": "2026-12-23",
  "paginas": [
   {
@@ -146,7 +146,7 @@
    "inspeccion": {
     "veredicto": "PASS",
     "cobertura": "Enviada e indexada",
-    "ultimoRastreo": "2026-12-25T06:59:47Z",
+    "ultimoRastreo": "2026-12-25T11:34:49Z",
     "canonica": "https://www.chehagamos.com/agenda/este-finde"
    }
   },
@@ -633,10 +633,8 @@
   },
   {
    "ruta": "/agenda/carnaval",
-   "estado": "🟡",
-   "motivos": [
-    "Google no la tiene indexada (Excluida por una etiqueta \"noindex\")"
-   ],
+   "estado": "🟢",
+   "motivos": [],
    "clics": 0,
    "dias": {
     "2026-12-01": 0,
@@ -664,9 +662,9 @@
     "2026-12-23": 0
    },
    "inspeccion": {
-    "veredicto": "NEUTRAL",
-    "cobertura": "Excluida por una etiqueta \"noindex\"",
-    "ultimoRastreo": "2026-12-22T20:43:13Z",
+    "veredicto": "PASS",
+    "cobertura": "Enviada e indexada",
+    "ultimoRastreo": "2026-12-25T09:22:32Z",
     "canonica": "https://www.chehagamos.com/agenda/carnaval"
    }
   },
