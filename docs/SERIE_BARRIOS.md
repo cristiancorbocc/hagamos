@@ -10,8 +10,9 @@ Un capítulo **cada 3 días** (dueño, 25/12/2026: «uno cada 3 días en vez de 
 
 25/12 San Telmo · 28/12 La Boca · 31/12 Palermo · 03/01 Recoleta · 06/01 Chacarita · 09/01 Belgrano · 12/01 Barracas · 15/01 Retiro.
 
-Todos tienen 14 lugares o más en el sitio. El dueño ve cada video antes de que salga (huella del archivo exacto), así que tiene que estar
-listo **el día anterior**. Si uno no llega con esta calidad, se corre la fecha: no se baja el nivel. El orden se revisa con la retención.
+Todos tienen 14 lugares o más en el sitio. El dueño ve cada video antes de que salga (huella del archivo exacto), así que se le
+manda **por chat 48 horas antes de salir** (dueño, 25/12/2026): YouTube, Instagram, TikTok, portadas y textos, para validar. Lo arma la tarea
+de la PC `che-hagamos-barrios-48h` (estado de cada capítulo en `HAGAMOS_fuentes/barrios-entregas.json`). Sin su sí no se programa. Si uno no llega con esta calidad, se corre la fecha: no se baja el nivel. El orden se revisa con la retención.
 
 ## Estructura fija
 
