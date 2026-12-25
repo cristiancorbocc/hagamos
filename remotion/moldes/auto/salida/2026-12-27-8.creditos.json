@@ -1,0 +1,54 @@
+{
+ "fotos": {
+  "tri": {
+   "medida": [
+    2400,
+    1595
+   ],
+   "autor": "GameOfLight",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Palacio de Justicia de la Nación 01.jpg"
+  },
+  "pla": {
+   "medida": [
+    3840,
+    2340
+   ],
+   "autor": "David Brossard",
+   "lic": "CC BY-SA 2.0",
+   "archivo": "Plaza Lavalle - 2023.jpg"
+  },
+  "pl2": {
+   "medida": [
+    2287,
+    1711
+   ],
+   "autor": "Roblespepe",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Plaza Lavalle.JPG"
+  },
+  "aer": {
+   "medida": [
+    2400,
+    1801
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Vista aérea Palacio Tribunales, Teatro Colón, Plaza Lavalle.jpg"
+  },
+  "esq": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Sabrinaretuerto",
+   "lic": "CC0",
+   "archivo": "Esquina de plaza lavalle, sobre calle libertador.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Prelude and Action",
+  "credito": "Música: «Prelude and Action», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
