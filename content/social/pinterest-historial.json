@@ -646,5 +646,17 @@
     "url": "https://www.pinterest.com/pin/222787512813982776/",
     "sandbox": true,
     "at": "2026-12-25T20:31:25.252Z"
+  },
+  {
+    "clave": "/escapadas/carlos-keen#b",
+    "path": "/escapadas/carlos-keen",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512813984519",
+    "url": "https://www.pinterest.com/pin/222787512813984519/",
+    "sandbox": true,
+    "at": "2026-12-25T23:17:16.762Z"
   }
 ]

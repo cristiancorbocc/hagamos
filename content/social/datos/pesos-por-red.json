@@ -1523,7 +1523,7 @@
     },
     "Gratis": {
      "n": 11,
-     "seguidores": 1572,
+     "seguidores": 1573,
      "indice": 1.2
     },
     "¿Adiviná dónde es?": {
@@ -1703,7 +1703,7 @@
     },
     "Historia y datos": {
      "n": 17,
-     "seguidores": 2067,
+     "seguidores": 2068,
      "indice": 1.06
     },
     "Paseos": {
@@ -1713,29 +1713,29 @@
     },
     "Barrios": {
      "n": 2,
-     "seguidores": 663,
-     "indice": 1.76
+     "seguidores": 665,
+     "indice": 1.77
     },
     "Agenda": {
      "n": 4,
-     "seguidores": 73,
+     "seguidores": 74,
      "indice": 0.52
     }
    },
    "turnos": {
     "noche": {
      "n": 61,
-     "seguidores": 6584,
+     "seguidores": 6585,
      "indice": 0.95
     },
     "tarde": {
      "n": 44,
-     "seguidores": 5311,
+     "seguidores": 5313,
      "indice": 1.06
     },
     "mañana": {
      "n": 29,
-     "seguidores": 3358,
+     "seguidores": 3360,
      "indice": 1.02
     }
    },
@@ -1987,12 +1987,12 @@
     },
     "gratis-y-bueno × Gratis": {
      "n": 7,
-     "seguidores": 250,
+     "seguidores": 251,
      "indice": 0.52
     },
     "mito-o-verdad × Historia y datos": {
      "n": 5,
-     "seguidores": 174,
+     "seguidores": 175,
      "indice": 0.57
     },
     "de-que-barrio × Historia y datos": {
@@ -2017,17 +2017,17 @@
     },
     "barrio-que-no × Barrios": {
      "n": 2,
-     "seguidores": 663,
-     "indice": 1.76
+     "seguidores": 665,
+     "indice": 1.77
     },
     "a-o-b × Paseos": {
      "n": 5,
      "seguidores": 1102,
-     "indice": 1.59
+     "indice": 1.58
     },
     "se-termina × Agenda": {
      "n": 3,
-     "seguidores": 62,
+     "seguidores": 63,
      "indice": 0.59
     },
     "a-o-b × Cultura": {

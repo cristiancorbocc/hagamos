@@ -6,13 +6,13 @@
 
 ## Reglas para el próximo guion (lo que YouTube premia)
 - Duración: más **26 a 40 s** (118 vistas, n=7); menos **más de 40 s** (40, n=6).
-- Cómo arranca el título: más **pregunta** (173 vistas, n=5); menos **otro** (30, n=6).
+- Cómo arranca el título: más **pregunta** (174 vistas, n=5); menos **otro** (30, n=6).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 373 | 4 | placas | 26 a 40 s | ¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts |
-| 368 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
+| 370 | 2 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
 | 92 | 0 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
 | 60 | 0 | placas | más de 40 s | Luján sin auto: 3 planes en tren desde Once #Shorts |
 | 46 | 1 | placas | más de 40 s | Brandsen sin auto: 3 planes en tren desde Constitución #Shorts |
@@ -31,15 +31,15 @@
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| pregunta | 5 | 173 | 1.2 |
+| pregunta | 5 | 174 | 1.2 |
 | otro | 6 | 30 | 0.2 |
-| número + categoría ("3 mercados…") | 2 (poco) | 11 | 0 |
+| número + categoría ("3 mercados…") | 2 (poco) | 12 | 0 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | sin momento | 12 | 88 | 0.6 |
-| con momento | 1 (poco) | 11 | 0 |
+| con momento | 1 (poco) | 12 | 0 |
 
 ## Voz en off
 | Valor | n | Vistas prom. | Likes prom. |
