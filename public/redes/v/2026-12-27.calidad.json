@@ -1,0 +1,25 @@
+{
+  "guion": "dca206017b0c9716",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 2796856,
+  "seconds": 38.5,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-25",
+    "molde": "de-que-barrio",
+    "musica": "Música: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-25T11:45:47.567Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "b1ce5de18ddfd47c7dd9636e17bfe62777b127eba7d893399283e357e92dad1e"
+}

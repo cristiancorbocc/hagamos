@@ -57,9 +57,9 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 1,
-    "total": 5,
-    "rol": "abre"
+    "posicion": 3,
+    "total": 6,
+    "rol": "sigue"
   },
   "contexto": {
     "dia_semana": "domingo",

@@ -3,7 +3,7 @@
   "publishAt": "18:30",
   "pillar": "Barrios",
   "molde": "barrio-que-no",
-  "estilo": "noche",
+  "estilo": "papel",
   "music": "ninguna",
   "youtube": {
     "title": "¿Borges laburó acá? Sí: la Biblioteca Miguel Cané, en Boedo #Shorts",
@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
   "link": "https://www.chehagamos.com/barrios/boedo",
   "piezaDelDueno": {
@@ -56,8 +56,8 @@
   "hilo": {
     "serie": "finde-en-caba",
     "nombre": "Finde en CABA",
-    "posicion": 3,
-    "total": 5,
+    "posicion": 4,
+    "total": 6,
     "rol": "sigue"
   },
   "contexto": {

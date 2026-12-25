@@ -1,0 +1,25 @@
+{
+  "guion": "14df9806380b07f7",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3650772,
+  "seconds": 40,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-25",
+    "molde": "barrio-que-no",
+    "musica": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-25T11:45:24.608Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "c3cd663d7b7517b4bab3dabdd75c24c5b02413576ce8ebfd11f02e35c8fbed29"
+}

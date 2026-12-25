@@ -1,0 +1,25 @@
+{
+  "guion": "69f5f1a00eab19e5",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3779494,
+  "seconds": 40.7,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-25",
+    "molde": "se-termina",
+    "musica": "Música: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-25T11:45:11.239Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "b189cc56a39c6c9643e6b78d191ff81b24420709846428193662f86aa181dbe0"
+}
