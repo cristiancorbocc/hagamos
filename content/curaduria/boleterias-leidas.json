@@ -499,12 +499,24 @@
     "leida": "2026-12-22",
     "resultado": "sin localidad"
   },
+  "https://events.flashpass.com.ar/eventos/carnaval-cuenta-dni-cachengue-5091": {
+    "leida": "2026-12-25",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/cassian-en-el-calamar-loco-casa-pampa-playa-1609": {
     "leida": "2026-12-22",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/cecmas-26-12": {
     "leida": "2026-12-22",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/closing-cachengue-5577": {
+    "leida": "2026-12-25",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/closing-electronica-8489": {
+    "leida": "2026-12-25",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/club-30-edicion-navidad-2355": {
@@ -1043,6 +1055,10 @@
     "leida": "2026-12-21",
     "resultado": "ok"
   },
+  "https://events.flashpass.com.ar/eventos/solace-4102": {
+    "leida": "2026-12-25",
+    "resultado": "ok"
+  },
   "https://events.flashpass.com.ar/eventos/summer-navidena-noche-de-regueton-y-cumbia-vieja-9906": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
@@ -1143,8 +1159,16 @@
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-2581": {
+    "leida": "2026-12-25",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-269": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-2770": {
+    "leida": "2026-12-25",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-3277": {
@@ -1183,12 +1207,20 @@
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-6538": {
+    "leida": "2026-12-25",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-6803": {
     "leida": "2026-12-23",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-6949": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunset-cachengue-7106": {
+    "leida": "2026-12-25",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-7378": {
@@ -1225,6 +1257,18 @@
   },
   "https://events.flashpass.com.ar/eventos/sunset-cachengue-9924": {
     "leida": "2026-12-23",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunset-electronica-1077": {
+    "leida": "2026-12-25",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunset-electronica-6873": {
+    "leida": "2026-12-25",
+    "resultado": "fuera de CABA (coordenadas)"
+  },
+  "https://events.flashpass.com.ar/eventos/sunset-electronica-706": {
+    "leida": "2026-12-25",
     "resultado": "fuera de CABA (coordenadas)"
   },
   "https://events.flashpass.com.ar/eventos/sunset-en-fuegos-de-patagonia-200": {
@@ -1404,7 +1448,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/edelweiss-orchestra-en-cafe-berlin": {
-    "leida": "2026-12-18",
+    "leida": "2026-12-25",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/el-mato-a-un-policia-motorizado-en-el-hipodromo-de-la-plata": {
@@ -1532,7 +1576,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/litto-nebbia-en-cafe-berlin-2027-02-27-20-30-00-0300": {
-    "leida": "2026-12-18",
+    "leida": "2026-12-25",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/los-abuelos-en-cafe-berlin": {
@@ -1752,7 +1796,7 @@
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/the-mode-depeche-mode-experience-en-cafe-berlin": {
-    "leida": "2026-12-18",
+    "leida": "2026-12-25",
     "resultado": "ok"
   },
   "https://livepass.com.ar/events/the-music-of-tadd-dameron-en-ccnu": {

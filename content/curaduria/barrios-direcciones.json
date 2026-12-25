@@ -154,6 +154,11 @@
   "lat": -34.553507,
   "lng": -58.497273
  },
+ "avenida federico lacroze 4181": {
+  "barrio": "Chacarita",
+  "lat": -34.587135,
+  "lng": -58.455102
+ },
  "avenida general fernandez de la cruz 4000": {
   "barrio": "Villa Soldati",
   "lat": -34.668958,
@@ -239,6 +244,11 @@
   "barrio": "San Telmo",
   "lat": -34.620576,
   "lng": -58.371395
+ },
+ "defensa 1120": {
+  "barrio": "San Telmo",
+  "lat": -34.620976,
+  "lng": -58.371365
  },
  "defensa 1179": {
   "barrio": "San Telmo",

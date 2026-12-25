@@ -16,7 +16,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/el-milagro-de-las-tintas-coleccion-de-historieta-y-humor-grafico-de-la-biblioteca-nacional-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-yoqxp5",
@@ -35,7 +35,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/mario-bunge-la-pasion-pensante-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-rkd873",
@@ -54,7 +54,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/infinita-veneracion-infinita-lastima-80-anos-de-el-aleph-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-nb9rac",
@@ -73,7 +73,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/arte-publicidad-y-diseno-la-historia-del-afiche-moderno-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-10owrqv",
@@ -92,7 +92,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/y-wladfa-colonizacion-galesa-en-argentina",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-ac21iv",
@@ -111,7 +111,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/borges-y-mexico",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-10vpcq8",
@@ -130,7 +130,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/conservar-el-tiempo-el-trabajo-de-conservacion-y-restauracion-en-la-biblioteca-nacional-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-tpwycd",
@@ -149,7 +149,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/vidas-de-hernandez-un-itinerario-argentino-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-1biy8jj",
@@ -168,7 +168,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/1926-memorias-del-futuro",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-4arbl7",
@@ -187,7 +187,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/cesar-pelli-y-diana-balmori-arquitectura-de-una-biblioteca-compartida-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bn-as7kkq",
@@ -206,35 +206,7 @@
     "sourceUrl": "https://www.bn.gov.ar/agenda-cultural/una-que-sepamos-todos-partituras-del-rock-nacional-que-hicieron-historia-1",
     "sourceName": "Biblioteca Nacional",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "ct-18655vd",
-    "title": "LA POESÍA DE LO COTIDIANO",
-    "description": "",
-    "category": "Exposición",
-    "venue": "FotoGalería Sara Facio / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-18",
-    "end": "2026-12-24",
-    "schedule": "Martes a viernes, 14 a 21 horas. Sábados y domingos, 13 a 20 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-18",
-    "recurring": true,
-    "weekdays": [
-      0,
-      2,
-      3,
-      4,
-      5,
-      6
-    ]
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "tba-a-ciegas-gourmet-1521gay",
@@ -253,7 +225,7 @@
     "sourceUrl": "https://teatrociego.org/a-ciegas-gourmet/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -278,7 +250,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/descubr%C3%AD-buenos-aires-desde-el-bus-tur%C3%ADstico?dsd=QHS?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -307,7 +279,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/candlelight?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       4,
@@ -332,7 +304,7 @@
     "sourceUrl": "https://centroanafrank.com.ar/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -358,7 +330,7 @@
     "sourceUrl": "https://casadelaculturaba.org/actividad/ciclo-de-folclore/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       6
@@ -381,7 +353,7 @@
     "sourceUrl": "https://www.instagram.com/p/C1KuzZnv0ux/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -409,7 +381,7 @@
     "sourceUrl": "https://museomoderno.org/exposiciones/bosques-umbral/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       1,
@@ -435,7 +407,7 @@
     "sourceUrl": "https://museomoderno.org/exposiciones/luis-camnitzer-todo-por-aprender/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       1,
@@ -461,7 +433,7 @@
     "sourceUrl": "https://www.instagram.com/visitcaminito",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -490,7 +462,7 @@
     "sourceUrl": "https://www.cckonex.org/espectaculo/la-bomba-de-tiempo/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       1
@@ -513,7 +485,7 @@
     "sourceUrl": "https://larutadelasjugueterias.com/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -542,7 +514,7 @@
     "sourceUrl": "https://linda.buenosaires.gob.ar/eventos/ateneo-popular-de-la-boca-100-anos-de-historia",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -567,7 +539,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/mafalda-inmersiva?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -593,7 +565,7 @@
     "sourceUrl": "https://www.microteatro.com.ar/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -621,7 +593,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/miju-museo-de-la-imaginaci%C3%B3n-y-el-juego?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -671,7 +643,7 @@
     "sourceUrl": "https://www.mundogea.com.ar/sitio2023/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -699,7 +671,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/museo-participativo-de-ciencias?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -727,7 +699,7 @@
     "sourceUrl": "https://sturlaviajes.tur.ar/es/exp/PostalesdeBuenosAires",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -756,7 +728,7 @@
     "sourceUrl": "https://planetario.buenosaires.gob.ar/telescopios",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -780,7 +752,7 @@
     "sourceUrl": "https://casadelaculturaba.org/actividad/pena-en-la-casa-de-la-cultura-el-nuevo-encuentro-con-nuestra-raiz/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       3
@@ -803,7 +775,7 @@
     "sourceUrl": "https://www.entradauno.com/landing/la-caverna---?idEspectaculoCartel=15898&cHashValidacion=c83cead0f91a8818b3ca55901313a8da21f0e71c",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -827,7 +799,7 @@
     "sourceUrl": "https://casadelaculturaba.org/actividad/tertulias-liricas/",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       2
@@ -850,7 +822,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/tranvia-historico-de-caballito?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -874,7 +846,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/van-gogh-inmersivo?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -903,7 +875,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-la-boca-barrio-de-inmigrantes?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       3
@@ -926,7 +898,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-plaza-de-mayo-0?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       1
@@ -949,7 +921,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/visita-guiada-recoleta-de-los-or%C3%ADgenes-la-aristocracia?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       2
@@ -972,7 +944,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       3
@@ -995,7 +967,7 @@
     "sourceUrl": "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-colon?QHS2026",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "weekdays": [
       0,
@@ -1006,246 +978,6 @@
       5,
       6
     ]
-  },
-  {
-    "id": "flashpass-1pax3l1",
-    "title": "📿 TANNTRA COSTANERA",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Crëta Costanera",
-    "address": "Avenida Costanera Rafael Obligado 6151, Ciudad Autónoma de Buenos Aires, Argentina",
-    "barrio": "Belgrano",
-    "lat": -34.5505577,
-    "lng": -58.42806719999999,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:55 h. Entradas en Flashpass.",
-    "sourceUrl": "https://events.flashpass.com.ar/eventos/tanntra-costanera-christmas-edition-2412-9920",
-    "sourceName": "Flashpass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-22",
-    "ticketUrl": "https://events.flashpass.com.ar/eventos/tanntra-costanera-christmas-edition-2412-9920"
-  },
-  {
-    "id": "flashpass-1rg7xy6",
-    "title": "24.12 WASABI FEST en CHIVILCOY",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "OZONO PLANET",
-    "address": "José León Suárez 1103, Buenos Aires, Argentina",
-    "barrio": "Liniers",
-    "lat": -34.6514904,
-    "lng": -58.5270483,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:55 h. Entradas en Flashpass.",
-    "sourceUrl": "https://events.flashpass.com.ar/eventos/2412-wasabi-fest-en-chivilcoy-6243",
-    "sourceName": "Flashpass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-22",
-    "ticketUrl": "https://events.flashpass.com.ar/eventos/2412-wasabi-fest-en-chivilcoy-6243"
-  },
-  {
-    "id": "flashpass-ofjhbf",
-    "title": "AFTERSANTA CMB 2026",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Saavedra, Ciudad Autónoma de Buenos Aires",
-    "address": "",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:55 h. Entradas en Flashpass.",
-    "sourceUrl": "https://events.flashpass.com.ar/eventos/aftersanta-26-2279",
-    "sourceName": "Flashpass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-21",
-    "ticketUrl": "https://events.flashpass.com.ar/eventos/aftersanta-26-2279"
-  },
-  {
-    "id": "tba-1vyf7xk",
-    "title": "Blow Up Reloaded",
-    "description": "¡El fenómeno del arte inflable más exitoso de Latinoamérica está de regreso! Prepárate para vivir una tercera edición completamente renovada, extravagante y sorprendente.BLOW UP regresa a Buenos Aires con RELOADED, la nueva edición de la exitosa experiencia que lleva el arte inflable, la tecnología y el entretenimiento sensorial a otro nivel.",
-    "category": "Otros",
-    "venue": "La Rural",
-    "address": "Av Santa Fe y Thames",
-    "barrio": "Palermo",
-    "lat": -34.5797805,
-    "lng": -58.4209327,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Martes y miércoles, de 12 a 20 h. Jueves 24, de 10 a 13 h. Sábados y domingos, de 10 a 20 h.",
-    "sourceUrl": "https://www.laruralticket.com.ar/event/blowup-reloaded",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "tba-1n39s8t",
-    "title": "Boom Play",
-    "description": "Una propuesta llena de juegos, aventuras y adrenalina para disfrutar en familia. Un espacio cubierto y climatizado, para que chicos y grandes puedan jugar, explorar y divertirse sin parar. Rampas inflables, circuitos de obstáculos y desafíos interactivos. ¡Una experiencia de una hora y media de duración a pura diversión y en un mismo lugar!",
-    "category": "Infantil",
-    "venue": "La Rural",
-    "address": "Av Santa Fe y Thames",
-    "barrio": "Palermo",
-    "lat": -34.5797805,
-    "lng": -58.4209327,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Lunes a miércoles y sábado y domingo, de 11 a 19 h. Jueves 24, de 10 a 11:30 h.",
-    "sourceUrl": "https://www.laruralticket.com.ar/event/boomplay",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "venti-deep-session-christmas-edition-sinfonik-presenta-en-niceto-85jkzy",
-    "title": "DEEP SESSION · CHRISTMAS EDITION 🎄 - SINFONIK PRESENTA en Niceto Bar",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Niceto Bar",
-    "address": "Cnel. Niceto Vega 5507",
-    "barrio": "Palermo",
-    "lat": -34.587295,
-    "lng": -58.438376,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:59 h. Entradas en Venti.",
-    "sourceUrl": "https://venti.live/evento/deep-session-christmas-edition-sinfonik-presenta-en-niceto-bar",
-    "sourceName": "Venti",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "teatrina-rmonos",
-    "title": "El Circuito: espacio escénico abierto",
-    "description": "",
-    "category": "Teatro",
-    "venue": "Panda Rojo Espacio Cultural",
-    "address": "Sarmiento 3096",
-    "barrio": "Balvanera",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/el-circuito-espacio-escenico-abierto",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "ct-1uu8tj",
-    "title": "EL SAN MARTÍN EN LOS ‘80: REFUGIO, RESISTENCIA Y LIBERTAD",
-    "description": "",
-    "category": "Exposición",
-    "venue": "Primer Piso Hall Alfredo Alcón / Teatro San Martín",
-    "address": "",
-    "barrio": "San Nicolás",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-30",
-    "schedule": "Martes a viernes, 14 a 19 horas. Sábados y domingos, 13 a 19 horas",
-    "sourceUrl": "https://complejoteatral.gob.ar/produccion/el-san-martin-en-los-80-refugio-resistencia-y-libertad/",
-    "sourceName": "Complejo Teatral de Buenos Aires",
-    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-24",
-    "recurring": true,
-    "weekdays": [
-      0,
-      2,
-      3,
-      4,
-      5,
-      6
-    ]
-  },
-  {
-    "id": "teatrina-nxsov0",
-    "title": "Especial Noche Buena",
-    "description": "",
-    "category": "Música",
-    "venue": "Aljibe Tango",
-    "address": "Balcarce 431",
-    "barrio": "Monserrat",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/especial-noche-buena-c0b3cd",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "teatrina-e9mvak",
-    "title": "Especial Noche Buena en Michelangelo",
-    "description": "",
-    "category": "Música",
-    "venue": "Michelangelo Legend",
-    "address": "Balcarce 433",
-    "barrio": "Monserrat",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/especial-noche-buena-en-michelangelo",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "teatrina-espectaculo-de-tango-en-el-querandi-p2t3ck",
-    "title": "Espectáculo de tango en El Querandí",
-    "description": "",
-    "category": "Música",
-    "venue": "El Querandí",
-    "address": "Perú 322",
-    "barrio": "Monserrat",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/espectaculo-de-tango-en-el-querandi",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "tba-1omm0cg",
-    "title": "Experiencia Grand Splendid",
-    "description": "Te invitamos a descubrir Experiencia Grand Splendid, un espacio ubicado en la librería El Ateneo Grand Splendid que propone un recorrido por su historia, como nunca antes se había contado. Vas a encontrar escenas interactivas, una sala inmersiva, conocer las ex bambalinas y disfrutar de una cafetería con la mejor vista a la cúpula.",
-    "category": "Otros",
-    "venue": "El Ateneo Grand Splendid",
-    "address": "Av. Santa Fe 1860",
-    "barrio": "Recoleta",
-    "lat": -34.5959833,
-    "lng": -58.3942285,
-    "free": true,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Lunes a sábados, de 11 a 19 h. Domingos, de 13 a 19 h. (Jueves 24, de 10 a 16 h. Viernes 25, cerrado)",
-    "sourceUrl": "https://www.passline.com/eventos/experiencia-grand-splendid?srsltid=AY6E963a3uCGpBUu0r8-VPoAYIVUDKeYBPc2yGX7adXDgRO0cH0_5afI",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
   },
   {
     "id": "allaccess-1vfeb1a",
@@ -1268,406 +1000,6 @@
     "ticketUrl": "https://www.allaccess.com.ar/event/fiesta-climax-navidad"
   },
   {
-    "id": "teatrina-1gm810x",
-    "title": "Fiesta Obligado Navidad",
-    "description": "",
-    "category": "Música",
-    "venue": "Club Social 911",
-    "address": "Julián Álvarez 1272",
-    "barrio": "Palermo",
-    "lat": -34.5945,
-    "lng": -58.426725,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/fiesta-obligado-navidad",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "venti-ha141a",
-    "title": "Hiedrah Navidad en Niceto Club (+ 18 años)",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Niceto Club",
-    "address": "Cnel. Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.587241,
-    "lng": -58.438732,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:59 h. Entradas en Venti.",
-    "sourceUrl": "https://venti.live/evento/hiedrah-navidad-en-humboldt-niceto-club-18-a-os",
-    "sourceName": "Venti",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "tba-rqq75e",
-    "title": "Hot Wheels City Experience",
-    "description": "La experiencia interactiva inspirada en la marca de autos más famosa del mundo llega a Buenos Aires para que grandes y chicos puedan compartir una aventura en la que la imaginación, el juego y la pasión por los autos se convierten en protagonistas. Explorá las diferentes zonas de juego, diseñá tus autos y sumate a una misión llena de adrenalina.",
-    "category": "Infantil",
-    "venue": "La Rural",
-    "address": "Av Santa Fe y Thames",
-    "barrio": "Palermo",
-    "lat": -34.5797805,
-    "lng": -58.4209327,
-    "free": true,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Lunes a miércoles y sábado y domingo, de 10 a 20 h. Jueves 24, de 10 a 15 h.",
-    "sourceUrl": "https://www.laruralticket.com.ar/event/hotwheels",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "venti-sg23d3",
-    "title": "JINGLE DANCE NAVIDAD JET",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "JET",
-    "address": "Avenida Costanera Rafael Obligado 4801",
-    "barrio": "Palermo",
-    "lat": -34.554512,
-    "lng": -58.417953,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:59 h. Entradas en Venti.",
-    "sourceUrl": "https://venti.live/evento/jingle-dance-navidad-jet",
-    "sourceName": "Venti",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "tba-rkw4jf",
-    "title": "La casa de Bluey",
-    "description": "La experiencia interactiva inspirada en la exitosa serie llega a Buenos Aires para que grandes y chicos puedan recorrer la casa de la familia Heeler, participar de juegos y sentirse parte del universo de Bluey y Bingo. Explorá sus diferentes espacios, resolvé desafíos y sumate a una misión muy especial: ¡encontrar a Floppy!",
-    "category": "Infantil",
-    "venue": "La Rural",
-    "address": "Av Santa Fe y Thames",
-    "barrio": "Palermo",
-    "lat": -34.5797805,
-    "lng": -58.4209327,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Lunes a miércoles y sábados y domingos, de 10 a 20 h. Jueves 24, de 10 a 15 h.",
-    "sourceUrl": "https://www.laruralticket.com.ar/event/lacasadebluey",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "venti-la-raxxet-24-dic-en-niceto-club-18-anos-t60pfx",
-    "title": "La Raxxet 24 DIC en Niceto Club (+18 años)",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Niceto Club",
-    "address": "Cnel. Niceto Vega 5510",
-    "barrio": "Palermo",
-    "lat": -34.587241,
-    "lng": -58.438732,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:59 h. Entradas en Venti.",
-    "sourceUrl": "https://venti.live/evento/la-raxxet-24-dic-en-niceto-club-18-a-os",
-    "sourceName": "Venti",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "tba-o95ffk",
-    "title": "Mercados navideños",
-    "description": "¿Venís a Buenos Aires a pasar las fiestas? Una propuesta ideal para pasear, disfrutar de algo rico y encontrar el regalo perfecto. Cada mercado reúne a feriantes y emprendedores que forman parte de las ferias de la Ciudad. Los vas a encontrar en Parque de los Patricios, Parque Centenario y Plaza Echeverría. ¡No te lo pierdas!",
-    "category": "Otros",
-    "venue": "Distintos puntos",
-    "address": "Ciudad de Buenos Aires",
-    "barrio": "CABA",
-    "lat": -34.6036739,
-    "lng": -58.3821215,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "De lunes a miércoles, de 16 a 22 h. Jueves 24, de 10 a 18 h. Sábado y domingo, de 16 a 23 h.",
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/navidad-en-la-ciudad-0?QHS2026",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "hoymilonga-milonga-de-la-ribera-1p4z9qc",
-    "title": "Milonga de la Ribera",
-    "description": "Milonga para bailar tango en Pasaje de la luna.",
-    "category": "Música",
-    "venue": "Pasaje de la luna",
-    "address": "San Lorenzo 365",
-    "barrio": "San Telmo",
-    "lat": -34.616605,
-    "lng": -58.371126,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-31",
-    "schedule": "jue 24/12 y jue 31/12, 23:59 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511161/Milonga-de-la-Ribera",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
-    "days": [
-      "2026-12-24",
-      "2026-12-31"
-    ]
-  },
-  {
-    "id": "hoymilonga-milonga-navidena-en-el-zorzal-cultural-1m5ascy",
-    "title": "Milonga Navideña en El Zorzal Cultural",
-    "description": "Milonga para bailar tango en El Zorzal Cultural.",
-    "category": "Música",
-    "venue": "El Zorzal Cultural",
-    "address": "Zelaya 3002",
-    "barrio": "Balvanera",
-    "lat": -34.602002,
-    "lng": -58.408352,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-31",
-    "schedule": "jue 24/12 y jue 31/12, 23:59 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511109/Milonga-Navidena-en-El-Zorzal-Cultural-",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
-    "days": [
-      "2026-12-24",
-      "2026-12-31"
-    ]
-  },
-  {
-    "id": "tba-2mz0f1",
-    "title": "Mirador Obelisco",
-    "description": "¡Viví una experiencia 360° desde 67,5 metros de altura! Gracias a la incorporación de un ascensor especialmente diseñado para no alterar la estructura original, podés llegar de manera segura y cómoda hasta la cima del Obelisco y ver una panorámica inigualable a través de 4 ventanas orientadas estratégicamente hacia los puntos cardinales.",
-    "category": "Otros",
-    "venue": "Obelisco de Buenos Aires",
-    "address": "Av. 9 de Julio y Av. Corrientes",
-    "barrio": "San Nicolás",
-    "lat": -34.6037001,
-    "lng": -58.3816213,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Domingos a miércoles, de 9 a 21 h. Jueves a sábados, de 9 a 23:45 h. Jueves 24, de 9 a 14:45 h. Viernes 25, cerrado.",
-    "sourceUrl": "https://turismo.buenosaires.gob.ar/es/article/mirador-obelisco?QHS2026",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "venti-1l7d1bt",
-    "title": "Navidad @ Afrika",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Afrika Club",
-    "address": "Junín 1787",
-    "barrio": "Recoleta",
-    "lat": -34.588431,
-    "lng": -58.392393,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:59 h. Entradas en Venti.",
-    "sourceUrl": "https://venti.live/evento/navidad-afrika",
-    "sourceName": "Venti",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "venti-nr7uoo",
-    "title": "NAVIDAD OLD SCHOOL x ARZ 🎄 JUEVES 24/12",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Aráoz 2424",
-    "address": "Palermo",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:59 h. Entradas en Venti.",
-    "sourceUrl": "https://venti.live/evento/navidad-old-school-x-arz-s-b-26-09",
-    "sourceName": "Venti",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "teatrina-navidarks-24-12-post-brindis-69oq5m",
-    "title": "Navidarks - 24/12 Post Brindis",
-    "description": "",
-    "category": "Música",
-    "venue": "Club Cultural Matienzo",
-    "address": "Av. Juan B. Justo 2959",
-    "barrio": "Villa Crespo",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/navidarks-2412-post-brindis",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "flashpass-12eblga",
-    "title": "Santa Christmas Vol 4 - Moscu & Creta Buenos Aires",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Moscu Buenos Aires",
-    "address": "Moscu Buenos Aires, Avenida Costanera Rafael Obligado, Ciudad Autónoma de Buenos Aires, Argentina",
-    "barrio": "Belgrano",
-    "lat": -34.549797,
-    "lng": -58.4280738,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:55 h. Entradas en Flashpass.",
-    "sourceUrl": "https://events.flashpass.com.ar/eventos/santa-christmas-vol-4-moscu-creta-buenos-aires-jueves-24-diciembre-2160",
-    "sourceName": "Flashpass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-21",
-    "ticketUrl": "https://events.flashpass.com.ar/eventos/santa-christmas-vol-4-moscu-creta-buenos-aires-jueves-24-diciembre-2160"
-  },
-  {
-    "id": "venti-1t29qrr",
-    "title": "SOLACE x KOOLKIDZ",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Archi Club",
-    "address": "Av. Costanera Rafael Obligado 6551",
-    "barrio": "Belgrano",
-    "lat": -34.548135,
-    "lng": -58.431048,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:59 h. Entradas en Venti.",
-    "sourceUrl": "https://venti.live/evento/solace-x-koolkidz",
-    "sourceName": "Venti",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "hoymilonga-63ny23",
-    "title": "TanGlorieta Versailles.",
-    "description": "Milonga para bailar tango en La Glorieta de Versalles.",
-    "category": "Música",
-    "venue": "La Glorieta de Versalles",
-    "address": "Arregui 6400",
-    "barrio": "Versalles",
-    "lat": -34.628475,
-    "lng": -58.524017,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-31",
-    "schedule": "jue 24/12 y jue 31/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501282/TanGlorieta-Versailles",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
-    "days": [
-      "2026-12-24",
-      "2026-12-31"
-    ]
-  },
-  {
-    "id": "hoymilonga-wkoxlc",
-    "title": "Tango Camargo",
-    "description": "Milonga para bailar tango en El Beso.",
-    "category": "Música",
-    "venue": "El Beso",
-    "address": "Riobamba 416",
-    "barrio": "Balvanera",
-    "lat": -34.604253,
-    "lng": -58.393932,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-31",
-    "schedule": "jue 24/12, sáb 26/12, lun 28/12 y jue 31/12, 15:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503056/Tango-Camargo",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
-    "days": [
-      "2026-12-24",
-      "2026-12-26",
-      "2026-12-28",
-      "2026-12-31"
-    ]
-  },
-  {
-    "id": "flashpass-egs1p4",
-    "title": "UNIVERSITARIA - Santa Christmas - Moscu & Creta Buenos Aires",
-    "description": "",
-    "category": "Fiesta",
-    "venue": "Moscu Buenos Aires",
-    "address": "Moscu Buenos Aires, Avenida Costanera Rafael Obligado, Ciudad Autónoma de Buenos Aires, Argentina",
-    "barrio": "Belgrano",
-    "lat": -34.549797,
-    "lng": -58.4280738,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "jue 24/12, 23:55 h. Entradas en Flashpass.",
-    "sourceUrl": "https://events.flashpass.com.ar/eventos/universitaria-santa-christmas-moscu-creta-buenos-aires-jueves-24-diciembre-7985",
-    "sourceName": "Flashpass",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-22",
-    "ticketUrl": "https://events.flashpass.com.ar/eventos/universitaria-santa-christmas-moscu-creta-buenos-aires-jueves-24-diciembre-7985"
-  },
-  {
-    "id": "teatrina-fs1rva",
-    "title": "Vicio Fantasía & Deseo Pres. Navidad",
-    "description": "",
-    "category": "Música",
-    "venue": "Deseo Club",
-    "address": "Av. Chorroarín 1040",
-    "barrio": "Villa Ortúzar",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Próxima función: jue 24/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/vicio-fantasia-y-deseo-pres-navidad",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "tba-xc19h6",
-    "title": "Viva Frida",
-    "description": "En el marco de los 25 años de Malba, llega \"Viva Frida\", la exposición más importante que examina la vida, la obra y la construcción de identidad de una de las artistas más influyentes del siglo XX. Una selección de sus objetos, en diálogo con pinturas y fotografías del museo. Visitas guiadas todos los miércoles, viernes y sábados, a las 17 h.",
-    "category": "Exposición",
-    "venue": "MALBA",
-    "address": "Av. Figueroa Alcorta 3415",
-    "barrio": "Palermo",
-    "lat": -34.5769032,
-    "lng": -58.4033959,
-    "free": null,
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "schedule": "Lunes, miércoles, sábados y domingos, de 12 a 20 h. Jueves 24, de 12 a 18 h. Viernes 25, cerrado.",
-    "sourceUrl": "https://malba.org.ar/evento/viva-frida/",
-    "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
-    "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
-  },
-  {
     "id": "hoymilonga-1mobnjr",
     "title": "45 y 15",
     "description": "Milonga para bailar tango en Espacio Riobamba.",
@@ -1679,12 +1011,16 @@
     "lng": -58.39375,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 16:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 16:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501690/45-y-15",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "hoymilonga-jkyf06",
@@ -1698,12 +1034,16 @@
     "lng": -58.455102,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 23:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 23:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502171/A-las-Brasas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "teatrina-avengers-doomsday-1goscga",
@@ -1741,7 +1081,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-16t0rfk",
@@ -1755,12 +1095,16 @@
     "lng": -58.407341,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 22:30 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 22:30 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502940/Bilongon",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "teatrina-1tnch11",
@@ -1798,7 +1142,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/d9dc7a93-aaef-4143-8387-560f27998003",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-19n60d3",
@@ -1812,12 +1156,16 @@
     "lng": -58.393932,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 22:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502167/Bravita-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "teatrina-duna-parte-tres-1918bco",
@@ -1850,12 +1198,16 @@
     "lng": -58.393932,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 14:30 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 14:30 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501505/El-Abrazo-Tango-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "hoymilonga-1b885x9",
@@ -1869,15 +1221,16 @@
     "lng": -58.516326,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-29",
-    "schedule": "vie 25/12 y mar 29/12, 20:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12, mar 29/12 y vie 01/01, 20:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510350/El-Berretin",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-25",
-      "2026-12-29"
+      "2026-12-29",
+      "2027-01-01"
     ]
   },
   {
@@ -1897,10 +1250,38 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510777/El-Garage",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-25",
       "2026-12-31"
+    ]
+  },
+  {
+    "id": "ct-1uu8tj",
+    "title": "EL SAN MARTÍN EN LOS ‘80: REFUGIO, RESISTENCIA Y LIBERTAD",
+    "description": "",
+    "category": "Exposición",
+    "venue": "Primer Piso Hall Alfredo Alcón / Teatro San Martín",
+    "address": "",
+    "barrio": "San Nicolás",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-25",
+    "end": "2026-12-31",
+    "schedule": "Martes a viernes, 14 a 19 horas. Sábados y domingos, 13 a 19 horas",
+    "sourceUrl": "https://complejoteatral.gob.ar/produccion/el-san-martin-en-los-80-refugio-resistencia-y-libertad/",
+    "sourceName": "Complejo Teatral de Buenos Aires",
+    "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
+    "fetchedAt": "2026-12-25",
+    "recurring": true,
+    "weekdays": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
     ]
   },
   {
@@ -1972,12 +1353,16 @@
     "lng": -58.491808,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 21:30 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 21:30 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501196/Floreal-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "venti-1q6jpym",
@@ -1996,7 +1381,7 @@
     "sourceUrl": "https://venti.live/evento/tcq-frctl-bar-presentan-fidel-nadal",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-gala-tango-show-los-mejores-tangos-de-buenos-aires-1rcmjjj",
@@ -2056,25 +1441,6 @@
     "fetchedAt": "2026-12-24"
   },
   {
-    "id": "hoymilonga-1hlw90j",
-    "title": "Improvisada",
-    "description": "Práctica de tango en Estudio Dinzel.",
-    "category": "Música",
-    "venue": "Estudio Dinzel",
-    "address": "Jufré 160",
-    "barrio": "Villa Crespo",
-    "lat": -34.597669,
-    "lng": -58.430554,
-    "free": null,
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 22:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503760/Improvisada",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
     "id": "teatrina-juegos-del-hambre-amanecer-en-la-cosecha-qca9qo",
     "title": "Juegos del hambre: Amanecer en la cosecha",
     "description": "",
@@ -2105,12 +1471,16 @@
     "lng": -58.467067,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 22:30 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 22:30 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501534/La-Baldosa",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "hoymilonga-dblb10",
@@ -2124,12 +1494,16 @@
     "lng": -58.428384,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 21:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502806/La-Boutique-del-Tango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "teatrina-s4cvjy",
@@ -2186,7 +1560,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502258/La-Marshall-Tango-Queer",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1r7udrc",
@@ -2208,25 +1582,6 @@
     "fetchedAt": "2026-12-24"
   },
   {
-    "id": "hoymilonga-17z055w",
-    "title": "La Milonga de Norma",
-    "description": "Milonga para bailar tango en Club Oeste.",
-    "category": "Música",
-    "venue": "Club Oeste",
-    "address": "Av Juan Bautista Alberdi 436, 1 piso",
-    "barrio": "",
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501110/La-Milonga-de-Norma",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
     "id": "hoymilonga-161fgwa",
     "title": "La Mordidita",
     "description": "Milonga para bailar tango en El Zorzal Cultural.",
@@ -2238,12 +1593,16 @@
     "lng": -58.408352,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 22:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501322/La-Mordidita",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "teatrina-la-nueva-focker-1uuha1o",
@@ -2261,25 +1620,6 @@
     "schedule": "Próxima función: vie 25/12. Más fechas y horarios en Teatrina.",
     "sourceUrl": "https://teatrina.com/obras/la-nueva-focker",
     "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "hoymilonga-1ou31u0",
-    "title": "La previa de los viernes",
-    "description": "Práctica de tango en Escuela Mundial de Tango GE.",
-    "category": "Música",
-    "venue": "Escuela Mundial de Tango GE",
-    "address": "Florida 656",
-    "barrio": "San Nicolás",
-    "lat": -34.600404,
-    "lng": -58.375423,
-    "free": null,
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 19:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502897/La-previa-de-los-viernes",
-    "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
     "fetchedAt": "2026-12-24"
   },
@@ -2314,16 +1654,17 @@
     "lng": -58.430751,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-30",
-    "schedule": "vie 25/12, dom 27/12 y mié 30/12, 23:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12, dom 27/12, mié 30/12 y vie 01/01, 23:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502548/La-Viruta-Tango-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-25",
       "2026-12-27",
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-01"
     ]
   },
   {
@@ -2338,12 +1679,16 @@
     "lng": -58.419082,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 21:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501898/La-Yumba",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "teatrina-michelangelo-legend-show-de-tango-y-folclore-nyya28",
@@ -2376,12 +1721,16 @@
     "lng": -58.524017,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 19:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 19:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502632/Milonga-&amp;-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "hoymilonga-1947bg4",
@@ -2395,15 +1744,16 @@
     "lng": -58.448704,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-26",
-    "schedule": "vie 25/12 y sáb 26/12, 18:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12, sáb 26/12 y vie 01/01, 18:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509992/Milonga-Abierta--La-Glorieta-",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2027-01-01"
     ]
   },
   {
@@ -2423,7 +1773,7 @@
     "sourceUrl": "https://venti.live/evento/not-welcome-x-apnea-x-dual-presents-ho-holy-night",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1fjylku",
@@ -2437,12 +1787,16 @@
     "lng": -58.416394,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 21:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505038/Nuestra-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "teatrina-palacio-tango-show-de-tango-22ubxy",
@@ -2475,12 +1829,16 @@
     "lng": -58.413265,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 21:30 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 21:30 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503013/Pocas-Palabras-Parque-de-la-estacion",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "hoymilonga-qhuox4",
@@ -2499,7 +1857,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501142/Remembranzas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1049mk5",
@@ -2570,12 +1928,16 @@
     "lng": -58.376597,
     "free": null,
     "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 22:00 h. Confirmá en Hoy Milonga.",
+    "end": "2027-01-01",
+    "schedule": "vie 25/12 y vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503370/Veni-Raquel-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
   },
   {
     "id": "entradasba-1a68gjk",
@@ -2594,7 +1956,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-25",
       "2026-12-26",
@@ -2602,25 +1964,6 @@
       "2026-12-28"
     ],
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/a4e19328-5889-4c3e-9ca2-202c39f3e1f9"
-  },
-  {
-    "id": "hoymilonga-htsyrw",
-    "title": "Yira Yira",
-    "description": "Milonga para bailar tango en Club Gricel.",
-    "category": "Música",
-    "venue": "Club Gricel",
-    "address": "La Rioja 1180",
-    "barrio": "San Cristóbal",
-    "lat": -34.623947,
-    "lng": -58.407085,
-    "free": null,
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "schedule": "vie 25/12, 21:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501214/Yira-Yira",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
   },
   {
     "id": "flashpass-tanntra-costanera-rc03gd",
@@ -2679,7 +2022,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502481/A-Media-Luz",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-731z4c",
@@ -2755,26 +2098,7 @@
     "sourceUrl": "https://venti.live/evento/barbi-recanati-26-dic-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "hoymilonga-uquwho",
-    "title": "Bien Milonga en Glorieta de Versalles",
-    "description": "Milonga para bailar tango en La Glorieta de Versalles.",
-    "category": "Música",
-    "venue": "La Glorieta de Versalles",
-    "address": "Arregui 6400",
-    "barrio": "Versalles",
-    "lat": -34.628475,
-    "lng": -58.524017,
-    "free": null,
-    "start": "2026-12-26",
-    "end": "2026-12-26",
-    "schedule": "sáb 26/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503431/Bien-Milonga-en-Glorieta-de-Versalles",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-bondaruk-smt-jxxxo-hers-o4qbfg",
@@ -2793,7 +2117,7 @@
     "sourceUrl": "https://venti.live/evento/bondar-k-smt-jxxxo-hers",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-6qfezs",
@@ -2850,7 +2174,7 @@
     "sourceUrl": "https://venti.live/evento/bye-bye-2026-ft-somos-benito-s-b-19-12",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-j3ty4s",
@@ -2869,7 +2193,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502091/Cachirulo",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-26",
       "2026-12-29"
@@ -2968,7 +2292,7 @@
     "sourceUrl": "https://venti.live/evento/chana-sabado-26-de-diciembre-finde-navide-o",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1h8dqvh",
@@ -2987,7 +2311,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/504552/Che-che-Tango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "allaccess-1krhvma",
@@ -3026,7 +2350,7 @@
     "sourceUrl": "https://venti.live/evento/club-69-27-dic-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "tba-tv5nsn",
@@ -3045,7 +2369,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/visitas/132",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-26",
       "2026-12-27"
@@ -3127,7 +2451,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502088/Cuatro-Compases",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "tba-lrff1e",
@@ -3146,7 +2470,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/cumbia-konex-a-cielo-abierto",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-35zams",
@@ -3165,7 +2489,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509650/Devoto-Tango-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "entradasba-el-cascanueces-4gysyu",
@@ -3184,7 +2508,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-26",
       "2026-12-29"
@@ -3265,7 +2589,7 @@
     "sourceUrl": "https://venti.live/evento/fashion-show",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-festival-lo-quiero-mucho-a-ese-muchacho-180ac1s",
@@ -3303,7 +2627,7 @@
     "sourceUrl": "https://venti.live/evento/festival-pardo-las-ligas-menores-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-19lgo58",
@@ -3322,7 +2646,7 @@
     "sourceUrl": "https://venti.live/evento/fiesta-pixie-fin-de-a-o-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-scpgjf",
@@ -3341,7 +2665,7 @@
     "sourceUrl": "https://venti.live/evento/fiesta-rose-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-jzn33c",
@@ -3493,7 +2817,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502778/La-Comedia-Tango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-l860sw",
@@ -3531,7 +2855,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503311/La-Di-Sarlita",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1x0knzc",
@@ -3588,7 +2912,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501277/La-Maria-Rolera",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-o03nr2",
@@ -3607,7 +2931,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503100/La-Matineta",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1b01xml",
@@ -3664,7 +2988,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509968/La-Viruta-Tango-AR---Luis-Solanas-Solanas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-tya83y",
@@ -3683,7 +3007,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501054/Las-Brujas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-79ts1x",
@@ -3740,7 +3064,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509604/Lo-de-Naty---Tango-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-18lw25t",
@@ -3896,7 +3220,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502947/Milonga-de-Buenos-Aires",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1tlbcr2",
@@ -3934,7 +3258,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501501/Milonga-Malena",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "flashpass-1d1tt08",
@@ -3973,7 +3297,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/ad2f0042-4987-468b-9614-7c2b6a70b2db",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/ad2f0042-4987-468b-9614-7c2b6a70b2db"
   },
   {
@@ -3993,7 +3317,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/9464fbd2-108c-4046-aa56-9bc8e063497c",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/9464fbd2-108c-4046-aa56-9bc8e063497c"
   },
   {
@@ -4013,7 +3337,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/c0a8c75e-b12d-49fa-ac34-fa8e8b1acd43",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/c0a8c75e-b12d-49fa-ac34-fa8e8b1acd43"
   },
   {
@@ -4090,7 +3414,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501723/Practica-Patricios",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-ovwvgy",
@@ -4109,7 +3433,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502319/PractiCuir",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "entradasba-wfww0p",
@@ -4128,7 +3452,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/2a6fba7a-179d-4da1-84d2-65e6fcceeba9",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-26",
       "2026-12-27"
@@ -4152,7 +3476,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/4e269686-5a87-4c6a-8ea0-1563ea28f6a4",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-26",
       "2026-12-27"
@@ -4234,7 +3558,7 @@
     "sourceUrl": "https://venti.live/evento/self-titled-sunset-festival-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-sensaciones-de-tango-en-cafe-tortoni-70n2dz",
@@ -4291,7 +3615,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501365/Si-Sos-Brujo-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-8824d0",
@@ -4310,7 +3634,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503749/SUPER-VERMU",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-tamburo-perez-spina-bayon-ferraro-en-ccnu-1lhhpib",
@@ -4331,6 +3655,30 @@
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
     "fetchedAt": "2026-12-23",
     "ticketUrl": "https://livepass.com.ar/events/tamburo-perez-spina-bayon-ferraro-en-ccnu"
+  },
+  {
+    "id": "hoymilonga-wkoxlc",
+    "title": "Tango Camargo",
+    "description": "Milonga para bailar tango en El Beso.",
+    "category": "Música",
+    "venue": "El Beso",
+    "address": "Riobamba 416",
+    "barrio": "Balvanera",
+    "lat": -34.604253,
+    "lng": -58.393932,
+    "free": null,
+    "start": "2026-12-26",
+    "end": "2026-12-31",
+    "schedule": "sáb 26/12, lun 28/12 y jue 31/12, 15:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503576/Tango-Camargo",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25",
+    "days": [
+      "2026-12-26",
+      "2026-12-28",
+      "2026-12-31"
+    ]
   },
   {
     "id": "teatrina-tango-porteno-tango-show-11yykyp",
@@ -4368,7 +3716,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502552/Tango-y-Amigos",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1ccnywy",
@@ -4387,7 +3735,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510455/TanTan-Practica",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-t1m4u2",
@@ -4444,7 +3792,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/e9c27b88-8a4f-49b3-a19a-b6d1c912311a",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-26",
       "2026-12-27",
@@ -4469,7 +3817,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/b07a12e5-4e35-4a2d-b358-5b5e67690d53",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-26",
       "2026-12-27"
@@ -4513,7 +3861,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502105/Zonatango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1lgh0se",
@@ -4551,7 +3899,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502561/Alsina-Tango-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "konex-1onobtz",
@@ -4570,7 +3918,7 @@
     "sourceUrl": "https://feverup.com/m/456236",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-27",
       "2027-01-31"
@@ -4593,7 +3941,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501174/Barajando",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-eywut1",
@@ -4631,7 +3979,7 @@
     "sourceUrl": "https://venti.live/evento/black-cream-original-domingo-27-12",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-12os2vz",
@@ -4688,27 +4036,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503512/De-Caravana-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "entradasba-45wxu0",
-    "title": "El Cascanueces",
-    "description": "",
-    "category": "Danza",
-    "venue": "Teatro Colón",
-    "address": "Tucumán 1171",
-    "barrio": "San Nicolás",
-    "lat": -34.601435,
-    "lng": -58.38344,
-    "free": null,
-    "start": "2026-12-27",
-    "end": "2026-12-27",
-    "schedule": "dom 27/12, 17:00 h. Confirmá en Entradas BA.",
-    "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d",
-    "sourceName": "Entradas BA",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
-    "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/335449d8-79db-4f40-8580-28e0aab4311d"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-17d9jm",
@@ -4727,7 +4055,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503115/El-Chamuyo-del-Domingo",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1s1mvi1",
@@ -4765,7 +4093,7 @@
     "sourceUrl": "https://www.passline.com/eventos-ficha-dvm/estelares-constelacion-de-canciones",
     "sourceName": "Turismo BA (Ente de Turismo de la Ciudad de Buenos Aires)",
     "sourceLicense": "CC BY 2.5 AR",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-8aokvn",
@@ -4803,7 +4131,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511035/Gente-Amiga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-8rh46l",
@@ -4860,7 +4188,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501903/La-Chiflada",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-2plwyr",
@@ -4879,7 +4207,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505598/La-Flor-de-Monserrat",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-15mbych",
@@ -4898,7 +4226,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502987/La-Glorieta-de-los-Domingos",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-h55idd",
@@ -4936,26 +4264,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505919/La-Maleva-Verano",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "hoymilonga-xdtptc",
-    "title": "La Milonga del CC25",
-    "description": "Milonga para bailar tango en Centro Cultural 25 de Mayo.",
-    "category": "Música",
-    "venue": "Centro Cultural 25 de Mayo",
-    "address": "Avenida Triunvirato 4444",
-    "barrio": "Villa Urquiza",
-    "lat": -34.576177,
-    "lng": -58.483568,
-    "free": null,
-    "start": "2026-12-27",
-    "end": "2026-12-27",
-    "schedule": "dom 27/12, 19:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501983/La-Milonga-del-CC25",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1s5qlrq",
@@ -4974,7 +4283,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502042/La-Portena-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-qlj8lq",
@@ -4993,7 +4302,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501845/La-Rosa-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1hc028d",
@@ -5012,7 +4321,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501811/La-sacada-milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1dr46xl",
@@ -5110,7 +4419,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511129/Lola-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-yo1tq4",
@@ -5148,7 +4457,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501435/Mafalda-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-ni8jww",
@@ -5167,7 +4476,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503471/MARIANITO-MILONGA",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-ny1z1q",
@@ -5186,7 +4495,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502262/Milonga-de-Flores-del-Pial",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1ykged6",
@@ -5205,7 +4514,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502713/Milonga-de-Los-Domingos",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1ag9akv",
@@ -5224,26 +4533,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511075/Milonga-del-Perro",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "hoymilonga-qjlv6j",
-    "title": "Milonga En La Glorieta De Versailles",
-    "description": "Milonga para bailar tango en La Glorieta de Versalles.",
-    "category": "Música",
-    "venue": "La Glorieta de Versalles",
-    "address": "Arregui 6400",
-    "barrio": "Versalles",
-    "lat": -34.628475,
-    "lng": -58.524017,
-    "free": null,
-    "start": "2026-12-27",
-    "end": "2026-12-27",
-    "schedule": "dom 27/12, 18:15 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501642/Milonga-En-La-Glorieta-De-Versailles",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-6cmx2g",
@@ -5262,7 +4552,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501607/Milonga-Placita-del-panuelo-Blanco",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-vxmwij",
@@ -5281,7 +4571,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502992/Milonga-Publica-de-Fierro",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-umb5gu",
@@ -5300,7 +4590,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501943/Milonguita-del-Parque-Rivadavia",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-iakdx5",
@@ -5339,7 +4629,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502266/Porteno-y-Bailarin",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1y8zbkd",
@@ -5377,7 +4667,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502569/Practica-Dominguera-La-Viruta",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-o2f6h7",
@@ -5453,7 +4743,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502878/Siga-el-Baile",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-r80wrv",
@@ -5491,7 +4781,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501952/Sueno-Porteno",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1oquit0",
@@ -5529,7 +4819,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503763/Tango-Gitano",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-cydeet",
@@ -5567,7 +4857,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-kuj92q",
@@ -5605,7 +4895,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-black-monday-stand-up-9f93rz",
@@ -5643,7 +4933,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502860/Champagne-Tango-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-19goqns",
@@ -5700,7 +4990,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501667/El-Motivo-Tango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-happy-hour-jazz-en-vivo-1ajucaj",
@@ -5738,7 +5028,7 @@
     "sourceUrl": "https://entradas.cckonex.org/list/la_bomba_de_tiempo",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2026-12-28",
       "2027-01-04",
@@ -5768,7 +5058,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502585/-La-Milonga-de-Campeones",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1rn7rvi",
@@ -5787,7 +5077,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503413/La-Milonga-de-las-Orquestas",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1c5oieq",
@@ -5806,7 +5096,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501635/La-Milonga-de-Lucy",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-kcawrg",
@@ -5825,7 +5115,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/509905/La-Pulpera",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-lunes-de-jazz-angel-sucheras-trio-g5u0ne",
@@ -5863,7 +5153,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502983/Lunes-Milongueros",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-kfqe0v",
@@ -5882,7 +5172,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502218/Milonga-Congreso",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1f4bx2y",
@@ -5901,7 +5191,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501244/Muy-Lunes-Tango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1nkvlwf",
@@ -5920,7 +5210,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501639/PIPi-CUCu-Dance-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1tukiae",
@@ -5939,7 +5229,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501706/Practica-de-los-Lunes",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1oc7tl1",
@@ -5958,7 +5248,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510269/Tangueras-La-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-mjxw4h",
@@ -5977,26 +5267,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501663/Tres-Minutos",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
-  },
-  {
-    "id": "hoymilonga-a-las-brasas-47yz1g",
-    "title": "A las Brasas",
-    "description": "Milonga para bailar tango en ATRODEN Club.",
-    "category": "Música",
-    "venue": "ATRODEN Club",
-    "address": "Perú 571",
-    "barrio": "Monserrat",
-    "lat": -34.614624,
-    "lng": -58.374656,
-    "free": null,
-    "start": "2026-12-29",
-    "end": "2026-12-29",
-    "schedule": "mar 29/12, 23:00 h. Confirmá en Hoy Milonga.",
-    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502517/A-las-Brasas",
-    "sourceName": "Hoy Milonga",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bebop-club-coltrane-sound-la-musica-de-john-coltrane-carlos-lastra-alan-1lbetlx",
@@ -6015,7 +5286,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/d30b6ee5-a835-4073-bb15-cafba87f7c67",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-4bqki8",
@@ -6034,7 +5305,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501651/De-mis-amores-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1fv862",
@@ -6053,7 +5324,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501970/El-Entrerriano",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1hmk07o",
@@ -6072,7 +5343,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505953/EL-Huracan",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1m5tqej",
@@ -6110,7 +5381,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502211/La-Gatera",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-v9543n",
@@ -6129,7 +5400,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501870/La-Glorieta-de-los-Martes",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-reps1q",
@@ -6148,7 +5419,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510947/La-Milonga-de-Laura",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1m2utd4",
@@ -6167,7 +5438,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503032/La-Tanderia",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-sh8vq3",
@@ -6186,7 +5457,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502884/La-Yuyu-Milonga-Informal",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-3ci9y0",
@@ -6205,7 +5476,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501292/Malcolm-Tango-Club",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1vhh1lv",
@@ -6243,7 +5514,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501565/Muy-Martes",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-17omwqy",
@@ -6262,7 +5533,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502098/Nuevo-Chique",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-1c6ddm9",
@@ -6301,7 +5572,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502102/Parakultural",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-12myk03",
@@ -6320,7 +5591,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501716/Rio-de-Tango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-90u0nn",
@@ -6358,7 +5629,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5b204eba-c1df-445e-a383-c41a7364a4b4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-bxchop",
@@ -6377,7 +5648,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502601/Tan-Tan-Milonga",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1w40edv",
@@ -6396,7 +5667,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503568/Tangotica",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-a-ciegas-gourmet-el-bar-de-don-martinez-6b43j2",
@@ -6434,7 +5705,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502052/A-Los-Amigos",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-w9vgym",
@@ -6453,11 +5724,11 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502748/Barajando",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
-    "id": "teatrina-bebop-r-b-collective-miercoles-de-diciembre-1uim2he",
-    "title": "Bebop R&B Collective: Miércoles de diciembre",
+    "id": "bebop-club-bebop-r-b-collective-todos-los-miercoles-de-diciembre-zgl3q6",
+    "title": "BEBOP R&B COLLECTIVE | TODOS LOS MIÉRCOLES DE DICIEMBRE",
     "description": "",
     "category": "Música",
     "venue": "Bebop Club",
@@ -6468,11 +5739,11 @@
     "free": null,
     "start": "2026-12-30",
     "end": "2026-12-30",
-    "schedule": "Próxima función: mié 30/12. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/bebop-ryb-collective-miercoles-de-diciembre",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "schedule": "mié 30/12. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bebop-club-50iqio",
@@ -6491,7 +5762,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/13c9a4a1-067c-470e-a03c-96ad564d3f24",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1ijk8lm",
@@ -6510,7 +5781,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502398/El-Estano",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1gpxdlo",
@@ -6529,7 +5800,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503351/El-Rodriguez",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1mvd0rb",
@@ -6567,7 +5838,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/506113/Indomitos",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-y8io34",
@@ -6605,7 +5876,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/504522/La-Cachivacheria",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-cwrnfr",
@@ -6624,7 +5895,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503777/La-Maria-Nieves",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-18u0ezf",
@@ -6739,7 +6010,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/510316/Milonga-en-lo-de-Balmaceda",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-3soeu0",
@@ -6758,7 +6029,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501252/Perfume-de-Mujer",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-14b55ee",
@@ -6777,7 +6048,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/503052/Sensaciones-de-Tango",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "hoymilonga-1sndl91",
@@ -6796,7 +6067,7 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/508013/Tango-Bar",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1wxfq9r",
@@ -6834,7 +6105,7 @@
     "sourceUrl": "https://venti.live/evento/a-o-nuevo-con-ustedes",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-644bag",
@@ -6891,7 +6162,7 @@
     "sourceUrl": "https://venti.live/evento/archi-nye-2027",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-1d9vchv",
@@ -6910,7 +6181,7 @@
     "sourceUrl": "https://venti.live/evento/black-cream-original-jueves-31-12",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-1yi83yp",
@@ -6929,7 +6200,7 @@
     "sourceUrl": "https://venti.live/evento/club-69-a-o-nuevo-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-13zpqcl",
@@ -6986,7 +6257,45 @@
     "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/505762/Milonga-de-Buenos-Aires-Festejo-Fin-de-Ano",
     "sourceName": "Hoy Milonga",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
+  },
+  {
+    "id": "hoymilonga-milonga-de-la-ribera-1p4z9qc",
+    "title": "Milonga de la Ribera",
+    "description": "Milonga para bailar tango en Pasaje de la luna.",
+    "category": "Música",
+    "venue": "Pasaje de la luna",
+    "address": "San Lorenzo 365",
+    "barrio": "San Telmo",
+    "lat": -34.616605,
+    "lng": -58.371126,
+    "free": null,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "jue 31/12, 23:59 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511162/Milonga-de-la-Ribera",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
+  },
+  {
+    "id": "hoymilonga-milonga-navidena-en-el-zorzal-cultural-1m5ascy",
+    "title": "Milonga Navideña en El Zorzal Cultural",
+    "description": "Milonga para bailar tango en El Zorzal Cultural.",
+    "category": "Música",
+    "venue": "El Zorzal Cultural",
+    "address": "Zelaya 3002",
+    "barrio": "Balvanera",
+    "lat": -34.602002,
+    "lng": -58.408352,
+    "free": null,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "jue 31/12, 23:59 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/511110/Milonga-Navidena-en-El-Zorzal-Cultural-",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-1fcpbh3",
@@ -7005,7 +6314,7 @@
     "sourceUrl": "https://venti.live/evento/nye-techno-edition-matador-live-bali-2gthr-31-12",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-fhpzlf",
@@ -7025,6 +6334,25 @@
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
     "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "hoymilonga-63ny23",
+    "title": "TanGlorieta Versailles.",
+    "description": "Milonga para bailar tango en La Glorieta de Versalles.",
+    "category": "Música",
+    "venue": "La Glorieta de Versalles",
+    "address": "Arregui 6400",
+    "barrio": "Versalles",
+    "lat": -34.628475,
+    "lng": -58.524017,
+    "free": null,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "schedule": "jue 31/12, 19:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501283/TanGlorieta-Versailles",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "flashpass-1e2nvfm",
@@ -7067,6 +6395,25 @@
     "ticketUrl": "https://events.flashpass.com.ar/eventos/universitaria-new-year-27-moscu-creta-buenos-aires-jueves-31-diciembre-copia-7703"
   },
   {
+    "id": "venti-chana-club-ano-nuevo-jueves-31-de-diciembre-despues-de-la-1jmeaek",
+    "title": "CHANA CLUB · AÑO NUEVO · JUEVES 31 DE DICIEMBRE (después de la 1AM) 🥂",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Chana Club",
+    "address": "Pierina Dealessi 750",
+    "barrio": "Puerto Madero",
+    "lat": -34.605965,
+    "lng": -58.364336,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 02:00 h. Entradas en Venti.",
+    "sourceUrl": "https://venti.live/evento/chana-club-a-o-nuevo-jueves-31-de-diciembre-despu-s-de-las-2am",
+    "sourceName": "Venti",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
+  },
+  {
     "id": "venti-chana-club-ano-nuevo-jueves-31-de-diciembre-despues-de-las-qaroq0",
     "title": "CHANA CLUB · AÑO NUEVO · JUEVES 31 DE DICIEMBRE (después de las 2AM) 🥂",
     "description": "",
@@ -7084,6 +6431,44 @@
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
     "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "hoymilonga-el-chamuyo-buenos-aires-milonga-mzo03y",
+    "title": "El Chamuyo Buenos Aires Milonga",
+    "description": "Milonga para bailar tango en C.C. Ruta 213.",
+    "category": "Música",
+    "venue": "C.C. Ruta 213",
+    "address": "Avenida Santa Fe 2516",
+    "barrio": "Recoleta",
+    "lat": -34.594432,
+    "lng": -58.402695,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 16:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502578/El-Chamuyo-Buenos-Aires-Milonga",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
+  },
+  {
+    "id": "hoymilonga-fervor-tango-3ugdex",
+    "title": "Fervor Tango",
+    "description": "Milonga para bailar tango en Club Malcolm.",
+    "category": "Música",
+    "venue": "Club Malcolm",
+    "address": "Avenida Córdoba 5064",
+    "barrio": "Villa Crespo",
+    "lat": -34.5911,
+    "lng": -58.435062,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 21:30 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501408/Fervor-Tango",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1ilcrxl",
@@ -7122,6 +6507,63 @@
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
     "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "hoymilonga-17z055w",
+    "title": "La Milonga de Norma",
+    "description": "Milonga para bailar tango en Club Oeste.",
+    "category": "Música",
+    "venue": "Club Oeste",
+    "address": "Av Juan Bautista Alberdi 436, 1 piso",
+    "barrio": "",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501111/La-Milonga-de-Norma",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
+  },
+  {
+    "id": "hoymilonga-milonga-de-chacarita-hwwgb9",
+    "title": "Milonga de Chacarita",
+    "description": "Milonga para bailar tango en Mutual Sentimiento.",
+    "category": "Música",
+    "venue": "Mutual Sentimiento",
+    "address": "Avenida Federico Lacroze 4181",
+    "barrio": "Chacarita",
+    "lat": -34.587135,
+    "lng": -58.455102,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 18:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501763/Milonga-de-Chacarita",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
+  },
+  {
+    "id": "hoymilonga-muchaches-noches-de-tango-queer-3jgkh6",
+    "title": "Muchaches Noches de Tango Queer",
+    "description": "Milonga para bailar tango en Lugar Gay.",
+    "category": "Música",
+    "venue": "Lugar Gay",
+    "address": "Defensa 1120",
+    "barrio": "San Telmo",
+    "lat": -34.620976,
+    "lng": -58.371365,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 22:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/502937/Muchaches-Noches-de-Tango-Queer",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-wu6u6a",
@@ -7163,6 +6605,25 @@
     "ticketUrl": "https://events.flashpass.com.ar/eventos/musicplace-pres-the-first-dance-nye-post-brindis-olympo-sky-vie-1-de-diciembre-5176"
   },
   {
+    "id": "hoymilonga-remembranzas-1g72z0m",
+    "title": "Remembranzas",
+    "description": "Milonga para bailar tango en Lo De Celia.",
+    "category": "Música",
+    "venue": "Lo De Celia",
+    "address": "Humberto Primo 1783",
+    "barrio": "Constitución",
+    "lat": -34.621504,
+    "lng": -58.391307,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 19:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501143/Remembranzas",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
+  },
+  {
     "id": "bebop-club-gexezx",
     "title": "The Blues Brothers x Choco Mike | New Year Blues Resolution",
     "description": "",
@@ -7179,7 +6640,26 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c11ed231-5750-4643-a115-9120b625a466",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
+  },
+  {
+    "id": "hoymilonga-htsyrw",
+    "title": "Yira Yira",
+    "description": "Milonga para bailar tango en Club Gricel.",
+    "category": "Música",
+    "venue": "Club Gricel",
+    "address": "La Rioja 1180",
+    "barrio": "San Cristóbal",
+    "lat": -34.623947,
+    "lng": -58.407085,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "schedule": "vie 01/01, 21:00 h. Confirmá en Hoy Milonga.",
+    "sourceUrl": "https://www.hoy-milonga.com/buenos-aires/es/milonga/501215/Yira-Yira",
+    "sourceName": "Hoy Milonga",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1vd2wwc",
@@ -7236,7 +6716,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-14elzwh",
@@ -7370,7 +6850,7 @@
     "sourceUrl": "https://venti.live/evento/under-club-igneum",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-bmbim6",
@@ -7503,7 +6983,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/773c5067-5036-41f1-a4dc-ecca6040ca0c",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-fcpvqi",
@@ -7560,7 +7040,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a1326c38-0b37-43ec-aca6-7bf903cf20db",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-wxxja8",
@@ -7731,7 +7211,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/87c6bc30-7731-4ebf-a1d6-4110d3cf09c2",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1jim2a5",
@@ -8206,7 +7686,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/dario-soledad-los-dioses-del-amor",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bebop-club-1tkml9p",
@@ -8225,7 +7705,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/348a49a7-a036-4972-a2a5-485c5a9eb7be",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-ig429n",
@@ -8263,7 +7743,7 @@
     "sourceUrl": "https://venti.live/evento/ekathe-palta-the-mood-giuli-giuliani-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-y8l55x",
@@ -8377,7 +7857,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/67660117-202c-434d-9952-62a77848cdce",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-12nh39s",
@@ -8415,7 +7895,7 @@
     "sourceUrl": "https://venti.live/evento/piano-bar-pedro-aguilar-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1wqze2v",
@@ -8453,7 +7933,7 @@
     "sourceUrl": "https://venti.live/evento/reggaeton-night-vol-lll-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-tifslq",
@@ -8510,7 +7990,7 @@
     "sourceUrl": "https://venti.live/evento/s2gthr-pres-eli-nissan-kevin-di-serna-archi-open-air-s-bado-09-01-27",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-1rgpat",
@@ -8529,7 +8009,7 @@
     "sourceUrl": "https://venti.live/evento/alarico-7-horas",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-i6aptr",
@@ -8586,7 +8066,7 @@
     "sourceUrl": "https://venti.live/evento/club-69-9-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "flashpass-coral-studio-09-01-z8xg56",
@@ -8873,7 +8353,7 @@
     "sourceUrl": "https://venti.live/evento/y2k-indie-rock-alternativo-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-85u923",
@@ -9063,11 +8543,11 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c9eb211c-7aa0-461c-bbc8-e4628db84350",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
-    "id": "teatrina-10os8a0",
-    "title": "Real Deal Chicago Blues",
+    "id": "bebop-club-real-deal-chicago-blues-bebop-summer-blues-sessions-vol-2-1o0d62b",
+    "title": "Real Deal Chicago Blues | Bebop Summer Blues Sessions vol 2 | Hosted By Blues Crew",
     "description": "",
     "category": "Música",
     "venue": "Bebop Club",
@@ -9078,11 +8558,11 @@
     "free": null,
     "start": "2027-01-12",
     "end": "2027-01-12",
-    "schedule": "Próxima función: mar 12/01. Más fechas y horarios en Teatrina.",
-    "sourceUrl": "https://teatrina.com/obras/real-deal-chicago-blues",
-    "sourceName": "Teatrina",
-    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "schedule": "mar 12/01. Hora a confirmar en la fuente.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5a8712c0-d9da-458a-8331-68d65764bc87",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-b7e557",
@@ -9102,6 +8582,25 @@
     "sourceName": "Teatrina",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
     "fetchedAt": "2026-12-24"
+  },
+  {
+    "id": "venti-boom-boom-kid-13-ene-en-niceto-club-89pygi",
+    "title": "Boom Boom Kid 13 ENE en Niceto Club",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "Niceto Club",
+    "address": "Cnel. Niceto Vega 5510",
+    "barrio": "Palermo",
+    "lat": -34.587241,
+    "lng": -58.438732,
+    "free": null,
+    "start": "2027-01-13",
+    "end": "2027-01-13",
+    "schedule": "mié 13/01, 20:00 h. Entradas en Venti.",
+    "sourceUrl": "https://venti.live/evento/boom-boom-kid-13-ene-en-niceto-club",
+    "sourceName": "Venti",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1ctqdyk",
@@ -9215,7 +8714,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/63caed83-1017-4859-a246-778d836ca635",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-dame-tu-mano-2027-shaila-da-skate-asphix-1htyrs9",
@@ -9253,7 +8752,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/b34a656c-4045-489a-9263-c58213742951",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "allaccess-130ihz8",
@@ -9311,7 +8810,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/karaoke-ricotero",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-13yh33q",
@@ -9618,7 +9117,7 @@
     "sourceUrl": "https://venti.live/evento/missa-fa-got-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-6ajj2d",
@@ -9732,7 +9231,7 @@
     "sourceUrl": "https://venti.live/evento/sixx-f2f",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bebop-club-187um2v",
@@ -9751,7 +9250,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/3587037a-0423-4f70-a974-d1ad1a922759",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-18ns7xu",
@@ -9828,7 +9327,7 @@
     "sourceUrl": "https://venti.live/evento/club-69-16-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-zo0hqn",
@@ -10135,7 +9634,7 @@
     "sourceUrl": "https://venti.live/evento/midnight-rap-por-ciclo-acapulco-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-d79bfb",
@@ -10173,7 +9672,7 @@
     "sourceUrl": "https://venti.live/evento/speed-sachsentrance-berlin-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1tgd27o",
@@ -10230,7 +9729,7 @@
     "sourceUrl": "https://livepass.com.ar/events/edelweiss-orchestra-en-cafe-berlin",
     "sourceName": "Livepass",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-18",
+    "fetchedAt": "2026-12-25",
     "ticketUrl": "https://livepass.com.ar/events/edelweiss-orchestra-en-cafe-berlin"
   },
   {
@@ -10269,7 +9768,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/patricio-rey-y-sus-redonditos-de-ricota",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bebop-club-1q3cg5z",
@@ -10288,7 +9787,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/fba9900e-d8d7-4b10-adb6-bbc49c0521ba",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "bebop-club-1o4lxim",
@@ -10307,7 +9806,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-54p1xz",
@@ -10422,7 +9921,7 @@
     "sourceUrl": "https://venti.live/evento/poseid-tica-en-niceto-club-junto-a-miedo-puro-y-los-altares-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-9t1iae",
@@ -10517,7 +10016,7 @@
     "sourceUrl": "https://venti.live/evento/levitation-festarg-2027",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-xxyzqy",
@@ -10555,7 +10054,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/feba042f-cd94-403f-9675-825b9248038b",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-ug9iib",
@@ -10689,7 +10188,7 @@
     "sourceUrl": "https://complejoteatral.gob.ar/produccion/esperando_a_godot/",
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true,
     "ticketUrl": "https://www.ticketek.com.ar/esperando-godot/teatro-presidente-alvear"
   },
@@ -10884,7 +10383,7 @@
     "sourceUrl": "https://venti.live/evento/el-club-de-la-serpiente-22-de-enero-oasis-caba",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-brexul",
@@ -11152,7 +10651,7 @@
     "sourceUrl": "https://venti.live/evento/s0800-la-nota",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "pl-fok2p9",
@@ -11289,7 +10788,7 @@
     "sourceUrl": "https://venti.live/evento/club-69-23-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-1yert1x",
@@ -11308,7 +10807,7 @@
     "sourceUrl": "https://venti.live/evento/desorden-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "pl-1vi6hg2",
@@ -11646,7 +11145,27 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5403c985-3a40-4cdf-b26f-e6ceba828898",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
+  },
+  {
+    "id": "flashpass-solace-m7fiqw",
+    "title": "SOLACE",
+    "description": "",
+    "category": "Fiesta",
+    "venue": "La Nube Buenos Aires",
+    "address": "La Nube Buenos Aires, Calle Intendente Guiraldes, Buenos Aires, Argentina",
+    "barrio": "",
+    "lat": -34.5433852,
+    "lng": -58.43771,
+    "free": null,
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "schedule": "sáb 23/01, 23:55 h. Entradas en Flashpass.",
+    "sourceUrl": "https://events.flashpass.com.ar/eventos/solace-4102",
+    "sourceName": "Flashpass",
+    "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
+    "fetchedAt": "2026-12-25",
+    "ticketUrl": "https://events.flashpass.com.ar/eventos/solace-4102"
   },
   {
     "id": "pl-14afqi3",
@@ -11791,7 +11310,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/685f815d-dc91-4188-b178-64d22b12a5c8",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-13stvk7",
@@ -11964,7 +11483,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c6c8c1ea-6148-4539-aa2a-1d9e6ed3f86e",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-fn63i",
@@ -11983,7 +11502,7 @@
     "sourceUrl": "https://venti.live/evento/festival-crudo-verano-2027-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-1xgv1nq",
@@ -12098,7 +11617,7 @@
     "sourceUrl": "https://livepass.com.ar/events/the-mode-depeche-mode-experience-en-cafe-berlin",
     "sourceName": "Livepass",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-18",
+    "fetchedAt": "2026-12-25",
     "ticketUrl": "https://livepass.com.ar/events/the-mode-depeche-mode-experience-en-cafe-berlin"
   },
   {
@@ -12137,7 +11656,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/alan-sutton-y-las-criaturitas-de-la-ansiedad",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-1nwqjv2",
@@ -12156,7 +11675,7 @@
     "sourceUrl": "https://venti.live/evento/bahiano-tour-2027-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1s284nn",
@@ -12252,7 +11771,7 @@
     "sourceUrl": "https://venti.live/evento/glitch-pop-en-niceto-bar",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-improvisaciones-minimas-buenos-aires-1pa3vyb",
@@ -12309,7 +11828,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/4abe74ac-6128-4626-bc93-7575033db8dc",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-oyqqgo",
@@ -12442,7 +11961,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/ale-sergi-100-vinilos",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-2ku9ti",
@@ -12480,7 +11999,7 @@
     "sourceUrl": "https://venti.live/evento/club-69-30-ene-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-90yupz",
@@ -12499,7 +12018,7 @@
     "sourceUrl": "https://venti.live/evento/festival-crudo-d-a-2-sab-30-de-ene-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-hambre-54hyjc",
@@ -12671,7 +12190,7 @@
     "sourceUrl": "https://venti.live/evento/vritni-x-harsh-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-o1q39q",
@@ -12747,7 +12266,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/090ede67-e8c6-4062-a532-4a0367efad4e",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-b8b63h",
@@ -12842,7 +12361,7 @@
     "sourceUrl": "https://complejoteatral.gob.ar/produccion/la-poesia-de-lo-cotidiano/",
     "sourceName": "Complejo Teatral de Buenos Aires",
     "sourceLicense": "CC BY 2.5 AR (contenido del GCBA)",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "recurring": true
   },
   {
@@ -12881,7 +12400,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/dancing-mood",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-11e3d57",
@@ -13074,7 +12593,7 @@
     "sourceUrl": "https://venti.live/evento/sudbeat-showcase-en-archi",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-bsozpt",
@@ -13113,7 +12632,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/505afab5-038d-4480-a772-820204de937d",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-u95b6q",
@@ -13190,7 +12709,7 @@
     "sourceUrl": "https://venti.live/evento/wild-nothing-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1u364cd",
@@ -13247,7 +12766,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/estelares",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-bb-asul-dum-chica-en-niceto-club-18-anos-1wdmvou",
@@ -13266,7 +12785,7 @@
     "sourceUrl": "https://venti.live/evento/bbasul-dum-chica-con-hana-de-artista-invitada-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "konex-1o9v1mf",
@@ -13285,7 +12804,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/benjamin-amadeo",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-ity25d",
@@ -13323,7 +12842,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/la-re-fiesta",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-b70x99",
@@ -13399,7 +12918,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c5cbb0a6-2e7f-4edf-b6fa-e1bdaf02a36a",
     "sourceName": "Bebop Club",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-msjk1i",
@@ -13456,7 +12975,7 @@
     "sourceUrl": "https://venti.live/evento/donavon-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1t3ku1x",
@@ -13570,7 +13089,7 @@
     "sourceUrl": "https://venti.live/evento/feli-colina-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-9vuc15",
@@ -13609,7 +13128,7 @@
     "sourceUrl": "https://venti.live/evento/big-youth-jm-25-aniversario-de-afro-studios-en-humboldt-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-muw0as",
@@ -13706,7 +13225,7 @@
     "sourceUrl": "https://venti.live/evento/perras-on-the-beach-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-6mkr5v",
@@ -13744,7 +13263,7 @@
     "sourceUrl": "https://venti.live/evento/yanamaste-7-horas",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "venti-zzoy57",
@@ -13763,7 +13282,7 @@
     "sourceUrl": "https://venti.live/evento/anjunadeep-buenos-aires-archi-open-air-by-2gthr-20-02",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1e1ffq8",
@@ -13840,7 +13359,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/9ea1acff-79e5-468a-a3d0-646585b31d2f",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "ticketUrl": "https://entradasba.buenosaires.gob.ar/evento/9ea1acff-79e5-468a-a3d0-646585b31d2f"
   },
   {
@@ -13900,7 +13419,7 @@
     "sourceUrl": "https://venti.live/evento/technosis-renacer",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-mp8wd0",
@@ -13938,7 +13457,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/los-perez-garcia",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-k6xuob",
@@ -14035,7 +13554,7 @@
     "sourceUrl": "https://venti.live/evento/la-mono-y-baltasar-comotto-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-3jffee",
@@ -14073,7 +13592,7 @@
     "sourceUrl": "https://venti.live/evento/bejo-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-189n53a",
@@ -14111,7 +13630,7 @@
     "sourceUrl": "https://livepass.com.ar/events/litto-nebbia-en-cafe-berlin-2027-02-27-20-30-00-0300",
     "sourceName": "Livepass",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la ficha de venta; robots.txt lo permite",
-    "fetchedAt": "2026-12-18",
+    "fetchedAt": "2026-12-25",
     "ticketUrl": "https://livepass.com.ar/events/litto-nebbia-en-cafe-berlin-2027-02-27-20-30-00-0300"
   },
   {
@@ -14131,7 +13650,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/los-tabaleros",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1uvacww",
@@ -14246,7 +13765,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/canticuenticos",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-12s1csm",
@@ -14304,7 +13823,7 @@
     "sourceUrl": "https://venti.live/evento/no-me-toques-presenta-intocable-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-nyk68z",
@@ -14381,7 +13900,7 @@
     "sourceUrl": "https://venti.live/evento/cabaret-voltaire-en-niceto-club",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "livepass-1t119bg",
@@ -14615,7 +14134,7 @@
     "sourceUrl": "https://venti.live/evento/nick-oliveri-lujuria-en-niceto-club-18-a-os",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "allaccess-b2hgfc",
@@ -14711,7 +14230,7 @@
     "sourceUrl": "https://entradasba.buenosaires.gob.ar/evento/9e56d8d7-4d0c-4708-903f-319606bda655",
     "sourceName": "Entradas BA",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) con link a la fuente; robots.txt lo permite",
-    "fetchedAt": "2026-12-24",
+    "fetchedAt": "2026-12-25",
     "days": [
       "2027-03-13",
       "2027-03-16"
@@ -14793,7 +14312,7 @@
     "sourceUrl": "https://venti.live/evento/vinmusic-buenos-aires",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-w9uco2",
@@ -14987,7 +14506,7 @@
     "sourceUrl": "https://venti.live/evento/sasha-and-john-digweed-2gthr-open-air-s-bado-20-03-2027-20hs-a-06hs",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-1xa1d7a",
@@ -15025,7 +14544,7 @@
     "sourceUrl": "https://venti.live/evento/dax-j-milena-adamis-shdw",
     "sourceName": "Venti",
     "sourceLicense": "Datos de hecho (qué, cuándo, dónde) que la sala publica; robots.txt lo permite",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-25"
   },
   {
     "id": "teatrina-os-paralamas-do-sucesso-y-nonpalidece-1dtjzao",
