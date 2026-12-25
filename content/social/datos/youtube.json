@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-25T15:30:29.013Z",
+  "fetchedAt": "2026-12-25T15:44:24.235Z",
   "account": {
-    "viewCount": "15972",
+    "viewCount": "16222",
     "subscriberCount": "19",
     "hiddenSubscriberCount": false,
-    "videoCount": "139"
+    "videoCount": "140"
   },
   "videos": [
+    {
+      "id": "moAbbylJx7M",
+      "title": "La Catedral Metropolitana de Buenos Aires en números: 12 columnas #Shorts",
+      "publishedAt": "2026-12-25T15:30:44Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "UBwLQa3UCvE",
       "title": "¿London City o Café Roma? Dos bares notables de Buenos Aires #Shorts",
@@ -212,17 +223,6 @@
       "privacy": "public",
       "viewCount": "47",
       "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "KSh6O3OHEfc",
-      "title": "Belgrano R, Abasto y Palermo: 3 paseos gratis #Shorts",
-      "publishedAt": "2026-12-22T11:04:36Z",
-      "privacy": "public",
-      "viewCount": "16",
-      "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
       "commentCount": "0"

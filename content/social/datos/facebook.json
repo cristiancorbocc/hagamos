@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-25T15:30:28.700Z",
+  "fetchedAt": "2026-12-25T15:44:23.751Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113809063566504",
+      "createdAt": "2026-12-25T15:30:37+0000",
+      "url": "https://www.facebook.com/reel/2236799063937540/",
+      "text": "Doce columnas.\n\nLa Catedral Metropolitana, en Plaza de Mayo, simboliza con ellas a los doce apóstoles; es Monumento Histórico Nacional desde 1942. ¿Las contaste",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113747923566504",
       "createdAt": "2026-12-25T11:00:35+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-22T15:38:07+0000",
       "url": "https://www.facebook.com/reel/1755242852974282/",
       "text": "¿Mito o verdad? La Pirámide de Mayo es el primer monumento de Buenos Aires (verdad, 1811), la de hoy es la original (mito:\nse rehízo en 1856) y siempre estuvo e",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112749181566504",
-      "createdAt": "2026-12-22T11:04:32+0000",
-      "url": "https://www.facebook.com/reel/1531459565526576/",
-      "text": "Tres paseos gratis para las fiestas en Buenos Aires:\nla Avenida Melián en Belgrano R (martes 22), el fileteado porteño del Abasto (miércoles 23) y el Hipódromo ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
