@@ -1,0 +1,339 @@
+{
+ "stem": "2026-12-27-4",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Fluffing a Duck",
+  "archivo": "Fluffing a Duck",
+  "credito": "Música: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-centenario (oficial, verificada por la curaduría el 21/12/2026: mercado navideño con feriantes y emprendedores de las ferias de la Ciudad, en Av. Díaz Vélez y Campichuelo, Caballito; hasta el 30/12, de lunes a miércoles de 16 a 22 h; entrada libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/estado-de-asamblea-0 (oficial, verificada por la curaduría el 24/12/2026: exposición de Gabriela Golder en ArtHaus, Bartolomé Mitre 434, San Nicolás; videoinstalaciones, archivos, textos y testimonios sobre la asamblea, con acciones en vivo; función el martes 29/12 a las 13 h; libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/el-otro-perotta-recorrido-dialogado-por-la-exposicion (oficial, leída 25/12/2026: miércoles 30/12/2026 a las 15.30 h en el Museo de la Ciudad, Defensa; recorrido dialogado por la muestra sobre José Luis Perotta y su fotografía de moda, publicidad y música entre 1965 y 1989; entrada libre y gratuita)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES GRATIS",
+   "PARA LA SEMANA"
+  ],
+  "en": [
+   "Tres",
+   "semana"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "28 AL 30 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Lunes",
+   "Martes",
+   "Miércoles"
+  ],
+  "tres": "Los",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / a cuál vas."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "me1": {
+   "flickr": "48596082016"
+  },
+  "me2": {
+   "flickr": "26501182007"
+  },
+  "me3": {
+   "flickr": "48596217602"
+  },
+  "as1": {
+   "pexels": 1666667
+  },
+  "as2": {
+   "pexels": 2574476
+  },
+  "pe1": {
+   "file": "Buenos Aires Museo.jpg"
+  },
+  "pe2": {
+   "file": "Defensa y San Juan, San Telmo.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "LUNES",
+   "corto": "LUN",
+   "num": "28",
+   "lugar": "Parque Centenario",
+   "barrio": "Caballito",
+   "que": "Mercado navideño",
+   "punto": [
+    -34.6068,
+    -58.4357
+   ],
+   "claves": [
+    "feria",
+    "navidad"
+   ],
+   "evento": "cur-mercado-navideno-parque-centenario-2026",
+   "planos": [
+    {
+     "foto": "me1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "me2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "me3",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "29",
+   "lugar": "ArtHaus",
+   "barrio": "San Nicolás",
+   "que": "Estado de Asamblea",
+   "punto": [
+    -34.6077,
+    -58.3745
+   ],
+   "claves": [
+    "video",
+    "exposición"
+   ],
+   "evento": "cur-estado-de-asamblea-arthaus-2026",
+   "planos": [
+    {
+     "foto": "as1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "as2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "as1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "30",
+   "lugar": "Museo de la Ciudad",
+   "barrio": "Monserrat",
+   "que": "El otro Perotta",
+   "punto": [
+    -34.61001,
+    -58.37211
+   ],
+   "claves": [
+    "Perotta",
+    "fotos"
+   ],
+   "evento": "cur-recorrido-el-otro-perotta-30-dic-2026",
+   "planos": [
+    {
+     "foto": "pe1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pe2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "pe1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés arrancar la semana sin gastar en entrada? Acá van tres planes gratis."
+  },
+  {
+   "k": "dom",
+   "texto": "El lunes, en el Parque Centenario, en Caballito, pasá por el Mercado navideño: feriantes y emprendedores de las ferias de la Ciudad, para pasear y buscar regalos."
+  },
+  {
+   "k": "lun",
+   "texto": "El martes, en ArtHaus, en San Nicolás, sumate a Estado de Asamblea: videoinstalaciones, archivos y testimonios de Gabriela Golder."
+  },
+  {
+   "k": "mar",
+   "texto": "Y el miércoles, en el Museo de la Ciudad, en la calle Defensa, hacé el recorrido dialogado por las fotos de moda, publicidad y música de José Luis Perotta."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos a cuál vas."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Querés arrancar la semana sin gastar en entrada? Acá van tres planes gratis para estos días."
+    },
+    {
+     "k": "dom",
+     "texto": "El lunes, en el Parque Centenario, en Caballito, recorré el Mercado navideño, con feriantes y emprendedores de la Ciudad."
+    },
+    {
+     "k": "lun",
+     "texto": "El martes, en ArtHaus, en San Nicolás, mirá Estado de Asamblea, con videoinstalaciones y testimonios de Gabriela Golder."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el miércoles, en el Museo de la Ciudad, en Defensa, recorré las fotos de José Luis Perotta con una visita dialogada."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime a cuál vas."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires esta semana? Acá van tres planes donde no pagás entrada."
+    },
+    {
+     "k": "dom",
+     "texto": "El lunes, el Parque Centenario, en Caballito, tiene el Mercado navideño, desde las cuatro de la tarde: feriantes y emprendedores de las ferias de la Ciudad, para pasear, comer algo y buscar regalos."
+    },
+    {
+     "k": "lun",
+     "texto": "El martes a la una de la tarde, ArtHaus, en Bartolomé Mitre 434, abre Estado de Asamblea, de Gabriela Golder, con videoinstalaciones, archivos, textos y testimonios sobre la asamblea."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el miércoles a las tres y media, el Museo de la Ciudad, en Defensa, ofrece un recorrido dialogado por las fotos de moda, publicidad y música que José Luis Perotta hizo entre 1965 y 1989."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para esta semana y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}

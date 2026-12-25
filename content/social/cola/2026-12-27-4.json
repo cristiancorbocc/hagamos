@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "publishAt": "22:00",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis en Buenos Aires para esta semana #Shorts",
+    "description": "Lunes 28: Mercado navideño en el Parque Centenario, Caballito. Martes 29: Estado de Asamblea, de Gabriela Golder, en ArtHaus. Miércoles 30: recorrido dialogado por El otro Perotta en el Museo de la Ciudad. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/fin-de-ano",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "Molde «Gratis y bueno»: 3 planes gratis con fecha (Mercado navideño en el Parque Centenario, Estado de Asamblea y El otro Perotta) para la semana que viene.",
+    "musica": "Música: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/mercados-navidenos-parque-centenario",
+    "https://linda.buenosaires.gob.ar/eventos/estado-de-asamblea-0",
+    "https://linda.buenosaires.gob.ar/eventos/el-otro-perotta-recorrido-dialogado-por-la-exposicion"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis para la semana",
+      "subtitle": "Del 28 al 30 de diciembre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Querés arrancar la semana sin gastar en entrada? Tres planes gratis.\n\nLunes 28: Mercado navideño en el Parque Centenario, en Caballito, con feriantes y emprendedores de la Ciudad.\nMartes 29: Estado de Asamblea, de Gabriela Golder, en ArtHaus (Bartolomé Mitre 434).\nMiércoles 30: recorrido dialogado por las fotos de José Luis Perotta, en el Museo de la Ciudad (Defensa).\n\nGuardalo y contanos a cuál vas. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres planes gratis para la semana: el Mercado navideño en el Parque Centenario (lunes 28), Estado de Asamblea, de Gabriela Golder, en ArtHaus (martes 29) y el recorrido dialogado por El otro Perotta en el Museo de la Ciudad (miércoles 30). ¿A cuál vas? https://www.chehagamos.com/agenda/fin-de-ano"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis para la semana",
+    "caption": "3 planes gratis para la semana. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-25"
+  }
+}
