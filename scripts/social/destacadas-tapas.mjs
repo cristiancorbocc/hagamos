@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { archivoTtf, fuenteArchivo } from './fonts.mjs';
+import { BRAND, INK, PAPER } from './render.mjs';
 
 // Los dibujos de Albus importan sin extensión (los arma Remotion): acá se juntan los dos archivos en un solo módulo.
 const fuente = (f) => readFileSync(`remotion/moldes/src/${f}.js`, 'utf8');
@@ -12,63 +13,76 @@ const caras = fuente('albusDibujo').match(/export const F = \{[\s\S]*?\n\};/)[0]
 const { albus2 } = await import(`data:text/javascript,${encodeURIComponent(caras + fuente('albusCanchero').replace(/^import .*$/m, ''))}`);
 
 const DIR = 'content/social/presentacion/albus/destacadas';
-const T = '#121212', P = '#FFFFFF', N = '#FF4B1A', S = '#FFC21A', C = '#8CC8EA', V = '#2E9E6B', A = '#2F63C8';
-const l = (n) => `stroke="${T}" stroke-width="${n}" stroke-linejoin="round" stroke-linecap="round"`;
-const L = l(14);
-const ventana = (x, y) => `<rect x="${x}" y="${y}" width="62" height="84" fill="${P}" ${L}/><path d="M${x + 31} ${y}v84" ${l(8)}/>`;
-const casa = (x, y, w, color, techo) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${1110 - y}" fill="${color}" ${L}/><path d="M${x - 16} ${y}L${x + w / 2} ${y - 96}L${x + w + 16} ${y}Z" fill="${techo}" ${L}/>` +
-  ventana(x + w / 2 - 31, y + 48) + `<rect x="${x + w / 2 - 42}" y="985" width="84" height="125" fill="${techo}" ${L}/>`;
+// Un solo sistema para las seis (dueño, 25/12/2026: «look and feel de la marca», «parejas en tanto letras», «que sea
+// senior»): el sol de la marca sale sobre la línea de la ciudad, una figura plana parada en esa línea y la palabra en el
+// piso. Solo naranja, tinta, papel y sol; sin contornos, sin punto final, misma letra y misma línea en todas.
+const S = '#FFC21A';
+const SOMBRA = '#F2DDD2'; // papel en sombra: la luz viene siempre de la izquierda
+const PISO = 1090; // y de la línea de la ciudad
 
+const escribir = (texto, cuerpo, color = PAPER) =>
+  sharp({ text: { text: `<span foreground="${color}">${texto}</span>`, font: fuenteArchivo(900, cuerpo), fontfile: archivoTtf(900), rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
+const cero = await escribir('$0', 250, INK);
+
+const r = (x, y, w, h, color, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${color}"/>`;
+const rejilla = (x0, y0, cols, filas, dx, dy, w, h, color) =>
+  Array.from({ length: cols * filas }, (_, i) => r(x0 + (i % cols) * dx, y0 + Math.floor(i / cols) * dy, w, h, color)).join('');
+
+// Figuras: x centrada en 0, y = 0 en la línea de la ciudad y negativa hacia arriba (hasta -520).
 export const TAPAS = [
-  { id: 'que-es', palabra: '¿QUÉ ES?', fondo: S, dibujo: `<g transform="translate(215 478) scale(1.65)">${albus2({ brazos: 'puno' })}</g>` },
+  { id: 'que-es', palabra: '¿Qué es?', dibujo: `<g transform="translate(-300 -582) scale(1.5)">${albus2({ brazos: 'puno' })}</g>` },
   {
-    id: 'hoy', palabra: 'HOY', fondo: C,
-    dibujo: `<rect x="300" y="585" width="480" height="470" rx="44" fill="${P}" ${L}/><path d="M300 730v-101a44 44 0 0 1 44-44h392a44 44 0 0 1 44 44v101z" fill="${N}" ${L}/>
-      <path d="M420 540v90M660 540v90" ${l(34)}/><path d="M420 545v80M660 545v80" stroke="${P}" stroke-width="12" stroke-linecap="round"/>
-      <path d="M425 890l82 82 150-165" fill="none" stroke="${T}" stroke-width="68" stroke-linecap="round" stroke-linejoin="round"/><path d="M425 890l82 82 150-165" fill="none" stroke="${V}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>`,
+    id: 'hoy', palabra: 'Hoy',
+    dibujo: `${r(-190, -430, 380, 470, PAPER, 36)}<path d="M-190 -300v-94a36 36 0 0 1 36-36h308a36 36 0 0 1 36 36v94z" fill="${INK}"/>${r(-112, -480, 40, 100, PAPER, 20)}${r(72, -480, 40, 100, PAPER, 20)}
+      ${rejilla(-135, -250, 3, 2, 105, 110, 60, 60, INK)}<rect x="-40" y="-150" width="80" height="80" fill="${PAPER}"/><circle cx="0" cy="-110" r="54" fill="${BRAND}"/>`,
   },
   {
-    id: 'gratis', palabra: 'GRATIS', fondo: '#7FD1A4',
-    dibujo: `<rect x="320" y="800" width="440" height="270" fill="${N}" ${L}/><rect x="285" y="700" width="510" height="115" rx="16" fill="${N}" ${L}/><path d="M495 700h90v370h-90z" fill="${S}" ${L}/>
-      <path d="M540 700C470 700 350 690 365 600C378 525 500 560 540 700C580 560 702 525 715 600C730 690 610 700 540 700Z" fill="${S}" ${L}/>`,
+    id: 'gratis', palabra: 'Gratis',
+    dibujo: `<g transform="translate(0 -255) rotate(-9)"><path d="M-280 -150H92A34 34 0 0 0 160 -150V150A34 34 0 0 0 92 150H-280A24 24 0 0 1 -304 126V-126A24 24 0 0 1 -280 -150Z" fill="${PAPER}"/><path d="M126 -116A34 34 0 0 0 160 -150H280A24 24 0 0 1 304 -126V126A24 24 0 0 1 280 150H160A34 34 0 0 0 126 116Z" fill="${INK}"/>
+      <path d="M0 -46l14 30 33 4-24 23 6 33-29-16-29 16 6-33-24-23 33-4z" transform="translate(218 2) scale(1.25)" fill="${S}"/><image x="${-88 - cero.info.width / 2}" y="${-cero.info.height / 2}" width="${cero.info.width}" height="${cero.info.height}" href="data:image/png;base64,${cero.data.toString('base64')}"/></g>`,
   },
   {
-    id: 'barrios', palabra: 'BARRIOS', fondo: C,
-    dibujo: casa(170, 800, 215, S, N) + casa(695, 800, 215, V, A) + casa(410, 660, 260, N, A),
+    id: 'barrios', palabra: 'Barrios',
+    dibujo: `<path d="M-310 0V-250L-110 -320V0Z" fill="${PAPER}"/>${rejilla(-272, -205, 2, 1, 76, 0, 44, 74, INK)}${r(-240, -92, 60, 92, BRAND)}
+      ${r(-110, -470, 220, 470, INK)}${r(-126, -492, 252, 30, INK)}${rejilla(-70, -420, 2, 3, 84, 104, 56, 68, S)}${r(-32, -100, 64, 100, PAPER)}
+      <path d="M110 0V-270a100 100 0 0 1 200 0V0Z" fill="${PAPER}"/><circle cx="210" cy="-272" r="38" fill="${BRAND}"/>${rejilla(148, -190, 2, 1, 80, 0, 44, 74, INK)}${r(180, -92, 60, 92, INK)}`,
   },
   {
-    id: 'historias', palabra: 'HISTORIAS', fondo: '#F3C98B',
-    dibujo: `<path d="M120 1110h840" ${L}/><path d="M470 1050L494 610L540 500L586 610L610 1050Z" fill="${P}" ${L}/><path d="M494 610h92" ${L}/><rect x="526" y="650" width="28" height="44" fill="${T}"/>
-      <rect x="400" y="1050" width="280" height="60" fill="${P}" ${L}/>
-      <g transform="translate(235 900)"><circle r="125" fill="${P}" ${L}/><path d="M0 -75V0L52 34" fill="none" ${l(20)}/></g>
-      <g transform="translate(845 900)"><rect x="-115" y="-90" width="230" height="180" rx="22" fill="${N}" ${L}/><rect x="-50" y="-125" width="100" height="40" rx="8" fill="${T}"/><circle r="58" fill="${P}" ${L}/><circle r="22" fill="${T}"/></g>`,
+    id: 'historias', palabra: 'Historias',
+    dibujo: `${r(-330, -150, 90, 150, INK)}${r(-250, -215, 95, 215, INK)}${r(150, -185, 100, 185, INK)}${r(240, -120, 90, 120, INK)}${rejilla(-222, -180, 1, 2, 0, 62, 34, 30, S)}${rejilla(183, -150, 1, 2, 0, 62, 34, 30, S)}
+      <path d="M-68 0L-46 -440L0 -530V0Z" fill="${PAPER}"/><path d="M68 0L46 -440L0 -530V0Z" fill="${SOMBRA}"/>${r(-13, -418, 26, 44, INK)}${r(-104, -46, 208, 46, PAPER)}${r(0, -46, 104, 46, SOMBRA)}`,
   },
   {
-    id: 'escapadas', palabra: 'ESCAPADAS', fondo: C,
-    dibujo: `<circle cx="745" cy="600" r="85" fill="${S}" ${L}/><path d="M-20 960L270 620L470 850L620 700L900 960L1100 840V1130H-20Z" fill="${V}" ${L}/><path d="M-20 960H1100V1130H-20Z" fill="#9AD27A" ${L}/>
-      <path d="M255 1035v-85q0-25 28-30l75-14 70-98q14-20 40-20h170q28 0 44 24l62 94 62 14q30 6 30 34v81z" fill="${N}" ${L}/><path d="M432 900l48-66q6-8 18-8h42v74zM580 826h46q14 0 22 12l40 62H580z" fill="${P}" ${l(11)}/>
-      <circle cx="385" cy="1035" r="62" fill="${T}"/><circle cx="385" cy="1035" r="26" fill="${P}"/><circle cx="705" cy="1035" r="62" fill="${T}"/><circle cx="705" cy="1035" r="26" fill="${P}"/>`,
+    id: 'escapadas', palabra: 'Escapadas',
+    dibujo: `<path d="M-400 0L-150 -440L-10 -190L170 -375L400 0Z" fill="${INK}"/><path d="M-150 -440L-88 -330L-128 -350L-158 -312L-190 -346L-216 -324Z" fill="${PAPER}"/>
+      <path d="M-215 -45V-190a70 70 0 0 1 70-70H165q45 0 60 42l30 88q8 22 8 44v41z" fill="${PAPER}"/><path d="M-215 -45v-72H261q2 10 2 30v42z" fill="${BRAND}"/>
+      ${r(-178, -222, 100, 76, INK, 14)}${r(-60, -222, 100, 76, INK, 14)}<path d="M58 -222h96q22 0 29 20l20 56H58z" fill="${INK}"/>
+      <circle cx="-110" cy="-46" r="56" fill="${INK}"/><circle cx="-110" cy="-46" r="24" fill="${PAPER}"/><circle cx="155" cy="-46" r="56" fill="${INK}"/><circle cx="155" cy="-46" r="24" fill="${PAPER}"/>`,
   },
 ];
 
-async function palabra(texto, ancho) {
-  for (let s = 230; s > 60; s -= 4) {
-    const r = await sharp({ text: { text: `<span foreground="${P}">${texto}</span>`, font: fuenteArchivo(900, s), fontfile: archivoTtf(900), rgba: true, dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
-    if (r.info.width <= ancho && r.info.height <= 175) return r;
+/** Un solo cuerpo de letra para todas: el más grande con el que la palabra más larga entra en el círculo. */
+async function cuerpoParejo(ancho) {
+  for (let c = 230; c > 60; c -= 2) {
+    const r = await Promise.all(TAPAS.map((d) => escribir(d.palabra, c)));
+    if (r.every((x) => x.info.width <= ancho)) return c;
   }
-  throw new Error(`no entra ${texto}`);
+  throw new Error('las palabras no entran en el círculo');
 }
 
-export async function tapa({ palabra: txt, fondo, dibujo }) {
-  const t = await palabra(txt, 850);
-  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><rect width="1080" height="1920" fill="${fondo}"/>${dibujo}<rect y="1110" width="1080" height="810" fill="${T}"/></svg>`);
+export async function tapa({ palabra: txt, dibujo }, cuerpo) {
+  const t = await escribir(txt, cuerpo);
+  // El acento sobresale por arriba: se descuenta para que todas las palabras apoyen en la misma línea.
+  const sinAcento = await escribir(txt.normalize('NFD').replace(/[\u0300-\u036f]/g, ''), cuerpo);
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><rect width="1080" height="1920" fill="${BRAND}"/><circle cx="540" cy="${PISO}" r="410" fill="${S}"/><g transform="translate(540 ${PISO})">${dibujo}</g><rect y="${PISO}" width="1080" height="${1920 - PISO}" fill="${INK}"/></svg>`);
   return sharp(svg)
-    .composite([{ input: t.data, left: Math.round(540 - t.info.width / 2), top: Math.round(1222 - t.info.height / 2) }])
-    .png({ compressionLevel: 9 }).toBuffer();
+    .composite([{ input: t.data, left: Math.round(540 - t.info.width / 2), top: PISO + 78 - (t.info.height - sinAcento.info.height) }])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 }
 
 if (process.argv[1]?.endsWith('destacadas-tapas.mjs')) {
-  for (const d of TAPAS) await sharp(await tapa(d)).toFile(`${DIR}/tapa-${d.id}.png`);
-  console.log(`${TAPAS.length} portadas en ${DIR}`);
+  const cuerpo = await cuerpoParejo(770);
+  for (const d of TAPAS) await sharp(await tapa(d, cuerpo)).toFile(`${DIR}/tapa-${d.id}.png`);
+  console.log(`${TAPAS.length} portadas en ${DIR}, letra de ${cuerpo}`);
 }

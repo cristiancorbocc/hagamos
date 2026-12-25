@@ -943,7 +943,9 @@ Un solo plan a la vista (hasta 3 opciones en chips), en 2–3 pasos a ≤20 min 
   que el dueño no quiso pasar. El dueño: "Mandame las fotos de Portada de Destacadas tal cual me lo proposiste y creo yo
   las Destacadas". Las arma él desde la app (paso a paso en `content/orquestador/pendientes-dueno.md`).
 - **25/12/2026 (dueño: «No se entiende qué es sólo con el pin»):** tapas nuevas con el dibujo grande del tema y la palabra adentro
-  del círculo; Albus queda solo en «¿Qué es?». Se rehacen con `node scripts/social/destacadas-tapas.mjs`.
+  del círculo; Albus queda solo en «¿Qué es?». Mismo día («que tengan más el look and feel de la marca»): solo naranja, tinta,
+  papel y sol, palabra pareja en las seis (mismo tamaño, sin punto final). «Necesito sea senior»: un solo sistema, el sol de la
+  marca sobre la línea de la ciudad, una figura plana sin contorno y la palabra en el piso; descartado el globo. Se rehacen con `node scripts/social/destacadas-tapas.mjs`.
 
 ## Firecrawl: el 429 era límite de pedidos, no falta de créditos (11/12/2026, dueño)
 

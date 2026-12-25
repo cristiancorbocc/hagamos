@@ -58,7 +58,8 @@ como dos (126, 126, 94 y 75).
 ### Historias destacadas
 
 **Vigente desde el 25/12/2026 (dueño):** las seis de `content/social/presentacion/albus/destacadas/` (¿Qué es?, Hoy, Gratis, Barrios,
-Historias, Escapadas): dibujo grande y la palabra adentro, para que se entiendan en chiquito. Las de abajo quedan como respaldo.
+Historias, Escapadas): el sol sobre la línea de la ciudad, una figura plana y la palabra
+del mismo tamaño en las seis y sin punto final, para que se entiendan en chiquito. En TikTok no hay listas hasta tener más seguidores (dueño: 10.000): se fijan videos. Las de abajo quedan como respaldo.
 
 Van en este orden, con el mismo fondo noche y el filete naranja de la grilla:
 
