@@ -65,6 +65,8 @@ Desde el 25/12/2026:
 - Año Nuevo en La Biblioteca Café: se ve `cur-ano-nuevo-biblioteca-cafe-2026` (hasta el 31/12/2026); queda oculta `teatrina-17foky6` (hasta el 31/12/2026).
 - Especial Año Nuevo en Michelangelo: se ve `cur-ano-nuevo-michelangelo-2026` (hasta el 31/12/2026); queda oculta `teatrina-m3el7l` (hasta el 31/12/2026).
 - Polenta: se ve `cur-ano-nuevo-polenta-deseo-2026` (hasta el 31/12/2026); queda oculta `teatrina-fhpzlf` (hasta el 31/12/2026).
+- U2: The Greatest Show On Earth World Tour: se ve `cur-u2-river-2027` (hasta el 29/03/2027); queda oculta `allaccess-u2-the-greatest-show-on-earth-world-tour-te3eo0` (hasta el 29/03/2027).
+- Kasabian: se ve `cur-kasabian-c-art-media-2027` (hasta el 23/03/2027); queda oculta `allaccess-kasabian-1fqt8v6` (hasta el 23/03/2027).
 <!-- /repetidos -->
 
 
