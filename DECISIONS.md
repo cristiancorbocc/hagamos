@@ -4,6 +4,8 @@
 
 - **Ritmo nuevo** (dueño, 25/12, con San Telmo aprobado: «uno cada 3 días en vez de cada semana»): reemplaza los viernes y el 01/01 de La Boca. 28/12 La Boca · 31/12 Palermo · 03/01 Recoleta · 06/01 Chacarita · 09/01 Belgrano · 12/01 Barracas · 15/01 Retiro.
 - Receta y bitácora de cambios: `docs/SERIE_BARRIOS.md`.
+- Versión vertical aprobada como molde de todos los barrios (dueño, 25/12: «Enamorado del contenido»): documental del barrio entero, 70 a 85 s,
+  un guion por red y cierre con chehagamos.com.
 - Dueño: «Me gustaría que hagamos 1 por barrio todos los viernes […]. Y armamos una playlist aparte. Este subilo pero armame otros de los barrios. Tipo mini documental».
 - «5 planes gratis en Buenos Aires» queda aprobado y sale el sábado 26/12 a las 09:00: el largo del viernes 25/12 no estaba hecho.
 - Lista aparte: «Buenos Aires, barrio por barrio» (`youtube.lista: "barrio-por-barrio"`; el robot la crea con el primer video).

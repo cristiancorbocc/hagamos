@@ -75,4 +75,44 @@ programados** (dueño, 25/12): nunca reemplaza un turno.
 
 **Cambios de San Telmo vertical (25/12):** v1 de 42 s («No es poco?») → v2 de 65 s, sobre El Zanjón («se basa mucho en el zanjón») → v3, el
 barrio entero con el cierre de marca. **Idea guardada:** «El secreto bajo la casa» (El Zanjón, v2) está terminado y el dueño lo quiere como
-video a futuro; le falta el cierre con chehagamos.com. Archivos en `HAGAMOS_fuentes/vertical-san-telmo/entregado-zanjon/`.
+video a futuro; le falta el cierre con chehagamos.com. Archivos en `HAGAMOS_fuentes/vertical-san-telmo/entregado-zanjon/`. **v3 aprobada** (dueño, 25/12: «Enamorado del contenido. Documenta todo para los próximos
+barrios»): **este formato es el molde vertical de todos los capítulos.**
+
+### Molde vertical, escena por escena
+
+| Escena | Qué se ve | Qué dice la placa | Qué se cambia en cada barrio |
+|---|---|---|---|
+| Hoy (0–9 s) | La calle típica de noche; sube el nombre del barrio; una escena viva | Lugar · qué pasa ahí | Calle, escena (tango) y frase |
+| Dónde queda (~4 s) | Mapa de la Ciudad que se acerca, con dos barrios vecinos | «Al sur del centro» · un rasgo | Barrio, vecinos y punto del acercamiento |
+| El nombre (~10 s) | El origen, dibujado (el puerto) | Quién era · de qué | Todo |
+| Momentos (~33 s) | Tres o cuatro épocas; una misma casa cambia de dueños | Año o lugar · una línea | Todo, con fuente |
+| Hoy podés (~7 s) | Cuatro planes que entran cuando la voz los nombra | Plan · dato chico, sin precio ni horario | Los cuatro planes y sus íconos |
+| Remate (~7 s) | Atardecer, el nombre del barrio y Albus | — | La frase de remate y el pedido o la pregunta |
+| Cierre (~5 s) | chehagamos.com, «Che, hagamos.» y Albus con la pelotita | «Más planes en <barrio>» | Solo el nombre del barrio |
+
+**Portada:** la escena más viva del barrio, nombre grande y «La historia del barrio»; todo dentro del recorte 3:4 de la grilla.
+
+### Paso a paso del vertical (después del capítulo de YouTube)
+
+1. Trabajar en una copia nueva de `HAGAMOS_fuentes/vertical-san-telmo/`, una carpeta por barrio. Usar solo datos ya verificados del capítulo.
+2. `guion.json`, claves `dig` (Instagram) y `dtt` (TikTok), unas 190 palabras cada una. Barrio y ciudad en la primera frase.
+3. Voz: `RATE=+4% python ../video-comercial/voz.py "<texto>" public/doc/w-dig` (y `w-dtt`), después `puntuar.py`.
+4. `src/Root.tsx`: cada escena arranca en una palabra de la voz (`D('palabra', n)`), así imagen y relato van juntos. `src/Barrio.tsx`: lugares
+   de la cámara y luz de cada época en `E`, dibujos, `PLANES`, vecinos del mapa y el nombre en el título y el cierre.
+5. `cuadros.mjs` para mirar cuadros sueltos antes de renderizar; después `render-barrio.mjs` y `control-barrio.sh` (−14 LUFS, menos de
+   30 MB, una hoja con un cuadro por segundo). Mirar la hoja entera.
+6. Mandarle al dueño los dos videos, la portada y el texto de cada red, con los pasos para subirlos.
+
+**Errores ya cometidos, para mirar siempre:** la casa vacía antes de que la voz cuente la mudanza; huecos sin casas cuando la cámara viaja; el
+nombre del barrio más ancho que la pantalla o que su dibujo en el mapa; Albus tapando «Che, hagamos.»; subtítulo tapado o ilegible.
+
+### Texto de cada red
+
+- **Instagram:** «<Barrio>, <rasgo>, tiene una historia enorme» + una línea con los momentos + «Guardalo para tu próxima vuelta por el barrio y
+  mandáselo a alguien que ame la Ciudad» + «Más planes en <barrio>: chehagamos.com» + 5 hashtags.
+- **TikTok:** la pregunta del gancho + una línea + «¿Y vos, qué conocés de <barrio>?» + 4 hashtags.
+
+### Horario del día de cada capítulo
+
+YouTube se hace público solo a las **18:00**. Instagram y TikTok los sube el dueño a las **19:30** (sugerido): el capítulo ya está
+público y queda a una hora de los turnos de 18:30 y 20:30.
