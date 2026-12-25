@@ -220,6 +220,14 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
   y `youtube.programar: "09:00"`: sube en el turno de las 08:00 como privado y YouTube la hace pública a las 09:00.
   Después de que salga, borrar el mp4 de `content/youtube/` (queda en el canal y en el respaldo).
 
+**Serie «Buenos Aires, barrio por barrio»** (dueño, 25/12/2026: «1 por barrio todos los viernes… Tipo mini documental»). Desde el
+01/01/2027 el largo del viernes es un barrio. Vale todo lo de arriba, con estos cambios:
+- **Una pregunta** abre el video y se contesta al final; el hilo numérico son los **años** (del origen a hoy), no un ranking.
+- **Conocer el barrio y 5 planes** (dueño, 25/12: «conocer más detalle de cada barrio y dar 5 planes para hacer»): primero la
+  historia y los detalles (3 o 4 momentos con fuente, oficial primero); después 5 planes de hoy, numerados y con ficha en el sitio.
+- **Lista propia:** `youtube.lista: "barrio-por-barrio"`. Link a la guía del barrio o a `/barrios/<barrio>`.
+- **Sin repetir** fotos de otros largos. Cada video sale solo con el sí del dueño al archivo exacto (huella).
+
 ## Cadencia (dueño, 13/12/2026)
 
 - **Del 14/12 al 31/12/2026:** 6 por día (08:00, 12:30, 15:30, 18:30, 20:30, 22:00).

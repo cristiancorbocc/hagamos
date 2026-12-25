@@ -275,6 +275,11 @@ describe('listas de YouTube por serie', () => {
     expect(serieYoutube({ hilo: { serie: 'radar-de-barrio' } })).toBe('radar-de-barrio');
     expect(serieYoutube({ formatoEditorial: 'micro-itinerario', date: '2026-12-09', publishAt: '12:30' })).toBe('sin-auto');
     expect(serieYoutube({ date: '2026-12-12', publishAt: '12:30' })).toBe('finde-en-caba');
+    // Largos por barrio (dueño, 25/12/2026): lista aparte, solo si es un largo y la pide.
+    const largo = { hilo: { serie: 'radar-de-barrio' }, youtube: { formato: 'normal', lista: 'barrio-por-barrio' } };
+    expect(serieYoutube(largo)).toBe('barrio-por-barrio');
+    expect(listaYoutube(serieYoutube(largo))).toMatchObject({ titulo: 'Buenos Aires, barrio por barrio' });
+    expect(serieYoutube({ ...largo, youtube: { formato: 'normal' } })).toBe('radar-de-barrio');
   });
 });
 

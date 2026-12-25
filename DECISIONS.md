@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## YouTube: un mini documental por barrio, todos los viernes (25/12/2026)
+
+- Dueño: «Me gustaría que hagamos 1 por barrio todos los viernes […]. Y armamos una playlist aparte. Este subilo pero armame otros de los barrios. Tipo mini documental».
+- «5 planes gratis en Buenos Aires» queda aprobado y sale el sábado 26/12 a las 09:00: el largo del viernes 25/12 no estaba hecho.
+- Lista aparte: «Buenos Aires, barrio por barrio» (`youtube.lista: "barrio-por-barrio"`; el robot la crea con el primer video).
+- Primero San Telmo (viernes 01/01/2027): los dos videos más vistos entre los 20 últimos del canal al 25/12 son de ahí (iglesia rusa, 372; Casa Mínima, 325; el tercero, 78). Son pocas vistas: el orden se revisa con la retención de los primeros.
+- Cambia lo anotado el 14/12 («guías con intención de búsqueda en vez de mini-documentales»): cada video cuenta el barrio en detalle y da 5 planes para hacer hoy (dueño: «Es para conocer más detalle de cada barrio y dar 5 planes para hacer»), con link a su guía.
+
 ## Con chicos, arriba en la portada y con el finde primero en Familia (24/12/2026, propuesta del guardián de UX; dueño: «Publicar»)
 
 - Motivo: buscando un plan para un nene de 6 años, el acceso a Familia estaba a 3.321 px en el celular (375×812), en la quinta pantalla, y en `/familia` y sus edades lo que hay en la ciudad quedaba después de los planes caseros.

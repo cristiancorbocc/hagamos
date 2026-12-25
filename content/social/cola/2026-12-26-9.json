@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-26",
+  "publishAt": "08:00",
+  "pillar": "Gratis",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/blog/que-hacer-gratis-en-buenos-aires",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "YouTube horizontal semanal (formato 15), «5 planes gratis en Buenos Aires». El dueño vio el video y lo aprobó el 25/12/2026 («Este subilo»). Va solo a YouTube: sube en el turno de las 08:00 como privado y YouTube lo hace público a las 09:00 del sábado 26/12."
+  },
+  "sources": [
+    "src/places/places.ts#jardin-botanico",
+    "src/places/places.ts#floralis",
+    "src/places/places.ts#feria-san-telmo",
+    "src/places/places.ts#caminito",
+    "src/places/places.ts#reserva-costanera-sur",
+    "remotion/moldes/piezas/youtube-02-gratis.md"
+  ],
+  "slides": [],
+  "youtube": {
+    "formato": "normal",
+    "video": "content/youtube/5-planes-gratis-buenos-aires.mp4",
+    "miniatura": "content/youtube/5-planes-gratis-buenos-aires.jpg",
+    "programar": "09:00",
+    "title": "5 planes gratis en Buenos Aires: Botánico, Floralis, San Telmo, Caminito y Reserva",
+    "description": "Cinco planes en Buenos Aires con entrada gratis: el Jardín Botánico, la Floralis Genérica, la Feria de San Telmo, Caminito y la Reserva Ecológica Costanera Sur. Y al final, cuál elegir según tu plan. Más planes gratis: https://www.chehagamos.com/yt/blog/que-hacer-gratis-en-buenos-aires\n\n0:00 Intro\n0:27 Jardín Botánico (Palermo)\n1:06 Floralis Genérica (Recoleta)\n1:44 Feria de San Telmo\n2:17 Caminito (La Boca)\n2:56 Reserva Ecológica Costanera Sur (Puerto Madero)\n3:32 ¿Cuál elegir según tu plan?\n\nConfirmá días y horarios en la fuente oficial de cada lugar antes de salir.\n\nFotos (Wikimedia Commons): LubovGorshkova, ElGuruCesar, DerHexer, LTrus, Andrzej Otrębski, Mateus S. Figueiredo, Roberto Fiadone, Constanza Verón (CC BY-SA 4.0); Carlos Zito, Jrivell, Jorge Royan (CC BY-SA 3.0); Lars Curfs (CC BY-SA 3.0 NL); Liam Quinn (CC BY-SA 2.0); Banfield (CC BY-SA 2.5 AR); Caranchx (CC BY 4.0); Phillip Capper, Jorge Láscar, Ben Tavener, Brian Barbutti, Deensel (CC BY 2.0). Otras fotos: Pexels. Música (Pixabay): «Elegant» de The_Mountain, «Dembow» de watermelon_beats y «Stylish Beat» de prettyjohn1.",
+    "sha256": "687c3619c8efddad16e5ee35334677e7f17d625072444b5d5b20f3a9f77d8d64"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  }
+}

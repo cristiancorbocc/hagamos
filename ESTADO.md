@@ -1,7 +1,7 @@
 # ESTADO — Che, hagamos
 
 Foto viva del proyecto. Se actualiza al final de cada tarea (protocolo de auto-memoria en `CLAUDE.md`).
-Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **24/12/2026**.
+Máximo ~120 líneas: reemplazar lo viejo, no apilar (el parte del orquestador avisa si pasa de 130). Última actualización: **25/12/2026**.
 
 ## Corre solo (100% automático, salvo TikTok: el robot deja cada video en la bandeja y el dueño lo publica desde la notificación)
 
@@ -101,7 +101,7 @@ Horas de Buenos Aires (UTC−3).
 
 - 👤 **Moldes de redes:** conectar al robot ¿De qué barrio es?, El barrio que no te contaron, La historia detrás, Plan según el cielo y Armá tu salida; un corte por red (TikTok corto, IG como hoy, YouTube más explicativo; IG ~80 seguidores, TikTok 23). Duelo de las 20:30 del lunes 21 («¿La locomotora Patria o el tanque de agua?», Museo Ferroviario contra MARQ): 👤 sí del dueño para sumarlo. Que el SMM escriba los archivos de contenido un día antes (`social-8x4.md`, `docs/RUTINAS_NUBE.md`). Reglas de video: `docs/REDES_MOLDES.md`.
 - **Reservas de redes:** las 8 de `content/social/reserva/` no pasan "nada repetido en el mes": escribir ≥4 nuevas y 2 para Navidad y Año Nuevo (2 reservas al aire libre con `abreFeriado` para el 25/12 y 1/1). Usuarios de la vara pasados por el dueño (buenosairesrandom, visitandopaisajes, amantesdelmorfi): ya son pistas de la agenda, falta sumarlos a la vara.
-- **Comerciales (formato 14):** una función por día hasta el 31/12 (fichas en `remotion/moldes/piezas/`; salen también en 16:9 para YouTube). Largo semanal de YouTube los viernes 09:00: tema del 25/12 (Navidad) y 2–3 Shorts del largo; el 25/12 leer la retención de «5 escapadas». Formato 13 (Opinión, Threads): no volver a preguntar.
+- **Comerciales (formato 14):** una función por día hasta el 31/12 (fichas en `remotion/moldes/piezas/`; salen también en 16:9 para YouTube). Largo semanal de YouTube los viernes 09:00: «5 planes gratis» aprobado, sale el sábado 26/12 09:00 (`2026-12-26-9`; después borrar su mp4 y el de «5 escapadas» de `content/youtube/`). Desde el 01/01 un mini documental por barrio con lista propia (dueño 25/12): San Telmo primero, 👤 aprueba cada video. Falta leer la retención de «5 escapadas». Formato 13 (Opinión, Threads): no volver a preguntar.
 - **Agenda:** hora de los 8 recitales anuales; BOM 18 y 19/12; extender 9 ferias que terminan el 31/12; sin fecha: Premios Jorge Newbery y pesebres. Palacio Libertad y Complejo Teatral dan 403 (`bloquea`, los lee el curador; pasar el Complejo a "ok" si sigue leyéndose; arreglo de `scripts/lib/resumen-fuentes.mjs` en PR, 👤 espera el sí). Horarios de buenosaires.gob.ar: a mano, vencen el 21/01. Ver cuántas obras trajeron las 10 salas independientes.
 - **Contenido:** gastronomía 299 (faltan barrio y coordenadas de Piegari y Gardiner; sin nada en Agronomía, Villa Real, Villa Riachuelo, Villa Soldati); inglés: ~237 lugares, 7 guías y barrios; ampliar 9 guías a 600 palabras; Teatro: faltan Liceo, Picadero, Margarita Xirgu y corregir el punto de Lola Membrives y Metropolitan; 47 lugares sin `source`; 20/12: entraron 4 de los 5 bares candidatos (queda Café Ocho Esquinas, falta fuente reciente); banco de referencia de comer ampliado a 47; 17 barrios sin planes; escapadas: candidatas Brandsen, Azcuénaga, Villa Ruiz, Roque Pérez, Punta Indio.
 - **SEO/medición:** el 1/1 tiene 8 planes (sumar; faltan findes de enero); Google por fecha 26/12, 02/01 y 07/01; el 21/12 retomar `content/seo/citas-ias.md` (a las IAs desde la cuenta del dueño: lo pospuso); 23/12 clics de 5 fichas con títulos nuevos; 25/12 fichas vencidas, Teatro Colón EN y Bib Gourmand EN; 28/12 evento `filtro` y embudo; `blog_cta`; sesiones en inglés (visitas casi cero: crecer por SEO en inglés). Los «EE. UU.» eran robots (Lighthouse, lector de Meta); quedan en GA hasta ~01/01. Mediciones con fecha: `content/orquestador/mediciones.json`; vencimientos de tokens: `vencimientos.json`.
@@ -120,6 +120,6 @@ Aprobado y publicado (11–12/12). Material y qué es cada archivo: `content/soc
 ## Próximos pasos
 
 1. 21/12: comprobar que el lunes sale completo (6 piezas) y retomar la medición de citas en IAs; 23/12 cerrar RED-02 (`node scripts/social/puntualidad.mjs`).
-2. 25/12: leer P2 a P5, retención de «5 escapadas» y fichas vencidas; elegir el tema del largo de YouTube.
+2. 25/12: leer P2 a P5, retención de «5 escapadas» y fichas vencidas.
 3. 31/12: controlar con `nav` (GA4) si Lugares se usa en el menú y si el Mapa no cayó (UX-13), y cuántos siguen de "¿Con quién salís?" a una ficha o a Cómo llegar (PRO-01, PRO-02).
 4. Seguir sumando lugares por día (meta 10x = 750 ya superada: 752) y planes por barrio sin planes (CON-05).

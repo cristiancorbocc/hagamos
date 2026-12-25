@@ -689,16 +689,22 @@ const DESCRIPCION_LISTA = {
   'radar-de-barrio': 'Un barrio de Buenos Aires por vez: qué hacer cerca, curado y verificado. Más en chehagamos.com',
   'sin-auto': 'Recorridos a pie por los barrios de Buenos Aires, sin auto. Más en chehagamos.com',
 };
+/** Listas propias de los largos, aparte de las del hilo (dueño, 25/12/2026: un mini documental por barrio los viernes,
+ *  «armamos una playlist aparte»). La pieza la pide con "youtube": { "lista": "<clave>" }. */
+const LISTAS_LARGOS = /** @type {Record<string, { titulo: string, descripcion: string }>} */ ({
+  'barrio-por-barrio': { titulo: 'Buenos Aires, barrio por barrio', descripcion: 'Mini documentales de los barrios de Buenos Aires: su historia y qué hacer hoy. Un barrio nuevo cada viernes. Más en chehagamos.com' },
+});
 /** Título y descripción de la lista de una serie (null si la serie no existe).
  * @param {any} serie
  */
 export function listaYoutube(serie) {
+  if (Object.hasOwn(LISTAS_LARGOS, serie)) return LISTAS_LARGOS[serie];
   return /** @type {Record<string, string>} */ (SERIES)[serie] ? { titulo: /** @type {Record<string, string>} */ (SERIES)[serie], descripcion: /** @type {Record<string, string>} */ (DESCRIPCION_LISTA)[serie] } : null;
 }
-/** Serie de la pieza para YouTube: la del hilo, si ya se calculó; si no, la de la pieza.
+/** Serie de la pieza para YouTube: la lista propia que pida un largo; si no, la del hilo, si ya se calculó; si no, la de la pieza.
  * @param {Post} post
  */
-export const serieYoutube = (post) => post.hilo?.serie ?? serieDe(post);
+export const serieYoutube = (post) => (post.youtube?.formato === 'normal' ? post.youtube.lista : null) ?? post.hilo?.serie ?? serieDe(post);
 
 /** Id de la lista de la serie: la busca en el canal (1 unidad) y, si no está, la crea pública (50 unidades).
  * @param {any} serie
@@ -728,7 +734,7 @@ async function ytSumarALista(post, videoId, token) {
   const playlistId = await ytLista(serie, token);
   if (!playlistId) return null;
   await api(`${YT}/youtube/v3/playlistItems?part=snippet`, { method: 'POST', token, json: { snippet: { playlistId, resourceId: { kind: 'youtube#video', videoId } } } });
-  return /** @type {Record<string, string>} */ (SERIES)[serie];
+  return listaYoutube(serie)?.titulo ?? null;
 }
 
 /** Subida reanudable (2 pedidos): primero los datos, después el archivo entero. videos.insert tiene su propio cupo de
