@@ -40,7 +40,7 @@ const E: Record<Escena, Luz> = {
   cierre: { cx: XC, w: 1300, cy: 670, arriba: '#ff7a3c', abajo: '#ffd577', tinte: '#eaa88c', noche: 0.8 },
 };
 const CASONA: C = { x: -450, w: 900, h: 540, c: '#e9d3a4', n: 5, p: 2, puerta: 2, pos: '#8d6a3a' };
-const VECINAS: C[] = [{ x: -860, w: 410, h: 430, c: '#c96f4a', n: 3, p: 2, puerta: 0 }, { x: 450, w: 400, h: 400, c: '#7fa3a0', n: 3, p: 2, pos: '#7a2f22' }, { x: 850, w: 340, h: 460, c: '#d9a066', n: 2, p: 2 }];
+const VECINAS: C[] = [{ x: -860, w: 410, h: 430, c: '#c96f4a', n: 3, p: 2, puerta: 0 }, { x: 450, w: 400, h: 400, c: '#7fa3a0', n: 3, p: 2, pos: '#7a2f22' }, { x: 850, w: 340, h: 460, c: '#d9a066', n: 2, p: 2 }, { x: 1190, w: 310, h: 400, c: '#c96f4a', n: 2, p: 2, puerta: 0 }, { x: 1500, w: 320, h: 450, c: '#7fa3a0', n: 2, p: 2 }];
 const ORILLA: C[] = [{ x: 640, w: 270, h: 380, c: '#e2c48e', n: 2, p: 2 }, { x: 910, w: 280, h: 440, c: '#c96f4a', n: 2, p: 2, puerta: 0 }];
 const VAN = vanos(CASONA);
 const FAR = [470, 1010, 1560, 2140, 3010, 3650, XC - 520, XC + 560, 2560 + XF, 3700 + XF];
@@ -121,9 +121,9 @@ export const Barrio: React.FC<{ red: 'dig' | 'dtt'; W: Palabra[]; P: Paso[]; fin
   const Capa: React.FC<{ children: React.ReactNode; tinte?: boolean; k?: number }> = ({ children, tinte, k = 1 }) => <svg viewBox={vb(k)} width={1080} height={1920} style={{ position: 'absolute', inset: 0, filter: tinte ? 'url(#tb)' : undefined }}>{children}</svg>;
   const ve = (a: number, b: number) => b > cx - w / 2 - 260 && a < cx + w / 2 + 260;
   const rica = en('rica'), fiebre = en('fiebre', 'mosquito', 'mudanza'), conv = en('conventillo'), tango = en('tango'), feria = en('feria', 'planes'), final = en('fin', 'cierre');
-  const mud = [...P].reverse().find((p) => p.e === 'mudanza' && t >= p.a), dm = mud ? Math.max(0, t - mud.a - (mud.a ? 0.3 : 0.9)) : 0;
+  const mud = [...P].reverse().find((p) => p.e === 'mudanza' && t >= p.a && !P.some((q) => q.e === 'rica' && q.a > p.a && t >= q.a)), dm = mud ? Math.max(0, t - mud.a - (mud.a ? 0.3 : 0.9)) : 0;
   const carro = { x: -150 + 330 * Math.pow(dm, 1.5), anda: dm > 0 ? 1 : 0 };
-  const enCasona = ve(XC - 900, XC + 1200);
+  const enCasona = ve(XC - 900, XC + 1830);
   // subtítulos
   const grupos: Palabra[][] = []; let g: Palabra[] = [];
   W.forEach((p) => { if (g.length && (g.map((q) => q.w).join(' ') + ' ' + p.w).length > 21) { grupos.push(g); g = []; } g.push(p); if (/[.,:?!]$/.test(p.w)) { grupos.push(g); g = []; } }); if (g.length) grupos.push(g);
