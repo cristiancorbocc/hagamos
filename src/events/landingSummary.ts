@@ -34,7 +34,7 @@ function gratisSummary(events: readonly AgendaEvent[], today: string): LandingSu
   const top = [...byCat.entries()].filter(([c]) => specific(c)).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const cats = join(top.map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`));
   const hoy = filterEvents(events, 'today', today).filter((e) => e.free === true);
-  const text = `Al ${formatLongDay(today)} de ${today.slice(0, 4)} hay ${plural(free.length, 'actividad gratis', 'actividades gratis')} en la Ciudad de Buenos Aires para los próximos 90 días${cats ? `, entre ellas ${cats}` : ''}. Gratis es lo que su fuente oficial informa sin costo de entrada. Abajo están todas, con fecha, lugar y enlace a la fuente.`;
+  const text = `Hay ${plural(free.length, 'actividad gratis', 'actividades gratis')} en la Ciudad de Buenos Aires para los próximos 90 días${cats ? `, entre ellas ${cats}` : ''} (al ${formatLongDay(today)} de ${today.slice(0, 4)}). Gratis es lo que su fuente oficial informa sin costo de entrada. Abajo están todas, con fecha, lugar y enlace a la fuente.`;
   const faq: LandingSummary['faq'] = [
     {
       q: '¿Qué hay gratis hoy en Buenos Aires?',

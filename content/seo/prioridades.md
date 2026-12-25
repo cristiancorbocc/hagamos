@@ -22,6 +22,18 @@ No piden permiso: cada ronda diaria toma al menos una de estas antes que lo dem�
 6. **GEO:** respuesta corta citable al principio de cada guía, con fuente y fecha; revisar una vez por mes qué
    citan las IAs (`content/seo/citas-ias.md`).
 
+## 2026-12-25 (viernes): ronda diaria
+
+**Meta:** 735 sesiones en diciembre al 24/12 (420 orgánicas de Google/Bing, 199 directas, 49 de redes, 46 de asistentes de IA, 21 sin asignar). Ritmo de 7 días: 44 por día (sube desde 38); proyección 1.043 contra la meta de 2.000; faltan unas 181 por día. No está en camino. Las IAs ya mandan 46 sesiones (6 %). Search Console (25/11 a 23/12): `/agenda/feriado-8-de-diciembre` 70 clics, piletas 20 clics (780 impr., pos. 8,7), `/agenda/este-finde` 10 clics (337 impr., pos. 9,1; se mide el 10/01), `/agenda/gratis` 10 clics (287 impr., pos. 9,7), `/agenda/navidad` 9 clics (212 impr., pos. 9,1; se mide el 27/12), `/agenda/enero-2027` 10 clics (pos. 5,8). Bing (`bing.json`, generado hoy): al día.
+
+**GEO (WebSearch, 25/12):** para "qué hacer en Buenos Aires este fin de semana 26 y 27 de diciembre 2026" salen Forbes Argentina (agenda de diciembre), Meteored (nota del 26 al 28/12, de 2025), Time Out, la guía oficial de la Ciudad y revista LINDA; el propio buscador no encontró una agenda con fecha 2026 para ese finde. chehagamos.com no aparece. Ventaja: `/agenda/este-finde` con las fechas 26 y 27/12 y fuente.
+
+**Cerré hoy:** técnica: auditoría con 0 errores y 0 avisos (2.323 indexables; nada que cerrar). Datos (SA-12): `/agenda/gratis` (287 impr., pos. 9,7, 10 clics) tenía una descripción que arrancaba con la fecha ("Al viernes 25 de diciembre de 2026 hay…"); ahora abre con "Hay N actividades gratis en la Ciudad de Buenos Aires para los próximos 90 días" y deja la fecha entre paréntesis (`landingSummary.ts`). Se mide desde el 08/01 (14 días) contra 287 impr., 10 clics, pos. 9,7. La guía del finde largo de diciembre ya estaba retirada con 301 (`canibalizacion.md`); piletas se actualizó ayer.
+
+**Próximas 3:** (1) curador: cargar en `/agenda/navidad` y `/agenda/fin-de-ano` lo que la Ciudad confirme (mide el 27/12 y 02/01); (2) calendario de fechas: Reyes Magos (5/01), Carnaval 8 y 9/02/2027 y San Valentín con planes reales y fuente; (3) podio: piletas (780 impr., 2,6 % CTR) cuando la Ciudad anuncie la temporada, y `/agenda/diciembre-2026` el 07/01.
+
+**Bitácora:** el ritmo de 7 días pasó de 38 a 44 sesiones por día entre el 24 y el 25/12; las IAs subieron de 24 a 46 sesiones en un día (3,6 % a 6 % del mes). Google sigue en 57 % de diciembre. Con 7 días por delante, 1.043 proyectadas: la meta de 2.000 no se alcanza; el piso de enero sale de la cifra real de diciembre.
+
 ## 2026-12-24 (jueves): ronda diaria
 
 **Meta:** 661 sesiones en diciembre al 23/12 (386 orgánicas de Google/Bing, 189 directas, 48 de redes, 24 de asistentes de IA, 14 sin asignar). Ritmo de 7 días: 38 por día (sube desde 28); proyección 965 contra la meta de 2.000; faltan unas 168 por día. No está en camino. Search Console (24/11 a 22/12): las páginas con más clics son `/agenda/feriado-8-de-diciembre` (70 clics, 1.245 impr., ya terminada), el blog de piletas (19 clics, 755 impr., pos. 8,7), `/agenda/fin-de-ano` (12 clics, pos. 6,1) y `/agenda/enero-2027` (9 clics, pos. 5,5). Bing (`bing.json`, generado hoy 24/12; datos hasta el 21/12): 239 impr. y 8 clics en 28 días, subiendo desde el 14/12; muestra chica, sin señal para decidir.
