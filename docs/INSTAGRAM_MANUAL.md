@@ -21,5 +21,16 @@ abre otra cuenta y **el primer y el segundo mes se sube a mano**; después se ev
 3. Instagram → + → Reel → elegir el video → Siguiente (sin sumar música: ya la trae).
 4. Editar portada → elegir la portada descargada. Pegar el texto. Compartir.
 
+## Cómo aprende sin API (dueño, 25/12/2026: «Usemos sólo esos datos para hacer el análisis e ir aprendiendo»)
+1. Una vez por semana (lunes) el dueño manda por chat capturas del Panel profesional: resumen de 7 días y la lista de reels por
+   visualizaciones, alcance, guardados y compartidos; de los dos mejores, sus estadísticas (retención y seguidores).
+2. Quien las recibe arma la lectura (formato arriba de `scripts/social/instagram-manual.mjs`), pieza por pieza con el turno de la cola. **Dato
+   que no se lee en la captura, no se carga.** Los verticales de barrios van con `molde: "barrio-por-barrio"` y su `tema`.
+3. `node scripts/social/instagram-manual.mjs <lectura.json>` y después `node scripts/social/analyze-learnings.mjs`: actualiza los pesos, el
+   plan del día y `LEARNINGS.md`. Al dueño: qué repetir, qué cambiar y una sola prueba para la semana.
+4. Con 12 reels leídos a las 24 h o más decide **solo** la cuenta nueva. Hasta ahí sigue de referencia lo aprendido con la anterior: soltarlo
+   sin datos nuevos hundía a «Gratis y bueno» de 1,58 a 0,69. Las dos cuentas nunca se promedian juntas.
+5. Seguidores, bio y destacadas se leen del perfil público, sin sesión. Nada de herramientas de terceros.
+
 ## Al volver a la API (no antes de fines de febrero de 2027, con OK del dueño)
 Conectar la cuenta nueva, borrar `PAUSA-instagram`, empezar con una pieza por día y subir de a poco.

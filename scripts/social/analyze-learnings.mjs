@@ -15,6 +15,7 @@ import { MIN_PIEZAS_CON_DATOS, REGISTRO_VOZ, actualizarRegistroVoz, conDatosReal
 import { matchTikTok } from './tablero.mjs';
 import { matchByTime } from './postmortem.mjs';
 import { actualizarHistorial, publicaciones } from './historial.mjs';
+import { buscarInstagram } from './instagram-manual.mjs';
 import { medirPorPieza, renglones } from './por-pieza.mjs';
 import { fechaBA } from '../../src/lib/fechaBA.ts';
 import { aprenderSeguidores } from './aprender-seguidores.mjs';
@@ -97,7 +98,7 @@ export function observaciones({ hoy = new Date(), cola = COLA, pub = PUB, datos 
     .filter(({ post }) => !post.borrado && Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`) <= corte)
     .map(({ stem, post }) => {
       const p = leer(`${pub}/${stem}.json`, {});
-      const i = ig.find((m) => m.id === p.instagram?.id);
+      const i = buscarInstagram(stem, p, ig);
       const t = post.tiktok ? buscarTikTok(post, tt) : null;
       const y = yt.find((v) => v.id === p.youtube?.id);
       const fbId = p.facebook?.id;
@@ -149,7 +150,7 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
     const p = leer(`${pub}/${stem}.json`, {});
     const t = p.tiktok && post.tiktok ? buscarTikTok(post, tt) : null;
     const y = p.youtube?.id ? yt.find((v) => v.id === p.youtube.id) : null;
-    const i = p.instagram?.id ? ig.find((m) => String(m.id) === String(p.instagram.id)) : null;
+    const i = buscarInstagram(stem, p, ig);
     const b = p.facebook?.id ? fb.find((x) => String(x.id) === String(p.facebook.id) || String(x.id).endsWith(`_${p.facebook.id}`)) : null;
     // Dimensiones para aprender por red (dueño 20/12/2026): molde, tema, turno y tipo de gancho de la pieza.
     const dims = { molde: post.molde ?? 'sin-molde', tema: post.barrio ?? post.tema ?? post.pillar ?? '(sin tema)', turno: franjaDe(post.publishAt), gancho: tipoDeGancho(ganchoDe(post)), prueba: post.prueba ?? null, edad: Math.floor((hoy.getTime() - Date.parse(`${post.date}T${post.publishAt ?? '12:00'}:00-03:00`)) / 3600e3) };
@@ -157,6 +158,11 @@ export function observacionesPorRed({ hoy = new Date(), cola = COLA, pub = PUB, 
     if (y) filas.push({ stem, red: 'youtube', corte: p.youtube.corte ?? 'principal', vistas: n(y.viewCount), retencion: retencionDe([y]), ...dims });
     if (i) filas.push({ stem, red: 'instagram', corte: 'principal', vistas: n(i.insights?.views ?? i.insights?.reach), retencion: retencionDe([i.insights]), alcance: n(i.insights?.reach), envios: n(i.insights?.shares), guardados: n(i.insights?.saved), ...dims });
     if (b) filas.push({ stem, red: 'facebook', corte: 'principal', vistas: n(b.reactions) + n(b.comments) + n(b.shares), unidad: 'interacciones', ...dims });
+  }
+  // Reels subidos a mano que no son de la cola (los verticales de «barrio por barrio»): cuentan solo para Instagram.
+  for (const m of ig.filter((x) => x.stem && x.molde && !filas.some((f) => f.red === 'instagram' && f.stem === x.stem))) {
+    const hora = new Date(m.timestamp).toLocaleTimeString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hour12: false });
+    filas.push({ stem: m.stem, red: 'instagram', corte: 'principal', vistas: n(m.insights.views ?? m.insights.reach), retencion: retencionDe([m.insights]), alcance: n(m.insights.reach), envios: n(m.insights.shares), guardados: n(m.insights.saved), molde: m.molde, tema: m.tema, turno: franjaDe(hora), gancho: '(video aparte)', prueba: null, edad: Math.floor((hoy.getTime() - Date.parse(m.timestamp)) / 3600e3) });
   }
   return filas;
 }

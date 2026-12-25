@@ -1,53 +1,53 @@
 {
  "fechas": {
   "2026-12-19": {
-   "instagram": 79,
    "facebook": 1,
    "youtube": 14,
    "threads": 1,
-   "tiktok": 24
+   "tiktok": 24,
+   "instagram_anterior": 79
   },
   "2026-12-20": {
-   "instagram": 82,
    "facebook": 1,
    "youtube": 17,
    "threads": 1,
-   "tiktok": 25
+   "tiktok": 25,
+   "instagram_anterior": 82
   },
   "2026-12-21": {
-   "instagram": 85,
    "facebook": 2,
    "youtube": 17,
    "threads": 1,
-   "tiktok": 28
+   "tiktok": 28,
+   "instagram_anterior": 85
   },
   "2026-12-22": {
-   "instagram": 88,
    "facebook": 2,
    "youtube": 17,
    "threads": 1,
-   "tiktok": 30
+   "tiktok": 30,
+   "instagram_anterior": 88
   },
   "2026-12-23": {
-   "instagram": 94,
    "facebook": 2,
    "youtube": 17,
    "threads": 1,
-   "tiktok": 31
+   "tiktok": 31,
+   "instagram_anterior": 94
   },
   "2026-12-24": {
-   "instagram": 117,
    "facebook": 2,
    "youtube": 19,
    "threads": 1,
-   "tiktok": 31
+   "tiktok": 31,
+   "instagram_anterior": 117
   },
   "2026-12-25": {
-   "instagram": 117,
    "facebook": 2,
    "youtube": 21,
    "threads": 1,
-   "tiktok": 31
+   "tiktok": 31,
+   "instagram": 11
   }
  }
 }

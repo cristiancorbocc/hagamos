@@ -3,6 +3,7 @@
 // rindieron ya no estaban cuando se calcularon los pesos. Acá se guarda el último número visto de cada publicación.
 // Lo actualiza analyze-learnings.mjs en cada turno. Sin textos de comentarios ni datos de personas.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { leerManual, mediaQueDecide } from './instagram-manual.mjs';
 
 export const HISTORIAL_PIEZAS = 'content/social/datos/historial.json';
 export const LISTA_DE = { instagram: 'media', tiktok: 'videos', youtube: 'videos', facebook: 'posts' };
@@ -42,8 +43,10 @@ export function conHistorial(red, items = [], hist = {}) {
   return [...actuales, ...Object.entries(de).filter(([id]) => !hoy.has(id)).map(([id, x]) => ({ id, ...x }))];
 }
 
-/** Publicaciones de una red con toda su historia, desde los archivos. */
+/** Publicaciones de una red con toda su historia, desde los archivos. Instagram: solo la cuenta nueva cuando ya alcanza. */
 export function publicaciones(red, datos = 'content/social/datos') {
+  const nueva = red === 'instagram' ? mediaQueDecide(leerManual(datos)) : null;
+  if (nueva) return nueva;
   return conHistorial(red, leer(`${datos}/${red}.json`, {})[LISTA_DE[red]] ?? [], leer(`${datos}/historial.json`, {}));
 }
 

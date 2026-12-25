@@ -13,6 +13,7 @@ import { fotoSeguidores, registrarFoto, valorA } from '../lib/seguidores.mjs';
 import { obsPorPieza, pesosPorRed } from '../lib/pesos-por-red.mjs';
 import { indicePorDim, observar, pesosDeMoldes, resumenMd } from '../lib/pesos-seguidores.mjs';
 import { MOLDES } from './pieza-molde.mjs';
+import { cuentaManual, leerManual, separarCuentaAnterior } from './instagram-manual.mjs';
 import { piezasPublicadas } from './por-pieza.mjs';
 
 export const DATOS = 'content/social/datos';
@@ -65,7 +66,10 @@ export function aprender({ hist, piezas, hoy, moldes = MOLDES, filas = [] }) {
 /** @param {{ hoy?: string, dryRun?: boolean, filas?: any[] }} [o] filas: rendimiento por pieza y red (analyze-learnings.observacionesPorRed) */
 export function aprenderSeguidores({ hoy = fechaBA(), dryRun = false, filas = [] } = {}) {
   const datos = Object.fromEntries(['instagram', 'facebook', 'youtube', 'threads', 'tiktok', 'pinterest'].map((r) => [r, leer(`${DATOS}/${r}.json`)]));
-  const hist = registrarFoto(leer(HISTORIAL, { fechas: {} }), hoy, fotoSeguidores(datos));
+  const manual = leerManual(DATOS);
+  if (manual) datos.instagram = cuentaManual(manual, hoy, fechaBA);
+  const previo = leer(HISTORIAL, { fechas: {} });
+  const hist = registrarFoto(manual ? separarCuentaAnterior(previo, manual.desde) : previo, hoy, fotoSeguidores(datos));
   const { salida, md, obsLista } = aprender({ hist, piezas: piezasConDatos({ ig: datos.instagram }), hoy, filas });
   const porRed = pesosPorRed({ obsSeguidores: obsLista, filas, moldes: MOLDES, hoy });
   if (!dryRun) {
