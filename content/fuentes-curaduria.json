@@ -60,7 +60,7 @@
       "barrio": "Varios",
       "tipo": "boleteria",
       "estado": "bloquea",
-      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Gran Rex, Ópera y estadios. 08/12: las fichas /event/<slug> traen fecha y sala, pero casi nunca la hora de inicio (solo la trae Fiesta Back to the 80s); sin hora no se publica. La home sirve para descubrir. 12/12: la lee también el robot de las 03:30 (dueño: solo hechos): home, especial fiestas, Vorterix y The Roxy → hasta 40 fichas por día con su bloque schema.org (src/events/boleterias.ts). El curador sigue con lo que el robot no ve. 13/12: le respondió 403 al robot de GitHub en la corrida de las 03:30 (0 planes): queda como aviso y no se fuerza; sus funciones las sigue trayendo el curador desde las fichas.",
+      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Gran Rex, Ópera y estadios. 08/12: las fichas /event/<slug> traen fecha y sala, pero casi nunca la hora de inicio (solo la trae Fiesta Back to the 80s); sin hora no se publica. La home sirve para descubrir. 12/12: la lee también el robot de las 03:30 (dueño: solo hechos): home, especial fiestas, Vorterix y The Roxy → hasta 40 fichas por día con su bloque schema.org (src/events/boleterias.ts). El curador sigue con lo que el robot no ve. 13/12: le respondió 403 al robot de GitHub en la corrida de las 03:30 (0 planes): queda como aviso y no se fuerza; sus funciones las sigue trayendo el curador desde las fichas. 25/12: las giras con varias fechas (U2) traen en el bloque schema.org solo la última; el texto de la ficha las lista todas.",
       "vertical": "ticketeras",
       "acceso": "libre",
       "importador": "allaccess"
@@ -420,7 +420,7 @@
       "barrio": "Villa Crespo",
       "tipo": "boleteria",
       "estado": "ok",
-      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Shows grandes: revisar la grilla completa del mes. 08/12: la home y /shows devuelven un error de conexión sin JavaScript; sin Firecrawl no se lee. 09/12: Firecrawl lee /shows y las fichas; la hora sale de la cuenta regresiva.",
+      "nota": "Solo para descubrir y verificar la función puntual en su ficha de venta (hechos: qué, cuándo, dónde). Nunca textos, fotos ni precios. Su robots.txt permite leer las fichas (08/12). Shows grandes: revisar la grilla completa del mes. 08/12: la home y /shows devuelven un error de conexión sin JavaScript; sin Firecrawl no se lee. 09/12: Firecrawl lee /shows y las fichas; la hora sale de la cuenta regresiva. 25/12: con navegador la ficha /show/<id> muestra día, hora de puertas y del show, y si está agotado.",
       "vertical": "salas",
       "acceso": "libre"
     },
@@ -1986,6 +1986,36 @@
       "acceso": "libre",
       "importador": "flashpass",
       "revisado": "2026-12-21"
+    },
+    {
+      "id": "linda-agenda-completa",
+      "nombre": "LINDA: agenda completa de la Ciudad",
+      "categoria": "agenda-publica",
+      "url": "https://linda.buenosaires.gob.ar/agenda",
+      "barrio": "Varios",
+      "tipo": "oficial",
+      "estado": "ok",
+      "nota": "Sumada 25/12/2026 al comparar el finde con otras carteleras. Es la única que trae todas las muestras de los museos de la Ciudad con su fecha de cierre. Un solo pedido público, sin JavaScript: https://linda.buenosaires.gob.ar/api/frontend/events/filter?limit=200 (123 actividades el 25/12, con fechas, horarios, dirección y coordenadas); cada ficha en /eventos/<slug>. Creative Commons BY 2.5 AR. Ojo: contrastar con el sitio del museo o la boletería; Guillermo Kuitca (Moderno) figuraba desde enero y abre el 8 de mayo. El campo «acceso» a veces dice sin costo y el texto da precio: manda el texto.",
+      "vertical": "agenda-publica",
+      "acceso": "libre",
+      "revisado": "2026-12-25",
+      "alta": "2026-12-25",
+      "origen": "radar"
+    },
+    {
+      "id": "ferias-y-congresos",
+      "nombre": "Ferias y Congresos (calendario)",
+      "categoria": "ferias",
+      "url": "https://feriasycongresos.com/calendario-de-eventos",
+      "barrio": "Varios",
+      "tipo": "privada",
+      "estado": "ok",
+      "nota": "Sumada 25/12/2026. Solo pista: avisa que sus datos cambian, así que cada feria se confirma en el sitio del organizador. Interesan las abiertas al público (Tattoo Expo, Expo Hobby, Feria del Libro, Expo Mate), no las de profesionales.",
+      "vertical": "ferias",
+      "acceso": "solo-busqueda",
+      "revisado": "2026-12-25",
+      "alta": "2026-12-25",
+      "origen": "radar"
     }
   ]
 }
