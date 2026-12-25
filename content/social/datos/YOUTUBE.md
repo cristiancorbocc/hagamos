@@ -12,7 +12,7 @@
 | Vistas | Likes | Render | Duración | Título |
 |---|---|---|---|---|
 | 373 | 5 | placas | 26 a 40 s | ¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts |
-| 371 | 3 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
+| 372 | 3 | placas | 26 a 40 s | ¿Esto es un pasillo? No: es la Casa Mínima #Shorts |
 | 92 | 1 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
 | 46 | 2 | placas | más de 40 s | Brandsen sin auto: 3 planes en tren desde Constitución #Shorts |
 | 29 | 1 | placas | 26 a 40 s | Chacarita, Palermo y San Telmo: 3 paseos gratis #Shorts |
@@ -25,20 +25,20 @@
 ## Duración
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| 26 a 40 s | 8 | 106 | 1.8 |
+| 26 a 40 s | 8 | 106 | 1.6 |
 | más de 40 s | 5 | 37 | 1.2 |
 
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | pregunta | 5 | 174 | 2.2 |
-| otro | 6 | 23 | 1.2 |
+| otro | 6 | 23 | 1 |
 | número + categoría ("3 mercados…") | 2 (poco) | 12 | 1 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| sin momento | 12 | 85 | 1.6 |
+| sin momento | 12 | 85 | 1.5 |
 | con momento | 1 (poco) | 12 | 1 |
 
 ## Voz en off
