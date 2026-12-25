@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-25T23:30:25.383Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1210763968562252",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-25-8",
     "texto_final": "Cómo caminar la Costanera Norte, entre Recoleta y Ciudad Universitaria, la única avenida de la Ciudad que da al río: carritos con choripanes y sándwiches de bondiola o asado, bancos de pescadores y un parque de deportes extremos con skatepark y luces LED solares. Hoy es feriado: mirá el horario de los carritos antes de ir. https://www.chehagamos.com/lugares/parque-deportivo-costanera-norte\n\nMúsica: «Newer Wave», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #costaneranorte #paseos",
     "link_final": "https://www.chehagamos.com/lugares/parque-deportivo-costanera-norte",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
