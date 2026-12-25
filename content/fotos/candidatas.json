@@ -1034,5 +1034,33 @@
         "alto": 1280
       }
     ]
+  },
+  {
+    "id": "malvon-villa-crespo",
+    "nombre": "Malvón",
+    "candidatas": [
+      {
+        "archivo": "MALVÓN FUXIA.... COLOR Y CUSTODIOS DEL INTERIOR.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:MALV%C3%93N_FUXIA...._COLOR_Y_CUSTODIOS_DEL_INTERIOR.jpg",
+        "autor": "FRANCISCO JAVIER MENA",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 3120,
+        "alto": 4160
+      }
+    ]
+  },
+  {
+    "id": "nola-palermo",
+    "nombre": "Nola",
+    "candidatas": [
+      {
+        "archivo": "Ñoquis con Estofado - Santa Evita (2025-03-29).jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:%C3%91oquis_con_Estofado_-_Santa_Evita_(2025-03-29).jpg",
+        "autor": "Mauricio V. Genta",
+        "licencia": "CC BY-SA 4.0",
+        "ancho": 4096,
+        "alto": 3072
+      }
+    ]
   }
 ]
