@@ -235,3 +235,10 @@ Sitio destino: retienen mejor `/arma-tu-salida` y el recorrido de Puerto Madero 
 1. "4 fiestas después del brindis" (23/12 23:00): IG 1.949 de alcance, 26 guardados y 20 compartidos (4,6 %); los 08:00 de "3 paseos gratis" dan 762 y 381. Parcial; sospecha de empuje externo sin confirmar.
 2. "En números" abajo otra vez: Museo de Arte Tigre 112 y Kavanagh 110 en IG (promedio 237); "Mito o verdad" 18:30 del 23/12 con 75 y 0 interacciones. Hoy 24-8 repite el molde: cambiar el gancho.
 3. Sitio: 661 sesiones en 23 días (33,1 % de 2.000; proyección 965; necesita 168/día). Instagram 30 sesiones en 28 días, casi todas por la bio; 0 atribuibles por pieza. El 25/12 ya tiene 6 piezas en la cola.
+
+## 2026-12-25 (redes-datos, jueves)
+
+**redes-datos:** 3 hallazgos del día (informe en datos/informe.md; exploración, n chico; sin credenciales, datos del repo).
+1. Seguidores IG: +23 el 24/12 (94 a 117) contra +3 a +6 de base; coincide con "4 fiestas después del brindis" (2.445 de alcance, 35 guardados, 36 compartidos). n=1, empuje externo sin confirmar.
+2. Moldes: gratis-y-bueno 1,70 (n=6) y tema Gratis 12,2 seguidores (índice 1,57) arriba; marca 0,43 (n=9) abajo.
+3. Sitio: 735 sesiones en 24 días (36,8 % de 2.000; proyección 1.043; necesita 181/día, ritmo 44). Sin atribución por pieza; TikTok y YouTube sin datos desde el 21/12.

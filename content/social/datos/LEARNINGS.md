@@ -9,7 +9,7 @@
 ## Personas al sitio por pieza (GA4, últimos 28 días, hasta ayer; personas = sesiones desde Argentina)
 - 2026-12-06-8 · 1 persona (Threads 1; por página y día) · /lugares/tipo/coctelerias
 - Por destino: /lugares/tipo/… 1 persona.
-- Sin pieza: 36 personas (bio o perfil de Instagram 30, WhatsApp 5, sin pieza que coincida 1). Total desde redes: 37 personas.
+- Sin pieza: 37 personas (bio o perfil de Instagram 31, WhatsApp 5, sin pieza que coincida 1). Total desde redes: 38 personas.
 
 ## Semana contra semana (piezas de hace 2 a 8 días contra las de 9 a 15)
 - Piezas: 40 (antes 48).

@@ -81,3 +81,7 @@ Qué funcionó, qué no y qué cambiamos (con números). Lo actualiza el Social 
 ## 24/12/2026 (redes-datos, exploración)
 - Gratis + fecha + varios planes en el 08:00: IG 762 de alcance (22/12) y 381 (23/12); "4 fiestas después del brindis" 1.949 de alcance con 26 guardados y 20 compartidos (23/12 23:00, sin confirmar impulso). Repetir.
 - "En números" sin pregunta: Kavanagh 110 y Museo de Arte Tigre 112 de vistas/alcance en IG (promedio 237), 0 interacciones (n=2, pista): no repetir sin gancho de pregunta.
+
+## 25/12/2026 (redes-datos, exploración)
+- Seguidores IG +23 el 24/12 (vs +3 a +6 los días previos), el día siguiente a "4 fiestas después del brindis" (2.445 de alcance). n=1, sin confirmar impulso: probar de nuevo el molde "agenda de la noche con fecha".
+- Moldes: gratis-y-bueno índice 1,70 (n=6) y tema Gratis 12,2 seguidores (n=7); marca 0,43 (n=9): no se repite.
