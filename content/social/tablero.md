@@ -4,6 +4,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-25 20:30 | Costanera Norte sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-25 18:30 | ¿De qué barrio es? | – | – | – | – | – | – | – |
 | 2026-12-25 15:30 | 3 planes gratis, uno por día | – | – | – | – | – | – | – |
 | 2026-12-25 15:30 |  | – | – | – | – | – | – | – |

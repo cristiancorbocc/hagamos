@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-25T23:16:30.358Z",
+  "fetchedAt": "2026-12-25T23:31:38.728Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122113900095566504",
+      "createdAt": "2026-12-25T23:31:03+0000",
+      "url": "https://www.facebook.com/reel/1210763968562252/",
+      "text": "¿Noche de Navidad sin plan?\nLa Costanera Norte, entre Recoleta y Ciudad Universitaria, es la única avenida de la Ciudad que da al río: carritos con choripanes y",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122113881333566504",
       "createdAt": "2026-12-25T21:30:31+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-22T23:33:28+0000",
       "url": "https://www.facebook.com/reel/1655843472295119/",
       "text": "Escapada sin auto: Luján en tren (Sarmiento hasta Moreno y de ahí a Luján).\nLa Basílica, el Cabildo y el Museo de Transportes. Antes de salir, mirá el servicio ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122112934665566504",
-      "createdAt": "2026-12-22T21:34:23+0000",
-      "url": "https://www.facebook.com/reel/2443699409738312/",
-      "text": "Tres planes que se terminan.\nDisney Celebra en el Movistar Arena (última función, miércoles 23), Vivaldi a la luz de las velas en el Teatro Margarita Xirgu (dom",
       "reactions": 0,
       "comments": 0,
       "shares": 0
