@@ -1,0 +1,68 @@
+{
+ "fotos": {
+  "me1": {
+   "medida": [
+    3840,
+    2162
+   ],
+   "autor": "GCBA",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "2025.11.04 Arbolado Tipas 020 Avenida Melián.jpg"
+  },
+  "me2": {
+   "medida": [
+    2400,
+    1914
+   ],
+   "autor": "Kaled Naya",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Fachada del Diario La Prensa.jpg"
+  },
+  "as1": {
+   "medida": [
+    2400,
+    1603
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-1666667",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "as2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Pexels",
+   "lic": "licencia Pexels",
+   "archivo": "pexels-2574476",
+   "fuente": "Pexels",
+   "lugar": null
+  },
+  "pe1": {
+   "medida": [
+    2400,
+    1598
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY 4.0",
+   "archivo": "Buenos Aires Museo, Altos de Elorriaga.jpg"
+  },
+  "pe2": {
+   "medida": [
+    2400,
+    1886
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Defensa y San Juan, San Telmo.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Fluffing a Duck",
+  "archivo": "Fluffing a Duck",
+  "credito": "Música: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
