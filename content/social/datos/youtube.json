@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-25T01:00:40.312Z",
+  "fetchedAt": "2026-12-25T01:03:05.233Z",
   "account": {
     "viewCount": "15637",
     "subscriberCount": "19",
     "hiddenSubscriberCount": false,
-    "videoCount": "137"
+    "videoCount": "138"
   },
   "videos": [
     {
       "id": "lKxWMnbCXkw",
       "title": "Torre Monumental, Retiro: el mirador que suena como el Big Ben #Shorts",
-      "publishedAt": "2026-12-25T01:00:16Z",
+      "publishedAt": "2026-12-25T01:00:42Z",
       "privacy": "public",
       "viewCount": "0",
       "likeCount": "0",
@@ -34,7 +34,7 @@
       "title": "¿Mito o verdad? 3 datos del museo en un tanque de agua #Shorts",
       "publishedAt": "2026-12-24T21:30:43Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -56,7 +56,7 @@
       "title": "Chacarita, Palermo y San Telmo: 3 paseos gratis #Shorts",
       "publishedAt": "2026-12-24T15:44:58Z",
       "privacy": "public",
-      "viewCount": "10",
+      "viewCount": "12",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +67,7 @@
       "title": "¿Esto es un pasillo? No: es la Casa Mínima #Shorts",
       "publishedAt": "2026-12-24T11:13:02Z",
       "privacy": "public",
-      "viewCount": "124",
+      "viewCount": "168",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +100,7 @@
       "title": "Brandsen sin auto: 3 planes en tren desde Constitución #Shorts",
       "publishedAt": "2026-12-23T23:42:17Z",
       "privacy": "public",
-      "viewCount": "45",
+      "viewCount": "46",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",

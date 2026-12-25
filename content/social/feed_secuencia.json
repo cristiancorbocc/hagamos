@@ -938,7 +938,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-25T01:00:00.318Z"
+   "at": "2026-12-25T01:03:01.833Z"
   },
   {
    "stem": "2026-12-24",
@@ -952,7 +952,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-25T01:00:00.285Z"
+   "at": "2026-12-25T01:03:01.793Z"
   },
   {
    "stem": "2026-12-24-6",
@@ -966,7 +966,7 @@
    "barrio": null,
    "serie": "radar-de-barrio",
    "estado": "publicada",
-   "at": "2026-12-25T01:00:38.799Z"
+   "at": "2026-12-25T01:03:01.882Z"
   },
   {
    "stem": "2026-12-24-7",
@@ -980,7 +980,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-25T01:00:38.832Z"
+   "at": "2026-12-25T01:03:01.911Z"
   },
   {
    "stem": "2026-12-24-8",
@@ -994,7 +994,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-25T01:00:38.859Z"
+   "at": "2026-12-25T01:03:01.929Z"
   },
   {
    "stem": "2026-12-24-4",
@@ -1008,7 +1008,7 @@
    "barrio": null,
    "serie": "finde-en-caba",
    "estado": "publicada",
-   "at": "2026-12-25T01:00:38.768Z"
+   "at": "2026-12-25T01:03:01.861Z"
   }
  ]
 }

@@ -6,7 +6,7 @@
 
 ## Reglas para el próximo guion (lo que YouTube premia)
 - Duración: más **26 a 40 s** (79 vistas, n=6); menos **más de 40 s** (42, n=6).
-- Cómo arranca el título: más **pregunta** (103 vistas, n=5); menos **otro** (29, n=7).
+- Cómo arranca el título: más **pregunta** (103 vistas, n=5); menos **otro** (30, n=7).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -14,8 +14,8 @@
 | 372 | 4 | placas | 26 a 40 s | ¿Esto es Moscú? No, es San Telmo: la iglesia rusa de Buenos Aires #Shorts |
 | 70 | 0 | placas | más de 40 s | ¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts |
 | 61 | 0 | placas | más de 40 s | Luján sin auto: 3 planes en tren desde Once #Shorts |
+| 46 | 1 | placas | más de 40 s | Brandsen sin auto: 3 planes en tren desde Constitución #Shorts |
 | 46 | 1 | placas | más de 40 s | ¿Mito o verdad? 3 datos de la Pirámide de Mayo, Buenos Aires #Shorts |
-| 45 | 1 | placas | más de 40 s | Brandsen sin auto: 3 planes en tren desde Constitución #Shorts |
 
 ## Render del video
 | Valor | n | Vistas prom. | Likes prom. |
@@ -32,7 +32,7 @@
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
 | pregunta | 5 | 103 | 1 |
-| otro | 7 | 29 | 0.1 |
+| otro | 7 | 30 | 0.1 |
 
 ## Momento en el título
 | Valor | n | Vistas prom. | Likes prom. |
