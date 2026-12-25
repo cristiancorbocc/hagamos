@@ -10,5 +10,13 @@
     "at": "2026-12-25T18:30:07.936Z",
     "estado": "FAILED",
     "fail_reason": "file_format_check_failed"
+  },
+  "facebook": {
+    "id": "2492941374776232",
+    "url": "https://www.facebook.com/reel/2492941374776232",
+    "format": "reel",
+    "at": "2026-12-25T18:30:23.424Z",
+    "texto_final": "Tres planes gratis en Buenos Aires para el feriado:\nla Fuente de las Nereidas, de Lola Mora, en la Costanera Sur (viernes 25), El hombre mosca en el Museo del Cine de La Boca (sábado 26 a las 16 h) y la Feria de Mataderos (domingo 27). ¿Con cuál arrancás? Más planes gratis: https://www.chehagamos.com/fb/agenda/navidad",
+    "link_final": "https://www.chehagamos.com/fb/agenda/navidad"
   }
 }
