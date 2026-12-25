@@ -610,5 +610,17 @@
     "url": "https://www.pinterest.com/pin/222787512813977390/",
     "sandbox": true,
     "at": "2026-12-25T13:30:12.901Z"
+  },
+  {
+    "clave": "/barrios/flores#a",
+    "path": "/barrios/flores",
+    "tipo": "lista",
+    "origen": null,
+    "temporada": null,
+    "tablero": "barrios",
+    "id": "222787512813978785",
+    "url": "https://www.pinterest.com/pin/222787512813978785/",
+    "sandbox": true,
+    "at": "2026-12-25T15:31:43.328Z"
   }
 ]

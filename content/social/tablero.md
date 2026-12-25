@@ -4,6 +4,7 @@ Lo arma el robot en cada turno (scripts/social/tablero.mjs); datos del 2026-12-2
 
 | Publicación | Gancho | Cambio probado | IG alcance | IG guard. / comp. / coment. | IG tasa | TT vistas | TT likes / comp. / coment. | TT tasa |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-25 12:30 | La Catedral en números | – | – | – | – | – | – | – |
 | 2026-12-25 08:00 | ¿London City o Café Roma? | – | – | – | – | – | – | – |
 | 2026-12-24 22:00 | Torre Monumental sin sufrir | – | – | – | – | – | – | – |
 | 2026-12-24 20:30 | El Cabildo en números | – | – | – | – | – | – | – |
