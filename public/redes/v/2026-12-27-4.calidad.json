@@ -1,0 +1,25 @@
+{
+  "guion": "5942450a44d42193",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 3378360,
+  "seconds": 40,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-25",
+    "molde": "gratis-y-bueno",
+    "musica": "Música: «Fluffing a Duck», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-25T23:13:36.871Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "829322227ef3d2c1dd5646139f8b03d3031779d94b539445fe78d10428a6cdeb"
+}
