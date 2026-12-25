@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "mc1": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Museo del Cine argentino 01.jpg"
+  },
+  "mc2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Museo del Cine argentino 02.jpg"
+  },
+  "mi1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Liliana beatriz rizzi",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Bailarines de Tango en San Telmo.JPG"
+  },
+  "mi2": {
+   "medida": [
+    1558,
+    2400
+   ],
+   "autor": "Florencia M. Medina",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Bailarines de Tango12345.jpg"
+  },
+  "ct1": {
+   "medida": [
+    2400,
+    1798
+   ],
+   "autor": "Roberto Fiadone",
+   "lic": "Public domain",
+   "archivo": "Avenida de Mayo estatua La Prensa.jpg"
+  },
+  "ct2": {
+   "medida": [
+    2400,
+    1590
+   ],
+   "autor": "Jbover",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Av. de Mayo.JPG"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Disco Con Tutti",
+  "credito": "Música: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
