@@ -5,7 +5,7 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 24/12/2026:
+Desde el 25/12/2026:
 
 - El Cascanueces: se ve `entradasba-el-cascanueces-4gysyu` (hasta el 29/12/2026); queda oculta `entradasba-45wxu0` (hasta el 27/12/2026).
 - Cumbia Konex: se ve `tba-lrff1e` (hasta el 26/12/2026); queda oculta `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026).
@@ -24,14 +24,10 @@ Desde el 24/12/2026:
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
 - Espectáculo de tango en Café de los Angelitos: se ve `cur-tango-cafe-de-los-angelitos` (hasta el 02/02/2027); queda oculta `teatrina-espectaculo-de-tango-en-cafe-de-los-angelitos-l7x41s` (hasta el 25/12/2026).
 - Tango Porteño: show de tango: se ve `cur-tango-tango-porteno` (hasta el 02/02/2027); queda oculta `teatrina-tango-porteno-show-de-tango-16nx5zt` (hasta el 25/12/2026).
-- Espectáculo de tango en El Querandí: se ve `cur-tango-el-querandi` (hasta el 31/01/2027); queda oculta `teatrina-espectaculo-de-tango-en-el-querandi-p2t3ck` (hasta el 24/12/2026).
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Estelares: se ve `tba-z5ornc` (hasta el 27/12/2026); queda oculta `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026).
-- La Casa de Bluey: se ve `cur-la-casa-de-bluey-la-rural-2026` (hasta el 04/01/2027); queda oculta `tba-rkw4jf` (hasta el 24/12/2026).
-- Viva Frida: se ve `cur-viva-frida-malba-2026` (hasta el 15/03/2027); queda oculta `tba-xc19h6` (hasta el 24/12/2026).
 - Mafalda Inmersiva: se ve `cur-mafalda-inmersiva-centro-cultural-recoleta-2026` (hasta el 28/02/2027); queda oculta `tba-10yghgv` (hasta el 27/12/2026).
-- Blow Up Reloaded: se ve `cur-blow-up-reloaded-la-rural` (hasta el 03/01/2027); queda oculta `tba-1vyf7xk` (hasta el 24/12/2026).
 - 113.º Salón Nacional de Artes Visuales: se ve `cur-113-salon-nacional-artes-visuales-palacio-libertad` (hasta el 11/04/2027); queda oculta `pl-fok2p9` (hasta el 23/01/2027).
 - Tita Merello. Una diva plebeya: se ve `cur-tita-merello-una-diva-plebeya-palacio-libertad` (hasta el 28/03/2027); queda oculta `pl-14afqi3` (hasta el 28/03/2027).
 - Baglietto + Vitale en el Auditorio de Belgrano: se ve `cur-baglietto-vitale-auditorio-belgrano` (hasta el 26/12/2026); queda oculta `teatrina-1ai8tap` (hasta el 26/12/2026).
@@ -65,8 +61,11 @@ Desde el 24/12/2026:
 - Milonga de los Domingos: se ve `cur-milonga-milonga-de-los-domingos-el-beso` (hasta el 20/01/2027); queda oculta `hoymilonga-1ykged6` (hasta el 27/12/2026).
 - Una historia sencilla (ciclo Rutas salvajes): se ve `cur-una-historia-sencilla-recoleta-27-dic-2026` (hasta el 27/12/2026); queda oculta `entradasba-7ju4ty` (hasta el 27/12/2026).
 - Milonga de Campeones en la Casa de la Cultura: se ve `cur-milonga-de-campeones-casa-de-la-cultura-28-dic-2026` (hasta el 28/12/2026); queda oculta `hoymilonga-5y8jsz` (hasta el 28/12/2026).
-- Hot Wheels City Experience: se ve `cur-hot-wheels-city-experience` (hasta el 24/01/2027); queda oculta `tba-rqq75e` (hasta el 24/12/2026).
 - Mundo Gea: se ve `cur-mundo-gea-ecoparque` (hasta el 19/01/2027); queda oculta `tba-cx7mqr` (hasta el 27/12/2026).
+- Año Nuevo en Aljibe Tango: se ve `cur-ano-nuevo-aljibe-tango-2026` (hasta el 31/12/2026); queda oculta `teatrina-644bag` (hasta el 31/12/2026).
+- Año Nuevo en La Biblioteca Café: se ve `cur-ano-nuevo-biblioteca-cafe-2026` (hasta el 31/12/2026); queda oculta `teatrina-17foky6` (hasta el 31/12/2026).
+- Especial Año Nuevo en Michelangelo: se ve `cur-ano-nuevo-michelangelo-2026` (hasta el 31/12/2026); queda oculta `teatrina-m3el7l` (hasta el 31/12/2026).
+- Polenta: se ve `cur-ano-nuevo-polenta-deseo-2026` (hasta el 31/12/2026); queda oculta `teatrina-fhpzlf` (hasta el 31/12/2026).
 <!-- /repetidos -->
 
 
@@ -440,3 +439,9 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Hora completada: 4**, leídas en su ficha de Teatrina: Aljibe Tango 20:15, La Biblioteca Café 21:30, Michelangelo 21:30 y Polenta en Deseo 23:59 (copias curadas; las importadas quedan ocultas).
 - **Re-verificada: 1.** Viva Frida en MALBA: el 24 y el 31 abre de 12 a 18 h; cerrado el 25/12 y el 1/1 (malba.org.ar).
 - **Siguen sin hora publicada:** Crizia, Roux, Faena, Alvear Icon, Madero Tango y Crobar (Willengton). Mirar de nuevo el 29 o 30/12.
+
+## 2026-12-25 — corrida diaria de la nube (Navidad)
+- **Sumadas: 0. Re-verificadas: 0. Sacadas: 21** (terminaron el 24/12: Nochebuena de Madero Tango, La Ventana, NH Lancaster, Alvear Grill, Cucina d'Onore, Faena, Vorterix y misa de la Catedral; Paseo La Plaza, Multiteatro, Teatro Astral y Planetario).
+- **Por qué no se sumó nada:** las fichas oficiales de Linda de los planes de enero (La Ratonera, Rocky, Cuestión de Género) dan 404 o "ya finalizó"; la agenda anual trae solo título, fecha y sala, sin barrio ni ficha. Rosca de Reyes y Corrientes 24 hs de enero no tienen página oficial abierta; Una Navidad de Mierda solo figura en ticketeras y reventas de terceros (ubican la sala en el Premier, no en el Metropolitan que dice la agenda anual). Sin ficha oficial abierta, no se publica.
+- **No hecho hoy:** barrido de ticketeras y salas, descubrimiento, pistas y radar (día de Navidad, corrida corta).
+- **Pendiente:** del 27 al 31/12, ferias y cartelera con ficha oficial; releer el cronograma de Año Nuevo en buenosaires.gob.ar. **Idea:** pedir a Linda las fichas por su API en vez de adivinar la URL.
