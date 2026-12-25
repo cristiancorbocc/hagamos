@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-25T11:00:02.387Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "1157713956889737",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-25-3",
     "texto_final": "Dos bares notables de Buenos Aires para el finde largo: el London City, en Avenida de Mayo (café desde 1954), contra el Café Roma, en La Boca (abierto desde 1905). ¿A o B? https://www.chehagamos.com/lugares/london-city\n\nMúsica: «Killers», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #baresnotables",
     "link_final": "https://www.chehagamos.com/lugares/london-city",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
