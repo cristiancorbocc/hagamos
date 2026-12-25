@@ -220,11 +220,24 @@ Pieza de referencia: «5 escapadas a menos de 2 horas» v2 (molde `remotion/mold
   y `youtube.programar: "09:00"`: sube en el turno de las 08:00 como privado y YouTube la hace pública a las 09:00.
   Después de que salga, borrar el mp4 de `content/youtube/` (queda en el canal y en el respaldo).
 
-**Serie «Buenos Aires, barrio por barrio»** (dueño, 25/12/2026: «1 por barrio todos los viernes… Tipo mini documental»). Desde el
-01/01/2027 el largo del viernes es un barrio. Vale todo lo de arriba, con estos cambios:
+**Serie «Buenos Aires, barrio por barrio»** (dueño, 25/12/2026: «Tipo mini documental»; con San Telmo terminado: «Completamente enamorado
+del vídeo. Me encanta esta saga»). **Un capítulo cada 3 días** (dueño, 25/12: «uno cada 3 días en vez de cada semana»), con lista propia en
+YouTube: 28/12 La Boca · 31/12 Palermo · 03/01 Recoleta · 06/01 Chacarita · 09/01 Belgrano · 12/01 Barracas · 15/01 Retiro. Cómo se hace, paso a paso, y bitácora de cambios: `docs/SERIE_BARRIOS.md`.
+Vale todo lo de arriba, con estos cambios:
 - **Una pregunta** abre el video y se contesta al final; el hilo numérico son los **años** (del origen a hoy), no un ranking.
 - **Conocer el barrio y 5 planes** (dueño, 25/12: «conocer más detalle de cada barrio y dar 5 planes para hacer»): primero la
   historia y los detalles (3 o 4 momentos con fuente, oficial primero); después 5 planes de hoy, numerados y con ficha en el sitio.
+- **Orden fijo** (dueño, 25/12: «una presentación del barrio primero… un poco de historia, dónde queda y finalmente qué se puede hacer.
+  Que sea realmente entretenido pero que enseñe»): gancho, dónde queda (mapa animado: límites, tamaño, calle principal, de dónde sale
+  el nombre), historia y 5 planes. Unos 4 minutos, sin relleno. Un dato plantado al principio vuelve más adelante (el arroyo).
+- **Apertura ilustrada, fija en todos los capítulos** (dueño, 25/12: «la apertura se tiene que repetir en todos los documentales de cada
+  barrio»; sobre la versión con fotos: «una visual mejor para el inicio. No quiero que uses fotos»; el relato: «me encantó»). Unos 32 s de
+  un solo plano secuencia dibujado, con franjas de cine: componente `remotion/moldes/src/AperturaBarrio.tsx`. Sin fotos, sin carteles
+  gigantes ni golpes de sonido; voz más pausada (+3 %). Cambian los dibujos propios del barrio, el texto y el número de capítulo.
+  Relato, en este orden: «Hay un barrio de Buenos Aires que…» · una escena de hoy · quiénes vivieron ahí · el giro · un hecho histórico
+  con lugar y fecha · un secreto que se resuelve más adelante · «Esto es <barrio>. Esta es su historia. Y al final, cinco planes para vivirlo.»
+- **Albus como detalle del relato** (dueño, 25/12: «con personalidad, con mejores animaciones… pero tiene que ser un detalle»): 4 o 5
+  apariciones de pocos segundos, siempre reaccionando a lo que pasa en la escena. Nunca habla ni tapa el dato (`Albus` en `Doc4.tsx`).
 - **Lista propia:** `youtube.lista: "barrio-por-barrio"`. Link a la guía del barrio o a `/barrios/<barrio>`.
 - **Sin repetir** fotos de otros largos. Cada video sale solo con el sí del dueño al archivo exacto (huella).
 

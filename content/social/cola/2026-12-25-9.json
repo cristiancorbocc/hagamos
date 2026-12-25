@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-25",
+  "publishAt": "15:30",
+  "pillar": "Barrios",
+  "estilo": "papel",
+  "link": "https://www.chehagamos.com/blog/que-hacer-en-san-telmo",
+  "music": "ninguna",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "Serie «Buenos Aires, barrio por barrio», capítulo 1: San Telmo (formato 15). El dueño vio la versión con la apertura ilustrada y la aprobó el 25/12/2026 («Completamente enamorado del vídeo. Me encanta esta saga»). Va solo a YouTube: sube en el turno de las 15:30 como privado y YouTube lo hace público a las 18:00."
+  },
+  "sources": [
+    "src/places/places.ts#paseo-de-la-historieta",
+    "src/places/places.ts#mercado-san-telmo",
+    "src/places/places.ts#bar-el-federal",
+    "src/places/places.ts#parque-lezama",
+    "src/places/places.ts#museo-historico-nacional",
+    "src/places/places.ts#feria-san-telmo",
+    "remotion/moldes/piezas/youtube-03-san-telmo.md"
+  ],
+  "slides": [],
+  "youtube": {
+    "formato": "normal",
+    "lista": "barrio-por-barrio",
+    "video": "content/youtube/san-telmo-historia-y-5-planes.mp4",
+    "miniatura": "content/youtube/san-telmo-historia-y-5-planes.jpg",
+    "programar": "18:00",
+    "title": "San Telmo: la historia del barrio y 5 planes para hacer",
+    "description": "¿Por qué se fueron las familias más ricas de San Telmo? La historia del barrio más chico de Buenos Aires, dónde queda, el secreto que apareció bajo una casa de la calle Defensa y cinco planes para hacer hoy. Más planes en el barrio: https://www.chehagamos.com/yt/blog/que-hacer-en-san-telmo\n\nCapítulo 1 de «Buenos Aires, barrio por barrio».\n\n0:00 San Telmo\n0:31 Dónde queda y de dónde sale el nombre\n1:00 1816: Plaza Dorrego y la Independencia\n1:21 La Casa Mínima\n1:42 1871: la fiebre amarilla y los conventillos\n2:05 1970: así nació la feria\n2:21 1985: El Zanjón de Granados\n2:51 Plan 1: Mafalda y el Paseo de la Historieta\n3:01 Plan 2: Mercado de San Telmo\n3:12 Plan 3: Bar El Federal\n3:22 Plan 4: Parque Lezama y Museo Histórico Nacional\n3:35 Plan 5: Feria de San Telmo\n3:45 ¿Cuál es para vos?\n\nConfirmá días y horarios en la fuente oficial de cada lugar antes de salir.\n\nFuentes: Turismo de la Ciudad de Buenos Aires, Gobierno de la Ciudad, La Nación y Wikipedia.\n\nFotos (Wikimedia Commons): Army Medicine, LWY, Pablo Dodda (CC BY 2.0); FLASHPACKER TRAVELGUIDE, Gustav´s, Liam Quinn, Miguel, Ministerio de Cultura de la Nación (CC BY-SA 2.0); Banfield, Barcex, Carlos Zito, Fulviusbsas, Gelpgim22 (Sergio Moises Panei Pitrau), Irenef74, Jrivell, Laura Valerga, ogwen (CC BY-SA 3.0); Agustina micaela magnaterra, Andrzej Otrębski, Beaudroit, Josefito123, Laurent Bélanger, LeanVishno, Lucien Semenovitch, MartaVitigo, Martina1303, Mateus S. Figueiredo, Matías Profeta, Ministerio de Cultura, P.a. gargiulo, Roberto Fiadone (CC BY-SA 4.0); Hermann Luyken (CC0). Obras en dominio público: Juan Manuel Blanes, Francisco Fortuny, Casimir Carbonnier, Charles Pellegrini. Mapa: datos abiertos de la Ciudad. Música (Pixabay): «Road Adventure» y «Afro House».",
+    "sha256": "f76a0207c6cec1a94631deb446eebb64f9f8dd9b092dd6c1594ae678250009f2"
+  },
+  "facebook": {
+    "skip": true
+  },
+  "threads": {
+    "skip": true
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 1,
+    "rol": "abre"
+  }
+}

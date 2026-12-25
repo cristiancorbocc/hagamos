@@ -692,7 +692,7 @@ const DESCRIPCION_LISTA = {
 /** Listas propias de los largos, aparte de las del hilo (dueño, 25/12/2026: un mini documental por barrio los viernes,
  *  «armamos una playlist aparte»). La pieza la pide con "youtube": { "lista": "<clave>" }. */
 const LISTAS_LARGOS = /** @type {Record<string, { titulo: string, descripcion: string }>} */ ({
-  'barrio-por-barrio': { titulo: 'Buenos Aires, barrio por barrio', descripcion: 'Mini documentales de los barrios de Buenos Aires: su historia y qué hacer hoy. Un barrio nuevo cada viernes. Más en chehagamos.com' },
+  'barrio-por-barrio': { titulo: 'Buenos Aires, barrio por barrio', descripcion: 'Mini documentales de los barrios de Buenos Aires: su historia y qué hacer hoy. Un barrio nuevo cada tres días. Más en chehagamos.com' },
 });
 /** Título y descripción de la lista de una serie (null si la serie no existe).
  * @param {any} serie

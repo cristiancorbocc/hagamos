@@ -1,11 +1,14 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
-## YouTube: un mini documental por barrio, todos los viernes (25/12/2026)
+## YouTube: un mini documental por barrio, cada 3 días (25/12/2026)
 
+- **Ritmo nuevo** (dueño, 25/12, con San Telmo aprobado: «uno cada 3 días en vez de cada semana»): reemplaza los viernes y el 01/01 de La Boca. 28/12 La Boca · 31/12 Palermo · 03/01 Recoleta · 06/01 Chacarita · 09/01 Belgrano · 12/01 Barracas · 15/01 Retiro.
+- Receta y bitácora de cambios: `docs/SERIE_BARRIOS.md`.
 - Dueño: «Me gustaría que hagamos 1 por barrio todos los viernes […]. Y armamos una playlist aparte. Este subilo pero armame otros de los barrios. Tipo mini documental».
 - «5 planes gratis en Buenos Aires» queda aprobado y sale el sábado 26/12 a las 09:00: el largo del viernes 25/12 no estaba hecho.
 - Lista aparte: «Buenos Aires, barrio por barrio» (`youtube.lista: "barrio-por-barrio"`; el robot la crea con el primer video).
-- Primero San Telmo (viernes 01/01/2027): los dos videos más vistos entre los 20 últimos del canal al 25/12 son de ahí (iglesia rusa, 372; Casa Mínima, 325; el tercero, 78). Son pocas vistas: el orden se revisa con la retención de los primeros.
+- Primero San Telmo, adelantado al mismo 25/12/2026 (dueño: «Hacelo para hoy. El 1 de enero arrancamos con el segundo»); el 01/01/2027, La Boca. San Telmo abre porque los dos videos más vistos entre los 20 últimos del canal al 25/12 son de ahí (iglesia rusa, 372; Casa Mínima, 325; el tercero, 78). Son pocas vistas: el orden se revisa con la retención de los primeros.
+- Estructura (dueño, 25/12): presentación del barrio con mapa, historia y al final los planes; Albus aparece como un detalle, reaccionando a la escena. La apertura es un plano secuencia ilustrado, sin fotos, fija e igual en todos los capítulos. Reglas en `docs/REDES_MOLDES.md`.
 - Cambia lo anotado el 14/12 («guías con intención de búsqueda en vez de mini-documentales»): cada video cuenta el barrio en detalle y da 5 planes para hacer hoy (dueño: «Es para conocer más detalle de cada barrio y dar 5 planes para hacer»), con link a su guía.
 
 ## Con chicos, arriba en la portada y con el finde primero en Familia (24/12/2026, propuesta del guardián de UX; dueño: «Publicar»)
