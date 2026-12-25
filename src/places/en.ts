@@ -652,6 +652,41 @@ export const EN_PLACES: Record<string, EnPlace & { section: EnSection }> = {
       'It occupies the building of the former Bazar Inglés on Avenida de Mayo, next to Café Tortoni. It gathers more than 10,000 mates, from the 18th and 19th centuries to current designs, with yerba containers, kettles and the commercial and cultural history of yerba mate, from Indigenous peoples and the Jesuit-Guaraní missions to today.',
     tip: 'It is next to the Tortoni and a few blocks from Plaza de Mayo, so it makes an easy short outing along Avenida de Mayo. Confirm days and hours at the source.',
   },
+  'museo-mundial-del-tango': {
+    section: 'Museums',
+    why: 'The tango museum of the Academia Nacional del Tango, inside the Carlos Gardel Palace: tango history from around 1850.',
+    about:
+      'It fills much of the Carlos Gardel Palace and is the seat of the Academia Nacional del Tango. Its rooms follow the story of tango from around 1850 to today, with a record shop and tango objects. It also shows a photo exhibition by Annemarie Heinrich with figures from tango and cinema.',
+    tip: 'It is on Rivadavia, near Avenida de Mayo: pair it with Café Tortoni or a milonga. Check days and hours at the official source.',
+  },
+  'museo-nacional-del-cabildo': {
+    section: 'Museums',
+    why: 'The Cabildo, on the same spot since 1580; its museum opened in 1939 and shows the Royal Standard and the Treasury Chest.',
+    about:
+      'The building stands where the colonial administration sat, on the same site since 1580. Its museum opened to the public in 1939 and keeps documents, paintings and objects from the 17th to the 20th century. You can see the Royal Standard, the Treasury Chest and the 1801 Militia Regulations, and two touch screens show Buenos Aires in 1810 and in 2010.',
+    tip: 'It faces Plaza de Mayo: combine it with the Casa Rosada and the Cathedral in one walk. Check days and hours at the official source.',
+  },
+  'madero-tango': {
+    section: 'Bars, jazz and tango',
+    why: 'A tango and folklore dinner show in Puerto Madero, with several ticket options and an optional tango class.',
+    about:
+      'A dinner show of tango and folklore in Puerto Madero (Av. Alicia Moreau de Justo 2100). The city’s tourism page lists five ticket types, from stalls to an à-la-carte experience, each with a three-course dinner, and tickets that include a tango class with dancers from the cast.',
+    tip: 'Compare the options and buy only through the official channel; check the schedule at the source.',
+  },
+  'rojo-tango': {
+    section: 'Bars, jazz and tango',
+    why: 'A tango show in Puerto Madero, with its own dinner offer in the same venue.',
+    about:
+      'A tango show in Puerto Madero, with its own food offer in the same venue, at Martha Salotti 445. The program changes often: check it on the official site before you go.',
+    tip: 'Pair it with a walk along the Puerto Madero docks, which are already in the guide.',
+  },
+  'gala-tango': {
+    section: 'Bars, jazz and tango',
+    why: 'A traditional tango show with dinner and tango classes, right in the historic center.',
+    about:
+      'A traditional tango show with dinner and tango classes, in the heart of downtown Buenos Aires, at 5 de Julio 434 in Monserrat. The program changes often: check it on the official site before you go.',
+    tip: 'It is about five blocks from Plaza de Mayo: a good way to end a day walking the historic center with a night of tango.',
+  },
 };
 
 /** Only facts read on the official site on the check date; no prices or hours (they change). */

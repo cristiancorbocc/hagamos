@@ -4,6 +4,8 @@
 
 /** Título para buscadores por lugar (id → títulos, del más completo al más corto). */
 export const PLACE_SEO_TITLES: Readonly<Record<string, readonly string[]>> = {
+  // Nombre oficial muy largo: sin título propio, la ficha en español y la en inglés quedaban con el mismo título.
+  'museo-nacional-del-cabildo': ['El Cabildo de Buenos Aires: qué ver en el museo y cómo llegar', 'El Cabildo: cómo llegar'],
   // "rosedal de palermo" (pos. 7), "el rosedal" (32), "el rosedal buenos aires" (60)
   rosedal: ['El Rosedal de Palermo: qué ver, lagos y cómo llegar', 'El Rosedal de Palermo: cómo llegar'],
   // "mercado de san telmo" (16,3), "mercado san telmo" (26)
