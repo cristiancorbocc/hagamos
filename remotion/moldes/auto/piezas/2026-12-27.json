@@ -1,0 +1,530 @@
+{
+ "stem": "2026-12-27",
+ "molde": "de-que-barrio",
+ "tipo": "segmentos",
+ "componente": "barrio",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Scheming Weasel",
+  "archivo": "Scheming Weasel faster",
+  "credito": "Música: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-gran-rex (oficial; verificada por la curaduría el 11/12/2026: Gran Rex, clásico racionalista diseñado por Alberto Prebisch, el mismo del Obelisco; barrio San Nicolás)",
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-de-innovacion (oficial; verificada por la curaduría el 14/12/2026: Parque de Innovación, Núñez, Av. Udaondo 1053; su símbolo es Arbórea Magna, escultura de 34 metros de Nicola Costantino)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/museo-de-la-pasion-boquense (oficial; verificada por la curaduría el 08/12/2026: La Bombonera es el estadio de Boca Juniors; el museo del club cuenta su historia; barrio La Boca)",
+  "Barrios: límites oficiales de la Ciudad (remotion/moldes/datos/barrios-svg.json); el robot comprueba cada punto por coordenadas"
+ ],
+ "fotos": {
+  "r1": {
+   "file": "ID 1174 Gran Rex L0210.jpg"
+  },
+  "r2": {
+   "file": "Teatro Gran Rex Avenida Corrientes.jpg"
+  },
+  "r3": {
+   "file": "ID 1174 Gran Rex L0210.jpg"
+  },
+  "t1": {
+   "file": "Detalle focos lumínicos en ramas de Arbórea Magna de Nicola Costantino en el Parque de Innovación.Créditos Cortesía GCBA - Fotógrafo Felipe Bozzani.jpg"
+  },
+  "c1": {
+   "file": "Estadio La Bombonera.jpg"
+  },
+  "c2": {
+   "file": "La Bombonera - Buenos Aires - Argentina.jpg"
+  },
+  "c3": {
+   "file": "LaBombonera2022.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿De qué barrio es? Último domingo del finde largo y tres lugares que casi todos ubican mal."
+  },
+  {
+   "k": "c1",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Arrancamos con el Gran Rex."
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de San Nicolás: lo diseñó Alberto Prebisch, el mismo del Obelisco."
+  },
+  {
+   "k": "c2",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Ahora, el Parque de Innovación."
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Núñez. Su símbolo es Arbórea Magna, una escultura de treinta y cuatro metros."
+  },
+  {
+   "k": "c3",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Y cerramos con la Bombonera."
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de La Boca: es el estadio de Boca Juniors, con su museo."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 4,
+   "texto": "Mandáselo a quien va a errar en todas."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más juegos porteños en chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 9.6,
+  "albus": "lupa",
+  "intro": {
+   "lineas": [
+    "¿DE QUÉ BARRIO ES?",
+    "CASI TODOS LOS ERRAN"
+   ],
+   "tiempos": [
+    "@intro:De",
+    "@intro:casi"
+   ]
+  },
+  "items": [
+   {
+    "lugar": "EL GRAN REX",
+    "opciones": [
+     "BALVANERA",
+     "SAN NICOLÁS",
+     "RETIRO"
+    ],
+    "correcta": 1,
+    "geo": "San Nicolas",
+    "punto": [
+     -34.60314,
+     -58.37896
+    ],
+    "datos": [
+     "DISEÑO DE PREBISCH",
+     "EL MISMO DEL OBELISCO"
+    ],
+    "polaroid": {
+     "src": "@foto:r1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:r1"
+    },
+    "planos": [
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:r1"
+     },
+     {
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:r2"
+     },
+     {
+      "src": "@foto:r3",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:r3"
+     },
+     {
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:r2"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tClave": null,
+    "tFin": "@c2",
+    "veredicto": "VERDAD",
+    "titular": [
+     "EL GRAN REX"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "PARQUE DE INNOVACIÓN",
+    "opciones": [
+     "BELGRANO",
+     "SAAVEDRA",
+     "NÚÑEZ"
+    ],
+    "correcta": 2,
+    "geo": "Nuñez",
+    "punto": [
+     -34.54688,
+     -58.45257
+    ],
+    "datos": [
+     "ARBÓREA MAGNA",
+     "ESCULTURA DE 34 METROS"
+    ],
+    "polaroid": {
+     "src": "@foto:t1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:t1"
+    },
+    "planos": [
+     {
+      "src": "@foto:t1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:t1"
+     },
+     {
+      "src": "@foto:t1",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:t1"
+     },
+     {
+      "src": "@foto:t1",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.55
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:t1"
+     },
+     {
+      "src": "@foto:t1",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:t1"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tClave": null,
+    "tFin": "@c3",
+    "veredicto": "VERDAD",
+    "titular": [
+     "PARQUE DE INNOVACIÓN"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "LA BOMBONERA",
+    "opciones": [
+     "LA BOCA",
+     "BARRACAS",
+     "PUERTO MADERO"
+    ],
+    "correcta": 0,
+    "geo": "La Boca",
+    "punto": [
+     -34.63552,
+     -58.36492
+    ],
+    "datos": [
+     "ESTADIO DE BOCA JUNIORS",
+     "Y SU MUSEO"
+    ],
+    "polaroid": {
+     "src": "@foto:c1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:c1"
+    },
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:c2"
+     },
+     {
+      "src": "@foto:c3",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:c3"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:c2"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tClave": null,
+    "tFin": "@fin",
+    "veredicto": "VERDAD",
+    "titular": [
+     "LA BOMBONERA"
+    ],
+    "prueba": "colores"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN VA A ERRAR"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más juegos",
+    "porteños"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Último domingo del finde largo: te muestro tres lugares que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "minBeats": 3,
+     "texto": "Arrancamos con el Gran Rex, sobre la avenida Corrientes."
+    },
+    {
+     "k": "v1",
+     "minBeats": 5,
+     "texto": "Es de San Nicolás, y lo diseñó Alberto Prebisch, el mismo del Obelisco."
+    },
+    {
+     "k": "c2",
+     "minBeats": 3,
+     "texto": "Ahora, el Parque de Innovación."
+    },
+    {
+     "k": "v2",
+     "minBeats": 5,
+     "texto": "Es de Núñez, y su símbolo es Arbórea Magna, una escultura de treinta y cuatro metros."
+    },
+    {
+     "k": "c3",
+     "minBeats": 3,
+     "texto": "Y cerramos con la Bombonera."
+    },
+    {
+     "k": "v3",
+     "minBeats": 5,
+     "texto": "Es de La Boca: es el estadio de Boca Juniors, con su museo."
+    },
+    {
+     "k": "fin",
+     "minBeats": 2,
+     "texto": "Mandáselo a quien va a errar en todas."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Y vos, cuántas acertaste? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Último domingo del finde largo y tres lugares que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "texto": "Arrancamos con el Gran Rex, el teatro de la avenida Corrientes."
+    },
+    {
+     "k": "v1",
+     "texto": "Es de San Nicolás, y es un clásico racionalista que diseñó Alberto Prebisch, el mismo del Obelisco."
+    },
+    {
+     "k": "c2",
+     "texto": "Ahora, el Parque de Innovación."
+    },
+    {
+     "k": "v2",
+     "texto": "Es de Núñez, y su símbolo es Arbórea Magna, una escultura de treinta y cuatro metros que se ilumina de noche."
+    },
+    {
+     "k": "c3",
+     "texto": "Y cerramos con la Bombonera."
+    },
+    {
+     "k": "v3",
+     "texto": "Es de La Boca: es el estadio de Boca Juniors, y el museo del club cuenta su historia."
+    },
+    {
+     "k": "fin",
+     "minBeats": 3,
+     "texto": "Mandáselo a quien va a errar en todas y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más juegos porteños en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

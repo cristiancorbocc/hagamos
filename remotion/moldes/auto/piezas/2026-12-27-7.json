@@ -1,0 +1,405 @@
+{
+ "stem": "2026-12-27-7",
+ "molde": "barrio-que-no",
+ "tipo": "segmentos",
+ "componente": "rincon",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Jet Fueled Vixen",
+  "credito": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "rincon": {
+  "centro": [
+   -34.62486,
+   -58.42634
+  ]
+ },
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/biblioteca-miguel-cane (oficial, leída 25/12/2026: Biblioteca Miguel Cané, Carlos Calvo 4319, abierta en 1927 como la primera biblioteca municipal de la Ciudad; Jorge Luis Borges trabajó ahí como bibliotecario de 1937 a 1946; en la planta alta, el Espacio Borges con su estudio, su escritorio y su máquina de escribir conservados; el barrio, Boedo, se comprobó por coordenadas con los límites oficiales de la Ciudad y OpenStreetMap)",
+  "https://buenosaires.gob.ar/gcaba_historico/biblioteca-miguel-cane (oficial, leída 25/12/2026: Carlos Calvo 4319; Borges trabajó ahí como catalogador; en la parte alta, el Espacio Borges con una muestra dedicada al escritor; planta baja con dos salas de lectura)",
+  "https://www.openstreetmap.org/ (calles de la manzana: Estados Unidos al norte, Muñiz al este, Avenida Carlos Calvo al sur y Avenida La Plata al oeste; la biblioteca queda en Carlos Calvo 4319, Boedo, ODbL)"
+ ],
+ "fotos": {
+  "i1": {
+   "file": "Biblioteca Miguel Cané, Buenos Aires.jpg"
+  },
+  "i2": {
+   "file": "Biblioteca Miguel Cané 05.jpg"
+  },
+  "i3": {
+   "file": "Biblioteca Miguel Cané 02.jpg"
+  },
+  "i4": {
+   "file": "Biblioteca Miguel Cané 03.jpg"
+  },
+  "i5": {
+   "file": "Biblioteca Miguel Cané 04.jpg"
+  },
+  "p1": {
+   "file": "Despacho de Jorge Luis Borges en la Biblioteca Miguel Cané.jpg"
+  },
+  "p2": {
+   "file": "Biblioteca Miguel Cané 18.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "a",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.35,
+   "texto": "¿Borges laburó acá? Sí. En la Biblioteca Miguel Cané, en Boedo."
+  },
+  {
+   "k": "b",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Es la Biblioteca Miguel Cané, en Carlos Calvo 4319: la primera biblioteca municipal de la Ciudad."
+  },
+  {
+   "k": "c",
+   "gap": 1.0,
+   "minBeats": 8,
+   "texto": "La vas a encontrar en la manzana que forman Estados Unidos, Muñiz, Carlos Calvo y Avenida La Plata."
+  },
+  {
+   "k": "d",
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Desde 1937 y hasta 1946, Jorge Luis Borges trabajó ahí como bibliotecario."
+  },
+  {
+   "k": "e",
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Y en la planta alta, el Espacio Borges conserva su escritorio y su máquina de escribir."
+  },
+  {
+   "k": "f",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y mandáselo a quien lee a Borges."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más rincones así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@c",
+ "corte": {
+  "albus": "lupa",
+  "gancho": {
+   "pregunta": [
+    "¿BORGES",
+    "LABURÓ ACÁ?"
+   ],
+   "tNo": "@a:Sí",
+   "tLugar": "@a:Boedo",
+   "lugar": "ES BOEDO",
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.9
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "nombre": {
+   "t": "@b",
+   "tTitulo": "@b:Biblioteca",
+   "titulo": [
+    "BIBLIOTECA",
+    "MIGUEL CANÉ"
+   ],
+   "tChip": "@b:primera",
+   "chip": [
+    "PRIMERA",
+    "MUNICIPAL"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.9
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.45,
+      "y": 0.4,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.37,
+      "w": 0.42
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i4",
+     "a": {
+      "x": 0.55,
+      "y": 0.35,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.31999999999999995,
+      "w": 0.62
+     },
+     "credito": "@credito:i4"
+    }
+   ]
+  },
+  "mapa": {
+   "t": "@c",
+   "rotulo": "BIBLIOTECA",
+   "tLleno": "@c:Plata+0.5",
+   "calles": [
+    {
+     "n": "Estados Unidos",
+     "label": [
+      "ESTADOS UNIDOS"
+     ],
+     "en": "@c:Estados",
+     "lado": "n"
+    },
+    {
+     "n": "Muñiz",
+     "label": [
+      "MUÑIZ"
+     ],
+     "en": "@c:Muñiz",
+     "lado": "e"
+    },
+    {
+     "n": "Avenida Carlos Calvo",
+     "label": [
+      "CARLOS CALVO"
+     ],
+     "en": "@c:Calvo",
+     "lado": "s"
+    },
+    {
+     "n": "Avenida La Plata",
+     "label": [
+      "LA PLATA"
+     ],
+     "en": "@c:Plata",
+     "lado": "o"
+    }
+   ]
+  },
+  "prot": {
+   "t": "@d",
+   "tAnio": "@d:1937",
+   "anio": "1937",
+   "tSello": "@d:Borges",
+   "sello": [
+    "TRABAJÓ ACÁ",
+    "JORGE LUIS",
+    "BORGES"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i5",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i5"
+    },
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.5,
+      "y": 0.30000000000000004,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:i3"
+    }
+   ]
+  },
+  "cerca": {
+   "t": "@e",
+   "tChip": "@e:planta",
+   "chip": "PLANTA ALTA",
+   "tTitulo": "@e:escritorio",
+   "titulo": [
+    "ESCRITORIO",
+    "DE BORGES"
+   ],
+   "planos": [
+    {
+     "src": "@foto:p1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:p1"
+    },
+    {
+     "src": "@foto:p2",
+     "a": {
+      "x": 0.5,
+      "y": 0.30000000000000004,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:p2"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@f",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO A QUIEN",
+    "LEE A BORGES"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más rincones así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Borges laburó acá? Sí. En la Biblioteca Miguel Cané, en Boedo."
+    },
+    {
+     "k": "b",
+     "minBeats": 5,
+     "texto": "Es la Biblioteca Miguel Cané, en Carlos Calvo 4319: la primera biblioteca municipal de la Ciudad."
+    },
+    {
+     "k": "c",
+     "minBeats": 6,
+     "gap": 0.7,
+     "texto": "La vas a encontrar en la manzana que forman Estados Unidos, Muñiz, Carlos Calvo y Avenida La Plata."
+    },
+    {
+     "k": "d",
+     "minBeats": 4,
+     "texto": "Desde 1937 y hasta 1946, Jorge Luis Borges trabajó ahí como bibliotecario."
+    },
+    {
+     "k": "e",
+     "minBeats": 4,
+     "texto": "Y en la planta alta, el Espacio Borges conserva su escritorio y su máquina de escribir."
+    },
+    {
+     "k": "f",
+     "minBeats": 3,
+     "texto": "Guardalo y mandáselo a quien lee a Borges."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Viste dónde laburó Borges? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Borges laburó acá? Sí. En la Biblioteca Miguel Cané, en Boedo."
+    },
+    {
+     "k": "b",
+     "texto": "Es la Biblioteca Miguel Cané, en Carlos Calvo 4319: la primera biblioteca municipal de la Ciudad."
+    },
+    {
+     "k": "c",
+     "texto": "La vas a encontrar en la manzana que forman Estados Unidos, Muñiz, Carlos Calvo y Avenida La Plata."
+    },
+    {
+     "k": "d",
+     "texto": "Desde 1937 y hasta 1946, Jorge Luis Borges trabajó ahí como bibliotecario, en pleno Boedo."
+    },
+    {
+     "k": "e",
+     "texto": "Y en la planta alta, el Espacio Borges conserva su escritorio y su máquina de escribir."
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo, mandáselo a quien lee a Borges y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más rincones así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

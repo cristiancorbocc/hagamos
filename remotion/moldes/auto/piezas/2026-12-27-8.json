@@ -1,0 +1,433 @@
+{
+ "stem": "2026-12-27-8",
+ "molde": "sin-sufrir",
+ "tipo": "segmentos",
+ "componente": "guia",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Prelude and Action",
+  "credito": "Música: «Prelude and Action», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos (oficial, leída por la curaduría el 14/12/2026 y verificada en el repo: la Plaza Lavalle, entre Talcahuano y Viamonte, frente al Palacio de Tribunales, en San Nicolás, figura en la lista oficial de espacios públicos con calistenia, cancha de fútbol tenis y mesas de teqball; el patio de juegos incluye hamacas con forma de bailarinas)"
+ ],
+ "fotos": {
+  "tri": {
+   "file": "Palacio de Justicia de la Nación 01.jpg"
+  },
+  "pla": {
+   "file": "Plaza Lavalle - 2023.jpg"
+  },
+  "pl2": {
+   "file": "Plaza Lavalle.JPG"
+  },
+  "aer": {
+   "file": "Vista aérea Palacio Tribunales, Teatro Colón, Plaza Lavalle.jpg"
+  },
+  "esq": {
+   "file": "Esquina de plaza lavalle, sobre calle libertador.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.3,
+   "texto": "¿Domingo a la noche y mañana se labura? Cerrá el finde largo en la Plaza Lavalle, en San Nicolás, frente al Palacio de Tribunales."
+  },
+  {
+   "k": "uno",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Uno: llegá a Talcahuano y Viamonte, en pleno centro, y buscá la plaza frente al Palacio de Tribunales."
+  },
+  {
+   "k": "dos",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Dos: según la Ciudad, ahí hay una cancha de fútbol tenis y mesas de teqball para jugar un rato."
+  },
+  {
+   "k": "tres",
+   "gap": 0.35,
+   "minBeats": 7,
+   "texto": "Tres: si querés moverte, también tiene un sector de calistenia al aire libre."
+  },
+  {
+   "k": "yapa",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Y de yapa, el patio de juegos tiene hamacas con forma de bailarinas."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Confirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en el centro no hay dónde parar."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dos",
+ "corte": {
+  "albus": "senala",
+  "gancho": {
+   "tema": "PLAZA LAVALLE",
+   "lineas": [
+    {
+     "t": "DOMINGO",
+     "en": 0
+    },
+    {
+     "t": "MAÑANA SE LABURA",
+     "en": "@intro:labura"
+    }
+   ],
+   "tError": "@intro:Lavalle",
+   "sello": [
+    "FRENTE A",
+    "TRIBUNALES"
+   ],
+   "planos": [
+    {
+     "src": "@foto:aer",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     },
+     "credito": "@credito:aer"
+    },
+    {
+     "src": "@foto:pla",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     },
+     "credito": "@credito:pla"
+    },
+    {
+     "src": "@foto:tri",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     },
+     "credito": "@credito:tri"
+    }
+   ]
+  },
+  "pasos": [
+   {
+    "n": "1",
+    "t": "@uno",
+    "titulo": [
+     "FRENTE A",
+     "TRIBUNALES"
+    ],
+    "tTitulo": "@uno:Tribunales",
+    "chips": [
+     {
+      "t": "TALCAHUANO",
+      "en": "@uno:Talcahuano"
+     },
+     {
+      "t": "VIAMONTE",
+      "en": "@uno:Viamonte"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:tri",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.5
+      },
+      "credito": "@credito:tri"
+     },
+     {
+      "src": "@foto:esq",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.45,
+       "w": 0.66
+      },
+      "credito": "@credito:esq"
+     }
+    ],
+    "resumen": "FRENTE A TRIBUNALES"
+   },
+   {
+    "n": "2",
+    "t": "@dos",
+    "titulo": [
+     "FÚTBOL TENIS",
+     "Y TEQBALL"
+    ],
+    "tTitulo": "@dos:cancha",
+    "chips": [
+     {
+      "t": "FÚTBOL TENIS",
+      "en": "@dos:tenis"
+     },
+     {
+      "t": "TEQBALL",
+      "en": "@dos:teqball"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:pl2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.5
+      },
+      "credito": "@credito:pl2"
+     },
+     {
+      "src": "@foto:pla",
+      "a": {
+       "x": 0.45,
+       "y": 0.4,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.37,
+       "w": 0.42
+      },
+      "credito": "@credito:pla"
+     }
+    ],
+    "resumen": "FÚTBOL TENIS Y TEQBALL"
+   },
+   {
+    "n": "3",
+    "t": "@tres",
+    "titulo": [
+     "CALISTENIA",
+     "AL AIRE LIBRE"
+    ],
+    "tTitulo": "@tres:calistenia",
+    "chips": [
+     {
+      "t": "CALISTENIA",
+      "en": "@tres:calistenia"
+     },
+     {
+      "t": "AIRE LIBRE",
+      "en": "@tres:aire"
+     }
+    ],
+    "planos": [
+     {
+      "src": "@foto:pla",
+      "a": {
+       "x": 0.82,
+       "y": 0.5,
+       "w": 0.36
+      },
+      "b": {
+       "x": 0.83,
+       "y": 0.46,
+       "w": 0.31
+      },
+      "credito": "@credito:pla"
+     },
+     {
+      "src": "@foto:pl2",
+      "a": {
+       "x": 0.36,
+       "y": 0.5,
+       "w": 0.42
+      },
+      "b": {
+       "x": 0.36,
+       "y": 0.48,
+       "w": 0.36
+      },
+      "credito": "@credito:pl2"
+     }
+    ],
+    "resumen": "CALISTENIA"
+   }
+  ],
+  "yapa": {
+   "n": "DE YAPA",
+   "t": "@yapa",
+   "titulo": [
+    "HAMACAS DE",
+    "BAILARINAS"
+   ],
+   "tTitulo": "@yapa:bailarinas",
+   "chips": [
+    {
+     "t": "PATIO DE JUEGOS",
+     "en": "@yapa:juegos"
+    },
+    {
+     "t": "BAILARINAS",
+     "en": "@yapa:bailarinas"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:aer",
+     "a": {
+      "x": 0.78,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.72,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:aer"
+    },
+    {
+     "src": "@foto:esq",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:esq"
+    }
+   ],
+   "resumen": "HAMACAS DE BAILARINAS"
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "CONFIRMÁ EL HORARIO",
+    "MANDÁSELO A QUIEN",
+    "NO CREE EN EL CENTRO"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Domingo a la noche y mañana se labura? En la Plaza Lavalle, en San Nicolás, frente al Palacio de Tribunales, el finde largo se cierra jugando al fútbol tenis."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: llegá a Talcahuano y Viamonte, en pleno centro, y buscá la plaza frente al Palacio de Tribunales."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: según la Ciudad, ahí hay una cancha de fútbol tenis y mesas de teqball para jugar un rato."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: si querés moverte, también tiene un sector de calistenia al aire libre."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, el patio de juegos tiene hamacas con forma de bailarinas."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá el horario antes de ir. ¿A quién desafiás al teqball?"
+    },
+    {
+     "k": "cierre",
+     "texto": "Y así se cierra el finde en la Plaza Lavalle. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Buscás plan tranquilo para un domingo a la noche de finde largo en Buenos Aires? Cerralo en la Plaza Lavalle, en San Nicolás, frente al Palacio de Tribunales, una plaza céntrica con deporte y juegos."
+    },
+    {
+     "k": "uno",
+     "texto": "Uno: llegá a Talcahuano y Viamonte, en pleno centro, y buscá la plaza frente al Palacio de Tribunales."
+    },
+    {
+     "k": "dos",
+     "texto": "Dos: según la lista oficial de la Ciudad, ahí hay una cancha de fútbol tenis y mesas de teqball para jugar un rato."
+    },
+    {
+     "k": "tres",
+     "texto": "Tres: si querés moverte, también tiene un sector de calistenia al aire libre."
+    },
+    {
+     "k": "yapa",
+     "texto": "Y de yapa, el patio de juegos de la Plaza Lavalle tiene hamacas con forma de bailarinas."
+    },
+    {
+     "k": "fin",
+     "texto": "Confirmá el horario antes de ir. Guardalo para el próximo finde y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más planes así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

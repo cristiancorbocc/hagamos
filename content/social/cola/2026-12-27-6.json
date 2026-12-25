@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "publishAt": "15:30",
+  "pillar": "Agenda",
+  "molde": "se-termina",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "3 planes gratis que se terminan en diciembre en Buenos Aires #Shorts",
+    "description": "Domingo 27: Le Wazzou polygame, cine africano en el Museo del Cine (La Boca). Lunes 28: Milonga de Campeones en la Casa de la Cultura. Martes 29: taller Leer y escribir la vida en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/agenda/fin-de-ano",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "Molde «Se termina»: 3 planes gratis que se terminan entre el 27 y el 29 de diciembre (Le Wazzou polygame, Milonga de Campeones y Leer y escribir la vida).",
+    "musica": "Música: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://linda.buenosaires.gob.ar/eventos/le-wazzou-polygame-de-oumarou-ganda-0",
+    "https://linda.buenosaires.gob.ar/eventos/milonga-de-campeones",
+    "https://linda.buenosaires.gob.ar/eventos/leer-y-escribir-la-vida"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis que se terminan",
+      "subtitle": "Del 27 al 29 de diciembre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Se te termina el finde largo y no sabés adónde ir? Tres planes gratis que se terminan en diciembre.\n\nDomingo 27, 18 h: Le Wazzou polygame, de Oumarou Ganda, cine africano poco visto, en el Museo del Cine (La Boca).\nLunes 28, 18 h: Milonga de Campeones, con clase de tango y pista abierta, en la Casa de la Cultura (Avenida de Mayo).\nMartes 29, 18 h: taller Leer y escribir la vida, en la Casa de la Cultura.\n\nGuardalo y contame a cuál vas. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres planes gratis que se terminan en diciembre: Le Wazzou polygame en el Museo del Cine (domingo 27, 18 h), la Milonga de Campeones en la Casa de la Cultura (lunes 28, 18 h) y el taller Leer y escribir la vida, también en la Casa de la Cultura (martes 29, 18 h). Contame a cuál vas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis que se terminan",
+    "caption": "3 planes gratis que se terminan en diciembre. Guardalo. Más planes: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 5,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-25"
+  }
+}

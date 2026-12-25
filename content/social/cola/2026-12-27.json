@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "publishAt": "12:30",
+  "pillar": "Historia y datos",
+  "molde": "de-que-barrio",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿De qué barrio es el Gran Rex? 3 lugares que casi todos erran #Shorts",
+    "description": "Tres lugares porteños que casi todos ubican mal: el Gran Rex (San Nicolás), el Parque de Innovación (Núñez) y la Bombonera (La Boca). Mandáselo a quien va a errar en todas. https://www.chehagamos.com/juegos\n\nMúsica: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #barriosporteños #porteños"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "Molde «¿De qué barrio es?»: Gran Rex, Parque de Innovación y Bombonera, tres lugares que casi todos ubican mal.",
+    "musica": "Música: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/teatro-gran-rex",
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-de-innovacion",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/museo-de-la-pasion-boquense"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿De qué barrio es?",
+      "subtitle": "Gran Rex, Parque de Innovación y Bombonera"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿En qué barrio está el Gran Rex? ¿Y el Parque de Innovación? ¿Y la Bombonera?\n\n1. Gran Rex: San Nicolás. Lo diseñó Alberto Prebisch, el mismo del Obelisco.\n2. Parque de Innovación: Núñez. Su símbolo es Arbórea Magna, una escultura de 34 metros.\n3. La Bombonera: La Boca, el estadio de Boca Juniors y su museo.\n\nÚltimo domingo del finde largo: mandáselo a quien va a errar en todas. Más juegos: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #barriosporteños #porteños"
+  },
+  "facebook": {
+    "text": "¿En qué barrio está el Gran Rex? En San Nicolás. ¿Y el Parque de Innovación? En Núñez. ¿Y la Bombonera? En La Boca. Último domingo del finde largo: mandáselo a quien va a errar en todas. ¿Cuántas acertaste? https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿De qué barrio es? Casi todos lo erran",
+    "caption": "¿De qué barrio es el Gran Rex? ¿Y la Bombonera? Contá cuántos errás. Más juegos: link en el perfil. #buenosaires #barriosporteños #porteños\n\nMúsica: «Scheming Weasel», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 2,
+    "total": 5,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-25"
+  }
+}

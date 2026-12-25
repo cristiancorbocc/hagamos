@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-27",
+  "publishAt": "18:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Borges laburó acá? Sí: la Biblioteca Miguel Cané, en Boedo #Shorts",
+    "description": "La Biblioteca Miguel Cané (Carlos Calvo 4319, Boedo) es la primera biblioteca municipal de la Ciudad. Jorge Luis Borges trabajó ahí como bibliotecario de 1937 a 1946 y, en la planta alta, el Espacio Borges conserva su escritorio y su máquina de escribir. https://www.chehagamos.com/barrios/boedo\n\nMúsica: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #boedo #borges"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/barrios/boedo",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "Molde «El barrio que no te contaron»: la Biblioteca Miguel Cané, en Boedo, donde trabajó Borges, con el mapa de su manzana.",
+    "musica": "Música: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/biblioteca-miguel-cane",
+    "https://buenosaires.gob.ar/gcaba_historico/biblioteca-miguel-cane"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Borges laburó acá?",
+      "subtitle": "Sí. Es Boedo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Borges laburó acá? Sí. En la Biblioteca Miguel Cané, en Boedo.\n\nQueda en Carlos Calvo 4319 y es la primera biblioteca municipal de la Ciudad. Desde 1937 y hasta 1946, Jorge Luis Borges trabajó ahí como bibliotecario; en la planta alta, el Espacio Borges conserva su escritorio y su máquina de escribir.\n\nGuardalo y mandáselo a quien lee a Borges. Más rincones así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #boedo #borges"
+  },
+  "facebook": {
+    "text": "¿Borges laburó acá? Sí: en la Biblioteca Miguel Cané, en Boedo (Carlos Calvo 4319), la primera biblioteca municipal de la Ciudad. Entre 1937 y 1946 trabajó ahí como bibliotecario y hoy, en la planta alta, el Espacio Borges conserva su escritorio y su máquina de escribir. ¿La conocías? Boedo en el sitio: https://www.chehagamos.com/barrios/boedo"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Borges laburó acá? Sí. Es Boedo",
+    "caption": "¿Borges laburó acá? Sí: en la Biblioteca Miguel Cané, en Boedo. ¿La conocías? Link en el perfil: más rincones. #buenosaires #boedo #borges\n\nMúsica: «Jet Fueled Vixen», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 3,
+    "total": 5,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-25"
+  }
+}

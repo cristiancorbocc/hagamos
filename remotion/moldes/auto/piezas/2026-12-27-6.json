@@ -1,0 +1,340 @@
+{
+ "stem": "2026-12-27-6",
+ "molde": "se-termina",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Disco Con Tutti",
+  "credito": "Música: «Disco Con Tutti», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://linda.buenosaires.gob.ar/eventos/le-wazzou-polygame-de-oumarou-ganda-0 (oficial, verificada por la curaduría el 21/12/2026: domingo 27 de diciembre a las 18 h en el Museo del Cine Pablo Ducrós Hicken, Agustín R. Caffarena 51, La Boca; película de Oumarou Ganda, un hombre vuelve de La Meca y quiere sumar una segunda esposa; entrada libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/milonga-de-campeones (oficial, verificada por la curaduría el 21/12/2026: lunes 28 de diciembre a las 18 h en la Casa de la Cultura, Av. de Mayo 575; clase de tango, pista abierta y exhibiciones, para todos los niveles; entrada libre y gratuita, sujeta a capacidad)",
+  "https://linda.buenosaires.gob.ar/eventos/leer-y-escribir-la-vida (oficial, verificada por la curaduría el 21/12/2026: martes 29 de diciembre a las 18 h en la Casa de la Cultura, Av. de Mayo 575; encuentro para leer, conversar y, si querés, escribir algo propio; entrada gratuita sujeta a capacidad, sin inscripción previa)"
+ ],
+ "cierre": "Contame a cuál vas. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "QUE SE TERMINAN"
+  ],
+  "en": [
+   "Tres",
+   "terminan"
+  ],
+  "sello": "GRATIS",
+  "enSello": "diciembre",
+  "fecha": "SE TERMINAN · 27 AL 29 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Domingo",
+   "Lunes",
+   "Martes"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Contame",
+   "a cuál vas"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "mc1": {
+   "file": "Museo del Cine argentino 01.jpg"
+  },
+  "mc2": {
+   "file": "Museo del Cine argentino 02.jpg"
+  },
+  "mi1": {
+   "file": "Bailarines de Tango en San Telmo.JPG"
+  },
+  "mi2": {
+   "file": "Bailarines de Tango12345.jpg"
+  },
+  "ct1": {
+   "file": "Avenida de Mayo estatua La Prensa.jpg"
+  },
+  "ct2": {
+   "file": "Av. de Mayo.JPG"
+  }
+ },
+ "dias": [
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "27",
+   "lugar": "Museo / del Cine",
+   "barrio": "La Boca",
+   "que": "Cine africano",
+   "punto": [
+    -34.62918,
+    -58.35661
+   ],
+   "claves": [
+    "Wazzou",
+    "cine"
+   ],
+   "evento": "cur-le-wazzou-polygame-museo-del-cine-2026",
+   "planos": [
+    {
+     "foto": "mc1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "mc2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "mc1",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  },
+  {
+   "dia": "LUNES",
+   "corto": "LUN",
+   "num": "28",
+   "lugar": "Casa de la / Cultura",
+   "barrio": "Monserrat",
+   "que": "Milonga y tango",
+   "punto": [
+    -34.60843,
+    -58.37442
+   ],
+   "claves": [
+    "Milonga",
+    "tango"
+   ],
+   "evento": "cur-milonga-de-campeones-casa-de-la-cultura-28-dic-2026",
+   "planos": [
+    {
+     "foto": "mi1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ct1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "mi2",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "29",
+   "lugar": "Casa de la / Cultura",
+   "barrio": "Monserrat",
+   "que": "Taller de lectura",
+   "punto": [
+    -34.60843,
+    -58.37442
+   ],
+   "claves": [
+    "Leer",
+    "taller"
+   ],
+   "evento": "cur-leer-y-escribir-la-vida-29-dic-2026",
+   "planos": [
+    {
+     "foto": "ct1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ct2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "ct1",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Se te termina el finde largo y no sabés adónde ir? Acá van tres planes gratis que se terminan en diciembre."
+  },
+  {
+   "k": "sab",
+   "texto": "Hoy domingo, a las seis de la tarde, el Museo del Cine, en La Boca, pasa Le Wazzou polygame, de Oumarou Ganda: cine africano poco visto."
+  },
+  {
+   "k": "dom",
+   "texto": "Mañana lunes, a las seis, la Milonga de Campeones en la Casa de la Cultura, en la Avenida de Mayo: clase de tango, pista abierta y exhibiciones."
+  },
+  {
+   "k": "mar",
+   "texto": "Y el martes, a las seis de la tarde, en la misma Casa de la Cultura, un taller para leer la vida, conversar y, si querés, escribir algo propio."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres son gratis y tienen fecha."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
+  }
+ ],
+ "etiqueta": "GRATIS",
+ "total": [
+  "DESPUÉS",
+  "YA FUE"
+ ],
+ "remate": "LOS 3, GRATIS",
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Se te termina el finde largo y no sabés adónde ir? Tres planes gratis se terminan en diciembre."
+    },
+    {
+     "k": "sab",
+     "texto": "Hoy domingo, a las seis de la tarde, el Museo del Cine, en La Boca, pasa Le Wazzou polygame, de Oumarou Ganda: cine africano que casi no se ve."
+    },
+    {
+     "k": "dom",
+     "texto": "Mañana lunes, a las seis, la Casa de la Cultura, en la Avenida de Mayo, arma la Milonga de Campeones: clase de tango y pista abierta."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el martes, a las seis de la tarde, en esa misma Casa de la Cultura, un taller para leer, conversar y escribir algo propio, sin pagar entrada."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires cuando se termina el finde largo? Acá van tres planes que se terminan en diciembre."
+    },
+    {
+     "k": "sab",
+     "texto": "Hoy domingo, a las seis de la tarde, el Museo del Cine Pablo Ducrós Hicken, en La Boca, pasa Le Wazzou polygame, de Oumarou Ganda: un hombre vuelve de La Meca y quiere sumar una segunda esposa. Cine africano poco visto."
+    },
+    {
+     "k": "dom",
+     "texto": "Mañana lunes, a las seis de la tarde, la Casa de la Cultura, en la Avenida de Mayo, tiene la Milonga de Campeones: clase de tango, pista abierta y exhibiciones, para todos los niveles. La entrada es libre, sujeta a capacidad."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el martes, a las seis de la tarde, en esa misma Casa de la Cultura, hay un encuentro para leer, conversar y, si querés, escribir algo propio, sin inscripción previa."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres son gratis y tienen fecha."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine y suscribite."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-27",
+  "publishAt": "20:30",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Plaza Lavalle, San Nicolás: fútbol tenis, teqball y calistenia #Shorts",
+    "description": "Cómo cerrar el finde largo en la Plaza Lavalle, en San Nicolás, frente al Palacio de Tribunales: cancha de fútbol tenis, mesas de teqball, calistenia y un patio de juegos con hamacas con forma de bailarinas, según la Ciudad. Confirmá el horario antes de ir. https://www.chehagamos.com/lugares/plaza-lavalle\n\nMúsica: «Prelude and Action», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #sannicolas #paseos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/lugares/plaza-lavalle",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "Molde «Sin sufrir»: cómo cerrar el finde largo en la Plaza Lavalle, en San Nicolás, en tres pasos y una yapa.",
+    "musica": "Música: «Prelude and Action», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://buenosaires.gob.ar/noticias/crece-la-oferta-deportiva-en-los-espacios-publicos-portenos"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Plaza Lavalle sin sufrir",
+      "subtitle": "San Nicolás"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Domingo a la noche y mañana se labura? Cerrá el finde en la Plaza Lavalle, San Nicolás, frente a Tribunales.\n\n1. Llegá a Talcahuano y Viamonte, en pleno centro.\n2. Según la Ciudad, hay cancha de fútbol tenis y mesas de teqball.\n3. Sumá el sector de calistenia al aire libre.\nDe yapa: el patio de juegos tiene hamacas con forma de bailarinas.\n\nConfirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en el centro no hay dónde parar. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Prelude and Action», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #sannicolas #paseos"
+  },
+  "facebook": {
+    "text": "¿Domingo a la noche y mañana se labura? La Plaza Lavalle, en San Nicolás, frente al Palacio de Tribunales, tiene cancha de fútbol tenis, mesas de teqball, calistenia y un patio de juegos con hamacas con forma de bailarinas, según la Ciudad. Confirmá el horario antes de ir. ¿A quién desafiás al teqball? https://www.chehagamos.com/lugares/plaza-lavalle\n\nMúsica: «Prelude and Action», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Plaza Lavalle sin sufrir",
+    "caption": "¿Sabías que la Plaza Lavalle, frente a Tribunales, tiene teqball y fútbol tenis? Confirmá el horario. ¿A quién desafiás?\nMás planes: link en el perfil. #buenosaires #sannicolas #paseos\n\nMúsica: «Prelude and Action», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 5,
+    "total": 6,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-25"
+  }
+}

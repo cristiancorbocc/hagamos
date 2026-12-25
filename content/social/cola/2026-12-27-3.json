@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "publishAt": "08:00",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Puente Transbordador Nicolás Avellaneda, en La Boca, en números: 112 años #Shorts",
+    "description": "El Puente Transbordador Nicolás Avellaneda, en La Boca, se inauguró en 1914: tiene 112 años. Dejó de funcionar en 1960, volvió a abrir al público en 2023 con viajes para 25 personas y es Monumento Histórico Nacional. https://www.chehagamos.com/barrios/la-boca\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #laboca #datos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/barrios/la-boca",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-25",
+    "que": "Molde «La ciudad en números»: el Puente Transbordador Nicolás Avellaneda, en La Boca, con sus 112 años, sus tres fechas clave y su estructura de hierro.",
+    "musica": "Música: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/puente-transbordador",
+    "https://buenosaires.gob.ar/noticias/historias-de-mi-comuna-puente-nicolas-avellaneda",
+    "https://www.argentina.gob.ar/noticias/tras-su-apertura-al-publico-en-enero-se-realizan-actividades-culturales-por-el-109deg"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "El Puente Transbordador en números",
+      "subtitle": "La Boca"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años!\n\nLo inauguró el Ferrocarril del Sud en 1914, dejó de funcionar en 1960 y en 2023 volvió a abrir al público, con viajes para 25 personas. Es una colosal estructura de hierro y Monumento Histórico Nacional.\n\n¿Lo viste de cerca alguna vez? Contanos en los comentarios. Más datos así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #laboca #datos"
+  },
+  "facebook": {
+    "text": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años! Lo inauguraron en 1914, dejó de funcionar en 1960 y en 2023 volvió a abrir al público. Es Monumento Histórico Nacional. ¿Lo viste de cerca alguna vez? La Boca en el sitio: https://www.chehagamos.com/barrios/la-boca"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "El Puente Transbordador en números",
+    "caption": "Puente Transbordador, La Boca: 112 años y 3 fechas clave. ¿Lo viste de cerca? Guardalo. Más datos: link en el perfil. #buenosaires #laboca #datos\n\nMúsica: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "finde-en-caba",
+    "nombre": "Finde en CABA",
+    "posicion": 1,
+    "total": 5,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "domingo",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": true,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": false,
+    "clima_caba": null,
+    "mood_calendario": "finde-largo",
+    "angulo": "Último día del finde largo: mañana se vuelve a trabajar. Plan tranquilo, de día y cerca, para cerrar el finde sin trasnochar.",
+    "serie": "finde-en-caba"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-25"
+  }
+}

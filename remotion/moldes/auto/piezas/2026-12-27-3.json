@@ -1,0 +1,367 @@
+{
+ "stem": "2026-12-27-3",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Hyperfun",
+  "credito": "Música: «Hyperfun», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/puente-transbordador (oficial, leída 25/12/2026: el puente viejo se inauguró en 1914; es Monumento Histórico Nacional; colosal estructura de hierro)",
+  "https://buenosaires.gob.ar/noticias/historias-de-mi-comuna-puente-nicolas-avellaneda (oficial, leída 25/12/2026: inauguración en 1914; dejó de funcionar en 1960; plataforma móvil cargada de peatones, coches o tranvías)",
+  "https://www.argentina.gob.ar/noticias/tras-su-apertura-al-publico-en-enero-se-realizan-actividades-culturales-por-el-109deg (oficial, leída 25/12/2026: inaugurado en 1914 por el Ferrocarril del Sud; volvió a abrir al público en 2023, con viajes para 25 personas; Monumento Histórico Nacional)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225d.jpg"
+  },
+  "n2": {
+   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225f.jpg"
+  },
+  "n3": {
+   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225g.jpg"
+  },
+  "n4": {
+   "file": "Buenos Aires - La Boca - Transbordador Nicolás Avellaneda - 20071225e.jpg"
+  },
+  "n5": {
+   "file": "Buenos Aires - La Boca - vista Riachuelo - panoramio.jpg"
+  },
+  "n6": {
+   "pexels": 11793406
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años! Y sigue de pie, hecho de hierro."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "Tres fechas lo cuentan: 1914, cuando lo inauguraron; 1960, cuando dejó de funcionar; y 2023, cuando volvió a abrir al público."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Y cómo funcionaba? Su plataforma móvil iba cargada de peatones, coches o tranvías. En 2023 volvió con viajes para veinticinco personas."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Tres detalles más: lo inauguró el Ferrocarril del Sud en 1914, es Monumento Histórico Nacional y es una colosal estructura de hierro."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Lo viste de cerca alguna vez? Contanos en los comentarios."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Ciudad de Buenos Aires y Argentina.gob.ar",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 112,
+   "arriba": "PUENTE TRANSBORDADOR",
+   "tFin": "@intro:Ciento",
+   "abajo": {
+    "t": "AÑOS DE HISTORIA",
+    "en": "@intro:años#2"
+   },
+   "chip": {
+    "t": "¡TODO DE HIERRO!",
+    "en": "@intro:hierro"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n2"
+    },
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n5"
+    }
+   ],
+   "mas": true
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 3,
+   "titulo": "CADA PUNTO: UNA FECHA",
+   "col": 4,
+   "p": 92,
+   "g": 18,
+   "partes": [
+    {
+     "n": 3,
+     "label": "FECHAS CLAVE",
+     "en": "@desg:Tres",
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "1914: INAUGURACIÓN",
+       "en": "@desg:1914"
+      },
+      {
+       "t": "1960: DEJÓ DE FUNCIONAR",
+       "en": "@desg:1960"
+      },
+      {
+       "t": "2023: VOLVIÓ A ABRIR",
+       "en": "@desg:2023"
+      }
+     ]
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "25 PERSONAS",
+     "en": "@dato:veinticinco"
+    },
+    {
+     "t": "POR VIAJE",
+     "en": "@dato:viajes"
+    }
+   ],
+   "sello": {
+    "t": "DESDE 2023",
+    "en": "@dato:2023"
+   },
+   "nombre": {
+    "t": "PLATAFORMA",
+    "en": "@dato:plataforma"
+   },
+   "planos": [
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.48,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n4"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "TRES DETALLES",
+   "nombres": [
+    {
+     "t": "FERROCARRIL DEL SUD",
+     "en": "@otras:Ferrocarril",
+     "chip": {
+      "t": "1914",
+      "en": "@otras:1914"
+     }
+    },
+    {
+     "t": "MONUMENTO HISTÓRICO",
+     "en": "@otras:Monumento"
+    },
+    {
+     "t": "ESTRUCTURA DE HIERRO",
+     "en": "@otras:hierro"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n6",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n6"
+    },
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n5"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿LO VISTE",
+    "DE CERCA",
+    "ALGUNA VEZ?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años! Y sigue de pie, hecho de hierro."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres fechas lo cuentan: 1914, cuando lo inauguraron; 1960, cuando dejó de funcionar; y 2023, cuando volvió a abrir al público."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y cómo funcionaba? Su plataforma móvil iba cargada de peatones, coches o tranvías. En 2023 volvió con viajes para veinticinco personas."
+    },
+    {
+     "k": "otras",
+     "texto": "Tres detalles más: lo inauguró el Ferrocarril del Sud en 1914, es Monumento Histórico Nacional y es una colosal estructura de hierro."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Lo viste de cerca alguna vez? Contame en los comentarios."
+    },
+    {
+     "k": "cierre",
+     "texto": "El Puente Transbordador, en La Boca, sigue de pie. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años tiene el Puente Transbordador Nicolás Avellaneda, en La Boca? ¡Ciento doce años! Y sigue de pie, hecho de hierro."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres fechas lo cuentan: 1914, cuando lo inauguraron; 1960, cuando dejó de funcionar; y 2023, cuando volvió a abrir al público."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y cómo funcionaba? Su plataforma móvil iba cargada de peatones, coches o tranvías. En 2023 volvió con viajes para veinticinco personas."
+    },
+    {
+     "k": "otras",
+     "texto": "Tres detalles más: lo inauguró el Ferrocarril del Sud en 1914, es Monumento Histórico Nacional y es una colosal estructura de hierro. Y está en La Boca."
+    },
+    {
+     "k": "fin",
+     "texto": "¿Lo viste de cerca alguna vez? Contalo en los comentarios y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ },
+ "nombre": "Puente Transbordador Nicolás Avellaneda"
+}
