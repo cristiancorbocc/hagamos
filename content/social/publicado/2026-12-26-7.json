@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-26T21:30:04.285Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2077186332996402",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-26-7",
     "texto_final": "Domingo 27: homenaje a Renata Schussheim en el Centro Cultural Recoleta. Lunes 28: Vivir la muerte, de Juan Carlos Romero, en el Centro Cultural de la Cooperación. Martes 29: retrospectiva de Alicia D'Amico en la FotoGalería Sara Facio del Teatro San Martín. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Impact Moderato», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #muestras",
     "link_final": "https://www.chehagamos.com/agenda/fin-de-ano",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
