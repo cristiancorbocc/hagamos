@@ -16,8 +16,8 @@
     "skip": true
   },
   "portada": {
-    "familia": "B",
-    "variante": "tipo-naranja"
+    "familia": "C",
+    "variante": "contraste-noche"
   },
   "link": "https://www.chehagamos.com/juegos",
   "piezaDelDueno": {
@@ -58,9 +58,9 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 4,
-    "total": 4,
-    "rol": "cierra"
+    "posicion": 6,
+    "total": 7,
+    "rol": "sigue"
   },
   "contexto": {
     "dia_semana": "lunes",

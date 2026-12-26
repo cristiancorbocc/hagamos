@@ -17,7 +17,7 @@
   },
   "portada": {
     "familia": "B",
-    "variante": "tipo-papel"
+    "variante": "tipo-naranja"
   },
   "link": "https://www.chehagamos.com/agenda/fin-de-ano",
   "piezaDelDueno": {
@@ -57,9 +57,9 @@
   "hilo": {
     "serie": "radar-de-barrio",
     "nombre": "Radar de Barrio",
-    "posicion": 1,
-    "total": 4,
-    "rol": "abre"
+    "posicion": 2,
+    "total": 7,
+    "rol": "sigue"
   },
   "contexto": {
     "dia_semana": "lunes",
