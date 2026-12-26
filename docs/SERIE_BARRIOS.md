@@ -41,7 +41,7 @@ de la PC `che-hagamos-barrios-48h` (estado de cada capítulo en `HAGAMOS_fuentes
    en `escenas.tsx`). Copiar esa carpeta para el siguiente.
 5. Mirar cuadros (`cuadros.mjs`, `hoja.py`) antes de renderizar; `render.mjs`, `control.sh` y dos pasadas a menos de 100 MB.
 6. Mandarle al dueño copia 720p (<30 MB) y miniatura. Con su sí: pieza `AAAA-MM-DD-9`, `lista: "barrio-por-barrio"`, sello y huella.
-7. Después de publicado, borrar el mp4 de `content/youtube/`.
+7. Después de publicado (con su registro en `content/social/publicado/`), borrar el mp4 de `content/youtube/`: el robot ya no lo pide (25/12).
 
 ## Bitácora de San Telmo (25/12/2026): qué pidió el dueño y qué cambió
 

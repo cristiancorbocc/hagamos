@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error módulo JS de scripts sin tipos
 import { problemasDeVideo, sha256 } from '../../scripts/social/huella-video.mjs';
+// @ts-expect-error módulo JS de scripts sin tipos
+import { controlDeVideo } from '../../scripts/social/publish.mjs';
 
 const pieza = { date: '2026-12-16', molde: 'marca', piezaDelDueno: { aprobada: '2026-12-14', que: 'comercial' } };
 
@@ -15,6 +17,38 @@ function armar(sello: Record<string, unknown>, contenido = 'video aprobado') {
   writeFileSync(join(root, 'redes/v/2026-12-16-4.calidad.json'), JSON.stringify(sello));
   return root;
 }
+
+// El caso del 25/12/2026: el capítulo de San Telmo salió en YouTube, se borró su mp4 y cada turno siguiente daba error.
+describe('lo que ya salió no vuelve a pedir su video', () => {
+  const horizontal = {
+    date: '2026-12-25', publishAt: '15:30', piezaDelDueno: { aprobada: '2026-12-25' }, link: 'https://www.chehagamos.com/blog/que-hacer-en-san-telmo',
+    youtube: { formato: 'normal', video: 'content/youtube/video-que-ya-no-esta.mp4', title: 'San Telmo', description: 'La historia del barrio', sha256: 'x' },
+    facebook: { skip: true }, threads: { skip: true },
+  };
+  const enYoutube = { youtube: { id: 'BI7RRfdQbEQ', at: '2026-12-25T18:30:45.887Z' } };
+
+  it('publicada en todas sus redes: sin el mp4 no hay error', () => {
+    expect(controlDeVideo('2026-12-25-9', horizontal, enYoutube)).toEqual([]);
+  });
+
+  it('sin publicar, u omitida para reintentar: falta el video y se frena', () => {
+    expect(controlDeVideo('2026-12-25-9', horizontal, {})[0]).toMatch(/falta el video/);
+    expect(controlDeVideo('2026-12-25-9', horizontal, { youtube: { omitido: 'sin video', recuperable: true } })[0]).toMatch(/falta el video/);
+  });
+
+  it('si le falta una sola red, Threads incluida, el video se sigue controlando', () => {
+    const conThreads = { ...horizontal, threads: { video: true } };
+    expect(controlDeVideo('2026-12-25-9', conThreads, enYoutube)[0]).toMatch(/falta el video/);
+    expect(controlDeVideo('2026-12-25-9', conThreads, { ...enYoutube, threads: { id: '1' } })).toEqual([]);
+    const conInstagram = { ...horizontal, instagram: { format: 'reel', caption: 'x' } };
+    expect(controlDeVideo('2026-12-25-9', conInstagram, enYoutube)[0]).toMatch(/falta el video/);
+  });
+
+  it('un video cambiado después de aprobarlo se frena mientras quede algo por salir', () => {
+    const root = armar({ hechoAfuera: { aprobadoPor: 'dueño' }, sha256: 'otra-huella' });
+    expect(controlDeVideo('2026-12-16-4', { ...pieza, publishAt: '12:30', tiktok: { format: 'video' } }, {}, { root })[0]).toMatch(/no es el aprobado/);
+  });
+});
 
 describe('huella del video aprobado', () => {
   it('pasa si el archivo es exactamente el aprobado', () => {

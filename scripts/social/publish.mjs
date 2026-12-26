@@ -160,6 +160,23 @@ export function controlDelTurno(post, published, now, ctx = {}) {
 }
 
 /**
+ * Video aprobado, solo mientras a la pieza le falte alguna red (25/12/2026). El capítulo de San Telmo ya estaba en
+ * YouTube y su mp4 se había borrado, como pide docs/SERIE_BARRIOS.md: cada turno siguiente terminaba en rojo con «falta
+ * el video». Terminada = todas sus redes, con Threads, tienen registro definitivo (`cerrada`). No mira la hora a
+ * propósito: una pieza que no salió y venció sigue avisando que le faltaba el video.
+ * @param {string} stem
+ * @param {Post} post
+ * @param {any} [published]
+ * @param {any} [opciones]
+ */
+export function controlDeVideo(stem, post, published = {}, opciones = {}) {
+  const leTocan = { instagram: Boolean(post.instagram), tiktok: Boolean(post.tiktok), facebook: goesToFacebook(post), youtube: goesToYoutube(post), threads: goesToThreads(post) };
+  const redes = Object.entries(leTocan).filter(([, va]) => va).map(([red]) => red);
+  if (redes.length && redes.every((red) => cerrada(published?.[red]))) return [];
+  return problemasDeVideo(stem, post, opciones);
+}
+
+/**
  * @param {string} url
  * @param {ApiOpts} [opts]
  * @returns {Promise<any>}
@@ -1227,7 +1244,7 @@ export async function main() {
       continue;
     }
     // Video aprobado (dueño, 14/12/2026): una pieza del dueño sale solo con el video exacto que se aprobó.
-    const videoMal = problemasDeVideo(stem, queued);
+    const videoMal = controlDeVideo(stem, queued, published);
     if (videoMal.length) {
       failures.push(`${stem} no sale: ${videoMal.join('; ')}`);
       continue;

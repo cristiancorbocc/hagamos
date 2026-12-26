@@ -56,8 +56,8 @@ export function patronesDe(piezas) {
   return out;
 }
 
-/** Lo que puede necesitar este turno. Las piezas de hoy van todas: publish.mjs revisa la huella de cada una en cada turno,
- * también de las que ya salieron o salen más tarde, y sin su video la corrida quedaría en rojo. Las reservas van siempre: reemplazo.mjs solo ofrece las que tienen su video.
+/** Lo que puede necesitar este turno. Las piezas de hoy van todas: publish.mjs revisa la huella de cada una en cada turno
+ * hasta que salió en todas sus redes, y sin su video la corrida quedaría en rojo. Las reservas van siempre: reemplazo.mjs solo ofrece las que tienen su video.
  * @param {{ nowMs?: number, root?: string }} [o] */
 export function patronesDelTurno({ nowMs = Date.now(), root = '.' } = {}) {
   const piezas = piezasDeCola(root).filter((p) => p.stem.startsWith(fechaBA(nowMs)) || (p.falta && p.at >= nowMs - ATRAS_HORAS * 36e5 && p.at <= nowMs + ADELANTE_MIN * 6e4));
