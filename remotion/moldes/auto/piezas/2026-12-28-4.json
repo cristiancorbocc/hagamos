@@ -1,0 +1,340 @@
+{
+ "stem": "2026-12-28-4",
+ "molde": "se-termina",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Who Likes to Party",
+  "credito": "Música: «Who Likes to Party», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://teatrocolon.org.ar/produccion/el-cascanueces-2/ (oficial, leída 26/12/2026: El cascanueces, sala principal del Teatro Colón, Tucumán 1171; la última función es el martes 29 de diciembre a las 20 h, función extraordinaria)",
+  "https://linda.buenosaires.gob.ar/eventos/blow-reloaded (oficial, leída 26/12/2026: Blow Up Reloaded, Pabellón Frers, La Rural, Av. Santa Fe 4363; la última fecha listada es el domingo 3 de enero de 2027; martes a viernes de 12 a 20 h, sábados, domingos y feriados de 10 a 20 h; con entrada por laruralticket.com.ar; la página de turismo de la Ciudad lo describe como recorrido inmersivo de arte inflable con 10 salas: https://turismo.buenosaires.gob.ar/es/article/blow-reloded)",
+  "https://linda.buenosaires.gob.ar/eventos/secreto-tango-society (oficial, leída 26/12/2026: Secreto Tango Society, Gorriti 5801, Palermo; funciones del 26/12/2026 al 06/01/2027, la última el miércoles 6 de enero a las 20:30; cada función dura 90 minutos; con entrada paga)"
+ ],
+ "cierre": "Contame a cuál vas. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES",
+   "QUE SE TERMINAN"
+  ],
+  "en": [
+   "Tres",
+   "terminan"
+  ],
+  "sello": "ÚLTIMOS DÍAS",
+  "enSello": "vuelven",
+  "fecha": "SE TERMINAN · 29 DE DIC AL 6 DE ENE"
+ },
+ "anclas": {
+  "dias": [
+   "Martes",
+   "Domingo",
+   "Miércoles"
+  ],
+  "tres": "Los",
+  "gratis": "fecha",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Contame",
+   "a cuál vas"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "antes de que / se termine."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "col1": {
+   "file": "Teatro Colón, Buenos Aires 01.jpg"
+  },
+  "col2": {
+   "file": "(Teatro Colón) Sala Principal (1).JPG"
+  },
+  "se1": {
+   "file": "Bailarines de tango1234.jpg"
+  },
+  "se2": {
+   "file": "Palermo Hollywood, Buenos Aires.jpg"
+  },
+  "bl1": {
+   "file": "Árbol inflable en Retiro.JPG"
+  },
+  "bl2": {
+   "file": "Palermo Argentina 1.jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "29",
+   "lugar": "Teatro / Colón",
+   "barrio": "San Nicolás",
+   "que": "El cascanueces · última",
+   "punto": [
+    -34.60106,
+    -58.38336
+   ],
+   "claves": [
+    "cascanueces",
+    "última"
+   ],
+   "evento": "cur-el-cascanueces-colon-2026",
+   "planos": [
+    {
+     "foto": "col1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "col2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "col1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  },
+  {
+   "dia": "DOMINGO",
+   "corto": "DOM",
+   "num": "3",
+   "lugar": "La Rural",
+   "barrio": "Palermo",
+   "que": "Blow Up · última",
+   "punto": [
+    -34.5795,
+    -58.4245
+   ],
+   "claves": [
+    "Blow",
+    "inflable"
+   ],
+   "evento": "cur-blow-up-reloaded-la-rural",
+   "planos": [
+    {
+     "foto": "bl1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "bl2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "bl1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "6",
+   "lugar": "Secreto / Tango Society",
+   "barrio": "Palermo",
+   "que": "Tango · última función",
+   "punto": [
+    -34.5846,
+    -58.4385
+   ],
+   "claves": [
+    "tango",
+    "última"
+   ],
+   "evento": "cur-secreto-tango-society",
+   "planos": [
+    {
+     "foto": "se1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "se2",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.5
+     }
+    },
+    {
+     "foto": "se1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.42
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Se te acaba diciembre y no hiciste nada? Mirá tres planes que se terminan entre el martes y el seis de enero."
+  },
+  {
+   "k": "sab",
+   "texto": "Mañana martes, a las ocho de la noche, es la última función de El cascanueces, en la sala principal del Teatro Colón, en San Nicolás."
+  },
+  {
+   "k": "dom",
+   "texto": "Después, el domingo tres de enero es el último día de Blow Up Reloaded, en el Pabellón Frers de La Rural, en Palermo: un recorrido inmersivo de arte inflable."
+  },
+  {
+   "k": "mar",
+   "texto": "Y el miércoles seis de enero, a las ocho y media de la noche, es la última función de Secreto Tango Society, en Palermo: noventa minutos de tango."
+  },
+  {
+   "k": "tres",
+   "texto": "Los tres tienen fecha de cierre."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo antes de que se termine."
+  }
+ ],
+ "etiqueta": "ÚLTIMO",
+ "total": [
+  "DESPUÉS",
+  "NO VUELVEN"
+ ],
+ "remate": "LAS 3, CON FECHA",
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Se te acaba diciembre y no hiciste nada? Tres planes se terminan entre el martes y el seis de enero."
+    },
+    {
+     "k": "sab",
+     "texto": "Mañana martes, a las ocho de la noche, es la última función de El cascanueces en la sala principal del Teatro Colón, en San Nicolás."
+    },
+    {
+     "k": "dom",
+     "texto": "Después, el domingo tres de enero es el último día de Blow Up Reloaded, en el Pabellón Frers de La Rural, en Palermo: un recorrido de arte inflable."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el miércoles seis de enero, a las ocho y media, es la última función de Secreto Tango Society, en Palermo: noventa minutos de tango."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres tienen fecha de cierre."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer en Buenos Aires antes de que termine diciembre? Acá van tres planes que se terminan entre el martes y el seis de enero."
+    },
+    {
+     "k": "sab",
+     "texto": "Mañana martes, a las ocho de la noche, es la última función de El cascanueces, en la sala principal del Teatro Colón, en San Nicolás. Es una función extraordinaria."
+    },
+    {
+     "k": "dom",
+     "texto": "Después, el domingo tres de enero es el último día de Blow Up Reloaded, en el Pabellón Frers de La Rural, en Palermo: un recorrido inmersivo de arte inflable, con diez salas con luces y efectos."
+    },
+    {
+     "k": "mar",
+     "texto": "Y el miércoles seis de enero, a las ocho y media de la noche, es la última función de Secreto Tango Society, en Palermo: un espectáculo de tango de noventa minutos."
+    },
+    {
+     "k": "tres",
+     "texto": "Los tres tienen fecha de cierre."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo antes de que se termine y suscribite."
+    }
+   ]
+  }
+ }
+}

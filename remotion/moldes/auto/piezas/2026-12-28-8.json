@@ -1,0 +1,533 @@
+{
+ "stem": "2026-12-28-8",
+ "molde": "de-que-barrio",
+ "tipo": "segmentos",
+ "componente": "barrio",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Rynos Theme",
+  "credito": "Música: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/bas%C3%ADlica-de-san-jos%C3%A9-de-flores (oficial; leída 26/12/2026: Basílica de San José de Flores, Av. Rivadavia 6950, inaugurada en 1883, lugar de culto habitual del papa Francisco en su infancia y adolescencia; el barrio Flores lo confirman los límites oficiales y las coordenadas)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/estacion-retiro (oficial; leída 26/12/2026: Estación Retiro, barrio Retiro, inaugurada en 1915, todas las piezas de su construcción se fabricaron en el Reino Unido, Monumento Histórico Nacional en 2006)",
+  "https://www.argentina.gob.ar/noticias/2-de-agosto-de-1915-inauguracion-de-la-estacion-retiro (oficial; leída 26/12/2026: inaugurada el 2 de agosto de 1915, piezas fabricadas en el Reino Unido, Monumento Histórico Nacional en 2006)",
+  "https://turismo.buenosaires.gob.ar/es/atractivo/bosques-de-palermo (oficial; leída 26/12/2026: Bosques de Palermo (parque Tres de Febrero), barrio Palermo, 370 hectáreas, inaugurado el 11/11/1875 por impulso del presidente Sarmiento)",
+  "Barrios: límites oficiales de la Ciudad (remotion/moldes/datos/barrios-svg.json); el robot comprueba cada punto por coordenadas"
+ ],
+ "fotos": {
+  "r1": {
+   "file": "Basílica de Flores.jpg"
+  },
+  "r2": {
+   "file": "Basílica de San José de Flores vista desde la plaza.JPG"
+  },
+  "r3": {
+   "file": "San José de Flores (39690414084).jpg"
+  },
+  "t1": {
+   "file": "Estación Retiro, Buenos Aires.jpg"
+  },
+  "t2": {
+   "file": "ESTACION RETIRO.JPG"
+  },
+  "t3": {
+   "file": "DefPuebloCABA - Estación Retiro Mitre (5).jpg"
+  },
+  "c1": {
+   "file": "Bosques de Palermo, Buenos Aires (26920710171).jpg"
+  },
+  "c2": {
+   "file": "Bosques de Palermo (5298452559).jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.3,
+   "texto": "¿De qué barrio es? Tres lugares que ves siempre y casi todos ubican mal."
+  },
+  {
+   "k": "c1",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Arrancamos con la Basílica de San José de Flores."
+  },
+  {
+   "k": "v1",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Flores: la inauguraron en 1883 y ahí rezaba el papa Francisco de chico."
+  },
+  {
+   "k": "c2",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Ahora, la Estación Retiro."
+  },
+  {
+   "k": "v2",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Retiro: la inauguraron en 1915 y todas sus piezas vinieron del Reino Unido."
+  },
+  {
+   "k": "c3",
+   "gap": 2.0,
+   "minBeats": 4,
+   "texto": "Y cerramos con los Bosques de Palermo."
+  },
+  {
+   "k": "v3",
+   "pad": 0.12,
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es de Palermo: los impulsó Sarmiento y ocupan trescientas setenta hectáreas."
+  },
+  {
+   "k": "fin",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 4,
+   "texto": "Mandáselo a quien va a errar en todas."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más juegos porteños en chehagamos punto com"
+  }
+ ],
+ "drop": "@v1",
+ "corte": {
+  "loop": 9.6,
+  "albus": "lupa",
+  "intro": {
+   "lineas": [
+    "¿DE QUÉ BARRIO ES?",
+    "CASI TODOS LO ERRAN"
+   ],
+   "tiempos": [
+    "@intro:De",
+    "@intro:casi"
+   ]
+  },
+  "items": [
+   {
+    "lugar": "LA BASÍLICA DE FLORES",
+    "opciones": [
+     "CABALLITO",
+     "FLORES",
+     "FLORESTA"
+    ],
+    "correcta": 1,
+    "geo": "Flores",
+    "punto": [
+     -34.62845,
+     -58.46363
+    ],
+    "datos": [
+     "INAUGURADA EN 1883",
+     "IGLESIA DEL PAPA FRANCISCO"
+    ],
+    "polaroid": {
+     "src": "@foto:r1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:r1"
+    },
+    "planos": [
+     {
+      "src": "@foto:r1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:r1"
+     },
+     {
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:r2"
+     },
+     {
+      "src": "@foto:r3",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:r3"
+     },
+     {
+      "src": "@foto:r2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:r2"
+     }
+    ],
+    "tClaim": "@c1",
+    "tCount": "@v1-1.8",
+    "tVer": "@v1",
+    "tClave": null,
+    "tFin": "@c2",
+    "veredicto": "VERDAD",
+    "titular": [
+     "BASÍLICA DE FLORES"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "LA ESTACIÓN RETIRO",
+    "opciones": [
+     "SAN NICOLÁS",
+     "MONSERRAT",
+     "RETIRO"
+    ],
+    "correcta": 2,
+    "geo": "Retiro",
+    "punto": [
+     -34.5918,
+     -58.3745
+    ],
+    "datos": [
+     "INAUGURADA EN 1915",
+     "PIEZAS DEL REINO UNIDO"
+    ],
+    "polaroid": {
+     "src": "@foto:t1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:t1"
+    },
+    "planos": [
+     {
+      "src": "@foto:t1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:t1"
+     },
+     {
+      "src": "@foto:t2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:t2"
+     },
+     {
+      "src": "@foto:t3",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.55
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:t3"
+     },
+     {
+      "src": "@foto:t2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:t2"
+     }
+    ],
+    "tClaim": "@c2",
+    "tCount": "@v2-1.8",
+    "tVer": "@v2",
+    "tClave": null,
+    "tFin": "@c3",
+    "veredicto": "VERDAD",
+    "titular": [
+     "ESTACIÓN RETIRO"
+    ],
+    "prueba": "colores"
+   },
+   {
+    "lugar": "LOS BOSQUES DE PALERMO",
+    "opciones": [
+     "PALERMO",
+     "RECOLETA",
+     "BELGRANO"
+    ],
+    "correcta": 0,
+    "geo": "Palermo",
+    "punto": [
+     -34.575,
+     -58.4155
+    ],
+    "datos": [
+     "IMPULSADOS POR SARMIENTO",
+     "370 HECTÁREAS"
+    ],
+    "polaroid": {
+     "src": "@foto:c1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.65
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.47,
+      "w": 0.546
+     },
+     "credito": "@credito:c1"
+    },
+    "planos": [
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.62
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.47,
+       "w": 0.521
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.5,
+       "y": 0.4,
+       "w": 0.85
+      },
+      "b": {
+       "x": 0.5,
+       "y": 0.37,
+       "w": 0.714
+      },
+      "credito": "@credito:c2"
+     },
+     {
+      "src": "@foto:c1",
+      "a": {
+       "x": 0.45,
+       "y": 0.5,
+       "w": 0.5
+      },
+      "b": {
+       "x": 0.45,
+       "y": 0.47,
+       "w": 0.42
+      },
+      "credito": "@credito:c1"
+     },
+     {
+      "src": "@foto:c2",
+      "a": {
+       "x": 0.55,
+       "y": 0.45,
+       "w": 0.75
+      },
+      "b": {
+       "x": 0.55,
+       "y": 0.42,
+       "w": 0.63
+      },
+      "credito": "@credito:c2"
+     }
+    ],
+    "tClaim": "@c3",
+    "tCount": "@v3-1.8",
+    "tVer": "@v3",
+    "tClave": null,
+    "tFin": "@fin",
+    "veredicto": "VERDAD",
+    "titular": [
+     "BOSQUES DE PALERMO"
+    ],
+    "prueba": "colores"
+   }
+  ],
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "MANDÁSELO A",
+    "QUIEN VA A ERRAR"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más juegos",
+    "porteños"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Te muestro tres lugares famosos que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "minBeats": 3,
+     "texto": "Arrancamos con la Basílica de San José de Flores, sobre la avenida Rivadavia."
+    },
+    {
+     "k": "v1",
+     "minBeats": 5,
+     "texto": "Es de Flores, y la inauguraron en 1883: ahí rezaba el papa Francisco de chico."
+    },
+    {
+     "k": "c2",
+     "minBeats": 3,
+     "texto": "Ahora, la Estación Retiro."
+    },
+    {
+     "k": "v2",
+     "minBeats": 5,
+     "texto": "Es de Retiro, y la inauguraron en 1915 con todas sus piezas traídas del Reino Unido."
+    },
+    {
+     "k": "c3",
+     "minBeats": 3,
+     "texto": "Y cerramos con los Bosques de Palermo."
+    },
+    {
+     "k": "v3",
+     "minBeats": 5,
+     "texto": "Es de Palermo: los impulsó Sarmiento y ocupan trescientas setenta hectáreas."
+    },
+    {
+     "k": "fin",
+     "minBeats": 2,
+     "texto": "Mandáselo a quien va a errar en todas."
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Y vos, cuántas acertaste? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿De qué barrio es? Tres lugares famosos de Buenos Aires que casi todos ubican mal."
+    },
+    {
+     "k": "c1",
+     "texto": "Arrancamos con la Basílica de San José de Flores, sobre la avenida Rivadavia."
+    },
+    {
+     "k": "v1",
+     "texto": "Es de Flores, y la inauguraron en 1883. Fue el lugar de culto del papa Francisco en su infancia y adolescencia."
+    },
+    {
+     "k": "c2",
+     "texto": "Ahora, la Estación Retiro."
+    },
+    {
+     "k": "v2",
+     "texto": "Es de Retiro, y la inauguraron en 1915. Todas las piezas de su construcción se fabricaron en el Reino Unido."
+    },
+    {
+     "k": "c3",
+     "texto": "Y cerramos con los Bosques de Palermo."
+    },
+    {
+     "k": "v3",
+     "texto": "Es de Palermo: los impulsó el presidente Sarmiento y ocupan trescientas setenta hectáreas."
+    },
+    {
+     "k": "fin",
+     "minBeats": 3,
+     "texto": "Mandáselo a quien va a errar en todas y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más juegos porteños en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}

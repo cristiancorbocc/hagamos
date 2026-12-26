@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-28",
+  "publishAt": "20:30",
+  "pillar": "Historia y datos",
+  "molde": "de-que-barrio",
+  "estilo": "noche",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿De qué barrio es la Estación Retiro? 3 lugares que casi todos erran #Shorts",
+    "description": "Tres lugares porteños que casi todos ubican mal: la Basílica de San José de Flores (Flores), la Estación Retiro (Retiro) y los Bosques de Palermo (Palermo). Mandáselo a quien va a errar en todas. https://www.chehagamos.com/juegos\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #barriosporteños #porteños"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-naranja"
+  },
+  "link": "https://www.chehagamos.com/juegos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «¿De qué barrio es?»: Basílica de Flores, Estación Retiro y Bosques de Palermo, tres lugares que casi todos ubican mal.",
+    "musica": "Música: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/bas%C3%ADlica-de-san-jos%C3%A9-de-flores",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/estacion-retiro",
+    "https://www.argentina.gob.ar/noticias/2-de-agosto-de-1915-inauguracion-de-la-estacion-retiro",
+    "https://turismo.buenosaires.gob.ar/es/atractivo/bosques-de-palermo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿De qué barrio es?",
+      "subtitle": "Basílica de Flores, Estación Retiro y Bosques de Palermo"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿En qué barrio está la Basílica de San José de Flores? ¿Y la Estación Retiro? ¿Y los Bosques de Palermo?\n\n1. Basílica de San José de Flores: Flores. La inauguraron en 1883 y fue el lugar de culto del papa Francisco en su infancia y adolescencia.\n2. Estación Retiro: Retiro. La inauguraron en 1915 con todas sus piezas fabricadas en el Reino Unido.\n3. Bosques de Palermo: Palermo. Los impulsó Sarmiento y ocupan 370 hectáreas.\n\nMandáselo a quien va a errar en todas. Más juegos: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #barriosporteños #porteños"
+  },
+  "facebook": {
+    "text": "¿En qué barrio está la Basílica de San José de Flores? En Flores. ¿Y la Estación Retiro? En Retiro. ¿Y los Bosques de Palermo? En Palermo. Mandáselo a quien va a errar en todas. ¿Cuántas acertaste? https://www.chehagamos.com/juegos"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿De qué barrio es? Casi todos lo erran",
+    "caption": "¿De qué barrio es la Estación Retiro? Contá cuántos errás. Más juegos: link en el perfil. #buenosaires #barriosporteños #porteños\n\nMúsica: «Rynos Theme», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 4,
+    "total": 4,
+    "rol": "cierra"
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "noche",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-26"
+  }
+}
