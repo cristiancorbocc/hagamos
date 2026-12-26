@@ -27,7 +27,7 @@
     "sourceUrl": "https://teatrocolon.org.ar/produccion/el-cascanueces-2/",
     "sourceName": "Teatro Colón",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "cur-cumbia-konex-damas-gratis",
@@ -46,7 +46,7 @@
     "sourceUrl": "https://entradas.cckonex.org/event/cumbia-konex-a-cielo-abierto",
     "sourceName": "Ciudad Cultural Konex",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-03"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "cur-bebop-big-band-lunes-diciembre",
@@ -71,7 +71,7 @@
     "sourceUrl": "https://www.bebopclub.com.ar/",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/e13a831d-67fa-4b0a-b870-b444d9dd785f"
   },
   {
@@ -190,7 +190,7 @@
     "sourceUrl": "https://malba.org.ar/evento/belkis-ayon-mito-y-desobediencia/",
     "sourceName": "MALBA",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "cur-bebop-rb-collective-miercoles-2026",
@@ -215,7 +215,7 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a182f0c2-2b07-4ba8-89a1-eb9ea325b6a4"
   },
   {
@@ -239,31 +239,8 @@
     "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21",
     "sourceName": "Bebop Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/9385270d-8dcd-4e2a-84dc-a8b7fa152d21"
-  },
-  {
-    "lat": null,
-    "lng": null,
-    "free": null,
-    "days": [
-      "2026-12-25"
-    ],
-    "end": "2026-12-25",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "sourceUrl": "https://www.bebopclub.com.ar/",
-    "sourceName": "Bebop Club",
-    "category": "Música",
-    "id": "cur-bourbon-sweethearts-bebop-2026",
-    "title": "Bourbon Sweethearts en Bebop",
-    "description": "Show de Bourbon Sweethearts en la noche de Navidad, para quien quiere salir a escuchar música en vivo el 25.",
-    "start": "2026-12-25",
-    "schedule": "Viernes 25 de diciembre a las 20 h.",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/d9dc7a93-aaef-4143-8387-560f27998003",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20"
   },
   {
     "id": "cur-industria-proa-2026",
@@ -292,29 +269,6 @@
     "sourceName": "Fundación Proa",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-20"
-  },
-  {
-    "id": "cur-back-to-black-20-anos-bebop",
-    "title": "Back to Black, 20 años: homenaje a Amy Winehouse",
-    "description": "Mariú Fernández repasa en vivo el disco de Amy Winehouse con soul, jazz y R&B, en la noche de Navidad.",
-    "category": "Música",
-    "venue": "Bebop Club",
-    "address": "Uriarte 1658",
-    "barrio": "Palermo",
-    "lat": -34.58701,
-    "lng": -58.43157,
-    "free": null,
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "days": [
-      "2026-12-25"
-    ],
-    "schedule": "Viernes 25 de diciembre a las 22.30 h.",
-    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20",
-    "sourceName": "Bebop Club",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-20",
-    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c239ce02-35bd-420d-9dea-3d6f5c791d20"
   },
   {
     "id": "cur-coltrane-sound-bebop",
@@ -405,7 +359,7 @@
     "sourceUrl": "https://feverup.com/m/695343",
     "sourceName": "Fever",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://feverup.com/m/695343"
   },
   {
@@ -451,7 +405,7 @@
     "sourceUrl": "https://feverup.com/m/740545",
     "sourceName": "Fever",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://feverup.com/m/740545"
   },
   {
@@ -474,7 +428,7 @@
     "sourceUrl": "https://feverup.com/m/364328",
     "sourceName": "Fever",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://feverup.com/m/364328"
   },
   {
@@ -498,7 +452,7 @@
     "sourceUrl": "https://feverup.com/m/521010",
     "sourceName": "Fever",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://feverup.com/m/521010"
   },
   {
@@ -890,29 +844,6 @@
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-09",
-    "id": "cur-nochebuena-navidad-four-seasons-2026",
-    "title": "Nochebuena y Navidad en el Four Seasons: Elena y Nuestro Secreto",
-    "description": "Los restaurantes del Four Seasons abren en Navidad: almuerzo a la carta y cena de Nochebuena con menú fijo el 24, y almuerzo y cena a la carta el 25.",
-    "category": "Gastronomía",
-    "venue": "Four Seasons Hotel Buenos Aires",
-    "address": "Posadas 1086",
-    "barrio": "Retiro",
-    "lat": -34.59015,
-    "lng": -58.38226,
-    "start": "2026-12-24",
-    "end": "2026-12-25",
-    "days": [
-      "2026-12-24",
-      "2026-12-25"
-    ],
-    "schedule": "Jueves 24: almuerzo de 12:30 a 15:30 y cena de Nochebuena desde las 19 h. Viernes 25: almuerzo de 12:30 a 15:30 y cena de 19 a 0:15 h.",
-    "sourceUrl": "https://www.fourseasons.com/es/buenosaires/seasonal/christmas/",
-    "sourceName": "Four Seasons Hotel Buenos Aires"
-  },
-  {
-    "free": null,
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-09",
     "id": "cur-fin-de-ano-four-seasons-2026",
     "title": "Fin de año y 1 de enero en el Four Seasons: Nuestro Secreto y Elena",
     "description": "El 31, Nuestro Secreto recibe de día y hasta las 21 h (la cena de Elena esa noche es solo para huéspedes). El 1 de enero, feriado, Elena y Nuestro Secreto abren al público para almorzar, y Elena también para cenar.",
@@ -1109,7 +1040,7 @@
     "sourceUrl": "https://www.latrastienda.com/",
     "sourceName": "La Trastienda",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-08"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "cur-la-casa-de-bluey-la-rural-2026",
@@ -1326,10 +1257,12 @@
     "start": "2026-12-26",
     "end": "2026-12-31",
     "days": [
-     "2026-12-26",
-     "2026-12-31"
+      "2026-12-26",
+      "2026-12-31"
     ],
-    "abre": ["2026-12-31"],
+    "abre": [
+      "2026-12-31"
+    ],
     "schedule": "Sábado 26 de diciembre a las 23.59 h y jueves 31 de diciembre a las 23.30 h.",
     "sourceUrl": "https://www.eventbrite.com.ar/e/stand-up-humor-negro-paseo-la-plaza-tickets-789532933257",
     "sourceName": "Eventbrite · Paseo La Plaza",
@@ -1388,8 +1321,8 @@
     "start": "2026-12-27",
     "end": "2026-12-30",
     "days": [
-     "2026-12-27",
-     "2026-12-30"
+      "2026-12-27",
+      "2026-12-30"
     ],
     "schedule": "Domingo 27 y miércoles 30 de diciembre a las 21 h.",
     "sourceUrl": "https://www.eventbrite.com.ar/e/i-love-stand-up-tickets-1743392547039",
@@ -1471,7 +1404,7 @@
     "sourceUrl": "https://www.crobar.com.ar/club",
     "sourceName": "Crobar",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "cur-san-silvestre-obelisco",
@@ -1530,7 +1463,7 @@
     "sourceUrl": "https://www.laruralticket.com.ar/event/blowup-reloaded",
     "sourceName": "La Rural Ticket · Blow Up Reloaded",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-10",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://www.laruralticket.com.ar/event/blowup-reloaded"
   },
   {
@@ -1905,7 +1838,7 @@
     "lng": null,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-26",
     "id": "cur-coleccion-amalita-museo-puerto-madero",
     "title": "Colección Amalita: visita al museo",
     "description": "Museo privado de arte en Puerto Madero con obras de Pueyrredón y Berni, en un edificio de Rafael Viñoly. Las entradas se sacan para fecha y hora elegida.",
@@ -1948,7 +1881,7 @@
     "lng": null,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-26",
     "id": "cur-visita-guiada-amia-balvanera",
     "title": "Visita guiada a la AMIA",
     "description": "Recorrido de una hora por la historia y la cultura de la comunidad judía argentina, con foco en la memoria y la justicia. Hay turnos en español y en inglés.",
@@ -2113,7 +2046,7 @@
   {
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-26",
     "venue": "Faena Buenos Aires",
     "address": "Martha Salotti 445",
     "barrio": "Puerto Madero",
@@ -2135,7 +2068,7 @@
   {
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-26",
     "venue": "Palacio de la Reconquista",
     "address": "Reconquista 100",
     "barrio": "San Nicolás",
@@ -2246,7 +2179,7 @@
     "schedule": "Sábado 26 de diciembre, a las 21 h.",
     "sourceUrl": "https://www.allaccess.com.ar/event/cierre-anio-cabra-da-peste-",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://www.allaccess.com.ar/event/cierre-anio-cabra-da-peste-"
   },
   {
@@ -2269,7 +2202,7 @@
     "schedule": "Jueves 14 de enero de 2027, a las 21 h.",
     "sourceUrl": "https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://www.allaccess.com.ar/event/geoff-tate--operation-mindcrime--the-final-chapter-tour"
   },
   {
@@ -2299,7 +2232,7 @@
     "lat": null,
     "lng": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-11",
+    "fetchedAt": "2026-12-26",
     "id": "cur-fin-de-ano-cucina-donore-2026",
     "title": "Cena de fin de año en Cucina D'Onore",
     "description": "Cena de Año Nuevo con música y baile después de medianoche en el restaurante italiano de Puerto Madero.",
@@ -2481,7 +2414,7 @@
     "lng": -58.50816,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
+    "fetchedAt": "2026-12-26",
     "id": "cur-oscar-kreimer-cafe-berlin",
     "title": "Oscar Kreimer en Café Berlín",
     "description": "Show de Oscar Kreimer, martes a la noche en Villa Devoto.",
@@ -2504,7 +2437,7 @@
     "lng": -58.50816,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
+    "fetchedAt": "2026-12-26",
     "id": "cur-mario-parmisano-cafe-berlin",
     "title": "Mario Parmisano en Café Berlín",
     "description": "Show de Mario Parmisano, miércoles a la noche en Villa Devoto.",
@@ -2527,7 +2460,7 @@
     "lng": -58.435387,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
+    "fetchedAt": "2026-12-26",
     "id": "cur-cuarteto-vega-cimino-ponsard-ccnu",
     "title": "Cuarteto Vega, Cimino y Lucero Ponsard en el Centro Cultural Nueva Uriarte",
     "description": "Cuarteto de jazz en la sala de Uriarte, en Palermo.",
@@ -2550,7 +2483,7 @@
     "lng": -58.435387,
     "free": null,
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
+    "fetchedAt": "2026-12-26",
     "id": "cur-parker-mood-ccnu",
     "title": "Parker Mood en el Centro Cultural Nueva Uriarte",
     "description": "Show de Parker Mood en la sala de Uriarte, Palermo, para cerrar el domingo.",
@@ -2631,7 +2564,7 @@
     "sourceUrl": "https://eljuegodelcalamarexperience.com/buenos-aires",
     "sourceName": "El juego del calamar: The Experience (sitio oficial)",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-12",
+    "fetchedAt": "2026-12-26",
     "ticketUrl": "https://feverup.com/m/841431"
   },
   {
@@ -2654,7 +2587,7 @@
     "sourceUrl": "https://nicetoclub.com/agenda/",
     "sourceName": "Niceto Club",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-14"
+    "fetchedAt": "2026-12-26"
   },
   {
     "id": "cur-fiesta-rose-humboldt-2026",
@@ -4575,28 +4508,6 @@
     "sourceName": "Turismo de la Ciudad de Buenos Aires",
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25"
-  },
-  {
-    "id": "cur-misa-navidad-catedral-2026",
-    "title": "Misa de Navidad en la Catedral Metropolitana",
-    "description": "La misa solemne del día de Navidad, presidida por el obispo auxiliar Alejandro Pardo, con la música de la Capilla Musical de la Catedral.",
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "days": [
-      "2026-12-25"
-    ],
-    "schedule": "Viernes 25: la Catedral abre a las 9.30 h y la misa solemne es a las 11.30 h.",
-    "venue": "Catedral Metropolitana de Buenos Aires",
-    "address": "San Martín 27, frente a Plaza de Mayo",
-    "barrio": "San Nicolás",
-    "lat": -34.60752,
-    "lng": -58.37318,
-    "free": null,
-    "category": "Otros",
-    "sourceUrl": "https://www.aica.org/noticia-la-catedral-de-buenos-aires-anuncio-su-programacion-para-el-tiempo-de-navidad",
-    "sourceName": "Catedral Metropolitana, anunciado por AICA",
-    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
-    "fetchedAt": "2026-12-23"
   },
   {
     "free": null,
@@ -6545,5 +6456,630 @@
     "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
     "fetchedAt": "2026-12-25",
     "ticketUrl": "https://www.eventbrite.com.ar/e/microfono-maldito-20-se-graba-en-vivo-show-de-stand-up-tickets-2006738631266"
+  },
+  {
+    "id": "cur-karayekov-big-band-2027-01-02",
+    "title": "Elizabeth Karayekov Big Band: pop y rock a ritmo de swing",
+    "description": "Orquesta de 14 músicos que pasa a swing clásicos del pop y el rock, de los Bee Gees a Soda Stereo. Para ir con amigos y cantar.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-02",
+    "end": "2027-01-02",
+    "days": [
+      "2027-01-02"
+    ],
+    "schedule": "Sábado 2 de enero a las 20 y 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/061a08b8-0018-44ad-aab9-68ab3cb873b3"
+  },
+  {
+    "id": "cur-charly-parker-bebop-2027-01-01",
+    "title": "Música de Charlie Parker, cuarteto de jazz",
+    "description": "Cuarteto que repasa las composiciones de Charlie Parker, el saxofonista que revolucionó el jazz. Música veloz e improvisado para arrancar el año.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "days": [
+      "2027-01-01"
+    ],
+    "schedule": "Viernes 1 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5949cd97-227f-4a16-bee0-287aad0b56d1",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/5949cd97-227f-4a16-bee0-287aad0b56d1"
+  },
+  {
+    "id": "cur-secches-ellas-por-ellas-bebop-2026-12-29",
+    "title": "Secches presenta Ellas por ellas, con Lucy Patané",
+    "description": "Dúo de piano y voz que recorre canciones de mujeres que marcaron la música, con Ayelén Secches y Lucy Patané como invitada.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "days": [
+      "2026-12-29"
+    ],
+    "schedule": "Martes 29 de diciembre a las 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5b204eba-c1df-445e-a383-c41a7364a4b4",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/5b204eba-c1df-445e-a383-c41a7364a4b4"
+  },
+  {
+    "id": "cur-joy-brown-sextet-bebop-2027-01",
+    "title": "Joy Brown Sextet: la voz del jazz neoyorquino",
+    "description": "La cantante de Nueva York, de formación religiosa y coral, toca con músicos argentinos dos noches con dos funciones cada una.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-09",
+    "end": "2027-01-10",
+    "days": [
+      "2027-01-09",
+      "2027-01-10"
+    ],
+    "schedule": "Sábado 9 de enero a las 20 y 22.30 h; domingo 10 a las 19 y 21.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/6039c724-caec-4d3a-89c6-8a38e601af9d",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/6039c724-caec-4d3a-89c6-8a38e601af9d"
+  },
+  {
+    "id": "cur-dominic-miller-bebop-2027-01",
+    "title": "Dominic Miller presenta DIANA, su disco para ECM",
+    "description": "El guitarrista que tocó años con Sting presenta su disco nuevo con bandoneón, bajo y batería. Cuatro conciertos en enero.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-07",
+    "end": "2027-01-25",
+    "days": [
+      "2027-01-07",
+      "2027-01-14",
+      "2027-01-25"
+    ],
+    "schedule": "Jueves 7 y 14 y lunes 25 de enero a las 20 y 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/b34a656c-4045-489a-9263-c58213742951",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/b34a656c-4045-489a-9263-c58213742951"
+  },
+  {
+    "id": "cur-stanley-jordan-bebop-2027-01",
+    "title": "Stanley Jordan en solitario: Magic Touch",
+    "description": "El guitarrista de la técnica Touch, que toca varias líneas a la vez, vuelve a Buenos Aires con un concierto solista.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-15",
+    "end": "2027-01-16",
+    "days": [
+      "2027-01-15",
+      "2027-01-16"
+    ],
+    "schedule": "Viernes 15 y sábado 16 de enero a las 20 y 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/3587037a-0423-4f70-a974-d1ad1a922759",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/3587037a-0423-4f70-a974-d1ad1a922759"
+  },
+  {
+    "id": "cur-malosetti-trio-bebop-2027-01-08",
+    "title": "Malosetti Trío: Adelanta Nexus",
+    "description": "Javier Malosetti vuelve al formato power trío con guitarra, bajo y batería, con temas nuevos y versiones de discos anteriores.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "days": [
+      "2027-01-08"
+    ],
+    "schedule": "Viernes 8 de enero a las 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/67660117-202c-434d-9952-62a77848cdce",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/67660117-202c-434d-9952-62a77848cdce"
+  },
+  {
+    "id": "cur-juntas-dixon-palacios-bebop-2027-01-08",
+    "title": "Deborah Dixon y Luciana Palacios: Juntas",
+    "description": "Dos voces de blues, jazz y soul que se conocen desde la banda de Indio Solari se juntan en un show propio.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "days": [
+      "2027-01-08"
+    ],
+    "schedule": "Viernes 8 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/348a49a7-a036-4972-a2a5-485c5a9eb7be",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/348a49a7-a036-4972-a2a5-485c5a9eb7be"
+  },
+  {
+    "id": "cur-samurai-djavan-bebop-2027-01-03",
+    "title": "Samurai: la música de Djavan",
+    "description": "Cinco músicos argentinos recorren la obra del brasileño Djavan, entre MPB, bossa nova, samba y jazz.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-03",
+    "end": "2027-01-03",
+    "days": [
+      "2027-01-03"
+    ],
+    "schedule": "Domingo 3 de enero a las 19 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/87e927a5-7976-4ab3-8e2e-765d62249fe7",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/87e927a5-7976-4ab3-8e2e-765d62249fe7"
+  },
+  {
+    "id": "cur-loiacono-chames-monk-bebop-2027-01-03",
+    "title": "Loiácono y Chames: la música de Thelonious Monk",
+    "description": "Cuarteto de jazz que rinde homenaje a Monk con Mariano Loiácono, Sebastián Chames, contrabajo y batería.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-03",
+    "end": "2027-01-03",
+    "days": [
+      "2027-01-03"
+    ],
+    "schedule": "Domingo 3 de enero a las 21.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/d3480ea5-ae5b-4127-90a1-6dba3f7fe9f6",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/d3480ea5-ae5b-4127-90a1-6dba3f7fe9f6"
+  },
+  {
+    "id": "cur-wayne-krantz-bebop-2027-01-05",
+    "title": "Wayne Krantz en trío con Martín Varela y Tomy Sainz",
+    "description": "El guitarrista que cruza jazz, rock y funk, con pasado junto a Steely Dan y Michael Brecker, toca con dos músicos argentinos.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-05",
+    "end": "2027-01-05",
+    "days": [
+      "2027-01-05"
+    ],
+    "schedule": "Martes 5 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a248a99c-99df-4ad8-8345-89323a016b93",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a248a99c-99df-4ad8-8345-89323a016b93"
+  },
+  {
+    "id": "cur-chicago-blues-1950-bebop-2027-01-05",
+    "title": "1950 Chicago Blues con Blues Crew",
+    "description": "Noche de blues eléctrico de Chicago de los años 50, con repertorio de Muddy Waters, Little Walter y Willie Dixon. Primera de las Summer Blues Sessions.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-05",
+    "end": "2027-01-05",
+    "days": [
+      "2027-01-05"
+    ],
+    "schedule": "Martes 5 de enero a las 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/a1326c38-0b37-43ec-aca6-7bf903cf20db",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/a1326c38-0b37-43ec-aca6-7bf903cf20db"
+  },
+  {
+    "id": "cur-ella-fitzgerald-songbook-bebop-2027-01-06",
+    "title": "The Ella Fitzgerald Songbook, con Barbie Martínez",
+    "description": "Primer homenaje del ciclo Great American Singers: la cantante Barbie Martínez con trío recorre el repertorio de Ella Fitzgerald.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-06",
+    "end": "2027-01-06",
+    "days": [
+      "2027-01-06"
+    ],
+    "schedule": "Miércoles 6 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/87c6bc30-7731-4ebf-a1d6-4110d3cf09c2",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/87c6bc30-7731-4ebf-a1d6-4110d3cf09c2"
+  },
+  {
+    "id": "cur-real-deal-chicago-blues-bebop-2027-01-12",
+    "title": "Real Deal Chicago Blues con Blues Crew",
+    "description": "Blues moderno de Chicago de los años 70 a 90, con temas de B.B. King, Magic Slim y Albert King. Segunda Summer Blues Session.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-12",
+    "end": "2027-01-12",
+    "days": [
+      "2027-01-12"
+    ],
+    "schedule": "Martes 12 de enero a las 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/5a8712c0-d9da-458a-8331-68d65764bc87",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/5a8712c0-d9da-458a-8331-68d65764bc87"
+  },
+  {
+    "id": "cur-saborido-rep-bebop-2027-01-12",
+    "title": "Saborido y Rep: terapia peronística y Charly",
+    "description": "Charla dibujada del guionista Pedro Saborido y el humorista gráfico Miguel Rep, con humor para sobrellevar estos tiempos.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-12",
+    "end": "2027-01-12",
+    "days": [
+      "2027-01-12"
+    ],
+    "schedule": "Martes 12 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c9eb211c-7aa0-461c-bbc8-e4628db84350",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c9eb211c-7aa0-461c-bbc8-e4628db84350"
+  },
+  {
+    "id": "cur-billie-holiday-songbook-bebop-2027-01-13",
+    "title": "The Billie Holiday Songbook, con Barbie Martínez",
+    "description": "Segundo encuentro del ciclo Great American Singers: Barbie Martínez y trío recorren el repertorio de Billie Holiday.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-13",
+    "end": "2027-01-13",
+    "days": [
+      "2027-01-13"
+    ],
+    "schedule": "Miércoles 13 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/63caed83-1017-4859-a246-778d836ca635",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/63caed83-1017-4859-a246-778d836ca635"
+  },
+  {
+    "id": "cur-bebop-big-band-lunes-enero-2027",
+    "title": "Bebop Big Band: lunes de enero",
+    "description": "Big band de 16 músicos con clásicos de Duke Ellington y Count Basie, en el ambiente íntimo de un club. Los lunes son de orquesta.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-04",
+    "end": "2027-01-18",
+    "days": [
+      "2027-01-04",
+      "2027-01-11",
+      "2027-01-18"
+    ],
+    "schedule": "Lunes 4, 11 y 18 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/773c5067-5036-41f1-a4dc-ecca6040ca0c",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/773c5067-5036-41f1-a4dc-ecca6040ca0c"
+  },
+  {
+    "id": "cur-manu-sija-trio-bebop-2027-01-19",
+    "title": "Manu Sija Trío",
+    "description": "Trío que mezcla música popular argentina, jazz y músicas del mundo con originales de su próximo disco.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-19",
+    "end": "2027-01-19",
+    "days": [
+      "2027-01-19"
+    ],
+    "schedule": "Martes 19 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c13cbb5c-c0ad-4578-8811-4f39429e8afd",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c13cbb5c-c0ad-4578-8811-4f39429e8afd"
+  },
+  {
+    "id": "cur-blues-story-bebop-2027-01-19",
+    "title": "The Blues Story: de los 40 a los 80, con Blues Crew",
+    "description": "Recorrido por la historia del blues, de Mississippi a Chicago y Texas. Tercera Summer Blues Session.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-19",
+    "end": "2027-01-19",
+    "days": [
+      "2027-01-19"
+    ],
+    "schedule": "Martes 19 de enero a las 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/c25b3a26-3546-4cbc-b5f8-28ca20b03f83",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/c25b3a26-3546-4cbc-b5f8-28ca20b03f83"
+  },
+  {
+    "id": "cur-nina-simone-songbook-bebop-2027-01-20",
+    "title": "The Nina Simone Songbook, con Barbie Martínez",
+    "description": "Tercer homenaje del ciclo Great American Singers, dedicado a Nina Simone, con voz y trío de jazz.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-20",
+    "end": "2027-01-20",
+    "days": [
+      "2027-01-20"
+    ],
+    "schedule": "Miércoles 20 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/feba042f-cd94-403f-9675-825b9248038b",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/feba042f-cd94-403f-9675-825b9248038b"
+  },
+  {
+    "id": "cur-espil-secches-sui-generis-bebop-2027-01-21",
+    "title": "An Espil y Secches tocan Vida y Confesiones de invierno",
+    "description": "Piano y voz para recorrer de punta a punta dos discos de Sui Generis, en una sola noche.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-21",
+    "end": "2027-01-21",
+    "days": [
+      "2027-01-21"
+    ],
+    "schedule": "Jueves 21 de enero a las 20 y 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/793cf5dc-fd6e-4143-bc4f-9416c48489cd",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/793cf5dc-fd6e-4143-bc4f-9416c48489cd"
+  },
+  {
+    "id": "cur-portena-jazz-band-60-bebop-2027-01-22",
+    "title": "Porteña Jazz Band: 60 años",
+    "description": "La banda fundada en 1966 y reconocida por la Ciudad como Personalidad Destacada de la Cultura recrea el jazz de la época dorada.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "days": [
+      "2027-01-22"
+    ],
+    "schedule": "Viernes 22 de enero a las 20 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/77bc6ecf-819b-4924-94a6-d16b4b67352f",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/77bc6ecf-819b-4924-94a6-d16b4b67352f"
+  },
+  {
+    "id": "cur-funky-torinos-bebop-2027-01-22",
+    "title": "Funky Torinos: el funk de Willy Crook",
+    "description": "Reencuentro de la banda que acompañó a Willy Crook en los 90, con groove, soul y funk argentino.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "days": [
+      "2027-01-22"
+    ],
+    "schedule": "Viernes 22 de enero a las 22.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/aba0369f-6efe-4588-afd9-7d7be19a30d8",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/aba0369f-6efe-4588-afd9-7d7be19a30d8"
+  },
+  {
+    "id": "cur-elis-y-tom-bebop-2027-01-17",
+    "title": "Elis & Tom: homenaje íntimo con Josi Dias",
+    "description": "Tributo al disco de Elis Regina y Tom Jobim con Josi Dias y el cuarteto de Iván Buraschi.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "days": [
+      "2027-01-17"
+    ],
+    "schedule": "Domingo 17 de enero a las 19 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/fba9900e-d8d7-4b10-adb6-bbc49c0521ba",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/fba9900e-d8d7-4b10-adb6-bbc49c0521ba"
+  },
+  {
+    "id": "cur-javier-madrazo-bebop-2027-01-17",
+    "title": "Javier Madrazo presenta su música original",
+    "description": "Jazz con ritmos latinos y groove, con composiciones propias y espacio para la improvisación.",
+    "category": "Música",
+    "venue": "Bebop Club",
+    "address": "Uriarte 1658",
+    "barrio": "Palermo",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "start": "2027-01-17",
+    "end": "2027-01-17",
+    "days": [
+      "2027-01-17"
+    ],
+    "schedule": "Domingo 17 de enero a las 21.30 h.",
+    "sourceUrl": "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb",
+    "sourceName": "Bebop Club",
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "ticketUrl": "https://ticketera.bebopclub.com.ar/evento/3d236340-7c2a-4954-a1ea-3389146746cb"
+  },
+  {
+    "id": "cur-musica-popular-casa-de-la-cultura-2026-12-26",
+    "title": "Música popular argentina en la Casa de la Cultura",
+    "description": "Espectáculo de música y danza con chacareras, gatos, zambas y carnavalitos para cerrar el año.",
+    "category": "Música",
+    "venue": "Casa de la Cultura",
+    "address": "Av. de Mayo 575",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "days": [
+      "2026-12-26"
+    ],
+    "schedule": "Sábado 26 de diciembre a las 18 h.",
+    "sourceUrl": "https://www.buenosaires.gob.ar/noticias/los-imperdibles-para-celebrar-las-fiestas-en-la-ciudad-mas-linda-del-mundo",
+    "sourceName": "Gobierno de la Ciudad"
+  },
+  {
+    "id": "cur-dolina-la-venganza-sera-terrible-trastienda-2027-01-30",
+    "title": "Alejandro Dolina: La venganza será terrible, nueva función",
+    "description": "Función del programa de Dolina con Patricio Barton y Gillespi, en vivo en La Trastienda.",
+    "category": "Teatro",
+    "venue": "La Trastienda",
+    "address": "Balcarce 460",
+    "barrio": "Monserrat",
+    "lat": null,
+    "lng": null,
+    "free": null,
+    "sourceLicense": "Verificado por Che, hagamos en la fuente oficial",
+    "fetchedAt": "2026-12-26",
+    "start": "2027-01-30",
+    "end": "2027-01-30",
+    "days": [
+      "2027-01-30"
+    ],
+    "schedule": "Sábado 30 de enero a las 21 h.",
+    "sourceUrl": "https://www.latrastienda.com",
+    "sourceName": "La Trastienda"
   }
 ]

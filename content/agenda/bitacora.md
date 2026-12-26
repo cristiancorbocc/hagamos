@@ -5,12 +5,11 @@
 
 Si un plan está dos veces, el sitio muestra una sola copia: la que dura más. La otra no se borra: sigue en los datos y vuelve sola si la que se ve termina o sale (dueño, 09/12/2026). El robot de las 03:30 reescribe este bloque cuando cambia la lista; no hace falta tocarlo.
 
-Desde el 25/12/2026:
+Desde el 26/12/2026:
 
 - Cumbia Konex: se ve `tba-lrff1e` (hasta el 26/12/2026); queda oculta `cur-cumbia-konex-damas-gratis` (hasta el 26/12/2026).
 - Bebop Big Band: lunes de diciembre: se ve `cur-bebop-big-band-lunes-diciembre` (hasta el 28/12/2026); queda oculta `bebop-club-x3nx8z` (hasta el 28/12/2026).
 - Trío Sin Tiempo: New York Sessions, Vol. 2: se ve `cur-trio-sin-tiempo-new-york-sessions-bebop-2026` (hasta el 27/12/2026); queda oculta `teatrina-t1m4u2` (hasta el 26/12/2026).
-- Bourbon Sweethearts en Bebop: se ve `cur-bourbon-sweethearts-bebop-2026` (hasta el 25/12/2026); queda oculta `bebop-club-wfi6gn` (hasta el 25/12/2026).
 - Coltrane Sound: la música de John Coltrane: se ve `cur-coltrane-sound-bebop` (hasta el 29/12/2026); queda oculta `bebop-club-coltrane-sound-la-musica-de-john-coltrane-carlos-lastra-alan-1lbetlx` (hasta el 29/12/2026).
 - #BRAZIL: un viaje musical por Brasil: se ve `cur-brazil-buraschi-bebop` (hasta el 27/12/2026); queda oculta `teatrina-1lgh0se` (hasta el 27/12/2026).
 - Candlelight: tributo a Los Beatles: se ve `cur-candlelight-beatles-xirgu` (hasta el 26/12/2026); queda oculta `teatrina-1g6r4yg` (hasta el 26/12/2026).
@@ -20,9 +19,6 @@ Desde el 25/12/2026:
 - Candlelight: El Señor de los Anillos: se ve `cur-candlelight-senor-anillos-xirgu` (hasta el 08/01/2027); queda oculta `teatrina-wic2if` (hasta el 02/01/2027).
 - Ballet of Lights: La Bella Durmiente: se ve `konex-1onobtz` (hasta el 31/01/2027); queda oculta `cur-ballet-of-lights-la-bella-durmiente` (hasta el 10/01/2027).
 - The Jazz Room: un viaje al corazón de Nueva Orleans: se ve `cur-the-jazz-room-nueva-orleans` (hasta el 14/02/2027); queda oculta `teatrina-1im2qba` (hasta el 14/02/2027).
-- Espectáculo de tango en Café de los Angelitos: se ve `cur-tango-cafe-de-los-angelitos` (hasta el 02/02/2027); queda oculta `teatrina-espectaculo-de-tango-en-cafe-de-los-angelitos-l7x41s` (hasta el 25/12/2026).
-- Tango Porteño: show de tango: se ve `cur-tango-tango-porteno` (hasta el 02/02/2027); queda oculta `teatrina-tango-porteno-show-de-tango-16nx5zt` (hasta el 25/12/2026).
-- Espectáculo de tango en El Querandí: se ve `cur-tango-el-querandi` (hasta el 31/01/2027); queda oculta `teatrina-espectaculo-de-tango-en-el-querandi-p2t3ck` (hasta el 25/12/2026).
 - Especial Año Nuevo en La Ventana: cena y show de tango y folklore: se ve `cur-ano-nuevo-la-ventana-2026` (hasta el 31/12/2026); queda oculta `teatrina-13zpqcl` (hasta el 31/12/2026).
 - The Blues Brothers x Choco Mike en Bebop: New Year Blues Resolution: se ve `cur-blues-brothers-choco-mike-bebop-2027` (hasta el 01/01/2027); queda oculta `bebop-club-gexezx` (hasta el 01/01/2027).
 - Estelares: se ve `tba-z5ornc` (hasta el 27/12/2026); queda oculta `cur-estelares-constelacion-de-canciones-trastienda` (hasta el 27/12/2026).
@@ -67,6 +63,22 @@ Desde el 25/12/2026:
 - Polenta: se ve `cur-ano-nuevo-polenta-deseo-2026` (hasta el 31/12/2026); queda oculta `teatrina-fhpzlf` (hasta el 31/12/2026).
 - U2: The Greatest Show On Earth World Tour: se ve `cur-u2-river-2027` (hasta el 29/03/2027); queda oculta `allaccess-u2-the-greatest-show-on-earth-world-tour-te3eo0` (hasta el 29/03/2027).
 - Kasabian: se ve `cur-kasabian-c-art-media-2027` (hasta el 23/03/2027); queda oculta `allaccess-kasabian-1fqt8v6` (hasta el 23/03/2027).
+- Elizabeth Karayekov Big Band: pop y rock a ritmo de swing: se ve `cur-karayekov-big-band-2027-01-02` (hasta el 02/01/2027); queda oculta `bebop-club-nicpr5` (hasta el 02/01/2027).
+- Secches presenta Ellas por ellas, con Lucy Patané: se ve `cur-secches-ellas-por-ellas-bebop-2026-12-29` (hasta el 29/12/2026); queda oculta `bebop-club-1fgycrs` (hasta el 29/12/2026).
+- Dominic Miller presenta DIANA, su disco para ECM: se ve `cur-dominic-miller-bebop-2027-01` (hasta el 25/01/2027); queda oculta `teatrina-1mbg972` (hasta el 07/01/2027).
+- Malosetti Trío: Adelanta Nexus: se ve `cur-malosetti-trio-bebop-2027-01-08` (hasta el 08/01/2027); queda oculta `bebop-club-u298qk` (hasta el 08/01/2027).
+- Deborah Dixon y Luciana Palacios: Juntas: se ve `cur-juntas-dixon-palacios-bebop-2027-01-08` (hasta el 08/01/2027); queda oculta `teatrina-ig429n` (hasta el 08/01/2027).
+- Samurai: la música de Djavan: se ve `cur-samurai-djavan-bebop-2027-01-03` (hasta el 03/01/2027); queda oculta `teatrina-7y6y9g` (hasta el 03/01/2027).
+- Wayne Krantz en trío con Martín Varela y Tomy Sainz: se ve `cur-wayne-krantz-bebop-2027-01-05` (hasta el 05/01/2027); queda oculta `teatrina-y4rrqo` (hasta el 05/01/2027).
+- The Ella Fitzgerald Songbook, con Barbie Martínez: se ve `cur-ella-fitzgerald-songbook-bebop-2027-01-06` (hasta el 06/01/2027); queda oculta `bebop-club-f4dzgi` (hasta el 06/01/2027).
+- Saborido y Rep: terapia peronística y Charly: se ve `cur-saborido-rep-bebop-2027-01-12` (hasta el 12/01/2027); queda oculta `bebop-club-1yqcjf7` (hasta el 12/01/2027).
+- The Billie Holiday Songbook, con Barbie Martínez: se ve `cur-billie-holiday-songbook-bebop-2027-01-13` (hasta el 13/01/2027); queda oculta `bebop-club-j19i83` (hasta el 13/01/2027).
+- Bebop Big Band: lunes de enero: se ve `cur-bebop-big-band-lunes-enero-2027` (hasta el 18/01/2027); queda oculta `bebop-club-uc18rx` (hasta el 04/01/2027).
+- Manu Sija Trío: se ve `cur-manu-sija-trio-bebop-2027-01-19` (hasta el 19/01/2027); queda oculta `teatrina-xk4032` (hasta el 19/01/2027).
+- The Nina Simone Songbook, con Barbie Martínez: se ve `cur-nina-simone-songbook-bebop-2027-01-20` (hasta el 20/01/2027); queda oculta `bebop-club-vta2yn` (hasta el 20/01/2027).
+- Porteña Jazz Band: 60 años: se ve `cur-portena-jazz-band-60-bebop-2027-01-22` (hasta el 22/01/2027); queda oculta `teatrina-1qstq1c` (hasta el 22/01/2027).
+- Funky Torinos: el funk de Willy Crook: se ve `cur-funky-torinos-bebop-2027-01-22` (hasta el 22/01/2027); queda oculta `teatrina-1a69iak` (hasta el 22/01/2027).
+- Alejandro Dolina: La venganza será terrible, nueva función: se ve `cur-dolina-la-venganza-sera-terrible-trastienda-2027-01-30` (hasta el 30/01/2027); queda oculta `teatrina-1ifj5gk` (hasta el 30/01/2027).
 <!-- /repetidos -->
 
 
@@ -465,3 +477,12 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - 18 fichas nuevas y 2 extendidas (I love stand up al 30/12; Humor negro al 31/12), todas con ficha leída hoy (Eventbrite y paseolaplaza.com.ar): Paseo La Plaza, La Silla (Chacarita), Medio Crudo (Monserrat), Borges 1610 (Palermo) y Glück (Villa Urquiza).
 - No abren: Atrápalo (devuelve un desafío anti-robot, así que las fichas viejas de Paseo no se pudieron re-verificar ahí) y Plateanet (Incapsula). Cancelados en Eventbrite: Ya fue todo (28/12), New Talent (30/12) y Zarpada (3/1).
 - Para un robot: la búsqueda de stand up y las páginas de organizador de Eventbrite (traen JSON-LD con fecha, sala y cancelación) y el sitemap de obras de Paseo La Plaza.
+
+## 2026-12-26 — corrida diaria de la nube
+- **Sumadas: 27. Re-verificadas: 26. Sacadas: 4** (terminaron el 25/12: Bourbon Sweethearts y Back to Black en Bebop, Nochebuena de Four Seasons y misa de la Catedral).
+- **Sumadas:** 25 fichas de Bebop Club (Palermo; ticketera.bebopclub.com.ar, fecha y hora leídas hoy en cada ficha, del 29/12 al 22/01: Joy Brown, Dominic Miller, Stanley Jordan, Wayne Krantz, ciclo Great American Singers, Summer Blues Sessions, Bebop Big Band de enero, entre otras); música popular en la Casa de la Cultura (Monserrat, sáb 26 a las 18 h, nota oficial de la Ciudad); Dolina en La Trastienda (Monserrat, 30/1, web de la sala).
+- **Re-verificadas:** 26 con su ficha abierta hoy (Bebop, Konex, MALBA, Colón, Fever, Livepass, AllAccess, Niceto, Trastienda y hoteles). El Cascanueces del Colón figura hasta el 30/12 en la web; la ficha curada dice hasta el 29: pendiente de revisar.
+- **Sin poder re-verificar:** bellasartes.gob.ar, palaciolibertad.gob.ar, fourseasons.com y hyatt.com (403), turismo.buenosaires.gob.ar (no abre desde la nube), Ticketek y Atrápalo (vacíos o anti-robot), Movistar Arena y Alvear (JS sin contenido). Siguen con "confirmá en la fuente".
+- **Repetidas:** 15 de las sumadas ya estaban importadas (Teatrina/Bebop en events.json): el sitio muestra la copia que dura más, la otra queda oculta. Niceto, Trastienda y los mercados navideños ya estaban cubiertos.
+- **No hecho hoy:** descubrimiento por búsquedas, pistas de redes y radar de fuentes (corrida corta, cupo). Cuota 40/40/20 no medida.
+- **Idea:** la web de Bebop lista todas las fichas con UUID: un robot podría leerla entera cada día.
