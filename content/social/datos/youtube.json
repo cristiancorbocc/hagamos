@@ -1,6 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T18:45:00.938Z",
-  "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=UBwLQa3UCvE → The API server failed to ",
+  "fetchedAt": "2026-12-26T20:31:48.861Z",
   "account": {
     "viewCount": "16554",
     "subscriberCount": "27",
@@ -35,7 +34,7 @@
       "title": "5 planes gratis en Buenos Aires: Botánico, Floralis, San Telmo, Caminito y Reserva",
       "publishedAt": "2026-12-26T12:00:03Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "4",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -68,7 +67,7 @@
       "title": "Costanera Norte en Navidad: la única avenida que da al río #Shorts",
       "publishedAt": "2026-12-25T23:31:19Z",
       "privacy": "public",
-      "viewCount": "33",
+      "viewCount": "47",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -79,7 +78,7 @@
       "title": "¿De qué barrio es el Luna Park? 3 lugares que casi todos erran #Shorts",
       "publishedAt": "2026-12-25T21:30:34Z",
       "privacy": "public",
-      "viewCount": "49",
+      "viewCount": "52",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -90,7 +89,7 @@
       "title": "San Telmo: la historia del barrio y 5 planes para hacer",
       "publishedAt": "2026-12-25T21:00:39Z",
       "privacy": "public",
-      "viewCount": "15",
+      "viewCount": "23",
       "likeCount": "5",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -101,7 +100,7 @@
       "title": "Puerto Madero, La Boca y Mataderos: 3 planes gratis #Shorts",
       "publishedAt": "2026-12-25T18:30:48Z",
       "privacy": "public",
-      "viewCount": "38",
+      "viewCount": "41",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -127,7 +126,15 @@
       "likeCount": "3",
       "dislikeCount": "0",
       "favoriteCount": "0",
-      "commentCount": "1"
+      "commentCount": "1",
+      "commentList": [
+        {
+          "id": "UgzTV1LLR4WYFLwJIop4AaABAg",
+          "text": "B",
+          "at": "2026-12-26T00:16:32Z",
+          "answered": false
+        }
+      ]
     },
     {
       "id": "lKxWMnbCXkw",
@@ -145,7 +152,7 @@
       "title": "El Cabildo de Buenos Aires en números: 1580 #Shorts",
       "publishedAt": "2026-12-24T23:31:14Z",
       "privacy": "public",
-      "viewCount": "20",
+      "viewCount": "21",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -178,7 +185,7 @@
       "title": "Chacarita, Palermo y San Telmo: 3 paseos gratis #Shorts",
       "publishedAt": "2026-12-24T15:44:58Z",
       "privacy": "public",
-      "viewCount": "34",
+      "viewCount": "35",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",
