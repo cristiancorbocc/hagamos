@@ -8,7 +8,7 @@
     "mode": "bandeja",
     "format": "video",
     "at": "2026-12-26T01:00:05.011Z",
-    "corte": "tiktok"
+    "estado": "SEND_TO_USER_INBOX"
   },
   "facebook": {
     "id": "2090703251511372",
@@ -29,6 +29,8 @@
     "huella": "chehagamos-2026-12-25-4",
     "texto_final": "Sábado 26: Génesis, instalación textil en la Casa de la Cultura (San Nicolás). Domingo 27: mercado navideño del Parque de los Patricios. Miércoles 30: último día del mercado navideño del Parque Centenario (Caballito). Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/navidad\n\nMúsica: «Crusade», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)",
     "link_final": "https://www.chehagamos.com/agenda/navidad",
-    "corte": "youtube"
+    "corte": "youtube",
+    "portada": true,
+    "lista": "Finde en CABA"
   }
 }
