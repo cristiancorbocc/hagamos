@@ -1,0 +1,25 @@
+{
+  "guion": "f1a20a30361f893d",
+  "version": "v2-crf18",
+  "zonas": "2026-12-11-maqueta",
+  "width": 1080,
+  "height": 1920,
+  "bitrate": 4538182,
+  "seconds": 39.1,
+  "music": null,
+  "voz": "es-AR-ElenaNeural",
+  "motorVoz": "edge",
+  "vozLocutor": "elena",
+  "sfx": true,
+  "portada": 0,
+  "hechoAfuera": {
+    "aprobadoPor": "robot (molde aprobado por el dueño)",
+    "fecha": "2026-12-26",
+    "molde": "se-termina",
+    "musica": "Música: «Who Likes to Party», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "at": "2026-12-26T18:28:32.941Z",
+  "ok": true,
+  "problems": [],
+  "sha256": "55b671741752a1bf9fc0a3a30ee4d6bd7a8d07809788aed5039c5a4080636276"
+}

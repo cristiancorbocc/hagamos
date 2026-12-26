@@ -3,7 +3,7 @@
   "publishAt": "22:00",
   "pillar": "Agenda",
   "molde": "se-termina",
-  "estilo": "papel",
+  "estilo": "noche",
   "music": "ninguna",
   "youtube": {
     "title": "3 planes que se terminan: última función, arte inflable y tango #Shorts",
@@ -55,10 +55,10 @@
     "caption": "3 planes que se terminan entre el 29 de diciembre y el 6 de enero. Guardalo. Más planes: link en el perfil. #buenosaires #planes #agenda\n\nMúsica: «Who Likes to Party», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
   },
   "hilo": {
-    "serie": "sin-auto",
-    "nombre": "Sin Auto",
-    "posicion": 2,
-    "total": 2,
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 7,
+    "total": 7,
     "rol": "cierra"
   },
   "contexto": {
