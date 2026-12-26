@@ -291,3 +291,12 @@ Corregida Uribelarrea (control del viernes), releyendo Canal 26 (25/09/2026) e i
 Sumada: Gouin, partido de Carmen de Areco (170 km, 125 min por OSRM; Nominatim -34.4935, -59.80142; banda `finde`). Fuentes abiertas hoy: Canal 26 (27/06/2026) y economiasustentable (10/02/2026); difieren en la distancia (150 y 130 km), usé la de OSRM. Ninguna publica días de apertura: quedó dicho en la ficha. Sin foto propia todavía (Commons devolvió 429 en API y descarga): sale con foto ilustrativa del banco de Escapadas. Pendiente: `Estación de Gouin, convertida en restaurante.jpg` (Mauricio Genta, CC BY-SA 2.0) o `Callecita de Gouin.JPG` (CC BY-SA 4.0), categoría "Gouin train station" de Commons. No corrí `--solo-curaduria` (toca archivos de la agenda con cambios de otros).
 
 Candidatas: Del Carril (Saladillo, 16 y 17/01/2027), Vagues (Areco), Pergamino. En avión sin cambio.
+
+## 2026-12-26
+
+No sumé escapada nueva hoy, ni en auto ni en avión: sin fuente abierta por cada dato (y foto, en avión) verificadas. Mejor ninguna que una dudosa.
+
+Re-verificadas (en auto): San Antonio de Areco (Canal 26, 18/06/2026: Puente Viejo de 1857, costanera, talleres de platería y talabartería, pulperías, Fiesta de la Tradición en noviembre, micros desde Retiro; todo confirmado). Ranchos (Canal 26, 25/03 y 10/08/2026: laguna, aves, fortín de 1700, iglesia, Fiesta de los Fortines en enero, restaurante del Centro de Educación Física; sin cambios; "mates" no figura literal, solo picnic). verified 26/12.
+
+### En avión
+Posadas (la más vieja): no pude confirmar el vuelo directo (la página de Aerolíneas dio 404) y Wikipedia no menciona el espectáculo de luz y sonido; sin cambios, verified sigue 11/12. Hay que reponer una fuente oficial (turismo de Misiones o Parque Provincial) y de vuelos. Candidatas: Catamarca, La Rioja (Talampaya), San Rafael, Malargüe, Comodoro Rivadavia, Río Grande. En auto: Pergamino, Del Carril (Saladillo), Vagues.

@@ -252,7 +252,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     coords: [-34.24373, -59.47342],
     lugares: ['san-antonio-de-areco'],
     fuentes: ['https://www.canal26.com/turismo/2026/06/18/escapada-cerca-de-caba-el-pueblo-bonaerense-de-calles-tranquilas-tradicion-gaucha-y-postales-que-parecen-europeas/', 'https://www.iprofesional.com/turismo/368378-escapadas-a-san-antonio-de-areco-y-chascomus-que-podes-hacer'],
-    verified: '2026-12-10',
+    verified: '2026-12-26',
   },
   {
     slug: 'uribelarrea',
@@ -783,7 +783,7 @@ export const ESCAPADAS: readonly Escapada[] = [
     tips: ['Confirmá en el municipio las fechas de la Fiesta de los Fortines antes de armar el viaje.', 'Es un plan de ritmo lento: sirve para combinar con Brandsen en la ida o la vuelta.'],
     coords: [-35.51601, -58.3188],
     fuentes: ['https://www.canal26.com/turismo/2026/03/25/bueno-bonito-y-barato-el-pueblito-con-laguna-y-almuerzos-economicos-que-esta-a-2-horas-de-caba/', 'https://www.canal26.com/turismo/2026/08/10/tiene-una-laguna-espacios-verdes-y-mucha-tranquilidad-el-pueblo-perfecto-para-visitar-un-fin-de-semana-a-poco-mas-de-1-hora-de-caba/'],
-    verified: '2026-12-10',
+    verified: '2026-12-26',
   },
   {
     slug: 'magdalena',
