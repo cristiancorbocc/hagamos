@@ -16,7 +16,7 @@ Lugares 688 · Escapadas 69 · Agenda curada 259 · Agenda del importador 163.
 | Bares Notables | 38 | 90 en el catálogo oficial (12 nuevos en agosto de 2026) | 52, con fuente oficial única y foto de Commons |
 | Museos | 62 | 11 o 12 de la Ciudad + nacionales, privados y universitarios (Turismo BA lista varias páginas) | ~50 a 80 |
 | Cines y ciclos | casi nada (Lugones bloqueado) | complejos comerciales, Gaumont, Cosmos, MALBA Cine, Cine Lorca, ciclos gratis | Cines como lugar + ciclos con fecha |
-| Stand-up | 3 lugares | decenas de salas y bares con show fijo semanal | ~20 salas |
+| Stand-up | 3 lugares y 35 shows con fecha en `/agenda/stand-up` (25/12/2026) | decenas de salas y bares con show fijo semanal | ~20 salas; enero de Paseo La Plaza, La Silla, Medio Crudo y Borges 1610 se lee en Eventbrite |
 | Boliches y fiestas | 2 lugares, 17 fiestas | Passline bloquea; la mayoría vive en Instagram | Usar pistas de IG (Meta, gratis) + web del organizador |
 | Deporte para ver | 4 planes | fútbol (fixture oficial), turf (Palermo), polo, rugby, básquet, carreras de calle | Fixtures de la temporada 2027 cuando salgan |
 

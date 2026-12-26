@@ -22,6 +22,7 @@ import { DESAFIO_FAQ, DESAFIO_PATH } from '../juegos/desafio';
 import { FINDE_OG_PATH } from '../events/findeOg';
 import { esAtraccion, placeType } from './placeType';
 import { FECHAS, MINIMO_ACTIVIDADES, cuandoDe, estadoFecha, fechaChip, fechaLanding, fechasCercanas, fechasQueSiguen } from '../events/fechas';
+import { MINIMO_STAND_UP } from '../events/standUp';
 import { LANDINGS, datedLanding, weekendLabel, type Landing } from '../events/landings';
 import { PAGINAS_QUE_RESPONDEN } from './respuestas';
 import { landingSummary } from '../events/landingSummary';
@@ -744,10 +745,10 @@ function landingPages(events: readonly AgendaEvent[], today: string): PageMeta[]
   // Un finde lejano todavía no tiene página: aparece solo, DIAS_ANTES días antes.
   const fechas = FECHAS.filter((f) => !f.finde || estadoFecha(f, today) === 'cercana').map((f) => fechaLanding(f, today)).filter((l): l is Landing => l !== null);
   return [...LANDINGS.map((l) => datedLanding(l, today)), ...fechas].map<PageMeta>((l) => {
-    const list = filterEvents(events, l.when, today, l.free === true).filter((e) => !l.zone || zoneOf(e) === l.zone);
+    const list = filterEvents(events, l.when, today, l.free === true).filter((e) => (!l.zone || zoneOf(e) === l.zone) && (!l.tema || l.tema(e)));
     const summary = l.fecha ? fechaSummary(l, events, today) : landingSummary(l, events, today);
     const estado = l.fecha ? estadoFecha(l.fecha, today) : null;
-    const indexable = !l.fecha || ((estado === 'cercana' || estado === 'pasada') && list.length >= MINIMO_ACTIVIDADES);
+    const indexable = l.tema ? list.length >= MINIMO_STAND_UP : !l.fecha || ((estado === 'cercana' || estado === 'pasada') && list.length >= MINIMO_ACTIVIDADES);
     // Fecha que ya pasó: la lista de lo que sigue (las actividades de la semana no son de esa fecha).
     const siguenLd: JsonLd[] = l.pasada
       ? [

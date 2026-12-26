@@ -1030,3 +1030,5 @@ glam
 showsera
 atrapante
 postimpresionista
+microteatro
+panelistas

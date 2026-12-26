@@ -12,8 +12,11 @@ import { HorarioLugar } from '../components/HorarioLugar';
 import { horarioDe, horarioFilas } from '../places/horarios';
 import { guideShareUrl } from '../components/ShareGuide';
 import { ShareMenu } from '../components/ShareMenu';
-import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, sortByNext } from '../events/agenda';
-import { todayInBuenosAires } from '../events/importer';
+import { AGENDA_EVENTS, agendaPath, displayTitle, filterEvents, formatDates, nextDate, sortByNext } from '../events/agenda';
+import { agendaDeLugar } from '../events/agendaDeLugar';
+import { todayInBuenosAires, type AgendaEvent } from '../events/importer';
+import { lugarDeSala } from '../events/lugarDeSala';
+import { eventTimeLine } from '../events/times';
 import { barrioOf, barrioSlug } from '../events/zones';
 import { BARRIO_INTROS, PLACE_DETAILS } from '../places/details';
 import { esGastronomia, selloDeTarjeta, selloInfo, sellosDe } from '../places/gastronomia';
@@ -58,10 +61,10 @@ export const BARRIOS_WITH_PAGE = Object.keys(BARRIO_INTROS);
 export const barrioFromSlug = barrioPaginaDeSlug;
 
 /** Lo que hay en la agenda en un barrio en los próximos 30 días (lo más cercano primero). */
-function agendaIn(barrio: string, limit = 5) {
+function agendaIn(barrio: string, limit = 5, sinLugar?: string) {
   const today = todayInBuenosAires();
   const end = new Date(Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10) + 30)).toISOString().slice(0, 10);
-  const soon = filterEvents(AGENDA_EVENTS, 'all', today).filter((e) => barrioOf(e) === barrio && e.start <= end);
+  const soon = filterEvents(AGENDA_EVENTS, 'all', today).filter((e) => barrioOf(e) === barrio && e.start <= end && (!sinLugar || lugarDeSala(e.venue)?.id !== sinLugar));
   return { today, list: sortByNext(soon, today).slice(0, limit) };
 }
 
@@ -70,10 +73,52 @@ function guidesAbout(test: (p: Post) => boolean, limit = 3) {
   return visiblePosts(false).filter(test).slice(0, limit);
 }
 
+/** Cuántas funciones propias se ven sin tocar nada. */
+const PROPIAS_A_LA_VISTA = 6;
+
+/**
+ * La agenda de la propia sala en su ficha (dueño, 25/12/2026): antes la ficha de un club de jazz con 60 fechas mostraba
+ * solo lo del barrio. La sala se reconoce por su nombre exacto (lugarDeSala), nunca por parecido.
+ */
+function AgendaPropia({ lugar }: { lugar: Place }) {
+  const { today, list } = agendaDeLugar(lugar.id);
+  if (list.length === 0) return null;
+  const fila = (e: AgendaEvent) => {
+    const hora = eventTimeLine({ ...e, end: e.start }, nextDate(e, today), today);
+    return (
+      <li key={e.id}>
+        <Link to={agendaPath(e.id)} data-ev="select_content" data-ev-type="event" data-ev-id={e.id} data-ev-label="agenda_sala">
+          {displayTitle(e.title)}
+        </Link>
+        <span className="link-list-meta">
+          {' '}
+          · {formatDates(e, today)}
+          {hora ? ` · ${hora}` : ''}
+          {e.free === true ? ' · Gratis' : ''}
+        </span>
+      </li>
+    );
+  };
+  const n = list.length <= PROPIAS_A_LA_VISTA + 1 ? list.length : PROPIAS_A_LA_VISTA;
+  return (
+    <section data-vivo="" className="detail-section" aria-labelledby="agenda-propia">
+      <h2 id="agenda-propia">Lo que viene en {lugar.name}</h2>
+      <ul className="link-list">{list.slice(0, n).map(fila)}</ul>
+      {list.length > n && (
+        <details className="faq-mas">
+          <summary>Ver {list.length - n} más</summary>
+          <ul className="link-list">{list.slice(n).map(fila)}</ul>
+        </details>
+      )}
+      <p className="agenda-source">Se actualiza todos los días. Confirmá día, horario y entradas en la fuente de cada actividad.</p>
+    </section>
+  );
+}
+
 /** `vivo`: en la ficha de un lugar es un bloque que cambia solo todos los días; no cuenta como cambio de la ficha (lastmod.ts). */
-function AgendaList({ barrio, vivo = false }: { barrio: string; vivo?: boolean }) {
+function AgendaList({ barrio, vivo = false, sinLugar }: { barrio: string; vivo?: boolean; /** Lugar que ya tiene su propia agenda arriba: no se repite. */ sinLugar?: string }) {
   const marca = vivo ? { 'data-vivo': '' } : {};
-  const { today, list } = agendaIn(barrio);
+  const { today, list } = agendaIn(barrio, 5, sinLugar);
   if (list.length === 0) return <AgendaCerca barrio={barrio} today={today} marca={marca} />;
   return (
     <section {...marca} className="detail-section" aria-labelledby="agenda-cerca">
@@ -399,8 +444,9 @@ function PlaceDetail({ place: p }: { place: Place }) {
           Más para elegir: <Link to={typePath(type.slug)}>{type.title}</Link>.
         </p>
       )}
+      <AgendaPropia lugar={p} />
       <CombineNearby from={p.zone === 'Escapadas' ? null : placeCoords(p.id)} excludeId={p.id} name={p.name} />
-      <AgendaList barrio={p.barrio} vivo />
+      <AgendaList barrio={p.barrio} vivo sinLugar={p.id} />
       {near.length > 0 && (
         <section className="detail-section" aria-labelledby="cerca">
           <h2 id="cerca">Cerca de {p.name}</h2>

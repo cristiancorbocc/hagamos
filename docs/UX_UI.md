@@ -69,6 +69,8 @@ actualización: 06/12/2026.
 | `ElegiPorMi` | "Elegí por mí": 2 paradas cercanas para hoy (Armá tu salida, /planes y /hoy) |
 | `VotarPage` | /votar?p=…: "¿Cuál hacemos?" con "Voto por esta" por WhatsApp |
 | `Itinerario` | Paradas en orden con foto chica y minutos a pie (/hoy/<barrio>, /salida-armada) |
+| `HoyPorHora` | /agenda/hoy: por hora de inicio, en cartel y mañana; respeta los filtros (25/12/2026) |
+| `AgendaPropia` (`PlaceDetailPages.tsx`) | "Lo que viene en <sala>" en la ficha de un lugar (25/12/2026) |
 | `HoyPage`, `HoyBarriosLinks` | "Qué hacer hoy en <barrio>" y los links desde /agenda/hoy |
 | `HorarioLugar` | Horario confirmado en la ficha (tabla + "Abierto ahora", fuente y fecha) |
 | `VolverASalida` | "Tenés una salida armada… Seguir / Empezar otra" en la portada |

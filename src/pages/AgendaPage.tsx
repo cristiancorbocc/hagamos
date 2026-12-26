@@ -41,6 +41,7 @@ import { CATEGORY_INFO, categoryPath, groupByCategory, presentCategories } from 
 import { SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL, todayInBuenosAires, type AgendaEvent, type Category } from '../events/importer';
 import { ZONE_SLUG, matchesSearch, tieneResumen, zoneFromSlug, type Landing } from '../events/landings';
 import { ARIA_DESTACADO, ETIQUETA_DESTACADO, estaDestacado, subirDestacados } from '../events/destacadoPago';
+import { STAND_UP_PATH, esStandUp } from '../events/standUp';
 import { eventTimeLine, momentosDe, type Momento } from '../events/times';
 import { ZONES, barrioOf, barrioSlug, zoneOf, zoneOfBarrio, type Zone } from '../events/zones';
 import { ssrComponents } from '../ssrComponents';
@@ -259,7 +260,8 @@ function parseUltimos(raw: string): Ultimos | null {
 
 export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing }: AgendaPageProps) {
   const today = todayInBuenosAires(now ?? new Date());
-  const scoped = fixedCategory ? events.filter((e) => e.category === fixedCategory) : events;
+  const tema = landing?.tema;
+  const scoped = fixedCategory ? events.filter((e) => e.category === fixedCategory) : tema ? events.filter(tema) : events;
   // Arranca en lo que diga el link (?fecha= / ?cuando=); si no, en el filtro de la página temática;
   // si no, en “Hoy” si hay algo hoy. Al hidratar, todo arranca como el HTML pre-armado (sin "?…") y, ya montada la
   // página, se toma del link: así React reusa el HTML en vez de armar la agenda de cero (PRO-06, useEstadoDeLaDireccion).
@@ -327,6 +329,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
 
   // Solo categorías con página propia hoy (mismo criterio que el build).
   const categories = presentCategories(events.filter((e) => vigente(e, today)));
+  const hayStandUp = events.some((e) => esStandUp(e) && vigente(e, today));
   const zones = ZONES.filter((z) => scoped.some((e) => zoneOf(e) === z));
   const days = calendarDays(scoped, today);
   // Fechas especiales dentro de las dos semanas, con nombre corto para la tira ("Navidad", "Fin de año", "Feriado").
@@ -392,7 +395,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const zonaValida = (z: string) => z === 'all' || zones.includes(z as Zone) || (z.startsWith('b:') && zones.some((x) => barriosOf(x).includes(z.slice(2))));
   const ultimos = guardados && zonaValida(guardados.zone) ? guardados : null;
   // ¿Lleva respuesta directa y preguntas? Las mismas condiciones que landingSummary y fechaSummary (ResumenLanding).
-  const conResumen = !!landing && tieneResumen(landing) && (landing.pasada !== undefined || filterEvents(events, landing.when, today).length > 0);
+  const conResumen = !!landing && tieneResumen(landing) && (landing.pasada !== undefined || filterEvents(scoped, landing.when, today).length > 0);
   const title = landing?.title ??(fixedCategory ? `${CATEGORY_INFO[fixedCategory].label} en Buenos Aires` : 'Agenda en Buenos Aires');
   // “Hoy” y el primer día de la tira son lo mismo: se marcan juntos.
   const selectedDay = searching ? null : when === 'today' ? today : isPreset(when) || isRango(when) ? null : when;
@@ -461,7 +464,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
   const Fechas = ssrComponents.Fechas ?? LazyFechas;
   const Resumen = ssrComponents.Resumen ?? LazyResumen;
   // Fechas que vienen (SEO-01, 09/12/2026): fila arriba de la agenda, de hoy y del finde; en cada fecha, las otras.
-  const fechasFila = !fixedCategory && (!landing || (!landing.fecha && !landing.zone && !landing.free && (landing.when === 'today' || landing.when === 'weekend')));
+  const fechasFila = !fixedCategory && (!landing || (!landing.fecha && !tema && !landing.zone && !landing.free && (landing.when === 'today' || landing.when === 'weekend')));
 
   const clearFilters = () => {
     setOnlyFree(false);
@@ -676,8 +679,8 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                   <span>Todas</span>
                 </Link>
                 {categories.map((c) => (
+                  <Fragment key={c}>
                   <Link
-                    key={c}
                     to={categoryPath(c)}
                     onClick={carry(categoryPath(c))}
                     className="cat-tab"
@@ -686,6 +689,14 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                     <CategoryIcon category={c} bare />
                     <span>{CATEGORY_INFO[c].label}</span>
                   </Link>
+                  {/* Stand-up (dueño, 25/12/2026), al lado de Teatro: un tema con página propia, no una categoría. */}
+                  {c === 'Teatro' && hayStandUp && (
+                    <Link to={STAND_UP_PATH} className="cat-tab">
+                      <CategoryIcon category="Stand-up" bare />
+                      <span>Stand-up</span>
+                    </Link>
+                  )}
+                  </Fragment>
                 ))}
               </ScrollRail>
             </nav>
@@ -829,6 +840,12 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
           )}
           {destacado && <Destacado event={destacado} today={today} />}
           {selectedDay === today && !searching && visible.length > 0 && <EmpiezaPronto events={visible} today={today} now={now} />}
+          {/* Hoy por horario, lo que sigue en cartel y mañana (dueño, 25/12/2026): respeta los filtros puestos. */}
+          {landing?.path === '/agenda/hoy' && when === 'today' && !searching && visible.length > 0 && (
+            <Suspense fallback={null}>
+              <Resumen hoy={visible} events={scoped.filter((e) => (!onlyFree || e.free === true) && inWhere(e))} today={today} parte="hoy" />
+            </Suspense>
+          )}
           {terminan.length > 0 && visible.length > 0 && (
             <section className="agenda-section agenda-ultimos" aria-labelledby="agenda-ultimos">
               <h2 id="agenda-ultimos" className="section-title">
@@ -886,7 +903,7 @@ export function AgendaPage({ events = AGENDA_EVENTS, now, fixedCategory, landing
                 </section>
               )}
             </div>
-          ) : fixedCategory || searching ? (
+          ) : fixedCategory || searching || tema ? (
             <>
               <ul className="card-list">
                 {visible.map((e, i) => (

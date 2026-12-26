@@ -1,5 +1,13 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## Agenda por sala, "Hoy" por horario y página de stand-up (25/12/2026)
+
+- Dueño, sobre las buenas prácticas del benchmark: «A, pero me gustó lo de la oferta de stand up para tener también». Aprobó las tres primeras mejoras y el stand-up; la selección corta firmada queda explicada y sin hacer hasta que lo diga.
+- **Ficha de una sala:** "Lo que viene en <sala>" con sus próximas actividades, arriba de lo del barrio, que ya no las repite. La sala se reconoce por nombre exacto (`lugarDeSala`), nunca por parecido.
+- **/agenda/hoy:** funciones por hora de inicio, lo que sigue en cartel y un adelanto de mañana; lo que ya empezó baja solo. Sin hora publicada, se dice. La frase de arriba suma en cuántos lugares.
+- **/agenda/stand-up** (y `/stand-up`): es un tema, no una categoría nueva; con menos de 6 shows queda en noindex.
+- No se copia (dueño: «Alineado con lo que no copiaría»): cuentas de usuario, sorteos ni newsletter, venta de entradas, precios "desde $".
+
 ## LINDA todos los días y AllAccess cada semana (25/12/2026)
 
 - Dueño: «Armá los dos / Robot diario de LINDA y relectura semanal de AllAccess, con tests». Motivo: al comparar el finde faltaban las muestras de los museos de la Ciudad y giras grandes (U2, Karol G).

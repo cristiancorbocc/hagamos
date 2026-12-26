@@ -119,6 +119,7 @@ export function sugerencias(q: string, max = 5): string[] {
 export function atajos(i: Interpretacion): Array<{ clave: string; to: string; label: string }> {
   const out: Array<{ clave: string; to: string; label: string }> = [];
   if (i.gratis) out.push({ clave: 'gratis', to: '/agenda/gratis', label: 'Todo lo gratis de la agenda' });
+  if (i.tipo?.clave === 'stand-up') out.push({ clave: 'stand-up', to: '/agenda/stand-up', label: 'Todos los shows de stand-up' });
   if (i.chicos) out.push({ clave: 'chicos', to: '/familia', label: 'Planes con chicos' });
   if (i.cuando?.clave === 'hoy' && i.momento === 'noche') out.push({ clave: 'noche', to: '/agenda?cuando=hoy&momento=noche', label: 'Hoy a la noche' });
   else if (i.cuando?.clave === 'hoy') out.push({ clave: 'hoy', to: '/agenda/hoy', label: 'Todo lo de hoy' });

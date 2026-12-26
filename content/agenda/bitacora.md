@@ -460,3 +460,8 @@ Lo más nuevo arriba. Cada entrada: cuántas actividades se sumaron, re-verifica
 - **Control de 3 fichas:** El reverso de la memoria (web del teatro: viernes 21 h, sin fecha de cierre) y La Previa de los Jueves (PDF Mapa Milonguero 2026: jueves 20 h, Av. Belgrano 2608) siguen bien. Escapada Uribelarrea: fuentes responden; observaciones de texto pasadas al orquestador.
 - **Año Nuevo 2027:** no publicado el cronograma de festejos (buenosaires.gob.ar/noticias, nota "imperdibles" del 24/12 y dos búsquedas). Sí hay horarios de servicios para el 31 y el 1 (Infobae, 23/12). Releer el 29 y 30/12.
 - **Pendiente:** nota oficial "imperdibles" (24/12) trae planes del 26 y 27 en la Casa de la Cultura y Colón Fábrica; cruzarlos en la próxima corrida.
+
+## 2026-12-25 — stand up para /agenda/stand-up (pedido del dueño)
+- 18 fichas nuevas y 2 extendidas (I love stand up al 30/12; Humor negro al 31/12), todas con ficha leída hoy (Eventbrite y paseolaplaza.com.ar): Paseo La Plaza, La Silla (Chacarita), Medio Crudo (Monserrat), Borges 1610 (Palermo) y Glück (Villa Urquiza).
+- No abren: Atrápalo (devuelve un desafío anti-robot, así que las fichas viejas de Paseo no se pudieron re-verificar ahí) y Plateanet (Incapsula). Cancelados en Eventbrite: Ya fue todo (28/12), New Talent (30/12) y Zarpada (3/1).
+- Para un robot: la búsqueda de stand up y las páginas de organizador de Eventbrite (traen JSON-LD con fecha, sala y cancelación) y el sitemap de obras de Paseo La Plaza.

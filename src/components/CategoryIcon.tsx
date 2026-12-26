@@ -1,9 +1,10 @@
 import type { Category } from '../events/importer';
 
 /** Un trazo por categoría (24×24, línea de 1.75): se reconoce de un vistazo sin depender de fotos ajenas. */
-const PATHS: Record<Category | 'Todas', string> = {
+const PATHS: Record<Category | 'Todas' | 'Stand-up', string> = {
   Todas: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   Teatro: 'M4 5h16v6a8 8 0 0 1-16 0zM9 9h.01M15 9h.01M9 13c1 1.5 5 1.5 6 0',
+  'Stand-up': 'M12 15a4 4 0 0 0 4-4V7a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4zM5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7',
   Música: 'M9 18V5l10-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
   Cine: 'M4 8h16v11H4zM4 8l2-4M9 8l2-4M14 8l2-4M10.5 11.5l4 2-4 2z',
   Danza: 'M12 5.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zM6 10l6-2.5 6 3M12 7.5V14l-4 7M12 14l4 3 1 4',

@@ -5,6 +5,7 @@ export const PAGINAS_QUE_RESPONDEN: ReadonlyArray<readonly [string, string]> = [
   ['/agenda/este-finde', 'Qué hacer este finde (sábado y domingo) y si hay feriado cerca.'],
   ['/agenda/findes-largos', 'Próximos fines de semana largos (feriados y días no laborables del calendario oficial) y qué hacer en cada uno.'],
   ['/agenda/gratis', 'Planes gratis en Buenos Aires, hoy y los próximos 90 días.'],
+  ['/agenda/stand-up', 'Stand-up en Buenos Aires: shows de hoy, del finde y de los próximos 90 días, por sala, con preguntas frecuentes.'],
   ['/planes/gratis-por-barrio', 'Cuántos planes gratis hay en cada barrio de Buenos Aires y en cada finde: datos propios, con método y fecha, que se cuentan todos los días.'],
   ['/blog/que-hacer-gratis-en-buenos-aires', 'Planes gratis permanentes (parques, ferias, museos sin entrada), ordenados por tipo.'],
   ['/blog/que-hacer-en-buenos-aires-con-lluvia', 'Qué hacer un día de lluvia: museos, centros culturales y planes bajo techo.'],

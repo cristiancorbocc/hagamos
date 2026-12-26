@@ -47,6 +47,8 @@ const PAGE_CSS = [
   ['/agenda', FICHAS_CSS],
   // La noche del 31 por hora (SA-01, 23/12/2026).
   ['/agenda/fin-de-ano', bySelector('.por-hora')],
+  // /agenda/hoy por horario (25/12/2026).
+  ['/agenda/hoy', bySelector('.por-hora')],
   // /lugares también (08/12/2026): sus tarjetas y la regla de "sin tarjetas sueltas" por zona viven ahí.
   ['/lugares', FICHAS_CSS],
   // Pestañas Lista y Mapa (UX-13, 23/12/2026).

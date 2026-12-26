@@ -2,7 +2,8 @@
 // finde en Buenos Aires" con números y ejemplos reales de la agenda, más preguntas frecuentes (también en JSON-LD).
 // Todo sale de la agenda verificada del día del build; nada inventado. Las fechas especiales (/agenda/<fecha>) tienen el
 // suyo en fechaSummary.ts. En el navegador los dos se bajan aparte, solo en esas páginas (components/ResumenLanding.tsx).
-import { displayTitle, filterEvents, formatLongDay, whenRange } from './agenda';
+import { displayTitle, filterEvents, formatLongDay, sortByNext, whenRange } from './agenda';
+import { barrioOf } from './zones';
 import { CATEGORY_INFO } from './categories';
 import type { AgendaEvent, Category } from './importer';
 import { FECHAS, FERIADOS_FUENTE } from './fechas';
@@ -52,8 +53,48 @@ function gratisSummary(events: readonly AgendaEvent[], today: string): LandingSu
   return { text, faq };
 }
 
+/** Nombre de la sala sin el salón ("Palacio Libertad · Sala 505" y "The Cavern Club (Paseo La Plaza)" valen por el lugar). */
+const lugarDe = (e: AgendaEvent) => {
+  const v = (e.venue ?? '').split(/ · | \| /)[0]!.trim();
+  return /\(([^)]*paseo la plaza[^)]*)\)/i.test(v) ? 'Paseo La Plaza' : v.replace(/\s*\(.*\)\s*$/, '');
+};
+/** Cuántos lugares distintos hay en una lista (sin contar lo que no tiene sala). */
+export const cuantosLugares = (list: readonly AgendaEvent[]) => new Set(list.map((e) => lugarDe(e).toLowerCase()).filter(Boolean)).size;
+
+/** /agenda/stand-up: cuántos shows, hoy, el finde y dónde (los datos de la agenda del día). null si no hay ninguno. */
+function standUpSummary(events: readonly AgendaEvent[], today: string): LandingSummary | null {
+  const list = sortByNext(filterEvents(events, 'all', today), today);
+  if (list.length === 0) return null;
+  const hoy = filterEvents(list, 'today', today);
+  const finde = filterEvents(list, 'weekend', today);
+  const salas = new Map<string, number>();
+  for (const e of list) if (lugarDe(e)) salas.set(lugarDe(e), (salas.get(lugarDe(e)) ?? 0) + 1);
+  const top = [...salas].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es')).slice(0, 4).map(([s]) => s);
+  const gratis = list.filter((e) => e.free === true);
+  const barrios = [...new Set(list.map(barrioOf).filter(Boolean))].slice(0, 5);
+  const text = `Al ${formatLongDay(today)} de ${today.slice(0, 4)} hay ${plural(list.length, 'show de stand-up', 'shows de stand-up')} en la Ciudad de Buenos Aires en ${plural(cuantosLugares(list), 'lugar', 'lugares')}: ${hoy.length} hoy y ${finde.length} este fin de semana${top.length > 0 ? `, sobre todo en ${join(top)}` : ''}. Todos, abajo, con su fuente oficial.`;
+  const faq: LandingSummary['faq'] = [
+    {
+      q: '¿Qué stand-up hay hoy y este fin de semana en Buenos Aires?',
+      a: hoy.length + finde.length > 0
+        ? `${hoy.length > 0 ? `Hoy: ${join(hoy.slice(0, 4).map(label))}. ` : ''}${finde.length > 0 ? `Este fin de semana: ${join(finde.slice(0, 5).map(label))}.` : 'Para este fin de semana todavía no hay shows cargados.'}`
+        : `Hoy y este fin de semana no hay shows cargados. Los que siguen: ${join(list.slice(0, 3).map(label))}.`,
+    },
+    ...(top.length > 0 ? [{ q: '¿Dónde ver stand-up en Buenos Aires?', a: `En la agenda, las salas con más shows son ${join(top)}${barrios.length > 0 ? `. Hay en ${join(barrios)}` : ''}. Cada show tiene su dirección y el enlace a la fuente.` }] : []),
+    {
+      q: '¿Hay stand-up gratis en Buenos Aires?',
+      a: gratis.length > 0
+        ? `Sí: ${plural(gratis.length, 'show figura', 'shows figuran')} con entrada gratuita en su fuente, entre ellos ${join(gratis.slice(0, 3).map(label))}.`
+        : 'En este momento ninguno de los shows de la lista figura como gratis en su fuente. Algunas salas trabajan a la gorra: confirmalo en el enlace de cada show.',
+    },
+    { q: '¿Hasta cuándo llega esta lista?', a: 'Cubre los próximos 90 días y se actualiza todos los días. Antes de ir, confirmá el horario y las entradas en la fuente de cada show.' },
+  ];
+  return { text, faq };
+}
+
 export function landingSummary(landing: Landing, events: readonly AgendaEvent[], today: string): LandingSummary | null {
   if (landing.fecha) return null; // fechaSummary.ts
+  if (landing.tema) return standUpSummary(events.filter(landing.tema), today);
   if (landing.free && !landing.zone && landing.when === 'all') return gratisSummary(events, today);
   if (landing.zone || landing.free || (landing.when !== 'today' && landing.when !== 'weekend')) return null;
   const list = filterEvents(events, landing.when, today);
@@ -72,7 +113,7 @@ export function landingSummary(landing: Landing, events: readonly AgendaEvent[],
   const free = list.filter((e) => e.free === true);
   const cats = join(top.map(([c, n]) => `${n} de ${(CATEGORY_INFO[c]?.label ?? c).toLowerCase()}`));
   const freeText = free.length > 0 ? ` ${plural(free.length, 'es gratis', 'son gratis')}, por ejemplo ${join(free.slice(0, 2).map(label))}.` : '';
-  const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Todas, abajo, con su fuente oficial.`;
+  const text = `${when} hay ${plural(list.length, 'actividad', 'actividades')} en ${plural(cuantosLugares(list), 'lugar', 'lugares')} de la Ciudad de Buenos Aires${cats ? `, entre ellas ${cats}` : ''}.${freeText} Todas, abajo, con su fuente oficial.`;
 
   const span = landing.when === 'today' ? 'hoy' : 'este fin de semana';
   const faq: LandingSummary['faq'] = [];

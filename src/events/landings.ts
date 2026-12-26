@@ -3,7 +3,8 @@
 import { whenRange, type When } from './agenda';
 import type { FechaEspecial } from './fechas';
 import { FECHAS, fechaLanding } from './fechas';
-import { addDays, todayInBuenosAires } from './importer';
+import { addDays, todayInBuenosAires, type AgendaEvent } from './importer';
+import { STAND_UP_PATH, esStandUp } from './standUp';
 import { ZONES, type Zone } from './zones';
 
 export interface Landing {
@@ -25,6 +26,8 @@ export interface Landing {
   pasada?: string;
   free?: boolean;
   zone?: Zone;
+  /** Tema con página propia que no es una categoría (stand-up): qué actividades entran. */
+  tema?: (e: Pick<AgendaEvent, 'title' | 'description' | 'category'>) => boolean;
 }
 
 export const ZONE_SLUG: Record<Zone, string> = {
@@ -73,6 +76,15 @@ export const LANDINGS: Landing[] = [
     when: 'all',
     free: true,
   },
+  {
+    path: STAND_UP_PATH,
+    file: 'agenda/stand-up.html',
+    title: 'Stand-up en Buenos Aires',
+    seoTitle: 'Stand-up en Buenos Aires: shows de hoy, del finde y próximas fechas',
+    description: 'Shows de stand-up en la Ciudad de Buenos Aires con fecha, sala y enlace a la fuente oficial de cada uno.',
+    when: 'all',
+    tema: esStandUp,
+  },
   ...ZONES.map<Landing>((zone) => ({
     path: zonePath(zone),
     file: `agenda/zona/${ZONE_SLUG[zone]}.html`,
@@ -113,7 +125,7 @@ export function nextFullWeekendLabel(today: string): string {
  * "Qué hacer hoy en Buenos Aires: domingo 6 de diciembre". Las demás páginas quedan igual.
  */
 export function datedLanding(l: Landing, today: string = todayInBuenosAires()): Landing {
-  if (l.zone || l.fecha) return l;
+  if (l.zone || l.fecha || l.tema) return l;
   if (l.when === 'today') {
     const t = `Qué hacer hoy en Buenos Aires: ${dayLabel(today)}`;
     return { ...l, title: t, seoTitle: t };
@@ -130,11 +142,11 @@ export function datedLanding(l: Landing, today: string = todayInBuenosAires()): 
 }
 
 /** Atajos cortos que llevan a las páginas de agenda (/hoy → /agenda/hoy). */
-export const LANDING_ALIASES: Readonly<Record<string, string>> = { '/hoy': '/agenda/hoy', '/finde': '/agenda/este-finde', '/gratis': '/agenda/gratis' };
+export const LANDING_ALIASES: Readonly<Record<string, string>> = { '/hoy': '/agenda/hoy', '/finde': '/agenda/este-finde', '/gratis': '/agenda/gratis', '/stand-up': '/agenda/stand-up' };
 
 /** Página temática por ruta; las de fechas especiales se arman con su próxima fecha (desde hoy). */
 /** Hoy, el finde (sin zona ni gratis) y las fechas especiales llevan respuesta directa y preguntas (ResumenLanding). */
-export const tieneResumen = (l: Landing) => l.fecha !== undefined || ((l.when === 'today' || l.when === 'weekend') && !l.zone && !l.free) || (!!l.free && !l.zone && l.when === 'all');
+export const tieneResumen = (l: Landing) => l.fecha !== undefined || l.tema !== undefined || ((l.when === 'today' || l.when === 'weekend') && !l.zone && !l.free) || (!!l.free && !l.zone && l.when === 'all');
 
 export function landingFromPath(path: string, today: string = todayInBuenosAires()): Landing | null {
   const target = LANDING_ALIASES[path] ?? path;
