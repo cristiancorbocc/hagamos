@@ -60,14 +60,27 @@
     "tarea": "Desde un plan que vino por WhatsApp, saber cómo llegar y a qué hora es",
     "desde": "/lugares/malba",
     "logro": "Cómo llegar a la vista y el horario o dónde confirmarlo",
-    "toques": 2
+    "toques": 2,
+    "ultima": {
+      "fecha": "2026-12-26",
+      "resultado": "con-trabas",
+      "toques": 0,
+      "pantallas": 1,
+      "traba": "Al abrir la ficha no se ve ni Cómo llegar ni el horario: hay que bajar una pantalla (entra en meta de 2 toques, pero la primera vista no responde al motivo de la visita)"
+    }
   },
   {
     "id": "buscar-con-error",
     "tarea": "Buscar \"teatro colom\" (mal escrito) y llegar a su ficha",
     "desde": "/",
     "logro": "ficha del Teatro Colón",
-    "toques": 3
+    "toques": 3,
+    "ultima": {
+      "fecha": "2026-12-26",
+      "resultado": "ok",
+      "toques": 3,
+      "pantallas": 0
+    }
   },
   {
     "id": "buscar-pregunta",

@@ -3,6 +3,14 @@
 Lo último arriba. Cada entrada: "Guardián UX (fecha) · superficie", puntaje /20 (impeccable audit), qué se arregló,
 qué quedó y líneas "👤 Para el dueño:" si algo lo necesita. Rol: `.claude/agents/guardian-ux.md`. Sistema: `docs/UX_UI.md`.
 
+## Guardián UX (26/12/2026) · las dos tareas de una persona real
+
+- Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `build` y `qa:flujos` 21 de 21 en verde. `qa:visual` repite el 429 de un recurso externo (/, /lugares, /lugares?tipo=comer; límite de la nube, no del sitio). Sin cambios de código hoy: no se corrió `check`.
+- **Tarea 1 · cómo llegar y a qué hora desde un plan por WhatsApp (meta 2 toques): con trabas, 0 toques y 1 pantalla bajada.** Pasos: abrir /lugares/malba → bajar una vez → "Horario CERRADO AHORA" y botón "Cómo llegar" (se abre en otra pestaña). Traba: en la primera pantalla de la ficha no se ve ni el horario ni "Cómo llegar"; hay que bajar. Celular claro.
+- **Tarea 2 · buscar "teatro colom" (mal escrito) y llegar a su ficha (meta 3): ok, 3 toques, 0 pantallas.** Pasos: tocar "Buscar en el sitio" → escribir "teatro colom" (el sitio corrige solo: "Mostramos resultados de 'teatro Colón'", 3 resultados) → tocar "Teatro Colón" → /lugares/teatro-colon. Sin trabas (la captura salió con "Cargando…" por un instante, 88 ms).
+- Sin arreglos hoy: lo de la tarea 1 cambia el orden de la ficha (mejor decidirlo).
+- 👤 Para el dueño: proponemos mostrar "Cómo llegar" y el horario en la primera pantalla de la ficha en el celular (hoy hay que bajar una vez).
+
 ## Guardián UX (25/12/2026) · las dos tareas de una persona real
 
 - Producción (6:00): `visual.json` y `flujos.json` sin fallas. Local: `build` y `qa:flujos` 21 de 21 en verde. No se corrió `qa:visual` ni `check`: sin cambios de código hoy.
