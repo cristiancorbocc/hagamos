@@ -2,6 +2,12 @@
 
 Lo más nuevo arriba. Cada entrada: qué se arregló, qué quedó pendiente y por qué. Lo que necesita al dueño empieza con "👤 Para el dueño:".
 
+## Guardián (2026-12-26) — sábado (nube)
+- Reporte del robot (25/12): 2000 páginas, 0 problemas; 2 fuentes sin responder (movistararena TypeError, repetidas): red, no 404.
+- Volátiles re-verificados y puestos al 26/12: Game House y Lumiverse (La Nación 05/08/2026), VR Parque (culturageek, 4 sedes), Paracaidismo Lobos (iProfesional 20/07/2026).
+- No concluyentes (siguen al 03/12; tope 45 días = 16/01): La Ópera (solo 2022), Doda (Time Out sin fecha), V_ONCE (c5n sin fecha), Campo de Golf (solo listado), The Argentine Experience (web activa 2026 pero sin dirección: Fitz Roy 2110 sin confirmar). Probado: WebSearch + páginas citadas; vrparque.com y SkyDive Lobos no cargaron.
+- Sábado: no se revisó a fondo visual.json/flujos.json contra content/ux/bitacora.md. `npm run check` en verde.
+
 ## Guardián (2026-12-25) — viernes (nube)
 - Reporte del robot (24/12): 2000 páginas, 0 problemas, 0 rotos, 0 fuentes caídas; 3 sin responder (virasoro-bar ETIMEDOUT, 2 de movistararena TypeError repetidas): red, no 404, no se saca nada.
 - Volátiles del 03/12 (22 días): re-verificados con 2026 y puestos al 25/12: El Destello (iProfesional 2026, abre diario desde las 19), Pinbar10 (Kineticist, jun 2026), Jobs Núñez (Forbes Argentina 2026; abrió nov 2025).
