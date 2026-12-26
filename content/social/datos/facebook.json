@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-26T15:20:59.560Z",
+  "fetchedAt": "2026-12-26T15:29:39.821Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114130723566504",
+      "createdAt": "2026-12-26T15:21:04+0000",
+      "url": "https://www.facebook.com/reel/1712589757267751/",
+      "text": "¿Sábado de finde largo y sin plan?\nEl Parque Rivadavia, en Caballito, abrió en 1928 y tiene feria de libros, revistas y discos usados, una antigua noria que hoy",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114063883566504",
       "createdAt": "2026-12-26T11:00:37+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-23T15:39:56+0000",
       "url": "https://www.facebook.com/reel/2165072084109631/",
       "text": "¿Esto es Moscú? No: es la Iglesia Ortodoxa Rusa de San Telmo, con cinco cúpulas de estilo moscovita, frente al Parque Lezama.\nMonumento Histórico Nacional desde",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113098705566504",
-      "createdAt": "2026-12-23T11:03:39+0000",
-      "url": "https://www.facebook.com/reel/2528219441317576/",
-      "text": "Tres paseos gratis en Buenos Aires, uno por día:\nla Feria Plaza Houssay en Recoleta (miércoles 23), los pasajes de arte urbano de Palermo Soho (sábado 26) y la ",
       "reactions": 0,
       "comments": 0,
       "shares": 0
