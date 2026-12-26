@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T22:33:08.513Z",
+  "fetchedAt": "2026-12-26T23:30:52.222Z",
   "account": {
     "viewCount": "16554",
     "subscriberCount": "27",
@@ -7,6 +7,17 @@
     "videoCount": "150"
   },
   "videos": [
+    {
+      "id": "C72oPIb1hbw",
+      "title": "Monumento de los Españoles, en Palermo, en números: 24 metros #Shorts",
+      "publishedAt": "2026-12-26T23:30:30Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "vEpgAC8fbeU",
       "title": "3 muestras gratis en Buenos Aires para cerrar el año #Shorts",
@@ -23,7 +34,7 @@
       "title": "¿De qué barrio es la Casa Rosada? 3 lugares que casi todos erran #Shorts",
       "publishedAt": "2026-12-26T18:30:56Z",
       "privacy": "public",
-      "viewCount": "0",
+      "viewCount": "1",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -100,7 +111,7 @@
       "title": "San Telmo: la historia del barrio y 5 planes para hacer",
       "publishedAt": "2026-12-25T21:00:39Z",
       "privacy": "public",
-      "viewCount": "15",
+      "viewCount": "31",
       "likeCount": "5",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -219,17 +230,6 @@
       "publishedAt": "2026-12-24T03:00:22Z",
       "privacy": "public",
       "viewCount": "12",
-      "likeCount": "1",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "USINbjQDOIQ",
-      "title": "Museo de Arte Tigre en números: 250 obras donadas #Shorts",
-      "publishedAt": "2026-12-24T01:08:52Z",
-      "privacy": "public",
-      "viewCount": "24",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
