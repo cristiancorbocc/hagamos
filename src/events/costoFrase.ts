@@ -11,6 +11,6 @@ export function costoFrase(e: EvCosto): string {
     case 'entrada':
       return e.ticketUrl ? 'Con entrada: el precio está en la página de entradas' : 'Con entrada: consultá el precio en la fuente';
     default:
-      return 'Costo sin confirmar: la fuente no dice si se paga. Consultalo antes de ir';
+      return 'Sin confirmar: consultalo en la fuente antes de ir';
   }
 }

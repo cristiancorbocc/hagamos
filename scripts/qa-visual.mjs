@@ -174,6 +174,8 @@ async function main() {
   const n = list.length * VIEWPORTS.length * SCHEMES.length;
   if (problems.length) {
     console.error(`✗ revisión visual: ${problems.length} problema(s) en ${n} vistas\n- ${problems.join('\n- ')}`);
+    // El motivo a la vista en la página de la corrida: el registro pide iniciar sesión (26/12/2026).
+    if (process.env.GITHUB_ACTIONS) for (const p of problems.slice(0, 10)) console.log(`::error title=Revisión visual::${p.replace(/\s+/g, ' ').slice(0, 500)}`);
     process.exit(1);
   }
   console.log(`ok revisión visual: ${n} vistas (${list.length} páginas × celular/compu × claro/oscuro), capturas en ${OUT}/`);

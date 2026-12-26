@@ -30,7 +30,7 @@ export function eventPrice(e: Ev): string {
     case 'entrada':
       return e.ticketUrl ? 'Es con entrada: el precio está en la página de entradas.' : 'Es con entrada: consultá el precio en la fuente.';
     default:
-      return 'La fuente no informa el precio: conviene consultarlo antes de ir.';
+      return 'El costo está sin confirmar: conviene consultarlo en la fuente antes de ir.';
   }
 }
 

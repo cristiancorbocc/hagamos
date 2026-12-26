@@ -33,7 +33,7 @@ describe('respuesta primero en la página de cada actividad', () => {
     expect(eventSummary({ ...base, recurring: true }, '2026-12-02').text).toContain('en la Ciudad de Buenos Aires, en cartelera.');
   });
   it('sin precio en la fuente no inventa', () => {
-    expect(eventSummary({ ...base, free: null }, '2026-12-02').text).toContain('La fuente no informa el precio');
+    expect(eventSummary({ ...base, free: null }, '2026-12-02').text).toContain('El costo está sin confirmar');
   });
   it('la descripción para buscadores no usa la categoría "Otras actividades"', () => {
     const d = eventMetaDescription({ ...base, title: 'Generación: festival de streamers', category: 'Otros', venue: 'BA Ferial', barrio: 'Palermo', start: '2026-12-11', end: '2026-12-13' }, '2026-12-11');
