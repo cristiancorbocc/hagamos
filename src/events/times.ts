@@ -93,3 +93,10 @@ export function momentosDe(e: Pick<AgendaEvent, 'schedule'>, day: string): Momen
   }
   return [...out];
 }
+
+/** ¿Es de tarde? Para que "Armá la salida con esto" arranque en el momento justo. */
+export function esDeTarde(e: Pick<AgendaEvent, 'schedule' | 'category'>, day: string): boolean {
+  const info = timeOn(e, day);
+  if (!info) return e.category === 'Infantil' || e.category === 'Exposición';
+  return info.kind === 'range' ? info.from < '18:00' && info.to < '20:30' : info.times.every((t) => t < '19:00');
+}

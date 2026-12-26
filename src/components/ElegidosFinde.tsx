@@ -3,7 +3,7 @@ import { agendaPath, displayTitle, filterEvents } from '../events/agenda';
 import { elegidosDelFinde, type Elegido } from '../events/elegidos';
 import type { AgendaEvent } from '../events/importer';
 import { WHO_SLUG } from '../events/salidaUrl';
-import { esDeTarde } from '../pages/HomeDestacados';
+import { esDeTarde } from '../events/times';
 import { Link } from '../router';
 
 /** Con menos que esto no es una selección. */

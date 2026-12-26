@@ -3,9 +3,8 @@ import interesArchivo from '../../content/agenda/interes.json';
 import { PlanThumb } from '../components/PlanThumb';
 import { destacadosDelDia, vistasPorEvento, type Destacado, type TipoDestacado } from '../events/destacados';
 import { AGENDA_EVENTS, agendaPath, displayTitle } from '../events/agenda';
-import type { AgendaEvent } from '../events/importer';
 import { interesPorEvento, type InteresArchivo } from '../events/interes';
-import { timeLabel, timeOn } from '../events/times';
+import { esDeTarde, timeLabel, timeOn } from '../events/times';
 import { eventPhoto } from '../photos/eventPhoto';
 import { Link } from '../router';
 
@@ -15,13 +14,6 @@ const ICONO: Record<TipoDestacado, string> = {
   gratis: 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',
   distinto: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18',
 };
-
-/** ¿Es de tarde? Para que "Armá la salida con esto" arranque en el momento justo. */
-export function esDeTarde(e: AgendaEvent, day: string): boolean {
-  const info = timeOn(e, day);
-  if (!info) return e.category === 'Infantil' || e.category === 'Exposición';
-  return info.kind === 'range' ? info.from < '18:00' && info.to < '20:30' : info.times.every((t) => t < '19:00');
-}
 
 function salidaHref(d: Destacado, today: string): string {
   const q = new URLSearchParams();
