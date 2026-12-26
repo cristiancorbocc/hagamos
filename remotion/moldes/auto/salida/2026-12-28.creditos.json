@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "co1": {
+   "medida": [
+    2400,
+    1657
+   ],
+   "autor": "Taken by the uploader, w:es:Usuario:Barcex",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Centro Cultural de la Cooperación - 20071215a.jpg"
+  },
+  "co2": {
+   "medida": [
+    1535,
+    2047
+   ],
+   "autor": "Elsapucai",
+   "lic": "Public domain",
+   "archivo": "Centro Cultural de Cooperación (fachada).JPG"
+  },
+  "ts1": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "GCBA - Sala Casa Cuberta del Teatro San Martín (07).jpg"
+  },
+  "ts2": {
+   "medida": [
+    2400,
+    1600
+   ],
+   "autor": "Ministerio de Desarrollo Urbano y Transporte, Gobierno de la Ciudad Autónoma de Buenos Aires",
+   "lic": "CC BY 2.5 ar",
+   "archivo": "GCBA - Sala Casa Cuberta del Teatro San Martín (08).jpg"
+  },
+  "ca1": {
+   "medida": [
+    2400,
+    1914
+   ],
+   "autor": "Kaled Naya",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Fachada del Diario La Prensa.jpg"
+  },
+  "ca2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "David Berkowitz from New York, NY, USA",
+   "lic": "CC BY 2.0",
+   "archivo": "Buenos Aires Argentina (5269193185).jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Faster Does It",
+  "credito": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
