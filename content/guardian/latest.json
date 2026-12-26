@@ -1,13 +1,18 @@
 {
- "generatedAt": "2026-12-25T16:26:23.685Z",
+ "generatedAt": "2026-12-26T09:59:43.787Z",
  "base": "https://www.chehagamos.com",
  "pages": 2000,
- "seconds": 524,
+ "seconds": 460,
  "pageProblems": [],
  "brokenLinks": [],
  "brokenImages": [],
  "deadSources": [],
  "unreachableSources": [
+  {
+   "url": "https://www.virasorobar.com.ar/eventos.php",
+   "what": "lugar virasoro-bar",
+   "status": "error: EAI_AGAIN"
+  },
   {
    "url": "https://www.movistararena.com.ar/show/ca784f55-cd9c-43d0-9c2d-6009849007bf",
    "what": "agenda cur-rush-movistar-arena-2027",
@@ -16,6 +21,21 @@
   {
    "url": "https://www.movistararena.com.ar/show/0c6b0624-7278-425a-bc94-7eabb23a8f14",
    "what": "agenda cur-chapeaux-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/993a2d46-39d7-4455-b199-87a5a2dc9b83",
+   "what": "agenda cur-maria-becerra-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/309bfdd1-dd7d-4654-bbd0-5f7e6f509cd9",
+   "what": "agenda cur-alejandro-sanz-movistar-arena-2027",
+   "status": "error: TypeError"
+  },
+  {
+   "url": "https://www.movistararena.com.ar/show/b2661cf1-3b4b-4100-aabb-59a73e7d315f",
+   "what": "agenda cur-seru-giran-lebon-aznar-movistar-arena-2027",
    "status": "error: TypeError"
   }
  ],
