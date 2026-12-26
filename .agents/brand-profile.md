@@ -13,6 +13,8 @@ Actualizado: 06/12/2026 (voz editorial adulta y motor de formatos evolutivo 70/2
 - Para quien se pregunta "¿qué hacemos hoy?" y quiere una respuesta concreta, verificada y cerca.
 - Diferencia: todo verificado en la fuente, en todos los barrios (no solo Palermo), con foto real y sin publicidad.
 
+**Promesa (dueño, 26/12/2026), igual en la portada y en las redes:** «Decinos cuándo y con quién. Te resolvemos la salida entera, con fuentes que podés chequear y sin registrarte.»
+
 ## Audience
 ### Redes: adultos de 25 a 45 que viven acá (prioridad)
 - CABA y conurbano. Salen en pareja, con amigos o solos; tienen poco tiempo y poca paciencia para el humo.

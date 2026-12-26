@@ -31,7 +31,7 @@ export interface Senales {
 
 /** Menos de esto no es "lo más visto": con pocas visitas, el orden es azar. */
 const VISTAS_MIN = 5;
-const NO_ES_SALIDA = /(^|[^a-záéíóúñ])(taller|talleres|curso|cursos|clase|clases|seminario|inscripci[oó]n)([^a-záéíóúñ]|$)/i;
+export const NO_ES_SALIDA = /(^|[^a-záéíóúñ])(taller|talleres|curso|cursos|clase|clases|seminario|inscripci[oó]n)([^a-záéíóúñ]|$)/i;
 
 /** Lo distinto, con el nombre que se le muestra a la gente. El orden es la prioridad. */
 const NOVEDADES: ReadonlyArray<[RegExp, string]> = [

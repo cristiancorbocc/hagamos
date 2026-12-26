@@ -92,6 +92,9 @@ Si se suma una página o un flujo nuevo al sitio, se suma a `scripts/qa-visual.m
 mismo cambio.
 
 ## Decisiones (lo último arriba)
+- 26/12/2026 (dueño: «Hacé las dos»): la portada dice la promesa y lleva el único botón lleno del encabezado, "Armá tu salida"; la
+  cuenta regresiva va debajo de "Los 3 de hoy". `/agenda/este-finde` abre con "Nuestros 5 elegidos" (`ElegidosFinde.tsx`): lista de
+  texto, sin fotos (los mismos planes están abajo con la suya), con motivo, día y hora, y un salto a la lista completa.
 - 23/12/2026 (dueño: «Dale, cambiá el guardián y dejá fija la auditoría mensual»): el guardián **no puntúa páginas: hace
   tareas**. Dos por día de `content/ux/tareas.json` con `scripts/ux-tarea.mjs`, tocando solo lo que está a la vista; cuenta
   toques, pantallas y trabas. Auditoría a fondo el 5 de cada mes (`docs/AUDITORIA_UX_MENSUAL.md`).

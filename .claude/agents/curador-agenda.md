@@ -112,6 +112,17 @@ para sumar o sacar actividades.
    - una idea para mejorar la agenda del sitio.
 9. Commit en español, terminado en `Co-Authored-By: Claude <noreply@anthropic.com>`. Después `git pull --rebase origin main` y `git push origin HEAD:main`; si te lo rechazan, subilo a la rama `agenda/<fecha>`.
 
+## Los 5 elegidos del finde (dueño, 26/12/2026)
+De jueves a sábado, si `content/agenda/elegidos.json` no tiene el finde que viene (`finde` = fecha del sábado), agregalo y
+borrá los que ya pasaron. Son los que se ven arriba de todo en `/agenda/este-finde`.
+- Cinco planes del finde, abiertos en su fuente **ese día** (fecha, hora, sin agotar ni cancelar). Preferí lo que está sábado y
+  domingo, para que el domingo siga sirviendo, y al menos dos que valgan con lluvia. Barrios distintos si se puede.
+- Un `tipo` distinto cada uno: `distinto`, `musica`, `gratis`, `reirse`, `chicos`, `ultima`, `paseo` o `teatro`. Uno gratis y uno para chicos, siempre.
+- `para`: "Si …", hasta 50 letras. `motivo`: hasta 160, con un dato que esté en la fuente (quién toca, qué se hace, qué lo hace
+  distinto). Sin precios ni horarios (la hora la pone el sitio sola), sin "imperdible" ni elogios vacíos.
+- Nunca un plan con `destacado` (pago): la página dice que nadie paga por estar ahí.
+- Control: `npx vitest run src/events/elegidos.test.tsx`. Bitácora: "elegidos: 5 para el finde AAAA-MM-DD".
+
 ## Quality Gate: publicás solo, sin borrador (dueño, 06/12/2026)
 No hay aprobación humana y nada queda en borrador. Solo se descarta lo que ya no está disponible: terminado
 o con fuente caída. Lo repetido no se borra: el sitio muestra la copia que dura más (dueño, 09/12/2026). Si falta la hora de inicio (dueño, 09/12/2026), la altura o el barrio exacto, se publica igual y el robot lo lista como aviso:

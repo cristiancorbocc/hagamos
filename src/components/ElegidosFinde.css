@@ -1,0 +1,54 @@
+/* Los 5 elegidos del finde (26/12/2026). */
+.elegidos ol {
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.elegidos li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: var(--s3) 0 var(--s1);
+  border-bottom: 1px solid var(--border);
+}
+.elegidos li p {
+  max-width: var(--max-width-text);
+  margin: 0;
+}
+.elegidos__para {
+  font-weight: 700;
+  color: var(--accent);
+}
+.elegidos__titulo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.elegidos__dato,
+.elegidos__criterio {
+  color: var(--ink-muted);
+}
+.elegidos__criterio {
+  max-width: var(--max-width-text);
+  margin: var(--s1) 0 0;
+}
+.elegidos__salida {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 700;
+}
+@media (min-width: 768px) {
+  .elegidos ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s5);
+  }
+}

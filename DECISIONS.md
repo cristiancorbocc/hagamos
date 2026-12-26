@@ -1,5 +1,12 @@
 # DECISIONS — MVP local HAGAMOS (2026-11-10)
 
+## La promesa en la portada y los 5 elegidos del finde (26/12/2026)
+
+- Dueño: «Hacé las dos / Frase en la portada con botón a Armá tu salida, más los 5 elegidos».
+- **Promesa de la marca:** «Decinos cuándo y con quién. Te resolvemos la salida entera, con fuentes que podés chequear y sin registrarte.» Va debajo del título de la portada, con el botón "Armá tu salida". La cuenta regresiva pasa debajo de "Los 3 de hoy": así los planes de hoy no bajan.
+- **5 elegidos:** arriba de la lista de `/agenda/este-finde`, uno por forma de salir ("Si no querés gastar en la entrada…"), con su motivo y "Armá la salida con esto". Un destacado pago nunca puede ser elegido, porque la página dice que nadie paga por estar ahí. Sin fotos: los mismos planes están abajo con la suya.
+- Los escribe el curador para cada finde; lo que falte se completa con reglas que solo dicen lo que el dato confirma.
+
 ## Agenda por sala, "Hoy" por horario y página de stand-up (25/12/2026)
 
 - Dueño, sobre las buenas prácticas del benchmark: «A, pero me gustó lo de la oferta de stand up para tener también». Aprobó las tres primeras mejoras y el stand-up; la selección corta firmada queda explicada y sin hacer hasta que lo diga.

@@ -1,0 +1,40 @@
+{
+  "nota": "Los 5 elegidos del finde (dueño, 26/12/2026). Los escribe el curador de la agenda cada jueves para el finde que viene; `finde` es el sábado. Reglas en .claude/agents/curador-agenda.md, sección \"Los 5 elegidos del finde\". Lo que falte o ya no esté en la agenda lo completa solo src/events/elegidos.ts.",
+  "findes": [
+    {
+      "finde": "2026-12-26",
+      "elegidos": [
+        {
+          "id": "cur-kiyome-jardin-japones-2026",
+          "tipo": "distinto",
+          "para": "Si querés despedir el año de otra manera",
+          "motivo": "Es el ritual japonés de fin de año: te purificás con incienso, tocás la campana y pedís un deseo para 2027. Se hace solo este finde."
+        },
+        {
+          "id": "cur-trio-sin-tiempo-new-york-sessions-bebop-2026",
+          "tipo": "musica",
+          "para": "Si querés buena música en vivo",
+          "motivo": "Leo Genovese ganó un Grammy en 2023 por un solo de jazz. Toca en un club chico, con Mariano Otero y Sergio Verdinelli."
+        },
+        {
+          "id": "cur-mercado-navideno-parque-centenario-2026",
+          "tipo": "gratis",
+          "para": "Si no querés gastar en la entrada",
+          "motivo": "Entrás gratis, caminás entre puestos de feriantes y emprendedores, y si se hace la hora comés algo ahí. No hace falta reservar."
+        },
+        {
+          "id": "cur-atp-stand-up-apto-todo-publico-paseo-la-plaza",
+          "tipo": "reirse",
+          "para": "Si querés reírte con toda la familia",
+          "motivo": "Muchos shows de stand-up son para mayores; este es apto para todo público. Y estás sobre Corrientes para ir a comer después."
+        },
+        {
+          "id": "cur-tiempo-de-jugar-moderno-27-dic-2026",
+          "tipo": "chicos",
+          "para": "Si salís con chicos",
+          "motivo": "Inventan animales con collage y los grandes también juegan. Es gratis, sin inscripción y dentro de un museo: sirve aunque llueva."
+        }
+      ]
+    }
+  ]
+}

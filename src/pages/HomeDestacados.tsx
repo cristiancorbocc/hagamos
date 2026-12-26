@@ -3,6 +3,7 @@ import interesArchivo from '../../content/agenda/interes.json';
 import { PlanThumb } from '../components/PlanThumb';
 import { destacadosDelDia, vistasPorEvento, type Destacado, type TipoDestacado } from '../events/destacados';
 import { AGENDA_EVENTS, agendaPath, displayTitle } from '../events/agenda';
+import type { AgendaEvent } from '../events/importer';
 import { interesPorEvento, type InteresArchivo } from '../events/interes';
 import { timeLabel, timeOn } from '../events/times';
 import { eventPhoto } from '../photos/eventPhoto';
@@ -16,15 +17,15 @@ const ICONO: Record<TipoDestacado, string> = {
 };
 
 /** ¿Es de tarde? Para que "Armá la salida con esto" arranque en el momento justo. */
-function esDeTarde(d: Destacado, today: string): boolean {
-  const info = timeOn(d.event, today);
-  if (!info) return d.event.category === 'Infantil' || d.event.category === 'Exposición';
+export function esDeTarde(e: AgendaEvent, day: string): boolean {
+  const info = timeOn(e, day);
+  if (!info) return e.category === 'Infantil' || e.category === 'Exposición';
   return info.kind === 'range' ? info.from < '18:00' && info.to < '20:30' : info.times.every((t) => t < '19:00');
 }
 
 function salidaHref(d: Destacado, today: string): string {
   const q = new URLSearchParams();
-  if (esDeTarde(d, today)) q.set('momento', 'tarde');
+  if (esDeTarde(d.event, today)) q.set('momento', 'tarde');
   if (d.tipo === 'gratis') q.set('gratis', '1');
   q.set('plan', `e-${d.event.id}`);
   return `/arma-tu-salida?${q.toString()}`;
@@ -52,7 +53,7 @@ export function HomeDestacados({ today, lista }: { today: string; lista: readonl
           Todo lo de hoy
         </Link>
       </div>
-      <p className="destacados-sub">El más esperado, uno gratis y algo distinto. Cambian todos los días.</p>
+      <p className="destacados-sub">El más esperado, uno gratis y algo distinto.</p>
       <ol className="destacados-lista">
         {lista.map((d) => {
           const info = timeOn(d.event, today);

@@ -88,8 +88,11 @@ export function HomePage() {
         <div className="hero-top">
           <div>
             <PageHeading title="Che, ¿qué hacemos hoy?" className="display" />
-            <p className="lead">Los tres de hoy, la agenda completa y tu salida armada en un toque. Sin registrarte, sin vueltas.</p>
-            <CuentaRegresiva />
+            <p className="lead">Decinos cuándo y con quién. Te resolvemos la salida entera, con fuentes que podés chequear y sin registrarte.</p>
+            {/* La promesa y su botón (dueño, 26/12/2026). Ocupa el lugar que tenía la cuenta regresiva: los 3 de hoy no bajan. */}
+            <Link to="/arma-tu-salida" className="btn btn--primary" data-ev="explore" data-ev-id="salida" data-ev-label="portada_promesa">
+              Armá tu salida
+            </Link>
             <ul className="hero-stats" aria-label="Números de la guía">
               {stats.map((s) => (
                 <li key={s.ev}>
@@ -127,6 +130,7 @@ export function HomePage() {
       </section>
 
       <HomeDestacados today={today} lista={destacados} />
+      <CuentaRegresiva />
 
       {/* Con chicos (24/12/2026): estaba recién en la quinta pantalla del celular. Va debajo de los 3 de hoy, sin
           empujarlos, y dice cuántas actividades para chicos hay este finde. */}

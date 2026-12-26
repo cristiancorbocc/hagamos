@@ -91,6 +91,14 @@ describe('inicio de un toque', () => {
     expect(within(conQuien).getByRole('button', { name: 'Con amigos' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('la portada dice qué hacemos por vos y el botón abre Armá tu salida, antes de los 3 de hoy (26/12/2026)', () => {
+    setup();
+    const promesa = screen.getByText(/Decinos cuándo y con quién\. Te resolvemos la salida entera/);
+    const boton = promesa.parentElement!.querySelector('a.btn--primary')!;
+    expect(boton).toHaveTextContent('Armá tu salida');
+    expect(boton).toHaveAttribute('href', '/arma-tu-salida');
+  });
+
   it('“¿Salís con chicos?” está arriba, entre los 3 de hoy y Armá tu salida, y lleva a Familia (24/12/2026)', () => {
     setup();
     const chicos = screen.getByRole('link', { name: /¿Salís con chicos\?/ });

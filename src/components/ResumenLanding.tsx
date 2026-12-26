@@ -7,6 +7,7 @@ import { agendaSummary, categoriaSummary } from '../events/agendaSummary';
 import { categoryFromSlug } from '../events/categories';
 import { useRouter } from '../router';
 import type { FechaEspecial } from '../events/fechas';
+import { ElegidosFinde } from './ElegidosFinde';
 import { HoyPorHora } from './HoyPorHora';
 import { PlanesPorHora } from './PlanesPorHora';
 import { queAbre } from '../events/queAbre31';
@@ -18,11 +19,12 @@ import { mensajeFecha, mensajeFinde } from '../events/mensajeFinde';
  * 150 kB de la primera visita); el pre-render la registra en `ssrComponents` y `preloadRoute` la trae antes de montar,
  * así el primer render ya la tiene.
  */
-export function ResumenLanding({ landing, events, today, parte, hoy }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy'; /** Con `parte="hoy"`: lo de hoy, ya filtrado. */ hoy?: readonly AgendaEvent[] }) {
+export function ResumenLanding({ landing, events, today, parte, hoy }: { landing?: Landing; events: readonly AgendaEvent[]; today: string; parte: 'resumen' | 'preguntas' | 'compartir' | 'por-hora' | 'hoy' | 'elegidos'; /** Con `parte="hoy"`: lo de hoy, ya filtrado. */ hoy?: readonly AgendaEvent[] }) {
   // /agenda/categoria/<slug>: la categoría sale de la dirección (así AgendaPage, que va en el JS de entrada, no la pasa).
   const slug = /^\/agenda\/categoria\/([a-z-]+)$/.exec(useRouter().path)?.[1];
   const categoria = slug ? categoryFromSlug(slug) : null;
   if (parte === 'hoy') return <HoyPorHora hoy={hoy ?? []} todos={events} today={today} />;
+  if (parte === 'elegidos') return <ElegidosFinde events={events} today={today} />;
   if (parte === 'por-hora') return landing ? <PlanesPorHora events={events} day={landing.when} today={today} /> : null;
   if (parte === 'compartir') {
     if (!landing) return null;
