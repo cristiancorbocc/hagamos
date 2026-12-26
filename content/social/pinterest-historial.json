@@ -706,5 +706,17 @@
     "url": "https://www.pinterest.com/pin/222787512813999139/",
     "sandbox": true,
     "at": "2026-12-26T20:32:36.100Z"
+  },
+  {
+    "clave": "/escapadas/colon#b",
+    "path": "/escapadas/colon",
+    "tipo": "escapada",
+    "origen": null,
+    "temporada": null,
+    "tablero": "escapadas",
+    "id": "222787512814000630",
+    "url": "https://www.pinterest.com/pin/222787512814000630/",
+    "sandbox": true,
+    "at": "2026-12-26T22:33:44.588Z"
   }
 ]
