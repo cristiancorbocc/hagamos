@@ -1,12 +1,23 @@
 {
-  "fetchedAt": "2026-12-26T18:30:27.565Z",
+  "fetchedAt": "2026-12-26T18:33:48.113Z",
   "account": {
     "viewCount": "16554",
     "subscriberCount": "27",
     "hiddenSubscriberCount": false,
-    "videoCount": "148"
+    "videoCount": "149"
   },
   "videos": [
+    {
+      "id": "w4dawD7ngDk",
+      "title": "¿De qué barrio es la Casa Rosada? 3 lugares que casi todos erran #Shorts",
+      "publishedAt": "2026-12-26T18:30:56Z",
+      "privacy": "public",
+      "viewCount": "0",
+      "likeCount": "0",
+      "dislikeCount": "0",
+      "favoriteCount": "0",
+      "commentCount": "0"
+    },
     {
       "id": "VvOZBhr9dqE",
       "title": "Parque Rivadavia, Caballito: feria de libros y paseo gratis #Shorts",
@@ -219,17 +230,6 @@
       "publishedAt": "2026-12-23T23:42:17Z",
       "privacy": "public",
       "viewCount": "57",
-      "likeCount": "2",
-      "dislikeCount": "0",
-      "favoriteCount": "0",
-      "commentCount": "0"
-    },
-    {
-      "id": "oY1hH5eg5FY",
-      "title": "¿Mito o verdad? 3 datos del Autódromo Oscar y Juan Gálvez #Shorts",
-      "publishedAt": "2026-12-23T21:39:41Z",
-      "privacy": "public",
-      "viewCount": "116",
       "likeCount": "2",
       "dislikeCount": "0",
       "favoriteCount": "0",

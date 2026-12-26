@@ -1,10 +1,19 @@
 {
-  "fetchedAt": "2026-12-26T18:30:27.058Z",
+  "fetchedAt": "2026-12-26T18:33:47.551Z",
   "account": {
     "followers": 2,
     "likes": 2
   },
   "posts": [
+    {
+      "id": "1483709388158492_122114172417566504",
+      "createdAt": "2026-12-26T18:30:36+0000",
+      "url": "https://www.facebook.com/reel/1723153696032409/",
+      "text": "¿En qué barrio está la Casa Rosada? En Monserrat. ¿Y el Palacio de Justicia, los Tribunales? En San Nicolás. ¿Y el Congreso?\nEn Balvanera, porque Congreso es un",
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0
+    },
     {
       "id": "1483709388158492_122114130723566504",
       "createdAt": "2026-12-26T15:21:04+0000",
@@ -172,15 +181,6 @@
       "createdAt": "2026-12-23T18:34:40+0000",
       "url": "https://www.facebook.com/reel/2235707147018360/",
       "text": "¿Miércoles pesado? El Parque Micaela Bastidas, en Puerto Madero, tiene tres plazas unidas por escaleras y caminos:\nla del Huerto, la de los Niños y la del Sol. ",
-      "reactions": 0,
-      "comments": 0,
-      "shares": 0
-    },
-    {
-      "id": "1483709388158492_122113175511566504",
-      "createdAt": "2026-12-23T15:39:56+0000",
-      "url": "https://www.facebook.com/reel/2165072084109631/",
-      "text": "¿Esto es Moscú? No: es la Iglesia Ortodoxa Rusa de San Telmo, con cinco cúpulas de estilo moscovita, frente al Parque Lezama.\nMonumento Histórico Nacional desde",
       "reactions": 0,
       "comments": 0,
       "shares": 0
