@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-28",
+  "publishAt": "15:30",
+  "pillar": "Barrios",
+  "molde": "barrio-que-no",
+  "estilo": "papel",
+  "music": "ninguna",
+  "youtube": {
+    "title": "¿Esto es Milán? No: la Casa Viacava, en Almagro #Shorts",
+    "description": "La Casa Viacava (avenida Rivadavia 3667, Almagro) es una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouveau. Hoy es patrimonio de la Ciudad y en 2022 terminó su restauración. https://www.chehagamos.com/barrios/almagro\n\nMúsica: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors.\n\n#buenosaires #almagro #artnouveau"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "C",
+    "variante": "contraste-noche"
+  },
+  "link": "https://www.chehagamos.com/barrios/almagro",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «El barrio que no te contaron»: la Casa Viacava, en Almagro, obra de Virginio Colombo, con el mapa de su manzana.",
+    "musica": "Música: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.lanacion.com.ar/buenos-aires/casa-viacava-edificio-1917-quieren-recuperar-grupo-nid2527972/",
+    "https://www.barriada.com.ar/puesta-en-valor-de-casa-viacava-la-emblematica-obra-de-virginio-colombo/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "¿Esto es Milán?",
+      "subtitle": "No. Es Almagro"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Esto es Milán? No. Es la Casa Viacava, en Almagro.\n\nQueda en la avenida Rivadavia 3667: una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouveau. Hoy es patrimonio de la Ciudad y en 2022 terminó su restauración.\n\nGuardalo y mandáselo a quien ama el art nouveau. Más rincones así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #almagro #artnouveau"
+  },
+  "facebook": {
+    "text": "¿Esto es Milán? No: es la Casa Viacava, en Almagro (avenida Rivadavia 3667). Es una obra de 1917 del arquitecto italiano Virginio Colombo, con fachada art nouveau; hoy es patrimonio de la Ciudad y en 2022 terminó su restauración. ¿La conocías? Almagro en el sitio: https://www.chehagamos.com/barrios/almagro"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "¿Esto es Milán? No. Es Almagro",
+    "caption": "¿Esto es Milán? No: es la Casa Viacava, en Almagro. ¿La conocías? Link en el perfil: más rincones. #buenosaires #almagro #artnouveau\n\nMúsica: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas. Mapa: © OpenStreetMap contributors."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 2,
+    "total": 4,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-26"
+  }
+}

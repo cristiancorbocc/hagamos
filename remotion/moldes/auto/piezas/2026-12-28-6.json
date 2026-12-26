@@ -1,0 +1,393 @@
+{
+ "stem": "2026-12-28-6",
+ "molde": "barrio-que-no",
+ "tipo": "segmentos",
+ "componente": "rincon",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Industrial Revolution",
+  "credito": "Música: «Industrial Revolution», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "rincon": {
+  "centro": [
+   -34.61085,
+   -58.41875
+  ]
+ },
+ "fuentes": [
+  "https://www.lanacion.com.ar/buenos-aires/casa-viacava-edificio-1917-quieren-recuperar-grupo-nid2527972/ (medio, leída 26/12/2026: Casa Viacava, avenida Rivadavia 3667, Almagro; obra del arquitecto italiano Virginio Colombo, 1917; estilo «liberty milanés»; edificio protegido y reconocido como patrimonio de la Ciudad)",
+  "https://www.barriada.com.ar/puesta-en-valor-de-casa-viacava-la-emblematica-obra-de-virginio-colombo/ (medio, leída 26/12/2026: «una obra realizada en 1917 por el arquitecto Virginio Colombo»; art nouveau o liberty; restauración con Mecenazgo terminada e inaugurada en 2022)",
+  "https://www.revistaelabasto.com.ar/inicio-la-restauracion-en-casa-viacava/ (medio, leída 26/12/2026: Avenida Rivadavia 3667; construido entre 1914 y 1917 por Virginio Colombo, o sea, terminado en 1917)",
+  "https://www.openstreetmap.org/ (calles de la manzana: Bartolomé Mitre al norte, Bulnes al este, Avenida Rivadavia al sur y Jerónimo Salguero al oeste; la casa está en la esquina de Rivadavia y Bulnes, Almagro, ODbL)"
+ ],
+ "fotos": {
+  "i1": {
+   "file": "Casa Viacava, Virginio Colombo 03.jpg"
+  },
+  "i2": {
+   "file": "Casa Viacava, Virginio Colombo 01.jpg"
+  },
+  "i3": {
+   "file": "Casa Viacava, Virginio Colombo 02.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "a",
+   "at": 0.05,
+   "pad": 0.05,
+   "gap": 0.35,
+   "texto": "¿Esto es Milán? No. Es la Casa Viacava, en Almagro."
+  },
+  {
+   "k": "b",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "Es la Casa Viacava, en la avenida Rivadavia 3667: una fachada art nouveau en plena avenida."
+  },
+  {
+   "k": "c",
+   "gap": 1.0,
+   "minBeats": 8,
+   "texto": "La vas a encontrar en la manzana que forman Bartolomé Mitre, Bulnes, Avenida Rivadavia y Jerónimo Salguero."
+  },
+  {
+   "k": "d",
+   "gap": 0.4,
+   "minBeats": 6,
+   "texto": "Es una obra de 1917 del arquitecto italiano Virginio Colombo."
+  },
+  {
+   "k": "e",
+   "gap": 0.4,
+   "minBeats": 5,
+   "texto": "Y hoy es patrimonio de la Ciudad: en 2022 terminó su restauración."
+  },
+  {
+   "k": "f",
+   "pad": 0.15,
+   "gap": 0.35,
+   "minBeats": 5,
+   "texto": "Guardalo y mandáselo a quien ama el art nouveau."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más rincones así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@c",
+ "corte": {
+  "albus": "lupa",
+  "gancho": {
+   "pregunta": [
+    "¿ESTO",
+    "ES MILÁN?"
+   ],
+   "tNo": "@a:No",
+   "tLugar": "@a:Almagro",
+   "lugar": "ES ALMAGRO",
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.9
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "nombre": {
+   "t": "@b",
+   "tTitulo": "@b:Viacava",
+   "titulo": [
+    "CASA",
+    "VIACAVA"
+   ],
+   "tChip": "@b:art",
+   "chip": [
+    "ART",
+    "NOUVEAU"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.9
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "credito": "@credito:i1"
+    },
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.45,
+      "y": 0.4,
+      "w": 0.5
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.37,
+      "w": 0.42
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.55,
+      "y": 0.35,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.32,
+      "w": 0.62
+     },
+     "credito": "@credito:i2"
+    }
+   ]
+  },
+  "mapa": {
+   "t": "@c",
+   "rotulo": "CASA VIACAVA",
+   "tLleno": "@c:Salguero+0.5",
+   "calles": [
+    {
+     "n": "Bartolomé Mitre",
+     "label": [
+      "MITRE"
+     ],
+     "en": "@c:Mitre",
+     "lado": "n"
+    },
+    {
+     "n": "Bulnes",
+     "label": [
+      "BULNES"
+     ],
+     "en": "@c:Bulnes",
+     "lado": "e"
+    },
+    {
+     "n": "Avenida Rivadavia",
+     "label": [
+      "RIVADAVIA"
+     ],
+     "en": "@c:Rivadavia",
+     "lado": "s"
+    },
+    {
+     "n": "Jerónimo Salguero",
+     "label": [
+      "SALGUERO"
+     ],
+     "en": "@c:Salguero",
+     "lado": "o"
+    }
+   ]
+  },
+  "prot": {
+   "t": "@d",
+   "tAnio": "@d:1917",
+   "anio": "1917",
+   "tSello": "@d:Colombo",
+   "sello": [
+    "OBRA DE",
+    "VIRGINIO",
+    "COLOMBO"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i3",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i3"
+    },
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.3,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:i1"
+    }
+   ]
+  },
+  "cerca": {
+   "t": "@e",
+   "tChip": "@e:patrimonio",
+   "chip": "PATRIMONIO",
+   "tTitulo": "@e:restauración",
+   "titulo": [
+    "RESTAURADA",
+    "EN 2022"
+   ],
+   "planos": [
+    {
+     "src": "@foto:i2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.62
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.37,
+      "w": 0.5
+     },
+     "credito": "@credito:i2"
+    },
+    {
+     "src": "@foto:i1",
+     "a": {
+      "x": 0.5,
+      "y": 0.3,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.35,
+      "w": 0.66
+     },
+     "credito": "@credito:i1"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@f",
+   "lineas": [
+    "GUARDALO Y",
+    "MANDÁSELO A QUIEN",
+    "AMA EL ART NOUVEAU"
+   ]
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más rincones así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  }
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es Milán? No. Es la Casa Viacava, en Almagro."
+    },
+    {
+     "k": "b",
+     "texto": "Es la Casa Viacava, en la avenida Rivadavia 3667: una fachada art nouveau en plena avenida.",
+     "minBeats": 5
+    },
+    {
+     "k": "c",
+     "texto": "La vas a encontrar en la manzana que forman Bartolomé Mitre, Bulnes, Avenida Rivadavia y Jerónimo Salguero.",
+     "minBeats": 6
+    },
+    {
+     "k": "d",
+     "texto": "Es una obra de 1917 del arquitecto italiano Virginio Colombo.",
+     "minBeats": 4
+    },
+    {
+     "k": "e",
+     "texto": "Y hoy es patrimonio de la Ciudad: en 2022 terminó su restauración.",
+     "minBeats": 4
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo y mandáselo a quien ama el art nouveau.",
+     "minBeats": 3
+    },
+    {
+     "k": "cierre",
+     "texto": "¿Viste esta joya de Almagro? chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "a",
+     "texto": "¿Esto es Milán? No. Es la Casa Viacava, en Almagro."
+    },
+    {
+     "k": "b",
+     "texto": "Es la Casa Viacava, en la avenida Rivadavia 3667: una fachada art nouveau en plena avenida."
+    },
+    {
+     "k": "c",
+     "texto": "La vas a encontrar en la manzana que forman Bartolomé Mitre, Bulnes, Avenida Rivadavia y Jerónimo Salguero."
+    },
+    {
+     "k": "d",
+     "texto": "Es una obra de 1917 del arquitecto italiano Virginio Colombo, en pleno Almagro."
+    },
+    {
+     "k": "e",
+     "texto": "Y hoy es patrimonio de la Ciudad: en 2022 terminó su restauración."
+    },
+    {
+     "k": "f",
+     "texto": "Guardalo, mandáselo a quien ama el art nouveau y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más rincones así en chehagamos punto com"
+    }
+   ]
+  }
+ }
+}
