@@ -1,143 +1,34 @@
-# Moldes automáticos (dueño, 18/12/2026: «Es un proceso que tiene que estar automatizado. No debe depender de mí»).
-# Cada pieza es un archivo de contenido en remotion/moldes/auto/piezas/<stem>.json (textos, fotos de Commons, datos con
-# fuente). Este robot graba la voz de Elena, baja las fotos y la música, renderiza el molde aprobado con la vara del
-# comercial y deja el video y su hoja de cuadros en remotion/moldes/auto/salida/ para revisarlo. Cada pieza se arma en
-# su propia máquina, en paralelo (un render con la potencia del comercial tarda ~10 min).
-# Pasarlo a la cola es otro paso: cuando la pieza entra a content/social/cola/ (con el ok), el último trabajo la pasa por
-# scripts/social/pieza-molde.mjs y avisa al robot de redes. Así nada sale sin que alguien haya mirado el video.
+# Rama descartable: trae los videos de la prueba 51943688983 a esta rama para mirarlos. No toca main.
 name: Moldes automáticos
-
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'remotion/moldes/auto/piezas/*.json'
-      - 'remotion/moldes/auto/salida/**'
-      - 'content/social/cola/*.json'
-      - 'content/social/reserva/*.json'
-      - 'remotion/moldes/herramientas/auto-pieza.mjs'
-      - 'remotion/moldes/src/**'
-      - '.github/workflows/moldes-auto.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: moldes-auto
-  cancel-in-progress: false
-
 jobs:
-  ver:
+  traer:
+    if: github.ref == 'refs/heads/redes/prueba-28-12'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      faltan: ${{ steps.ver.outputs.faltan }}
-      aprobadas: ${{ steps.ver.outputs.aprobadas }}
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          persist-credentials: false
-          # Solo los textos de las piezas; de los videos alcanza con saber si están (21/12/2026: bajar el repo entero pasó
-          # los 5 minutos y la corrida se cortaba sin armar nada).
-          filter: blob:none
-          sparse-checkout: remotion/moldes/auto/piezas
-      - name: Ver qué piezas faltan y cuáles están aprobadas
-        id: ver
-        run: |
-          git ls-tree -r --name-only HEAD -- remotion/moldes/auto/salida public/redes/v content/social/cola content/social/reserva > "$RUNNER_TEMP/arbol.txt"
-          hay() { grep -qxF -- "$1" "$RUNNER_TEMP/arbol.txt"; }
-          # Stems válidos: AAAA-MM-DD[-N] (piezas del día) o reserva-<slug> (reservas, dueño 20/12/2026).
-          valido() { case "$1" in reserva-*) case "${1#reserva-}" in ''|*[!a-z0-9-]*) return 1;; esac;; *[!0-9-]*|'') return 1;; esac; }
-          # La pieza lista: la del día vive en la cola; una reserva, en content/social/reserva/ (nunca pasa a la cola).
-          lista() { case "$1" in reserva-*) echo "content/social/reserva/${1#reserva-}.json";; *) echo "content/social/cola/$1.json";; esac; }
-          # Cortes por red de una pieza (campo "cortes": tiktok y youtube, dueño 19/12/2026).
-          cortes() { node -e 'const p=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(["tiktok","youtube"].filter((c)=>p.cortes&&p.cortes[c]).join(" "))' "$1"; }
-          faltan=""
-          for f in remotion/moldes/auto/piezas/*.json; do
-            stem=$(basename "$f" .json)
-            valido "$stem" || { echo "nombre inválido: $stem"; exit 1; }
-            hay "remotion/moldes/auto/salida/$stem.mp4" || faltan="$faltan $stem"
-            for c in $(cortes "$f"); do
-              hay "remotion/moldes/auto/salida/$stem.$c.mp4" || faltan="$faltan $stem.$c"
-            done
-          done
-          # Aprobadas: el video ya está armado y su pieza ya está en la cola (o la reserva en su carpeta), pero todavía no se pasó
-          # (o falta pasar un corte que se armó después).
-          aprobadas=""
-          limite=$(date -u -d "2 days ago" +%F)
-          for f in $(grep -E '^remotion/moldes/auto/salida/[^/]+\.mp4$' "$RUNNER_TEMP/arbol.txt" || true); do
-            stem=$(basename "$f" .mp4)
-            valido "$stem" || continue
-            hay "$(lista "$stem")" || continue
-            # Una pieza de hace más de 2 días ya salió: la poda borró su video a propósito, no se vuelve a copiar (21/12/2026).
-            case "$stem" in reserva-*) ;; *) [[ "${stem:0:10}" < "$limite" ]] && continue;; esac
-            pendiente=""
-            hay "public/redes/v/$stem.mp4" || pendiente=1
-            for c in tiktok youtube; do
-              if hay "remotion/moldes/auto/salida/$stem.$c.mp4" && ! hay "public/redes/v/$stem.$c.mp4"; then pendiente=1; fi
-            done
-            [ -n "$pendiente" ] && aprobadas="$aprobadas $stem"
-          done
-          echo "faltan=$(node -e 'console.log(JSON.stringify(process.argv.slice(1)))' $faltan)" >> "$GITHUB_OUTPUT"
-          echo "aprobadas=$aprobadas" >> "$GITHUB_OUTPUT"
-          echo "Faltan:$faltan · Aprobadas:$aprobadas"
-
-  armar:
-    needs: ver
-    if: needs.ver.outputs.faltan != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      # Hasta 6 máquinas a la vez (20/12/2026): con 24 juntas Incompetech y Commons cortaban las bajadas («fetch failed»).
-      max-parallel: 6
-      matrix:
-        stem: ${{ fromJSON(needs.ver.outputs.faltan) }}
+      contents: write
+      actions: read
     steps:
-      # Sin el token en .git/config: npm ci, pip y la bajada de fotos y música no lo ven.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            remotion/package-lock.json
-      - name: Instalar
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          npm ci --no-audit --no-fund
-          npm ci --prefix remotion --no-audit --no-fund
-          npm install --prefix remotion --no-save --no-audit --no-fund @remotion/motion-blur@4.0.549
-          pip install -q --require-hashes -r scripts/social/requirements-tts.txt
-      - name: Armar y renderizar
+          filter: blob:none
+          sparse-checkout: scripts/lib
+      - name: Traer los videos de la prueba
         env:
-          STEM: ${{ matrix.stem }}
+          GH_TOKEN: ${{ github.token }}
+          GIT_PUSH_TOKEN: ${{ github.token }}
         run: |
-          # STEM puede ser "<pieza>" o "<pieza>.tiktok" / "<pieza>.youtube" (un corte de video por red, dueño 19/12/2026):
-          # misma composición, otra voz (auto-pieza.mjs aplica "cortes.<red>" de la pieza).
-          BASE="${STEM%%.*}"; CORTE=""
-          [ "$BASE" != "$STEM" ] && CORTE="${STEM#*.}"
-          case "$CORTE" in ''|tiktok|youtube) ;; *) echo "corte inválido"; exit 1;; esac
-          case "$BASE" in reserva-*) case "${BASE#reserva-}" in ''|*[!a-z0-9-]*) echo "nombre inválido"; exit 1;; esac;; *[!0-9-]*|'') echo "nombre inválido"; exit 1;; esac
-          node remotion/moldes/herramientas/auto-pieza.mjs "remotion/moldes/auto/piezas/$BASE.json" $CORTE
-          (cd remotion && npx remotion render moldes/src/auto.ts auto "../remotion/moldes/auto/salida/$STEM.mp4" --public-dir moldes/public --concurrency 2 --log warn)
-          # Créditos y hoja de cuadros: solo del video principal (los cortes usan las mismas fotos y música).
-          if [ -z "$CORTE" ]; then
-            cp remotion/moldes/public/auto/creditos.json "remotion/moldes/auto/salida/$STEM.creditos.json"
-            # Hoja de cuadros: 12 cuadros a lo largo del video, para mirarlo antes de pasarlo a la cola.
-            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "remotion/moldes/auto/salida/$STEM.mp4")
-            ffmpeg -v error -y -i "remotion/moldes/auto/salida/$STEM.mp4" -vf "fps=12/$dur,scale=270:-1,tile=6x2" -frames:v 1 "remotion/moldes/auto/salida/$STEM.hoja.jpg"
-          fi
-      - name: Prueba (no sube nada al repo)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: prueba-${{ matrix.stem }}
-          path: remotion/moldes/auto/salida/${{ matrix.stem }}.*
-          retention-days: 3
-
+          mkdir -p "$RUNNER_TEMP/v" remotion/moldes/auto/salida
+          gh run download 51943688983 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/v"
+          cp "$RUNNER_TEMP"/v/*/* remotion/moldes/auto/salida/
+          ls -la remotion/moldes/auto/salida
+          git add --sparse -- remotion/moldes/auto/salida
+          git config user.name "hagamos-redes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prueba: videos de las 22:00 del 28/12"
+          node scripts/lib/git-token.mjs push origin HEAD:redes/prueba-28-12
