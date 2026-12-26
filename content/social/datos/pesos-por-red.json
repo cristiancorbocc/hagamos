@@ -1553,7 +1553,7 @@
     },
     "Cultura": {
      "n": 3,
-     "seguidores": 276,
+     "seguidores": 277,
      "indice": 0.92
     },
     "Escapadas": {
@@ -1713,8 +1713,8 @@
     },
     "Barrios": {
      "n": 3,
-     "seguidores": 691,
-     "indice": 1.54
+     "seguidores": 694,
+     "indice": 1.55
     },
     "Agenda": {
      "n": 4,
@@ -1730,12 +1730,12 @@
     },
     "tarde": {
      "n": 47,
-     "seguidores": 5399,
+     "seguidores": 5402,
      "indice": 1.04
     },
     "mañana": {
      "n": 30,
-     "seguidores": 3402,
+     "seguidores": 3403,
      "indice": 1.02
     }
    },
@@ -2032,8 +2032,8 @@
     },
     "a-o-b × Cultura": {
      "n": 2,
-     "seguidores": 47,
-     "indice": 0.68
+     "seguidores": 48,
+     "indice": 0.69
     },
     "arma-tu-salida × Agenda": {
      "n": 1,
@@ -2047,7 +2047,7 @@
     },
     "sin-molde × Barrios": {
      "n": 1,
-     "seguidores": 12,
+     "seguidores": 15,
      "indice": 0.78
     }
    }

@@ -1,5 +1,6 @@
 {
-  "fetchedAt": "2026-12-26T18:33:48.113Z",
+  "fetchedAt": "2026-12-26T18:45:00.938Z",
+  "warning": "sin comentarios: GET https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&maxResults=50&textFormat=plainText&videoId=UBwLQa3UCvE → The API server failed to ",
   "account": {
     "viewCount": "16554",
     "subscriberCount": "27",
@@ -34,7 +35,7 @@
       "title": "5 planes gratis en Buenos Aires: Botánico, Floralis, San Telmo, Caminito y Reserva",
       "publishedAt": "2026-12-26T12:00:03Z",
       "privacy": "public",
-      "viewCount": "4",
+      "viewCount": "0",
       "likeCount": "0",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -67,7 +68,7 @@
       "title": "Costanera Norte en Navidad: la única avenida que da al río #Shorts",
       "publishedAt": "2026-12-25T23:31:19Z",
       "privacy": "public",
-      "viewCount": "43",
+      "viewCount": "33",
       "likeCount": "1",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -89,7 +90,7 @@
       "title": "San Telmo: la historia del barrio y 5 planes para hacer",
       "publishedAt": "2026-12-25T21:00:39Z",
       "privacy": "public",
-      "viewCount": "12",
+      "viewCount": "15",
       "likeCount": "5",
       "dislikeCount": "0",
       "favoriteCount": "0",
@@ -122,19 +123,11 @@
       "title": "¿London City o Café Roma? Dos bares notables de Buenos Aires #Shorts",
       "publishedAt": "2026-12-25T11:00:40Z",
       "privacy": "public",
-      "viewCount": "27",
+      "viewCount": "28",
       "likeCount": "3",
       "dislikeCount": "0",
       "favoriteCount": "0",
-      "commentCount": "1",
-      "commentList": [
-        {
-          "id": "UgzTV1LLR4WYFLwJIop4AaABAg",
-          "text": "B",
-          "at": "2026-12-26T00:16:32Z",
-          "answered": false
-        }
-      ]
+      "commentCount": "1"
     },
     {
       "id": "lKxWMnbCXkw",

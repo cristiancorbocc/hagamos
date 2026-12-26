@@ -6,7 +6,7 @@
 
 ## Reglas para el próximo guion (lo que YouTube premia)
 - Duración: más **26 a 40 s** (73 vistas, n=8); menos **más de 40 s** (28, n=4).
-- Cómo arranca el título: más **pregunta** (142 vistas, n=3); menos **otro** (35, n=7).
+- Cómo arranca el título: más **pregunta** (143 vistas, n=3); menos **otro** (35, n=7).
 
 ## Los 5 Shorts con más vistas
 | Vistas | Likes | Render | Duración | Título |
@@ -31,7 +31,7 @@
 ## Cómo arranca el título
 | Valor | n | Vistas prom. | Likes prom. |
 |---|---|---|---|
-| pregunta | 3 | 142 | 2.7 |
+| pregunta | 3 | 143 | 2.7 |
 | otro | 7 | 35 | 1.6 |
 | número + categoría ("3 mercados…") | 2 (poco) | 13 | 1 |
 
