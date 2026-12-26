@@ -1,0 +1,63 @@
+{
+ "fotos": {
+  "n1": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Galio",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Buenos Aires - Recoleta - Basílica del Pilar vista nocturna.JPG"
+  },
+  "n2": {
+   "medida": [
+    2400,
+    1800
+   ],
+   "autor": "Jotabe.ar",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "Basílica del Pilar nocturna.JPG"
+  },
+  "n3": {
+   "medida": [
+    1727,
+    2303
+   ],
+   "autor": "Leandro Kibisz",
+   "lic": "CC BY-SA 3.0",
+   "archivo": "CABA - Recoleta - Basílica del Pilar desde el cementerio.jpg"
+  },
+  "n4": {
+   "medida": [
+    1534,
+    2400
+   ],
+   "autor": "Ezarate",
+   "lic": "CC BY-SA 4.0",
+   "archivo": "Jesucristo-iglesiadelPilar-jun2015.JPG"
+  },
+  "n5": {
+   "medida": [
+    1761,
+    1236
+   ],
+   "autor": "Aleksandrs Timofejev…",
+   "lic": "CC BY 3.0",
+   "archivo": "Iglesia Nuestra Señora del Pilar - panoramio.jpg"
+  },
+  "n6": {
+   "medida": [
+    1800,
+    2400
+   ],
+   "autor": "Mildred Loops",
+   "lic": "CC BY 2.0",
+   "archivo": "Paseo Recoleta.jpg"
+  }
+ },
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Neon Laser Horizon",
+  "credito": "Música: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ }
+}
