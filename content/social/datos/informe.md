@@ -1,4 +1,6 @@
-# Informe de datos de redes, 2026-12-25 (jueves, corrida 06:00 ART)
+# Informe de datos de redes, 2026-12-26 (sábado, corrida 06:00 ART)
+
+> Corrida de hoy: sin credenciales ni corte nuevo de métricas desde el 24/12 12:19 UTC; no hay datos nuevos que cambien el análisis de ayer. Se mantienen las tres decisiones de abajo y el plan de `plan.md` (70 % rinde, 30 % prueba). Mañana domingo no hay marcador; el lunes 28/12 se compara el índice de los ganchos con número contra el 19,54 de la cuenta.
 
 Fuentes: `tablero.md` e `instagram.json` (corte 24/12 12:19 UTC; **no hay corte del 25/12**), `datos/seguidores.json` (25/12), `datos/moldes-pesos.json` (25/12, 66 observaciones), `postmortem.md` (23/12), `LEARNINGS.md` (25/12), `analytics/latest.json` (25/12 07:46 UTC, llega al 24/12) y el pizarrón. Sin credenciales: no se refrescó contra las APIs. **Faltan:** TikTok y YouTube sin números por pieza desde el 21/12 (columnas vacías), Facebook sin interacciones medibles, sin retención por pieza en IG salvo `ig_reels_avg_watch_time`. Todo es **exploración**: menos de 3 publicaciones por grupo es pista.
 

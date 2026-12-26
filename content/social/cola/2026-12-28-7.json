@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-28",
+  "publishAt": "18:30",
+  "pillar": "Historia y datos",
+  "molde": "ciudad-numeros",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Basílica del Pilar, en Recoleta, en números: 294 años #Shorts",
+    "description": "La Basílica de Nuestra Señora del Pilar, en Recoleta, se inauguró en 1732: tiene 294 años. En 1942 la declararon Monumento Histórico Nacional, la proyectaron los arquitectos jesuitas Bianchi y Prímoli y su altar mayor tiene ornamentación inca del Alto Perú, trabajado en plata. https://www.chehagamos.com/barrios/recoleta\n\nMúsica: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #recoleta #datos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/barrios/recoleta",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «La ciudad en números»: la Basílica de Nuestra Señora del Pilar, en Recoleta, con sus 294 años, tres datos clave y su altar de plata.",
+    "musica": "Música: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/bas%C3%ADlica-nuestra-se%C3%B1ora-del-pilar",
+    "https://www.canal26.com/historia/2025/08/30/fue-uno-de-los-miradores-mas-importantes-de-caba-la-iglesia-de-estilo-colonial-cuya-huerta-se-convirtio-en-el-cementerio-mas-famoso/"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "La Basílica del Pilar en números",
+      "subtitle": "Recoleta"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro!\n\nSe inauguró en 1732 y en 1942 la declararon Monumento Histórico Nacional. La proyectaron los arquitectos jesuitas Bianchi y Prímoli y su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata.\n\n¿La viste de cerca alguna vez? Contanos en los comentarios. Más datos así: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #recoleta #datos"
+  },
+  "facebook": {
+    "text": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Se inauguró en 1732 y en 1942 la declararon Monumento Histórico Nacional. ¿La viste de cerca alguna vez? Recoleta en el sitio: https://www.chehagamos.com/barrios/recoleta"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "La Basílica del Pilar en números",
+    "caption": "Basílica del Pilar, Recoleta: 294 años y 3 datos clave. ¿La viste de cerca? Guardalo. Más datos: link en el perfil. #buenosaires #recoleta #datos\n\nMúsica: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 3,
+    "total": 4,
+    "rol": "sigue"
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-26"
+  }
+}

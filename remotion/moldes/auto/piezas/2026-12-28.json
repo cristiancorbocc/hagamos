@@ -1,0 +1,335 @@
+{
+ "stem": "2026-12-28",
+ "molde": "gratis-y-bueno",
+ "componente": "gratis",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Faster Does It",
+  "credito": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "fuentes": [
+  "https://www.centrocultural.coop/eventos/arte-mutante (oficial, leída 26/12/2026: Arte Mutante: La imagen subvertida, de Raúl Pesce, en la Sala Espacio del Centro Cultural de la Cooperación Floreal Gorini, Av. Corrientes 1543; Pesce recrea obras de arte elegidas en fotografías, desde la diversidad sexual; lunes a viernes de 12 a 20 h y sábados y domingos de 14 a 22 h; gratis; la página no informa la fecha de cierre)",
+  "https://linda.buenosaires.gob.ar/eventos/el-san-martin-en-los-80-refugio-resistencia-y-libertad (oficial, leída 26/12/2026: fotos inéditas de Alicia D'Amico tomadas en 1980 en el Teatro San Martín, Hall Alfredo Alcón, Av. Corrientes 1530; fechas con apertura el 29 y 30/12/2026; libre y gratuita)",
+  "https://linda.buenosaires.gob.ar/eventos/pena-en-la-casa-de-la-cultura-folklore-en-vivo (oficial, leída 26/12/2026: miércoles 30/12/2026, clase de folklore con Martina Guerreiro y Charly Candia y después peña con música y danza en vivo, en Las Rotativas de la Casa de la Cultura, Av. de Mayo 575; libre y gratuita)"
+ ],
+ "cierre": "Para que no falte plan. chehagamos punto com",
+ "gancho": {
+  "lineas": [
+   "3 PLANES GRATIS",
+   "ESTA SEMANA"
+  ],
+  "en": [
+   "tres",
+   "semana"
+  ],
+  "sello": "SIN PAGAR ENTRADA",
+  "enSello": "entrada",
+  "fecha": "28 AL 30 DE DICIEMBRE"
+ },
+ "anclas": {
+  "dias": [
+   "Lunes",
+   "Martes",
+   "Miércoles"
+  ],
+  "tres": "Las",
+  "gratis": "gratis",
+  "guarda": "Guardalo"
+ },
+ "web": {
+  "lineas": [
+   "Para que no",
+   "falte plan"
+  ]
+ },
+ "guarda": [
+  "GUARDALO",
+  "y contanos / con cuál arrancás."
+ ],
+ "icono": "guardar",
+ "fotos": {
+  "co1": {
+   "file": "Buenos Aires - Centro Cultural de la Cooperación - 20071215a.jpg"
+  },
+  "co2": {
+   "file": "Centro Cultural de Cooperación (fachada).JPG"
+  },
+  "ts1": {
+   "file": "GCBA - Sala Casa Cuberta del Teatro San Martín (07).jpg"
+  },
+  "ts2": {
+   "file": "GCBA - Sala Casa Cuberta del Teatro San Martín (08).jpg"
+  },
+  "ca1": {
+   "file": "Fachada del Diario La Prensa.jpg"
+  },
+  "ca2": {
+   "file": "Buenos Aires Argentina (5269193185).jpg"
+  }
+ },
+ "dias": [
+  {
+   "dia": "LUNES",
+   "corto": "LUN",
+   "num": "28",
+   "lugar": "Centro Cultural / Cooperación",
+   "barrio": "San Nicolás",
+   "que": "Arte Mutante",
+   "punto": [
+    -34.60373,
+    -58.3887
+   ],
+   "claves": [
+    "Pesce",
+    "fotos"
+   ],
+   "evento": "cur-arte-mutante-cooperacion-2026",
+   "planos": [
+    {
+     "foto": "co1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "co2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "co1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MARTES",
+   "corto": "MAR",
+   "num": "29",
+   "lugar": "Teatro / San Martín",
+   "barrio": "San Nicolás",
+   "que": "San Martín en los '80",
+   "punto": [
+    -34.60427,
+    -58.38852
+   ],
+   "claves": [
+    "Alicia",
+    "1980"
+   ],
+   "evento": "linda-el-san-martin-en-los-80-refugio-resistencia-y-libertad-13az9pu",
+   "planos": [
+    {
+     "foto": "ts1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ts2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ts1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  },
+  {
+   "dia": "MIÉRCOLES",
+   "corto": "MIÉ",
+   "num": "30",
+   "lugar": "Casa de la Cultura",
+   "barrio": "Monserrat",
+   "que": "Peña de folklore",
+   "punto": [
+    -34.60843,
+    -58.37442
+   ],
+   "claves": [
+    "folklore",
+    "peña"
+   ],
+   "evento": "cur-pena-casa-de-la-cultura-30-dic-2026",
+   "planos": [
+    {
+     "foto": "ca1",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ca2",
+     "a": {
+      "x": 0.5,
+      "y": 0.4,
+      "w": 0.85
+     },
+     "b": {
+      "x": 0.5,
+      "y": 0.45,
+      "w": 0.66
+     }
+    },
+    {
+     "foto": "ca1",
+     "a": {
+      "x": 0.55,
+      "y": 0.45,
+      "w": 0.75
+     },
+     "b": {
+      "x": 0.55,
+      "y": 0.42,
+      "w": 0.62
+     }
+    }
+   ]
+  }
+ ],
+ "segmentos": [
+  {
+   "k": "gancho",
+   "texto": "¿Querés un plan esta semana sin pagar entrada? Acá van tres planes gratis."
+  },
+  {
+   "k": "lun",
+   "texto": "Hoy, lunes, en el Centro Cultural de la Cooperación, sobre la avenida Corrientes, entrá a Arte Mutante: Raúl Pesce recrea obras de arte en fotos."
+  },
+  {
+   "k": "mar",
+   "texto": "El martes, en el Teatro San Martín, también sobre Corrientes, mirá las fotos inéditas que Alicia D'Amico sacó ahí en 1980."
+  },
+  {
+   "k": "mie",
+   "texto": "Y el miércoles, en la Casa de la Cultura, en Avenida de Mayo 575, hay clase de folklore y después peña con música en vivo."
+  },
+  {
+   "k": "tres",
+   "texto": "Las tres son gratis."
+  },
+  {
+   "k": "guarda",
+   "texto": "Guardalo y contanos con cuál arrancás."
+  }
+ ],
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Querés un plan esta semana sin pagar entrada? Acá van tres planes gratis, con día y lugar."
+    },
+    {
+     "k": "lun",
+     "texto": "Hoy, lunes, en el Centro Cultural de la Cooperación, en la avenida Corrientes, entrá a Arte Mutante, donde Raúl Pesce recrea obras de arte en fotos."
+    },
+    {
+     "k": "mar",
+     "texto": "El martes, en el Teatro San Martín, también en Corrientes, mirá las fotos inéditas que Alicia D'Amico sacó ahí en 1980."
+    },
+    {
+     "k": "mie",
+     "texto": "Y el miércoles, en la Casa de la Cultura, en Avenida de Mayo 575, hay clase de folklore y después peña con música en vivo."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo y decime con cuál arrancás."
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "gancho",
+     "texto": "¿Qué hacer gratis en Buenos Aires esta semana? Acá van tres planes donde no pagás entrada."
+    },
+    {
+     "k": "lun",
+     "texto": "Hoy, lunes, el Centro Cultural de la Cooperación, en la avenida Corrientes, tiene Arte Mutante en la Sala Espacio: Raúl Pesce recrea obras de arte elegidas en fotografías, desde la diversidad sexual."
+    },
+    {
+     "k": "mar",
+     "texto": "El martes, el Teatro San Martín, también sobre Corrientes, muestra en el Hall Alfredo Alcón las fotos inéditas que Alicia D'Amico sacó en el teatro en 1980."
+    },
+    {
+     "k": "mie",
+     "texto": "Y el miércoles, la Casa de la Cultura, en Avenida de Mayo 575, tiene clase de folklore con Martina Guerreiro y Charly Candia, y después peña con música y baile en vivo."
+    },
+    {
+     "k": "tres",
+     "texto": "Las tres son gratis."
+    },
+    {
+     "k": "guarda",
+     "texto": "Guardalo para esta semana y suscribite."
+    }
+   ]
+  }
+ },
+ "remate": "LOS 3, GRATIS"
+}

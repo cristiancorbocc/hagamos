@@ -1,0 +1,367 @@
+{
+ "stem": "2026-12-28-7",
+ "molde": "ciudad-numeros",
+ "tipo": "segmentos",
+ "componente": "numeros",
+ "musica": {
+  "fuente": "incompetech",
+  "titulo": "Neon Laser Horizon",
+  "credito": "Música: «Neon Laser Horizon», Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ "rate": "+18%",
+ "zonaAbajo": 420,
+ "cola": 1.3,
+ "fuentes": [
+  "https://turismo.buenosaires.gob.ar/es/atractivo/bas%C3%ADlica-nuestra-se%C3%B1ora-del-pilar (oficial, leída 26/12/2026: se inauguró en 1732; declarada Monumento Histórico Nacional en 1942; proyectada por los arquitectos jesuitas Bianchi y Prímoli; altar mayor con ornamentación inca del Alto Perú, muy ricamente trabajado en plata; talla de San Pedro de Alcántara del siglo XVIII atribuida a Alonso Cano; Junín 1904)",
+  "https://www.canal26.com/historia/2025/08/30/fue-uno-de-los-miradores-mas-importantes-de-caba-la-iglesia-de-estilo-colonial-cuya-huerta-se-convirtio-en-el-cementerio-mas-famoso/ (medio, leída 26/12/2026: su construcción concluyó en 1732; declarada monumento nacional histórico en 1942; altar mayor con ornamentación inca del Alto Perú trabajada en plata; San Pedro de Alcántara del siglo XVIII)"
+ ],
+ "fotos": {
+  "n1": {
+   "file": "Buenos Aires - Recoleta - Basílica del Pilar vista nocturna.JPG"
+  },
+  "n2": {
+   "file": "Basílica del Pilar nocturna.JPG"
+  },
+  "n3": {
+   "file": "CABA - Recoleta - Basílica del Pilar desde el cementerio.jpg"
+  },
+  "n4": {
+   "file": "Jesucristo-iglesiadelPilar-jun2015.JPG"
+  },
+  "n5": {
+   "file": "Iglesia Nuestra Señora del Pilar - panoramio.jpg"
+  },
+  "n6": {
+   "file": "Paseo Recoleta.jpg"
+  }
+ },
+ "segmentos": [
+  {
+   "k": "intro",
+   "at": 0,
+   "pad": 0.02,
+   "gap": 0.25,
+   "texto": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Y sigue en pie."
+  },
+  {
+   "k": "desg",
+   "gap": 0.3,
+   "texto": "Tres datos la cuentan: 1732, se inauguró; 1942, la declararon Monumento Histórico Nacional; y dos arquitectos jesuitas, Bianchi y Prímoli, la proyectaron."
+  },
+  {
+   "k": "dato",
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿Y por dentro? Su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata."
+  },
+  {
+   "k": "otras",
+   "gap": 0.3,
+   "texto": "Tres detalles más: tiene una talla de San Pedro de Alcántara del siglo dieciocho, se la atribuyen a Alonso Cano, y queda en Junín 1904, en Recoleta."
+  },
+  {
+   "k": "fin",
+   "pad": 0.1,
+   "gap": 0.35,
+   "minBeats": 6,
+   "texto": "¿La viste de cerca alguna vez? Contanos."
+  },
+  {
+   "k": "cierre",
+   "cierre": true,
+   "pad": 0,
+   "texto": "Más datos así, en un toque. chehagamos punto com"
+  }
+ ],
+ "drop": "@dato",
+ "corte": {
+  "fuente": "Ciudad de Buenos Aires",
+  "pieFoto": "Fotos: ",
+  "gancho": {
+   "numero": 294,
+   "arriba": "BASÍLICA DEL PILAR",
+   "tFin": "@intro:noventa",
+   "abajo": {
+    "t": "AÑOS EN PIE",
+    "en": "@intro:años"
+   },
+   "chip": {
+    "t": "¡DE 1732!",
+    "en": "@intro:pie"
+   },
+   "planos": [
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.74
+     },
+     "b": {
+      "x": 0.52,
+      "y": 0.5,
+      "w": 0.68
+     },
+     "credito": "@credito:n1"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n5",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n5"
+    }
+   ],
+   "mas": true
+  },
+  "desg": {
+   "t": "@desg",
+   "total": 3,
+   "titulo": "CADA PUNTO: UN DATO",
+   "col": 4,
+   "p": 92,
+   "g": 18,
+   "partes": [
+    {
+     "n": 3,
+     "label": "TRES DATOS",
+     "en": "@desg:Tres",
+     "color": "#ffc21a",
+     "nombres": [
+      {
+       "t": "1732: SE INAUGURÓ",
+       "en": "@desg:1732"
+      },
+      {
+       "t": "1942: MONUMENTO NACIONAL",
+       "en": "@desg:1942"
+      },
+      {
+       "t": "DOS ARQUITECTOS JESUITAS",
+       "en": "@desg:arquitectos"
+      }
+     ]
+    }
+   ]
+  },
+  "dato": {
+   "t": "@dato",
+   "lineas": [
+    {
+     "t": "ALTAR MAYOR",
+     "en": "@dato:altar"
+    },
+    {
+     "t": "TRABAJADO EN PLATA",
+     "en": "@dato:plata"
+    }
+   ],
+   "sello": {
+    "t": "ALTO PERÚ",
+    "en": "@dato:Alto"
+   },
+   "nombre": {
+    "t": "ORNAMENTACIÓN INCA",
+    "en": "@dato:inca"
+   },
+   "planos": [
+    {
+     "src": "@foto:n4",
+     "a": {
+      "x": 0.42,
+      "y": 0.5,
+      "w": 0.37
+     },
+     "b": {
+      "x": 0.45,
+      "y": 0.5,
+      "w": 0.33
+     },
+     "credito": "@credito:n4"
+    },
+    {
+     "src": "@foto:n2",
+     "a": {
+      "x": 0.66,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.63,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:n2"
+    }
+   ]
+  },
+  "lista": {
+   "t": "@otras",
+   "titulo": "TRES DETALLES",
+   "nombres": [
+    {
+     "t": "SAN PEDRO DE ALCÁNTARA",
+     "en": "@otras:San",
+     "chip": {
+      "t": "SIGLO XVIII",
+      "en": "@otras:dieciocho"
+     }
+    },
+    {
+     "t": "ATRIBUIDA A ALONSO CANO",
+     "en": "@otras:Alonso"
+    },
+    {
+     "t": "JUNÍN 1904, RECOLETA",
+     "en": "@otras:Junín"
+    }
+   ],
+   "planos": [
+    {
+     "src": "@foto:n6",
+     "a": {
+      "x": 0.66,
+      "y": 0.5,
+      "w": 0.42
+     },
+     "b": {
+      "x": 0.63,
+      "y": 0.5,
+      "w": 0.38
+     },
+     "credito": "@credito:n6"
+    },
+    {
+     "src": "@foto:n3",
+     "a": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.45
+     },
+     "b": {
+      "x": 0.53,
+      "y": 0.5,
+      "w": 0.39
+     },
+     "credito": "@credito:n3"
+    },
+    {
+     "src": "@foto:n1",
+     "a": {
+      "x": 0.4,
+      "y": 0.5,
+      "w": 0.4
+     },
+     "b": {
+      "x": 0.43,
+      "y": 0.5,
+      "w": 0.34
+     },
+     "credito": "@credito:n1"
+    }
+   ]
+  },
+  "fin": {
+   "t": "@fin",
+   "lineas": [
+    "¿LA VISTE",
+    "DE CERCA",
+    "ALGUNA VEZ?"
+   ],
+   "chip": null
+  },
+  "web": {
+   "voz": "",
+   "desde": "@desde",
+   "lineas": [
+    "Más datos así,",
+    "en un toque"
+   ],
+   "marca": "@marca"
+  },
+  "icono": "estrella"
+ },
+ "cortes": {
+  "tiktok": {
+   "rate": "+18%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Y sigue en pie."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres datos la cuentan: 1732, se inauguró; 1942, la declararon Monumento Histórico Nacional; y dos arquitectos jesuitas, Bianchi y Prímoli, la proyectaron."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y por dentro? Su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata."
+    },
+    {
+     "k": "otras",
+     "texto": "Tres detalles más: tiene una talla de San Pedro de Alcántara del siglo dieciocho, se la atribuyen a Alonso Cano, y queda en Junín 1904, en Recoleta."
+    },
+    {
+     "k": "fin",
+     "texto": "¿La viste de cerca alguna vez? Contame.",
+     "minBeats": 4
+    },
+    {
+     "k": "cierre",
+     "texto": "La Basílica del Pilar, en Recoleta, sigue en pie. chehagamos punto com"
+    }
+   ]
+  },
+  "youtube": {
+   "rate": "+14%",
+   "segmentos": [
+    {
+     "k": "intro",
+     "texto": "¿Cuántos años tiene la Basílica de Nuestra Señora del Pilar, en Recoleta? ¡Doscientos noventa y cuatro! Y sigue en pie."
+    },
+    {
+     "k": "desg",
+     "texto": "Tres datos la cuentan: 1732, cuando se inauguró; 1942, cuando la declararon Monumento Histórico Nacional; y dos arquitectos jesuitas, Bianchi y Prímoli, que la proyectaron."
+    },
+    {
+     "k": "dato",
+     "texto": "¿Y por dentro? Su altar mayor tiene ornamentación inca del Alto Perú, muy ricamente trabajado en plata."
+    },
+    {
+     "k": "otras",
+     "texto": "Tres detalles más: tiene una talla de San Pedro de Alcántara del siglo dieciocho, se la atribuyen a Alonso Cano, y queda en Junín 1904, en Recoleta."
+    },
+    {
+     "k": "fin",
+     "texto": "¿La viste de cerca alguna vez? Contalo en los comentarios y suscribite."
+    },
+    {
+     "k": "cierre",
+     "texto": "Tenés más lugares así en chehagamos punto com"
+    }
+   ]
+  }
+ },
+ "nombre": "Basílica de Nuestra Señora del Pilar"
+}

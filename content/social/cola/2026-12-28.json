@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-28",
+  "publishAt": "12:30",
+  "pillar": "Gratis",
+  "molde": "gratis-y-bueno",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Qué hacer gratis en Buenos Aires del 28 al 30 de diciembre #Shorts",
+    "description": "Lunes 28: Arte Mutante, de Raúl Pesce, en el Centro Cultural de la Cooperación. Martes 29: fotos inéditas de Alicia D'Amico en el Teatro San Martín. Miércoles 30: clase de folklore y peña en la Casa de la Cultura. Fotos ilustrativas. Confirmalo en la fuente. https://www.chehagamos.com/agenda/fin-de-ano\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "B",
+    "variante": "tipo-papel"
+  },
+  "link": "https://www.chehagamos.com/agenda/fin-de-ano",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «Gratis y bueno»: 3 planes gratis con fecha (Arte Mutante, El San Martín en los '80 y la peña de la Casa de la Cultura) del 28 al 30 de diciembre.",
+    "musica": "Música: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://www.centrocultural.coop/eventos/arte-mutante",
+    "https://linda.buenosaires.gob.ar/eventos/el-san-martin-en-los-80-refugio-resistencia-y-libertad",
+    "https://linda.buenosaires.gob.ar/eventos/pena-en-la-casa-de-la-cultura-folklore-en-vivo"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "3 planes gratis esta semana",
+      "subtitle": "Del 28 al 30 de diciembre"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Querés un plan esta semana sin pagar entrada? Tres planes gratis.\n\nLunes 28: Arte Mutante, de Raúl Pesce, en el Centro Cultural de la Cooperación (avenida Corrientes).\nMartes 29: fotos inéditas de Alicia D'Amico, tomadas en 1980, en el Teatro San Martín.\nMiércoles 30: clase de folklore y peña con música en vivo en la Casa de la Cultura (Avenida de Mayo 575).\n\nGuardalo y contanos con cuál arrancás. Confirmalo en la fuente antes de ir. Más planes gratis: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #gratis #planes"
+  },
+  "facebook": {
+    "text": "Tres planes gratis esta semana: Arte Mutante en el Centro Cultural de la Cooperación (lunes 28), las fotos inéditas de Alicia D'Amico en el Teatro San Martín (martes 29) y clase de folklore con peña en la Casa de la Cultura (miércoles 30). ¿Con cuál arrancás? https://www.chehagamos.com/agenda/fin-de-ano"
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "3 planes gratis esta semana",
+    "caption": "3 planes gratis esta semana. Guardalo. Más planes gratis: link en el perfil. #buenosaires #gratis #planes\n\nMúsica: «Faster Does It», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 4,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "tarde",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-26"
+  }
+}
