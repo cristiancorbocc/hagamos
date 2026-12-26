@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-28",
+  "publishAt": "08:00",
+  "pillar": "Paseos",
+  "molde": "sin-sufrir",
+  "estilo": "naranja",
+  "music": "ninguna",
+  "youtube": {
+    "title": "Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts",
+    "description": "Qué hacer un lunes en el Parque de los Niños, en Núñez, sobre el Río de la Plata: paseo junto al agua, bicisendas, mesas para picnic y una pasarela a la costa de Vicente López, según la Ciudad. Confirmá el horario antes de ir. https://www.chehagamos.com/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #nunez #paseos"
+  },
+  "pinterest": {
+    "skip": true
+  },
+  "x": {
+    "skip": true
+  },
+  "portada": {
+    "familia": "A",
+    "variante": "foto-velo"
+  },
+  "link": "https://www.chehagamos.com/lugares/parque-de-los-ninos",
+  "piezaDelDueno": {
+    "aprobada": "2026-12-26",
+    "que": "Molde «Sin sufrir»: tres planes en el Parque de los Niños, en Núñez, para cortar el lunes, y una yapa.",
+    "musica": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  "sources": [
+    "https://turismo.buenosaires.gob.ar/es/atractivo/parque-de-los-ni%C3%B1os"
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "Parque de los Niños sin sufrir",
+      "subtitle": "Núñez"
+    },
+    {
+      "kind": "closing",
+      "title": "Che, hagamos",
+      "subtitle": "chehagamos.com"
+    }
+  ],
+  "instagram": {
+    "format": "reel",
+    "caption": "¿Lunes y ya necesitás aire? Tres planes en el Parque de los Niños, en Núñez, sobre el Río de la Plata.\n\n1. Caminá el paseo junto al agua.\n2. Según la Ciudad, tiene bicisendas: llevá la bici o los rollers.\n3. Armá un picnic: hay mesas para eso.\nDe yapa: una pasarela lo conecta con la costa de Vicente López.\n\nConfirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en la ciudad no hay verde. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #nunez #paseos"
+  },
+  "facebook": {
+    "text": "¿Lunes y ya necesitás aire? El Parque de los Niños, en Núñez, sobre el Río de la Plata, tiene paseo junto al agua, bicisendas, mesas para picnic y una pasarela a la costa de Vicente López, según la Ciudad. Confirmá el horario antes de ir. ¿Con quién te armás el picnic? https://www.chehagamos.com/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "tiktok": {
+    "format": "video",
+    "title": "Parque de los Niños sin sufrir",
+    "caption": "¿Lunes y ya necesitás aire? El Parque de los Niños, en Núñez, tiene bicisendas y mesas para picnic. Confirmá el horario. ¿Con quién vas?\nMás planes: link en el perfil. #buenosaires #nunez #paseos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+  },
+  "hilo": {
+    "serie": "sin-auto",
+    "nombre": "Sin Auto",
+    "posicion": 1,
+    "total": 2,
+    "rol": "abre"
+  },
+  "contexto": {
+    "dia_semana": "lunes",
+    "franja": "mañana",
+    "es_feriado": false,
+    "vispera_feriado": false,
+    "finde_largo": false,
+    "finde_xl": false,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "serie": "radar-de-barrio"
+  },
+  "revision": {
+    "por": "robot",
+    "fecha": "2026-12-26"
+  },
+  "motivoReemplazo": "el Parque de los Niños cierra los lunes (martes a domingo de 10 a 18 h, dos fuentes leídas el 26/12/2026) y la pieza invitaba a ir un lunes"
+}

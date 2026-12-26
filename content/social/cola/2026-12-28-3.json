@@ -1,13 +1,11 @@
 {
-  "date": "2026-12-28",
-  "publishAt": "08:00",
+  "atemporal": true,
   "pillar": "Paseos",
   "molde": "sin-sufrir",
-  "estilo": "naranja",
-  "music": "ninguna",
+  "estilo": "papel",
   "youtube": {
-    "title": "Parque de los Niños, Núñez: paseo, bicisendas y picnic #Shorts",
-    "description": "Qué hacer un lunes en el Parque de los Niños, en Núñez, sobre el Río de la Plata: paseo junto al agua, bicisendas, mesas para picnic y una pasarela a la costa de Vicente López, según la Ciudad. Confirmá el horario antes de ir. https://www.chehagamos.com/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas.\n\n#buenosaires #nunez #paseos"
+    "title": "Un parque con un subte abajo en Chacarita: Parque Los Andes #Shorts",
+    "description": "Parque Los Andes (Chacarita): jacarandás, el bronce de Perlotti, el Barrio Parque y un taller de subte bajo tierra. Confirmá en la fuente. https://www.chehagamos.com/lugares/parque-los-andes\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #parques #chacarita"
   },
   "pinterest": {
     "skip": true
@@ -16,23 +14,24 @@
     "skip": true
   },
   "portada": {
-    "familia": "A",
-    "variante": "foto-velo"
+    "familia": "B",
+    "variante": "tipo-papel"
   },
-  "link": "https://www.chehagamos.com/lugares/parque-de-los-ninos",
+  "link": "https://www.chehagamos.com/lugares/parque-los-andes",
   "piezaDelDueno": {
-    "aprobada": "2026-12-26",
-    "que": "Molde «Sin sufrir»: tres planes en el Parque de los Niños, en Núñez, para cortar el lunes, y una yapa.",
-    "musica": "Música: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0"
+    "aprobada": "2026-12-19",
+    "que": "Molde 10 «Cómo hacer X sin sufrir» aprobado por el dueño el 13/12/2026, armado solo en GitHub: el Parque Los Andes, Chacarita (reserva atemporal).",
+    "musica": "Música: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0"
   },
   "sources": [
-    "https://turismo.buenosaires.gob.ar/es/atractivo/parque-de-los-ni%C3%B1os"
+    "https://turismo.buenosaires.gob.ar/es/otros-establecimientos/parque-los-andes",
+    "https://disfrutemosba.buenosaires.gob.ar/ciudad-en-foco/parque-los-andes"
   ],
   "slides": [
     {
       "kind": "cover",
-      "title": "Parque de los Niños sin sufrir",
-      "subtitle": "Núñez"
+      "title": "Un parque con un subte abajo",
+      "subtitle": "Parque Los Andes, Chacarita"
     },
     {
       "kind": "closing",
@@ -42,39 +41,76 @@
   ],
   "instagram": {
     "format": "reel",
-    "caption": "¿Lunes y ya necesitás aire? Tres planes en el Parque de los Niños, en Núñez, sobre el Río de la Plata.\n\n1. Caminá el paseo junto al agua.\n2. Según la Ciudad, tiene bicisendas: llevá la bici o los rollers.\n3. Armá un picnic: hay mesas para eso.\nDe yapa: una pasarela lo conecta con la costa de Vicente López.\n\nConfirmá el horario antes de ir. Guardalo y mandáselo a quien siempre dice que en la ciudad no hay verde. Más planes: link en el perfil. Fotos ilustrativas.\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #nunez #paseos"
+    "caption": "¿Día libre y cero plan? En Chacarita hay un parque con un taller de subte abajo.\n\n1. Andá por el verde: jacarandás, tipas, plátanos y el eucalipto de mayor porte.\n2. Buscá el bronce de Perlotti sobre Corrientes y el santuario del Gauchito Gil.\n3. Cruzá al Barrio Parque Los Andes: 130 departamentos, Área de Protección Histórica.\nDe yapa: fue cementerio tras la fiebre amarilla de 1871.\n\nCómo llegar y más parques de Chacarita en la guía: link en el perfil.\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)\n\n#buenosaires #parques #chacarita"
   },
   "facebook": {
-    "text": "¿Lunes y ya necesitás aire? El Parque de los Niños, en Núñez, sobre el Río de la Plata, tiene paseo junto al agua, bicisendas, mesas para picnic y una pasarela a la costa de Vicente López, según la Ciudad. Confirmá el horario antes de ir. ¿Con quién te armás el picnic? https://www.chehagamos.com/lugares/parque-de-los-ninos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
+    "text": "Un parque de Chacarita con un taller de subte abajo. El Parque Los Andes tiene jacarandás, un bronce de Perlotti y el Barrio Parque enfrente. Confirmá en la fuente. Más planes así: https://www.chehagamos.com/lugares/parque-los-andes\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "tiktok": {
     "format": "video",
-    "title": "Parque de los Niños sin sufrir",
-    "caption": "¿Lunes y ya necesitás aire? El Parque de los Niños, en Núñez, tiene bicisendas y mesas para picnic. Confirmá el horario. ¿Con quién vas?\nMás planes: link en el perfil. #buenosaires #nunez #paseos\n\nMúsica: «Chase Pulse», Kevin MacLeod (incompetech.com), CC BY 4.0\n\nFotos: Wikimedia Commons (créditos en el video). Fotos ilustrativas."
-  },
-  "hilo": {
-    "serie": "sin-auto",
-    "nombre": "Sin Auto",
-    "posicion": 1,
-    "total": 2,
-    "rol": "abre"
-  },
-  "contexto": {
-    "dia_semana": "lunes",
-    "franja": "mañana",
-    "es_feriado": false,
-    "vispera_feriado": false,
-    "finde_largo": false,
-    "finde_xl": false,
-    "dias_libres_restantes": 0,
-    "after_office_ok": true,
-    "clima_caba": null,
-    "mood_calendario": "semana",
-    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
-    "serie": "radar-de-barrio"
+    "title": "Un parque con un subte abajo",
+    "caption": "Cero plan, un parque de Chacarita con un subte abajo. Guardalo.\nCómo llegar y más parques de Chacarita en la guía: link en el perfil. #buenosaires #parques #chacarita #quehacer\n\nMúsica: «Hot Pursuit», Kevin MacLeod (incompetech.com), CC BY 4.0\nFotos: Wikimedia Commons (créditos en el video)"
   },
   "revision": {
     "por": "robot",
-    "fecha": "2026-12-26"
+    "fecha": "2026-12-20"
+  },
+  "music": "ninguna",
+  "date": "2026-12-28",
+  "publishAt": "08:00",
+  "contexto": {
+    "fecha": "2026-12-28",
+    "hora": "08:00",
+    "franja": "mañana",
+    "dia_semana": "lunes",
+    "es_feriado": false,
+    "feriado": null,
+    "laborable": true,
+    "manana": {
+      "fecha": "2026-12-29",
+      "dia_semana": "martes",
+      "laborable": true,
+      "feriado": null
+    },
+    "pasado": {
+      "fecha": "2026-12-30",
+      "dia_semana": "miércoles",
+      "laborable": true,
+      "feriado": null
+    },
+    "vispera_feriado": false,
+    "manana_laborable": true,
+    "finde_largo": false,
+    "finde_xl": false,
+    "bloque_libre": null,
+    "dias_libres_restantes": 0,
+    "after_office_ok": true,
+    "proximos_feriados": [
+      {
+        "fecha": "2027-01-01",
+        "nombre": "Año Nuevo",
+        "confirmado": true
+      }
+    ],
+    "clima_caba": null,
+    "mood_calendario": "semana",
+    "angulo": "Día hábil: planes cortos después del trabajo (after office desde las 18) o algo distinto para cortar la semana.",
+    "prohibido": [],
+    "serie": "radar-de-barrio"
+  },
+  "reemplazo": {
+    "de": "¿Lunes y ya necesitás aire? Tres planes en el Parque de los Niños, en Núñez, sobre el Río de la Plata.",
+    "reserva": "parque-sin-sufrir-los-andes"
+  },
+  "experimento": {
+    "hipotesis": "Una pieza atemporal de reserva sostiene el horario cuando la planificada no llega.",
+    "cambio": "Reserva parque-sin-sufrir-los-andes en lugar de la pieza planificada."
+  },
+  "hilo": {
+    "serie": "radar-de-barrio",
+    "nombre": "Radar de Barrio",
+    "posicion": 1,
+    "total": 7,
+    "rol": "abre"
   }
 }
