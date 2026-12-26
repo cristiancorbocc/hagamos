@@ -31,6 +31,9 @@ describe('clasificar', () => {
     expect(clasificar(pieza(), { tiktok: { publish_id: 'v', at: at(-15) } }, 'tiktok', MAS_TARDE)).toEqual({ estado: 'antes', min: -15 });
   });
 
+  it('una red en pausa por decisión del dueño no cuenta como esperada (Instagram, 26/12/2026)', () => {
+    expect(clasificar(pieza(), { instagram: { omitido: 'Instagram en pausa', at: at(0) } }, 'instagram', MAS_TARDE)).toMatchObject({ estado: 'nc' });
+  });
   it('separa lo omitido por el robot de lo que nunca salió, y espera las 6 h de reintento', () => {
     expect(clasificar(pieza(), { youtube: { omitido: '4 h: el plan arranca antes', at: at(0) } }, 'youtube', MAS_TARDE)).toMatchObject({ estado: 'omitida' });
     expect(clasificar(pieza(), {}, 'tiktok', MAS_TARDE)).toEqual({ estado: 'nunca', motivo: 'sin registro' });

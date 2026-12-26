@@ -90,6 +90,8 @@ jobs:
         # git usa el token solo en este paso y solo por entorno (scripts/lib/git-token.mjs).
         env:
           GIT_PUSH_TOKEN: ${{ github.token }}
+          # events.json lo genera también la agenda desde la PC: en un choque gana el de main, el más nuevo (26/12/2026).
+          EMPUJAR_PREFERIR_MAIN: content/events.json
         run: |
           archivos="content/events.json content/curated-events.json src/escapadas/escapadas.ts content/curaduria content/agenda/bitacora.md"
           git add -A -- $archivos

@@ -22,9 +22,15 @@ jobs:
     timeout-minutes: 10
     steps:
       # Sin el token en .git/config (auditoría SEG-02). El script no usa dependencias: no hace falta npm ci.
+      # Sin los videos (5,5 GB que este robot no usa): el 26/12/2026 el checkout completo pasó los 10 min y se cortó.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/remotion/moldes/auto/
+            !/public/redes/v/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc

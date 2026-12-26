@@ -91,6 +91,21 @@ describe('guardar en main con reintentos', () => {
     expect(empujarConReintentos((a: string[]) => (llamadas.push(a[0] ?? ""), a[0] === 'pull' ? 1 : 0), { intentos: 1, esperaMs: 0 })).toBe(false);
     expect(llamadas).toEqual(['pull', 'rebase']);
   });
+  it('choque solo en un archivo generado: gana main y empuja (agenda 26/12/2026)', () => {
+    const llamadas: string[] = [];
+    const ok = empujarConReintentos((a: string[]) => (llamadas.push(a.join(' ')), a[0] === 'pull' ? 1 : 0), { intentos: 1, esperaMs: 0, preferirMain: ['content/events.json'] });
+    expect(ok).toBe(true);
+    expect(llamadas).toContain('checkout --ours -- content/events.json');
+    expect(llamadas).toContain('-c core.editor=true rebase --continue');
+    expect(llamadas.at(-1)).toBe('push');
+  });
+  it('si queda otro archivo en conflicto, aborta igual que antes', () => {
+    const llamadas: string[] = [];
+    const git = (a: string[]) => (llamadas.push(a.join(' ')), a[0] === 'pull' || a[0] === 'diff' ? 1 : 0);
+    expect(empujarConReintentos(git, { intentos: 1, esperaMs: 0, preferirMain: ['content/events.json'] })).toBe(false);
+    expect(llamadas).toContain('rebase --abort');
+    expect(llamadas).not.toContain('push');
+  });
 });
 
 describe('agenda desde la PC del dueño (18/12/2026)', () => {

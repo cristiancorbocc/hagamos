@@ -65,6 +65,9 @@ export function clasificar(post, reg, red, ahora = Date.now()) {
     const min = Math.round((at - turno) / 60e3);
     return { estado: Math.abs(min) <= EN_HORA_MIN ? 'en_hora' : min > 0 ? 'tarde' : 'antes', min };
   }
+  // Una red en pausa por decisión del dueño (Instagram, 24/12/2026) no iba a esa red: no cuenta como esperada ni baja
+  // la puntualidad (26/12: Instagram marcaba 70 % por 11 piezas frenadas por la pausa e iba a dar rojo solo).
+  if (r?.omitido && /en pausa/i.test(String(r.omitido))) return { estado: 'nc', motivo: String(r.omitido) };
   if (r?.omitido) return { estado: 'omitida', motivo: String(r.omitido) };
   if (ahora < turno - EN_HORA_MIN * 60e3) return { estado: 'futura' };
   if (ahora < turno + VENTANA_MIN * 60e3) return { estado: 'pendiente' };

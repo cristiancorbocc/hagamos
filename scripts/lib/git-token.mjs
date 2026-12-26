@@ -10,6 +10,7 @@
 //   import { entornoGit } from '../lib/git-token.mjs'   → env extra para spawn('git', …) (guardar.mjs, registro.mjs)
 //   node scripts/lib/git-token.mjs <args de git>        → corre git con ese env (pasos de shell: pull y push)
 //   node scripts/lib/git-token.mjs empujar              → pull --rebase + push con 4 intentos (robots que guardan 1 vez)
+//     EMPUJAR_PREFERIR_MAIN="a b"                      → en un choque de esos archivos generados gana main
 import { spawnSync } from 'node:child_process';
 
 export const CABECERA = 'http.https://github.com/.extraheader';
@@ -37,9 +38,9 @@ export function entornoGit(env = process.env) {
  * @param {any} git
  * @param {Record<string, any>} opts
  */
-export function empujarConReintentos(git, { intentos = 4, esperaMs = 4000 } = {}) {
+export function empujarConReintentos(git, { intentos = 4, esperaMs = 4000, preferirMain = [] } = {}) {
   for (let i = 1; i <= intentos; i++) {
-    if (git(['pull', '--rebase', 'origin', 'main']) !== 0) {
+    if (git(['pull', '--rebase', 'origin', 'main']) !== 0 && !resolverConMain(git, preferirMain)) {
       git(['rebase', '--abort']);
     } else if (git(['push']) === 0) {
       return true;
@@ -49,6 +50,25 @@ export function empujarConReintentos(git, { intentos = 4, esperaMs = 4000 } = {}
   return false;
 }
 
+/**
+ * Choque en archivos generados (26/12/2026: la agenda de las 03:30, atrasada por GitHub, chocó en content/events.json
+ * con la agenda desde la PC, que había subido 2 min antes una importación completa). En esos archivos gana la versión
+ * de main (en un rebase, `--ours` es main): es la más nueva. Si queda otro archivo en conflicto, no resuelve nada.
+ * Si lo propio queda vacío, se saltea. → true si el rebase quedó terminado.
+ * @param {any} git
+ * @param {string[]} archivos
+ */
+export function resolverConMain(git, archivos) {
+  if (!archivos.length) return false;
+  for (const f of archivos) {
+    if (git(['checkout', '--ours', '--', f]) === 0) git(['add', '--', f]);
+  }
+  // --quiet sale con 1 si queda algún archivo sin resolver.
+  if (git(['diff', '--quiet', '--diff-filter=U']) !== 0) return false;
+  if (git(['-c', 'core.editor=true', 'rebase', '--continue']) === 0) return true;
+  return git(['rebase', '--skip']) === 0;
+}
+
 if (process.argv[1]?.endsWith('git-token.mjs')) {
   if (!process.env.GIT_PUSH_TOKEN && process.env.GITHUB_ACTIONS === 'true') {
     console.log('::error::Falta GIT_PUSH_TOKEN en el env de este paso: sin él git no puede guardar en main (persist-credentials: false).');
@@ -56,7 +76,8 @@ if (process.argv[1]?.endsWith('git-token.mjs')) {
   }
   if (process.argv[2] === 'empujar') {
     const env = { ...process.env, ...entornoGit() };
-    const ok = empujarConReintentos((/** @type {any} */ a) => spawnSync('git', a, { stdio: 'inherit', env }).status ?? 1);
+    const preferirMain = (process.env.EMPUJAR_PREFERIR_MAIN ?? '').split(/\s+/).filter(Boolean);
+    const ok = empujarConReintentos((/** @type {any} */ a) => spawnSync('git', a, { stdio: 'inherit', env }).status ?? 1, { preferirMain });
     process.exit(ok ? 0 : 1);
   }
   const r = spawnSync('git', process.argv.slice(2), { stdio: 'inherit', env: { ...process.env, ...entornoGit() } });
